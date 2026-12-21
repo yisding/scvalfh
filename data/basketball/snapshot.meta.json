@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "27a5fe9a5083f65494adef86931fb92b4260fbe7728cbef090185f92ed075f42",
+  "contentHash": "2c39cc71583cbb219b60ac54c7281a81d273552a16d21a34007cbb5cdc2a37c1",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -33,15 +33,15 @@
       },
       "pal": {
         "backfilled": 0,
-        "finals": 103,
-        "games": 248,
+        "finals": 104,
+        "games": 249,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
         "finals": 149,
-        "games": 343,
+        "games": 344,
         "leagueGames": 155,
         "teams": 31
       },
@@ -61,14 +61,14 @@
       },
       "scval": {
         "backfilled": 0,
-        "finals": 98,
+        "finals": 99,
         "games": 236,
         "leagueGames": 98,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 65,
+        "finals": 66,
         "games": 140,
         "leagueGames": 41,
         "teams": 8
@@ -76,16 +76,16 @@
       "wcal": {
         "backfilled": 0,
         "finals": 49,
-        "games": 121,
+        "games": 122,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 643,
-    "games": 1727,
+    "finals": 645,
+    "games": 1729,
     "leagueGames": 840,
     "mismatches": 12,
-    "pending": 18,
+    "pending": 16,
     "teams": 158
   },
   "crossCheck": {
@@ -93,9 +93,9 @@
     "backfilled": 0,
     "compared": 146,
     "conflicts": 1,
-    "sbliveOnlyScored": 4
+    "sbliveOnlyScored": 5
   },
-  "fetchedAt": "2026-12-21T14:54:37.627Z",
+  "fetchedAt": "2026-12-21T22:30:05.757Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -548,7 +548,7 @@
     },
     {
       "label": "bellarmine schedule",
-      "rowCount": 24,
+      "rowCount": 25,
       "status": "ok"
     },
     {
@@ -678,7 +678,7 @@
     },
     {
       "label": "sequoia schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -873,7 +873,7 @@
     },
     {
       "label": "st-francis-watsonville schedule",
-      "rowCount": 31,
+      "rowCount": 32,
       "status": "ok"
     },
     {
@@ -1518,7 +1518,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 477,
+      "rowCount": 490,
       "status": "ok"
     },
     {

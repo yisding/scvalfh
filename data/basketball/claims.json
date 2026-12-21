@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T14:54:37.627Z",
+  "fetchedAt": "2026-12-21T22:30:05.757Z",
   "fixtures": [
     {
       "claims": {
@@ -22007,18 +22007,37 @@
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "live",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/everett-alvarez-salinas-vs-monterey/12-21-2026/?c=dd092729-f621-4e29-845f-bfe01783a8b5",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/monterey-high-school-monterey-ca/gam3e22df21b8?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": null
             },
             "venue": {
               "text": "Monterey High School"
             }
           },
           "ref": "dd092729-f621-4e29-845f-bfe01783a8b5"
-        }
+        },
+        "sblive": [
+          {
+            "conflict": {
+              "contestId": "dd092729-f621-4e29-845f-bfe01783a8b5",
+              "published": {
+                "away": null,
+                "home": null
+              },
+              "scoreConflict": {
+                "note": "si.com reports Everett Alvarez 0, Monterey 0; MaxPreps has not published a score, so this game stays unreported. si.com has not marked it final.",
+                "sblive": {
+                  "away": 0,
+                  "home": 0
+                }
+              }
+            },
+            "ref": "contest:dd092729-f621-4e29-845f-bfe01783a8b5"
+          }
+        ]
       },
       "id": "2026-12-09-everett-alvarez-at-monterey",
       "published": [
@@ -37055,7 +37074,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-21T14:54:37.627Z",
+          "builtAt": "2026-12-21T22:30:05.757Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -40960,7 +40979,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T17:00:51",
+              "maxprepsModifiedOn": "2026-12-21T21:22:14",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41818,7 +41837,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T13:02:19",
+              "maxprepsModifiedOn": "2026-12-21T16:25:40",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -42247,8 +42266,8 @@
             "away": {
               "city": "Atherton",
               "name": "Menlo School",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 59,
               "slug": "menlo",
               "teamId": "f133ba52-590e-4f91-b798-d9c06fd9fc4c"
             },
@@ -42261,13 +42280,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T15:00:00",
             "dateUtc": "2026-12-19T23:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Atherton",
               "name": "Menlo-Atherton",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 45,
               "slug": "menlo-atherton",
               "teamId": "1a39c6b4-e457-463a-9cfc-8dc568876c5a"
             },
@@ -42280,13 +42299,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T04:00:49",
+              "maxprepsModifiedOn": "2026-12-21T17:15:15",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/menlo-atherton-vs-menlo-school-atherton/12-19-2026/?c=28ccd591-7fc9-4a41-a4be-f8daa1ceb804",
@@ -42775,8 +42794,8 @@
             "away": {
               "city": "Fremont",
               "name": "Irvington",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 79,
               "slug": null,
               "teamId": "30e8ab58-54ac-4a43-b5f7-91f468fd49b8"
             },
@@ -42789,13 +42808,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T15:30:00",
             "dateUtc": "2026-12-19T23:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Santa Clara",
               "name": "Wilcox",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 61,
               "slug": "wilcox",
               "teamId": "4169ba3d-78d4-48ed-a4a4-2b79af41d3ee"
             },
@@ -42808,13 +42827,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T18:25:39",
+              "maxprepsModifiedOn": "2026-12-21T16:43:11",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/irvington-fremont-vs-wilcox-santa-clara/12-19-2026/?c=64cb390a-0885-45e9-860f-5d3bf08a7ce5",
@@ -43204,7 +43223,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T04:46:58",
+              "maxprepsModifiedOn": "2026-12-21T16:35:09",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -44068,11 +44087,11 @@
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "live",
             "urls": {
-              "goFan": "https://gofan.co/event/7135819?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7135819?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=live",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/los-altos-vs-mills-millbrae/12-21-2026/?c=5647558b-3e10-4639-8226-c14e209c4d38",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/mills-high-school-millbrae-ca/gam8e275a2ed7?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/mills-high-school-millbrae-ca/gam8e275a2ed7?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=live"
             },
             "venue": {
               "text": "Mills High School"
@@ -45448,7 +45467,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-02T18:49:46",
+              "maxprepsModifiedOn": "2026-12-21T19:29:35",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -45461,7 +45480,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/game501816241?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Menlo-Atherton High School"
             }
           },
           "ref": "9f4d7ebc-4256-40fe-85a0-e94796b335c6"
@@ -49704,6 +49723,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Watsonville",
+              "name": "St. Francis",
+              "result": null,
+              "score": null,
+              "slug": "st-francis-watsonville",
+              "teamId": "6d65925e-66af-471f-b5d9-ccb35f534eff"
+            },
+            "contestId": "8e047f5b-17df-4997-8f3a-8077f54f48f4",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-29",
+            "dateLocal": "2026-12-29T17:50:00",
+            "dateUtc": "2026-12-30T01:50:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Fremont",
+              "name": "Irvington",
+              "result": null,
+              "score": null,
+              "slug": null,
+              "teamId": "30e8ab58-54ac-4a43-b5f7-91f468fd49b8"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-21T08:53:41",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/irvington-fremont-vs-st-francis-watsonville/12-29-2026/?c=8e047f5b-17df-4997-8f3a-8077f54f48f4",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "8e047f5b-17df-4997-8f3a-8077f54f48f4"
+        }
+      },
+      "id": "2026-12-29-st-francis-watsonville-at-name:irvington",
+      "published": [
+        {
+          "contestId": "8e047f5b-17df-4997-8f3a-8077f54f48f4"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "San Jose",
               "name": "Andrew Hill",
               "result": null,
@@ -50224,6 +50309,72 @@
       "published": [
         {
           "contestId": "3cdbe641-ea85-46b5-91c9-73277cccdb6e"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Redwood City",
+              "name": "Sequoia",
+              "result": null,
+              "score": null,
+              "slug": "sequoia",
+              "teamId": "2f946069-e32d-4680-8027-3a77cdb0f2a1"
+            },
+            "contestId": "fc047cc4-0519-43a8-a488-21e6e6e2bc6d",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-31",
+            "dateLocal": "2026-12-31T16:00:00",
+            "dateUtc": "2027-01-01T00:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Jose",
+              "name": "Bellarmine College Prep",
+              "result": null,
+              "score": null,
+              "slug": "bellarmine",
+              "teamId": "032ce3ae-f13d-47f2-ad35-57d995127648"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-21T10:58:53",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/bellarmine-college-prep-san-jose-vs-sequoia-redwood-city/12-31-2026/?c=fc047cc4-0519-43a8-a488-21e6e6e2bc6d",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "fc047cc4-0519-43a8-a488-21e6e6e2bc6d"
+        }
+      },
+      "id": "2026-12-31-sequoia-at-bellarmine",
+      "published": [
+        {
+          "contestId": "fc047cc4-0519-43a8-a488-21e6e6e2bc6d"
         }
       ]
     },
@@ -57354,7 +57505,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-14T13:17:41",
+              "maxprepsModifiedOn": "2026-12-21T19:26:32",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -61248,7 +61399,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-18T11:00:17",
+              "maxprepsModifiedOn": "2026-12-21T19:29:26",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -63319,7 +63470,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-17T08:33:27",
+              "maxprepsModifiedOn": "2026-12-21T19:21:15",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -63332,7 +63483,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/st-francis-high-school-watsonville-watsonville-ca/gam0e43206a35?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "St. Francis High School SCP"
             }
           },
           "ref": "776a8c55-b6e5-4df9-a392-bffb1e184a8b"
@@ -75107,7 +75258,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/inter-state/basketball/game/notre-dame-prep-scottsdale-az-vs-palma-salinas-ca/1-18-2027/?c=14100fbe-6565-41e4-9c77-5ed2e7653c89",
-              "nfhsStream": null
+              "nfhsStream": "https://www.nfhsnetwork.com/events/notre-dame-preparatory-scottsdale-az/gam5b5dd2e23e?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
               "text": "De La Salle (Concord, CA) High School"
@@ -75163,7 +75314,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-11T00:05:08",
+              "maxprepsModifiedOn": "2026-12-21T19:19:52",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -75176,7 +75327,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/st-francis-high-school-watsonville-watsonville-ca/gam4b6d4b5afa?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "St. Francis High School SCP"
             }
           },
           "ref": "6abfa3aa-e684-4d4e-b133-1524a025807e"
@@ -81387,7 +81538,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-25T02:50:22",
+              "maxprepsModifiedOn": "2026-12-21T19:24:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -81400,7 +81551,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/marina-high-school-marina-ca/gamd79e4e7449?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": "@ Marina High School Gym"
+              "text": "Marina High School"
             }
           },
           "ref": "8594ec89-88c9-4091-a6cd-0d7feccf2723"
@@ -101311,7 +101462,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T09:47:25",
+              "maxprepsModifiedOn": "2026-12-21T19:24:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -101575,7 +101726,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-23T23:03:04",
+              "maxprepsModifiedOn": "2026-12-21T19:28:49",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -101588,7 +101739,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "San Jose High Academy"
             }
           },
           "ref": "7c7396a7-dbbb-4852-93f1-0318208f6f2b"
@@ -103844,7 +103995,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-08-19T15:41:37",
+              "maxprepsModifiedOn": "2026-12-21T19:24:12",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -103857,7 +104008,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/piedmont-hills-high-school-san-jose-ca/gam0209bedfa0?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": "Senior Night"
+              "text": "Piedmont Hills HS"
             }
           },
           "ref": "845875a8-0157-43de-9e88-0f15ef064e6b"
@@ -104451,11 +104602,11 @@
           "game": {
             "away": {
               "city": "Watsonville",
-              "name": "Monte Vista Christian",
+              "name": "St. Francis",
               "result": null,
               "score": null,
-              "slug": "monte-vista-christian",
-              "teamId": "617febb3-8e69-4ba1-b05b-fd886614be21"
+              "slug": "st-francis-watsonville",
+              "teamId": "6d65925e-66af-471f-b5d9-ccb35f534eff"
             },
             "contestId": "07a3bb2c-1d49-492d-81ce-ae79a070816b",
             "contestTypes": {
@@ -104463,18 +104614,18 @@
               "home": 0
             },
             "countsFor": null,
-            "dateKey": "2027-02-04",
-            "dateLocal": "2027-02-04T19:00:00",
-            "dateUtc": "2027-02-05T03:00:00Z",
+            "dateKey": "2027-02-03",
+            "dateLocal": "2027-02-03T19:00:00",
+            "dateUtc": "2027-02-04T03:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
               "city": "Watsonville",
-              "name": "St. Francis",
+              "name": "Monte Vista Christian",
               "result": null,
               "score": null,
-              "slug": "st-francis-watsonville",
-              "teamId": "6d65925e-66af-471f-b5d9-ccb35f534eff"
+              "slug": "monte-vista-christian",
+              "teamId": "617febb3-8e69-4ba1-b05b-fd886614be21"
             },
             "isDateTba": false,
             "isForfeit": false,
@@ -104485,7 +104636,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-26T02:31:39",
+              "maxprepsModifiedOn": "2026-12-21T19:28:08",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -104493,12 +104644,12 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/monte-vista-christian-watsonville-vs-st-francis-watsonville/2-4-2027/?c=07a3bb2c-1d49-492d-81ce-ae79a070816b",
+              "goFan": "https://gofan.co/event/7098372?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/monte-vista-christian-watsonville-vs-st-francis-watsonville/2-3-2027/?c=07a3bb2c-1d49-492d-81ce-ae79a070816b",
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Monte Vista Christian High School"
             }
           },
           "ref": "07a3bb2c-1d49-492d-81ce-ae79a070816b"
@@ -115059,7 +115210,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-11T00:08:31",
+              "maxprepsModifiedOn": "2026-12-21T19:21:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -115072,7 +115223,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/alisal-high-school-salinas-ca/gam075fe69177?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Alisal High School"
             }
           },
           "ref": "3c5ddf8e-93ec-4938-8583-45b32ad837fe"
