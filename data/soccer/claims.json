@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T18:45:15.759Z",
+  "fetchedAt": "2026-12-21T13:27:43.540Z",
   "fixtures": [
     {
       "claims": {
@@ -23350,7 +23350,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T16:05:06",
+              "maxprepsModifiedOn": "2026-12-21T00:59:26",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -24252,27 +24252,27 @@
             "row": {
               "dateIso": "2026-12-18T19:00:00.000-08:00",
               "dateKey": "2026-12-18",
-              "gameTypeLabel": null,
+              "gameTypeLabel": "League",
               "isFinal": true,
               "isScored": true,
-              "origin": "scoreboard",
+              "origin": "team-games",
               "sbliveGameId": "6842083",
               "sides": [
                 {
                   "name": "Del Mar",
                   "sbliveSchoolId": "10196",
-                  "sbliveTeamId": null,
+                  "sbliveTeamId": "363440",
                   "score": 0,
                   "slug": "del-mar",
-                  "via": "school-id"
+                  "via": "team-id"
                 },
                 {
                   "name": "Milpitas",
                   "sbliveSchoolId": "12036",
-                  "sbliveTeamId": null,
+                  "sbliveTeamId": "366424",
                   "score": 8,
                   "slug": "milpitas",
-                  "via": "school-id"
+                  "via": "team-id"
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6842083-del-mar-vs-milpitas"
@@ -24608,26 +24608,7 @@
             }
           },
           "ref": "4ddc18dd-0573-488f-985d-bb613d53e582"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "4ddc18dd-0573-488f-985d-bb613d53e582",
-              "published": {
-                "away": 16,
-                "home": 0
-              },
-              "scoreConflict": {
-                "note": "Sources disagree: we show MaxPreps’ 16-0 (Buchanan–Alisal); si.com reports 15-0. MaxPreps’ score stands.",
-                "sblive": {
-                  "away": 15,
-                  "home": 0
-                }
-              }
-            },
-            "ref": "contest:4ddc18dd-0573-488f-985d-bb613d53e582"
-          }
-        ]
+        }
       },
       "id": "2026-12-18-name:buchanan-at-alisal",
       "published": [
@@ -24808,7 +24789,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T04:55:47",
+              "maxprepsModifiedOn": "2026-12-21T01:05:56",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -25468,7 +25449,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T02:11:30",
+              "maxprepsModifiedOn": "2026-12-21T04:40:55",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -33080,6 +33061,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Jose",
+              "name": "Overfelt",
+              "result": null,
+              "score": null,
+              "slug": "overfelt",
+              "teamId": "e1adcbbb-7b19-4e93-976e-5b963ed5f866"
+            },
+            "contestId": "ee508a7a-7dd9-4020-8986-d34a698ecf8c",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-07",
+            "dateLocal": "2027-01-07T19:00:00",
+            "dateUtc": "2027-01-08T03:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Jose",
+              "name": "Mt. Pleasant",
+              "result": null,
+              "score": null,
+              "slug": "mt-pleasant",
+              "teamId": "1c9b4d85-17ea-4aa4-8665-0fb4da2d465d"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "west-valley",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-20T17:52:23",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/mt-pleasant-san-jose-vs-overfelt-san-jose/1-7-2027/?c=ee508a7a-7dd9-4020-8986-d34a698ecf8c",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "ee508a7a-7dd9-4020-8986-d34a698ecf8c"
+        },
         "official": {
           "fixture": {
             "awayName": "Overfelt",
@@ -33097,10 +33134,29 @@
             "source": "bval-docx",
             "time": "19:00"
           },
+          "lastMatch": {
+            "contestId": "ee508a7a-7dd9-4020-8986-d34a698ecf8c",
+            "stamp": {
+              "division": "west-valley",
+              "fixtureId": "west-valley:2027-01-07:overfelt@mt-pleasant",
+              "jv": {
+                "dateKey": "2027-01-07",
+                "time": "17:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-07",
+              "source": "bval-docx"
+            }
+          },
           "ref": "west-valley:2027-01-07:overfelt@mt-pleasant"
         }
       },
-      "id": "2027-01-07-overfelt-at-mt-pleasant"
+      "id": "2027-01-07-overfelt-at-mt-pleasant~2",
+      "published": [
+        {
+          "contestId": "ee508a7a-7dd9-4020-8986-d34a698ecf8c"
+        }
+      ]
     },
     {
       "claims": {
