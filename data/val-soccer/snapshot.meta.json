@@ -1,18 +1,18 @@
 {
   "cifssCrossCheck": null,
-  "commitSummary": "VAL +0 finals",
-  "contentHash": "524e73008522cbc6a569450177be74418acbf534808b45f38a718e78225607a9",
+  "commitSummary": "VAL +1 finals",
+  "contentHash": "f2cda9d843766c75cb3a7ad48c1ad3fc4c48fb0b809f8d4125c174918d83d74b",
   "counts": {
     "byLeague": {
       "val": {
         "backfilled": 0,
-        "finals": 10,
+        "finals": 11,
         "games": 55,
         "leagueGames": 55,
         "teams": 11
       }
     },
-    "finals": 10,
+    "finals": 11,
     "games": 55,
     "leagueGames": 55,
     "mismatches": 0,
@@ -20,14 +20,14 @@
     "teams": 11
   },
   "crossCheck": null,
-  "fetchedAt": "2026-12-21T15:52:31.636Z",
+  "fetchedAt": "2026-12-21T22:51:36.988Z",
   "leagues": [
     {
       "backfilled": 0,
-      "countedFinals": 10,
-      "finalsDelta": 0,
+      "countedFinals": 11,
+      "finalsDelta": 1,
       "id": "val",
-      "missingPast": 1,
+      "missingPast": 0,
       "reasons": [],
       "state": "fresh"
     }
