@@ -161,6 +161,7 @@ console.log(
     `tournaments ${expected.tournamentSeries.length} series, ${expected.tournamentEditions.length} editions, ` +
     `${expected.tournamentPages.length} edition pages, ${expected.tournamentClubs.length} clubs, ${expected.tournamentTeams.length} teams; ` +
     `club-results ${pagesIn('club-results').length}/${expected.pastEditions.length} editions, ${expected.pastDivisions.length} divisions; ` +
+    `national-clubs ${pagesIn('national-clubs').length}/${expected.nationalClubs.length}; ` +
     `club league ${expected.leagueAgeGroups.length} age groups, ${expected.leagueRounds.length} rounds, ${expected.leagueDays.length} days, ${expected.leagueTeams.length} teams (${leagueChecked} pages hold their data)`,
 );
 if (problems.length) {

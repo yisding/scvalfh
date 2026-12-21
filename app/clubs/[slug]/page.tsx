@@ -17,7 +17,8 @@ import RecruitingTabs from '../../../components/recruiting/RecruitingTabs';
 import SectionHeader from '../../../components/ui/SectionHeader';
 import { FESTIVAL_EVENTS, festivalClubs, festivalInfo, nitqSites } from '../../../lib/festival/festival';
 import { clubDisplayName, getClub, getClubAffiliations, getClubJvAffiliations, getClubSlugs } from '../../../lib/players/clubs';
-import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
+import { HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../lib/sports/current';
+import { nationalClubPath, nationalPagesOfSiteClub, nationalSquadsOfSiteClub, siteClubsOfSquad } from '../../../lib/national-clubs/directory';
 import { buildClubResults } from '../../../components/past-results/past-results-view';
 import TeamTieLinks from '../../../components/past-results/TeamTieLinks';
 import { pastTeamsForClub } from '../../../lib/past-results/past-results';
@@ -33,7 +34,7 @@ import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
  * Source order is reading order: identity (the display name as the h1; the full name, the city and
  * the founding year in the one line under it), the recruiting family's tab row with "Clubs" lit
  * (the way back to /clubs: the page is not in the nav), what the club is and its website (and, for a club at the
- * National Hockey Festival, a link to its festival page, DESIGN §35.8), then the
+ * National Hockey Festival, a link to its festival page, DESIGN §35.8, and to its national club pages, §59), then the
  * players from the tracked rosters, then the club's teams and programs, then where all of it comes
  * from.
  *
@@ -162,6 +163,27 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
     })),
   ];
 
+  // The club's national pages (DESIGN §59): each registry club that is this club (`siteClub`; HTC is two, California
+  // first), then each joint squad it is in, named with its other clubs ("RUSH Devils, joint squad with VCRD").
+  const nationalLinks = HAS_NATIONAL_CLUBS
+    ? [
+        ...nationalPagesOfSiteClub(slug).map((c, _i, all) => ({
+          key: `national-${c.slug}`,
+          href: nationalClubPath(c.slug),
+          label: `Every tournament for ${all.length > 1 ? c.name : view.name}`,
+        })),
+        ...nationalSquadsOfSiteClub(slug).map((c) => {
+          const others = siteClubsOfSquad(c.slug)
+            .filter((s) => s !== slug)
+            .map((s) => {
+              const club = getClub(s);
+              return club ? clubDisplayName(club) : s;
+            });
+          return { key: `national-${c.slug}`, href: nationalClubPath(c.slug), label: `${c.name}, joint squad with ${others.join(' and ')}` };
+        }),
+      ]
+    : [];
+
   // Last season's results (DESIGN §44): the club's teams at the archived editions, newest first, its joint squads'
   // (§51.3) among them, each labelled with the other club.
   const results = HAS_CLUB_RESULTS ? buildClubResults(pastTeamsForClub(slug), slug) : [];
@@ -186,7 +208,7 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
       </PageHeader>
 
       <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">{view.description}</p>
-      {view.website || instagram || eventLinks.length > 0 ? (
+      {view.website || instagram || eventLinks.length > 0 || nationalLinks.length > 0 ? (
         <ul className="sx-linkrow">
           {view.website ? (
             <li>
@@ -203,7 +225,7 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
               </ExternalLink>
             </li>
           ) : null}
-          {eventLinks.map((link) => (
+          {[...eventLinks, ...nationalLinks].map((link) => (
             <li key={link.key}>
               <Link href={link.href} prefetch={false} className="sx-action whitespace-normal">
                 {link.label}

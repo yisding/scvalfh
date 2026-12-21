@@ -60,6 +60,8 @@ beforeAll(async () => {
     ['clubs', expected.clubSlugs, false],
     ['club-results', expected.pastEditions, false],
     ['club-results', expected.pastDivisions, false],
+    // National clubs (DESIGN §59).
+    ['national-clubs', expected.nationalClubs, false],
   ];
   for (const [family, params, card] of families) {
     for (const p of params) {

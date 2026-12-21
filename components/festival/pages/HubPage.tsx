@@ -10,6 +10,7 @@ import { buildFestivalFollowCss } from '../follow-css';
 import { buildHubView } from '../hub-view';
 import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import ExternalLink from '../../ui/ExternalLink';
+import TeamTieLinks from '../../past-results/TeamTieLinks';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
 import { FESTIVAL_EVENTS, festivalInfo, festivalTeamSlugs, placementNouns, type FestivalKey } from '../../../lib/festival/festival';
@@ -124,6 +125,10 @@ export function HubPage({ event }: { event: FestivalKey }) {
                         <Link href={club.site.href} prefetch={false} className="sx-action">
                           {club.site.name} on this site
                         </Link>
+                      </li>
+                    ) : club.squad ? (
+                      <li className="inline-flex items-center">
+                        <TeamTieLinks tie={club.squad} className="sx-action" />
                       </li>
                     ) : null}
                   </ul>

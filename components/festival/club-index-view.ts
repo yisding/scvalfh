@@ -2,7 +2,8 @@ import type { FestivalClub } from '../../lib/festival/festival';
 import { plural, recordString } from '../../lib/format';
 import { clubHref, teamRef, type FestivalModel, type TeamRef } from './festival-model';
 import { siblingClubs, type ClubSiblingModel } from './club-view';
-import { siteClubInfo, type SiteClubLookup } from './site-clubs';
+import { siteClubInfo, squadSiteClubs, type SiteClubLookup, type SquadLookup } from './site-clubs';
+import type { TeamTie } from '../past-results/past-results-view';
 
 /**
  * /festival/clubs (DESIGN §35 §6): every club with a team at the festival, A–Z, the California clubs first in
@@ -39,6 +40,8 @@ export interface ClubRowModel {
   /** The row's place in its group in the team-count order (0-based): most teams first, then A–Z. */
   teamsRank: number;
   site: { name: string; href: string } | null;
+  /** A California joint squad of clubs on this site (DESIGN §59.4): its clubs, each linked; absent for any other club. */
+  squad?: TeamTie;
   /** The other festival clubs that are the same club on this site (HTC and HTC CA), each row linking the other. */
   siblings: ClubSiblingModel[];
 }
@@ -56,8 +59,9 @@ export interface ClubIndexViewModel {
   teams: number;
 }
 
-export function clubRow(m: FestivalModel, club: FestivalClub, site: SiteClubLookup = siteClubInfo): ClubRowModel {
+export function clubRow(m: FestivalModel, club: FestivalClub, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): ClubRowModel {
   const info = club.siteClub ? site(club.siteClub) : null;
+  const squad = !info && club.california ? squads(club.slug) : null;
   const total = { w: 0, l: 0, t: 0 };
   // TourneyMachine's pool records (crossovers and placement games are in neither), as the row's record.
   for (const id of club.teamIds) {
@@ -78,6 +82,7 @@ export function clubRow(m: FestivalModel, club: FestivalClub, site: SiteClubLook
     winRank: 0,
     teamsRank: 0,
     site: info ? { name: info.name, href: info.href } : null,
+    ...(squad ? { squad } : {}),
     siblings: info ? siblingClubs(m, club) : [],
   };
 }
@@ -120,12 +125,12 @@ export function byTeams(rows: ClubRowModel[]): ClubRowModel[] {
   return ordered;
 }
 
-export function buildClubIndexView(m: FestivalModel, site: SiteClubLookup = siteClubInfo): ClubIndexViewModel {
+export function buildClubIndexView(m: FestivalModel, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): ClubIndexViewModel {
   const norcal: ClubRowModel[] = [];
   const socal: ClubRowModel[] = [];
   const rest: ClubRowModel[] = [];
   for (const club of m.clubs) {
-    const row = clubRow(m, club, site);
+    const row = clubRow(m, club, site, squads);
     if (!club.california) rest.push(row);
     else {
       const half = (club.siteClub ? site(club.siteClub)?.siteRegion : null) ?? (club.norCal ? 'norcal' : 'socal');

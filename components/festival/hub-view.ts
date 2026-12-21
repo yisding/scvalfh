@@ -15,7 +15,8 @@ import {
 } from './festival-model';
 import { clockET, dayKeyET, dayLabelET, stampWords } from './festival-time';
 import { cardOf } from './qualify-view';
-import { siteClubInfo, type SiteClubLookup } from './site-clubs';
+import { siteClubInfo, squadSiteClubs, type SiteClubLookup, type SquadLookup } from './site-clubs';
+import type { TeamTie } from '../past-results/past-results-view';
 
 /**
  * /festival, the hub (DESIGN §35 §6): where the event stands, the reader's followed teams, the California teams,
@@ -55,6 +56,8 @@ export interface CaliforniaClubModel {
   region: string | null;
   /** This site's club page, when the club has one. */
   site: { name: string; href: string } | null;
+  /** A joint squad of clubs on this site (DESIGN §59.4): its clubs, each linked; absent for any other club. */
+  squad?: TeamTie;
   teams: TeamCardModel[];
 }
 
@@ -158,7 +161,7 @@ export function divisionRows(m: FestivalModel): DivisionRowModel[] {
 }
 
 /** The California clubs' teams, Northern then Southern: by this site's club region where it has the club, else the curated flag. */
-export function californiaGroups(m: FestivalModel, site: SiteClubLookup = siteClubInfo): CaliforniaGroupModel[] {
+export function californiaGroups(m: FestivalModel, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): CaliforniaGroupModel[] {
   const groups: CaliforniaGroupModel[] = [
     { id: 'norcal', heading: 'Northern California', clubs: [] },
     { id: 'socal', heading: 'Southern California', clubs: [] },
@@ -166,18 +169,19 @@ export function californiaGroups(m: FestivalModel, site: SiteClubLookup = siteCl
   for (const club of m.clubs.filter((c) => c.california)) {
     const info = club.siteClub ? site(club.siteClub) : null;
     const half = info?.siteRegion ?? (club.norCal ? 'norcal' : 'socal');
-    groups.find((g) => g.id === half)!.clubs.push(californiaClub(m, club, info));
+    groups.find((g) => g.id === half)!.clubs.push(californiaClub(m, club, info, info ? null : squads(club.slug)));
   }
   return groups.filter((g) => g.clubs.length > 0);
 }
 
-function californiaClub(m: FestivalModel, club: FestivalClub, info: ReturnType<SiteClubLookup>): CaliforniaClubModel {
+function californiaClub(m: FestivalModel, club: FestivalClub, info: ReturnType<SiteClubLookup>, squad: TeamTie | null): CaliforniaClubModel {
   return {
     slug: club.slug,
     name: club.name,
     href: clubHref(club.slug, m.base),
     region: info?.regionLabel ?? club.region,
     site: info ? { name: info.name, href: info.href } : null,
+    ...(squad ? { squad } : {}),
     teams: club.teamIds.map((id) => cardOf(m, id)),
   };
 }

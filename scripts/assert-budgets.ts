@@ -47,6 +47,7 @@
  * | largest `/winterescape/<division>`, `/winterescape/clubs/<club>`, `/winterescape/teams/<team>` HTML gzip | ≤ WES_DIVISION ×, WES_CLUB ×, WES_TEAM × baseline `schedule` |
  * | first-load JS of the seven `/tournaments` routes (DESIGN §57) | ≤ baseline `standings` + 24 KB |
  * | `/club-results`, largest `/club-results/<edition>`, `/club-results/<edition>/<division>` HTML gzip (field hockey, DESIGN §44) | ≤ 0.4 ×, 0.3 ×, 0.7 × baseline `schedule` |
+ * | `/national-clubs`, largest `/national-clubs/<club>` HTML gzip (field hockey, DESIGN §59) | ≤ NATIONAL_INDEX ×, NATIONAL_CLUB × baseline `schedule` |
  * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
  * | `/clubs`, largest `/clubs/<club>` HTML gzip (volleyball, DESIGN §17.7) | ≤ 0.3 ×, 0.4 × baseline `schedule` |
@@ -161,6 +162,16 @@ import { TOURNAMENT_EDITIONS } from '../lib/tournaments/registry';
 import { BUILD_COMMAND, PAGES_DIR as APP, VINEXT } from './lib/built-pages';
 import { clientAssetsDir, firstLoadMeter, routePages, type PrerenderedRoute } from './lib/vinext-first-load';
 import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_CLUB_TEAM_GROUPS, HAS_FESTIVAL, SPORT_ID, bySport } from '../lib/sports/current';
+// ---- national clubs (DESIGN §59)
+import { HAS_NATIONAL_CLUBS } from '../lib/sports/current';
+
+/**
+ * The national club pages' lines (DESIGN §59), multiples of baseline `schedule`, set by §24.6's rule (measured × 1.12 /
+ * baseline, rounded up to one decimal) on the build of 2026-12-21: see the measurement beside each.
+ */
+const NATIONAL_INDEX = 0.4;
+const NATIONAL_CLUB = 0.6;
+// ---- end national clubs
 
 const STATS = '.next/diagnostics/route-bundle-stats.json';
 const VINEXT_PRERENDER = 'dist/server/vinext-prerender.json';
@@ -457,6 +468,21 @@ if (!workerOnly) {
       check(`/club-results/<${what}> HTML gzip, largest of ${pages.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
     }
   }
+
+  // ---- national clubs (DESIGN §59), field hockey's build only: the index and the largest club page, each a multiple of
+  // `schedule` as the archive's are (NATIONAL_INDEX, NATIONAL_CLUB, with their measurement).
+  if (HAS_NATIONAL_CLUBS) {
+    const sched = baseline.schedule.htmlGzip;
+    check('/national-clubs HTML gzip', gz(file('national-clubs.html')), NATIONAL_INDEX * sched, `${NATIONAL_INDEX.toFixed(1)} × schedule`);
+    const dir = path.join(APP, 'national-clubs');
+    const pages = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.html')) : [];
+    if (pages.length === 0) failures.push(`${dir} has no prerendered club pages — run ${BUILD_COMMAND} first`);
+    else {
+      const largest = pages.map((f) => ({ f, bytes: gz(file(`national-clubs/${f}`)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
+      check(`/national-clubs/<club> HTML gzip, largest of ${pages.length}`, largest.bytes, NATIONAL_CLUB * sched, `${NATIONAL_CLUB.toFixed(1)} × schedule: ${largest.f}`);
+    }
+  }
+  // ---- end national clubs
 
   // The NCVA league's pages (DESIGN §41), volleyball's build only. No baseline on `main`, so each line is a multiple
   // of `schedule`, the long match list, as the festival's are. Set on 2026-12-12 by §24.6's rule (measured × 1.12 /

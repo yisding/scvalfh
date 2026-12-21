@@ -15,7 +15,10 @@ import SectionHeader from '../../ui/SectionHeader';
 import ExternalLink from '../../ui/ExternalLink';
 import { plural } from '../../words/plural';
 import { festivalEventOf, festivalInfo, festivalClubSlugs, getFestival, placementNouns, type FestivalKey } from '../../../lib/festival/festival';
-import { HAS_FESTIVAL } from '../../../lib/sports/current';
+import { getNationalClubPage, nationalClubPath } from '../../../lib/national-clubs/directory';
+import { getNationalClubs } from '../../../lib/national-clubs/national-clubs';
+import { rootClub } from '../../../lib/national-clubs/registry';
+import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 
 /**
@@ -29,7 +32,7 @@ import { festivalModel } from '../festival-model';
  * table with the club's teams marked, and where its final pool place sends it on Saturday.
  *
  * One static page per club (lib/festival/festival.ts festivalClubSlugs). A club that is also a club page on this
- * site (data/field-hockey/clubs.json) links to it. Heading outline: h1 → h2 Teams → h2 Club schedule (→ h3 per
+ * site (data/field-hockey/clubs.json) links to it, and a curated club to its national page (DESIGN §59). Heading outline: h1 → h2 Teams → h2 Club schedule (→ h3 per
  * day → slot strips) → h2 per team (→ h3 Games, Pool, Finals). Field hockey's alone; takes the root OG card.
  */
 
@@ -58,6 +61,8 @@ export function ClubPage({ event, club }: { event: FestivalKey; club: string }) 
   const view = HAS_FESTIVAL ? buildClubView(club, m) : null;
   if (!view) notFound();
   const hasFinals = m.file.games.some((g) => g.kind === 'placement');
+  // The club's national page (DESIGN §59), a program's its parent's: a curated club's alone.
+  const national = HAS_NATIONAL_CLUBS && view.curated ? getNationalClubPage(rootClub(getNationalClubs(), club)) : undefined;
 
   return (
     <div className="pb-section-lg">
@@ -88,6 +93,12 @@ export function ClubPage({ event, club }: { event: FestivalKey; club: string }) 
         {view.site ? (
           <Link href={view.site.href} prefetch={false} className="sx-action">
             Club page on this site
+          </Link>
+        ) : null}
+        {(view.website || view.site) && national ? ' ' : null}
+        {national ? (
+          <Link href={nationalClubPath(national.club.slug)} prefetch={false} className="sx-action">
+            Every tournament for {national.club.name}
           </Link>
         ) : null}
       </div>

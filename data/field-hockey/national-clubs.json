@@ -1998,6 +1998,13 @@
       ],
       "match": [
         "infinity"
+      ],
+      "siteClub": "infinity",
+      "evidence": [
+        {
+          "url": "https://gilroydispatch.com/gilroys-infinity-field-hockey-team-wins-california-cup/",
+          "quote": "The Infinity club of Gilroy traveled to southern California during the Memorial Day weekend and captured the prestigious California Cup tournament title in the Women’s U19 division."
+        }
       ]
     },
     {
@@ -2810,7 +2817,14 @@
       "match": [
         "norcal impact"
       ],
-      "note": "NorCal Wolves is a NorCal Impact team (data/field-hockey/clubs.json)."
+      "note": "NorCal Wolves is a NorCal Impact team (data/field-hockey/clubs.json).",
+      "siteClub": "norcal-impact",
+      "evidence": [
+        {
+          "url": "https://norcalimpactfh.weebly.com/",
+          "quote": "U16 Team Wins Silver Medal at Cal Cup 2026 … Congratulations to our U16 squad who took 2nd place in the U16 division"
+        }
+      ]
     },
     {
       "slug": "norcal-wolves",

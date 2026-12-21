@@ -245,6 +245,13 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   '/tournaments/sunshine-showcase/2027',
   // Last season's club results (DESIGN §44): the hub; an edition and a division page come from the sitemap.
   '/club-results',
+  // ---- national clubs (DESIGN §59): the index, an ordinary club (AGH), a joint squad (RUSH Devils) and a club with a
+  // page on /clubs (HTC CA).
+  '/national-clubs',
+  '/national-clubs/agh',
+  '/national-clubs/rush-devils',
+  '/national-clubs/htc-ca',
+  // ---- end national clubs
 ]);
 
 function load() {

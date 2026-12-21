@@ -1,6 +1,8 @@
 import { REGION_WORDS } from '../clubs/club-view';
 import { clubDisplayName, getClub } from '../../lib/players/clubs';
 import { CLUB_REGION_SITE_REGION } from '../../lib/players/clubs-schema';
+import { siteClubsOfSquad } from '../../lib/national-clubs/directory';
+import { clubLink, type TeamTie } from '../past-results/past-results-view';
 
 /**
  * A festival club's page on this site (data/field-hockey/clubs.json, /clubs/<slug>), as the festival pages name
@@ -35,4 +37,16 @@ export const siteClubInfo: SiteClubLookup = (slug) => {
     website: club.website ?? null,
     description: club.description ?? null,
   };
+};
+
+/**
+ * A joint squad's clubs on this site (DESIGN §59.4): for a curated club that is a joint squad of clubs with pages here
+ * (RUSH Devils, of RUSH and VCRD), the tie the pages print as "Joint squad of RUSH and VCRD", each club linked; null
+ * for any other club. A lookup the view builders take as a parameter, as `SiteClubLookup` is.
+ */
+export type SquadLookup = (slug: string) => TeamTie | null;
+
+export const squadSiteClubs: SquadLookup = (slug) => {
+  const clubs = siteClubsOfSquad(slug);
+  return clubs.length >= 2 ? { clubs: clubs.map(clubLink), joint: true } : null;
 };

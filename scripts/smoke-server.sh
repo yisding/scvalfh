@@ -41,7 +41,7 @@
 # any dynamic family (/standings/nope, /schedule/nope, /playoffs/nope, /playoffs/scval,
 # /playoffs/eal, /playoffs/sunset, /playoffs/city and /playoffs/independents — leagues or a group, but not
 # tournament leagues —
-# /playoffs/ccs, /teams/nope, /clubs/nope, /tournaments/nope, /tournaments/festival/2026/nope, …), is a no-store 404 with the root not-found page (its
+# /playoffs/ccs, /teams/nope, /clubs/nope, /tournaments/nope, /tournaments/festival/2026/nope, /national-clubs/nope, …), is a no-store 404 with the root not-found page (its
 # OG card, where the family has one, an empty 404, /playoffs/scval/opengraph-image,
 # /playoffs/eal/opengraph-image and /playoffs/sunset/opengraph-image included),
 # rendered with the same SITE_URL and build instant as the prerendered pages and marked noindex; pages carry an ETag
@@ -296,6 +296,25 @@ done
 n=$(grep -cE '^/tournaments(/|$)' <<< "$paths" || true)
 [ "$n" = "$n_tournament_pages" ] || fail /sitemap.xml "lists $n /tournaments pages, expected $n_tournament_pages (from lib/tournaments and the events' files)"
 families+=" $n /tournaments/"
+# ---- national clubs (DESIGN §59): the index and one page per registry club with a tied team, exactly the count
+# lib/national-clubs gives from the events' files and the archive; none in a build without them.
+n_national=$(node_modules/.bin/tsx -e '
+  import { readNationalArchive } from "./lib/national-clubs/archive";
+  import { nationalTeamsAndPages } from "./lib/national-clubs/directory";
+  import { HAS_NATIONAL_CLUBS } from "./lib/sports/current";
+  console.log(HAS_NATIONAL_CLUBS ? nationalTeamsAndPages(readNationalArchive(".")).pages.length : 0);')
+if [ "$n_national" != 0 ]; then
+  grep -qxF /national-clubs <<< "$paths" || fail /sitemap.xml "does not list /national-clubs"
+  n=$(grep -cE '^/national-clubs/[^/]+$' <<< "$paths" || true)
+  [ "$n" = "$n_national" ] || fail /sitemap.xml "lists $n /national-clubs/ pages, expected $n_national (from lib/national-clubs)"
+  families+=" $n /national-clubs/"
+  national_404='/national-clubs/nope'
+elif grep -qE '^/national-clubs(/|$)' <<< "$paths"; then
+  fail /sitemap.xml "lists a /national-clubs page in a build without them"
+else
+  national_404='/national-clubs /national-clubs/nope'
+fi
+# ---- end national clubs
 # The NCVA league's families (DESIGN §41), nested below /club-season and /clubs/<club>: exact counts, none elsewhere.
 # `day` is no event's key (lib/ncva/events.ts), so the days' pages are counted apart and left out of the age groups'.
 for family in "club-season/[^/]+/[^/]+/[^/]+:$n_league_ages:age group" "club-season/[^/]+/[^/]+/[^/]+/[^/]+:$n_league_rounds:round" \
@@ -516,6 +535,7 @@ for path in /no-such-page /game/not-a-real-id /scores/1999-01-01 /teams/nope /hi
   /tournaments/nope /tournaments/festival/nope /tournaments/festival/2026/nope /tournaments/festival/2026/clubs/nope \
   /tournaments/festival/2026/teams/nope /tournaments/nitq/2026-27/schedule /tournaments/sunshine-showcase/2027/clubs \
   /nitq/nope \
+  $national_404 \
   /game/00000000-0000-4000-8000-000000000000 /game/cifsds-nobody-at-nowhere /game/1999-01-01-nobody-at-nowhere \
   $(sed -n 's/^nope //p' <<< "$league"); do
   expect "$path" 404 text/html "$nostore"

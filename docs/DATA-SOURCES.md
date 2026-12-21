@@ -4563,6 +4563,12 @@ California flag and link to a club on this site cites a page and its words (`evi
   hayward-hawks, norcal-impact and htc (for both HTC clubs), out of the registry's 28 clubs. Names that only look alike
   are not linked: New Heights (not Pacific Heights), Windy City (not D-City), Lonestar "Orange" (not OC Field Hockey
   Club), Mid-Jersey Knights (not San Marcos Knights), Red Lions Hockey Club (not the Lions Hockey Club of Fremont).
+  Added 2026-12-20 for the national club pages (DESIGN §59.4), each with a quote this repository already held, copied
+  into the club's evidence: NorCal Impact itself (`norcal-impact`; NorCal Wolves, its team, already linked it), from
+  the club's own page on its U16 silver at the 2026 Cal Cup (`past-results/cal-cup-2026.json`), and Infinity Sports
+  (`infinity`), from the Gilroy Dispatch on Infinity's 2025 Cal Cup U19 title (`past-results/cal-cup-2025.json`). RUSH,
+  VCRD and Knights FHC are not linked: no quote with its page names them as the `clubs.json` club. RUSH Devils, their
+  joint squad, links `/clubs/rush` and `/clubs/vcrd` through the archive's hand-checked `joint` ties instead.
 
 ### 1.16a SHOOTING STAR THANKSGIVING — TourneyMachine's public feed (`data/field-hockey/shootingstar.json`, `data/field-hockey/national-clubs.json`)
 

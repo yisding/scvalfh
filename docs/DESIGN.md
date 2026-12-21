@@ -3118,6 +3118,9 @@ empty state says what was and was not found (§8).
   pages. `/clubs` is linked from `/teams` (one quiet line), from the Roster section of every team
   page (the "Club teams" header action, §17.4), and from `/about`'s sources (`#clubs-coverage`).
   A club page's eyebrow links back to `/clubs`.
+- **The clubs from other states** are not here: each club at the national tournaments has its page at
+  `/national-clubs/<club>` (§59), since a club with no tied player has no club ties to show. `/clubs` links that
+  index, and a club here with a national page links it ("Every tournament for SF Hawks").
 - **Metadata** follows the team pages: a club page's title is the club's full name (its og:title
   the display name), and its description names the club, its city and how many tracked players
   are tied to it, and ends "Unofficial and incomplete." as `/clubs`' does. No title or description
@@ -8139,7 +8142,8 @@ lists of clubs outside California that did not know about each other: one curate
 rating's club identity file (`club-rating/club-identity.json`, §52.1), which named 131 of those clubs again, 44 of the
 tournament slugs under another slug. They are now one file, `data/field-hockey/national-clubs.json`. `data/field-hockey/clubs.json` (the 28
 California clubs with players and club ties, `/clubs`) is not part of it; a registry club links to one of those by
-`siteClub`, as before.
+`siteClub`, as before. Each registry club with a team at a tournament here has a page listing all of them,
+`/national-clubs/<club>` (§59).
 
 ### 56.1 The file
 
@@ -8310,3 +8314,102 @@ The gates derive from the registry where they can import it (`scripts/lib/preren
 - its literal addresses in `scripts/a11y-axe.mjs` and `scripts/smoke-server.sh`, which cannot import TypeScript.
 
 An announced event turning live (§38.5) changes its edition's `state` and gains the above; its address stays.
+
+## 59. Every tournament for a club: /national-clubs (2026-12-20)
+
+Owner ask, 2026-12-20: the national clubs better organized and unified, but not under `/clubs`. `/clubs` is where the
+owner goes to see club ties (§17), and a club from another state has none. So each club of the registry (§56) that
+played at a tournament this site has pages for gets a page of its own at `/national-clubs/<club>`, listing every
+tournament it played here. Field hockey only (`SPORT_FEATURES.nationalClubs`, `HAS_NATIONAL_CLUBS`); every other
+build has no such route, and `/national-clubs` is its 404.
+
+### 59.1 The routes
+
+| URL | Answers | Pages |
+|---|---|---|
+| `/national-clubs` | "Which clubs played the tournaments here, and where are they from?" | 1 |
+| `/national-clubs/[club]` | "Where has this club played, and how did each team do?" | 221 |
+
+Both are static. `[club]` has `generateStaticParams` over the pages and `dynamicParams = false`, so
+`/national-clubs/nope` is the root 404. The code is `lib/national-clubs/directory.ts` (which team is whose, and which
+club has a page), `lib/national-clubs/archive.ts` (the archived editions, read at build time),
+`components/national-clubs/national-club-view.ts` (the view models) and `components/national-clubs/NationalClubsPages.tsx`.
+The route files are thin.
+
+- **The index.** California's clubs first, then one section per state A to Z (by its full name; a country such as
+  Canada or England is a heading of its own), then the clubs with no state, under "No state listed". A row of links
+  jumps to each section. A club is California's when the registry says so (`state` CA, `california`, or a `siteClub`).
+  Each row: the club's name linking its page, its hometown where the registry gives one, and its number of events. A
+  joint squad's row says whose it is ("Joint squad of RUSH and Ventura County Red Devils (VCRD)"). The intro links
+  `/clubs` for California's players and club ties.
+- **A club's page.** The club's name; its region (or its state's name) only as the registry has it; the registry's
+  description and website where present, printed as they are. A club with a page on `/clubs` links it ("SF Hawks on
+  this site: players and club ties"), and that page links back (§59.4). Then its tournaments, newest first, grouped by
+  school-year season (Aug 1 to Jul 31, "2026-27 season"), each edition with its name, dates and place, linked to its
+  page. Under each edition, each of the club's teams: its division, its record, its finish, and at an NITQ site its
+  qualify status ("Qualified", "Did not qualify for the NIT"). A team links its own page at a live edition, or its row
+  on the archived division's page (`#t-<key>`).
+- **Nothing is computed that the source pages do not print.** A live team's record, place and qualify status are the
+  event pages' own (`components/festival/qualify-view.ts` `cardOf`); an archived team's record and finish are the
+  archive pages' own (`components/past-results/past-results-view.ts` `teamRecord`, `finishWords`). There is no total,
+  no rating and no ranking. No page names a player: `tests/ui/national-clubs.test.ts` checks every page's text
+  against every roster name the site holds.
+
+### 59.2 Which team is whose
+
+- **At a live edition** a team is the club's when the event's own resolution (`lib/festival/festival.ts`, §56.2)
+  gives it a curated club. A team that took an automatic club of its own name belongs to no national club.
+- **In the archive** (`data/field-hockey/past-results/*.json`, `data/field-hockey/ranking-results/*.json`) a team is
+  tied by `tieTeam(file, name)` with no event, and only in an edition and division the club rating reads. Everywhere
+  else in the archive a team is no one's. The registry's prefixes were checked against the rating's events; tried on
+  every division of every archived file they would tie teams nobody checked.
+- **Programs fold into their parent.** A team of a program (`programOf`: NorCal Wolves, Omega Blue) is listed on the
+  parent's page with "Program: Omega Blue". A program has no page of its own. An alias needs no page or redirect.
+- **One page per root club** with at least one tied team in an edition with pages: 221 on 2026-12-20, from 562 teams at
+  the live editions and 4,724 in 86 archived editions.
+
+An archived edition with pages under `/tournaments` (an NITQ site this season) is read from its live file alone, so no
+team is listed twice.
+
+### 59.3 One definition of "rated"
+
+The rating's list of events and divisions moved from `scripts/` to `lib/club-rating/` (`rated-events.ts`,
+`nitq-editions.ts`, `nif-editions.ts`, `history-editions.ts`, with the capture types in `capture-config.ts`), so the
+site and the rating read one list. `isRatedArchiveDivision(id, division)` is the site's question. The old modules under
+`scripts/lib/` re-export the new ones, and both rating files rebuild byte for byte (`tests/club-rating-file.test.ts`).
+The site still never imports `scripts/`. `lib/national-clubs/archive.ts` is the one site module beside the rating's
+that reads `ranking-results/`, at build time with `node:fs`, and reads nothing on the Worker or in another sport's
+build (`tests/ranking-results-file.test.ts` names both).
+
+### 59.4 Joint squads, and the links with /clubs
+
+- **A joint squad** (`joint` in the registry: RUSH Devils, Alpha/Empower) has a page of its own, which says whose joint
+  squad it is and links each member club's page. Each member's page lists the squad's teams too, each labelled "Joint
+  squad with" the other club, as the archive labels a joint team (§51.3, `TeamTieLinks`).
+- **A registry club's `siteClub`** links its page to `/clubs/<siteClub>` and back. `/clubs/htc` links both of its
+  national pages (HTC CA and HTC FHC). Two were set on 2026-12-20, each with a quote the repository already held, copied
+  into its evidence: NorCal Impact (`norcal-impact`, the club's own page on its U16 silver at the 2026 Cal Cup) and
+  Infinity Sports (`infinity`, the Gilroy Dispatch on Infinity's 2025 Cal Cup title). None was set from a name alone
+  (§35.2). RUSH, VCRD and Knights FHC were left without one: the repository holds no quote with its page for them.
+- **A joint squad's /clubs links** come from the archive's hand-checked joint ties instead: the archived teams the
+  registry ties to the squad carry `joint` lists of `clubs.json` clubs, and those must agree (the build fails if they
+  do not). So `/clubs/rush` and `/clubs/vcrd` each link "RUSH Devils, joint squad with VCRD" (or RUSH), and the
+  squad's page links both. On a live event's hub and Clubs page, the squad's California row reads "Joint squad of RUSH
+  and VCRD", each linked to its `/clubs` page.
+- **Where an explicit archive tie and the registry disagree** (a team tied by hand to one `/clubs` club, while the
+  registry ties it to a club whose `siteClub` is another), the test fails and the disagreement is reported. None did on
+  2026-12-20. Many hand ties have no registry tie (Cal Cup boys', adult and mixed divisions, BAFHA, Gold Cup), since
+  those divisions are not rated.
+
+### 59.5 Surfacing and gates
+
+- **Links in.** The More sheet's "National clubs" row, after "Tournaments". A curated club's page at a live event
+  ("Every tournament for SF Hawks"), and one line on each event's Clubs page. `/clubs`' link row, and each `/clubs/<slug>`
+  with a national page. The sitemap lists the index and every club page.
+- **Gates.** `scripts/lib/prerender-expectations.ts` expects one page per club from the input (the events' files and
+  the archive read from the repository), `scripts/assert-prerender.ts` prints the count, `scripts/smoke-server.sh`
+  checks the sitemap's count and the 404s, `scripts/a11y-axe.mjs` runs the index, AGH, RUSH Devils and HTC CA, and
+  `scripts/assert-budgets.ts` holds the index and the largest club page (NATIONAL_INDEX, NATIONAL_CLUB).
+- **The archive's addresses.** An archived edition links `/tournaments/<series>/<edition>` and its division page
+  below it (§58). `archiveEditionPath` and `archiveDivisionPath` in `lib/national-clubs/archive.ts` build them from the
+  registry until the archive's own path helpers can be imported.

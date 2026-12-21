@@ -42,6 +42,10 @@ import { TOURNAMENTS_PATH, seriesPath, type TournamentEdition } from '../lib/tou
 import { builtEditions, builtSeries } from '../lib/tournaments/tournaments';
 import { HOME_IS_CLUB_SEASON } from '../lib/home';
 import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_RESULTS, HAS_RECRUITING } from '../lib/sports/current';
+// ---- national clubs (DESIGN §59)
+import { getNationalClubPages, NATIONAL_CLUBS_PATH, nationalClubPath, type NationalTeam } from '../lib/national-clubs/directory';
+import { getNationalClubs } from '../lib/national-clubs/national-clubs';
+// ---- end national clubs
 import { getPastEditions } from '../lib/past-results/past-results';
 import { dayParams } from '../components/club-season/day-view';
 import { ageGroupParams, leagueEntries, roundParams, teamParams } from '../components/club-season/league-view';
@@ -333,6 +337,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ]
       : [];
 
+  // ---- national clubs (DESIGN §59): the index and each club's page, stamped with the latest of the registry's check
+  // and the reads of the editions it lists (a live file's fetch, an archived edition's capture); none outside field hockey.
+  const nationalPages = getNationalClubPages();
+  const teamStamp = (t: NationalTeam['team']) => (t.kind === 'live' ? Date.parse(getFestival(t.edition.festivalKey).fetchedAt) : Date.parse(t.edition.capturedOn));
+  const registryStamp = Date.parse(getNationalClubs().checkedOn);
+  const nationalStamps = nationalPages.map((p) => Math.max(registryStamp, ...[...p.own, ...p.squads.flatMap((q) => q.teams)].map((t) => teamStamp(t.team))));
+  const nationalRoutes: MetadataRoute.Sitemap =
+    nationalPages.length > 0
+      ? [
+          { url: url(NATIONAL_CLUBS_PATH), lastModified: new Date(Math.max(...nationalStamps)), changeFrequency: 'weekly' as const, priority: 0.5 },
+          ...nationalPages.map((p, i) => ({
+            url: url(nationalClubPath(p.club.slug)),
+            lastModified: new Date(nationalStamps[i]!),
+            changeFrequency: 'weekly' as const,
+            priority: 0.3,
+          })),
+        ]
+      : [];
+  // ---- end national clubs
+
   // The NCVA league's pages (DESIGN §41): none outside the volleyball build (leagueEntries() is []).
   const leagueStamp = (season: string, key: string) =>
     new Date(leagues.find((e) => e.season === season && e.info.key === key)!.file.fetchedAt);
@@ -374,6 +398,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticRoutes,
     ...eventRoutes,
     ...pastRoutes,
+    ...nationalRoutes,
     ...leagueRoutes,
     ...tournamentRoutes,
     ...teamRoutes,

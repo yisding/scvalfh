@@ -30,6 +30,11 @@ import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../lib/freshman/fresh
 import { LEAGUE_IDS, TOURNAMENT_LEAGUE_IDS } from '../../lib/leagues';
 import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_RECRUITING } from '../../lib/sports/current';
 import { readPastEditions } from '../../lib/past-results/past-results';
+// ---- national clubs (DESIGN §59): its own lines, apart from the tournaments' and the archive's.
+import { readNationalArchive } from '../../lib/national-clubs/archive';
+import { nationalTeamsAndPages } from '../../lib/national-clubs/directory';
+import { HAS_NATIONAL_CLUBS } from '../../lib/sports/current';
+// ---- end national clubs
 import { fromSide, leagueOf, pointsWords, resultsShown, teamPath } from '../../lib/ncva/club-season';
 import { ncvaEvents, pacificDay, type NcvaEventEntry } from '../../lib/ncva/ncva';
 import { TEAMS } from '../../lib/teams';
@@ -56,6 +61,8 @@ const ALL_FIXED_PAGES = [
   'freshman',
   'tournaments',
   'club-results',
+  // National clubs (DESIGN §59).
+  'national-clubs',
 ] as const;
 
 /**
@@ -78,6 +85,8 @@ export const FIXED_PAGES = ALL_FIXED_PAGES.filter(
     (HAS_CLUB_LEAGUE || p !== 'club-season/your-teams') &&
     (HAS_FESTIVAL || !FESTIVAL_PAGES.includes(p)) &&
     (HAS_CLUB_RESULTS || p !== 'club-results') &&
+    // National clubs (DESIGN §59): field hockey's.
+    (HAS_NATIONAL_CLUBS || p !== 'national-clubs') &&
     (hasFreshmanLevel() || p !== 'freshman'),
 );
 
@@ -112,6 +121,8 @@ export const SKIPPED_ROUTES: readonly string[] = [
   ...(HAS_FESTIVAL ? [] : TOURNAMENT_ROUTES),
   // Last season's club results (DESIGN §44): field hockey's; any other build renders the hub as a 404 and has no params.
   ...(HAS_CLUB_RESULTS ? [] : ['/club-results', '/club-results/:edition', '/club-results/:edition/:division']),
+  // National clubs (DESIGN §59): field hockey's; any other build renders the index as a 404 and has no club.
+  ...(HAS_NATIONAL_CLUBS ? [] : ['/national-clubs', '/national-clubs/:club']),
   // The NCVA league's pages (DESIGN §41): volleyball's; any other build has no params.
   ...(HAS_CLUB_LEAGUE
     ? []
@@ -157,6 +168,8 @@ export interface ExpectedFamilies {
   /** /club-results (DESIGN §44): every archived edition (`club-results/<edition>`) and division (`<edition>/<division>`). */
   pastEditions: readonly string[];
   pastDivisions: readonly string[];
+  /** /national-clubs (DESIGN §59): every club page (`national-clubs/<club>`); none outside field hockey. */
+  nationalClubs: readonly string[];
   /**
    * The NCVA league's pages (DESIGN §41), as paths without `.html`: each age group's
    * (`club-season/<season>/<key>/<age group>`), each round's with public results (`…/<age group>/<round>`) and each
@@ -238,8 +251,18 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     ...tournamentFamilies(),
     pastEditions: pastEditions.map((e) => e.id),
     pastDivisions: pastEditions.flatMap((e) => e.divisions.map((d) => `${e.id}/${d.slug}`)),
+    nationalClubs: nationalClubFamily(),
     ...leagueFamilies(HAS_CLUB_LEAGUE ? ncvaEvents() : []),
   };
+}
+
+/**
+ * Every national club page (DESIGN §59), by club slug: the registry's clubs with a tied team at a live edition (the
+ * events' files) or in a rated division of the archive (read from the repository); none outside field hockey.
+ */
+export function nationalClubFamily(): string[] {
+  if (!HAS_NATIONAL_CLUBS) return [];
+  return nationalTeamsAndPages(readNationalArchive(path.resolve(import.meta.dirname, '..', '..'))).pages.map((p) => p.club.slug);
 }
 
 /** Every tournament page this build has (DESIGN §57), as paths without `.html`; none outside field hockey. */
@@ -494,6 +517,8 @@ export function makeFamilyChecker(
     // Last season's club results (DESIGN §44), on the root OG card: one page per edition, then each edition's divisions.
     family('club-results', expected.pastEditions, { og: false });
     nested('club-results divisions', /^club-results\/[^/]+\/[^/]+$/, expected.pastDivisions.map((p) => `club-results/${p}`));
+    // National clubs (DESIGN §59), on the root OG card: one page per club.
+    family('national-clubs', expected.nationalClubs, { og: false });
     // The NCVA league's pages (DESIGN §41), all on the root OG card: nested families, checked by full path.
     // `day` is no event's key (lib/ncva/events.ts), so `club-season/<season>/day/<date>` is the day pages' alone.
     nested('club-season age groups', /^club-season\/[^/]+\/(?!day\/)[^/]+\/[^/]+$/, expected.leagueAgeGroups);
