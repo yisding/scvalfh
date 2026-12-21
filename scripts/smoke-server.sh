@@ -18,9 +18,10 @@
 # the snapshot's count of every generateStaticParams family (game, scores, teams, standings,
 # schedule, playoffs; a game is at its slug, and every alias of it, its old id URL included, is no
 # page but a 308 to that slug, with its OG image, and is kept out of the sitemap), and data/field-hockey/clubs.json's count of /clubs/<slug> (DESIGN §17; no
-# OG card of its own, so none is fetched), and in the field hockey build the National Hockey Festival's three fixed pages and
-# data/field-hockey/festival.json's count of /festival/<division>, /festival/clubs/<club> and /festival/teams/<team>
-# (DESIGN §35; the root OG card, so none is fetched), and /club-season in the build that has it (DESIGN §40), and in the
+# OG card of its own, so none is fetched), and in the field hockey build the tournaments' pages (DESIGN §57: exactly the
+# count lib/tournaments/registry.ts and the events' files give of /tournaments, its series, editions and each live
+# edition's schedule, clubs, divisions, club and team pages; the root OG card, so none is fetched) and their short and
+# old addresses' redirects (/festival a 307 to its edition, /festival/schedule and Brighton's single-site /nitq/u16 308s), and /club-season in the build that has it (DESIGN §40), and in the
 # volleyball build the NCVA league's pages (DESIGN §41): exactly the event files' count of age group, round, day of play
 # and club team season pages, a sample of each holding its own content (scripts/lib/club-season-samples.ts: an age group, a
 # round, a day of play, a team with players from the tracked rosters, one with none, one entered under three rows), each former
@@ -40,7 +41,7 @@
 # any dynamic family (/standings/nope, /schedule/nope, /playoffs/nope, /playoffs/scval,
 # /playoffs/eal, /playoffs/sunset, /playoffs/city and /playoffs/independents — leagues or a group, but not
 # tournament leagues —
-# /playoffs/ccs, /teams/nope, /clubs/nope, /festival/nope, /festival/clubs/nope, /festival/teams/nope, …), is a no-store 404 with the root not-found page (its
+# /playoffs/ccs, /teams/nope, /clubs/nope, /tournaments/nope, /tournaments/festival/2026/nope, …), is a no-store 404 with the root not-found page (its
 # OG card, where the family has one, an empty 404, /playoffs/scval/opengraph-image,
 # /playoffs/eal/opengraph-image and /playoffs/sunset/opengraph-image included),
 # rendered with the same SITE_URL and build instant as the prerendered pages and marked noindex; pages carry an ETag
@@ -193,8 +194,8 @@ stale=$(grep -c 'so newer scores may be missing' "$tmp/b" || true)
 # The counts every family must have, from the snapshot this tree holds as lib/data.ts loads it (the
 # one the server was built from), never from the server: games, distinct game dates, teams, leagues,
 # league-tournament leagues, the clubs of data/field-hockey/clubs.json (every club has a page, one with no tied player
-# included), the National Hockey Festival's divisions, clubs and teams (lib/festival/festival.ts, as the pages read
-# data/field-hockey/festival.json: all 0 in a build without the festival, HAS_FESTIVAL), the own address of the page /
+# included), the tournaments' page count, the first live edition's address and an NITQ site's (lib/tournaments: 0 and
+# 'none' in a build without them, HAS_FESTIVAL), the own address of the page /
 # renders and whether the build has /club-season (lib/home.ts HOME_PAGE_PATH; lib/sports/current.ts HAS_CLUB_HUB), and each old URL segment of a game as `<segment> <the game's slug>`: every alias (`Game.aliases`,
 # lib/game-urls.ts: a slug it had, and the id it was published at before slugs, a MaxPreps GUID or sblive-N,
 # cifsds-A-at-B, official-D-A-at-B), and for a schedule-only game (not stored, so nothing lists an alias for it)
@@ -204,21 +205,20 @@ facts=$(node_modules/.bin/tsx -e '
   import fs from "node:fs";
   import { getSnapshot } from "./lib/data";
   import { gameIdToParam as param } from "./lib/game-id";
-  import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, nitqSites } from "./lib/festival/festival";
+  import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from "./lib/festival/festival";
+  import { builtEditions, builtSeries, liveEditions } from "./lib/tournaments/tournaments";
   import { HOME_PAGE_PATH } from "./lib/home";
-  import { DATA_DIR, HAS_CLUB_HUB, HAS_FESTIVAL } from "./lib/sports/current";
+  import { DATA_DIR, HAS_CLUB_HUB } from "./lib/sports/current";
   // The snapshot as the site loads it: lib/data.ts adds a game for each official fixture and each
   // configured game the feeds lack, and every one of them has a page.
   const s = getSnapshot();
   const clubs = JSON.parse(fs.readFileSync(DATA_DIR + "/clubs.json", "utf8")).clubs;
   console.log([s.games.length, new Set(s.games.map((g) => g.dateKey)).size, s.teams.length, s.season.leagues.length,
     s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").length, clubs.length,
-    ...(HAS_FESTIVAL ? [festivalDivisionSlugs().length, festivalClubSlugs().length, festivalTeamSlugs().length] : [0, 0, 0]),
-    ...(HAS_FESTIVAL ? [festivalDivisionSlugs("shootingstar").length, festivalClubSlugs("shootingstar").length, festivalTeamSlugs("shootingstar").length] : [0, 0, 0]),
-    ...(HAS_FESTIVAL ? [nitqSites().length,
-      nitqSites().reduce((n, x) => n + 3 + festivalDivisionSlugs(x.key).length + festivalClubSlugs(x.key).length + festivalTeamSlugs(x.key).length, 0),
-      nitqSites()[0]?.site.slug ?? "none"] : [0, 0, "none"]),
-    ...(HAS_FESTIVAL ? [festivalDivisionSlugs("winterescape").length, festivalClubSlugs("winterescape").length, festivalTeamSlugs("winterescape").length] : [0, 0, 0]),
+    // The index, each series and edition, and for each live edition its schedule, club index, divisions, clubs and teams.
+    (builtEditions().length > 0 ? 1 : 0) + builtSeries().length + builtEditions().length +
+      liveEditions().reduce((n, e) => n + 2 + festivalDivisionSlugs(e.festivalKey).length + festivalClubSlugs(e.festivalKey).length + festivalTeamSlugs(e.festivalKey).length, 0),
+    liveEditions()[0]?.path ?? "none", liveEditions().find((e) => e.festivalKey.startsWith("nitq/"))?.path ?? "none",
     HOME_PAGE_PATH, HAS_CLUB_HUB ? 1 : 0].join(" "));
   console.log(s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").map((l) => l.id).join(" "));
   console.log(s.season.leagues.map((l) => l.id).join(" "));
@@ -229,9 +229,8 @@ facts=$(node_modules/.bin/tsx -e '
   }
   for (const g of s.games) old.delete(g.slug!);
   for (const [segment, slug] of old) console.log(segment + " " + slug);')
-read -r n_games n_dates n_teams n_leagues n_tournaments n_clubs n_fest_divisions n_fest_clubs n_fest_teams \
-  n_star_divisions n_star_clubs n_star_teams n_nitq_sites n_nitq_pages nitq_site \
-  n_wes_divisions n_wes_clubs n_wes_teams home_page has_hub <<< "$(sed -n 1p <<< "$facts")"
+read -r n_games n_dates n_teams n_leagues n_tournaments n_clubs n_tournament_pages live_edition nitq_edition \
+  home_page has_hub <<< "$(sed -n 1p <<< "$facts")"
 league_ids=$(sed -n 3p <<< "$facts")
 aliases=$(sed -n '4,$p' <<< "$facts")
 sport=${SCVAL_SPORT:-field-hockey}
@@ -263,37 +262,16 @@ fi
 for path in $named; do
   grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
 done
-# The festival's fixed pages, in the build that has it (DESIGN §35); none in any other.
-if [ "$n_fest_divisions" != 0 ]; then
-  for path in /festival /festival/schedule /festival/clubs; do
+# The tournaments' pages (DESIGN §57), in the build that has them: the index, the first live edition's hub, schedule and
+# club index, and an NITQ site's hub once one is posted; none in any other build.
+if [ "$n_tournament_pages" != 0 ]; then
+  for path in /tournaments "$live_edition" "$live_edition/schedule" "$live_edition/clubs" /tournaments/nitq/2026-27 \
+    /tournaments/sunshine-showcase/2027; do
     grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
   done
-elif grep -qE '^/festival(/|$)' <<< "$paths"; then
-  fail /sitemap.xml "lists a /festival page in a build without the festival"
-fi
-# Shooting Star Thanksgiving's (DESIGN §37), the same way.
-if [ "$n_star_divisions" != 0 ]; then
-  for path in /shootingstar /shootingstar/schedule /shootingstar/clubs; do
-    grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
-  done
-elif grep -qE '^/shootingstar(/|$)' <<< "$paths"; then
-  fail /sitemap.xml "lists a /shootingstar page in a build without it"
-fi
-# The National Indoor Tournament Qualifier season's (DESIGN §49.8): the season hub and a posted site's three.
-if [ "$n_nitq_sites" != 0 ]; then
-  for path in /nitq "/nitq/$nitq_site" "/nitq/$nitq_site/schedule" "/nitq/$nitq_site/clubs"; do
-    grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
-  done
-elif grep -qE '^/nitq(/|$)' <<< "$paths"; then
-  fail /sitemap.xml "lists a /nitq page in a build without it"
-fi
-# The NFHCA Winter Escape Showcase's (DESIGN §54), the same way.
-if [ "$n_wes_divisions" != 0 ]; then
-  for path in /winterescape /winterescape/schedule /winterescape/clubs; do
-    grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
-  done
-elif grep -qE '^/winterescape(/|$)' <<< "$paths"; then
-  fail /sitemap.xml "lists a /winterescape page in a build without it"
+  [ "$nitq_edition" = none ] || grep -qxF "$nitq_edition" <<< "$paths" || fail /sitemap.xml "does not list $nitq_edition"
+elif grep -qE '^/tournaments(/|$)' <<< "$paths"; then
+  fail /sitemap.xml "lists a /tournaments page in a build without them"
 fi
 # The club season's hub (DESIGN §40), in the build that has it (SPORT_FEATURES.clubHub), whichever page / renders.
 if [ "$has_hub" = 1 ]; then
@@ -301,14 +279,8 @@ if [ "$has_hub" = 1 ]; then
 elif grep -qxF /club-season <<< "$paths"; then
   fail /sitemap.xml "lists /club-season in a build without the page"
 fi
-# The Sunshine Showcase's pre-event page (DESIGN §38), in the same build.
-if [ "$n_fest_divisions" != 0 ]; then
-  grep -qxF /sunshine <<< "$paths" || fail /sitemap.xml "does not list /sunshine"
-elif grep -qxF /sunshine <<< "$paths"; then
-  fail /sitemap.xml "lists a pre-event page in a build without the festival"
-fi
-# Last season's club results (DESIGN §44): the hub with the festival's build.
-if [ "$n_fest_divisions" != 0 ]; then
+# Last season's club results (DESIGN §44): the hub with the tournaments' build.
+if [ "$n_tournament_pages" != 0 ]; then
   grep -qxF /club-results <<< "$paths" || fail /sitemap.xml "does not list /club-results"
 elif grep -qE '^/club-results(/|$)' <<< "$paths"; then
   fail /sitemap.xml "lists a /club-results page in a build without it"
@@ -320,26 +292,10 @@ for family in "game:$n_games" "scores:$n_dates" "teams:$n_teams" "standings:$n_l
   [ "$n" = "${family#*:}" ] || fail /sitemap.xml "lists $n /${family%:*}/ pages, expected ${family#*:} (from the snapshot or data/field-hockey/clubs.json)"
   families+=" $n /${family%:*}/"
 done
-# The festival's families: /festival/schedule and /festival/clubs sit beside the division pages and are no division.
-for family in "festival:$n_fest_divisions" "festival/clubs:$n_fest_clubs" "festival/teams:$n_fest_teams"; do
-  n=$(grep -E "^/${family%:*}/[^/]+$" <<< "$paths" | grep -cvxE '/festival/(schedule|clubs)' || true)
-  [ "$n" = "${family#*:}" ] || fail /sitemap.xml "lists $n /${family%:*}/ pages, expected ${family#*:} (from data/field-hockey/festival.json)"
-  families+=" $n /${family%:*}/"
-done
-for family in "shootingstar:$n_star_divisions" "shootingstar/clubs:$n_star_clubs" "shootingstar/teams:$n_star_teams"; do
-  n=$(grep -E "^/${family%:*}/[^/]+$" <<< "$paths" | grep -cvxE '/shootingstar/(schedule|clubs)' || true)
-  [ "$n" = "${family#*:}" ] || fail /sitemap.xml "lists $n /${family%:*}/ pages, expected ${family#*:} (from data/field-hockey/shootingstar.json)"
-  families+=" $n /${family%:*}/"
-done
-# Every posted NITQ site's pages, all under /nitq/<site>.
-n=$(grep -cE '^/nitq/.+' <<< "$paths" || true)
-[ "$n" = "$n_nitq_pages" ] || fail /sitemap.xml "lists $n /nitq/<site> pages, expected $n_nitq_pages (from data/field-hockey/nitq.json)"
-families+=" $n /nitq/<site>/"
-for family in "winterescape:$n_wes_divisions" "winterescape/clubs:$n_wes_clubs" "winterescape/teams:$n_wes_teams"; do
-  n=$(grep -E "^/${family%:*}/[^/]+$" <<< "$paths" | grep -cvxE '/winterescape/(schedule|clubs)' || true)
-  [ "$n" = "${family#*:}" ] || fail /sitemap.xml "lists $n /${family%:*}/ pages, expected ${family#*:} (from data/field-hockey/winterescape.json)"
-  families+=" $n /${family%:*}/"
-done
+# The tournaments' pages (DESIGN §57), all under /tournaments: exactly the registry's and the files' count.
+n=$(grep -cE '^/tournaments(/|$)' <<< "$paths" || true)
+[ "$n" = "$n_tournament_pages" ] || fail /sitemap.xml "lists $n /tournaments pages, expected $n_tournament_pages (from lib/tournaments and the events' files)"
+families+=" $n /tournaments/"
 # The NCVA league's families (DESIGN §41), nested below /club-season and /clubs/<club>: exact counts, none elsewhere.
 # `day` is no event's key (lib/ncva/events.ts), so the days' pages are counted apart and left out of the age groups'.
 for family in "club-season/[^/]+/[^/]+/[^/]+:$n_league_ages:age group" "club-season/[^/]+/[^/]+/[^/]+/[^/]+:$n_league_rounds:round" \
@@ -392,6 +348,28 @@ if [ "${SCVAL_SPORT:-field-hockey}" = field-hockey ]; then
   [ "$(header location)" = "$awards_url" ] || fail /draft/awards "location '$(header location)', expected $awards_url"
 else
   expect /draft/awards 404 '' ''
+fi
+
+# The tournaments' short and old addresses (lib/tournaments/redirects.ts, DESIGN §57.3), in field hockey's build alone:
+# a series' short address is a 307 to its current edition, an old deep link a 308 to the same page under /tournaments,
+# and Brighton's single-site address of Dec 18-20 a 308 straight to Brighton's page now. In the others, the 404 any
+# unknown path is.
+if [ "${SCVAL_SPORT:-field-hockey}" = field-hockey ]; then
+  while read -r code from to; do
+    expect "$from" "$code" '' ''
+    [ "$(header location)" = "$to" ] || fail "$from" "location '$(header location)', expected $to"
+  done <<'EOF_REDIRECTS'
+307 /festival /tournaments/festival/2026
+307 /nitq /tournaments/nitq/2026-27
+307 /sunshine /tournaments/sunshine-showcase/2027
+308 /festival/schedule /tournaments/festival/2026/schedule
+308 /winterescape/clubs /tournaments/winter-escape/2027/clubs
+308 /nitq/brighton /tournaments/nitq-brighton/2027
+308 /nitq/brighton/u16 /tournaments/nitq-brighton/2027/u16
+308 /nitq/u16 /tournaments/nitq-brighton/2027/u16
+EOF_REDIRECTS
+else
+  expect /festival 404 '' ''
 fi
 
 # A query string survives the redirect, and an id that never was a game here is the 404 it always was.
@@ -535,9 +513,9 @@ if [ -z "$font" ]; then fail / "no /_next/static font in the HTML"; else expect 
 for path in /no-such-page /game/not-a-real-id /scores/1999-01-01 /teams/nope /history/2024-25 /favicon.ico \
   /standings/nope /schedule/nope /playoffs/nope /playoffs/scval /playoffs/eal /playoffs/sunset /playoffs/city \
   /playoffs/independents /playoffs/ccs /playoffs/socal /game/sblive-0 /clubs/nope \
-  /festival/nope /festival/clubs/nope /festival/teams/nope /shootingstar/nope /shootingstar/clubs/nope /shootingstar/teams/nope \
-  /nitq/nope "/nitq/$nitq_site/nope" "/nitq/$nitq_site/clubs/nope" "/nitq/$nitq_site/teams/nope" \
-  /winterescape/nope /winterescape/clubs/nope /winterescape/teams/nope \
+  /tournaments/nope /tournaments/festival/nope /tournaments/festival/2026/nope /tournaments/festival/2026/clubs/nope \
+  /tournaments/festival/2026/teams/nope /tournaments/nitq/2026-27/schedule /tournaments/sunshine-showcase/2027/clubs \
+  /nitq/nope \
   /game/00000000-0000-4000-8000-000000000000 /game/cifsds-nobody-at-nowhere /game/1999-01-01-nobody-at-nowhere \
   $(sed -n 's/^nope //p' <<< "$league"); do
   expect "$path" 404 text/html "$nostore"

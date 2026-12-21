@@ -14,9 +14,6 @@ import EditionPage, { generateStaticParams as editionParams } from '../../app/cl
 import ClubResultsPage from '../../app/club-results/page';
 import ClubPage from '../../app/clubs/[slug]/page';
 import sitemap from '../../app/sitemap';
-import FestivalPage from '../../app/festival/page';
-import ShootingStarPage from '../../app/shootingstar/page';
-import SunshinePage from '../../app/sunshine/page';
 import { eventRow } from '../../components/club-calendar/calendar-view';
 import { MORE_LINKS } from '../../components/layout/BottomTabBar';
 import { buildHubView, finishWords, nextLink, poolRanks, teamRecord } from '../../components/past-results/past-results-view';
@@ -25,8 +22,13 @@ import type { PastDivision, PastPoolRow } from '../../lib/past-results/schema';
 import { getClubEvents } from '../../lib/players/club-events';
 import { FIXED_PAGES } from '../../scripts/lib/prerender-expectations';
 import { stripTags } from './html-text';
+import { festivalRoutes, params, upcomingRoutes } from './tournament-routes';
 
-const params = <T extends Record<string, string>>(p: T) => ({ params: Promise.resolve(p) }) as never;
+// This year's event pages, at /tournaments/<series>/<edition> (DESIGN §57), through the real route files.
+const SUNSHINE = upcomingRoutes('sunshine');
+const { Hub: FestivalPage } = festivalRoutes('festival');
+const { Hub: ShootingStarPage } = festivalRoutes('shootingstar');
+const { Hub: SunshinePage } = SUNSHINE;
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
 
 const hub = render(createElement(ClubResultsPage));
@@ -163,17 +165,18 @@ describe('surfacing', () => {
     }
   });
 
-  it('this year’s Sunshine page leads to last year’s results', () => {
-    expect(render(createElement(SunshinePage))).toContain(`href="/club-results/${sunshine.id}"`);
+  it('this year’s Sunshine page leads to last year’s results', async () => {
+    expect(render(await SunshinePage())).toContain(`href="/club-results/${sunshine.id}"`);
+    expect(SUNSHINE.base).toBe('/tournaments/sunshine-showcase/2027');
     expect(nextLink(sunshine)).toEqual({
-      href: '/sunshine',
+      href: SUNSHINE.base,
       label: 'This year’s event page',
     });
   });
 
-  it('the Festival and Shooting Star pages lead to last year’s editions', () => {
-    const festival = render(createElement(FestivalPage));
-    const shootingstar = render(createElement(ShootingStarPage));
+  it('the Festival and Shooting Star pages lead to last year’s editions', async () => {
+    const festival = render(await FestivalPage());
+    const shootingstar = render(await ShootingStarPage());
     expect(festival).toContain('href="/club-results/national-hockey-festival-2025"');
     expect(shootingstar).toContain('href="/club-results/shootingstar-2025"');
   });

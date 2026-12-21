@@ -13,8 +13,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import FestivalLayout from '../../app/festival/layout';
-import ShootingStarLayout from '../../app/shootingstar/layout';
 import FestivalGameList from '../../components/festival/FestivalGameList';
 import { NowOrNext } from '../../components/festival/LiveWords';
 import { PlacementBox } from '../../components/festival/PlacementBracket';
@@ -42,6 +40,7 @@ import {
 } from '../../lib/festival/festival';
 import { REPO } from '../helpers';
 import { stripTags } from './html-text';
+import { festivalRoutes } from './tournament-routes';
 
 const FILE = getFestival();
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
@@ -248,7 +247,7 @@ describe('the stylesheet and the layout', () => {
     }
   });
 
-  it('both events are over: every game is final, so no page has a live word and no layout a clock', () => {
+  it('both events are over: every game is final, so no page has a live word and no layout a clock', async () => {
     // The last refresh of each event (2026-11-28 and 2026-11-29) left every game final. Should a later season's
     // refresh run through this suite mid-event, the structural tests above still hold; this one is the 2026 record.
     for (const event of ALL_KEYS) {
@@ -257,8 +256,9 @@ describe('the stylesheet and the layout', () => {
       expect(file.games.filter((g) => g.status !== 'final'), event).toEqual([]);
       expect(liveWindowsOf(event), event).toBeNull();
     }
-    for (const Layout of [FestivalLayout, ShootingStarLayout]) {
-      const html = render(createElement(Layout, { children: createElement('main') } as never));
+    // Their editions' layouts (app/tournaments/[series]/[edition]/layout.tsx, DESIGN §57).
+    for (const { Layout } of [festivalRoutes('festival'), festivalRoutes('shootingstar')]) {
+      const html = render((await Layout({ children: createElement('main') })) as React.ReactElement);
       expect(html).not.toContain('data-fest-live');
     }
   });

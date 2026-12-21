@@ -58,15 +58,6 @@ beforeAll(async () => {
     ['freshman', expected.freshmanLeagueIds, false],
     ['freshman/game', expected.freshmanGameParams, false],
     ['clubs', expected.clubSlugs, false],
-    ['festival', expected.festivalDivisions, false],
-    ['festival/clubs', expected.festivalClubs, false],
-    ['festival/teams', expected.festivalTeams, false],
-    ['shootingstar', expected.starDivisions, false],
-    ['shootingstar/clubs', expected.starClubs, false],
-    ['shootingstar/teams', expected.starTeams, false],
-    ['winterescape', expected.wesDivisions, false],
-    ['winterescape/clubs', expected.wesClubs, false],
-    ['winterescape/teams', expected.wesTeams, false],
     ['club-results', expected.pastEditions, false],
     ['club-results', expected.pastDivisions, false],
   ];
@@ -79,8 +70,16 @@ beforeAll(async () => {
       }
     }
   }
-  // The NITQ sites' pages (DESIGN §49.8), nested under nitq/<site>/: each expected path as is.
-  for (const p of [...expected.nitqSites, ...expected.nitqSitePages, ...expected.nitqClubs, ...expected.nitqTeams]) put(`${p}.html`);
+  // The tournaments' pages (DESIGN §57), nested under tournaments/<series>/<edition>/: each expected path as is.
+  for (const p of [
+    ...expected.tournamentSeries,
+    ...expected.tournamentEditions,
+    ...expected.tournamentPages,
+    ...expected.tournamentClubs,
+    ...expected.tournamentTeams,
+  ]) {
+    put(`${p}.html`);
+  }
 }, 120_000);
 
 afterAll(() => {
@@ -150,10 +149,13 @@ describe('assert:prerender on a .next that has served traffic', () => {
       expect(r.status).toBe(0);
     });
 
-    it('counts each festival family on its own: the fixed pages beside the divisions are none of them', () => {
-      const divisions = expected.festivalDivisions.length;
-      expect(divisions).toBeGreaterThan(0);
-      expect(r.output).toContain(`festival ${divisions}/${divisions} divisions`);
+    it('counts each tournament family on its own: an edition’s schedule and clubs pages are among its pages, not its clubs', () => {
+      const pages = expected.tournamentPages.length;
+      expect(pages).toBeGreaterThan(0);
+      const { tournamentSeries: series, tournamentEditions: editions, tournamentClubs: clubs, tournamentTeams: teams } = expected;
+      expect(r.output).toContain(
+        `tournaments ${series.length} series, ${editions.length} editions, ${pages} edition pages, ${clubs.length} clubs, ${teams.length} teams`,
+      );
     });
   });
 
@@ -165,20 +167,20 @@ describe('assert:prerender on a .next that has served traffic', () => {
     let team: string;
     beforeAll(() => {
       club = expected.clubSlugs[0];
-      festivalTeam = expected.festivalTeams[0];
+      festivalTeam = expected.tournamentTeams[0];
       team = expected.slugs.at(-1)!;
       r = run({
         write: {
           'clubs/nope.html': '',
-          'festival/nope.html': '',
-          'festival/teams/nope.html': '',
+          'tournaments/festival/2026/nope.html': '',
+          'tournaments/festival/2026/teams/nope.html': '',
           // A served card without its page, with a .meta and without one.
           'standings/nope/opengraph-image.body': 'png',
           'standings/nope/opengraph-image.meta': OK_META,
           'schedule/nope/opengraph-image.body': 'png',
           [`teams/${team}.html`]: '<main><section id="roster"></section></main>',
         },
-        remove: [`clubs/${club}.html`, `festival/teams/${festivalTeam}.html`],
+        remove: [`clubs/${club}.html`, `${festivalTeam}.html`],
       });
     });
 
@@ -192,10 +194,10 @@ describe('assert:prerender on a .next that has served traffic', () => {
       expect(r.output).toContain(`FAIL clubs/: 1 expected page(s) not prerendered: ${club}`);
     });
 
-    it('holds each festival family to its own pages: a stray one is named, and a team with none', () => {
-      expect(r.output).toContain('FAIL festival/: 1 unexpected page(s) prerendered: nope');
-      expect(r.output).toContain('FAIL festival/teams/: 1 unexpected page(s) prerendered: nope');
-      expect(r.output).toContain(`FAIL festival/teams/: 1 expected page(s) not prerendered: ${festivalTeam}`);
+    it('holds each tournament family to its own pages: a stray one is named, and a team with none', () => {
+      expect(r.output).toContain('FAIL tournament pages: 1 unexpected page(s) prerendered: tournaments/festival/2026/nope');
+      expect(r.output).toContain('FAIL tournament teams: 1 unexpected page(s) prerendered: tournaments/festival/2026/teams/nope');
+      expect(r.output).toContain(`FAIL tournament teams: 1 expected page(s) not prerendered: ${festivalTeam}`);
     });
 
     it('names a served card without its page, with or without a .meta', () => {

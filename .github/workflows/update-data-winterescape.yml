@@ -1,5 +1,5 @@
 # The NFHCA Winter Escape Showcase at the Boombah Sports Complex, Sanford, Fla. (Jan 15-17, 2027; an Open 11v11
-# division and 7v7 divisions for U10, U12 and U14; /winterescape, DESIGN §54): `pnpm fetch-festival --event
+# division and 7v7 divisions for U10, U12 and U14; /tournaments/winter-escape/2027, DESIGN §54, §57): `pnpm fetch-festival --event
 # winterescape` reads the tournament's TourneyMachine pages into data/field-hockey/winterescape.json
 # (scripts/fetch-festival.ts, lib/sources/tourneymachine-pages.ts, DATA-SOURCES §1.16i), the event's data tests run on
 # it, and the file is committed only when its content changed (festivalContentKey: everything but `fetchedAt`). The

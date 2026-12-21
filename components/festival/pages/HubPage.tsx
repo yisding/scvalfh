@@ -14,17 +14,18 @@ import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
 import { FESTIVAL_EVENTS, festivalInfo, festivalTeamSlugs, placementNouns, type FestivalKey } from '../../../lib/festival/festival';
 import { pastEditionForPage } from '../../../lib/past-results/past-results';
+import { editionOfFestivalKey } from '../../../lib/tournaments/registry';
 import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
 import { editionHref } from '../../past-results/past-results-view';
 import { festivalModel } from '../festival-model';
 import { qualifiedByDivision } from '../qualify-view';
 
 /**
- * Shared by every event (DESIGN §37): app/festival/page.tsx and its /shootingstar twin render this with their
- * event; what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
+ * Shared by every event (DESIGN §37): app/tournaments/[series]/[edition]/page.tsx renders this for each live-family
+ * edition (DESIGN §57); what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
  * two sites, no California teams) or its rules do (its club packet's tiebreak order and 8-goal difference cap).
  *
- * /festival — "How are our teams doing at the National Hockey Festival?" (DESIGN §35).
+ * /tournaments/festival/2026 — "How are our teams doing at the National Hockey Festival?" (DESIGN §35).
  *
  * The 2026 National Hockey Festival (USA Field Hockey; Naples, Fla.; Nov 26–28) from TourneyMachine's feed,
  * committed as data/field-hockey/festival.json and refreshed by .github/workflows/update-data-festival.yml while
@@ -35,8 +36,8 @@ import { qualifiedByDivision } from '../qualify-view';
  * `cards`), with an empty state for no follows or no JS; the California teams, Northern then Southern; the latest
  * slot with a result and the next slot; the divisions; the clubs; and how the results are made.
  *
- * An NITQ site's hub (/nitq/<site>, DESIGN §49.8) is this page for that site's tournament: its tab row starts with
- * "All sites" (the season hub, /nitq), and "Qualified for the NIT" under the status line is the site's own.
+ * An NITQ site's hub (/tournaments/nitq-<site>/2027, DESIGN §49.8) is this page for that site's tournament: its tab
+ * row starts with "All sites" (the season hub), and "Qualified for the NIT" under the status line is the site's own.
  *
  * Heading outline: h1 → (an NITQ site's: h2 Qualified for the NIT → h3 per division) → h2 Your teams (→ h3 per card) →
  * h2 California teams (→ h3 Northern / Southern California → h4 per team) → h2 Latest results → h2 Up next → h2
@@ -62,7 +63,9 @@ export function HubPage({ event }: { event: FestivalKey }) {
   if (!HAS_FESTIVAL) notFound();
   const m = festivalModel(event);
   const base = m.base;
-  const lastYear = HAS_CLUB_RESULTS ? pastEditionForPage(base) : null;
+  // The archive joins on the series' short address ('/festival'), which next year's edition takes over (DESIGN §57.4).
+  const short = editionOfFestivalKey(event).shortPath;
+  const lastYear = HAS_CLUB_RESULTS && short ? pastEditionForPage(short) : null;
   const view = buildHubView(m);
   const cardsCss = buildFestivalFollowCss(festivalTeamSlugs(event), { marks: false, cards: true, event: m.event.id, emptyBySlug: m.event.site !== undefined });
   const hasFinals = view.divisions.some((d) => d.hasBracket);

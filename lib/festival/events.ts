@@ -1,26 +1,32 @@
 /**
- * The tournaments the /festival family of pages is built for (DESIGN §35, §37): one entry per event, each with its
+ * The tournaments the festival family of pages is built for (DESIGN §35, §37, §57): one entry per event, each with its
  * own URL base, data files, refresh and follow list, and the same pages, views and data contract.
  *
- * - `festival`: USA Field Hockey's 2026 National Hockey Festival (Naples, Fla., Nov 26-28), at /festival.
+ * - `festival`: USA Field Hockey's 2026 National Hockey Festival (Naples, Fla., Nov 26-28), short address /festival.
  * - `shootingstar`: Performance Sport Events' Shooting Star Thanksgiving 2026 (Glen Allen and Midlothian, Va.,
- *   Nov 27-29), at /shootingstar (owner ask, 2026-11-28: "do the same things we did for the Festival").
+ *   Nov 27-29), short address /shootingstar (owner ask, 2026-11-28: "do the same things we did for the Festival").
  * - `nitq`: USA Field Hockey's National Indoor Tournament Qualifiers, 2026-27: fourteen regional sites, Dec 12 to Jan
- *   18, each its own tournament (lib/festival/nitq-season.ts). The season hub is /nitq; each site's pages are the
- *   family's, at /nitq/<site>, with this entry's facts and the site's own base, place and tournament (nitqSiteEvent).
+ *   18, each its own tournament (lib/festival/nitq-season.ts). The season hub's short address is /nitq; each site's
+ *   pages are the family's, at its own edition's address, with this entry's facts and the site's own base, place and tournament (nitqSiteEvent).
  *   Owner asks, 2026-12-18: "add a tournament page for the national indoor qualifier" (Brighton, DESIGN §49), and
  *   2026-12-20: "continue to track the qualifiers through each weekend" (DESIGN §49.8). Read from TourneyMachine's
  *   HTML pages: its JSON feed is closed (`source`).
  * - `winterescape`: the NFHCA Winter Escape Showcase at the Boombah Sports Complex, Sanford, Fla. (Jan 15-17, 2027),
- *   run by the NFHCA with Performance Sport Events, at /winterescape. It had a pre-event page (DESIGN §38) until its
+ *   run by the NFHCA with Performance Sport Events, short address /winterescape. It had a pre-event page (DESIGN §38) until its
  *   schedule went up on TourneyMachine (found 2026-12-20; owner ask that day: "Create a PR for the Winter Escape
  *   update"; DESIGN §54). Read from the HTML pages, as the NITQ is.
  *
- * Pure and import-free, so lib/sources (the normalizer), lib/festival (the loader), the scripts and the pages all
- * read the same facts. Everything here is a fact about the event, not about one fetch: the data lives in
+ * Each event's `base`, the address of its pages, is its edition's in lib/tournaments/registry.ts (DESIGN §57):
+ * /tournaments/festival/2026, /tournaments/shootingstar/2026, /tournaments/winter-escape/2027, the NITQ season hub's
+ * /tournaments/nitq/2026-27 and each site's /tournaments/nitq-<site>/2027. The short addresses above (/festival and
+ * the rest) redirect there.
+ *
+ * Pure and import-free apart from that registry (itself pure), so lib/sources (the normalizer), lib/festival (the
+ * loader), the scripts and the pages all read the same facts. Everything here is a fact about the event, not about one fetch: the data lives in
  * data/field-hockey/<dataName>.json.
  */
 
+import { NITQ_SITE_EDITION, editionOfFestivalKey, editionPath, nitqSeasonEdition } from '../tournaments/registry';
 import type { NitqSite } from './nitq-season';
 
 export const FESTIVAL_EVENT_IDS = ['festival', 'shootingstar', 'nitq', 'winterescape'] as const;
@@ -30,7 +36,7 @@ export interface FestivalEventInfo {
   id: FestivalEventId;
   /** An NITQ site's slug (lib/festival/nitq-season.ts) when these are a site's facts; absent for an event's own. */
   site?: string;
-  /** The pages' URL base: '/festival'. */
+  /** The pages' URL base, the edition's address in lib/tournaments/registry.ts: '/tournaments/festival/2026'. */
   base: string;
   /** The event as page titles name it: 'National Hockey Festival'. */
   title: string;
@@ -153,7 +159,7 @@ export interface FestivalEventInfo {
 export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo>> = {
   festival: {
     id: 'festival',
-    base: '/festival',
+    base: editionOfFestivalKey('festival').path,
     title: 'National Hockey Festival',
     short: 'National Hockey Festival',
     navLabel: 'Festival',
@@ -184,7 +190,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
   },
   shootingstar: {
     id: 'shootingstar',
-    base: '/shootingstar',
+    base: editionOfFestivalKey('shootingstar').path,
     title: 'Shooting Star Thanksgiving',
     short: 'Shooting Star Thanksgiving tournament',
     navLabel: 'Shooting Star',
@@ -217,7 +223,8 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
   // The season's shared facts; each site's base, names, tournament and venue are nitqSiteEvent's.
   nitq: {
     id: 'nitq',
-    base: '/nitq',
+    // The season hub's; each site's is its own edition's (nitqSiteEvent).
+    base: nitqSeasonEdition().path,
     title: 'National Indoor Tournament Qualifiers',
     short: 'National Indoor Tournament Qualifiers',
     navLabel: 'Indoor qualifiers',
@@ -255,7 +262,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
   },
   winterescape: {
     id: 'winterescape',
-    base: '/winterescape',
+    base: editionOfFestivalKey('winterescape').path,
     title: 'NFHCA Winter Escape Showcase',
     short: 'NFHCA Winter Escape Showcase',
     navLabel: 'Winter Escape',
@@ -310,7 +317,8 @@ function dates(start: string, end: string): string {
 }
 
 /**
- * One NITQ site's facts (DESIGN §49.8): the NITQ's, with the site's base (/nitq/<slug>), names, tournament and venue.
+ * One NITQ site's facts (DESIGN §49.8): the NITQ's, with the site's base (its edition's address,
+ * /tournaments/nitq-<slug>/2027), names, tournament and venue.
  * The id stays 'nitq', so every site shares the season's follow list.
  */
 export function nitqSiteEvent(
@@ -321,7 +329,7 @@ export function nitqSiteEvent(
   return {
     ...nitq,
     site: site.slug,
-    base: `${nitq.base}/${site.slug}`,
+    base: editionPath(`nitq-${site.slug}`, NITQ_SITE_EDITION),
     title: `Indoor Qualifier: ${site.city}`,
     short: `National Indoor Tournament Qualifier in ${site.city}`,
     navLabel: `NITQ ${site.city}`,

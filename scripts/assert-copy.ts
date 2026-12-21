@@ -282,7 +282,7 @@ function ncvaProperNouns(): string[] {
 
 /**
  * The tournaments' team and club names (and slugs, and a club website's host) that hold "eliminat" (lib/festival/events.ts:
- * Shooting Star's "SOMD Eliminators U12", club "SOMD Eliminators", /shootingstar/teams/u12-somd-eliminators,
+ * Shooting Star's "SOMD Eliminators U12", club "SOMD Eliminators", /tournaments/shootingstar/2026/teams/u12-somd-eliminators,
  * somdeliminators.sportngin.com): proper nouns TourneyMachine and the club print, cut from a page before the /eliminat/i check, so only this site's own words are held to it.
  * Longest first, so a team name goes before its club's shorter one.
  */

@@ -81,6 +81,16 @@ export function ClubEventList({ events, as: Heading = 'h3', compact = false }: C
               it, is what it was before the short form existed. */}
           {compact ? (
             <ul className="sx-linkrow">
+              {e.page ? (
+                <li>
+                  <Link href={e.page.href} prefetch={false} className="sx-action whitespace-normal">
+                    <span>
+                      <span className="sr-only">{e.name}: </span>
+                      {e.page.label}
+                    </span>
+                  </Link>
+                </li>
+              ) : null}
               {e.results ? (
                 <li>
                   <Link href={e.results.href} prefetch={false} className="sx-action whitespace-normal">
@@ -112,6 +122,16 @@ export function ClubEventList({ events, as: Heading = 'h3', compact = false }: C
             </ul>
           ) : (
             <ul className="sx-linkrow">
+              {e.page ? (
+                <li>
+                  <Link href={e.page.href} prefetch={false} className="sx-action whitespace-normal">
+                    <span>
+                      <span className="sr-only">{e.name}: </span>
+                      {e.page.label}
+                    </span>
+                  </Link>
+                </li>
+              ) : null}
               {e.results ? (
                 <li>
                   <Link href={e.results.href} prefetch={false} className="sx-action whitespace-normal">

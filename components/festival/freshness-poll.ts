@@ -19,10 +19,14 @@
 /** The attribute the festival chrome prints the committed file's `fetchedAt` in. */
 export const FEST_STAMP_ATTR = 'data-fest-stamp';
 
-/** The page polled: the club index, small (about 27 KB gzip) and the same on every deploy of the event. */
-export const FRESHNESS_URL = '/festival/clubs';
+/**
+ * The page polled by default: the festival's club index, small (about 27 KB gzip) and the same on every deploy of the
+ * event. A literal, as this leaf imports nothing; tests/ui/festival-freshness.test.ts holds it to
+ * freshnessUrl(FESTIVAL_EVENTS.festival.base) (lib/tournaments/registry.ts).
+ */
+export const FRESHNESS_URL = '/tournaments/festival/2026/clubs';
 
-/** An event's polled page: its club index, under its base ('/shootingstar/clubs'). */
+/** An event's polled page: its club index, under its base ('/tournaments/shootingstar/2026/clubs'). */
 export const freshnessUrl = (base: string): string => `${base}/clubs`;
 
 /** Every 3 minutes while the tab is visible. */

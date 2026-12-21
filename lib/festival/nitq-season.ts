@@ -16,7 +16,7 @@
 export type NitqAge = 'U16' | 'U19';
 
 export interface NitqSite {
-  /** Its pages' segment: /nitq/<slug>. */
+  /** Its series' segment: /tournaments/nitq-<slug>/2027 (lib/tournaments/registry.ts); its old pages were /nitq/<slug>. */
   slug: string;
   /** The town as USA Field Hockey's table gives it. */
   city: string;
@@ -167,24 +167,6 @@ export function nitqSiteActive(s: Pick<NitqSite, 'startDate' | 'endDate'>, date:
 export function nitqVenueFromTitle(title: string): string | null {
   const m = /^\s*(?:20\d\d(?:-\d\d)?\s+)?(.+?)\s+NITQ\b/i.exec(title);
   return m ? m[1]!.trim() : null;
-}
-
-/**
- * The single-site /nitq pages' addresses before the season hub (Dec 18-20, 2026: Brighton's alone, DESIGN §49): each a
- * permanent redirect to the same page under /nitq/brighton, so a link shared that weekend still opens Brighton's.
- * Brighton's division slugs were 'u16' and 'u19'. Field hockey's build alone (`enabled`).
- */
-export function nitqLegacyRedirects(enabled: boolean): Array<{ source: string; destination: string; permanent: true }> {
-  if (!enabled) return [];
-  const to = '/nitq/brighton';
-  return [
-    { source: '/nitq/schedule', destination: `${to}/schedule`, permanent: true },
-    { source: '/nitq/clubs', destination: `${to}/clubs`, permanent: true },
-    { source: '/nitq/clubs/:club', destination: `${to}/clubs/:club`, permanent: true },
-    { source: '/nitq/teams/:team', destination: `${to}/teams/:team`, permanent: true },
-    { source: '/nitq/u16', destination: `${to}/u16`, permanent: true },
-    { source: '/nitq/u19', destination: `${to}/u19`, permanent: true },
-  ];
 }
 
 /** The season's span as the home page's notice takes it: the first site's first day to the last site's last, Eastern. */

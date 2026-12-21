@@ -78,26 +78,16 @@ export const MORE_LEAD: MoreMenuLink | undefined = HOME_IS_CLUB_SEASON
   : undefined;
 
 /**
- * The More sheet's links, in the footer index's order. Every route here is in MoreMenu's MORE_ROUTES. The National
- * Hockey Festival's results (field hockey, HAS_FESTIVAL; DESIGN §35) sit after History: a sheet row, not a tab or a
+ * The More sheet's links, in the footer index's order. Every route here is in MoreMenu's MORE_ROUTES. The tournaments
+ * (field hockey, HAS_FESTIVAL; DESIGN §35, §57) sit after History: one sheet row to /tournaments, not a tab or a
  * footer entry, which tests/ui/tab-labels.test.ts and tests/ui/attribution.test.ts pin.
  */
 export const MORE_LINKS: readonly MoreMenuLink[] = [
   { href: '/leaders', label: NAV_LABELS.leaders },
   { href: '/jv', label: NAV_LABELS.jv },
   { href: ARCHIVE_PATH, label: NAV_LABELS.history },
-  ...(HAS_FESTIVAL
-    ? [
-        { href: '/festival', label: 'Festival' },
-        { href: '/shootingstar', label: 'Shooting Star' },
-        // USA Field Hockey's National Indoor Tournament Qualifier at Brighton, Dec 19-20 (DESIGN §49).
-        { href: '/nitq', label: 'Indoor qualifier' },
-        // The NFHCA Winter Escape Showcase at Sanford, Fla., Jan 15-17 (DESIGN §54).
-        { href: '/winterescape', label: 'Winter Escape' },
-        // The Sunshine Showcase, before its schedule is out (DESIGN §38).
-        { href: '/sunshine', label: 'Sunshine Showcase' },
-      ]
-    : []),
+  // Every tournament this site has pages for (DESIGN §57): one row to the index, in place of a row per event.
+  ...(HAS_FESTIVAL ? [{ href: '/tournaments', label: 'Tournaments' }] : []),
   // Last season's club results (DESIGN §44).
   ...(HAS_CLUB_RESULTS ? [{ href: '/club-results', label: 'Club results' }] : []),
   { href: '/about', label: NAV_LABELS.about },

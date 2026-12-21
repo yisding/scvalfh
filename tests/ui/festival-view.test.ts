@@ -39,12 +39,16 @@ import { buildScheduleView } from '../../components/festival/schedule-view';
 import { buildTeamView } from '../../components/festival/team-view';
 import type { SiteClubLookup } from '../../components/festival/site-clubs';
 import {
+  FESTIVAL_EVENTS,
   getFestival,
   getFestivalClubsFile,
   resolveFestivalClubs,
   type FestivalFile,
   type FestivalGame,
 } from '../../lib/festival/festival';
+
+/** The festival's pages live at /tournaments/festival/2026 (DESIGN §57). */
+const FESTIVAL_BASE = FESTIVAL_EVENTS.festival.base;
 
 const FILE = getFestival();
 const M = festivalModel('festival');
@@ -514,7 +518,7 @@ describe('clubs and California', () => {
     expect(hub.california.find((g) => g.id === 'norcal')!.clubs.every((c) => c.site !== null)).toBe(true);
   });
 
-  it('/festival/clubs lists California first, then every other club, each once, with all its teams', () => {
+  it('the festival’s club index lists California first, then every other club, each once, with all its teams', () => {
     const view = buildClubIndexView(M, site);
     expect(view.groups.map((g) => g.id)).toEqual(['norcal', 'socal', 'all']);
     const slugs = view.groups.flatMap((g) => g.clubs.map((c) => c.slug));
@@ -523,14 +527,14 @@ describe('clubs and California', () => {
     expect(view.groups[2].clubs.map((c) => c.slug)).toContain('htc-fhc');
   });
 
-  it('/festival/clubs gives HTC’s East Coast team its own hometown, not this site’s San Diego, and links the two HTC clubs', () => {
+  it('the festival’s club index gives HTC’s East Coast team its own hometown, not this site’s San Diego, and links the two HTC clubs', () => {
     const rows = buildClubIndexView(M, site).groups.flatMap((g) => g.clubs);
     const htc = rows.find((c) => c.slug === 'htc-fhc')!;
     const ca = rows.find((c) => c.slug === 'htc-ca')!;
     expect(htc.region).toBe('Madison, Conn.');
     expect(ca.region).toBe('San Diego');
-    expect(htc.siblings).toEqual([{ slug: 'htc-ca', name: 'HTC CA', href: '/festival/clubs/htc-ca', divisions: 'U19' }]);
-    expect(ca.siblings).toEqual([{ slug: 'htc-fhc', name: 'HTC', href: '/festival/clubs/htc-fhc', divisions: 'U16' }]);
+    expect(htc.siblings).toEqual([{ slug: 'htc-ca', name: 'HTC CA', href: `${FESTIVAL_BASE}/clubs/htc-ca`, divisions: 'U19' }]);
+    expect(ca.siblings).toEqual([{ slug: 'htc-fhc', name: 'HTC', href: `${FESTIVAL_BASE}/clubs/htc-fhc`, divisions: 'U16' }]);
     expect(rows.find((c) => c.slug === 'gateway')!.siblings).toEqual([]);
   });
 
@@ -558,8 +562,8 @@ describe('clubs and California', () => {
     expect(ca.california).toBe(true);
     expect(htc.site?.href).toBe('/clubs/htc');
     // Spec §3 (a): the two festival clubs that are one club on this site link each other.
-    expect(htc.siblings).toEqual([{ slug: 'htc-ca', name: 'HTC CA', href: '/festival/clubs/htc-ca', divisions: 'U19' }]);
-    expect(ca.siblings).toEqual([{ slug: 'htc-fhc', name: 'HTC', href: '/festival/clubs/htc-fhc', divisions: 'U16' }]);
+    expect(htc.siblings).toEqual([{ slug: 'htc-ca', name: 'HTC CA', href: `${FESTIVAL_BASE}/clubs/htc-ca`, divisions: 'U19' }]);
+    expect(ca.siblings).toEqual([{ slug: 'htc-fhc', name: 'HTC', href: `${FESTIVAL_BASE}/clubs/htc-fhc`, divisions: 'U16' }]);
     expect(buildClubView('gateway', M, site)!.siblings).toEqual([]);
   });
 });

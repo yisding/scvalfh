@@ -23,10 +23,11 @@
  *  - `scores/*.html` = the distinct game dates, `teams/*.html` = the registry slugs (102 since the
  *    LA independents joined, 99 with the Southern California amendment; the snapshot's team
  *    slugs must equal TEAMS, in order);
- *  - the National Hockey Festival (field hockey only, DESIGN §35): `festival/<division>.html` = the division
- *    slugs of data/field-hockey/festival.json (the fixed festival/schedule and festival/clubs pages beside them are
- *    not division pages), `festival/clubs/<club>.html` = its clubs and `festival/teams/<team>.html` = its teams,
- *    all on the root OG card;
+ *  - the tournaments (field hockey only, DESIGN §57): `tournaments/<series>.html` and
+ *    `tournaments/<series>/<edition>.html` for every series and edition with pages (lib/tournaments/registry.ts),
+ *    and for each live-family edition its schedule, club index and division pages (`…/<edition>/<page>.html`, the
+ *    division slugs of its file), `…/clubs/<club>.html` = its clubs and `…/teams/<team>.html` = its teams, all on
+ *    the root OG card;
  *  - `clubs/*.html` = the slugs of data/field-hockey/clubs.json, by name (DESIGN §17, SPEC §1.1j2). They come
  *    from `getClubSlugs()`, which reads the file through the bundled import lib/players/clubs.ts validates
  *    at load, not from the working directory: tests/assert-prerender.test.ts runs this script with its cwd
@@ -119,7 +120,7 @@ const { gameParams, redirectParams, dates, slugs, clubSlugs } = expected;
 for (const p of FIXED_PAGES) if (!fileSet.has(`${p}.html`)) fail(`fixed page not prerendered: ${p}.html`);
 
 // ---------------------------------------------------------------- families
-const { pagesIn, membersOf, allFamilies } = makeFamilyChecker(files, { cardSuffix: '/opengraph-image.body', fail });
+const { pagesIn, allFamilies } = makeFamilyChecker(files, { cardSuffix: '/opengraph-image.body', fail });
 allFamilies(expected);
 
 // The league pages hold their data (an empty loader renders pages with no match: DESIGN §41.5).
@@ -157,16 +158,8 @@ console.log(
     `game ${pagesIn('game').length}/${gameParams.length} (+ ${redirectParams.length} aliases redirected); ` +
     `scores ${pagesIn('scores').length}/${dates.length}; teams ${pagesIn('teams').length}/${slugs.length}; ` +
     `clubs ${pagesIn('clubs').length}/${clubSlugs.length}; ` +
-    `festival ${membersOf('festival', expected.festivalDivisions).length}/${expected.festivalDivisions.length} divisions, ` +
-    `${pagesIn('festival/clubs').length}/${expected.festivalClubs.length} clubs, ` +
-    `${pagesIn('festival/teams').length}/${expected.festivalTeams.length} teams; ` +
-    `shootingstar ${membersOf('shootingstar', expected.starDivisions).length}/${expected.starDivisions.length} divisions, ` +
-    `${pagesIn('shootingstar/clubs').length}/${expected.starClubs.length} clubs, ` +
-    `${pagesIn('shootingstar/teams').length}/${expected.starTeams.length} teams; ` +
-    `nitq ${expected.nitqSites.length} sites, ${expected.nitqSitePages.length} site pages, ${expected.nitqClubs.length} clubs, ${expected.nitqTeams.length} teams; ` +
-    `winterescape ${membersOf('winterescape', expected.wesDivisions).length}/${expected.wesDivisions.length} divisions, ` +
-    `${pagesIn('winterescape/clubs').length}/${expected.wesClubs.length} clubs, ` +
-    `${pagesIn('winterescape/teams').length}/${expected.wesTeams.length} teams; ` +
+    `tournaments ${expected.tournamentSeries.length} series, ${expected.tournamentEditions.length} editions, ` +
+    `${expected.tournamentPages.length} edition pages, ${expected.tournamentClubs.length} clubs, ${expected.tournamentTeams.length} teams; ` +
     `club-results ${pagesIn('club-results').length}/${expected.pastEditions.length} editions, ${expected.pastDivisions.length} divisions; ` +
     `club league ${expected.leagueAgeGroups.length} age groups, ${expected.leagueRounds.length} rounds, ${expected.leagueDays.length} days, ${expected.leagueTeams.length} teams (${leagueChecked} pages hold their data)`,
 );

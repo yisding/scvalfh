@@ -31,17 +31,17 @@ import { getJvProfilesFile } from '../lib/jv/jv-profiles';
 import {
   festivalClubSlugs,
   festivalDivisionSlugs,
-  festivalInfo,
   festivalTeamSlugs,
   getFestival,
   getFestivalClubsFile,
-  getNitqClubsFile,
   nitqSites,
   type FestivalKey,
 } from '../lib/festival/festival';
-import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../lib/festival/upcoming-events';
+import { UPCOMING_EVENTS, type UpcomingEventId } from '../lib/festival/upcoming-events';
+import { TOURNAMENTS_PATH, seriesPath, type TournamentEdition } from '../lib/tournaments/registry';
+import { builtEditions, builtSeries } from '../lib/tournaments/tournaments';
 import { HOME_IS_CLUB_SEASON } from '../lib/home';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_RECRUITING } from '../lib/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_RESULTS, HAS_RECRUITING } from '../lib/sports/current';
 import { getPastEditions } from '../lib/past-results/past-results';
 import { dayParams } from '../components/club-season/day-view';
 import { ageGroupParams, leagueEntries, roundParams, teamParams } from '../components/club-season/league-view';
@@ -77,8 +77,8 @@ import { ARCHIVE_PATH } from '../lib/season';
  * /commits takes the last day data/commitments.json was checked (`getCommitsLastChecked`: its
  * `capturedAt`, or a later college `checkedOn`) for the same reason (DESIGN §21.4). /recruiting gathers
  * the clubs, the commitments, the roster overlay's recruiting profiles and the JV players' (DESIGN §25),
- * so it takes the latest of the four files' dates. The National Hockey Festival's pages (field hockey only, DESIGN §35)
- * take data/field-hockey/festival.json's `fetchedAt`, which the refresh moves only when the results change
+ * so it takes the latest of the four files' dates. A tournament edition's pages (field hockey only, DESIGN §35, §57)
+ * take its file's `fetchedAt` (data/field-hockey/festival.json for the festival), which the refresh moves only when the results change
  * (festivalContentKey); the club pages and the club index take the later of it and the curated clubs file's
  * `checkedOn`, since they are built from both. The club season's hub (/club-season, volleyball's, DESIGN §40) and
  * /club-calendar (field hockey's and volleyball's, each from its build's club-events.json) are hand research too:
@@ -104,16 +104,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${SITE_URL}${path}`;
   const freshmanFetchedAt = getFreshmanFetchedAt();
   const freshmanStamp = freshmanFetchedAt === null ? null : new Date(freshmanFetchedAt);
-  const festivalStamp = new Date(getFestival().fetchedAt);
-  const festivalClubsStamp = new Date(Math.max(festivalStamp.getTime(), Date.parse(getFestivalClubsFile().checkedOn)));
-  const starStamp = new Date(getFestival('shootingstar').fetchedAt);
-  const starClubsStamp = new Date(Math.max(starStamp.getTime(), Date.parse(getFestivalClubsFile('shootingstar').checkedOn)));
-  // The NITQ season (DESIGN §49.8): each site's own read, and the season hub the latest of them.
-  const nitqSiteStamp = (key: FestivalKey) => new Date(getFestival(key).fetchedAt);
-  const nitqClubsStamp = (key: FestivalKey) => new Date(Math.max(nitqSiteStamp(key).getTime(), Date.parse(getNitqClubsFile().checkedOn)));
-  const nitqStamp = new Date(Math.max(0, ...nitqSites().map((s) => Date.parse(s.file.fetchedAt))));
-  const wesStamp = new Date(getFestival('winterescape').fetchedAt);
-  const wesClubsStamp = new Date(Math.max(wesStamp.getTime(), Date.parse(getFestivalClubsFile('winterescape').checkedOn)));
 
   // The club season's hub (DESIGN §40): the later of the club events file's and the clubs file's days.
   const leagues = leagueEntries();
@@ -259,134 +249,65 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
     : [];
 
-  // The National Hockey Festival (DESIGN §35): the hub, the schedule, the club index, then one page per division,
-  // club and team. Every other build has none.
-  const festivalRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
-    ? [
-        { url: url('/festival'), lastModified: festivalStamp, changeFrequency: 'hourly' as const, priority: 0.6 },
-        { url: url('/festival/schedule'), lastModified: festivalStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
-        { url: url('/festival/clubs'), lastModified: festivalClubsStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
-        ...festivalDivisionSlugs().map((division) => ({
-          url: url(`/festival/${division}`),
-          lastModified: festivalStamp,
-          changeFrequency: 'hourly' as const,
-          priority: 0.5,
-        })),
-        ...festivalClubSlugs().map((club) => ({
-          url: url(`/festival/clubs/${club}`),
-          lastModified: festivalClubsStamp,
-          changeFrequency: 'hourly' as const,
-          priority: 0.4,
-        })),
-        ...festivalTeamSlugs().map((team) => ({
-          url: url(`/festival/teams/${team}`),
-          lastModified: festivalStamp,
-          changeFrequency: 'hourly' as const,
-          priority: 0.4,
-        })),
-      ]
-    : [];
-
-  // Shooting Star Thanksgiving (DESIGN §37): the same family under /shootingstar.
-  const shootingStarRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
-    ? [
-        { url: url('/shootingstar'), lastModified: starStamp, changeFrequency: 'hourly' as const, priority: 0.6 },
-        { url: url('/shootingstar/schedule'), lastModified: starStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
-        { url: url('/shootingstar/clubs'), lastModified: starClubsStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
-        ...festivalDivisionSlugs('shootingstar').map((division) => ({
-          url: url(`/shootingstar/${division}`),
-          lastModified: starStamp,
-          changeFrequency: 'hourly' as const,
-          priority: 0.5,
-        })),
-        ...festivalClubSlugs('shootingstar').map((club) => ({
-          url: url(`/shootingstar/clubs/${club}`),
-          lastModified: starClubsStamp,
-          changeFrequency: 'hourly' as const,
-          priority: 0.4,
-        })),
-        ...festivalTeamSlugs('shootingstar').map((team) => ({
-          url: url(`/shootingstar/teams/${team}`),
-          lastModified: starStamp,
-          changeFrequency: 'hourly' as const,
-          priority: 0.4,
-        })),
-      ]
-    : [];
-
-  // The National Indoor Tournament Qualifier season (DESIGN §49.8): its hub, then each site's pages, the family's
-  // under /nitq/<site>.
-  const nitqRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
-    ? [
-        { url: url('/nitq'), lastModified: nitqStamp, changeFrequency: 'hourly' as const, priority: 0.6 },
-        ...nitqSites().flatMap(({ key }) => {
-          const base = festivalInfo(key).base;
-          const stamp = nitqSiteStamp(key);
-          const clubs = nitqClubsStamp(key);
-          return [
-            { url: url(base), lastModified: stamp, changeFrequency: 'hourly' as const, priority: 0.5 },
-            { url: url(`${base}/schedule`), lastModified: stamp, changeFrequency: 'hourly' as const, priority: 0.5 },
-            { url: url(`${base}/clubs`), lastModified: clubs, changeFrequency: 'hourly' as const, priority: 0.5 },
-            ...festivalDivisionSlugs(key).map((division) => ({
-              url: url(`${base}/${division}`),
-              lastModified: stamp,
-              changeFrequency: 'hourly' as const,
-              priority: 0.5,
-            })),
-            ...festivalClubSlugs(key).map((club) => ({
-              url: url(`${base}/clubs/${club}`),
-              lastModified: clubs,
-              changeFrequency: 'hourly' as const,
-              priority: 0.4,
-            })),
-            ...festivalTeamSlugs(key).map((team) => ({
-              url: url(`${base}/teams/${team}`),
-              lastModified: stamp,
-              changeFrequency: 'hourly' as const,
-              priority: 0.4,
-            })),
-          ];
-        }),
-      ]
-    : [];
-
-  // The NFHCA Winter Escape Showcase (DESIGN §54): the same family under /winterescape.
-  const wesRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
-    ? [
-        { url: url('/winterescape'), lastModified: wesStamp, changeFrequency: 'hourly' as const, priority: 0.6 },
-        { url: url('/winterescape/schedule'), lastModified: wesStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
-        { url: url('/winterescape/clubs'), lastModified: wesClubsStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
-        ...festivalDivisionSlugs('winterescape').map((division) => ({
-          url: url(`/winterescape/${division}`),
-          lastModified: wesStamp,
-          changeFrequency: 'hourly' as const,
-          priority: 0.5,
-        })),
-        ...festivalClubSlugs('winterescape').map((club) => ({
-          url: url(`/winterescape/clubs/${club}`),
-          lastModified: wesClubsStamp,
-          changeFrequency: 'hourly' as const,
-          priority: 0.4,
-        })),
-        ...festivalTeamSlugs('winterescape').map((team) => ({
-          url: url(`/winterescape/teams/${team}`),
-          lastModified: wesStamp,
-          changeFrequency: 'hourly' as const,
-          priority: 0.4,
-        })),
-      ]
-    : [];
-
-  // The January 2027 events before their schedules are out (DESIGN §38): one page each, stamped with the day its
-  // facts were last read.
-  const upcomingRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
-    ? UPCOMING_EVENT_IDS.map((id) => ({
-        url: url(UPCOMING_EVENTS[id].base),
-        lastModified: new Date(UPCOMING_EVENTS[id].checkedOn),
-        changeFrequency: 'weekly' as const,
+  // The tournaments (DESIGN §57): the index, then each series with pages, its page and each of its editions': a
+  // live-family edition's hub, schedule and club index, then one page per division, club and team (DESIGN §35, §37,
+  // §49.8, §54); the NITQ season hub; an announced event's one page (DESIGN §38), stamped with the day its facts were
+  // last read. A series page and the index take the latest of their editions' stamps. Every other build has none.
+  const liveStamp = (key: FestivalKey) => new Date(getFestival(key).fetchedAt);
+  const liveClubsStamp = (key: FestivalKey) => new Date(Math.max(liveStamp(key).getTime(), Date.parse(getFestivalClubsFile(key).checkedOn)));
+  const nitqStamp = new Date(Math.max(0, ...nitqSites().map((s) => Date.parse(s.file.fetchedAt))));
+  const editionStamp = (e: TournamentEdition): Date =>
+    e.kind === 'season'
+      ? nitqStamp
+      : e.state === 'announced'
+        ? new Date(UPCOMING_EVENTS[e.upcomingId as UpcomingEventId].checkedOn)
+        : liveClubsStamp(e.festivalKey as FestivalKey);
+  const latest = (dates: readonly Date[]) => new Date(Math.max(0, ...dates.map((d) => d.getTime())));
+  const editions = builtEditions();
+  const editionRoutes = (e: TournamentEdition): MetadataRoute.Sitemap => {
+    if (e.kind === 'season' || e.state === 'announced') {
+      return [{ url: url(e.path), lastModified: editionStamp(e), changeFrequency: e.kind === 'season' ? ('hourly' as const) : ('weekly' as const), priority: 0.6 }];
+    }
+    const key = e.festivalKey as FestivalKey;
+    const stamp = liveStamp(key);
+    const clubs = liveClubsStamp(key);
+    return [
+      { url: url(e.path), lastModified: stamp, changeFrequency: 'hourly' as const, priority: 0.6 },
+      { url: url(`${e.path}/schedule`), lastModified: stamp, changeFrequency: 'hourly' as const, priority: 0.5 },
+      { url: url(`${e.path}/clubs`), lastModified: clubs, changeFrequency: 'hourly' as const, priority: 0.5 },
+      ...festivalDivisionSlugs(key).map((division) => ({
+        url: url(`${e.path}/${division}`),
+        lastModified: stamp,
+        changeFrequency: 'hourly' as const,
         priority: 0.5,
-      }))
-    : [];
+      })),
+      ...festivalClubSlugs(key).map((club) => ({
+        url: url(`${e.path}/clubs/${club}`),
+        lastModified: clubs,
+        changeFrequency: 'hourly' as const,
+        priority: 0.4,
+      })),
+      ...festivalTeamSlugs(key).map((team) => ({
+        url: url(`${e.path}/teams/${team}`),
+        lastModified: stamp,
+        changeFrequency: 'hourly' as const,
+        priority: 0.4,
+      })),
+    ];
+  };
+  const eventRoutes: MetadataRoute.Sitemap =
+    editions.length > 0
+      ? [
+          { url: url(TOURNAMENTS_PATH), lastModified: latest(editions.map(editionStamp)), changeFrequency: 'hourly' as const, priority: 0.6 },
+          ...builtSeries().flatMap((series) => {
+            const own = editions.filter((e) => e.series === series.slug);
+            return [
+              { url: url(seriesPath(series.slug)), lastModified: latest(own.map(editionStamp)), changeFrequency: 'weekly' as const, priority: 0.4 },
+              ...own.flatMap(editionRoutes),
+            ];
+          }),
+        ]
+      : [];
 
   // Last season's club results (DESIGN §44): the hub, each edition and each division, stamped with the day its results
   // were read (the hub the latest). Finished events do not change: monthly.
@@ -451,11 +372,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
-    ...festivalRoutes,
-    ...shootingStarRoutes,
-    ...nitqRoutes,
-    ...wesRoutes,
-    ...upcomingRoutes,
+    ...eventRoutes,
     ...pastRoutes,
     ...leagueRoutes,
     ...tournamentRoutes,
