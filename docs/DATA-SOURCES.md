@@ -3196,20 +3196,25 @@ California clubs of `data/field-hockey/clubs.json`; every quote kept in the file
 live page (60 by script in Chromium, the other 9 by hand where the text sits in a page's meta
 description, a calendar feed's markup or a tab the script does not open). What each source gave:
 
-**The Winter Escape, added 2026-12-21 (owner ask: "add the Winter Escape to the NorCal club events list").** The
-calendar had left the NFHCA Winter Escape Showcase out as an out-of-state trip no national body runs and no Northern
-California club's page lists (notes[4] and notes[5] of the file, now amended). It is `winter-escape-2027`, a
-`showcase`: Jan 15–17, 2027, Boombah Sports Complex, Sanford, Fla., from the NFHCA's page
-(https://nfhca.org/events/winter-escape-showcase/: "JANUARY 15 – 17, 2027", "Five guaranteed games. 11v11 games for
-2027-2030 grads. …") and Performance Sport Events' page
+**The Winter Escape, added 2026-12-21 (owner ask: "add the Winter Escape to the NorCal club events list", then "for
+the Winter Escape NorCal Impact is fielding a team").** The calendar had left the NFHCA Winter Escape Showcase out as
+an out-of-state trip no national body runs and no Northern California club's page lists (notes[4] and notes[5] of
+the file, now amended). One does now: NorCal Impact's tournaments page
+(https://norcalimpactfh.weebly.com/tournaments.html) has "Jan 15-17: Winter Escape Recruiting Showcase, U19, Sanford,
+FL [select travel team only]". On TourneyMachine the team is "NorCal Wolves" in the Open division, which the
+`winterescape` event already ties to NorCal Wolves, a NorCal Impact team; the quote is added to that club's evidence.
+The entry is `winter-escape-2027`, a `showcase`: Jan 15–17, 2027, Boombah Sports Complex, Sanford, Fla., from the
+NFHCA's page (https://nfhca.org/events/winter-escape-showcase/: "JANUARY 15 – 17, 2027", "Five guaranteed games.
+11v11 games for 2027-2030 grads. …") and Performance Sport Events' page
 (https://performancesportevents.com/tournament/nfhca-winter-escape-showcase-2027/: "Boombah Sports Complex, Sanford,
-FL", and its "Tourney Machine Schedule" link, the fixtures URL). Its `clubs` holds HTC alone, the one club of
-`clubs.json` whose own page says it enters (https://www.htcfieldhockey.com/events/winter-escape-showcase-2027/: "We
-will be taking 2 East Coast Teams and 2 West Coast Teams.", "Our Teams will play in the OPEN Division."); the summary
-says no Northern California club's page lists it. All three pages were read on 2026-12-21 and each quote matched
-against the fetched page. The tournament registry's `winter-escape/2027` edition names the entry (`calendarId`), so
-the calendar links the event's pages, and last year's results (`past-results/winter-escape-2026.json` `next`) link
-from it.
+FL", and its "Tourney Machine Schedule" link, the fixtures URL). Its `clubs` are NorCal Impact and HTC, the two clubs
+of `clubs.json` whose own pages say they enter (HTC: https://www.htcfieldhockey.com/events/winter-escape-showcase-2027/,
+"We will be taking 2 East Coast Teams and 2 West Coast Teams.", "Our Teams will play in the OPEN Division."). All four
+pages were read on 2026-12-21 and each quote matched against the fetched page. The tournament registry's
+`winter-escape/2027` edition names the entry (`calendarId`), so the calendar links the event's pages, and last year's
+results (`past-results/winter-escape-2026.json` `next`) link from it. NorCal Impact's page lists more of its 2027
+tournaments (the UC Davis 11v11, the Cal 6v6, the Stanford 6s, the Regional Club Championship) and marks Cal Cup
+2027 "Cancelled 2027"; those entries were not revisited in this change.
 
 **The second Nexus weekend, 2026-12-21 (owner: "the second weekend for Nexus has also been announced").** USA Field
 Hockey's Region 11 schedule (https://www.usafieldhockey.com/nexus/region-11-schedule), read that day, now gives the

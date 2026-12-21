@@ -5801,8 +5801,9 @@ schedule was posted (DATA-SOURCES §1.16b), so both pages stay pre-event pages; 
   section is headed "Northern California clubs" only when every club listed is one (by `CLUB_REGION_SITE_REGION`),
   "California clubs" when every one is in the state, and "Clubs entered" once one is based elsewhere (`clubsHeading`); its "Club calendar" link shows only when the calendar supplied a club; its anchor is
   `#clubs` (was `#norcal`). The About sentence says where the clubs came from.
-  Since 2026-12-21 the calendar lists the Winter Escape too, at the owner's ask (`winter-escape-2027`, with HTC as its
-  one club; DATA-SOURCES §1.9), and the registry's `winter-escape/2027` edition names it as its `calendarId` (§57.1).
+  Since 2026-12-21 the calendar lists the Winter Escape too, at the owner's ask (`winter-escape-2027`, with NorCal
+  Impact, whose page lists the trip, and HTC; DATA-SOURCES §1.9), and the registry's `winter-escape/2027` edition names
+  it as its `calendarId` (§57.1).
 - **Left off the pages:** registration status (closed or waitlisted on both) and team check-in, which are the clubs'
   business, not a follower's.
 
