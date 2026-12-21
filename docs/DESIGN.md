@@ -8518,6 +8518,8 @@ sport's build, and `lib/past-results/ranking-results.ts` stays the one module th
   into its evidence: NorCal Impact (`norcal-impact`, the club's own page on its U16 silver at the 2026 Cal Cup) and
   Infinity Sports (`infinity`, the Gilroy Dispatch on Infinity's 2025 Cal Cup title). None was set from a name alone
   (§35.2). RUSH, VCRD and Knights FHC were left without one: the repository holds no quote with its page for them.
+  Knights FHC (`knights-fhc`) was set on 2026-12-21, from the page the owner gave: the club's About page is headed "ABOUT
+  KNIGHTS FHC GIRLS FIELD HOCKEY" under the name "San Marcos Knights Field Hockey Club", the `clubs.json` club's.
   D-City (`d-city`) was set on 2026-12-21, when the owner placed the club in Davis: its own site says "D City Field
   Hockey Club, Davis California", so it is a Northern California club with its hometown, and leaves "No state listed".
 - **A joint squad's /clubs links** come from the archive's hand-checked joint ties instead: the archived teams the

@@ -4627,7 +4627,9 @@ California flag and link to a club on this site cites a page and its words (`evi
   into the club's evidence: NorCal Impact itself (`norcal-impact`; NorCal Wolves, its team, already linked it), from
   the club's own page on its U16 silver at the 2026 Cal Cup (`past-results/cal-cup-2026.json`), and Infinity Sports
   (`infinity`), from the Gilroy Dispatch on Infinity's 2025 Cal Cup U19 title (`past-results/cal-cup-2025.json`). RUSH,
-  VCRD and Knights FHC are not linked: no quote with its page names them as the `clubs.json` club. RUSH Devils, their
+  VCRD and Knights FHC are not linked: no quote with its page names them as the `clubs.json` club. (Knights FHC is,
+  since 2026-12-21: the owner gave `https://knightsfieldhockeyclub.com/about`, headed "ABOUT KNIGHTS FHC GIRLS FIELD
+  HOCKEY" on the site of "San Marcos Knights Field Hockey Club". The page names no town and no school.) RUSH Devils, their
   joint squad, links `/clubs/rush` and `/clubs/vcrd` through the archive's hand-checked `joint` ties instead.
   Added 2026-12-21, from the owner ("D-City should be moved to California as it's the Davis club"): D-City
   (`d-city`), which had a name and no place, so `/national-clubs` listed it under "No state listed". The club's own
