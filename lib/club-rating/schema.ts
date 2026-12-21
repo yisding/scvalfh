@@ -105,6 +105,7 @@ export const RatingFileSchema = z.object({
     priorShrink: z.record(z.enum(RATING_AGE_KEYS), z.number()),
     minGames: z.number().int(),
     depthSpread: z.number(),
+    lambdaTeam: z.number(),
     resamples: z.number().int().min(1),
     seed: z.number().int(),
   }),

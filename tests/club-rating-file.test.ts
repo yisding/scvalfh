@@ -166,7 +166,16 @@ describe('the forward-chain test (§53.1): each event predicted from the season�
   it('picks most showcase and indoor winners, from last season alone at this season’s first showcases', () => {
     expect(poolChecks(of('2025-26'), 'showcase').hit).toBeGreaterThan(0.57);
     expect(poolChecks(of('2026-27'), 'showcase').hit).toBeGreaterThan(0.64);
-    expect(poolChecks(results, 'indoor').hit).toBeGreaterThan(0.59);
+    expect(poolChecks(results, 'indoor').hit).toBeGreaterThan(0.63);
+  });
+
+  it('predicts indoor games better for knowing a named team from its earlier events (§61)', () => {
+    const all = (lambdaTeam: number) =>
+      ['2024-25', '2025-26', '2026-27'].flatMap((season) => checkRating(games, identity, season, { ...DEFAULT_PARAMS, lambdaTeam }));
+    const [w, wo] = [all(DEFAULT_PARAMS.lambdaTeam), all(0)];
+    expect(poolChecks(w, 'indoor').hit).toBeGreaterThan(poolChecks(wo, 'indoor').hit + 0.02);
+    expect(poolChecks(w, 'indoor').rmse).toBeLessThan(poolChecks(wo, 'indoor').rmse - 0.05);
+    expect(poolChecks(w, 'championship').rmse).toBeLessThan(poolChecks(wo, 'championship').rmse);
   });
 
   it('weighs the National Indoor Festivals so they cost the championships next to nothing (§55.3)', () => {

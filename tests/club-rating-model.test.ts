@@ -188,6 +188,32 @@ describe('the fit', () => {
     expect(deep.rating).toBeGreaterThan(flat.rating);
   });
 
+  it('carries a named team’s level from one event to its next, on the same surface only (§61)', () => {
+    const games = [
+      game('q1', 'Alpha Red', 'Bravo', 4, 0, 'indoor'),
+      game('q1', 'Alpha Red', 'Charlie', 4, 0, 'indoor'),
+      game('q1', 'Alpha Blue', 'Bravo', 0, 4, 'indoor'),
+      game('q1', 'Alpha Blue', 'Charlie', 0, 4, 'indoor'),
+    ];
+    const fit = fitSeason(games, resolver, noPriors);
+    const alpha = fit.u16.clubs.get('alpha')!;
+    const at = (g: RatedGame, team: string) => predictStrength(fit, noPriors, g, team, resolver)!;
+    const next = (team: string, role: RatedGame['role']) => at(game('q2', team, 'Delta', 0, 0, role), team);
+    // The same name at a later indoor event: Red starts above the club's level, Blue below it.
+    expect(next('Alpha Red', 'indoor')).toBeGreaterThan(alpha.effect + 0.5);
+    expect(next('Alpha Blue', 'indoor')).toBeLessThan(alpha.effect - 0.5);
+    // A name not seen, and the same name outdoors (another team), start at the club's level.
+    expect(next('Alpha Green', 'indoor')).toBe(alpha.effect);
+    expect(next('Alpha Red', 'showcase')).toBe(alpha.effect);
+    // Each event's outing is still a side of its own (§51.4): one name, two events, two sides.
+    const two = fitRatings([...games, game('q2', 'Alpha Red', 'Bravo', 1, 0, 'indoor')]).clubs.get('alpha')!;
+    expect(two.sides.filter((s) => s.teams[0] === 'Alpha Red')).toHaveLength(2);
+    // With no such term a later outing starts at the club's level, as before §61.
+    const off = { ...DEFAULT_PARAMS, lambdaTeam: 0 };
+    const flat = fitSeason(games, resolver, noPriors, off);
+    expect(predictStrength(flat, noPriors, game('q2', 'Alpha Red', 'Delta', 0, 0, 'indoor'), 'Alpha Red', resolver)).toBe(flat.u16.clubs.get('alpha')!.effect);
+  });
+
   it('expects more of the best of more teams, by less each time', () => {
     expect(expectedBest(1)).toBe(0);
     expect(expectedBest(2)).toBeCloseTo(1 / Math.sqrt(Math.PI), 3);
@@ -300,7 +326,7 @@ describe('the age-up prior', () => {
     clubs: new Map(
       Object.entries(effects).map(([c, effect]) => [
         c,
-        { club: c, attached: true, program: 0, effect, rating: effect, depth: 1, games: 5, events: ['e'], sides: [] },
+        { club: c, attached: true, program: 0, effect, rating: effect, depth: 1, teams: new Map(), games: 5, events: ['e'], sides: [] },
       ]),
     ),
   });

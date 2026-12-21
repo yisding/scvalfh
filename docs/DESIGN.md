@@ -8675,3 +8675,84 @@ Each on the same test, alone or beside depth. None moved the lines in one direct
   alone, 2.21 against 2.32). Left out on purpose: it would pay a club for attending (§51.1).
 - **§53's weights again**, beside depth (`lambdaProgram` 1, `lambdaClub` 5, `lambdaSide` 0.5 and 2, `festivalWeight` 0
   and 1): none worth a point, so they stay.
+
+## 61. The national club rating: a named team across events (2026-12-21)
+
+Owner ask, 2026-12-21, on §60: "Should showcase and indoor matches all be treated separately? Look at the numbers."
+Since §51.4 each team of each showcase or indoor event is a side of its own, tied to its club and to nothing else: "WC
+Eagles Red" at one qualifier and "WC Eagles Red" at the next were two sides that shared only the club. The numbers say
+that is right against the club and wrong against the team's own earlier events. **No page shows the rating** still.
+
+### 61.1 The numbers
+
+**Do a club's teams differ from each other, lastingly?** Each side's deviation from its club's effect, 2024-25 and
+2025-26, sides of four games or more (3,060; 1,290 of them carry a name the club used at another event that season),
+paired with the club's sides at its other events:
+
+| Pairs of one club's sides at two events | Same team name | Another name |
+|---|---|---|
+| Both outdoor | r = 0.42 (172 pairs) | −0.17 (626) |
+| Both indoor | 0.22 (862) | −0.17 (5,462) |
+| One indoor, one outdoor | 0.17 (616) | −0.09 (5,822) |
+
+A named team carries part of its level to its next event, more outdoors than indoors, and little across surfaces. (The
+negative figures are what deviations from a shared average do.)
+
+**What grouping predicts best?** The forward-chain test (§53.1) with a side defined each way, §60's model otherwise,
+predicting a showcase or indoor game from the club's effect:
+
+| A side is | Championships 2024-25 | 2025-26 | Showcases, three seasons | Indoor | All |
+|---|---|---|---|---|---|
+| each team of each event (§51.4) | 72.0%, 2.265 | 76.8%, 2.169 | 69.8 / 63.1 / 67.5% | 62.8%, 3.185 | 65.1%, 2.913 |
+| a club's teams at one event, together | 71.3%, 2.324 | 74.2%, 2.231 | 68.9 / 63.0 / 67.3% | 62.1%, 3.191 | 64.3%, 2.927 |
+| a club's outdoor teams, and its indoor teams | 72.3%, 2.333 | 75.8%, 2.207 | 63.0 / 61.8 / 67.0% | 62.8%, 3.184 | 64.4%, 2.926 |
+| every team but the championship side, together | 71.3%, 2.338 | 75.8%, 2.186 | 65.6 / 62.7 / 66.3% | 62.7%, 3.169 | 64.5%, 2.909 |
+| the club, championship side included | 63.8%, 2.817 | 69.5%, 2.585 | 62.0 / 61.2 / 60.0% | 58.9%, 3.284 | 60.5%, 3.049 |
+
+Every pooling costs the championships, and the last, one side per club, costs eight points: a club's showcase and indoor
+teams are not its championship side (§51.4 stands), nor each other. But one team under one name is one team:
+
+### 61.2 The change
+
+A side at a showcase or indoor event is now **one outing of a named team**: the club, the age group, the surface
+(outdoor for a showcase, indoor for an indoor event or festival) and the team's name, letter case folded
+(`SideKey.team`). The named team has a level of its own, pulled toward 0 with `lambdaTeam` 1 (one game's weight), that
+every outing shares; each outing keeps its own deviation as before (`lambdaSide`). A side's strength is program +
+age-group effect + its team's level + its own deviation. Championship sides and teams no club claims have no such
+term, and a club's depth, effect and rating are read as in §60. `predictStrength` gives a showcase or indoor game the
+club's effect plus the team's level when the team has played before that season; a new name starts at the club's level.
+
+A partial link, not one side per name: the correlations of 61.1 are 0.2 to 0.4, and rosters change under a name (§51.4).
+
+### 61.3 What it does to the forward-chain test
+
+| | §60 | With named teams |
+|---|---|---|
+| 2024-25 championships | 72.0% of 575, 2.265 | 73.0%, 2.251 |
+| 2025-26 championships | 76.8% of 685, 2.169 | 76.8%, 2.135 |
+| 2024-25 showcases | 69.8% of 305, 2.530 | 68.2%, 2.563 |
+| 2025-26 showcases | 63.1% of 1,060, 2.724 | 62.1%, 2.690 |
+| 2026-27 showcases | 67.5% of 588, 2.550 | 67.5%, 2.563 |
+| 2024-25 indoor | 61.1% of 1,132, 3.215 | 66.1%, 3.046 |
+| 2025-26 indoor | 64.0% of 2,186, 3.165 | 66.3%, 3.091 |
+| 2026-27 indoor | 59.9% of 187, 3.240 | 65.2%, 3.201 |
+| All seasons, all events | 65.1% of 7,116, 2.913 | 66.5%, 2.850 |
+
+The gain is indoors, where a club's teams meet the same field at qualifier after qualifier: 3.4 points of winners over
+3,505 decisive games (about four times what chance moves a share that size) and a tenth of a goal, in each of the three
+seasons. Championship margins improve a little in both seasons, because a club's effect is no longer moved by which of
+its named teams an event happened to draw. Showcases are level: few outdoor teams have an earlier outdoor event that
+season to be known from. `tests/club-rating-file.test.ts` holds the indoor gain (two points, 0.05 goals) and the
+championships no worse.
+
+`lambdaTeam` at 0.5, 1, 2 and 4: indoor winners 66.5%, 66.2%, 65.8% and 64.4%; 0.5 costs 2024-25's showcases 0.07 goals,
+so 1. A side's own pull of 2 or 4 beside it (`lambdaSide`) gains a point of championship winners and loses as much margin
+on 2026-27's showcases: left at 1. One team per name across both surfaces predicts the same as per surface (66.5%,
+2.846 overall), so the surfaces stay apart, as 61.1's 0.17 suggests.
+
+### 61.4 What it does to the rating
+
+Little, by design: a club is still rated by its championship side or its effect and depth (§60). In 2025-26 each top
+10 keeps all ten of its clubs, none moving more than a place, and 2026-27's keep eight to ten; see `git diff` of `data/field-hockey/club-rating/`.
+A side's `rating` in the file now includes its named team's level.
+

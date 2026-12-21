@@ -26,6 +26,7 @@
     },
     "minGames": 4,
     "depthSpread": 2,
+    "lambdaTeam": 1,
     "resamples": 200,
     "seed": 20261219
   },
@@ -39,8 +40,8 @@
           "club": "wc-eagles",
           "name": "WC Eagles",
           "state": "PA",
-          "rating": 5.29,
-          "effect": 4.17,
+          "rating": 5.25,
+          "effect": 4.12,
           "depth": 2,
           "range": [
             1,
@@ -60,7 +61,7 @@
               "teams": [
                 "WC Eagles U14 1"
               ],
-              "rating": 5.59,
+              "rating": 5.72,
               "games": 5
             },
             {
@@ -68,7 +69,7 @@
               "teams": [
                 "WC Eagles U14 2"
               ],
-              "rating": 3.62,
+              "rating": 3.51,
               "games": 5
             }
           ]
@@ -78,8 +79,8 @@
           "club": "texas-pride",
           "name": "Texas Pride",
           "state": "TX",
-          "rating": 4.26,
-          "effect": 3.13,
+          "rating": 4,
+          "effect": 2.87,
           "depth": 2,
           "range": [
             2,
@@ -99,7 +100,7 @@
               "teams": [
                 "Texas Pride White"
               ],
-              "rating": 4.63,
+              "rating": 4.75,
               "games": 5
             },
             {
@@ -107,7 +108,7 @@
               "teams": [
                 "Texas Pride Red"
               ],
-              "rating": 4.18,
+              "rating": 4.41,
               "games": 5
             }
           ]
@@ -117,8 +118,8 @@
           "club": "mayhem",
           "name": "Main Line (Mayhem)",
           "state": "PA",
-          "rating": 3.89,
-          "effect": 2.2,
+          "rating": 3.83,
+          "effect": 2.14,
           "depth": 3,
           "range": [
             2,
@@ -138,7 +139,7 @@
               "teams": [
                 "MAYHEM U14 Yellow"
               ],
-              "rating": 3.67,
+              "rating": 3.81,
               "games": 5
             },
             {
@@ -146,7 +147,7 @@
               "teams": [
                 "MAYHEM U14 Black"
               ],
-              "rating": 2.31,
+              "rating": 2.33,
               "games": 5
             },
             {
@@ -154,7 +155,7 @@
               "teams": [
                 "MAYHEM U14 White"
               ],
-              "rating": 1.31,
+              "rating": 1.23,
               "games": 5
             }
           ]
@@ -164,12 +165,12 @@
           "club": "gateway",
           "name": "Gateway FH",
           "state": "MO",
-          "rating": 2.92,
-          "effect": 1.23,
+          "rating": 3.1,
+          "effect": 1.41,
           "depth": 3,
           "range": [
             4,
-            6
+            4
           ],
           "pTop": 1,
           "games": 15,
@@ -185,7 +186,7 @@
               "teams": [
                 "U14 Gateway Red Stripes"
               ],
-              "rating": 2.84,
+              "rating": 3.04,
               "games": 5
             },
             {
@@ -193,7 +194,7 @@
               "teams": [
                 "U14 Gateway Red Stars"
               ],
-              "rating": 1.9,
+              "rating": 2.14,
               "games": 5
             },
             {
@@ -201,7 +202,7 @@
               "teams": [
                 "U14 Gateway White"
               ],
-              "rating": -1.43,
+              "rating": -1.64,
               "games": 5
             }
           ]
@@ -211,14 +212,14 @@
           "club": "freedom-hky",
           "name": "Freedom HKY",
           "state": "MD",
-          "rating": 2.57,
-          "effect": 1.45,
+          "rating": 2.54,
+          "effect": 1.41,
           "depth": 2,
           "range": [
-            4,
-            11
+            5,
+            9
           ],
-          "pTop": 0.88,
+          "pTop": 0.96,
           "games": 15,
           "events": [
             "nif-ocean-city-2026",
@@ -231,7 +232,7 @@
               "teams": [
                 "Freedom HKY Black"
               ],
-              "rating": 2.37,
+              "rating": 2.58,
               "games": 5
             },
             {
@@ -239,7 +240,7 @@
               "teams": [
                 "Freedom HKY U14"
               ],
-              "rating": 1.75,
+              "rating": 1.84,
               "games": 5
             },
             {
@@ -247,24 +248,70 @@
               "teams": [
                 "Freedom HKY Yellow"
               ],
-              "rating": 1.24,
+              "rating": 1.14,
               "games": 5
             }
           ]
         },
         {
           "rank": 6,
-          "club": "agh",
-          "name": "AGH Field Hockey Club",
-          "state": "CT",
-          "rating": 2.57,
-          "effect": 1.44,
+          "club": "warhawks",
+          "name": "Warhawks",
+          "state": "MD",
+          "rating": 2.47,
+          "effect": 1.34,
           "depth": 2,
           "range": [
             5,
-            12
+            10
           ],
-          "pTop": 0.84,
+          "pTop": 0.93,
+          "games": 15,
+          "events": [
+            "nif-ocean-city-2026",
+            "shootingstar-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "nif-ocean-city-2026",
+              "teams": [
+                "Warhawks U14 Black"
+              ],
+              "rating": 2.59,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2026",
+              "teams": [
+                "Warhawks U14 Black"
+              ],
+              "rating": 1.14,
+              "games": 5
+            },
+            {
+              "event": "nif-ocean-city-2026",
+              "teams": [
+                "Warhawks U14 Grey"
+              ],
+              "rating": 0.18,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "club": "agh",
+          "name": "AGH Field Hockey Club",
+          "state": "CT",
+          "rating": 2.46,
+          "effect": 1.33,
+          "depth": 2,
+          "range": [
+            5,
+            11
+          ],
+          "pTop": 0.86,
           "games": 10,
           "events": [
             "national-hockey-festival-2026"
@@ -278,7 +325,7 @@
               "teams": [
                 "AGH U14 1"
               ],
-              "rating": 4.36,
+              "rating": 4.75,
               "games": 5
             },
             {
@@ -286,24 +333,24 @@
               "teams": [
                 "AGH U14 2"
               ],
-              "rating": 0.53,
+              "rating": 0.5,
               "games": 5
             }
           ]
         },
         {
-          "rank": 7,
+          "rank": 8,
           "club": "high-styx",
           "name": "High Styx",
           "state": "PA",
-          "rating": 2.54,
-          "effect": 0.85,
+          "rating": 2.35,
+          "effect": 0.66,
           "depth": 3,
           "range": [
-            5,
-            9
+            6,
+            11
           ],
-          "pTop": 0.95,
+          "pTop": 0.82,
           "games": 20,
           "events": [
             "nif-ocean-city-2026",
@@ -316,7 +363,7 @@
               "teams": [
                 "High Styx Rain"
               ],
-              "rating": 1.6,
+              "rating": 1.7,
               "games": 5
             },
             {
@@ -324,7 +371,7 @@
               "teams": [
                 "High Styx Lightning"
               ],
-              "rating": 0.83,
+              "rating": 0.76,
               "games": 5
             },
             {
@@ -332,7 +379,7 @@
               "teams": [
                 "High Styx U14"
               ],
-              "rating": 0.46,
+              "rating": 0.28,
               "games": 5
             },
             {
@@ -340,180 +387,24 @@
               "teams": [
                 "High Styx Storm"
               ],
-              "rating": 0.05,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 8,
-          "club": "washington-wolves",
-          "name": "Washington Wolves",
-          "state": "MD",
-          "rating": 2.52,
-          "effect": 2.52,
-          "depth": 1,
-          "range": [
-            5,
-            10
-          ],
-          "pTop": 0.91,
-          "games": 5,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Washington Wolves U14"
-              ],
-              "rating": 4.24,
+              "rating": -0.33,
               "games": 5
             }
           ]
         },
         {
           "rank": 9,
-          "club": "warhawks",
-          "name": "Warhawks",
-          "state": "MD",
-          "rating": 2.42,
-          "effect": 1.29,
-          "depth": 2,
-          "range": [
-            5,
-            12
-          ],
-          "pTop": 0.82,
-          "games": 15,
-          "events": [
-            "nif-ocean-city-2026",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "Warhawks U14 Black"
-              ],
-              "rating": 2.43,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Warhawks U14 Black"
-              ],
-              "rating": 1.21,
-              "games": 5
-            },
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "Warhawks U14 Grey"
-              ],
-              "rating": 0.41,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 10,
-          "club": "shore-byrds",
-          "name": "Shore Byrds",
-          "state": "DE",
-          "rating": 2.2,
-          "effect": 1.07,
-          "depth": 2,
-          "range": [
-            8,
-            15
-          ],
-          "pTop": 0.47,
-          "games": 15,
-          "events": [
-            "nif-ocean-city-2026",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "Shore Byrds Orioles"
-              ],
-              "rating": 2.19,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Shore Byrd U14"
-              ],
-              "rating": 1.58,
-              "games": 5
-            },
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "Shore Byrds Herons"
-              ],
-              "rating": -0.26,
-              "games": 5
-            }
-          ]
-        }
-      ],
-      "contenders": [
-        {
-          "rank": 11,
-          "club": "spirit-of-usa",
-          "name": "Spirit of USA",
-          "state": "NJ",
-          "rating": 2.13,
-          "effect": 2.13,
-          "depth": 1,
-          "range": [
-            8,
-            16
-          ],
-          "pTop": 0.38,
-          "games": 5,
-          "events": [
-            "national-hockey-festival-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "national-hockey-festival-2026",
-              "teams": [
-                "Spirit of USA"
-              ],
-              "rating": 1.16,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 12,
           "club": "bull-city",
           "name": "Bull City",
           "state": "NC",
-          "rating": 2.13,
-          "effect": 2.13,
+          "rating": 2.24,
+          "effect": 2.24,
           "depth": 1,
           "range": [
-            9,
-            14
+            7,
+            12
           ],
-          "pTop": 0.29,
+          "pTop": 0.74,
           "games": 5,
           "events": [
             "shootingstar-2026"
@@ -527,77 +418,164 @@
               "teams": [
                 "BULL CITY U14 Black"
               ],
-              "rating": 1.47,
+              "rating": 1.37,
               "games": 5
             }
           ]
         },
         {
-          "rank": 13,
-          "club": "north-east-elite",
-          "name": "North East Elite",
-          "state": "NH",
-          "rating": 2.04,
-          "effect": 0.91,
+          "rank": 10,
+          "club": "windy-city",
+          "name": "Windy City",
+          "state": "IL",
+          "rating": 2.2,
+          "effect": 1.07,
           "depth": 2,
           "range": [
-            10,
-            18
+            7,
+            13
           ],
-          "pTop": 0.16,
+          "pTop": 0.64,
           "games": 10,
           "events": [
-            "shootingstar-2026"
+            "national-hockey-festival-2026"
           ],
           "flags": [
             "one-event"
           ],
           "sides": [
             {
-              "event": "shootingstar-2026",
+              "event": "national-hockey-festival-2026",
               "teams": [
-                "NEE GOLD U14"
+                "Windy City Spark"
               ],
-              "rating": 1.98,
+              "rating": 0.17,
               "games": 5
             },
             {
-              "event": "shootingstar-2026",
+              "event": "national-hockey-festival-2026",
               "teams": [
-                "NEE U14 BLACK"
+                "Windy City Blaze"
               ],
-              "rating": 0.32,
+              "rating": -0.74,
+              "games": 5
+            }
+          ]
+        }
+      ],
+      "contenders": [
+        {
+          "rank": 11,
+          "club": "spirit-of-usa",
+          "name": "Spirit of USA",
+          "state": "NJ",
+          "rating": 2.15,
+          "effect": 2.15,
+          "depth": 1,
+          "range": [
+            8,
+            14
+          ],
+          "pTop": 0.42,
+          "games": 5,
+          "events": [
+            "national-hockey-festival-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "Spirit of USA"
+              ],
+              "rating": 1.09,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 12,
+          "club": "ifhck",
+          "name": "IFHCK",
+          "state": "KY",
+          "rating": 2.12,
+          "effect": 1,
+          "depth": 2,
+          "range": [
+            8,
+            15
+          ],
+          "pTop": 0.33,
+          "games": 10,
+          "events": [
+            "national-hockey-festival-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "IFHCK Ice"
+              ],
+              "rating": 1.29,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "IFHCK Fire"
+              ],
+              "rating": 0,
               "games": 5
             }
           ]
         },
         {
           "rank": 14,
-          "club": "focus",
-          "name": "Focus FH",
-          "state": "VA",
-          "rating": 1.94,
-          "effect": 1.94,
-          "depth": 1,
+          "club": "shore-byrds",
+          "name": "Shore Byrds",
+          "state": "DE",
+          "rating": 2.01,
+          "effect": 0.88,
+          "depth": 2,
           "range": [
             10,
-            19
+            16
           ],
-          "pTop": 0.13,
-          "games": 5,
+          "pTop": 0.14,
+          "games": 15,
           "events": [
+            "nif-ocean-city-2026",
             "shootingstar-2026"
           ],
-          "flags": [
-            "one-event"
-          ],
+          "flags": [],
           "sides": [
+            {
+              "event": "nif-ocean-city-2026",
+              "teams": [
+                "Shore Byrds Orioles"
+              ],
+              "rating": 2.38,
+              "games": 5
+            },
             {
               "event": "shootingstar-2026",
               "teams": [
-                "Focus White"
+                "Shore Byrd U14"
               ],
-              "rating": 2.16,
+              "rating": 1.6,
+              "games": 5
+            },
+            {
+              "event": "nif-ocean-city-2026",
+              "teams": [
+                "Shore Byrds Herons"
+              ],
+              "rating": -0.77,
               "games": 5
             }
           ]
@@ -614,8 +592,8 @@
           "club": "wc-eagles",
           "name": "WC Eagles",
           "state": "PA",
-          "rating": 5.93,
-          "effect": 3.87,
+          "rating": 5.94,
+          "effect": 3.88,
           "depth": 4,
           "range": [
             1,
@@ -635,7 +613,7 @@
               "teams": [
                 "WC Eagles U16 1"
               ],
-              "rating": 4.92,
+              "rating": 5.03,
               "games": 5
             },
             {
@@ -643,7 +621,7 @@
               "teams": [
                 "WC Eagles U16 3"
               ],
-              "rating": 4.71,
+              "rating": 4.68,
               "games": 5
             },
             {
@@ -651,7 +629,7 @@
               "teams": [
                 "WC Eagles U16 2"
               ],
-              "rating": 4.31,
+              "rating": 4.35,
               "games": 5
             },
             {
@@ -659,7 +637,7 @@
               "teams": [
                 "WC Eagles U16 4"
               ],
-              "rating": 2.34,
+              "rating": 2.03,
               "games": 5
             }
           ]
@@ -669,12 +647,12 @@
           "club": "next-level-pa",
           "name": "Next Level (PA)",
           "state": "PA",
-          "rating": 4.04,
-          "effect": 2.91,
+          "rating": 4.14,
+          "effect": 3.01,
           "depth": 2,
           "range": [
             2,
-            3
+            2
           ],
           "pTop": 1,
           "games": 13,
@@ -689,7 +667,7 @@
               "teams": [
                 "Next Level (PA) U16 Maize"
               ],
-              "rating": 3.99,
+              "rating": 4.27,
               "games": 3
             },
             {
@@ -697,7 +675,7 @@
               "teams": [
                 "Next Level Maize (PA)"
               ],
-              "rating": 3.07,
+              "rating": 3.12,
               "games": 5
             },
             {
@@ -705,87 +683,24 @@
               "teams": [
                 "Next Level Blue (PA)"
               ],
-              "rating": 0.74,
+              "rating": 0.59,
               "games": 5
             }
           ]
         },
         {
           "rank": 3,
-          "club": "electric-surge",
-          "name": "Electric Surge",
-          "state": "PA",
-          "rating": 3.53,
-          "effect": 1.84,
-          "depth": 3,
-          "range": [
-            3,
-            7
-          ],
-          "pTop": 0.99,
-          "games": 20,
-          "events": [
-            "nitq-collegeville-2027",
-            "nitq-ithaca-2027",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nitq-collegeville-2027",
-              "teams": [
-                "Electric Surge"
-              ],
-              "rating": 4.31,
-              "games": 3
-            },
-            {
-              "event": "nitq-ithaca-2027",
-              "teams": [
-                "Electric Surge"
-              ],
-              "rating": 2.92,
-              "games": 4
-            },
-            {
-              "event": "nitq-ithaca-2027",
-              "teams": [
-                "Electric Surge Blizzard"
-              ],
-              "rating": 2.62,
-              "games": 4
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Electric Surge U16"
-              ],
-              "rating": 2.02,
-              "games": 5
-            },
-            {
-              "event": "nitq-ithaca-2027",
-              "teams": [
-                "Electric Surge Ice"
-              ],
-              "rating": -1.54,
-              "games": 4
-            }
-          ]
-        },
-        {
-          "rank": 4,
           "club": "spirit-of-usa",
           "name": "Spirit of USA",
           "state": "NJ",
-          "rating": 3.53,
-          "effect": 1.83,
+          "rating": 3.57,
+          "effect": 1.88,
           "depth": 3,
           "range": [
-            2,
-            7
+            3,
+            5
           ],
-          "pTop": 0.99,
+          "pTop": 1,
           "games": 17,
           "events": [
             "national-hockey-festival-2026",
@@ -798,7 +713,7 @@
               "teams": [
                 "Spirit of USA 1"
               ],
-              "rating": 3.21,
+              "rating": 3.19,
               "games": 4
             },
             {
@@ -806,7 +721,7 @@
               "teams": [
                 "Spirit of USA 3"
               ],
-              "rating": 3.15,
+              "rating": 3.17,
               "games": 4
             },
             {
@@ -814,7 +729,7 @@
               "teams": [
                 "Spirit of USA"
               ],
-              "rating": 1.52,
+              "rating": 1.55,
               "games": 5
             },
             {
@@ -822,86 +737,24 @@
               "teams": [
                 "Spirit of USA 2"
               ],
-              "rating": -1.87,
+              "rating": -2.22,
               "games": 4
             }
           ]
         },
         {
-          "rank": 5,
-          "club": "pa-revolution",
-          "name": "PA Revolution",
-          "state": "PA",
+          "rank": 4,
+          "club": "texas-pride",
+          "name": "Texas Pride",
+          "state": "TX",
           "rating": 3.49,
           "effect": 1.8,
           "depth": 3,
           "range": [
             3,
-            7
+            5
           ],
           "pTop": 1,
-          "games": 19,
-          "events": [
-            "nitq-collegeville-2027",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Pa Revs U16 2"
-              ],
-              "rating": 3.65,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Pa Revs U16 Pink"
-              ],
-              "rating": 3.24,
-              "games": 5
-            },
-            {
-              "event": "nitq-collegeville-2027",
-              "teams": [
-                "Pa Revs Ignite"
-              ],
-              "rating": 2.04,
-              "games": 3
-            },
-            {
-              "event": "nitq-collegeville-2027",
-              "teams": [
-                "Pa Revs Garnet"
-              ],
-              "rating": 0.94,
-              "games": 3
-            },
-            {
-              "event": "nitq-collegeville-2027",
-              "teams": [
-                "Pa Revs Titanium"
-              ],
-              "rating": 0.24,
-              "games": 3
-            }
-          ]
-        },
-        {
-          "rank": 6,
-          "club": "texas-pride",
-          "name": "Texas Pride",
-          "state": "TX",
-          "rating": 3.32,
-          "effect": 1.62,
-          "depth": 3,
-          "range": [
-            3,
-            8
-          ],
-          "pTop": 0.97,
           "games": 26,
           "events": [
             "national-hockey-festival-2026",
@@ -914,7 +767,7 @@
               "teams": [
                 "Texas Pride Red"
               ],
-              "rating": 2.76,
+              "rating": 2.98,
               "games": 5
             },
             {
@@ -922,7 +775,7 @@
               "teams": [
                 "Texas Pride Red"
               ],
-              "rating": 2.24,
+              "rating": 2.38,
               "games": 4
             },
             {
@@ -930,7 +783,7 @@
               "teams": [
                 "Texas Pride Blue"
               ],
-              "rating": 1.2,
+              "rating": 1.08,
               "games": 5
             },
             {
@@ -938,7 +791,7 @@
               "teams": [
                 "Texas Pride White"
               ],
-              "rating": 0.93,
+              "rating": 1.06,
               "games": 4
             },
             {
@@ -946,7 +799,7 @@
               "teams": [
                 "Texas Pride White"
               ],
-              "rating": 0.68,
+              "rating": 0.75,
               "games": 5
             },
             {
@@ -954,63 +807,86 @@
               "teams": [
                 "Texas Pride Blue"
               ],
-              "rating": 0.49,
+              "rating": 0.46,
               "games": 3
             }
           ]
         },
         {
-          "rank": 7,
-          "club": "relentless",
-          "name": "Relentless Field Hockey",
-          "state": "VA",
-          "rating": 3.07,
-          "effect": 1.94,
-          "depth": 2,
+          "rank": 5,
+          "club": "pa-revolution",
+          "name": "PA Revolution",
+          "state": "PA",
+          "rating": 3.24,
+          "effect": 1.55,
+          "depth": 3,
           "range": [
-            5,
-            14
+            4,
+            9
           ],
-          "pTop": 0.76,
-          "games": 10,
+          "pTop": 0.97,
+          "games": 19,
           "events": [
+            "nitq-collegeville-2027",
             "shootingstar-2026"
           ],
-          "flags": [
-            "one-event"
-          ],
+          "flags": [],
           "sides": [
             {
               "event": "shootingstar-2026",
               "teams": [
-                "Relentless U16 Blaze"
+                "Pa Revs U16 2"
               ],
-              "rating": 2.6,
+              "rating": 3.63,
               "games": 5
             },
             {
               "event": "shootingstar-2026",
               "teams": [
-                "Relentless U16 Flame"
+                "Pa Revs U16 Pink"
               ],
-              "rating": 2.07,
+              "rating": 3.29,
               "games": 5
+            },
+            {
+              "event": "nitq-collegeville-2027",
+              "teams": [
+                "Pa Revs Ignite"
+              ],
+              "rating": 2.02,
+              "games": 3
+            },
+            {
+              "event": "nitq-collegeville-2027",
+              "teams": [
+                "Pa Revs Garnet"
+              ],
+              "rating": 0.64,
+              "games": 3
+            },
+            {
+              "event": "nitq-collegeville-2027",
+              "teams": [
+                "Pa Revs Titanium"
+              ],
+              "rating": 0.06,
+              "games": 3
             }
           ]
         },
         {
-          "rank": 8,
+          "rank": 6,
           "club": "mayhem",
           "name": "Main Line (Mayhem)",
           "state": "PA",
-          "rating": 3.03,
-          "effect": 1.34,
+          "rating": 3.17,
+          "effect": 1.48,
           "depth": 3,
           "range": [
-            6,
-            14
+            4,
+            10
           ],
-          "pTop": 0.68,
+          "pTop": 0.92,
           "games": 28,
           "events": [
             "nitq-collegeville-2027",
@@ -1024,7 +900,7 @@
               "teams": [
                 "MAYHEM Blizzard"
               ],
-              "rating": 2.46,
+              "rating": 2.66,
               "games": 3
             },
             {
@@ -1032,7 +908,7 @@
               "teams": [
                 "MAYHEM Thunder"
               ],
-              "rating": 2.14,
+              "rating": 2.2,
               "games": 4
             },
             {
@@ -1040,7 +916,7 @@
               "teams": [
                 "MAYHEM U16 Black"
               ],
-              "rating": 1.7,
+              "rating": 1.77,
               "games": 5
             },
             {
@@ -1048,7 +924,7 @@
               "teams": [
                 "MAYHEM U16 Yellow"
               ],
-              "rating": 0.94,
+              "rating": 1,
               "games": 5
             },
             {
@@ -1056,7 +932,7 @@
               "teams": [
                 "MAYHEM U16 White"
               ],
-              "rating": 0.68,
+              "rating": 0.61,
               "games": 5
             },
             {
@@ -1064,7 +940,7 @@
               "teams": [
                 "MAYHEM Blaze"
               ],
-              "rating": 0.49,
+              "rating": 0.44,
               "games": 3
             },
             {
@@ -1072,24 +948,87 @@
               "teams": [
                 "MAYHEM Tempest"
               ],
-              "rating": -0.76,
+              "rating": -1.06,
               "games": 3
             }
           ]
         },
         {
-          "rank": 9,
+          "rank": 7,
+          "club": "electric-surge",
+          "name": "Electric Surge",
+          "state": "PA",
+          "rating": 3.15,
+          "effect": 1.46,
+          "depth": 3,
+          "range": [
+            5,
+            11
+          ],
+          "pTop": 0.87,
+          "games": 20,
+          "events": [
+            "nitq-collegeville-2027",
+            "nitq-ithaca-2027",
+            "shootingstar-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "nitq-collegeville-2027",
+              "teams": [
+                "Electric Surge"
+              ],
+              "rating": 4.49,
+              "games": 3
+            },
+            {
+              "event": "nitq-ithaca-2027",
+              "teams": [
+                "Electric Surge"
+              ],
+              "rating": 3.29,
+              "games": 4
+            },
+            {
+              "event": "nitq-ithaca-2027",
+              "teams": [
+                "Electric Surge Blizzard"
+              ],
+              "rating": 2.68,
+              "games": 4
+            },
+            {
+              "event": "shootingstar-2026",
+              "teams": [
+                "Electric Surge U16"
+              ],
+              "rating": 2.01,
+              "games": 5
+            },
+            {
+              "event": "nitq-ithaca-2027",
+              "teams": [
+                "Electric Surge Ice"
+              ],
+              "rating": -2.1,
+              "games": 4
+            }
+          ]
+        },
+        {
+          "rank": 8,
           "club": "agh",
           "name": "AGH Field Hockey Club",
           "state": "CT",
-          "rating": 2.97,
-          "effect": 1.28,
+          "rating": 3.11,
+          "effect": 1.42,
           "depth": 3,
           "range": [
-            7,
-            13
+            5,
+            10
           ],
-          "pTop": 0.65,
+          "pTop": 0.92,
           "games": 15,
           "events": [
             "national-hockey-festival-2026"
@@ -1103,7 +1042,7 @@
               "teams": [
                 "AGH U16 1"
               ],
-              "rating": 2.57,
+              "rating": 2.8,
               "games": 5
             },
             {
@@ -1111,7 +1050,7 @@
               "teams": [
                 "AGH U16 3"
               ],
-              "rating": 0.72,
+              "rating": 0.64,
               "games": 5
             },
             {
@@ -1119,24 +1058,24 @@
               "teams": [
                 "AGH U16 2"
               ],
-              "rating": 0.49,
+              "rating": 0.57,
               "games": 5
             }
           ]
         },
         {
-          "rank": 10,
-          "club": "focus",
-          "name": "Focus FH",
+          "rank": 9,
+          "club": "relentless",
+          "name": "Relentless Field Hockey",
           "state": "VA",
-          "rating": 2.9,
-          "effect": 1.77,
+          "rating": 2.93,
+          "effect": 1.8,
           "depth": 2,
           "range": [
             7,
-            15
+            14
           ],
-          "pTop": 0.57,
+          "pTop": 0.54,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -1148,36 +1087,34 @@
             {
               "event": "shootingstar-2026",
               "teams": [
-                "Focus Magenta"
+                "Relentless U16 Blaze"
               ],
-              "rating": 1.69,
+              "rating": 2.72,
               "games": 5
             },
             {
               "event": "shootingstar-2026",
               "teams": [
-                "Focus Pink"
+                "Relentless U16 Flame"
               ],
-              "rating": 1.59,
+              "rating": 1.87,
               "games": 5
             }
           ]
-        }
-      ],
-      "contenders": [
+        },
         {
-          "rank": 11,
+          "rank": 10,
           "club": "warhawks",
           "name": "Warhawks",
           "state": "MD",
-          "rating": 2.83,
-          "effect": 1.71,
+          "rating": 2.89,
+          "effect": 1.76,
           "depth": 2,
           "range": [
             6,
-            19
+            15
           ],
-          "pTop": 0.42,
+          "pTop": 0.49,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -1191,7 +1128,7 @@
               "teams": [
                 "Warhawks U16 Red"
               ],
-              "rating": 2.42,
+              "rating": 2.49,
               "games": 5
             },
             {
@@ -1199,24 +1136,26 @@
               "teams": [
                 "Warhawks U16 Black"
               ],
-              "rating": 0.58,
+              "rating": 0.5,
               "games": 5
             }
           ]
-        },
+        }
+      ],
+      "contenders": [
         {
-          "rank": 12,
+          "rank": 11,
           "club": "windy-city",
           "name": "Windy City",
           "state": "IL",
-          "rating": 2.83,
-          "effect": 1.7,
+          "rating": 2.89,
+          "effect": 1.76,
           "depth": 2,
           "range": [
-            9,
-            17
+            8,
+            14
           ],
-          "pTop": 0.26,
+          "pTop": 0.37,
           "games": 17,
           "events": [
             "national-hockey-festival-2026",
@@ -1229,7 +1168,7 @@
               "teams": [
                 "Windy City Blizzard"
               ],
-              "rating": 3.16,
+              "rating": 3.43,
               "games": 4
             },
             {
@@ -1237,7 +1176,7 @@
               "teams": [
                 "Windy City Frost"
               ],
-              "rating": 2.05,
+              "rating": 2.23,
               "games": 3
             },
             {
@@ -1245,7 +1184,7 @@
               "teams": [
                 "Windy City Flame"
               ],
-              "rating": 1.49,
+              "rating": 1.6,
               "games": 5
             },
             {
@@ -1253,24 +1192,24 @@
               "teams": [
                 "Windy City Inferno"
               ],
-              "rating": 1.08,
+              "rating": 1.07,
               "games": 5
             }
           ]
         },
         {
-          "rank": 13,
-          "club": "horizon",
-          "name": "Horizon",
-          "state": "PA",
-          "rating": 2.8,
-          "effect": 1.67,
+          "rank": 12,
+          "club": "focus",
+          "name": "Focus FH",
+          "state": "VA",
+          "rating": 2.88,
+          "effect": 1.75,
           "depth": 2,
           "range": [
             8,
-            17
+            14
           ],
-          "pTop": 0.31,
+          "pTop": 0.5,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -1282,34 +1221,34 @@
             {
               "event": "shootingstar-2026",
               "teams": [
-                "Horizon U16 Flash"
+                "Focus Magenta"
               ],
-              "rating": 2.46,
+              "rating": 1.65,
               "games": 5
             },
             {
               "event": "shootingstar-2026",
               "teams": [
-                "Horizon U16 Fire"
+                "Focus Pink"
               ],
-              "rating": 1.2,
+              "rating": 1.48,
               "games": 5
             }
           ]
         },
         {
-          "rank": 14,
+          "rank": 13,
           "club": "north-east-elite",
           "name": "North East Elite",
           "state": "NH",
           "rating": 2.8,
-          "effect": 0.47,
+          "effect": 0.48,
           "depth": 5,
           "range": [
             9,
-            16
+            15
           ],
-          "pTop": 0.25,
+          "pTop": 0.21,
           "games": 25,
           "events": [
             "shootingstar-2026"
@@ -1323,7 +1262,7 @@
               "teams": [
                 "NEE U16 BLACK"
               ],
-              "rating": 1.11,
+              "rating": 1.17,
               "games": 5
             },
             {
@@ -1331,7 +1270,7 @@
               "teams": [
                 "NEE GOLD U16"
               ],
-              "rating": 1.01,
+              "rating": 1.08,
               "games": 5
             },
             {
@@ -1339,7 +1278,7 @@
               "teams": [
                 "NEE U16 SILVER"
               ],
-              "rating": 0.62,
+              "rating": 0.41,
               "games": 5
             },
             {
@@ -1347,7 +1286,7 @@
               "teams": [
                 "NEE U16 GREEN"
               ],
-              "rating": 0.42,
+              "rating": 0.3,
               "games": 5
             },
             {
@@ -1355,7 +1294,69 @@
               "teams": [
                 "NEE U16 WHITE"
               ],
-              "rating": -1.35,
+              "rating": -1.67,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "ifhck",
+          "name": "IFHCK",
+          "state": "KY",
+          "rating": 2.74,
+          "effect": 1.05,
+          "depth": 3,
+          "range": [
+            9,
+            16
+          ],
+          "pTop": 0.2,
+          "games": 21,
+          "events": [
+            "national-hockey-festival-2026",
+            "nitq-brighton-2027"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "nitq-brighton-2027",
+              "teams": [
+                "IFHCK Spirit"
+              ],
+              "rating": 2.59,
+              "games": 3
+            },
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "IFHCK Phoenix"
+              ],
+              "rating": 1.48,
+              "games": 5
+            },
+            {
+              "event": "nitq-brighton-2027",
+              "teams": [
+                "IFHCK Phoenix"
+              ],
+              "rating": 1.11,
+              "games": 4
+            },
+            {
+              "event": "nitq-brighton-2027",
+              "teams": [
+                "IFHCK Pegasus"
+              ],
+              "rating": 0.1,
+              "games": 4
+            },
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "IFHCK Spirit"
+              ],
+              "rating": -1.54,
               "games": 5
             }
           ]
@@ -1372,12 +1373,12 @@
           "club": "spirit-of-usa",
           "name": "Spirit of USA",
           "state": "NJ",
-          "rating": 4.41,
-          "effect": 2.71,
+          "rating": 4.18,
+          "effect": 2.48,
           "depth": 3,
           "range": [
             1,
-            1
+            2
           ],
           "pTop": 1,
           "games": 17,
@@ -1392,7 +1393,7 @@
               "teams": [
                 "Spirit of USA 2"
               ],
-              "rating": 4.59,
+              "rating": 4.73,
               "games": 4
             },
             {
@@ -1400,7 +1401,7 @@
               "teams": [
                 "Spirit of USA 1"
               ],
-              "rating": 3.15,
+              "rating": 3.34,
               "games": 4
             },
             {
@@ -1408,7 +1409,7 @@
               "teams": [
                 "Spirit of USA 3"
               ],
-              "rating": 3.02,
+              "rating": 2.85,
               "games": 4
             },
             {
@@ -1416,70 +1417,47 @@
               "teams": [
                 "Spirit of USA U19"
               ],
-              "rating": 1.7,
+              "rating": 1.41,
               "games": 5
             }
           ]
         },
         {
           "rank": 2,
-          "club": "windy-city",
-          "name": "Windy City",
-          "state": "IL",
-          "rating": 3.8,
-          "effect": 2.11,
-          "depth": 3,
+          "club": "wc-eagles",
+          "name": "WC Eagles",
+          "state": "PA",
+          "rating": 3.92,
+          "effect": 2.79,
+          "depth": 2,
           "range": [
-            2,
-            4
+            1,
+            3
           ],
           "pTop": 1,
-          "games": 20,
+          "games": 10,
           "events": [
-            "national-hockey-festival-2026",
-            "nitq-brighton-2027"
+            "shootingstar-2026"
           ],
-          "flags": [],
+          "flags": [
+            "one-event"
+          ],
           "sides": [
             {
-              "event": "national-hockey-festival-2026",
+              "event": "shootingstar-2026",
               "teams": [
-                "Windy City Fire"
+                "WC Eagles U19 2"
               ],
-              "rating": 3.47,
+              "rating": 2.34,
               "games": 5
             },
             {
-              "event": "nitq-brighton-2027",
+              "event": "shootingstar-2026",
               "teams": [
-                "Windy City Freeze"
+                "WC Eagles U19 1"
               ],
-              "rating": 2.6,
-              "games": 4
-            },
-            {
-              "event": "nitq-brighton-2027",
-              "teams": [
-                "Windy City Flame"
-              ],
-              "rating": 2.52,
-              "games": 3
-            },
-            {
-              "event": "national-hockey-festival-2026",
-              "teams": [
-                "Windy City Storm"
-              ],
-              "rating": 1.8,
+              "rating": -2.12,
               "games": 5
-            },
-            {
-              "event": "nitq-brighton-2027",
-              "teams": [
-                "Windy City Ice"
-              ],
-              "rating": 1.39,
-              "games": 3
             }
           ]
         },
@@ -1488,8 +1466,8 @@
           "club": "texas-pride",
           "name": "Texas Pride",
           "state": "TX",
-          "rating": 3.72,
-          "effect": 2.03,
+          "rating": 3.76,
+          "effect": 2.07,
           "depth": 3,
           "range": [
             2,
@@ -1508,7 +1486,7 @@
               "teams": [
                 "Texas Pride Red"
               ],
-              "rating": 3.77,
+              "rating": 4.02,
               "games": 3
             },
             {
@@ -1516,7 +1494,7 @@
               "teams": [
                 "Texas Pride Blue"
               ],
-              "rating": 3.15,
+              "rating": 3.35,
               "games": 3
             },
             {
@@ -1524,7 +1502,7 @@
               "teams": [
                 "Texas Pride Red"
               ],
-              "rating": 1.46,
+              "rating": 1.51,
               "games": 5
             },
             {
@@ -1532,24 +1510,86 @@
               "teams": [
                 "Texas Pride White"
               ],
-              "rating": -0.77,
+              "rating": -1.18,
               "games": 3
             }
           ]
         },
         {
           "rank": 4,
+          "club": "windy-city",
+          "name": "Windy City",
+          "state": "IL",
+          "rating": 3.71,
+          "effect": 2.01,
+          "depth": 3,
+          "range": [
+            2,
+            5
+          ],
+          "pTop": 1,
+          "games": 20,
+          "events": [
+            "national-hockey-festival-2026",
+            "nitq-brighton-2027"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "Windy City Fire"
+              ],
+              "rating": 3.66,
+              "games": 5
+            },
+            {
+              "event": "nitq-brighton-2027",
+              "teams": [
+                "Windy City Freeze"
+              ],
+              "rating": 2.51,
+              "games": 4
+            },
+            {
+              "event": "nitq-brighton-2027",
+              "teams": [
+                "Windy City Flame"
+              ],
+              "rating": 2.47,
+              "games": 3
+            },
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "Windy City Storm"
+              ],
+              "rating": 1.76,
+              "games": 5
+            },
+            {
+              "event": "nitq-brighton-2027",
+              "teams": [
+                "Windy City Ice"
+              ],
+              "rating": 1.17,
+              "games": 3
+            }
+          ]
+        },
+        {
+          "rank": 5,
           "club": "next-level-pa",
           "name": "Next Level (PA)",
           "state": "PA",
-          "rating": 3.53,
-          "effect": 3.53,
+          "rating": 3.42,
+          "effect": 3.42,
           "depth": 1,
           "range": [
-            3,
-            8
+            4,
+            7
           ],
-          "pTop": 0.97,
+          "pTop": 1,
           "games": 8,
           "events": [
             "nitq-collegeville-2027",
@@ -1562,7 +1602,7 @@
               "teams": [
                 "Next Level PA"
               ],
-              "rating": 5.08,
+              "rating": 5.21,
               "games": 3
             },
             {
@@ -1570,24 +1610,24 @@
               "teams": [
                 "Next Level U19 (PA)"
               ],
-              "rating": 3.1,
+              "rating": 2.91,
               "games": 5
             }
           ]
         },
         {
-          "rank": 5,
+          "rank": 6,
           "club": "mayhem",
           "name": "Main Line (Mayhem)",
           "state": "PA",
-          "rating": 3.38,
-          "effect": 1.69,
+          "rating": 3.4,
+          "effect": 1.71,
           "depth": 3,
           "range": [
-            3,
-            9
+            4,
+            7
           ],
-          "pTop": 0.98,
+          "pTop": 1,
           "games": 22,
           "events": [
             "nitq-collegeville-2027",
@@ -1601,7 +1641,7 @@
               "teams": [
                 "MAYHEM Fusion"
               ],
-              "rating": 3.28,
+              "rating": 3.44,
               "games": 3
             },
             {
@@ -1609,7 +1649,7 @@
               "teams": [
                 "MAYHEM Force"
               ],
-              "rating": 3.02,
+              "rating": 3.16,
               "games": 3
             },
             {
@@ -1617,7 +1657,7 @@
               "teams": [
                 "MAYHEM Firecrackers"
               ],
-              "rating": 1.94,
+              "rating": 1.9,
               "games": 3
             },
             {
@@ -1625,7 +1665,7 @@
               "teams": [
                 "MAYHEM U19 Black"
               ],
-              "rating": 1.45,
+              "rating": 1.4,
               "games": 5
             },
             {
@@ -1633,7 +1673,7 @@
               "teams": [
                 "MAYHEM Rage"
               ],
-              "rating": 0.56,
+              "rating": 0.43,
               "games": 4
             },
             {
@@ -1641,24 +1681,24 @@
               "teams": [
                 "MAYHEM Fever"
               ],
-              "rating": -0.33,
+              "rating": -0.56,
               "games": 4
             }
           ]
         },
         {
-          "rank": 6,
+          "rank": 7,
           "club": "nj-grit",
           "name": "NJ Grit FHC",
           "state": "NJ",
-          "rating": 3.25,
-          "effect": 2.12,
+          "rating": 3.03,
+          "effect": 1.9,
           "depth": 2,
           "range": [
-            4,
+            6,
             9
           ],
-          "pTop": 0.95,
+          "pTop": 0.97,
           "games": 13,
           "events": [
             "nitq-ithaca-2027",
@@ -1671,7 +1711,7 @@
               "teams": [
                 "NJ GRIT U19 Sapphire"
               ],
-              "rating": 3.13,
+              "rating": 3.39,
               "games": 4
             },
             {
@@ -1679,7 +1719,7 @@
               "teams": [
                 "NJ GRIT U19 Tanzanite"
               ],
-              "rating": 2.32,
+              "rating": 2.29,
               "games": 4
             },
             {
@@ -1687,152 +1727,13 @@
               "teams": [
                 "NJ GRIT U19 SAPPHIRE"
               ],
-              "rating": 2.18,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 7,
-          "club": "wc-eagles",
-          "name": "WC Eagles",
-          "state": "PA",
-          "rating": 3.23,
-          "effect": 2.1,
-          "depth": 2,
-          "range": [
-            4,
-            8
-          ],
-          "pTop": 0.99,
-          "games": 10,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "WC Eagles U19 2"
-              ],
-              "rating": 2.16,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "WC Eagles U19 1"
-              ],
-              "rating": -1.86,
+              "rating": 2.02,
               "games": 5
             }
           ]
         },
         {
           "rank": 8,
-          "club": "electric-surge",
-          "name": "Electric Surge",
-          "state": "PA",
-          "rating": 3.1,
-          "effect": 1.97,
-          "depth": 2,
-          "range": [
-            5,
-            12
-          ],
-          "pTop": 0.77,
-          "games": 13,
-          "events": [
-            "nitq-ithaca-2027",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nitq-ithaca-2027",
-              "teams": [
-                "Surge Orange"
-              ],
-              "rating": 4.54,
-              "games": 4
-            },
-            {
-              "event": "nitq-ithaca-2027",
-              "teams": [
-                "Surge Black"
-              ],
-              "rating": 2.12,
-              "games": 4
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Electric Surge U19"
-              ],
-              "rating": -0.03,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 9,
-          "club": "pa-revolution",
-          "name": "PA Revolution",
-          "state": "PA",
-          "rating": 2.93,
-          "effect": 1.8,
-          "depth": 2,
-          "range": [
-            6,
-            14
-          ],
-          "pTop": 0.68,
-          "games": 16,
-          "events": [
-            "nitq-collegeville-2027",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nitq-collegeville-2027",
-              "teams": [
-                "Pa Revs Graphite"
-              ],
-              "rating": 2.28,
-              "games": 3
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Pa Revs U19 Green"
-              ],
-              "rating": 2.05,
-              "games": 5
-            },
-            {
-              "event": "nitq-collegeville-2027",
-              "teams": [
-                "Pa Revs Coral"
-              ],
-              "rating": 1.51,
-              "games": 3
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Pa Revs U19 Copper"
-              ],
-              "rating": 0.89,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 10,
           "club": "bull-city",
           "name": "Bull City",
           "state": "NC",
@@ -1840,10 +1741,10 @@
           "effect": 1.73,
           "depth": 2,
           "range": [
-            8,
-            12
+            7,
+            10
           ],
-          "pTop": 0.65,
+          "pTop": 0.96,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -1857,7 +1758,7 @@
               "teams": [
                 "BULL CITY U19 Black"
               ],
-              "rating": 2.84,
+              "rating": 2.78,
               "games": 5
             },
             {
@@ -1865,7 +1766,107 @@
               "teams": [
                 "BULL CITY BRONZE U19"
               ],
-              "rating": 0.54,
+              "rating": 0.56,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 9,
+          "club": "pa-revolution",
+          "name": "PA Revolution",
+          "state": "PA",
+          "rating": 2.77,
+          "effect": 1.64,
+          "depth": 2,
+          "range": [
+            7,
+            12
+          ],
+          "pTop": 0.74,
+          "games": 16,
+          "events": [
+            "nitq-collegeville-2027",
+            "shootingstar-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "nitq-collegeville-2027",
+              "teams": [
+                "Pa Revs Graphite"
+              ],
+              "rating": 2.32,
+              "games": 3
+            },
+            {
+              "event": "shootingstar-2026",
+              "teams": [
+                "Pa Revs U19 Green"
+              ],
+              "rating": 2.02,
+              "games": 5
+            },
+            {
+              "event": "nitq-collegeville-2027",
+              "teams": [
+                "Pa Revs Coral"
+              ],
+              "rating": 1.38,
+              "games": 3
+            },
+            {
+              "event": "shootingstar-2026",
+              "teams": [
+                "Pa Revs U19 Copper"
+              ],
+              "rating": 0.85,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "electric-surge",
+          "name": "Electric Surge",
+          "state": "PA",
+          "rating": 2.77,
+          "effect": 1.64,
+          "depth": 2,
+          "range": [
+            8,
+            12
+          ],
+          "pTop": 0.73,
+          "games": 13,
+          "events": [
+            "nitq-ithaca-2027",
+            "shootingstar-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "nitq-ithaca-2027",
+              "teams": [
+                "Surge Orange"
+              ],
+              "rating": 4.73,
+              "games": 4
+            },
+            {
+              "event": "nitq-ithaca-2027",
+              "teams": [
+                "Surge Black"
+              ],
+              "rating": 2.03,
+              "games": 4
+            },
+            {
+              "event": "shootingstar-2026",
+              "teams": [
+                "Electric Surge U19"
+              ],
+              "rating": -0.39,
               "games": 5
             }
           ]
@@ -1874,17 +1875,63 @@
       "contenders": [
         {
           "rank": 11,
+          "club": "ifhck",
+          "name": "IFHCK",
+          "state": "KY",
+          "rating": 2.48,
+          "effect": 1.35,
+          "depth": 2,
+          "range": [
+            10,
+            17
+          ],
+          "pTop": 0.24,
+          "games": 11,
+          "events": [
+            "national-hockey-festival-2026",
+            "nitq-brighton-2027"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "nitq-brighton-2027",
+              "teams": [
+                "IFHCK THUNDER"
+              ],
+              "rating": 1.94,
+              "games": 3
+            },
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "IFHCK Warriors"
+              ],
+              "rating": 1.46,
+              "games": 5
+            },
+            {
+              "event": "nitq-brighton-2027",
+              "teams": [
+                "IFHCK WARRIORS"
+              ],
+              "rating": 0.87,
+              "games": 3
+            }
+          ]
+        },
+        {
+          "rank": 12,
           "club": "fh-life",
           "name": "FH Life",
           "state": "OH",
-          "rating": 2.7,
-          "effect": 1.01,
+          "rating": 2.38,
+          "effect": 0.69,
           "depth": 3,
           "range": [
-            9,
-            17
+            10,
+            19
           ],
-          "pTop": 0.35,
+          "pTop": 0.13,
           "games": 15,
           "events": [
             "national-hockey-festival-2026",
@@ -1897,7 +1944,7 @@
               "teams": [
                 "FHL U19 Red"
               ],
-              "rating": 2.4,
+              "rating": 2.47,
               "games": 3
             },
             {
@@ -1905,7 +1952,7 @@
               "teams": [
                 "FHL U19 Blue"
               ],
-              "rating": 2.29,
+              "rating": 2.3,
               "games": 4
             },
             {
@@ -1913,7 +1960,7 @@
               "teams": [
                 "FHL"
               ],
-              "rating": 1.29,
+              "rating": 1.08,
               "games": 5
             },
             {
@@ -1921,39 +1968,71 @@
               "teams": [
                 "FHL U19 White"
               ],
-              "rating": -0.68,
+              "rating": -1.02,
               "games": 3
             }
           ]
         },
         {
-          "rank": 12,
-          "club": "focus",
-          "name": "Focus FH",
-          "state": "VA",
-          "rating": 2.63,
-          "effect": 2.63,
-          "depth": 1,
+          "rank": 14,
+          "club": "new-heights",
+          "name": "New Heights",
+          "state": "NJ",
+          "rating": 2.32,
+          "effect": 1.19,
+          "depth": 2,
           "range": [
-            9,
-            19
+            10,
+            22
           ],
-          "pTop": 0.31,
-          "games": 5,
+          "pTop": 0.1,
+          "games": 19,
           "events": [
-            "shootingstar-2026"
+            "national-hockey-festival-2026",
+            "nitq-collegeville-2027",
+            "nitq-ithaca-2027"
           ],
-          "flags": [
-            "one-event"
-          ],
+          "flags": [],
           "sides": [
             {
-              "event": "shootingstar-2026",
+              "event": "national-hockey-festival-2026",
               "teams": [
-                "Focus Black"
+                "New Heights U19 Red"
               ],
-              "rating": 4.03,
+              "rating": 2.55,
               "games": 5
+            },
+            {
+              "event": "nitq-collegeville-2027",
+              "teams": [
+                "New Heights U19 Red"
+              ],
+              "rating": 1.95,
+              "games": 3
+            },
+            {
+              "event": "nitq-ithaca-2027",
+              "teams": [
+                "New Heights U19 Black"
+              ],
+              "rating": 0.96,
+              "games": 4
+            },
+            {
+              "event": "nitq-collegeville-2027",
+              "teams": [
+                "New Heights U19 White"
+              ],
+              "rating": 0.43,
+              "games": 3
+            },
+            {
+              "event": "nitq-ithaca-2027",
+              "teams": [
+                "New Heights U19 Blue"
+              ],
+              "rating": -0.65,
+              "games": 4
             }
           ]
         }
