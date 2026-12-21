@@ -1,7 +1,8 @@
 /**
  * The 2026 Regional Club Championships of Regions 3 to 10, kept as inputs to a national club rating only
  * (data/field-hockey/ranking-results/, DESIGN §50, DATA-SOURCES §1.16e): every file is the capture list's, validates
- * and holds what USA Field Hockey's pages state; the site never reads or imports the folder.
+ * and holds what USA Field Hockey's pages state; the site reads the folder at build time and never imports it (DESIGN
+ * §58).
  */
 
 import { readdirSync, readFileSync } from 'node:fs';
@@ -15,7 +16,7 @@ import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS } from '../scripts/lib/nitq-editions
 import { RANKING_TM_EDITIONS, rccEdition } from '../scripts/lib/ranking-results-editions';
 import { RATED_EVENTS } from '../scripts/lib/club-rating/events';
 import { HISTORY_RATED_EVENTS, HISTORY_TM_EDITIONS } from '../scripts/lib/rating-history-editions';
-import { RANKING_RESULTS_DIR, readRankingEditions } from '../scripts/lib/ranking-results';
+import { RANKING_RESULTS_DIR, readRankingEditions } from '../lib/past-results/ranking-results';
 import { REPO } from './helpers';
 
 const all = readRankingEditions(REPO);
@@ -219,7 +220,10 @@ describe('the 2024-25 events (scripts/lib/rating-history-editions.ts)', () => {
   });
 });
 
-describe('read by scripts, never by the site', () => {
+describe('read at build time, never imported (DESIGN §58)', () => {
+  // Since DESIGN §58 the site prints these editions (lib/tournaments/archive.ts): read with node:fs from the project
+  // folder during the build's prerender, as data/field-hockey/past-results is, never bundled. What this holds: no
+  // module imports a file of the folder, and the site reaches the folder through one reader alone.
   function* sourceFiles(dir: string): Generator<string> {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, e.name);
@@ -227,11 +231,37 @@ describe('read by scripts, never by the site', () => {
       else if (/\.(ts|tsx|mts|js|mjs)$/.test(e.name)) yield p;
     }
   }
+  /** An import, re-export, import() or require naming a file of the folder, or a glob over data/. */
+  const IMPORT = /(?:\bfrom|\bimport|\bimport\s*\(|\brequire\s*\()\s*['"`][^'"`]*ranking-results\/[^'"`]*['"`]|\bimport\.meta\.glob/;
+  const site = ['app', 'components', 'lib'].flatMap((r) => [...sourceFiles(path.join(REPO, r))]);
 
-  it('no module of the site names the folder or its reader', () => {
-    const files = ['app', 'components', 'lib'].flatMap((r) => [...sourceFiles(path.join(REPO, r))]);
-    expect(files.length).toBeGreaterThan(300);
-    const offenders = files.filter((f) => /ranking-results/.test(readFileSync(f, 'utf8')));
+  it('no module of the site or the scripts imports a file of the folder', () => {
+    expect(IMPORT.test("import x from '../../data/field-hockey/ranking-results/ncc-2025.json';")).toBe(true);
+    expect(IMPORT.test('const x = await import(`../data/field-hockey/ranking-results/${id}.json`);')).toBe(true);
+    expect(IMPORT.test("import { getRankingEditions } from '../past-results/ranking-results';")).toBe(false);
+    const files = [...site, ...sourceFiles(path.join(REPO, 'scripts'))];
+    expect(site.length).toBeGreaterThan(300);
+    const offenders = files.filter((f) =>
+      readFileSync(f, 'utf8')
+        .split('\n')
+        .some((line) => IMPORT.test(line)),
+    );
     expect(offenders).toEqual([]);
+  });
+
+  it('the site reads the folder through lib/past-results/ranking-results.ts alone, and only the archive module calls it', () => {
+    const rel = (f: string) => path.relative(REPO, f);
+    const code = (f: string) => readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+    expect(site.filter((f) => /readdirSync|readFileSync/.test(code(f)) && /RANKING_RESULTS_DIR|ranking-results/.test(code(f))).map(rel)).toEqual([
+      'lib/past-results/ranking-results.ts',
+    ]);
+    expect(site.filter((f) => /\bgetRankingEditions\(/.test(code(f))).map(rel).sort()).toEqual([
+      'lib/past-results/ranking-results.ts',
+      'lib/tournaments/archive.ts',
+    ]);
+  });
+
+  it('reads nothing on the Worker or outside a project folder', () => {
+    expect(readRankingEditions(path.join(REPO, 'tests'))).toEqual([]);
   });
 });

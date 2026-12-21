@@ -12,7 +12,7 @@ import path from 'node:path';
 
 import { FestivalFileSchema } from '../../../lib/festival/festival-schema';
 import { PastEditionSchema, type PastEdition } from '../../../lib/past-results/schema';
-import { RANKING_RESULTS_DIR } from '../ranking-results';
+import { RANKING_RESULTS_DIR } from '../../../lib/past-results/ranking-results';
 import { RATED_EVENTS, seasonOf, type RatedEvent, type RatedEventRole, type RatingAge } from './events';
 
 export interface RatedGame {

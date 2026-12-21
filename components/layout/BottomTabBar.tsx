@@ -2,7 +2,7 @@ import { getFetchedAt, getScoresLandingDate } from '../../lib/data';
 import { formatStamp } from '../../lib/format';
 import { HOME_IS_CLUB_SEASON, homeExact } from '../../lib/home';
 import { LEAGUE_IDS } from '../../lib/leagues';
-import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../lib/sports/current';
+import { HAS_FESTIVAL } from '../../lib/sports/current';
 import type { LeagueId, TeamSlug } from '../../lib/types';
 
 import MoreMenu, { type MoreMenuLink } from './MoreMenu';
@@ -86,10 +86,8 @@ export const MORE_LINKS: readonly MoreMenuLink[] = [
   { href: '/leaders', label: NAV_LABELS.leaders },
   { href: '/jv', label: NAV_LABELS.jv },
   { href: ARCHIVE_PATH, label: NAV_LABELS.history },
-  // Every tournament this site has pages for (DESIGN §57): one row to the index, in place of a row per event.
+  // Every tournament this site has pages for, last season's results among them (DESIGN §57, §58): one row to the index.
   ...(HAS_FESTIVAL ? [{ href: '/tournaments', label: 'Tournaments' }] : []),
-  // Last season's club results (DESIGN §44).
-  ...(HAS_CLUB_RESULTS ? [{ href: '/club-results', label: 'Club results' }] : []),
   { href: '/about', label: NAV_LABELS.about },
   { href: DATA_CORRECTIONS_URL, label: NAV_LABELS.report, external: true },
 ];

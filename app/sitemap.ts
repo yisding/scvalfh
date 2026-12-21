@@ -39,10 +39,10 @@ import {
 } from '../lib/festival/festival';
 import { UPCOMING_EVENTS, type UpcomingEventId } from '../lib/festival/upcoming-events';
 import { TOURNAMENTS_PATH, seriesPath, type TournamentEdition } from '../lib/tournaments/registry';
+import { isArchiveEdition } from '../lib/tournaments/archive';
 import { builtEditions, builtSeries } from '../lib/tournaments/tournaments';
 import { HOME_IS_CLUB_SEASON } from '../lib/home';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_RESULTS, HAS_RECRUITING } from '../lib/sports/current';
-import { getPastEditions } from '../lib/past-results/past-results';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_RECRUITING } from '../lib/sports/current';
 import { dayParams } from '../components/club-season/day-view';
 import { ageGroupParams, leagueEntries, roundParams, teamParams } from '../components/club-season/league-view';
 import { ARCHIVE_PATH } from '../lib/season';
@@ -249,22 +249,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
     : [];
 
-  // The tournaments (DESIGN §57): the index, then each series with pages, its page and each of its editions': a
+  // The tournaments (DESIGN §57, §58): the index, then each series with pages, its page and each of its editions': a
   // live-family edition's hub, schedule and club index, then one page per division, club and team (DESIGN §35, §37,
   // §49.8, §54); the NITQ season hub; an announced event's one page (DESIGN §38), stamped with the day its facts were
-  // last read. A series page and the index take the latest of their editions' stamps. Every other build has none.
+  // last read; an archived edition's page and its divisions'. A series page and the index take the latest of their editions' stamps. Every other build has none.
   const liveStamp = (key: FestivalKey) => new Date(getFestival(key).fetchedAt);
   const liveClubsStamp = (key: FestivalKey) => new Date(Math.max(liveStamp(key).getTime(), Date.parse(getFestivalClubsFile(key).checkedOn)));
   const nitqStamp = new Date(Math.max(0, ...nitqSites().map((s) => Date.parse(s.file.fetchedAt))));
   const editionStamp = (e: TournamentEdition): Date =>
-    e.kind === 'season'
-      ? nitqStamp
-      : e.state === 'announced'
-        ? new Date(UPCOMING_EVENTS[e.upcomingId as UpcomingEventId].checkedOn)
-        : liveClubsStamp(e.festivalKey as FestivalKey);
+    isArchiveEdition(e)
+      ? new Date(e.file.capturedOn)
+      : e.kind === 'season'
+        ? nitqStamp
+        : e.state === 'announced'
+          ? new Date(UPCOMING_EVENTS[e.upcomingId as UpcomingEventId].checkedOn)
+          : liveClubsStamp(e.festivalKey as FestivalKey);
   const latest = (dates: readonly Date[]) => new Date(Math.max(0, ...dates.map((d) => d.getTime())));
   const editions = builtEditions();
   const editionRoutes = (e: TournamentEdition): MetadataRoute.Sitemap => {
+    // An archived edition (DESIGN §44, §58): its page and each division's, stamped with the day its results were read.
+    // Finished events do not change: monthly.
+    if (isArchiveEdition(e)) {
+      const read = new Date(e.file.capturedOn);
+      return [
+        { url: url(e.path), lastModified: read, changeFrequency: 'monthly' as const, priority: 0.4 },
+        ...e.file.divisions.map((d) => ({ url: url(`${e.path}/${d.slug}`), lastModified: read, changeFrequency: 'monthly' as const, priority: 0.3 })),
+      ];
+    }
     if (e.kind === 'season' || e.state === 'announced') {
       return [{ url: url(e.path), lastModified: editionStamp(e), changeFrequency: e.kind === 'season' ? ('hourly' as const) : ('weekly' as const), priority: 0.6 }];
     }
@@ -309,30 +320,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ]
       : [];
 
-  // Last season's club results (DESIGN §44): the hub, each edition and each division, stamped with the day its results
-  // were read (the hub the latest). Finished events do not change: monthly.
-  const pastEditions = HAS_CLUB_RESULTS ? getPastEditions() : [];
-  const pastRoutes: MetadataRoute.Sitemap =
-    pastEditions.length > 0
-      ? [
-          {
-            url: url('/club-results'),
-            lastModified: new Date(pastEditions.map((e) => e.capturedOn).sort().at(-1)!),
-            changeFrequency: 'monthly' as const,
-            priority: 0.5,
-          },
-          ...pastEditions.flatMap((e) => [
-            { url: url(`/club-results/${e.id}`), lastModified: new Date(e.capturedOn), changeFrequency: 'monthly' as const, priority: 0.4 },
-            ...e.divisions.map((d) => ({
-              url: url(`/club-results/${e.id}/${d.slug}`),
-              lastModified: new Date(e.capturedOn),
-              changeFrequency: 'monthly' as const,
-              priority: 0.3,
-            })),
-          ]),
-        ]
-      : [];
-
   // The NCVA league's pages (DESIGN §41): none outside the volleyball build (leagueEntries() is []).
   const leagueStamp = (season: string, key: string) =>
     new Date(leagues.find((e) => e.season === season && e.info.key === key)!.file.fetchedAt);
@@ -373,7 +360,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...eventRoutes,
-    ...pastRoutes,
     ...leagueRoutes,
     ...tournamentRoutes,
     ...teamRoutes,

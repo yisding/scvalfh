@@ -1,67 +1,62 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { buildDivisionView, divisionHref, editionHref } from '../../../../components/past-results/past-results-view';
-import LocalTeamList from '../../../../components/past-results/LocalTeamList';
-import PastGameList from '../../../../components/past-results/PastGameList';
-import PastPoolTable from '../../../../components/past-results/PastPoolTable';
-import TeamTieLinks from '../../../../components/past-results/TeamTieLinks';
-import PageHeader from '../../../../components/layout/PageHeader';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../../../components/layout/site';
-import ExternalLink from '../../../../components/ui/ExternalLink';
-import SectionHeader from '../../../../components/ui/SectionHeader';
-import { plural } from '../../../../components/words/plural';
-import { getPastDivision, getPastEditions } from '../../../../lib/past-results/past-results';
-import { HAS_CLUB_RESULTS } from '../../../../lib/sports/current';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
+import ExternalLink from '../../ui/ExternalLink';
+import SectionHeader from '../../ui/SectionHeader';
+import { plural } from '../../words/plural';
+import { HAS_CLUB_RESULTS } from '../../../lib/sports/current';
+import type { ArchiveEdition } from '../../../lib/tournaments/archive';
+import { buildDivisionView, divisionHref } from '../past-results-view';
+import LocalTeamList from '../LocalTeamList';
+import PastGameList from '../PastGameList';
+import PastPoolTable from '../PastPoolTable';
+import TeamTieLinks from '../TeamTieLinks';
+import ArchiveChrome from './ArchiveChrome';
 
 /**
- * /club-results/[edition]/[division] — one division of a finished edition (DESIGN §44): its champion and any other
- * place the source states, the teams of clubs on this site, the pool tables (each row its team's anchor, the target
- * of a club page's link), the teams in no table, and every game by day.
+ * One division of an archived edition, /tournaments/<series>/<edition>/<division> (DESIGN §44, §58): its champion and
+ * any other place the source states, the teams of clubs on this site, the pool tables (each row its team's anchor, the
+ * target of a club page's link), the teams in no table, every game by day, and the rosters a source published (DESIGN
+ * §45). Rendered by app/tournaments/[series]/[edition]/[division]/page.tsx for an archive edition.
  *
  * Heading outline: h1 → h2 the clubs' teams (when any) → h2 Pools (→ h3 per pool) → h2 Teams (teams in no pool table,
- * when any) → h2 Games (→ h3 per day) → h2 Rosters (when any were published, DESIGN §45; → h3 per team, its anchor the
- * target of a club page's "Roster" link). Every division is prerendered (`dynamicParams = false`); field hockey's alone.
- * Takes the root OG card. No client component: the game rows' names are in-page links.
+ * when any) → h2 Games (→ h3 per day) → h2 Rosters (when any were published; → h3 per team, its anchor the target of a
+ * club page's "Roster" link). Field hockey's alone. Takes the root OG card. No client component: the game rows' names
+ * are in-page links.
  */
-export const dynamicParams = false;
 
-export function generateStaticParams(): { edition: string; division: string }[] {
-  if (!HAS_CLUB_RESULTS) return [];
-  return getPastEditions().flatMap((e) => e.divisions.map((d) => ({ edition: e.id, division: d.slug })));
-}
-
-export async function generateMetadata({ params }: PageProps<'/club-results/[edition]/[division]'>): Promise<Metadata> {
-  const { edition, division } = await params;
-  const found = HAS_CLUB_RESULTS ? getPastDivision(edition, division) : undefined;
-  if (!found) return { title: 'Page not found' };
-  const { edition: e, division: d } = found;
+export function archiveDivisionMetadata(edition: ArchiveEdition, slug: string): Metadata {
+  const e = edition.file;
+  const d = e.divisions.find((x) => x.slug === slug);
+  if (!d) return { title: 'Division not found' };
   const title = `${d.name} · ${e.name}`;
   const parts = [plural(d.teams.length, 'team')];
   if (d.pools.length > 0) parts.push(plural(d.pools.length, 'pool'));
   if (d.games.length > 0) parts.push(plural(d.games.length, 'game'));
   const description = `${d.name} results of the ${e.name}: ${parts.join(', ')}, as ${e.organizer} published them. Unofficial.`;
+  const url = divisionHref(e, d);
   return {
     title,
     description,
-    alternates: { canonical: divisionHref(e, d) },
-    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url: divisionHref(e, d) },
+    alternates: { canonical: url },
+    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url },
   };
 }
 
-export default async function Page({ params }: PageProps<'/club-results/[edition]/[division]'>) {
+export function ArchiveDivisionPage({ edition, division }: { edition: ArchiveEdition; division: string }) {
   if (!HAS_CLUB_RESULTS) notFound();
-  const { edition, division } = await params;
-  const found = getPastDivision(edition, division);
+  const found = edition.file.divisions.find((x) => x.slug === division);
   if (!found) notFound();
-  const view = buildDivisionView(found.edition, found.division);
+  const view = buildDivisionView(edition.file, found);
   const { edition: e, division: d } = view;
 
   return (
     <div className="pb-section-lg">
-      <PageHeader
+      <ArchiveChrome
+        edition={edition}
         title={d.name}
+        current={d.slug}
         meta={
           <>
             <span>{e.name}</span>
@@ -82,27 +77,24 @@ export default async function Page({ params }: PageProps<'/club-results/[edition
         <p className="mt-4 mb-0 text-body text-ink-2">The source names no champion for this division.</p>
       )}
       {d.note ? <p className="mt-2 mb-0 max-w-prose text-cell text-ink-2">{d.note}</p> : null}
-      <ul className="sx-linkrow">
-        <li>
-          <Link href={editionHref(e)} prefetch={false} className="sx-action whitespace-normal">
-            {e.name}: every division
-          </Link>
-        </li>
-        {e.resultsUrl ? (
-          <li>
-            <ExternalLink href={e.resultsUrl} className="sx-action whitespace-normal">
-              The results as published
-            </ExternalLink>
-          </li>
-        ) : null}
-        {view.rosters.length > 0 ? (
-          <li>
-            <a href="#rosters" className="sx-action">
-              Rosters
-            </a>
-          </li>
-        ) : null}
-      </ul>
+      {e.resultsUrl || view.rosters.length > 0 ? (
+        <ul className="sx-linkrow">
+          {e.resultsUrl ? (
+            <li>
+              <ExternalLink href={e.resultsUrl} className="sx-action whitespace-normal">
+                The results as published
+              </ExternalLink>
+            </li>
+          ) : null}
+          {view.rosters.length > 0 ? (
+            <li>
+              <a href="#rosters" className="sx-action">
+                Rosters
+              </a>
+            </li>
+          ) : null}
+        </ul>
+      ) : null}
 
       {view.local.length > 0 ? (
         <section aria-labelledby="clubs-teams" className="sx-section">
@@ -212,3 +204,5 @@ export default async function Page({ params }: PageProps<'/club-results/[edition
     </div>
   );
 }
+
+export default ArchiveDivisionPage;

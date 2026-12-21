@@ -23,11 +23,12 @@
  *  - `scores/*.html` = the distinct game dates, `teams/*.html` = the registry slugs (102 since the
  *    LA independents joined, 99 with the Southern California amendment; the snapshot's team
  *    slugs must equal TEAMS, in order);
- *  - the tournaments (field hockey only, DESIGN §57): `tournaments/<series>.html` and
- *    `tournaments/<series>/<edition>.html` for every series and edition with pages (lib/tournaments/registry.ts),
- *    and for each live-family edition its schedule, club index and division pages (`…/<edition>/<page>.html`, the
- *    division slugs of its file), `…/clubs/<club>.html` = its clubs and `…/teams/<team>.html` = its teams, all on
- *    the root OG card;
+ *  - the tournaments (field hockey only, DESIGN §57, §58): `tournaments/<series>.html` and
+ *    `tournaments/<series>/<edition>.html` for every series and edition with pages (lib/tournaments/registry.ts and
+ *    the archive's files, lib/tournaments/archive.ts), for each live-family edition its schedule, club index and
+ *    division pages (`…/<edition>/<page>.html`, the division slugs of its file), `…/clubs/<club>.html` = its clubs
+ *    and `…/teams/<team>.html` = its teams, and for each archived edition its division pages, all on the root OG
+ *    card;
  *  - `clubs/*.html` = the slugs of data/field-hockey/clubs.json, by name (DESIGN §17, SPEC §1.1j2). They come
  *    from `getClubSlugs()`, which reads the file through the bundled import lib/players/clubs.ts validates
  *    at load, not from the working directory: tests/assert-prerender.test.ts runs this script with its cwd
@@ -160,7 +161,6 @@ console.log(
     `clubs ${pagesIn('clubs').length}/${clubSlugs.length}; ` +
     `tournaments ${expected.tournamentSeries.length} series, ${expected.tournamentEditions.length} editions, ` +
     `${expected.tournamentPages.length} edition pages, ${expected.tournamentClubs.length} clubs, ${expected.tournamentTeams.length} teams; ` +
-    `club-results ${pagesIn('club-results').length}/${expected.pastEditions.length} editions, ${expected.pastDivisions.length} divisions; ` +
     `club league ${expected.leagueAgeGroups.length} age groups, ${expected.leagueRounds.length} rounds, ${expected.leagueDays.length} days, ${expected.leagueTeams.length} teams (${leagueChecked} pages hold their data)`,
 );
 if (problems.length) {

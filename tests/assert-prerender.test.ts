@@ -58,8 +58,6 @@ beforeAll(async () => {
     ['freshman', expected.freshmanLeagueIds, false],
     ['freshman/game', expected.freshmanGameParams, false],
     ['clubs', expected.clubSlugs, false],
-    ['club-results', expected.pastEditions, false],
-    ['club-results', expected.pastDivisions, false],
   ];
   for (const [family, params, card] of families) {
     for (const p of params) {
@@ -70,7 +68,7 @@ beforeAll(async () => {
       }
     }
   }
-  // The tournaments' pages (DESIGN §57), nested under tournaments/<series>/<edition>/: each expected path as is.
+  // The tournaments' pages (DESIGN §57, §58: the archive's among them), nested under tournaments/<series>/<edition>/: each expected path as is.
   for (const p of [
     ...expected.tournamentSeries,
     ...expected.tournamentEditions,

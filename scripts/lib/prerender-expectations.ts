@@ -7,7 +7,8 @@
  * The expectations come from the build's INPUT, never from its output: the snapshot (as lib/data.ts
  * loads it), the league config (`lib/leagues.ts`), the team registry (`lib/teams.ts`) and the clubs
  * file (through lib/players/clubs.ts), the tournaments (lib/tournaments/registry.ts and the events' files through
- * lib/festival/festival.ts), and in the volleyball build
+ * lib/festival/festival.ts, and the archive's files of data/field-hockey/past-results and ranking-results, read from the
+ * repository through lib/tournaments/archive.ts), and in the volleyball build
  * the NCVA event files (through lib/ncva/ncva.ts, read as the prerender reads them). Games take their slug (`Game.slug`, lib/game-slug.ts), which
  * tests/game-urls.test.ts holds and both gates' ':' check backs up (a contest id never reaches a path).
  *
@@ -22,6 +23,7 @@ import path from 'node:path';
 import { getClub, getClubSlugs } from '../../lib/players/clubs';
 import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from '../../lib/festival/festival';
 import { seriesPath } from '../../lib/tournaments/registry';
+import { archiveDivisionParams, archiveEditionsOf, type ArchiveEdition } from '../../lib/tournaments/archive';
 import { builtEditions, builtSeries, liveEditions } from '../../lib/tournaments/tournaments';
 import { gameSlug } from '../../lib/game-slug';
 import { gameAliasTable } from '../../lib/game-urls';
@@ -30,6 +32,7 @@ import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../lib/freshman/fresh
 import { LEAGUE_IDS, TOURNAMENT_LEAGUE_IDS } from '../../lib/leagues';
 import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_RECRUITING } from '../../lib/sports/current';
 import { readPastEditions } from '../../lib/past-results/past-results';
+import { readRankingEditions } from '../../lib/past-results/ranking-results';
 import { fromSide, leagueOf, pointsWords, resultsShown, teamPath } from '../../lib/ncva/club-season';
 import { ncvaEvents, pacificDay, type NcvaEventEntry } from '../../lib/ncva/ncva';
 import { TEAMS } from '../../lib/teams';
@@ -55,7 +58,6 @@ const ALL_FIXED_PAGES = [
   'jv',
   'freshman',
   'tournaments',
-  'club-results',
 ] as const;
 
 /**
@@ -77,7 +79,6 @@ export const FIXED_PAGES = ALL_FIXED_PAGES.filter(
     (HAS_CLUB_HUB || p !== 'club-season') &&
     (HAS_CLUB_LEAGUE || p !== 'club-season/your-teams') &&
     (HAS_FESTIVAL || !FESTIVAL_PAGES.includes(p)) &&
-    (HAS_CLUB_RESULTS || p !== 'club-results') &&
     (hasFreshmanLevel() || p !== 'freshman'),
 );
 
@@ -110,8 +111,6 @@ export const SKIPPED_ROUTES: readonly string[] = [
   ...(HAS_CLUB_LEAGUE ? [] : ['/club-season/your-teams']),
   // The tournaments (DESIGN §57): any other build renders the index as a 404 and has no edition, so no params.
   ...(HAS_FESTIVAL ? [] : TOURNAMENT_ROUTES),
-  // Last season's club results (DESIGN §44): field hockey's; any other build renders the hub as a 404 and has no params.
-  ...(HAS_CLUB_RESULTS ? [] : ['/club-results', '/club-results/:edition', '/club-results/:edition/:division']),
   // The NCVA league's pages (DESIGN §41): volleyball's; any other build has no params.
   ...(HAS_CLUB_LEAGUE
     ? []
@@ -144,19 +143,16 @@ export interface ExpectedFamilies {
   /** Every listed freshman game's slug (lib/freshman/freshman.ts): the /freshman/game/[id] family. */
   freshmanGameParams: readonly string[];
   /**
-   * The tournaments (DESIGN §57), as paths without `.html`, from lib/tournaments/registry.ts and the events' files
-   * (through lib/tournaments/tournaments.ts): each series with pages (`tournaments/<series>`), each edition
-   * (`tournaments/<series>/<edition>`), each live-family edition's schedule, club index and divisions
-   * (`…/<edition>/<page>`), clubs and teams; none outside field hockey.
+   * The tournaments (DESIGN §57, §58), as paths without `.html`, from lib/tournaments/registry.ts, the events' files
+   * (through lib/tournaments/tournaments.ts) and the archive's: each series with pages (`tournaments/<series>`), each
+   * edition (`tournaments/<series>/<edition>`), each live-family edition's schedule, club index and divisions and each
+   * archived edition's divisions (`…/<edition>/<page>`), the live editions' clubs and teams; none outside field hockey.
    */
   tournamentSeries: readonly string[];
   tournamentEditions: readonly string[];
   tournamentPages: readonly string[];
   tournamentClubs: readonly string[];
   tournamentTeams: readonly string[];
-  /** /club-results (DESIGN §44): every archived edition (`club-results/<edition>`) and division (`<edition>/<division>`). */
-  pastEditions: readonly string[];
-  pastDivisions: readonly string[];
   /**
    * The NCVA league's pages (DESIGN §41), as paths without `.html`: each age group's
    * (`club-season/<season>/<key>/<age group>`), each round's with public results (`…/<age group>/<round>`) and each
@@ -221,9 +217,6 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     fail(`snapshot tournament leagues [${snapshotTournament.join(', ')}] ≠ TOURNAMENT_LEAGUE_IDS [${tournament.join(', ')}]`);
   }
 
-  // Read from the repository, not the working directory: the gate's own test runs it from a scratch folder.
-  const pastEditions = HAS_CLUB_RESULTS ? readPastEditions(path.resolve(import.meta.dirname, '..', '..')) : [];
-
   return {
     leagueIds: [...LEAGUE_IDS],
     tournament,
@@ -236,27 +229,33 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     freshmanLeagueIds: hasFreshmanLevel() ? [...LEAGUE_IDS] : [],
     freshmanGameParams: getFreshmanGameSlugs(),
     ...tournamentFamilies(),
-    pastEditions: pastEditions.map((e) => e.id),
-    pastDivisions: pastEditions.flatMap((e) => e.divisions.map((d) => `${e.id}/${d.slug}`)),
     ...leagueFamilies(HAS_CLUB_LEAGUE ? ncvaEvents() : []),
   };
 }
 
-/** Every tournament page this build has (DESIGN §57), as paths without `.html`; none outside field hockey. */
-export function tournamentFamilies(): Pick<
-  ExpectedFamilies,
-  'tournamentSeries' | 'tournamentEditions' | 'tournamentPages' | 'tournamentClubs' | 'tournamentTeams'
-> {
+/**
+ * The archive's editions (DESIGN §58), read from the repository, not the working directory: the gate's own test runs
+ * it from a scratch folder. None outside field hockey.
+ */
+export function repositoryArchive(): ArchiveEdition[] {
+  if (!HAS_CLUB_RESULTS || !HAS_FESTIVAL) return [];
+  const root = path.resolve(import.meta.dirname, '..', '..');
+  return archiveEditionsOf(readPastEditions(root), readRankingEditions(root));
+}
+
+/** Every tournament page this build has (DESIGN §57, §58), as paths without `.html`; none outside field hockey. */
+export function tournamentFamilies(
+  archive: readonly ArchiveEdition[] = repositoryArchive(),
+): Pick<ExpectedFamilies, 'tournamentSeries' | 'tournamentEditions' | 'tournamentPages' | 'tournamentClubs' | 'tournamentTeams'> {
   const at = (path: string) => path.slice(1);
   const live = liveEditions();
   return {
-    tournamentSeries: builtSeries().map((s) => at(seriesPath(s.slug))),
-    tournamentEditions: builtEditions().map((e) => at(e.path)),
-    tournamentPages: live.flatMap((e) => [
-      `${at(e.path)}/schedule`,
-      `${at(e.path)}/clubs`,
-      ...festivalDivisionSlugs(e.festivalKey).map((d) => `${at(e.path)}/${d}`),
-    ]),
+    tournamentSeries: builtSeries(archive).map((s) => at(seriesPath(s.slug))),
+    tournamentEditions: builtEditions(archive).map((e) => at(e.path)),
+    tournamentPages: [
+      ...live.flatMap((e) => [`${at(e.path)}/schedule`, `${at(e.path)}/clubs`, ...festivalDivisionSlugs(e.festivalKey).map((d) => `${at(e.path)}/${d}`)]),
+      ...archiveDivisionParams(archive).map((p) => `tournaments/${p.series}/${p.edition}/${p.division}`),
+    ],
     tournamentClubs: live.flatMap((e) => festivalClubSlugs(e.festivalKey).map((c) => `${at(e.path)}/clubs/${c}`)),
     tournamentTeams: live.flatMap((e) => festivalTeamSlugs(e.festivalKey).map((t) => `${at(e.path)}/teams/${t}`)),
   };
@@ -483,17 +482,15 @@ export function makeFamilyChecker(
     // One page per club of data/field-hockey/clubs.json, a club with no tied player included; no OG card (the
     // clubs pages take the root one), so no parity check either.
     family('clubs', expected.clubSlugs, { og: false });
-    // The tournaments (DESIGN §57), all on the root OG card: nested families, checked by full path. An edition's
-    // `schedule` and `clubs` are no division's slug (FESTIVAL_RESERVED_SLUGS), so `…/<edition>/<page>` holds them and
-    // the divisions alone, and `clubs/<club>` and `teams/<team>` are one level deeper.
+    // The tournaments (DESIGN §57, §58), all on the root OG card: nested families, checked by full path. An edition's
+    // `schedule` and `clubs` are no division's slug (FESTIVAL_RESERVED_SLUGS; tests/tournaments-archive.test.ts for an
+    // archived edition's), so `…/<edition>/<page>` holds them and the divisions alone, live and archived, and
+    // `clubs/<club>` and `teams/<team>` are one level deeper.
     nested('tournament series', /^tournaments\/[^/]+$/, expected.tournamentSeries);
     nested('tournament editions', /^tournaments\/[^/]+\/[^/]+$/, expected.tournamentEditions);
     nested('tournament pages', /^tournaments\/[^/]+\/[^/]+\/[^/]+$/, expected.tournamentPages);
     nested('tournament clubs', /^tournaments\/[^/]+\/[^/]+\/clubs\/[^/]+$/, expected.tournamentClubs);
     nested('tournament teams', /^tournaments\/[^/]+\/[^/]+\/teams\/[^/]+$/, expected.tournamentTeams);
-    // Last season's club results (DESIGN §44), on the root OG card: one page per edition, then each edition's divisions.
-    family('club-results', expected.pastEditions, { og: false });
-    nested('club-results divisions', /^club-results\/[^/]+\/[^/]+$/, expected.pastDivisions.map((p) => `club-results/${p}`));
     // The NCVA league's pages (DESIGN §41), all on the root OG card: nested families, checked by full path.
     // `day` is no event's key (lib/ncva/events.ts), so `club-season/<season>/day/<date>` is the day pages' alone.
     nested('club-season age groups', /^club-season\/[^/]+\/(?!day\/)[^/]+\/[^/]+$/, expected.leagueAgeGroups);

@@ -6,18 +6,20 @@ import PageHeader from '../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../layout/site';
 import SectionHeader from '../ui/SectionHeader';
 import { plural } from '../words/plural';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../lib/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_FESTIVAL } from '../../lib/sports/current';
 import { TOURNAMENTS_PATH, seriesPath } from '../../lib/tournaments/registry';
+import { ArchiveIndexSections, MoreResultsSection } from './ArchiveIndexSections';
 import TournamentCrumbs from './TournamentCrumbs';
 import { buildSeriesView, buildTournamentsIndex, type EditionSummary } from './tournaments-view';
 
 /**
- * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2. Plain lists: each
- * edition's name, dates, place and where it stands, a link to its pages. Field hockey's alone: another sport's build
- * renders both as 404s. Take the root OG card. No client component.
+ * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2, §58. Plain lists: each
+ * edition's name, dates, place and where it stands (an archived one its size and champions), a link to its pages.
+ * Field hockey's alone: another sport's build renders both as 404s. Take the root OG card. No client component.
  *
- * Heading outline, index: h1 → h2 Under way or just played → h2 Coming up → h2 Earlier seasons. Series: h1 → h2
- * Editions.
+ * Heading outline, index: h1 → h2 Under way or just played → h2 Coming up → h2 Last season (→ h3 per region → h4 per
+ * edition) → h2 By club → h2 No results found → h2 How these results were gathered → h2 More results (→ h3 per
+ * series). Series: h1 → h2 Editions (→ h3 per edition).
  */
 
 const INDEX_TITLE = 'Tournaments';
@@ -26,13 +28,32 @@ export function tournamentsMetadata(): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
   const view = buildTournamentsIndex();
   const n = view.current.length + view.coming.length;
-  const description = `The club field hockey tournaments this site follows: ${plural(n, 'event')}, with scores, pool tables and clubs from TourneyMachine. Unofficial.`;
+  const parts = [`${plural(n, 'event')} under way or coming, with scores, pool tables and clubs from TourneyMachine`];
+  if (view.lastSeason) parts.push(`last season’s results of ${plural(view.lastSeason.editionCount, 'event')} Northern California club teams played in`);
+  const more = view.more.reduce((k, g) => k + g.editions.length, 0);
+  if (more > 0) parts.push(`${plural(more, 'more edition')} of USA Field Hockey’s events`);
+  const description = `The club field hockey tournaments this site follows: ${parts.join('; ')}. Unofficial.`;
   return {
     title: INDEX_TITLE,
     description,
     alternates: { canonical: TOURNAMENTS_PATH },
     openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: INDEX_TITLE, description, url: TOURNAMENTS_PATH },
   };
+}
+
+function Champions({ champions, name }: { champions: EditionSummary['champions']; name: string }) {
+  if (champions.length === 0) return null;
+  return (
+    <p className="mt-1 mb-0 max-w-prose text-cell text-ink">
+      <span className="font-semibold">{champions.length === 1 ? 'Champion' : 'Champions'}: </span>
+      {champions.map((c, i) => (
+        <span key={c.division}>
+          {i > 0 ? '; ' : null}
+          {champions.length === 1 && c.division === name ? c.team : `${c.division}, ${c.team}`}
+        </span>
+      ))}
+    </p>
+  );
 }
 
 function EditionList({ editions, showName }: { editions: readonly EditionSummary[]; showName: boolean }) {
@@ -42,13 +63,14 @@ function EditionList({ editions, showName }: { editions: readonly EditionSummary
         <li key={e.path} className="min-w-0 border-b border-hairline py-3">
           <h3 className="m-0 text-body font-semibold">
             <Link href={e.path} prefetch={false} className="sx-link">
-              {showName ? e.name : e.edition}
+              {showName ? e.name : e.label}
             </Link>
           </h3>
           <p className="m-0 flex flex-wrap gap-x-3 text-cell text-ink">
-            <span>{e.dates}</span> <span>{e.place}</span>
+            <span>{e.dates}</span> {e.place ? <span>{e.place}</span> : null}
           </p>
           <p className="m-0 text-cell text-ink-2">{e.status}</p>
+          <Champions champions={e.champions} name={e.name} />
         </li>
       ))}
     </ul>
@@ -58,9 +80,35 @@ function EditionList({ editions, showName }: { editions: readonly EditionSummary
 export function TournamentsIndexPage() {
   if (!HAS_FESTIVAL) notFound();
   const view = buildTournamentsIndex();
+  const jumps = [
+    { id: 'current', label: 'Under way' },
+    { id: 'coming', label: 'Coming up' },
+    ...(view.lastSeason ? [{ id: 'last-season', label: 'Last season' }] : []),
+    ...(view.lastSeason && view.lastSeason.clubs.length > 0 ? [{ id: 'by-club', label: 'By club' }] : []),
+    ...(view.more.length > 0 ? [{ id: 'more-results', label: 'More results' }] : []),
+  ];
   return (
     <div className="pb-section-lg">
       <PageHeader title={INDEX_TITLE} meta={<span>Club field hockey events</span>} />
+
+      <nav aria-label="On this page" className="sx-print-hide">
+        <ul className="sx-linkrow">
+          {jumps.map((j) => (
+            <li key={j.id}>
+              <a href={`#${j.id}`} className="sx-action">
+                {j.label}
+              </a>
+            </li>
+          ))}
+          {HAS_CLUB_CALENDAR ? (
+            <li>
+              <Link href={view.calendarPath} prefetch={false} className="sx-action">
+                Club calendar
+              </Link>
+            </li>
+          ) : null}
+        </ul>
+      </nav>
 
       <section aria-labelledby="current" className="sx-section">
         <SectionHeader id="current" kicker="Under way or just played" meta={plural(view.current.length, 'event')} />
@@ -72,27 +120,8 @@ export function TournamentsIndexPage() {
         {view.coming.length > 0 ? <EditionList editions={view.coming} showName /> : <p className="sx-empty">None announced yet.</p>}
       </section>
 
-      {HAS_CLUB_RESULTS || HAS_CLUB_CALENDAR ? (
-        <section aria-labelledby="earlier" className="sx-section">
-          <SectionHeader id="earlier" kicker="Earlier seasons and the calendar" />
-          <ul className="sx-linkrow">
-            {HAS_CLUB_RESULTS ? (
-              <li>
-                <Link href={view.archivePath} prefetch={false} className="sx-action whitespace-normal">
-                  Last season’s results
-                </Link>
-              </li>
-            ) : null}
-            {HAS_CLUB_CALENDAR ? (
-              <li>
-                <Link href={view.calendarPath} prefetch={false} className="sx-action whitespace-normal">
-                  Club calendar
-                </Link>
-              </li>
-            ) : null}
-          </ul>
-        </section>
-      ) : null}
+      {view.lastSeason ? <ArchiveIndexSections view={view.lastSeason} /> : null}
+      {view.more.length > 0 ? <MoreResultsSection groups={view.more} /> : null}
     </div>
   );
 }
@@ -101,7 +130,7 @@ export function seriesMetadata(slug: string): Metadata {
   const view = HAS_FESTIVAL ? buildSeriesView(slug) : undefined;
   if (!view) return { title: 'Page not found' };
   const title = view.series.name;
-  const description = `Every edition of the ${view.series.name} on this site, run by ${view.series.organizer}: ${plural(view.editions.length, 'edition')}, with scores and pool tables from TourneyMachine. Unofficial.`;
+  const description = `Every edition of the ${view.series.name} on this site, run by ${view.series.organizer}: ${plural(view.editions.length, 'edition')}, with scores and pool tables. Unofficial.`;
   const url = seriesPath(slug);
   return { title, description, alternates: { canonical: url }, openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url } };
 }

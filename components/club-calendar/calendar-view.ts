@@ -88,7 +88,7 @@ export interface CalendarEventRow {
   links: CalendarLink[];
   /**
    * Results on this site (DESIGN §44): the archived edition this entry is ("Results"), or the last edition of the
-   * event this entry is the next one of ("Last year’s results"); null when /club-results has neither.
+   * event this entry is the next one of ("Last year’s results"); null when the archive has neither.
    */
   results: CalendarLink | null;
   /**

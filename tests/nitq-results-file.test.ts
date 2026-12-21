@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { RATED_EVENTS } from '../scripts/lib/club-rating/events';
 import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS, nitqDivisions } from '../scripts/lib/nitq-editions';
 import { parseSheet, teamNames } from '../scripts/lib/nitq-sheets';
-import { readRankingEditions } from '../scripts/lib/ranking-results';
+import { readRankingEditions } from '../lib/past-results/ranking-results';
 import { REPO } from './helpers';
 
 const qualifiers = readRankingEditions(REPO).filter((e) => e.series.startsWith('nitq-'));

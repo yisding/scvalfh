@@ -4,7 +4,7 @@ import { Fragment } from 'react';
 import type { TeamTie } from './past-results-view';
 
 /**
- * A team's club on this site, linked to its page, as the /club-results lists print it (DESIGN §44); a joint squad's
+ * A team's club on this site, linked to its page, as the archive's lists print it (DESIGN §44, §58); a joint squad's
  * clubs (§51.3) in one plain line, "Joint squad of RUSH and VCRD", each club linked to its page. A club page passes
  * the squad's other clubs with `lead` "Joint squad with". `className` is each link's. Every link carries
  * `prefetch={false}` (a list).

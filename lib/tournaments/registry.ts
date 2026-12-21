@@ -10,9 +10,10 @@
  *   each NITQ site's 'nitq/<site>';
  * - an upcoming event's id (lib/festival/upcoming-events.ts): 'sunshine';
  * - the NITQ season hub (lib/festival/nitq-season.ts);
- * - an archive edition's id (data/field-hockey/past-results: `<series>-<edition>`), whose series
- *   is the URL series except where `archiveSeries` says otherwise (the festival's files are
- *   'national-hockey-festival-2025'; its URL series is 'festival');
+ * - an archive edition's id (data/field-hockey/past-results and ranking-results: `<series>-<edition>`), whose
+ *   series is the URL series except where `archiveSeries` says otherwise (the festival's files are
+ *   'national-hockey-festival-2025'; its URL series is 'festival'): `archiveAddress`. The archive's own editions
+ *   are lib/tournaments/archive.ts' (DESIGN §58);
  * - a club-calendar entry (data/field-hockey/club-events.json `id`) the edition is.
  *
  * Each edition also carries the addresses it had before /tournaments (`legacyPath`, lib/tournaments/redirects.ts makes
@@ -45,10 +46,12 @@ export interface TournamentSeries {
 
 /**
  * Where an edition stands: 'announced', before its schedule is posted (a pre-event page, DESIGN §38); 'live', the
- * festival family's pages from its file (DESIGN §35, §37), during the event and after it. A later step adds 'archive',
- * for the past editions of data/field-hockey/past-results.
+ * festival family's pages from its file (DESIGN §35, §37), during the event and after it; 'archive', a finished
+ * edition of data/field-hockey/past-results or ranking-results, its results as the source printed them (DESIGN §44,
+ * §58). Archive editions are not listed here: they are the files', and lib/tournaments/archive.ts makes them, at the
+ * addresses `archiveAddress` below gives.
  */
-export type EditionState = 'announced' | 'live';
+export type EditionState = 'announced' | 'live' | 'archive';
 
 /** What an edition's page is: one event's ('event'), or a season of events' hub ('season', the NITQ's). */
 export type EditionKind = 'event' | 'season';
@@ -216,6 +219,26 @@ export function editionOfArchiveId(id: string): TournamentEdition | undefined {
 /** The edition a short address ('/festival') stands for now, when it is one. */
 export function editionOfShortPath(path: string): TournamentEdition | undefined {
   return TOURNAMENT_EDITIONS.find((e) => e.shortPath === path);
+}
+
+/** The URL series of an archive series ('national-hockey-festival' is 'festival'); any other is its own. */
+export function seriesOfArchiveSeries(archiveSeries: string): string {
+  return TOURNAMENT_SERIES.find((s) => s.archiveSeries === archiveSeries)?.slug ?? archiveSeries;
+}
+
+/**
+ * Where an archive file's edition is (DESIGN §58.1): its series' URL segment, and the file's id without its
+ * '<series>-' prefix ('rcc-region-3-u14-2026' is 'rcc-region-3' / 'u14-2026'; 'national-hockey-festival-2025' is
+ * 'festival' / '2025'). Pure, for next.config.ts' redirects as well as the pages. Throws on an id that does not start
+ * with its series.
+ */
+export function archiveAddress(file: { id: string; series: string }): { series: string; edition: string; path: string } {
+  if (!file.id.startsWith(`${file.series}-`) || file.id.length <= file.series.length + 1) {
+    throw new Error(`tournaments: archive edition ${file.id} does not start with its series ${file.series}`);
+  }
+  const series = seriesOfArchiveSeries(file.series);
+  const edition = file.id.slice(file.series.length + 1);
+  return { series, edition, path: editionPath(series, edition) };
 }
 
 /** A live-family key's pages' base: '/tournaments/festival/2026'. */

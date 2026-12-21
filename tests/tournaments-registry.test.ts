@@ -29,7 +29,7 @@ import {
   seriesEditions,
   tournamentSeries,
 } from '../lib/tournaments/registry';
-import { builtEditions, festivalKeyOfParams, liveEditions } from '../lib/tournaments/tournaments';
+import { builtEditions, festivalKeyOfParams, liveEditions, registryEditions } from '../lib/tournaments/tournaments';
 
 const FESTIVAL_KEYS = ['festival', 'shootingstar', 'winterescape', ...NITQ_SEASON.sites.map((s) => `nitq/${s.slug}`)];
 const dupes = (xs: readonly string[]) => xs.filter((x, i) => xs.indexOf(x) !== i);
@@ -166,12 +166,16 @@ describe('no route collisions', () => {
     for (const s of NITQ_SEASON.sites) expect(NITQ_SINGLE_SITE_SEGMENTS, s.slug).not.toContain(s.slug);
   });
 
-  it('every built edition is one of the registry’s', () => {
-    for (const e of builtEditions()) expect(TOURNAMENT_EDITIONS).toContain(e);
+  it('every built edition is one of the registry’s or an archived one (tests/tournaments-archive.test.ts)', () => {
+    for (const e of builtEditions()) {
+      if (e.state === 'archive') continue;
+      expect(TOURNAMENT_EDITIONS).toContain(e);
+    }
+    for (const e of registryEditions()) expect(TOURNAMENT_EDITIONS).toContain(e);
   });
 });
 
-describe('the archive’s link to this year’s page (DESIGN §57.4)', () => {
+describe('the archive’s link to this year’s page (DESIGN §57.4; the other way, through the series, §58.4)', () => {
   it('every past edition’s next.href is a series’ short address the registry knows, or none', () => {
     for (const p of getPastEditions()) {
       const href = p.next?.href ?? null;

@@ -8,6 +8,7 @@ import { getJvGameBySlug } from './lib/jv/jv';
 import { renamedTeamRedirects } from './lib/team-aliases';
 import { formerSlugRedirects } from './lib/ncva/club-season';
 import { ncvaEvents } from './lib/ncva/ncva';
+import { readPastEditionKeys } from './lib/past-results/past-results';
 import { getClub } from './lib/players/clubs';
 import { getTeamBySlug } from './lib/teams';
 import { tournamentRedirects } from './lib/tournaments/redirects';
@@ -20,10 +21,11 @@ import { IS_FIELD_HOCKEY, SPORT_HOME } from './lib/sports/current';
  * `/teams/[slug]`, `/playoffs`, `/playoffs/[league]`, `/leaders`, `/history/2025-26`, `/about`, `/clubs`,
  * `/clubs/[slug]`, `/commits` and `/recruiting` (the last four from data/field-hockey/clubs.json, data/commitments.json,
  * data/player-accounts.json through data/field-hockey/player-index.json, and the roster files, not the snapshot), the
- * tournaments (field hockey only, DESIGN §57): `/tournaments`, `/tournaments/[series]`,
+ * tournaments (field hockey only, DESIGN §57, §58): `/tournaments`, `/tournaments/[series]`,
  * `/tournaments/[series]/[edition]` and, for an edition with the festival family's pages, its `/schedule`, `/clubs`,
  * `/clubs/[club]`, `/teams/[team]` and `/[division]` (from lib/tournaments/registry.ts and the events' files and national-clubs.json under
- * data/field-hockey, DESIGN §35, §37, §49.8, §54, §56), plus the OG
+ * data/field-hockey, DESIGN §35, §37, §49.8, §54, §56), and for an archived edition its `/[division]` (the files of
+ * data/field-hockey/past-results and ranking-results, read at build time, DESIGN §44, §58), plus the OG
  * images beside them and the metadata routes (icons, manifest, sitemap, robots) — every one
  * prerendered (`dynamicParams = false` on each dynamic segment, SPEC §8.1), so there is nothing to
  * configure for data. Notably absent, on purpose:
@@ -155,7 +157,10 @@ const nextConfig: NextConfig = {
    * DESIGN §57.3): each series' short address ('/festival', '/nitq', …) a 307 to its current edition, each old deep
    * link ('/festival/schedule', '/nitq/brighton/u16', and Brighton's single-site '/nitq/u16' of Dec 18-20, 2026) a
    * 308 to the same page under /tournaments, and each club slug renamed by the club registry (lib/tournaments/tournaments.ts
-   * tournamentClubRenames, DESIGN §56) a 308 to its new club page. tests/tournaments-redirects.test.ts holds the total well under Vercel's 1,024.
+   * tournamentClubRenames, DESIGN §56) a 308 to its new club page; and the archive's old addresses (DESIGN §58.5):
+   * '/club-results' a 308 to /tournaments, and each past edition's '/club-results/<id>' and its divisions a 308 to the
+   * edition's pages under /tournaments, from the files' ids and series, read here in Node as the NCVA files are.
+   * tests/tournaments-redirects.test.ts holds the total well under Vercel's 1,024.
    */
   async redirects() {
     return [
@@ -164,7 +169,7 @@ const nextConfig: NextConfig = {
       ...renamedJvGameRedirects((slug) => getJvGameBySlug(slug) !== undefined),
       ...awardsRedirects(),
       ...formerSlugRedirects(ncvaEvents(), (slug) => getClub(slug) !== undefined),
-      ...tournamentRedirects(IS_FIELD_HOCKEY, tournamentClubRenames()),
+      ...tournamentRedirects(IS_FIELD_HOCKEY, tournamentClubRenames(), IS_FIELD_HOCKEY ? readPastEditionKeys(process.cwd()) : []),
     ];
   },
 

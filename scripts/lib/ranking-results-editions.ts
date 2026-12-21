@@ -1,9 +1,9 @@
 /**
  * USA Field Hockey's 2026 Regional Club Championships outside Region 11 (DESIGN §50, DATA-SOURCES §1.16e): the 21
  * TourneyMachine tournaments of Regions 3 to 10, captured by `pnpm fetch-past-results --set ranking` into
- * data/field-hockey/ranking-results/<id>.json. They are kept as inputs to a national club rating only: no page of the
- * site prints them, because no California team plays in them (Region 11's edition, which the site does print, stays
- * in scripts/lib/past-results-editions.ts).
+ * data/field-hockey/ranking-results/<id>.json. They are kept as inputs to a national club rating, and since DESIGN §58
+ * the site prints them as tournament editions with no club ties (no California team plays in them; Region 11's
+ * edition, which ties its teams to clubs, stays in scripts/lib/past-results-editions.ts).
  *
  * One edition per TourneyMachine tournament: most regions played each age group on its own weekend, often at its own
  * venue, and an edition has one set of dates and one place. Each division's facts beyond TourneyMachine's pages are

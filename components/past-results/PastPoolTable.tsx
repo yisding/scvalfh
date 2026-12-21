@@ -2,7 +2,7 @@ import type { PoolRowView } from './past-results-view';
 import TeamTieLinks from './TeamTieLinks';
 
 /**
- * A pool's table on a /club-results division page (DESIGN §44), in the markup of the festival's
+ * A pool's table on an archived edition's division page (DESIGN §44, §58), in the markup of the festival's
  * (components/festival/FestivalPoolTable.tsx): rows in the source's order, which is its ranking, a rank shared ("=2",
  * "tied 2" to a screen reader) only between neighbours level on every figure printed. Columns as the festival's: #,
  * Team, W, L, T, GD and Pts always; GF and GA from 24rem. A column the source does not print shows a dash.
