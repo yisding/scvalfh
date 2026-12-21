@@ -18,6 +18,7 @@
     {
       "slug": "adk",
       "name": "ADK",
+      "state": "NY",
       "match": [
         "adk"
       ],
@@ -212,12 +213,6 @@
     {
       "slug": "alpha-empower",
       "name": "Alpha/Empower",
-      "state": "MD",
-      "match": [
-        "alpha/empower",
-        "alpha-empower",
-        "alpha - empower"
-      ],
       "joint": {
         "members": [
           "alpha-hockey",
@@ -225,7 +220,13 @@
         ],
         "together": true,
         "note": "Alpha Hockey and Empower FHA play the showcases as one squad (\"Alpha/Empower\", \"Alpha-Empower\") and enter Region 7 apart, one club per age group (Alpha at U-14 and U-19, Empower at U-16); they have never played each other. About half their games are joint, so they are ranked as one line, and each club's own teams count as its sides (owner decision, 2026-12-19)."
-      }
+      },
+      "state": "MD",
+      "match": [
+        "alpha/empower",
+        "alpha-empower",
+        "alpha - empower"
+      ]
     },
     {
       "slug": "alpha-hockey",
@@ -260,6 +261,7 @@
     {
       "slug": "ascend",
       "name": "Ascend FHC",
+      "state": "VA",
       "match": [
         "ascend"
       ],
@@ -310,6 +312,7 @@
       "slug": "ava-magic",
       "name": "AVA Magic Field Hockey Club",
       "ratingName": "AVA Magic",
+      "state": "VA",
       "match": [
         "ava magic"
       ],
@@ -326,8 +329,21 @@
     {
       "slug": "ballyhoo",
       "name": "Ballyhoo",
+      "state": "PA",
       "match": [
         "ballyhoo"
+      ],
+      "region": "York, Pa.",
+      "website": "https://ballyhoosportsacademy.com/sport/field-hockey",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Ballyhoo Black Ballyhoo Field Hockey PA"
+        },
+        {
+          "url": "https://www.heritagehillsathleticclub.com/ballyhoo-arena/",
+          "quote": "York, Pennsylvania 17402"
+        }
       ]
     },
     {
@@ -335,7 +351,8 @@
       "name": "Banana Devils",
       "match": [
         "banana devils"
-      ]
+      ],
+      "note": "No page of its own was found (searched 2026-12-21), so it has no state."
     },
     {
       "slug": "bays",
@@ -353,12 +370,14 @@
       "name": "Bearcats",
       "match": [
         "bearcats"
-      ]
+      ],
+      "note": "No page of its own was found (searched 2026-12-21), so it has no state."
     },
     {
       "slug": "beastie",
       "name": "Beastie",
       "ratingName": "Beastie Elite",
+      "state": "MD",
       "match": [
         "beastie",
         "beasties"
@@ -375,13 +394,22 @@
     {
       "slug": "bison",
       "name": "Bison Field Hockey Club",
+      "state": "PA",
       "match": [
         "bison"
+      ],
+      "region": "Pennsylvania",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Bison FHC Bison Field Hockey Club PA"
+        }
       ]
     },
     {
       "slug": "black-bear",
       "name": "Black Bear Elite",
+      "state": "ME",
       "match": [
         "black bear"
       ],
@@ -531,6 +559,7 @@
       "aliases": [
         "brave-fhc"
       ],
+      "state": "PA",
       "match": [
         "brave",
         "brave fhc"
@@ -564,6 +593,7 @@
     {
       "slug": "bsc-gryphons",
       "name": "BSC Gryphons",
+      "state": "PA",
       "match": [
         "bsc gryphons"
       ],
@@ -666,10 +696,23 @@
     {
       "slug": "capital-district-stampede",
       "name": "Capital District Stampede",
+      "state": "NY",
       "match": [
         "capital district stampede"
       ],
-      "note": "No page of its own was found but a 2024 clinic form, so it has no profile. A bare \"Stampede\" team is tied to neither New York Stampede (teams)."
+      "note": "A bare \"Stampede\" team is tied to neither New York Stampede (teams).",
+      "region": "East Greenbush, N.Y.",
+      "website": "https://capitaldistrictstampede.com/",
+      "evidence": [
+        {
+          "url": "https://capitaldistrictstampede.com/about-us/",
+          "quote": "Capital District Stampede Field Hockey"
+        },
+        {
+          "url": "https://capitaldistrictstampede.com/about-us/",
+          "quote": "East Greenbush, New York 12061"
+        }
+      ]
     },
     {
       "slug": "centercourt",
@@ -744,10 +787,27 @@
     {
       "slug": "cfhc",
       "name": "CFHC",
+      "state": "OH",
       "match": [
         "cfhc"
       ],
-      "note": "Seen only at the 2025 National Indoor Festival, where its U-14, U-16 and U-19 teams are \"CFHC U14\", \"CFHC U16\" and \"CFHC U19\"; no page says which club the letters stand for."
+      "note": "Seen only at the 2025 National Indoor Festival (\"CFHC U14\", \"CFHC U16\", \"CFHC U19\"). Read as Cleveland Field Hockey Club, which calls itself CFHC, entered USA Field Hockey's 2021 qualifiers as \"CFHC U16 Kilimanjaro\" and reports a U-19 gold at the National Indoor Festival; Centercourt (N.J.) enters under its own name.",
+      "region": "Cleveland, Ohio",
+      "website": "https://www.clevelandfieldhockey.org/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "CFHC U16 Kilimanjaro Cleveland Field Hockey Club OH"
+        },
+        {
+          "url": "https://www.clevelandfieldhockey.org/",
+          "quote": "participation from all high schools in northeast Ohio"
+        },
+        {
+          "url": "https://www.clevelandfieldhockey.org/",
+          "quote": "Storm wins U19 Gold Medal at National Indoor Festival!"
+        }
+      ]
     },
     {
       "slug": "charlotte-ambush",
@@ -781,13 +841,22 @@
     {
       "slug": "club-lewy",
       "name": "Club Lewy",
+      "state": "CO",
       "match": [
         "club lewy"
+      ],
+      "region": "Colorado",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Club Lewy Club Lewy CO"
+        }
       ]
     },
     {
       "slug": "cny",
       "name": "CNY",
+      "state": "NY",
       "match": [
         "cny"
       ],
@@ -896,13 +965,26 @@
     {
       "slug": "coyotes",
       "name": "Coyotes",
+      "state": "OH",
       "match": [
         "coyotes"
+      ],
+      "region": "Columbus, Ohio",
+      "evidence": [
+        {
+          "url": "https://usafieldhockey.com/news/features/2021/july/28/club-of-the-week-wednesday-coyotes",
+          "quote": "Based out of Columbus, Ohio, Coyotes has grown leaps and bounds since its start."
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Coyotes Santa Fe Coyotes OH"
+        }
       ]
     },
     {
       "slug": "cross-river-combo",
       "name": "Cross River Combo",
+      "state": "NY",
       "match": [
         "cross river combo"
       ],
@@ -965,6 +1047,7 @@
     {
       "slug": "d-city",
       "name": "D-City FHC",
+      "state": "CA",
       "match": [
         "d-city"
       ],
@@ -1041,14 +1124,16 @@
     {
       "slug": "delaware-surge",
       "name": "Delaware Surge",
+      "state": "DE",
       "match": [
         "delaware surge"
       ],
-      "note": "Seen only at the National Indoor Festivals (\"Delaware Surge Kona\", \"Delaware Surge U16 Pipeline\"); not Electric Surge (Pa.) or Elevate/SURGE, which never write \"Delaware\"."
+      "note": "Seen only at the National Indoor Festivals (\"Delaware Surge Kona\", \"Delaware Surge U16 Pipeline\"); not Electric Surge (Pa.) or Elevate/SURGE, which never write \"Delaware\". Its state is from its name: no page of its own was found (searched 2026-12-21)."
     },
     {
       "slug": "delta",
       "name": "DELTA",
+      "state": "CT",
       "match": [
         "delta"
       ],
@@ -1167,6 +1252,7 @@
     {
       "slug": "doral",
       "name": "Doral",
+      "state": "FL",
       "match": [
         "doral"
       ],
@@ -1188,7 +1274,8 @@
       "name": "DragonRunners",
       "match": [
         "dragonrunners"
-      ]
+      ],
+      "note": "A Cal Cup guest side with at least one player from abroad; no page of its own was found (searched 2026-12-21), so it has no state."
     },
     {
       "slug": "dynasty",
@@ -1223,8 +1310,16 @@
     {
       "slug": "east-end",
       "name": "East End Field Hockey",
+      "state": "NY",
       "match": [
         "east end"
+      ],
+      "region": "New York",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "East End Black East End Field Hockey NY"
+        }
       ]
     },
     {
@@ -1300,7 +1395,7 @@
       "match": [
         "elevate/surge"
       ],
-      "note": "One team at Shooting Star 2026; no page says which SURGE, so it is its own line and neither Elevate's nor Electric Surge's."
+      "note": "One team at Shooting Star 2026; no page says which SURGE, so it is its own line and neither Elevate's nor Electric Surge's. Elevate's own site names no SURGE (read 2026-12-21)."
     },
     {
       "slug": "elite-fhc",
@@ -1317,6 +1412,7 @@
     {
       "slug": "elite-h",
       "name": "Elite H",
+      "state": "NY",
       "match": [
         "elite h",
         "eliteh"
@@ -1377,13 +1473,27 @@
     {
       "slug": "evolution",
       "name": "Evolution",
+      "state": "MA",
       "match": [
         "evolution"
+      ],
+      "region": "Jefferson, Mass.",
+      "website": "https://evolutionfhc.com/",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/teams",
+          "quote": "Evolution Massachusetts FHC"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/teams",
+          "quote": "Jefferson, Mass."
+        }
       ]
     },
     {
       "slug": "excelsior-hockey-club",
       "name": "Excelsior Hockey Club",
+      "state": "Jamaica",
       "match": [
         "excelsior"
       ],
@@ -1401,6 +1511,7 @@
       "aliases": [
         "falcon-fhc"
       ],
+      "state": "NJ",
       "match": [
         "falcon",
         "falcon fhc"
@@ -1631,6 +1742,7 @@
     {
       "slug": "frontier",
       "name": "Frontier",
+      "state": "OH",
       "match": [
         "frontier"
       ],
@@ -1655,8 +1767,16 @@
     {
       "slug": "fsc",
       "name": "FSC",
+      "state": "PA",
       "match": [
         "fsc"
+      ],
+      "region": "Pennsylvania",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "FSC 1 U16 FSC PA"
+        }
       ]
     },
     {
@@ -1826,6 +1946,7 @@
     {
       "slug": "hayward-hawks",
       "name": "Hayward Hawks",
+      "state": "CA",
       "match": [
         "hayward hawks"
       ],
@@ -1849,7 +1970,8 @@
       "name": "HB Field Hockey",
       "match": [
         "hb field hockey"
-      ]
+      ],
+      "note": "No page of its own was found (searched 2026-12-21), so it has no state."
     },
     {
       "slug": "hereford",
@@ -1929,7 +2051,8 @@
       "name": "Highland Field Hockey",
       "match": [
         "highland"
-      ]
+      ],
+      "note": "No page of its own was found (searched 2026-12-21), so it has no state."
     },
     {
       "slug": "horizon",
@@ -2063,6 +2186,7 @@
     {
       "slug": "hudson-valley",
       "name": "Hudson Valley",
+      "state": "NY",
       "match": [
         "hudson valley"
       ],
@@ -2085,8 +2209,21 @@
     {
       "slug": "husel",
       "name": "HUSEL Field Hockey",
+      "state": "VA",
       "match": [
         "husel"
+      ],
+      "region": "Oakton, Va.",
+      "website": "https://huselsports.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "HUSEL Field Hockey HUSEL Field Hockey VA"
+        },
+        {
+          "url": "https://huselsports.com/",
+          "quote": "Oakton Virginia"
+        }
       ]
     },
     {
@@ -2159,6 +2296,7 @@
       "slug": "ignite",
       "name": "Ignite",
       "ratingName": "Ignite Field Hockey",
+      "state": "VA",
       "match": [
         "ignite"
       ],
@@ -2199,8 +2337,16 @@
     {
       "slug": "jackals",
       "name": "Jackals",
+      "state": "MD",
       "match": [
         "jackals"
+      ],
+      "region": "Maryland",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Jackals Midnight Jackals MD"
+        }
       ]
     },
     {
@@ -2257,8 +2403,16 @@
     {
       "slug": "jhs",
       "name": "JHS FHC",
+      "state": "VA",
       "match": [
         "jhs"
+      ],
+      "region": "Richmond, Va.",
+      "evidence": [
+        {
+          "url": "https://www.xx-xyathletics.com/blogs/newsroom/wearing-their-values-jhs-field-hockey-teams-up-with-xx-xy-athletics",
+          "quote": "the new uniform provider for the JHS Field Hockey Club in Richmond, Virginia"
+        }
       ]
     },
     {
@@ -2403,6 +2557,7 @@
     {
       "slug": "live-oak",
       "name": "Live Oak Field Hockey",
+      "state": "MI",
       "match": [
         "live oak"
       ],
@@ -2470,6 +2625,7 @@
     {
       "slug": "long-island",
       "name": "Long Island",
+      "state": "NY",
       "match": [
         "long island"
       ],
@@ -2683,6 +2839,7 @@
     {
       "slug": "meerkats",
       "name": "Meerkats",
+      "state": "FL",
       "match": [
         "meerkats"
       ],
@@ -2766,6 +2923,7 @@
     {
       "slug": "myto",
       "name": "Myto",
+      "state": "CA",
       "match": [
         "myto"
       ],
@@ -2865,8 +3023,17 @@
     {
       "slug": "new-jersey-spartans",
       "name": "New Jersey Spartans FHC",
+      "state": "NJ",
       "match": [
         "new jersey spartans"
+      ],
+      "region": "Basking Ridge, N.J.",
+      "website": "https://njspartansfieldhockey.teamsnapsites.com/",
+      "evidence": [
+        {
+          "url": "https://njspartansfieldhockey.teamsnapsites.com/?p=36",
+          "quote": "NJ Spartans is a field hockey club for all ages based out of Basking Ridge, NJ"
+        }
       ]
     },
     {
@@ -3095,6 +3262,7 @@
       "slug": "norcal-wolves",
       "name": "NorCal Wolves",
       "programOf": "norcal-impact",
+      "state": "CA",
       "match": [
         "norcal wolves"
       ],
@@ -3125,8 +3293,21 @@
     {
       "slug": "norlanco-stix",
       "name": "Norlanco Stix",
+      "state": "PA",
       "match": [
         "norlanco"
+      ],
+      "region": "Northern Lancaster County, Pa.",
+      "website": "https://www.hockeystix.org/",
+      "evidence": [
+        {
+          "url": "https://www.hockeystix.org/",
+          "quote": "Norlanco Stix is a youth field hockey club in Northern Lancaster County, Pennsylvania."
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Tsunami Norlanco Stix PA"
+        }
       ]
     },
     {
@@ -3234,6 +3415,7 @@
       "slug": "omega-blue",
       "name": "Omega Blue",
       "programOf": "omega",
+      "state": "NJ",
       "match": [
         "omega blue"
       ],
@@ -3261,8 +3443,16 @@
     {
       "slug": "oranje",
       "name": "Oranje",
+      "state": "DE",
       "match": [
         "oranje"
+      ],
+      "region": "Delaware",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Gottaloveit! Copper Oranje-Gottaloveit! DE"
+        }
       ]
     },
     {
@@ -3398,8 +3588,17 @@
     {
       "slug": "peak-colorado",
       "name": "Peak Colorado",
+      "state": "CO",
       "match": [
         "peak colorado"
+      ],
+      "region": "Colorado Springs, Colo.",
+      "website": "https://www.peakfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.peakfieldhockey.com/",
+          "quote": "COLORADO SPRINGS, COLORADO"
+        }
       ]
     },
     {
@@ -3467,22 +3666,33 @@
     {
       "slug": "perfect-performance",
       "name": "Perfect Performance Mustangs",
+      "state": "VA",
       "match": [
         "perfect performance"
-      ]
-    },
-    {
-      "slug": "pfhc",
-      "name": "PFHC",
-      "match": [
-        "pfhc"
+      ],
+      "region": "Northern Virginia",
+      "website": "https://www.mustangsfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.mustangsfieldhockey.com/",
+          "quote": "based out of Northern Virginia"
+        }
       ]
     },
     {
       "slug": "pg-invasion",
       "name": "PG Invasion",
+      "state": "VA",
       "match": [
         "pg invasion"
+      ],
+      "region": "Prince George, Va.",
+      "website": "https://playyon.com/pginvasion/programs/",
+      "evidence": [
+        {
+          "url": "https://playyon.com/pginvasion/programs/",
+          "quote": "Field hockey organization based out of Prince George, VA"
+        }
       ]
     },
     {
@@ -3518,6 +3728,7 @@
       "slug": "phoenix-elite",
       "name": "Phoenix Elite Field Hockey Club",
       "ratingName": "Phoenix Elite",
+      "state": "NJ",
       "match": [
         "phoenix elite"
       ],
@@ -3614,11 +3825,13 @@
       "name": "PlayPro Global",
       "match": [
         "playpro global"
-      ]
+      ],
+      "note": "Not a club with a home state: an agency that brings Latin American players to the Florida showcases on tour (playproglobal.com, read 2026-12-21)."
     },
     {
       "slug": "polar-bears",
       "name": "Polar Bears",
+      "state": "Canada",
       "match": [
         "polar bears"
       ],
@@ -3676,6 +3889,7 @@
     {
       "slug": "ppa",
       "name": "PPA",
+      "state": "PA",
       "match": [
         "ppa"
       ],
@@ -3754,6 +3968,7 @@
     {
       "slug": "prestige",
       "name": "Prestige",
+      "state": "VA",
       "match": [
         "prestige"
       ],
@@ -3777,14 +3992,19 @@
     {
       "slug": "princeton-fhc",
       "name": "Princeton FHC",
+      "aliases": [
+        "pfhc"
+      ],
       "state": "NJ",
       "usafh": [
         "Princeton FHC"
       ],
       "match": [
         "princeton",
-        "princeton fhc"
+        "princeton fhc",
+        "pfhc"
       ],
+      "note": "\"PFHC Black U16\" at the 2026 Sunshine Showcase is its team: the club writes itself PFHC and lists that showcase.",
       "region": "Princeton, N.J.",
       "website": "https://www.princetonfhc.com",
       "description": "Central New Jersey youth club training on Princeton University turf, with spring, summer, fall and indoor programs for U10 through U19.",
@@ -3808,6 +4028,14 @@
         {
           "url": "https://www.princetonfhc.com",
           "quote": "Central New Jersey's Premier Youth Field Hockey Program"
+        },
+        {
+          "url": "https://www.princetonfhc.com/what-we-do",
+          "quote": "PFHC Owner + Director"
+        },
+        {
+          "url": "https://www.princetonfhc.com/what-we-do",
+          "quote": "Sunshine Showcase (Disney)"
         }
       ]
     },
@@ -3818,6 +4046,7 @@
       "aliases": [
         "raiders-fh"
       ],
+      "state": "NJ",
       "match": [
         "raiders",
         "raiders fh"
@@ -3838,16 +4067,33 @@
     {
       "slug": "ram",
       "name": "RAM",
+      "state": "PA",
       "match": [
         "ram"
       ],
-      "note": "Seen only at the National Indoor Festivals (\"RAM\" at U-16 and U-19 in 2025; \"RAM Black\", \"RAM White\" and \"RAM U19\" in 2026)."
+      "note": "Seen only at the National Indoor Festivals (\"RAM\" at U-16 and U-19 in 2025; \"RAM Black\", \"RAM White\" and \"RAM U19\" in 2026). Not in USA Field Hockey's rankings: its state is from its own site.",
+      "region": "South central Pennsylvania",
+      "website": "https://www.ramfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.ramfieldhockey.com/",
+          "quote": "We are a club team made up of players from south central PA and northern MD area."
+        }
+      ]
     },
     {
       "slug": "recon",
       "name": "Recon",
+      "state": "MD",
       "match": [
         "recon"
+      ],
+      "region": "Maryland",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Recon Recon MD"
+        }
       ]
     },
     {
@@ -3943,6 +4189,7 @@
     {
       "slug": "rise",
       "name": "Rise",
+      "state": "VA",
       "match": [],
       "region": "Virginia",
       "evidence": [
@@ -3985,6 +4232,7 @@
     {
       "slug": "rny",
       "name": "RNY Field Hockey",
+      "state": "NY",
       "match": [
         "rny"
       ],
@@ -4050,6 +4298,7 @@
     {
       "slug": "rocky-mountain",
       "name": "Rocky Mountain FHC",
+      "state": "CO",
       "match": [
         "rocky mountain"
       ],
@@ -4083,13 +4332,6 @@
       "slug": "rush-devils",
       "name": "RUSH Devils",
       "ratingName": "Rush Devils",
-      "state": "CA",
-      "usafh": [
-        "Rush Devils"
-      ],
-      "match": [
-        "rush devils"
-      ],
       "joint": {
         "members": [
           "rush",
@@ -4098,6 +4340,13 @@
         "together": true,
         "note": "Rush Devils is the joint squad of RUSH and the Ventura County Red Devils. Every one of its USA Field Hockey games (Region 11 and the NCC, nine at U-16 and nine at U-19 in 2025-26) is played as Rush Devils; the two clubs play only Cal Cup under their own names, and never each other. Ranked as one line: their Cal Cup teams count as Rush Devils sides (owner decision, 2026-12-19)."
       },
+      "state": "CA",
+      "usafh": [
+        "Rush Devils"
+      ],
+      "match": [
+        "rush devils"
+      ],
       "region": "Encinitas, Calif.",
       "california": true,
       "evidence": [
@@ -4171,8 +4420,24 @@
     {
       "slug": "san-jose-fly",
       "name": "San Jose Fly",
+      "state": "CA",
       "match": [
         "san jose fly"
+      ],
+      "region": "Bay Area, Calif.",
+      "california": true,
+      "norCal": true,
+      "siteClub": "fly-fhc",
+      "website": "https://sanjoseflyfieldhockey.teamsnapsites.com/",
+      "evidence": [
+        {
+          "url": "https://sanjoseflyfieldhockey.teamsnapsites.com/",
+          "quote": "Fly FHC has trained Northern California Bay Area field hockey players"
+        },
+        {
+          "url": "https://sanjoseflyfieldhockey.teamsnapsites.com/",
+          "quote": "Los Altos, CA 94022"
+        }
       ]
     },
     {
@@ -4259,6 +4524,7 @@
     {
       "slug": "sharks-select",
       "name": "Sharks Select",
+      "state": "DE",
       "match": [
         "sharks select"
       ],
@@ -4323,6 +4589,7 @@
     {
       "slug": "shore-sticks",
       "name": "Shore Sticks",
+      "state": "MD",
       "match": [
         "shore sticks"
       ],
@@ -4343,10 +4610,15 @@
       "slug": "sistas-with-stix",
       "name": "Sistas With Stix",
       "ratingName": "Sistas with Stix",
-      "match": [
-        "sistas with stix"
+      "aliases": [
+        "sws"
       ],
-      "note": "Seen only at the National Indoor Festivals (\"Sistas With Stix\" at the 2025 NIF's U-12; \"Sistas with stix field hockey\" at three age groups of the 2026 Ocean City festival).",
+      "state": "NJ",
+      "match": [
+        "sistas with stix",
+        "sws"
+      ],
+      "note": "Plays as \"SWS\" at USA Field Hockey's qualifiers and at Shooting Star (\"SWS Purple\", \"SWS FH Green\"), and under its full name at the Ocean City festivals. USA Field Hockey's 2021 qualifier list has it as SWS, of New Jersey.",
       "region": "South Jersey",
       "website": "https://www.sistaswithstixfieldhockeyllc.com/",
       "evidence": [
@@ -4365,15 +4637,25 @@
         {
           "url": "https://www.sistaswithstixfieldhockeyllc.com/about",
           "quote": "Now, what started as just a single U16, has grown into a complete U10-U19 program with 70+ athletes from all over South Jersey."
+        },
+        {
+          "url": "https://usafieldhockey.com/news/features/2021/august/11/club-of-the-week-wednesday-sistas-with-stix",
+          "quote": "Sistas With Stix (SWS) was founded in 2020 in South Jersey"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "SWS SWS NJ"
         }
       ]
     },
     {
       "slug": "socal-whipits",
       "name": "SoCal Whipits",
+      "state": "CA",
       "match": [
         "socal whipits"
-      ]
+      ],
+      "note": "Its state is from its name: no page of its own was found (searched 2026-12-21), so it has no town."
     },
     {
       "slug": "somd-eliminators",
@@ -4413,6 +4695,7 @@
     {
       "slug": "souderton-strikers",
       "name": "Souderton Strikers",
+      "state": "PA",
       "match": [
         "souderton strikers"
       ],
@@ -4480,6 +4763,7 @@
     {
       "slug": "speedy-beast-dragons",
       "name": "Speedy Beast Dragons",
+      "state": "VA",
       "match": [
         "speedy beast dragons"
       ],
@@ -4522,15 +4806,25 @@
     {
       "slug": "st-james",
       "name": "St James FHC",
+      "state": "VA",
       "match": [
         "st james",
         "st. james",
         "the st. james"
+      ],
+      "region": "Springfield, Va.",
+      "website": "https://sports.thestjames.com/field-hockey/",
+      "evidence": [
+        {
+          "url": "https://sports.thestjames.com/field-hockey/",
+          "quote": "The Premier Destination for Field Hockey in Springfield, VA"
+        }
       ]
     },
     {
       "slug": "st-storm",
       "name": "ST Storm",
+      "state": "NY",
       "match": [
         "st storm"
       ],
@@ -4554,8 +4848,17 @@
     {
       "slug": "stateline",
       "name": "Stateline",
+      "state": "PA",
       "match": [
         "stateline"
+      ],
+      "region": "New Freedom, Pa.",
+      "website": "https://www.statelinefieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.statelinefieldhockey.com/",
+          "quote": "Stateline Field Hockey Club | Field Hockey in PA | New Freedom, PA, USA"
+        }
       ]
     },
     {
@@ -4576,7 +4879,7 @@
       "match": [
         "steel fhc"
       ],
-      "note": "Seen only at the 2026 Ocean City festival (\"Steel FHC\", \"Steel FHC Blue\", \"Steel FHC Cool Blue\")."
+      "note": "Seen only at the 2026 Ocean City festival (\"Steel FHC\", \"Steel FHC Blue\", \"Steel FHC Cool Blue\"). No page of its own was found (searched 2026-12-21), so it has no state."
     },
     {
       "slug": "strikers-fh",
@@ -4773,13 +5076,6 @@
       ]
     },
     {
-      "slug": "sws",
-      "name": "SWS",
-      "match": [
-        "sws"
-      ]
-    },
-    {
       "slug": "syr",
       "name": "SYRindoorFH",
       "state": "NY",
@@ -4862,8 +5158,21 @@
     {
       "slug": "tgt",
       "name": "TGT",
+      "state": "PA",
       "match": [
         "tgt"
+      ],
+      "region": "Pittsburgh, Pa.",
+      "website": "http://teamgoldentriangle.com/",
+      "evidence": [
+        {
+          "url": "http://teamgoldentriangle.com/",
+          "quote": "Team Golden Triangle FHC | Pittsburgh's Field Hockey Club"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "TGT Emerald Team Golden Triangle PA"
+        }
       ]
     },
     {
@@ -4969,9 +5278,14 @@
     {
       "slug": "true-north",
       "name": "True North Field Hockey",
+      "state": "Canada",
+      "usafh": [
+        "True North"
+      ],
       "match": [
         "true north"
-      ]
+      ],
+      "note": "USA Field Hockey's December 2026 U-16 rankings list True North under Canada."
     },
     {
       "slug": "typhoon-elite",
@@ -5060,6 +5374,7 @@
     {
       "slug": "viper",
       "name": "Viper",
+      "state": "PA",
       "match": [
         "viper"
       ],
@@ -5200,8 +5515,19 @@
     {
       "slug": "wc-riptide",
       "name": "WC Riptide",
+      "state": "CA",
       "match": [
         "wc riptide"
+      ],
+      "region": "Los Angeles, Calif.",
+      "california": true,
+      "siteClub": "wc-riptide",
+      "website": "https://wcriptide.com/",
+      "evidence": [
+        {
+          "url": "https://wcriptide.com/",
+          "quote": "West Coast Riptide is a youth field hockey club based in Los Angeles and Orange County, California."
+        }
       ]
     },
     {
@@ -5241,6 +5567,7 @@
     {
       "slug": "weston",
       "name": "Weston Field Hockey Club",
+      "state": "FL",
       "match": [
         "weston"
       ],
@@ -5357,8 +5684,24 @@
     {
       "slug": "wvfhc",
       "name": "WVFHC",
+      "state": "Canada",
+      "usafh": [
+        "West Vancouver Field Hockey Club"
+      ],
       "match": [
         "wvfhc"
+      ],
+      "region": "West Vancouver, British Columbia",
+      "website": "https://wvfhc.com/",
+      "evidence": [
+        {
+          "url": "https://en.wikipedia.org/wiki/West_Vancouver_Field_Hockey_Club",
+          "quote": "a field hockey club based in West Vancouver, British Columbia, Canada"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/West_Vancouver_Field_Hockey_Club",
+          "quote": "It is often abbreviated to WVFHC."
+        }
       ]
     },
     {
@@ -6009,11 +6352,6 @@
         "rise": {
           "match": [
             "rise"
-          ]
-        },
-        "sistas-with-stix": {
-          "match": [
-            "sws"
           ]
         },
         "maine-styx": {

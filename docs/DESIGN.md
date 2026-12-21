@@ -8208,7 +8208,7 @@ takes an automatic club by design.
   Evidence is the union of every file's, each quote once.
 - **Prefixes.** A tournament prefix is the club's own unless the rating ties that text, or a team name it lists,
   elsewhere; then it is the event's. So "styx" and "rise" are Shooting Star's and Winter Escape's alone (the rating
-  leaves "STYX 16" and "Rise U19" untied), as are "alpha - empower", "elevate/surge", "sws" and Shooting Star's three
+  leaves "STYX 16" and "Rise U19" untied), as are "alpha - empower", "elevate/surge" and Shooting Star's three (and, until §63 tied it club-wide, "sws")
   Next Level (PA) names.
 - **One team tie.** Winter Escape's "Ambush" is tied to no club: Charlotte Ambush is a Winter Escape club, and its
   rating prefix "ambush" would otherwise have taken a team the event left unattributed.
@@ -8802,3 +8802,25 @@ Shooting Star 2026 (U-16). The club is not in USA Field Hockey's December 2026 r
 own site, as RUSH's does (§52.1); with a state it loses the `state-unknown` flag. The forward-chain test is unchanged
 (championships 73.0% and 76.8%), with ten more games predictable now that the 2025 teams give the club a prior.
 
+
+## 63. A state for the clubs USA Field Hockey's rankings leave out (2026-12-21)
+
+Owner ask, 2026-12-21: "CNY looks like Central New York … PPA is probably … in Pennsylvania. Research the other clubs
+that don't have a state/location." 80 of the registry's clubs had no `state`, because `state` was read only from USA
+Field Hockey's December 2026 rankings; the rating printed them bare and flagged them `state-unknown`.
+
+- **41 already had a town.** Their `region`, with its evidence, named the state (CNY, Binghamton, N.Y.; PPA, Nazareth,
+  Pa.; Speedy Beast Dragons, Richmond, Va.); `state` now says it too. Polar Bears is "Canada", Excelsior "Jamaica".
+- **29 were looked up** (web search, 2026-12-21) and given a state only from a page that says it: the club's own site,
+  or USA Field Hockey's 2021 qualifier assignments, whose rows read team, club, state ("TGT Emerald Team Golden Triangle
+  PA"). A town is claimed only where a fetched page gave it; a search snippet alone gave nothing. Delaware Surge and
+  SoCal Whipits take their state from their name, and say so in `note`. True North and West Vancouver (WVFHC) are in the
+  December 2026 U-16 rankings under Canada, so they gain `usafh` as well.
+- **Two were another club's letters.** "SWS" is Sistas With Stix (USA Field Hockey's feature: "Sistas With Stix (SWS)
+  was founded in 2020 in South Jersey"), and "PFHC Black U16" is Princeton FHC's (the club's site signs itself PFHC and
+  lists the Sunshine Showcase). Each is now a prefix and alias of that club, as SFH is of Sun Field Hockey (§62), and
+  the rating counts their games together.
+- **Eight stay without a state**, each with why in `note`: Banana Devils, Bearcats, DragonRunners (a Cal Cup guest
+  side), HB Field Hockey, Highland Field Hockey, Steel FHC and Elevate/SURGE, for which no page was found, and PlayPro
+  Global, a touring agency for Latin American players. CFHC is read as Cleveland Field Hockey Club (its own
+  abbreviation, its 2021 team name "CFHC U16 Kilimanjaro", its festival gold), not Centercourt, which enters by name.
