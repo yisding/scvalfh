@@ -196,7 +196,8 @@ function GoalieHead({ label }: { label: string }) {
   if (!short) return <>{label}</>;
   return (
     <>
-      <span className="sx-head-long">{label}</span>
+      {/* The space keeps the two forms apart in the page's plain text; only one is ever drawn. */}
+      <span className="sx-head-long">{label}</span>{' '}
       <abbr className="sx-head-short" title={label}>
         {short}
       </abbr>
