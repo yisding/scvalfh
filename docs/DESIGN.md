@@ -8756,3 +8756,15 @@ Little, by design: a club is still rated by its championship side or its effect 
 10 keeps all ten of its clubs, none moving more than a place, and 2026-27's keep eight to ten; see `git diff` of `data/field-hockey/club-rating/`.
 A side's `rating` in the file now includes its named team's level.
 
+### 61.5 Looked at after, and left out
+
+- **The prior** (§51.5, §53.5), again beside §60 and §61: a club's new age group weighing its own old age group 0.35
+  to 1 against the younger one's (0.5 as built), `priorShrink` 0.6 and 0.75, a club's program as the prior of an age
+  group last season did not see it in, `lambdaClub` 2 and 5, `festivalWeight` 0 and 0.5. Every line within half a point
+  and 0.04 goals, no one direction: all stay.
+- **A championship side better than its depth says, again next season.** How far a club's 2024-25 championship side
+  stood above its effect and lift predicts 2025-26's championship margins a little beyond the rating (weight 0.41;
+  margin error 2.12 to 2.08, winners 77.3% to 78.8%, fitted to the 693 games it is measured on). One season is all there
+  is to test it on, so it is not built. Worth trying again once 2026-27's championships are played: the forward-chain
+  test would then have two seasons of it.
+
