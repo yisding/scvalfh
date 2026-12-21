@@ -5801,6 +5801,9 @@ schedule was posted (DATA-SOURCES §1.16b), so both pages stay pre-event pages; 
   section is headed "Northern California clubs" only when every club listed is one (by `CLUB_REGION_SITE_REGION`),
   "California clubs" when every one is in the state, and "Clubs entered" once one is based elsewhere (`clubsHeading`); its "Club calendar" link shows only when the calendar supplied a club; its anchor is
   `#clubs` (was `#norcal`). The About sentence says where the clubs came from.
+  Since 2026-12-21 the calendar lists the Winter Escape too, at the owner's ask (`winter-escape-2027`, with NorCal
+  Impact, whose page lists the trip, and HTC; DATA-SOURCES §1.9), and the registry's `winter-escape/2027` edition names
+  it as its `calendarId` (§57.1).
 - **Left off the pages:** registration status (closed or waitlisted on both) and team check-in, which are the clubs'
   business, not a follower's.
 
@@ -8487,6 +8490,8 @@ sport's build, and `lib/past-results/ranking-results.ts` stays the one module th
   into its evidence: NorCal Impact (`norcal-impact`, the club's own page on its U16 silver at the 2026 Cal Cup) and
   Infinity Sports (`infinity`, the Gilroy Dispatch on Infinity's 2025 Cal Cup title). None was set from a name alone
   (§35.2). RUSH, VCRD and Knights FHC were left without one: the repository holds no quote with its page for them.
+  D-City (`d-city`) was set on 2026-12-21, when the owner placed the club in Davis: its own site says "D City Field
+  Hockey Club, Davis California", so it is a Northern California club with its hometown, and leaves "No state listed".
 - **A joint squad's /clubs links** come from the archive's hand-checked joint ties instead: the archived teams the
   registry ties to the squad carry `joint` lists of `clubs.json` clubs, and those must agree (the build fails if they
   do not). So `/clubs/rush` and `/clubs/vcrd` each link "RUSH Devils, joint squad with VCRD" (or RUSH), and the

@@ -118,7 +118,7 @@ export const TM_EDITIONS: readonly TmEditionConfig[] = [
     end: '2026-01-18',
     venue: 'Boombah Sports Complex',
     place: 'Sanford, Fla.',
-    next: { calendarId: null, href: '/winterescape' },
+    next: { calendarId: 'winter-escape-2027', href: '/winterescape' },
     sources: [
       {
         url: PSE_WES_2026,

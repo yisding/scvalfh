@@ -151,7 +151,14 @@ export const TOURNAMENT_EDITIONS: readonly TournamentEdition[] = [
     legacyPath: '/festival',
   }),
   edition('shootingstar', '2026', { kind: 'event', state: 'live', festivalKey: 'shootingstar', shortPath: '/shootingstar', legacyPath: '/shootingstar' }),
-  edition('winter-escape', '2027', { kind: 'event', state: 'live', festivalKey: 'winterescape', shortPath: '/winterescape', legacyPath: '/winterescape' }),
+  edition('winter-escape', '2027', {
+    kind: 'event',
+    state: 'live',
+    festivalKey: 'winterescape',
+    calendarId: 'winter-escape-2027',
+    shortPath: '/winterescape',
+    legacyPath: '/winterescape',
+  }),
   edition('sunshine-showcase', '2027', {
     kind: 'event',
     state: 'announced',

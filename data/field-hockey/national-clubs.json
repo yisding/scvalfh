@@ -901,6 +901,38 @@
       "name": "D-City FHC",
       "match": [
         "d-city"
+      ],
+      "region": "Davis, Calif.",
+      "california": true,
+      "norCal": true,
+      "siteClub": "d-city",
+      "website": "https://sites.google.com/view/dcityhockeyclub/home",
+      "description": "A Davis nonprofit club for girls and boys, established in 2019, that plays on the UC Davis field hockey field.",
+      "evidence": [
+        {
+          "url": "https://sites.google.com/view/dcityhockeyclub/home",
+          "quote": "D City Field Hockey Club, Davis California"
+        },
+        {
+          "url": "https://sites.google.com/view/dcityhockeyclub/about-us",
+          "quote": "D-City was then established as a nonprofit club and continue to nurture stellar Field Hockey players in the Davis and surrounding areas of Northern California."
+        },
+        {
+          "url": "https://sites.google.com/view/dcityhockeyclub/about-us",
+          "quote": "The D-City Field Hockey Club was established in 2019"
+        },
+        {
+          "url": "https://sites.google.com/view/dcityhockeyclub/about-us",
+          "quote": "for girls and boys of all ages in our local community"
+        },
+        {
+          "url": "https://sites.google.com/view/dcityhockeyclub/home",
+          "quote": "UC Davis Field Hockey Field – Corner of La Rue Road and Dairy Road, Davis, CA."
+        },
+        {
+          "url": "https://sites.google.com/view/dcityhockeyclub/tournamentsgames",
+          "quote": "California Cup (Coach Invitation): May 2027 - TBD CA"
+        }
       ]
     },
     {
@@ -2850,6 +2882,10 @@
         {
           "url": "https://norcalimpactfh.weebly.com/club-training.html",
           "quote": "This year, we will be at Archbishop Mitty High School and the Stanford University Varsity turf. We train on weekends to avoid conflicts with weekly HS sports"
+        },
+        {
+          "url": "https://norcalimpactfh.weebly.com/tournaments.html",
+          "quote": "Jan 15-17: Winter Escape Recruiting Showcase, U19, Sanford, FL [select travel team only]"
         }
       ]
     },

@@ -184,6 +184,8 @@ describe('the pages', () => {
     expect(middle).toContain('Pennsylvania');
     const ca = view.groups[0]!.rows.map((r) => r.slug);
     for (const s of ['rush-devils', 'htc-ca', 'norcal-impact', 'hayward-hawks']) expect(ca).toContain(s);
+    // D-City is the Davis club (owner, 2026-12-21): California's, with its hometown, not among the clubs with no state.
+    expect(view.groups[0]!.rows.find((r) => r.slug === 'd-city')?.region).toBe('Davis, Calif.');
     expect(view.groups[0]!.rows.find((r) => r.slug === 'rush-devils')!.note).toBe('Joint squad of RUSH and Ventura County Red Devils (VCRD)');
     const html = render(createElement(NationalIndexRoute));
     expect(html).toContain('href="#california"');
@@ -235,6 +237,8 @@ describe('the links in', () => {
     // And back: a national page links its club's /clubs page.
     expect(await page('htc-ca')).toContain('href="/clubs/htc"');
     expect(await page('norcal-impact')).toContain('href="/clubs/norcal-impact"');
+    expect(await page('d-city')).toContain('href="/clubs/d-city"');
+    expect(render(await ClubPage(params({ slug: 'd-city' })))).toContain('href="/national-clubs/d-city"');
   });
 
   it('links a curated club’s event page to its national page, and reads a joint squad as one on the hub and the Clubs page', async () => {
