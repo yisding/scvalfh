@@ -3225,8 +3225,10 @@ Read that day, each line quoted in its entry:
 - `stanford-6s-2027`: "April 3-4: Stanford Spring 6s, …"; the dates were D-City's alone, and are now both clubs'.
 - `uc-davis-7s-2027`: "TBD: UC Davis 6s, UC Davis Field Hockey Aggie Stadium, Davis, CA". The club calls it "6s", as SF
   Hawks' list does; it is UC Davis's spring small-sided tournament, the one entry.
-- `infinity-spring-fling-2027`: "May TBD: Infinity Spring Fling 7v7 , Morgan Hill, CA". The summary gives the club's
-  town beside the 2026 venue (Gilroy High School); Infinity's own pages were not re-read.
+- `infinity-spring-fling-2027`: "May TBD: Infinity Spring Fling 7v7 , Morgan Hill, CA". Infinity's own pages
+  (playpass.com/infinitysportsclub and its programs page, "Spring Fling (Infinity Hosted) 7v7"), re-read the same day,
+  give no 2027 date or place, so the entry keeps the 2026 venue (Gilroy High School), labelled as 2026's, and the
+  summary says where NorCal Impact places the 2027 edition.
 - `rcc-region-11-2027`: "May TBD: * USAFH Regional Club Championships , Elite Athlete Training Center, Chula Vista, CA
   [select travel teams only]". The venue is the club's word: USA Field Hockey's future-dates page
   (https://www.usafieldhockey.com/events-beyond-calendar), read the same day, lists the Region 11 Nexus camp and no

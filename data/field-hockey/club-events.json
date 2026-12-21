@@ -1120,7 +1120,7 @@
       "venue": "Gilroy High School (2026)",
       "place": "Gilroy, CA",
       "inNorCal": true,
-      "summary": "NorCal Impact’s page lists the 2027 edition for May in Morgan Hill; the 2026 edition was at Gilroy High School.",
+      "summary": "NorCal Impact’s page lists the 2027 edition for May in Morgan Hill. Infinity had not posted it on Dec 21, 2026; the venue shown is the 2026 edition’s.",
       "url": "https://playpass.com/infinitysportsclub",
       "fixturesUrl": null,
       "registrationUrl": null,
@@ -1139,6 +1139,11 @@
           "url": "https://norcalimpactfh.weebly.com/tournaments.html",
           "what": "NorCal Impact’s tournaments page",
           "quote": "May TBD: Infinity Spring Fling 7v7 , Morgan Hill, CA"
+        },
+        {
+          "url": "https://www.infinitysportsclub.org/programs-1",
+          "what": "Infinity programs page, which names the tournament and gives no 2027 date or place",
+          "quote": "Spring Fling (Infinity Hosted) 7v7"
         }
       ],
       "checkedOn": "2026-12-21"
