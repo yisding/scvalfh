@@ -1,0 +1,25 @@
+import type { Metadata } from 'next';
+
+import { SchedulePage, scheduleMetadata } from '../../../../../components/festival/pages/SchedulePage';
+import { festivalKeyOfParams, liveEditionParams } from '../../../../../lib/tournaments/tournaments';
+
+/**
+ * /tournaments/[series]/[edition]/schedule — every game of a live-family edition by day and time slot, with "Only my
+ * teams" (DESIGN §35, §56.2). The page is components/festival/pages/SchedulePage.tsx, shared by every event. Takes
+ * the root OG card.
+ */
+export const dynamicParams = false;
+
+export function generateStaticParams(): { series: string; edition: string }[] {
+  return liveEditionParams(() => [{}]);
+}
+
+export async function generateMetadata({ params }: PageProps<'/tournaments/[series]/[edition]/schedule'>): Promise<Metadata> {
+  const { series, edition } = await params;
+  return scheduleMetadata(festivalKeyOfParams(series, edition));
+}
+
+export default async function Page({ params }: PageProps<'/tournaments/[series]/[edition]/schedule'>) {
+  const { series, edition } = await params;
+  return <SchedulePage event={festivalKeyOfParams(series, edition)} />;
+}

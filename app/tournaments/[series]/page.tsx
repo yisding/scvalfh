@@ -1,0 +1,24 @@
+import type { Metadata } from 'next';
+
+import { SeriesPage, seriesMetadata } from '../../../components/tournaments/TournamentsPages';
+import { builtSeries } from '../../../lib/tournaments/tournaments';
+
+/**
+ * /tournaments/[series] — one tournament's editions, newest first, each with its dates, place and a link (DESIGN
+ * §56.2). The page is components/tournaments/TournamentsPages.tsx. Field hockey's alone. Takes the root OG card.
+ */
+export const dynamicParams = false;
+
+export function generateStaticParams(): { series: string }[] {
+  return builtSeries().map((s) => ({ series: s.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<'/tournaments/[series]'>): Promise<Metadata> {
+  const { series } = await params;
+  return seriesMetadata(series);
+}
+
+export default async function Page({ params }: PageProps<'/tournaments/[series]'>) {
+  const { series } = await params;
+  return <SeriesPage series={series} />;
+}

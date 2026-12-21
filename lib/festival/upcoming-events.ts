@@ -11,8 +11,11 @@
  * `sources`. When its schedule is posted, it moves into lib/festival/events.ts the same way (DESIGN §37.1, §38.3):
  * its TourneyMachine id, data files, refresh workflow and the five other routes, and this entry goes.
  *
- * Pure and import-free, like lib/festival/events.ts.
+ * Its `base` is its edition's address in lib/tournaments/registry.ts (/tournaments/sunshine-showcase/2027; DESIGN
+ * §56); /sunshine redirects there. Pure and import-free apart from that registry, like lib/festival/events.ts.
  */
+
+import { editionOfUpcoming } from '../tournaments/registry';
 
 export const UPCOMING_EVENT_IDS = ['sunshine'] as const;
 export type UpcomingEventId = (typeof UPCOMING_EVENT_IDS)[number];
@@ -27,7 +30,7 @@ export interface UpcomingEventSource {
 
 export interface UpcomingEventInfo {
   id: UpcomingEventId;
-  /** The page's URL: '/winterescape'. */
+  /** The page's URL, its edition's address: '/tournaments/sunshine-showcase/2027'. */
   base: string;
   /** The event as the page title names it. */
   title: string;
@@ -78,7 +81,7 @@ const USAFH_PAGE = 'https://www.usafieldhockey.com/events/2027/january/22/sunshi
 export const UPCOMING_EVENTS: Readonly<Record<UpcomingEventId, UpcomingEventInfo>> = {
   sunshine: {
     id: 'sunshine',
-    base: '/sunshine',
+    base: editionOfUpcoming('sunshine').path,
     title: 'Sunshine Showcase',
     navLabel: 'Sunshine Showcase',
     organizer: 'USA Field Hockey',

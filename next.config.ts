@@ -10,7 +10,7 @@ import { formerSlugRedirects } from './lib/ncva/club-season';
 import { ncvaEvents } from './lib/ncva/ncva';
 import { getClub } from './lib/players/clubs';
 import { getTeamBySlug } from './lib/teams';
-import { nitqLegacyRedirects } from './lib/festival/nitq-season';
+import { tournamentRedirects, type ClubSlugRename } from './lib/tournaments/redirects';
 import { IS_FIELD_HOCKEY, SPORT_HOME } from './lib/sports/current';
 
 /**
@@ -18,9 +18,11 @@ import { IS_FIELD_HOCKEY, SPORT_HOME } from './lib/sports/current';
  * `/standings/[league]`, `/schedule`, `/schedule/[league]`, `/scores/[date]`, `/game/[id]`, `/teams`,
  * `/teams/[slug]`, `/playoffs`, `/playoffs/[league]`, `/leaders`, `/history/2025-26`, `/about`, `/clubs`,
  * `/clubs/[slug]`, `/commits` and `/recruiting` (the last four from data/field-hockey/clubs.json, data/commitments.json,
- * data/player-accounts.json through data/field-hockey/player-index.json, and the roster files, not the snapshot), `/festival`, `/festival/schedule`, `/festival/clubs`,
- * `/festival/clubs/[club]`, `/festival/teams/[team]` and `/festival/[division]` (field hockey only, from
- * data/field-hockey/festival.json and festival-clubs.json, DESIGN §35), plus the OG
+ * data/player-accounts.json through data/field-hockey/player-index.json, and the roster files, not the snapshot), the
+ * tournaments (field hockey only, DESIGN §56): `/tournaments`, `/tournaments/[series]`,
+ * `/tournaments/[series]/[edition]` and, for an edition with the festival family's pages, its `/schedule`, `/clubs`,
+ * `/clubs/[club]`, `/teams/[team]` and `/[division]` (from lib/tournaments/registry.ts and the events' files under
+ * data/field-hockey, DESIGN §35, §37, §49.8, §54), plus the OG
  * images beside them and the metadata routes (icons, manifest, sitemap, robots) — every one
  * prerendered (`dynamicParams = false` on each dynamic segment, SPEC §8.1), so there is nothing to
  * configure for data. Notably absent, on purpose:
@@ -32,6 +34,14 @@ import { IS_FIELD_HOCKEY, SPORT_HOME } from './lib/sports/current';
  *    served from public/mascots/ (self-hosted, never hotlinked — DESIGN §12.4), so next/image
  *    never appears.
  */
+/**
+ * HOOK: club slugs renamed on the tournament pages (lib/tournaments/redirects.ts clubRenameRedirects). Fill from the
+ * club registry's `aliases` (data/field-hockey/national-clubs.json) once it lands: `{ from: 'san-francisco-hawks', to:
+ * 'sf-hawks', festivalKeys: ['festival'] }` sends both /festival/clubs/san-francisco-hawks and
+ * /tournaments/festival/2026/clubs/san-francisco-hawks to /tournaments/festival/2026/clubs/sf-hawks in one hop.
+ */
+const TOURNAMENT_CLUB_RENAMES: readonly ClubSlugRename[] = [];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
@@ -148,8 +158,11 @@ const nextConfig: NextConfig = {
    * build reads none (`ncvaEvents()` is []).
    *
    * In field hockey's build, the awards draft's old address, `/draft/awards`, is a 307 to the published post on
-   * Stick Together (lib/awards.ts); and the single-site /nitq pages' old addresses (Brighton's, Dec 18-20, 2026) are
-   * 308s to the same pages under /nitq/brighton (lib/festival/nitq-season.ts nitqLegacyRedirects, DESIGN §49.8).
+   * Stick Together (lib/awards.ts); and the tournament pages' short and old addresses (lib/tournaments/redirects.ts,
+   * DESIGN §56.3): each series' short address ('/festival', '/nitq', …) a 307 to its current edition, each old deep
+   * link ('/festival/schedule', '/nitq/brighton/u16', and Brighton's single-site '/nitq/u16' of Dec 18-20, 2026) a
+   * 308 to the same page under /tournaments, and each renamed club slug in TOURNAMENT_CLUB_RENAMES a 308 to its new
+   * club page. tests/tournaments-redirects.test.ts holds the total well under Vercel's 1,024.
    */
   async redirects() {
     return [
@@ -158,7 +171,7 @@ const nextConfig: NextConfig = {
       ...renamedJvGameRedirects((slug) => getJvGameBySlug(slug) !== undefined),
       ...awardsRedirects(),
       ...formerSlugRedirects(ncvaEvents(), (slug) => getClub(slug) !== undefined),
-      ...nitqLegacyRedirects(IS_FIELD_HOCKEY),
+      ...tournamentRedirects(IS_FIELD_HOCKEY, TOURNAMENT_CLUB_RENAMES),
     ];
   },
 
