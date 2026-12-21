@@ -2578,8 +2578,8 @@
     },
     {
       "name": "Surge Orange",
-      "club": null,
-      "note": "Monroeville NITQ 2026 U-16: Electric Surge and Elevate/SURGE both play; no page says whose."
+      "club": "electric-surge",
+      "note": "Monroeville NITQ 2026 U-16 and Ithaca NITQ 2027 U-19: Electric Surge names its teams Black and Orange (USA Field Hockey’s 2016 U-14 NIT team list, archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html: club \"Electric Surge\", teams \"Electric Surge Black\" and \"Electric Surge Orange\"; Premier Sticks’ 2026-27 United Club League, unitedsports.net/premiersticksfh/leagues/premier-sticks-united-club-league-winter/: \"Electric Surge U19 Black\"). Elevate/SURGE, the other SURGE, has played one event (Shooting Star 2026)."
     },
     {
       "name": "Thunder",
@@ -2675,6 +2675,21 @@
       "name": "Xtremee",
       "club": "xtreme",
       "note": "NIF Ocean City 2026 U-19: NoVa Field Hockey Xtreme's U-16 team at the same festival is \"Xtreme\", and its U-19 team at the 2025 Ocean City festival \"NoVa Field Hockey Xtreme\"; no other Xtreme plays there."
+    },
+    {
+      "name": "SI Huskies",
+      "club": null,
+      "note": "Ithaca NITQ 2027 U-16: no page says whose."
+    },
+    {
+      "name": "Stampede U19 Black",
+      "club": null,
+      "note": "Ithaca NITQ 2027 U-19: as \"Stampede U14\" (two New York Stampedes; Capital District Stampede plays the same event under its full name)."
+    },
+    {
+      "name": "Surge Black",
+      "club": "electric-surge",
+      "note": "Ithaca NITQ 2027 U-19: as \"Surge Orange\"."
     }
   ]
 }

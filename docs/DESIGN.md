@@ -7832,7 +7832,7 @@ two teams of one club is one of the club's games.
 ### 53.7 Adding a qualifier, and what is still to collect
 
 - **2026-27's qualifiers** are on TourneyMachine: once one has finished, add a line to `scripts/lib/nitq-editions.ts`
-  (its id, dates and venue; Brighton and Ithaca, December 19-20, are named there to add), then `pnpm fetch-past-results
+  (its TourneyMachine id, dates, venue and its row of USA Field Hockey's host table), then `pnpm fetch-past-results
   --set ranking --edition nitq-<site>-<NIT year>` (a qualifier is named for the NIT it leads to: December 2026's are
   2027's), tie its new team names (the test lists them) and `pnpm
   build-club-rating`. The rating reads every qualifier listed.
@@ -7859,7 +7859,10 @@ season's pages link none, but the tournaments exist). The rated games went from 
 Shooting Star, the 2025 Winter Escape, the 2025 Region 7 U-16 and Region 8N U-14 brackets (USA Field Hockey links no
 results), Region 5's 2025 U-19 sheet (one PDF, not read) and The Training Center's 2026 qualifier. 87 new team names
 needed a hand tie (`club-identity.json`), and Cal Cup 2025's "SoCal Whipits" one more: 23 new clubs, prefixes for spellings ("HHFHC" is Hartford Havoc, "Rye
-Academy" Rye FHA, "W C EAGLES"), and 19 names left out for want of a source ("Elite", "Thunder", "Surge Orange").
+Academy" Rye FHA, "W C EAGLES"), and 19 names left out for want of a source ("Elite", "Thunder", "Storm"). Brighton's and Ithaca's 2026-27 qualifiers
+(December 19-20) then added 167 games. Ithaca's U-19 had "Surge Orange" and "Surge Black", and both are
+Electric Surge's colors (USA Field Hockey's 2016 U-14 NIT team list prints "Electric Surge Black" and "Electric Surge
+Orange"), so "Surge Orange", one of the 19 until then, is tied too. "SI Huskies" and "Stampede U19 Black" are left out.
 
 **The forward-chain test**, as built (2024-25 has no prior, so its numbers are a first season's):
 
