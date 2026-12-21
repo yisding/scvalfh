@@ -148,7 +148,10 @@ describe('USA Field Hockey’s lists', () => {
     const sfHawks = teamOf(m, 'SF Hawks U19', 2);
     const listOf = (spelled: string): NitqOfficialList => ({ age: 'U19', heading: 'Legacy Center | December 20', tournamentId: m.file.tournament.id, teams: derived.map((n) => (n === sfHawks.name ? spelled : n)) });
     // As Ithaca's U-19 list printed "Sure Orange" for Surge Orange (2026-12-21).
-    for (const spelled of ['SF Hawk', 'SF Hawkes', 'SF Hanks']) expect(statesWith([listOf(spelled)]).get(sfHawks.id), spelled).toMatchObject({ state: 'qualified', official: true });
+    for (const spelled of ['SF Hawk', 'SF Hawkes', 'SF Hanks', 'TF Hawks', 'Hawks SG']) expect(statesWith([listOf(spelled)]).get(sfHawks.id), spelled).toMatchObject({ state: 'qualified', official: true });
+    // Two names that could each mean the one team: the list is not used, whichever comes first.
+    const twice = (a: string, b: string) => ({ ...listOf(a), teams: listOf(a).teams.map((n, i) => (i === (derived[0] === sfHawks.name ? 1 : 0) ? b : n)) });
+    for (const [a, b] of [['SF Hawk', 'SF Hawkz'], ['SF Hawkz', 'SF Hawk']] as const) expect([...statesWith([twice(a, b)]).values()].some((q) => q.official), `${a}, ${b}`).toBe(false);
     for (const spelled of ['SF Hak', 'SF Hawks 2', 'Hawks']) expect([...statesWith([listOf(spelled)]).values()].some((q) => q.official), spelled).toBe(false);
   });
 
