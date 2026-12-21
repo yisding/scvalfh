@@ -1,6 +1,6 @@
 {
   "calendarId": null,
-  "capturedOn": "2026-12-20",
+  "capturedOn": "2026-12-21",
   "clubNote": null,
   "divisions": [
     {
@@ -1451,7 +1451,10 @@
           "label": null,
           "number": "P8",
           "pool": "Pool A",
-          "score": null,
+          "score": [
+            1,
+            7
+          ],
           "sides": [
             {
               "label": "Pinnacle Graphite",
@@ -1466,7 +1469,7 @@
           ],
           "stage": "pool",
           "time": "08:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1474,7 +1477,10 @@
           "label": null,
           "number": "P14",
           "pool": "Pool F",
-          "score": null,
+          "score": [
+            0,
+            2
+          ],
           "sides": [
             {
               "label": "FHL U19 White",
@@ -1489,7 +1495,7 @@
           ],
           "stage": "pool",
           "time": "08:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1497,7 +1503,10 @@
           "label": null,
           "number": "P10",
           "pool": "Pool E",
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "sides": [
             {
               "label": "Windy City Flame",
@@ -1512,7 +1521,7 @@
           ],
           "stage": "pool",
           "time": "08:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1520,7 +1529,10 @@
           "label": null,
           "number": "P16",
           "pool": "Pool B",
-          "score": null,
+          "score": [
+            0,
+            3
+          ],
           "sides": [
             {
               "label": "Aim Orange",
@@ -1535,7 +1547,7 @@
           ],
           "stage": "pool",
           "time": "08:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1543,7 +1555,10 @@
           "label": null,
           "number": "P15",
           "pool": "Pool A",
-          "score": null,
+          "score": [
+            2,
+            0
+          ],
           "sides": [
             {
               "label": "IFHCK THUNDER",
@@ -1558,7 +1573,7 @@
           ],
           "stage": "pool",
           "time": "09:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1566,7 +1581,10 @@
           "label": null,
           "number": "P21",
           "pool": "Pool F",
-          "score": null,
+          "score": [
+            2,
+            0
+          ],
           "sides": [
             {
               "label": "Windy City Ice",
@@ -1581,7 +1599,7 @@
           ],
           "stage": "pool",
           "time": "09:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1589,7 +1607,10 @@
           "label": null,
           "number": "P3",
           "pool": "Pool E",
-          "score": null,
+          "score": [
+            0,
+            5
+          ],
           "sides": [
             {
               "label": "Texas Pride White",
@@ -1604,7 +1625,7 @@
           ],
           "stage": "pool",
           "time": "09:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1612,7 +1633,10 @@
           "label": null,
           "number": "P9",
           "pool": "Pool B",
-          "score": null,
+          "score": [
+            2,
+            1
+          ],
           "sides": [
             {
               "label": "FDL U19 Blue",
@@ -1627,7 +1651,7 @@
           ],
           "stage": "pool",
           "time": "09:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1635,7 +1659,10 @@
           "label": null,
           "number": "P1",
           "pool": "Pool A",
-          "score": null,
+          "score": [
+            4,
+            2
+          ],
           "sides": [
             {
               "label": "Texas Pride Red",
@@ -1650,7 +1677,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1658,7 +1685,10 @@
           "label": null,
           "number": "P7",
           "pool": "Pool F",
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "sides": [
             {
               "label": "FDL U19 Orange",
@@ -1673,7 +1703,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1681,7 +1711,10 @@
           "label": null,
           "number": "P2",
           "pool": "Pool B",
-          "score": null,
+          "score": [
+            0,
+            1
+          ],
           "sides": [
             {
               "label": "FHL U19 Red",
@@ -1696,7 +1729,7 @@
           ],
           "stage": "pool",
           "time": "10:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1704,7 +1737,10 @@
           "label": null,
           "number": "P17",
           "pool": "Pool E",
-          "score": null,
+          "score": [
+            1,
+            1
+          ],
           "sides": [
             {
               "label": "Pinnacle Black",
@@ -1719,7 +1755,7 @@
           ],
           "stage": "pool",
           "time": "10:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1727,22 +1763,25 @@
           "label": null,
           "number": "B1",
           "pool": null,
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
-              "label": "Pool A 1st Place",
-              "seed": null,
-              "team": null
+              "label": "Texas Pride Red",
+              "seed": 1,
+              "team": "texas-pride-red"
             },
             {
-              "label": "Pool F 1st Place",
-              "seed": null,
-              "team": null
+              "label": "FDL U19 Orange",
+              "seed": 1,
+              "team": "fdl-u19-orange"
             }
           ],
           "stage": "bracket",
           "time": "11:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1750,22 +1789,25 @@
           "label": null,
           "number": "B4",
           "pool": null,
-          "score": null,
+          "score": [
+            0,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool B 1st Place",
-              "seed": null,
-              "team": null
+              "label": "FDL U19 Blue",
+              "seed": 1,
+              "team": "fdl-u19-blue"
             },
             {
-              "label": "Pool E 1st Place",
-              "seed": null,
-              "team": null
+              "label": "Windy City Flame",
+              "seed": 1,
+              "team": "windy-city-flame"
             }
           ],
           "stage": "bracket",
           "time": "11:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1773,22 +1815,25 @@
           "label": null,
           "number": "B2",
           "pool": null,
-          "score": null,
+          "score": [
+            5,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool A 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "IFHCK THUNDER",
+              "seed": 2,
+              "team": "ifhck-thunder"
             },
             {
-              "label": "Pool F 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "FHL U19 White",
+              "seed": 3,
+              "team": "fhl-u19-white"
             }
           ],
           "stage": "bracket",
           "time": "11:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1796,22 +1841,25 @@
           "label": null,
           "number": "B3",
           "pool": null,
-          "score": null,
+          "score": [
+            4,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool F 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "Windy City Ice",
+              "seed": 2,
+              "team": "windy-city-ice"
             },
             {
-              "label": "Pool A 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "Pinnacle Graphite",
+              "seed": 3,
+              "team": "pinnacle-graphite"
             }
           ],
           "stage": "bracket",
           "time": "11:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1819,22 +1867,25 @@
           "label": null,
           "number": "B5",
           "pool": null,
-          "score": null,
+          "score": [
+            6,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool B 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "FHL U19 Red",
+              "seed": 2,
+              "team": "fhl-u19-red"
             },
             {
-              "label": "Pool E 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "Texas Pride White",
+              "seed": 3,
+              "team": "texas-pride-white"
             }
           ],
           "stage": "bracket",
           "time": "12:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1842,22 +1893,25 @@
           "label": null,
           "number": "B6",
           "pool": null,
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "sides": [
             {
-              "label": "Pool E 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "Pinnacle Black",
+              "seed": 2,
+              "team": "pinnacle-black"
             },
             {
-              "label": "Pool B 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "Aim Orange",
+              "seed": 3,
+              "team": "aim-orange"
             }
           ],
           "stage": "bracket",
           "time": "12:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1865,7 +1919,10 @@
           "label": null,
           "number": "P11",
           "pool": "Pool C",
-          "score": null,
+          "score": [
+            2,
+            2
+          ],
           "sides": [
             {
               "label": "SF Hawks U19",
@@ -1880,7 +1937,7 @@
           ],
           "stage": "pool",
           "time": "12:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1888,7 +1945,10 @@
           "label": null,
           "number": "P12",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            6,
+            1
+          ],
           "sides": [
             {
               "label": "Windy City Freeze",
@@ -1903,7 +1963,7 @@
           ],
           "stage": "pool",
           "time": "13:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1911,7 +1971,10 @@
           "label": null,
           "number": "P13",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
               "label": "FHL U19 Blue",
@@ -1926,7 +1989,7 @@
           ],
           "stage": "pool",
           "time": "13:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1934,7 +1997,10 @@
           "label": null,
           "number": "P18",
           "pool": "Pool C",
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "sides": [
             {
               "label": "Texas Pride Blue",
@@ -1949,7 +2015,7 @@
           ],
           "stage": "pool",
           "time": "13:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1957,7 +2023,10 @@
           "label": null,
           "number": "P5",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            1,
+            7
+          ],
           "sides": [
             {
               "label": "FDL U19 White",
@@ -1972,7 +2041,7 @@
           ],
           "stage": "pool",
           "time": "14:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1980,7 +2049,10 @@
           "label": null,
           "number": "P6",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            0,
+            8
+          ],
           "sides": [
             {
               "label": "Pinnacle Charcoal",
@@ -1995,7 +2067,7 @@
           ],
           "stage": "pool",
           "time": "14:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2003,7 +2075,10 @@
           "label": null,
           "number": "P4",
           "pool": "Pool C",
-          "score": null,
+          "score": [
+            3,
+            7
+          ],
           "sides": [
             {
               "label": "IFHCK WARRIORS",
@@ -2018,7 +2093,7 @@
           ],
           "stage": "pool",
           "time": "14:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2026,7 +2101,10 @@
           "label": null,
           "number": "P19",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            1,
+            1
+          ],
           "sides": [
             {
               "label": "Windy City Freeze",
@@ -2041,7 +2119,7 @@
           ],
           "stage": "pool",
           "time": "15:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2049,7 +2127,10 @@
           "label": null,
           "number": "P20",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "sides": [
             {
               "label": "FDL U19 White",
@@ -2064,7 +2145,7 @@
           ],
           "stage": "pool",
           "time": "15:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2072,22 +2153,25 @@
           "label": null,
           "number": "B7",
           "pool": null,
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "sides": [
             {
-              "label": "Pool C 1st Place",
-              "seed": null,
-              "team": null
+              "label": "Texas Pride Blue",
+              "seed": 1,
+              "team": "texas-pride-blue"
             },
             {
-              "label": "Pool D 1st Place",
-              "seed": null,
-              "team": null
+              "label": "FHL U19 Blue",
+              "seed": 1,
+              "team": "fhl-u19-blue"
             }
           ],
           "stage": "bracket",
           "time": "15:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2095,22 +2179,25 @@
           "label": null,
           "number": "B8",
           "pool": null,
-          "score": null,
+          "score": [
+            4,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool C 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "SF Hawks U19",
+              "seed": 2,
+              "team": "sf-hawks-u19"
             },
             {
-              "label": "Pool D 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "FDL U19 White",
+              "seed": 3,
+              "team": "fdl-u19-white"
             }
           ],
           "stage": "bracket",
           "time": "16:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2118,22 +2205,25 @@
           "label": null,
           "number": "B9",
           "pool": null,
-          "score": null,
+          "score": [
+            2,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool D 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "Windy City Freeze",
+              "seed": 2,
+              "team": "windy-city-freeze"
             },
             {
-              "label": "Pool C 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "IFHCK WARRIORS",
+              "seed": 3,
+              "team": "ifhck-warriors"
             }
           ],
           "stage": "bracket",
           "time": "16:00",
-          "winner": null
+          "winner": 0
         }
       ],
       "name": "U-19 Girls",
@@ -2145,32 +2235,32 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 8,
+              "gf": 11,
               "l": 0,
-              "pts": 0,
+              "pts": 6,
               "t": 0,
               "team": "texas-pride-red",
-              "w": 0
+              "w": 2
             },
             {
               "ga": null,
               "gd": 0,
-              "gf": 0,
-              "l": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "ifhck-thunder",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 1,
+              "l": 2,
               "pts": 0,
               "t": 0,
               "team": "pinnacle-graphite",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "ifhck-thunder",
               "w": 0
             }
           ]
@@ -2180,29 +2270,29 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 2,
+              "gf": 3,
               "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "fhl-u19-red",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
+              "pts": 6,
               "t": 0,
               "team": "fdl-u19-blue",
-              "w": 0
+              "w": 2
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
+              "gd": 2,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "fhl-u19-red",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 1,
+              "l": 2,
               "pts": 0,
               "t": 0,
               "team": "aim-orange",
@@ -2215,32 +2305,32 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 5,
+              "gf": 10,
               "l": 0,
-              "pts": 0,
+              "pts": 6,
               "t": 0,
+              "team": "texas-pride-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
               "team": "sf-hawks-u19",
               "w": 0
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
+              "gd": -4,
+              "gf": 5,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
               "team": "ifhck-warriors",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "texas-pride-blue",
               "w": 0
             }
           ]
@@ -2250,39 +2340,39 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 12,
+              "gf": 13,
               "l": 0,
-              "pts": 0,
-              "t": 0,
+              "pts": 7,
+              "t": 1,
               "team": "fhl-u19-blue",
-              "w": 0
+              "w": 2
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 11,
+              "gf": 14,
               "l": 0,
-              "pts": 0,
-              "t": 0,
+              "pts": 7,
+              "t": 1,
               "team": "windy-city-freeze",
-              "w": 0
+              "w": 2
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
+              "gd": -7,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
               "t": 0,
               "team": "fdl-u19-white",
-              "w": 0
+              "w": 1
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
+              "gd": -16,
+              "gf": 1,
+              "l": 3,
               "pts": 0,
               "t": 0,
               "team": "pinnacle-charcoal",
@@ -2295,31 +2385,31 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 6,
+              "gf": 8,
               "l": 0,
-              "pts": 0,
+              "pts": 6,
               "t": 0,
+              "team": "windy-city-flame",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 3,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
               "team": "pinnacle-black",
               "w": 0
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "windy-city-flame",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
+              "gd": -5,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
               "team": "texas-pride-white",
               "w": 0
             }
@@ -2330,29 +2420,29 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 3,
+              "gf": 5,
               "l": 0,
-              "pts": 0,
+              "pts": 6,
               "t": 0,
               "team": "fdl-u19-orange",
-              "w": 0
+              "w": 2
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
               "t": 0,
               "team": "windy-city-ice",
-              "w": 0
+              "w": 1
             },
             {
               "ga": null,
-              "gd": 0,
+              "gd": -4,
               "gf": 0,
-              "l": 0,
+              "l": 2,
               "pts": 0,
               "t": 0,
               "team": "fhl-u19-white",

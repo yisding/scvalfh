@@ -1,6 +1,6 @@
 {
   "calendarId": null,
-  "capturedOn": "2026-12-20",
+  "capturedOn": "2026-12-21",
   "clubNote": null,
   "divisions": [
     {
@@ -1663,7 +1663,10 @@
           "label": null,
           "number": "P15",
           "pool": "Pool A",
-          "score": null,
+          "score": [
+            6,
+            1
+          ],
           "sides": [
             {
               "label": "Spirit of USA 3",
@@ -1678,7 +1681,7 @@
           ],
           "stage": "pool",
           "time": "08:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1686,7 +1689,10 @@
           "label": null,
           "number": "P16",
           "pool": "Pool A",
-          "score": null,
+          "score": [
+            6,
+            3
+          ],
           "sides": [
             {
               "label": "Strikers",
@@ -1701,7 +1707,7 @@
           ],
           "stage": "pool",
           "time": "08:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1709,7 +1715,10 @@
           "label": null,
           "number": "P11",
           "pool": "Pool F",
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
               "label": "CNY",
@@ -1724,7 +1733,7 @@
           ],
           "stage": "pool",
           "time": "08:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1732,7 +1741,10 @@
           "label": null,
           "number": "P12",
           "pool": "Pool F",
-          "score": null,
+          "score": [
+            6,
+            0
+          ],
           "sides": [
             {
               "label": "Surge Orange",
@@ -1747,7 +1759,7 @@
           ],
           "stage": "pool",
           "time": "08:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1755,7 +1767,10 @@
           "label": null,
           "number": "P3",
           "pool": "Pool A",
-          "score": null,
+          "score": [
+            2,
+            6
+          ],
           "sides": [
             {
               "label": "CNY Blue",
@@ -1770,7 +1785,7 @@
           ],
           "stage": "pool",
           "time": "09:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1778,7 +1793,10 @@
           "label": null,
           "number": "P4",
           "pool": "Pool A",
-          "score": null,
+          "score": [
+            0,
+            6
+          ],
           "sides": [
             {
               "label": "Hudson Valley White",
@@ -1793,7 +1811,7 @@
           ],
           "stage": "pool",
           "time": "09:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1801,7 +1819,10 @@
           "label": null,
           "number": "P23",
           "pool": "Pool F",
-          "score": null,
+          "score": [
+            0,
+            11
+          ],
           "sides": [
             {
               "label": "U19 Strong Island 1",
@@ -1816,7 +1837,7 @@
           ],
           "stage": "pool",
           "time": "09:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1824,7 +1845,10 @@
           "label": null,
           "number": "P24",
           "pool": "Pool F",
-          "score": null,
+          "score": [
+            1,
+            5
+          ],
           "sides": [
             {
               "label": "MAYHEM Fever",
@@ -1839,7 +1863,7 @@
           ],
           "stage": "pool",
           "time": "09:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1847,7 +1871,10 @@
           "label": null,
           "number": "P27",
           "pool": "Pool A",
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "sides": [
             {
               "label": "Strikers",
@@ -1862,7 +1889,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1870,7 +1897,10 @@
           "label": null,
           "number": "P28",
           "pool": "Pool A",
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "sides": [
             {
               "label": "Hudson Valley White",
@@ -1885,7 +1915,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1893,7 +1923,10 @@
           "label": null,
           "number": "P35",
           "pool": "Pool F",
-          "score": null,
+          "score": [
+            5,
+            2
+          ],
           "sides": [
             {
               "label": "MAYHEM Fever",
@@ -1908,7 +1941,7 @@
           ],
           "stage": "pool",
           "time": "10:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -1916,7 +1949,10 @@
           "label": null,
           "number": "P36",
           "pool": "Pool F",
-          "score": null,
+          "score": [
+            1,
+            5
+          ],
           "sides": [
             {
               "label": "CNY",
@@ -1931,7 +1967,7 @@
           ],
           "stage": "pool",
           "time": "10:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1939,22 +1975,25 @@
           "label": null,
           "number": "B1",
           "pool": null,
-          "score": null,
+          "score": [
+            2,
+            7
+          ],
           "sides": [
             {
-              "label": "Pool A 1st Place",
-              "seed": null,
-              "team": null
+              "label": "Strikers",
+              "seed": 1,
+              "team": "strikers"
             },
             {
-              "label": "Pool F 1st Place",
-              "seed": null,
-              "team": null
+              "label": "Surge Orange",
+              "seed": 1,
+              "team": "surge-orange"
             }
           ],
           "stage": "bracket",
           "time": "11:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1962,22 +2001,25 @@
           "label": null,
           "number": "B10",
           "pool": null,
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "sides": [
             {
-              "label": "Pool A 4th Place",
-              "seed": null,
-              "team": null
+              "label": "Hudson Valley White",
+              "seed": 4,
+              "team": "hudson-valley-white"
             },
             {
-              "label": "Pool F 4th Place",
-              "seed": null,
-              "team": null
+              "label": "U19 Strong Island 1",
+              "seed": 4,
+              "team": "u19-strong-island-1"
             }
           ],
           "stage": "bracket",
           "time": "11:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -1985,22 +2027,25 @@
           "label": null,
           "number": "B2",
           "pool": null,
-          "score": null,
+          "score": [
+            6,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool A 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "Spirit of USA 3",
+              "seed": 2,
+              "team": "spirit-of-usa-3"
             },
             {
-              "label": "Pool F 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "MAYHEM Fever",
+              "seed": 3,
+              "team": "mayhem-fever"
             }
           ],
           "stage": "bracket",
           "time": "11:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2008,22 +2053,25 @@
           "label": null,
           "number": "B3",
           "pool": null,
-          "score": null,
+          "score": [
+            5,
+            3
+          ],
           "sides": [
             {
-              "label": "Pool F 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "CNY",
+              "seed": 2,
+              "team": "cny"
             },
             {
-              "label": "Pool A 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "CNY Blue",
+              "seed": 3,
+              "team": "cny-blue"
             }
           ],
           "stage": "bracket",
           "time": "11:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2031,7 +2079,10 @@
           "label": null,
           "number": "P25",
           "pool": "Pool B",
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "sides": [
             {
               "label": "Hudson Valley Green",
@@ -2046,7 +2097,7 @@
           ],
           "stage": "pool",
           "time": "12:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2054,7 +2105,10 @@
           "label": null,
           "number": "P26",
           "pool": "Pool B",
-          "score": null,
+          "score": [
+            5,
+            0
+          ],
           "sides": [
             {
               "label": "Spirit of USA 2",
@@ -2069,7 +2123,7 @@
           ],
           "stage": "pool",
           "time": "12:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2077,7 +2131,10 @@
           "label": null,
           "number": "P17",
           "pool": "Pool E",
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
               "label": "Surge Black",
@@ -2092,7 +2149,7 @@
           ],
           "stage": "pool",
           "time": "12:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2100,7 +2157,10 @@
           "label": null,
           "number": "P18",
           "pool": "Pool E",
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
               "label": "NJ GRIT U19 Tanzanite",
@@ -2115,7 +2175,7 @@
           ],
           "stage": "pool",
           "time": "12:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2123,7 +2183,10 @@
           "label": null,
           "number": "P1",
           "pool": "Pool B",
-          "score": null,
+          "score": [
+            1,
+            1
+          ],
           "sides": [
             {
               "label": "MAYHEM Rage",
@@ -2138,7 +2201,7 @@
           ],
           "stage": "pool",
           "time": "13:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2146,7 +2209,10 @@
           "label": null,
           "number": "P2",
           "pool": "Pool B",
-          "score": null,
+          "score": [
+            1,
+            6
+          ],
           "sides": [
             {
               "label": "New Heights U19 Blue",
@@ -2161,7 +2227,7 @@
           ],
           "stage": "pool",
           "time": "13:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2169,7 +2235,10 @@
           "label": null,
           "number": "P29",
           "pool": "Pool E",
-          "score": null,
+          "score": [
+            1,
+            4
+          ],
           "sides": [
             {
               "label": "Capital District Stampede U19",
@@ -2184,7 +2253,7 @@
           ],
           "stage": "pool",
           "time": "13:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2192,7 +2261,10 @@
           "label": null,
           "number": "P30",
           "pool": "Pool E",
-          "score": null,
+          "score": [
+            1,
+            5
+          ],
           "sides": [
             {
               "label": "Centercourt FHC IV",
@@ -2207,7 +2279,7 @@
           ],
           "stage": "pool",
           "time": "13:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2215,7 +2287,10 @@
           "label": null,
           "number": "P13",
           "pool": "Pool B",
-          "score": null,
+          "score": [
+            0,
+            2
+          ],
           "sides": [
             {
               "label": "Hudson Valley Green",
@@ -2230,7 +2305,7 @@
           ],
           "stage": "pool",
           "time": "14:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2238,7 +2313,10 @@
           "label": null,
           "number": "P14",
           "pool": "Pool B",
-          "score": null,
+          "score": [
+            2,
+            2
+          ],
           "sides": [
             {
               "label": "MAYHEM Rage",
@@ -2253,7 +2331,7 @@
           ],
           "stage": "pool",
           "time": "14:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2261,7 +2339,10 @@
           "label": null,
           "number": "P5",
           "pool": "Pool E",
-          "score": null,
+          "score": [
+            6,
+            0
+          ],
           "sides": [
             {
               "label": "Centercourt FHC IV",
@@ -2276,7 +2357,7 @@
           ],
           "stage": "pool",
           "time": "14:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2284,7 +2365,10 @@
           "label": null,
           "number": "P6",
           "pool": "Pool E",
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "sides": [
             {
               "label": "Surge Black",
@@ -2299,7 +2383,7 @@
           ],
           "stage": "pool",
           "time": "14:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2307,22 +2391,25 @@
           "label": null,
           "number": "B4",
           "pool": null,
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
-              "label": "Pool B 1st Place",
-              "seed": null,
-              "team": null
+              "label": "Spirit of USA 2",
+              "seed": 1,
+              "team": "spirit-of-usa-2"
             },
             {
-              "label": "Pool E 1st Place",
-              "seed": null,
-              "team": null
+              "label": "NJ GRIT U19 Tanzanite",
+              "seed": 1,
+              "team": "nj-grit-u19-tanzanite"
             }
           ],
           "stage": "bracket",
           "time": "15:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2330,22 +2417,25 @@
           "label": null,
           "number": "B11",
           "pool": null,
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "sides": [
             {
-              "label": "Pool B 4th Place",
-              "seed": null,
-              "team": null
+              "label": "New Heights U19 Blue",
+              "seed": 4,
+              "team": "new-heights-u19-blue"
             },
             {
-              "label": "Pool E 4th Place",
-              "seed": null,
-              "team": null
+              "label": "Capital District Stampede U19",
+              "seed": 4,
+              "team": "capital-district-stampede-u19"
             }
           ],
           "stage": "bracket",
           "time": "15:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2353,22 +2443,25 @@
           "label": null,
           "number": "B5",
           "pool": null,
-          "score": null,
+          "score": [
+            9,
+            0
+          ],
           "sides": [
             {
-              "label": "Pool B 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "Hudson Valley Green",
+              "seed": 2,
+              "team": "hudson-valley-green"
             },
             {
-              "label": "Pool E 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "Centercourt FHC IV",
+              "seed": 3,
+              "team": "centercourt-fhc-iv"
             }
           ],
           "stage": "bracket",
           "time": "15:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2376,22 +2469,25 @@
           "label": null,
           "number": "B6",
           "pool": null,
-          "score": null,
+          "score": [
+            2,
+            0
+          ],
           "sides": [
             {
-              "label": "Pool E 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "Surge Black",
+              "seed": 2,
+              "team": "surge-black"
             },
             {
-              "label": "Pool B 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "MAYHEM Rage",
+              "seed": 3,
+              "team": "mayhem-rage"
             }
           ],
           "stage": "bracket",
           "time": "15:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2399,7 +2495,10 @@
           "label": null,
           "number": "P9",
           "pool": "Pool C",
-          "score": null,
+          "score": [
+            1,
+            1
+          ],
           "sides": [
             {
               "label": "PPA Fury",
@@ -2414,7 +2513,7 @@
           ],
           "stage": "pool",
           "time": "16:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2422,7 +2521,10 @@
           "label": null,
           "number": "P10",
           "pool": "Pool C",
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "sides": [
             {
               "label": "NJ GRIT U19 Sapphire",
@@ -2437,7 +2539,7 @@
           ],
           "stage": "pool",
           "time": "16:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2445,7 +2547,10 @@
           "label": null,
           "number": "P7",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            11,
+            0
+          ],
           "sides": [
             {
               "label": "Spirit of USA 1",
@@ -2460,7 +2565,7 @@
           ],
           "stage": "pool",
           "time": "16:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2468,7 +2573,10 @@
           "label": null,
           "number": "P8",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            8,
+            0
+          ],
           "sides": [
             {
               "label": "CT Elite U19 Blue",
@@ -2483,7 +2591,7 @@
           ],
           "stage": "pool",
           "time": "16:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2491,7 +2599,10 @@
           "label": null,
           "number": "P33",
           "pool": "Pool C",
-          "score": null,
+          "score": [
+            0,
+            4
+          ],
           "sides": [
             {
               "label": "New Heights U19 Black",
@@ -2506,7 +2617,7 @@
           ],
           "stage": "pool",
           "time": "17:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2514,7 +2625,10 @@
           "label": null,
           "number": "P34",
           "pool": "Pool C",
-          "score": null,
+          "score": [
+            0,
+            2
+          ],
           "sides": [
             {
               "label": "DIME FHC",
@@ -2529,7 +2643,7 @@
           ],
           "stage": "pool",
           "time": "17:00",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2537,7 +2651,10 @@
           "label": null,
           "number": "P31",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            0,
+            6
+          ],
           "sides": [
             {
               "label": "Centercourt FHC II",
@@ -2552,7 +2669,7 @@
           ],
           "stage": "pool",
           "time": "17:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2560,7 +2677,10 @@
           "label": null,
           "number": "P32",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            0,
+            10
+          ],
           "sides": [
             {
               "label": "Stampede U19 Black",
@@ -2575,7 +2695,7 @@
           ],
           "stage": "pool",
           "time": "17:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2583,7 +2703,10 @@
           "label": null,
           "number": "P21",
           "pool": "Pool C",
-          "score": null,
+          "score": [
+            5,
+            1
+          ],
           "sides": [
             {
               "label": "New Heights U19 Black",
@@ -2598,7 +2721,7 @@
           ],
           "stage": "pool",
           "time": "18:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2606,7 +2729,10 @@
           "label": null,
           "number": "P22",
           "pool": "Pool C",
-          "score": null,
+          "score": [
+            5,
+            1
+          ],
           "sides": [
             {
               "label": "NJ GRIT U19 Sapphire",
@@ -2621,7 +2747,7 @@
           ],
           "stage": "pool",
           "time": "18:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2629,7 +2755,10 @@
           "label": null,
           "number": "P19",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "sides": [
             {
               "label": "Spirit of USA 1",
@@ -2644,7 +2773,7 @@
           ],
           "stage": "pool",
           "time": "18:30",
-          "winner": null
+          "winner": 1
         },
         {
           "date": "2026-12-20",
@@ -2652,7 +2781,10 @@
           "label": null,
           "number": "P20",
           "pool": "Pool D",
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
               "label": "Centercourt FHC II",
@@ -2667,7 +2799,7 @@
           ],
           "stage": "pool",
           "time": "18:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2675,22 +2807,25 @@
           "label": null,
           "number": "B7",
           "pool": null,
-          "score": null,
+          "score": [
+            1,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool C 1st Place",
-              "seed": null,
-              "team": null
+              "label": "NJ GRIT U19 Sapphire",
+              "seed": 1,
+              "team": "nj-grit-u19-sapphire"
             },
             {
-              "label": "Pool D 1st Place",
-              "seed": null,
-              "team": null
+              "label": "CT Elite U19 Blue",
+              "seed": 1,
+              "team": "ct-elite-u19-blue"
             }
           ],
           "stage": "bracket",
           "time": "19:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2698,22 +2833,25 @@
           "label": null,
           "number": "B12",
           "pool": null,
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool C 4th Place",
-              "seed": null,
-              "team": null
+              "label": "DIME FHC",
+              "seed": 4,
+              "team": "dime-fhc"
             },
             {
-              "label": "Pool D 4th Place",
-              "seed": null,
-              "team": null
+              "label": "Stampede U19 Black",
+              "seed": 4,
+              "team": "stampede-u19-black"
             }
           ],
           "stage": "bracket",
           "time": "19:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2721,22 +2859,25 @@
           "label": null,
           "number": "B8",
           "pool": null,
-          "score": null,
+          "score": [
+            2,
+            0
+          ],
           "sides": [
             {
-              "label": "Pool C 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "New Heights U19 Black",
+              "seed": 2,
+              "team": "new-heights-u19-black"
             },
             {
-              "label": "Pool D 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "Centercourt FHC II",
+              "seed": 3,
+              "team": "centercourt-fhc-ii"
             }
           ],
           "stage": "bracket",
           "time": "19:30",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2744,22 +2885,25 @@
           "label": null,
           "number": "B9",
           "pool": null,
-          "score": null,
+          "score": [
+            7,
+            3
+          ],
           "sides": [
             {
-              "label": "Pool D 2nd Place",
-              "seed": null,
-              "team": null
+              "label": "Spirit of USA 1",
+              "seed": 2,
+              "team": "spirit-of-usa-1"
             },
             {
-              "label": "Pool C 3rd Place",
-              "seed": null,
-              "team": null
+              "label": "PPA Fury",
+              "seed": 3,
+              "team": "ppa-fury"
             }
           ],
           "stage": "bracket",
           "time": "19:30",
-          "winner": null
+          "winner": 0
         }
       ],
       "name": "U-19 Girls",
@@ -2771,42 +2915,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 10,
+              "gf": 15,
               "l": 0,
-              "pts": 0,
+              "pts": 9,
               "t": 0,
-              "team": "cny-blue",
-              "w": 0
+              "team": "strikers",
+              "w": 3
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
+              "gd": 8,
+              "gf": 14,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "spirit-of-usa-3",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 8,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "cny-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 2,
+              "l": 3,
               "pts": 0,
               "t": 0,
               "team": "hudson-valley-white",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "strikers",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "spirit-of-usa-3",
               "w": 0
             }
           ]
@@ -2816,41 +2960,41 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 12,
+              "gf": 13,
               "l": 0,
-              "pts": 0,
+              "pts": 9,
               "t": 0,
-              "team": "hudson-valley-green",
-              "w": 0
+              "team": "spirit-of-usa-2",
+              "w": 3
             },
             {
               "ga": null,
               "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "hudson-valley-green",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 3,
+              "l": 1,
+              "pts": 2,
+              "t": 2,
               "team": "mayhem-rage",
               "w": 0
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "spirit-of-usa-2",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
+              "gd": -7,
+              "gf": 4,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
               "team": "new-heights-u19-blue",
               "w": 0
             }
@@ -2861,42 +3005,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 11,
+              "gf": 12,
               "l": 0,
-              "pts": 0,
+              "pts": 9,
               "t": 0,
-              "team": "ppa-fury",
-              "w": 0
+              "team": "nj-grit-u19-sapphire",
+              "w": 3
             },
             {
               "ga": null,
               "gd": 0,
-              "gf": 0,
-              "l": 0,
+              "gf": 6,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "new-heights-u19-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "ppa-fury",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 1,
+              "l": 3,
               "pts": 0,
               "t": 0,
               "team": "dime-fhc",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "nj-grit-u19-sapphire",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "new-heights-u19-black",
               "w": 0
             }
           ]
@@ -2906,39 +3050,39 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 19,
+              "gf": 21,
               "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "spirit-of-usa-1",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
+              "pts": 9,
               "t": 0,
               "team": "ct-elite-u19-blue",
-              "w": 0
+              "w": 3
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
+              "gd": 16,
+              "gf": 19,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "spirit-of-usa-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
               "t": 0,
               "team": "centercourt-fhc-ii",
-              "w": 0
+              "w": 1
             },
             {
               "ga": null,
-              "gd": 0,
+              "gd": -25,
               "gf": 0,
-              "l": 0,
+              "l": 3,
               "pts": 0,
               "t": 0,
               "team": "stampede-u19-black",
@@ -2951,42 +3095,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 9,
+              "gf": 11,
               "l": 0,
-              "pts": 0,
+              "pts": 9,
               "t": 0,
-              "team": "surge-black",
-              "w": 0
+              "team": "nj-grit-u19-tanzanite",
+              "w": 3
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
+              "gd": 6,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "surge-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "centercourt-fhc-iv",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
               "pts": 0,
               "t": 0,
               "team": "capital-district-stampede-u19",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "centercourt-fhc-iv",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "nj-grit-u19-tanzanite",
               "w": 0
             }
           ]
@@ -2996,42 +3140,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 0,
+              "gd": 21,
+              "gf": 22,
               "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "surge-orange",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "cny",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "mayhem-fever",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 2,
+              "l": 3,
               "pts": 0,
               "t": 0,
               "team": "u19-strong-island-1",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "cny",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "surge-orange",
-              "w": 0
-            },
-            {
-              "ga": null,
-              "gd": 0,
-              "gf": 0,
-              "l": 0,
-              "pts": 0,
-              "t": 0,
-              "team": "mayhem-fever",
               "w": 0
             }
           ]

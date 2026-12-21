@@ -2506,8 +2506,8 @@
     },
     {
       "name": "Surge Orange",
-      "club": null,
-      "note": "Monroeville NITQ 2026 U-16: Electric Surge and Elevate/SURGE both play; no page says whose; Ithaca NITQ 2027 U-19, as \"Surge Black\"."
+      "club": "electric-surge",
+      "note": "Monroeville NITQ 2026 U-16 and Ithaca NITQ 2027 U-19: Electric Surge names its teams Black and Orange (USA Field Hockey’s 2016 U-14 NIT team list, archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html: club \"Electric Surge\", teams \"Electric Surge Black\" and \"Electric Surge Orange\"; Premier Sticks’ 2026-27 United Club League, unitedsports.net/premiersticksfh/leagues/premier-sticks-united-club-league-winter/: \"Electric Surge U19 Black\"). Elevate/SURGE, the other SURGE, has played one event (Shooting Star 2026)."
     },
     {
       "name": "Thunder",
@@ -2551,8 +2551,8 @@
     },
     {
       "name": "Surge Black",
-      "club": null,
-      "note": "Ithaca NITQ 2027 U-19: Electric Surge and Elevate/SURGE are both SURGEs, and Electric Surge's U-16 teams at the same event play under its full name; no page says whose."
+      "club": "electric-surge",
+      "note": "Ithaca NITQ 2027 U-19: as \"Surge Orange\"."
     }
   ]
 }
