@@ -3211,6 +3211,15 @@ against the fetched page. The tournament registry's `winter-escape/2027` edition
 the calendar links the event's pages, and last year's results (`past-results/winter-escape-2026.json` `next`) link
 from it.
 
+**The second Nexus weekend, 2026-12-21 (owner: "the second weekend for Nexus has also been announced").** USA Field
+Hockey's Region 11 schedule (https://www.usafieldhockey.com/nexus/region-11-schedule), read that day, now gives the
+Northern California site "Weekend 2: March 20 & 21 Location: UC Davis", with "Weekend 3 : TBD Location: Cal
+Berkeley" still undated. The weekends are at different venues in different towns, so the second is its own entry,
+`nexus-norcal-2027-weekend-2` (Davis), and `nexus-norcal-2027` keeps its id as weekend 1 (Stanford, Feb 27 and 28),
+re-read the same day. Both now give the age groups as the page's session times do ("U-14 & U16: 9:00 a.m. - 12:30
+p.m. U-18 & U21: 1:00 p.m. - 4:30 p.m.", listed under weekend 1): U-14, U-16, U-18 and U-21, where the entry had
+U-14, U-16 and U-18. The file's `capturedAt` stays 2026-12-12, the day of its last full re-check.
+
 - **Stick Together community calendar** (`sticktogetherfh.com/calendar/`): an embedded Google
   Calendar whose public feed (`calendar.google.com/calendar/ical/c_c464…%40group.calendar.google.com/public/basic.ics`)
   held 74 events for 2026, none after mid-December 2026. The richest source for 2026, and the only

@@ -1,5 +1,5 @@
 {
-  "builtBy": "By hand on 2026-11-13: the Northern California field hockey associations’ calendars, USA Field Hockey’s events pages, the tournaments’ own pages and the event and schedule pages of the 15 Northern California clubs in data/clubs.json, each read that day; spot-checked against the pages afterwards. Re-checked by hand on 2026-11-29 (the SF Hawks list, the Stick Together calendar and feed, the NCFHA calendar, USA Field Hockey’s events pages, the Cal Cup, Cal, UC Davis and 4Goals tournament pages and the clubs’ tournament pages), adding the links and the event below that the re-check found; the same day, the 2026 editions of four spring tournaments, read from the schedules of the clubs that had no 2026-27 schedule of their own. Re-checked by hand on 2026-12-12: every source of the events still to come and of those with no dates posted, each quote read again on its page (the four whose pages need a browser, in one), the six resources, and HTC California’s tournament pages; that check added HTC to the three winter tournaments its pages list and moved Cal Cup 2027 to the events with no dates posted.",
+  "builtBy": "By hand on 2026-11-13: the Northern California field hockey associations’ calendars, USA Field Hockey’s events pages, the tournaments’ own pages and the event and schedule pages of the 15 Northern California clubs in data/clubs.json, each read that day; spot-checked against the pages afterwards. Re-checked by hand on 2026-11-29 (the SF Hawks list, the Stick Together calendar and feed, the NCFHA calendar, USA Field Hockey’s events pages, the Cal Cup, Cal, UC Davis and 4Goals tournament pages and the clubs’ tournament pages), adding the links and the event below that the re-check found; the same day, the 2026 editions of four spring tournaments, read from the schedules of the clubs that had no 2026-27 schedule of their own. Re-checked by hand on 2026-12-12: every source of the events still to come and of those with no dates posted, each quote read again on its page (the four whose pages need a browser, in one), the six resources, and HTC California’s tournament pages; that check added HTC to the three winter tournaments its pages list and moved Cal Cup 2027 to the events with no dates posted. Two additions on 2026-12-21, with no full re-check: the NFHCA Winter Escape Showcase, at the owner’s ask (notes[4]), and the second Northern California Nexus weekend, which USA Field Hockey’s Region 11 schedule now dates (March 20 and 21, UC Davis), as its own entry; the first weekend’s entry was read again that day, and the third weekend (Cal Berkeley) is still not dated.",
   "capturedAt": "2026-12-12",
   "notes": [
     "Scope: tournaments, play days, leagues, pickup sessions and national events that Northern California club teams or players take part in, from the 2026-27 club season (with the fall 2026 events as earlier entries), plus Cal Cup, held in Ventura County, which Northern California clubs travel to. National events out of state are listed only when a Northern California club’s own page lists them, or when they are the qualifying path from the West (the National Club Championship). One event is listed at the owner’s ask instead (the NFHCA Winter Escape Showcase, added 2026-12-21; notes[4]).",
@@ -569,13 +569,13 @@
     },
     {
       "id": "nexus-norcal-2027",
-      "name": "Nexus Region 11, Northern California site",
+      "name": "Nexus Region 11, Northern California site: weekend 1",
       "organizer": "USA Field Hockey",
       "hostClub": null,
       "clubs": [],
       "kind": "pathway",
       "level": "youth",
-      "divisions": "U-14, U-16, U-18",
+      "divisions": "U-14, U-16, U-18 and U-21",
       "dateStatus": "confirmed",
       "start": "2027-02-27",
       "end": "2027-02-28",
@@ -585,7 +585,7 @@
       "venue": "Stanford University",
       "place": "Stanford, CA",
       "inNorCal": true,
-      "summary": "Training weekends for players who register one by one, not as club teams: registration opens Jan 6, 2027 for players from 2025 or 2026 and Jan 20 for new players. Weekend 1 is at Stanford, and weekends 2 (UC Davis) and 3 (Cal Berkeley) are not dated yet.",
+      "summary": "Training weekends for players who register one by one, not as club teams: registration opens Jan 6, 2027 for players from 2025 or 2026 and Jan 20 for new players. Weekend 1 is at Stanford, weekend 2 at UC Davis on March 20 and 21, and weekend 3 (Cal Berkeley) is not dated yet.",
       "url": "https://www.usafieldhockey.com/nexus/region-11-schedule",
       "fixturesUrl": null,
       "registrationUrl": "https://www.usafieldhockey.com/nexus/registration",
@@ -594,6 +594,11 @@
           "url": "https://www.usafieldhockey.com/nexus/region-11-schedule",
           "what": "USA Field Hockey Region 11 Nexus schedule",
           "quote": "Site: Northern California Players please arrive 30 minutes prior to your session for check in. Weekend 1: February 27 & 28 Location: Stanford University"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/nexus/region-11-schedule",
+          "what": "USA Field Hockey Region 11 Nexus schedule, session times by age group",
+          "quote": "U-14 & U16: 9:00 a.m. - 12:30 p.m. U-18 & U21: 1:00 p.m. - 4:30 p.m."
         },
         {
           "url": "https://www.usafieldhockey.com/nexus/region-11-schedule",
@@ -606,7 +611,7 @@
           "quote": "Registration for new players will open January 20, 2027 and stay open until sites reach capacity."
         }
       ],
-      "checkedOn": "2026-12-12"
+      "checkedOn": "2026-12-21"
     },
     {
       "id": "cal-6s-2027",
@@ -662,6 +667,52 @@
         }
       ],
       "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "nexus-norcal-2027-weekend-2",
+      "name": "Nexus Region 11, Northern California site: weekend 2",
+      "organizer": "USA Field Hockey",
+      "hostClub": null,
+      "clubs": [],
+      "kind": "pathway",
+      "level": "youth",
+      "divisions": "U-14, U-16, U-18 and U-21",
+      "dateStatus": "confirmed",
+      "start": "2027-03-20",
+      "end": "2027-03-21",
+      "sessions": [],
+      "expectedWhen": null,
+      "lastHeld": null,
+      "venue": "UC Davis",
+      "place": "Davis, CA",
+      "inNorCal": true,
+      "summary": "The second of three training weekends for players who register one by one, not as club teams. Weekend 1 is at Stanford on Feb 27 and 28, and weekend 3 (Cal Berkeley) is not dated yet.",
+      "url": "https://www.usafieldhockey.com/nexus/region-11-schedule",
+      "fixturesUrl": null,
+      "registrationUrl": "https://www.usafieldhockey.com/nexus/registration",
+      "sources": [
+        {
+          "url": "https://www.usafieldhockey.com/nexus/region-11-schedule",
+          "what": "USA Field Hockey Region 11 Nexus schedule",
+          "quote": "Weekend 2: March 20 & 21 Location: UC Davis"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/nexus/region-11-schedule",
+          "what": "USA Field Hockey Region 11 Nexus schedule, the site’s age groups (listed under weekend 1)",
+          "quote": "U-14 & U16: 9:00 a.m. - 12:30 p.m. U-18 & U21: 1:00 p.m. - 4:30 p.m."
+        },
+        {
+          "url": "https://www.usafieldhockey.com/nexus/region-11-schedule",
+          "what": "USA Field Hockey Region 11 Nexus schedule, the third weekend",
+          "quote": "Weekend 3 : TBD Location: Cal Berkeley"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/nexus/registration",
+          "what": "USA Field Hockey Nexus registration",
+          "quote": "Registration for new players will open January 20, 2027 and stay open until sites reach capacity."
+        }
+      ],
+      "checkedOn": "2026-12-21"
     },
     {
       "id": "stanford-6s-2027",
