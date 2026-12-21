@@ -375,9 +375,7 @@ export function nitqEdition(s: NitqSite): TmEditionConfig {
     place: s.place,
     next: { calendarId: null, href: null },
     sources,
-    notes: [
-      'An indoor qualifier for USA Field Hockey’s National Indoor Tournament: each site’s top 12 teams in each age group advance.',
-    ],
+    notes: ['An indoor qualifier for USA Field Hockey’s National Indoor Tournament: each site’s top 12 teams in each age group advance.'],
     clubs: {},
     clubNote: null,
   };
