@@ -32,7 +32,7 @@ describe('the festival files', () => {
       expect(e.region, e.id).toBe('national');
       expect(e.divisions.every((d) => d.teams.every((t) => t.club === null))).toBe(true);
       // TourneyMachine never scored a few games of a finished festival (seven of the 2025 NIF’s 291, three of the 2026
-      // NIF’s 297, one of Ocean City 2025’s 176); many more would be a festival captured while it was still being played.
+      // NIF’s 297, one of Ocean City 2025’s 176, none of Ocean City 2026’s 201); many more would be a festival captured while it was still being played.
       const games = e.divisions.flatMap((d) => d.games);
       expect(games.filter((g) => g.score === null).length / games.length, e.id).toBeLessThan(0.03);
     }
@@ -68,5 +68,6 @@ describe('what the rating reads', () => {
     expect(seasons['nif-2025']).toEqual(new Set(['2024-25']));
     expect(seasons['nif-2026']).toEqual(new Set(['2025-26']));
     expect(seasons['nif-ocean-city-2025']).toEqual(new Set(['2025-26']));
+    expect(seasons['nif-ocean-city-2026']).toEqual(new Set(['2026-27']));
   });
 });

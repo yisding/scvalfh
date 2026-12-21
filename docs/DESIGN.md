@@ -8032,29 +8032,37 @@ Northern California club lists them; that stays.)
 
 ### 55.1 What is rated
 
-The 2025 and 2026 NIF and the 2025 NIF OC: 463 games in the girls' divisions, every division captured. Rated: U-16
-and U-19 at all three, and U-14 only where TourneyMachine names it girls (the 2025 NIF's "Girls U-14"). Each event
+The 2025 and 2026 NIF and the 2025 and 2026 NIF OC: 591 games in the girls' divisions, every division captured. Rated:
+U-16 and U-19 at all four, and U-14 only where TourneyMachine names it girls (the 2025 NIF's "Girls U-14", the 2026
+NIF OC's "U-14 Girls"). Each event
 offered a U-14 Co-Ed beside U-14 Girls; the 2026 NIF and the 2025 NIF OC print one "U14", and the 2026 NIF's holds
 teams from the 2025 NIF's co-ed U-14, so neither is rated (co-ed play is left out, §51.1). U-10 and U-12 are co-ed and
-never rated. The 2026 NIF OC, played 2026-12-19/20, is added once its results are final (55.5).
+never rated. The 2026 NIF OC (Dec. 19-20) was captured on 2026-12-21, once all 201 of its games were scored.
 
 ### 55.2 The teams' clubs
 
 Tied by hand as §53.6's were (`club-identity.json`, checked 2026-12-20), most by the clubs' existing prefixes. New:
 
 - **Clubs** seen nowhere else, each with every age group under one name: Delaware Surge ("Delaware Surge Kona",
-  "… U16 Pipeline"; never Electric Surge's or Elevate/SURGE's "Surge"), RAM and CFHC. None is in USA Field Hockey's
-  December 2026 rankings, so none has a state.
+  "… U16 Pipeline"; never Electric Surge's or Elevate/SURGE's "Surge"), RAM, CFHC, Beastie Elite, Steel FHC and
+  Sistas with Stix. None is in USA Field Hockey's December 2026 rankings, so none has a state.
+- **SFH is not SF Hawks.** The prefix "sfh" was San Francisco Hawks'; it is now a club of its own. Shooting Star's
+  club file (`shootingstar-clubs.json`) already kept "SFH" apart as a club outside California, and its teams play
+  eastern events: "SFH U14 Purple" and "SFH U14 Orange" at the 2026 U-14 NIT in Manheim, Pa., where SF Hawks played as
+  "SF Hawks U14 COED"; "SFH U16" at Shooting Star 2026 and the Millersville qualifier; three teams at the Ocean City
+  festivals. Those three earlier names (2025-26 and 2026-27 games) leave SF Hawks' rating; the 2025-26 championships
+  check went from 74.3% to 74.5% of winners with it.
 - **A prefix** "paac" for PA Accelerated: USA Field Hockey's 2021-22 qualifier assignments list "PAAC TOUGH" under the
   club PA Accelerated.
 - **`teams` entries**: "Little FireStyx" and "… II" (Firestyx's U-14; Firestyx plays every other age group at the same
-  festival), Summit's "U16 Monroe", "U16 Madison" and "U19 Kinsman" (its 2025 NIF teams were "Summit Monroe",
+  festival), "Xtremee" (NoVa Field Hockey Xtreme, whose U-16 team at the same festival is "Xtreme"), Summit's "U16 Monroe", "U16 Madison" and "U19 Kinsman" (its 2025 NIF teams were "Summit Monroe",
   "Summit Madison" and "Summit Kinsman"), "Nova Extreme" (NoVa Field Hockey Xtreme) and "Hammer U16 Blue" (Hammers).
 - **Left out**, with why: "Hockey Rocks" and "Hockey Rocks Gold" (Saints FHC plays as "Saints Hockey Rocks", in the
   same division as "Hockey Rocks", and no page says whether the bare name is Saints'), "STORM U16" and "STORM U19"
   (as §53.6's "Storm"), "Rebels U16".
 
-No team name that the rating already read changed club (all 2,024 checked against the file before).
+Of the 2,024 team names the rating already read, only the three SFH names changed club (each checked against the file
+before).
 
 ### 55.3 A festival's weight
 
@@ -8073,7 +8081,8 @@ club's program, which its championship side shares (§53.3). So festivals are a 
 | 0.5 | 71.1% (2.459) | 73.9% (2.312) | 62.8% (2.738) | 68.7% (2.561) | 68.4% (2.553) |
 | 1 (an indoor game's) | 71.1% (2.463) | 73.4% (2.319) | 62.5% (2.739) | 68.4% (2.563) | 68.2% (2.556) |
 
-Winners picked (margin error in goals). "Not rated" and 0 differ only in which games the check can predict: at 0 a
+Winners picked (margin error in goals), measured on 2026-12-20 with the first three festivals, before the 2026 NIF OC
+and the SFH split (55.2); with both, 0.25 gives 71.5%, 74.5% and 68.5% on the first three columns. "Not rated" and 0 differ only in which games the check can predict: at 0 a
 club the festivals alone had shown counts as known, so its later games are predicted too. 0.25 is within a fifth of a
 point of leaving the festivals out on every outdoor line, and keeps their games in the fit. `tests/club-rating-file.test.ts` holds the
 championships within half a point and a hundredth of a goal of leaving them out.
@@ -8082,8 +8091,9 @@ championships within half a point and a hundredth of a goal of leaving them out.
 
 Clubs USA Field Hockey ranks but the rating saw seldom (Delaware Surge, RAM and the Virginia and Maryland clubs whose
 indoor season is the festivals), and, from the December festival in Ocean City, games early in a season that has few
-(2026-27 has the Thanksgiving showcases and the first qualifiers alone). Their own games are predicted at 56% (2024-25)
-and 51% (2025-26) of winners; the check prints them as `festival`.
+(2026-27 had the Thanksgiving showcases and the first qualifiers alone; the 2026 NIF OC adds 128 games). Their own
+games are predicted at 56% (2024-25), 51% (2025-26) and 54% (2026-27, the NIF OC) of winners; the check prints them as
+`festival`.
 
 ### 55.5 Adding a festival
 

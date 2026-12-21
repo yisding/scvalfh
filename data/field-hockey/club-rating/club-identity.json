@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-20",
+  "checkedOn": "2026-12-21",
   "sources": [
     {
       "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351947/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Rankings_-_December_2026.pdf",
@@ -182,6 +182,16 @@
         "bearcats"
       ],
       "usafh": []
+    },
+    {
+      "slug": "beastie",
+      "name": "Beastie Elite",
+      "state": null,
+      "match": [
+        "beastie"
+      ],
+      "usafh": [],
+      "note": "Seen only at the Ocean City festivals (\"Beastie Elite U12 Black\" in 2025; \"Beastie Black\", \"Beastie Purple\" and \"Beastie Nova\" in 2026)."
     },
     {
       "slug": "bison",
@@ -1827,14 +1837,24 @@
       "state": "CA",
       "match": [
         "sf hawks",
-        "sfh",
         "san francisco hawks"
       ],
       "usafh": [
         "San Francisco Hawks",
         "San Francisco Youth Field Hockey",
         "San Fransisco Youth Field Hockey"
-      ]
+      ],
+      "note": "Its teams play as \"SF Hawks\" (at the 2026 U-14 NIT \"SF Hawks U14 COED\", beside another club's \"SFH U14 Purple\"); a bare \"SFH\" is not theirs (the club sfh)."
+    },
+    {
+      "slug": "sfh",
+      "name": "SFH",
+      "state": null,
+      "match": [
+        "sfh"
+      ],
+      "usafh": [],
+      "note": "Not San Francisco Hawks: data/field-hockey/shootingstar-clubs.json keeps \"SFH\" apart as a club outside California, and its teams play eastern events (the 2026 U-14 NIT and Millersville qualifier in Pennsylvania, the Ocean City festivals in Maryland), at the 2026 U-14 NIT beside SF Hawks' own \"SF Hawks U14 COED\". No page says which club the letters stand for."
     },
     {
       "slug": "shore-byrds",
@@ -1847,6 +1867,16 @@
       "usafh": [
         "Shore Byrds"
       ]
+    },
+    {
+      "slug": "sistas-with-stix",
+      "name": "Sistas with Stix",
+      "state": null,
+      "match": [
+        "sistas with stix"
+      ],
+      "usafh": [],
+      "note": "Seen only at the National Indoor Festivals (\"Sistas With Stix\" at the 2025 NIF's U-12; \"Sistas with stix field hockey\" at three age groups of the 2026 Ocean City festival)."
     },
     {
       "slug": "socal-whipits",
@@ -1953,6 +1983,16 @@
         "Stealth",
         "Stealth FH"
       ]
+    },
+    {
+      "slug": "steel-fhc",
+      "name": "Steel FHC",
+      "state": null,
+      "match": [
+        "steel fhc"
+      ],
+      "usafh": [],
+      "note": "Seen only at the 2026 Ocean City festival (\"Steel FHC\", \"Steel FHC Blue\", \"Steel FHC Cool Blue\")."
     },
     {
       "slug": "strikers-fh",
@@ -2630,6 +2670,11 @@
       "name": "Rebels U16",
       "club": null,
       "note": "NIF Ocean City 2025 U-16: no page says whose."
+    },
+    {
+      "name": "Xtremee",
+      "club": "xtreme",
+      "note": "NIF Ocean City 2026 U-19: NoVa Field Hockey Xtreme's U-16 team at the same festival is \"Xtreme\", and its U-19 team at the 2025 Ocean City festival \"NoVa Field Hockey Xtreme\"; no other Xtreme plays there."
     }
   ]
 }

@@ -27,7 +27,7 @@ const ratingFile = (season: string): RatingFile =>
 describe('the rated games', () => {
   it('come from every listed event, scored, in the three age groups', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
-    expect(games.length).toBe(10114);
+    expect(games.length).toBe(10242);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(RATING_AGES).toContain(g.age);
@@ -77,6 +77,9 @@ describe('the club identity file', () => {
     expect(of('Next Level u16 Grey')).toBe('next-level-md');
     expect(of('U19 Saints Hockey Rocks')).toBe('saints-fhc');
     expect(of('AIM')).toBeNull();
+    // SFH plays eastern events, beside SF Hawks' own teams at the 2026 U-14 NIT (§55.2).
+    expect(of('SFH U14 Purple')).toBe('sfh');
+    expect(of('SF Hawks U14 COED')).toBe('sf-hawks');
   });
 
   it('ranks Rush Devils and Alpha/Empower as one line each, and Elevate/SURGE apart from both parents (§51.3)', () => {
@@ -208,6 +211,6 @@ describe('the rating files', () => {
     const f = ratingFile('2026-27');
     expect(f.championships).toBe(false);
     expect(f.priorSeason).toBe('2025-26');
-    expect(f.events.sort()).toEqual(['national-hockey-festival-2026', 'nitq-collegeville-2027', 'shootingstar-2026']);
+    expect(f.events.sort()).toEqual(['national-hockey-festival-2026', 'nif-ocean-city-2026', 'nitq-collegeville-2027', 'shootingstar-2026']);
   });
 });

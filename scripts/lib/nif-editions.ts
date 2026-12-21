@@ -88,6 +88,20 @@ const FESTIVALS: readonly Festival[] = [
       'Dec 20, 2025 - Dec 21, 2025 | Youth | Ocean City, MD, USA … Divisions & Pricing: U-10 Co-ed; U-12 Co-Ed; U-14 Co-Ed; U-14 Girls; U-16 Girls; U-19 Boys; U-19 Girls',
     divisions: { U16: 'u16', U19: 'u19' },
   },
+  {
+    id: 'nif-ocean-city-2026',
+    series: 'nif-ocean-city',
+    tournamentId: 'h20261201144557342540bc34a365d4c',
+    name: '2026 National Indoor Festival, Ocean City',
+    start: '2026-12-19',
+    end: '2026-12-20',
+    venue: 'Roland E. Powell Convention Center',
+    place: 'Ocean City, Md.',
+    page: 'https://www.usafieldhockey.com/events/2026/december/19/nifoc',
+    quote:
+      'Dec 19, 2026 - Dec 20, 2026 | Youth | Ocean City, MD, USA … Divisions & Pricing: U-10 Co-ed; U-12 Co-Ed; U-14 Co-Ed; U-14 Girls; U-16 Girls; U-19 Boys; U-19 Girls',
+    divisions: { 'U-14 Girls': 'u14', 'U-16 Girls': 'u16', 'U-19 Girls': 'u19' },
+  },
 ];
 
 function edition(f: Festival): TmEditionConfig {
