@@ -16,6 +16,7 @@ import { CLUB_REGION_SITE_REGION } from '../../lib/players/clubs-schema';
 import { dateSpan, ordinal, shortDate } from '../../lib/format';
 import type { PastDivision, PastEdition, PastGame, PastMissingEvent, PastPoolRow, PastRegion, PastTeam } from '../../lib/past-results/past-results';
 import type { RegionId } from '../../lib/types';
+import { editionOfShortPath } from '../../lib/tournaments/registry';
 
 export const CLUB_RESULTS_BASE = '/club-results';
 
@@ -182,9 +183,13 @@ export interface NextLink {
   label: string;
 }
 
-/** Where the next edition is on this site: its own page, else its club-calendar entry. */
+/**
+ * Where the next edition is on this site: its own page, else its club-calendar entry. A file's `next.href` is the
+ * series' short address ('/festival'), the join key the files keep (DESIGN §56.4); the link goes to the edition it
+ * stands for now (lib/tournaments/registry.ts), not through the redirect.
+ */
 export function nextLink(e: Pick<PastEdition, 'next'>): NextLink | null {
-  if (e.next.href) return { href: e.next.href, label: 'This year’s event page' };
+  if (e.next.href) return { href: editionOfShortPath(e.next.href)?.path ?? e.next.href, label: 'This year’s event page' };
   if (e.next.calendarId) return { href: `/club-calendar#${e.next.calendarId}`, label: 'This year’s edition on the club calendar' };
   return null;
 }

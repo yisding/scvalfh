@@ -6,7 +6,8 @@
  *
  * The expectations come from the build's INPUT, never from its output: the snapshot (as lib/data.ts
  * loads it), the league config (`lib/leagues.ts`), the team registry (`lib/teams.ts`) and the clubs
- * file (through lib/players/clubs.ts), the festival file (through lib/festival/festival.ts), and in the volleyball build
+ * file (through lib/players/clubs.ts), the tournaments (lib/tournaments/registry.ts and the events' files through
+ * lib/festival/festival.ts), and in the volleyball build
  * the NCVA event files (through lib/ncva/ncva.ts, read as the prerender reads them). Games take their slug (`Game.slug`, lib/game-slug.ts), which
  * tests/game-urls.test.ts holds and both gates' ':' check backs up (a contest id never reaches a path).
  *
@@ -19,7 +20,9 @@
 import path from 'node:path';
 
 import { getClub, getClubSlugs } from '../../lib/players/clubs';
-import { festivalClubSlugs, festivalDivisionSlugs, festivalInfo, festivalTeamSlugs, nitqSites, type FestivalKey } from '../../lib/festival/festival';
+import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from '../../lib/festival/festival';
+import { seriesPath } from '../../lib/tournaments/registry';
+import { builtEditions, builtSeries, liveEditions } from '../../lib/tournaments/tournaments';
 import { gameSlug } from '../../lib/game-slug';
 import { gameAliasTable } from '../../lib/game-urls';
 import { getJvGameSlugs } from '../../lib/jv/jv';
@@ -51,40 +54,15 @@ const ALL_FIXED_PAGES = [
   'recruiting',
   'jv',
   'freshman',
-  'festival',
-  'festival/schedule',
-  'festival/clubs',
-  'shootingstar',
-  'shootingstar/schedule',
-  'shootingstar/clubs',
-  'nitq',
-  'winterescape',
-  'winterescape/schedule',
-  'winterescape/clubs',
-  'sunshine',
+  'tournaments',
   'club-results',
 ] as const;
 
 /**
- * The National Hockey Festival's, Shooting Star Thanksgiving's, the National Indoor Tournament Qualifier's and the
- * NFHCA Winter Escape Showcase's fixed pages (DESIGN §35, §37, §49, §54): field hockey's build only (HAS_FESTIVAL).
+ * The tournaments index (DESIGN §56): field hockey's build only (HAS_FESTIVAL). Every other tournament page is a
+ * nested family below, from lib/tournaments/registry.ts.
  */
-const FESTIVAL_PAGES: readonly string[] = [
-  'festival',
-  'festival/schedule',
-  'festival/clubs',
-  'shootingstar',
-  'shootingstar/schedule',
-  'shootingstar/clubs',
-  // The NITQ season hub (DESIGN §49.8); each site's pages are the nested families below.
-  'nitq',
-  // The NFHCA Winter Escape Showcase (DESIGN §54): its three fixed pages.
-  'winterescape',
-  'winterescape/schedule',
-  'winterescape/clubs',
-  // The Sunshine Showcase before its schedule is out (DESIGN §38): one page.
-  'sunshine',
-];
+const FESTIVAL_PAGES: readonly string[] = ['tournaments'];
 
 /**
  * The fixed pages this build prerenders: a route this sport's build does not have (lib/sports/current.ts
@@ -110,6 +88,18 @@ export const FIXED_PAGES = ALL_FIXED_PAGES.filter(
  */
 export const NOINDEX_PAGES: readonly string[] = FIXED_PAGES.filter((p) => p === 'club-season/your-teams').map((p) => `${p}.html`);
 
+/** The tournaments' route patterns (app/tournaments, DESIGN §56), as vinext names them. */
+const TOURNAMENT_ROUTES: readonly string[] = [
+  '/tournaments',
+  '/tournaments/:series',
+  '/tournaments/:series/:edition',
+  '/tournaments/:series/:edition/schedule',
+  '/tournaments/:series/:edition/clubs',
+  '/tournaments/:series/:edition/clubs/:club',
+  '/tournaments/:series/:edition/teams/:team',
+  '/tournaments/:series/:edition/:division',
+];
+
 /** vinext route patterns a build skips because they render a 404 there or have no params (no tournament league). */
 export const SKIPPED_ROUTES: readonly string[] = [
   ...(HAS_RECRUITING ? [] : ['/clubs', '/clubs/:slug', '/commits', '/recruiting']),
@@ -118,46 +108,8 @@ export const SKIPPED_ROUTES: readonly string[] = [
   ...(HAS_CLUB_HUB ? [] : ['/club-season']),
   // The followed teams' page (DESIGN §41.8): the league's, a 404 in any other build.
   ...(HAS_CLUB_LEAGUE ? [] : ['/club-season/your-teams']),
-  // The National Hockey Festival (DESIGN §35): any other build renders the fixed pages as a 404 and has no params.
-  ...(HAS_FESTIVAL
-    ? []
-    : ['/festival', '/festival/schedule', '/festival/clubs', '/festival/clubs/:club', '/festival/teams/:team', '/festival/:division']),
-  // Shooting Star Thanksgiving (DESIGN §37), the same family under /shootingstar.
-  ...(HAS_FESTIVAL
-    ? []
-    : [
-        '/shootingstar',
-        '/shootingstar/schedule',
-        '/shootingstar/clubs',
-        '/shootingstar/clubs/:club',
-        '/shootingstar/teams/:team',
-        '/shootingstar/:division',
-      ]),
-  // The National Indoor Tournament Qualifier season (DESIGN §49.8): its hub, and each site's family under /nitq/<site>.
-  ...(HAS_FESTIVAL
-    ? []
-    : [
-        '/nitq',
-        '/nitq/:site',
-        '/nitq/:site/schedule',
-        '/nitq/:site/clubs',
-        '/nitq/:site/clubs/:club',
-        '/nitq/:site/teams/:team',
-        '/nitq/:site/:division',
-      ]),
-  // The NFHCA Winter Escape Showcase (DESIGN §54), the same family under /winterescape.
-  ...(HAS_FESTIVAL
-    ? []
-    : [
-        '/winterescape',
-        '/winterescape/schedule',
-        '/winterescape/clubs',
-        '/winterescape/clubs/:club',
-        '/winterescape/teams/:team',
-        '/winterescape/:division',
-      ]),
-  // The Sunshine Showcase's pre-event page (DESIGN §38).
-  ...(HAS_FESTIVAL ? [] : ['/sunshine']),
+  // The tournaments (DESIGN §56): any other build renders the index as a 404 and has no edition, so no params.
+  ...(HAS_FESTIVAL ? [] : TOURNAMENT_ROUTES),
   // Last season's club results (DESIGN §44): field hockey's; any other build renders the hub as a 404 and has no params.
   ...(HAS_CLUB_RESULTS ? [] : ['/club-results', '/club-results/:edition', '/club-results/:edition/:division']),
   // The NCVA league's pages (DESIGN §41): volleyball's; any other build has no params.
@@ -191,28 +143,17 @@ export interface ExpectedFamilies {
   freshmanLeagueIds: readonly string[];
   /** Every listed freshman game's slug (lib/freshman/freshman.ts): the /freshman/game/[id] family. */
   freshmanGameParams: readonly string[];
-  /** The /festival/[division] family (lib/festival/festival.ts): field hockey's divisions, none in any other build. */
-  festivalDivisions: readonly string[];
-  /** The /festival/clubs/[club] family: every festival club with a team. */
-  festivalClubs: readonly string[];
-  /** The /festival/teams/[team] family: every festival team. */
-  festivalTeams: readonly string[];
-  /** The /shootingstar families (DESIGN §37): Shooting Star Thanksgiving's divisions, clubs and teams; none elsewhere. */
-  starDivisions: readonly string[];
-  starClubs: readonly string[];
-  starTeams: readonly string[];
   /**
-   * The NITQ sites' families (DESIGN §49.8), as paths without `.html`: each posted site's hub (`nitq/<site>`), its
-   * schedule, clubs and division pages (`nitq/<site>/<page>`), its clubs and its teams; none elsewhere.
+   * The tournaments (DESIGN §56), as paths without `.html`, from lib/tournaments/registry.ts and the events' files
+   * (through lib/tournaments/tournaments.ts): each series with pages (`tournaments/<series>`), each edition
+   * (`tournaments/<series>/<edition>`), each live-family edition's schedule, club index and divisions
+   * (`…/<edition>/<page>`), clubs and teams; none outside field hockey.
    */
-  nitqSites: readonly string[];
-  nitqSitePages: readonly string[];
-  nitqClubs: readonly string[];
-  nitqTeams: readonly string[];
-  /** The /winterescape families (DESIGN §54): the Winter Escape Showcase's divisions, clubs and teams; none elsewhere. */
-  wesDivisions: readonly string[];
-  wesClubs: readonly string[];
-  wesTeams: readonly string[];
+  tournamentSeries: readonly string[];
+  tournamentEditions: readonly string[];
+  tournamentPages: readonly string[];
+  tournamentClubs: readonly string[];
+  tournamentTeams: readonly string[];
   /** /club-results (DESIGN §44): every archived edition (`club-results/<edition>`) and division (`<edition>/<division>`). */
   pastEditions: readonly string[];
   pastDivisions: readonly string[];
@@ -294,34 +235,30 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     jvGameParams: getJvGameSlugs(),
     freshmanLeagueIds: hasFreshmanLevel() ? [...LEAGUE_IDS] : [],
     freshmanGameParams: getFreshmanGameSlugs(),
-    festivalDivisions: HAS_FESTIVAL ? festivalDivisionSlugs() : [],
-    festivalClubs: HAS_FESTIVAL ? festivalClubSlugs() : [],
-    festivalTeams: HAS_FESTIVAL ? festivalTeamSlugs() : [],
-    starDivisions: HAS_FESTIVAL ? festivalDivisionSlugs('shootingstar') : [],
-    starClubs: HAS_FESTIVAL ? festivalClubSlugs('shootingstar') : [],
-    starTeams: HAS_FESTIVAL ? festivalTeamSlugs('shootingstar') : [],
-    ...nitqFamilies(HAS_FESTIVAL ? nitqSites() : []),
-    wesDivisions: HAS_FESTIVAL ? festivalDivisionSlugs('winterescape') : [],
-    wesClubs: HAS_FESTIVAL ? festivalClubSlugs('winterescape') : [],
-    wesTeams: HAS_FESTIVAL ? festivalTeamSlugs('winterescape') : [],
+    ...tournamentFamilies(),
     pastEditions: pastEditions.map((e) => e.id),
     pastDivisions: pastEditions.flatMap((e) => e.divisions.map((d) => `${e.id}/${d.slug}`)),
     ...leagueFamilies(HAS_CLUB_LEAGUE ? ncvaEvents() : []),
   };
 }
 
-/** Each posted NITQ site's pages (DESIGN §49.8), as paths without `.html`. */
-export function nitqFamilies(sites: ReturnType<typeof nitqSites>): Pick<ExpectedFamilies, 'nitqSites' | 'nitqSitePages' | 'nitqClubs' | 'nitqTeams'> {
-  const base = (key: FestivalKey) => festivalInfo(key).base.slice(1);
+/** Every tournament page this build has (DESIGN §56), as paths without `.html`; none outside field hockey. */
+export function tournamentFamilies(): Pick<
+  ExpectedFamilies,
+  'tournamentSeries' | 'tournamentEditions' | 'tournamentPages' | 'tournamentClubs' | 'tournamentTeams'
+> {
+  const at = (path: string) => path.slice(1);
+  const live = liveEditions();
   return {
-    nitqSites: sites.map((s) => base(s.key)),
-    nitqSitePages: sites.flatMap((s) => [
-      `${base(s.key)}/schedule`,
-      `${base(s.key)}/clubs`,
-      ...festivalDivisionSlugs(s.key).map((d) => `${base(s.key)}/${d}`),
+    tournamentSeries: builtSeries().map((s) => at(seriesPath(s.slug))),
+    tournamentEditions: builtEditions().map((e) => at(e.path)),
+    tournamentPages: live.flatMap((e) => [
+      `${at(e.path)}/schedule`,
+      `${at(e.path)}/clubs`,
+      ...festivalDivisionSlugs(e.festivalKey).map((d) => `${at(e.path)}/${d}`),
     ]),
-    nitqClubs: sites.flatMap((s) => festivalClubSlugs(s.key).map((c) => `${base(s.key)}/clubs/${c}`)),
-    nitqTeams: sites.flatMap((s) => festivalTeamSlugs(s.key).map((t) => `${base(s.key)}/teams/${t}`)),
+    tournamentClubs: live.flatMap((e) => festivalClubSlugs(e.festivalKey).map((c) => `${at(e.path)}/clubs/${c}`)),
+    tournamentTeams: live.flatMap((e) => festivalTeamSlugs(e.festivalKey).map((t) => `${at(e.path)}/teams/${t}`)),
   };
 }
 
@@ -503,8 +440,7 @@ export function makeFamilyChecker(
 
   /**
    * The family's members among the pages directly inside `<family>/`: every one but a fixed page living in the same
-   * folder (festival/schedule.html and festival/clubs.html sit beside the /festival/[division] pages, and another
-   * sport's build writes them as 404 pages there too), unless the family expects that name itself (history/2025-26).
+   * folder (another sport's build writes a fixed page as a 404 page there too), unless the family expects that name itself (history/2025-26).
    */
   function membersOf(family: string, expected: readonly string[]): string[] {
     return pagesIn(family).filter((x) => expected.includes(x) || !(ALL_FIXED_PAGES as readonly string[]).includes(`${family}/${x}`));
@@ -547,26 +483,14 @@ export function makeFamilyChecker(
     // One page per club of data/field-hockey/clubs.json, a club with no tied player included; no OG card (the
     // clubs pages take the root one), so no parity check either.
     family('clubs', expected.clubSlugs, { og: false });
-    // The National Hockey Festival (DESIGN §35), all on the root OG card: one page per division (beside the fixed
-    // festival/schedule and festival/clubs pages, which membersOf leaves out), per club and per team. pagesIn reads
-    // only a folder's direct children, so festival/clubs/X.html and festival/teams/X.html never count as divisions.
-    family('festival', expected.festivalDivisions, { og: false });
-    family('festival/clubs', expected.festivalClubs, { og: false });
-    family('festival/teams', expected.festivalTeams, { og: false });
-    // Shooting Star Thanksgiving (DESIGN §37): the same three families under shootingstar/.
-    family('shootingstar', expected.starDivisions, { og: false });
-    family('shootingstar/clubs', expected.starClubs, { og: false });
-    family('shootingstar/teams', expected.starTeams, { og: false });
-    // The National Indoor Tournament Qualifier season (DESIGN §49.8): each posted site's pages under nitq/<site>/,
-    // on the root OG card. `clubs` and `teams` are no site's division slug (FESTIVAL_RESERVED_SLUGS).
-    nested('nitq sites', /^nitq\/[^/]+$/, expected.nitqSites);
-    nested('nitq site pages', /^nitq\/[^/]+\/[^/]+$/, expected.nitqSitePages);
-    nested('nitq clubs', /^nitq\/[^/]+\/clubs\/[^/]+$/, expected.nitqClubs);
-    nested('nitq teams', /^nitq\/[^/]+\/teams\/[^/]+$/, expected.nitqTeams);
-    // The NFHCA Winter Escape Showcase (DESIGN §54): the same three families under winterescape/.
-    family('winterescape', expected.wesDivisions, { og: false });
-    family('winterescape/clubs', expected.wesClubs, { og: false });
-    family('winterescape/teams', expected.wesTeams, { og: false });
+    // The tournaments (DESIGN §56), all on the root OG card: nested families, checked by full path. An edition's
+    // `schedule` and `clubs` are no division's slug (FESTIVAL_RESERVED_SLUGS), so `…/<edition>/<page>` holds them and
+    // the divisions alone, and `clubs/<club>` and `teams/<team>` are one level deeper.
+    nested('tournament series', /^tournaments\/[^/]+$/, expected.tournamentSeries);
+    nested('tournament editions', /^tournaments\/[^/]+\/[^/]+$/, expected.tournamentEditions);
+    nested('tournament pages', /^tournaments\/[^/]+\/[^/]+\/[^/]+$/, expected.tournamentPages);
+    nested('tournament clubs', /^tournaments\/[^/]+\/[^/]+\/clubs\/[^/]+$/, expected.tournamentClubs);
+    nested('tournament teams', /^tournaments\/[^/]+\/[^/]+\/teams\/[^/]+$/, expected.tournamentTeams);
     // Last season's club results (DESIGN §44), on the root OG card: one page per edition, then each edition's divisions.
     family('club-results', expected.pastEditions, { og: false });
     nested('club-results divisions', /^club-results\/[^/]+\/[^/]+$/, expected.pastDivisions.map((p) => `club-results/${p}`));
