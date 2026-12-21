@@ -5565,6 +5565,49 @@ and tables as read are `tests/fixtures/nitq/usafh-qualified.html`.
 - **When.** Posted a day or two after a site plays (Collegeville, December 12-13, was up by December 20). The refresh
   reads it daily; a page with neither heading, or a table it cannot read, keeps the committed lists.
 
+### 1.16k NATIONAL INDOOR FESTIVALS — TourneyMachine's pages, for the club rating (`data/field-hockey/ranking-results/nif-*.json`)
+
+Read 2026-12-20 for DESIGN §55. USA Field Hockey's National Indoor Festival (NIF) is its indoor event for club teams
+that is neither a qualifier nor a championship: each pool crowns a pool winner ("After three days of competition and
+plenty of fun, 21 Pool Winners were crowned", the 2026 recap). It is held each February in Virginia Beach and, since
+December 2025, a second time in Ocean City, Md. ("NIF OC"). Listed in `scripts/lib/nif-editions.ts` and captured by
+`pnpm fetch-past-results --set ranking`, every division kept; the rating reads the girls' divisions alone.
+
+| Edition | USA Field Hockey's page | TourneyMachine | Dates (TourneyMachine) | Divisions on TourneyMachine | Rated |
+|---|---|---|---|---|---|
+| `nif-2025` | `…/events/2025/February/15/nif` | h20250131122639832abf5ea38b6214b | Feb. 15-17, 2025 | Co-Ed U-10, Co-Ed U-12, Co-Ed U-14, Girls U-14, Girls U-16, Girls U-19 | Girls U-14, U-16, U-19 |
+| `nif-2026` | `…/events/2026/february/14/nif` | h20260106155437085af5326bb19d644 | Feb. 14-16, 2026 | U10, U12, U14, U16, U19 | U16, U19 |
+| `nif-ocean-city-2025` | `…/events/2025/december/19/nif-oc` | h2025110419290500278d26fd8bc434a | Dec. 20-21, 2025 | U10, U12, U14, U16, U19 | U16, U19 |
+| `nif-ocean-city-2026` | `…/events/2026/december/19/nifoc` | h20261201144557342540bc34a365d4c | Dec. 19-20, 2026 | U-10 Co-Ed, U-12 Co-Ed, U-14 Girls, U-16 Girls, U-19 Girls | U-14, U-16, U-19 Girls |
+
+- **Ids from USA Field Hockey's event pages** ("Schedule & Results"; "Schedule" on the 2025 Ocean City page). The
+  venues are the Virginia Beach Sports Center (the pages print "Virginia Beach Sport Center", 1045 19th St) and the
+  Roland E. Powell Convention Center, 4001 Coastal Highway, Ocean City. TourneyMachine's search
+  (`api.tourneymachine.com/v2/Tournaments/Search?query=Indoor%20Festival`) lists only the current festival, not past
+  ones.
+- **The 2026 Ocean City festival** was still being played when the others were read (2026-12-20): its last U-16 and
+  U-19 games were at 6:20 and 7:00 p.m. Eastern on the 20th. It was captured on 2026-12-21, all 201 games scored.
+- **Gotcha: one U-14 for two.** Every event page lists a U-14 Co-Ed division beside U-14 Girls ("Divisions &
+  Pricing"). The 2025 NIF keeps them apart on TourneyMachine; the 2026 NIF and the 2025 Ocean City festival print one
+  "U14", and the 2026 NIF's holds teams that played the 2025 NIF's Co-Ed U-14 (Marojoka Fuchsia, Ambush Gray,
+  Peninsula), so its pools cannot be told apart: neither "U14" is rated. No co-ed U-16 or U-19 was offered; the
+  "U-19 Boys" the pages list has no division on TourneyMachine, and no team in a U19 division is named as boys.
+- **Gotcha: a few games never scored.** Seven of the 2025 NIF's 291 games (two U-12 and one each of U-14 and U-16
+  pool games, three U-19 crossovers), three of the 2026 NIF's 297 and one of the 2025 Ocean City festival's 176 have
+  no score, months after the event: the rating skips them. The 2026 Ocean City festival's 201 are all scored.
+- **Gotcha: a starred game is a played game.** An asterisk on a name in one game only (the 2026 Ocean City
+  festival's U-19 P29, "High Styx Wolfpack*" 6–2 Hammers U19 Gray) marks a game TourneyMachine leaves out of that
+  team's standings. Pool N has seven teams at five games each, so Wolfpack plays a sixth: P29 counts in Hammers U19
+  Gray's row (0-5, 4 goals for, P29's 2 among them) and not in Wolfpack's (0-5 and 6 goals for, its other five
+  games). The 2025 Ocean City U-12 crossovers carry the same star. Nothing on the page marks P29 an exhibition, and
+  the JSON feed's per-team `Team1Exhibition` flag is gone once an event ends (§1.16d), so the rating keeps it.
+- **The team names** follow the qualifiers' ways (§1.16g): a club's teams by colour or number ("Freedom HKY 8",
+  "Philly HC U16-3"), a trailing asterisk on some U-10 and U-12 names. New to these files: Summit Field Hockey's teams
+  named for peaks ("Summit Monroe" in 2025, "U16 Monroe" in 2026), "PAAC" for PA Accelerated (USA Field Hockey's
+  2021-22 qualifier assignments, `archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html`:
+  "PAAC TOUGH | PA Accelerated | PA"), and clubs seen nowhere else (Delaware Surge, RAM, CFHC, Beastie Elite, Steel
+  FHC, Sistas with Stix). "SFH" (three Ocean City teams) is not SF Hawks: DESIGN §55.2 lists the ties.
+
 ## 2. Verified constants for 2026-27
 
 ```ts

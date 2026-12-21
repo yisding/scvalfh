@@ -177,6 +177,7 @@ export const RatingFileSchema = z.object({
     lambdaClub: z.number(),
     lambdaSide: z.number(),
     indoorWeight: z.number(),
+    festivalWeight: z.number(),
     priorShrink: z.record(z.enum(RATING_AGE_KEYS), z.number()),
     minGames: z.number().int(),
     resamples: z.number().int().min(1),

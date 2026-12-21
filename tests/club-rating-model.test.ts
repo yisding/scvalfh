@@ -1,6 +1,6 @@
 /**
  * The national club rating's model and identity rules (DESIGN §52, §53), on made-up games: what a side is, how a club's
- * rating is read, the margin cap, the program shared across age groups, indoor games, the predictor, the age-up prior
+ * rating is read, the margin cap, the program shared across age groups, indoor and festival games, the predictor, the age-up prior
  * and the resampling (scripts/lib/club-rating/model.ts, identity.ts).
  */
 
@@ -12,6 +12,7 @@ import { makeResolver, matchText } from '../scripts/lib/club-rating/identity';
 import {
   DEFAULT_PARAMS,
   fitSeason,
+  gameWeight,
   predictStrength,
   priorFrom,
   quantile,
@@ -192,6 +193,20 @@ describe('the fit', () => {
     const full = fitRatings(games, noPriors, { ...DEFAULT_PARAMS, indoorWeight: 1 });
     expect(full.clubs.get('alpha')!.rating).toBeGreaterThan(half.clubs.get('alpha')!.rating);
     expect(half.clubs.get('alpha')!.rating).toBeGreaterThan(0);
+  });
+
+  it('weighs a festival game by festivalWeight, apart from indoor games (§55.3)', () => {
+    expect(gameWeight(game('nif', 'Alpha', 'Bravo', 3, 0, 'festival'), DEFAULT_PARAMS)).toBe(DEFAULT_PARAMS.festivalWeight);
+    expect(gameWeight(game('nit', 'Alpha', 'Bravo', 3, 0, 'indoor'), DEFAULT_PARAMS)).toBe(DEFAULT_PARAMS.indoorWeight);
+    expect(gameWeight(game('rcc', 'Alpha', 'Bravo', 3, 0, 'championship'), DEFAULT_PARAMS)).toBe(1);
+    expect(DEFAULT_PARAMS.festivalWeight).toBeLessThan(DEFAULT_PARAMS.indoorWeight);
+    const games = [game('nif', 'Alpha', 'Bravo', 3, 0, 'festival')];
+    const out = fitRatings(games, noPriors, { ...DEFAULT_PARAMS, festivalWeight: 0, indoorWeight: 1 });
+    expect(out.clubs.get('alpha')!.rating).toBeCloseTo(0, 10);
+    const festival = fitRatings(games, noPriors).clubs.get('alpha')!.rating;
+    const indoor = fitRatings([game('nit', 'Alpha', 'Bravo', 3, 0, 'indoor')]).clubs.get('alpha')!.rating;
+    expect(festival).toBeGreaterThan(0);
+    expect(indoor).toBeGreaterThan(festival);
   });
 
   it('solves a positive-definite system by conjugate gradients', () => {

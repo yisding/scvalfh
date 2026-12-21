@@ -56,7 +56,7 @@ function main(argv: string[]): void {
       const results = checkRating(games, identity, s);
       all.push(...results);
       for (const r of results) line(`${s} ${r.role} ${r.age}`, r);
-      for (const role of ['championship', 'showcase', 'indoor'] as const)
+      for (const role of ['championship', 'showcase', 'indoor', 'festival'] as const)
         if (results.some((r) => r.role === role)) line(`${s} ${role}`, poolChecks(results, role));
     }
     line('all seasons, all events', poolChecks(all));

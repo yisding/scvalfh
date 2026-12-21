@@ -11,20 +11,23 @@
  * `championship` events (the Regional and National Club Championships) take one team per club and age group, its A
  * side; at a `showcase` a club may bring several teams and need not bring its best (§51.4). `indoor` events (the
  * National Indoor Tournament and its qualifiers) are rated like showcases, each team its own side, with their own
- * weight (§53.2).
+ * weight (§53.2). `festival` events (the National Indoor Festivals) are indoor events too, but weigh less again: a
+ * festival is where clubs bring their second and third teams, and at an indoor game's weight its games cost the
+ * forward-chain test about a point of championship winners (§55.3).
  *
  * Left out on purpose: the Winter Escape's open division (no game of 2026's has two teams that name their age), indoor
  * events other than USA Field Hockey's, 7v7 divisions, and adult and boys' divisions. Cal Cup 2025 (May 2025), left out
  * while 2024-25 had no other event to tie it to, is rated since 2024-25 was captured (DESIGN §53.8).
  */
 
+import { NIF_RATED_EVENTS } from '../nif-editions';
 import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS, nitqDivisions } from '../nitq-editions';
 import { HISTORY_RATED_EVENTS } from '../rating-history-editions';
 
 export const RATING_AGES = ['u14', 'u16', 'u19'] as const;
 export type RatingAge = (typeof RATING_AGES)[number];
 
-export type RatedEventRole = 'championship' | 'showcase' | 'indoor';
+export type RatedEventRole = 'championship' | 'showcase' | 'indoor' | 'festival';
 
 export interface RatedEvent {
   /** The edition id (archive, ranking) or this list's own id for a live file. */
@@ -121,6 +124,8 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
   ...[...NITQ_SHEET_SITES, ...NITQ_TM_EDITIONS].map(
     (e): RatedEvent => ({ id: e.id, source: 'ranking', role: 'indoor', divisions: nitqDivisions(e.id) }),
   ),
+  // Every National Indoor Festival captured (scripts/lib/nif-editions.ts), Virginia Beach's and Ocean City's, as festivals.
+  ...NIF_RATED_EVENTS,
 ];
 
 /**

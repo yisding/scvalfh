@@ -431,9 +431,10 @@ pnpm fetch-past-results --set ranking --capture /tmp/tm-rcc   # all 21; --editio
 §1.16e), and that no module of the site names the folder. The same folder holds the 2024-25 season (the 2024 Festival,
 the 2025 Sunshine Showcase, NIT, regionals and NCC: `scripts/lib/rating-history-editions.ts`, DATA-SOURCES §1.16h) and
 the indoor qualifiers of 2024-25 to 2026-27 (`scripts/lib/nitq-editions.ts`, §1.16g), captured the same way, the
-qualifiers posted as PDF sheets by `pnpm fetch-nitq-sheets`.
+qualifiers posted as PDF sheets by `pnpm fetch-nitq-sheets`, and the National Indoor Festivals of Virginia Beach and
+Ocean City (`scripts/lib/nif-editions.ts`, §1.16k; DESIGN §55), checked by `tests/nif-results-file.test.ts`.
 
-**A national club rating** (DESIGN §52, §53; where it stands, §53.8), built from those games, the archive's and the indoor qualifiers': `data/field-hockey/club-rating/club-identity.json`
+**A national club rating** (DESIGN §52, §53, §55; where it stands, §53.8), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): `data/field-hockey/club-rating/club-identity.json`
 ties each TourneyMachine team to a club by hand, and
 
 ```
