@@ -166,11 +166,13 @@ import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_CLUB_TEA
 import { HAS_NATIONAL_CLUBS } from '../lib/sports/current';
 
 /**
- * The national club pages' lines (DESIGN §59), multiples of baseline `schedule`, set by §24.6's rule (measured × 1.12 /
- * baseline, rounded up to one decimal) on the build of 2026-12-21: see the measurement beside each.
+ * The national club pages' lines (DESIGN §59), multiples of baseline `schedule` (120,444 B), set by §24.6's rule
+ * (measured × 1.12 / baseline, rounded up to one decimal) on the build of 2026-12-21, 221 club pages.
  */
-const NATIONAL_INDEX = 0.4;
-const NATIONAL_CLUB = 0.6;
+// The index: 29,933 B (× 1.12 = 0.28) → 0.3 ×.
+const NATIONAL_INDEX = 0.3;
+// The largest club page, WC Eagles (28 editions, 185 teams): 27,141 B (× 1.12 = 0.25) → 0.3 ×.
+const NATIONAL_CLUB = 0.3;
 // ---- end national clubs
 
 const STATS = '.next/diagnostics/route-bundle-stats.json';

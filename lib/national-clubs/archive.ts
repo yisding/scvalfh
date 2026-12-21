@@ -30,26 +30,40 @@ export function archiveEditionHasPages(e: Pick<PastEdition, 'id'>): boolean {
   return editionOfArchiveId(e.id) === undefined;
 }
 
-/** The files under `root`, validated, ids unique, oldest first; a live edition's own file left out. */
-export function readNationalArchive(root: string): PastEdition[] {
-  const out: PastEdition[] = [];
-  const ids = new Set<string>();
-  for (const dir of NATIONAL_ARCHIVE_DIRS) {
-    const folder = path.join(root, dir);
-    if (!existsSync(folder)) {
-      throw new Error(`lib/national-clubs/archive.ts: cannot read ${dir}/ under ${root}. The archive is read at build time only, from the project folder.`);
-    }
-    for (const f of readdirSync(folder)
-      .filter((n) => n.endsWith('.json'))
-      .sort()) {
-      const e = validateData('national-archive', PastEditionSchema, JSON.parse(readFileSync(path.join(folder, f), 'utf8')) as unknown);
-      if (`${e.id}.json` !== f) throw new Error(`national-archive: ${dir}/${f} holds edition ${e.id}`);
-      if (ids.has(e.id)) throw new Error(`national-archive: two editions are ${e.id}`);
-      ids.add(e.id);
-      if (archiveEditionHasPages(e)) out.push(e);
-    }
+/** One file of a folder, validated, its file name its id. */
+function readEdition(dir: string, f: string, text: string): PastEdition {
+  const e = validateData('national-archive', PastEditionSchema, JSON.parse(text) as unknown);
+  if (`${e.id}.json` !== f) throw new Error(`national-archive: ${dir}/${f} holds edition ${e.id}`);
+  return e;
+}
+
+const jsonFiles = (folder: string, dir: string, root: string): string[] => {
+  if (!existsSync(folder)) {
+    throw new Error(`lib/national-clubs/archive.ts: cannot read ${dir}/ under ${root}. The archive is read at build time only, from the project folder.`);
   }
-  return out.sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+  return readdirSync(folder)
+    .filter((n) => n.endsWith('.json'))
+    .sort();
+};
+
+/**
+ * The files under `root`, validated, ids unique, oldest first; a live edition's own file left out. Each folder is read
+ * by its own literal path, as lib/past-results/past-results.ts reads its one, so the bundler's file trace stays inside
+ * the two folders (a path built from a list matched every file of the project).
+ */
+export function readNationalArchive(root: string): PastEdition[] {
+  const past = path.join(root, 'data/field-hockey/past-results');
+  const ranking = path.join(root, 'data/field-hockey/ranking-results');
+  const all = [
+    ...jsonFiles(past, NATIONAL_ARCHIVE_DIRS[0], root).map((f) => readEdition(NATIONAL_ARCHIVE_DIRS[0], f, readFileSync(path.join(past, f), 'utf8'))),
+    ...jsonFiles(ranking, NATIONAL_ARCHIVE_DIRS[1], root).map((f) => readEdition(NATIONAL_ARCHIVE_DIRS[1], f, readFileSync(path.join(ranking, f), 'utf8'))),
+  ];
+  const ids = new Set<string>();
+  for (const e of all) {
+    if (ids.has(e.id)) throw new Error(`national-archive: two editions are ${e.id}`);
+    ids.add(e.id);
+  }
+  return all.filter(archiveEditionHasPages).sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
 }
 
 let cached: readonly PastEdition[] | null = null;

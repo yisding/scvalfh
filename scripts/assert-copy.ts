@@ -143,6 +143,11 @@ import {
 } from './copy-rules';
 import { ARCHIVE_LINES, PUBLIC_TERMS } from './public-terms';
 import { HAS_CLUB_RESULTS, HAS_RECRUITING, SPORT, LISTS_PLAYERS } from '../lib/sports/current';
+// ---- national clubs (DESIGN §59)
+import { readNationalArchive } from '../lib/national-clubs/archive';
+import { getNationalClubs } from '../lib/national-clubs/national-clubs';
+import { HAS_NATIONAL_CLUBS } from '../lib/sports/current';
+// ---- end national clubs
 import { ARCHIVE_SEASON } from '../lib/season';
 import { BUILD_COMMAND, PAGES_DIR as APP, VINEXT } from './lib/built-pages';
 
@@ -298,6 +303,13 @@ const EVENT_NAMES: string[] = [
   ...(HAS_CLUB_RESULTS ? readPastEditions(path.resolve(import.meta.dirname, '..')) : []).flatMap((e) =>
     e.divisions.flatMap((d) => [...d.teams.flatMap((t) => [t.name, t.key]), ...d.games.flatMap((g) => g.sides.map((x) => x.label))]),
   ),
+  // ---- national clubs (DESIGN §59): a club page prints the registry's names, slugs and website hosts, and the
+  // archive's team names and keys (ranking-results/ as well: the NIF's and the NIT's "Southern Maryland Eliminators").
+  ...(HAS_NATIONAL_CLUBS ? getNationalClubs().clubs : []).flatMap((c) => [c.name, c.slug, ...(c.website ? [c.website.replace(/^https:\/\//, '')] : [])]),
+  ...(HAS_NATIONAL_CLUBS ? readNationalArchive(path.resolve(import.meta.dirname, '..')) : []).flatMap((e) =>
+    e.divisions.flatMap((d) => d.teams.flatMap((t) => [t.name, t.key])),
+  ),
+  // ---- end national clubs
 ]
   .filter((n) => /eliminat/i.test(n))
   .sort((a, b) => b.length - a.length);
