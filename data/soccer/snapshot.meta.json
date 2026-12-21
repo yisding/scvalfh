@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "53941bb74dc43da5debe6d7bb0aa82e0c4c9823bd0bb34ff551e127a2eff812e",
+  "contentHash": "020e413a3f59a8d7d386cec4eefbea9b4d50d91d6c62cf1a0bc7501c2515e63c",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -41,8 +41,8 @@
       "pcal": {
         "backfilled": 2,
         "finals": 104,
-        "games": 240,
-        "leagueGames": 126,
+        "games": 244,
+        "leagueGames": 130,
         "teams": 27
       },
       "psal": {
@@ -82,8 +82,8 @@
       }
     },
     "finals": 352,
-    "games": 1109,
-    "leagueGames": 745,
+    "games": 1113,
+    "leagueGames": 749,
     "mismatches": 21,
     "pending": 15,
     "teams": 138
@@ -95,7 +95,7 @@
     "conflicts": 2,
     "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-21T13:27:43.540Z",
+  "fetchedAt": "2026-12-21T22:12:02.309Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -188,7 +188,7 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 41,
+  "officialFixturesUnmatched": 37,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 175,
@@ -913,12 +913,12 @@
     },
     {
       "label": "anzar schedule",
-      "rowCount": 6,
+      "rowCount": 8,
       "status": "ok"
     },
     {
       "label": "marina-mariners schedule",
-      "rowCount": 9,
+      "rowCount": 10,
       "status": "ok"
     },
     {
@@ -938,12 +938,12 @@
     },
     {
       "label": "st-francis-watsonville schedule",
-      "rowCount": 12,
+      "rowCount": 16,
       "status": "ok"
     },
     {
       "label": "york schedule",
-      "rowCount": 5,
+      "rowCount": 6,
       "status": "ok"
     },
     {
@@ -1443,7 +1443,7 @@
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 596,
+      "rowCount": 597,
       "status": "ok"
     },
     {
@@ -1458,7 +1458,7 @@
     }
   ],
   "today": "2026-12-21",
-  "warnings": 70,
+  "warnings": 77,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:00:00",

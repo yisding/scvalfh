@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T13:27:43.540Z",
+  "fetchedAt": "2026-12-21T22:12:02.309Z",
   "fixtures": [
     {
       "claims": {
@@ -27809,7 +27809,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-10T08:33:52",
+              "maxprepsModifiedOn": "2026-12-21T19:19:15",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -35174,6 +35174,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Watsonville",
+              "name": "St. Francis",
+              "result": null,
+              "score": null,
+              "slug": "st-francis-watsonville",
+              "teamId": "6d65925e-66af-471f-b5d9-ccb35f534eff"
+            },
+            "contestId": "cd267e83-818f-4f1b-86d1-2947e50bd70e",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-08",
+            "dateLocal": "2027-01-08T15:30:00",
+            "dateUtc": "2027-01-08T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Juan Bautista",
+              "name": "Anzar",
+              "result": null,
+              "score": null,
+              "slug": "anzar",
+              "teamId": "340cc25b-8dce-4532-a929-4b8358283933"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "santa-lucia",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-21T11:16:59",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": "https://gofan.co/event/7092809?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/anzar-san-juan-bautista-vs-st-francis-watsonville/1-8-2027/?c=cd267e83-818f-4f1b-86d1-2947e50bd70e",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Anzar High School"
+            }
+          },
+          "ref": "cd267e83-818f-4f1b-86d1-2947e50bd70e"
+        },
         "official": {
           "fixture": {
             "awayName": "Saint Francis",
@@ -35191,10 +35247,30 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "cd267e83-818f-4f1b-86d1-2947e50bd70e",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-08:st-francis-watsonville@anzar",
+              "jv": {
+                "dateKey": "2027-01-08",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-08",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-08; MaxPreps flags it non-league",
           "ref": "santa-lucia:2027-01-08:st-francis-watsonville@anzar"
         }
       },
-      "id": "2027-01-08-st-francis-watsonville-at-anzar"
+      "id": "2027-01-08-st-francis-watsonville-at-anzar~2",
+      "published": [
+        {
+          "contestId": "cd267e83-818f-4f1b-86d1-2947e50bd70e"
+        }
+      ]
     },
     {
       "claims": {
@@ -38700,8 +38776,8 @@
             },
             "contestId": "e3ba3a6f-8ebe-41c5-86a4-7cae08edd4a9",
             "contestTypes": {
-              "away": 0,
-              "home": 0
+              "away": 1,
+              "home": 1
             },
             "countsFor": null,
             "dateKey": "2027-01-12",
@@ -38719,14 +38795,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": true,
+            "isLeague": false,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "santa-lucia",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T09:24:36",
+              "maxprepsModifiedOn": "2026-12-21T19:19:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -38739,7 +38815,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/st-francis-high-school-watsonville-watsonville-ca/gam3be14c888e?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "St. Francis High School SCP"
             }
           },
           "ref": "e3ba3a6f-8ebe-41c5-86a4-7cae08edd4a9"
@@ -38775,6 +38851,7 @@
               "source": "pcal-pdf"
             }
           },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-12; MaxPreps flags it non-league",
           "ref": "santa-lucia:2027-01-12:santa-catalina@st-francis-watsonville"
         }
       },
@@ -48934,7 +49011,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T22:08:21",
+              "maxprepsModifiedOn": "2026-12-21T19:15:48",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -53155,7 +53232,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T20:07:48",
+              "maxprepsModifiedOn": "2026-12-21T19:16:58",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -58497,6 +58574,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Watsonville",
+              "name": "St. Francis",
+              "result": null,
+              "score": null,
+              "slug": "st-francis-watsonville",
+              "teamId": "6d65925e-66af-471f-b5d9-ccb35f534eff"
+            },
+            "contestId": "1a491916-5c2a-4787-a169-152733db2211",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-26",
+            "dateLocal": "2027-01-26T15:30:00",
+            "dateUtc": "2027-01-26T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Marina",
+              "name": "Marina",
+              "result": null,
+              "score": null,
+              "slug": "marina-mariners",
+              "teamId": "a474e593-af4b-4140-92d5-ec9221920834"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "santa-lucia",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-21T11:18:37",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/marina-vs-st-francis-watsonville/1-26-2027/?c=1a491916-5c2a-4787-a169-152733db2211",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Marina High School"
+            }
+          },
+          "ref": "1a491916-5c2a-4787-a169-152733db2211"
+        },
         "official": {
           "fixture": {
             "awayName": "Saint Francis",
@@ -58514,10 +58647,30 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "1a491916-5c2a-4787-a169-152733db2211",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-26:st-francis-watsonville@marina-mariners",
+              "jv": {
+                "dateKey": "2027-01-26",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-26",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-26; MaxPreps flags it non-league",
           "ref": "santa-lucia:2027-01-26:st-francis-watsonville@marina-mariners"
         }
       },
-      "id": "2027-01-26-st-francis-watsonville-at-marina-mariners"
+      "id": "2027-01-26-st-francis-watsonville-at-marina-mariners~2",
+      "published": [
+        {
+          "contestId": "1a491916-5c2a-4787-a169-152733db2211"
+        }
+      ]
     },
     {
       "claims": {
@@ -65870,6 +66023,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Juan Bautista",
+              "name": "Anzar",
+              "result": null,
+              "score": null,
+              "slug": "anzar",
+              "teamId": "340cc25b-8dce-4532-a929-4b8358283933"
+            },
+            "contestId": "230486b4-2791-422a-afa8-9e828d89ae81",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-01",
+            "dateLocal": "2027-02-01T15:30:00",
+            "dateUtc": "2027-02-01T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Watsonville",
+              "name": "St. Francis",
+              "result": null,
+              "score": null,
+              "slug": "st-francis-watsonville",
+              "teamId": "6d65925e-66af-471f-b5d9-ccb35f534eff"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "santa-lucia",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-21T11:20:12",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/anzar-san-juan-bautista-vs-st-francis-watsonville/2-1-2027/?c=230486b4-2791-422a-afa8-9e828d89ae81",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/st-francis-high-school-watsonville-watsonville-ca/gam9e195adf23?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": "St. Francis High School SCP"
+            }
+          },
+          "ref": "230486b4-2791-422a-afa8-9e828d89ae81"
+        },
         "official": {
           "fixture": {
             "awayName": "Anzar",
@@ -65887,10 +66096,30 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "230486b4-2791-422a-afa8-9e828d89ae81",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-02-01:anzar@st-francis-watsonville",
+              "jv": {
+                "dateKey": "2027-02-01",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-01",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-02-01; MaxPreps flags it non-league",
           "ref": "santa-lucia:2027-02-01:anzar@st-francis-watsonville"
         }
       },
-      "id": "2027-02-01-anzar-at-st-francis-watsonville"
+      "id": "2027-02-01-anzar-at-st-francis-watsonville~2",
+      "published": [
+        {
+          "contestId": "230486b4-2791-422a-afa8-9e828d89ae81"
+        }
+      ]
     },
     {
       "claims": {
@@ -70791,13 +71020,13 @@
             },
             "contestId": "47b01bfc-16d2-496d-ac04-6319e3906509",
             "contestTypes": {
-              "away": 0,
-              "home": 0
+              "away": 1,
+              "home": 1
             },
             "countsFor": null,
             "dateKey": "2027-02-03",
-            "dateLocal": "2027-02-03T15:30:00",
-            "dateUtc": "2027-02-03T23:30:00Z",
+            "dateLocal": "2027-02-03T15:00:00",
+            "dateUtc": "2027-02-03T23:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -70810,14 +71039,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": true,
+            "isLeague": false,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "santa-lucia",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T09:27:37",
+              "maxprepsModifiedOn": "2026-12-21T19:20:19",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -70830,7 +71059,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Santa Catalina High School"
             }
           },
           "ref": "47b01bfc-16d2-496d-ac04-6319e3906509"
@@ -70866,6 +71095,7 @@
               "source": "pcal-pdf"
             }
           },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-02-03; MaxPreps flags it non-league",
           "ref": "santa-lucia:2027-02-03:st-francis-watsonville@santa-catalina"
         }
       },
@@ -71610,13 +71840,13 @@
             },
             "contestId": "4e7d7427-124c-4925-8d0e-979834597f46",
             "contestTypes": {
-              "away": 0,
-              "home": 0
+              "away": 1,
+              "home": 1
             },
             "countsFor": null,
             "dateKey": "2027-02-04",
-            "dateLocal": "2027-02-04T17:45:00",
-            "dateUtc": "2027-02-05T01:45:00Z",
+            "dateLocal": "2027-02-04T16:30:00",
+            "dateUtc": "2027-02-05T00:30:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -71629,14 +71859,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": true,
+            "isLeague": false,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "gabilan",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-21T12:05:38",
+              "maxprepsModifiedOn": "2026-12-21T19:19:14",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -71649,7 +71879,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Pacific Collegiate High School"
             }
           },
           "ref": "4e7d7427-124c-4925-8d0e-979834597f46"
@@ -71685,6 +71915,7 @@
               "source": "pcal-pdf"
             }
           },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-02-04; MaxPreps flags it non-league",
           "ref": "gabilan:2027-02-04:everett-alvarez@pacific-collegiate"
         }
       },
@@ -75321,6 +75552,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Monterey",
+              "name": "York",
+              "result": null,
+              "score": null,
+              "slug": "york",
+              "teamId": "e9a91bc8-5999-4321-9e21-d6cdc8aafcb2"
+            },
+            "contestId": "2784b04d-8439-4e97-93b1-6d88925b640c",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-05",
+            "dateLocal": "2027-02-05T15:30:00",
+            "dateUtc": "2027-02-05T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Watsonville",
+              "name": "St. Francis",
+              "result": null,
+              "score": null,
+              "slug": "st-francis-watsonville",
+              "teamId": "6d65925e-66af-471f-b5d9-ccb35f534eff"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "santa-lucia",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-21T11:16:50",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/st-francis-watsonville-vs-york-monterey/2-5-2027/?c=2784b04d-8439-4e97-93b1-6d88925b640c",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/st-francis-high-school-watsonville-watsonville-ca/gam5a520c1d77?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": "St. Francis High School SCP"
+            }
+          },
+          "ref": "2784b04d-8439-4e97-93b1-6d88925b640c"
+        },
         "official": {
           "fixture": {
             "awayName": "York",
@@ -75338,10 +75625,30 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "2784b04d-8439-4e97-93b1-6d88925b640c",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-02-05:york@st-francis-watsonville",
+              "jv": {
+                "dateKey": "2027-02-05",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-05",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-02-05; MaxPreps flags it non-league",
           "ref": "santa-lucia:2027-02-05:york@st-francis-watsonville"
         }
       },
-      "id": "2027-02-05-york-at-st-francis-watsonville"
+      "id": "2027-02-05-york-at-st-francis-watsonville~2",
+      "published": [
+        {
+          "contestId": "2784b04d-8439-4e97-93b1-6d88925b640c"
+        }
+      ]
     },
     {
       "claims": {
@@ -78918,7 +79225,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T22:09:16",
+              "maxprepsModifiedOn": "2026-12-21T19:16:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
