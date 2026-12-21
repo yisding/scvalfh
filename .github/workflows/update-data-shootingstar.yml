@@ -1,5 +1,5 @@
 # Shooting Star Thanksgiving 2026's results (Performance Sport Events, Nov 27-29, Glover Park, Glen Allen, and River
-# City Sportsplex, Midlothian, Va.; /shootingstar, DESIGN §37): `pnpm fetch-festival --event shootingstar` reads
+# City Sportsplex, Midlothian, Va.; /tournaments/shootingstar/2026, DESIGN §37, §56): `pnpm fetch-festival --event shootingstar` reads
 # TourneyMachine's feed into data/field-hockey/shootingstar.json (scripts/fetch-festival.ts, DATA-SOURCES §1.16a), the
 # event's data tests run on it, and the file is committed only when its content changed (festivalContentKey:
 # everything but `fetchedAt`). The commit is the deploy: Cloudflare Workers Builds rebuilds the field hockey Worker on

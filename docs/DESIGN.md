@@ -5376,6 +5376,8 @@ links. Per-row internal links carry `prefetch={false}`. Nothing on the page is a
 
 ## 35. National Hockey Festival amendment (2026-11-26)
 
+*Since §56 (2026-12-20) these pages are at `/tournaments/festival/2026`; `/festival` and its old addresses redirect there.*
+
 USA Field Hockey's 2026 National Hockey Festival is played Nov 26–28 at the Paradise Coast Sports Complex in
 Naples, Fla.: 118 teams in eight divisions, 295 games on 12 fields, results posted on TourneyMachine. Families of
 the site's Northern California players travel to it, and the event was live on the day this was built. The site
@@ -5613,6 +5615,8 @@ everything else in §1-§35 still stands.
 
 ## 37. Shooting Star Thanksgiving amendment (2026-11-28)
 
+*Since §56 (2026-12-20) these pages are at `/tournaments/shootingstar/2026`; `/shootingstar` and its old addresses redirect there.*
+
 Owner ask, 2026-11-28: "Create a site for the Shooting Star field hockey tournament under ncfh.net/shootingstar. Do
 the same things we did for the Festival tournament." Performance Sport Events' Shooting Star Thanksgiving 2026 is
 played Nov 27–29 at two sites about 30 minutes apart, Glover Park (Glen Allen, Va.) and River City Sportsplex
@@ -5727,6 +5731,8 @@ A–Z with each row's win-rate and team-count places (`data-win-rank`, `data-tea
 rows; nothing goes in the URL or in storage.
 
 ## 38. Winter Escape and Sunshine Showcase, before their schedules (2026-11-29)
+
+*Since §56 (2026-12-20) the Winter Escape's pages are at `/tournaments/winter-escape/2027` and the Sunshine Showcase's at `/tournaments/sunshine-showcase/2027`; the short names redirect there.*
 
 Owner ask, 2026-11-29: "Add pages for the Winter Escape and the Sunshine Showcase tournaments like the other two."
 The NFHCA Winter Escape Showcase (Jan 15–17, 2027, Boombah Sports Complex, Sanford, Fla.; the NFHCA with Performance
@@ -7257,6 +7263,8 @@ stay as typed.
 
 ## 49. National Indoor Tournament Qualifier (2026-12-18)
 
+*Since §56 (2026-12-20) the season hub is at `/tournaments/nitq/2026-27` and each site's pages at `/tournaments/nitq-<site>/2027`; `/nitq` and every old NITQ address redirect there.*
+
 Owner ask, 2026-12-18: "Can we add a tournament page for the national indoor qualifier?" USA Field Hockey's 2026-27
 National Indoor Tournament Qualifiers are regional indoor events for U-16 and U-19 girls' teams; SF Hawks enter the one
 at the Legacy Center, Brighton, Mich. (U-16 Saturday Dec 19, U-19 Sunday Dec 20; data/field-hockey/club-events.json
@@ -7375,6 +7383,8 @@ Collegeville's, from a file built by hand out of its capture in `ranking-results
 every site is its own set of pages, that weekend is a site like any other.
 
 ### 49.8 The season, weekend by weekend (2026-12-20)
+
+*The addresses below are as built; since §56 the hub is `/tournaments/nitq/2026-27` and a site's pages `/tournaments/nitq-<site>/2027`.*
 
 Owner ask, 2026-12-20: "So I want the NITQ page to continue to track the qualifiers through each weekend. Think through
 what the best way to display that would be. Don't be afraid to change anything existing."
@@ -7888,6 +7898,8 @@ the better-rated team, many by a goal; more data has moved that by half a point,
 
 ## 54. NFHCA Winter Escape Showcase (2026-12-20)
 
+*Since §56 (2026-12-20) these pages are at `/tournaments/winter-escape/2027`; `/winterescape` and its old addresses redirect there.*
+
 Owner ask, 2026-12-20: "Create a PR for the Winter Escape update." The NFHCA Winter Escape Showcase (Jan 15–17, 2027,
 Boombah Sports Complex, Sanford, Fla.; the NFHCA with Performance Sport Events) posted its schedule on TourneyMachine
 on 2026-12-17: 136 teams and 340 games in an Open 11v11 division and 7v7 divisions for U10, U12 and U14. It leaves
@@ -8104,3 +8116,109 @@ Once one has finished: a line in `scripts/lib/nif-editions.ts` (its TourneyMachi
 page; its girls' divisions, U-14 only where TourneyMachine names it girls), `pnpm fetch-past-results --set ranking
 --edition <id>`, its new team names tied (`tests/club-rating-file.test.ts` lists them), `pnpm build-club-rating` for
 each season it changes, and the rated-game count in that test.
+
+## 56. One home for the tournament pages: /tournaments (2026-12-20)
+
+Owner ask, 2026-12-20: "So I want all of the tournament pages to be better organized and unified … Feel free to move
+URLs around also although ideally there would be a redirect from the old URL." Five events had grown five top-level
+route folders (`/festival`, `/shootingstar`, `/winterescape`, `/sunshine`, `/nitq` with each site under it), five
+More-sheet rows and as many lists of paths in the gates. They now live under one address, one route tree and one
+registry. No page's content changed, beyond a breadcrumb at the top of each edition's pages.
+
+### 56.1 The registry
+
+`lib/tournaments/registry.ts` is pure (it reads `NITQ_SEASON` alone) and safe for any module. A tournament is a
+**series** (the National Hockey Festival, Shooting Star Thanksgiving, the NFHCA Winter Escape Showcase, the Sunshine
+Showcase, the NITQ season and each NITQ site) with **editions**, one a year. An edition's address is
+`/tournaments/<series>/<edition>`:
+
+| Edition | Address | Kind, state | Keyed by |
+|---|---|---|---|
+| National Hockey Festival 2026 | `/tournaments/festival/2026` | event, live | `festival` |
+| Shooting Star Thanksgiving 2026 | `/tournaments/shootingstar/2026` | event, live | `shootingstar` |
+| NFHCA Winter Escape Showcase 2027 | `/tournaments/winter-escape/2027` | event, live | `winterescape` |
+| Sunshine Showcase 2027 | `/tournaments/sunshine-showcase/2027` | event, announced | upcoming id `sunshine` |
+| The 2026-27 NITQ season | `/tournaments/nitq/2026-27` | season, live | `FESTIVAL_EVENTS.nitq` |
+| Each NITQ site | `/tournaments/nitq-<site>/2027` | event, live | `nitq/<site>` |
+
+Each edition carries its state, its club calendar id (`calendarId`), its archive id (`archiveId`: the series' archive
+name and the edition, `national-hockey-festival-2026`, since the archive files name the festival's series that way),
+the series' short address (`shortPath`, `/festival`), the address its pages had before (`legacyPath`) and, for an NITQ
+site, the season it belongs to (`parentPath`). The registry finds an edition from a festival key, an upcoming id, a
+calendar id, an archive id, a short address or the route's params. `lib/festival/events.ts` and
+`lib/festival/upcoming-events.ts` take each event's `base` from it, so every page, link, follow card and feed that
+built its paths from `base` moved with it.
+
+`lib/tournaments/tournaments.ts` is the server side: which editions have pages in this build (`editionHasPages`: a live
+event once its data file is committed, an announced one while its id is known, the season always, and none outside
+field hockey), and the params each route prerenders.
+
+### 56.2 The routes
+
+```
+app/tournaments/page.tsx                                 the index
+app/tournaments/[series]/page.tsx                        a series: its editions
+app/tournaments/[series]/[edition]/layout.tsx            the edition's layout, with the breadcrumb
+app/tournaments/[series]/[edition]/page.tsx              the hub: an event's, the season's or an announced event's
+app/tournaments/[series]/[edition]/schedule/page.tsx
+app/tournaments/[series]/[edition]/clubs/page.tsx
+app/tournaments/[series]/[edition]/clubs/[club]/page.tsx
+app/tournaments/[series]/[edition]/teams/[team]/page.tsx
+app/tournaments/[series]/[edition]/[division]/page.tsx
+```
+
+Every dynamic route sets `dynamicParams = false`, so an address no edition has is a 404. The edition page dispatches
+by kind: the NITQ season to its hub (§49.8), an announced event to its page before the schedule (§38), and a live event
+to the hub of §35. The static segments `schedule`, `clubs` and `teams` outrank `[division]`, and a test holds every
+division slug clear of them. The index lists the editions under way or just played (latest first), then those coming
+(soonest first), each with a status line from its own data, never the reader's clock, and links to last season's
+results (`/club-results`) and the club calendar. An NITQ site is listed on the season's hub, not the index. The old
+route folders and `components/festival/pages/nitq-routes.ts` are gone.
+
+### 56.3 The redirects
+
+`lib/tournaments/redirects.ts`, in field hockey's build alone, in this order (the first match wins):
+
+1. **Renamed club slugs** (`clubRenameRedirects`, the hook): a `{ from, to }` pair sends the old club page, at the
+   edition's address, its old address and (for Brighton) the single-site address, to the new club page in one hop.
+   `next.config.ts` passes `TOURNAMENT_CLUB_RENAMES`, empty today; fill it from the club registry's aliases.
+2. **The single-site NITQ addresses** of Dec 18-20, 2026 (`/nitq/schedule`, `/nitq/clubs/…`, `/nitq/teams/…`, `/nitq/u16`,
+   `/nitq/u19`): 308 straight to Brighton's pages, before the site rules could read `schedule` as a site.
+3. **Short names** (`/festival`, `/shootingstar`, `/winterescape`, `/sunshine`, `/nitq`): 307, temporary, to the series'
+   current edition, so next year's edition can take the name.
+4. **Old deep links**: 308, permanent, `/festival/:path+` to `/tournaments/festival/2026/:path+`, the same for Shooting
+   Star and the Winter Escape, and for each NITQ site its old hub (`/nitq/brighton`) and its pages under it.
+
+That is 42 rules with fourteen sites, 63 in `next.config.ts` in all on 2026-12-20, against Vercel's 1,024 a config;
+`tests/tournaments-redirects.test.ts` runs `next.config.ts`' whole list through Next's own matcher, checks each old
+address reaches its page in one hop, checks the order, and fails past 200 tournament rules or 900 in all. No moved
+route had an Open Graph image of its own (each takes the root card), so there is no image to redirect. The follow
+lists' localStorage keys (`scvalfh.festivalTeams` and the rest) did not change, so a reader's followed teams carry over.
+
+### 56.4 The archive's link to this year's page
+
+A past edition's `next.href` (`data/field-hockey/past-results/*.json`) keeps the series' short address (`/festival`).
+It is the join key: a hub finds last year's results with `pastEditionForPage(edition.shortPath)`, and the archive's
+"This year's event page" link resolves it through the registry (`editionOfShortPath`) to the edition's address, so
+it never costs a redirect. The data files were not rewritten; `tests/tournaments-registry.test.ts` holds every
+`next.href` to a short address the registry knows.
+
+### 56.5 Surfacing, and adding an event
+
+The More sheet has one "Tournaments" row (beside "Club results") for the five. The home page's notices, the club
+pages' event links, the freshness poll (`/tournaments/festival/2026/clubs`, a literal in the client leaf, which
+`tests/ui/festival-freshness.test.ts` holds to the registry), the sitemap and the gates follow the registry. The club
+calendar now links an entry that is an edition with pages here to it ("Tournament page on this site").
+
+The gates derive from the registry where they can import it (`scripts/lib/prerender-expectations.ts`,
+`scripts/assert-budgets.ts`, the smoke script's facts). To add a live event now:
+
+- its edition in `lib/tournaments/registry.ts` (series, edition, `festivalKey`, `calendarId`, short and old addresses);
+- its entry in `lib/festival/events.ts`, its data and clubs files, and its lines in `lib/festival/festival.ts`' file
+  and clubs maps;
+- `EventLayout`'s own-event maps (`OwnEvent`, slugs and stylesheet) and the follow script's config (`FOLLOW_CONFIG`);
+- its refresh workflow (`.github/workflows/update-data-<event>.yml`) and `tests/workflows.test.ts`;
+- its HTML budget lines in `scripts/assert-budgets.ts` (the size multiples are per event);
+- its literal addresses in `scripts/a11y-axe.mjs` and `scripts/smoke-server.sh`, which cannot import TypeScript.
+
+An announced event turning live (§38.5) changes its edition's `state` and gains the above; its address stays.
