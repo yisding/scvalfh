@@ -40,12 +40,12 @@
     "multiSeason": 1850,
     "multiSport": 199,
     "nameOnly": 1174,
-    "observations": 35936,
-    "players": 17523,
+    "observations": 35946,
+    "players": 17528,
     "review": 126,
-    "stintConflicts": 239,
-    "stints": 20646,
-    "withCareer": 11021
+    "stintConflicts": 241,
+    "stints": 20651,
+    "withCareer": 11026
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -37115,6 +37115,52 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "club-solano-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p091930f6f5",
+      "identifiers": [
+        {
+          "careerId": "9hdt82du1a5h1",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "J. Blackbrook",
+      "nameParts": {
+        "first": "J.",
+        "last": "Blackbrook",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "J. Blackbrook"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "34",
+          "level": "varsity",
+          "name": "J. Blackbrook",
+          "observations": [
+            {
+              "jersey": "34",
+              "name": "J. Blackbrook",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "scotts-valley"
         }
       ]
     },
@@ -203147,7 +203193,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "15",
+              "other": "52",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "15",
@@ -203164,6 +203217,11 @@
                 "PF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "52",
+              "name": "J. Gilbert",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -357260,6 +357318,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "24",
+              "name": "C. Petersen",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -452598,6 +452661,11 @@
               "url": "https://www.hudl.com/profile/23421473"
             },
             {
+              "jersey": "13",
+              "name": "B. Scoma",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -481861,6 +481929,52 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "st-ignatius"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p72792d10de",
+      "identifiers": [
+        {
+          "careerId": "c2d33pn7gs3m6",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "C. Torres",
+      "nameParts": {
+        "first": "C.",
+        "last": "Torres",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "C. Torres"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "20",
+          "level": "varsity",
+          "name": "C. Torres",
+          "observations": [
+            {
+              "jersey": "20",
+              "name": "C. Torres",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "scotts-valley"
         }
       ]
     },
@@ -516206,6 +516320,52 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "university-prep"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p7ae259d3eb",
+      "identifiers": [
+        {
+          "careerId": "ho963mqh4fv22",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "E. Cox",
+      "nameParts": {
+        "first": "E.",
+        "last": "Cox",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "E. Cox"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "E. Cox",
+          "observations": [
+            {
+              "jersey": "4",
+              "name": "E. Cox",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "scotts-valley"
         }
       ]
     },
@@ -657338,6 +657498,52 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9d31512b02",
+      "identifiers": [
+        {
+          "careerId": "0nce11437epdd",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "N. Arenas",
+      "nameParts": {
+        "first": "N.",
+        "last": "Arenas",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "N. Arenas"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "24",
+          "level": "varsity",
+          "name": "N. Arenas",
+          "observations": [
+            {
+              "jersey": "24",
+              "name": "N. Arenas",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "scotts-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -712050,6 +712256,52 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "lincoln-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pab01c1647d",
+      "identifiers": [
+        {
+          "careerId": "c7vbot27k0kj3",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "B. Pao",
+      "nameParts": {
+        "first": "B.",
+        "last": "Pao",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "B. Pao"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "15",
+          "level": "varsity",
+          "name": "B. Pao",
+          "observations": [
+            {
+              "jersey": "15",
+              "name": "B. Pao",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "scotts-valley"
         }
       ]
     },
@@ -930018,6 +930270,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "21",
+              "name": "L. Fletcher",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -935371,6 +935628,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "42",
+              "name": "C. Jones",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -959568,7 +959830,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "4",
+              "other": "50",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "4",
@@ -959588,7 +959857,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "4",
+              "jersey": "50",
               "name": "A. Bray-Zoreque",
               "src": "maxpreps-stats"
             },

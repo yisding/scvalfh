@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T19:14:58.636Z",
+  "fetchedAt": "2026-12-21T14:54:37.627Z",
   "fixtures": [
     {
       "claims": {
@@ -2565,26 +2565,7 @@
             }
           },
           "ref": "aef44baf-7ccc-4ec0-80d0-5a21f40cfc63"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "aef44baf-7ccc-4ec0-80d0-5a21f40cfc63",
-              "published": {
-                "away": 42,
-                "home": 79
-              },
-              "scoreConflict": {
-                "note": "Sources disagree: we show MaxPreps’ 42-79 (North Monterey County–Soledad); si.com reports 44-79. MaxPreps’ score stands.",
-                "sblive": {
-                  "away": 44,
-                  "home": 79
-                }
-              }
-            },
-            "ref": "contest:aef44baf-7ccc-4ec0-80d0-5a21f40cfc63"
-          }
-        ]
+        }
       },
       "id": "2026-11-24-north-monterey-county-at-soledad",
       "published": [
@@ -8956,26 +8937,7 @@
             }
           },
           "ref": "36212bcb-f78b-4867-a965-15ce248234e8"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "36212bcb-f78b-4867-a965-15ce248234e8",
-              "published": {
-                "away": 64,
-                "home": 55
-              },
-              "scoreConflict": {
-                "note": "Sources disagree: we show MaxPreps’ 64-55 (North Monterey County–Rancho San Juan); si.com reports 65-55. MaxPreps’ score stands.",
-                "sblive": {
-                  "away": 65,
-                  "home": 55
-                }
-              }
-            },
-            "ref": "contest:36212bcb-f78b-4867-a965-15ce248234e8"
-          }
-        ]
+        }
       },
       "id": "2026-12-02-north-monterey-county-at-rancho-san-juan",
       "published": [
@@ -12437,7 +12399,7 @@
               "city": "Scotts Valley",
               "name": "Scotts Valley",
               "result": "L",
-              "score": 47,
+              "score": 49,
               "slug": "scotts-valley",
               "teamId": "83a217c2-c6de-4103-8da0-7d4e4761e121"
             },
@@ -12469,12 +12431,12 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T06:30:04",
+              "maxprepsModifiedOn": "2026-12-21T06:33:02",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
-            "site": "home",
+            "site": "neutral",
             "status": "final",
             "urls": {
               "goFan": null,
@@ -15571,7 +15533,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T02:47:54",
+              "maxprepsModifiedOn": "2026-12-21T04:19:33",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -18317,8 +18279,8 @@
             },
             "contestId": "32c15186-f359-4fef-a005-eeb77a24a5d7",
             "contestTypes": {
-              "away": 1,
-              "home": 1
+              "away": 2,
+              "home": 2
             },
             "countsFor": null,
             "dateKey": "2026-12-05",
@@ -18343,7 +18305,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-07T22:29:39",
+              "maxprepsModifiedOn": "2026-12-21T06:33:12",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -19333,7 +19295,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-09T08:50:03",
+              "maxprepsModifiedOn": "2026-12-21T05:10:07",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -19739,7 +19701,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/menlo-atherton-vs-priory-portola-valley/12-7-2026/?c=bb735f4d-64f6-42a5-b1e8-8b051e8fd886",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam8fcc37794c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam03e13f919c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Menlo-Atherton High School"
@@ -21643,7 +21605,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-09T07:00:07",
+              "maxprepsModifiedOn": "2026-12-21T05:30:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -23984,12 +23946,12 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "Burlingame",
-              "name": "Burlingame",
-              "result": "W",
-              "score": 56,
-              "slug": "burlingame",
-              "teamId": "e7e9de5f-0d5a-4d23-9e65-def42bf5ebbc"
+              "city": "Atherton",
+              "name": "Sacred Heart Prep",
+              "result": "L",
+              "score": 47,
+              "slug": "sacred-heart-prep",
+              "teamId": "27d82a51-2b44-492e-b2cf-114730027de3"
             },
             "contestId": "9f115533-cf7a-498d-813d-15daf1dcd58d",
             "contestTypes": {
@@ -24003,12 +23965,12 @@
             "decider": "REG",
             "forfeitBy": null,
             "home": {
-              "city": "Atherton",
-              "name": "Sacred Heart Prep",
-              "result": "L",
-              "score": 47,
-              "slug": "sacred-heart-prep",
-              "teamId": "27d82a51-2b44-492e-b2cf-114730027de3"
+              "city": "Burlingame",
+              "name": "Burlingame",
+              "result": "W",
+              "score": 56,
+              "slug": "burlingame",
+              "teamId": "e7e9de5f-0d5a-4d23-9e65-def42bf5ebbc"
             },
             "isDateTba": false,
             "isForfeit": false,
@@ -24019,12 +23981,12 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-13T21:02:03",
+              "maxprepsModifiedOn": "2026-12-21T06:36:30",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
-            "site": "neutral",
+            "site": "home",
             "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7152819?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
@@ -29384,12 +29346,12 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-14T08:02:48",
+              "maxprepsModifiedOn": "2026-12-21T06:37:30",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
-            "site": "neutral",
+            "site": "home",
             "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7155593?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
@@ -35027,8 +34989,8 @@
             "away": {
               "city": "San Jose",
               "name": "Lincoln",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 65,
               "slug": "lincoln",
               "teamId": "23723b27-4092-4f9b-8f32-892896c67a84"
             },
@@ -35041,13 +35003,13 @@
             "dateKey": "2026-12-15",
             "dateLocal": "2026-12-15T19:00:00",
             "dateUtc": "2026-12-16T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "Yerba Buena",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 35,
               "slug": "yerba-buena",
               "teamId": "9c5e65a2-4b73-4672-a5da-a9c61745d19d"
             },
@@ -35060,13 +35022,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T17:03:09",
+              "maxprepsModifiedOn": "2026-12-20T20:37:02",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7165373?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/lincoln-san-jose-vs-yerba-buena-san-jose/12-15-2026/?c=837e98ba-b313-4d87-a320-08bb76c96e91",
@@ -35324,7 +35286,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T04:53:46",
+              "maxprepsModifiedOn": "2026-12-21T05:50:31",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -36478,8 +36440,8 @@
             "away": {
               "city": "San Jose",
               "name": "Mt. Pleasant",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 35,
               "slug": "mt-pleasant",
               "teamId": "1c9b4d85-17ea-4aa4-8665-0fb4da2d465d"
             },
@@ -36492,13 +36454,13 @@
             "dateKey": "2026-12-16",
             "dateLocal": "2026-12-16T19:00:00",
             "dateUtc": "2026-12-17T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "Lincoln",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 58,
               "slug": "lincoln",
               "teamId": "23723b27-4092-4f9b-8f32-892896c67a84"
             },
@@ -36511,13 +36473,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T17:05:58",
+              "maxprepsModifiedOn": "2026-12-20T20:38:31",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/lincoln-san-jose-vs-mt-pleasant-san-jose/12-16-2026/?c=16f722bb-fdb0-46d9-98f0-9cbc5049019d",
@@ -37093,7 +37055,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-20T19:14:58.636Z",
+          "builtAt": "2026-12-21T14:54:37.627Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -37587,7 +37549,7 @@
               "city": "Novato",
               "name": "San Marin",
               "result": "W",
-              "score": 77,
+              "score": 79,
               "slug": null,
               "teamId": "a5eb7a23-ec6a-4184-802a-b1a087f97c1a"
             },
@@ -37600,7 +37562,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T12:02:53",
+              "maxprepsModifiedOn": "2026-12-20T19:44:28",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -37864,7 +37826,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T05:31:52",
+              "maxprepsModifiedOn": "2026-12-20T20:06:37",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -38062,7 +38024,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T14:22:24",
+              "maxprepsModifiedOn": "2026-12-20T21:59:32",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -38491,8 +38453,8 @@
             "away": {
               "city": "Felton",
               "name": "San Lorenzo Valley",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 64,
               "slug": "san-lorenzo-valley",
               "teamId": "1b3a82da-476f-4a32-9652-c238da7764c7"
             },
@@ -38505,13 +38467,13 @@
             "dateKey": "2026-12-17",
             "dateLocal": "2026-12-17T19:00:00",
             "dateUtc": "2026-12-18T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Castroville",
               "name": "North Monterey County",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 69,
               "slug": "north-monterey-county",
               "teamId": "03d12475-a2f6-44c3-9332-0f682de3a31f"
             },
@@ -38524,13 +38486,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T04:29:48",
+              "maxprepsModifiedOn": "2026-12-20T23:38:37",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7101477?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/north-monterey-county-castroville-vs-san-lorenzo-valley-felton/12-17-2026/?c=e49484ea-17f2-45e1-b326-d164ee3f75ec",
@@ -38541,66 +38503,7 @@
             }
           },
           "ref": "e49484ea-17f2-45e1-b326-d164ee3f75ec"
-        },
-        "sblive": [
-          {
-            "fill": {
-              "contestId": "e49484ea-17f2-45e1-b326-d164ee3f75ec",
-              "published": {
-                "away": {
-                  "result": "L",
-                  "score": 64
-                },
-                "backfill": {
-                  "maxpreps": null,
-                  "note": "MaxPreps lists this game without a score, so the score is si.com’s.",
-                  "rule": "score-pending",
-                  "sbliveGameId": "6817649"
-                },
-                "decider": "REG",
-                "forfeitBy": null,
-                "home": {
-                  "result": "W",
-                  "score": 69
-                },
-                "isForfeit": false,
-                "isOt": false,
-                "otPeriods": 0,
-                "sbliveUrl": "https://www.si.com/high-school/stats/california/basketball/games/6817649-san-lorenzo-valley-vs-north-monterey-county"
-              },
-              "rule": "score-pending"
-            },
-            "ref": "6817649",
-            "row": {
-              "dateIso": "2026-12-17T19:00:00.000-08:00",
-              "dateKey": "2026-12-17",
-              "gameTypeLabel": "Non League",
-              "isFinal": true,
-              "isScored": true,
-              "origin": "team-games",
-              "sbliveGameId": "6817649",
-              "sides": [
-                {
-                  "name": "North Monterey County",
-                  "sbliveSchoolId": null,
-                  "sbliveTeamId": "158650",
-                  "score": 69,
-                  "slug": "north-monterey-county",
-                  "via": "team-id"
-                },
-                {
-                  "name": "San Lorenzo Valley",
-                  "sbliveSchoolId": "13014",
-                  "sbliveTeamId": "160195",
-                  "score": 64,
-                  "slug": "san-lorenzo-valley",
-                  "via": "team-id"
-                }
-              ],
-              "url": "https://www.si.com/high-school/stats/california/basketball/games/6817649-san-lorenzo-valley-vs-north-monterey-county"
-            }
-          }
-        ]
+        }
       },
       "id": "2026-12-17-san-lorenzo-valley-at-name:northmontereycounty",
       "published": [
@@ -38649,7 +38552,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T05:51:04",
+              "maxprepsModifiedOn": "2026-12-21T06:15:29",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -39273,26 +39176,7 @@
             }
           },
           "ref": "9b1c4052-2ff5-469f-911d-67b356c11064"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "9b1c4052-2ff5-469f-911d-67b356c11064",
-              "published": {
-                "away": 46,
-                "home": 78
-              },
-              "scoreConflict": {
-                "note": "Sources disagree: we show MaxPreps’ 46-76 (Gunn–Hayward); si.com reports 46-78. MaxPreps’ score stands.",
-                "sblive": {
-                  "away": 46,
-                  "home": 78
-                }
-              }
-            },
-            "ref": "contest:9b1c4052-2ff5-469f-911d-67b356c11064"
-          }
-        ]
+        }
       },
       "id": "2026-12-18-gunn-at-name:hayward",
       "published": [
@@ -40362,6 +40246,91 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Leadership",
+              "result": null,
+              "score": null,
+              "slug": null,
+              "teamId": "c9e5abb9-9808-4cc5-b2dd-3a7cb4506490"
+            },
+            "contestId": "51f63a4c-9938-4f96-9480-b52e1664cbe4",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-18",
+            "dateLocal": "2026-12-18T16:00:00",
+            "dateUtc": "2026-12-19T00:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "South San Francisco",
+              "name": "El Camino",
+              "result": null,
+              "score": null,
+              "slug": "el-camino-ssf",
+              "teamId": "f78ab2a3-b319-43a1-9bc4-29b19ec87189"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-20T12:00:58",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "score-pending",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/el-camino-south-san-francisco-vs-leadership-san-francisco/12-18-2026/?c=51f63a4c-9938-4f96-9480-b52e1664cbe4",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "@ Mt Eden"
+            }
+          },
+          "ref": "51f63a4c-9938-4f96-9480-b52e1664cbe4"
+        },
+        "sblive": [
+          {
+            "conflict": {
+              "contestId": "51f63a4c-9938-4f96-9480-b52e1664cbe4",
+              "published": {
+                "away": null,
+                "home": null
+              },
+              "scoreConflict": {
+                "note": "si.com reports El Camino 0, Leadership 0; MaxPreps has not published a score, so this game stays unreported. One side is not one of our teams.",
+                "sblive": {
+                  "away": 0,
+                  "home": 0
+                }
+              }
+            },
+            "ref": "contest:51f63a4c-9938-4f96-9480-b52e1664cbe4"
+          }
+        ]
+      },
+      "id": "2026-12-18-name:leadership-at-el-camino-ssf",
+      "published": [
+        {
+          "contestId": "51f63a4c-9938-4f96-9480-b52e1664cbe4"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Salinas",
               "name": "Salinas",
               "result": "L",
@@ -41418,6 +41387,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Aptos",
+              "name": "Aptos",
+              "result": "L",
+              "score": 42,
+              "slug": "aptos",
+              "teamId": "ebb8c443-1d2c-41d8-b859-67bce76d43b2"
+            },
+            "contestId": "70f2f981-0cd2-41dc-af3f-f7cbe1f95987",
+            "contestTypes": {
+              "away": 2,
+              "home": 2
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-19",
+            "dateLocal": "2026-12-19T14:00:00",
+            "dateUtc": "2026-12-19T22:00:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "Monterey",
+              "name": "Monterey",
+              "result": "W",
+              "score": 54,
+              "slug": "monterey",
+              "teamId": "1ddbdf6d-84fd-4dfa-942f-f833193e2626"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-21T02:49:10",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/aptos-vs-monterey/12-19-2026/?c=70f2f981-0cd2-41dc-af3f-f7cbe1f95987",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "70f2f981-0cd2-41dc-af3f-f7cbe1f95987"
+        }
+      },
+      "id": "2026-12-19-aptos-at-monterey",
+      "published": [
+        {
+          "contestId": "70f2f981-0cd2-41dc-af3f-f7cbe1f95987"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Burlingame",
               "name": "Burlingame",
               "result": "W",
@@ -41453,7 +41488,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T03:39:00",
+              "maxprepsModifiedOn": "2026-12-21T06:34:42",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41486,8 +41521,8 @@
             "away": {
               "city": "Belmont",
               "name": "Carlmont",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 60,
               "slug": "carlmont",
               "teamId": "74939af2-b0e3-417e-8e46-2222fbb6d0eb"
             },
@@ -41500,13 +41535,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T16:30:00",
             "dateUtc": "2026-12-20T00:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Larkspur",
               "name": "Redwood",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 56,
               "slug": null,
               "teamId": "12616b84-157c-48d3-b353-434576d9df8d"
             },
@@ -41519,13 +41554,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T23:47:40",
+              "maxprepsModifiedOn": "2026-12-20T22:26:35",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/carlmont-belmont-vs-redwood-larkspur/12-19-2026/?c=77cc2377-5af0-4915-96f1-0849792ef20f",
@@ -41566,7 +41601,7 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T19:00:00",
             "dateUtc": "2026-12-20T03:00:00Z",
-            "decider": "REG",
+            "decider": "OT",
             "forfeitBy": null,
             "home": {
               "city": "Sunnyvale",
@@ -41579,13 +41614,13 @@
             "isDateTba": false,
             "isForfeit": false,
             "isLeague": false,
-            "isOt": false,
+            "isOt": true,
             "isTimeTba": false,
             "leagueDivision": "el-camino",
-            "otPeriods": 0,
+            "otPeriods": 1,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T06:41:02",
+              "maxprepsModifiedOn": "2026-12-20T21:06:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41608,6 +41643,72 @@
       "published": [
         {
           "contestId": "f03dd6a1-ca66-45d7-b1f9-5a7fbdcd4d48"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Salinas",
+              "name": "Everett Alvarez",
+              "result": "L",
+              "score": 56,
+              "slug": "everett-alvarez",
+              "teamId": "783e6de8-bd47-447c-9a87-3923e84f99e0"
+            },
+            "contestId": "e40d3978-04d7-4732-b741-bf538b335a12",
+            "contestTypes": {
+              "away": 2,
+              "home": 2
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-19",
+            "dateLocal": "2026-12-19T12:30:00",
+            "dateUtc": "2026-12-19T20:30:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "Scotts Valley",
+              "name": "Scotts Valley",
+              "result": "W",
+              "score": 66,
+              "slug": "scotts-valley",
+              "teamId": "83a217c2-c6de-4103-8da0-7d4e4761e121"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-21T06:23:17",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/everett-alvarez-salinas-vs-scotts-valley/12-19-2026/?c=e40d3978-04d7-4732-b741-bf538b335a12",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "e40d3978-04d7-4732-b741-bf538b335a12"
+        }
+      },
+      "id": "2026-12-19-everett-alvarez-at-scotts-valley",
+      "published": [
+        {
+          "contestId": "e40d3978-04d7-4732-b741-bf538b335a12"
         }
       ]
     },
@@ -42773,7 +42874,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T18:06:09",
+              "maxprepsModifiedOn": "2026-12-21T03:02:13",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -42839,7 +42940,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T01:18:06",
+              "maxprepsModifiedOn": "2026-12-21T06:52:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -43377,7 +43478,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/palo-alto-vs-saratoga/12-19-2026/?c=00928cc0-e670-4b7f-9d3b-a044170ca658",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/palo-alto-high-school-palo-alto-ca/game8c6e58d26?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": null
             },
             "venue": {
               "text": "Palo Alto High School"
@@ -43433,7 +43534,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T05:57:43",
+              "maxprepsModifiedOn": "2026-12-21T04:18:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -43664,8 +43765,8 @@
             "away": {
               "city": "San Jose",
               "name": "Yerba Buena",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 45,
               "slug": "yerba-buena",
               "teamId": "9c5e65a2-4b73-4672-a5da-a9c61745d19d"
             },
@@ -43678,13 +43779,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T14:30:00",
             "dateUtc": "2026-12-19T22:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Felton",
               "name": "San Lorenzo Valley",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 74,
               "slug": "san-lorenzo-valley",
               "teamId": "1b3a82da-476f-4a32-9652-c238da7764c7"
             },
@@ -43697,13 +43798,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-07T23:30:00",
+              "maxprepsModifiedOn": "2026-12-20T23:47:05",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/6982676?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/san-lorenzo-valley-felton-vs-yerba-buena-san-jose/12-19-2026/?c=5804282f-4265-4722-9305-220cbf5e3d2c",
@@ -44798,8 +44899,8 @@
             },
             "countsFor": null,
             "dateKey": "2026-12-22",
-            "dateLocal": "2026-12-22T13:30:00",
-            "dateUtc": "2026-12-22T21:30:00Z",
+            "dateLocal": "2026-12-22T12:00:00",
+            "dateUtc": "2026-12-22T20:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -44819,7 +44920,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-20T09:06:02",
+              "maxprepsModifiedOn": "2026-12-21T02:22:26",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -44829,7 +44930,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/jefferson-daly-city-vs-oceana-pacifica/12-22-2026/?c=4ab69380-28c4-42d1-8348-62c3e97aef20",
-              "nfhsStream": null
+              "nfhsStream": "https://www.nfhsnetwork.com/events/oceana-high-school-pacifica-ca/gam88d74df9b4?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
               "text": null
@@ -47160,12 +47261,12 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "Livermore",
-              "name": "Livermore",
+              "city": "San Jose",
+              "name": "Gunderson",
               "result": null,
               "score": null,
-              "slug": null,
-              "teamId": "0b05ee2d-9888-4150-91f9-2278a0b03fb9"
+              "slug": "gunderson",
+              "teamId": "aa94942a-3659-42ea-8c1a-463de8693f1f"
             },
             "contestId": "48d79c2c-8c83-4f19-924e-84f8410d54db",
             "contestTypes": {
@@ -47179,12 +47280,12 @@
             "decider": null,
             "forfeitBy": null,
             "home": {
-              "city": "San Jose",
-              "name": "Gunderson",
+              "city": "Livermore",
+              "name": "Livermore",
               "result": null,
               "score": null,
-              "slug": "gunderson",
-              "teamId": "aa94942a-3659-42ea-8c1a-463de8693f1f"
+              "slug": null,
+              "teamId": "0b05ee2d-9888-4150-91f9-2278a0b03fb9"
             },
             "isDateTba": false,
             "isForfeit": false,
@@ -47195,7 +47296,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-11T16:31:14",
+              "maxprepsModifiedOn": "2026-12-21T01:57:12",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -47208,7 +47309,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": "Livermore HS"
+              "text": "Livermore High School Tournament, Livermore, CA"
             }
           },
           "ref": "48d79c2c-8c83-4f19-924e-84f8410d54db"
@@ -74996,7 +75097,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-14T14:09:23",
+              "maxprepsModifiedOn": "2026-12-21T13:58:28",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -75085,6 +75186,72 @@
       "published": [
         {
           "contestId": "6abfa3aa-e684-4d4e-b133-1524a025807e"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Aptos",
+              "name": "Aptos",
+              "result": null,
+              "score": null,
+              "slug": "aptos",
+              "teamId": "ebb8c443-1d2c-41d8-b859-67bce76d43b2"
+            },
+            "contestId": "9b11e4bc-9f4c-40f2-ad3b-2ae9f1e49a90",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-19",
+            "dateLocal": "2027-01-19T19:30:00",
+            "dateUtc": "2027-01-20T03:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Scotts Valley",
+              "name": "Scotts Valley",
+              "result": null,
+              "score": null,
+              "slug": "scotts-valley",
+              "teamId": "83a217c2-c6de-4103-8da0-7d4e4761e121"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "sccal",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-20T22:31:54",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": "https://gofan.co/event/7102769?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/aptos-vs-scotts-valley/1-19-2027/?c=9b11e4bc-9f4c-40f2-ad3b-2ae9f1e49a90",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/scotts-valley-high-school-scotts-valley-ca/gam87973f9fa1?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "9b11e4bc-9f4c-40f2-ad3b-2ae9f1e49a90"
+        }
+      },
+      "id": "2027-01-19-aptos-at-scotts-valley",
+      "published": [
+        {
+          "contestId": "9b11e4bc-9f4c-40f2-ad3b-2ae9f1e49a90"
         }
       ]
     },
@@ -95705,72 +95872,6 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "San Francisco",
-              "name": "O'Connell",
-              "result": null,
-              "score": null,
-              "slug": "oconnell",
-              "teamId": "86208533-284d-4eff-a8c1-eefe598e3a10"
-            },
-            "contestId": "cc39eb89-2b7f-459a-8c99-7024d82102e4",
-            "contestTypes": {
-              "away": 0,
-              "home": 0
-            },
-            "countsFor": null,
-            "dateKey": "2027-01-29",
-            "dateLocal": "2027-01-29T17:30:00",
-            "dateUtc": "2027-01-30T01:30:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "San Francisco",
-              "name": "Lowell",
-              "result": null,
-              "score": null,
-              "slug": "lowell",
-              "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": true,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": "aaa-d1",
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T10:22:05",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "scheduled",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/lowell-san-francisco-vs-oconnell-san-francisco/1-29-2027/?c=cc39eb89-2b7f-459a-8c99-7024d82102e4",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": null
-            }
-          },
-          "ref": "cc39eb89-2b7f-459a-8c99-7024d82102e4"
-        }
-      },
-      "id": "2027-01-29-oconnell-at-lowell",
-      "published": [
-        {
-          "contestId": "cc39eb89-2b7f-459a-8c99-7024d82102e4"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
               "city": "San Jose",
               "name": "Overfelt",
               "result": null,
@@ -96522,72 +96623,6 @@
       "published": [
         {
           "contestId": "1c8d484c-f9da-4e7d-a865-68afdf21cd0a"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Scotts Valley",
-              "name": "Scotts Valley",
-              "result": null,
-              "score": null,
-              "slug": "scotts-valley",
-              "teamId": "83a217c2-c6de-4103-8da0-7d4e4761e121"
-            },
-            "contestId": "a0e3cf53-1e84-454d-bc7c-0b3a7c17d7ae",
-            "contestTypes": {
-              "away": 0,
-              "home": 0
-            },
-            "countsFor": null,
-            "dateKey": "2027-01-29",
-            "dateLocal": "2027-01-29T19:30:00",
-            "dateUtc": "2027-01-30T03:30:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "Felton",
-              "name": "San Lorenzo Valley",
-              "result": null,
-              "score": null,
-              "slug": "san-lorenzo-valley",
-              "teamId": "1b3a82da-476f-4a32-9652-c238da7764c7"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": true,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": "sccal",
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-11-15T11:29:13",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "scheduled",
-            "urls": {
-              "goFan": "https://gofan.co/event/6982686?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
-              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/san-lorenzo-valley-felton-vs-scotts-valley/1-29-2027/?c=a0e3cf53-1e84-454d-bc7c-0b3a7c17d7ae",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": null
-            }
-          },
-          "ref": "a0e3cf53-1e84-454d-bc7c-0b3a7c17d7ae"
-        }
-      },
-      "id": "2027-01-29-scotts-valley-at-san-lorenzo-valley",
-      "published": [
-        {
-          "contestId": "a0e3cf53-1e84-454d-bc7c-0b3a7c17d7ae"
         }
       ]
     },
@@ -101101,6 +101136,72 @@
       "published": [
         {
           "contestId": "6a24478f-54f7-4c6e-ad3f-981fbfce02d3"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Scotts Valley",
+              "name": "Scotts Valley",
+              "result": null,
+              "score": null,
+              "slug": "scotts-valley",
+              "teamId": "83a217c2-c6de-4103-8da0-7d4e4761e121"
+            },
+            "contestId": "0fa2d674-09dc-46f1-840e-c0e98c1167b2",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-02",
+            "dateLocal": "2027-02-02T19:30:00",
+            "dateUtc": "2027-02-03T03:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Aptos",
+              "name": "Aptos",
+              "result": null,
+              "score": null,
+              "slug": "aptos",
+              "teamId": "ebb8c443-1d2c-41d8-b859-67bce76d43b2"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "sccal",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-20T22:32:44",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/aptos-vs-scotts-valley/2-2-2027/?c=0fa2d674-09dc-46f1-840e-c0e98c1167b2",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/aptos-high-school-aptos-ca/gam33bd383f95?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "0fa2d674-09dc-46f1-840e-c0e98c1167b2"
+        }
+      },
+      "id": "2027-02-02-scotts-valley-at-aptos",
+      "published": [
+        {
+          "contestId": "0fa2d674-09dc-46f1-840e-c0e98c1167b2"
         }
       ]
     },
