@@ -8401,9 +8401,12 @@ and lands on the same card of the index.
 - `scripts/a11y-axe.mjs` samples an archive-only series page, a past edition and division and a ranking-only edition
   and division.
 - `scripts/assert-budgets.ts` moves the three `/club-results` lines to the index and the largest archived edition and
-  past division, and adds a line for the largest ranking-only division (TOURNAMENTS_INDEX, ARCHIVE_* and
-  RANKING_DIVISION there).
-- `scripts/assert-copy.ts` cuts the ranking files' team names, as the past files', before its "eliminat" check.
+  past division, and adds a line for the largest ranking-only division. Measured on 2026-12-21 against `schedule`'s
+  117.6 KB, by §24.6's rule: the index 40.7 KB (0.4 ×), the Cal Cup's edition page 27.3 KB (0.3 ×), the NIT's 2026
+  U-14 Wave 2 64.0 KB (0.7 ×), the NIT's 2025 U-14 Wave 2, the largest ranking-only division, 57.7 KB (0.6 ×).
+- `scripts/assert-copy.ts` cuts the ranking files' team names, as the past files', before its "eliminat" check. It
+  first joins the seams of Next's streamed payload, which split "SOMD Eliminators" across two chunks on the National
+  Indoor Festival's U19 page.
 - `tests/ranking-results-file.test.ts` now holds that no module imports a ranking file and that only
   `lib/past-results/ranking-results.ts` reads the folder.
 
@@ -8497,8 +8500,8 @@ sport's build, and `lib/past-results/ranking-results.ts` stays the one module th
 ### 59.5 Surfacing and gates
 
 - **Links in.** The More sheet's "National clubs" row, after "Tournaments". A curated club's page at a live event
-  ("Every tournament for SF Hawks"), and one line on each event's Clubs page. `/clubs`' link row, and each `/clubs/<slug>`
-  with a national page. The sitemap lists the index and every club page.
+  ("Every tournament for SF Hawks"), and one line on each event's Clubs page. The link rows of `/tournaments` and
+  `/clubs`, and each `/clubs/<slug>` with a national page. The sitemap lists the index and every club page.
 - **Gates.** `scripts/lib/prerender-expectations.ts` expects one page per club from the input (the events' files and
   the archive read from the repository), `scripts/assert-prerender.ts` prints the count, `scripts/smoke-server.sh`
   checks the sitemap's count and the 404s, `scripts/a11y-axe.mjs` runs the index, AGH, RUSH Devils and HTC CA, and

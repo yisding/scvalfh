@@ -19,6 +19,7 @@ import ClubsIndexRoute from '../../app/clubs/page';
 import sitemap from '../../app/sitemap';
 import { MORE_LINKS } from '../../components/layout/BottomTabBar';
 import { buildNationalClubView, buildNationalIndex } from '../../components/national-clubs/national-club-view';
+import { TournamentsIndexPage } from '../../components/tournaments/TournamentsPages';
 import { nationalArchive } from '../../lib/national-clubs/archive';
 import {
   archivedTies,
@@ -229,6 +230,8 @@ describe('the links in', () => {
     }
     // The /clubs index links the national index.
     expect(render(createElement(ClubsIndexRoute))).toContain('href="/national-clubs"');
+    // So does the tournaments index.
+    expect(render(createElement(TournamentsIndexPage))).toContain('href="/national-clubs"');
     // And back: a national page links its club's /clubs page.
     expect(await page('htc-ca')).toContain('href="/clubs/htc"');
     expect(await page('norcal-impact')).toContain('href="/clubs/norcal-impact"');

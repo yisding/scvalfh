@@ -145,7 +145,6 @@ import {
 import { ARCHIVE_LINES, PUBLIC_TERMS } from './public-terms';
 import { HAS_CLUB_RESULTS, HAS_RECRUITING, SPORT, LISTS_PLAYERS } from '../lib/sports/current';
 // ---- national clubs (DESIGN §59)
-import { readNationalArchive } from '../lib/national-clubs/archive';
 import { getNationalClubs } from '../lib/national-clubs/national-clubs';
 import { HAS_NATIONAL_CLUBS } from '../lib/sports/current';
 // ---- end national clubs
@@ -308,17 +307,20 @@ const EVENT_NAMES: string[] = [
   ).flatMap((e) =>
     e.divisions.flatMap((d) => [...d.teams.flatMap((t) => [t.name, t.key]), ...d.games.flatMap((g) => g.sides.map((x) => x.label))]),
   ),
-  // ---- national clubs (DESIGN §59): a club page prints the registry's names, slugs and website hosts, and the
-  // archive's team names and keys (ranking-results/ as well: the NIF's and the NIT's "Southern Maryland Eliminators").
+  // ---- national clubs (DESIGN §59): a club page prints the registry's names, slugs and website hosts; the archive's
+  // team names and keys it prints are the lines above.
   ...(HAS_NATIONAL_CLUBS ? getNationalClubs().clubs : []).flatMap((c) => [c.name, c.slug, ...(c.website ? [c.website.replace(/^https:\/\//, '')] : [])]),
-  ...(HAS_NATIONAL_CLUBS ? readNationalArchive(path.resolve(import.meta.dirname, '..')) : []).flatMap((e) =>
-    e.divisions.flatMap((d) => d.teams.flatMap((t) => [t.name, t.key])),
-  ),
   // ---- end national clubs
 ]
   .filter((n) => /eliminat/i.test(n))
   .sort((a, b) => b.length - a.length);
-const withoutEventNames = (html: string): string => EVENT_NAMES.reduce((h, n) => h.split(n).join(''), html);
+/**
+ * Next streams a page's RSC payload as one string cut into `self.__next_f.push` chunks wherever its buffer fills, so a
+ * name can straddle two of them ("U19 SOMD Eliminat" | "ors Blue", on the National Indoor Festival's U19 page since
+ * DESIGN §58). The seams are joined before the names are cut; nothing else of the page changes.
+ */
+const NEXT_FLIGHT_SEAM = /"\]\)<\/script><script>self\.__next_f\.push\(\[1,"/g;
+const withoutEventNames = (html: string): string => EVENT_NAMES.reduce((h, n) => h.split(n).join(''), html.replace(NEXT_FLIGHT_SEAM, ''));
 
 /** True in a build where Gabilan is a division of the league's own (the winter builds' PCAL). */
 const GABILAN_IS_A_DIVISION = ALL_DIVISIONS.some((d) => d.label === 'Gabilan');

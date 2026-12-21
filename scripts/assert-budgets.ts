@@ -218,12 +218,15 @@ const NITQ_HUB = 0.4;
  * on 2026-12-13: the hub 34,297 B → 0.4 ×; the largest edition page (the Cal Cup, 14 divisions) 26,027 B → 0.3 ×; the
  * largest division page (the NIT's U-14 Wave 2: 142 teams, 355 games) 64,895 B → 0.7 ×. Since DESIGN §58 the index
  * holds what the hub did and the ranking-only editions' list, the edition pages carry a tab row and Other years, and
- * the ranking-only editions have pages of their own; re-measured on 2026-12-21 (MEASURED below).
+ * the ranking-only editions have pages of their own. Re-measured on 2026-12-21 (next 16.4.6, baseline `schedule`
+ * 117.6 KB): the index 40.7 KB (0.39, so 0.4); the largest archived edition, still the Cal Cup, 27.3 KB (0.26, so
+ * 0.3); the largest past division, still the NIT's U-14 Wave 2, 64.0 KB (0.61, so 0.7); the largest ranking-only
+ * division, the 2025 NIT's U-14 Wave 2, 57.7 KB (0.55, so 0.6).
  */
 const TOURNAMENTS_INDEX = 0.4;
 const ARCHIVE_EDITION = 0.3;
 const ARCHIVE_DIVISION = 0.7;
-const RANKING_DIVISION = 0.7;
+const RANKING_DIVISION = 0.6;
 /**
  * The season hub, /nitq (DESIGN §49.8), which grows with every team qualified. Built 2026-12-20 with 68 of 324 NIT
  * places decided: 25.9 KB. The same page rendered over a full season (Brighton's results copied to all fourteen

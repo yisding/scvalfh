@@ -6,7 +6,7 @@ import PageHeader from '../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../layout/site';
 import SectionHeader from '../ui/SectionHeader';
 import { plural } from '../words/plural';
-import { HAS_CLUB_CALENDAR, HAS_FESTIVAL } from '../../lib/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../lib/sports/current';
 import { TOURNAMENTS_PATH, seriesPath } from '../../lib/tournaments/registry';
 import { ArchiveIndexSections, MoreResultsSection } from './ArchiveIndexSections';
 import TournamentCrumbs from './TournamentCrumbs';
@@ -104,6 +104,14 @@ export function TournamentsIndexPage() {
             <li>
               <Link href={view.calendarPath} prefetch={false} className="sx-action">
                 Club calendar
+              </Link>
+            </li>
+          ) : null}
+          {/* The clubs of these tournaments, each with every event it played here (DESIGN §59). */}
+          {HAS_NATIONAL_CLUBS ? (
+            <li>
+              <Link href="/national-clubs" prefetch={false} className="sx-action">
+                National clubs
               </Link>
             </li>
           ) : null}
