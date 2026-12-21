@@ -114,7 +114,7 @@ describe('every page', () => {
   });
 
   it('names each game’s site: on the row’s note line, so the narrow status slot holds "Field 12" alone', () => {
-    // The status slot is 4.25rem (3.25rem on a 320px phone) and never wraps: "River City Field 12" there overlapped the
+    // The status slot is 4.25rem (4rem on a 320px phone) and never wraps: "River City Field 12" there overlapped the
     // team names on a phone. The site goes on the note line, which wraps.
     const statuses = [...schedule.matchAll(/<div class="sx-game-status"><span>([^<]*)<\/span>/g)].map((x) => x[1]);
     expect(statuses.length).toBe(FILE.games.length);

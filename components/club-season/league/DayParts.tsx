@@ -49,7 +49,11 @@ function Side({ side, at }: { side: MatchSideView; at: 'away' | 'home' }) {
   );
 }
 
-/** One site's matches in the order played: the time and court, the two seats with sets won, the points and the round under. */
+/**
+ * One site's matches in the order played: the time, the two seats with sets won, and under them the court, the points
+ * and the round. The court is on the note line, not under the time: the status slot is a fixed 4.25rem that does not
+ * wrap, and a court's name ("Courtside 3", "SJ South Hall 9") is wider, so under the time it ran into the names.
+ */
 export function DayMatchList({ matches }: { matches: readonly DayMatchRow[] }) {
   return (
     <div className="sx-gamelist sx-fest-games sx-club-games mt-2">
@@ -58,11 +62,11 @@ export function DayMatchList({ matches }: { matches: readonly DayMatchRow[] }) {
           <li key={m.key} id={m.anchor ?? undefined} className="sx-game">
             <div className="sx-game-grid">
               <div className="sx-game-status">
-                <time dateTime={m.dateTime}>{m.time.replace(' PT', '')}</time> <small>{m.court}</small>
+                <time dateTime={m.dateTime}>{m.time.replace(' PT', '')}</time>
               </div>{' '}
               <Side side={m.sides[0]} at="away" /> <Side side={m.sides[1]} at="home" />{' '}
               <div className="sx-game-note">
-                {m.points ?? m.status}
+                {[m.court, m.points ?? m.status].filter(Boolean).join(' · ')}
                 {' · '}
                 <Link href={m.whereHref} prefetch={false} className="sx-link">
                   {m.where}

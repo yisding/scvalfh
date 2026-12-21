@@ -1,7 +1,7 @@
 {
   "calendarId": "cal-cup-2026",
   "capturedOn": "2026-12-13",
-  "clubNote": "A team is tied to a club when it carries the club’s name. Norcal Wolves is NorCal Impact’s U16 girls’ team: the club’s own page says its U16 squad took 2nd place in the U16 division.",
+  "clubNote": "A team is tied to a club when it carries the club’s name. Kings (U14 Girls) and LA Kings (Super Mens) are Kings Field Hockey Club’s, of Moorpark: LA Kings’ squad is largely 2025’s Kings FHC. Norcal Wolves is NorCal Impact’s U16 girls’ team: the club’s own page says its U16 squad took 2nd place in the U16 division.",
   "divisions": [
     {
       "format": "7v7",
@@ -4037,7 +4037,7 @@
           "name": "Infinity Sports Club"
         },
         {
-          "club": null,
+          "club": "kings",
           "key": "kings",
           "name": "Kings"
         },
@@ -12406,7 +12406,7 @@
           "name": "HFS"
         },
         {
-          "club": null,
+          "club": "kings",
           "key": "la-kings",
           "name": "LA Kings"
         },

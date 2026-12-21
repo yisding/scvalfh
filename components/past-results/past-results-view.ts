@@ -412,7 +412,9 @@ function stageWords(g: PastGame): string {
     case 'pool':
       return g.pool ?? 'Pool game';
     case 'crossover':
-      return g.label ? `Crossover, ${g.label}: in neither pool table` : 'Crossover';
+      // The label is usually "Crossover" itself ("Crossover 1" too): "Crossover, Crossover: …" said it twice.
+      if (!g.label) return 'Crossover';
+      return /^crossover\b/i.test(g.label) ? `${g.label}: in neither pool table` : `Crossover, ${g.label}: in neither pool table`;
     case 'bracket':
       return g.label ?? 'Bracket';
     case 'final':

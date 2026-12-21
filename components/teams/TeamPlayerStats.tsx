@@ -62,12 +62,13 @@ function PlayerName({ name, href, standalone = false }: { name: string; href: st
  * The line wraps after the dot and after each slash of a multi-position entry, never inside a
  * position: it is the widest thing in the name column, and kept whole, "Junior · Outside hitter /
  * Defensive specialist" (St. Ignatius volleyball) held that column at 325px, pushing a five-column
- * table 63px past its 544px group and over the table beside it at 1280, and past a 320px phone.
+ * table 63px past its 544px group and over the table beside it at 1280, and past a 320px phone. In a table narrower
+ * than 28rem (`.sx-stats`, app/globals.css) a position wraps between its words too.
  */
 function Facts({ facts }: { facts: string[] | undefined }) {
   if (!facts || facts.length === 0) return null;
   return (
-    <span className="block text-cell font-normal text-ink-2">
+    <span className="sx-facts block text-cell font-normal text-ink-2">
       {/* Keeps the line off the name in the page's plain text (a search snippet); a line's start draws no space. */}
       {' '}
       {facts.map((fact, i) => {
@@ -85,7 +86,7 @@ function Facts({ facts }: { facts: string[] | undefined }) {
             {parts.map((part, j) => (
               <Fragment key={j}>
                 {j > 0 ? ' ' : null}
-                <span className="whitespace-nowrap">
+                <span className="sx-position">
                   {part}
                   {j < parts.length - 1 ? ' /' : ''}
                 </span>
@@ -110,9 +111,10 @@ export function StatsTable({ table, caption }: { table: StatTable; caption: stri
   // name, so it is keyed to the width the table has (`@container`), not the viewport's: the game
   // page sets two teams' tables side by side in 280px columns at 1024 (360 at 1280), where a
   // viewport `sm:` floor pushed the table 120px past its strip. From 28rem it fits five columns
-  // and a name; below that the columns take their own width, as on a phone.
+  // and a name; below that the columns take their own width, as on a phone, and `.sx-stats` (app/globals.css) draws
+  // the cells tighter so five columns and a name fit 320px.
   return (
-    <div className="@container max-w-[34rem] min-w-0">
+    <div className="sx-stats max-w-[34rem] min-w-0">
       <table className="sx-table">
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -166,6 +168,40 @@ export function StatsTable({ table, caption }: { table: StatTable; caption: stri
         </tbody>
       </table>
     </div>
+  );
+}
+
+/**
+ * The goalkeeping table's short heads, for a table narrower than 28rem (`.sx-stats`, app/globals.css). The full
+ * words are a column each as wide as "Goals against": four of them and a keeper's name came to 324px, 36px more
+ * than a 320px phone has, and the page cut the Save % column off.
+ */
+const GOALIE_SHORT: Record<string, string> = {
+  Games: 'GP',
+  Minutes: 'Min',
+  'OT minutes': 'OT',
+  'Opp. shots on goal': 'SOG',
+  Saves: 'Sv',
+  'Goals against': 'GA',
+  'Save %': 'Sv%',
+  Shutouts: 'SO',
+  Wins: 'W',
+  Losses: 'L',
+  Ties: 'T',
+};
+
+/** A goalkeeping head: the label, or in a narrow table its short form (titled with the label). */
+function GoalieHead({ label }: { label: string }) {
+  const short = GOALIE_SHORT[label];
+  if (!short) return <>{label}</>;
+  return (
+    <>
+      {/* The space keeps the two forms apart in the page's plain text; only one is ever drawn. */}
+      <span className="sx-head-long">{label}</span>{' '}
+      <abbr className="sx-head-short" title={label}>
+        {short}
+      </abbr>
+    </>
   );
 }
 
@@ -234,9 +270,16 @@ export function TeamPlayerStats({ view }: TeamPlayerStatsProps) {
     c.key === 'points' && view.showsPoints ? `${c.label} points (2 per goal, 1 per assist)` : `${c.label} ${c.title.toLowerCase()}`,
   );
 
-  // Up to four goalkeeping figures fit a table at 320px; a team that tracks more keeps the cells.
+  // Up to four goalkeeping figures fit a table at 320px, under their short heads (GoalieHead); a team that tracks more
+  // keeps the cells.
   const goalieLabels = [...new Set(view.goalies.flatMap((g) => g.stats.map((x) => x.label)))];
   const goalieColumns = goalieLabels.length > 0 && goalieLabels.length <= 4 ? goalieLabels : null;
+  // A phone shows those heads short: the legend spells them out too, after the field tables' (GP once, if both have it).
+  const shown = new Set(legend.map((l) => l.split(' ')[0]));
+  for (const label of goalieColumns ?? []) {
+    const short = GOALIE_SHORT[label];
+    if (short && !shown.has(short)) legend.push(`${short} ${label === 'Save %' ? 'save percentage' : label.toLowerCase()}`);
+  }
 
   return (
     <div>
@@ -266,7 +309,7 @@ export function TeamPlayerStats({ view }: TeamPlayerStatsProps) {
             <h3 className="sx-strip max-w-[34rem]">Goalkeeping</h3>
             {goalieColumns ? (
               /* A few figures per keeper are a table, like the two above. */
-              <div className="max-w-[34rem] min-w-0">
+              <div className="sx-stats max-w-[34rem] min-w-0">
                 <table className="sx-table">
                   <caption className="sr-only">{`${teamName} goalkeeping, this season`}</caption>
                   <thead>
@@ -276,7 +319,7 @@ export function TeamPlayerStats({ view }: TeamPlayerStatsProps) {
                       </th>
                       {goalieColumns.map((label) => (
                         <th key={label} scope="col" className="text-right">
-                          {label}
+                          <GoalieHead label={label} />
                         </th>
                       ))}
                     </tr>
