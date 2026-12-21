@@ -6921,8 +6921,10 @@ hockey only (`lib/sports/current.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SO
   held a player, even where an organizer published rosters (the Cal Cup's Super divisions, the NCFHA sheet,
   Roseville's pages).
 - **A team is a club's only when a source ties it**: the club's own name on the team, the club's own page, or the
-  site's earlier ties (festival-clubs.json). Each edition's `clubNote` says how. Ambiguous names stay untied: "Rush
-  Devils" (a RUSH and VCRD squad), HTC teams that do not say which coast, "Lightning" outside California.
+  site's earlier ties (festival-clubs.json). Each edition's `clubNote` says how. Ambiguous names stay untied: HTC
+  teams that do not say which coast, "Lightning" outside California. *2026-12-20*: a joint squad of clubs on this site
+  has `club` null and its clubs in `joint` (§51.3). Rush Devils' five teams (Region 11 and NCC at U-16 and U-19, the
+  Winter Escape's Open) are listed among the local teams as "Joint squad of RUSH and VCRD" and on both clubs' pages.
 - **Left out**: the NIT U-10/U-12 weekend and the fifteen NIT qualifiers (no calendar entry, no California team), and
   Roseville's fall 2026 league (this season, and its printed tables contradict its games).
 - **Kept elsewhere** (§50): the 2026 Regional Club Championships of Regions 3 to 10, captured as inputs to a national
@@ -7530,6 +7532,10 @@ and VCRD, credited to neither. This is what USA Field Hockey does, and the site'
 only "Rush Devils" ties a player to neither club). RUSH and VCRD are rated on their own games. A weak link is allowed
 in the model only as a starting point: before its first game a joint squad starts at the stronger parent's rating; its
 results never move the parents'.
+
+*2026-12-20 (§44.1)*: an archived team now carries `joint`, its clubs, with `club` null, so Rush Devils' results
+are listed with RUSH and with VCRD, labelled as their joint squad. It ties a team's results only: a player is still
+tied to neither club through it.
 
 **The same pattern elsewhere**: Alpha Hockey (Md.) and Empower FHA (Del.) enter Region 7 apart and USA Field Hockey
 ranks them apart, but play the showcases together as "Alpha/Empower" and "Alpha-Empower" (Shooting Star 2025 and

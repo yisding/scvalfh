@@ -9,7 +9,8 @@
  *     read as "u14" ("U-14 Girls 11v11" → `u14-girls-11v11`).
  *   - **Teams** are every team a pool row or a game names, keyed by the slug of the printed name (made unique in
  *     the division). A team is tied to a club only through the edition's hand-checked `clubs` map, never by name
- *     alone here; a name in the map the pages do not print fails the capture, so a renamed team is noticed.
+ *     alone here, and a joint squad to its clubs only through the `joint` map (DESIGN §51.3); a name in either map
+ *     the pages do not print, or in both, fails the capture, so a renamed team is noticed.
  *   - **A game's stage**: a seeded side or a "B" number is a bracket game; two teams of one pool, a pool game; two
  *     teams of different pools, a crossover (TourneyMachine counts it in neither table); anything else, "other".
  *   - **The champion** is TourneyMachine's own "Champion" line, matched to the division's team by name.
@@ -44,6 +45,11 @@ export interface TmEditionConfig {
   divisionNotes?: Readonly<Record<string, string>>;
   /** Team name as TourneyMachine prints it → club slug in data/field-hockey/clubs.json, each checked by hand. */
   clubs: Readonly<Record<string, string>>;
+  /**
+   * Team name as TourneyMachine prints it → the clubs of data/field-hockey/clubs.json whose joint squad it is (two or
+   * more; DESIGN §51.3), each checked by hand. The team's `club` stays null.
+   */
+  joint?: Readonly<Record<string, readonly string[]>>;
   clubNote: string | null;
   /**
    * Final places a source beyond TourneyMachine prints, by TourneyMachine's division name: team names as TourneyMachine
@@ -124,6 +130,9 @@ export function assembleTmEdition(
     throw new Error(`${config.id}: TourneyMachine prints ${tournament.dates}, the config says ${config.start} to ${config.end}`);
   }
   const usedClubNames = new Set<string>();
+  const usedJointNames = new Set<string>();
+  const twice = Object.keys(config.joint ?? {}).filter((n) => n in config.clubs);
+  if (twice.length > 0) throw new Error(`${config.id}: the club map and the joint map both name ${twice.join(', ')}`);
   const usedPlacements = new Set<string>();
   const ordered = keptTmDivisions(config, tournament.divisions).sort((a, b) => ageOf(a.name) - ageOf(b.name) || a.name.localeCompare(b.name));
   const divisionSlugs = new Set<string>();
@@ -137,8 +146,10 @@ export function assembleTmEdition(
       let team = byId.get(id);
       if (!team) {
         const club = config.clubs[name] ?? null;
+        const joint = config.joint?.[name];
         if (club) usedClubNames.add(name);
-        team = { key: uniqueSlug(slugify(name) || 'team', keys), name, club };
+        if (joint) usedJointNames.add(name);
+        team = { key: uniqueSlug(slugify(name) || 'team', keys), name, club, ...(joint ? { joint: [...joint] } : {}) };
         byId.set(id, team);
       }
       return team;
@@ -241,6 +252,8 @@ export function assembleTmEdition(
   if (unplaced.length > 0) throw new Error(`${config.id}: placements name divisions the edition does not keep: ${unplaced.join(', ')}`);
   const unused = Object.keys(config.clubs).filter((n) => !usedClubNames.has(n));
   if (unused.length > 0) throw new Error(`${config.id}: club map names teams the pages do not print: ${unused.join(', ')}`);
+  const unusedJoint = Object.keys(config.joint ?? {}).filter((n) => !usedJointNames.has(n));
+  if (unusedJoint.length > 0) throw new Error(`${config.id}: joint map names teams the pages do not print: ${unusedJoint.join(', ')}`);
 
   return {
     id: config.id,

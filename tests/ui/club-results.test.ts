@@ -140,6 +140,60 @@ describe('an edition and a division', () => {
   });
 });
 
+describe('a joint squad of clubs on this site (Rush Devils, DESIGN §51.3)', () => {
+  const squad = [
+    ['ncc-2026', 'u16-girls', 'Rush Devils'],
+    ['ncc-2026', 'u19-girls', 'Rush Devils'],
+    ['rcc-region-11-2026', 'u16-girls', 'Rush Devils'],
+    ['rcc-region-11-2026', 'u19-girls', 'Rush Devils'],
+    ['winter-escape-2026', 'open-division', 'RUSH Devils'],
+  ] as const;
+  const JOINT =
+    '<span>Joint squad of <a class="inline-flex min-h-6 items-center" href="/clubs/rush">RUSH</a> and <a class="inline-flex min-h-6 items-center" href="/clubs/vcrd">VCRD</a></span>';
+
+  it('is among the hub’s local teams and its By club list, with each of its clubs', () => {
+    for (const [edition, division] of squad) expect(hub).toContain(`href="/club-results/${edition}/${division}#t-rush-devils"`);
+    expect(hub.split(JOINT).length - 1).toBe(squad.length);
+    const view = buildHubView(editions, getPastMissing().events);
+    for (const slug of ['rush', 'vcrd']) {
+      const club = view.clubs.find((c) => c.slug === slug)!;
+      expect(club.events, slug).toBeGreaterThanOrEqual(3);
+      expect(hub).toContain(`href="/clubs/${slug}#last-season"`);
+    }
+  });
+
+  it('is on its edition pages’ list of California clubs’ teams and on its division pages, marked in the pool table', async () => {
+    for (const id of ['ncc-2026', 'rcc-region-11-2026', 'winter-escape-2026']) {
+      const html = render(await EditionPage(params({ edition: id })));
+      expect(stripTags(html), id).toContain('California clubs’ teams');
+      expect(html.split(JOINT).length - 1, id).toBe(squad.filter(([e]) => e === id).length);
+    }
+    for (const [edition, division, name] of squad) {
+      const html = render(await DivisionPage(params({ edition, division })));
+      const at = `${edition} ${division}`;
+      const local = html.slice(html.indexOf('id="clubs-teams"'), html.indexOf('</section>', html.indexOf('id="clubs-teams"')));
+      expect(stripTags(local).replace(/\s+/g, ' '), at).toContain(`${name} Joint squad of RUSH and VCRD`);
+      expect(html, at).toMatch(/<tr id="t-rush-devils" class="scroll-mt-24 sx-self">/);
+      const row = html.slice(html.indexOf('<tr id="t-rush-devils"'), html.indexOf('</tr>', html.indexOf('<tr id="t-rush-devils"')));
+      expect(row, at).toContain('<a href="/clubs/rush">RUSH</a> and <a href="/clubs/vcrd">VCRD</a>');
+      expect(html, at).toContain('<a href="#t-rush-devils" class="sx-game-name font-bold">');
+    }
+  });
+
+  it('is on both clubs’ recent results, labelled with the other club', async () => {
+    for (const [slug, other, otherName] of [
+      ['rush', 'vcrd', 'VCRD'],
+      ['vcrd', 'rush', 'RUSH'],
+    ] as const) {
+      const html = render(await ClubPage(params({ slug })));
+      const section = html.slice(html.indexOf('id="last-season"'), html.indexOf('</section>', html.indexOf('id="last-season"')));
+      for (const [edition, division] of squad) expect(section, `${slug} ${edition}`).toContain(`href="/club-results/${edition}/${division}#t-rush-devils"`);
+      const label = `<span>Joint squad with <a class="inline-flex min-h-6 items-center" href="/clubs/${other}">${otherName}</a></span>`;
+      expect(section.split(label).length - 1, slug).toBe(squad.length);
+    }
+  });
+});
+
 describe('surfacing', () => {
   it('a club page has a recent-results section, each team with a published roster linked to it', async () => {
     const html = render(await ClubPage(params({ slug: 'sf-hawks' })));
