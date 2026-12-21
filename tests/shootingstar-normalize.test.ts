@@ -129,7 +129,7 @@ describe('the normalizer refuses what it cannot place (review, 2026-11-28)', () 
 describe('festivalEvent', () => {
   it('knows only its own ids, not inherited names', async () => {
     const { festivalEvent } = await import('../lib/festival/events');
-    expect(festivalEvent('shootingstar').base).toBe('/shootingstar');
+    expect(festivalEvent('shootingstar').base).toBe('/tournaments/shootingstar/2026');
     expect(() => festivalEvent('toString')).toThrow(/unknown event toString/);
   });
 });

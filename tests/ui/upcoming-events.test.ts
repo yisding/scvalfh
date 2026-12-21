@@ -1,7 +1,8 @@
 /**
- * The Sunshine Showcase's pre-event page (app/sunshine; DESIGN §38): the registry's facts hold together and are each
- * quoted from a source, the page says first that the schedule is not posted, renders the organizer's facts, and is
- * surfaced where the other events are (More sheet, sitemap, prerender expectations). The NFHCA Winter Escape Showcase
+ * The Sunshine Showcase's pre-event page (/tournaments/sunshine-showcase/2027, app/tournaments; DESIGN §38, §56): the
+ * registry's facts hold together and are each quoted from a source, the page says first that the schedule is not
+ * posted, renders the organizer's facts, and is surfaced where the other events are (the tournaments index the More
+ * sheet's row opens, sitemap, prerender expectations). The NFHCA Winter Escape Showcase
  * had such a page until its schedule was posted; it is an event of lib/festival/events.ts now (DESIGN §54,
  * tests/ui/winterescape-pages.test.ts).
  */
@@ -11,17 +12,20 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import sitemap from '../../app/sitemap';
-import SunshinePage, { generateMetadata as sunshineMetadata } from '../../app/sunshine/page';
 import { clubsHeading } from '../../components/festival/pages/UpcomingEventPage';
 import { MORE_LINKS } from '../../components/layout/BottomTabBar';
+import { TournamentsIndexPage } from '../../components/tournaments/TournamentsPages';
 import { FESTIVAL_EVENTS } from '../../lib/festival/events';
 import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../../lib/festival/upcoming-events';
 import { getClubEvents } from '../../lib/players/club-events';
 import { getClub } from '../../lib/players/clubs';
-import { FIXED_PAGES } from '../../scripts/lib/prerender-expectations';
+import { FIXED_PAGES, tournamentFamilies } from '../../scripts/lib/prerender-expectations';
 import { stripTags } from './html-text';
+import { upcomingRoutes } from './tournament-routes';
 
-const sunshine = renderToStaticMarkup(createElement(SunshinePage));
+const R = upcomingRoutes('sunshine');
+const BASE = R.base;
+const sunshine = renderToStaticMarkup(await R.Hub());
 
 /** Quotes are compared with runs of whitespace as one space. */
 const squash = (s: string) => s.replace(/\s+/g, ' ');
@@ -30,12 +34,13 @@ describe('the registry', () => {
   it('lists one event with its own base, not taken by a running event', () => {
     expect(UPCOMING_EVENT_IDS).toEqual(['sunshine']);
     const bases = UPCOMING_EVENT_IDS.map((id) => UPCOMING_EVENTS[id].base);
-    expect(bases).toEqual(['/sunshine']);
+    expect(bases).toEqual(['/tournaments/sunshine-showcase/2027']);
+    expect(bases).toEqual([BASE]);
     for (const id of UPCOMING_EVENT_IDS) expect(UPCOMING_EVENTS[id].id).toBe(id);
     const running = Object.values(FESTIVAL_EVENTS).map((e) => e.base);
     for (const b of bases) expect(running).not.toContain(b);
     // The Winter Escape Showcase moved to the running events when its schedule was posted (DESIGN §38.3, §54).
-    expect(running).toContain('/winterescape');
+    expect(running).toContain('/tournaments/winter-escape/2027');
   });
 
   it.each(UPCOMING_EVENT_IDS)('%s: dates in order, sources quoted, https links', (id) => {
@@ -159,9 +164,9 @@ describe('the pages', () => {
     expect(clubsHeading(['socal', null])).toBe('Clubs entered');
   });
 
-  it('has its own canonical URL and an unofficial description', () => {
-    const s = sunshineMetadata();
-    expect(s.alternates?.canonical).toBe('/sunshine');
+  it('has its own canonical URL and an unofficial description', async () => {
+    const s = await R.hubMetadata();
+    expect(s.alternates?.canonical).toBe(BASE);
     expect(s.title).toBe('Sunshine Showcase');
     expect(s.description).toContain('The schedule is not posted yet');
     expect(s.description).toMatch(/Unofficial\.$/);
@@ -169,13 +174,16 @@ describe('the pages', () => {
 });
 
 describe('surfacing', () => {
-  it('the More sheet lists it', () => {
-    expect(MORE_LINKS.map((l) => l.href)).toContain('/sunshine');
+  it('the More sheet lists it: its Tournaments row opens the index, which links the page', () => {
+    expect(MORE_LINKS.map((l) => l.href)).toContain('/tournaments');
+    expect(MORE_LINKS.map((l) => l.href)).not.toContain('/sunshine');
+    expect(renderToStaticMarkup(createElement(TournamentsIndexPage))).toContain(`href="${BASE}"`);
   });
 
   it('the sitemap and the prerender gate expect the page', () => {
     const urls = sitemap().map((r) => new URL(r.url).pathname);
-    expect(urls).toContain('/sunshine');
-    expect(FIXED_PAGES).toContain('sunshine');
+    expect(urls).toContain(BASE);
+    expect(FIXED_PAGES).toContain('tournaments');
+    expect(tournamentFamilies().tournamentEditions).toContain(BASE.slice(1));
   });
 });
