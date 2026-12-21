@@ -28,7 +28,7 @@ const USAFH_NCC_U14 = 'https://www.usafieldhockey.com/news/2026/june/25/WC-Eagle
 const USAFH_NCC_U16 = 'https://www.usafieldhockey.com/news/2026/june/28/2026-NCC-Continues-WC-Eagles-are-U-16-Champions';
 const USAFH_NCC_U19 = 'https://www.usafieldhockey.com/news/2026/july/01/WC-Eagles-Claim-U-19-Gold-2026-NCC-Concludes';
 
-/** The site's festival clubs file ties these names to its clubs (data/field-hockey/festival-clubs.json, DATA-SOURCES §1.16). */
+/** The site's festival clubs tie these names to its clubs (the festival's clubs in data/field-hockey/national-clubs.json, DATA-SOURCES §1.16). */
 const RUSH_DEVILS_NOTE =
   'Rush Devils is not tied to a club: it is a joint squad of RUSH and VCRD players (data/field-hockey/clubs.json’s notes, from the SoCal Field Hockey Federation’s NCC 2026 pages).';
 

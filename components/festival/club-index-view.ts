@@ -6,8 +6,8 @@ import { siteClubInfo, type SiteClubLookup } from './site-clubs';
 
 /**
  * /festival/clubs (DESIGN §35 §6): every club with a team at the festival, A–Z, the California clubs first in
- * their own section (Northern, then Southern). A club is the curated one of data/field-hockey/festival-clubs.json
- * or, for a team no curated club matches, one named from the team (lib/festival/festival.ts).
+ * their own section (Northern, then Southern). A club is one of the festival's clubs in
+ * data/field-hockey/national-clubs.json or, for a team no curated club matches, one named from the team (lib/festival/festival.ts).
  */
 export interface ClubRowModel {
   slug: string;

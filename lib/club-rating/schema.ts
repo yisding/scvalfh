@@ -1,108 +1,27 @@
 /**
- * The Zod contracts of a national club rating (DESIGN §52): the club identity file written by hand
- * (data/field-hockey/club-rating/club-identity.json) and the rating a season's games make
+ * The Zod contract of a national club rating (DESIGN §52): the rating a season's games make
  * (data/field-hockey/club-rating/<season>.json, written by `pnpm build-club-rating`).
  *
- * **Identity.** TourneyMachine names teams, not clubs, so which club a team plays for is research, kept as
- * data/field-hockey/festival-clubs.json keeps it (§35): a club lists lower-case `match` prefixes, and a team joins the
- * club whose prefix is the longest one its name starts with (at a word boundary, after a leading age token). `teams`
- * settles a name no prefix can: a team tied by a page to a club, or left out (`club: null`) because none ties it. A
- * team no prefix or entry ties is rated on its own and never ranked (scripts/lib/club-rating/identity.ts).
- *
- * A club is `state` as USA Field Hockey's December 2026 rankings list it (`usafh`, its names there), `null` where they
- * do not. A **joint squad** (§51.3) is a club of its own with `joint.members`; with `together` its members' teams are
- * the joint squad's sides and the members are not ranked apart.
- *
- * Invariants (file-level `superRefine`):
- *   1. club slugs are unique; a prefix is lower case, trimmed and single-spaced, and belongs to one club;
- *   2. a joint squad's members are clubs of the file, not joint squads, and in at most one joint squad each;
- *   3. a `teams` name is listed once, and its club is a club of the file;
- *   4. a USA Field Hockey name belongs to one club.
+ * Which club a team plays for is the national club registry's (data/field-hockey/national-clubs.json, its contract
+ * lib/national-clubs/schema.ts, DESIGN §56): a club lists lower-case `match` prefixes, and a team joins the club whose
+ * prefix is the longest one its name starts with (at a word boundary, after a leading age token). The registry's
+ * `teams` settles a name no prefix can: a team tied by a page to a club, or left out (`club: null`) because none ties
+ * it. A team no prefix or entry ties is rated on its own and never ranked (scripts/lib/club-rating/identity.ts). A
+ * club's games as a program of another (`programOf`) are the parent's, and a **joint squad** (§51.3) with
+ * `joint.together` takes its members' teams as its sides.
  */
 
 import { z } from 'zod';
 
-import { calendarDateKey, httpsUrl, slugId } from '../schema-primitives';
+import { calendarDateKey, slugId } from '../schema-primitives';
+import type { NationalClubsFile } from '../national-clubs/schema';
 
 const text = z.string().min(1);
 
 export const RATING_AGE_KEYS = ['u14', 'u16', 'u19'] as const;
 
-export const RatingClubSchema = z.object({
-  slug: slugId,
-  name: text,
-  /** A US state's postal code, or a country ('Canada'), as USA Field Hockey's rankings list the club; null where they do not. */
-  state: text.nullable(),
-  match: z.array(text).min(1),
-  /** The club's names in USA Field Hockey's December 2026 rankings (any age group); empty when it is not there. */
-  usafh: z.array(text),
-  note: text.optional(),
-  joint: z
-    .object({
-      members: z.array(slugId).min(2),
-      /** Ranked as one line: the members' own teams count as the joint squad's sides. */
-      together: z.boolean(),
-      note: text,
-    })
-    .optional(),
-});
-
-export const RatingTeamSchema = z.object({
-  /** The team's name exactly as its event prints it, with no space around it (the resolver trims what it looks up). */
-  name: text.refine((n) => n === n.trim(), 'a team name has no space before or after it'),
-  club: slugId.nullable(),
-  note: text.optional(),
-});
-
-const IdentityObject = z.object({
-  checkedOn: calendarDateKey,
-  sources: z.array(z.object({ url: httpsUrl, what: text })).min(1),
-  clubs: z.array(RatingClubSchema).min(1),
-  teams: z.array(RatingTeamSchema),
-});
-
-type Ctx = z.RefinementCtx;
-const issue = (ctx: Ctx, path: Array<string | number>, message: string) => ctx.addIssue({ code: 'custom', path, message });
-
-function checkIdentity(f: z.infer<typeof IdentityObject>, ctx: Ctx): void {
-  const slugs = new Map(f.clubs.map((c) => [c.slug, c]));
-  if (slugs.size !== f.clubs.length) issue(ctx, ['clubs'], 'club slugs are not unique');
-  const prefixOwner = new Map<string, string>();
-  const usafhOwner = new Map<string, string>();
-  const memberOf = new Map<string, string>();
-  f.clubs.forEach((c, i) => {
-    c.match.forEach((m, j) => {
-      if (m !== m.trim().replace(/\s+/g, ' ').toLowerCase()) issue(ctx, ['clubs', i, 'match', j], `${m} is not a lower-case, single-spaced prefix`);
-      const other = prefixOwner.get(m);
-      if (other !== undefined) issue(ctx, ['clubs', i, 'match', j], `${m} is also ${other}'s prefix`);
-      prefixOwner.set(m, c.slug);
-    });
-    c.usafh.forEach((n, j) => {
-      const other = usafhOwner.get(n);
-      if (other !== undefined) issue(ctx, ['clubs', i, 'usafh', j], `${n} is also ${other}'s`);
-      usafhOwner.set(n, c.slug);
-    });
-    c.joint?.members.forEach((m, j) => {
-      const member = slugs.get(m);
-      if (!member) issue(ctx, ['clubs', i, 'joint', 'members', j], `${m} is not a club`);
-      else if (member.joint) issue(ctx, ['clubs', i, 'joint', 'members', j], `${m} is itself a joint squad`);
-      const other = memberOf.get(m);
-      if (other !== undefined) issue(ctx, ['clubs', i, 'joint', 'members', j], `${m} is also in ${other}`);
-      memberOf.set(m, c.slug);
-    });
-  });
-  const names = new Set<string>();
-  f.teams.forEach((t, i) => {
-    if (names.has(t.name)) issue(ctx, ['teams', i, 'name'], `${t.name} is listed twice`);
-    names.add(t.name);
-    if (t.club !== null && !slugs.has(t.club)) issue(ctx, ['teams', i, 'club'], `${t.club} is not a club`);
-  });
-}
-
-export const RatingIdentitySchema = IdentityObject.superRefine(checkIdentity);
-
-export type RatingClub = z.infer<typeof RatingClubSchema>;
-export type RatingIdentity = z.infer<typeof RatingIdentitySchema>;
+/** The club identity a rating is built from: the national club registry. */
+export type RatingIdentity = NationalClubsFile;
 
 // ---------------------------------------------------------------------------------------------------------------
 // The rating file.
@@ -150,14 +69,14 @@ export const RatedClubSchema = z.object({
 export const RatedAgeSchema = z.object({
   games: z.number().int().min(0),
   /**
-   * Clubs ranked: tied to a club of club-identity.json, in the United States (or of unknown state), with `minGames` games this
+   * Clubs ranked: tied to a club of national-clubs.json, in the United States (or of unknown state), with `minGames` games this
    * season. Unattached teams and clubs from abroad are rated (their games count) and never ranked.
    */
   ranked: z.number().int().min(0),
   top: z.array(RatedClubSchema),
   /** Clubs below the top whose range reaches into it, best first. */
   contenders: z.array(RatedClubSchema),
-  /** Unattached teams (no club in club-identity.json) rated above the last club of the top: they need a club before publishing. */
+  /** Unattached teams (no club in national-clubs.json) rated above the last club of the top: they need a club before publishing. */
   unattachedAbove: z.array(z.object({ event: slugId, team: text, rating })),
 });
 

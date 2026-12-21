@@ -71,21 +71,6 @@ export function automaticClubName(teamName: string): string {
   return name || teamName.trim();
 }
 
-/**
- * The text a curated club's `match` prefixes are tried against: the name lower-cased, with a leading age token
- * removed ('U14 Gateway Red Stars' → 'gateway red stars').
- */
-export function clubMatchText(teamName: string): string {
-  return teamName.trim().replace(/^u-?\d+\s+/i, '').replace(/\s+/g, ' ').toLowerCase();
-}
-
-/** Whether `prefix` starts `text` and ends at a word boundary: 'htc' matches 'htc ca u19' but not 'htcx'. */
-export function matchesPrefix(text: string, prefix: string): boolean {
-  if (!text.startsWith(prefix)) return false;
-  const next = text.charAt(prefix.length);
-  return next === '' || !/[a-z0-9]/.test(next);
-}
-
 /** `base`, else `base-2`, `base-3` … whichever `taken` does not hold yet; the result is added to `taken`. */
 export function uniqueSlug(base: string, taken: Set<string>): string {
   let slug = base;

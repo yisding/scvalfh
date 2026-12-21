@@ -115,7 +115,7 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
   );
   const events = clubEventLines(slug);
   const instagram = getClubInstagram(slug);
-  // The festival clubs this club is (data/field-hockey/festival-clubs.json `siteClub`, field hockey only): one, or
+  // The festival clubs this club is (data/field-hockey/national-clubs.json `siteClub`, field hockey only): one, or
   // two for HTC, whose East Coast team and California team are listed as separate clubs there. Each names itself
   // when there are two, so the links say which is which, and the California one comes first (spec §3 (b), as the
   // festival club pages order their siblings): a San Diego parent's first tap is HTC CA, not the East Coast U16 team.
@@ -125,13 +125,13 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
         .filter((c) => c.siteClub === slug)
         .sort((a, b) => Number(b.california) - Number(a.california))
     : [];
-  // The same for Shooting Star Thanksgiving (data/field-hockey/shootingstar-clubs.json, DESIGN §37), after them.
+  // The same for Shooting Star Thanksgiving (DESIGN §37), after them.
   const shootingStar = HAS_FESTIVAL ? festivalClubs('shootingstar').filter((c) => c.siteClub === slug) : [];
-  // And every National Indoor Tournament Qualifier site it played (data/field-hockey/nitq-clubs.json, DESIGN §49.8).
+  // And every National Indoor Tournament Qualifier site it played (DESIGN §49.8).
   const nitq = HAS_FESTIVAL
     ? nitqSites().flatMap((s) => festivalClubs(s.key).filter((c) => c.siteClub === slug).map((club) => ({ club, site: s.site, base: festivalInfo(s.key).base })))
     : [];
-  // And the NFHCA Winter Escape Showcase (data/field-hockey/winterescape-clubs.json, DESIGN §54), California first as
+  // And the NFHCA Winter Escape Showcase (DESIGN §54), California first as
   // the festival's are: HTC enters West Coast and East Coast teams.
   const winterEscape = HAS_FESTIVAL
     ? festivalClubs('winterescape')

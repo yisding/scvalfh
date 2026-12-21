@@ -19,7 +19,7 @@
  *
  * To add a festival once it has finished: add a line below with its TourneyMachine id (USA Field Hockey's event page
  * links it), run `pnpm fetch-past-results --set ranking --edition <id>`, tie its new team names
- * (data/field-hockey/club-rating/club-identity.json; the rating's tests list them) and run `pnpm build-club-rating`.
+ * (data/field-hockey/national-clubs.json; the rating's tests list them) and run `pnpm build-club-rating`.
  */
 
 import type { PastSource } from '../../lib/past-results/schema';

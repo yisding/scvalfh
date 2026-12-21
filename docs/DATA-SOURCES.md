@@ -4470,7 +4470,7 @@ assembler per sport built the files from them with a second read, and they are k
   "Club:", "Team Name:", "Jersey Number:", "High School:" (often `N/A`; never a city) and "Region:". The 66 kept were
   fetched and parsed a second time, with no difference in name, class, school, club, college or the three signs.
 
-### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
+### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/national-clubs.json`)
 
 USA Field Hockey's 2026 National Hockey Festival (Thu Nov 26 to Sat Nov 28, Paradise Coast Sports Complex, Naples,
 Fla.; `/festival`, DESIGN §35) publishes its schedule, pool tables and results on TourneyMachine, tournament
@@ -4538,10 +4538,10 @@ retries on 429/5xx only), and only a change in content commits. The browser neve
 the read with `tests/tourneymachine.test.ts` (three trimmed captures of 2026-11-26 in `tests/fixtures/tourneymachine/`),
 `tests/festival-file.test.ts` and `tests/festival-clubs.test.ts` before it commits.
 
-**Clubs (`data/field-hockey/festival-clubs.json`), by hand on 2026-11-26.** TourneyMachine names teams, not clubs
+**Clubs (the `festival` event of `data/field-hockey/national-clubs.json`, DESIGN §56; `festival-clubs.json` until 2026-12-20), by hand on 2026-11-26.** TourneyMachine names teams, not clubs
 ("U14 Gateway Red Stars", "AGH U16 2"). A club's display name is the one USA Field Hockey's participating-clubs page
 prints (its festival event page's clubs list), and a team joins the club whose `match` prefix is the longest its name
-starts with, at a word boundary, after a leading age token (`lib/festival/festival.ts` `resolveFestivalClubs`). On
+starts with, at a word boundary, after a leading age token (`lib/festival/festival.ts` `resolveFestivalClubs`, through `lib/national-clubs/match.ts`). On
 2026-11-26 all 118 teams resolved to the 43 curated clubs except the adult teams Stars and Stripes, which take
 automatic clubs of their own names; a team added mid-event does the same and never stops the refresh. Every region,
 California flag and link to a club on this site cites a page and its words (`evidence`):
@@ -4564,7 +4564,7 @@ California flag and link to a club on this site cites a page and its words (`evi
   are not linked: New Heights (not Pacific Heights), Windy City (not D-City), Lonestar "Orange" (not OC Field Hockey
   Club), Mid-Jersey Knights (not San Marcos Knights), Red Lions Hockey Club (not the Lions Hockey Club of Fremont).
 
-### 1.16a SHOOTING STAR THANKSGIVING — TourneyMachine's public feed (`data/field-hockey/shootingstar.json`, `data/field-hockey/shootingstar-clubs.json`)
+### 1.16a SHOOTING STAR THANKSGIVING — TourneyMachine's public feed (`data/field-hockey/shootingstar.json`, `data/field-hockey/national-clubs.json`)
 
 Performance Sport Events' (College Connection's) Shooting Star Thanksgiving 2026 (Fri Nov 27 to Sun Nov 29, Glover
 Park, Glen Allen, and River City Sportsplex, Midlothian, Va.; `/shootingstar`, DESIGN §37) posts its schedule, pool
@@ -4614,7 +4614,7 @@ two, 338 of 730 games final):
 - **Records lag a little.** TourneyMachine's team records were seen a few minutes behind its game scores (four U14
   teams 0-0-0 after a final game); the next read catches up.
 
-**Clubs (`data/field-hockey/shootingstar-clubs.json`), by hand on 2026-11-28.** 97 clubs, every one of the 292 teams
+**Clubs (the `shootingstar` event of `data/field-hockey/national-clubs.json`, DESIGN §56; `shootingstar-clubs.json` until 2026-12-20), by hand on 2026-11-28.** 97 clubs, every one of the 292 teams
 matched to one (no automatic club), with the same rules and schema as `festival-clubs.json`: a hometown, website or
 description only with a quoted source, a description of at most 25 words from the club's own site. Researched in two
 halves and each quote checked against a fetched copy of its page (two Mayhem quotes from mainlinefieldhockey.com, which
@@ -5315,7 +5315,7 @@ which settled the bullets marked "2026-12-12".
   bundled transcription plus a hash check is the honest equivalent (§1.3a).
 
 
-### 1.16d NATIONAL INDOOR TOURNAMENT QUALIFIER — TourneyMachine's HTML pages (`data/field-hockey/nitq.json`, `data/field-hockey/nitq-clubs.json`)
+### 1.16d NATIONAL INDOOR TOURNAMENT QUALIFIER — TourneyMachine's HTML pages (`data/field-hockey/nitq.json`, `data/field-hockey/national-clubs.json`)
 
 **Since 2026-12-20 the whole season (DESIGN §49.8).** `data/field-hockey/nitq.json` holds every site read so far,
 `{ sites: { <slug>: … } }`, each entry read from its own tournament's pages as below by `pnpm fetch-nitq`
@@ -5363,7 +5363,7 @@ Complex NITQ", divisions "U-16 Girls" (`h20261210104552322bd80185d1d3046`) and "
   tournaments, for teams in the U-16 Girls and U-19 Girls divisions to qualify for the NIT", and "Only the top 12
   teams advance to the NIT."
 
-**Clubs (`data/field-hockey/nitq-clubs.json`), by hand on 2026-12-18.** Nine clubs cover all 41 teams, every one a
+**Clubs (the `nitq` event of `data/field-hockey/national-clubs.json`, DESIGN §56; `nitq-clubs.json` until 2026-12-20), by hand on 2026-12-18.** Nine clubs cover all 41 teams, every one a
 club of the festival's or Shooting Star's clubs files, copied with their quoted sources: Aim, FDL FHC, FHL, Gateway,
 IFHCK, Pinnacle Field Hockey, San Francisco Hawks (site club `sf-hawks`, Northern California; the winter teams quote
 above), Texas Pride and Windy City.
@@ -5395,7 +5395,7 @@ Read 2026-12-19 for DESIGN §50: kept as inputs to a national club rating, print
   Region 10's TourneyMachine place is "Maryland Heights, MO • St. Louis, MO". Two divisions list two teams first (Region
   6 U-19, Region 8N U-14).
 
-### 1.16f USA FIELD HOCKEY'S CLUB RANKINGS, DECEMBER 2026 — for the club identity file (`data/field-hockey/club-rating/club-identity.json`)
+### 1.16f USA FIELD HOCKEY'S CLUB RANKINGS, DECEMBER 2026 — for the club identity file (`data/field-hockey/national-clubs.json`, DESIGN §56; `club-rating/club-identity.json` until 2026-12-20)
 
 Read 2026-12-19 for DESIGN §52.1. Three PDFs, one per age group (`res.cloudinary.com/usopc-prod/…/Club%20Rankings/
 U14_Rankings_-_December_2026.pdf`, `U16_…`, `U19_…`): per club its rank, **name and state**, and the places it scored
@@ -5470,7 +5470,7 @@ TourneyMachine's page as its source: the rating reads games, not placements.
   division with no games, and the 2025 U-19 NIT a U-17 Boys' pool with no team and a "Pool KK" with none in U-19's
   tiers: the showcase, the adult and boys' divisions are not captured, and an empty pool is dropped.
 
-### 1.16i NFHCA WINTER ESCAPE SHOWCASE — TourneyMachine's HTML pages (`data/field-hockey/winterescape.json`, `data/field-hockey/winterescape-clubs.json`)
+### 1.16i NFHCA WINTER ESCAPE SHOWCASE — TourneyMachine's HTML pages (`data/field-hockey/winterescape.json`, `data/field-hockey/national-clubs.json`)
 
 The NFHCA Winter Escape Showcase 2027 at the Boombah Sports Complex, Sanford, Fla. (Fri Jan 15 to Sun Jan 17; `/winterescape`,
 DESIGN §54), run by the NFHCA with Performance Sport Events. Its pre-event page's sources are §1.16b. Found
@@ -5522,7 +5522,7 @@ time (Dec 14) is what §1.16b expected. The NFHCA page links neither.
   claim none (`tiebreak: 'points'`: TourneyMachine's order, teams level on points sharing a rank). Its staff names,
   phone numbers and email addresses are not read into the site.
 
-**Clubs (`data/field-hockey/winterescape-clubs.json`), 2026-12-20.** 75 curated clubs cover 113 of the 136 teams;
+**Clubs (the `winterescape` event of `data/field-hockey/national-clubs.json`, DESIGN §56; `winterescape-clubs.json` until 2026-12-20), 2026-12-20.** 75 curated clubs cover 113 of the 136 teams;
 the other 23 teams' clubs are made from their names, with no region claimed. 68 are clubs of Shooting Star's, the
 festival's or the NITQ's clubs files whose match prefixes fit these team names (the organizer is Shooting Star's, and
 the names are the same strings), copied with their quoted sources; a description that spoke of another event is

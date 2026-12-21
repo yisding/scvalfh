@@ -1,0 +1,5704 @@
+{
+  "checkedOn": "2026-12-21",
+  "sources": [
+    {
+      "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351947/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Rankings_-_December_2026.pdf",
+      "what": "USA Field Hockey’s U-14 club rankings, December 2026: each club’s name, state and the events it scored at"
+    },
+    {
+      "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351951/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Rankings_-_December_2026.pdf",
+      "what": "USA Field Hockey’s U-16 club rankings, December 2026"
+    },
+    {
+      "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351954/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Rankings_-_December_2026.pdf",
+      "what": "USA Field Hockey’s U-19 club rankings, December 2026"
+    }
+  ],
+  "clubs": [
+    {
+      "slug": "adk",
+      "name": "ADK",
+      "match": [
+        "adk"
+      ],
+      "region": "New York",
+      "evidence": [
+        {
+          "url": "https://jph.altiusrt.com/matches/2793",
+          "quote": "2017 New York/New England Region 1-4: U16 Round Robin Syracuse FHC 1 - 2 Official ' ADK"
+        }
+      ]
+    },
+    {
+      "slug": "agh",
+      "name": "AGH",
+      "ratingName": "AGH Field Hockey Club",
+      "state": "CT",
+      "usafh": [
+        "AGH Field Hockey Club"
+      ],
+      "match": [
+        "agh"
+      ],
+      "region": "Greenwich, Conn.",
+      "website": "https://aghockeyclub.com/",
+      "description": "Year-round club offering U10 to U19 travel teams, an academy option, clinics and camps for players in Connecticut and nearby states.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/news/2026/february/11/2025-usa-field-hockey-national-club-of-the-year-award-winner-agh-field-hockey-club",
+          "quote": "Based out of Greenwich, Conn., the club was founded under the leadership of"
+        },
+        {
+          "url": "https://aghockeyclub.com/",
+          "quote": "Year-round field hockey for players across Connecticut, New York, Massachusetts and New Jersey."
+        },
+        {
+          "url": "https://aghockeyclub.com/",
+          "quote": "Home - AGH Field Hockey"
+        }
+      ]
+    },
+    {
+      "slug": "aim-athletes",
+      "name": "AIM Athletes",
+      "state": "CT",
+      "usafh": [
+        "AIM Athletes",
+        "Aim Athletes"
+      ],
+      "match": [
+        "aim athletes"
+      ],
+      "region": "Newtown, Conn.",
+      "website": "https://www.aimathletes.com/",
+      "description": "Newtown, Conn., club offering fall youth teams for grades K-6 and winter, spring and summer club teams for grades K-12, open to all towns.",
+      "evidence": [
+        {
+          "url": "https://www.aimathletes.com/",
+          "quote": "We are an elite club that practices all year long in Newtown, CT."
+        },
+        {
+          "url": "https://www.aimathletes.com/",
+          "quote": "FALL - Newtown Youth Teams Grades K-6 Winter, Spring & Summer - Grades K-12 Club Teams. Open to all towns."
+        },
+        {
+          "url": "https://www.aimathletes.com/",
+          "quote": "Aim Athletes Field Hockey Club"
+        }
+      ]
+    },
+    {
+      "slug": "aim-fh",
+      "name": "Aim",
+      "ratingName": "Aim FH",
+      "aliases": [
+        "aim"
+      ],
+      "state": "MO",
+      "usafh": [
+        "Aim FH"
+      ],
+      "match": [
+        "aim"
+      ],
+      "note": "Not AIM Athletes (Conn.): USA Field Hockey ranks them apart.",
+      "region": "St. Louis, Mo.",
+      "website": "https://aimfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://usafieldhockey.com/events/2024/june/22/ncc/qualified-teams",
+          "quote": "Aim St. Louis, Mo. 10"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2025/June/24/ncc/qualified-teams",
+          "quote": "Aim St. Louis, Mo. 10"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Aim Blue Aim Field Hockey MO"
+        },
+        {
+          "url": "https://aimfieldhockey.com/club-info-teams/",
+          "quote": "Aim was the first program in St. Louis to offer year-round select Club teams."
+        }
+      ]
+    },
+    {
+      "slug": "albion",
+      "name": "Albion FHC",
+      "ratingName": "Albion Field Hockey Club",
+      "aliases": [
+        "albion-fhc"
+      ],
+      "state": "TX",
+      "usafh": [
+        "Albion Field Hockey",
+        "Albion Field Hockey Club"
+      ],
+      "match": [
+        "albion",
+        "albion fhc"
+      ],
+      "region": "Texas",
+      "website": "https://albionfieldhockey.org/",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/news/2026/july/31/the-growth-of-field-hockey-in-the-hinterlands-of-texas-oklahoma",
+          "quote": "Today, five established youth clubs, Albion Field Hockey Club, Cowtown Field Hockey Club, Lonestar FHC, Oklahoma Field Hockey Club, and Texas Pride, continue to expand opportunities for athletes across the region."
+        },
+        {
+          "url": "https://www.vype.com/amp/forging-the-future-harrell-alvarez-takes-the-helm-of-houston-christian-field-hockey-2676658401",
+          "quote": "she plays a key role with Albion Field Hockey Club, a new extension of the long-established Albion Hurricanes Football Club."
+        },
+        {
+          "url": "https://www.usafieldhockey.com/news/2026/july/31/the-growth-of-field-hockey-in-the-hinterlands-of-texas-oklahoma",
+          "quote": "Albion Field Hockey Club"
+        },
+        {
+          "url": "https://albionfieldhockey.org/",
+          "quote": "Albion Field Hockey Club in Houston for Camps & Training"
+        }
+      ]
+    },
+    {
+      "slug": "allegiance",
+      "name": "Allegiance",
+      "ratingName": "Allegiance Field Hockey",
+      "state": "RI",
+      "usafh": [
+        "Allegiance Field Hockey"
+      ],
+      "match": [
+        "allegiance",
+        "alleigance"
+      ],
+      "region": "Providence, R.I.",
+      "website": "https://www.allegiancefieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.allegiancefieldhockey.com/maintenance",
+          "quote": "Our main practice site is at the beautiful Moses Brown School, located in Providence, Rhode Island"
+        },
+        {
+          "url": "https://jph.altiusrt.com/matches/7001",
+          "quote": "2022 R1-4: U16 Northeast/New York JPOL Pool A Allegiance FH 6 - 1"
+        }
+      ]
+    },
+    {
+      "slug": "alley-cats",
+      "name": "AlleyCats Field Hockey Club",
+      "ratingName": "Alley Cats",
+      "aliases": [
+        "alleycats-field-hockey-club"
+      ],
+      "state": "PA",
+      "usafh": [
+        "Alley Cats"
+      ],
+      "match": [
+        "alley cats",
+        "alleycats"
+      ],
+      "region": "Palmyra, Pa.",
+      "website": "https://alleycatsfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://alleycatsfieldhockey.com/",
+          "quote": "Airport Road, Palmyra, Pennsylvania 17078, United States"
+        }
+      ]
+    },
+    {
+      "slug": "alpha-empower",
+      "name": "Alpha/Empower",
+      "state": "MD",
+      "match": [
+        "alpha/empower",
+        "alpha-empower",
+        "alpha - empower"
+      ],
+      "joint": {
+        "members": [
+          "alpha-hockey",
+          "empower-fha"
+        ],
+        "together": true,
+        "note": "Alpha Hockey and Empower FHA play the showcases as one squad (\"Alpha/Empower\", \"Alpha-Empower\") and enter Region 7 apart, one club per age group (Alpha at U-14 and U-19, Empower at U-16); they have never played each other. About half their games are joint, so they are ranked as one line, and each club's own teams count as its sides (owner decision, 2026-12-19)."
+      }
+    },
+    {
+      "slug": "alpha-hockey",
+      "name": "Alpha",
+      "ratingName": "Alpha Hockey",
+      "aliases": [
+        "alpha"
+      ],
+      "state": "MD",
+      "usafh": [
+        "Alpha Hockey"
+      ],
+      "match": [
+        "alpha"
+      ],
+      "region": "Maryland",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Alpha Lime Alpha Hockey MD"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Alpha Purple Alpha Hockey MD"
+        },
+        {
+          "url": "https://maxfh.longstreth.com/?p=23370",
+          "quote": "Pool C: Alpha"
+        }
+      ]
+    },
+    {
+      "slug": "ascend",
+      "name": "Ascend FHC",
+      "match": [
+        "ascend"
+      ],
+      "region": "Charlottesville, Va.",
+      "website": "https://www.ascendfhc.com/",
+      "evidence": [
+        {
+          "url": "https://www.ascendfhc.com/",
+          "quote": "Home | Ascend FHC | Charlottesville, VA"
+        },
+        {
+          "url": "https://www.ascendfhc.com/",
+          "quote": "Charlottesville, Virginia"
+        }
+      ]
+    },
+    {
+      "slug": "atlanta-fhc",
+      "name": "Atlanta FHC",
+      "ratingName": "Atlanta Field Hockey Club",
+      "state": "GA",
+      "usafh": [
+        "Atlanta Field Hockey Club"
+      ],
+      "match": [
+        "atlanta fhc",
+        "altanta fhc"
+      ],
+      "region": "Atlanta, Ga.",
+      "website": "https://www.atlantafhc.com/",
+      "description": "Nonprofit Atlanta-area club with fall, winter and spring field hockey for boys and girls ages 4 to 18, plus adult programs.",
+      "evidence": [
+        {
+          "url": "https://www.atlantafhc.com/about",
+          "quote": "The first youth/junior field hockey club in the Greater Atlanta Area and State of Georgia"
+        },
+        {
+          "url": "https://www.atlantafhc.com/about",
+          "quote": "we are a 501(c)(3) non-profit organization committed to growing the sport of field hockey and creating a fun, competitive team environment for young athletes"
+        },
+        {
+          "url": "https://www.atlantafhc.com/",
+          "quote": "Atlanta Field Hockey Club"
+        }
+      ]
+    },
+    {
+      "slug": "ava-magic",
+      "name": "AVA Magic Field Hockey Club",
+      "ratingName": "AVA Magic",
+      "match": [
+        "ava magic"
+      ],
+      "region": "Alexandria, Va.",
+      "website": "https://avamagicfhc.sportngin.com/",
+      "description": "Alexandria-based Northern Virginia youth club, launched in 2022, that runs competitive travel teams and recreational teams.",
+      "evidence": [
+        {
+          "url": "https://avamagicfhc.sportngin.com/",
+          "quote": "AVA Magic is a youth field hockey club in Northern Virginia that launched its first two recreational teams in fall 2022 and has since grown to seven competitive travel teams and two recreational teams. The club is based in Alexandria City."
+        }
+      ]
+    },
+    {
+      "slug": "ballyhoo",
+      "name": "Ballyhoo",
+      "match": [
+        "ballyhoo"
+      ]
+    },
+    {
+      "slug": "banana-devils",
+      "name": "Banana Devils",
+      "match": [
+        "banana devils"
+      ]
+    },
+    {
+      "slug": "bays",
+      "name": "BAYS Field Hockey Club",
+      "state": "MD",
+      "usafh": [
+        "BAYS Field Hockey Club"
+      ],
+      "match": [
+        "bays"
+      ]
+    },
+    {
+      "slug": "bearcats",
+      "name": "Bearcats",
+      "match": [
+        "bearcats"
+      ]
+    },
+    {
+      "slug": "beastie",
+      "name": "Beastie",
+      "ratingName": "Beastie Elite",
+      "match": [
+        "beastie",
+        "beasties"
+      ],
+      "note": "Seen only at the Ocean City festivals (\"Beastie Elite U12 Black\" in 2025; \"Beastie Black\", \"Beastie Purple\" and \"Beastie Nova\" in 2026).",
+      "region": "Maryland",
+      "evidence": [
+        {
+          "url": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Beastie&l=&d=",
+          "quote": "\"name\":\"Beastie Hockey Club\" … {\"title\":\"State\",\"value\":\"Maryland\"}"
+        }
+      ]
+    },
+    {
+      "slug": "bison",
+      "name": "Bison Field Hockey Club",
+      "match": [
+        "bison"
+      ]
+    },
+    {
+      "slug": "black-bear",
+      "name": "Black Bear Elite",
+      "match": [
+        "black bear"
+      ]
+    },
+    {
+      "slug": "blue-lions",
+      "name": "Blue Lions Field Hockey Club",
+      "ratingName": "Blue Lions",
+      "aliases": [
+        "blue-lions-fhc"
+      ],
+      "state": "PA",
+      "usafh": [
+        "Blue Lions"
+      ],
+      "match": [
+        "blue lions"
+      ],
+      "region": "State College, Pa.",
+      "website": "https://www.bluelionsfhc.com/",
+      "description": "Club running an indoor season at Nittany Valley Sports Centre plus showcase teams and a spring program.",
+      "evidence": [
+        {
+          "url": "https://www.bluelionsfhc.com/",
+          "quote": "All practices are indoors at Nittany Valley Sports Centre and coached by USAFH coaches."
+        },
+        {
+          "url": "https://www.bluelionsfhc.com/",
+          "quote": "Shooting Star Thanksgiving"
+        },
+        {
+          "url": "https://www.lockhaven.com/news/community/2026/02/nittany-valley-sports-to-open-clubhouse-family-fun-centre",
+          "quote": "Nittany Valley Sports Centre is a year-round sports and recreation facility located in State College, Pa."
+        },
+        {
+          "url": "https://www.statecollege.com/centre-county-gazette/growing-blue-lions-field-hockey-club-looking-to-the-future",
+          "quote": "The Blue Lions Field Hockey Club is the local club, operating out of the Nittany Valley Sports Centre."
+        }
+      ]
+    },
+    {
+      "slug": "blue-star",
+      "name": "Blue Star Field Hockey",
+      "ratingName": "Blue Star",
+      "aliases": [
+        "blue-star-field-hockey"
+      ],
+      "state": "NJ",
+      "usafh": [
+        "Blue Star"
+      ],
+      "match": [
+        "blue star"
+      ],
+      "region": "Medford, N.J.",
+      "website": "https://www.bluestarfieldhockey.com/",
+      "description": "Develops players from youth through high school with year-round training, camps, clinics and league play.",
+      "evidence": [
+        {
+          "url": "https://www.bluestarfieldhockey.com/",
+          "quote": "Blue Star Performance Center 430 Miller Rd. Medford, NJ 08055"
+        },
+        {
+          "url": "https://www.bluestarfieldhockey.com/",
+          "quote": "We run year round field hockey training with camps, clinics, and league play."
+        },
+        {
+          "url": "https://www.bluestarfieldhockey.com/winter2627training",
+          "quote": "Blue Star Performance Center 430 Miller Rd. Medford, NJ 08055"
+        },
+        {
+          "url": "https://www.bluestarfieldhockey.com/",
+          "quote": "focused on developing field hockey players from youth through high school. We run year round field hockey training with camps, clinics, and league play."
+        },
+        {
+          "url": "https://www.bluestarfieldhockey.com/",
+          "quote": "Official Site of Blue Star Field Hockey"
+        }
+      ]
+    },
+    {
+      "slug": "blue-stripe",
+      "name": "Blue Stripe FHC",
+      "state": "PA",
+      "usafh": [
+        "Blue Stripe",
+        "Blue Stripe FHC"
+      ],
+      "match": [
+        "blue stripe"
+      ]
+    },
+    {
+      "slug": "bluegrass-premier",
+      "name": "Bluegrass Premier",
+      "state": "KY",
+      "usafh": [
+        "Bluegrass Premier"
+      ],
+      "match": [
+        "bluegrass"
+      ],
+      "note": "Its teams play as Bluegrass Premier, Elite and Sky: USA Field Hockey gives Bluegrass Premier the Region 9 U-19 5th place its \"Bluegrass Elite\" took.",
+      "region": "Louisville, Ky.",
+      "website": "https://bpfhl.com/",
+      "description": "Louisville club offering spring and indoor training, lessons, camps, clinics, leagues and travel opportunities for players from preschool through high school.",
+      "evidence": [
+        {
+          "url": "https://bpfhl.com/about-bluegrass",
+          "quote": "Bluegrass Premier Field Hockey Club is located in Louisville, Ky."
+        },
+        {
+          "url": "https://bpfhl.com/about-bluegrass",
+          "quote": "We offer several different options for our athletes ranging from the spring and indoor training sessions, individual and group lessons, camps, clinics, and leagues for all ages."
+        },
+        {
+          "url": "https://bpfhl.com/",
+          "quote": "https://bpfhl.com"
+        }
+      ]
+    },
+    {
+      "slug": "brave",
+      "name": "BRAVE Field Hockey Club",
+      "ratingName": "BRAVE FHC",
+      "aliases": [
+        "brave-fhc"
+      ],
+      "match": [
+        "brave",
+        "brave fhc"
+      ],
+      "region": "Wilkes-Barre, Pa.",
+      "website": "https://bravefhc.com/",
+      "description": "Northeastern Pennsylvania club that began as a 2022 camp and became a year-round club in 2025, with travel teams for female athletes.",
+      "evidence": [
+        {
+          "url": "https://bravefhc.com/contact-us/",
+          "quote": "BRAVE FHC has our own training facility located at 275 Johnson Street Wilkes Barre."
+        },
+        {
+          "url": "https://bravefhc.com/about-us/",
+          "quote": "Founded by owner Sara Myers, BRAVE started as a vision to create affordable playing opportunities accessible to all female athletes."
+        },
+        {
+          "url": "https://bravefhc.com/",
+          "quote": "BRAVE FHC provides year round opportunities for athletes to grow, compete and connect."
+        },
+        {
+          "url": "https://bravefhc.com/about-us/",
+          "quote": "In 2022 we started with a small camp, which grew into a summer league. In 2025 we went all in, launching a highly competitive, year-round club"
+        },
+        {
+          "url": "https://bravefhc.com/about-us/",
+          "quote": "BRAVE FHC was founded by owner Sara Myers, a 2025 inductee into the Luzerne County Sports Hall of Fame and one of northeast Pennsylvania’s most accomplished field hockey coaches."
+        }
+      ]
+    },
+    {
+      "slug": "bsc-gryphons",
+      "name": "BSC Gryphons",
+      "match": [
+        "bsc gryphons"
+      ],
+      "region": "Berwyn, Pa.",
+      "website": "https://www.instagram.com/gryphons_fhc/",
+      "evidence": [
+        {
+          "url": "https://www.instagram.com/gryphons_fhc/",
+          "quote": "Gryphons Field Hockey Club (@gryphons_fhc)"
+        },
+        {
+          "url": "https://spoke.news/19858/sports/new-nonprofit-sports-club-supports-field-hockey-team",
+          "quote": "As the sounds of field hockey sticks clashing and cleats scything the turf field wash across the Berwyn Sports Club, this new facility is taking the local sports community by storm"
+        }
+      ]
+    },
+    {
+      "slug": "buffalo-fhc",
+      "name": "Buffalo FHC",
+      "state": "NY",
+      "match": [
+        "buffalo fhc"
+      ]
+    },
+    {
+      "slug": "bull-city",
+      "name": "Bull City Field Hockey",
+      "ratingName": "Bull City",
+      "aliases": [
+        "bull-city-field-hockey"
+      ],
+      "state": "NC",
+      "usafh": [
+        "Bull City"
+      ],
+      "match": [
+        "bull city"
+      ],
+      "region": "Durham, N.C.",
+      "website": "https://bullcityfieldhockey.com/",
+      "description": "Club working to grow field hockey in North Carolina through seasonal club programs, clinics and recruiting services.",
+      "evidence": [
+        {
+          "url": "https://bullcityfieldhockey.com/location/",
+          "quote": "Outdoor Training Site: Williams Field at Jack Katz Stadium, 30 Brodie Gym Dr. Durham, NC 27708"
+        },
+        {
+          "url": "https://bullcityfieldhockey.com/",
+          "quote": "Bull City Field Hockey aims to grow and elevate the sport of field hockey in the state of North Carolina."
+        },
+        {
+          "url": "https://bullcityfieldhockey.com/location/",
+          "quote": "Indoor Training Site: Brodie Gym, 20 Brodie Gym Dr. Durham, NC 27708"
+        }
+      ]
+    },
+    {
+      "slug": "cape-ann",
+      "name": "Cape Ann FHC",
+      "aliases": [
+        "cape-ann-fhc"
+      ],
+      "state": "MA",
+      "usafh": [
+        "Cape Ann FHC"
+      ],
+      "match": [
+        "cape ann"
+      ],
+      "region": "Worcester, Mass.",
+      "website": "https://www.capeannfhc.com/",
+      "description": "Massachusetts club fielding competitive U14, U16 and U19 teams, with off-season practices, fitness sessions and tournament play.",
+      "evidence": [
+        {
+          "url": "https://www.capeannfhc.com/",
+          "quote": "Cape Ann Field Hockey Club Worcester MA, 01610"
+        },
+        {
+          "url": "https://www.capeannfhc.com/page/about-us",
+          "quote": "The Cape Ann FHC offers field hockey players opportunities to play competitively in the off-season."
+        },
+        {
+          "url": "https://www.capeannfhc.com/",
+          "quote": "Cape Ann FHC has competitive teams for athletes in age groups U14, U16 & U19."
+        }
+      ]
+    },
+    {
+      "slug": "cape-cod",
+      "name": "Cape Cod FHC",
+      "state": "MA",
+      "usafh": [
+        "Cape Cod FHC",
+        "Cape Cod Field Hockey Club"
+      ],
+      "match": [
+        "cape cod"
+      ]
+    },
+    {
+      "slug": "capital-district-stampede",
+      "name": "Capital District Stampede",
+      "match": [
+        "capital district stampede"
+      ]
+    },
+    {
+      "slug": "centercourt",
+      "name": "Centercourt Field Hockey",
+      "ratingName": "Centercourt FHC",
+      "aliases": [
+        "centercourt-field-hockey"
+      ],
+      "state": "NJ",
+      "usafh": [
+        "Centercourt",
+        "Centercourt Elite"
+      ],
+      "match": [
+        "centercourt"
+      ],
+      "region": "Mount Olive, N.J.",
+      "website": "https://centercourtacademy.com/sports/field-hockey/",
+      "description": "Offers club teams, training programs, indoor and outdoor leagues, events and camps for all ages and ability levels.",
+      "evidence": [
+        {
+          "url": "https://centercourtacademy.com/sports/field-hockey/",
+          "quote": "Centercourt Field Hockey offers club teams, training programs, indoor and outdoor leagues, events and camps for all ages and ability levels."
+        },
+        {
+          "url": "https://centercourtacademy.com/sports/field-hockey/club-teams/elite-club/",
+          "quote": "Our high performance teams are based out of Mt. Olive, while our regional teams and pathways are trained out of Morristown, Marlboro and Montclair."
+        },
+        {
+          "url": "https://centercourtacademy.com/sports/field-hockey/club-teams/elite-club/",
+          "quote": "Fall training consists of 8 guaranteed weekly training sessions (possibly 9) leading up to Shooting Star Thanksgiving Tournament, and will take place from September through November at our Mt. Olive location"
+        },
+        {
+          "url": "https://centercourtacademy.com/sports/field-hockey/club-teams/elite-club/",
+          "quote": "Mt. Olive, NJ 07836"
+        }
+      ]
+    },
+    {
+      "slug": "central-penn",
+      "name": "Central Penn Field Hockey Club",
+      "ratingName": "Central Penn Field Hockey (CPFH)",
+      "aliases": [
+        "central-penn-field-hockey"
+      ],
+      "state": "PA",
+      "usafh": [
+        "Central Penn Field Hockey (CPFH)"
+      ],
+      "match": [
+        "cpfh",
+        "central penn"
+      ],
+      "region": "Camp Hill, Pa.",
+      "website": "https://centralpennfh.com/",
+      "description": "Central Pennsylvania club with a recreational youth program and United, Elite and National competitive programs.",
+      "evidence": [
+        {
+          "url": "https://field-hockey.travelsports.com/clubs/central-penn-field-hockey-club",
+          "quote": "Central Penn Field Hockey Club is a field hockey club located in Camp Hill, PA"
+        },
+        {
+          "url": "https://centralpennfh.com/",
+          "quote": "At Central Penn Field Hockey Club, our player pathway is designed to guide athletes through every stage of their field hockey journey, from beginner to elite competitor."
+        },
+        {
+          "url": "https://centralpennfh.com/",
+          "quote": "The United field hockey program is the first step in our competitive club program."
+        }
+      ]
+    },
+    {
+      "slug": "cfhc",
+      "name": "CFHC",
+      "match": [
+        "cfhc"
+      ],
+      "note": "Seen only at the 2025 National Indoor Festival, where its U-14, U-16 and U-19 teams are \"CFHC U14\", \"CFHC U16\" and \"CFHC U19\"; no page says which club the letters stand for."
+    },
+    {
+      "slug": "charlotte-ambush",
+      "name": "Charlotte Ambush",
+      "state": "NC",
+      "usafh": [
+        "Charlotte Ambush"
+      ],
+      "match": [
+        "charlotte ambush",
+        "ambush"
+      ],
+      "region": "Charlotte, N.C.",
+      "website": "https://www.charlotteambush.com/",
+      "description": "Nonprofit club promoting field hockey in North and South Carolina, with beginner clinics, rec leagues, school club teams, camps and U8-U19 travel teams.",
+      "evidence": [
+        {
+          "url": "https://www.charlotteambush.com/",
+          "quote": "Address: 9535 Monroe Rd, Suite 170 Charlotte, NC 28270"
+        },
+        {
+          "url": "https://www.charlotteambush.com/programs",
+          "quote": "Beginners, Clinics & Camps, School Club Teams, Rec Leauges and Travel Teams"
+        },
+        {
+          "url": "https://www.charlotteambush.com/",
+          "quote": "Ambush U8, U10, U12, U14, U16 & U19 Travel Teams"
+        }
+      ]
+    },
+    {
+      "slug": "club-lewy",
+      "name": "Club Lewy",
+      "match": [
+        "club lewy"
+      ]
+    },
+    {
+      "slug": "cny",
+      "name": "CNY",
+      "match": [
+        "cny"
+      ]
+    },
+    {
+      "slug": "coastal-clash",
+      "name": "Coastal Clash",
+      "state": "CA",
+      "usafh": [
+        "Coastal Clash"
+      ],
+      "match": [
+        "coastal clash"
+      ]
+    },
+    {
+      "slug": "coastal-fhc",
+      "name": "Coastal FHC",
+      "state": "ME",
+      "usafh": [
+        "Coastal FHC"
+      ],
+      "match": [
+        "coastal"
+      ],
+      "note": "Not Coastal Clash (Calif.)."
+    },
+    {
+      "slug": "colorado-bears",
+      "name": "Colorado Bears Field Hockey Club",
+      "ratingName": "Colorado Bears",
+      "state": "CO",
+      "usafh": [
+        "Colorado Bears"
+      ],
+      "match": [
+        "colorado bears"
+      ],
+      "region": "Denver and Boulder, Colo.",
+      "website": "https://coloradobears.com/",
+      "description": "Offers field hockey programs for players ages 5 to 55-plus in Denver and Boulder, including youth teams and adult leagues.",
+      "evidence": [
+        {
+          "url": "https://coloradobears.com/",
+          "quote": "We do this by offering fun and educational field hockey programs to players ages 5-55+ in Denver and Boulder, Colorado."
+        },
+        {
+          "url": "https://coloradobears.com/",
+          "quote": "BOULDER, CO DENVER, CO"
+        },
+        {
+          "url": "https://coloradobears.com/",
+          "quote": "Shooting Star Easter Tournament Concludes"
+        }
+      ]
+    },
+    {
+      "slug": "cowtown",
+      "name": "Cowtown Field Hockey",
+      "ratingName": "Cowtown FHC",
+      "aliases": [
+        "cowtown-field-hockey"
+      ],
+      "state": "TX",
+      "usafh": [
+        "Cowtown",
+        "Cowtown FHC"
+      ],
+      "match": [
+        "cowtown"
+      ],
+      "region": "Fort Worth, Texas",
+      "website": "https://www.cowtownfieldhockey.com/",
+      "description": "Nonprofit club in Fort Worth offering indoor seasons and travel teams for players from first through 12th grade.",
+      "evidence": [
+        {
+          "url": "https://www.cowtownfieldhockey.com/",
+          "quote": "Fort Worth has a club field hockey team!"
+        },
+        {
+          "url": "https://www.cowtownfieldhockey.com/",
+          "quote": "Cowtown Field Hockey Club is a non-for-profit organization."
+        },
+        {
+          "url": "https://www.cowtownfieldhockey.com/",
+          "quote": "Festival -Naples FL November 26-28 (Thanksgiving weekend)"
+        }
+      ]
+    },
+    {
+      "slug": "coyotes",
+      "name": "Coyotes",
+      "match": [
+        "coyotes"
+      ]
+    },
+    {
+      "slug": "ct-elite",
+      "name": "CT Elite Field Hockey",
+      "ratingName": "CT Elite",
+      "state": "CT",
+      "usafh": [
+        "CT Elite",
+        "CT Elite HC"
+      ],
+      "match": [
+        "ct elite"
+      ],
+      "region": "Stamford, Conn.",
+      "website": "https://ctelitefieldhockey.com/",
+      "description": "Program established in 2020 for girls and boys ages U10 to U19, training at locations in Fairfield County, Connecticut.",
+      "evidence": [
+        {
+          "url": "https://ctelitefieldhockey.com/",
+          "quote": "Established in 2020, CT Elite is the preeminent field hockey program in the tri-state area for girls and boys ages U10 to U19."
+        },
+        {
+          "url": "https://ctelitefieldhockey.com/locations/",
+          "quote": "All of our locations are conveniently located in the heart of Fairfield County and offer premier training environments."
+        },
+        {
+          "url": "https://ctelitefieldhockey.com/locations/",
+          "quote": "CT Elite's strong partnership with King School allows access to premier turf on a regular consistent basis. This allows our teams to practice together and collectively improve their skills."
+        },
+        {
+          "url": "https://www.kingschoolct.org/",
+          "quote": "King School | 1450 Newfield Ave | Stamford, CT 06905"
+        }
+      ]
+    },
+    {
+      "slug": "d-city",
+      "name": "D-City FHC",
+      "match": [
+        "d-city"
+      ]
+    },
+    {
+      "slug": "delaware-sharks",
+      "name": "Delaware Sharks",
+      "state": "DE",
+      "usafh": [
+        "Delaware Sharks"
+      ],
+      "match": [
+        "delaware sharks",
+        "de sharks"
+      ],
+      "region": "Montchanin, Del.",
+      "website": "https://www.delawaresharks.com/",
+      "description": "Club founded in 2000 that offers year-round recreational programs and competitive travel teams.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/news/features/2021/september/29/club-of-the-week-wednesday-delaware-sharks",
+          "quote": "Delaware Sharks was founded as a single team in 2000, with a goal of providing an indoor field hockey opportunity for multi-sport athletes."
+        },
+        {
+          "url": "https://www.delawaresharks.com/",
+          "quote": "We are offering YEAR-ROUND programming for both recreational and travel opportunities."
+        },
+        {
+          "url": "https://www.delawaresharks.com/contact-us",
+          "quote": "Mailing Address: Delaware Sharks PO BOX 224 Montchanin DE 19710"
+        },
+        {
+          "url": "https://usafieldhockey.com/events/2024/june/22/ncc/qualified-teams",
+          "quote": "DE Sharks Montchanin, Del. 7"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "DE Sharks Blue Delaware Sharks DE"
+        }
+      ]
+    },
+    {
+      "slug": "delaware-surge",
+      "name": "Delaware Surge",
+      "match": [
+        "delaware surge"
+      ],
+      "note": "Seen only at the National Indoor Festivals (\"Delaware Surge Kona\", \"Delaware Surge U16 Pipeline\"); not Electric Surge (Pa.) or Elevate/SURGE, which never write \"Delaware\"."
+    },
+    {
+      "slug": "delta",
+      "name": "DELTA",
+      "match": [
+        "delta"
+      ]
+    },
+    {
+      "slug": "dime",
+      "name": "DIME",
+      "ratingName": "DIME Field Hockey Club",
+      "state": "NY",
+      "usafh": [
+        "DIME Field Hockey Club"
+      ],
+      "match": [
+        "dime"
+      ]
+    },
+    {
+      "slug": "dmv-prime",
+      "name": "DMV Prime Field Hockey",
+      "ratingName": "DMV Prime",
+      "state": "MD",
+      "usafh": [
+        "DMV Prime"
+      ],
+      "match": [
+        "dmv prime"
+      ],
+      "region": "D.C., Maryland and Virginia",
+      "website": "https://dmvprimefh.com/",
+      "description": "Develops female athletes through collegiate-style training, practice and tournament schedules, and college recruiting support.",
+      "evidence": [
+        {
+          "url": "https://dmvprimefh.com/",
+          "quote": "To develop female athletes to exceed their potential and gain a true understanding of the game of field hockey."
+        },
+        {
+          "url": "https://dmvprimefh.com/",
+          "quote": "DMV Prime Field Hockey Club provides experienced, comprehensive recruiting support for all players interested in competing at the collegiate level."
+        },
+        {
+          "url": "https://dmvprimefh.com/",
+          "quote": "DMV PRIME FIELD HOCKEY U19 / U16 / U14 / U12 / U10 / U8"
+        },
+        {
+          "url": "https://dmvprimefh.com/",
+          "quote": "DMV Prime Field Hockey Club provides experienced, comprehensive recruiting support"
+        }
+      ]
+    },
+    {
+      "slug": "doral",
+      "name": "Doral",
+      "match": [
+        "doral"
+      ],
+      "region": "Doral, Fla.",
+      "description": "Youth field hockey club for boys and girls ages 4 to 19, practicing at Doral Meadow Park and listed by the City of Doral.",
+      "evidence": [
+        {
+          "url": "https://www.cityofdoral.com/Departments/Parks-and-Recreation/Sports-Programs/Doral-Field-Hockey",
+          "quote": "Doral Meadow Park, 11555 NW 58th Street"
+        },
+        {
+          "url": "https://www.cityofdoral.com/Departments/Parks-and-Recreation/Sports-Programs/Doral-Field-Hockey",
+          "quote": "Offering field hockey for boys and girls"
+        }
+      ]
+    },
+    {
+      "slug": "dragonrunners",
+      "name": "DragonRunners",
+      "match": [
+        "dragonrunners"
+      ]
+    },
+    {
+      "slug": "dynasty",
+      "name": "Dynasty",
+      "ratingName": "Dynasty FHC",
+      "state": "NY",
+      "usafh": [
+        "Dynasty",
+        "Dynasty FHC"
+      ],
+      "match": [
+        "dynasty"
+      ],
+      "region": "Carle Place, N.Y.",
+      "website": "https://dynastyfieldhockey.com/",
+      "description": "Girls' field hockey club in Nassau County, Long Island, running indoor and outdoor travel teams, a practice team and training for players from beginners up.",
+      "evidence": [
+        {
+          "url": "https://dynastyfieldhockey.com/about",
+          "quote": "Dynasty FHC is based in Carle Place, NY"
+        },
+        {
+          "url": "https://dynastyfieldhockey.com/about",
+          "quote": "Dynasty Field Hockey Club is a USA Field Hockey sanctioned program based in Nassau County, Long Island, created to provide more opportunity for girls in Nassau County"
+        },
+        {
+          "url": "https://dynastyfieldhockey.com/",
+          "quote": "Our top teams travel to USA Field Hockey national tournaments including National Indoor Festival , National Indoor Tournament, USA National Field Hockey Festival and Shooting Star Tournaments."
+        }
+      ]
+    },
+    {
+      "slug": "east-end",
+      "name": "East End Field Hockey",
+      "match": [
+        "east end"
+      ]
+    },
+    {
+      "slug": "electric-surge",
+      "name": "Electric Surge",
+      "state": "PA",
+      "usafh": [
+        "Electric Surge"
+      ],
+      "match": [
+        "electric surge"
+      ],
+      "region": "Pennsylvania",
+      "website": "https://www.surgefhc.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Electric Surge Hail Electric Surge PA"
+        },
+        {
+          "url": "https://millersvilleathletics.com/sports/field-hockey/roster/coaches/chris-comiskey/1379",
+          "quote": "In 2019, Maxfieldhockey.com ranked U19 Electric Surge FHC no. 17 in the nation and fifth in the state of Pennsylvania for top field hockey clubs."
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Electric Surge Black Electric Surge PA"
+        },
+        {
+          "url": "https://www.surgefhc.com/",
+          "quote": "Electric Surge Field Hockey Club | Kingston, PA"
+        }
+      ]
+    },
+    {
+      "slug": "elevate",
+      "name": "Elevate Field Hockey",
+      "aliases": [
+        "elevate-field-hockey"
+      ],
+      "state": "VA",
+      "usafh": [
+        "Elevate Field Hockey"
+      ],
+      "match": [
+        "elevate",
+        "elevate fhc"
+      ],
+      "region": "Midlothian, Va.",
+      "website": "https://www.elevatefieldhockey.com/",
+      "description": "Offers individual, small-group and team training for goalkeepers and field players, plus seasonal indoor and tournament teams.",
+      "evidence": [
+        {
+          "url": "https://www.elevatefieldhockey.com/",
+          "quote": "Elevate Field Hockey offers individual, small group, and team training for goalkeepers and field players with an emphasis on technical development, mental toughness, and personal growth."
+        },
+        {
+          "url": "https://www.elevatefieldhockey.com/",
+          "quote": "Congratulations on your player's selection to one of our Shooting Star Thanksgiving Teams!"
+        },
+        {
+          "url": "https://www.elevatefieldhockey.com/",
+          "quote": "Practice Locations: Shooters Indoor Sportsplex November / December, St. Mark's Church (Lucks Lane) on Thursdays and Shooters on Saturdays in January / February"
+        },
+        {
+          "url": "https://www.mapquest.com/us/virginia/shooters-indoor-sportsplex-21784832",
+          "quote": "6140 Brad McNeer Pkwy, Midlothian, VA, 23112"
+        }
+      ]
+    },
+    {
+      "slug": "elevate-surge",
+      "name": "Elevate/SURGE",
+      "match": [
+        "elevate/surge"
+      ],
+      "note": "One team at Shooting Star 2026; no page says which SURGE, so it is its own line and neither Elevate's nor Electric Surge's."
+    },
+    {
+      "slug": "elite-fhc",
+      "name": "ELITE Field Hockey Club",
+      "state": "NJ",
+      "usafh": [
+        "ELITE Field Hockey Club",
+        "Elite FHC"
+      ],
+      "match": [
+        "elite fhc"
+      ]
+    },
+    {
+      "slug": "elite-h",
+      "name": "Elite H",
+      "match": [
+        "elite h",
+        "eliteh"
+      ],
+      "region": "Connecticut",
+      "website": "https://ctelitefieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "U16 Elite HC CT Elite Hockey Club CT"
+        },
+        {
+          "url": "https://ctelitefieldhockey.com/locations/",
+          "quote": "All of our locations are conveniently located in the heart of Fairfield County and offer premier training environments."
+        }
+      ]
+    },
+    {
+      "slug": "empower-fha",
+      "name": "Empower",
+      "ratingName": "Empower FHA",
+      "aliases": [
+        "empower-field-hockey"
+      ],
+      "state": "DE",
+      "usafh": [
+        "Empower FHA"
+      ],
+      "match": [
+        "empower"
+      ],
+      "region": "Delaware",
+      "website": "https://empowerfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Empower Blue Empower Field Hockey Academy DE"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Empower Australia Empower Field Hockey Academy DE"
+        },
+        {
+          "url": "https://jph.altiusrt.com/matches/8390",
+          "quote": "ALPHA v EMPWR"
+        }
+      ]
+    },
+    {
+      "slug": "evolution",
+      "name": "Evolution",
+      "match": [
+        "evolution"
+      ]
+    },
+    {
+      "slug": "excelsior-hockey-club",
+      "name": "Excelsior Hockey Club",
+      "match": [
+        "excelsior"
+      ],
+      "region": "Jamaica",
+      "evidence": [
+        {
+          "url": "https://www.jamaicaobserver.com/2017/06/02/st-andrew-strikers-blank-excelsior-4-0-to-capture-the-jhf-national-hockey/",
+          "quote": "blanking Excelsior 4-0 to capture the 2017 Jamaica Hockey Federation (JHF) National League women's title at the Mona Hockey field"
+        }
+      ]
+    },
+    {
+      "slug": "falcon",
+      "name": "Falcon FHC",
+      "aliases": [
+        "falcon-fhc"
+      ],
+      "match": [
+        "falcon",
+        "falcon fhc"
+      ],
+      "region": "Township of Washington, N.J.",
+      "website": "https://falconathleticsfieldhockey.sportngin.com/",
+      "evidence": [
+        {
+          "url": "https://clifton.macaronikid.com/directory/6793f1f0dd97c569e374c422/falcon-fhc-%28ages-10-19%29",
+          "quote": "Falcon FHC (Ages 10-19) 988 Curtis Place Township of Washington, NJ 07676"
+        },
+        {
+          "url": "https://falconathleticsfieldhockey.sportngin.com/",
+          "quote": "Started in 2018, Falcon Athletics is a New Jersey based company focused on quality field hockey equipment, clinics, & leagues."
+        },
+        {
+          "url": "https://jph.altiusrt.com/matches/7007",
+          "quote": "2022 R1-4: U16 Northeast/New York JPOL Pool B Hudson Valley 1 - 1 Official ' Falcon FHC"
+        }
+      ]
+    },
+    {
+      "slug": "fer-de-lance",
+      "name": "FDL FHC",
+      "ratingName": "Fer De Lance FHC",
+      "aliases": [
+        "fdl-fhc"
+      ],
+      "state": "MI",
+      "usafh": [
+        "Fer De Lance",
+        "Fer De Lance FHC"
+      ],
+      "match": [
+        "fdl",
+        "fer de lance"
+      ],
+      "note": "\"FDL\" is Fer De Lance: USA Field Hockey's Region 9 places it where TourneyMachine's FDL finished.",
+      "region": "Ann Arbor, Mich.",
+      "website": "https://fdlfhc.com/",
+      "description": "Ann Arbor club, founded in 2009, offering a year-round Elite travel club and a seasonal Academy of clinics, leagues and training.",
+      "evidence": [
+        {
+          "url": "https://fdlfhc.com/",
+          "quote": "FDL FHC was established by Maren and Ryan Langford in 2009 to provide field hockey players with more opportunities to play locally. Three years later, we expanded our club to travel in order to answer the demand in Ann Arbor."
+        },
+        {
+          "url": "https://fdlfhc.com/",
+          "quote": "Looking to just play seasonally/occasionally, through clinics, leagues and training?"
+        },
+        {
+          "url": "https://fdlfhc.com/shooting-star-2026",
+          "quote": "Shooting Star Thanksgiving 2026"
+        }
+      ]
+    },
+    {
+      "slug": "fh-life",
+      "name": "FHL",
+      "ratingName": "FH Life",
+      "aliases": [
+        "fhl"
+      ],
+      "state": "OH",
+      "usafh": [
+        "FH Life"
+      ],
+      "match": [
+        "fhl",
+        "fh life"
+      ],
+      "note": "\"FHL\" is FH Life: Region 9, second.",
+      "region": "Oxford, Ohio",
+      "website": "https://fieldhockeylife.com/",
+      "description": "Field Hockey Life runs leagues, travel teams, camps and clinics for elementary-age players through adults in Cincinnati, Cleveland and Columbus, Ohio.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams",
+          "quote": "FHL\nOxford, Ohio"
+        },
+        {
+          "url": "https://fieldhockeylife.com/our-mission/",
+          "quote": "We train in three major cities in Ohio - Columbus, Cincinnati, and Cleveland."
+        },
+        {
+          "url": "https://fieldhockeylife.com/",
+          "quote": "s premier field hockey club... offers field hockey programs in Cincinnati, Cleveland, and Columbus.\" Its social handle is @fhlifeclub, matching USA Field Hockey"
+        }
+      ]
+    },
+    {
+      "slug": "fhcc",
+      "name": "FHCC",
+      "ratingName": "Field Hockey Club of Connecticut (FHCC)",
+      "state": "CT",
+      "usafh": [
+        "Field Hockey Club of Connecticut (FHCC)"
+      ],
+      "match": [
+        "fhcc",
+        "field hockey club of ct"
+      ],
+      "region": "Connecticut",
+      "website": "https://www.fieldhockeyclubct.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "FHCC U16 Premier Field Hockey Club of Connecticut CT"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "FHCC U19 Select Field Hockey Club of Connecticut CT"
+        },
+        {
+          "url": "https://jph.altiusrt.com/matches/4057",
+          "quote": "JPIL U14 2019 Pool A FHC of Connecticut (FHCC)"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2022/february/18/nit/wave-assignments.html",
+          "quote": "FHCC U14 Premier"
+        },
+        {
+          "url": "https://www.fieldhockeyclubct.com/",
+          "quote": "FHCC is a Field Hockey club located in Connecticut, for boys and girls,"
+        }
+      ]
+    },
+    {
+      "slug": "firestyx",
+      "name": "FireStyx",
+      "ratingName": "Firestyx",
+      "state": "PA",
+      "usafh": [
+        "Firestyx"
+      ],
+      "match": [
+        "firestyx"
+      ],
+      "region": "Fleetwood, Pa.",
+      "evidence": [
+        {
+          "url": "https://www.sportsengine.com/org/firestyx",
+          "quote": "Firestyx\nFleetwood, PA"
+        }
+      ]
+    },
+    {
+      "slug": "florida-united",
+      "name": "Florida United",
+      "ratingName": "Florida United Field Hockey",
+      "state": "FL",
+      "usafh": [
+        "Florida United FH",
+        "Florida United Field Hockey"
+      ],
+      "match": [
+        "florida united"
+      ],
+      "region": "Miami, Fla.",
+      "description": "A Miami-area field hockey club with girls' U14, U16 and U19 teams and a U14 co-ed team at the festival.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams",
+          "quote": "Florida United\nMiami, Fla."
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams",
+          "quote": "Florida United Miami, Fla. 8S"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/november/26/festival/clubs",
+          "quote": "U-16 Teams AGH AIM Athletes Charlotte Ambush FHL Florida United"
+        }
+      ]
+    },
+    {
+      "slug": "focus",
+      "name": "Focus Field Hockey",
+      "ratingName": "Focus FH",
+      "aliases": [
+        "focus-field-hockey"
+      ],
+      "state": "VA",
+      "usafh": [
+        "Focus",
+        "Focus FH"
+      ],
+      "match": [
+        "focus"
+      ],
+      "region": "Williamsburg, Va.",
+      "website": "https://club.focusfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.sportsengine.com/org/focus-field-hockey",
+          "quote": "133 Little John Rd Williamsburg, VA 23185"
+        }
+      ]
+    },
+    {
+      "slug": "freedom-hky",
+      "name": "Freedom HKY",
+      "state": "MD",
+      "usafh": [
+        "Freedom HKY"
+      ],
+      "match": [
+        "freedom hky"
+      ],
+      "region": "Upper Marlboro, Md.",
+      "website": "https://www.freedomhky.com/",
+      "description": "Year-round club program serving about 140 athletes from Maryland, Washington, D.C., and Northern Virginia.",
+      "evidence": [
+        {
+          "url": "https://www.freedomhky.com/about/",
+          "quote": "The club has approximately 140 athletes coming from Maryland, Washington DC, and Northern Virginia."
+        },
+        {
+          "url": "https://www.freedomhky.com/about/",
+          "quote": "Freedom HKY is a comprehensive club program that provides year-round field hockey training and playing opportunities."
+        },
+        {
+          "url": "https://field-hockey.travelsports.com/clubs/freedom-hky-field-hockey-club",
+          "quote": "Freedom HKY Field Hockey Club - Field Hockey Club in Upper Marlboro, MD"
+        }
+      ]
+    },
+    {
+      "slug": "frontier",
+      "name": "Frontier",
+      "match": [
+        "frontier"
+      ],
+      "region": "Columbus, Ohio",
+      "website": "https://www.frontierfieldhockey.com/",
+      "description": "Founded in 2017, Frontier offers youth clinics, skill development programs, travel teams and adult play in the Columbus and Delaware, Ohio, area.",
+      "evidence": [
+        {
+          "url": "https://www.frontierfieldhockey.com/",
+          "quote": "Cleo Dumaree Athletic Complex\n276 S Nelson Road\nColumbus, OH 43205"
+        },
+        {
+          "url": "https://www.frontierfieldhockey.com/about",
+          "quote": "Founded in 2017, Frontier Field Hockey is proud to be a leader in growing the sport of field hockey across Ohio, with a strong presence in Columbus, Delaware, and surrounding areas. We offer comprehensive youth clinics, skill development programs, and competitive travel opportunities"
+        },
+        {
+          "url": "https://www.frontierfieldhockey.com/",
+          "quote": "s club finder lists \"Frontier Field Hockey (236783)\", State: Ohio, Website: www.frontierfieldhockey.com, the only club finder entry named Frontier. The club"
+        }
+      ]
+    },
+    {
+      "slug": "fsc",
+      "name": "FSC",
+      "match": [
+        "fsc"
+      ]
+    },
+    {
+      "slug": "gateway",
+      "name": "Gateway",
+      "ratingName": "Gateway FH",
+      "state": "MO",
+      "usafh": [
+        "Gateway FH"
+      ],
+      "match": [
+        "gateway"
+      ],
+      "region": "St. Louis, Mo.",
+      "website": "https://gatewayfieldhockey.com/",
+      "description": "Founded in 1984, Gateway runs leagues, camps, lessons and year-round club teams from U8 to U19 for players in the St. Louis area.",
+      "evidence": [
+        {
+          "url": "https://gatewayfieldhockey.com/",
+          "quote": "Since 1984, Gateway Field Hockey has paved the way for thousands of athletes in the St. Louis area to grow their love of the game."
+        },
+        {
+          "url": "https://gatewayfieldhockey.com/elite-club/",
+          "quote": "We offer Elite Club in U8, U10, U12, U14, U16, and U19."
+        },
+        {
+          "url": "https://gatewayfieldhockey.com/",
+          "quote": "Gateway Field Hockey (225556)"
+        }
+      ]
+    },
+    {
+      "slug": "goa-reds",
+      "name": "GoA Reds",
+      "state": "Canada",
+      "usafh": [
+        "GoA Reds"
+      ],
+      "match": [
+        "goa reds",
+        "goa"
+      ]
+    },
+    {
+      "slug": "green-mountain-girls",
+      "name": "Green Mountain Girls",
+      "state": "VT",
+      "usafh": [
+        "Green Mountain Girls"
+      ],
+      "match": [
+        "gmg",
+        "green mountain"
+      ]
+    },
+    {
+      "slug": "h2o",
+      "name": "H2O Field Hockey",
+      "ratingName": "H2O",
+      "aliases": [
+        "h2o-field-hockey"
+      ],
+      "state": "MD",
+      "usafh": [
+        "H2O"
+      ],
+      "match": [
+        "h2o",
+        "h20"
+      ],
+      "note": "USA Field Hockey lists H2O under Delaware at U-14 and Maryland at U-16 and U-19.",
+      "region": "Harford County, Md., and Middletown, Del.",
+      "website": "https://www.h2ofieldhockey.com/",
+      "description": "Harford County club, founded in 2002, offering girls year-round field hockey with indoor and outdoor teams across several age divisions.",
+      "evidence": [
+        {
+          "url": "https://www.h2ofieldhockey.com/",
+          "quote": "H2O was founded in 2002 by Natalie Magdeburger as a spin off from the Bel Air Recreation FH Program."
+        },
+        {
+          "url": "https://www.h2ofieldhockey.com/",
+          "quote": "she wanted to provide opportunities for young girls to play field hockey year-round and grow and develop the field hockey talent in Harford County."
+        },
+        {
+          "url": "https://www.h2ofieldhockey.com/",
+          "quote": "grow and develop the field hockey talent in Harford County."
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2025/June/24/ncc/qualified-teams",
+          "quote": "H2O Middletown, Del. 7"
+        },
+        {
+          "url": "https://usafieldhockey.com/events/2024/june/22/ncc/qualified-teams",
+          "quote": "H2O Middletown, Del. 7"
+        },
+        {
+          "url": "https://www.h2ofieldhockey.com/",
+          "quote": "Shooting Stars, and Disney Showcase championships"
+        }
+      ]
+    },
+    {
+      "slug": "hammers",
+      "name": "Hammers Field Hockey",
+      "aliases": [
+        "hammers-field-hockey"
+      ],
+      "state": "VA",
+      "usafh": [
+        "Hammers FHC",
+        "Hammers Field Hockey"
+      ],
+      "match": [
+        "hammers"
+      ],
+      "region": "Leesburg, Va.",
+      "website": "https://hammersfh.org/",
+      "description": "Organization training in Leesburg, Va., offering girls travel teams from U8 to U19, rec leagues and skills training.",
+      "evidence": [
+        {
+          "url": "https://hammersfh.org/",
+          "quote": "All of our outdoor training is held at Philip A. Bolen Park in Leesburg, Virginia while all of our indoor training is held at Dulles Sportsplex in Sterling, Virginia."
+        },
+        {
+          "url": "https://hammersfh.org/",
+          "quote": "Hammers Field Hockey provides high-level, year-round opportunities for athletes to accelerate their development through Travel Teams, Rec Leagues and Skills Training."
+        },
+        {
+          "url": "https://hammersfh.org/",
+          "quote": "fields competitive travel teams for Girls from U8 to U19 (Ages 7-19)"
+        }
+      ]
+    },
+    {
+      "slug": "hartford-havoc",
+      "name": "Hartford Havoc",
+      "state": "CT",
+      "usafh": [
+        "Hartford Havoc",
+        "Hartford Havoc Field Hockey Club LLC"
+      ],
+      "match": [
+        "hartford havoc",
+        "hhfhc"
+      ],
+      "region": "Farmington, Conn.",
+      "website": "https://hartfordhavocfhc.com/",
+      "evidence": [
+        {
+          "url": "https://nfhca.sportsrecruits.com/organization/hartford_havoc_field_hockey_club",
+          "quote": "Location: Farmington, Connecticut"
+        },
+        {
+          "url": "https://hartfordhavocfhc.com/",
+          "quote": "HAVOC FIELD HOCKEY CLUB"
+        },
+        {
+          "url": "https://nfhca.sportsrecruits.com/organization/hartford_havoc_field_hockey_club",
+          "quote": "hartfordhavocfhc.com/"
+        },
+        {
+          "url": "https://hartfordhavocfhc.com/",
+          "quote": "Hartford Havoc Field Hockey Club"
+        }
+      ]
+    },
+    {
+      "slug": "hayward-hawks",
+      "name": "Hayward Hawks",
+      "match": [
+        "hayward hawks"
+      ],
+      "region": "Fremont, Calif.",
+      "california": true,
+      "norCal": true,
+      "siteClub": "hayward-hawks",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/november/26/festival/clubs",
+          "quote": "U-12 Teams … Hayward Hawks"
+        },
+        {
+          "url": "https://haywardhawksfhc.playbookapi.com/programs/register/",
+          "quote": "Hayward Hawks U12 Fall season."
+        }
+      ]
+    },
+    {
+      "slug": "hb-field-hockey",
+      "name": "HB Field Hockey",
+      "match": [
+        "hb field hockey"
+      ]
+    },
+    {
+      "slug": "hereford",
+      "name": "Hereford Hockey Club",
+      "state": "MD",
+      "usafh": [
+        "Hereford Hockey Club"
+      ],
+      "match": [
+        "hereford"
+      ]
+    },
+    {
+      "slug": "high-styx",
+      "name": "High Styx Field Hockey",
+      "ratingName": "High Styx",
+      "state": "PA",
+      "usafh": [
+        "High Styx"
+      ],
+      "match": [
+        "high styx"
+      ],
+      "region": "Bernville, Pa.",
+      "website": "https://www.highstyx.com/",
+      "description": "Berks County, Pa., club holding tryouts for U10 through U19 teams and running spring skills sessions and a Sunday spring outdoor league.",
+      "evidence": [
+        {
+          "url": "https://www.highstyx.com/",
+          "quote": "Try-Outs will be held JUNE 2nd for U10, U12, U14 and JUNE 3rd for U16 & U19 @ O’Pake Field House in Kutztown, PA."
+        },
+        {
+          "url": "https://www.highstyx.com/",
+          "quote": "We are very excited to announce a brand-new opportunity for athletes in and around Berks County — the Sunday Spring Outdoor League,"
+        },
+        {
+          "url": "https://nyaa.teamsnapsites.com/?p=1007",
+          "quote": "High Styx Field Hockey 199 Scull Hill Loop Bernville, PA 19506"
+        },
+        {
+          "url": "https://nyaa.teamsnapsites.com/?p=1007",
+          "quote": "High Styx's mission is to provide year-round field hockey training for the serious student athlete."
+        }
+      ]
+    },
+    {
+      "slug": "high-voltage",
+      "name": "High Voltage Field Hockey Club",
+      "ratingName": "High Voltage",
+      "state": "VA",
+      "usafh": [
+        "High Voltage"
+      ],
+      "match": [
+        "high voltage"
+      ],
+      "region": "Fredericksburg, Va.",
+      "website": "https://highvoltagefieldhockey.org/",
+      "description": "Year-round travel club, re-launched in 2007, whose tryout-selected indoor and outdoor teams compete across the mid-Atlantic region.",
+      "evidence": [
+        {
+          "url": "https://highvoltagefieldhockey.org/about-high-voltage",
+          "quote": "High Voltage (HV) is an elite travel field hockey club. Players try out and are selected for seasonal, indoor or outdoor teams. These teams play in high-level competitions across the mid-Atlantic region."
+        },
+        {
+          "url": "https://highvoltagefieldhockey.org/",
+          "quote": "Shooting Star Practice Schedule"
+        },
+        {
+          "url": "https://highvoltagefieldhockey.org/about-high-voltage/president-robin-woodie",
+          "quote": "In 1999, Coach Woodie founded High Voltage Field Hockey as a premier Festival team, and was the driving force in bringing the team to Fredericksburg and helping create a year-round, elite, travel field hockey club."
+        }
+      ]
+    },
+    {
+      "slug": "highland",
+      "name": "Highland Field Hockey",
+      "match": [
+        "highland"
+      ]
+    },
+    {
+      "slug": "horizon",
+      "name": "Horizon Field Hockey Club",
+      "ratingName": "Horizon",
+      "aliases": [
+        "horizon-fhc"
+      ],
+      "state": "PA",
+      "usafh": [
+        "Horizon"
+      ],
+      "match": [
+        "horizon"
+      ],
+      "region": "Wallingford, Pa.",
+      "website": "https://horizonfhc.com/",
+      "description": "Club founded in 2004 offering year-round indoor and outdoor training for girls ages 8 through 18 in the Philadelphia suburbs.",
+      "evidence": [
+        {
+          "url": "https://horizonfhc.com/",
+          "quote": "Horizon Field Hockey Club trains athletes in Wallingford, Pennsylvania and across the Philadelphia suburbs."
+        },
+        {
+          "url": "https://horizonfhc.com/",
+          "quote": "Competitive and fun field hockey training for girls ages 8 through 18, indoors and outdoors, all year round."
+        },
+        {
+          "url": "https://horizonfhc.com/about-us/championships/",
+          "quote": "U16 Flash, 2019"
+        }
+      ]
+    },
+    {
+      "slug": "houston-velocity",
+      "name": "Houston Velocity",
+      "state": "TX",
+      "match": [
+        "houston velocity"
+      ]
+    },
+    {
+      "slug": "htc-ca",
+      "name": "HTC CA",
+      "ratingName": "HTC-CA",
+      "state": "CA",
+      "usafh": [
+        "HTC - CA",
+        "HTC-CA"
+      ],
+      "match": [
+        "htc ca",
+        "htc-ca",
+        "htc - ca",
+        "htc california"
+      ],
+      "note": "Not HTC FHC (Conn.): two clubs (festival-clubs.json keeps them apart too).",
+      "region": "San Diego, Calif.",
+      "california": true,
+      "siteClub": "htc",
+      "description": "HTC's California program, with club and tryout-only High Performance training at The Bishop's School in La Jolla and in Chula Vista.",
+      "evidence": [
+        {
+          "url": "https://www.htcfieldhockey.com/events/national-hockey-festival-2026-east-coast-teams/",
+          "quote": "There will be a choice between “HTC – U16” or “HTC CA – U19”."
+        },
+        {
+          "url": "https://www.htcfieldhockey.com/events/national-hockey-festival-2026-west-coast-teams/",
+          "quote": "National Hockey Festival 2026 – WEST COAST TEAMS"
+        },
+        {
+          "url": "https://www.htcfieldhockey.com/club/",
+          "quote": "HTC San Diego Chula Vista Elite Athlete Training Center 2800 Olympic Parkway Chula Vista, CA 92915"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/november/26/festival/clubs",
+          "quote": "U-19 Teams … HTC CA"
+        },
+        {
+          "url": "https://www.htcfieldhockey.com/club/springseason2026/",
+          "quote": "Winter Venue The Bishop’s School 7607 La Jolla Blvd La Jolla, CA"
+        },
+        {
+          "url": "https://www.htcfieldhockey.com/club/hpwinterseason2026/",
+          "quote": "High Performance requires a tryout and invitation in order to participate."
+        }
+      ]
+    },
+    {
+      "slug": "htc-fhc",
+      "name": "HTC",
+      "ratingName": "HTC FHC",
+      "aliases": [
+        "htc"
+      ],
+      "state": "CT",
+      "usafh": [
+        "HTC FHC"
+      ],
+      "match": [
+        "htc"
+      ],
+      "note": "A bare \"HTC\" is the Connecticut club: USA Field Hockey gives HTC FHC the 2026 Festival U-16 place and the Region 4 places \"HTC\" took.",
+      "region": "Madison, Conn.",
+      "siteClub": "htc",
+      "website": "https://www.htcfieldhockey.com/",
+      "description": "HTC Field Hockey Club, short for \"Hear The Cheers,\" runs club teams, clinics, camps and tournaments in Connecticut and Massachusetts, plus a California program.",
+      "evidence": [
+        {
+          "url": "https://www.htcfieldhockey.com/events/national-hockey-festival-2026-east-coast-teams/",
+          "quote": "There will be a choice between “HTC – U16” or “HTC CA – U19”."
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/november/26/festival/clubs",
+          "quote": "U-16 Teams … HTC"
+        },
+        {
+          "url": "https://www.htcfieldhockey.com/contact-us/",
+          "quote": "30 Eastwood Drive\nMadison, CT 06443"
+        },
+        {
+          "url": "https://www.htcfieldhockey.com/",
+          "quote": "Our Club offers the dedicated athlete the opportunity to develop their field hockey and life skills through various activities including:\nClub Teams\nField Hockey Camps\nField Hockey Tournaments\nShowcases/Clinics"
+        },
+        {
+          "url": "https://www.htcfieldhockey.com/",
+          "quote": "s club finder lists \"HTC Field Hockey Club (226354)\", State: Connecticut, Website: www.HTCfieldhockey.com. The club"
+        }
+      ]
+    },
+    {
+      "slug": "hudson-valley",
+      "name": "Hudson Valley",
+      "match": [
+        "hudson valley"
+      ],
+      "region": "New York",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Hudson Valley Green Hudson Valley NY"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Hudson Valley White Hudson Valley NY"
+        },
+        {
+          "url": "https://nfhca.sportsrecruits.com/organization/hudson_valley_field_hockey_club",
+          "quote": "Teams Hudson Valley U16"
+        }
+      ]
+    },
+    {
+      "slug": "husel",
+      "name": "HUSEL Field Hockey",
+      "match": [
+        "husel"
+      ]
+    },
+    {
+      "slug": "hymax",
+      "name": "Hymax Field Hockey",
+      "ratingName": "Hymax Field Hockey Club",
+      "aliases": [
+        "hymax-field-hockey"
+      ],
+      "state": "MD",
+      "usafh": [
+        "Hymax",
+        "Hymax FHC",
+        "Hymax Field Hockey Club"
+      ],
+      "match": [
+        "hymax"
+      ],
+      "region": "Baltimore, Md.",
+      "website": "https://hymaxfieldhockey.com/",
+      "description": "Baltimore County program offering skill clinics, private lessons and team training for players U10 through U19.",
+      "evidence": [
+        {
+          "url": "https://hymaxfieldhockey.com/",
+          "quote": "Baltimore, MD U10-U19 Coaching all skill levels and helping athletes navigate the college recruiting process"
+        },
+        {
+          "url": "https://hymaxfieldhockey.com/",
+          "quote": "From skill clinics and private lessons to team training sessions, Hymax Hockey gives players the opportunity to learn, improve, and thrive on the field."
+        }
+      ]
+    },
+    {
+      "slug": "ifhck",
+      "name": "IFHCK",
+      "state": "KY",
+      "usafh": [
+        "IFHCK"
+      ],
+      "match": [
+        "ifhck"
+      ],
+      "region": "Louisville, Ky.",
+      "website": "https://ifhckfieldhockey.com/",
+      "description": "A Louisville club offering travel and non-travel programs, small-group lessons and tournaments for players from U8 through U19.",
+      "evidence": [
+        {
+          "url": "https://ifhckfieldhockey.com/about-us",
+          "quote": "600 N. English Station Road Louisville, KY 40223"
+        },
+        {
+          "url": "https://ifhckfieldhockey.com/about-us",
+          "quote": "We provide comprehensive development from U8 through U19"
+        },
+        {
+          "url": "https://ifhckfieldhockey.com/",
+          "quote": "IFHCK (225503)"
+        }
+      ]
+    },
+    {
+      "slug": "ignite",
+      "name": "Ignite",
+      "ratingName": "Ignite Field Hockey",
+      "match": [
+        "ignite"
+      ],
+      "region": "Prince George, Va.",
+      "evidence": [
+        {
+          "url": "https://www.activekids.com/prince-george-va/hockey/field-hockey-classes/girls-fall-travel-field-hockey-grades-2-7-2025",
+          "quote": "2025 Girls Fall Travel Field Hockey (Grades 2 - 7)"
+        }
+      ]
+    },
+    {
+      "slug": "infinity-sports",
+      "name": "Infinity Sports",
+      "state": "CA",
+      "usafh": [
+        "Infinity Sports"
+      ],
+      "match": [
+        "infinity"
+      ]
+    },
+    {
+      "slug": "irondequoit-fury",
+      "name": "Irondequoit Fury",
+      "state": "NY",
+      "match": [
+        "irondequoit"
+      ]
+    },
+    {
+      "slug": "jackals",
+      "name": "Jackals",
+      "match": [
+        "jackals"
+      ]
+    },
+    {
+      "slug": "james-vick-dragons",
+      "name": "James Vick Foundation Dragons",
+      "state": "CT",
+      "usafh": [
+        "James Vick Foundation Dragons"
+      ],
+      "match": [
+        "james vick"
+      ]
+    },
+    {
+      "slug": "jersey-intensity",
+      "name": "Jersey Intensity Field Hockey",
+      "ratingName": "Jersey Intensity",
+      "state": "NJ",
+      "usafh": [
+        "Jersey Intensity",
+        "Jersey Intensity FH"
+      ],
+      "match": [
+        "jersey intensity",
+        "jersey int",
+        "jifh"
+      ],
+      "region": "New Jersey",
+      "website": "https://www.intensityfieldhockey.com/",
+      "description": "Year-round program for middle and high school players offering leagues, camps, clinics and semi-private lessons.",
+      "evidence": [
+        {
+          "url": "https://www.intensityfieldhockey.com/",
+          "quote": "The Jersey Intensity Field Hockey mission is to increase the overall skill level of play in middle school and high school athletes. We provide top level coaching year-round to players of all ages and abilities. Programs consist of leagues, camps, clinics, semi-private lessons"
+        },
+        {
+          "url": "https://www.intensityfieldhockey.com/",
+          "quote": "U14/U16/U19 Shooting Star Showcase Trials Sunday, September 13th, 2026"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Jersey Intensity Black Jersey Intensity Field Hockey NJ"
+        },
+        {
+          "url": "https://www.intensityfieldhockey.com/news_article/show/994267?referrer_id=2687933",
+          "quote": "Maria Gatta Fields, Oceanport, 280-286 Port Au Peck Ave, Oceanport, NJ 07757"
+        },
+        {
+          "url": "https://www.intensityfieldhockey.com/news_article/show/939212?referrer_id=2687933",
+          "quote": "Trials for our outdoor showcase teams attending the Shooting Star Tournament in Richmond, VA Nov. 27-29"
+        }
+      ]
+    },
+    {
+      "slug": "jhs",
+      "name": "JHS FHC",
+      "match": [
+        "jhs"
+      ]
+    },
+    {
+      "slug": "key-biscayne",
+      "name": "Key Biscayne Field Hockey",
+      "aliases": [
+        "key-biscayne-field-hockey"
+      ],
+      "state": "FL",
+      "usafh": [
+        "Key Biscayne Field Hockey"
+      ],
+      "match": [
+        "key biscayne"
+      ],
+      "region": "Key Biscayne, Fla.",
+      "website": "https://keybiscayne.fl.gov/parks_recreation/athletics/field_hockey.php",
+      "description": "Offers teams for boys and girls ages 4-18, including traveling squads from U12 to U19, through the Village of Key Biscayne's athletics program.",
+      "evidence": [
+        {
+          "url": "https://usafieldhockey.sport80.com/public/widget/1",
+          "quote": "Key Biscayne Field Hockey (226175) ... State: Florida"
+        },
+        {
+          "url": "https://keybiscayne.fl.gov/parks_recreation/athletics/field_hockey.php",
+          "quote": "Field Hockey 2026 For more information please contact KBFieldHockey@gmail.com Ages Boys & Girls ages 4-18"
+        },
+        {
+          "url": "https://keybiscayne.fl.gov/parks_recreation/athletics/field_hockey.php",
+          "quote": "U12 Born between August 1, 2014 & July 31, 2016 Traveling"
+        },
+        {
+          "url": "https://keybiscayne.fl.gov/parks_recreation/athletics/field_hockey.php",
+          "quote": "U19 Born between August 1, 2008 & July 31, 2010 Traveling"
+        }
+      ]
+    },
+    {
+      "slug": "knights-fhc",
+      "name": "Knights FHC",
+      "state": "CA",
+      "usafh": [
+        "Knights FHC"
+      ],
+      "match": [
+        "knights"
+      ],
+      "note": "Not Mid-Jersey Knights."
+    },
+    {
+      "slug": "koa-sports",
+      "name": "KOA Sports",
+      "state": "MD",
+      "usafh": [
+        "KOA Sports"
+      ],
+      "match": [
+        "koa"
+      ]
+    },
+    {
+      "slug": "krossfire",
+      "name": "Krossfire",
+      "state": "NJ",
+      "usafh": [
+        "Krossfire"
+      ],
+      "match": [
+        "krossfire"
+      ],
+      "region": "Pitman and Woodbury, N.J.",
+      "website": "https://www.krossfirefhc.org/",
+      "evidence": [
+        {
+          "url": "https://sites.google.com/view/krossfirefhc/tournament-faq/training-locations",
+          "quote": "614 Lambs Rd, Pitman, NJ 08071"
+        },
+        {
+          "url": "https://www.krossfirefhc.org/",
+          "quote": "Welcome to Krossfire FHC, where passion for field hockey meets unparalleled dedication to high-level training and collegiate recruitment."
+        },
+        {
+          "url": "https://sites.google.com/view/krossfirefhc/tournament-faq",
+          "quote": "Scroll and find the Krossfire team(s) and click the + sign to the right of the team(s)"
+        },
+        {
+          "url": "https://sites.google.com/view/krossfirefhc/tournament-faq",
+          "quote": "Shooting Stars U16/U19 11v11"
+        },
+        {
+          "url": "https://sites.google.com/view/krossfirefhc/tournament-faq/training-locations",
+          "quote": "Gloucester County YMCA Stewart Park, 235 E. Red Bank Ave. , Woodbury , NJ"
+        },
+        {
+          "url": "https://sites.google.com/view/krossfirefhc/tournament-faq",
+          "quote": "Shooting Stars U16/U19 11v11 River City Sportsplex 13030 Genito Road Midlothian, VA 23112"
+        }
+      ]
+    },
+    {
+      "slug": "legacy-academy",
+      "name": "Legacy Academy",
+      "state": "Canada",
+      "usafh": [
+        "Legacy Academy"
+      ],
+      "match": [
+        "legacy academy"
+      ],
+      "region": "Calgary, Alberta",
+      "website": "https://www.legacyacademysports.com/",
+      "description": "A Calgary field hockey academy focused on long-term athlete development, running training programs with the University of Calgary Dinos and travel tournaments.",
+      "evidence": [
+        {
+          "url": "https://www.legacyacademysports.com/",
+          "quote": "Field Hockey Academy | Legacy Academy | Calgary"
+        },
+        {
+          "url": "https://www.legacyacademysports.com/",
+          "quote": "This fall, Legacy Academy and the University of Calgary Dinos are coming together"
+        },
+        {
+          "url": "https://www.legacyacademysports.com/",
+          "quote": "Legacy Academy"
+        }
+      ]
+    },
+    {
+      "slug": "lone-star",
+      "name": "Lonestar",
+      "ratingName": "Lone Star FHC",
+      "aliases": [
+        "lonestar"
+      ],
+      "state": "TX",
+      "usafh": [
+        "Lone Star",
+        "Lone Star FHC"
+      ],
+      "match": [
+        "lone star",
+        "lonestar"
+      ],
+      "region": "Austin, Texas",
+      "website": "https://www.lonestarfhc.com/",
+      "description": "A Texas youth club training players from age 5 in Austin, Dallas and Fort Worth, with travel teams from U14 through U19.",
+      "evidence": [
+        {
+          "url": "https://www.lonestarfhc.com/",
+          "quote": "© 2026 Lonestar Field Hockey Club · Austin, Texas"
+        },
+        {
+          "url": "https://www.lonestarfhc.com/",
+          "quote": "training young athletes from age five in Austin, Dallas, and Fort Worth."
+        },
+        {
+          "url": "https://www.lonestarfhc.com/",
+          "quote": "Lone Star FHC (235395)"
+        }
+      ]
+    },
+    {
+      "slug": "long-island",
+      "name": "Long Island",
+      "match": [
+        "long island"
+      ]
+    },
+    {
+      "slug": "louisville-magic",
+      "name": "Louisville Magic",
+      "state": "KY",
+      "usafh": [
+        "Louisville Magic",
+        "Louisville Magic FHC"
+      ],
+      "match": [
+        "louisville magic"
+      ]
+    },
+    {
+      "slug": "maine-rapids",
+      "name": "Maine Rapids",
+      "state": "ME",
+      "match": [
+        "maine rapids"
+      ]
+    },
+    {
+      "slug": "maine-styx",
+      "name": "STYX",
+      "ratingName": "Maine Styx",
+      "aliases": [
+        "styx"
+      ],
+      "state": "ME",
+      "usafh": [
+        "MAINE STYX"
+      ],
+      "match": [
+        "maine styx"
+      ],
+      "region": "Maine",
+      "website": "https://www.mainestyx.com/",
+      "evidence": [
+        {
+          "url": "https://nfhca.sportsrecruits.com/organization/MaineStyxFieldHockey",
+          "quote": "Maine Styx Field Hockey- Videos Quick Facts Teams"
+        },
+        {
+          "url": "https://nfhca.sportsrecruits.com/organization/MaineStyxFieldHockey",
+          "quote": "14 Competition Team"
+        },
+        {
+          "url": "https://www.mainestyx.com/abouttheclub",
+          "quote": "MAINE STYX Field Hockey's home base is out of Portland Maine but offers programs in pockets all across Maine."
+        }
+      ]
+    },
+    {
+      "slug": "majestx",
+      "name": "Majestx",
+      "state": "MD",
+      "usafh": [
+        "Majestx"
+      ],
+      "match": [
+        "majestx"
+      ]
+    },
+    {
+      "slug": "marabona",
+      "name": "Marabona Field Hockey",
+      "state": "CT",
+      "usafh": [
+        "Marabona Field Hockey"
+      ],
+      "match": [
+        "marabona"
+      ]
+    },
+    {
+      "slug": "marojoka",
+      "name": "Marojoka",
+      "ratingName": "Marojoka HC",
+      "state": "PA",
+      "usafh": [
+        "Marojoka",
+        "Marojoka HC"
+      ],
+      "match": [
+        "marojoka"
+      ],
+      "region": "Catasauqua, Pa.",
+      "website": "https://www.marojoka.org",
+      "evidence": [
+        {
+          "url": "https://marojoka.org/",
+          "quote": "Marojoka Hockey Club Inc. PO Box 213 Catasauqua, PA 18032"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Marojoka Aqua Marojoka Hockey Club PA"
+        },
+        {
+          "url": "https://marojoka.org/",
+          "quote": "Since 1992 the Marojoka Hockey Club has provided the opportunity to learn the skills and tactics needed to be a successful player."
+        }
+      ]
+    },
+    {
+      "slug": "maryland-legacy",
+      "name": "Maryland Legacy Field Hockey",
+      "ratingName": "Maryland Legacy",
+      "state": "MD",
+      "usafh": [
+        "Maryland Legacy"
+      ],
+      "match": [
+        "maryland legacy",
+        "md legacy"
+      ],
+      "region": "Frederick, Md.",
+      "website": "https://www.marylandlegacyfieldhockey.com/",
+      "description": "Youth field hockey program for kindergarten through 12th grade in Frederick County, offering outdoor programs for beginners and experienced players.",
+      "evidence": [
+        {
+          "url": "https://www.marylandlegacyfieldhockey.com/",
+          "quote": "Maryland Legacy Field Hockey is a BRAND NEW youth field hockey program (K - 12th) in Frederick County, MD."
+        },
+        {
+          "url": "https://www.marylandlegacyfieldhockey.com/",
+          "quote": "Frederick, MD"
+        },
+        {
+          "url": "https://www.marylandlegacyfieldhockey.com/",
+          "quote": "Whether you’re a beginner or an experienced player, we have the perfect program to challenge your game!"
+        }
+      ]
+    },
+    {
+      "slug": "mayhem",
+      "name": "Mayhem (Main Line Field Hockey Club)",
+      "ratingName": "Main Line (Mayhem)",
+      "aliases": [
+        "main-line-mayhem"
+      ],
+      "state": "PA",
+      "usafh": [
+        "Main Line (Mayhem)"
+      ],
+      "match": [
+        "mayhem",
+        "main line"
+      ],
+      "region": "Conshohocken, Pa.",
+      "website": "https://www.mainlinefieldhockey.com/",
+      "description": "Main Line club for young women running fall, winter and spring travel teams, plus leagues, clinics, camps and recruiting programs.",
+      "evidence": [
+        {
+          "url": "https://field-hockey.travelsports.com/clubs/main-line-mayhem-field-hockey-club",
+          "quote": "Main Line Mayhem Field Hockey Club - Field Hockey Club in Conshohocken, PA"
+        },
+        {
+          "url": "https://field-hockey.travelsports.com/clubs/main-line-mayhem-field-hockey-club",
+          "quote": "The club field hockey year spans from October to May, and it is built around the fall, winter and spring travel team seasons."
+        },
+        {
+          "url": "https://www.mainlinefieldhockey.com/",
+          "quote": "MAYHEM is more than a field hockey club; it is a MOVEMENT dedicated to unleashing the full potential of young women."
+        },
+        {
+          "url": "https://www.mainlinefieldhockey.com/",
+          "quote": "THANKSGIVING SHOOTING STAR TOURNAMENT ROSTERS!"
+        }
+      ]
+    },
+    {
+      "slug": "md-rebels",
+      "name": "MD Rebels",
+      "state": "MD",
+      "match": [
+        "md rebels"
+      ]
+    },
+    {
+      "slug": "meerkats",
+      "name": "Meerkats",
+      "match": [
+        "meerkats"
+      ],
+      "region": "Miami, Fla.",
+      "website": "https://www.meerkatsfieldhockey.org/",
+      "description": "A Miami club offering field hockey for girls ages 5 to 18, boys ages 5 to 13, and adult women.",
+      "evidence": [
+        {
+          "url": "https://www.meerkatsfieldhockey.org/",
+          "quote": "Meerkats Field Hockey Club Miami"
+        },
+        {
+          "url": "https://www.meerkatsfieldhockey.org/",
+          "quote": "GIRLS 5 to 18 years old ... BOYS 5 to 13 years old ... ADULTS Women 19+ years old"
+        },
+        {
+          "url": "https://www.meerkatsfieldhockey.org/",
+          "quote": "Meerkats Field Hockey (229207)"
+        }
+      ]
+    },
+    {
+      "slug": "metro-hc",
+      "name": "Metro HC",
+      "state": "VA",
+      "usafh": [
+        "Metro HC"
+      ],
+      "match": [
+        "metro hc"
+      ],
+      "note": "USA Field Hockey lists Metro HC under Virginia at U-14 and U-16 and D.C. at U-19."
+    },
+    {
+      "slug": "mid-jersey-knights",
+      "name": "Mid-Jersey Knights FHC",
+      "ratingName": "Mid-Jersey Knights",
+      "state": "NJ",
+      "usafh": [
+        "Mid-Jersey Knights"
+      ],
+      "match": [
+        "mid-jersey knights",
+        "mid jersey knights",
+        "mjk"
+      ],
+      "region": "New Jersey",
+      "website": "https://www.knightsfhc.com/",
+      "description": "A central New Jersey club run by Rutgers University coaches, offering training and tournament teams for boys and girls ages 4 to 19.",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Mid-Jersey Knights Scarlett Mid-Jersey Knights NJ"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Mid-Jersey Knights Black Mid-Jersey Knights NJ"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Mid-Jersey Knights Mid-Jersey Knights NJ"
+        },
+        {
+          "url": "https://www.knightsfhc.com/",
+          "quote": "WELCOME TO MID-JERSEY KNIGHTS FIELD HOCKEY CLUB"
+        },
+        {
+          "url": "https://www.knightsfhc.com/directions.html",
+          "quote": "Outdoor AstroTurf Bauer Track and Field Complex Hospital Road Piscataway, NJ"
+        },
+        {
+          "url": "https://www.knightsfhc.com/",
+          "quote": "All sessions are open to any and all 4-19 year olds, boys and girls, regardless of club affiliation."
+        },
+        {
+          "url": "https://www.knightsfhc.com/",
+          "quote": "Mid Jersey Knights (229320)"
+        }
+      ]
+    },
+    {
+      "slug": "myto",
+      "name": "Myto",
+      "match": [
+        "myto"
+      ],
+      "region": "San Diego, Calif.",
+      "california": true,
+      "siteClub": "myto",
+      "website": "https://mytofieldhockey.com/",
+      "description": "San Diego County nonprofit club offering year-round competitive field hockey in three regions of the county.",
+      "evidence": [
+        {
+          "url": "https://mytofieldhockey.com/",
+          "quote": "A non-profit field hockey club serving San Diego County"
+        },
+        {
+          "url": "https://mytofieldhockey.com/",
+          "quote": "Myto Field Hockey is a 501(c)(3) nonprofit organization in San Diego, dedicated to promoting and growing the sport of field hockey."
+        },
+        {
+          "url": "https://mytofieldhockey.com/about/",
+          "quote": "Myto’s Mission is to provide year round competitive field hockey playing opportunities in San Diego, at an affordable cost."
+        },
+        {
+          "url": "https://mytofieldhockey.com/about/",
+          "quote": "Myto is excited to offer three regions in San Diego County!"
+        }
+      ]
+    },
+    {
+      "slug": "nepa-force",
+      "name": "NEPA Force",
+      "state": "PA",
+      "match": [
+        "nepa force"
+      ]
+    },
+    {
+      "slug": "new-england-stars",
+      "name": "New England Stars Field Hockey Club",
+      "ratingName": "New England Stars Field Hockey",
+      "aliases": [
+        "ne-stars"
+      ],
+      "state": "MA",
+      "usafh": [
+        "New England Stars Field Hockey"
+      ],
+      "match": [
+        "new england stars",
+        "ne stars"
+      ],
+      "region": "Norton, Mass.",
+      "website": "https://www.nestarsfieldhockey.com/",
+      "description": "Youth club for athletes ages 8 to 18, with over 120 players, offering skill training, competitive leagues and showcase tournaments.",
+      "evidence": [
+        {
+          "url": "https://www.nestarsfieldhockey.com/",
+          "quote": "The New England Stars Field Hockey Club is a premier youth program dedicated to developing athletes ages 8 to 18 in a supportive, competitive, and fun environment. With over 120 players across the region,"
+        },
+        {
+          "url": "https://www.nestarsfieldhockey.com/",
+          "quote": "they are given opportunities to participate in competitive leagues and showcase tournaments"
+        },
+        {
+          "url": "https://www.nestarsfieldhockey.com/contact",
+          "quote": "MAILING ADDRESS: P.O. BOX 1026 Norton, MA 02766"
+        }
+      ]
+    },
+    {
+      "slug": "new-heights",
+      "name": "New Heights",
+      "state": "NJ",
+      "usafh": [
+        "New Heights"
+      ],
+      "match": [
+        "new heights"
+      ],
+      "region": "Chatham, N.J.",
+      "website": "https://newheightsfieldhockey.com/",
+      "description": "A New Jersey club running clinics, skill training, leagues and travel teams for field hockey players of all ages and abilities.",
+      "evidence": [
+        {
+          "url": "https://newheightsfieldhockey.com/",
+          "quote": "ADDRESS: P.O. BOX 567 CHATHAM, NJ 07928"
+        },
+        {
+          "url": "https://newheightsfieldhockey.com/about-us/",
+          "quote": "Through our clinics, skill-specific training, leagues, and travel teams, we empower individuals to reach their full potential on and off the field."
+        },
+        {
+          "url": "https://newheightsfieldhockey.com/",
+          "quote": "NEW HEIGHTS FIELD HOCKEY"
+        }
+      ]
+    },
+    {
+      "slug": "new-jersey-spartans",
+      "name": "New Jersey Spartans FHC",
+      "match": [
+        "new jersey spartans"
+      ]
+    },
+    {
+      "slug": "new-jersey-starz",
+      "name": "NJ Starz Field Hockey Academy",
+      "ratingName": "New Jersey Starz",
+      "aliases": [
+        "nj-starz"
+      ],
+      "state": "NJ",
+      "usafh": [
+        "New Jersey Starz"
+      ],
+      "match": [
+        "nj starz",
+        "new jersey starz"
+      ],
+      "region": "Township of Washington, N.J.",
+      "website": "https://njstarz.com/",
+      "description": "Field hockey academy founded in 2016 with indoor and outdoor courts and fields, running club teams that play national tournaments.",
+      "evidence": [
+        {
+          "url": "https://njstarz.com/",
+          "quote": "Since our founding in 2016, NJ Starz Field Hockey Academy has served the sports and recreation needs of athletes and families. With both indoor and outdoor courts and fields,"
+        },
+        {
+          "url": "https://njstarz.com/",
+          "quote": "Shooting Star Thanksgiving Tournament 2026 - Fall 2026"
+        },
+        {
+          "url": "https://njstarz.com/content/2/About-Us",
+          "quote": "Get in Touch njstarzfh@gmail.com 908-310-6297 Township of Washington, NJ 07882, USA"
+        },
+        {
+          "url": "https://njstarz.com/",
+          "quote": "Program registration includes multiple weeknight practices held at Warren Hills Regional High School (dates TBA)."
+        }
+      ]
+    },
+    {
+      "slug": "new-york-elite",
+      "name": "New York Elite",
+      "ratingName": "New York Elite Field Hockey",
+      "state": "NY",
+      "usafh": [
+        "New York Elite",
+        "New York Elite Field Hockey"
+      ],
+      "match": [
+        "new york elite"
+      ],
+      "region": "Bayport, N.Y.",
+      "website": "https://www.newyorkelitefieldhockey.com/",
+      "description": "A Long Island field hockey travel club, affiliated with USA Field Hockey, with spring and winter teams from U10 through U19.",
+      "evidence": [
+        {
+          "url": "https://www.newyorkelitefieldhockey.com/contact",
+          "quote": "newyorkelitefieldhockey@gmail.com Bayport, NY 11715"
+        },
+        {
+          "url": "https://www.newyorkelitefieldhockey.com/",
+          "quote": "A Long Island, New York based field hockey travel club affiliated with USA Field Hockey."
+        },
+        {
+          "url": "https://www.newyorkelitefieldhockey.com/",
+          "quote": "New York Elite Field Hockey"
+        }
+      ]
+    },
+    {
+      "slug": "new-york-hc",
+      "name": "New York H.C.",
+      "state": "NY",
+      "usafh": [
+        "New York H.C."
+      ],
+      "match": [
+        "new york h.c."
+      ],
+      "region": "Westchester and Fairfield counties",
+      "website": "https://www.newyorkhockeyclub.com/",
+      "description": "Trains U12 through U19 field hockey players in Westchester and Fairfield counties through practice sessions and tournament play.",
+      "evidence": [
+        {
+          "url": "https://www.newyorkhockeyclub.com/",
+          "quote": "Based in Westchester and Fairfield Counties, we develop U12–U19 field hockey players through high-level training, competitive tournament play, and a strong team culture."
+        },
+        {
+          "url": "https://www.newyorkhockeyclub.com/",
+          "quote": "New York H.C. was built for athletes who love the game"
+        }
+      ]
+    },
+    {
+      "slug": "next-level-md",
+      "name": "Next Level",
+      "ratingName": "Next Level (MD)",
+      "aliases": [
+        "next-level"
+      ],
+      "state": "MD",
+      "usafh": [
+        "Next Level (MD)"
+      ],
+      "match": [
+        "next level md",
+        "next level"
+      ],
+      "note": "A Next Level team not marked PA is the Maryland club's: at Shooting Star 2025, Sunshine 2026 and Shooting Star 2026, where both clubs played, every Pennsylvania team says \"PA\" (\"Next Level-PA U14\" won Sunshine's U-14 flight 1, which USA Field Hockey credits to Next Level (PA)).",
+      "region": "Kensington, Md.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2025/June/24/ncc/qualified-teams",
+          "quote": "Next Level MD Kensington, Md. 7"
+        },
+        {
+          "url": "https://usafieldhockey.com/events/2024/june/22/ncc/qualified-teams",
+          "quote": "Next Level MD Kensington, Md. 7"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Next Level U16 Blue Next Level-MD MD"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Next Level U16 Grey Next Level-MD MD"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2022/february/18/nit/wave-assignments.html",
+          "quote": "Next Level U14 Grey"
+        }
+      ]
+    },
+    {
+      "slug": "next-level-pa",
+      "name": "Next Level (PA)",
+      "aliases": [
+        "next-level-fhc-pa"
+      ],
+      "state": "PA",
+      "usafh": [
+        "Next Level (PA)"
+      ],
+      "match": [
+        "next level pa",
+        "next level-pa",
+        "next level (pa)"
+      ],
+      "region": "Lancaster, Pa.",
+      "website": "https://www.nextlevelfieldhockey.com/",
+      "description": "Lancaster County club, established in 2021, whose teams play events including Shooting Star, the Disney Showcase and the National Indoor Tournament.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams",
+          "quote": "Next Level (PA) Lancaster, Pa. 5"
+        },
+        {
+          "url": "https://www.nextlevelfieldhockey.com/",
+          "quote": "Est. 2021 Located in Lancaster, PA"
+        },
+        {
+          "url": "https://www.nextlevelfieldhockey.com/",
+          "quote": "Shooting Star Thanksgiving"
+        }
+      ]
+    },
+    {
+      "slug": "nj-grit",
+      "name": "NJ GRIT Field Hockey Club",
+      "ratingName": "NJ Grit FHC",
+      "state": "NJ",
+      "usafh": [
+        "NJ Grit",
+        "NJ Grit FHC"
+      ],
+      "match": [
+        "nj grit",
+        "njgrit"
+      ],
+      "region": "North Caldwell, N.J.",
+      "website": "https://njgritfieldhockey.com/",
+      "description": "USA Field Hockey-sanctioned club created in 2020, offering national recruiting tournaments, local tournaments, clinics and skill sessions.",
+      "evidence": [
+        {
+          "url": "https://njgritfieldhockey.com/",
+          "quote": "NJ GRIT is a USAFH sanctioned Field Hockey club team that was created in the summer of 2020, where the West Essex Field Hockey team calls its turf home."
+        },
+        {
+          "url": "https://njgritfieldhockey.com/",
+          "quote": "NJ GRIT club will offer athletes and parents many opportunities to improve and develop their game of field hockey, through National recruiting tournaments, local tournaments and clinic and skill offerings."
+        },
+        {
+          "url": "https://njgritfieldhockey.com/",
+          "quote": "NJ GRIT Field Hockey Club North Caldwell, New Jersey, United States"
+        }
+      ]
+    },
+    {
+      "slug": "norcal-impact",
+      "name": "NorCal Impact",
+      "state": "CA",
+      "usafh": [
+        "NorCal Impact"
+      ],
+      "match": [
+        "norcal impact"
+      ],
+      "note": "NorCal Wolves is a NorCal Impact team (data/field-hockey/clubs.json)."
+    },
+    {
+      "slug": "norcal-wolves",
+      "name": "NorCal Wolves",
+      "programOf": "norcal-impact",
+      "match": [
+        "norcal wolves"
+      ],
+      "region": "San Jose, Calif.",
+      "california": true,
+      "norCal": true,
+      "siteClub": "norcal-impact",
+      "description": "A NorCal Impact team; the Bay Area club trains on weekends in San Jose and on Stanford's varsity turf.",
+      "evidence": [
+        {
+          "url": "https://nfhca.sportsrecruits.com/athlete/isabella_alonzo",
+          "quote": "NorCal Wolves, NorCal Impact CLUB"
+        },
+        {
+          "url": "https://norcalimpactfh.weebly.com/club-training.html",
+          "quote": "Archbishop Mitty High School, 5000 Mitty Ave., San Jose, CA 95129"
+        },
+        {
+          "url": "https://norcalimpactfh.weebly.com/club-training.html",
+          "quote": "This year, we will be at Archbishop Mitty High School and the Stanford University Varsity turf. We train on weekends to avoid conflicts with weekly HS sports"
+        }
+      ]
+    },
+    {
+      "slug": "norlanco-stix",
+      "name": "Norlanco Stix",
+      "match": [
+        "norlanco"
+      ]
+    },
+    {
+      "slug": "north-east-elite",
+      "name": "NorthEast Elite Field Hockey Club",
+      "ratingName": "North East Elite",
+      "aliases": [
+        "northeast-elite"
+      ],
+      "state": "NH",
+      "usafh": [
+        "North East Elite"
+      ],
+      "match": [
+        "nee",
+        "north east elite",
+        "northeast elite"
+      ],
+      "region": "Newburyport, Mass.",
+      "website": "https://www.northeastelitefh.com/",
+      "description": "New England club offering training programs for U12-U19 players, seasonal clinics and national showcase tournament opportunities.",
+      "evidence": [
+        {
+          "url": "https://www.northeastelitefh.com/",
+          "quote": "We offer training programs for U12-U19 players, various seasonal clinics, and numerous national showcasing tournament opportunities."
+        },
+        {
+          "url": "https://www.northeastelitefh.com/",
+          "quote": "NEW ENGLAND’S ELITE CLUB FIELD HOCKEY PROGRAM"
+        },
+        {
+          "url": "https://field-hockey.travelsports.com/clubs/northeast-elite-field-hockey-club",
+          "quote": "NorthEast Elite Field Hockey Club - Field Hockey Club in Newburyport, MA"
+        }
+      ]
+    },
+    {
+      "slug": "oklahoma-fhc",
+      "name": "Oklahoma Field Hockey Club",
+      "aliases": [
+        "oklahoma-field-hockey-club"
+      ],
+      "state": "OK",
+      "usafh": [
+        "Oklahoma Field Hockey Club"
+      ],
+      "match": [
+        "oklahoma field hockey",
+        "okfhc",
+        "oklahoma field hockey club"
+      ],
+      "region": "Oklahoma",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/news/2026/july/31/the-growth-of-field-hockey-in-the-hinterlands-of-texas-oklahoma",
+          "quote": "Today, five established youth clubs, Albion Field Hockey Club, Cowtown Field Hockey Club, Lonestar FHC, Oklahoma Field Hockey Club, and Texas Pride, continue to expand opportunities for athletes across the region."
+        },
+        {
+          "url": "https://www.usafieldhockey.com/news/2026/july/31/the-growth-of-field-hockey-in-the-hinterlands-of-texas-oklahoma",
+          "quote": "Oklahoma Field Hockey Club"
+        }
+      ]
+    },
+    {
+      "slug": "omega",
+      "name": "Omega",
+      "state": "NJ",
+      "usafh": [
+        "Omega"
+      ],
+      "match": [
+        "omega"
+      ]
+    },
+    {
+      "slug": "omega-blue",
+      "name": "Omega Blue",
+      "programOf": "omega",
+      "match": [
+        "omega blue"
+      ],
+      "region": "Flemington, N.J.",
+      "website": "https://omegafieldhockeyclub.com/",
+      "evidence": [
+        {
+          "url": "https://omegafieldhockeyclub.com/2026-2027-indoor-winter-season/",
+          "quote": "PRACTICE LOCATIONS All practices are held at Nex Level Sports, Flemington"
+        },
+        {
+          "url": "https://omegafieldhockeyclub.com/2026-2027-indoor-winter-season/",
+          "quote": "LOCATION: Nex Level Arena – 426 Case Blvd, Flemington, NJ 08822"
+        },
+        {
+          "url": "https://omegafieldhockeyclub.com/2026-2027-indoor-winter-season/",
+          "quote": "U16 and U19 Blue Teams will compete in League Play at United Sports."
+        },
+        {
+          "url": "https://omegafieldhockeyclub.com/",
+          "quote": "Welcome to Omega Field Hockey Club"
+        }
+      ]
+    },
+    {
+      "slug": "oranje",
+      "name": "Oranje",
+      "match": [
+        "oranje"
+      ]
+    },
+    {
+      "slug": "owego",
+      "name": "Owego",
+      "state": "NY",
+      "match": [
+        "owego"
+      ]
+    },
+    {
+      "slug": "pa-accelerated",
+      "name": "PA Accelerated",
+      "state": "PA",
+      "match": [
+        "pa accelerated",
+        "paac"
+      ],
+      "note": "Its teams play as \"PAAC\" too: USA Field Hockey’s 2021-22 qualifier assignments list the team \"PAAC TOUGH\" under the club PA Accelerated (archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html)."
+    },
+    {
+      "slug": "pa-power",
+      "name": "PA Power",
+      "state": "PA",
+      "usafh": [
+        "PA Power"
+      ],
+      "match": [
+        "pa power"
+      ]
+    },
+    {
+      "slug": "pa-revolution",
+      "name": "PA Revolution",
+      "state": "PA",
+      "usafh": [
+        "PA Revolution"
+      ],
+      "match": [
+        "pa revolution",
+        "pa revs"
+      ],
+      "region": "Elizabethtown, Pa.",
+      "website": "https://parevsfh.wixsite.com/website",
+      "description": "Pennsylvania youth club that pairs practices and tournaments with community service and leadership activities to develop players as whole people.",
+      "evidence": [
+        {
+          "url": "https://www.carlisleschools.org/athletics/team_websites/field_hockey/field_hockey_resources",
+          "quote": "PA Revolution Club out of Elizabethtown, PA"
+        },
+        {
+          "url": "https://parevsfh.wixsite.com/website",
+          "quote": "We have plans to pursue; not just practice and tournaments, but to work within our community to do some service projects, to give back and to host leadership activities."
+        },
+        {
+          "url": "https://parevsfh.wixsite.com/website",
+          "quote": "PA REVOLUTION FIELD HOCKEY CLUB"
+        }
+      ]
+    },
+    {
+      "slug": "pa-united",
+      "name": "PA United",
+      "state": "PA",
+      "usafh": [
+        "PA United"
+      ],
+      "match": [
+        "pa united"
+      ],
+      "region": "Annville, Pa.",
+      "website": "https://paunitedfh.com",
+      "description": "Central Pennsylvania club with winter, spring and summer programs and small-group training for teams from U10 through U19.",
+      "evidence": [
+        {
+          "url": "https://paunitedfh.com",
+          "quote": "PA United is starting it's 7 th season, and is becoming a High Level Club in the Central Pennsylvania area. All the U10-U19 teams participated in the National Indoor Tournament"
+        },
+        {
+          "url": "https://paunitedfh.com",
+          "quote": "Home Winter Program Spring Program Summer Program Small Group Training"
+        },
+        {
+          "url": "https://paunitedfh.com",
+          "quote": "Our U14, U16 and U19 Team participated in the RCC Tournament and Shooting Star Tournaments the past three years"
+        },
+        {
+          "url": "https://www.paunitedfh.com/winter",
+          "quote": "Practices will be held at our very own, PA United Sports Facility (202 Piper Circle Annville, PA 17003)."
+        },
+        {
+          "url": "https://www.paunitedfh.com/summer",
+          "quote": "Practices will be held at our indoor turf facility, PA United Sports (202 Piper Circle Annville, PA 17003)."
+        }
+      ]
+    },
+    {
+      "slug": "patriot",
+      "name": "Patriot Field Hockey",
+      "aliases": [
+        "patriot-field-hockey"
+      ],
+      "state": "MA",
+      "usafh": [
+        "Patriot FHC",
+        "Patriot Field Hockey"
+      ],
+      "match": [
+        "patriot"
+      ],
+      "region": "Norfolk, Mass.",
+      "website": "https://patriotfh.com",
+      "description": "Southeastern Massachusetts club offering training, tryout-based travel teams and tournaments for athletes of all ages and levels.",
+      "evidence": [
+        {
+          "url": "https://nfhca.sportsrecruits.com/organization/patriotfieldhockey",
+          "quote": "Location: Norfolk, Massachusetts"
+        },
+        {
+          "url": "https://patriotfh.com/tournaments/",
+          "quote": "NOVEMBER 26-NOVEMBER 28 location SHOOTING STAR RICHMOND, VA Ages U10/U12/U14/U16/U19"
+        },
+        {
+          "url": "https://patriotfh.com/",
+          "quote": "Join our premier field hockey organization in Southeastern Massachusetts!"
+        },
+        {
+          "url": "https://patriotfh.com/",
+          "quote": "our programs Train Learn More tryouts Learn More tournaments Learn More"
+        }
+      ]
+    },
+    {
+      "slug": "peak-colorado",
+      "name": "Peak Colorado",
+      "match": [
+        "peak colorado"
+      ]
+    },
+    {
+      "slug": "peak-fh",
+      "name": "Peak FH",
+      "state": "VT",
+      "usafh": [
+        "Peak FH"
+      ],
+      "match": [
+        "peak fh",
+        "peak"
+      ],
+      "note": "Not Peak Colorado.",
+      "region": "Colorado Springs, Colo.",
+      "website": "https://www.peakfieldhockey.com/",
+      "description": "A USA Field Hockey club in Colorado Springs that introduces athletes to the sport and offers skills training, clinics and travel play.",
+      "evidence": [
+        {
+          "url": "https://www.peakfieldhockey.com/",
+          "quote": "2024 USA FIELD HOCKEY BESSANT GROW THE GAME GRANTEE COLORADO SPRINGS, COLORADO"
+        },
+        {
+          "url": "https://www.peakfieldhockey.com/about-us",
+          "quote": "Peak Field Hockey is passionate about growing the game of field hockey in Colorado Springs An official club of USA field hockey focused on: introducing athletes to the sport"
+        },
+        {
+          "url": "https://www.peakfieldhockey.com/",
+          "quote": "Peak Field Hockey"
+        }
+      ]
+    },
+    {
+      "slug": "peninsula",
+      "name": "Peninsula",
+      "ratingName": "Peninsula Field Hockey",
+      "state": "VA",
+      "usafh": [
+        "Peninsula Field Hockey"
+      ],
+      "match": [
+        "peninsula"
+      ],
+      "region": "Hampton Roads, Va.",
+      "website": "https://peninsulafh.com/",
+      "evidence": [
+        {
+          "url": "https://www.sportsengine.com/org/peninsula-youth-field-hockey-association-r3123",
+          "quote": "The PYFHA was founded in 2006 to provide opportunities for competitive field hockey on the peninsula, in the Hampton Roads region of southeastern Virginia."
+        },
+        {
+          "url": "https://www.sportsengine.com/org/peninsula-youth-field-hockey-association-r3123",
+          "quote": "Address 4938 Elizabeth Lane Gloucester, VA 23061"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Peninsula Lightning Peninsula Youth Field Hockey Association VA"
+        },
+        {
+          "url": "https://peninsulafh.com/",
+          "quote": "Peninsula Youth Field Hockey Association"
+        }
+      ]
+    },
+    {
+      "slug": "perfect-performance",
+      "name": "Perfect Performance Mustangs",
+      "match": [
+        "perfect performance"
+      ]
+    },
+    {
+      "slug": "pfhc",
+      "name": "PFHC",
+      "match": [
+        "pfhc"
+      ]
+    },
+    {
+      "slug": "pg-invasion",
+      "name": "PG Invasion",
+      "match": [
+        "pg invasion"
+      ]
+    },
+    {
+      "slug": "philly-hockey-club",
+      "name": "Philly Hockey Club",
+      "state": "PA",
+      "usafh": [
+        "Philly Hockey Club"
+      ],
+      "match": [
+        "philly hockey club",
+        "philly hc"
+      ],
+      "region": "Dublin, Pa.",
+      "website": "https://www.phillyhockeyclub.com",
+      "description": "Suburban Philadelphia club founded in 2012 that coaches boys and girls at youth and adult ages, with indoor and outdoor travel teams.",
+      "evidence": [
+        {
+          "url": "https://www.phillyhockeyclub.com/wp/contact/",
+          "quote": "111 Maple Avenue Dublin PA 18917"
+        },
+        {
+          "url": "https://www.phillyhockeyclub.com/wp/about-us/",
+          "quote": "Philly Hockey Club was founded in 2012. Club Vision Establish a hockey club in the suburban Philadelphia area that will provide high levels of coaching to, boys, girls at youth and adult ages."
+        },
+        {
+          "url": "https://www.phillyhockeyclub.com/wp/shooting-stars-showcase-thanksgiving-2025/",
+          "quote": "Ages: U12, U14, U16, U19"
+        }
+      ]
+    },
+    {
+      "slug": "phoenix-elite",
+      "name": "Phoenix Elite Field Hockey Club",
+      "ratingName": "Phoenix Elite",
+      "match": [
+        "phoenix elite"
+      ],
+      "region": "Ocean County, N.J.",
+      "website": "https://phoenixelitenj.net/",
+      "evidence": [
+        {
+          "url": "https://nfhca.org/?p=12491",
+          "quote": "all hailing from Phoenix Elite Field Hockey Club in Ocean County, New Jersey"
+        },
+        {
+          "url": "https://nfhca.org/?p=12491",
+          "quote": "helped propel Phoenix Elite U19’s to an unblemished 5-0 record at the recent Shooting Stars Jamboree"
+        },
+        {
+          "url": "https://phoenixelitenj.net/field-hockey/",
+          "quote": "Phoenix Elite Field Hockey was born out of the need to bring elite skills instruction and club team development to Ocean County, NJ."
+        }
+      ]
+    },
+    {
+      "slug": "pine-tree-premier",
+      "name": "Pine Tree Premier",
+      "state": "ME",
+      "usafh": [
+        "Pine Tree Premier"
+      ],
+      "match": [
+        "pine tree",
+        "pine tree premier"
+      ],
+      "note": "Not Premier FHC (Mass.) or Bluegrass Premier.",
+      "region": "Dover-Foxcroft, Maine",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams",
+          "quote": "Pine Tree Premier Dover-Foxcroft, Maine 3"
+        }
+      ]
+    },
+    {
+      "slug": "pinnacle",
+      "name": "Pinnacle Field Hockey",
+      "ratingName": "Pinnacle FH",
+      "aliases": [
+        "pinnacle-field-hockey"
+      ],
+      "state": "MI",
+      "usafh": [
+        "Pinnacle FH"
+      ],
+      "match": [
+        "pinnacle"
+      ],
+      "region": "Ann Arbor, Mich.",
+      "website": "https://pinnaclefieldhockey.com/",
+      "description": "A Michigan club, founded in 2009, offering seasonal training programs and travel teams for players in the Ann Arbor and Grand Rapids areas.",
+      "evidence": [
+        {
+          "url": "https://pinnaclefieldhockey.com/",
+          "quote": "FIELD HOCKEY CLUB IN ANN ARBOR AND GRAND RAPIDS, MI"
+        },
+        {
+          "url": "https://pinnaclefieldhockey.com/about-us/",
+          "quote": "Since our founding in 2009, Pinnacle has proudly served the Michigan field hockey community ... Our Pinnacle Travel teams, anchored in Ann Arbor and Grand Rapids"
+        },
+        {
+          "url": "https://pinnaclefieldhockey.com/",
+          "quote": "Pinnacle Field Hockey"
+        }
+      ]
+    },
+    {
+      "slug": "pittsburgh-venom",
+      "name": "Pittsburgh Venom",
+      "state": "PA",
+      "usafh": [
+        "Pittsburgh Venom"
+      ],
+      "match": [
+        "pittsburgh venom",
+        "pgh venom"
+      ],
+      "region": "Carnegie, Pa.",
+      "evidence": [
+        {
+          "url": "https://smb.irontontribune.com/article/Pittsburgh-Venom-Field-Hockey-Club-Welcomes-Winter-Season-with-Exciting-News/6514fc2e37480a0008bd92ef",
+          "quote": "The Pittsburgh Venom Field Hockey Club, based in Carnegie, PA"
+        }
+      ]
+    },
+    {
+      "slug": "playpro-global",
+      "name": "PlayPro Global",
+      "match": [
+        "playpro global"
+      ]
+    },
+    {
+      "slug": "polar-bears",
+      "name": "Polar Bears",
+      "match": [
+        "polar bears"
+      ],
+      "region": "Vancouver, British Columbia",
+      "website": "https://polarbearsfieldhockey.com/",
+      "description": "A Vancouver program offering year-round field hockey training, leagues and tours for players from age 5 through adults.",
+      "evidence": [
+        {
+          "url": "https://polarbearsfieldhockey.com/contact/",
+          "quote": "Mailing Address 9025 Oak Street Vancouver British Columbia Canada V6P 4B8"
+        },
+        {
+          "url": "https://polarbearsfieldhockey.com/about/",
+          "quote": "We have year round programs – indoor in the winter and outdoor for all seasons together with select tours"
+        },
+        {
+          "url": "https://polarbearsfieldhockey.com/",
+          "quote": "s Junior Programs page (https://polarbearsfieldhockey.com/programs-overview/junior-programs/), which lists "
+        }
+      ]
+    },
+    {
+      "slug": "powerhouse",
+      "name": "PowerHouse Field Hockey",
+      "ratingName": "PowerHouse",
+      "state": "PA",
+      "usafh": [
+        "PowerHouse"
+      ],
+      "match": [
+        "powerhouse"
+      ],
+      "region": "Wayne, Pa.",
+      "website": "https://powerhousefieldhockey.com",
+      "description": "Club offering elite local and travel teams plus year-round clinics, lessons, camps and field hockey strength and conditioning.",
+      "evidence": [
+        {
+          "url": "https://powerhousefieldhockey.com/",
+          "quote": "Located in Wayne, PA Area"
+        },
+        {
+          "url": "https://powerhousefieldhockey.com/",
+          "quote": "Elite Club TRAINING Local & Travel Teams"
+        },
+        {
+          "url": "https://powerhousefieldhockey.com/",
+          "quote": "Clinics, small groups, and lessons are available year-round"
+        },
+        {
+          "url": "https://sportsrecruits.com/organization/powerhousefieldhockeyclub",
+          "quote": "Location: Wayne, Pennsylvania"
+        }
+      ]
+    },
+    {
+      "slug": "ppa",
+      "name": "PPA",
+      "match": [
+        "ppa"
+      ],
+      "region": "Pennsylvania",
+      "website": "https://www.ppa-field-hockey.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "PPA Black Phoenix Performance Academy PA"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "PPA Orange Phoenix Performance Academy PA"
+        },
+        {
+          "url": "https://www.ppa-field-hockey.com/",
+          "quote": "Phoenix Performance Academy's mission is to develop young athletes into skilled and confident field hockey players."
+        }
+      ]
+    },
+    {
+      "slug": "premier-fhc",
+      "name": "Premier Field Hockey Club",
+      "state": "MA",
+      "usafh": [
+        "Premier FHC",
+        "Premier Field Hockey Club"
+      ],
+      "match": [
+        "premier"
+      ],
+      "note": "A bare \"Premier\" is the Massachusetts club: USA Field Hockey gives Premier FHC the Region 3 places \"Premier\" took."
+    },
+    {
+      "slug": "prestige",
+      "name": "Prestige",
+      "match": [
+        "prestige"
+      ],
+      "region": "Stafford, Va.",
+      "website": "https://www.prestigefieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.prestigefieldhockey.com/",
+          "quote": "Based in Stafford, Virginia, we provide elite field hockey training for athletes across Stafford,"
+        },
+        {
+          "url": "https://www.prestigefieldhockey.com/",
+          "quote": "Premier Field Hockey Club in Stafford, Fredericksburg, Spotsylvania, and King George, VA"
+        },
+        {
+          "url": "https://www.prestigefieldhockey.com/",
+          "quote": "Thanksgiving Shooting Star Tournament"
+        }
+      ]
+    },
+    {
+      "slug": "princeton-fhc",
+      "name": "Princeton FHC",
+      "state": "NJ",
+      "usafh": [
+        "Princeton FHC"
+      ],
+      "match": [
+        "princeton",
+        "princeton fhc"
+      ],
+      "region": "Princeton, N.J.",
+      "website": "https://www.princetonfhc.com",
+      "description": "Central New Jersey youth club training on Princeton University turf, with spring, summer, fall and indoor programs for U10 through U19.",
+      "evidence": [
+        {
+          "url": "https://www.princetonfhc.com/contact",
+          "quote": "Contact Princeton FHC 134 Carter Rd Princeton, NJ 08540"
+        },
+        {
+          "url": "https://www.princetonfhc.com/contact",
+          "quote": "Practice Facility Bedford Field Princeton University Princeton, NJ"
+        },
+        {
+          "url": "https://www.princetonfhc.com/what-we-do",
+          "quote": "Shooting Star Thanksgiving / Richmond, VA / November 2026 / u19, u16, u14"
+        },
+        {
+          "url": "https://www.princetonfhc.com/what-we-do",
+          "quote": "2026 OUTDOOR SPRING PROGRAM (U10, U12, U14, U16 & U19)"
+        },
+        {
+          "url": "https://www.princetonfhc.com",
+          "quote": "Central New Jersey's Premier Youth Field Hockey Program"
+        }
+      ]
+    },
+    {
+      "slug": "raiders",
+      "name": "Raiders Field Hockey",
+      "ratingName": "Raiders FH",
+      "aliases": [
+        "raiders-fh"
+      ],
+      "match": [
+        "raiders",
+        "raiders fh"
+      ],
+      "region": "Flanders, N.J.",
+      "website": "https://www.raidersfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.raidersfieldhockey.com/custom_pages/86199/locations",
+          "quote": "Mount Olive High School"
+        },
+        {
+          "url": "https://www.raidersfieldhockey.com/custom_pages/86199/locations",
+          "quote": "Mount Olive Middle School"
+        }
+      ]
+    },
+    {
+      "slug": "ram",
+      "name": "RAM",
+      "match": [
+        "ram"
+      ],
+      "note": "Seen only at the National Indoor Festivals (\"RAM\" at U-16 and U-19 in 2025; \"RAM Black\", \"RAM White\" and \"RAM U19\" in 2026)."
+    },
+    {
+      "slug": "recon",
+      "name": "Recon",
+      "match": [
+        "recon"
+      ]
+    },
+    {
+      "slug": "red-knots",
+      "name": "Red Knots",
+      "ratingName": "South Jersey Red Knots FHC",
+      "state": "NJ",
+      "usafh": [
+        "South Jersey Red Knots FHC"
+      ],
+      "match": [
+        "red knots"
+      ],
+      "region": "South Jersey",
+      "website": "https://southjerseyredknotsfhc.leagueapps.com/",
+      "evidence": [
+        {
+          "url": "https://www.localgymsandfitness.com/US/Absecon/397838513408970/Red-Knots-Field-Hockey-Club",
+          "quote": "The Red Knots FHC was established to provide high quality training and year round playing opportunities to field hockey players in South Jersey. We particularly focus on athletes in Cape May and Atlantic Counties"
+        },
+        {
+          "url": "https://www.localgymsandfitness.com/US/Absecon/397838513408970/Red-Knots-Field-Hockey-Club",
+          "quote": "Website https://southjerseyredknotsfhc.leagueapps.com/"
+        }
+      ]
+    },
+    {
+      "slug": "red-lions",
+      "name": "Red Lions Hockey Club",
+      "aliases": [
+        "red-lions-hockey-club"
+      ],
+      "state": "England",
+      "usafh": [
+        "Red Lions Hockey Club"
+      ],
+      "match": [
+        "red lions"
+      ],
+      "region": "United Kingdom",
+      "description": "A U18 girls touring squad organized by U.S. Sports Scholarships for the National Hockey Festival.",
+      "evidence": [
+        {
+          "url": "https://www.ussportsscholarships.com/usa-hockey-tours/",
+          "quote": "a select squad of 18 female players (2 GKs) called the Red Lions"
+        },
+        {
+          "url": "https://www.ussportsscholarships.com/usa-hockey-tours/",
+          "quote": "What’s Included for USA Tour: ✓ Return flights to the UK"
+        }
+      ]
+    },
+    {
+      "slug": "relentless",
+      "name": "Relentless Field Hockey",
+      "state": "VA",
+      "usafh": [
+        "Relentless Field Hockey"
+      ],
+      "match": [
+        "relentless"
+      ],
+      "region": "Richmond, Va.",
+      "website": "https://www.relentlessfieldhockey.com",
+      "description": "Greater Richmond club offering elite and travel teams, junior programs, lessons, clinics and adult leagues year-round.",
+      "evidence": [
+        {
+          "url": "https://www.relentlessfieldhockey.com",
+          "quote": "Based in Richmond, Virginia, Relentless Field Hockey Club is dedicated to sparking a love for the game in every athlete."
+        },
+        {
+          "url": "https://www.relentlessfieldhockey.com",
+          "quote": "From elite travel teams and individual lessons to clinics and adult leagues, Relentless Field Hockey Club is committed to growing the game for field hockey players in the greater Richmond area."
+        },
+        {
+          "url": "https://www.relentlessfieldhockey.com",
+          "quote": "Blaze | U14-U19 Elite Torch | U14-U19 Travel Ignite | U8-U12 Juniors"
+        }
+      ]
+    },
+    {
+      "slug": "richmond-panthers-united",
+      "name": "Richmond Panthers United",
+      "state": "VA",
+      "usafh": [
+        "Richmond Panthers United"
+      ],
+      "match": [
+        "panthers united",
+        "richmond panthers"
+      ]
+    },
+    {
+      "slug": "rise",
+      "name": "Rise",
+      "match": [],
+      "region": "Virginia",
+      "evidence": [
+        {
+          "url": "https://jph.altiusrt.com/matches/10338",
+          "quote": "2025 Region 8: South U16 JPOL U16s Rise Up FHC 4 - 0 Official ' Relentless FHC"
+        },
+        {
+          "url": "https://jph.altiusrt.com/matches/10338",
+          "quote": "RISE v RFHC"
+        }
+      ]
+    },
+    {
+      "slug": "rise-up",
+      "name": "Rise Up FHC",
+      "aliases": [
+        "rise-up-fhc"
+      ],
+      "state": "NC",
+      "usafh": [
+        "Rise Up FHC"
+      ],
+      "match": [
+        "rise up"
+      ],
+      "note": "USA Field Hockey lists Rise Up under North Carolina at U-16 and South Carolina at U-19.",
+      "region": "Virginia",
+      "evidence": [
+        {
+          "url": "https://jph.altiusrt.com/matches/10338",
+          "quote": "2025 Region 8: South U16 JPOL U16s Rise Up FHC 4 - 0 Official ' Relentless FHC"
+        },
+        {
+          "url": "https://jph.altiusrt.com/matches/10338",
+          "quote": "2026 Region 8: South U16 JPOL U16 Womens JPH - Outdoor 25 Apr 2026 13:00 RISE v RFHC16"
+        }
+      ]
+    },
+    {
+      "slug": "rob-short-academy",
+      "name": "Rob Short Academy",
+      "state": "Canada",
+      "usafh": [
+        "Rob Short",
+        "Rob Short Academy"
+      ],
+      "match": [
+        "rob short"
+      ],
+      "region": "Vancouver, British Columbia",
+      "website": "https://www.robshortcoaching.com/",
+      "description": "A Vancouver field hockey academy running fall training programs for grades 7 to 12, plus domestic and international tournament tours.",
+      "evidence": [
+        {
+          "url": "https://www.robshortcoaching.com/about/",
+          "quote": "HP field hockey academy in Vancouver, BC"
+        },
+        {
+          "url": "https://www.robshortcoaching.com/about/",
+          "quote": "Rob Short Coaching also offers domestic and international travel opportunities."
+        },
+        {
+          "url": "https://www.robshortcoaching.com/",
+          "quote": "s 2017 festival results also list a "
+        }
+      ]
+    },
+    {
+      "slug": "rush",
+      "name": "RUSH",
+      "state": "CA",
+      "match": [
+        "rush"
+      ]
+    },
+    {
+      "slug": "rush-devils",
+      "name": "RUSH Devils",
+      "ratingName": "Rush Devils",
+      "state": "CA",
+      "usafh": [
+        "Rush Devils"
+      ],
+      "match": [
+        "rush devils"
+      ],
+      "joint": {
+        "members": [
+          "rush",
+          "vcrd"
+        ],
+        "together": true,
+        "note": "Rush Devils is the joint squad of RUSH and the Ventura County Red Devils. Every one of its USA Field Hockey games (Region 11 and the NCC, nine at U-16 and nine at U-19 in 2025-26) is played as Rush Devils; the two clubs play only Cal Cup under their own names, and never each other. Ranked as one line: their Cal Cup teams count as Rush Devils sides (owner decision, 2026-12-19)."
+      },
+      "region": "Encinitas, Calif.",
+      "california": true,
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams",
+          "quote": "Rush Devils Encinitas, Calif. 11"
+        }
+      ]
+    },
+    {
+      "slug": "rye-fha",
+      "name": "Rye Field Hockey Academy",
+      "state": "NY",
+      "usafh": [
+        "Rye FHA",
+        "Rye Field Hockey Academy"
+      ],
+      "match": [
+        "rye fha",
+        "rye academy",
+        "rye fh academy"
+      ],
+      "region": "Rye, N.Y.",
+      "website": "https://www.ryefhacademy.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html",
+          "quote": "Rye Field Hockey Academy Rye Academy Black"
+        },
+        {
+          "url": "https://jph.altiusrt.com/matches/9519",
+          "quote": "2024 Region 1-4: Northeast/ New York U16 JPOL Friendly Rye Academy 6 - 1 Official ' Hudson Valley"
+        },
+        {
+          "url": "https://maxfh.longstreth.com/?p=23370",
+          "quote": "Pool E: Rye"
+        },
+        {
+          "url": "https://www.ryefhacademy.com/page/show/8240209-registration",
+          "quote": "Add \"Rye Field Hockey Academy\" as your club"
+        }
+      ]
+    },
+    {
+      "slug": "saints-fhc",
+      "name": "Saints FHC",
+      "state": "VA",
+      "usafh": [
+        "Saints FHC"
+      ],
+      "match": [
+        "saints"
+      ],
+      "note": "Its teams play as \"Saints\" and \"Saints Hockey Rocks\": USA Field Hockey gives Saints FHC the Region 8N U-19 4th place and the Sunshine flight wins \"Saints Hockey Rocks\" took.",
+      "region": "Virginia",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Saints Gold Saints FHC VA"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2025/June/24/ncc/qualified-teams",
+          "quote": "Saints Norfolk, Va. 8N"
+        },
+        {
+          "url": "https://maxfh.longstreth.com/?p=23370",
+          "quote": "Pool C: Saints"
+        }
+      ]
+    },
+    {
+      "slug": "san-jose-fly",
+      "name": "San Jose Fly",
+      "match": [
+        "san jose fly"
+      ]
+    },
+    {
+      "slug": "seacoast-united",
+      "name": "Seacoast",
+      "ratingName": "Seacoast United",
+      "aliases": [
+        "seacoast"
+      ],
+      "state": "NH",
+      "usafh": [
+        "Seacoast United",
+        "Seacoast"
+      ],
+      "match": [
+        "seacoast"
+      ],
+      "region": "Hampton, N.H.",
+      "website": "https://seacoastfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://seacoastfieldhockey.com/",
+          "quote": "Seacoast United Field Hockey 311 Winnacunnet Rd Hampton, NH 03842"
+        },
+        {
+          "url": "https://maxfh.longstreth.com/?p=23370",
+          "quote": "sixth annual Shooting Star Thanksgiving Tournament that took place at the River City Sportsplex outside Richmond, Virginia"
+        },
+        {
+          "url": "https://maxfh.longstreth.com/?p=23370",
+          "quote": "Pool D: Seacoast United"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Seacoast United U16 Gold Seacoast NH"
+        }
+      ]
+    },
+    {
+      "slug": "sf-hawks",
+      "name": "San Francisco Hawks",
+      "aliases": [
+        "san-francisco-hawks"
+      ],
+      "state": "CA",
+      "usafh": [
+        "San Francisco Hawks",
+        "San Francisco Youth Field Hockey",
+        "San Fransisco Youth Field Hockey"
+      ],
+      "match": [
+        "sf hawks",
+        "san francisco hawks"
+      ],
+      "note": "Its teams play as \"SF Hawks\" (at the 2026 U-14 NIT \"SF Hawks U14 COED\", beside another club's \"SFH U14 Purple\"); a bare \"SFH\" is not theirs (the club sfh).",
+      "region": "San Francisco, Calif.",
+      "california": true,
+      "norCal": true,
+      "siteClub": "sf-hawks",
+      "description": "A San Francisco youth club with fall, winter and spring seasons and summer camps, in age groups from U06 to U19.",
+      "evidence": [
+        {
+          "url": "https://sfyouthfieldhockey.com/winter-teams/",
+          "quote": "December 19 – U16 Girls National Indoor Tournament Qualifier, Brighton MI December 20 – U19 Girls National Indoor Tournament Qualifier, Brighton MI"
+        },
+        {
+          "url": "https://sfyouthfieldhockey.com/program-overview/",
+          "quote": "offer year-round opportunities to play: Fall, Winter, and Spring Seasons and Summer Camps."
+        },
+        {
+          "url": "https://sfyouthfieldhockey.com/program-overview/",
+          "quote": "U06, U08, U10 practice 1x/week (fall, winter, spring) U12, U14 practice 2x/week (fall, winter, spring) U16, U19 practice 3x"
+        },
+        {
+          "url": "https://sfyouthfieldhockey.com/tournaments/",
+          "quote": "National Hockey Festival Naples, FL U16, U19 Thanksgiving November 26 – 28, 2026"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/november/26/festival/clubs",
+          "quote": "U-16 Teams … San Francisco Hawks"
+        }
+      ]
+    },
+    {
+      "slug": "sfh",
+      "name": "SFH",
+      "match": [
+        "sfh"
+      ],
+      "note": "Not San Francisco Hawks: data/field-hockey/shootingstar-clubs.json keeps \"SFH\" apart as a club outside California, and its teams play eastern events (the 2026 U-14 NIT and Millersville qualifier in Pennsylvania, the Ocean City festivals in Maryland), at the 2026 U-14 NIT beside SF Hawks' own \"SF Hawks U14 COED\". No page says which club the letters stand for."
+    },
+    {
+      "slug": "sharks-select",
+      "name": "Sharks Select",
+      "match": [
+        "sharks select"
+      ],
+      "region": "Delaware",
+      "website": "https://www.delawaresharks.com/",
+      "evidence": [
+        {
+          "url": "https://www.delawaresharks.com/contact-us",
+          "quote": "Mailing Address: Delaware Sharks PO BOX 224 Montchanin DE 19710"
+        },
+        {
+          "url": "https://www.delawaresharks.com/",
+          "quote": "U10 Boys Win State Championship"
+        },
+        {
+          "url": "https://www.delawaresharks.com/staff",
+          "quote": "Delaware Sharks FHC was founded in 2000 with the goal of providing an indoor field hockey experience, and training locally to Wilmington, Delaware for multi-sport athletes."
+        }
+      ]
+    },
+    {
+      "slug": "shore-byrds",
+      "name": "Shore Byrds",
+      "state": "DE",
+      "usafh": [
+        "Shore Byrds"
+      ],
+      "match": [
+        "shore byrds",
+        "shore byrd"
+      ],
+      "region": "Delaware",
+      "website": "https://www.shorebyrdsfieldhockey.com",
+      "description": "Club team for girls ages 5 and up with a winter indoor travel season, outdoor and 7v7 tournaments, and summer clinics.",
+      "evidence": [
+        {
+          "url": "https://www.shorebyrdsfieldhockey.com",
+          "quote": "Shore Byrds Field Hockey is a club team that provides opportunities for girls ages 5 and up. We participate in a travel indoor season during the winter and several outdoor tournaments throughout the year."
+        },
+        {
+          "url": "https://www.shorebyrdsfieldhockey.com",
+          "quote": "Weekly Fly Ins are offered throughout the summer for youth, middle school, high school, and goal keepers!"
+        },
+        {
+          "url": "https://www.shorebyrdsfieldhockey.com",
+          "quote": "Select Shore Byrds as your club. We are listed as a DE club!"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Shore Byrds Purple Shore Byrds DE"
+        },
+        {
+          "url": "https://umterps.com/news/2023/11/1/field-hockey-marylands-delmar-girls",
+          "quote": "The girls all hail from Delmar, DE"
+        },
+        {
+          "url": "https://umterps.com/news/2023/11/1/field-hockey-marylands-delmar-girls",
+          "quote": "All three of the Delmar girls played for Shore Byrds Field Hockey club teams growing up"
+        }
+      ]
+    },
+    {
+      "slug": "shore-sticks",
+      "name": "Shore Sticks",
+      "match": [
+        "shore sticks"
+      ],
+      "region": "Worton, Md.",
+      "website": "https://shoresticksfieldhockey.wordpress.com/",
+      "evidence": [
+        {
+          "url": "https://shoresticksfieldhockey.wordpress.com/",
+          "quote": "Shore Sticks field hockey is a Recreational Youth Field Hockey League in Kent Country Maryland."
+        },
+        {
+          "url": "https://shoresticksfieldhockey.wordpress.com/about/",
+          "quote": "First practices will be held on Wednesday, August 28th at 5:15 pm at Worton Park."
+        }
+      ]
+    },
+    {
+      "slug": "sistas-with-stix",
+      "name": "Sistas With Stix",
+      "ratingName": "Sistas with Stix",
+      "match": [
+        "sistas with stix"
+      ],
+      "note": "Seen only at the National Indoor Festivals (\"Sistas With Stix\" at the 2025 NIF's U-12; \"Sistas with stix field hockey\" at three age groups of the 2026 Ocean City festival).",
+      "region": "South Jersey",
+      "website": "https://www.sistaswithstixfieldhockeyllc.com/",
+      "evidence": [
+        {
+          "url": "https://usafieldhockey.com/news/features/2021/august/11/club-of-the-week-wednesday-sistas-with-stix",
+          "quote": "Sistas With Stix (SWS) was founded in 2020 in South Jersey"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "SWS SWS NJ"
+        },
+        {
+          "url": "https://usafieldhockey.com/news/features/2021/august/11/club-of-the-week-wednesday-sistas-with-stix",
+          "quote": "Club Name: Sistas With Stix"
+        },
+        {
+          "url": "https://www.sistaswithstixfieldhockeyllc.com/about",
+          "quote": "Now, what started as just a single U16, has grown into a complete U10-U19 program with 70+ athletes from all over South Jersey."
+        }
+      ]
+    },
+    {
+      "slug": "socal-whipits",
+      "name": "SoCal Whipits",
+      "match": [
+        "socal whipits"
+      ]
+    },
+    {
+      "slug": "somd-eliminators",
+      "name": "SOMD Eliminators",
+      "ratingName": "Southern Maryland Eliminators",
+      "state": "MD",
+      "usafh": [
+        "Southern Maryland Eliminators"
+      ],
+      "match": [
+        "somd eliminators",
+        "somd",
+        "southern maryland eliminators"
+      ],
+      "region": "Lexington Park, Md.",
+      "website": "https://somdeliminators.sportngin.com",
+      "description": "Southern Maryland nonprofit offering a fall recreational league, winter indoor and spring travel teams, and clinics for ages 4 to 18.",
+      "evidence": [
+        {
+          "url": "https://somdeliminators.sportngin.com/",
+          "quote": "We are a non-profit organization that operates year-round offering field hockey to kids ages 4 to 18 through our fall recreational league , winter indoor travel team , spring travel team and clinics."
+        },
+        {
+          "url": "https://somdeliminators.sportngin.com/",
+          "quote": "The Southern Maryland Eliminators Field Hockey Club was started over 17 years ago to help grow the sport with young athletes in our tri-county area."
+        },
+        {
+          "url": "https://somdeliminators.com/contact-us/",
+          "quote": "Address Primary Practice/Game Location for Rec Program and Spring practices: Lancaster Park 21550 Willows Road Lexington Park, MD 20653"
+        },
+        {
+          "url": "https://somdeliminators.com/",
+          "quote": "We are a nonprofit field hockey club dedicated to growing the game across Southern Maryland"
+        }
+      ]
+    },
+    {
+      "slug": "souderton-strikers",
+      "name": "Souderton Strikers",
+      "match": [
+        "souderton strikers"
+      ],
+      "note": "Not Strikers Field Hockey (Mass.).",
+      "region": "Hatfield, Pa.",
+      "website": "https://sites.google.com/view/soudertonstrikersfh/home",
+      "description": "Club founded in 2005 as Indian Valley United, offering year-round outdoor and indoor training with teams from U8 through U19.",
+      "evidence": [
+        {
+          "url": "https://sites.google.com/view/soudertonstrikersfh/home",
+          "quote": "Souderton Strikers Field Hockey Hatfield, PA"
+        },
+        {
+          "url": "https://sites.google.com/view/soudertonstrikersfh/home",
+          "quote": "Originally named Indian Valley United, it all started in 2005"
+        },
+        {
+          "url": "https://sites.google.com/view/soudertonstrikersfh/home",
+          "quote": "through year-round training in the outdoor and indoor game"
+        },
+        {
+          "url": "https://sites.google.com/view/soudertonstrikersfh/home",
+          "quote": "Teams offered at each age level (U8 / U10 / U12 / U14 / U16 / U19)"
+        }
+      ]
+    },
+    {
+      "slug": "south-jersey-edge",
+      "name": "South Jersey Edge",
+      "state": "NJ",
+      "usafh": [
+        "South Jersey Edge"
+      ],
+      "match": [
+        "south jersey edge",
+        "sj edge",
+        "sje"
+      ],
+      "region": "Erial, N.J.",
+      "website": "https://southjerseyedge.com",
+      "description": "Club founded in 2006 with winter, spring and summer programs and outdoor and indoor teams for U10 to U19 players.",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2019/july/08/ncc/qualified-teams.html",
+          "quote": "South Jersey Edge* Erial, N.J."
+        },
+        {
+          "url": "https://southjerseyedge.com/about/",
+          "quote": "South Jersey Edge was founded in 2006 by Kathi Liszewski and competes in both outdoor and indoor competition."
+        },
+        {
+          "url": "https://southjerseyedge.com/about/",
+          "quote": "South Jersey Edge has playing opportunities for U10 to U19 players."
+        },
+        {
+          "url": "https://southjerseyedge.com/about/",
+          "quote": "We offer programs in the Winter, Spring and Summer for players of all levels."
+        },
+        {
+          "url": "https://southjerseyedge.com/shooting-stars-thanksgiving/",
+          "quote": "It is held at River City Sportsplex in Midlothian, VA."
+        }
+      ]
+    },
+    {
+      "slug": "speedy-beast-dragons",
+      "name": "Speedy Beast Dragons",
+      "match": [
+        "speedy beast dragons"
+      ],
+      "region": "Richmond, Va.",
+      "website": "https://www.speedybeastfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.speedybeastfieldhockey.com/",
+          "quote": "Speedy Beast Dragons Field Hockey Club trains players in the Richmond metro area and in Central Virginia."
+        }
+      ]
+    },
+    {
+      "slug": "spirit-of-usa",
+      "name": "Spirit of USA",
+      "state": "NJ",
+      "usafh": [
+        "Spirit of USA"
+      ],
+      "match": [
+        "spirit of usa"
+      ],
+      "region": "Woodbury, N.J.",
+      "description": "A Woodbury, N.J., club whose girls' teams from U14 to U19 play USA Field Hockey's indoor and outdoor events.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2024/june/22/ncc/qualified-teams",
+          "quote": "| Spirit of USA | Woodbury, N.J. | 6 |"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams",
+          "quote": "Spirit of USA Woodbury, N.J. 6"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/February/13/nit/qualified-teams",
+          "quote": "Spirit of USA Stars Spirit of USA Stripes"
+        }
+      ]
+    },
+    {
+      "slug": "st-james",
+      "name": "St James FHC",
+      "match": [
+        "st james",
+        "st. james",
+        "the st. james"
+      ]
+    },
+    {
+      "slug": "st-storm",
+      "name": "ST Storm",
+      "match": [
+        "st storm"
+      ],
+      "region": "Vestal, N.Y.",
+      "website": "https://sites.google.com/view/southerntierstormfieldhockey",
+      "evidence": [
+        {
+          "url": "https://sites.google.com/view/southerntierstormfieldhockey",
+          "quote": "VESTAL PRACTICE LOCATION 434 SportsPlex 1900 Vestal Parkway West Vestal, NY 13850"
+        },
+        {
+          "url": "https://sites.google.com/view/southerntierstormfieldhockey/about",
+          "quote": "contact Coaches at STStormfieldhockey@gmail.com"
+        },
+        {
+          "url": "https://sites.google.com/view/southerntierstormfieldhockey/about",
+          "quote": "winning gold medals at Shooting Stars"
+        }
+      ]
+    },
+    {
+      "slug": "stateline",
+      "name": "Stateline",
+      "match": [
+        "stateline"
+      ]
+    },
+    {
+      "slug": "stealth",
+      "name": "Stealth FH",
+      "state": "KY",
+      "usafh": [
+        "Stealth",
+        "Stealth FH"
+      ],
+      "match": [
+        "stealth"
+      ]
+    },
+    {
+      "slug": "steel-fhc",
+      "name": "Steel FHC",
+      "match": [
+        "steel fhc"
+      ],
+      "note": "Seen only at the 2026 Ocean City festival (\"Steel FHC\", \"Steel FHC Blue\", \"Steel FHC Cool Blue\")."
+    },
+    {
+      "slug": "strikers-fh",
+      "name": "Strikers",
+      "ratingName": "Strikers Field Hockey",
+      "aliases": [
+        "strikers"
+      ],
+      "state": "MA",
+      "usafh": [
+        "Strikers Field Hockey"
+      ],
+      "match": [
+        "strikers",
+        "striker stars"
+      ],
+      "note": "USA Field Hockey gives Strikers Field Hockey the Region 3 places and the Sunshine 2026 flights \"Strikers\" took; the two Shooting Star \"Strikers\" teams no page ties to it are left out (teams).",
+      "region": "Stow, Mass.",
+      "website": "https://strikersfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://usafieldhockey.com/events/2024/june/22/ncc/qualified-teams",
+          "quote": "Strikers Stow, Mass. 3"
+        },
+        {
+          "url": "https://maxfh.longstreth.com/?p=23370",
+          "quote": "Pool H: Souderton Strikers"
+        },
+        {
+          "url": "https://maxfh.longstreth.com/?p=23370",
+          "quote": "Pool K: Strikers"
+        },
+        {
+          "url": "https://strikersfieldhockey.com/",
+          "quote": "Strikers Field Hockey is committed to being a premier club for both the development and high-performance training of field hockey players across New England."
+        }
+      ]
+    },
+    {
+      "slug": "strong-island",
+      "name": "Strong Island",
+      "state": "NY",
+      "match": [
+        "strong island"
+      ]
+    },
+    {
+      "slug": "summit",
+      "name": "Summit",
+      "ratingName": "Summit Field Hockey",
+      "state": "NH",
+      "usafh": [
+        "Summit",
+        "Summit Field Hockey"
+      ],
+      "match": [
+        "summit"
+      ],
+      "region": "Bedford, N.H.",
+      "website": "https://summitfieldhockey.com/",
+      "description": "A New Hampshire field hockey club running indoor and outdoor seasons, travel teams from U10 to U19, skill classes, clinics and goalkeeper training.",
+      "evidence": [
+        {
+          "url": "https://myclubscout.com/club/nh-sportsplex",
+          "quote": "The complex hosts multiple club programs including NH Tomahawks, One Dream Basketball, Summit Field Hockey, Dynasty Youth Football"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Summit U16 Summit Field Hockey NH"
+        },
+        {
+          "url": "https://summitfieldhockey.com/facilities/",
+          "quote": "Turf & Hard Court NH Sportsplex | 68 Technology Dr, Bedford, NH 03110"
+        },
+        {
+          "url": "https://summitfieldhockey.com/indoor/travel-teams/",
+          "quote": "National Level Teams U10-U19 Local Level Teams U12-U19 Academy Teams U14-U19"
+        },
+        {
+          "url": "https://summitfieldhockey.com/",
+          "quote": "Summit (U14 Co-Ed)"
+        },
+        {
+          "url": "https://www.sportsengine.com/org/summit-field-hockey",
+          "quote": "Summit Field Hockey Henniker, NH"
+        }
+      ]
+    },
+    {
+      "slug": "sun-field-hockey",
+      "name": "Sun Field Hockey",
+      "match": [
+        "sun field hockey"
+      ]
+    },
+    {
+      "slug": "surf-and-sand",
+      "name": "Surf & Sand Field Hockey",
+      "ratingName": "Surf & Sand FHC",
+      "state": "NJ",
+      "usafh": [
+        "Surf & Sand FHC"
+      ],
+      "match": [
+        "surf & sand"
+      ],
+      "region": "Tinton Falls, N.J.",
+      "website": "https://www.surfandsandfieldhockey.com",
+      "description": "Jersey Shore club whose year-round selected teams practice weekly and play recruiting events, college showcases, tournaments and leagues.",
+      "evidence": [
+        {
+          "url": "https://www.surfandsandfieldhockey.com",
+          "quote": "Surf & Sand Field Hockey Club provides local athletes with the opportunity to practice and compete on a premier, year-round team."
+        },
+        {
+          "url": "https://www.surfandsandfieldhockey.com",
+          "quote": "Athletes will participate in major USFHA/NFHCA recruiting events, top college showcases, outdoor tournaments, and competitive leagues."
+        },
+        {
+          "url": "https://www.surfandsandfieldhockey.com",
+          "quote": "close to home at the Jersey Shore!"
+        },
+        {
+          "url": "https://www.surfandsandfieldhockey.com/copy-of-26-27-elite-team-u16-u19-1",
+          "quote": "Nov. 27 - 29 (Thanksgiving): Shooting Star National Tournament | Midlothian, VA (CONFIRMED)"
+        },
+        {
+          "url": "https://www.surfandsandfieldhockey.com",
+          "quote": "Capelli Sport Complex 1659 Wayside Rd. Tinton Falls, NJ 07712 Sycamore Recreation Complex 977 Sycamore Ave, Tinton Falls, NJ 07724"
+        }
+      ]
+    },
+    {
+      "slug": "sws",
+      "name": "SWS",
+      "match": [
+        "sws"
+      ]
+    },
+    {
+      "slug": "syr",
+      "name": "SYRindoorFH",
+      "state": "NY",
+      "usafh": [
+        "SYRindoorFH"
+      ],
+      "match": [
+        "syr",
+        "syrindoorfh"
+      ]
+    },
+    {
+      "slug": "tc-shore",
+      "name": "TC Shore Field Hockey",
+      "state": "MD",
+      "usafh": [
+        "TC Shore Field Hockey"
+      ],
+      "match": [
+        "tc shore"
+      ]
+    },
+    {
+      "slug": "tcoyo",
+      "name": "TCOYO Hockey",
+      "state": "VA",
+      "usafh": [
+        "TCOYO",
+        "TCOYO Hockey"
+      ],
+      "match": [
+        "tcoyo"
+      ],
+      "region": "Virginia Beach, Va.",
+      "website": "https://www.tcoyohockey.org/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2019/july/08/ncc/qualified-teams.html",
+          "quote": "TCOYO Virginia Beach, Va. 8"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html",
+          "quote": "TCOYO Hockey TCOYO Shanti"
+        },
+        {
+          "url": "https://www.tcoyohockey.org/tcoyo-club-info",
+          "quote": "TCOYO Hockey was founded to provide athletes in Virginia Beach and Hampton Roads with a comprehensive field hockey experience."
+        }
+      ]
+    },
+    {
+      "slug": "texas-pride",
+      "name": "Texas Pride",
+      "state": "TX",
+      "usafh": [
+        "Texas Pride"
+      ],
+      "match": [
+        "texas pride"
+      ],
+      "region": "Houston, Texas",
+      "website": "https://txpridefh.com",
+      "description": "Year-round Houston club offering leagues, camps and U8 to U19 travel teams, training players from as young as 3 until they enter college.",
+      "evidence": [
+        {
+          "url": "https://txpridefh.com/",
+          "quote": "2415 McAllister Road Houston, TX 77092"
+        },
+        {
+          "url": "https://txpridefh.com/why-we-got-started.html",
+          "quote": "We will foster not only skill development from as young as 3 years old"
+        },
+        {
+          "url": "https://txpridefh.com",
+          "quote": "Texas Pride Field Hockey - Home"
+        }
+      ]
+    },
+    {
+      "slug": "tgt",
+      "name": "TGT",
+      "match": [
+        "tgt"
+      ]
+    },
+    {
+      "slug": "tidewater",
+      "name": "Tidewater Undertow",
+      "ratingName": "Tidewater FHC (Undertow)",
+      "aliases": [
+        "tidewater-undertow"
+      ],
+      "state": "VA",
+      "usafh": [
+        "Tidewater FHC (Undertow )"
+      ],
+      "match": [
+        "tidewater",
+        "undertow",
+        "tidewater undertow"
+      ],
+      "region": "Richmond, Va.",
+      "website": "https://www.tidewaterundertow.com",
+      "description": "Coed Richmond-area club with youth programs from pre-K through high school plus adult recreational and competitive play.",
+      "evidence": [
+        {
+          "url": "https://www.tidewaterundertow.com",
+          "quote": "Tidewater Undertow Field Hockey Club is the coed family club you can stay with for life-- from first touch in our youth program to lifelong play through adulthood"
+        },
+        {
+          "url": "https://www.tidewaterundertow.com",
+          "quote": "Richmond, Virginia and surrounding areas"
+        },
+        {
+          "url": "https://www.tidewaterundertow.com",
+          "quote": "4) Adult Recreational Adult League Competitive Play"
+        }
+      ]
+    },
+    {
+      "slug": "total-dutch",
+      "name": "Total Dutch Field Hockey",
+      "ratingName": "Total Dutch",
+      "state": "NJ",
+      "usafh": [
+        "Total Dutch"
+      ],
+      "match": [
+        "total dutch"
+      ],
+      "region": "Somerset, N.J.",
+      "website": "https://www.totaldutchfh.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2019/july/08/ncc/qualified-teams.html",
+          "quote": "Total Dutch Field Hockey Somerset, N.J."
+        },
+        {
+          "url": "https://www.totaldutchfh.com/",
+          "quote": "NJ Field Hockey Camps | Total Dutch Field Hockey | Somerset, New Jersey"
+        }
+      ]
+    },
+    {
+      "slug": "true-grit",
+      "name": "True Grit",
+      "ratingName": "True Grit Field Hockey",
+      "state": "MA",
+      "usafh": [
+        "True Grit",
+        "True Grit Field Hockey"
+      ],
+      "match": [
+        "true grit"
+      ],
+      "region": "Hanover, Mass.",
+      "website": "https://truegritfieldhockey.leagueapps.com/",
+      "evidence": [
+        {
+          "url": "https://truegritfieldhockey.leagueapps.com/tournaments/5114393-u14u16u19-indoor-team-tryouts",
+          "quote": "Sunday team training sessions at Starland SportsPlex – Hanover"
+        },
+        {
+          "url": "https://truegritfieldhockey.leagueapps.com/tournaments/5114393-u14u16u19-indoor-team-tryouts",
+          "quote": "Starland SportsPlex 637 Washington St, Hanover"
+        },
+        {
+          "url": "https://truegritfieldhockey.leagueapps.com/pages/abouttruegrit",
+          "quote": "the first regional field hockey club based on the South Shore"
+        },
+        {
+          "url": "https://truegritfieldhockey.leagueapps.com/events/5111597-fall-26-u16u19-training",
+          "quote": "Nov ’26: Shooting Star Thanksgiving (11/27-11/29) Richmond, VA"
+        }
+      ]
+    },
+    {
+      "slug": "true-north",
+      "name": "True North Field Hockey",
+      "match": [
+        "true north"
+      ]
+    },
+    {
+      "slug": "typhoon-elite",
+      "name": "Typhoon Elite FHC",
+      "ratingName": "Typhoon Elite",
+      "state": "VA",
+      "usafh": [
+        "Typhoon Elite"
+      ],
+      "match": [
+        "typhoon",
+        "typhoon elite"
+      ],
+      "region": "Virginia",
+      "website": "https://www.typhoonelitefieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html",
+          "quote": "Typhoon Elite Field Hockey Club Typhoon Elite Canes"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Typhoon Elite White Typhoon Elite VA"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Typhoon Elite Navy Typhoon Elite VA"
+        },
+        {
+          "url": "https://www.typhoonelitefieldhockey.com/",
+          "quote": "Typhoon Elite Field Hockey, founded in 2006, offers the serious field hockey athlete with year-round opportunities to compete against elite competition"
+        }
+      ]
+    },
+    {
+      "slug": "uprise",
+      "name": "UPRISE FHC",
+      "ratingName": "UPRISE",
+      "aliases": [
+        "uprise-fhc"
+      ],
+      "state": "NJ",
+      "usafh": [
+        "UPRISE"
+      ],
+      "match": [
+        "uprise"
+      ],
+      "region": "Moorestown, N.J.",
+      "website": "http://www.uprisefhc.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html",
+          "quote": "Uprise FH Club Uprise Gold"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2025/June/24/ncc/qualified-teams",
+          "quote": "UPRISE Moorestown, N.J. 6"
+        },
+        {
+          "url": "https://usafieldhockey.com/events/2024/june/22/ncc/qualified-teams",
+          "quote": "UPRISE Moorestown, N.J. 6"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "UPRISE Gold UPRISE Field Hockey NJ"
+        },
+        {
+          "url": "http://www.uprisefhc.com/teams.html",
+          "quote": "At UPRISE Field Hockey Club, we provide teams of four different age groups (U12, U14, U16, and U19) that will participate in year-round practices."
+        }
+      ]
+    },
+    {
+      "slug": "vcrd",
+      "name": "Ventura County Red Devils (VCRD)",
+      "state": "CA",
+      "usafh": [
+        "Ventura County Red Devils (VCRD)"
+      ],
+      "match": [
+        "vcrd",
+        "ventura county red devils"
+      ]
+    },
+    {
+      "slug": "viper",
+      "name": "Viper",
+      "match": [
+        "viper"
+      ],
+      "region": "Pennsylvania",
+      "website": "https://viperfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Viper I Viper Field Hockey PA"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Viper II Viper Field Hockey PA"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Viper IV Viper Field Hockey PA"
+        },
+        {
+          "url": "https://viperfieldhockey.com/",
+          "quote": "Viper Field Hockey Clubs Facility: Viper Sports Club, 832 N Lewis Rd, Royersford, Pennsylvania 19468, United States"
+        }
+      ]
+    },
+    {
+      "slug": "warhawks",
+      "name": "Warhawks Field Hockey Club",
+      "ratingName": "Warhawks",
+      "state": "MD",
+      "usafh": [
+        "Warhawks"
+      ],
+      "match": [
+        "warhawks",
+        "warhawk"
+      ],
+      "region": "Glenwood, Md.",
+      "website": "https://warhawksfieldhockey.com",
+      "description": "Maryland club with practices for Howard, Carroll, Anne Arundel, Baltimore and Frederick county players, plus college recruiting guidance.",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2019/july/08/ncc/qualified-teams.html",
+          "quote": "Warhawks Glenwood, Md. 7"
+        },
+        {
+          "url": "https://warhawksfieldhockey.com/",
+          "quote": "Practice locations convenient to Howard, Carroll, Anne Arundel, Baltimore, and Frederick Counties"
+        },
+        {
+          "url": "https://warhawksfieldhockey.com/",
+          "quote": "For athletes pursuing college play, we provide structured guidance and support through the recruiting process."
+        }
+      ]
+    },
+    {
+      "slug": "washington-wolves",
+      "name": "Washington Wolves",
+      "state": "MD",
+      "usafh": [
+        "Washington Wolves"
+      ],
+      "match": [
+        "washington wolves",
+        "wolves"
+      ],
+      "note": "A bare \"Wolves\" is the Maryland club: USA Field Hockey gives Washington Wolves the Region 7 places \"Wolves\" took. NorCal Wolves is NorCal Impact's.",
+      "region": "Rockville, Md.",
+      "website": "https://www.wolvesfieldhockey.com/",
+      "description": "Club developing players for the next level that also runs summer camp outreach in Montgomery County and supports field hockey in Uganda.",
+      "evidence": [
+        {
+          "url": "https://new.express.adobe.com/webpage/Q8ZTIeW74sgRr",
+          "quote": "The Washington Wolves field hockey club is not just focused on developing athletes and preparing them for the next level of their field hockey careers"
+        },
+        {
+          "url": "https://new.express.adobe.com/webpage/Q8ZTIeW74sgRr",
+          "quote": "We work with coaches and programs in Montgomery County to provide summer camp field hockey opportunities to their players."
+        },
+        {
+          "url": "https://new.express.adobe.com/webpage/Q8ZTIeW74sgRr",
+          "quote": "SUPPORTING FIELD HOCKEY IN UGANDA"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2025/June/24/ncc/qualified-teams",
+          "quote": "Washington Wolves Rockville, Md. 7"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Washington Wolves Arctic Washington Wolves MD"
+        },
+        {
+          "url": "https://maxfh.longstreth.com/?p=23370",
+          "quote": "Pool D: Washington Wolves"
+        },
+        {
+          "url": "https://www.wolvesfieldhockey.com/wordpress/",
+          "quote": "The Washington Wolves Hockey Club is the oldest high school field hockey club team in the Washington DC, Maryland, and Northern Virginia area"
+        }
+      ]
+    },
+    {
+      "slug": "wc-eagles",
+      "name": "WC Eagles",
+      "state": "PA",
+      "usafh": [
+        "WC Eagles"
+      ],
+      "match": [
+        "wc eagles",
+        "w c eagles"
+      ],
+      "region": "Spring City, Pa.",
+      "website": "https://wceagleshockey.com",
+      "description": "Club based at its Spring City training center offering summer camp, spring and fall training, lessons and an indoor season.",
+      "evidence": [
+        {
+          "url": "https://wceagleshockey.com/contact-us/",
+          "quote": "Mailing Address: 88 Wells Road, Spring City, PA 19475"
+        },
+        {
+          "url": "https://wceagleshockey.com/our-home/",
+          "quote": "The Training Center is the home of WC Eagles Field Hockey Club."
+        },
+        {
+          "url": "https://wceagleshockey.com/our-home/",
+          "quote": "Programs Summer Camp Spring Training Fall Training Private and Small Group Lessons Indoor Season"
+        },
+        {
+          "url": "https://wceagleshockey.com/thanksgiving-showcase-tryouts/",
+          "quote": "REGISTRATION FOR THE 2026 THANKSGIVING COLLEGE SHOWCASE TRYOUTS IS OPEN."
+        }
+      ]
+    },
+    {
+      "slug": "wc-riptide",
+      "name": "WC Riptide",
+      "match": [
+        "wc riptide"
+      ]
+    },
+    {
+      "slug": "wcufha",
+      "name": "WCUFHA",
+      "ratingName": "Worcester County United (WCUFHA)",
+      "state": "MA",
+      "usafh": [
+        "Worcester County United FHA (WCUFHA)",
+        "Worcester County United FHC (WCUFH)"
+      ],
+      "match": [
+        "wcufha",
+        "wcu"
+      ],
+      "region": "Worcester County, Mass.",
+      "website": "https://wcunitedfh.com/",
+      "evidence": [
+        {
+          "url": "https://wcunitedfh.com/",
+          "quote": "Practices will be held at Energy Athletics in Worcester between 1-4 pm on Saturdays or in Ashland Wednesday evenings."
+        },
+        {
+          "url": "https://wcunitedfh.com/",
+          "quote": "Worcester County United Field Hockey"
+        },
+        {
+          "url": "https://wcunitedfh.com/",
+          "quote": "November 27th, 28th, 29th Shooting Stars Thanksgiving Tournament (Turf)"
+        },
+        {
+          "url": "https://wcunitedfh.com/",
+          "quote": "*WCUFHA will roster multiple U10-U19 Indoor Court Teams and U8-U19 Indoor Turf Teams."
+        }
+      ]
+    },
+    {
+      "slug": "weston",
+      "name": "Weston Field Hockey Club",
+      "match": [
+        "weston"
+      ],
+      "region": "Weston, Fla.",
+      "evidence": [
+        {
+          "url": "https://www.westonfl.org/government/parks-and-recreation/sports-leagues",
+          "quote": "Weston Field Hockey"
+        }
+      ]
+    },
+    {
+      "slug": "williamsville-stampede",
+      "name": "Williamsville Stampede",
+      "state": "NY",
+      "usafh": [
+        "Williamsville Stampede"
+      ],
+      "match": [
+        "williamsville",
+        "williamsville stampede"
+      ],
+      "region": "Williamsville, N.Y.",
+      "website": "https://williamsvillestampede.teamsnapsites.com",
+      "description": "Western New York club, started by families in 2016, that forms U12 to U19 tournament teams and runs a K-8 skills program.",
+      "evidence": [
+        {
+          "url": "https://williamsvillestampede.teamsnapsites.com/?p=69",
+          "quote": "the state-of-the-art athletic facility at Williamsville North High School"
+        },
+        {
+          "url": "https://williamsvillestampede.teamsnapsites.com/",
+          "quote": "Each season, we host tryouts/evaluations to form our U12–U19 teams."
+        },
+        {
+          "url": "https://williamsvillestampede.teamsnapsites.com",
+          "quote": "Williamsville Stampede – WNY"
+        }
+      ]
+    },
+    {
+      "slug": "windy-city",
+      "name": "Windy City",
+      "state": "IL",
+      "usafh": [
+        "Windy City"
+      ],
+      "match": [
+        "windy city"
+      ],
+      "region": "Northbrook, Ill.",
+      "website": "https://www.windycityfieldhockey.com",
+      "description": "Chicago-area club, founded in 1991, offering travel, indoor, academy and camp programs for girls and boys from age five through college.",
+      "evidence": [
+        {
+          "url": "https://www.windycityfieldhockey.com/page/our-mission",
+          "quote": "Northbrook IL 60062"
+        },
+        {
+          "url": "https://www.windycityfieldhockey.com/page/our-mission",
+          "quote": "We offer activities for girls and boys from five year old's through college."
+        },
+        {
+          "url": "https://www.windycityfieldhockey.com",
+          "quote": "Our Mission -- Windy City Field Hockey"
+        }
+      ]
+    },
+    {
+      "slug": "wizards",
+      "name": "Wizards",
+      "ratingName": "Wizards FHC",
+      "state": "MA",
+      "usafh": [
+        "Wizards",
+        "Wizards FHC"
+      ],
+      "match": [
+        "wizards"
+      ],
+      "region": "Bedford, Mass.",
+      "website": "https://wizardsfieldhockey.com",
+      "description": "Runs training sessions and a travel program for players from beginners through high school at The Edge Sports Center in Bedford, Mass.",
+      "evidence": [
+        {
+          "url": "https://wizardsfieldhockey.com",
+          "quote": "Marketing-Home - Wizards Field Hockey"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams",
+          "quote": "Wizards Bedford, Mass. 3"
+        },
+        {
+          "url": "https://theedgesportscenter.com/services/wizards-field-hockey/",
+          "quote": "The mission of the Wizards Club Bedford, MA Field Hockey Program is to provide age-appropriate field hockey training with high quality coaching."
+        },
+        {
+          "url": "https://theedgesportscenter.com/services/wizards-field-hockey/",
+          "quote": "Wizards Field Hockey welcomes players of all abilities to develop the fundamental skill set necessary to play in our travel program, if so desired. Club Programs Training sessions are offered for players of all ages, from beginner through high school."
+        }
+      ]
+    },
+    {
+      "slug": "wmass",
+      "name": "WMASS HKY",
+      "state": "MA",
+      "usafh": [
+        "WMASS HKY"
+      ],
+      "match": [
+        "wmass"
+      ]
+    },
+    {
+      "slug": "wvfhc",
+      "name": "WVFHC",
+      "match": [
+        "wvfhc"
+      ]
+    },
+    {
+      "slug": "xcalibur",
+      "name": "X-Calibur FHC",
+      "ratingName": "Xcalibur FHC",
+      "aliases": [
+        "x-calibur-fhc"
+      ],
+      "state": "PA",
+      "usafh": [
+        "Xcalibur",
+        "Xcalibur FHC"
+      ],
+      "match": [
+        "x-calibur",
+        "xcalibur"
+      ],
+      "region": "Pottstown, Pa.",
+      "website": "https://xcaliburfieldhockeyclub.com",
+      "description": "Pennsylvania club established in 2002 with U10 to U19 travel teams, an academy, clinics and private training.",
+      "evidence": [
+        {
+          "url": "https://xcaliburfieldhockeyclub.com/contact-us/",
+          "quote": "1400 Industrial Boulevard Pottstown, PA 19406"
+        },
+        {
+          "url": "https://www.xcaliburfieldhockey.com",
+          "quote": "X-Calibur Field Hockey Club Est. 2002 - serving Pennsylvania"
+        },
+        {
+          "url": "https://xcaliburfieldhockeyclub.com/travel-teams/",
+          "quote": "Our Travel Teams range from U10 to U19"
+        },
+        {
+          "url": "https://xcaliburfieldhockeyclub.com/tournaments/",
+          "quote": "These include prestigious events such as the Shooting Star Tournaments"
+        }
+      ]
+    },
+    {
+      "slug": "xtreme",
+      "name": "Xtreme",
+      "ratingName": "NoVa Field Hockey Xtreme",
+      "state": "VA",
+      "usafh": [
+        "NoVa Field Hockey Xtreme"
+      ],
+      "match": [
+        "nova field hockey xtreme",
+        "xtreme"
+      ],
+      "region": "Virginia",
+      "website": "https://novafieldhockeyxtreme.com/",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Xtreme NoVA Field Hockey Xtreme VA"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Xtreme NoVa Field Hockey Xtreme VA"
+        },
+        {
+          "url": "https://novafieldhockeyxtreme.com/",
+          "quote": "NoVa Xtreme offers programs for all levels of play."
+        }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "name": "Lightning Black",
+      "club": null,
+      "note": "Cal Cup 2026 U-16: no page says whose."
+    },
+    {
+      "name": "AIM",
+      "club": null,
+      "note": "Shooting Star 2025 U-19: Aim FH's teams there are \"Aim Orange\"; no page says whether \"AIM\" is Aim FH's or AIM Athletes'."
+    },
+    {
+      "name": "Strikers U16",
+      "club": null,
+      "note": "Shooting Star 2025: no page ties it to Strikers Field Hockey (Mass.); Souderton Strikers (Pa.) also play."
+    },
+    {
+      "name": "Strikers U19",
+      "club": null,
+      "note": "Shooting Star 2026: as \"Strikers U16\"."
+    },
+    {
+      "name": "Rye Knots*",
+      "club": null,
+      "note": "Shooting Star 2025: no page says whose."
+    },
+    {
+      "name": "Breakaway Recruit - Empower",
+      "club": null,
+      "note": "Shooting Star 2026: a recruiting team with Empower's name; no page says whose players it had."
+    },
+    {
+      "name": "Rise U19",
+      "club": null,
+      "note": "Shooting Star 2026: Rise Field Hockey (Ill.) and Rise Up FHC (N.C.) both play; no page says whose."
+    },
+    {
+      "name": "Rise u19",
+      "club": null,
+      "note": "Shooting Star 2025: as \"Rise U19\"."
+    },
+    {
+      "name": "STYX 16",
+      "club": null,
+      "note": "Shooting Star 2026: High Styx (Pa.), Maine Styx and Firestyx all play; no page says whose."
+    },
+    {
+      "name": "STYX 19",
+      "club": null,
+      "note": "Shooting Star 2026: as \"STYX 16\"."
+    },
+    {
+      "name": "STYX u16",
+      "club": null,
+      "note": "Shooting Star 2025: as \"STYX 16\"."
+    },
+    {
+      "name": "STYX u19",
+      "club": null,
+      "note": "Shooting Star 2025: as \"STYX 16\"."
+    },
+    {
+      "name": "Next Level Blue (PA)",
+      "club": "next-level-pa"
+    },
+    {
+      "name": "Next Level Maize (PA)",
+      "club": "next-level-pa"
+    },
+    {
+      "name": "Next Level U19 (PA)",
+      "club": "next-level-pa"
+    },
+    {
+      "name": "FREEDOM 1",
+      "club": "freedom-hky",
+      "note": "NIT 2026 U-19: Freedom HKY numbers its teams (\"Freedom HKY 1\" to \"Freedom HKY 10\" at the same NIT); no other club is called Freedom there."
+    },
+    {
+      "name": "FREEDOM 7",
+      "club": "freedom-hky",
+      "note": "NIT 2026 U-19: as \"FREEDOM 1\"."
+    },
+    {
+      "name": "ELITE U16 2",
+      "club": "elite-fhc",
+      "note": "NIT 2026 U-16: ELITE Field Hockey Club (N.J.) writes itself \"ELITE\" in capitals (\"ELITE FHC black\" at the U-14 NIT); Elite H, the other Elite, always says \"Elite H\"."
+    },
+    {
+      "name": "ELITE U16 Black",
+      "club": "elite-fhc",
+      "note": "NIT 2026 U-16: as \"ELITE U16 2\"."
+    },
+    {
+      "name": "Elite U16 Black",
+      "club": "elite-fhc",
+      "note": "NIT 2026 U-16: as \"ELITE U16 2\" (the same team, spelled two ways in the pools and the tiers)."
+    },
+    {
+      "name": "Havoc Blue",
+      "club": "hartford-havoc",
+      "note": "NIT 2026 U-16: Hartford Havoc's U-14 team at the same NIT is \"Hartford Havoc U14 Blue\"; no other Havoc plays."
+    },
+    {
+      "name": "Havoc Neon",
+      "club": "hartford-havoc",
+      "note": "NIT 2026 U-14: as \"Havoc Blue\"."
+    },
+    {
+      "name": "Sharks Blue NIT 26 U14",
+      "club": "delaware-sharks",
+      "note": "NIT 2026 U-14: named as Delaware Sharks' \"DE Sharks White NIT 26\" at the same NIT."
+    },
+    {
+      "name": "Venom U14 Black",
+      "club": "pittsburgh-venom",
+      "note": "NIT 2026 U-14: Pittsburgh Venom's teams are \"PGH Venom\" at the same NIT; no other Venom plays."
+    },
+    {
+      "name": "Venom U14 White",
+      "club": "pittsburgh-venom",
+      "note": "NIT 2026 U-14: as \"Venom U14 Black\"."
+    },
+    {
+      "name": "Stampede U14",
+      "club": null,
+      "note": "NIT 2026 U-14: Williamsville Stampede and Capital District Stampede are both New York clubs, and \"Capital District Stampede\" plays at the same NIT; no page says whose this is."
+    },
+    {
+      "name": "Stampede U16 Lime",
+      "club": null,
+      "note": "Collegeville NITQ 2026 U-16: as \"Stampede U14\"."
+    },
+    {
+      "name": "Power Blue",
+      "club": null,
+      "note": "NIT 2026 U-19: PA Power and PowerHouse both play; no page says whose."
+    },
+    {
+      "name": "U 19 SHR",
+      "club": null,
+      "note": "NIT 2026 U-19: no page says whose."
+    },
+    {
+      "name": "Havoc Neon U16",
+      "club": "hartford-havoc",
+      "note": "Lock Haven NITQ 2026 U-16: as \"Havoc Neon\"."
+    },
+    {
+      "name": "Lightning Norlanco Stix",
+      "club": "norlanco-stix",
+      "note": "NIT 2025 U-14: names Norlanco Stix; \"Lightning\" is its team."
+    },
+    {
+      "name": "Metro",
+      "club": "metro-hc",
+      "note": "NCC 2025 U-19: Metro HC is the one Metro at the NCC (\"Metro HC Black\" at Meadowbrook's qualifier)."
+    },
+    {
+      "name": "U16 Red Souderton Strikers",
+      "club": "souderton-strikers",
+      "note": "NIT 2025 U-16: Souderton Strikers name their teams by color before the club (\"U16 Souderton Strikers Black\" at State College's qualifier)."
+    },
+    {
+      "name": "U19 Black Souderton Strikers",
+      "club": "souderton-strikers",
+      "note": "State College NITQ 2025 U-19: as \"U16 Red Souderton Strikers\"."
+    },
+    {
+      "name": "U19 Red Souderton Strikers",
+      "club": "souderton-strikers",
+      "note": "NIT 2025 U-19: as \"U16 Red Souderton Strikers\"."
+    },
+    {
+      "name": "U19 White Souderton Strikers",
+      "club": "souderton-strikers",
+      "note": "NIT 2025 U-19: as \"U16 Red Souderton Strikers\"."
+    },
+    {
+      "name": "Bulldogs",
+      "club": null,
+      "note": "Sunshine 2025 U-19: no page says whose."
+    },
+    {
+      "name": "College Connection*",
+      "club": null,
+      "note": "Festival 2024 U-16: a showcase team, no page says whose."
+    },
+    {
+      "name": "Elite",
+      "club": null,
+      "note": "Downingtown NITQ 2026 U-19: ELITE FHC and Elite H both play qualifiers; no page says whose."
+    },
+    {
+      "name": "Lightning",
+      "club": null,
+      "note": "Collegeville NITQ 2026 U-16: no page says whose."
+    },
+    {
+      "name": "Lions Cub Club",
+      "club": null,
+      "note": "Downingtown NITQ 2025 U-19: no page says whose."
+    },
+    {
+      "name": "NEON",
+      "club": null,
+      "note": "Fitchburg NITQ 2025 U-16: no page says whose."
+    },
+    {
+      "name": "Saint",
+      "club": null,
+      "note": "RCC Region 8N 2025 U-19: no page says whose."
+    },
+    {
+      "name": "Shore Field Hockey",
+      "club": null,
+      "note": "Sunshine 2025: Shore Byrds and TC Shore are both clubs; no page says whose."
+    },
+    {
+      "name": "Stampede Field Hockey Black",
+      "club": null,
+      "note": "Collegeville NITQ 2026 U-16: as \"Stampede U14\" (two New York Stampedes)."
+    },
+    {
+      "name": "Stampede Field Hockey Lime",
+      "club": null,
+      "note": "Monroeville NITQ 2026 U-19: as \"Stampede U14\"."
+    },
+    {
+      "name": "U19 Stampede Lime",
+      "club": null,
+      "note": "NIT 2025 U-19: as \"Stampede U14\"."
+    },
+    {
+      "name": "Storm",
+      "club": null,
+      "note": "Brighton NITQ 2025 U-16: no page says whose."
+    },
+    {
+      "name": "Surge Orange",
+      "club": "electric-surge",
+      "note": "Monroeville NITQ 2026 U-16 and Ithaca NITQ 2027 U-19: Electric Surge names its teams Black and Orange (USA Field Hockey’s 2016 U-14 NIT team list, archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html: club \"Electric Surge\", teams \"Electric Surge Black\" and \"Electric Surge Orange\"; Premier Sticks’ 2026-27 United Club League, unitedsports.net/premiersticksfh/leagues/premier-sticks-united-club-league-winter/: \"Electric Surge U19 Black\"). Elevate/SURGE, the other SURGE, has played one event (Shooting Star 2026)."
+    },
+    {
+      "name": "Thunder",
+      "club": null,
+      "note": "NIT 2025 U-16: no page says whose."
+    },
+    {
+      "name": "Tsunami",
+      "club": null,
+      "note": "NIT 2025 U-19: no page says whose."
+    },
+    {
+      "name": "U16 Chi",
+      "club": null,
+      "note": "Virginia Beach NITQ 2026 U-16: no page says whose."
+    },
+    {
+      "name": "U16 Hawks",
+      "club": null,
+      "note": "Sunshine 2025 and NIT 2025 U-16: not SF Hawks, who play as \"SF Hawks\"; no page says whose."
+    },
+    {
+      "name": "U16 Rise",
+      "club": null,
+      "note": "RCC Region 10 2025 U-16: no page says whose."
+    },
+    {
+      "name": "UN1TEDFH",
+      "club": null,
+      "note": "NIT 2025 U-16: no page says whose."
+    },
+    {
+      "name": "Little FireStyx",
+      "club": "firestyx",
+      "note": "NIF 2025 U-14: names Firestyx, whose teams play every other age group at the same festival (\"Firestyx\"); \"Little\" is its younger side."
+    },
+    {
+      "name": "Little FireStyx II",
+      "club": "firestyx",
+      "note": "NIF 2025 U-14: as \"Little FireStyx\"."
+    },
+    {
+      "name": "U16 Monroe",
+      "club": "summit",
+      "note": "NIF 2026 U-16: Summit Field Hockey (N.H.)’s teams at the 2025 NIF were \"Summit Monroe\", \"Summit Madison\" and \"Summit Kinsman\", each named for a White Mountains peak; no other club plays as Monroe."
+    },
+    {
+      "name": "U16 Madison",
+      "club": "summit",
+      "note": "NIF 2026 U-16: as \"U16 Monroe\"."
+    },
+    {
+      "name": "U19 Kinsman",
+      "club": "summit",
+      "note": "NIF 2026 U-19: as \"U16 Monroe\"."
+    },
+    {
+      "name": "Nova Extreme",
+      "club": "xtreme",
+      "note": "NIF 2026 U-16: NoVa Field Hockey Xtreme is the one Northern Virginia Xtreme (\"NoVa Field Hockey Xtreme\" at the 2025 Ocean City festival, \"Xtreme FHC\" at U-19 of the same NIF)."
+    },
+    {
+      "name": "Hammer U16 Blue",
+      "club": "hammers",
+      "note": "NIF Ocean City 2025 U-16: Hammers' teams at the same festival are \"Hammers U10 Blue\", \"Hammers U14 Blue\" and \"Hammers Blue\"; no other Hammer club plays."
+    },
+    {
+      "name": "Hockey Rocks Gold",
+      "club": null,
+      "note": "NIF 2025 U-16: Saints FHC's teams play as \"Saints Hockey Rocks\", but no page says whether a bare \"Hockey Rocks\" is Saints'."
+    },
+    {
+      "name": "Hockey Rocks",
+      "club": null,
+      "note": "NIF 2026 U-19: as \"Hockey Rocks Gold\"; \"Saints Hockey Rocks\" plays the same division as a team of its own."
+    },
+    {
+      "name": "STORM U16",
+      "club": null,
+      "note": "NIF 2026 U-16: as \"Storm\"; no page says whose."
+    },
+    {
+      "name": "STORM U19",
+      "club": null,
+      "note": "NIF 2026 U-19: as \"STORM U16\"."
+    },
+    {
+      "name": "Rebels U16",
+      "club": null,
+      "note": "NIF Ocean City 2025 U-16: no page says whose."
+    },
+    {
+      "name": "Xtremee",
+      "club": "xtreme",
+      "note": "NIF Ocean City 2026 U-19: NoVa Field Hockey Xtreme's U-16 team at the same festival is \"Xtreme\", and its U-19 team at the 2025 Ocean City festival \"NoVa Field Hockey Xtreme\"; no other Xtreme plays there."
+    },
+    {
+      "name": "SI Huskies",
+      "club": null,
+      "note": "Ithaca NITQ 2027 U-16: no page says whose."
+    },
+    {
+      "name": "Stampede U19 Black",
+      "club": null,
+      "note": "Ithaca NITQ 2027 U-19: as \"Stampede U14\" (two New York Stampedes; Capital District Stampede plays the same event under its full name)."
+    },
+    {
+      "name": "Surge Black",
+      "club": "electric-surge",
+      "note": "Ithaca NITQ 2027 U-19: as \"Surge Orange\"."
+    }
+  ],
+  "events": {
+    "festival": {
+      "checkedOn": "2026-11-26",
+      "sources": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/november/26/festival/clubs",
+          "what": "USA Field Hockey’s 2026 Festival participating clubs, by age group: the clubs’ display names"
+        },
+        {
+          "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260601141424398b290c0851f3e4c",
+          "what": "TourneyMachine’s team names, which the match prefixes are written against"
+        },
+        {
+          "url": "https://sfyouthfieldhockey.com/tournaments/",
+          "what": "San Francisco Youth Field Hockey Club’s tournaments: the festival, U16 and U19"
+        },
+        {
+          "url": "https://www.htcfieldhockey.com/events/national-hockey-festival-2026-west-coast-teams/",
+          "what": "HTC’s festival page for its West Coast (California) teams"
+        }
+      ],
+      "clubs": [
+        "agh",
+        "aim-athletes",
+        "atlanta-fhc",
+        "beastie",
+        "blue-star",
+        "bluegrass-premier",
+        "cape-ann",
+        "charlotte-ambush",
+        "cowtown",
+        "doral",
+        "dynasty",
+        "excelsior-hockey-club",
+        "fh-life",
+        "firestyx",
+        "florida-united",
+        "frontier",
+        "gateway",
+        "hayward-hawks",
+        "htc-fhc",
+        "htc-ca",
+        "ifhck",
+        "key-biscayne",
+        "legacy-academy",
+        "lone-star",
+        "meerkats",
+        "mid-jersey-knights",
+        "new-heights",
+        "new-york-elite",
+        "new-york-hc",
+        "norcal-wolves",
+        "peak-fh",
+        "pinnacle",
+        "polar-bears",
+        "red-lions",
+        "rob-short-academy",
+        "sf-hawks",
+        "spirit-of-usa",
+        "summit",
+        "texas-pride",
+        "weston",
+        "williamsville-stampede",
+        "windy-city",
+        "wizards"
+      ],
+      "overrides": {
+        "blue-star": {
+          "name": "Blue Star",
+          "description": "Club offering year-round field hockey training, camps, clinics and league play for players from youth through high school, beginners to advanced."
+        },
+        "mid-jersey-knights": {
+          "name": "Mid Jersey Knights",
+          "region": "Piscataway, N.J."
+        },
+        "summit": {
+          "region": "Henniker, N.H."
+        }
+      }
+    },
+    "shootingstar": {
+      "checkedOn": "2026-11-28",
+      "sources": [
+        {
+          "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261020204131274ce70eb3d24cd40",
+          "what": "TourneyMachine’s team names, which the match prefixes are written against"
+        },
+        {
+          "url": "https://performancesportevents.com/tournament/shooting-star-thanksgiving-2026/",
+          "what": "Performance Sport Events’ page for Shooting Star Thanksgiving 2026: dates, divisions and the two sites"
+        },
+        {
+          "url": "https://fdlfhc.com/shooting-star-2026",
+          "what": "FDL FHC’s Shooting Star 2026 page, which links the TourneyMachine results"
+        }
+      ],
+      "clubs": [
+        "adk",
+        "aim-fh",
+        "albion",
+        "allegiance",
+        "alley-cats",
+        "alpha-hockey",
+        "ascend",
+        "ava-magic",
+        "blue-lions",
+        "blue-star",
+        "brave",
+        "bsc-gryphons",
+        "bull-city",
+        "centercourt",
+        "central-penn",
+        "colorado-bears",
+        "ct-elite",
+        "delaware-sharks",
+        "dmv-prime",
+        "electric-surge",
+        "elevate",
+        "elite-h",
+        "empower-fha",
+        "falcon",
+        "fer-de-lance",
+        "fhcc",
+        "focus",
+        "freedom-hky",
+        "h2o",
+        "hammers",
+        "hartford-havoc",
+        "high-styx",
+        "high-voltage",
+        "horizon",
+        "hudson-valley",
+        "hymax",
+        "ignite",
+        "jersey-intensity",
+        "krossfire",
+        "mayhem",
+        "marojoka",
+        "maryland-legacy",
+        "mid-jersey-knights",
+        "new-england-stars",
+        "next-level-md",
+        "next-level-pa",
+        "nj-grit",
+        "new-jersey-starz",
+        "north-east-elite",
+        "oklahoma-fhc",
+        "omega-blue",
+        "pa-revolution",
+        "pa-united",
+        "patriot",
+        "peninsula",
+        "philly-hockey-club",
+        "phoenix-elite",
+        "pittsburgh-venom",
+        "powerhouse",
+        "ppa",
+        "prestige",
+        "princeton-fhc",
+        "raiders",
+        "red-knots",
+        "relentless",
+        "rise",
+        "rise-up",
+        "rye-fha",
+        "saints-fhc",
+        "seacoast-united",
+        "sfh",
+        "sharks-select",
+        "shore-byrds",
+        "shore-sticks",
+        "sistas-with-stix",
+        "somd-eliminators",
+        "souderton-strikers",
+        "south-jersey-edge",
+        "speedy-beast-dragons",
+        "st-storm",
+        "strikers-fh",
+        "maine-styx",
+        "summit",
+        "surf-and-sand",
+        "tcoyo",
+        "tidewater",
+        "total-dutch",
+        "true-grit",
+        "typhoon-elite",
+        "uprise",
+        "viper",
+        "warhawks",
+        "washington-wolves",
+        "wc-eagles",
+        "wcufha",
+        "xcalibur",
+        "xtreme"
+      ],
+      "overrides": {
+        "elevate": {
+          "match": [
+            "elevate/surge"
+          ]
+        },
+        "empower-fha": {
+          "match": [
+            "alpha - empower",
+            "breakaway recruit - empower"
+          ]
+        },
+        "mid-jersey-knights": {
+          "description": null
+        },
+        "next-level-pa": {
+          "name": "Next Level Field Hockey Club",
+          "match": [
+            "next level blue",
+            "next level maize",
+            "next level u19 (pa)"
+          ]
+        },
+        "rise": {
+          "match": [
+            "rise"
+          ]
+        },
+        "sistas-with-stix": {
+          "match": [
+            "sws"
+          ]
+        },
+        "maine-styx": {
+          "match": [
+            "styx"
+          ]
+        },
+        "summit": {
+          "description": null
+        }
+      }
+    },
+    "nitq": {
+      "checkedOn": "2026-12-18",
+      "sources": [
+        {
+          "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261210104552317114ec94fb4a946",
+          "what": "TourneyMachine’s team names, which the match prefixes are written against"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/november/26/festival/clubs",
+          "what": "USA Field Hockey’s 2026 Festival participating clubs: the display names of the clubs both events share"
+        },
+        {
+          "url": "https://sfyouthfieldhockey.com/winter-teams/",
+          "what": "San Francisco Youth Field Hockey Club’s winter teams: the Brighton qualifier, U16 and U19"
+        }
+      ],
+      "clubs": [
+        "aim-fh",
+        "fer-de-lance",
+        "fh-life",
+        "gateway",
+        "ifhck",
+        "pinnacle",
+        "sf-hawks",
+        "texas-pride",
+        "windy-city"
+      ]
+    },
+    "winterescape": {
+      "checkedOn": "2026-12-20",
+      "sources": [
+        {
+          "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202612141629277157413823fd9174a",
+          "what": "TourneyMachine’s team names, which the match prefixes are written against. Clubs this event shares with Shooting Star Thanksgiving, the National Hockey Festival and the Brighton qualifier are carried over from those events’ clubs files, with the evidence checked there"
+        },
+        {
+          "url": "https://performancesportevents.com/tournament/nfhca-winter-escape-showcase-2027/",
+          "what": "Performance Sport Events’ page for the NFHCA Winter Escape Showcase 2027, which links the TourneyMachine schedule"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams",
+          "what": "USA Field Hockey’s 2026 National Club Championship qualified teams, with each club’s city: read for RUSH Devils, Next Level (PA) and Pine Tree Premier"
+        },
+        {
+          "url": "https://mytofieldhockey.com/",
+          "what": "Myto Field Hockey’s own site"
+        }
+      ],
+      "clubs": [
+        "adk",
+        "aim-fh",
+        "albion",
+        "allegiance",
+        "alpha-hockey",
+        "atlanta-fhc",
+        "blue-star",
+        "bluegrass-premier",
+        "centercourt",
+        "charlotte-ambush",
+        "colorado-bears",
+        "cowtown",
+        "ct-elite",
+        "delaware-sharks",
+        "dime",
+        "dmv-prime",
+        "electric-surge",
+        "elevate",
+        "falcon",
+        "fer-de-lance",
+        "fhcc",
+        "florida-united",
+        "gateway",
+        "h2o",
+        "high-styx",
+        "high-voltage",
+        "horizon",
+        "htc-fhc",
+        "htc-ca",
+        "hudson-valley",
+        "hymax",
+        "jersey-intensity",
+        "key-biscayne",
+        "krossfire",
+        "lone-star",
+        "louisville-magic",
+        "mid-jersey-knights",
+        "myto",
+        "new-england-stars",
+        "new-heights",
+        "new-york-hc",
+        "next-level-pa",
+        "nj-grit",
+        "new-jersey-starz",
+        "norcal-wolves",
+        "north-east-elite",
+        "oklahoma-fhc",
+        "patriot",
+        "peninsula",
+        "phoenix-elite",
+        "pine-tree-premier",
+        "pinnacle",
+        "playpro-global",
+        "ppa",
+        "relentless",
+        "rise",
+        "rush-devils",
+        "saints-fhc",
+        "seacoast-united",
+        "sharks-select",
+        "shore-byrds",
+        "south-jersey-edge",
+        "maine-styx",
+        "summit",
+        "texas-pride",
+        "total-dutch",
+        "true-grit",
+        "uprise",
+        "viper",
+        "warhawks",
+        "washington-wolves",
+        "wc-eagles",
+        "wcufha",
+        "windy-city",
+        "xtreme"
+      ],
+      "overrides": {
+        "elevate": {
+          "match": [
+            "elevate/surge"
+          ]
+        },
+        "florida-united": {
+          "description": null
+        },
+        "mid-jersey-knights": {
+          "description": null
+        },
+        "next-level-pa": {
+          "website": null,
+          "description": null
+        },
+        "rise": {
+          "match": [
+            "rise"
+          ]
+        },
+        "maine-styx": {
+          "match": [
+            "styx"
+          ]
+        },
+        "summit": {
+          "description": null
+        }
+      },
+      "teams": [
+        {
+          "name": "Ambush",
+          "club": null
+        }
+      ]
+    }
+  }
+}

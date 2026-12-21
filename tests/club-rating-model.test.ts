@@ -47,11 +47,14 @@ const identity: RatingIdentity = {
     club('rush-devils', ['rush devils'], { joint: { members: ['rush', 'vcrd'], together: true, note: 'joint' } }),
     club('next-md', ['next level']),
     club('next-pa', ['next level pa', 'next level-pa']),
+    club('impact', ['impact'], { name: 'Impact', ratingName: 'Impact FHC' }),
+    club('wolves', ['impact wolves'], { programOf: 'impact' }),
   ],
   teams: [
     { name: 'Next Level Blue (PA)', club: 'next-pa' },
     { name: 'Mystery', club: null },
   ],
+  events: {},
 };
 const resolver = makeResolver(identity);
 
@@ -93,6 +96,13 @@ describe('which club a team is', () => {
     expect(resolver.resolve('RUSH')).toEqual({ club: 'rush-devils', via: 'prefix', matched: 'rush' });
     expect(resolver.resolve('VCRD').club).toBe('rush-devils');
     expect(resolver.resolve('Rush Devils (Liberty)').club).toBe('rush-devils');
+  });
+
+  it('gives a program’s team to its parent club, and prints a club by its rating name', () => {
+    expect(resolver.resolve('Impact Wolves U16')).toEqual({ club: 'impact', via: 'prefix', matched: 'impact', program: 'wolves' });
+    expect(resolver.resolve('Impact U16')).toEqual({ club: 'impact', via: 'prefix', matched: 'impact' });
+    expect(resolver.club('impact')).toEqual({ slug: 'impact', name: 'Impact FHC', state: 'PA' });
+    expect(resolver.club('alpha').name).toBe('alpha');
   });
 });
 

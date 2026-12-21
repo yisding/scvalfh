@@ -22,7 +22,7 @@ import { festivalModel } from '../festival-model';
  * festival page), its region where known, its teams by division, their pool records added up, and the other
  * festival clubs that are the same club on this site (HTC's East Coast team and HTC CA link each other). A club is
  * USA Field Hockey's participating-clubs name, matched to TourneyMachine's team names by hand
- * (data/field-hockey/festival-clubs.json); a team no curated club matches gets a club named from the team.
+ * (the festival's clubs in data/field-hockey/national-clubs.json); a team no curated club matches gets a club named from the team.
  *
  * Heading outline: h1 → h2 per group. Field hockey's alone; takes the root OG card.
  */

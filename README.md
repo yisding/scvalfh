@@ -434,7 +434,7 @@ the indoor qualifiers of 2024-25 to 2026-27 (`scripts/lib/nitq-editions.ts`, §1
 qualifiers posted as PDF sheets by `pnpm fetch-nitq-sheets`, and the National Indoor Festivals of Virginia Beach and
 Ocean City (`scripts/lib/nif-editions.ts`, §1.16k; DESIGN §55), checked by `tests/nif-results-file.test.ts`.
 
-**A national club rating** (DESIGN §52, §53, §55; where it stands, §53.8), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): `data/field-hockey/club-rating/club-identity.json`
+**A national club rating** (DESIGN §52, §53, §55; where it stands, §53.8), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
 ties each TourneyMachine team to a club by hand, and
 
 ```
@@ -444,7 +444,7 @@ pnpm build-club-rating --check            # the forward-chain test: each event p
 ```
 
 writes each age group's top 10 clubs with rank ranges. No page shows it. A new event is added to
-`scripts/lib/club-rating/events.ts`, and its new team names tied in `club-identity.json` (`tests/club-rating-file.test.ts`
+`scripts/lib/club-rating/events.ts`, and its new team names tied in `data/field-hockey/national-clubs.json` (`tests/club-rating-file.test.ts`
 names any that are not).
 
 **Rosters** (DESIGN §45): a division's `rosters` list a team's players as an organizer, a club or a report published

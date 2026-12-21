@@ -1,9 +1,10 @@
 /**
- * data/field-hockey/festival-clubs.json and lib/festival/festival.ts resolveFestivalClubs (DESIGN §35,
- * DATA-SOURCES §1.16): which club each National Hockey Festival team plays for. The committed file validates, every
- * claim beyond a name cites its evidence, every siteClub is a club on this site, and the teams of 2026-11-26 resolve
- * to the clubs researched for them; the resolution rules (longest prefix at a word boundary, the automatic club for
- * a team no curated club matches) are pinned on files built in memory; and a bad file is refused by name.
+ * The festival's clubs in data/field-hockey/national-clubs.json and lib/festival/festival.ts resolveFestivalClubs
+ * (DESIGN §35, §56, DATA-SOURCES §1.16): which club each National Hockey Festival team plays for. Every claim beyond a
+ * name cites its evidence, every siteClub is a club on this site, and the teams of 2026-11-26 resolve to the clubs
+ * researched for them; the resolution rules (an event's own tie, the longest prefix at a word boundary, the automatic
+ * club for a team no curated club matches) are pinned on clubs built in memory. The registry's own rules, and a bad
+ * registry refused by name, are tests/national-clubs.test.ts.
  *
  * The refresh job runs this file before it commits a new read, and a team added or withdrawn mid-event must never
  * stop that: the teams of 2026-11-26 are listed here (TEAMS_ON_2026_11_26) and checked where they still appear, and
@@ -20,19 +21,20 @@ import {
   festivalClubSlugs,
   festivalClubs,
   getFestivalClubsFile,
-  loadFestivalClubs,
   resolveFestivalClubs,
   type FestivalClubsFile,
   type FestivalCuratedClub,
   type FestivalFile,
 } from '../lib/festival/festival';
-import { clubMatchText, matchesPrefix } from '../lib/festival/festival-names';
-import { FestivalClubsFileSchema } from '../lib/festival/festival-clubs-schema';
+import { clubMatchText, matchesPrefix } from '../lib/national-clubs/match';
+import { getNationalClubs } from '../lib/national-clubs/national-clubs';
+import { eventClubs } from '../lib/national-clubs/registry';
 import { getClub } from '../lib/players/clubs';
 import { REPO } from './helpers';
 
 const read = <T>(name: string): T => JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', name), 'utf8')) as T;
-const raw = read<FestivalClubsFile>('festival-clubs.json');
+/** The festival's clubs as the registry gives them (lib/national-clubs/registry.ts eventClubs). */
+const raw: FestivalClubsFile = getFestivalClubsFile();
 const festival = read<FestivalFile>('festival.json');
 const resolved = resolveFestivalClubs(festival, raw);
 
@@ -44,13 +46,13 @@ const TEAMS_ON_2026_11_26: Record<string, readonly string[]> = {
   beastie: ['Beastie U12 Black', 'Beasties U14 Black'],
   'blue-star': ['Blue Star Warriors', 'Blue Star U19'],
   'bluegrass-premier': ['Bluegrass Sky'],
-  'cape-ann-fhc': ['Cape Ann FHC Black'],
+  'cape-ann': ['Cape Ann FHC Black'],
   'charlotte-ambush': ['Charlotte Ambush U14', 'Charlotte Ambush U16', 'Charlotte Ambush U19'],
-  'cowtown-field-hockey': ['Cowtown Field Hockey Club U14', 'Cowtown Field Hockey Club U19'],
+  cowtown: ['Cowtown Field Hockey Club U14', 'Cowtown Field Hockey Club U19'],
   doral: ['Doral U12'],
   dynasty: ['Dynasty Black'],
   'excelsior-hockey-club': ['Excelsior Hockey Club'],
-  fhl: ['FHL'],
+  'fh-life': ['FHL'],
   firestyx: ['FireStyx'],
   'florida-united': ['Florida United white', 'Florida United Red', 'Florida United U16', 'Florida United U19'],
   frontier: ['Frontier Inferno'],
@@ -70,12 +72,12 @@ const TEAMS_ON_2026_11_26: Record<string, readonly string[]> = {
     'U19 Gateway White',
   ],
   'hayward-hawks': ['Hayward Hawks'],
-  htc: ['HTC'],
+  'htc-fhc': ['HTC'],
   'htc-ca': ['HTC CA U19'],
   ifhck: ['IFHCK Storm', 'IFHCK Thunder', 'IFHCK Fire', 'IFHCK Ice', 'IFHCK Phoenix', 'IFHCK Spirit', 'IFHCK Warriors'],
-  'key-biscayne-field-hockey': ['Key Biscayne Field Hockey U10 White', 'Key Biscayne Field Hockey U12', 'Key Biscayne Field Hockey U14'],
+  'key-biscayne': ['Key Biscayne Field Hockey U10 White', 'Key Biscayne Field Hockey U12', 'Key Biscayne Field Hockey U14'],
   'legacy-academy': ['Legacy Academy'],
-  lonestar: ['Lonestar U14 Orange', 'Lonestar U16 Orange', 'Lonestar U19 Orange'],
+  'lone-star': ['Lonestar U14 Orange', 'Lonestar U16 Orange', 'Lonestar U19 Orange'],
   meerkats: ['Meerkats Field Hockey'],
   'mid-jersey-knights': ['Mid-Jersey Knights FHC'],
   'new-heights': ['New Heights U12 Gold', 'New Heights U14 Pink', 'New Heights U16 Black', 'New Heights U16 Blue', 'New Heights U19 Red'],
@@ -83,11 +85,11 @@ const TEAMS_ON_2026_11_26: Record<string, readonly string[]> = {
   'new-york-hc': ['New York H.C.'],
   'norcal-wolves': ['NorCal Wolves U16'],
   'peak-fh': ['Peak FH U19'],
-  'pinnacle-field-hockey': ['Pinnacle White', 'Pinnacle Ivory', 'Pinnacle Blue', 'Pinnacle Sky', 'Pinnacle Black', 'Pinnacle Graphite'],
+  pinnacle: ['Pinnacle White', 'Pinnacle Ivory', 'Pinnacle Blue', 'Pinnacle Sky', 'Pinnacle Black', 'Pinnacle Graphite'],
   'polar-bears': ['Polar Bears U14'],
-  'red-lions-hockey-club': ['Red Lions'],
+  'red-lions': ['Red Lions'],
   'rob-short-academy': ['Rob Short Academy U16', 'Rob Short Academy U19'],
-  'san-francisco-hawks': ['San Francisco Hawks U16', 'San Francisco Hawks U19'],
+  'sf-hawks': ['San Francisco Hawks U16', 'San Francisco Hawks U19'],
   'spirit-of-usa': ['Spirit of USA', 'Spirit of USA U19'],
   summit: ['Summit'],
   'texas-pride': ['Texas Pride Red', 'Texas Pride White', 'Texas Pride Blue'],
@@ -103,11 +105,10 @@ const AUTOMATIC_ON_2026_11_26 = ['Stars', 'Stripes'];
 const clubBySlug = new Map(resolved.clubs.map((c) => [c.slug, c]));
 const clubOfName = (name: string) => festival.teams.filter((t) => t.name === name).map((t) => resolved.clubOfTeam.get(t.id));
 
-describe('data/field-hockey/festival-clubs.json', () => {
-  it('validates, every siteClub is a club on this site, and it is what the loader serves', () => {
-    expect(FestivalClubsFileSchema.safeParse(raw).success).toBe(true);
-    expect(loadFestivalClubs(raw)).toEqual(raw);
-    expect(getFestivalClubsFile()).toEqual(raw);
+describe('the festival’s clubs in data/field-hockey/national-clubs.json', () => {
+  it('are the registry’s festival event, and every siteClub is a club on this site', () => {
+    expect(raw).toEqual(eventClubs(getNationalClubs(), 'festival'));
+    expect(raw.clubs.map((c) => c.slug)).toEqual(getNationalClubs().events.festival!.clubs);
     for (const c of raw.clubs) if (c.siteClub !== null) expect(getClub(c.siteClub), c.slug).toBeDefined();
   });
 
@@ -115,17 +116,17 @@ describe('data/field-hockey/festival-clubs.json', () => {
     const linked = raw.clubs.filter((c) => c.siteClub !== null).map((c) => [c.slug, c.siteClub]);
     expect(linked).toEqual([
       ['hayward-hawks', 'hayward-hawks'],
-      ['htc', 'htc'],
+      ['htc-fhc', 'htc'],
       ['htc-ca', 'htc'],
       ['norcal-wolves', 'norcal-impact'],
-      ['san-francisco-hawks', 'sf-hawks'],
+      ['sf-hawks', 'sf-hawks'],
     ]);
   });
 
   it('calls only the researched clubs Californian, and HTC’s East Coast team not', () => {
-    expect(raw.clubs.filter((c) => c.california).map((c) => c.slug)).toEqual(['hayward-hawks', 'htc-ca', 'norcal-wolves', 'san-francisco-hawks']);
-    expect(raw.clubs.filter((c) => c.norCal).map((c) => c.slug)).toEqual(['hayward-hawks', 'norcal-wolves', 'san-francisco-hawks']);
-    expect(raw.clubs.find((c) => c.slug === 'htc')!.california).toBe(false);
+    expect(raw.clubs.filter((c) => c.california).map((c) => c.slug)).toEqual(['hayward-hawks', 'htc-ca', 'norcal-wolves', 'sf-hawks']);
+    expect(raw.clubs.filter((c) => c.norCal).map((c) => c.slug)).toEqual(['hayward-hawks', 'norcal-wolves', 'sf-hawks']);
+    expect(raw.clubs.find((c) => c.slug === 'htc-fhc')!.california).toBe(false);
   });
 
   it('cites an https page and its words for every region, California, Northern California and siteClub claim', () => {
@@ -209,9 +210,9 @@ describe('the festival’s teams resolve to their clubs', () => {
     expect(raw.clubs.filter((c) => c.teamNotes && Object.keys(c.teamNotes).length > 0).map((c) => c.slug)).toEqual([]);
     expect(resolved.clubs.filter((c) => Object.keys(c.teamNotes).length > 0).map((c) => c.slug)).toEqual([]);
     const facts = { california: true, norCal: true, siteClub: 'sf-hawks', region: 'San Francisco, Calif.' };
-    expect(raw.clubs.find((c) => c.slug === 'san-francisco-hawks')).toMatchObject(facts);
+    expect(raw.clubs.find((c) => c.slug === 'sf-hawks')).toMatchObject(facts);
     // The resolved club exists only while it has a team in the file (both Hawks teams could withdraw).
-    const hawks = clubBySlug.get('san-francisco-hawks');
+    const hawks = clubBySlug.get('sf-hawks');
     if (hawks) expect(hawks).toMatchObject({ ...facts, curated: true });
   });
 
@@ -234,6 +235,8 @@ describe('resolveFestivalClubs: the rules', () => {
     california: false,
     norCal: false,
     siteClub: null,
+    website: null,
+    description: null,
     evidence: [],
   });
   const clubsFile = (...clubs: FestivalCuratedClub[]): FestivalClubsFile => ({ checkedOn: '2026-11-26', sources: raw.sources, clubs });
@@ -268,6 +271,13 @@ describe('resolveFestivalClubs: the rules', () => {
     expect(resolve(names, [windyCity, windy]).of).toEqual(['windy-city', 'windy']);
   });
 
+  it('lets the event tie a team name to one of its clubs, or to none', () => {
+    const file = { ...clubsFile(club('htc', 'HTC', ['htc']), club('ambush', 'Charlotte Ambush', ['ambush'])), teams: [{ name: 'Ambush', club: null }, { name: 'Mystery U16', club: 'htc' }] };
+    const r = resolveFestivalClubs(teamsFile('Ambush', 'Ambush U14', 'Mystery U16'), file);
+    expect([1, 2, 3].map((i) => r.clubOfTeam.get(`t${i}`))).toEqual(['ambush-2', 'ambush', 'htc']);
+    expect(r.clubs.find((c) => c.slug === 'ambush-2')).toMatchObject({ name: 'Ambush', curated: false });
+  });
+
   it('matches at a word boundary, after a leading age token, in any case', () => {
     const r = resolve(
       ['Beasties U14 Black', 'Beastie U12 Black', 'HTC CA U19', 'U14 Gateway Red Stars', 'ROB SHORT ACADEMY U19', 'Gatewayside'],
@@ -298,64 +308,5 @@ describe('resolveFestivalClubs: the rules', () => {
     expect(r.clubOfTeam.get('hnewteam')).toBe('pelicans');
     expect(r.clubs.find((c) => c.slug === 'pelicans')).toMatchObject({ name: 'Pelicans', curated: false, teamIds: ['hnewteam'] });
     for (const t of festival.teams) expect(r.clubOfTeam.get(t.id), t.name).toBe(resolved.clubOfTeam.get(t.id));
-  });
-});
-
-describe('a bad clubs file is refused', () => {
-  function bad(edit: (f: FestivalClubsFile) => void): () => FestivalClubsFile {
-    const copy = structuredClone(raw);
-    edit(copy);
-    return () => loadFestivalClubs(copy);
-  }
-  const at = (slug: string) => (f: FestivalClubsFile) => f.clubs.find((c) => c.slug === slug)!;
-
-  it('names a duplicate club slug and a prefix two clubs claim', () => {
-    expect(bad((f) => f.clubs.push({ ...f.clubs[0], match: ['zzz'] }))).toThrow(`duplicate club slug ${raw.clubs[0].slug}`);
-    expect(bad((f) => (at('wizards')(f).match = ['agh']))).toThrow("agh is also agh's prefix");
-  });
-
-  it('refuses a prefix that is not lower case and single-spaced', () => {
-    expect(bad((f) => (at('windy-city')(f).match = ['Windy City']))).toThrow('Windy City is not a lower-case, single-spaced prefix');
-    expect(bad((f) => (at('windy-city')(f).match = ['windy  city']))).toThrow('windy  city is not a lower-case, single-spaced prefix');
-  });
-
-  it('refuses a Northern California club that is not a California club', () => {
-    expect(bad((f) => (at('san-francisco-hawks')(f).california = false))).toThrow('a Northern California club is a California club');
-  });
-
-  it('refuses a region, a California flag, a siteClub, a website or a description with no evidence', () => {
-    const claim = 'a region, California flag, siteClub, website or description cites its evidence';
-    // Start from a club with no claim and no evidence, then make one claim.
-    const bare = (f: FestivalClubsFile) => {
-      const c = at('agh')(f);
-      Object.assign(c, { region: null, california: false, norCal: false, siteClub: null, website: null, description: null, evidence: [] });
-      return c;
-    };
-    expect(bad((f) => (bare(f).region = 'Somewhere, Pa.'))).toThrow(claim);
-    expect(bad((f) => (bare(f).california = true))).toThrow(claim);
-    expect(bad((f) => (bare(f).siteClub = 'htc'))).toThrow(claim);
-    expect(bad((f) => (bare(f).website = 'https://example.org/'))).toThrow(claim);
-    expect(bad((f) => (bare(f).description = 'A youth field hockey club.'))).toThrow(claim);
-  });
-
-  it('takes an http website and evidence page, for a club whose site serves no https, but not another scheme', () => {
-    const http = (f: FestivalClubsFile) => {
-      const c = at('agh')(f);
-      c.website = 'http://example.org/';
-      c.evidence.push({ url: 'http://example.org/teams.html', quote: 'A youth field hockey club.' });
-    };
-    expect(bad(http)).not.toThrow();
-    expect(bad((f) => (at('agh')(f).website = 'ftp://example.org/'))).toThrow('expected an http(s) URL');
-  });
-
-  it('refuses a club description longer than 25 words', () => {
-    const long = Array.from({ length: 26 }, () => 'word').join(' ');
-    expect(bad((f) => (at('agh')(f).description = long))).toThrow('a club description is one sentence of at most 25 words');
-  });
-
-  it('names a siteClub that is not a club on this site', () => {
-    expect(bad((f) => (at('htc')(f).siteClub = 'no-such-club'))).toThrow(
-      'festival-clubs: htc names siteClub no-such-club, which is not a club in data/field-hockey/clubs.json',
-    );
   });
 });

@@ -51,7 +51,7 @@ const hub = render(await HubPage(params(SITE)));
 const schedule = render(await SchedulePage(params(SITE)));
 const clubs = render(await ClubsPage(params(SITE)));
 const division = render(await DivisionPage(params({ ...SITE, division: 'u16' })));
-const club = render(await ClubPage(params({ ...SITE, club: 'san-francisco-hawks' })));
+const club = render(await ClubPage(params({ ...SITE, club: 'sf-hawks' })));
 const team = render(await TeamPage(params({ ...SITE, team: 'u16-sf-hawks' })));
 const PAGES = { hub, schedule, clubs, division, club, team };
 const collegeville = render(await HubPage(params({ site: 'collegeville' })));
@@ -75,7 +75,7 @@ describe('params', () => {
       expect(of(teamParams()).map((p) => p.team), site.slug).toEqual(festivalTeamSlugs(key));
     }
     expect(teamParams().length).toBe(nitqTeamSlugs().length);
-    expect(clubParams()).toContainEqual({ site: 'brighton', club: 'san-francisco-hawks' });
+    expect(clubParams()).toContainEqual({ site: 'brighton', club: 'sf-hawks' });
   });
 
   it('sends each of the old single-site URLs to Brighton’s, permanently, in field hockey’s build alone', () => {
@@ -102,7 +102,7 @@ describe('metadata', () => {
     ['/nitq/brighton/schedule', scheduleMetadata(params(SITE))],
     ['/nitq/brighton/clubs', clubsMetadata(params(SITE))],
     ['/nitq/brighton/u16', divisionMetadata(params({ ...SITE, division: 'u16' }))],
-    ['/nitq/brighton/clubs/san-francisco-hawks', clubMetadata(params({ ...SITE, club: 'san-francisco-hawks' }))],
+    ['/nitq/brighton/clubs/sf-hawks', clubMetadata(params({ ...SITE, club: 'sf-hawks' }))],
     ['/nitq/brighton/teams/u16-sf-hawks', teamMetadata(params({ ...SITE, team: 'u16-sf-hawks' }))],
   ];
 

@@ -1,5 +1,5 @@
 /**
- * The national club rating's data (DESIGN §52, §53): the club identity file ties every team of every rated game, keeps
+ * The national club rating's data (DESIGN §52, §53, §56): the national club registry ties every team of every rated game, keeps
  * apart the clubs §51.2 found merged by name and joins the joint squads §51.3 decided; the rating files are what
  * `pnpm build-club-rating` makes of today's games; and every event is predicted from the games before it well enough
  * to publish (the forward-chain test, §53.1).
@@ -35,7 +35,7 @@ describe('the rated games', () => {
   });
 });
 
-describe('the club identity file', () => {
+describe('the national club registry, as the rating reads it', () => {
   const names = [...new Set(games.flatMap((g) => g.teams))];
 
   it('ties every team of every rated game, or says in `teams` why it is left out', () => {
@@ -44,9 +44,13 @@ describe('the club identity file', () => {
     for (const t of left) expect(t.note, t.name).toBeTruthy();
   });
 
-  it('has no entry or prefix that no rated team uses', () => {
-    const used = new Set(names.map((n) => resolver.resolve(n).matched));
-    const unused = identity.clubs.filter((c) => !used.has(c.slug) && !c.joint).map((c) => c.slug);
+  it('has no entry, and no club outside the tournament pages, that no rated team uses', () => {
+    const used = new Set(names.flatMap((n) => {
+      const r = resolver.resolve(n);
+      return [r.matched, r.program];
+    }));
+    const atEvents = new Set(Object.values(identity.events).flatMap((e) => e.clubs));
+    const unused = identity.clubs.filter((c) => !used.has(c.slug) && !c.joint && !atEvents.has(c.slug)).map((c) => c.slug);
     expect(unused).toEqual([]);
     const teamNames = new Set(names);
     expect(identity.teams.filter((t) => !teamNames.has(t.name)).map((t) => t.name)).toEqual([]);
@@ -100,7 +104,7 @@ describe('the club identity file', () => {
 
   it('gives a state or a country to every club in USA Field Hockey’s rankings', () => {
     for (const c of identity.clubs) {
-      if (c.usafh.length > 0) expect(c.state, c.slug).toMatch(/^([A-Z]{2}|Canada|England)$/);
+      if ((c.usafh ?? []).length > 0) expect(c.state, c.slug).toMatch(/^([A-Z]{2}|Canada|England)$/);
     }
   });
 });

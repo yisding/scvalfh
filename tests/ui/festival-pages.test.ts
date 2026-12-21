@@ -43,7 +43,7 @@ const schedule = render(createElement(SchedulePage));
 const clubs = render(createElement(ClubsPage));
 const u19 = render(await DivisionPage(params({ division: 'u19' })));
 const u16 = render(await DivisionPage(params({ division: 'u16' })));
-const htc = render(await ClubPage(params({ club: 'htc' })));
+const htc = render(await ClubPage(params({ club: 'htc-fhc' })));
 const sfTeam = FILE.teams.find((t) => t.name === 'San Francisco Hawks U16')!;
 const team = render(await TeamPage(params({ team: sfTeam.slug })));
 const PAGES = { hub, schedule, clubs, u19, u16, htc, team };
@@ -64,7 +64,7 @@ describe('metadata', () => {
     ['/festival/schedule', scheduleMetadata()],
     ['/festival/clubs', clubsMetadata()],
     ['/festival/u19', divisionMetadata(params({ division: 'u19' }))],
-    ['/festival/clubs/htc', clubMetadata(params({ club: 'htc' }))],
+    ['/festival/clubs/htc-fhc', clubMetadata(params({ club: 'htc-fhc' }))],
     [`/festival/teams/${sfTeam.slug}`, teamMetadata(params({ team: sfTeam.slug }))],
   ];
 
@@ -203,10 +203,10 @@ describe('team names in matches (owner ask, 2026-11-26: tapping a name opens the
 
 describe('a club page’s profile (owner ask, 2026-11-26: hometown, a brief description and the club’s website)', () => {
   it('prints the hometown in its header, its one-line description and a "Club website" link', async () => {
-    const page = render(await ClubPage(params({ club: 'san-francisco-hawks' })));
+    const page = render(await ClubPage(params({ club: 'sf-hawks' })));
     const text = stripTags(page);
     expect(text).toContain('San Francisco, Calif.');
-    // SF Hawks' description is its festival entry's own (festival-clubs.json); its website comes from its page on
+    // SF Hawks' description is its festival entry's own (national-clubs.json); its website comes from its page on
     // this site (data/field-hockey/clubs.json).
     expect(text).toContain('A San Francisco youth club with fall, winter and spring seasons');
     expect(page).toMatch(/href="https:\/\/sfyouthfieldhockey\.com\/"[^>]*>Club website/);
@@ -296,13 +296,13 @@ describe('club and team pages', () => {
       const next = clubs.indexOf('font-semibold', start + 1);
       return clubs.slice(start, next === -1 ? undefined : next);
     };
-    const htcRow = row('htc', 'HTC');
+    const htcRow = row('htc-fhc', 'HTC');
     expect(stripTags(htcRow)).toContain('Madison, Conn.');
     expect(stripTags(htcRow)).not.toContain('San Diego');
     expect(htcRow).toContain('href="/festival/clubs/htc-ca"');
     expect(stripTags(htcRow).replace(/\s+/g, ' ')).toContain('Also from HTC: HTC CA (U19)');
     const caRow = row('htc-ca', 'HTC CA');
-    expect(caRow).toContain('href="/festival/clubs/htc"');
+    expect(caRow).toContain('href="/festival/clubs/htc-fhc"');
     expect(stripTags(caRow).replace(/\s+/g, ' ')).toContain('Also from HTC: HTC (U16)');
   });
 

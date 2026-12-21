@@ -20,7 +20,7 @@ import { IS_FIELD_HOCKEY, SPORT_HOME } from './lib/sports/current';
  * `/clubs/[slug]`, `/commits` and `/recruiting` (the last four from data/field-hockey/clubs.json, data/commitments.json,
  * data/player-accounts.json through data/field-hockey/player-index.json, and the roster files, not the snapshot), `/festival`, `/festival/schedule`, `/festival/clubs`,
  * `/festival/clubs/[club]`, `/festival/teams/[team]` and `/festival/[division]` (field hockey only, from
- * data/field-hockey/festival.json and festival-clubs.json, DESIGN §35), plus the OG
+ * data/field-hockey/festival.json and national-clubs.json, DESIGN §35, §56), plus the OG
  * images beside them and the metadata routes (icons, manifest, sitemap, robots) — every one
  * prerendered (`dynamicParams = false` on each dynamic segment, SPEC §8.1), so there is nothing to
  * configure for data. Notably absent, on purpose:

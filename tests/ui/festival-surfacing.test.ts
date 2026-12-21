@@ -2,7 +2,7 @@
  * How the rest of the site leads to the National Hockey Festival's pages (DESIGN §35.8): the home page's notice
  * (components/home/FestivalNotice.tsx: a section head with where and when and one link to /festival, shown only
  * while the build instant is within a week before the first day and three days after the last), the More sheet's
- * row, and the link from each /clubs/<slug> page whose club is at the festival (festival-clubs.json `siteClub`).
+ * row, and the link from each /clubs/<slug> page whose club is at the festival (the festival's clubs in national-clubs.json, `siteClub`).
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -66,7 +66,7 @@ describe('the /clubs/<slug> link to the club’s festival page', () => {
       const links = linked(await render(slug));
       expect(links.length > 0, slug).toBe(mapped.has(slug));
     }
-    expect(linked(await render('sf-hawks'))).toEqual([['san-francisco-hawks', 'At the National Hockey Festival']]);
+    expect(linked(await render('sf-hawks'))).toEqual([['sf-hawks', 'At the National Hockey Festival']]);
   });
 
   // Spec §3 (b): the California club first, so a San Diego parent's first tap is HTC CA U19, not the East Coast
@@ -74,7 +74,7 @@ describe('the /clubs/<slug> link to the club’s festival page', () => {
   it('names both of HTC’s festival clubs, its California team’s first, then its East Coast team’s', async () => {
     expect(linked(await render('htc'))).toEqual([
       ['htc-ca', 'HTC CA at the National Hockey Festival'],
-      ['htc', 'HTC at the National Hockey Festival'],
+      ['htc-fhc', 'HTC at the National Hockey Festival'],
     ]);
   });
 });

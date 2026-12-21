@@ -1012,7 +1012,7 @@ export interface TeamCardModel {
   last: TeamGameModel | null;
   /** The first game without a final score (live or to come). */
   next: TeamGameModel | null;
-  /** A curated note on the team (festival-clubs.json teamNotes). */
+  /** A curated note on the team (national-clubs.json, the event's teamNotes). */
   note: string | null;
   /** Its pool feeds a placement game TourneyMachine has not put the team in yet. */
   placementAhead: boolean;
