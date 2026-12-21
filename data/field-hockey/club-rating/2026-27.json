@@ -61,7 +61,7 @@
               "teams": [
                 "WC Eagles U14 1"
               ],
-              "rating": 5.72,
+              "rating": 5.71,
               "games": 5
             },
             {
@@ -166,7 +166,7 @@
           "name": "Gateway FH",
           "state": "MO",
           "rating": 3.1,
-          "effect": 1.41,
+          "effect": 1.4,
           "depth": 3,
           "range": [
             4,
@@ -294,7 +294,7 @@
               "teams": [
                 "Warhawks U14 Grey"
               ],
-              "rating": 0.19,
+              "rating": 0.18,
               "games": 5
             }
           ]
@@ -304,7 +304,7 @@
           "club": "agh",
           "name": "AGH Field Hockey Club",
           "state": "CT",
-          "rating": 2.46,
+          "rating": 2.45,
           "effect": 1.33,
           "depth": 2,
           "range": [
@@ -325,7 +325,7 @@
               "teams": [
                 "AGH U14 1"
               ],
-              "rating": 4.75,
+              "rating": 4.74,
               "games": 5
             },
             {
@@ -371,7 +371,7 @@
               "teams": [
                 "High Styx Lightning"
               ],
-              "rating": 0.77,
+              "rating": 0.76,
               "games": 5
             },
             {
@@ -501,7 +501,7 @@
           "name": "IFHCK",
           "state": "KY",
           "rating": 2.12,
-          "effect": 1,
+          "effect": 0.99,
           "depth": 2,
           "range": [
             8,
@@ -637,7 +637,7 @@
               "teams": [
                 "WC Eagles U16 4"
               ],
-              "rating": 2.03,
+              "rating": 2.02,
               "games": 5
             }
           ]
@@ -647,7 +647,7 @@
           "club": "next-level-pa",
           "name": "Next Level (PA)",
           "state": "PA",
-          "rating": 4.14,
+          "rating": 4.13,
           "effect": 3.01,
           "depth": 2,
           "range": [
@@ -675,7 +675,7 @@
               "teams": [
                 "Next Level Maize (PA)"
               ],
-              "rating": 3.12,
+              "rating": 3.11,
               "games": 5
             },
             {
@@ -729,7 +729,7 @@
               "teams": [
                 "Spirit of USA"
               ],
-              "rating": 1.55,
+              "rating": 1.54,
               "games": 5
             },
             {
@@ -818,7 +818,7 @@
           "name": "PA Revolution",
           "state": "PA",
           "rating": 3.24,
-          "effect": 1.55,
+          "effect": 1.54,
           "depth": 3,
           "range": [
             4,
@@ -853,7 +853,7 @@
               "teams": [
                 "Pa Revs Ignite"
               ],
-              "rating": 2.02,
+              "rating": 2.01,
               "games": 3
             },
             {
@@ -932,7 +932,7 @@
               "teams": [
                 "MAYHEM U16 White"
               ],
-              "rating": 0.61,
+              "rating": 0.6,
               "games": 5
             },
             {
@@ -948,7 +948,7 @@
               "teams": [
                 "MAYHEM Tempest"
               ],
-              "rating": -1.05,
+              "rating": -1.06,
               "games": 3
             }
           ]
@@ -995,7 +995,7 @@
               "teams": [
                 "Electric Surge Blizzard"
               ],
-              "rating": 2.68,
+              "rating": 2.67,
               "games": 4
             },
             {
@@ -1022,7 +1022,7 @@
           "name": "AGH Field Hockey Club",
           "state": "CT",
           "rating": 3.11,
-          "effect": 1.42,
+          "effect": 1.41,
           "depth": 3,
           "range": [
             5,
@@ -1097,7 +1097,7 @@
               "teams": [
                 "Relentless U16 Flame"
               ],
-              "rating": 1.87,
+              "rating": 1.86,
               "games": 5
             }
           ]
@@ -1148,7 +1148,7 @@
           "club": "windy-city",
           "name": "Windy City",
           "state": "IL",
-          "rating": 2.89,
+          "rating": 2.88,
           "effect": 1.76,
           "depth": 2,
           "range": [
@@ -1184,7 +1184,7 @@
               "teams": [
                 "Windy City Flame"
               ],
-              "rating": 1.6,
+              "rating": 1.59,
               "games": 5
             },
             {
@@ -1241,7 +1241,7 @@
           "club": "north-east-elite",
           "name": "North East Elite",
           "state": "NH",
-          "rating": 2.81,
+          "rating": 2.8,
           "effect": 0.48,
           "depth": 5,
           "range": [
@@ -1270,7 +1270,7 @@
               "teams": [
                 "NEE GOLD U16"
               ],
-              "rating": 1.08,
+              "rating": 1.07,
               "games": 5
             },
             {
@@ -1305,7 +1305,7 @@
           "name": "IFHCK",
           "state": "KY",
           "rating": 2.74,
-          "effect": 1.05,
+          "effect": 1.04,
           "depth": 3,
           "range": [
             9,
@@ -1324,7 +1324,7 @@
               "teams": [
                 "IFHCK Spirit"
               ],
-              "rating": 2.59,
+              "rating": 2.58,
               "games": 3
             },
             {
@@ -1373,7 +1373,7 @@
           "club": "spirit-of-usa",
           "name": "Spirit of USA",
           "state": "NJ",
-          "rating": 4.18,
+          "rating": 4.17,
           "effect": 2.48,
           "depth": 3,
           "range": [
@@ -1401,7 +1401,7 @@
               "teams": [
                 "Spirit of USA 1"
               ],
-              "rating": 3.34,
+              "rating": 3.33,
               "games": 4
             },
             {
@@ -1520,7 +1520,7 @@
           "club": "windy-city",
           "name": "Windy City",
           "state": "IL",
-          "rating": 3.71,
+          "rating": 3.7,
           "effect": 2.01,
           "depth": 3,
           "range": [
@@ -1564,7 +1564,7 @@
               "teams": [
                 "Windy City Storm"
               ],
-              "rating": 1.76,
+              "rating": 1.75,
               "games": 5
             },
             {
@@ -1572,7 +1572,7 @@
               "teams": [
                 "Windy City Ice"
               ],
-              "rating": 1.17,
+              "rating": 1.16,
               "games": 3
             }
           ]
@@ -1621,7 +1621,7 @@
           "name": "Main Line (Mayhem)",
           "state": "PA",
           "rating": 3.4,
-          "effect": 1.71,
+          "effect": 1.7,
           "depth": 3,
           "range": [
             4,
@@ -1641,7 +1641,7 @@
               "teams": [
                 "MAYHEM Fusion"
               ],
-              "rating": 3.44,
+              "rating": 3.43,
               "games": 3
             },
             {
@@ -1649,7 +1649,7 @@
               "teams": [
                 "MAYHEM Force"
               ],
-              "rating": 3.16,
+              "rating": 3.15,
               "games": 3
             },
             {
@@ -1657,7 +1657,7 @@
               "teams": [
                 "MAYHEM Firecrackers"
               ],
-              "rating": 1.9,
+              "rating": 1.89,
               "games": 3
             },
             {
@@ -1665,7 +1665,7 @@
               "teams": [
                 "MAYHEM U19 Black"
               ],
-              "rating": 1.4,
+              "rating": 1.39,
               "games": 5
             },
             {
@@ -1691,8 +1691,8 @@
           "club": "nj-grit",
           "name": "NJ Grit FHC",
           "state": "NJ",
-          "rating": 3.03,
-          "effect": 1.9,
+          "rating": 3.02,
+          "effect": 1.89,
           "depth": 2,
           "range": [
             6,
@@ -1766,7 +1766,7 @@
               "teams": [
                 "BULL CITY BRONZE U19"
               ],
-              "rating": 0.57,
+              "rating": 0.56,
               "games": 5
             }
           ]
@@ -1776,7 +1776,7 @@
           "club": "pa-revolution",
           "name": "PA Revolution",
           "state": "PA",
-          "rating": 2.77,
+          "rating": 2.76,
           "effect": 1.64,
           "depth": 2,
           "range": [
@@ -1812,7 +1812,7 @@
               "teams": [
                 "Pa Revs Coral"
               ],
-              "rating": 1.38,
+              "rating": 1.37,
               "games": 3
             },
             {
@@ -1830,8 +1830,8 @@
           "club": "electric-surge",
           "name": "Electric Surge",
           "state": "PA",
-          "rating": 2.77,
-          "effect": 1.64,
+          "rating": 2.76,
+          "effect": 1.63,
           "depth": 2,
           "range": [
             8,
@@ -1866,7 +1866,7 @@
               "teams": [
                 "Electric Surge U19"
               ],
-              "rating": -0.39,
+              "rating": -0.4,
               "games": 5
             }
           ]
@@ -1978,7 +1978,7 @@
           "club": "new-heights",
           "name": "New Heights",
           "state": "NJ",
-          "rating": 2.32,
+          "rating": 2.31,
           "effect": 1.19,
           "depth": 2,
           "range": [
@@ -2007,7 +2007,7 @@
               "teams": [
                 "New Heights U19 Red"
               ],
-              "rating": 1.95,
+              "rating": 1.94,
               "games": 3
             },
             {
@@ -2031,7 +2031,7 @@
               "teams": [
                 "New Heights U19 Blue"
               ],
-              "rating": -0.65,
+              "rating": -0.66,
               "games": 4
             }
           ]

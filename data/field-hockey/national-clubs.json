@@ -2306,7 +2306,21 @@
       "match": [
         "knights"
       ],
-      "note": "Not Mid-Jersey Knights."
+      "note": "Not Mid-Jersey Knights. The club's site calls it both \"San Marcos Knights Field Hockey Club\" and \"Knights FHC\"; it names no town beyond that, and does not say how it stands to San Marcos High School's team, also the Knights.",
+      "region": "San Marcos, Calif.",
+      "california": true,
+      "siteClub": "knights-fhc",
+      "website": "https://knightsfieldhockeyclub.com/",
+      "evidence": [
+        {
+          "url": "https://knightsfieldhockeyclub.com/about",
+          "quote": "San Marcos Knights Field Hockey Club"
+        },
+        {
+          "url": "https://knightsfieldhockeyclub.com/about",
+          "quote": "ABOUT KNIGHTS FHC GIRLS FIELD HOCKEY"
+        }
+      ]
     },
     {
       "slug": "koa-sports",
@@ -5416,6 +5430,11 @@
     }
   ],
   "teams": [
+    {
+      "name": "Knights FHC",
+      "club": "mid-jersey-knights",
+      "note": "Sunshine Showcase 2025 U-19 (January, Florida): Mid-Jersey Knights' site is knightsfhc.com, its U-16 team (\"Mid-Jersey Knights\") played the same event, and it plays the winter national events every year (NIT, Sunshine, Winter Escape); the California Knights' only games held are the Cal Cup's, in May. Owner's call, 2026-12-21: \"that one team is probably the mid Jersey Knights\"."
+    },
     {
       "name": "Lightning Black",
       "club": null,

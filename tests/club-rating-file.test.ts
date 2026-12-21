@@ -74,6 +74,8 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('NorCal Wolves U16')).toBe('norcal-impact');
     expect(of('Knights U16')).toBe('knights-fhc');
     expect(of('Mid-Jersey Knights U16')).toBe('mid-jersey-knights');
+    // The 2025 Sunshine Showcase's "Knights FHC" is the New Jersey club's (knightsfhc.com), by a `teams` entry.
+    expect(of('Knights FHC')).toBe('mid-jersey-knights');
     expect(of('Coastal')).toBe('coastal-fhc');
     expect(of('Coastal Clash U19')).toBe('coastal-clash');
     expect(of('Peak Colorado')).toBe('peak-colorado');

@@ -54,21 +54,64 @@ export function qualifyStates(m: FestivalModel, lists: readonly NitqOfficialList
   return states;
 }
 
+/** Whether two words differ by one letter added, dropped or changed (never a digit: '1' is not '2'). */
+function oneLetterApart(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1 || a === b) return false;
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  let i = 0;
+  while (i < short.length && short[i] === long[i]) i += 1;
+  const rest = short.length === long.length ? [short.slice(i + 1), long.slice(i + 1)] : [short.slice(i), long.slice(i + 1)];
+  if (rest[0] !== rest[1]) return false;
+  const letter = /^[a-z]$/;
+  return letter.test(long[i]!) && (short.length < long.length || letter.test(short[i]!));
+}
+
+/** Whether two names (as nitqNameWords) are the same words but for one, and that one a letter apart. */
+function oneWordMisspelled(a: string, b: string): boolean {
+  const [mine, theirs] = [a.split(' '), b.split(' ')];
+  if (mine.length !== theirs.length) return false;
+  for (const word of mine) {
+    const at = theirs.indexOf(word);
+    if (at >= 0) theirs.splice(at, 1);
+  }
+  if (theirs.length !== 1) return false;
+  const left = [...mine];
+  for (const word of b.split(' ')) {
+    const at = left.indexOf(word);
+    if (at >= 0) left.splice(at, 1);
+  }
+  return left.length === 1 && oneLetterApart(left[0]!, theirs[0]!);
+}
+
 /**
  * The division's teams USA Field Hockey's list names, by id, when it has a list for the division and every name on it
  * is one team of the division; null otherwise (no list yet, or one the names cannot be tied to).
+ *
+ * A name is tied by its words (nitqNameWords). The page is typed by hand, so a name no team has is then read as a
+ * misspelling when exactly one team the list has not otherwise named is one letter from it, in one word: Ithaca's U-19 list of
+ * 2026-12-21 printed "Sure Orange" for Surge Orange. Two such teams, or none, and the list is not used.
  */
 export function officialIds(m: FestivalModel, divisionKey: number, lists: readonly NitqOfficialList[] = getNitqOfficial().lists): Set<string> | null {
   const d = m.divisionByKey.get(divisionKey);
   if (!d) return null;
   const list = lists.find((l) => l.tournamentId === m.file.tournament.id && l.age === d.short.slice(0, 3));
   if (!list) return null;
-  const teams = m.file.teams.filter((t) => t.divisionKey === divisionKey);
+  const teams = m.file.teams.filter((t) => t.divisionKey === divisionKey).map((t) => ({ id: t.id, words: nitqNameWords(t.name) }));
   const ids = new Set<string>();
+  const misspelled: string[] = [];
   for (const name of list.teams) {
-    const hits = teams.filter((t) => nitqNameWords(t.name) === nitqNameWords(name));
-    if (hits.length !== 1) return null;
-    ids.add(hits[0]!.id);
+    const words = nitqNameWords(name);
+    const hits = teams.filter((t) => t.words === words);
+    if (hits.length > 1) return null;
+    if (hits.length === 1) ids.add(hits[0]!.id);
+    else misspelled.push(words);
+  }
+  // Against the exactly named teams only, so the list's order never settles which of two near teams a name means.
+  const named = new Set(ids);
+  for (const words of misspelled) {
+    const near = teams.filter((t) => !named.has(t.id) && oneWordMisspelled(t.words, words));
+    if (near.length !== 1) return null;
+    ids.add(near[0]!.id);
   }
   return ids.size === list.teams.length ? ids : null;
 }
