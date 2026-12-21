@@ -20,8 +20,8 @@
  *
  * A finished event's JSON feed is gone (DATA-SOURCES §1.16b), so this reads the two public pages that still answer:
  * the tournament page once, then each division's page, through lib/sources/http.ts (one request at a time, a second
- * apart). A page the parser cannot read, a champion who is not one of the division's teams, or a club map naming a
- * team the pages do not print fails the run and writes nothing for that edition.
+ * apart). A page the parser cannot read, a champion who is not one of the division's teams, or a club or joint map
+ * naming a team the pages do not print fails the run and writes nothing for that edition.
  *
  * Results of a finished event do not change, so there is no workflow: run it by hand when an edition is added.
  * Field hockey's alone. Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.

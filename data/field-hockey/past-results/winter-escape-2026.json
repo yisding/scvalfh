@@ -1,7 +1,7 @@
 {
   "calendarId": null,
   "capturedOn": "2026-12-13",
-  "clubNote": "HTC CALIFORNIA carries HTC’s California name; NorCal Wolves is NorCal Impact’s, as the site’s Festival pages tie the name (data/field-hockey/festival-clubs.json). HTC and HTC 2 are not tied: HTC fields teams on both coasts, and those names do not say which. Rush Devils is not tied to a club: it is a joint squad of RUSH and VCRD players (data/field-hockey/clubs.json’s notes, from the SoCal Field Hockey Federation’s NCC 2026 pages).",
+  "clubNote": "HTC CALIFORNIA carries HTC’s California name; NorCal Wolves is NorCal Impact’s, as the site’s Festival pages tie the name (data/field-hockey/festival-clubs.json). HTC and HTC 2 are not tied: HTC fields teams on both coasts, and those names do not say which. Rush Devils is the joint squad of RUSH and VCRD (data/field-hockey/clubs.json’s notes, from the SoCal Field Hockey Federation’s NCC 2026 pages), so its teams are listed with both clubs.",
   "divisions": [
     {
       "format": "11v11",
@@ -8403,6 +8403,10 @@
         },
         {
           "club": null,
+          "joint": [
+            "rush",
+            "vcrd"
+          ],
           "key": "rush-devils",
           "name": "RUSH Devils"
         },

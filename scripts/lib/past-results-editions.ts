@@ -3,7 +3,7 @@
  * data/field-hockey/past-results/<id>.json (DESIGN §44, DATA-SOURCES §1.16c): last season's editions of the events
  * Northern California club teams travel to. Each entry's facts beyond TourneyMachine's pages carry their source and
  * its words; each `clubs` entry was checked by hand against the team list (the club's own page lists the event, or
- * the team carries the club's own name).
+ * the team carries the club's own name), and each `joint` entry is a joint squad of clubs on this site (DESIGN §51.3).
  *
  * The Northern California tournaments' results are not on TourneyMachine: they were read by hand and their files
  * written directly (DATA-SOURCES §1.16c lists each source).
@@ -28,9 +28,10 @@ const USAFH_NCC_U14 = 'https://www.usafieldhockey.com/news/2026/june/25/WC-Eagle
 const USAFH_NCC_U16 = 'https://www.usafieldhockey.com/news/2026/june/28/2026-NCC-Continues-WC-Eagles-are-U-16-Champions';
 const USAFH_NCC_U19 = 'https://www.usafieldhockey.com/news/2026/july/01/WC-Eagles-Claim-U-19-Gold-2026-NCC-Concludes';
 
-/** The site's festival clubs tie these names to its clubs (the festival's clubs in data/field-hockey/national-clubs.json, DATA-SOURCES §1.16). */
+/** Rush Devils, the joint squad of RUSH and VCRD (DESIGN §51.3): its teams are listed with both clubs. */
+const RUSH_DEVILS_CLUBS = ['rush', 'vcrd'] as const;
 const RUSH_DEVILS_NOTE =
-  'Rush Devils is not tied to a club: it is a joint squad of RUSH and VCRD players (data/field-hockey/clubs.json’s notes, from the SoCal Field Hockey Federation’s NCC 2026 pages).';
+  'Rush Devils is the joint squad of RUSH and VCRD (data/field-hockey/clubs.json’s notes, from the SoCal Field Hockey Federation’s NCC 2026 pages), so its teams are listed with both clubs.';
 
 export const TM_EDITIONS: readonly TmEditionConfig[] = [
   {
@@ -136,6 +137,7 @@ export const TM_EDITIONS: readonly TmEditionConfig[] = [
     ],
     formats: { 'OPEN DIVISION': '11v11' },
     clubs: { 'HTC CALIFORNIA': 'htc', 'NorCal Wolves': 'norcal-impact' },
+    joint: { 'RUSH Devils': RUSH_DEVILS_CLUBS },
     clubNote: `HTC CALIFORNIA carries HTC’s California name; NorCal Wolves is NorCal Impact’s, as the site’s Festival pages tie the name (data/field-hockey/festival-clubs.json). HTC and HTC 2 are not tied: HTC fields teams on both coasts, and those names do not say which. ${RUSH_DEVILS_NOTE}`,
     skipDivisions: ['GK/Shooter Showcase', 'READY2PLAY', 'UCS'],
   },
@@ -319,6 +321,7 @@ export const TM_EDITIONS: readonly TmEditionConfig[] = [
       'HTC CA': 'htc',
       Infinity: 'infinity',
     },
+    joint: { 'Rush Devils': RUSH_DEVILS_CLUBS },
     clubNote: `Region 11’s teams are its clubs’: SF Hawks, NorCal Impact, HTC’s California team (HTC CA) and Infinity. ${RUSH_DEVILS_NOTE}`,
   },
   {
@@ -444,6 +447,7 @@ export const TM_EDITIONS: readonly TmEditionConfig[] = [
       'U16 Girls': 'USA Field Hockey’s list names Aim at both 18th and 20th and leaves Wizards out, so those two places are not given.',
     },
     clubs: { 'SF Hawks': 'sf-hawks', 'HTC CA': 'htc' },
+    joint: { 'Rush Devils': RUSH_DEVILS_CLUBS },
     clubNote: `SF Hawks qualified from Region 11 for the U-16 division and HTC CA for the U-19 (USA Field Hockey’s Region 11 results). ${RUSH_DEVILS_NOTE}`,
   },
 ];

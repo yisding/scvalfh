@@ -15,8 +15,8 @@
  *   - Never `import` an edition file: tests/past-results-file.test.ts fails on one. Adding an edition is adding its
  *     file; the folder is read whole.
  *
- * Each file is validated against the schema, then the joins it cannot see are checked: every team's `club` a club of
- * data/field-hockey/clubs.json, every `calendarId` and `next.calendarId` an event of
+ * Each file is validated against the schema, then the joins it cannot see are checked: every team's `club` and each of
+ * a joint squad's `joint` clubs a club of data/field-hockey/clubs.json, every `calendarId` and `next.calendarId` an event of
  * data/field-hockey/club-events.json, ids unique and each the file's name. A bad file throws on the first read, and
  * so `pnpm test` and the build fail. The small missing-events file is imported as the other data files are.
  *
@@ -34,9 +34,10 @@ import { validateData } from '../data-file';
 import { onWorker } from '../on-worker';
 import { getClub } from '../players/clubs';
 import { getClubEvents } from '../players/club-events';
-import { PastEditionSchema, PastMissingFileSchema, type PastDivision, type PastEdition, type PastMissingFile, type PastTeam } from './schema';
+import { PastEditionSchema, PastMissingFileSchema, teamClubSlugs, type PastDivision, type PastEdition, type PastMissingFile, type PastTeam } from './schema';
 
 export type * from './schema';
+export { teamClubSlugs } from './schema';
 
 /** One file, validated against the schema. Tests call it on files built in memory. */
 export function loadPastEdition(raw: unknown): PastEdition {
@@ -66,8 +67,10 @@ export function checkPastEditions(editions: readonly PastEdition[], joins: PastJ
     }
     for (const d of e.divisions) {
       for (const t of d.teams) {
-        if (t.club !== null && !joins.hasClub(t.club)) {
-          throw new Error(`past-results: ${e.id} ${d.slug} ${t.key} names club ${t.club}, which is not in data/field-hockey/clubs.json`);
+        for (const club of [...(t.club !== null ? [t.club] : []), ...(t.joint ?? [])]) {
+          if (!joins.hasClub(club)) {
+            throw new Error(`past-results: ${e.id} ${d.slug} ${t.key} names club ${club}, which is not in data/field-hockey/clubs.json`);
+          }
         }
       }
     }
@@ -168,18 +171,18 @@ export interface PastClubTeam {
   team: PastTeam;
 }
 
-/** Every archived team a club entered, in edition order, then division order, then name. */
+/** Every archived team a club entered, its joint squads' included, in edition order, then division order, then name. */
 export function pastTeamsForClub(club: string): PastClubTeam[] {
   const out: PastClubTeam[] = [];
   for (const edition of editions()) {
     for (const division of edition.divisions) {
-      for (const team of division.teams) if (team.club === club) out.push({ edition, division, team });
+      for (const team of division.teams) if (teamClubSlugs(team).includes(club)) out.push({ edition, division, team });
     }
   }
   return out;
 }
 
-/** Every club with an archived team, by slug. */
+/** Every club with an archived team (a joint squad's included), by slug. */
 export function pastClubSlugs(): string[] {
-  return [...new Set(editions().flatMap((e) => e.divisions.flatMap((d) => d.teams.flatMap((t) => (t.club ? [t.club] : [])))))].sort();
+  return [...new Set(editions().flatMap((e) => e.divisions.flatMap((d) => d.teams.flatMap(teamClubSlugs))))].sort();
 }

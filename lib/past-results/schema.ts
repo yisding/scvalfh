@@ -10,7 +10,9 @@
  *
  * - **Teams** are per division, keyed by `key` (a slug of the name as printed, unique in the division; the page's
  *   anchor). `club` is a club of data/field-hockey/clubs.json, set only when a source ties the team to it
- *   (lib/past-results/past-results.ts checks the slug; the edition's `clubNote` says how teams were placed).
+ *   (lib/past-results/past-results.ts checks the slug; the edition's `clubNote` says how teams were placed). A joint
+ *   squad of two or more clubs on this site (Rush Devils: RUSH and VCRD, DESIGN §51.3) has `club` null and the clubs
+ *   in `joint`; the pages list it with each of them. It ties a team's results, never a player, to those clubs.
  * - **Pools** keep the source's order, which is its ranking, and its columns: a column the source does not print
  *   is null, never computed.
  * - **Games** carry the source's number, day, time and field when printed; `stage` is what the source makes the
@@ -24,7 +26,8 @@
  *   prints, nothing else (`.strict()`): no grade, class, school, position or contact. Each roster links the page it
  *   is printed on.
  *
- * Invariants (file-level `superRefine`): division slugs unique; team keys unique in a division; every team a pool
+ * Invariants (file-level `superRefine`): division slugs unique; team keys unique in a division; a team with `joint`
+ * has `club` null and names each club once; every team a pool
  * row, game side or placement names is one of the division's teams; a pool row's team appears once in the
  * division's pools; a winner index points at a side with a team; `end` is not before `start`; a roster names a
  * team of its division once and is in a division whose `age` is in `ROSTER_AGES`.
@@ -70,6 +73,8 @@ export const PastTeamSchema = z.object({
   name: z.string().min(1),
   /** A club of data/field-hockey/clubs.json, only when a source ties the team to it. */
   club: slugId.nullable(),
+  /** A joint squad's clubs of data/field-hockey/clubs.json, two or more, only with `club` null (DESIGN §51.3). */
+  joint: z.array(slugId).min(2).optional(),
 });
 
 export const PastPoolRowSchema = z.object({
@@ -219,6 +224,8 @@ export const PastEditionSchema = z
       d.teams.forEach((t, ti) => {
         if (keys.has(t.key)) issue(`duplicate team key ${t.key}`, [...at, 'teams', ti]);
         keys.add(t.key);
+        if (t.joint && t.club !== null) issue(`${t.key} has a club and a joint squad's clubs: one or the other`, [...at, 'teams', ti, 'joint']);
+        if (t.joint && new Set(t.joint).size !== t.joint.length) issue(`${t.key} names a joint squad's club twice`, [...at, 'teams', ti, 'joint']);
       });
       const known = (key: string | null, path: PropertyKey[]) => {
         if (key !== null && !keys.has(key)) issue(`unknown team ${key}`, path);
@@ -249,6 +256,11 @@ export const PastEditionSchema = z
       });
     });
   });
+
+/** The clubs on this site a team is tied to: its `club`, or a joint squad's clubs (DESIGN §51.3); [] for neither. */
+export function teamClubSlugs(t: { club: string | null; joint?: readonly string[] }): string[] {
+  return t.club !== null ? [t.club] : [...(t.joint ?? [])];
+}
 
 export type PastSource = z.infer<typeof PastSourceSchema>;
 export type PastTeam = z.infer<typeof PastTeamSchema>;

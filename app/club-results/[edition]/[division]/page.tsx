@@ -6,6 +6,7 @@ import { buildDivisionView, divisionHref, editionHref } from '../../../../compon
 import LocalTeamList from '../../../../components/past-results/LocalTeamList';
 import PastGameList from '../../../../components/past-results/PastGameList';
 import PastPoolTable from '../../../../components/past-results/PastPoolTable';
+import TeamTieLinks from '../../../../components/past-results/TeamTieLinks';
 import PageHeader from '../../../../components/layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../components/layout/site';
 import ExternalLink from '../../../../components/ui/ExternalLink';
@@ -135,13 +136,9 @@ export default async function Page({ params }: PageProps<'/club-results/[edition
           <ul className="m-0 list-none p-0">
             {view.otherTeams.map((t) => (
               <li key={t.key} id={t.anchor} className="min-w-0 scroll-mt-24 border-b border-hairline py-2">
-                <span className={t.club ? 'text-body font-semibold text-ink' : 'text-body text-ink'}>{t.name}</span>{' '}
+                <span className={t.tie ? 'text-body font-semibold text-ink' : 'text-body text-ink'}>{t.name}</span>{' '}
                 <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
-                  {t.club ? (
-                    <Link href={t.club.href} prefetch={false} className="inline-flex min-h-6 items-center">
-                      {t.club.name}
-                    </Link>
-                  ) : null}{' '}
+                  {t.tie ? <TeamTieLinks tie={t.tie} className="inline-flex min-h-6 items-center" /> : null}{' '}
                   {t.record ? <span>{t.record}</span> : null} {t.finish ? <span className="font-semibold text-ink">{t.finish}</span> : null}
                 </span>
               </li>
@@ -185,12 +182,10 @@ export default async function Page({ params }: PageProps<'/club-results/[edition
               </h3>
               <p className="m-0 text-cell text-ink-2">
                 {plural(r.players.length, 'player')}
-                {r.club ? (
+                {r.tie ? (
                   <>
                     {' · '}
-                    <Link href={r.club.href} prefetch={false}>
-                      {r.club.name}
-                    </Link>
+                    <TeamTieLinks tie={r.tie} />
                   </>
                 ) : null}
                 {' · '}
