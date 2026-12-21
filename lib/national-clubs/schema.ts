@@ -63,7 +63,7 @@ export const NationalClubSchema = z.object({
   aliases: z.array(slugId).optional(),
   /** The club this one is a team or program of: its pages are its own, and the rating counts its games as the parent's. */
   programOf: slugId.optional(),
-  /** A US state's postal code, or a country ('Canada'), as USA Field Hockey's rankings list the club; absent where they do not. */
+  /** A US state's postal code, or a country ('Canada'): as USA Field Hockey's rankings list the club, else as its `evidence` or a `note` says (DESIGN §63); absent where no page says. */
   state: text.nullable().optional(),
   /** The club's names in USA Field Hockey's December 2026 rankings (any age group); absent when it is not there. */
   usafh: z.array(text).optional(),
