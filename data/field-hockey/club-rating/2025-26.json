@@ -247,7 +247,7 @@
               "teams": [
                 "Texas Pride Blue"
               ],
-              "rating": 3.25,
+              "rating": 3.26,
               "games": 5
             },
             {
@@ -263,7 +263,7 @@
               "teams": [
                 "Texas Pride Black"
               ],
-              "rating": 2.41,
+              "rating": 2.42,
               "games": 5
             },
             {
@@ -271,7 +271,7 @@
               "teams": [
                 "Texas Pride Silver"
               ],
-              "rating": 2.29,
+              "rating": 2.3,
               "games": 5
             },
             {
@@ -279,7 +279,7 @@
               "teams": [
                 "Texas Pride White"
               ],
-              "rating": 2.15,
+              "rating": 2.16,
               "games": 5
             },
             {
@@ -373,17 +373,17 @@
             {
               "event": "nit-u14-2026",
               "teams": [
-                "MAYHEM U14 SOAR"
+                "MAYHEM U14 Flames"
               ],
-              "rating": 2.3,
+              "rating": 2.31,
               "games": 5
             },
             {
               "event": "nit-u14-2026",
               "teams": [
-                "MAYHEM U14 Flames"
+                "MAYHEM U14 SOAR"
               ],
-              "rating": 2.29,
+              "rating": 2.3,
               "games": 5
             },
             {
@@ -488,7 +488,7 @@
               "teams": [
                 "U14 Gateway White"
               ],
-              "rating": 1.53,
+              "rating": 1.54,
               "games": 5
             },
             {
@@ -795,7 +795,7 @@
               "teams": [
                 "IFHCK ICE"
               ],
-              "rating": 0.83,
+              "rating": 0.84,
               "games": 5
             },
             {
@@ -1085,7 +1085,7 @@
               "teams": [
                 "NJ GRIT U14 Diamond"
               ],
-              "rating": -0.1,
+              "rating": -0.09,
               "games": 5
             },
             {
@@ -1263,7 +1263,7 @@
               "teams": [
                 "NEE GREEN"
               ],
-              "rating": -0.12,
+              "rating": -0.1,
               "games": 5
             },
             {
@@ -1271,7 +1271,7 @@
               "teams": [
                 "NEE BLACK"
               ],
-              "rating": -0.39,
+              "rating": -0.38,
               "games": 5
             }
           ]
@@ -1556,7 +1556,7 @@
               "teams": [
                 "WC Eagles Diamond"
               ],
-              "rating": 5.36,
+              "rating": 5.37,
               "games": 5
             },
             {
@@ -1564,7 +1564,7 @@
               "teams": [
                 "WC Eagles U16 F"
               ],
-              "rating": 5.26,
+              "rating": 5.27,
               "games": 4
             },
             {
@@ -1612,7 +1612,7 @@
               "teams": [
                 "WC Eagles U16 E"
               ],
-              "rating": 4.36,
+              "rating": 4.37,
               "games": 4
             },
             {
@@ -1874,7 +1874,7 @@
               "teams": [
                 "AGH U16 Elite 2"
               ],
-              "rating": 3.34,
+              "rating": 3.35,
               "games": 5
             },
             {
@@ -2077,7 +2077,7 @@
               "teams": [
                 "South Jersey Edge Black"
               ],
-              "rating": 1.57,
+              "rating": 1.58,
               "games": 5
             },
             {
@@ -2101,7 +2101,7 @@
               "teams": [
                 "South Jersey Edge 4"
               ],
-              "rating": -0.89,
+              "rating": -0.88,
               "games": 4
             }
           ]
@@ -2557,7 +2557,7 @@
           "name": "New Heights",
           "state": "NJ",
           "rating": 4.39,
-          "effect": 1.17,
+          "effect": 1.18,
           "depth": 2,
           "range": [
             6,
@@ -2597,7 +2597,7 @@
               "teams": [
                 "New Heights U16 Black"
               ],
-              "rating": 2.85,
+              "rating": 2.86,
               "games": 6
             },
             {
@@ -3161,7 +3161,7 @@
               "teams": [
                 "Windy City Inferno"
               ],
-              "rating": -0.17,
+              "rating": -0.16,
               "games": 5
             }
           ]
@@ -3285,7 +3285,7 @@
               "teams": [
                 "Next Level u16 White"
               ],
-              "rating": -1.27,
+              "rating": -1.26,
               "games": 5
             },
             {
@@ -3459,7 +3459,7 @@
               "teams": [
                 "Warhawks U16 Poppy"
               ],
-              "rating": 3,
+              "rating": 3.01,
               "games": 5
             },
             {
@@ -3483,7 +3483,7 @@
               "teams": [
                 "Warhawks U16 Rose"
               ],
-              "rating": 1.82,
+              "rating": 1.83,
               "games": 4
             },
             {
@@ -3751,7 +3751,7 @@
               "teams": [
                 "Electric Surge Blizzard"
               ],
-              "rating": -1.23,
+              "rating": -1.22,
               "games": 5
             },
             {
@@ -3987,7 +3987,7 @@
               "teams": [
                 "WC Eagles U19 L"
               ],
-              "rating": 1.79,
+              "rating": 1.8,
               "games": 3
             },
             {
@@ -4547,7 +4547,7 @@
               "teams": [
                 "Mayhem Fury"
               ],
-              "rating": 2.7,
+              "rating": 2.71,
               "games": 5
             },
             {
@@ -4818,7 +4818,7 @@
               "teams": [
                 "BULL CITY U19 BLACK"
               ],
-              "rating": 3.15,
+              "rating": 3.16,
               "games": 5
             },
             {
@@ -5297,7 +5297,7 @@
               "teams": [
                 "NJ GRIT U19"
               ],
-              "rating": 1.66,
+              "rating": 1.67,
               "games": 5
             },
             {
