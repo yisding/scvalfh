@@ -736,6 +736,12 @@
 
   /* A link set in a paragraph wraps: /playoffs' NFHS link is 308px, 4px more than a 320px phone has. */
   p > .sx-action { white-space: normal; }
+  /* An off-site action that may wrap (a club page's sources, /about's, a college's program link). As inline-flex, the
+     wrapped text was one flex item and the arrow another: the arrow sat apart at the right edge, centered on the
+     lines, instead of after the last word. Laid out as text it follows the last word; the padding keeps one line at
+     the action's 1.75rem (2.75rem on touch). */
+  :is(.sx-action.whitespace-normal, p > .sx-action):has(> svg) { display: inline-block; padding-block: 0.25rem; }
+  @media (pointer: coarse) { :is(.sx-action.whitespace-normal, p > .sx-action):has(> svg) { padding-block: 0.75rem; } }
   .sx-inset { border: 1px solid var(--sx-border-strong); border-radius: var(--sx-r-control); background: var(--sx-bg); padding: 0.625rem 0.75rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--sx-text-2); }
   .sx-note { margin: 0.5rem 0 0; max-width: 62ch; font-size: 0.875rem; line-height: 1.25rem; color: var(--sx-text-2); }
   .sx-empty { margin: 0; padding: 0.25rem 0 0.75rem; font-size: 1rem; line-height: 1.5rem; color: var(--sx-text-2); }
@@ -844,11 +850,20 @@
   @media (hover: none), (pointer: coarse) { a.sx-game-name { pointer-events: none; } }
   /* The festival's game rows have no game page to open (DESIGN §35): a tap on a team's name opens the team. */
   @media (hover: none), (pointer: coarse) { .sx-fest-games a.sx-game-name { pointer-events: auto; } }
+  /* The rows with no logo (`.sx-fest-games`: the festival's, /club-results', the club season's): the note line starts
+     under the names. The site's other rows indent it 2rem, the logo and its gap, which here only pushed it off the
+     names' edge. */
+  .sx-fest-games .sx-game-note { padding-left: 0; }
+  /* Their status slot's second line is a field ("Field 12"), which these lists keep short; one that is not ("Field to be
+     announced") wraps inside the slot instead of running on under the names. One line is still 1.75rem. */
+  .sx-fest-games .sx-game-status > small { padding-block: 0.25rem; line-height: 1.25rem; white-space: normal; overflow-wrap: anywhere; }
   .sx-game-status .sx-short { display: none; }
-  @container games (max-width: 19.99rem) {   /* a 320px phone: a narrower slot ("PPD" for "Postponed"), 15px names */
-    .sx-game-grid { grid-template-columns: 3.25rem minmax(0, 1fr) auto; padding-inline: 0.25rem; font-size: 0.9375rem; }
+  /* A 320px phone: a narrower slot ("PPD" for "Postponed"), 15px names. A start time is 15px too: at 16px "10:00 AM"
+     is 59px, wider than the slot, and ran up against the logo; at 15px it is 56px, which 3.5rem holds. */
+  @container games (max-width: 19.99rem) {
+    .sx-game-grid { grid-template-columns: 3.5rem minmax(0, 1fr) auto; padding-inline: 0.25rem; font-size: 0.9375rem; }
     .sx-game-team { gap: 0.375rem; }
-    .sx-game-time { font-size: 1rem; }
+    .sx-game-time { font-size: 0.9375rem; }
     .sx-game-note { padding-left: 1.875rem; }
     .sx-game-status .sx-long { display: none; }
     .sx-game-status .sx-short { display: inline; text-decoration: none; }
@@ -856,10 +871,14 @@
   @container games (min-width: 44rem) { .sx-games { grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); } }
   /* The club league's match rows (components/club-season/league): a name wraps instead of ending in an ellipsis.
      A club's teams differ at the end of their names, which is the part a cut name loses. One line is still
-     1.75rem. Their status slot holds a start time, and "10:00 AM" is wider than the 3.25rem a 320px phone gives
-     the slot: it keeps 4rem there. */
+     1.75rem. */
   .sx-club-games .sx-game-name { padding-block: 0.25rem; line-height: 1.25rem; white-space: normal; overflow-wrap: anywhere; }
-  @container games (max-width: 19.99rem) { .sx-club-games .sx-game-grid { grid-template-columns: 4rem minmax(0, 1fr) auto; } }
+  /* A day's note ends in its round's link after a " · ": the margin a festival's "Bracket" link takes doubled the gap,
+     and when the link wrapped it started its line 0.5rem in from the names. */
+  .sx-club-games .sx-game-note > a { margin-left: 0; }
+  /* Their status slot's first line can be a start time (/club-results', the club season's): "10:00 AM" is 64px at the
+     slot's 13px, wider than the 3.5rem a 320px phone gives it, so these lists keep 4rem there. */
+  @container games (max-width: 19.99rem) { .sx-fest-games .sx-game-grid { grid-template-columns: 4rem minmax(0, 1fr) auto; } }
   .sx-games-solo { grid-template-columns: minmax(0, 1fr) !important; }   /* a single game that takes the column's full width (a team's next game) */
 
   /* Team-perspective log row (GameLogRow): date, W/L chip, score or start time, vs/at opponent, note.
@@ -917,6 +936,30 @@
   .sx-table thead th.sx-col-key { font-weight: 700; color: var(--sx-text); }
   .sx-table td.sx-col-quiet { color: var(--sx-text-2); }
   .sx-tablewrap { container: tablewrap / inline-size; }
+  /* The player stats tables (components/teams/TeamPlayerStats.tsx, the team and game pages): a name column and up to
+     five figures, sized to fit 320px with no scroller. They did not: a position kept whole ("Defensive specialist /"),
+     a surname like "Gottimukkula" and the cells' padding held volleyball's attacking table at 371px in a 288px column,
+     and the page, which clips what runs past its edge, cut off its last two columns (E, Hit%); field hockey's
+     goalkeeping heads ("Goals against") cut off Save % at 390. Below 28rem the figures are 16px, a head and a position
+     wrap between words, the goalkeeping heads are short (GP, Sv, GA, Sv%) and a name breaks where it must; below 20rem
+     the cells are tighter too. A table that still does not fit scrolls on its own rather than lose a column. */
+  .sx-stats { container: stats / inline-size; overflow-x: auto; }
+  .sx-head-short { display: none; text-decoration: none; }
+  .sx-position { white-space: nowrap; }   /* a position in a player's facts line, kept whole (TeamPlayerStats' Facts) */
+  @container stats (max-width: 27.99rem) {
+    .sx-stats .sx-table td.sx-num { font-size: 1rem; }
+    .sx-stats .sx-table thead th { padding-block: 0.25rem; vertical-align: bottom; white-space: normal; }   /* a cell's height is its least: a two-line head grows the row */
+    .sx-stats .sx-table tbody th { overflow-wrap: anywhere; }
+    .sx-stats .sx-facts { overflow-wrap: normal; }
+    .sx-stats .sx-position { white-space: normal; }
+    .sx-stats .sx-head-long { display: none; }
+    .sx-stats .sx-head-short { display: inline; }
+  }
+  @container stats (max-width: 19.99rem) {   /* a 320px phone: tighter cells too */
+    .sx-stats .sx-table :is(th, td) { padding-inline: 0.25rem; }
+    .sx-stats .sx-table :is(th, td):first-child { padding-left: 0.375rem; }
+    .sx-stats .sx-table :is(th, td):last-child { padding-right: 0.375rem; }
+  }
   .sx-tablewrap[data-full] { max-width: 47rem; }
   .sx-table :is(th, td):is(.sx-col-mid, .sx-col-wide, .sx-col-full) { display: none; }
   .sx-table :is(th, td).sx-col-split { min-width: 2rem; box-sizing: border-box; }   /* W, L, T: three equal narrow columns */

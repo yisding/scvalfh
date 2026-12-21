@@ -88,6 +88,27 @@ describe('an edition and a division', () => {
     expect(html.match(/class="sx-game[ "]/g)?.length ?? 0).toBe(d.games.length);
   });
 
+  it('a game’s field is on its note line, so the narrow status slot holds the time alone', async () => {
+    // The status slot is 4.25rem and never wraps: "Youth Field A" under the time ran on under the team names, and
+    // "Arroyo Vista Community Park Field 4" across them. The note line wraps.
+    const cal = editions.find((e) => e.id === 'cal-cup-2026')!;
+    const d = cal.divisions.find((x) => x.slug === 'u14-girls')!;
+    const html = render(await DivisionPage(params({ edition: cal.id, division: d.slug })));
+    const statuses = [...html.matchAll(/<div class="sx-game-status">(.*?)<\/div>/g)].map((x) => x[1]!);
+    expect(statuses.length).toBe(d.games.length);
+    for (const s of statuses) expect(s).toMatch(/^(<span>\d{1,2}:\d\d [AP]M<\/span>)?$/);
+    const notes = [...html.matchAll(/<div class="sx-game-note">([^<]*)<\/div>/g)].map((x) => x[1]!);
+    expect(notes.length).toBe(d.games.length);
+    // The page orders the games by day and time: compare the fields as sets of rows.
+    const fields = new Set(d.games.map((g) => g.field).filter((f): f is string => f !== null));
+    expect(fields.size).toBeGreaterThan(0);
+    const noted = notes.map((n) => n.split(' · ').at(-1)!).filter((f) => fields.has(f));
+    expect(noted.sort()).toEqual(d.games.flatMap((g) => (g.field ? [g.field] : [])).sort());
+    // A crossover's label is "Crossover": its note says so once.
+    expect(notes.some((n) => n.startsWith('Crossover: in neither pool table'))).toBe(true);
+    expect(notes.join('\n')).not.toContain('Crossover, Crossover');
+  });
+
   it('a division with published rosters lists each team’s players, numbered where the source numbers them', async () => {
     const cal = editions.find((e) => e.id === 'cal-cup-2026')!;
     const d = cal.divisions.find((x) => x.slug === 'super-mens')!;
