@@ -228,10 +228,17 @@ describe('read by scripts, never by the site', () => {
     }
   }
 
-  it('no module of the site names the folder or its reader', () => {
+  // The site's modules that may name the folder (DESIGN §59.3): the rated editions' lists, which say in their notes
+  // which files they are, and the national club pages' build-time reader, which reads the rated divisions' teams.
+  const NAMES_THE_FOLDER = [/^lib\/club-rating\//, /^lib\/national-clubs\/archive\.ts$/];
+
+  it('no module of the site names the folder or its reader, but the rated lists and the national club pages’ reader', () => {
     const files = ['app', 'components', 'lib'].flatMap((r) => [...sourceFiles(path.join(REPO, r))]);
     expect(files.length).toBeGreaterThan(300);
-    const offenders = files.filter((f) => /ranking-results/.test(readFileSync(f, 'utf8')));
+    const offenders = files
+      .map((f) => path.relative(REPO, f).split(path.sep).join('/'))
+      .filter((f) => !NAMES_THE_FOLDER.some((re) => re.test(f)))
+      .filter((f) => /ranking-results/.test(readFileSync(path.join(REPO, f), 'utf8')));
     expect(offenders).toEqual([]);
   });
 });

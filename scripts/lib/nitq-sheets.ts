@@ -13,7 +13,7 @@
  * sheet is refused. The game keeps the name as printed (its side's label) and the team's key.
  */
 
-import type { PastDivision, PastEdition, PastGame, PastSource } from '../../lib/past-results/schema';
+import type { PastDivision, PastEdition, PastGame } from '../../lib/past-results/schema';
 import { pastDivisionSlug } from './past-results-tm';
 
 export interface SheetGame {
@@ -91,29 +91,9 @@ export function teamNames(games: readonly SheetGame[], aliases: Readonly<Record<
   return out;
 }
 
-export interface NitqSheet {
-  url: string;
-  /** The division's name in the edition: 'U-16 Girls' or 'U-19 Girls'. */
-  division: 'U-16 Girls' | 'U-19 Girls';
-  /** The day the sheet's games were played (USA Field Hockey's host page gives each site's days). */
-  date: string;
-  /** Printed name → the team's name as its pool games print it, for names a crossover shortens. */
-  aliases?: Readonly<Record<string, string>>;
-}
-
-export interface NitqSheetSite {
-  /** `nitq-<site>-<year>`. */
-  id: string;
-  series: string;
-  name: string;
-  start: string;
-  end: string;
-  venue: string | null;
-  place: string;
-  sources: PastSource[];
-  notes: string[];
-  sheets: readonly NitqSheet[];
-}
+// The capture config's types moved to lib/club-rating/capture-config.ts with the rated editions (DESIGN §59.3).
+import type { NitqSheet, NitqSheetSite } from '../../lib/club-rating/capture-config';
+export type { NitqSheet, NitqSheetSite };
 
 const keyOf = (name: string) =>
   name

@@ -118,6 +118,10 @@ export const DATA_DIR = `data/${SPORT_ID}`;
  *   in a pull request of their own in mid-season, feeding the rule their own teams; until then their club pages are
  *   what they were. Item 7's team links on a school's club lines and its summary of players by club team follow the same switch
  *   (DESIGN §17.4, §17.8): they are the school's side of the same grouping, and need the event files besides (`clubLeague`).
+ * - `nationalClubs`: /national-clubs and its pages, every club of the national club registry with a team at a
+ *   tournament this site has pages for (data/field-hockey/national-clubs.json, DESIGN §59), and the links to them from
+ *   the club pages, the tournament pages and the More sheet. Field hockey's alone; every other build renders them as
+ *   404s and links to none.
  */
 export const SPORT_FEATURES = bySport<{
   readonly recruiting: boolean;
@@ -127,12 +131,13 @@ export const SPORT_FEATURES = bySport<{
   readonly clubLeague: boolean;
   readonly clubTeamGroups: boolean;
   readonly clubResults: boolean;
+  readonly nationalClubs: boolean;
 }>({
-  'field-hockey': { recruiting: true, clubCalendar: true, festival: true, clubHub: false, clubLeague: false, clubTeamGroups: false, clubResults: true },
-  soccer: { recruiting: true, clubCalendar: false, festival: false, clubHub: false, clubLeague: false, clubTeamGroups: false, clubResults: false },
-  basketball: { recruiting: true, clubCalendar: false, festival: false, clubHub: false, clubLeague: false, clubTeamGroups: false, clubResults: false },
-  volleyball: { recruiting: true, clubCalendar: true, festival: false, clubHub: true, clubLeague: true, clubTeamGroups: true, clubResults: false },
-  'val-soccer': { recruiting: false, clubCalendar: false, festival: false, clubHub: false, clubLeague: false, clubTeamGroups: false, clubResults: false },
+  'field-hockey': { recruiting: true, clubCalendar: true, festival: true, clubHub: false, clubLeague: false, clubTeamGroups: false, clubResults: true, nationalClubs: true },
+  soccer: { recruiting: true, clubCalendar: false, festival: false, clubHub: false, clubLeague: false, clubTeamGroups: false, clubResults: false, nationalClubs: false },
+  basketball: { recruiting: true, clubCalendar: false, festival: false, clubHub: false, clubLeague: false, clubTeamGroups: false, clubResults: false, nationalClubs: false },
+  volleyball: { recruiting: true, clubCalendar: true, festival: false, clubHub: true, clubLeague: true, clubTeamGroups: true, clubResults: false, nationalClubs: false },
+  'val-soccer': { recruiting: false, clubCalendar: false, festival: false, clubHub: false, clubLeague: false, clubTeamGroups: false, clubResults: false, nationalClubs: false },
 });
 
 /**
@@ -165,6 +170,9 @@ export const HAS_CLUB_HUB = SPORT_FEATURES.clubHub;
 
 /** /club-results, last season's club tournament results (SPORT_FEATURES.clubResults). */
 export const HAS_CLUB_RESULTS = SPORT_FEATURES.clubResults;
+
+/** /national-clubs, the national club registry's clubs at the tournaments (SPORT_FEATURES.nationalClubs). */
+export const HAS_NATIONAL_CLUBS = SPORT_FEATURES.nationalClubs;
 
 /** The NCVA league's age group, round and team season pages (SPORT_FEATURES.clubLeague). */
 export const HAS_CLUB_LEAGUE = SPORT_FEATURES.clubLeague;
