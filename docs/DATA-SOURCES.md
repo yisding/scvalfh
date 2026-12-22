@@ -5535,12 +5535,13 @@ places tie bare TourneyMachine names to clubs ("Premier" at Region 3 is Premier 
   `…/2025/december/04/usa-field-hockey-releases-updated-national-club-rankings-following-2025-festival` and
   `…/2026/july/16/usa-field-hockey-releases-updated-national-club-rankings-following-2026-club-season`. Through July 2026 they
   also credit **Shooting Star Thanksgiving** ("2024 SSTG", "2023 SSTG": "U19D 5" is fifth in the U-19 pool D), an event whose own
-  pages print bare names; December 2026's do not. A club renamed keeps its row: December 2025's "Jackals" is July 2026's
-  "DMV Prime".
-- **Gotcha: a credit can be wrong.** Three were found by setting each credit beside the games: HTC FHC has the place X-Calibur
-  took at the 2025 Festival (U-19 pool S), Rise Field Hockey the flight Rise Up FHC won at the 2025 Sunshine Showcase (U-16
-  flight 11), and Knights FHC of California a Sunshine 2025 U-19 place the registry gives Mid-Jersey Knights (the owner's
-  call). A credit settles a name together with another source, or where no other club could be meant.
+  pages print bare names; December 2026's do not. December 2025's "Jackals" row is July 2026's "DMV Prime" at
+  U-14 and U-19: its founder's new club got the points, though Jackals itself became St. James (DESIGN §69.3). So a row that
+  changes its name is not proof that a club did.
+- **Gotcha: a credit can be wrong.** Two were found by setting each credit beside the games: HTC FHC has the place X-Calibur
+  took at the 2025 Festival (U-19 pool S), and Rise Field Hockey the flight Rise Up FHC won at the 2025 Sunshine Showcase
+  (U-16 flight 11). A third that looked wrong was right: Knights FHC of California did play Sunshine 2025 at U-19, as its own
+  post says. A credit settles a name together with another source, or where no other club could be meant.
 - **The club finder** (`usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=<name>&l=&d=`) answers JSON: each member
   club's name and number, state, map point and often its website. It tells clubs of one name apart (Peak FH, N.H., from Peak
   Field Hockey, Colo.); a club outside the U.S. can carry a wrong state (Highland Field Hockey of Ontario reads "Oklahoma").

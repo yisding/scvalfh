@@ -23,7 +23,7 @@
     },
     {
       "url": "https://www.usafieldhockey.com/news/2026/july/16/usa-field-hockey-releases-updated-national-club-rankings-following-2026-club-season",
-      "what": "USA Field Hockey’s July 2026 rankings: with December 2025’s, that Jackals became DMV Prime"
+      "what": "USA Field Hockey’s July 2026 rankings"
     },
     {
       "url": "https://www.usafieldhockey.com/news/2024/october/01/2024-25-u-16-girls-nitq-site-assignments",
@@ -700,11 +700,19 @@
         "Bulldogs Field Hockey Club"
       ],
       "match": [],
-      "note": "The one \"Bulldogs\" in USA Field Hockey’s rankings, which give it the flight 8 place the 2025 Sunshine Showcase’s \"Bulldogs\" took. No page of its own was found (searched 2026-12-22).",
+      "note": "The one \"Bulldogs\" in USA Field Hockey’s rankings, which give it the flight 8 place the 2025 Sunshine Showcase’s \"Bulldogs\" took.",
+      "region": "Moorpark, Calif.",
+      "california": true,
+      "siteClub": "bulldogs",
+      "website": "https://www.bulldogshc.com/",
       "evidence": [
         {
           "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351954/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Rankings_-_December_2026.pdf",
           "quote": "Bulldogs Field Hockey Club CA 23.00 U19F8 T3 46.00 23.00"
+        },
+        {
+          "url": "https://www.bulldogshc.com/",
+          "quote": "BULLDOGS FIELD HOCKEY CLUB Harris Family Field, Field Hockey Stadium 75W7+Q3 Moorpark California"
         }
       ]
     },
@@ -1291,19 +1299,13 @@
       "slug": "dmv-prime",
       "name": "DMV Prime Field Hockey",
       "ratingName": "DMV Prime",
-      "aliases": [
-        "jackals"
-      ],
       "state": "MD",
       "usafh": [
-        "DMV Prime",
-        "Jackals"
+        "DMV Prime"
       ],
       "match": [
-        "dmv prime",
-        "jackals"
+        "dmv prime"
       ],
-      "note": "Jackals until 2025: USA Field Hockey’s July 2026 U-19 rankings give DMV Prime the row its December 2025 rankings give Jackals (Sunshine 2025 U19F8 T5, Shooting Star 2024 U19J 6). No team is a \"Jackals\" after May 2025, and none a \"DMV Prime\" before November 2025.",
       "region": "D.C., Maryland and Virginia",
       "website": "https://dmvprimefh.com/",
       "description": "Develops female athletes through collegiate-style training, practice and tournament schedules, and college recruiting support.",
@@ -1325,14 +1327,19 @@
           "quote": "DMV Prime Field Hockey Club provides experienced, comprehensive recruiting support"
         },
         {
-          "url": "https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/bltd7a92553ffd4548e/6930ddce7a210b22cdd991d7/U19_Updated_ClubRankings_Dec2025.pdf",
-          "quote": "Jackals MD 76.50 U19F8 T5 44.00 44.00 U19J 6 61.00 30.50 U19 Pool 5 4.00 2.00"
+          "url": "https://www.dcurbanmom.com/jforum/posts/list/1225/1115472.page",
+          "quote": "DMV Prime is not a rebrand of Husel of Jackals. It is a new club by former Jackal's coaches looking to create a competitive team."
         },
         {
-          "url": "https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt7997d90d1922ae5d/6a57e6f241a2575b0ce337eb/U19Girls_Rankings_-_July_2026.pdf",
-          "quote": "DMV Prime MD 94.50 U19F8 T7 42.00 42.00 U19F8 T5 44.00 22.00 U19J 6 61.00 30.50 U19 Pool 5 4.00 0.00"
+          "url": "https://www.dcurbanmom.com/jforum/posts/list/1225/1115472.page",
+          "quote": "Sounds like it may be organized by the person who founded the Jackals."
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351951/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Rankings_-_December_2026.pdf",
+          "quote": "DMV Prime MD 50.0 R7 10th 50.0 50.0"
         }
-      ]
+      ],
+      "note": "A new club of 2025, founded by Jackals’ founder and coaches after The St. James took that club over; not Jackals renamed (the owner, 2026-12-22). USA Field Hockey’s July 2026 U-14 and U-19 rankings moved Jackals’ earlier places to it; its U-16 rankings still list the two apart."
     },
     {
       "slug": "doral",
@@ -2571,7 +2578,7 @@
       "match": [
         "knights"
       ],
-      "note": "Not Mid-Jersey Knights. The club's site calls it both \"San Marcos Knights Field Hockey Club\" and \"Knights FHC\"; it names no town beyond that, and does not say how it stands to San Marcos High School's team, also the Knights.",
+      "note": "Not Mid-Jersey Knights. The club's site calls it both \"San Marcos Knights Field Hockey Club\" and \"Knights FHC\"; it names no town beyond that, and does not say how it stands to San Marcos High School's team, also the Knights. The \"Knights FHC\" of the 2025 Sunshine Showcase’s U-19 is this club’s, by its own post and USA Field Hockey’s rankings.",
       "region": "San Marcos, Calif.",
       "california": true,
       "siteClub": "knights-fhc",
@@ -2584,6 +2591,14 @@
         {
           "url": "https://knightsfieldhockeyclub.com/about",
           "quote": "ABOUT KNIGHTS FHC GIRLS FIELD HOCKEY"
+        },
+        {
+          "url": "https://www.instagram.com/knights_fhc/",
+          "quote": "Good luck to our U19 team who traveled to Orlando to play in the Sunshine Showcase"
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351954/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Rankings_-_December_2026.pdf",
+          "quote": "Knights FHC CA 12.00 U19F10 T5 24.00 12.00"
         }
       ]
     },
@@ -4996,18 +5011,38 @@
     {
       "slug": "st-james",
       "name": "St James FHC",
+      "aliases": [
+        "jackals"
+      ],
       "state": "VA",
+      "usafh": [
+        "Jackals"
+      ],
       "match": [
         "st james",
         "st. james",
-        "the st. james"
+        "the st. james",
+        "jackals"
       ],
+      "note": "Jackals until 2025: The St. James took the club over and renamed it (the owner, 2026-12-22; its Instagram profile, thestj_fieldhockey, says it was formerly Jackals). USA Field Hockey’s December 2026 U-16 rankings still print Jackals, Md.",
       "region": "Springfield, Va.",
       "website": "https://sports.thestjames.com/field-hockey/",
       "evidence": [
         {
           "url": "https://sports.thestjames.com/field-hockey/",
           "quote": "The Premier Destination for Field Hockey in Springfield, VA"
+        },
+        {
+          "url": "https://www.dcurbanmom.com/jforum/posts/list/1225/1115472.page",
+          "quote": "I noticed they're rebranding to St.James rather than using the Jackals name."
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351951/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Rankings_-_December_2026.pdf",
+          "quote": "Jackals MD 36.0"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Jackals Midnight Jackals MD"
         }
       ]
     },
@@ -5968,11 +6003,6 @@
     }
   ],
   "teams": [
-    {
-      "name": "Knights FHC",
-      "club": "mid-jersey-knights",
-      "note": "Sunshine Showcase 2025 U-19 (January, Florida): Mid-Jersey Knights' site is knightsfhc.com, its U-16 team (\"Mid-Jersey Knights\") played the same event, and it plays the winter national events every year (NIT, Sunshine, Winter Escape); the California Knights' only games held are the Cal Cup's, in May. Owner's call, 2026-12-21: \"that one team is probably the mid Jersey Knights\"."
-    },
     {
       "name": "Lightning Black",
       "club": null,

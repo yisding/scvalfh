@@ -138,8 +138,8 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('NorCal Wolves U16')).toBe('norcal-impact');
     expect(of('Knights U16')).toBe('knights-fhc');
     expect(of('Mid-Jersey Knights U16')).toBe('mid-jersey-knights');
-    // The 2025 Sunshine Showcase's "Knights FHC" is the New Jersey club's (knightsfhc.com), by a `teams` entry.
-    expect(of('Knights FHC')).toBe('mid-jersey-knights');
+    // The 2025 Sunshine Showcase's "Knights FHC" is the San Marcos club's: its own post of 2025-01-23 (DESIGN §69.3).
+    expect(of('Knights FHC')).toBe('knights-fhc');
     expect(of('Coastal')).toBe('coastal-fhc');
     expect(of('Coastal Clash U19')).toBe('coastal-clash');
     expect(of('Peak Colorado')).toBe('peak-colorado');
@@ -162,7 +162,8 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('Little FireStyx')).toBe('firestyx');
     for (const rise of ['Rise U19', 'Rise U16', 'Rise Field Hockey']) expect(of(rise), rise).toBe('rise-field-hockey');
     expect(of('Rise Up FHC U19')).toBe('rise-up');
-    expect(of('Jackals U19 Midnight')).toBe('dmv-prime');
+    expect(of('Jackals U19 Midnight')).toBe('st-james');
+    expect(of('DMV Prime U19 1')).toBe('dmv-prime');
     expect(of('Bulldogs')).toBe('bulldogs');
     // SFH plays eastern events, beside SF Hawks' own teams at the 2026 U-14 NIT (§55.2).
     expect(of('SFH U14 Purple')).toBe('sun-field-hockey');

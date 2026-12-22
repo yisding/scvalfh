@@ -8526,10 +8526,10 @@ sport's build, and `lib/past-results/ranking-results.ts` stays the one module th
   (§35.2). RUSH, VCRD and Knights FHC were left without one: the repository holds no quote with its page for them.
   Knights FHC (`knights-fhc`) was set on 2026-12-21, from the page the owner gave: the club's About page is headed "ABOUT
   KNIGHTS FHC GIRLS FIELD HOCKEY" under the name "San Marcos Knights Field Hockey Club", the `clubs.json` club's.
-  The same day the rating's one doubtful Knights tie was moved: "Knights FHC", U-19 at the 2025 Sunshine Showcase, went
-  to the California club by its prefix, and is now Mid-Jersey Knights' by a `teams` entry (its site is knightsfhc.com,
-  its U-16 team played that event, and every other Knights team at a winter national event is "Mid-Jersey Knights" or
-  "MJK"; the California club's only games held are the Cal Cup's). The owner's call: "probably the mid Jersey Knights".
+  The same day "Knights FHC", U-19 at the 2025 Sunshine Showcase, was moved from it to Mid-Jersey Knights on a guess
+  ("probably the mid Jersey Knights"); the club's own post showed the next day that the team is the California club's (§69.3).
+  Bulldogs (`bulldogs`, Moorpark) was set on 2026-12-22: USA Field Hockey's rankings and the club's own site print the one
+  full name, "Bulldogs Field Hockey Club", and both place it in California.
   D-City (`d-city`) was set on 2026-12-21, when the owner placed the club in Davis: its own site says "D City Field
   Hockey Club, Davis California", so it is a Northern California club with its hometown, and leaves "No state listed".
 - **A joint squad's /clubs links** come from the archive's hand-checked joint ties instead: the archived teams the
@@ -9379,13 +9379,20 @@ USA Field Hockey's rankings up to July 2026 also credit Shooting Star Thanksgivi
 | STYX, STYX 16, 19, u16, u19, Green, White | Maine Styx | credited with Shooting Star 2024 at U-14, U-16 and U-19; its site calls the club STYX; High Styx and Firestyx write their names out |
 | Rise U16, U19, u19 | Rise Field Hockey (Ill.) | credited with Shooting Star 2023 and 2024 at U-16 and U-19; Rise Up FHC plays the same division under its own name; the 2027 Winter Escape prints "Rise Field Hockey" |
 | Strikers U16, U19 | Strikers Field Hockey (Mass.) | Souderton Strikers enter the same event as "Souderton Strikers", as they did in 2019; the event's own page already said so |
-| Bulldogs | Bulldogs Field Hockey Club (Calif., new) | credited with this team's place in flight 8 of the 2025 Sunshine Showcase |
+| Bulldogs | Bulldogs Field Hockey Club (Moorpark, Calif., new; the `/clubs/bulldogs` club) | credited with this team's place in flight 8 of the 2025 Sunshine Showcase |
 
-- **Jackals is DMV Prime.** The July 2026 U-19 rankings give DMV Prime the row that December 2025's give Jackals, place for
-  place. The two are one club now, so its 2024-25 season is the start of its 2025-26 one.
+- **Jackals is The St. James, and DMV Prime is a new club** (the owner, 2026-12-22): The St. James took Jackals over and gave it its
+  own name in 2025, and Jackals' founder and a group of its coaches left and founded DMV Prime. The St. James club's Instagram
+  profile says it was formerly Jackals, and local parents wrote the same of both clubs that May (dcurbanmom.com). Jackals' teams and
+  games are St. James' now, so its 2024-25 season is the start of St. James' 2025-26 one. USA Field Hockey's July 2026 U-14 and U-19
+  rankings moved Jackals' places to DMV Prime instead; its December 2026 U-16 rankings list both. A credit follows points, not
+  a club's name.
+- **What a tie to one successor costs.** Jackals' results help forecast both clubs: over 57 DMV Prime games in 2025-26 the margin error
+  is 2.29 with no history and 1.91 with Jackals'; over 11 St. James games, 2.91 and 2.53. The registry gives a club's history to one club,
+  so DMV Prime starts 2025-26 with none, as before. Over the whole season the choice is worth 0.002 of a goal.
 - **"Rise" was listed twice**: a Virginia club on the Shooting Star and Winter Escape pages, from a Rise Up league match, and
   Rise Field Hockey in the rating. They are one, and the Illinois club's.
-- **Addresses.** `jackals` and `rise` are aliases now, so their pages under `/national-clubs`, two days old, are gone (§59.2).
+- **Addresses.** `jackals` (now St. James') and `rise` are aliases now, so their pages under `/national-clubs`, two days old, are gone (§59.2).
 - **Wrong profiles.** Peak FH (Vt.) carried the region, website and description of Peak Field Hockey of Colorado Springs, on the
   festival's page too; they are the Colorado club's alone now. Rise Up FHC is a South Carolina club, not a Virginia one.
 - **States found**: HB Field Hockey (Calif., the U-16 rankings) and Highland Field Hockey (Brampton, Ontario).
@@ -9393,11 +9400,12 @@ USA Field Hockey's rankings up to July 2026 also credit Shooting Star Thanksgivi
   Lightning Black, Breakaway Recruit - Empower, and the sides that are no club's (College Connection, TEAM YOLO 1 and 2, the
   two NFHCA House Teams).
 
-**One tie the rankings dispute, left as it is.** They credit the "Knights FHC" of the 2025 Sunshine Showcase's U-19 to
-the California Knights. The registry ties it to Mid-Jersey Knights, the owner's call (2026-12-21: "probably the mid Jersey
-Knights"). The rankings are not always right about whose a team is: they give X-Calibur's place at the 2025 Festival (U-19 pool S) to HTC
-FHC, which had no team there, and Rise Up FHC's flight win at Sunshine 2025 to Rise Field Hockey. So it stays until the
-owner says otherwise.
+**Knights FHC is the San Marcos club.** The rankings credit the "Knights FHC" of the 2025 Sunshine Showcase's U-19 to the
+California Knights; the registry tied it to Mid-Jersey Knights, on a guess of 2026-12-21. The rankings are not always right
+about whose a team is: they give X-Calibur's place at the 2025 Festival (U-19 pool S) to HTC FHC, which had no team there, and Rise Up FHC's flight
+win at Sunshine 2025 to Rise Field Hockey. Here they are. The owner found the club's own post of 2025-01-23, "Good luck to our
+U19 team who traveled to Orlando to play in the Sunshine Showcase", on `@knights_fhc`, the account the San Marcos club's site
+links. The entry is gone, and the club's prefix ties the team.
 
 ### 69.4 A name left out lists its events too
 
@@ -9418,11 +9426,11 @@ The forward-chain test (§53.1) over the games it could already forecast, before
 
 | | Margin error | Winners picked |
 |---|---|---|
-| 2024-25 championships | 2.190 → 2.187 | 432 → 434 of 598 |
+| 2024-25 championships | 2.190 → 2.187 | 432 → 433 of 598 |
 | 2025-26 championships | 2.087 → 2.086 | 532 → 532 of 685 |
-| 2024-25 other events | 2.984 → 2.984 | 1,374 → 1,373 of 2,140 |
-| 2025-26 other events | 2.952 → 2.949 | 2,669 → 2,669 of 4,078 |
-| 2026-27, all so far | 2.801 → 2.801 | 632 → 636 of 971 |
+| 2024-25 other events | 2.985 → 2.984 | 1,371 → 1,372 of 2,136 |
+| 2025-26 other events | 2.952 → 2.952 | 2,669 → 2,669 of 4,078 |
+| 2026-27, all so far | 2.801 → 2.801 | 632 → 637 of 971 |
 
-It can also forecast 80 games it could not. The gain is small, as a change to under one appearance in a hundred should make it.
+It can also forecast 74 games it could not, and four of Knights FHC's it could no longer. The gain is small, as a change to under one appearance in a hundred should make it.
 No club enters or leaves a top ten in either season, and none changes place there; what moves is the clubs named above, further down.
