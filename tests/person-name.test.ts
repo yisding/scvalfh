@@ -3,7 +3,7 @@
  * after a hyphen, "O'", "D'" or "Mc", and no committed roster or stats sheet still carries a name to recase.
  */
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -224,6 +224,48 @@ describe('recaseNameParts', () => {
       lastName: null,
       fullName: 'Mia Vega',
     });
+  });
+});
+
+describe('a name field that holds no name', () => {
+  const row = (firstName: string | null, lastName: string | null) => ({
+    firstName,
+    lastName,
+    fullName: [firstName, lastName].filter(Boolean).join(' '),
+  });
+
+  it.each([
+    // A student id number uploaded as the first name.
+    [row('00000000', 'Smith'), row(null, 'Smith')],
+    [row('00000000', 'Mary Smith'), row(null, 'Mary Smith')],
+    [row('Greta', 'n/a'), row('Greta', null)],
+    [row('Elias', '.'), row('Elias', null)],
+  ])('is taken out of the row: %o', (typed, kept) => {
+    expect(recaseNameParts(typed)).toEqual(kept);
+    // A fixed point: a refetch of the row changes nothing.
+    expect(recaseNameParts(kept)).toEqual(kept);
+  });
+
+  it.each([
+    [row(null, 'Player #11')],
+    [row('Player', '#4')],
+    [row('Jo', '3')],
+    [row('A.', 'Smith')],
+  ])('keeps %o', (typed) => {
+    expect(recaseNameParts(typed)).toEqual(typed);
+  });
+
+  it('no committed roster shows a number for a first name', () => {
+    const files = ['field-hockey', 'soccer', 'basketball', 'volleyball'].flatMap((sport) =>
+      ['rosters.json', 'jv-rosters.json', 'freshman-rosters.json'].map((f) => path.join(REPO, 'data', sport, f)).filter((f) => existsSync(f)),
+    );
+    expect(files.length).toBeGreaterThan(8);
+    const left = files.flatMap((f) =>
+      (JSON.parse(readFileSync(f, 'utf8')) as { teams: { slug: string; players?: { fullName: string }[] }[] }).teams.flatMap((t) =>
+        (t.players ?? []).filter((p) => /^\d{4,}\b/.test(p.fullName)).map((p) => `${path.relative(REPO, f)} ${t.slug} (${p.fullName.length})`),
+      ),
+    );
+    expect(left).toEqual([]);
   });
 });
 

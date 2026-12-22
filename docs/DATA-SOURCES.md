@@ -4459,6 +4459,19 @@ assembler per sport built the files from them with a second read, and they are k
   (wccsports.com, conferenceusa.com) were read; hwsathletics.com for Hobart and William Smith; ivyleague.com's women's
   soccer page for Harvard. Blocked: norcalpremier.com (Cloudflare 403), Marin FC's recruiting-class pages (empty
   without script), TopDrawerSoccer's player search (nothing to plain requests; it answers them with `area=all&type=player`, 2026-12-19); siprep.org's, sfhs.com's and Mountain View's student paper sites (403).
+- **Every player and roster, all four sports, 2026-12-22** (README, "2026-12-22 (owner's ask): every player and
+  roster"). *Hudl* (`hudl.com/api/public/graphql/query`): `school(internalSchoolId)`, `teamHeader` and
+  `roster(input: {teamId, seasonId})` for the schools' girls soccer, boys basketball, volleyball and field hockey
+  teams, varsity, JV and freshman; each matched profile's title, description line and team list, read in two passes
+  that agreed (318 profiles; a profile that answers 404 is private). *NCSA*: each school page's "Select an athlete"
+  list, which gives a page's address; 49 pages read twice, their dated "Club Information" lines the source of most of
+  the club ties. *MaxPreps*: the career pages of rows badged claimed since the last sweep, read with the roster page.
+  *SportsRecruits*: every linked page of the classes of 2027 and 2028 again (433), from the page's profile JSON; one
+  did not answer. *The Passport*: `api.the-passport.com/api/events/<event>/teams/<team>/roster` and
+  `/api/players/by-player-number/<number>` (class year and hometown). *TM2Sign*:
+  `/api/public/scheduler-teams/<id>/roster` (Main Beach 15 Elite's was empty). *ECNL*: Santa Cruz United's team page
+  and the data it loads. *News*: the Santa Cruz Sentinel's all-SCCAL volleyball list, 2026-12-18 (names, schools and
+  class words). *Colleges*: gobrynmawr.com and centennial.org for Bryn Mawr's soccer program.
 - **The two lists put together here, each player's page, 2026-12-19** (README, "2026-12-19 (CodeRabbit on #382; the
   owner's leads)"). *Santa Cruz Sentinel*: its WordPress search
   (`santacruzsentinel.com/wp-json/wp/v2/posts?search=Aptos%20girls%20soccer&after=…`), every story since 2025-11-15

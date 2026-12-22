@@ -2050,7 +2050,102 @@
     {
       "slug": "santa-cruz",
       "sources": [],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "9ff7aab8-139d-489b-ba42-734b5506645b",
+          "playerId": "p7ded99802f",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "12",
+              "other": "11",
+              "kind": "news",
+              "source": "https://www.santacruzsentinel.com/2026/12/18/harbor-outside-hitter-cecile-novembre-named-mvp-2026-all-sccal-girls-volleyball/",
+              "note": "The Santa Cruz Sentinel's all-SCCAL list of 2026-12-18, chosen by the league's coaches, has the player as a junior; the player's own NCSA page, naming Santa Cruz High School, says class of 2028 too. MaxPreps' roster gives grade 12 to 13 of its 16 players, so its 12 is taken for the slip.",
+              "preferred": true
+            }
+          ],
+          "fullName": "Irie Butler",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "be90fa3a-e12c-47d2-b407-5bab2b06ccf2",
+          "playerId": "p6942032c38",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "12",
+              "other": "11",
+              "kind": "news",
+              "source": "https://www.santacruzsentinel.com/2026/12/18/harbor-outside-hitter-cecile-novembre-named-mvp-2026-all-sccal-girls-volleyball/",
+              "note": "The Santa Cruz Sentinel's all-SCCAL list of 2026-12-18, chosen by the league's coaches, has the player as a junior; the player's own NCSA, SportsRecruits and Prep Dig pages and the claimed MaxPreps career page all say class of 2028 too. MaxPreps' roster gives grade 12 to 13 of its 16 players, so its 12 is taken for the slip.",
+              "preferred": true
+            }
+          ],
+          "fullName": "Chloe Schantz",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "993a51c7-32ff-4a1a-aae5-5fdf7b097387",
+          "playerId": "p467e348968",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "12",
+              "other": "11",
+              "kind": "news",
+              "source": "https://www.santacruzsentinel.com/2026/12/18/harbor-outside-hitter-cecile-novembre-named-mvp-2026-all-sccal-girls-volleyball/",
+              "note": "The Santa Cruz Sentinel's all-SCCAL list of 2026-12-18, chosen by the league's coaches, has the player as a junior; no other page of the player was found, so MaxPreps is kept and the list's value recorded."
+            }
+          ],
+          "fullName": "Georgia Keenan",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "171df137-878e-4430-8640-607753e6b085",
+          "playerId": "p9aa8678f99",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "other": "12",
+              "kind": "news",
+              "source": "https://www.santacruzsentinel.com/2026/12/18/harbor-outside-hitter-cecile-novembre-named-mvp-2026-all-sccal-girls-volleyball/",
+              "note": "The Santa Cruz Sentinel's all-SCCAL list of 2026-12-18, chosen by the league's coaches, has the player as a senior; no other page of the player was found, so MaxPreps is kept and the list's value recorded."
+            }
+          ],
+          "fullName": "Colette Huynh",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "coaches": [],
       "notes": [
         "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."

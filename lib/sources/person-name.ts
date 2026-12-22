@@ -410,6 +410,67 @@ export const NAME_SPELLINGS: readonly {
       "Mary-An Nguyen (Piedmont Hills volleyball, 2025-26): the stat sheet names her from her career page's address " +
       "(mary-an-nguyen), which cannot show the hyphen the page's own title has. The entry above has the rest.",
   },
+  {
+    maxpreps: "ODonnell",
+    spelled: "O'Donnell",
+    basis: "Ava O'Donnell (Bella Vista field hockey): MaxPreps' roster and stat sheet drop the apostrophe and keep the capital after it ('ODonnell'). Found by the 2026-12-22 read of every roster; keyed to the surname, which has no other spelling, so the stat sheet's form with an initial is respelled too.",
+  },
+  {
+    maxpreps: "OMahony",
+    spelled: "O'Mahony",
+    basis: "Charlotte O'Mahony (San Lorenzo Valley volleyball): MaxPreps drops the apostrophe ('OMahony'); her own Hudl profile (hudl.com/profile/27976897) writes \"O'Mahony\". Found by the 2026-12-22 read of every roster; keyed to the surname, which has no other spelling, so the stat sheet's form with an initial is respelled too.",
+  },
+  {
+    maxpreps: "Addison Obrien",
+    spelled: "Addison O'Brien",
+    wholeName: true,
+    parts: [['Obrien', "O'Brien"]],
+    basis: "Addison O'Brien (Los Gatos soccer): MaxPreps' roster writes 'Obrien'; the player's own SportsRecruits and Hudl pages and De Anza Force's ECNL roster write \"O'Brien\". Found by the 2026-12-22 read of every roster; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "FIgueroa",
+    spelled: "Figueroa",
+    basis: "Karen Figueroa (Cristo Rey San Jose volleyball): a stray capital ('FIgueroa') in MaxPreps' roster and stat sheet. Found by the 2026-12-22 read of every roster; keyed to the surname, which is only ever recased, so the stat sheet's 'K. FIgueroa' is too.",
+  },
+  {
+    maxpreps: "DInora Pacheco",
+    spelled: "Dinora Pacheco",
+    basis: "Dinora Pacheco (Watsonville volleyball): a stray capital ('DInora') in MaxPreps' roster. Found by the 2026-12-22 read of every roster; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Colette Huyhn",
+    spelled: "Colette Huynh",
+    basis: "Colette Huynh (Santa Cruz volleyball): MaxPreps' roster writes 'Huyhn'; the Santa Cruz Sentinel's all-SCCAL list of 2026-12-18 writes 'Huynh', the family name. Found by the 2026-12-22 read of every roster; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Ronald Raynor Iii",
+    spelled: "Ronald Raynor III",
+    basis: "Ronald Raynor III (Balboa basketball, JV): the numeral typed as a word ('Iii') in MaxPreps' JV roster. Found by the 2026-12-22 read of every roster; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Yoselin Garcia~pelayo",
+    spelled: "Yoselin Garcia-Pelayo",
+    wholeName: true,
+    parts: [['Garcia~pelayo', 'Garcia-Pelayo']],
+    basis: "Yoselin Garcia-Pelayo (Granite Hills field hockey): MaxPreps' roster writes 'Garcia~pelayo' and the school's own site 'Garcia~Pelayo', a tilde typed for the hyphen of a double last name. Found by the 2026-12-22 read of every roster; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Dalton Beckley, Jr",
+    spelled: "Dalton Beckley Jr",
+    wholeName: true,
+    parts: [['Beckley, Jr', 'Beckley Jr']],
+    basis: "Dalton Beckley Jr (Saint Francis basketball): MaxPreps' roster puts a comma before the suffix, as no other roster in the repository does; the player's own Hudl profile (hudl.com/profile/21576768) writes 'Dalton Beckley Jr'. Found by the 2026-12-22 read of every roster; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Ana Faivailo Player #13",
+    spelled: "Ana Faivailo",
+    wholeName: true,
+    parts: [
+      ['Ana Faivailo', 'Ana'],
+      ['Player #13', 'Faivailo'],
+    ],
+    basis: "Ana Faivailo (Seaside volleyball): the coach typed the whole name as the first name over a row MaxPreps' stat entry had made for the number, whose last name stayed 'Player #13'; the player's own Hudl profile (hudl.com/profile/29102994, class of 2029, Seaside) is titled 'Ana Faivailo'. Found by the 2026-12-22 read of every roster; keyed to the whole name, so no one else is respelled.",
+  },
 ];
 
 const words = (name: string) => name.split(/\s+/).filter(Boolean);
@@ -469,6 +530,25 @@ export function recaseName(name: string): string {
   return respell(recaseAs(name, isUncased(name)));
 }
 
+/** A run of four digits or more, or "n/a", "." and the like: something typed in a name field that is no name. */
+const NO_NAME = /^(?:\d{4,}|n\/a|[.\-–—]+)$/i;
+
+/**
+ * The row with a first or last name that is no name taken out of it, or the row itself. A school that uploads its
+ * list from its student system can put the student's id number where the first name goes (Silver Creek girls
+ * volleyball's JV, 2026-12-22: fourteen rows such as "00000000 Smith"); a student id names nobody to a reader and is
+ * no business of the site's, so the row goes by its last name alone, as MaxPreps rows with one name do. A coach who
+ * knows one name only fills the other with "n/a" (Waldorf Peninsula) or a full stop (Rancho San Juan).
+ * One part at most is taken out: a row with nothing else to go by is left as it is.
+ */
+function withoutNoName<P extends { firstName: string | null; lastName: string | null; fullName: string }>(p: P): P {
+  const { firstName, lastName } = p;
+  if (firstName === null || lastName === null || p.fullName !== `${firstName} ${lastName}`) return p;
+  const [noFirst, noLast] = [NO_NAME.test(firstName), NO_NAME.test(lastName)];
+  if (noFirst === noLast) return p;
+  return noFirst ? { ...p, firstName: null, fullName: lastName } : { ...p, lastName: null, fullName: firstName };
+}
+
 /**
  * A roster row's three name fields, recased on one decision taken from the full name: judged
  * alone, the "de la cruz" of "Anna de la cruz" would look uncased and come back "De La Cruz".
@@ -476,8 +556,9 @@ export function recaseName(name: string): string {
  * "Addie sanford" is "Addie Sanford" (the full name's first or last word with it).
  */
 export function recaseNameParts<P extends { firstName: string | null; lastName: string | null; fullName: string }>(
-  p: P,
+  row: P,
 ): P {
+  const p = withoutNoName(row);
   const uncased = isUncased(p.fullName);
   const shout = hasShout(p.fullName);
   // A first or last name of one word with no capital, on a row whose other name has one ("abigail Johnson", "Addie

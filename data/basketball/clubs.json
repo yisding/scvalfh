@@ -26,7 +26,8 @@
     "Round of 2026-12-16 (owner’s request for another club, recruiting page and commitment search). pnpm compare-club-rosters:basketball over the kept copy (read 2026-12-12) reported no exact-name match left uncited and six under another form of the name. Each roster and each player’s own Passport record (players/by-player-number) was read live the same day. Tied: Bellarmine’s Tomas Jimenez Borbon (San Jose Spartans 17U 300 Elite, ‘Tomas Jimenez’), Harker’s Eric Zhang (TM Basketball Club 17U TM Dragon, ‘Guiqing Eric Zhang’) and Branham JV’s Marcelo Mendoza (Ballerz United 15U, ‘Marcelo Mendoza Higareda’), high, each record naming the school; Fremont’s Diego Lorenzo Lima (Bay Area Hurricanes 16U, ‘Diego Lorenzo’, a Sunnyvale record) and Mills’ Marcus Lee (Bay Area Impact 17U, whose record’s surname field reads ‘Lee Millbrae’, a Millbrae record), medium on class year and hometown. Left out as before: South San Francisco’s Tyler Chang (BAAS Dragons’ Tyler Chan).",
     "The 2026-12-18 NCSA round (README, the 2026-12-18 entry): each school's NCSA athlete list was read and matched against its rows, and 10 ties come from the dated Club Information lines of the newly linked pages, all high (the page names the school; status by the line's year: 2026 current, earlier past, later unknown): Oliver Evans (Los Gatos) at All-In-Elite, current, and Silicon Valley Soldiers, past; Javier Carter (Capuchino) at Bay Area Impact, current; Nico Bailey (Homestead) at Oakland Soldiers, Cannon Perkins (The King's Academy JV) at Top Flight Elite, Matteo Vidal (Monte Vista Christian) at Santa Cruz Premier and Noah Myers (Lincoln, San Francisco) at Bay City Basketball (“Bay City Warriors”), past; Alexander Kolubelov (Leland) at Top Flight Elite, Tanner Henderson (Carmel) at Cali Legends and Bryce Smith-Keeney (Oakwood) at South Bay H2G, unknown (lines dated 2027 to 2029). No record, so not tied: San Jose Ninja Basketball and Kyodai (Derek Quan), SF Soldiers (Camron Wise-Gilliam), Knights, Magic, No Limit (CA) and Bay Area Tarheels (Cannon Perkins), Next Generation and West Coast Elite, HFC and Seaside's Finest, Team Prodigy, Stampede Club Basketball, PBA, Regulators, AYB and Bayview YMCA AAU.",
     "The 2026-12-18 club reverse search (README, the 2026-12-18 club entry): the roster matches compare-club-rosters held back were searched for each player's school, and 9 ties are added, current with asOf 2025-26 as every tie on a 2025-26 Passport event roster is: Kendrick Sigua (Summit Shasta JV) at All-In-Elite and Josiah Cabana (University Prep) at South Bay H2G, high (the record names the school); Mason Cheng (Mitty JV) at Fierce, Lakeshow and All-In-Elite, medium (hometown, class and jersey agree); Cannon Perkins, Jonah Sanchez, Miles Manullang and William Kao (The King's Academy JV) at Ballerz United, medium (the school is named only in the featured team's name, TKA Knights). 24 other matches are not tied; the README entry lists them.",
-    "The follow-up of 2026-12-18 (README, the 2026-12-18 club entry): on the owner's word to use best judgment on the cases the reverse search left out, five ties whose club roster gives a class one year off the row's, each marked classYearDiffers and medium: Hunor Korompay (Priory) at PVBC Mavericks, a name found nowhere else; Ian Klauer (Hollister) at Cali Legends, of Hollister, his jersey agreeing; Tyler Dang and Michael Kwan (Mills) at Bay Area Impact, both of Millbrae, Tyler's jersey agreeing and Michael's Perfect Game baseball profile giving Millbrae and the row's class of 2028; and Nezar Alawdi (Mills JV) at Bay Area Impact. Web searches (extended) confirmed two others stand: Lakeshow's Arya Gupta is Livermore's (his MaxPreps page names the club) and Santa Clara's runs cross country. The others stand: a record naming another school, another form of the name from outside the counties, or a hometown far from the school."
+    "The follow-up of 2026-12-18 (README, the 2026-12-18 club entry): on the owner's word to use best judgment on the cases the reverse search left out, five ties whose club roster gives a class one year off the row's, each marked classYearDiffers and medium: Hunor Korompay (Priory) at PVBC Mavericks, a name found nowhere else; Ian Klauer (Hollister) at Cali Legends, of Hollister, his jersey agreeing; Tyler Dang and Michael Kwan (Mills) at Bay Area Impact, both of Millbrae, Tyler's jersey agreeing and Michael's Perfect Game baseball profile giving Millbrae and the row's class of 2028; and Nezar Alawdi (Mills JV) at Bay Area Impact. Web searches (extended) confirmed two others stand: Lakeshow's Arya Gupta is Livermore's (his MaxPreps page names the club) and Santa Clara's runs cross country. The others stand: a record naming another school, another form of the name from outside the counties, or a hometown far from the school.",
+    "Round of 2026-12-22 (README, the 2026-12-22 round): 12 new ties for 10 players, each source read twice. High, from the player's own page naming the school: Mikkah Claspell and Seb Birch at Oakland Soldiers, Tiam Maurstad at Silicon Valley Soldiers and earlier Team Esface, Kane Scott at Bay City and earlier Santa Cruz Premier, Rhys Miller at SFBA, Levi Meighan at Team Esface. Medium, from The Passport's 2025-26 rosters with the class year and a hometown in the school's own area: Shea Tolosa and Kingston Romero at Flight Academy, Andrew Younan at Cali Legends, Vihaan Saxena at Bay Area Hurricanes. Clubs on the pages with no record, so not tied: JSO Spartans, Ballin in the Bay, SF Champions / SF Soldiers, GBA, Titan Athletics, Team 415."
   ],
   "clubs": [
     {
@@ -2784,11 +2785,11 @@
           "kind": "maxpreps-career",
           "quote": "\"clubOrganizationName\":\"Silicon Valley Soldiers\",\"organizationTeamName\":\"Soldiers\",\"sport\":\"Basketball\",\"ageGroup\":\"9th Grade\",\"clubOrganizationCity\":\"San Jose\",\"yearJoined\":2023,\"season\":\"Summer,Spring,Fall\",\"modifiedOn\":\"2024-12-04T22:32:42\"",
           "statedSchool": "Leigh (San Jose, CA)",
-          "statedClassYear": 2029,
+          "statedClassYear": 2028,
           "sourceDate": "2024-12-04"
         }
       ],
-      "basis": "Prep Hoops player page (served HTML) names Deniz Dikici, class of 2028, who attends Leigh (team page \"Leigh High School Basketball | San Jose, CA | Prep Hoops\"), and the club. The class is a grade above the one MaxPreps' 2026-27 roster still shows (last season's): accepted on the row's stale-grade conflict, the page re-fetched at assembly on 2026-11-21. Undated, so status unknown. The club-teams block (careerClubTeamsData) of the player's own MaxPreps career bio page, the page his Leigh (San Jose, CA) roster row links, lists this club; the quote is the entry's fields as embedded in the page, read twice on 2026-11-21 (two separate runs, entries identical). Status past: the entry was last modified before 2025, an old club season."
+      "basis": "Prep Hoops player page (served HTML) names Deniz Dikici, class of 2028, who attends Leigh (team page \"Leigh High School Basketball | San Jose, CA | Prep Hoops\"), and the club. The class is a grade above the one MaxPreps' 2026-27 roster still shows (last season's): accepted on the row's stale-grade conflict, the page re-fetched at assembly on 2026-11-21. Undated, so status unknown. The club-teams block (careerClubTeamsData) of the player's own MaxPreps career bio page, the page his Leigh (San Jose, CA) roster row links, lists this club; the quote is the entry's fields as embedded in the page, read twice on 2026-11-21 (two separate runs, entries identical). Status past: the entry was last modified before 2025, an old club season. The career page's class year, 2029 on 2026-11-21, reads 2028 now (re-read 2026-12-22)."
     },
     {
       "playerId": "p99b0e9e7ff",
@@ -16391,6 +16392,286 @@
         }
       ],
       "basis": "G365 Capital Clash 2026 (2026-10-24, Roseville): Bay Area Impact 16U Black lists Nezar Alawdi, #23, class of 2030, one year off the row's. The name is on no other tracked roster, and the club is in San Mateo, beside Millbrae; two Mills varsity players of Millbrae (Tyler Dang and Michael Kwan) play for the same club, a year off in the same way (Mills' JV roster gives him #2). Held back by pnpm compare-club-rosters:basketball as a class year that differs, and left out by the 2026-12-18 reverse search because no page names the school; tied on the owner's word of 2026-12-18 to use best judgment on those cases, the source marked classYearDiffers (the owner's rule of 2026-12-14). Medium. Roster and record read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's: https://api.the-passport.com/api/players/by-player-number/114287 (“academicInfo grade 9th, graduationYear 2030; address country US”). Status current, asOf 2026-27, as every tie on a 2026-27 Passport event roster is. Found 2026-12-18 on the owner's word that social media may verify a match but is never cited (README, the 2026-12-18 club entry's follow-up)."
+    },
+    {
+      "playerId": "p9c28648743",
+      "name": "Mikkah Claspell",
+      "club": "oakland-soldiers",
+      "clubTeam": "EYBL Champions 16U",
+      "status": "current",
+      "asOf": "2026",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/salinas/salinas-high-school/mikkah-claspell",
+          "kind": "ncsa",
+          "quote": "2026 Oakland Soldiers (16U)",
+          "statedSchool": "Salinas High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/mikkah_claspell",
+          "kind": "sportsrecruits",
+          "quote": "EYBL Champions 16U, Oakland Soldiers",
+          "statedSchool": "Salinas High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing. The player's own SportsRecruits page, which names the school too, lists the same club and its EYBL Champions 16U team. No record, so not tied: JSO Spartans (2025) and Ballin in the Bay."
+    },
+    {
+      "playerId": "p3332069ac1",
+      "name": "Seb Birch",
+      "club": "oakland-soldiers",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/los-altos/pinewood-highschool/sebastian-birch",
+          "kind": "ncsa",
+          "quote": "2028 Oakland soldiers",
+          "statedSchool": "Pinewood Highschool",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing. The line is dated 2028, the class year, which says nothing of the season, so unknown."
+    },
+    {
+      "playerId": "paacad11ca6",
+      "name": "Tiam Maurstad",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": "2025",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/palo-alto/palo-alto-high-school/tiam-dyrnes-maurstad3",
+          "kind": "ncsa",
+          "quote": "2025 Silicon Valley Soldiers (AAU / Club)",
+          "statedSchool": "Palo Alto High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing."
+    },
+    {
+      "playerId": "paacad11ca6",
+      "name": "Tiam Maurstad",
+      "club": "team-esface",
+      "clubTeam": null,
+      "status": "past",
+      "asOf": "2023",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/palo-alto/palo-alto-high-school/tiam-dyrnes-maurstad3",
+          "kind": "ncsa",
+          "quote": "2023 Team Esface Basketball (AAU / Club) 2022 Team Esface (AAU / Club)",
+          "statedSchool": "Palo Alto High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing. A later line (2025) names another club, so past."
+    },
+    {
+      "playerId": "p4e56eb21aa",
+      "name": "Kane Scott",
+      "club": "bay-city-basketball",
+      "clubTeam": "15u Select CA.",
+      "status": "current",
+      "asOf": "2026",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/archbishop-riordan-high-school/kane-scott",
+          "kind": "ncsa",
+          "quote": "2026 Bay City Warriors (15u Select CA.) 2025 Bay City Gold Elite (15u)",
+          "statedSchool": "Archbishop Riordan High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing."
+    },
+    {
+      "playerId": "p4e56eb21aa",
+      "name": "Kane Scott",
+      "club": "santa-cruz-premier",
+      "clubTeam": "14u",
+      "status": "past",
+      "asOf": "2024",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/archbishop-riordan-high-school/kane-scott",
+          "kind": "ncsa",
+          "quote": "2024 Santa Cruz Premier (14u)",
+          "statedSchool": "Archbishop Riordan High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing. Later lines name another club, so past."
+    },
+    {
+      "playerId": "p9f49353670",
+      "name": "Rhys Miller",
+      "club": "sfba-sports-performance",
+      "clubTeam": "Red Team",
+      "status": "current",
+      "asOf": "2026",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/archbishop-riordan-high-school/rhys-miller2",
+          "kind": "ncsa",
+          "quote": "2026 AAU SFBA (Red Team) Starter.",
+          "statedSchool": "Archbishop Riordan High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing. No record, so not tied: SF Champions / SF Soldiers."
+    },
+    {
+      "playerId": "pca9fa71270",
+      "name": "Levi Meighan",
+      "club": "team-esface",
+      "clubTeam": "College Prep Elite",
+      "status": "unknown",
+      "asOf": "2025",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/21166928",
+          "kind": "hudl",
+          "quote": "TEB College Prep Elite / Redwood City, CA / Basketball / 2025",
+          "statedSchool": "Half Moon Bay High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's Hudl profile (on Half Moon Bay High School's own boys basketball team, so it names the school and the sport; class of 2027 agrees with the roster) lists this club team, which other tracked players' profiles file under Team Esface Basketball; the quote joins the entry's team name, location, sport and year. The page spells the name Levi Meighen. Read twice, 2026-12-22. One past season (2025), so unknown."
+    },
+    {
+      "playerId": "p6fb9bb3933",
+      "name": "Shea Tolosa",
+      "club": "flight-academy-basketball",
+      "clubTeam": "Flight Academy 17U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/45020/roster",
+          "kind": "league-roster",
+          "quote": "Shea Tolosa | #5 | Class of 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/114167",
+          "kind": "other",
+          "quote": "graduationYear 2027; address South San Francisco, CA",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The Passport's roster of Flight Academy's 17U team at Breakthrough Rise to the Top Norcal 2026 (the 2025-26 club season) lists a player of this name and class year; the player's own Passport record gives the class of 2027 and a hometown of South San Francisco, where El Camino is, and names no school: medium (the league-roster rule, README \"Club rosters in the other sports\"). No other tracked school has the name. Roster and record read twice live, 2026-12-22."
+    },
+    {
+      "playerId": "p4511a1e695",
+      "name": "Kingston Romero",
+      "club": "flight-academy-basketball",
+      "clubTeam": "Flight Academy 17U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/45020/roster",
+          "kind": "league-roster",
+          "quote": "Kingston Romero | #11 | Class of 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/114158",
+          "kind": "other",
+          "quote": "graduationYear 2027; address Daly City, CA",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The Passport's roster of Flight Academy's 17U team at Breakthrough Rise to the Top Norcal 2026 (the 2025-26 club season) lists a player of this name and class year; the player's own Passport record gives the class of 2027 and a hometown of Daly City, beside South San Francisco, where El Camino is, and names no school: medium (the league-roster rule, README \"Club rosters in the other sports\"). An El Camino teammate, Shea Tolosa, is on the same roster, and no other tracked school has the name. Roster and record read twice live, 2026-12-22."
+    },
+    {
+      "playerId": "pc8fb88aa2c",
+      "name": "Andrew Younan",
+      "club": "cali-legends",
+      "clubTeam": "Cali Legends 17U Vaughn",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/44222/roster",
+          "kind": "league-roster",
+          "quote": "Andrew Younan | #3 | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/87653",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Marina, CA",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The Passport's roster of Cali Legends 17U Vaughn (the 2025-26 club season) lists a player of this name and class year; the player's own Passport record gives the class of 2028 and a hometown of Marina, the school's own city, and names no school: medium (the league-roster rule, README \"Club rosters in the other sports\"). No other tracked school has the name. Roster and record read twice live, 2026-12-22."
+    },
+    {
+      "playerId": "p86beca5d1a",
+      "name": "Vihaan Saxena",
+      "club": "bay-area-hurricanes",
+      "clubTeam": "Bay Area Hurricanes 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/40697/roster",
+          "kind": "league-roster",
+          "quote": "Vihaan Saxena | #22 | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/87837",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Campbell, CA",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The Passport's roster of Bay Area Hurricanes 16U at The Stage Summer Spotlight 2026 (the 2025-26 club season) lists a player of this name and class year; the player's own Passport record gives the class of 2028 and a hometown of Campbell, beside Branham, and names no school: medium (the league-roster rule, README \"Club rosters in the other sports\"). Two Branham teammates, Owen Ikeda-Lee and Jackson Short, are on the same roster, and no other tracked school has the name. Roster and record read twice live, 2026-12-22."
     }
   ],
   "notSame": [

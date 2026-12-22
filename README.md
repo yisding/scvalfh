@@ -1471,7 +1471,8 @@ the list: below varsity no stat line joins to it. A school's two freshman lists 
 API, and the team page shows the list after the JV roster, in the JV roster's section (`components/jv/TeamJvRoster.tsx`,
 `view.level` 'freshman'), under a heading for each of a school's freshman teams where it fields two. Only a school some
 source lists freshman players for has the section. Its rows link a player's own recruiting pages where
-`data/player-accounts.json` has them; no one has searched for freshman players' pages, and the footnote says so.
+`data/player-accounts.json` has them; no one has searched for freshman players one by one (the 2026-12-22
+round matched whole Hudl and NCSA school lists against them), and the footnote says so.
 
 The pages (`components/freshman/`, built on the JV lists' rows and kept as plain as the level's data). What the two
 levels' lists work out the same way (a list's days, the hub's two windows and its row cap, a team's next game, a
@@ -3621,6 +3622,42 @@ DATA-SOURCES §1.15, last entry, says how each site was read.
   `data/commitments.json` but one: Leah McDowell's (Sequoia) says Loyola Marymount, and the owner confirmed it the same
   day with Sequoia's student paper, the Raven Report ("Kicking off the next chapter: Leah McDowell commits to LMU",
   November 30, 2026: committed on September 20). It is added, high, citing both.
+
+**2026-12-22 (owner's ask): every player and roster, all four sports.** The owner asked for every roster to be looked
+over, its mistakes fixed, and the club ties, recruiting pages and commitments that can be shown added. The varsity,
+JV and freshman rosters were refetched that day first (Riordan's basketball JV is new), and every name, grade and open
+question on the registry's review list was read. Every page and source kept was read twice.
+
+- **Names.** `lib/sources/person-name.ts` corrects ten more names MaxPreps mistypes, by `NAME_SPELLINGS`, so a refetch
+  keeps them: O'Donnell and O'Mahony (by surname), Addison O'Brien, Figueroa, Dinora Pacheco, Ronald Raynor III,
+  Yoselin Garcia-Pelayo, Dalton Beckley Jr, Ana Faivailo (the row had "Player #13" in it) and Colette Huynh (MaxPreps
+  has "Huyhn"; the Santa Cruz Sentinel spells it). A first or last name that holds no name is dropped
+  (`withoutNoName`): a student ID number, "n/a", a lone period. Silver Creek's volleyball JV had ID numbers typed as
+  first names, and the site now shows the last names alone.
+- **One player, one record** (`data/player-identity.json`). 14 basketball players on both a freshman list and another
+  list, five players in two sports, and three whose MaxPreps record was replaced or respelled are joined; three
+  look-alike pairs are recorded as two people each. The review list is 111, from 131.
+- **Grades.** Santa Cruz's volleyball roster gives grade 12 to 13 of its 16 players. The Sentinel's all-SCCAL list
+  (2026-12-18, chosen by the league's coaches) gives four of them another class. Irie Butler and Chloe Schantz are
+  corrected to grade 11, the first grades marked `preferred`, as their own recruiting pages say class of 2028 too;
+  Georgia Keenan and Colette Huynh have no second page, so MaxPreps stays and the list's grade is kept as the
+  disagreement. Five rows are marked `rosterBehind` on the player's own Hudl page: Gemma Del Ben (Woodside) and
+  Brennecke Daley (Stevenson) in soccer, Johanson Wu (Lynbrook), Rex Labatt (Menlo) and Lorenzo Gueco (San Mateo) in
+  basketball. 13 claimed MaxPreps pages recorded with last season's class year now carry the one the page shows.
+- **Recruiting pages: 341 for 334 players** (283 Hudl, 33 NCSA, 23 claimed MaxPreps career pages, 2 SportsRecruits);
+  259 of the players had none. By roster: basketball 115 varsity, 60 JV and 101 freshman-list players, soccer 30
+  varsity and 2 JV, volleyball 17 and 4, field hockey 5 varsity. Hudl's public rosters for the schools' teams in the
+  four sports and NCSA's athlete lists were read whole and matched by name and class year. Six NCSA pages name another
+  school and are linked as likely the player's, each note saying why (Makena Reeves, Lizete Quintero, Solcamila
+  Rangel, Ciara Daly, Bronson Gulley, Barbara Armenta). Not linked: private Hudl pages, pages whose class year
+  disagrees, and four claimed MaxPreps pages that show another name.
+- **Club ties: 20 new for 17 players, 2 raised to high, 1 lowered to medium** (each sport's `clubs.json`, last note).
+- **One commitment:** Lila Latta (Carlmont) to Bryn Mawr, soccer, from the player's own SportsRecruits page. Every
+  linked SportsRecruits page of the classes of 2027 and 2028 was read again, with twelve public commitment lists;
+  nothing else was new.
+- **Left open:** St. Ignatius' Ethan Tam and Ethan Tom (basketball; one player or two), and spellings that differ
+  between Hudl and MaxPreps with no third source (Kaminmura and Kamimura, Vasuvaden and Vasudevan, Seaborn and
+  Seabron, Cattlemore and Cattermole, Meighan and Meighen among them).
 
 What the research did not reach, so that an absence here says little:
 

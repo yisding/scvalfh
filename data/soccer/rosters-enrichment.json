@@ -3228,6 +3228,30 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "0b3f2046-e535-4067-808a-4417701e7ac1",
+          "playerId": "p5140fef360",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "other": "11",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/29487565",
+              "note": "The player's own Hudl profile, on Woodside High School's girls soccer team (Girls JV Soccer), states class of 2028; MaxPreps' 2026-27 roster shows grade 10, last season's (re-read 2026-12-22).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Gemma Del Ben",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "woodside",
@@ -4472,7 +4496,32 @@
       "notes": [
         "No roster is enriched by hand for the soccer build yet (PCAL and PSAL teams added 2026-11-25)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "54be8cc3-c7b2-435c-b6f5-6f6090869ef0",
+          "playerId": "p4e94746aab",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/23880333",
+              "note": "The player's own Hudl profile, on Stevenson School's girls soccer team (Girls Varsity Soccer), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (re-read 2026-12-22). MaxPreps' own 2026-27 volleyball roster shows grade 12 for the same player.",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Brennecke Daley",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "stevenson",
       "sources": [],
       "schoolRoster": {

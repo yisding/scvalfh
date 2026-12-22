@@ -619,6 +619,30 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "2f42c1a5-a085-407b-9dd8-ca914a57a7be",
+          "playerId": "pe359ee992d",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "other": "11",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/33228580",
+              "note": "The player's own Hudl profile, on Lynbrook High School's boys basketball team (Boys Varsity Basketball), states class of 2028; MaxPreps' 2026-27 roster shows grade 10, last season's (re-read 2026-12-22).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Johanson Wu",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "lynbrook",
@@ -4212,7 +4236,32 @@
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 12 linked for 7 of the 7 players (4 NCSA, 6 Hudl, 2 claimed MaxPreps).",
         "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "ac37463f-9e39-4fb2-9fdb-cd665895f6d0",
+          "playerId": "p10fe9dfbc9",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "other": "11",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/25021248",
+              "note": "The player's own Hudl profile, on Menlo School's boys basketball team (Boys Varsity Basketball), states class of 2028; MaxPreps' 2026-27 roster shows grade 10, last season's (re-read 2026-12-22).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Rex Labatt",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "menlo",
       "sources": [],
       "schoolRoster": {
@@ -5407,6 +5456,30 @@
             "inches": 74,
             "value": "6'2\""
           },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "fa178970-305f-4ee8-b10a-880dd23b387c",
+          "playerId": "pab234ebc77",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "9",
+              "other": "10",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/31025894",
+              "note": "The player's own Hudl profile, on San Mateo High School's boys basketball team (Boys Varsity Basketball), states class of 2029; MaxPreps' 2026-27 roster shows grade 9, last season's (re-read 2026-12-22). The player's claimed MaxPreps career page says class of 2029 too.",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Lorenzo Gueco",
+          "grade": null,
+          "height": null,
           "jersey": null,
           "level": null,
           "levelSource": null,

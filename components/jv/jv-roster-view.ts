@@ -75,7 +75,7 @@ export interface TeamJvRosterView {
   onVarsity: number;
   /** The platforms the rows' profile links go to, for the footnote ("SportsRecruits"); [] when none. */
   profilePlatforms: string[];
-  /** When the JV profiles were looked for: "Nov 6, 2026". null for a freshman list, which no round has searched. */
+  /** When the JV profiles were looked for: "Nov 6, 2026". null for a freshman list, whose players no round has searched for one by one. */
   profilesCheckedOn: string | null;
   /** A later day some JV profiles were added without a full round, or null. */
   profilesAddedOn: string | null;
