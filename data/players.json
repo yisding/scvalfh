@@ -40,12 +40,12 @@
     "multiSeason": 1849,
     "multiSport": 199,
     "nameOnly": 1193,
-    "observations": 36060,
-    "players": 17615,
+    "observations": 36083,
+    "players": 17617,
     "review": 131,
     "stintConflicts": 229,
-    "stints": 20738,
-    "withCareer": 11094
+    "stints": 20740,
+    "withCareer": 11096
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -31273,6 +31273,11 @@
               "url": "https://www.gunnathletics.com/varsity/basketball-boys/roster"
             },
             {
+              "jersey": "35",
+              "name": "T. Landt",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "ncsa",
               "src": "profile",
@@ -52670,6 +52675,11 @@
               "url": "https://www.gunnathletics.com/varsity/basketball-boys/roster"
             },
             {
+              "jersey": "24",
+              "name": "K. Antonov",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29034042"
@@ -71162,6 +71172,11 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "O. Loper",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -102581,6 +102596,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "20",
+              "name": "J. Jung",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -169515,6 +169535,11 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.gunnathletics.com/varsity/basketball-boys/roster"
+            },
+            {
+              "jersey": "33",
+              "name": "D. Villegas",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -219118,6 +219143,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "T. Mellquist",
+              "src": "maxpreps-stats"
             },
             {
               "kind": "maxpreps",
@@ -337531,6 +337561,11 @@
               "url": "https://www.lynbrookvikings.com/varsity/basketball-boys/roster"
             },
             {
+              "jersey": "21",
+              "name": "P. McCahill",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -423208,6 +423243,11 @@
               "url": "https://www.lynbrookvikings.com/varsity/basketball-boys/roster"
             },
             {
+              "jersey": "30",
+              "name": "A. Lung",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/lynbrook-vikings/athletes/aaron-lung/?careerid=1cluruvpe7dn7"
@@ -502755,6 +502795,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "15",
+              "name": "J. Sun",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -530168,6 +530213,11 @@
               "url": "https://www.gunnathletics.com/varsity/basketball-boys/roster"
             },
             {
+              "jersey": "12",
+              "name": "E. Engstrom",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "ncsa",
               "src": "profile",
@@ -539579,6 +539629,11 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.gunnathletics.com/varsity/basketball-boys/roster"
+            },
+            {
+              "jersey": "11",
+              "name": "I. Fredericson",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -585841,6 +585896,11 @@
               "url": "https://www.lynbrookvikings.com/varsity/basketball-boys/roster"
             },
             {
+              "jersey": "22",
+              "name": "I. Kesar",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "maxpreps",
               "src": "profile",
@@ -624425,6 +624485,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "N. Soni",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -695939,6 +696004,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "10",
+              "name": "C. Loper",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -713068,6 +713138,11 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.gunnathletics.com/varsity/basketball-boys/roster"
+            },
+            {
+              "jersey": "22",
+              "name": "A. Zhang",
+              "src": "maxpreps-stats"
             },
             {
               "kind": "hudl",
@@ -800545,6 +800620,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "32",
+              "name": "D. Yu",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -862614,6 +862694,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "2",
+              "name": "J. Mandava",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
@@ -873978,6 +874063,11 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.gunnathletics.com/varsity/basketball-boys/roster"
+            },
+            {
+              "jersey": "30",
+              "name": "B. Lu",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -907060,6 +907150,11 @@
               "url": "https://www.gunnathletics.com/varsity/basketball-boys/roster"
             },
             {
+              "jersey": "5",
+              "name": "T. Lobell",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "ncsa",
               "src": "profile",
@@ -919958,6 +920053,52 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "marin-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pddbb6fdf7d",
+      "identifiers": [
+        {
+          "careerId": "18nc3n28430qa",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "G. Gallarza",
+      "nameParts": {
+        "first": "G.",
+        "last": "Gallarza",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "G. Gallarza"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "25",
+          "level": "varsity",
+          "name": "G. Gallarza",
+          "observations": [
+            {
+              "jersey": "25",
+              "name": "G. Gallarza",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "alisal"
         }
       ]
     },
@@ -941346,6 +941487,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "J. Wu",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -945930,6 +946076,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "34",
+              "name": "J. Avona",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -980868,6 +981019,52 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "hollister"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pecb8bdc69d",
+      "identifiers": [
+        {
+          "careerId": "ufi5p86fljg99",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "J. Wood",
+      "nameParts": {
+        "first": "J.",
+        "last": "Wood",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "J. Wood"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "13",
+          "level": "varsity",
+          "name": "J. Wood",
+          "observations": [
+            {
+              "jersey": "13",
+              "name": "J. Wood",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "gunn"
         }
       ]
     },
