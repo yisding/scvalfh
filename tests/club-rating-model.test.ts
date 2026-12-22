@@ -1,6 +1,6 @@
 /**
  * The national club rating's model and identity rules (DESIGN §52, §53), on made-up games: what a side is, how a club's
- * rating is read, a club's depth (§60, §64.2, §66), an open team (§68.2), the margin cap, the program shared across age groups, indoor and festival
+ * rating is read, a club's depth (§60, §64.2, §66), an open team (§68.2), 7v7 and co-ed teams (§70), the margin cap, the program shared across age groups, indoor and festival
  * games, the predictor, the age-up prior, the rank draws (§64.3) and the win odds (§64.4) (scripts/lib/club-rating/model.ts, identity.ts).
  */
 
@@ -135,6 +135,19 @@ describe('sides', () => {
       event: 'nit',
       side: 'alpha|u16|nit|alpha blue',
     });
+  });
+
+  it('keep a 7v7 or co-ed team apart from an eleven of its name, tied to a club or not (§70)', () => {
+    const at = (role: RatedGame['role'], team: string) => sideOf(game('ss', team, 'Bravo', 1, 0, role), team, resolver);
+    for (const team of ['Alpha U16', 'Mystery']) {
+      const sides = (['showcase', 'small', 'coed'] as const).map((role) => at(role, team));
+      expect(new Set(sides.map((s) => s.side)).size, team).toBe(3);
+      expect(sides.map((s) => s.kind), team).toEqual([null, 'small', 'coed']);
+    }
+    expect(new Set((['showcase', 'indoor', 'small', 'coed'] as const).map((role) => at(role, 'Alpha U16').team)).size).toBe(4);
+    // Where it played shows no depth.
+    expect(at('small', 'Alpha U16').surface).toBeNull();
+    expect(at('coed', 'Alpha U16').surface).toBeNull();
   });
 });
 
@@ -434,12 +447,72 @@ describe('the predictor', () => {
   });
 });
 
+describe('7v7 and co-ed teams (§70)', () => {
+  it('weigh a 7v7 game as an 11v11 one and a co-ed indoor game as a festival’s', () => {
+    const w = (role: RatedGame['role']) => gameWeight(game('e', 'Alpha', 'Bravo', 1, 0, role), DEFAULT_PARAMS);
+    expect(w('small')).toBe(w('showcase'));
+    expect(w('coed')).toBe(w('festival'));
+    expect(w('coed')).toBeLessThan(w('small'));
+  });
+
+  it('tell about the club’s level, and add neither to its depth nor to the games that rank it', () => {
+    const eleven = [game('e', 'Alpha U16', 'Bravo', 1, 0), game('e', 'Bravo', 'Charlie', 1, 0)];
+    const more = [game('f', 'Alpha Red', 'Bravo', 4, 0, 'small'), game('f', 'Alpha Blue', 'Charlie', 4, 0, 'small'), game('g', 'Alpha Red', 'Bravo', 4, 0, 'coed')];
+    const [before, after] = [fitRatings(eleven), fitRatings([...eleven, ...more])].map((f) => f.clubs.get('alpha')!);
+    expect(after!.effect).toBeGreaterThan(before!.effect);
+    expect(after!.depth).toBe(before!.depth);
+    expect(after!.showings).toEqual(before!.showings);
+    expect([after!.games, after!.smallGames, after!.coedGames]).toEqual([1, 2, 1]);
+    expect(after!.sides.map((s) => s.kind).sort()).toEqual(['coed', null, 'small', 'small'].sort());
+  });
+
+  it('expect a 7v7 side `reserve` goals below its club’s level where the club has an eleven at the event, and there alone (§70.3)', () => {
+    const soFar = [game('e', 'Alpha', 'Bravo', 2, 0), game('e', 'Bravo', 'Charlie', 1, 0)];
+    const small = game('f', 'Alpha Red', 'Charlie', 0, 0, 'small');
+    const margin = (upcoming: RatedGame[], reserve: number) =>
+      forecastGames(soFar, upcoming, resolver, noPriors, { ...DEFAULT_PARAMS, reserve }).find((x) => x.game === small)!.margin;
+    const beside = [small, game('f', 'Alpha U16', 'Bravo', 0, 0)];
+    expect(margin(beside, 1.5)).toBeCloseTo(margin(beside, 0) - 1.5, 10);
+    // No eleven there, or one at another age group: nothing is held back.
+    expect(margin([small], 1.5)).toBeCloseTo(margin([small], 0), 10);
+    expect(margin([small, game('f', 'Alpha U19', 'Bravo', 0, 0, 'showcase', 'u19')], 1.5)).toBeCloseTo(margin([small], 0), 10);
+    // Once played, a reserve side's level result speaks better of its club than the same result without an eleven there.
+    const played = (g: RatedGame[]) => fitRatings([...soFar, small, ...g]).clubs.get('alpha')!.effect;
+    const zero = (g: RatedGame[]) => fitRatings([...soFar, small, ...g], noPriors, { ...DEFAULT_PARAMS, reserve: 0 }).clubs.get('alpha')!.effect;
+    expect(played(beside.slice(1))).toBeGreaterThan(zero(beside.slice(1)));
+    expect(played([])).toBeCloseTo(zero([]), 10);
+  });
+
+  it('are less sure of a 7v7 winner than of an 11v11 one, and as unsure of a co-ed indoor one as of a festival’s', () => {
+    expect(gameOdds(2, 1, 'small').win).toBeLessThan(gameOdds(2, 1, 'showcase').win);
+    expect(gameOdds(2, 1, 'coed')).toEqual(gameOdds(2, 1, 'festival'));
+  });
+});
+
+describe('a club not yet seen at an age group (§70.1)', () => {
+  it('starts from last season there and what its other age groups say of its program, as the fit itself would', () => {
+    const soFar = [game('e', 'Alpha', 'Bravo', 4, 0, 'showcase', 'u16'), game('e', 'Bravo', 'Charlie', 1, 0, 'showcase', 'u16')];
+    const priors: SeasonPriors = { ...noPriors, u14: new Map([['alpha', 0.5], ['delta', 1.25]]) };
+    const fit = fitSeason(soFar, resolver, priors);
+    const at = (team: string) => predictStrength(fit, priors, game('f', team, 'Bravo', 0, 0, 'showcase', 'u14'), team, resolver);
+    const { program } = fit.u16.clubs.get('alpha')!;
+    expect(program).toBeGreaterThan(0);
+    expect(at('Alpha')).toBeCloseTo(0.5 + program, 10);
+    // One game of no weight at the age group puts the club in its fit, and changes nothing of what is known.
+    const seen = fitSeason([...soFar, game('e', 'Alpha', 'Bravo', 0, 0, 'festival', 'u14')], resolver, priors, { ...DEFAULT_PARAMS, festivalWeight: 0 });
+    expect(seen.u14.clubs.get('alpha')!.effect).toBeCloseTo(0.5 + program, 8);
+    // A club this season has not seen at all is last season's; one last season did not see at the age has no forecast.
+    expect(at('Delta')).toBe(1.25);
+    expect(at('Charlie')).toBeUndefined();
+  });
+});
+
 describe('the age-up prior', () => {
   const fitOf = (effects: Record<string, number>): Fit => ({
     clubs: new Map(
       Object.entries(effects).map(([c, effect]) => [
         c,
-        { club: c, attached: true, program: 0, effect, rating: effect, depth: 1, showings: [], teams: new Map(), games: 5, openGames: 0, events: ['e'], sides: [] },
+        { club: c, attached: true, program: 0, effect, rating: effect, depth: 1, showings: [], teams: new Map(), games: 5, openGames: 0, smallGames: 0, coedGames: 0, events: ['e'], sides: [] },
       ]),
     ),
   });
@@ -486,7 +559,7 @@ describe('the rank draws and the win odds', () => {
       const ranks = drawRanks(soFar, resolver, priors, pair, 4000, 3).u16.get('alpha')!;
       const above = ranks.filter((r) => r === 1).length / ranks.length;
       // With no luck of its own and no draws, a game's odds are the chance one strength is above the other.
-      const strengthOnly = { ...DEFAULT_PARAMS, gameVar: { outdoor: 0, indoor: 0, festival: 0 }, drawMargin: 0 };
+      const strengthOnly = { ...DEFAULT_PARAMS, gameVar: { outdoor: 0, indoor: 0, festival: 0, small: 0 }, drawMargin: 0 };
       // A championship side still to play is in the odds and not in the ranks, which are about today (§65).
       const toCome = (soFar as readonly RatedGame[]).some((g) => g.role === 'championship') ? 0 : 2 * (DEFAULT_PARAMS.strengthVar / DEFAULT_PARAMS.lambdaSide);
       const { win } = gameOdds(f!.margin, f!.variance - toCome, 'championship', strengthOnly);

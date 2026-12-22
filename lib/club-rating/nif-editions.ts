@@ -7,13 +7,14 @@
  *
  * Each tournament id is the one USA Field Hockey's event page links ("Schedule & Results", or "Schedule" on the 2025
  * Ocean City page); the dates are TourneyMachine's, which the capture checks against its pages. Every division is kept,
- * U-10 and U-12 co-ed included, but the rating reads only the girls' U-14, U-16 and U-19 ones:
+ * U-10 and U-12 co-ed included, but the rating reads only the U-14, U-16 and U-19 ones:
  *
- * - **U-14 only where TourneyMachine names it girls.** Every festival offered a U-14 Co-Ed division beside U-14 Girls
- *   (the event pages' "Divisions & Pricing"). The 2025 NIF kept them apart ("Co-Ed U-14", "Girls U-14") and the 2026
- *   Ocean City festival printed "U-14 Girls" alone; the 2026 NIF and the 2025 Ocean City festival print one "U14", and
- *   the 2026 NIF's holds teams that played the 2025 NIF's co-ed U-14 (Marojoka Fuchsia, Ambush Gray, Peninsula), so
- *   neither is rated: the rating leaves co-ed play out (§51.1).
+ * - **U-14 is a girls' division only where TourneyMachine names it so.** Every festival offered a U-14 Co-Ed division
+ *   beside U-14 Girls (the event pages' "Divisions & Pricing"). The 2025 NIF kept them apart ("Co-Ed U-14", "Girls
+ *   U-14") and the 2026 Ocean City festival printed "U-14 Girls" alone; the 2026 NIF and the 2025 Ocean City festival
+ *   print one "U14", and the 2026 NIF's holds teams that played the 2025 NIF's co-ed U-14 (Marojoka Fuchsia, Ambush Gray,
+ *   Peninsula). Those two and the 2025 NIF's "Co-Ed U-14" are rated as `coed` (§70): a club's level counts them, its
+ *   depth and its number of games do not.
  * - **U-16 and U-19** are rated whatever TourneyMachine calls them: no co-ed U-16 or U-19 division was offered, and the
  *   U-19 Boys division the event pages list has no division of its own on TourneyMachine, nor a team named as boys.
  *
@@ -23,7 +24,7 @@
  */
 
 import type { PastSource } from '../past-results/schema';
-import type { RatedEvent, RatingAge } from './rated-events';
+import type { DivisionKind, RatedEvent, RatingAge } from './rated-events';
 import type { TmEditionConfig } from './capture-config';
 
 interface Festival {
@@ -40,6 +41,8 @@ interface Festival {
   quote: string;
   /** TourneyMachine's division name → age group, for the rating: every other division is kept but not rated. */
   divisions: Readonly<Record<string, RatingAge>>;
+  /** As RatedEvent's: the U-14 divisions co-ed teams played in (§70). */
+  kinds?: Readonly<Record<string, DivisionKind>>;
 }
 
 const NOTE =
@@ -58,7 +61,8 @@ const FESTIVALS: readonly Festival[] = [
     page: 'https://www.usafieldhockey.com/events/2025/February/15/nif',
     quote:
       'Feb 15, 2025 - Feb 17, 2025 | Youth & Adult | Virginia Beach, VA, USA … Divisions & Pricing: U-10 Co-ed; U-12 Co-Ed; U-14 Girls; U-16 Girls; U-19 Boys; U-19 Girls; Recreational Co-Ed Adult',
-    divisions: { 'Girls U-14': 'u14', 'Girls U-16': 'u16', 'Girls U-19': 'u19' },
+    divisions: { 'Girls U-14': 'u14', 'Girls U-16': 'u16', 'Girls U-19': 'u19', 'Co-Ed U-14': 'u14' },
+    kinds: { 'Co-Ed U-14': 'coed' },
   },
   {
     id: 'nif-2026',
@@ -72,7 +76,8 @@ const FESTIVALS: readonly Festival[] = [
     page: 'https://www.usafieldhockey.com/events/2026/february/14/nif',
     quote:
       'Feb 14, 2026 - Feb 16, 2026 | Youth & Adult | Virginia Beach, VA, USA … Divisions & Pricing: U-10 Co-Ed; U-12 Co-Ed; U-14 Co-Ed; U-14 Girls; U-16 Girls; U-19 Boys; U-19 Girls',
-    divisions: { U16: 'u16', U19: 'u19' },
+    divisions: { U16: 'u16', U19: 'u19', U14: 'u14' },
+    kinds: { U14: 'coed' },
   },
   {
     id: 'nif-ocean-city-2025',
@@ -86,7 +91,8 @@ const FESTIVALS: readonly Festival[] = [
     page: 'https://usafieldhockey.com/events/2025/december/19/nif-oc',
     quote:
       'Dec 20, 2025 - Dec 21, 2025 | Youth | Ocean City, MD, USA … Divisions & Pricing: U-10 Co-ed; U-12 Co-Ed; U-14 Co-Ed; U-14 Girls; U-16 Girls; U-19 Boys; U-19 Girls',
-    divisions: { U16: 'u16', U19: 'u19' },
+    divisions: { U16: 'u16', U19: 'u19', U14: 'u14' },
+    kinds: { U14: 'coed' },
   },
   {
     id: 'nif-ocean-city-2026',
@@ -131,4 +137,10 @@ function edition(f: Festival): TmEditionConfig {
 export const NIF_TM_EDITIONS: readonly TmEditionConfig[] = FESTIVALS.map(edition);
 
 /** The festivals as the rating reads them (lib/club-rating/rated-events.ts). */
-export const NIF_RATED_EVENTS: readonly RatedEvent[] = FESTIVALS.map(({ id, divisions }) => ({ id, source: 'ranking', role: 'festival', divisions }));
+export const NIF_RATED_EVENTS: readonly RatedEvent[] = FESTIVALS.map(({ id, divisions, kinds }) => ({
+  id,
+  source: 'ranking',
+  role: 'festival',
+  divisions,
+  ...(kinds ? { kinds } : {}),
+}));

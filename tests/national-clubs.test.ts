@@ -203,8 +203,8 @@ describe('a bad registry is refused', () => {
 
   it('refuses a club no prefix, event or teams entry can reach', () => {
     const unreachable = (f: NationalClubsFile) => {
-      f.teams = f.teams.filter((t) => t.club !== 'bulldogs');
+      f.teams = f.teams.filter((t) => t.club !== 'kings');
     };
-    expect(bad(unreachable)).toThrow(/bulldogs has no prefix/);
+    expect(bad(unreachable)).toThrow(/kings has no prefix/);
   });
 });

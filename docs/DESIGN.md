@@ -7510,7 +7510,8 @@ questions. Numbers marked *(exploratory)* come from a throwaway least-squares mo
 - **Girls' outdoor 11v11 at U-14, U-16 and U-19**, the three divisions USA Field Hockey ranks. Left out: 7v7 and
   co-ed divisions (the 2026 Festival scored its U-14 7v7 pool as its top 11v11 pool, §50's sources show why that is
   wrong), indoor (the NIT and NITQ; USA Field Hockey keeps indoor rankings separate, "TBD"), and the Winter Escape's
-  single open division, except a game whose two teams both name their age ("Live Oak Field Hockey 16").
+  single open division, except a game whose two teams both name their age ("Live Oak Field Hockey 16"). *Since revised:
+  indoor is rated (§53.2, §55), the open division too (§68.2), and 7v7 and co-ed divisions at U-14 and older (§70).*
 - **Games, not placements.** Each game's score is read as goals for and against: a rating of each side's strength from
   margins and opponents. Going to an event earns nothing; more games only make a rating surer. This is the fix for the
   bias the December rankings showed: a points table pays clubs for attending.
@@ -7715,7 +7716,8 @@ Festival 2026 and Shooting Star 2026, read from the live files (`festival.json`,
 the tournament the entry names: 765 games. Left out: the Winter Escape's open division (its teams mostly name no age),
 Cal Cup 2025 (May 2025, a season with nothing else held), indoor, 7v7, co-ed and adult divisions. *Revised by §53.2: the
 build now also reads the 2026 National Indoor Tournament and the indoor qualifiers, as indoor events (4,565 games in
-all). Revised by §68: it reads the Winter Escape's open division too, each team half U-16 and half U-19.*
+all). Revised by §68: it reads the Winter Escape's open division too, each team half U-16 and half U-19. Revised by §70: it
+reads 7v7 and co-ed divisions at U-14 and older.*
 
 **Before Festival 2027 replaces `festival.json`** (and Shooting Star 2027 `shootingstar.json`), the 2026 events must be
 archived and their entries moved to `archive`, or the build stops: it checks the tournament id.
@@ -8079,7 +8081,8 @@ The 2025 and 2026 NIF and the 2025 and 2026 NIF OC: 591 games in the girls' divi
 U-16 and U-19 at all four, and U-14 only where TourneyMachine names it girls (the 2025 NIF's "Girls U-14", the 2026
 NIF OC's "U-14 Girls"). Each event
 offered a U-14 Co-Ed beside U-14 Girls; the 2026 NIF and the 2025 NIF OC print one "U14", and the 2026 NIF's holds
-teams from the 2025 NIF's co-ed U-14, so neither is rated (co-ed play is left out, §51.1). U-10 and U-12 are co-ed and
+teams from the 2025 NIF's co-ed U-14, so neither is rated as a girls' division (*since §70 those two and the 2025 NIF's
+"Co-Ed U-14" are rated, as divisions co-ed teams play in*). U-10 and U-12 are co-ed and
 never rated. The 2026 NIF OC (Dec. 19-20) was captured on 2026-12-21, once all 201 of its games were scored.
 
 ### 55.2 The teams' clubs
@@ -9244,7 +9247,14 @@ championship games be forecast (clubs first seen at the Winter Escape).
 Not before: the file changes while it is played, and the rating's own files would no longer match it.
 
 ```ts
-{ id: 'winter-escape-2027', source: 'live', role: 'showcase', live: { file: 'winterescape.json', tournamentId: 'h202612141629277157413823fd9174a' }, divisions: { 'OPEN Division': 'open' } },
+{
+  id: 'winter-escape-2027',
+  source: 'live',
+  role: 'showcase',
+  live: { file: 'winterescape.json', tournamentId: 'h202612141629277157413823fd9174a' },
+  divisions: { 'OPEN Division': 'open', 'U14 7v7 Division': 'u14' },
+  kinds: { 'U14 7v7 Division': 'small' }, // §70
+},
 ```
 
 ### 68.3 Junior Premier Hockey's leagues
@@ -9262,7 +9272,7 @@ fetch-jph-results` reads them from AltiusLive, one edition per season (`jpil-202
 - **"Coed" is a setting, not a co-ed division.** Six of the 28 competitions are marked so. Junior Premier Hockey lets a boy play for a
   girls' club team if its opponents agree, at most one on the field indoors and two outdoors, none in JPOL Elite. They are the
   same girls' club teams, so all are rated; without the marked ones the 2024-25 gain at other events shrinks from 0.053 to 0.008
-  (squared goals). Co-ed divisions, where teams enter as co-ed, still are not rated (§51.1).
+  (squared goals). Divisions where teams enter as co-ed are rated apart (§70).
 - **Not rated**: 22 forfeits (listed with their winner and no score) and 15 played friendlies.
 - **Names.** Five clubs are printed another way (Power House FH, NoVa FH Xtreme, Majestyx, Blue Stars, Cross-River Combo),
   each tied by its region, with the page in its registry entry.
@@ -9282,7 +9292,7 @@ finished one is found only by its id. Check it weekly from October to June, and 
 | National Indoor Tournament Qualifiers, 11 sites left | Dec 27, 2026 to Jan 18, 2027 | §53.7. Downingtown is `h202612191954499434c2b27ecd9c841` |
 | JPIL 2026-27, the rest | to Feb 13, 2027 | `fetch-jph-results --edition jpil-2027` |
 | Winter Escape 2027 | Jan 15-17, Sanford, Fla. | the line in §68.2 |
-| Sunshine Showcase 2027 | Jan 22-24, Kissimmee, Fla. | §52.6's steps |
+| Sunshine Showcase 2027 | Jan 22-24, Kissimmee, Fla. | §52.6's steps, its U-14 7v7 and co-ed divisions as `small` (§70.2) |
 | National Indoor Tournament and Festival 2027 | February | as 2026's (§53.8, §55) |
 | JPOL 2027 | April to June | new competition ids, listed at jph.altiusrt.com/competitions |
 | Regional and National Club Championships 2027 | April to July | as 2026's (§50, §44) |
@@ -9397,7 +9407,7 @@ USA Field Hockey's rankings up to July 2026 also credit Shooting Star Thanksgivi
   festival's page too; they are the Colorado club's alone now. Rise Up FHC is a South Carolina club, not a Virginia one.
 - **States found**: HB Field Hockey (Calif., the U-16 rankings) and Highland Field Hockey (Brampton, Ontario).
 - **Still with no club** (15 names): Storm, STORM U16 and U19, AIM, Elite, Hockey Rocks and Hockey Rocks Gold, Rye Knots,
-  Lightning Black, Breakaway Recruit - Empower, and the sides that are no club's (College Connection, TEAM YOLO 1 and 2, the
+  Lightning Black (*tied since, §70.5*), Breakaway Recruit - Empower, and the sides that are no club's (College Connection, TEAM YOLO 1 and 2, the
   two NFHCA House Teams).
 
 **Knights FHC is the San Marcos club.** The rankings credit the "Knights FHC" of the 2025 Sunshine Showcase's U-19 to the
@@ -9434,3 +9444,146 @@ The forward-chain test (§53.1) over the games it could already forecast, before
 
 It can also forecast 74 games it could not, and four of Knights FHC's it could no longer. The gain is small, as a change to under one appearance in a hundred should make it.
 No club enters or leaves a top ten in either season, and none changes place there; what moves is the clubs named above, further down.
+
+## 70. The national club rating: 7v7, 6v6 and co-ed games (2026-12-22)
+
+Owner ask, 2026-12-22: "See if you can add 6v6, 7v7 and coed games to our ranking methodology. Think through how you can
+do this while preserving or ideally enhancing our ranking accuracy." §51.1 had left these divisions out by argument, never
+by test. The argument was about places: USA Field Hockey scored a 7v7 pool as if it were its top 11v11 one. This rating
+reads margins and opponents, so a 7v7 win can only say what a 7v7 win says. Whether that is worth anything was measurable.
+
+**It is, at U-14.** The rating now reads 507 more games, 12,490 in all: 385 of 7v7, girls' and co-ed, and 122 in indoor
+divisions co-ed teams play in. U-14 margins are forecast better, the championships no worse, and U-16 and U-19 are as they
+were (70.6).
+
+### 70.1 First, a gain that was not one
+
+Added as they were, the games seemed to help by a third more than they do. That part of the gain was still there with the
+games weighing nothing, and with their results flipped at random, so it was not from their results. `predictStrength` read
+a club not yet seen at an age group this season as last season's level there, and ignored what the club's other age groups
+had said of its program since. One game of any weight put the club in the fit, whose level is program + age effect, and so
+switched that knowledge on.
+
+The forecast now adds the program itself (`levelBefore`), which is what the fit says of such a club and what the odds'
+variance already assumed. That is a small gain of its own (0.046 squared goals a game at U-14), it changes no rating, and
+**everything below is measured against the rating with it**, so none of it is credited to the new games.
+
+### 70.2 What is rated, and how
+
+A division of an event can now be of another kind than the event (`kinds` in `lib/club-rating/rated-events.ts`):
+
+| Kind | What | Weight | Divisions |
+|---|---|---|---|
+| `small` | seven or six a side outdoors, girls' or co-ed | an 11v11 showcase game's | U-14 7v7 at the Festivals (2024 to 2026), Sunshine (2025, 2026), Shooting Star (2025, 2026) and Cal Cup 2026; U-19 at the 2026 Infinity Spring Fling |
+| `coed` | an indoor division co-ed teams play in | a National Indoor Festival game's (0.25) | the 2025 NIF's "Co-Ed U-14", and the "U14" of the 2026 NIF and the 2025 Ocean City festival, where co-ed and girls' teams share pools (§55.1) |
+
+- **A side of its own.** "Warhawks U14" played both the 11v11 and the 7v7 of the 2026 Sunshine Showcase: two teams, two
+  sides, and two named teams (§61). Both draw on one club level and one program.
+- **No depth, and no place in the ranking.** These teams are not counted in a club's depth (§60), and their games not in
+  the four a club needs to be ranked. The file prints them apart (`smallGames`, `coedGames`), as it does an open team's.
+- **Margins as they are.** A 7v7 U-14 game ends as far apart as an 11v11 one (3.22 goals on average against 3.23), so
+  nothing is rescaled.
+- **Odds.** 7v7 winners are harder to call, so a 7v7 game's own variance is 10 against an 11v11 game's 3.1 (`gameVar`;
+  anything from 7 to 15 does as well on 210 games). A co-ed indoor game takes the festivals'.
+
+**6v6 is ready, and has no games yet.** A 6v6 division is `small`, like a 7v7 one. The one event held, the 2026 Stanford
+6s, was captured with no scores, and the 2026 Cal 6s (6v6) and UC Davis 7s posted none. When one does, name its divisions
+in `RATED_EVENTS` with their `kinds`.
+
+### 70.3 The reserve side
+
+A club that brings an eleven to an event keeps its stronger players for it. Against a club that brought only a 7v7 side,
+its 7v7 side did 1.31 goals worse than the two clubs' levels say (± 0.29, over 89 games), much the same in girls' and in
+co-ed divisions. So where a club has an eleven at the same event and age group, its 7v7 side is expected `reserve` = 1
+goal below the club's level, in the forecast and in the fit. A narrow loss by a reserve side no longer reads as a poor
+result.
+
+| `reserve` | 7v7 games forecast (margin error) | U-14, squared error against no new games |
+|---|---|---|
+| 0 | 3.06 | -0.133 |
+| 0.5 | 2.99 | -0.124 |
+| **1** | **2.94** | **-0.113** |
+| 1.5 | 2.92 | -0.101 |
+
+U-14 as a whole is forecast a hair worse for it, its championships a hair better (-0.048 against -0.033) and the 7v7 games
+much better; 1 is the round number between, and half a goal either way changes little.
+
+### 70.4 Tried, and chosen between
+
+Squared margin error per game at U-14, against the rating without the new games (70.1), over the 1,860 U-14 games both can
+forecast; t is the change over its standard error, games of one event and age group taken together.
+
+| New games | U-14 | t |
+|---|---|---|
+| Girls' 7v7 alone | -0.097 | -2.5 |
+| Co-ed 7v7 alone | -0.022 | -2.1 |
+| All 7v7 | -0.114 | -2.6 |
+| Co-ed indoor alone | +0.001 | 0.1 |
+| **All, as built** | **-0.113** | **-3.0** |
+
+- **Chance does not do this.** Thirty copies with the new games' winners flipped at random changed U-14 by +0.006 on
+  average, and the best of them by -0.060.
+- **Weights.** 7v7 games help a little more the more they weigh (-0.100 at a quarter, -0.109 at a half, -0.113 at an 11v11
+  game's), and co-ed ones weighed less than girls' do no better. So 7v7 weighs what 11v11 does and there is no new weight
+  to tune.
+- **Reserve sides at full weight.** A reserve side's games at half, a quarter or no weight forecast U-14 a little worse
+  (-0.109, -0.105, -0.068).
+- **Co-ed indoor** neither helps nor hurts, at any weight from none to an indoor game's. It is in because it was asked for
+  and does no harm, at the weight §55.3 set for festivals.
+- **Depth.** Counting a 7v7 or co-ed team as a quarter, half or whole of an eleven in the club's depth did not forecast
+  the championships better.
+- **U-12 and U-10 stay out.** They are nearly all co-ed and 7v7. Added on top, as an age group of their own sharing the
+  club's program, they moved U-14 by -0.016 (t -0.5) and the championships slightly the wrong way, and scrambled U-12
+  results did as well as the real ones.
+
+### 70.5 The teams' clubs
+
+180 names play the new divisions, and most were tied already by the registry's prefixes. New
+(`data/field-hockey/national-clubs.json`):
+
+| Name as printed | Club | Why |
+|---|---|---|
+| Kings; LA Tigers (Cal Cup 2026 U-14) | Kings Field Hockey Club, LA Tigers (new; `/clubs/kings`, `/clubs/la-tigers`) | the archive's own ties |
+| Lightning Black (Cal Cup 2026 U-14 and U-16) | Lightning Youth Field Hockey, Los Altos Hills (new; `/clubs/lightning`) | the archive's own tie, and the club's calendar lists California Cup 2026. A bare "Lightning" elsewhere is still Norlanco Stix's (§64.1) |
+| Fly19 Black; Impact Cheetahs, Impact Badgers | San Jose Fly; NorCal Impact | the archive's own ties |
+| Bulldogs Field Hockey Club; Atlanta Field Hockey Club | Bulldogs; Atlanta FHC | the clubs' full names, now prefixes |
+| STYX u14, STYX U14 | Maine Styx | as §69.3's |
+| U14 Hawks | San Francisco Hawks | as "U16 Hawks" at the same event |
+| Philly Hockey U14 | Philly Hockey Club | the December 2026 rankings give the club a U-14 place at that showcase |
+| Cville U14 Black; U14 BLUE Eliminators | Focus; SOMD Eliminators | the same festival prints "Focus Cville U14 White" and "U16 SOMD Eliminators Blue" |
+| U14 Lafayette | Summit | a White Mountains peak, as "U16 Monroe" (§55.2); the 2025 U-14 NIT prints "Summit Lafayette" |
+
+Left with no club: SC Elite, STORM U14 (as §55.2's), and "U14 BLACK INDOOR" and "U14 BRONZE INDOOR" at the 2026 NIF. The
+last two look like Bull City's, which names teams Black and Bronze, but no page says so.
+
+The national club pages (§59.3) list a team only in a division the rating reads, so they now list these teams too, and the
+three new clubs have pages.
+
+### 70.6 What it changed
+
+The forward-chain test (§53.1) over the 9,502 games the rating could already forecast, before this section and after all
+of it:
+
+| | Margin error | Winners picked |
+|---|---|---|
+| 2024-25 championships | 2.191 → 2.194 | 440 → 445 of 607 |
+| 2025-26 championships | 2.086 → 2.078 | 532 → 533 of 685 |
+| U-14, championships | 2.197 → 2.182 | 302 → 308 |
+| U-14, other events | 3.031 → 3.000 | 836 → 833 |
+| U-16, U-19 and open | 2.828 → 2.827 | 4,541 → 4,538 |
+| All | 2.835 → 2.828 | 5,679 → 5,679 of 8,532 |
+
+**A real gain in U-14 margins, and none in how many winners it picks overall.** It can also forecast 94 more 11v11 and
+indoor games, of clubs first seen at 7v7, and picks 59 of their 85 winners. The new games themselves are hard: it picks
+103 of 192 at 7v7 and 60 of 91 in co-ed indoor. The rank ranges still hold as often as they say (81.4% and 81.1%, for
+80%).
+
+**2025-26's top tens are unchanged**, in names and order, at every age. In 2026-27, with no championship played yet:
+
+- **U-14**: Bull City goes from 5th to 16th and Freedom HKY enters 9th. Bull City's 11v11 side went 2-2-1 at Shooting
+  Star, and its 7v7 side lost there by 11-0 and 12-0, 3-0 and 1-0 and drew one. That reading is the one the test bears out
+  (70.4), but it rests on five games. The six clubs from 5th to 10th stand within a sixth of a goal of each other: Bull
+  City's range was 4th to 21st and is 8th to 31st.
+- **U-16**: Warhawks and IFHCK swap 10th and 11th. **U-19**: Uprise and Bull City swap 8th and 9th.
+
+**After the 2027 Winter Escape**, its "U14 7v7 Division" goes in with the line §68.2 gives.

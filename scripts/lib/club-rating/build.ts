@@ -5,7 +5,7 @@
  */
 
 import { RatingFileSchema, type RatedClub, type RatingFile, type RatingIdentity } from '../../../lib/club-rating/schema';
-import { GAME_AGES, previousSeason, RATING_AGES, type GameAge, type RatedEventRole, type RatingAge } from './events';
+import { GAME_AGES, GAME_ROLES, previousSeason, RATING_AGES, type GameAge, type GameRole, type RatingAge } from './events';
 import type { RatedGame } from './games';
 import { makeResolver, type Resolver } from './identity';
 import {
@@ -130,9 +130,17 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
           pTop: round(r.filter((x) => x <= topSize).length / draws),
           games: c.games,
           openGames: c.openGames,
+          smallGames: c.smallGames,
+          coedGames: c.coedGames,
           events: [...c.events].sort(),
           flags,
-          sides: c.sides.map((s) => ({ event: s.event, teams: [...s.teams].sort(), rating: round(s.strength), games: s.games })),
+          sides: c.sides.map((s) => ({
+            event: s.event,
+            ...(s.kind ? { kind: s.kind } : {}),
+            teams: [...s.teams].sort(),
+            rating: round(s.strength),
+            games: s.games,
+          })),
         };
       };
       const described = ranked.map((c, k) => describe(c, k + 1));
@@ -141,7 +149,9 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
       return [
         age,
         {
-          games: own.filter((g) => g.age === age).length,
+          games: own.filter((g) => g.age === age && g.role !== 'small' && g.role !== 'coed').length,
+          smallGames: own.filter((g) => g.age === age && g.role === 'small').length,
+          coedGames: own.filter((g) => g.age === age && g.role === 'coed').length,
           ranked: ranked.length,
           top,
           contenders: described.slice(topSize).filter((c) => c.range[0] <= topSize),
@@ -187,7 +197,7 @@ export interface OddsCheck {
 
 export interface CheckResult {
   season: string;
-  role: RatedEventRole;
+  role: GameRole;
   age: GameAge;
   /** Games predicted: two different clubs, each known beforehand (from the season's earlier games or the prior). */
   games: number;
@@ -203,7 +213,7 @@ export interface CheckResult {
 const BAND_FLOORS = [0.5, 0.6, 0.7, 0.8, 0.9];
 
 interface CheckTally {
-  role: RatedEventRole;
+  role: GameRole;
   age: GameAge;
   n: number;
   decisive: number;
@@ -237,7 +247,7 @@ export function checkRating(
     const upcoming = own.filter((g) => starts.get(g.event) === start);
     const forecasts: (MarginForecast & { odds?: Odds })[] = withOdds
       ? forecastGames(soFar, upcoming, resolver, priors, p)
-      : forecastMargins(fitSeason(soFar, resolver, priors, p), priors, upcoming, resolver);
+      : forecastMargins(fitSeason(soFar, resolver, priors, p), priors, upcoming, resolver, p);
     for (const { game: g, margin: predicted, odds } of forecasts) {
       const key = `${g.role} ${g.age}`;
       if (!tally.has(key)) {
@@ -265,9 +275,8 @@ export function checkRating(
       }
     }
   }
-  const roles: RatedEventRole[] = ['championship', 'showcase', 'indoor', 'festival'];
   return [...tally.values()]
-    .sort((x, y) => roles.indexOf(x.role) - roles.indexOf(y.role) || GAME_AGES.indexOf(x.age) - GAME_AGES.indexOf(y.age))
+    .sort((x, y) => GAME_ROLES.indexOf(x.role) - GAME_ROLES.indexOf(y.role) || GAME_AGES.indexOf(x.age) - GAME_AGES.indexOf(y.age))
     .map((t) => ({
       season,
       role: t.role,
@@ -368,7 +377,7 @@ function weighted<T>(results: readonly T[], of: (r: T) => number, weight: (r: T)
 }
 
 /** Results pooled over age groups (and roles, when `role` is omitted): what a test or a summary line reads. */
-export function poolChecks(results: readonly CheckResult[], role?: RatedEventRole): PooledCheck {
+export function poolChecks(results: readonly CheckResult[], role?: GameRole): PooledCheck {
   const rs = results.filter((r) => role === undefined || r.role === role);
   const games = rs.reduce((s, r) => s + r.games, 0);
   const decisive = rs.reduce((s, r) => s + r.decisive, 0);

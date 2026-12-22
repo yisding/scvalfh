@@ -320,6 +320,7 @@
       ],
       "match": [
         "atlanta fhc",
+        "atlanta field hockey club",
         "altanta fhc"
       ],
       "region": "Atlanta, Ga.",
@@ -699,7 +700,9 @@
       "usafh": [
         "Bulldogs Field Hockey Club"
       ],
-      "match": [],
+      "match": [
+        "bulldogs field hockey club"
+      ],
       "note": "The one \"Bulldogs\" in USA Field Hockey’s rankings, which give it the flight 8 place the 2025 Sunshine Showcase’s \"Bulldogs\" took.",
       "region": "Moorpark, Calif.",
       "california": true,
@@ -2569,6 +2572,21 @@
       ]
     },
     {
+      "slug": "kings",
+      "name": "Kings Field Hockey Club",
+      "ratingName": "Kings",
+      "state": "CA",
+      "match": [],
+      "note": "The U-14 girls’ \"Kings\" of the 2026 Cal Cup, whose men’s team played it as \"LA Kings\" (data/field-hockey/clubs.json).",
+      "siteClub": "kings",
+      "evidence": [
+        {
+          "url": "https://calcup.altiusrt.com/competitions/20",
+          "quote": "Bulldogs FHC 1 San Jose Khalsa 2 HFS 3 LA Kings 4"
+        }
+      ]
+    },
+    {
       "slug": "knights-fhc",
       "name": "Knights FHC",
       "state": "CA",
@@ -2653,6 +2671,23 @@
       ]
     },
     {
+      "slug": "la-tigers",
+      "name": "LA Tigers",
+      "state": "CA",
+      "match": [
+        "la tigers"
+      ],
+      "california": true,
+      "siteClub": "la-tigers",
+      "website": "https://www.latigershockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.latigershockey.com/",
+          "quote": "LA TIGERS FIELD HOCKEY CLUB The Premier Field Hockey Club in California with players of all ages and gender."
+        }
+      ]
+    },
+    {
       "slug": "legacy-academy",
       "name": "Legacy Academy",
       "state": "Canada",
@@ -2677,6 +2712,29 @@
         {
           "url": "https://www.legacyacademysports.com/",
           "quote": "Legacy Academy"
+        }
+      ]
+    },
+    {
+      "slug": "lightning",
+      "name": "Lightning Youth Field Hockey",
+      "ratingName": "Lightning",
+      "state": "CA",
+      "match": [],
+      "note": "Teams printed \"Lightning\" elsewhere are Norlanco Stix’s (teams), so only a name checked at its event is this club’s.",
+      "region": "Los Altos Hills, Calif.",
+      "california": true,
+      "norCal": true,
+      "siteClub": "lightning",
+      "website": "https://www.lightningfieldhockey.org/",
+      "evidence": [
+        {
+          "url": "https://www.lightningfieldhockey.org/",
+          "quote": "Lightning Youth Field Hockey … Operated in Los Altos Hills CA 94022"
+        },
+        {
+          "url": "https://www.lightningfieldhockey.org/event/change_month_list/4354431?month=5&year=2026",
+          "quote": "May 23 California Cup 2026 All Day Event"
         }
       ]
     },
@@ -6005,11 +6063,11 @@
   "teams": [
     {
       "name": "Lightning Black",
-      "club": null,
+      "club": "lightning",
       "events": [
         "cal-cup-2026"
       ],
-      "note": "Cal Cup 2026 U-16: no page says whose."
+      "note": "Cal Cup 2026 U-14 (7v7) and U-16: Lightning Youth Field Hockey’s, of Los Altos Hills, Calif., as the site’s archive ties it; the club’s calendar lists California Cup 2026."
     },
     {
       "name": "AIM",
@@ -6545,6 +6603,126 @@
         "winter-escape-2025"
       ],
       "note": "Winter Escape 2025: as \"NFHCA House Team 1\"."
+    },
+    {
+      "name": "Kings",
+      "club": "kings",
+      "events": [
+        "cal-cup-2026"
+      ],
+      "note": "Cal Cup 2026 U-14 (7v7): Kings Field Hockey Club’s, as the site’s archive ties it (data/field-hockey/past-results/cal-cup-2026.json)."
+    },
+    {
+      "name": "Fly19 Black",
+      "club": "san-jose-fly",
+      "events": [
+        "infinity-spring-fling-2026"
+      ],
+      "note": "Infinity Spring Fling 2026 U-19 (7v7): Fly Field Hockey Club’s U19 team; the club’s programs page lists the Spring Fling, and it plays elsewhere as \"San Jose Fly\"."
+    },
+    {
+      "name": "Impact Cheetahs",
+      "club": "norcal-impact",
+      "events": [
+        "infinity-spring-fling-2026"
+      ],
+      "note": "Infinity Spring Fling 2026 U-19 (7v7): NorCal Impact’s; its tournaments page lists the Spring Fling."
+    },
+    {
+      "name": "Impact Badgers",
+      "club": "norcal-impact",
+      "events": [
+        "infinity-spring-fling-2026"
+      ],
+      "note": "As \"Impact Cheetahs\"; NorCal Badgers is its U-19 team elsewhere."
+    },
+    {
+      "name": "U14 Hawks",
+      "club": "sf-hawks",
+      "events": [
+        "sunshine-showcase-2025"
+      ],
+      "note": "Sunshine 2025 U-14 (7v7): as \"U16 Hawks\", which played the same event."
+    },
+    {
+      "name": "STYX u14",
+      "club": "maine-styx",
+      "events": [
+        "shootingstar-2025"
+      ],
+      "note": "Shooting Star 2025 U-14 (7v7): as \"STYX u16\" and \"STYX u19\" there."
+    },
+    {
+      "name": "STYX U14",
+      "club": "maine-styx",
+      "events": [
+        "shootingstar-2026"
+      ],
+      "note": "Shooting Star 2026 U-14 (7v7): as \"STYX 16\" and \"STYX 19\" there."
+    },
+    {
+      "name": "Philly Hockey U14",
+      "club": "philly-hockey-club",
+      "events": [
+        "sunshine-showcase-2026"
+      ],
+      "note": "Sunshine 2026 U-14 (7v7): USA Field Hockey’s December 2026 rankings give Philly Hockey Club a U-14 place at that showcase, and no other club goes by Philly Hockey."
+    },
+    {
+      "name": "U14 Lafayette",
+      "club": "summit",
+      "events": [
+        "nif-2026"
+      ],
+      "note": "NIF 2026 U-14: named for a White Mountains peak, as \"U16 Monroe\"; the 2025 U-14 NIT prints \"Summit Lafayette\"."
+    },
+    {
+      "name": "Cville U14 Black",
+      "club": "focus",
+      "events": [
+        "nif-2026"
+      ],
+      "note": "NIF 2026 U-14: the same festival has \"Focus Cville U14 White\", \"Focus Cville U16 White\" and \"Focus Cville U12 Black\"."
+    },
+    {
+      "name": "U14 BLUE Eliminators",
+      "club": "somd-eliminators",
+      "events": [
+        "nif-2026"
+      ],
+      "note": "NIF 2026 U-14: the same festival has \"U16 SOMD Eliminators Blue\" and \"U19 SOMD Eliminators Blue\"."
+    },
+    {
+      "name": "STORM U14",
+      "club": null,
+      "events": [
+        "nif-2026"
+      ],
+      "note": "NIF 2026 U-14: as \"STORM U16\"."
+    },
+    {
+      "name": "SC Elite",
+      "club": null,
+      "events": [
+        "nif-2025"
+      ],
+      "note": "NIF 2025 co-ed U-14: no page says whose."
+    },
+    {
+      "name": "U14 BLACK INDOOR",
+      "club": null,
+      "events": [
+        "nif-2026"
+      ],
+      "note": "NIF 2026 U-14: names no club. Bull City has teams called Black and Bronze and played the festival, but no page says these are its."
+    },
+    {
+      "name": "U14 BRONZE INDOOR",
+      "club": null,
+      "events": [
+        "nif-2026"
+      ],
+      "note": "As \"U14 BLACK INDOOR\"."
     }
   ],
   "events": {

@@ -13,8 +13,8 @@
  * **"Coed" in AltiusLive's settings is not a co-ed division.** Some competitions are marked "Coed" and others "Womens",
  * in the same league and season. Junior Premier Hockey's Boys' Participation Policy (rev. April 1, 2025) lets a boy play for
  * a girls' club team if its opponents agree, at most one on the field indoors and two outdoors, and none in JPOL Elite. The
- * teams are the same girls' club teams that play the regionals, so all are rated; co-ed divisions, where a team is
- * entered as co-ed, still are not (§51.1).
+ * teams are the same girls' club teams that play the regionals, so all are rated as girls'
+ * divisions, not as co-ed ones (§70).
  *
  * **A season under way** is captured with its scheduled games unscored; run the capture again after each playing day
  * (`pnpm fetch-jph-results --edition jpil-2027`), then `pnpm build-club-rating`.

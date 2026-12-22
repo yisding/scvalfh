@@ -19,7 +19,7 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { buildRating, checkRanges, checkRating, DEFAULT_BUILD, poolChecks, seasonPriors, type PooledCheck } from './lib/club-rating/build';
-import { RATING_AGES, type RatingAge } from './lib/club-rating/events';
+import { GAME_ROLES, RATING_AGES, type RatingAge } from './lib/club-rating/events';
 import { readRatedGames, REPO_ROOT, type RatedGame } from './lib/club-rating/games';
 import { makeResolver, readIdentity } from './lib/club-rating/identity';
 import { forecastGames } from './lib/club-rating/model';
@@ -68,12 +68,13 @@ function main(argv: string[]): void {
       const results = checkRating(games, identity, s);
       all.push(...results);
       for (const r of results) line(`${s} ${r.role} ${r.age}`, r);
-      for (const role of ['championship', 'showcase', 'indoor', 'festival'] as const)
+      for (const role of GAME_ROLES)
         if (results.some((r) => r.role === role)) line(`${s} ${role}`, poolChecks(results, role));
     }
     if (seasons.length !== 1) line('all seasons, all events', poolChecks(all));
     console.log('\nFavourites of decisive games, by the chance they were given to win:');
-    for (const role of [undefined, 'championship', 'showcase', 'indoor', 'festival'] as const) {
+    for (const role of [undefined, ...GAME_ROLES]) {
+      if (role !== undefined && !all.some((r) => r.role === role)) continue;
       console.log(`  ${role ?? 'all events'}`);
       for (const b of poolChecks(all, role).odds!.bands)
         if (b.games > 0) console.log(`    ${b.from * 100}-${b.from * 100 + 10}%  said ${percent(b.said)}%  won ${percent(b.won)}%  of ${b.games}`);
@@ -108,7 +109,7 @@ function main(argv: string[]): void {
   const file = path.join(REPO_ROOT, RATING_DIR, `${target}.json`);
   for (const age of RATING_AGES) {
     const a = rating.ages[age];
-    console.log(`\n${age.toUpperCase()}: ${a.games} games, ${a.ranked} clubs ranked`);
+    console.log(`\n${age.toUpperCase()}: ${a.games} games${a.smallGames + a.coedGames > 0 ? ` (and ${a.smallGames} 7v7, ${a.coedGames} co-ed indoor)` : ''}, ${a.ranked} clubs ranked`);
     for (const c of a.top) {
       console.log(
         `  ${String(c.rank).padStart(2)}. ${c.name.padEnd(34)} ${c.rating.toFixed(2).padStart(6)}  ranks ${c.range[0]}-${c.range[1]}  top-${rating.topSize} ${(c.pTop * 100).toFixed(0)}%  ${c.flags.join(' ')}`,

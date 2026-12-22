@@ -16,7 +16,7 @@
  * results), and Region 5's U-19 championship (a PDF sheet only).
  */
 
-import type { RatedEvent, RatingAge } from './rated-events';
+import type { DivisionKind, RatedEvent, RatingAge } from './rated-events';
 import type { TmEditionConfig } from './capture-config';
 
 interface HistoryEvent {
@@ -25,6 +25,8 @@ interface HistoryEvent {
   role: RatedEvent['role'];
   /** TourneyMachine's division name → age group, for the rating: every other division is kept but not rated. */
   divisions: Readonly<Record<string, RatingAge>>;
+  /** As RatedEvent's: the divisions that are 7v7 or co-ed (§70). */
+  kinds?: Readonly<Record<string, DivisionKind>>;
   /** As RatedEvent's: a name in two divisions of one age group is two teams. */
   separateDivisions?: true;
   series: string;
@@ -100,7 +102,8 @@ const EVENTS: readonly HistoryEvent[] = [
   {
     id: 'national-hockey-festival-2024',
     role: 'showcase',
-    divisions: { 'U14 (11v11)': 'u14', U16: 'u16', U19: 'u19' },
+    divisions: { 'U14 (11v11)': 'u14', U16: 'u16', U19: 'u19', 'U14 Girls (7v7)': 'u14', 'U14 Co-ed (7v7)': 'u14' },
+    kinds: { 'U14 Girls (7v7)': 'small', 'U14 Co-ed (7v7)': 'small' },
     series: 'national-hockey-festival',
     tournamentId: 'h20241017200032839f8cc8601e7ae40',
     name: '2024 National Hockey Festival',
@@ -112,7 +115,8 @@ const EVENTS: readonly HistoryEvent[] = [
   {
     id: 'sunshine-showcase-2025',
     role: 'showcase',
-    divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls': 'u16', 'U-19 Girls': 'u19' },
+    divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls': 'u16', 'U-19 Girls': 'u19', 'U-14 Girls 7v7': 'u14', 'U-14 Co-Ed': 'u14' },
+    kinds: { 'U-14 Girls 7v7': 'small', 'U-14 Co-Ed': 'small' },
     series: 'sunshine-showcase',
     tournamentId: 'h202412291755380621113c34da91e4a',
     name: '2025 Sunshine Showcase',
@@ -190,10 +194,11 @@ const EVENTS: readonly HistoryEvent[] = [
 export const HISTORY_TM_EDITIONS: readonly TmEditionConfig[] = EVENTS.map(edition);
 
 /** The events as the rating reads them (lib/club-rating/rated-events.ts). */
-export const HISTORY_RATED_EVENTS: readonly RatedEvent[] = EVENTS.map(({ id, role, divisions, separateDivisions }) => ({
+export const HISTORY_RATED_EVENTS: readonly RatedEvent[] = EVENTS.map(({ id, role, divisions, kinds, separateDivisions }) => ({
   id,
   source: 'ranking',
   role,
   divisions,
+  ...(kinds ? { kinds } : {}),
   ...(separateDivisions ? { separateDivisions } : {}),
 }));

@@ -30,6 +30,11 @@
  *   group's: its strength is the club's program + half its U-16 and half its U-19 age-group effects + the named team's
  *   level + the side's deviation, so one game tells about both ages, half as much each. It shows no depth, and its games
  *   are not games of either age group (minGames).
+ * - **7v7 and co-ed teams** (§70): a game seven or six a side (`small`) weighs what an 11v11 one does, and an indoor
+ *   game of a division co-ed teams play in (`coed`) what a National Indoor Festival's does. Each tells about the club's
+ *   level at the age group through a named team and a side of its own, never an eleven's of the same name; it shows no
+ *   depth, and its games are not counted toward `minGames`. A club that brings an eleven to the same event keeps its
+ *   stronger players for it, so its 7v7 side there is expected `reserve` goals below the club's level.
  * - **How sure it is** (§64.3): the pulls are a prior, so the fit is the middle of a distribution over every strength at
  *   once, with covariance `strengthVar` × the inverse of the normal equations. Rank ranges are ranks in draws from it
  *   (drawRanks): a club with few games, or one starting from last season alone, is as unsure as it should be. They say
@@ -41,7 +46,7 @@
  * a dense solve two hundred times over.
  */
 
-import { OPEN_AGES, RATING_AGES, type GameAge, type RatingAge } from './events';
+import { OPEN_AGES, RATING_AGES, type DivisionKind, type GameAge, type GameRole, type RatingAge } from './events';
 import type { RatedGame } from './games';
 import type { Resolver } from './identity';
 
@@ -67,10 +72,12 @@ export interface RatingParams {
   secondEvent: number;
   /** The pull toward 0 of a named team's own level, shared by its sides at every event of a surface (§61); 0 for no such term. */
   lambdaTeam: number;
+  /** How far below its club's level a 7v7 side is expected to play where the club also has an eleven, in goals (§70.3). */
+  reserve: number;
   /** The variance of a strength per unit of the normal equations' inverse, in goals squared (§64.3). */
   strengthVar: number;
-  /** A game's own variance, in goals squared, whatever the two strengths (§64.4). */
-  gameVar: { outdoor: number; indoor: number; festival: number };
+  /** A game's own variance, in goals squared, whatever the two strengths (§64.4); a co-ed indoor game's is a festival's (§70.2). */
+  gameVar: { outdoor: number; indoor: number; festival: number; small: number };
   /** A margin this near level, in goals, is a draw (§64.4). */
   drawMargin: number;
 }
@@ -113,7 +120,7 @@ export function depthOf(showings: readonly Showing[] | undefined, p: RatingParam
   return (1 - p.secondEvent) * showingDepth(first, p) + p.secondEvent * showingDepth(second, p);
 }
 
-/** Chosen on 2024-25 to 2026-27 by the forward-chain test (§53, §60, §64, §66): each event predicted from the games before it. */
+/** Chosen on 2024-25 to 2026-27 by the forward-chain test (§53, §60, §64, §66, §70): each event predicted from the games before it. */
 export const DEFAULT_PARAMS: RatingParams = {
   cap: 5,
   lambdaProgram: 3,
@@ -127,8 +134,9 @@ export const DEFAULT_PARAMS: RatingParams = {
   indoorTeam: 0.8,
   secondEvent: 0.5,
   lambdaTeam: 1,
+  reserve: 1,
   strengthVar: 1,
-  gameVar: { outdoor: 3.1, indoor: 4.7, festival: 27 },
+  gameVar: { outdoor: 3.1, indoor: 4.7, festival: 27, small: 10 },
   drawMargin: 0.4,
 };
 
@@ -141,35 +149,69 @@ export interface SideKey {
   /** The side's event, or null for a championship side. */
   event: string | null;
   attached: boolean;
-  /** The named team the side is one outing of (§61): club, age group, surface and name; null for a championship side or a team no club claims. */
+  /** The named team the side is one outing of (§61): club, age group, surface (or division kind) and name; null for a championship side or a team no club claims. */
   team: string | null;
-  /** Where the club's team played, for its depth; null for a championship side, an open team or a team no club claims. */
+  /** Where the club's team played, for its depth; null for a championship side, an open, 7v7 or co-ed team or a team no club claims. */
   surface: 'outdoor' | 'indoor' | null;
+  /** Its division's kind, for a 7v7 or co-ed team (§70). */
+  kind: DivisionKind | null;
 }
 
-/** A game's weight in the fit: an outdoor game's 1, or the indoor or festival weight (§53.2, §55.3). */
+/** A game's weight in the fit: an outdoor game's 1 (a 7v7 one's too, §70.2), or the indoor or festival weight (§53.2, §55.3). */
 export function gameWeight(game: RatedGame, p: RatingParams): number {
   if (game.role === 'indoor') return p.indoorWeight;
-  if (game.role === 'festival') return p.festivalWeight;
+  if (game.role === 'festival' || game.role === 'coed') return p.festivalWeight;
   return 1;
 }
 
+const kindOf = (role: GameRole): DivisionKind | null => (role === 'small' || role === 'coed' ? role : null);
+
 /**
  * The side a team in a game is. A team's name keys it with its letter case folded: an event that prints one team two
- * ways ("Elite U16 Black" in the pools, "ELITE U16 Black" in the tiers) fields one side, under both printed names.
+ * ways ("Elite U16 Black" in the pools, "ELITE U16 Black" in the tiers) fields one side, under both printed names. One
+ * name in an event's 11v11 and 7v7 divisions ("Warhawks U14" at the 2026 Sunshine Showcase) is two sides.
  */
 export function sideOf(game: RatedGame, team: string, resolver: Resolver): SideKey {
   const club = resolver.resolve(team).club;
   const { age } = game;
-  const name = team.trim().toLowerCase();
+  const kind = kindOf(game.role);
+  const name = `${kind === null ? '' : `${kind}:`}${team.trim().toLowerCase()}`;
   if (club === null) {
     const key = `team:${game.event}:${age}:${name}`;
-    return { club: key, age, side: key, event: game.event, attached: false, team: null, surface: null };
+    return { club: key, age, side: key, event: game.event, attached: false, team: null, surface: null, kind };
   }
-  if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true, team: null, surface: null };
+  if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true, team: null, surface: null, kind };
   const surface = game.role === 'showcase' ? 'outdoor' : 'indoor';
-  const named = `${club}|${age}|${surface}|${name}`;
-  return { club, age, side: `${club}|${age}|${game.event}|${name}`, event: game.event, attached: true, team: named, surface: age === 'open' ? null : surface };
+  return {
+    club,
+    age,
+    side: `${club}|${age}|${game.event}|${name}`,
+    event: game.event,
+    attached: true,
+    team: `${club}|${age}|${kind ?? surface}|${name}`,
+    surface: age === 'open' || kind !== null ? null : surface,
+    kind,
+  };
+}
+
+const elevenKey = (event: string, age: GameAge, club: string) => `${event}|${age}|${club}`;
+
+/** The clubs that bring an eleven to each showcase, by event and age group: where a 7v7 side of theirs is the reserve (§70.3). */
+function elevens(games: readonly RatedGame[], resolver: Resolver): Set<string> {
+  const out = new Set<string>();
+  for (const g of games) {
+    if (g.role !== 'showcase') continue;
+    for (const team of g.teams) {
+      const { club } = resolver.resolve(team);
+      if (club !== null) out.add(elevenKey(g.event, g.age, club));
+    }
+  }
+  return out;
+}
+
+/** How far below its club's level a side is expected to play, in goals (§70.3): `reserve` for a 7v7 side beside its club's eleven. */
+function heldBack(s: SideKey, eleven: ReadonlySet<string>, p: RatingParams): number {
+  return s.kind === 'small' && s.attached && eleven.has(elevenKey(s.event!, s.age, s.club)) ? p.reserve : 0;
 }
 
 /**
@@ -185,6 +227,8 @@ export interface SideResult {
   side: string;
   club: string;
   event: string | null;
+  /** A 7v7 or co-ed side's division kind (§70). */
+  kind: DivisionKind | null;
   teams: string[];
   strength: number;
   games: number;
@@ -205,12 +249,15 @@ export interface ClubResult {
   showings: Showing[];
   /** Each named team's own level (§61), by SideKey.team: what a later outing of the team starts from. */
   teams: Map<string, number>;
-  /** Its games in the age group. */
+  /** Its games in the age group, its 7v7 and co-ed teams' apart: what `minGames` counts. */
   games: number;
   /** Its open teams' games (§68.2), the same for its U-16 and U-19. */
   openGames: number;
+  /** Its 7v7 teams' games in the age group, and its co-ed indoor teams' (§70). */
+  smallGames: number;
+  coedGames: number;
   events: string[];
-  /** Its sides in the age group, and its open teams at U-16 and U-19 alike. */
+  /** Its sides in the age group, 7v7 and co-ed ones too, and its open teams at U-16 and U-19 alike. */
   sides: SideResult[];
 }
 
@@ -246,13 +293,16 @@ interface Design {
   rows: Row[];
   teamsOf: Map<string, Set<string>>;
   gamesOf: Map<string, number>;
-  /** `${club}|${age}`, `open` too → the indexes of its games, each once (two of its teams meeting is one game of the club's). */
+  /** playedKey → the indexes of the club's games of that age (`open` too) and kind, each once (two of its teams meeting is one game of the club's). */
   clubGames: Map<string, number[]>;
+  /** What each side's deviation is pulled toward because it is held back (heldBack), or 0. */
+  held: number[];
   /** `${club}|${age}` → events. */
   eventsOf: Map<string, Set<string>>;
 }
 
 const clubAgeKey = (club: string, age: GameAge) => `${club}|${age}`;
+const playedKey = (club: string, age: GameAge, kind: DivisionKind | null) => `${club}|${age}|${kind ?? ''}`;
 
 function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams): Design {
   const programIndex = new Map<string, number>();
@@ -287,7 +337,7 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
       if (p.lambdaTeam > 0 && s.team !== null && !teamIndex.has(s.team)) teamIndex.set(s.team, teamIndex.size);
       teamsOf.get(s.side)!.add(g.teams[k]!.trim());
       gamesOf.set(s.side, (gamesOf.get(s.side) ?? 0) + 1);
-      const played = clubAgeKey(s.club, s.age);
+      const played = playedKey(s.club, s.age, s.kind);
       if (!clubGames.has(played)) clubGames.set(played, []);
       const list = clubGames.get(played)!;
       if (list.at(-1) !== gi) list.push(gi);
@@ -320,7 +370,9 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
     if (shown) shown.teams += 1;
     else showings.get(ca)!.push({ event: s.event!, surface: s.surface, teams: 1 });
   }
-  return { programs: [...programIndex.keys()], showings, teams: [...teamIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, eventsOf };
+  const eleven = elevens(games, resolver);
+  const held = sides.map((s) => heldBack(s, eleven, p));
+  return { programs: [...programIndex.keys()], showings, teams: [...teamIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, held, eventsOf };
 }
 
 /**
@@ -409,6 +461,7 @@ function system(d: Design, priors: SeasonPriors, p: RatingParams): System {
   });
   d.sides.forEach((s, k) => {
     if (s.attached && s.event === null) mean[at.side + k] = lift(d.showings.get(clubAgeKey(s.club, s.age)), p);
+    else mean[at.side + k] = -d.held[k]!;
   });
   // The rows end to end, so a product reads three flat arrays.
   const from = new Int32Array(d.rows.length + 1);
@@ -485,15 +538,25 @@ function collect(d: Design, x: Float64Array, p: RatingParams): SeasonFit {
           depth: depthOf(showings, p),
           showings: deepestFirst(showings, p),
           teams: new Map(),
-          games: d.clubGames.get(ca)?.length ?? 0,
-          openGames: openAge ? (d.clubGames.get(clubAgeKey(s.club, 'open'))?.length ?? 0) : 0,
+          games: d.clubGames.get(playedKey(s.club, age, null))?.length ?? 0,
+          openGames: openAge ? (d.clubGames.get(playedKey(s.club, 'open', null))?.length ?? 0) : 0,
+          smallGames: d.clubGames.get(playedKey(s.club, age, 'small'))?.length ?? 0,
+          coedGames: d.clubGames.get(playedKey(s.club, age, 'coed'))?.length ?? 0,
           events: [...d.eventsOf.get(ca)!],
           sides: [],
         };
         clubs.set(s.club, club);
       }
       if (ti !== undefined) club.teams.set(s.team!, team);
-      club.sides.push({ side: s.side, club: s.club, event: s.event, teams: [...d.teamsOf.get(s.side)!], strength, games: d.gamesOf.get(s.side)! });
+      club.sides.push({
+        side: s.side,
+        club: s.club,
+        event: s.event,
+        kind: s.kind,
+        teams: [...d.teamsOf.get(s.side)!],
+        strength,
+        games: d.gamesOf.get(s.side)!,
+      });
       if (!s.attached) club.rating = Math.max(club.rating, strength);
       else if (s.event === null) club.rating = strength;
     }
@@ -517,14 +580,14 @@ export function fitSeason(
  * The strength the rating gives one team of a game before it is played (§53.4, §60): at a championship the club's
  * rating (its championship side's strength once it has played, till then what its depth expects of it), and at a
  * showcase or indoor event the club's effect, plus the named team's level when the team has played before (§61); else
- * the club's prior. An open team's is the mean of its club's U-16 and U-19 (§68.2), or the one that is known. Undefined
- * for a team no club claims, or a club neither the fit nor the prior knows.
+ * its level before it has played (levelBefore). An open team's is the mean of its club's U-16 and U-19 (§68.2), or the
+ * one that is known. Undefined for a team no club claims, or a club neither the fit nor the prior knows at the age.
  */
 export function predictStrength(fit: SeasonFit, priors: SeasonPriors, game: RatedGame, team: string, resolver: Resolver): number | undefined {
   const side = sideOf(game, team, resolver);
   if (!side.attached) return undefined;
   if (game.age === 'open') {
-    const known = OPEN_AGES.flatMap((age) => fit[age].clubs.get(side.club)?.effect ?? priors[age].get(side.club) ?? []);
+    const known = OPEN_AGES.flatMap((age) => fit[age].clubs.get(side.club)?.effect ?? levelBefore(fit, priors, age, side.club) ?? []);
     if (known.length === 0) return undefined;
     const level = OPEN_AGES.map((age) => fit[age].clubs.get(side.club)?.teams.get(side.team!)).find((x) => x !== undefined);
     return known.reduce((a, b) => a + b, 0) / known.length + (level ?? 0);
@@ -533,7 +596,19 @@ export function predictStrength(fit: SeasonFit, priors: SeasonPriors, game: Rate
   if (club) {
     return game.role === 'championship' ? club.rating : club.effect + (club.teams.get(side.team!) ?? 0);
   }
-  return priors[game.age].get(side.club);
+  return levelBefore(fit, priors, game.age, side.club);
+}
+
+/**
+ * The level of a club that has not played at an age group this season (§70.1): last season's at the age, plus what the
+ * club's other age groups have said of its program this season. That is the fit's own answer: a club's level is program +
+ * age-group effect, and an effect with no game of its own is its prior. Undefined for a club last season did not see there.
+ */
+function levelBefore(fit: SeasonFit, priors: SeasonPriors, age: RatingAge, club: string): number | undefined {
+  const prior = priors[age].get(club);
+  if (prior === undefined) return undefined;
+  const program = RATING_AGES.map((x) => fit[x].clubs.get(club)?.program).find((x) => x !== undefined);
+  return prior + (program ?? 0);
 }
 
 /**
@@ -648,7 +723,7 @@ export interface Odds {
 
 /** The odds of a game whose predicted margin (first team less second, uncapped) is `margin`, itself uncertain by `variance` (§64.4). */
 export function gameOdds(margin: number, variance: number, role: RatedGame['role'], p: RatingParams = DEFAULT_PARAMS): Odds {
-  const own = role === 'indoor' ? p.gameVar.indoor : role === 'festival' ? p.gameVar.festival : p.gameVar.outdoor;
+  const own = p.gameVar[role === 'championship' || role === 'showcase' ? 'outdoor' : role === 'coed' ? 'festival' : role];
   const sd = Math.sqrt(own + variance);
   const win = 1 - normalCdf((p.drawMargin - margin) / sd);
   const loss = normalCdf((-p.drawMargin - margin) / sd);
@@ -669,15 +744,24 @@ export interface GameForecast extends MarginForecast {
 
 /**
  * The margins a fit and its priors predict for `upcoming`. A game of a team no club claims, of two teams of one club, or
- * of a club neither the season nor the priors know is left out.
+ * of a club neither the season nor the priors know is left out. Which clubs bring an eleven, and so hold back their 7v7
+ * sides (§70.3), is read from `upcoming` too: an event's entries are known before it is played.
  */
-export function forecastMargins(fit: SeasonFit, priors: SeasonPriors, upcoming: readonly RatedGame[], resolver: Resolver): MarginForecast[] {
+export function forecastMargins(
+  fit: SeasonFit,
+  priors: SeasonPriors,
+  upcoming: readonly RatedGame[],
+  resolver: Resolver,
+  p: RatingParams = DEFAULT_PARAMS,
+): MarginForecast[] {
+  const eleven = elevens(upcoming, resolver);
   return upcoming.flatMap((game) => {
     const [x, y] = game.teams;
-    if (sideOf(game, x, resolver).club === sideOf(game, y, resolver).club) return [];
+    const [sx, sy] = [sideOf(game, x, resolver), sideOf(game, y, resolver)];
+    if (sx.club === sy.club) return [];
     const a = predictStrength(fit, priors, game, x, resolver);
     const b = predictStrength(fit, priors, game, y, resolver);
-    return a === undefined || b === undefined ? [] : [{ game, margin: a - b }];
+    return a === undefined || b === undefined ? [] : [{ game, margin: a - heldBack(sx, eleven, p) - (b - heldBack(sy, eleven, p)) }];
   });
 }
 
@@ -735,7 +819,7 @@ export function forecastGames(
     return made;
   };
   const cross = (a: Reading, b: Reading) => (b.inverse === null ? 0 : a.params.reduce((sum, [i, share]) => sum + share * b.inverse![i]!, 0));
-  return forecastMargins(fit, priors, upcoming, resolver).map(({ game, margin }) => {
+  return forecastMargins(fit, priors, upcoming, resolver, p).map(({ game, margin }) => {
     const [a, b] = [reading(game, game.teams[0]), reading(game, game.teams[1])];
     const variance = p.strengthVar * (cross(a, a) + cross(b, b) - 2 * cross(a, b) + a.unmet + b.unmet);
     return { game, margin, variance, odds: gameOdds(margin, variance, game.role, p) };

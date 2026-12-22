@@ -14,7 +14,7 @@
 
 import type { PastEdition, PastSource } from '../past-results/schema';
 import type { TmEditionConfig } from './capture-config';
-import type { GameAge, RatedEvent, RatedEventRole } from './rated-events';
+import type { DivisionKind, GameAge, RatedEvent, RatedEventRole } from './rated-events';
 
 interface ClubEvent {
   id: string;
@@ -32,6 +32,8 @@ interface ClubEvent {
   source: PastSource;
   /** TourneyMachine's division name → age group, or `open`. */
   divisions: Readonly<Record<string, GameAge>>;
+  /** As RatedEvent's: the divisions that are 7v7 (or 6v6) or co-ed (§70). */
+  kinds?: Readonly<Record<string, DivisionKind>>;
   /** TourneyMachine divisions not captured: younger than any the rating reads, or no competition. */
   skipDivisions: readonly string[];
   notes: readonly string[];
@@ -102,10 +104,18 @@ export const CLUB_EVENT_TM_EDITIONS: readonly TmEditionConfig[] = EVENTS.map((e)
   sources: [e.source],
   notes: [...e.notes],
   skipDivisions: e.skipDivisions,
-  formats: Object.fromEntries(Object.keys(e.divisions).map((d) => [d, e.kind === 'indoor-tournament' ? 'indoor' : '11v11'])),
+  formats: Object.fromEntries(
+    Object.keys(e.divisions).map((d) => [d, e.kind === 'indoor-tournament' ? 'indoor' : e.kinds?.[d] === 'small' ? '7v7' : '11v11']),
+  ),
   clubs: {},
   clubNote: null,
 }));
 
 /** The events as the rating reads them (lib/club-rating/rated-events.ts). */
-export const CLUB_EVENT_RATED: readonly RatedEvent[] = EVENTS.map(({ id, role, divisions }) => ({ id, source: 'ranking', role, divisions }));
+export const CLUB_EVENT_RATED: readonly RatedEvent[] = EVENTS.map(({ id, role, divisions, kinds }) => ({
+  id,
+  source: 'ranking',
+  role,
+  divisions,
+  ...(kinds ? { kinds } : {}),
+}));
