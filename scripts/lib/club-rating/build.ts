@@ -125,7 +125,7 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
           rating: round(c.rating),
           effect: round(c.effect),
           depth: round(c.depth),
-          fielded: c.fielded,
+          deepest: c.showings.slice(0, 2).map(({ event, teams }) => ({ event, teams })),
           range: [quantile(r, 0.1), quantile(r, 0.9)],
           pTop: round(r.filter((x) => x <= topSize).length / draws),
           games: c.games,
@@ -328,7 +328,7 @@ export function checkRanges(
   // A club is read as it was that day: by its championship side if that had played, else by its level and that day's depth.
   const hindsight = drawRanks(own, resolver, priors, names, draws, DEFAULT_BUILD.seed + 1, p, (c, age) => {
     const before = fits[age].clubs.get(c.club)!;
-    return before.sides.some((s) => s.event === null) ? c.rating : c.effect + lift(before.fielded, p);
+    return before.sides.some((s) => s.event === null) ? c.rating : c.effect + lift(before.showings, p);
   });
   const rows = RATING_AGES.flatMap((age) =>
     rankedThen[age].map((c, i) => {

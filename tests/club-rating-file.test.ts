@@ -150,9 +150,9 @@ describe('the model', () => {
     expect(wc.sides[0]!.strength - wc.sides[1]!.strength).toBeGreaterThan(3);
     // Before its championship side has played, the club rates what two teams' depth expects of its best (§60): above
     // its level, and no longer whichever side happened to do best.
-    expect(wc.depth).toBe(2);
-    expect(wc.fielded).toEqual({ outdoor: 2, indoor: 0 });
-    expect(wc.rating).toBeCloseTo(wc.effect + DEFAULT_PARAMS.depthSpread * expectedBest(2), 10);
+    expect(wc.showings).toEqual([{ event: 'shootingstar-2026', surface: 'outdoor', teams: 2 }]);
+    expect(wc.depth).toBe(1.5);
+    expect(wc.rating).toBeCloseTo(wc.effect + DEFAULT_PARAMS.depthSpread * expectedBest(1.5), 10);
   });
 });
 

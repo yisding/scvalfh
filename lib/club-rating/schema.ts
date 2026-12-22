@@ -59,10 +59,13 @@ export const RatedClubSchema = z.object({
    * predicts a showcase or indoor game, where the club need not bring its best (§53.4).
    */
   effect: rating,
-  /** The club's depth in outdoor teams (§60, §64.2): its `fielded.outdoor`, or `indoorTeam` of its `fielded.indoor`, whichever is more; at least 1. */
+  /**
+   * The club's depth in outdoor teams (§60, §64.2, §66): the average of its `deepest` two events, an indoor team counting
+   * `indoorTeam` of an outdoor one, and a second event not played counting as one team.
+   */
   depth: z.number().min(1),
-  /** The most teams the club fielded at one outdoor and at one indoor event of the age group this season, championships apart. */
-  fielded: z.object({ outdoor: z.number().int().min(0), indoor: z.number().int().min(0) }),
+  /** The one or two events the club fielded the most teams at this season, championships apart, deepest first. */
+  deepest: z.array(z.object({ event: slugId, teams: z.number().int().min(1) })).max(2),
   /**
    * Where the club stands today: the middle 80% of its rank, [10th percentile, 90th], over draws of every club's rating
    * as unsure as the season's games and last season's leave it (§64.3). Not a forecast of its championship side, which
@@ -112,6 +115,7 @@ export const RatingFileSchema = z.object({
     minGames: z.number().int(),
     depthSpread: z.number(),
     indoorTeam: z.number(),
+    secondEvent: z.number(),
     lambdaTeam: z.number(),
     strengthVar: z.number(),
     gameVar: z.object({ outdoor: z.number(), indoor: z.number(), festival: z.number() }),

@@ -17,10 +17,11 @@
  *   program, shared by a club's three age groups, is pulled toward 0 with weight `lambdaProgram`; the age-group effect
  *   toward its prior (last season's, aged up: priorFrom) with `lambdaClub`, or toward 0, an average club, for a club last
  *   season did not see; the side's deviation toward 0 with `lambdaSide`. A team no club claims has no program.
- * - **Depth** (§60, §64.2): a club's championship side is the best of its teams, so its deviation is pulled not toward 0
- *   but toward `depthSpread` × the expected largest of k standard normal draws (expectedBest), k the club's depth: the
- *   most teams it fielded at one outdoor event of the age group that season, or `indoorTeam` of the most it fielded at
- *   one indoor event, whichever is more (an indoor squad is smaller). A club seen with one team at a time has no lift.
+ * - **Depth** (§60, §64.2, §66): a club's championship side is the best of its teams, so its deviation is pulled not
+ *   toward 0 but toward `depthSpread` × the expected largest of k standard normal draws (expectedBest), k the club's
+ *   depth: the teams it fielded at its two deepest events of the age group that season, averaged, an indoor team counting
+ *   `indoorTeam` of an outdoor one (an indoor squad is smaller). A second event not yet played counts as one team, so
+ *   depth shown once is half believed; and a club seen with one team at a time has no lift, however many events it plays.
  * - **A club's effect** at an age group is program + age-group effect, its teams' average level: what predicts a
  *   showcase or indoor game, where the club need not bring its best (§53.4). **A club's rating** is its championship
  *   side's strength (USA Field Hockey counts a club's best team), or, until that side has played, the strength its depth
@@ -58,6 +59,8 @@ export interface RatingParams {
   depthSpread: number;
   /** What one indoor team counts for in a club's depth, against an outdoor team's 1 (§64.2). */
   indoorTeam: number;
+  /** How much of a club's depth its second-deepest event decides, the deepest deciding the rest (§66). */
+  secondEvent: number;
   /** The pull toward 0 of a named team's own level, shared by its sides at every event of a surface (§61); 0 for no such term. */
   lambdaTeam: number;
   /** The variance of a strength per unit of the normal equations' inverse, in goals squared (§64.3). */
@@ -82,18 +85,31 @@ export function expectedBest(depth: number): number {
   return k === below ? at : at + (k - below) * (EXPECTED_BEST[below + 1]! - at);
 }
 
-/** The most teams a club fielded at one event of the age group, outdoors and indoors (championship sides apart). */
-export interface Fielded {
-  outdoor: number;
-  indoor: number;
+/** How many teams a club fielded at one event of the age group (championship sides apart). */
+export interface Showing {
+  event: string;
+  surface: 'outdoor' | 'indoor';
+  teams: number;
 }
 
-/** A club's depth in outdoor teams (§64.2): its outdoor teams, or its indoor ones at `indoorTeam` each, whichever is more; at least 1. */
-export function depthOf(fielded: Fielded | undefined, p: RatingParams): number {
-  return Math.max(1, fielded?.outdoor ?? 0, p.indoorTeam * (fielded?.indoor ?? 0));
+const showingDepth = (s: Showing | undefined, p: RatingParams) => (s === undefined ? 1 : Math.max(1, s.teams * (s.surface === 'indoor' ? p.indoorTeam : 1)));
+
+/** A club's showings, deepest first, counted in outdoor teams; events of one depth by name, so a rebuild is identical. */
+export function deepestFirst(showings: readonly Showing[], p: RatingParams): Showing[] {
+  return [...showings].sort((a, b) => showingDepth(b, p) - showingDepth(a, p) || b.teams - a.teams || (a.event < b.event ? -1 : 1));
 }
 
-/** Chosen on 2024-25 to 2026-27 by the forward-chain test (§53, §60, §64): each event predicted from the games before it. */
+/**
+ * A club's depth in outdoor teams (§64.2, §66): its deepest event and its second, weighed by `secondEvent`. A second it
+ * has not played is one team, as one it played with one team is: depth has to be shown twice, and going to more events
+ * never adds to it by itself.
+ */
+export function depthOf(showings: readonly Showing[] | undefined, p: RatingParams): number {
+  const [first, second] = deepestFirst(showings ?? [], p);
+  return (1 - p.secondEvent) * showingDepth(first, p) + p.secondEvent * showingDepth(second, p);
+}
+
+/** Chosen on 2024-25 to 2026-27 by the forward-chain test (§53, §60, §64, §66): each event predicted from the games before it. */
 export const DEFAULT_PARAMS: RatingParams = {
   cap: 5,
   lambdaProgram: 3,
@@ -104,7 +120,8 @@ export const DEFAULT_PARAMS: RatingParams = {
   priorShrink: { u14: 1, u16: 1, u19: 1 },
   minGames: 4,
   depthSpread: 3,
-  indoorTeam: 0.6,
+  indoorTeam: 0.8,
+  secondEvent: 0.5,
   lambdaTeam: 1,
   strengthVar: 1,
   gameVar: { outdoor: 3.1, indoor: 4.7, festival: 27 },
@@ -170,7 +187,8 @@ export interface ClubResult {
   rating: number;
   /** The club's depth in outdoor teams (depthOf): 1 when only its championship side played. */
   depth: number;
-  fielded: Fielded;
+  /** The club's teams at each showcase, festival and indoor event, deepest first. */
+  showings: Showing[];
   /** Each named team's own level (§61), by SideKey.team: what a later outing of the team starts from. */
   teams: Map<string, number>;
   games: number;
@@ -200,8 +218,8 @@ interface Row {
 
 interface Design {
   programs: string[];
-  /** `${club}|${age}` → the most teams the club fielded at one event (championship sides apart). */
-  fielded: Map<string, Fielded>;
+  /** `${club}|${age}` → how many teams the club fielded at each event (championship sides apart). */
+  showings: Map<string, Showing[]>;
   /** SideKey.team values, when lambdaTeam is set. */
   teams: string[];
   /** `${club}|${age}`. */
@@ -272,18 +290,16 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
     const kept = [...v].filter(([, c]) => c !== 0);
     return { idx: Int32Array.from(kept.map(([i]) => i)), coef: Float64Array.from(kept.map(([, c]) => c)), y, w };
   });
-  const atEvent = new Map<string, number>();
-  const fielded = new Map<string, Fielded>();
+  const showings = new Map<string, Showing[]>();
   for (const s of sides) {
     if (s.surface === null) continue;
     const ca = clubAgeKey(s.club, s.age);
-    const k = (atEvent.get(`${ca}|${s.event}`) ?? 0) + 1;
-    atEvent.set(`${ca}|${s.event}`, k);
-    if (!fielded.has(ca)) fielded.set(ca, { outdoor: 0, indoor: 0 });
-    const f = fielded.get(ca)!;
-    f[s.surface] = Math.max(f[s.surface], k);
+    if (!showings.has(ca)) showings.set(ca, []);
+    const shown = showings.get(ca)!.find((x) => x.event === s.event);
+    if (shown) shown.teams += 1;
+    else showings.get(ca)!.push({ event: s.event!, surface: s.surface, teams: 1 });
   }
-  return { programs: [...programIndex.keys()], fielded, teams: [...teamIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, eventsOf };
+  return { programs: [...programIndex.keys()], showings, teams: [...teamIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, eventsOf };
 }
 
 /**
@@ -335,7 +351,7 @@ export function solveNormal(
 }
 
 /** What a club's depth lifts its championship side by, in goals. */
-export const lift = (fielded: Fielded | undefined, p: RatingParams) => p.depthSpread * expectedBest(depthOf(fielded, p));
+export const lift = (showings: readonly Showing[] | undefined, p: RatingParams) => p.depthSpread * expectedBest(depthOf(showings, p));
 
 const EMPTY_PRIORS: SeasonPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
 
@@ -371,7 +387,7 @@ function system(d: Design, priors: SeasonPriors, p: RatingParams): System {
     mean[at.clubAge + i] = priors[age].get(club) ?? 0;
   });
   d.sides.forEach((s, k) => {
-    if (s.attached && s.event === null) mean[at.side + k] = lift(d.fielded.get(clubAgeKey(s.club, s.age)), p);
+    if (s.attached && s.event === null) mean[at.side + k] = lift(d.showings.get(clubAgeKey(s.club, s.age)), p);
   });
   // The rows end to end, so a product reads three flat arrays.
   const from = new Int32Array(d.rows.length + 1);
@@ -434,15 +450,15 @@ function collect(d: Design, x: Float64Array, p: RatingParams): SeasonFit {
     let club = clubs.get(s.club);
     if (!club) {
       // Until its championship side is met below, an attached club rates what its depth expects of that side.
-      const fielded = d.fielded.get(ca) ?? { outdoor: 0, indoor: 0 };
+      const showings = d.showings.get(ca) ?? [];
       club = {
         club: s.club,
         attached: s.attached,
         program,
         effect,
-        rating: s.attached ? effect + lift(fielded, p) : -Infinity,
-        depth: depthOf(fielded, p),
-        fielded,
+        rating: s.attached ? effect + lift(showings, p) : -Infinity,
+        depth: depthOf(showings, p),
+        showings: deepestFirst(showings, p),
         teams: new Map(),
         games: d.clubGames.get(ca)!.length,
         events: [...d.eventsOf.get(ca)!],

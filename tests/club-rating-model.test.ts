@@ -1,6 +1,6 @@
 /**
  * The national club rating's model and identity rules (DESIGN §52, §53), on made-up games: what a side is, how a club's
- * rating is read, a club's depth (§60, §64.2), the margin cap, the program shared across age groups, indoor and festival
+ * rating is read, a club's depth (§60, §64.2, §66), the margin cap, the program shared across age groups, indoor and festival
  * games, the predictor, the age-up prior, the rank draws (§64.3) and the win odds (§64.4) (scripts/lib/club-rating/model.ts, identity.ts).
  */
 
@@ -11,6 +11,7 @@ import type { RatedGame } from '../scripts/lib/club-rating/games';
 import { makeResolver, matchText } from '../scripts/lib/club-rating/identity';
 import {
   DEFAULT_PARAMS,
+  deepestFirst,
   depthOf,
   drawRanks,
   expectedBest,
@@ -26,6 +27,7 @@ import {
   solveNormal,
   type Fit,
   type SeasonPriors,
+  type Showing,
 } from '../scripts/lib/club-rating/model';
 import { previousSeason, rccDivisions, seasonOf } from '../scripts/lib/club-rating/events';
 
@@ -161,15 +163,15 @@ describe('the fit', () => {
     const alpha = fitRatings(games).clubs.get('alpha')!;
     expect(alpha.sides.map((s) => s.teams[0])).toEqual(['Alpha U16 2', 'Alpha U16 1']);
     expect(alpha.sides[0]!.strength - alpha.sides[1]!.strength).toBeGreaterThan(2);
-    // Two teams at one event: the best of two is expected 0.564 spreads above the club's average team.
-    expect(alpha.depth).toBe(2);
-    expect(alpha.rating).toBeCloseTo(alpha.effect + DEFAULT_PARAMS.depthSpread * expectedBest(2), 10);
+    // Two teams at one event, not yet shown at a second (§66): a depth of one and a half.
+    expect(alpha.depth).toBe(1.5);
+    expect(alpha.rating).toBeCloseTo(alpha.effect + DEFAULT_PARAMS.depthSpread * expectedBest(1.5), 10);
     // One lucky side does not make the rating: it sits below that side, above the club's level.
     expect(alpha.rating).toBeLessThan(alpha.sides[0]!.strength);
     expect(alpha.rating).toBeGreaterThan(alpha.effect);
   });
 
-  it('counts depth as the most teams at one event, never events attended (§60)', () => {
+  it('counts depth as teams at one event, never events attended (§60)', () => {
     const one = [game('ss', 'Alpha Red', 'Bravo', 1, 0), game('fest', 'Alpha Red', 'Bravo', 1, 0), game('nit', 'Alpha Red', 'Bravo', 1, 0, 'indoor')];
     const alpha = fitRatings(one).clubs.get('alpha')!;
     expect(alpha.sides).toHaveLength(3);
@@ -177,24 +179,41 @@ describe('the fit', () => {
     expect(alpha.rating).toBe(alpha.effect);
   });
 
-  it('counts an indoor team for less than an outdoor one, and takes the surface that says more (§64.2)', () => {
+  it('counts an indoor team for less than an outdoor one (§64.2)', () => {
     const k = DEFAULT_PARAMS.indoorTeam;
     expect(k).toBeLessThan(1);
-    expect(depthOf({ outdoor: 3, indoor: 4 }, DEFAULT_PARAMS)).toBe(3);
-    expect(depthOf({ outdoor: 1, indoor: 5 }, DEFAULT_PARAMS)).toBeCloseTo(5 * k, 10);
+    const twice = (surface: Showing['surface'], teams: number): Showing[] => [{ event: 'a', surface, teams }, { event: 'b', surface, teams }];
+    expect(depthOf(twice('outdoor', 5), DEFAULT_PARAMS)).toBe(5);
+    expect(depthOf(twice('indoor', 5), DEFAULT_PARAMS)).toBeCloseTo(5 * k, 10);
     // One indoor team is still a team, and a club with none counted is one team.
-    expect(depthOf({ outdoor: 0, indoor: 1 }, DEFAULT_PARAMS)).toBe(1);
+    expect(depthOf(twice('indoor', 1), DEFAULT_PARAMS)).toBe(1);
     expect(depthOf(undefined, DEFAULT_PARAMS)).toBe(1);
 
     const teams = ['Alpha Red', 'Alpha Blue', 'Alpha Gold', 'Alpha White', 'Alpha Black'];
     const at = (role: 'showcase' | 'indoor') => fitRatings(teams.map((t) => game('e', t, 'Bravo', 1, 1, role))).clubs.get('alpha')!;
-    expect(at('showcase')).toMatchObject({ depth: 5, fielded: { outdoor: 5, indoor: 0 } });
-    expect(at('indoor').fielded).toEqual({ outdoor: 0, indoor: 5 });
-    expect(at('indoor').depth).toBeCloseTo(5 * k, 10);
+    expect(at('showcase')).toMatchObject({ depth: 3, showings: [{ event: 'e', surface: 'outdoor', teams: 5 }] });
+    expect(at('indoor').depth).toBeCloseTo((5 * k + 1) / 2, 10);
     // A depth between two whole numbers lifts between them.
     expect(expectedBest(2.5)).toBeCloseTo((expectedBest(2) + expectedBest(3)) / 2, 10);
     expect(expectedBest(1)).toBe(0);
     expect(expectedBest(99)).toBe(expectedBest(12));
+  });
+
+  it('believes depth shown once by half, and never pays for an event by itself (§66)', () => {
+    const shown = (...teams: number[]): Showing[] => teams.map((n, i) => ({ event: `e${i}`, surface: 'outdoor', teams: n }));
+    const depth = (...teams: number[]) => depthOf(shown(...teams), DEFAULT_PARAMS);
+    expect(depth(4)).toBe(2.5);
+    // Going again with one team changes nothing, however often; showing the depth again does.
+    expect(depth(4, 1)).toBe(depth(4));
+    expect(depth(1, 1, 1, 1, 1, 1)).toBe(1);
+    expect(depth(4, 1, 1, 1)).toBe(depth(4));
+    expect(depth(4, 4)).toBe(4);
+    // Two events settle it: a third of the same size adds nothing, and the order they came in does not matter.
+    expect(depth(4, 4, 4)).toBe(4);
+    expect(depth(1, 4, 3)).toBe(depth(4, 3));
+    // An outdoor event is deeper than an indoor one of as many teams.
+    const mixed: Showing[] = [{ event: 'in', surface: 'indoor', teams: 3 }, { event: 'out', surface: 'outdoor', teams: 3 }];
+    expect(deepestFirst(mixed, DEFAULT_PARAMS).map((s) => s.event)).toEqual(['out', 'in']);
   });
 
   it('rates a club by its championship side once it has played, lifted by the club’s depth (§60)', () => {
@@ -202,10 +221,10 @@ describe('the fit', () => {
     const championship = game('rcc', 'Alpha', 'Charlie', 0, 0, 'championship');
     const deep = fitRatings([...showcase, championship]).clubs.get('alpha')!;
     const champ = deep.sides.find((s) => s.event === null)!;
-    expect(deep.depth).toBe(3);
+    expect(deep.depth).toBe(2);
     expect(deep.rating).toBe(champ.strength);
     // A drawn championship game against an average club still leaves the side above the club's level: the prior it
-    // is pulled toward is the best of three, not the average of them.
+    // is pulled toward is the best of its teams, not the average of them.
     expect(champ.strength).toBeGreaterThan(deep.effect);
     const flat = fitRatings([...showcase, championship], noPriors, { ...DEFAULT_PARAMS, depthSpread: 0 }).clubs.get('alpha')!;
     expect(deep.rating).toBeGreaterThan(flat.rating);
@@ -349,7 +368,7 @@ describe('the age-up prior', () => {
     clubs: new Map(
       Object.entries(effects).map(([c, effect]) => [
         c,
-        { club: c, attached: true, program: 0, effect, rating: effect, depth: 1, fielded: { outdoor: 1, indoor: 0 }, teams: new Map(), games: 5, events: ['e'], sides: [] },
+        { club: c, attached: true, program: 0, effect, rating: effect, depth: 1, showings: [], teams: new Map(), games: 5, events: ['e'], sides: [] },
       ]),
     ),
   });

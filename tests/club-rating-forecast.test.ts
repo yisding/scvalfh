@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { checkRanges, checkRating, DEFAULT_BUILD, poolChecks, seasonFits, type CheckResult } from '../scripts/lib/club-rating/build';
 import { readRatedGames } from '../scripts/lib/club-rating/games';
 import { makeResolver, readIdentity } from '../scripts/lib/club-rating/identity';
-import { DEFAULT_PARAMS } from '../scripts/lib/club-rating/model';
+import { DEFAULT_PARAMS, forecastMargins } from '../scripts/lib/club-rating/model';
 import { REPO } from './helpers';
 
 const games = readRatedGames(REPO);
@@ -52,9 +52,42 @@ describe('the forward-chain test (§53.1): each event predicted from the season�
     }
   });
 
-  it('predicts them better with an indoor team counting for less than an outdoor one, in both seasons (§64.2)', () => {
-    const champs = (season: string, indoorTeam: number) => poolChecks(margins(games, season, { ...DEFAULT_PARAMS, indoorTeam }), 'championship');
-    for (const season of ['2024-25', '2025-26']) expect(champs(season, DEFAULT_PARAMS.indoorTeam).rmse, season).toBeLessThan(champs(season, 1).rmse);
+  it('predicts them better with depth as it is counted now than with either rule before it, in both seasons (§66)', () => {
+    const champs = (season: string, p: Partial<typeof DEFAULT_PARAMS>) => poolChecks(margins(games, season, { ...DEFAULT_PARAMS, ...p }), 'championship').rmse;
+    for (const season of ['2024-25', '2025-26']) {
+      const now = champs(season, {});
+      // §60: the most teams at any one event. §64.2: the same, an indoor team counting 0.6.
+      expect(now, season).toBeLessThan(champs(season, { secondEvent: 0, indoorTeam: 1, depthSpread: 2 }) - 0.02);
+      expect(now, season).toBeLessThan(champs(season, { secondEvent: 0, indoorTeam: 0.6, depthSpread: 3 }) - 0.005);
+    }
+  });
+
+  it('does not overrate a club for depth it has shown once (§66)', () => {
+    /** How far clubs of several teams at one event, their only one by the day, beat the rating at the championships, in goals. */
+    const beat = (secondEvent: number) => {
+      const p = { ...DEFAULT_PARAMS, secondEvent };
+      const misses: number[] = [];
+      for (const [season, days] of [
+        ['2024-25', ['2024-12-22', '2025-01-20', '2025-02-10', '2025-03-15']],
+        ['2025-26', ['2025-12-22', '2026-01-20', '2026-02-10', '2026-03-15']],
+      ] as const)
+        for (const day of days) {
+          const { fits, priors } = seasonFits(games, resolver, season, p, day);
+          const championships = games.filter((g) => g.season === season && g.role === 'championship');
+          for (const { game, margin } of forecastMargins(fits, priors ?? { u14: new Map(), u16: new Map(), u19: new Map() }, championships, resolver)) {
+            const cap = (x: number) => Math.max(-p.cap, Math.min(p.cap, x));
+            const miss = cap(game.score[0] - game.score[1]) - cap(margin);
+            game.teams.forEach((t, i) => {
+              const showings = fits[game.age].clubs.get(resolver.resolve(t).club!)?.showings;
+              if (showings?.length === 1 && showings[0]!.teams > 1) misses.push(i === 0 ? miss : -miss);
+            });
+          }
+        }
+      expect(misses.length).toBeGreaterThan(900);
+      return misses.reduce((s, x) => s + x, 0) / misses.length;
+    };
+    expect(Math.abs(beat(DEFAULT_PARAMS.secondEvent))).toBeLessThan(0.1);
+    expect(beat(0)).toBeLessThan(-0.25);
   });
 
   it('picks most showcase and indoor winners, from last season alone at this season’s first showcases', () => {

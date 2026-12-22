@@ -7881,7 +7881,7 @@ two teams of one club is one of the club's games.
 
 ### 53.8 The 2024-25 season, and where the rating stands (2026-12-20)
 
-> Where it stands now: §64.5.
+> Where it stands now: §66.4.
 
 Owner asks, 2026-12-20, before merging: "So before merging I thought we said we could get the accuracy up to 80+.
 What changed?", then "Ok let's wait for the 24-25 data and see where we are." 80% was never measured: the best was
@@ -8594,7 +8594,8 @@ stands above the average grows with how many teams the club has.
 
 ### 60.2 The change
 
-> §64.2 (2026-12-22): an indoor team now counts 0.6 of an outdoor one, and `depthSpread` is 3.
+> §66 (2026-12-22) counts depth over a club's two deepest events, an indoor team as 0.8 of an outdoor one; `depthSpread`
+> is 3.
 
 - **Depth**: for a club and age group, the most teams it fielded at one event of the season, championships apart
   (`depth` in `scripts/lib/club-rating/model.ts`; WC Eagles' U-16 is 11, from the 2026 U-16 NIT). Teams at one event,
@@ -8869,6 +8870,8 @@ Bulldogs, Breakaway Recruit - Empower, Lightning Black, Elite, Hockey Rocks, Hoc
 
 ### 64.2 An indoor team is less of a team
 
+> §66 (2026-12-22) replaces this rule: 0.6 was too harsh, and depth is no longer one event's.
+
 Depth (§60) was the most teams a club fielded at one event, on any surface. An indoor squad is about half the size of an
 outdoor one, so a club looked deeper after an indoor event. Depth is now the larger of its outdoor teams at one event
 and **0.6** of its indoor teams at one (`indoorTeam`, `depthOf`); `expectedBest` is read between whole numbers. With depth
@@ -8970,6 +8973,8 @@ yet played are a clean test: 2027's championships should be scored before anythi
 
 ### 64.5 Where the rating stands
 
+> Superseded by 66.4.
+
 > The ranges and 90% counts in the second table are §65's predecessors; its own are in 65.3.
 
 The forward-chain test, winners picked and margin error, before this section and after:
@@ -9043,6 +9048,8 @@ leave something out, as the resampling did, and barely notices a wrong `strength
 
 ### 65.3 What it does to the ranges
 
+> Before §66, which moves some ranks and widens December's ranges a little (66.4).
+
 | Mean top-10 range, places | §52's | §64.3 | Now |
 |---|---|---|---|
 | 2025-26 U-14 / U-16 / U-19 | 6.1 / 5.9 / 8.0 | 6.5 / 4.6 / 5.5 | 4.6 / 4.5 / 5.4 |
@@ -9050,3 +9057,71 @@ leave something out, as the resampling did, and barely notices a wrong `strength
 
 In 2026-27, 4, 3 and 3 clubs are in today's top 10 in nine draws of ten (3, 1 and 0 before). WC Eagles at U-19 goes from
 1-13 to 1-4.
+
+## 66. The national club rating: depth shown twice (2026-12-22)
+
+Owner ask, 2026-12-22: "Fix the depth bonus for clubs with few events", after Myto's U-19 (0-7-3 in 2025-26, two teams at Cal
+Cup) ranked 59th, above San Francisco Hawks (8-5-1). **No page shows the rating** still.
+
+### 66.1 Is the bonus wrong for them?
+
+Yes. In the 901 championship games of 2024-25 and 2025-26 where neither club's championship side had played yet, how much of the
+bonus (`lift`) showed in the result, by how many events the club had played (least squares, beside the clubs' effects):
+
+| Events | 1 | 2 | 3 | 4 or more |
+|---|---|---|---|---|
+| Of each goal of bonus, came true | 0.30 ± 0.19 | 0.88 ± 0.11 | 0.81 ± 0.11 | 1.02 ± 0.07 |
+
+One event is one weekend's entry list: a club can fill a nearby event with teams it does not otherwise have.
+
+### 66.2 The change
+
+Depth is the **average of the club's two deepest events** (`secondEvent` 0.5, `depthOf`), and a second event it has not played
+counts as one team, just as one it played with one team does. So depth shown once is half believed and depth shown twice is
+believed; and, as §51.1 wants, **no event pays by itself**: going again with one team changes nothing, and a third event as
+deep as the first two adds nothing. Scaling the bonus by the number of events was the obvious fix and was tried, but it
+pays a club for attending, and predicts no better.
+
+The rule and §64.2's indoor weight depend on each other, so the three constants were chosen together. The championships
+as `--check` runs them, and again from only the games before December 22, January 20, February 10 and March 15 (a mean of
+eight margin errors, both seasons):
+
+| `indoorTeam`, `secondEvent`, `depthSpread` | 2024-25 | 2025-26 | From earlier dates | One event, several teams |
+|---|---|---|---|---|
+| 1, 0, 2 (§60) | 2.254 | 2.134 | 2.302 | −0.27 |
+| 0.6, 0, 3 (§64.2) | 2.228 | 2.097 | 2.313 | −0.31 |
+| 0.6, 0.5, 3.5 | 2.232 | 2.087 | 2.310 | −0.02 |
+| **0.8, 0.5, 3** | **2.205** | **2.087** | **2.279** | **0.00** |
+| 0.8, 0.25, 3 | 2.200 | 2.099 | 2.283 | −0.20 |
+| 0.8, 0.75, 3.5 | 2.216 | 2.090 | 2.303 | +0.24 |
+| 1, 0.5, 3 | 2.188 | 2.107 | 2.276 | −0.02 |
+
+The last column is how many goals a game such clubs did better than their rating said. Half is right for it, and nothing
+else moves it.
+
+**`indoorTeam` is not settled.** 0.6 was partly making up for depth shown once, and underrates clubs whose depth is all
+indoors (by 0.35 to 0.4 goals). Under the new rule 2024-25 prefers no discount at all and 2025-26 prefers 0.6 to 0.8; 0.8 is
+between them, and as good as 1 overall. It keeps §64.2's ask.
+
+### 66.3 What it does not fix
+
+Clubs with **one event and one team** also do worse than their rating (by 0.2 goals on those dates, and by much more when
+one event is all they have by the spring). They have no bonus to correct. Clubs that play little are weaker than their few
+games show, which is §60.5's finding that events attended predict championships; using it would pay for attending.
+
+### 66.4 Where the rating stands
+
+| | §64.5 | Now |
+|---|---|---|
+| 2024-25 championships | 73.1% of 580, 2.228 | 73.3%, 2.205 |
+| 2025-26 championships | 77.8% of 685, 2.097 | 77.7%, 2.087 |
+| All seasons, all events | 66.7% of 7,244, 2.846 | 66.8%, 2.844 |
+
+The odds stay as sure as they say (every band within two points over all events) and the ranges hold 81% on both seasons'
+championship eves. All of these constants were chosen on these seasons; 2027's championships are the clean test (§64.4).
+
+- **2025-26**: Myto's U-19 goes from 59th to 84th, below San Francisco Hawks (78th), and Coastal Clash's U-16 from 49th to 66th.
+- **2026-27**: most clubs have one event so far, so bonuses are smaller. U-19's first is now Windy City (two teams at the
+  Festival, three at Brighton), with WC Eagles second on one event's two teams; WC Eagles is still first at U-14 and U-16. A
+  top-10 range averages 12.3, 10.8 and 13.3 places at U-14, U-16 and U-19 (8.9, 10.4 and 11.3 before), since clubs
+  that were apart by their bonuses are closer.
