@@ -63,6 +63,8 @@ import {
   teamRostersFile,
 } from '../lib/players/registry-file';
 import { buildTeamRosters } from '../lib/players/team-rosters-build';
+import { isAnotherFormOf } from '../lib/players/club-rosters';
+import { nameKey } from '../lib/players/name-compare';
 import { formatTeamRosters, type TeamRostersFile } from '../lib/players/team-rosters-schema';
 import { buildReviewReport, formatReviewReport } from '../lib/players/review-report';
 import type { PlayersFile } from '../lib/players/registry-schema';
@@ -121,8 +123,25 @@ export function currentPlayers(file: PlayersFile): Map<string, PlayersFile['play
 type PersonRecord = { playerId: string; name: string };
 
 /**
+ * The player a record filed by person is about now: the one its id names, current or former, unless a wrong join of
+ * two teammates was undone and the id stayed with the other one. Then the id's player goes by another name altogether
+ * and exactly one teammate goes by the record's, and the record is that teammate's: what it holds was found for the
+ * name (soccer 2026-12-21: a senior's club tie went to the freshman MaxPreps had listed under her name). A name that
+ * was only corrected has no such teammate, and the record follows its id. Undefined for an id the registry never gave.
+ */
+export function playerOfRecord(record: PersonRecord, file: PlayersFile, now = currentPlayers(file)): PlayersFile['players'][number] | undefined {
+  const p = now.get(record.playerId);
+  if (!p || [p.name, ...p.names].some((n) => nameKey(n) === nameKey(record.name) || isAnotherFormOf(n, record.name))) return p;
+  const teams = new Set(p.stints.map((s) => s.team));
+  const named = file.players.filter(
+    (q) => q !== p && [q.name, ...q.names].some((n) => nameKey(n) === nameKey(record.name)) && q.stints.some((s) => teams.has(s.team)),
+  );
+  return named.length === 1 ? named[0] : p;
+}
+
+/**
  * Records filed by person (a club membership, a commitment) keyed to the registry as it now is: an id the registry
- * has since retired becomes the id that stayed, and `name` the person's official name. Two records that become one
+ * has since retired becomes the id that stayed, and `name` the person's official name (`playerOfRecord`). Two records that become one
  * person's under one `same` key (one club; a commitment) are one: the first, with the other's sources it lacks.
  * Throws on an id the registry never gave, and on two that cannot be one (two colleges for one person).
  */
@@ -136,7 +155,7 @@ export function rekeyRecords<R extends PersonRecord & { sources: ReadonlyArray<{
   const now = currentPlayers(file);
   const out = new Map<string, R>();
   for (const r of records) {
-    const p = now.get(r.playerId);
+    const p = playerOfRecord(r, file, now);
     if (!p) throw new Error(`${label}: ${r.playerId} (${r.name}) is no player of the registry`);
     const rec = { ...r, playerId: p.id, name: p.name };
     const key = `${p.id} ${same(rec)}`;
@@ -219,7 +238,7 @@ export function settleClubPersonRecords(
 export function rekeyPeople<R extends PersonRecord>(records: readonly R[], file: PlayersFile, label: string): R[] {
   const now = currentPlayers(file);
   return records.map((r) => {
-    const p = now.get(r.playerId);
+    const p = playerOfRecord(r, file, now);
     if (!p) throw new Error(`${label}: ${r.playerId} (${r.name}) is no player of the registry`);
     return { ...r, playerId: p.id, name: p.name };
   });
@@ -236,7 +255,7 @@ export function rekeyAccounts(accounts: AccountsFile, file: PlayersFile): Accoun
   const now = currentPlayers(file);
   const filed = new Map<string, AccountsFile['players'][number][]>();
   for (const person of accounts.players) {
-    const p = now.get(person.playerId);
+    const p = playerOfRecord(person, file, now);
     if (!p) throw new Error(`${PLAYER_ACCOUNTS_FILE}: ${person.playerId} (${person.name}) is no player of the registry`);
     filed.set(p.id, [...(filed.get(p.id) ?? []), person]);
   }

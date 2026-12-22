@@ -271,7 +271,7 @@ describe('several pages on one platform (owner decision 2026-12-15)', () => {
   });
 
   it('never stops a rebuild that finds two records one person: the pages of the id that stayed come first and lead', () => {
-    const registry = { players: [{ id: 'p0000000002', name: 'Ann Lee', formerIds: ['p0000000001'] }] } as unknown as PlayersFile;
+    const registry = { players: [{ id: 'p0000000002', name: 'Ann Lee', names: ['Ann Lee'], formerIds: ['p0000000001'], stints: [] }] } as unknown as PlayersFile;
     const accounts = {
       ...file,
       players: [

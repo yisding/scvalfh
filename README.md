@@ -441,7 +441,7 @@ the indoor qualifiers of 2024-25 to 2026-27 (`scripts/lib/nitq-editions.ts`, §1
 qualifiers posted as PDF sheets by `pnpm fetch-nitq-sheets`, and the National Indoor Festivals of Virginia Beach and
 Ocean City (`scripts/lib/nif-editions.ts`, §1.16k; DESIGN §55), checked by `tests/nif-results-file.test.ts`.
 
-**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64, §65, §66; where it stands, §66.4), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
+**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64, §65, §66; where it stands, §66.4; against the 2026 NCC, §67), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
 ties each TourneyMachine team to a club by hand, and
 
 ```

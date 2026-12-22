@@ -42,6 +42,15 @@ describe('the forward-chain test (§53.1): each event predicted from the season�
     expect(pooled.rmse).toBeLessThan(2.25);
   });
 
+  it('counts a level forecast as a miss, and in no band of favourites', () => {
+    const made = (event: string, date: string, score: [number, number]): (typeof games)[number] => ({ event, role: 'championship', season: '2024-25', age: 'u16', date, teams: ['WC Eagles', 'Windy City'], score });
+    // The clubs' only earlier game is level, so the next event's forecasts are; each club then wins one.
+    const own = [made('first', '2025-01-01', [0, 0]), made('second', '2025-02-01', [1, 0]), made('second', '2025-02-01', [0, 1])];
+    const [r] = checkRating(own, identity, '2024-25');
+    expect(r).toMatchObject({ games: 2, decisive: 2, hit: 0 });
+    expect(r!.odds!.bands.every((b) => b.games === 0)).toBe(true);
+  });
+
   it('predicts the championships better with a club’s depth than without it, in both seasons (§60)', () => {
     const champs = (season: string, depthSpread: number) =>
       poolChecks(margins(games, season, { ...DEFAULT_PARAMS, depthSpread }), 'championship');
