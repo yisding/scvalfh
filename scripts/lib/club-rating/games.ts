@@ -23,7 +23,7 @@ export interface RatedGame {
   age: GameAge;
   /** YYYY-MM-DD. */
   date: string;
-  /** The two teams' names as the source prints them. */
+  /** The two teams' names as the source prints them, with the division after a name two squads share (`separateDivisions`). */
   teams: [string, string];
   score: [number, number];
 }
@@ -40,11 +40,20 @@ function readArchived(root: string, folder: string, ev: RatedEvent): PastEdition
 function archivedGames(edition: PastEdition, ev: RatedEvent): RatedGame[] {
   const out: RatedGame[] = [];
   const seen = new Set<string>();
+  // The names two squads of one age group share, in an event whose divisions are separate competitions.
+  const nameKey = (age: GameAge, name: string) => `${age}|${name.trim().toLowerCase()}`;
+  const fielded = new Map<string, number>();
+  if (ev.separateDivisions) {
+    for (const d of edition.divisions) {
+      const age = ev.divisions[d.name];
+      if (age) for (const key of new Set(d.teams.map((t) => nameKey(age, t.name)))) fielded.set(key, (fielded.get(key) ?? 0) + 1);
+    }
+  }
   for (const division of edition.divisions) {
     const age = ev.divisions[division.name];
     if (!age) continue;
     seen.add(division.name);
-    const names = new Map(division.teams.map((t) => [t.key, t.name]));
+    const names = new Map(division.teams.map((t) => [t.key, (fielded.get(nameKey(age, t.name)) ?? 1) > 1 ? `${t.name} (${division.name})` : t.name]));
     for (const g of division.games) {
       const [a, b] = g.sides;
       if (!g.score || !a.team || !b.team || g.label === 'Friendly') continue;

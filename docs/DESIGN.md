@@ -9254,6 +9254,9 @@ fetch-jph-results` reads them from AltiusLive, one edition per season (`jpil-202
 
 - **Roles.** JPIL is `indoor` and JPOL a `showcase`. A club may enter Elite and its region's league with two teams, so neither
   is a championship side; reading JPOL 2026 as a championship took the margin error at the events after it from 2.10 to 2.39.
+- **One name, two squads.** In 2025 three clubs (South Jersey Edge, Warhawks, Alley Cats) each entered one squad in Elite and
+  another in its region's league under one name, on some days at two fields at once. They are rated as two sides, the division
+  after the name (`separateDivisions`); at the National Indoor Tournament a name in the pools and in the tiers stays one team.
 - **"Coed" is a setting, not a co-ed division.** Six of the 28 competitions are marked so. Junior Premier Hockey lets a boy play for a
   girls' club team if its opponents agree, at most one on the field indoors and two outdoors, none in JPOL Elite. They are the
   same girls' club teams, so all are rated; without the marked ones the 2024-25 gain at other events shrinks from 0.053 to 0.008
@@ -9317,18 +9320,19 @@ The forward-chain test (§53.1) over the games it could already forecast, before
 
 | | Margin error | Winners picked |
 |---|---|---|
-| 2024-25 championships | 2.205 → 2.182 | 425 → 417 of 580 |
-| 2025-26 championships | 2.087 → 2.086 | 532 → 532 of 685 |
+| 2024-25 championships | 2.205 → 2.179 | 425 → 418 of 580 |
+| 2025-26 championships | 2.087 → 2.087 | 532 → 532 of 685 |
 | 2024-25 other events | 2.984 → 2.975 | 1,048 → 1,050 of 1,607 |
-| 2025-26 other events | 3.005 → 2.998 | 2,254 → 2,267 of 3,495 |
+| 2025-26 other events | 3.005 → 2.999 | 2,254 → 2,261 of 3,495 |
 
-**A small gain in margins, and none to speak of in winners** (seven more of 6,367). Three of the four margins are better by about two standard errors,
-and the 2025-26 championships are level. The eight fewer winners in 2024-25 are thirteen lost and five gained, in games forecast
-nearly level (on average within a third of a goal, before and after).
+**A small gain in margins, and none to speak of in winners** (two more of 6,367). Three of the four margins are better by one and a half
+to two standard errors, and the 2025-26 championships are level. The seven fewer winners in 2024-25 are eleven lost and four gained,
+in games forecast nearly level (by a fifth of a goal on average).
 
 Those near-level games also moved one test. `tests/club-rating-forecast.test.ts` held the winners lost to counting the National
-Indoor Festivals (§55.3) under half a point in each season; half a point of one season is three games. It now holds it over both
-seasons' 1,265 decided games together, and the margin error in each season as before.
+Indoor Festivals (§55.3) under half a point in each season; half a point of one season is three games. The new
+games make it four in 2024-25 (432 against 436 of 598) and two the other way in 2025-26 (532 against 530 of 685), so it now holds it
+over both seasons' 1,283 decided games together, and the margin error in each season as before.
 
 This season's top tens keep their places but for a step or two, with one real move: Uprise goes from 17th to 9th at U-19 on its
 three JPIL games. Four more clubs can be ranked at U-14 and U-16, and three more at U-19.

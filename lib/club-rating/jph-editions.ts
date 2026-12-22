@@ -7,6 +7,9 @@
  * Rated as `indoor` and `showcase` events: a club may enter several teams in one age group (JPOL's Elite and its
  * region's), so a league side is no championship side. Reading JPOL as a championship made the forecasts much worse.
  *
+ * **One name, two squads.** In 2025 South Jersey Edge, Warhawks and Alley Cats each entered one squad in Elite and another in
+ * their region's league under one name, on some days at two fields at once: they are rated as two (`separateDivisions`).
+ *
  * **"Coed" in AltiusLive's settings is not a co-ed division.** Some competitions are marked "Coed" and others "Womens",
  * in the same league and season. Junior Premier Hockey's Boys' Participation Policy (rev. April 1, 2025) lets a boy play for
  * a girls' club team if its opponents agree, at most one on the field indoors and two outdoors, and none in JPOL Elite. The
@@ -130,4 +133,5 @@ export const JPH_RATED_EVENTS: readonly RatedEvent[] = JPH_EDITIONS.map((e) => (
   source: 'ranking',
   role: e.series === 'jpil' ? 'indoor' : 'showcase',
   divisions: Object.fromEntries(e.competitions.map((c) => [c.division, c.age])),
+  separateDivisions: true,
 }));

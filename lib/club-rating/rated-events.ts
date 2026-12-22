@@ -58,6 +58,12 @@ export interface RatedEvent {
   live?: { file: string; tournamentId: string };
   /** Division name, exactly as the file prints it → age group, or `open`. Every other division is skipped. */
   divisions: Readonly<Record<string, GameAge>>;
+  /**
+   * The divisions are separate competitions, so a name in two of one age group is two squads (JPOL's Elite and its
+   * region's, §68.3), and each is read with its division after its name. Elsewhere it is one team at two stages, as in
+   * the National Indoor Tournament's pools and tiers.
+   */
+  separateDivisions?: true;
 }
 
 const RCC_DIVISIONS: Readonly<Record<RatingAge, string>> = { u14: 'U-14 Girls', u16: 'U-16 Girls', u19: 'U-19 Girls' };

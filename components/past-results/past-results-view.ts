@@ -446,7 +446,8 @@ export function clockWords(time: string): string {
 function stageWords(g: PastGame): string {
   switch (g.stage) {
     case 'pool':
-      return g.pool ?? 'Pool game';
+      // The label repeats the pool, but for a forfeit's ("Pool A, forfeit"), which has no score to show it was decided.
+      return g.label && g.score === null && g.winner !== null ? g.label : (g.pool ?? 'Pool game');
     case 'crossover':
       // The label is usually "Crossover" itself ("Crossover 1" too): "Crossover, Crossover: …" said it twice.
       if (!g.label) return 'Crossover';

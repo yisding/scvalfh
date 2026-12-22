@@ -12,6 +12,8 @@ import { PastEditionSchema } from '../lib/past-results/schema';
 import { parseAltiusMatches, parseAltiusTeams } from '../lib/sources/altius';
 import { RATED_EVENTS } from '../scripts/lib/club-rating/events';
 import { readRatedGames } from '../scripts/lib/club-rating/games';
+import { makeResolver, readIdentity } from '../scripts/lib/club-rating/identity';
+import { sideOf } from '../scripts/lib/club-rating/model';
 import { assembleJphEdition, jphStage } from '../scripts/lib/jph-results';
 import { REPO } from './helpers';
 
@@ -177,5 +179,33 @@ describe('the captured seasons', () => {
       const games = e.divisions.flatMap((d) => d.games).filter((g) => g.score !== null && g.label !== 'Friendly');
       expect(rated.filter((g) => g.event === e.id), e.id).toHaveLength(games.length);
     }
+  });
+
+  it('read a club’s two squads of one name, in Elite and its region’s league, as two sides', () => {
+    const rated = readRatedGames(REPO, JPH_RATED_EVENTS).filter((g) => g.event === 'jpol-2025');
+    const resolver = makeResolver(readIdentity());
+    const sidesOf = (club: string, age: string) =>
+      new Set(rated.filter((g) => g.age === age).flatMap((g) => g.teams.filter((t) => resolver.resolve(t).club === club).map((t) => sideOf(g, t, resolver).side)));
+    const shared = [...new Set(rated.flatMap((g) => g.teams).filter((t) => / \(U-/.test(t)))].sort();
+    expect(shared).toEqual([
+      'Alley Cats (U-19 Elite)',
+      'Alley Cats (U-19 Region 5, Pennsylvania)',
+      'South Jersey Edge (U-16 Elite)',
+      'South Jersey Edge (U-16 Region 6, New Jersey)',
+      'Warhawks FH (U-16 Elite)',
+      'Warhawks FH (U-16 Region 7, Chesapeake)',
+    ]);
+    expect(sidesOf('alley-cats', 'u19').size).toBe(2);
+    expect(sidesOf('south-jersey-edge', 'u16').size).toBe(2);
+    expect(sidesOf('warhawks', 'u16').size).toBe(2);
+  });
+
+  it('leave a team at the National Indoor Tournament one side in its pools and its tiers', () => {
+    const nit = RATED_EVENTS.filter((e) => e.id === 'nit-u16-2026');
+    expect(nit[0]!.separateDivisions).toBeUndefined();
+    // Its divisions are "U-16 Girls" (the pools) and "U-16 Girls Tiers"; some teams have brackets of their own in their names.
+    const teams = readRatedGames(REPO, nit).flatMap((g) => g.teams);
+    expect(teams.length).toBeGreaterThan(0);
+    expect(teams.filter((t) => /\(U-16 Girls( Tiers)?\)$/.test(t))).toEqual([]);
   });
 });

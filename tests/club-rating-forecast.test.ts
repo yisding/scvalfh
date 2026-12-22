@@ -120,7 +120,7 @@ describe('the forward-chain test (§53.1): each event predicted from the season�
     const without = games.filter((g) => g.role !== 'festival');
     expect(without.length).toBeLessThan(games.length);
     const champs = (gs: typeof games, season: string) => poolChecks(margins(gs, season), 'championship');
-    // Winners over both seasons' 1,265 decided games: in one season half a point is three games, which chance alone moves
+    // Winners over both seasons' 1,283 decided games: in one season half a point is three games, which chance alone moves
     // either way (§68.5). The margin error, steadier, is held in each.
     const won = { with: 0, without: 0, of: 0 };
     for (const season of ['2024-25', '2025-26']) {

@@ -384,6 +384,12 @@ describe('a ranking-only edition (data/field-hockey/ranking-results, DESIGN §58
     expect(division.replace(/\s+/g, ' ')).toContain('Champion: Alley Cats');
     expect(division).toContain('Forfeit');
     expect(division).not.toMatch(/pool table/i);
+    // A pool game's forfeit is named too: it has no score to show it was decided.
+    const pooled = fileOf('jpol-2026').divisions.find((d) => d.name === 'U-14 Combined')!;
+    const forfeits = pooled.games.filter((g) => g.stage === 'pool' && g.score === null && g.winner !== null);
+    expect(forfeits).toHaveLength(2);
+    const pooledText = stripTags(render(await DivisionPage('jpol-2026', pooled.slug)));
+    for (const g of forfeits) expect(pooledText).toContain(`${g.pool}, forfeit`);
   });
 
   it('a league’s season read while it is played says so, and lists its games to come', async () => {
