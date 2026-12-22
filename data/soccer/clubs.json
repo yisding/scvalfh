@@ -5372,8 +5372,8 @@
       "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' lines are quoted. Status from the newest line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. Two separate loads agreed, 2026-11-25. The parenthetical is the league or tier the page gives, not a team label. The club's roster on GotSport Rankings (NorCal N1 League: Alum Rock FC N1 G2008/09 Stingrays (CA) (born 2008/2009)) lists a player of this name; under the league-roster rule's birth-year tier (lib/players/club-rosters.ts) the class of 2028 is one those birth years admit, no other tracked school has the name, every agreeing roster row is at this club, and the club is based in San Jose. The page names no school and gives no class year, jersey or date, so it dates nothing. Read from the kept copy (data/soccer/club-rosters.json) and again on the team page as displayed in Chromium, 2026-11-25. Her MaxPreps page also names 'alum rock fc' (2026-11-21 sweep); it is not quoted, as MaxPreps refuses this session's reads."
     },
     {
-      "playerId": "p50eceef83d",
-      "name": "Jenifer Nunez",
+      "playerId": "p9a515136cb",
+      "name": "Nevaeh Corona",
       "club": "alum-rock-fc",
       "clubTeam": "Alum Rock FC N1 G2008/09 Stingrays (CA)",
       "status": "current",
