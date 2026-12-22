@@ -1032,14 +1032,28 @@ describe('what is filed by person', () => {
   });
 
   it('a record that only names a person follows her id and official name, and one that names nobody is refused', () => {
-    const file = { players: [{ id: 'p00000000a1', formerIds: ['p00000000b2'], name: 'Ada Ng' }] } as unknown as PlayersFile;
+    const file = { players: [{ id: 'p00000000a1', formerIds: ['p00000000b2'], name: 'Ada Ng', names: ['Ada Ng'], stints: [] }] } as unknown as PlayersFile;
     const ruledOut = { playerId: 'p00000000b2', name: 'Ada N.', rosterName: 'Adeline Ng', url: 'https://a.test/roster', basis: 'Two people.' };
     expect(rekeyPeople([ruledOut], file, 'test')).toEqual([{ ...ruledOut, playerId: 'p00000000a1', name: 'Ada Ng' }]);
     expect(() => rekeyPeople([{ ...ruledOut, playerId: 'p00000000c3' }], file, 'test')).toThrow(/is no player of the registry/);
   });
 
+  it('a record whose id stayed with a teammate when a wrong join was undone follows its name, and a corrected name its id', () => {
+    const player = (id: string, name: string, team: string, names = [name]) => ({ id, formerIds: [], name, names, stints: [{ team }] });
+    const tie = { playerId: 'p00000000a1', name: 'Ada Ng', club: 'c', sources: [{ url: 'https://a.test' }] };
+    const after = (...players: ReturnType<typeof player>[]) => rekeyRecords([tie], { players } as unknown as PlayersFile, 'test', (r) => r.club).map((r) => [r.playerId, r.name]);
+    // Bea was listed as Ada and joined to her; the id is Bea's now, and Ada has her own.
+    expect(after(player('p00000000a1', 'Bea Ruiz', 'home'), player('p00000000b2', 'Ada Ng', 'home'))).toEqual([['p00000000b2', 'Ada Ng']]);
+    // Her name was corrected, to another form or altogether: nobody else on her team has the old one.
+    expect(after(player('p00000000a1', 'Adaline Ng', 'home'), player('p00000000b2', 'Ada Ng', 'home'))).toEqual([['p00000000a1', 'Adaline Ng']]);
+    expect(after(player('p00000000a1', 'Ada Ruiz', 'home'), player('p00000000b2', 'Ada Ng', 'away'))).toEqual([['p00000000a1', 'Ada Ruiz']]);
+    expect(after(player('p00000000a1', 'Ada Ruiz', 'home', ['Ada Ruiz', 'Ada Ng']), player('p00000000b2', 'Ada Ng', 'home'))).toEqual([['p00000000a1', 'Ada Ruiz']]);
+    // Two teammates have it: no telling which, so the id stands.
+    expect(after(player('p00000000a1', 'Bea Ruiz', 'home'), player('p00000000b2', 'Ada Ng', 'home'), player('p00000000c3', 'Ada Ng', 'home'))).toEqual([['p00000000a1', 'Bea Ruiz']]);
+  });
+
   it('two commitments that become one person\'s are folded only when they agree, and otherwise both reach the check', () => {
-    const file = { players: [{ id: 'p00000000a1', formerIds: ['p00000000b2'], name: 'Ada Ng' }] } as unknown as PlayersFile;
+    const file = { players: [{ id: 'p00000000a1', formerIds: ['p00000000b2'], name: 'Ada Ng', names: ['Ada Ng'], stints: [] }] } as unknown as PlayersFile;
     const commit = (playerId: string, college: string, url: string) => ({ playerId, name: 'x', college, sport: 'soccer', sources: [{ url }] });
     const key = (r: { college: string; sport: string }) => `${r.college} ${r.sport}`;
     const agree = rekeyRecords([commit('p00000000a1', 'ithaca', 'https://a.test'), commit('p00000000b2', 'ithaca', 'https://b.test')], file, 'test', key);
@@ -1055,8 +1069,8 @@ describe('what is filed by person', () => {
     const club = [{ level: 'club' }];
     const file = {
       players: [
-        { id: 'p00000000a1', formerIds: ['p00000000b2'], name: 'Ada Ng', stints: club },
-        { id: 'p00000000d4', formerIds: ['p00000000e5'], name: 'Bea Ruiz', stints: [{ level: 'varsity' }, { level: 'club' }] },
+        { id: 'p00000000a1', formerIds: ['p00000000b2'], name: 'Ada Ng', names: ['Ada Ng'], stints: club },
+        { id: 'p00000000d4', formerIds: ['p00000000e5'], name: 'Bea Ruiz', names: ['Bea Ruiz'], stints: [{ level: 'varsity' }, { level: 'club' }] },
       ],
     } as unknown as PlayersFile;
     const src = (url: string, statedSchool: string | null) => ({ url, kind: 'hudl' as const, quote: 'q', statedSchool, statedClassYear: 2028, statedClub: 'Alpha VBC' });

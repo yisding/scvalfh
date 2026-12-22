@@ -48,8 +48,9 @@
 # The files filed by person (data/player-accounts.json, data/commitments.json, each sport's clubs.json and
 # data/volleyball/club-people.json) are hand-curated
 # research, but a rebuild rewrites them mechanically: an id the registry retired (two records found to be one person)
-# becomes the id that stayed, and a record's `name` follows the person's official spelling (lib/players rekeyRecords,
-# rekeyAccounts). That used to fail this step and hold back every roster of the sport until a person committed it by
+# becomes the id that stayed, and a record's `name` follows the person's official spelling (scripts/build-players.ts
+# rekeyRecords, rekeyAccounts); a record whose id stayed with a teammate when a wrong join was undone follows its name
+# to the player it was found for (`playerOfRecord`). That used to fail this step and hold back every roster of the sport until a person committed it by
 # hand (soccer 2026-12-01: one name's corrected spelling, "Viviana" -> "Vivianna" Pena, held back all 123 teams'
 # rosters). The owner wants refreshes never blocked (2026-12-01), so the re-keyed files are now committed with the
 # rosters and the registry, and a warning annotation names them for a person to look over.
