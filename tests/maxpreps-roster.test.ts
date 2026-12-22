@@ -5,7 +5,7 @@
  * (38 columns, `isClaimed` at 30, read 2026-11-13).
  */
 
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -20,6 +20,7 @@ import {
   OtherSeasonRosterError,
   ROSTER_ROW_LENGTH,
   careerIdFromUrl,
+  withoutStudentNumber,
   flightRosterNextData,
   jerseyOf,
   parseRosterPage,
@@ -123,6 +124,23 @@ describe('maxpreps roster: the key list', () => {
     expect(careerIdFromUrl('https://www.maxpreps.com/x/athletes/a-b/?careerid=6jijuu90hc0o8')).toBe('6jijuu90hc0o8');
     expect(careerIdFromUrl('https://www.maxpreps.com/x/athletes/a-b/')).toBeNull();
     expect(careerIdFromUrl(null)).toBeNull();
+  });
+
+  it('takes a student ID number out of a career link, and nothing else', () => {
+    const link = (slug: string) => `https://www.maxpreps.com/ca/x/y-raiders/athletes/${slug}/?careerid=6jijuu90hc0o8`;
+    expect(withoutStudentNumber(link('00000000-smith'))).toBe(link('smith'));
+    expect(withoutStudentNumber(link('00000000-de-la-cruz'))).toBe(link('de-la-cruz'));
+    expect(withoutStudentNumber(link('smith-00000000'))).toBe(link('smith'));
+    for (const slug of ['player-4', 'jane-smith', '00000000']) expect(withoutStudentNumber(link(slug))).toBe(link(slug));
+    expect(withoutStudentNumber(null)).toBeNull();
+  });
+
+  it('leaves no number in a career link of any committed file', () => {
+    const dir = path.join(process.cwd(), 'data');
+    const files = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => /(rosters|stats|players)[^/]*\.json$/.test(f));
+    expect(files.length).toBeGreaterThan(10);
+    const bad = files.filter((f) => /maxpreps\.com\/[^"\s]*\/athletes\/(\d{4,}|[^/?"]*-\d{4,}[/?])/.test(readFileSync(path.join(dir, f), 'utf8')));
+    expect(bad).toEqual([]);
   });
 });
 

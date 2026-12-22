@@ -4472,6 +4472,19 @@ assembler per sport built the files from them with a second read, and they are k
   `/api/public/scheduler-teams/<id>/roster` (Main Beach 15 Elite's was empty). *ECNL*: Santa Cruz United's team page
   and the data it loads. *News*: the Santa Cruz Sentinel's all-SCCAL volleyball list, 2026-12-18 (names, schools and
   class words). *Colleges*: gobrynmawr.com and centennial.org for Bryn Mawr's soccer program.
+- **Five soccer teams with no roster, 2026-12-22** (README, "2026-12-22 (owner's ask): five soccer teams with no
+  roster"). *MaxPreps*: the five teams' rosters for 2026-27 (empty) and 2023-24 to 2025-26, the career pages of the
+  players on them, and the schools' other 2026-27 girls' rosters. *VNN school sites* (palyathletics.com,
+  westmontathletics.com): the roster tab has a season picker; the page loads
+  `/sport/RefreshRosterAthleteStyle<n>ViewComponent/<team>?schoolYear=2025-2026` for each choice, and every season tried
+  was empty. *Hudl*: the five schools' girls' teams, seasons 2025 and 2026 (Westmont has no soccer team there); the
+  oldest graduates had gone from three carried-over soccer lists this season, so a shorter list is not proof that the
+  team keeps it. *Student papers*: The Paly Voice, Viking, The Campanile (`/wp-json/wp/v2/posts?search=<name>`) and the
+  M-A Chronicle. *News*: the Mercury News' 2026-27 preview (its story text through the same WordPress address; the page
+  itself answers plain requests with its opening only), the Gilroy Dispatch, Los Gatan, the Morgan Hill Times and the
+  Santa Cruz Sentinel. *League*: the WBAL's 2025-26 all-league page. *PrepSoccer*: `prepsoccer.com/team/ca/<school>/`.
+  Not read: ndhsb.org's, tka.org's and chs.gilroyunified.org's team pages, which answered with a browser check, and
+  smdailyjournal.com's search (403).
 - **The two lists put together here, each player's page, 2026-12-19** (README, "2026-12-19 (CodeRabbit on #382; the
   owner's leads)"). *Santa Cruz Sentinel*: its WordPress search
   (`santacruzsentinel.com/wp-json/wp/v2/posts?search=Aptos%20girls%20soccer&after=…`), every story since 2025-11-15

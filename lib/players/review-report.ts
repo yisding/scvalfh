@@ -209,7 +209,7 @@ function tiesOf(file: PlayersFile, identity: PlayerIdentity): Tie[] {
   const decided = new Set(identity.names.filter((e) => e.official !== undefined).map((e) => `${e.sport} ${e.team} ${nameKey(e.name)}`));
   const out: Tie[] = [];
   for (const p of file.players) {
-    // MaxPreps' numbered stand-ins ("12118281 Nguyen") have no right spelling to find.
+    // MaxPreps' numbered stand-ins ("00000000 Nguyen") have no right spelling to find.
     if (p.names.length < 2 || /\d/.test(p.name)) continue;
     if (p.stints.some((s) => p.names.some((n) => decided.has(`${s.sport} ${s.team} ${nameKey(n)}`)))) continue;
     const seen = p.stints.flatMap((s) => s.observations.flatMap((o) => (o.name ? [{ name: o.name, src: o.src, season: s.season }] : [])));

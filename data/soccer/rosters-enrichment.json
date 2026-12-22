@@ -208,19 +208,26 @@
     {
       "coaches": [],
       "notes": [
-        "MaxPreps lists no 2026-27 girls soccer roster yet (status empty), so there are no rows to enrich."
+        "MaxPreps lists no 2026-27 girls soccer roster yet (status empty), so there are no rows to enrich.",
+        "2026-12-22, searched for a roster (the owner asked on 2026-12-22 for other places these five teams' rosters might be, or a roster put together from other sources): six players found, short of the ten the owner set on 2026-12-18, so no list is put together and otherRosters is partial. The six are named as varsity players of 2025-26 by the school's papers (their WordPress searches, posts since October 2025): Ellie Knott, Mabel McCarter and Paulina Dubey (The Campanile, 2026-03-04), Kiana Siress ('plays as a defender for the girls varsity soccer team', The Campanile, 2025-11-17), Luiza Teixeira (Viking, 2026-01-11 and 2026-02-25) and Zoe Peterson (Viking, 2026-02-18). At the school this fall by the same papers: Knott ('Senior soccer player', 2026-10-10), Teixeira (2026-10-06), Dubey (2026-10-21). Not counted: Nava Schwarzbach, Devin Teper, Mirai Matsuzawa, Ella Quinlan (class of 2027) and Vieve Leighton (2028), on MaxPreps' 2024-25 roster and in no record of the team since; Zoe Quinlan (2027), on the 2023-24 one, who spoke of being 'in season with soccer' (Viking, 2026-03-19); Maeve Johnson, a junior and 'a soccer player' (The Campanile, 2026-10-10), no team named; Mia Wong, 2025-26 varsity, who by Viking of 2026-12-09 plays flag football and softball at the school 'in addition to club soccer'; Lara Hadade and Maki Liu, 2025-26 JV. Empty or without a player of this season: MaxPreps' 2026-27 and 2025-26 rosters and stats, the school site's season picker (2024-25 to 2026-27), Hudl's Paly Girls Varsity Soccer (46581: 23 entries, none with a class year after 2026) and Girls JV Soccer (673233: nobody), PrepSoccer (no player), SportsRecruits (no team page), the M-A Chronicle's story of the season opener (names no Palo Alto player)."
       ],
       "players": [],
       "slug": "palo-alto",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-12-12",
+        "checkedOn": "2026-12-22",
         "url": "https://www.palyathletics.com/sport/soccer/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": "VARSITY GIRLS SOCCER ROSTER 2026-2027",
         "listsPlayers": false,
-        "note": "The school’s VNN athletics site. Re-read 2026-12-12 (twice): the varsity roster for 2026-2027 still reads “No information is currently available.”"
+        "note": "The school’s VNN athletics site. Re-read 2026-12-22: the varsity roster for 2026-2027 still reads “No information is currently available.”, as do 2025-2026 and 2024-2025 in the page’s season picker."
+      },
+      "otherRosters": {
+        "status": "partial",
+        "checkedOn": "2026-12-22",
+        "source": "https://thecampanile.org/36213/sports/sports-beats/girls-varsity-soccer-tie-los-gatos-high-school-2-2-after-rough-start/",
+        "summary": "Neither MaxPreps nor the school lists anybody for 2026-27. Palo Alto High's student papers name six players of last season's varsity who were not seniors then: Ellie Knott, Mabel McCarter (a captain last season) and Luiza Teixeira, now seniors; Zoe Peterson and Kiana Siress, juniors; and Paulina Dubey, a sophomore. That is too few to put a roster together from. The Campanile's story of the January 2026 Los Gatos game, linked here, names Knott, McCarter and Dubey."
       }
     },
     {
@@ -1289,20 +1296,302 @@
     {
       "coaches": [],
       "notes": [
-        "MaxPreps lists no 2026-27 girls soccer roster yet (status empty), so there are no rows to enrich."
+        "MaxPreps lists no 2026-27 girls soccer roster yet (status empty), so there are no rows to enrich.",
+        "2026-12-22, roster put together (the owner asked on 2026-12-22 for other places these five teams' rosters might be, or a roster put together from other sources): 15 returning players, so otherRosters listed holds them, marked assembledHere. Read twice: MaxPreps' 2025-26 varsity roster (last updated 2026-01-13). Each of the 15 players' MaxPreps career pages, read once, lists teams of Westmont only. Seniors left out: Lily Bankosh, Prisha Jain, Claire Calvillo, Tatiana Musgrove, Averi Halbert, Lili Metanovic. Also left out: Hannah Crowley, class of 2027, on the 2024-25 roster and not on the 2025-26 one. PrepSoccer's Westmont page lists Averie Seymour and Ava Golshan, each on a page the player has claimed. The SportsRecruits page 'eleanor_graham' is another player (St. Mary's Academy, Colorado). Empty: MaxPreps' 2026-27 roster and stats, the school site's season picker (varsity and JV, 2024-25 to 2026-27), Hudl (no girls soccer team). No player of the 15 is on MaxPreps' 2026-27 basketball roster, the only other winter team it lists."
       ],
       "players": [],
       "slug": "westmont",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-12-12",
+        "checkedOn": "2026-12-22",
         "url": "https://www.westmontathletics.com/sport/soccer/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "The school’s VNN athletics site. Re-read 2026-12-12 (twice): the 2026-2027 varsity roster still reads “No information is currently available.”"
-      }
+        "note": "The school’s VNN athletics site. Re-read 2026-12-22: the 2026-2027 varsity roster still reads “No information is currently available.”, as do the JV roster and both teams’ 2025-2026 and 2024-2025 rosters in the page’s season picker."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-22",
+        "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+        "summary": "A list put together by this site: neither MaxPreps nor the school (westmontathletics.com) lists anybody for 2026-27, so these are the 15 returning players of last season's varsity, MaxPreps' 2025-26 roster (linked here; 21 players, 6 of them seniors who have graduated). None has been named on this season's team yet; no page read puts any of them at another school. Two are on Westmont teams this fall: Eleanor Graham (varsity field hockey) and Natasha Curyea (varsity volleyball, on Hudl). Every grade is worked out from last season's roster and marked so. That roster gives no positions or numbers. Anyone new to varsity this season is missing.",
+        "assembledHere": true,
+        "players": [
+          {
+            "firstName": "Logan",
+            "lastName": "Underwood",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Leah",
+            "lastName": "Welela Tafari",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Lujyne",
+            "lastName": "Shalaby",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Averie",
+            "lastName": "Seymour",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Natasha",
+            "lastName": "Curyea",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Ninveh",
+            "lastName": "Bet-Varda",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Luz",
+            "lastName": "Santos",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Maria (Lupe)",
+            "lastName": "Santos",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Kaia",
+            "lastName": "Lee",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Addison",
+            "lastName": "Serrin",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Eleanor",
+            "lastName": "Graham",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Kaivalya",
+            "lastName": "Gajula",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Ava",
+            "lastName": "Golshan",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Jordyn",
+            "lastName": "Powell",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Malia",
+            "lastName": "Nistler",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+          }
+        ]
+      },
+      "listedFills": [
+        {
+          "firstName": "Logan",
+          "lastName": "Underwood",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Logan Underwood as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Leah",
+          "lastName": "Welela Tafari",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Leah Welela Tafari as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Lujyne",
+          "lastName": "Shalaby",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Lujyne Shalaby as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Averie",
+          "lastName": "Seymour",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Averie Seymour as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Natasha",
+          "lastName": "Curyea",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Natasha Curyea as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Ninveh",
+          "lastName": "Bet-Varda",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Ninveh Bet-Varda as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Luz",
+          "lastName": "Santos",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Luz Santos as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Maria (Lupe)",
+          "lastName": "Santos",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Maria (Lupe) Santos as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Kaia",
+          "lastName": "Lee",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Kaia Lee as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Addison",
+          "lastName": "Serrin",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Addison Serrin as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Eleanor",
+          "lastName": "Graham",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Eleanor Graham as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Kaivalya",
+          "lastName": "Gajula",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Kaivalya Gajula as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Ava",
+          "lastName": "Golshan",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Ava Golshan as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Jordyn",
+          "lastName": "Powell",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Jordyn Powell as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Malia",
+          "lastName": "Nistler",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Westmont roster: Malia Nistler as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        }
+      ]
     },
     {
       "coaches": [],
@@ -1334,7 +1623,8 @@
     {
       "coaches": [],
       "notes": [
-        "MaxPreps lists no 2026-27 girls soccer roster yet (status empty), so there are no rows to enrich."
+        "MaxPreps lists no 2026-27 girls soccer roster yet (status empty), so there are no rows to enrich.",
+        "2026-12-22, roster put together (the owner asked on 2026-12-22 for other places these five teams' rosters might be, or a roster put together from other sources): 13 returning players, so otherRosters listed holds them, marked assembledHere. Read twice: MaxPreps' 2025-26 varsity roster (last updated 2026-02-07) and its 2024-25 one. Each of the 13 players' MaxPreps career pages, read once, lists teams of Christopher only. Seniors left out: Kyla Velasco, Hannah Sandoval, Malia Harding, Adalyn Mosher, Lizzy Jaimes. Also left out: Brooklyn Rosa, class of 2027, on the 2024-25 roster and not on the 2025-26 one; Jill Herrera and Sandra Robles, class of 2028, on Hudl's list only. Hudl's Girls Varsity Soccer (718676) shows for 2026-27 the same 18 entries as for 2024-25, graduates and family accounts among them, so it is a list Hudl carried over and is not the source here; it has Cortez, Alia and Isabella Herrera and Kayla Robles. Kayla Robles' grade is left blank: MaxPreps' 2025-26 roster says Jr. (class of 2027), its 2024-25 roster Fr. and Hudl 2028. Empty or without a player of this season: MaxPreps' 2026-27 roster and stats, its recap of the December 2026 Gilroy game (no player named), the Gilroy Dispatch's stories since November 2025 (the players in field hockey and cross country only), PrepSoccer and SportsRecruits (no player, no team page)."
       ],
       "players": [],
       "slug": "christopher",
@@ -1342,8 +1632,251 @@
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
-        "note": "chs.gilroyunified.org/athletics/chs-coaches-and-schedules lists coaches by sport (Girls Soccer Varsity Coach Albert Marques); no roster pages."
-      }
+        "note": "chs.gilroyunified.org/athletics/chs-coaches-and-schedules lists coaches by sport (Girls Soccer Varsity Coach Albert Marques); no roster pages. On 2026-12-22 it answered with a browser check and was not read again."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-22",
+        "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+        "summary": "A list put together by this site: MaxPreps lists nobody for 2026-27, and the school's site showed no roster when last read (November 28, 2026), so these are the 13 returning players of last season's varsity, MaxPreps' 2025-26 roster (linked here; 18 players, 5 of them seniors who have graduated). None has been named on this season's team yet; no page read puts any of them at another school. Five played for Christopher this fall: Delilah Cortez, Nora Gonsolin, Erika Toledano and Alyssa Montejano (varsity field hockey) and Sophie McGhie (JV volleyball). Every grade is worked out from last season's roster and marked so. Kayla Robles has none: that roster makes her a senior now, the 2024-25 one and Hudl a junior. Numbers are left out. Anyone new to varsity this season is missing.",
+        "assembledHere": true,
+        "players": [
+          {
+            "firstName": "Rylie",
+            "lastName": "Costa",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Delilah",
+            "lastName": "Cortez",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Alia",
+            "lastName": "Herrera",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Nora",
+            "lastName": "Gonsolin",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Erika",
+            "lastName": "Toledano",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Allison",
+            "lastName": "Torres",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Emma",
+            "lastName": "Gonsolin",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Kayla",
+            "lastName": "Robles",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Alyssa",
+            "lastName": "Montejano",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Josie",
+            "lastName": "Luna",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Sophie",
+            "lastName": "McGhie",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Isabella",
+            "lastName": "Herrera",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Michelle",
+            "lastName": "Espinosa",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+          }
+        ]
+      },
+      "listedFills": [
+        {
+          "firstName": "Rylie",
+          "lastName": "Costa",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Rylie Costa as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Delilah",
+          "lastName": "Cortez",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Delilah Cortez as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Alia",
+          "lastName": "Herrera",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Alia Herrera as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Nora",
+          "lastName": "Gonsolin",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Nora Gonsolin as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Erika",
+          "lastName": "Toledano",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Erika Toledano as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Allison",
+          "lastName": "Torres",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Allison Torres as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Emma",
+          "lastName": "Gonsolin",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Emma Gonsolin as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Alyssa",
+          "lastName": "Montejano",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Alyssa Montejano as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "F",
+              "D"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Alyssa Montejano, 'FORW, D' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Josie",
+          "lastName": "Luna",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Josie Luna as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Sophie",
+          "lastName": "McGhie",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Sophie McGhie as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Isabella",
+          "lastName": "Herrera",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Isabella Herrera as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Michelle",
+          "lastName": "Espinosa",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Christopher roster: Michelle Espinosa as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        }
+      ]
     },
     {
       "coaches": [],
@@ -2382,7 +2915,8 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14)."
+        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14).",
+        "2026-12-22, roster put together (the owner asked on 2026-12-22 for other places these five teams' rosters might be, or a roster put together from other sources): ten players, so otherRosters listed holds them, marked assembledHere. Read twice: the team's Hudl page (544164, season 2026-2027; 21 entries, two each for Ashley Luong and Sophie Giles, eight graduates and one adult among them), the West Bay Athletic League's 2025-26 all-league list, the Mercury News preview of 2026-12-04 and MaxPreps' 2024-25 and 2023-24 varsity rosters (its 2025-26 roster is empty). Hudl's list differs from last season's by one player added, Riana George (class of 2029), and eight old entries gone. Annie Mao is Charmaine Mao on MaxPreps' 2024-25 roster (#9, D, a sophomore; Hudl #9, D/F, class of 2027). Sophie Giles' own SportsRecruits page says that in high school she plays volleyball and soccer; she and Emerson Kjellesvig are on the school's 2026-27 volleyball roster. Evin Shanafelt's class, 2027, is given by a club roster only, which fills nothing. Left out: Madison Smith, class of 2027, on MaxPreps' 2023-24 roster and still on Hudl's list, but on no later page; Reagan Connors, 2025-26 all-league, as a Reagan Connors is a sophomore on Willow Glen's 2026-27 JV; the 2025-26 all-league seniors Savianna Sassone, Audrey Cabot and Addison Bartell. Empty: MaxPreps' 2026-27 roster and stats. Not read: tka.org's team page, which answered with a browser check. No player of the ten is on MaxPreps' 2026-27 basketball roster."
       ],
       "players": [],
       "slug": "kings-academy",
@@ -2390,8 +2924,253 @@
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
-        "note": "tka.org 'Soccer - Varsity Girls' team-details page (team-id 64) has no roster."
-      }
+        "note": "tka.org 'Soccer - Varsity Girls' team-details page (team-id 64) has no roster. On 2026-12-22 it answered with a browser check and was not read again."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-22",
+        "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+        "summary": "A list put together by this site: MaxPreps lists nobody for 2026-27, the school's site (tka.org) showed no roster when last read (November 28, 2026), and the team's own Hudl page for this season (linked here) still mixes in graduates, so it is not taken whole. These are the ten players whom it and other pages place on the team. The Mercury News' preview of this season names Isabelle Lee, a junior and last season's Midfielder of the Year in the league, a player to watch. Five more made the West Bay Athletic League's 2025-26 all-league team and were not seniors: Clementine Xiong, Yeonu Na, Ashley Luong, Emerson Kjellesvig and Evin Shanafelt. The other four are on the Hudl page: Riana George, a sophomore added this season, and three seniors who were on MaxPreps' 2024-25 varsity roster, Sophie Giles, Veronica Johnston and Annie Mao. Each name links the page that places her. Grades and positions are the Hudl page's, and Lee's grade the preview's; Shanafelt's grade is published nowhere this site takes one from. Anyone else on this season's team is missing.",
+        "assembledHere": true,
+        "players": [
+          {
+            "firstName": "Isabelle",
+            "lastName": "Lee",
+            "position": null,
+            "source": "https://www.mercurynews.com/2026/12/04/girls-soccer-preview-2026-27-rankings-storylines-players-to-watch-more/"
+          },
+          {
+            "firstName": "Clementine",
+            "lastName": "Xiong",
+            "position": null,
+            "source": "https://hs.wbalsports.org/alsocg2526.html"
+          },
+          {
+            "firstName": "Yeonu",
+            "lastName": "Na",
+            "position": null,
+            "source": "https://hs.wbalsports.org/alsocg2526.html"
+          },
+          {
+            "firstName": "Ashley",
+            "lastName": "Luong",
+            "position": null,
+            "source": "https://hs.wbalsports.org/alsocg2526.html"
+          },
+          {
+            "firstName": "Emerson",
+            "lastName": "Kjellesvig",
+            "position": null,
+            "source": "https://hs.wbalsports.org/alsocg2526.html"
+          },
+          {
+            "firstName": "Evin",
+            "lastName": "Shanafelt",
+            "position": null,
+            "source": "https://hs.wbalsports.org/alsocg2526.html"
+          },
+          {
+            "firstName": "Sophie",
+            "lastName": "Giles",
+            "position": null,
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+          },
+          {
+            "firstName": "Veronica",
+            "lastName": "Johnston",
+            "position": null,
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+          },
+          {
+            "firstName": "Annie",
+            "lastName": "Mao",
+            "position": null,
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+          },
+          {
+            "firstName": "Riana",
+            "lastName": "George",
+            "position": null,
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+          }
+        ]
+      },
+      "listedFills": [
+        {
+          "firstName": "Isabelle",
+          "lastName": "Lee",
+          "grade": {
+            "value": 11,
+            "derived": false,
+            "kind": "news",
+            "source": "https://www.mercurynews.com/2026/12/04/girls-soccer-preview-2026-27-rankings-storylines-players-to-watch-more/",
+            "confidence": "medium",
+            "note": "The Mercury News' 2026-27 girls soccer preview, players to watch: 'Isabelle Lee, The King’s Academy, junior' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Clementine",
+          "lastName": "Xiong",
+          "grade": {
+            "value": 11,
+            "derived": false,
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Clementine Xiong, class of 2028 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "F"
+            ],
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Clementine Xiong, 'F' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Yeonu",
+          "lastName": "Na",
+          "grade": {
+            "value": 11,
+            "derived": false,
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Yeonu Na, class of 2028 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Ashley",
+          "lastName": "Luong",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Ashley Luong, class of 2027 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "M",
+              "D"
+            ],
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Ashley Luong, 'M, D' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Emerson",
+          "lastName": "Kjellesvig",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Emerson Kjellesvig, class of 2027 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "F",
+              "D"
+            ],
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Emerson Kjellesvig, 'F, D' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Sophie",
+          "lastName": "Giles",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Sophie Giles, class of 2027 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "GK"
+            ],
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Sophie Giles, 'GK' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Veronica",
+          "lastName": "Johnston",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Veronica Johnston, class of 2027 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "D"
+            ],
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Veronica Johnston, 'D' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Annie",
+          "lastName": "Mao",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Annie Mao, class of 2027 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "D",
+              "F"
+            ],
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Annie Mao, 'D, F' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Riana",
+          "lastName": "George",
+          "grade": {
+            "value": 10,
+            "derived": false,
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Riana George, class of 2029 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "D"
+            ],
+            "kind": "hudl",
+            "source": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster",
+            "confidence": "medium",
+            "note": "The team's Hudl page, season 2026-2027: Riana George, 'D' (read twice, 2026-12-22)."
+          }
+        }
+      ]
     },
     {
       "coaches": [],
@@ -2410,7 +3189,8 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14)."
+        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14).",
+        "2026-12-22, roster put together (the owner asked on 2026-12-22 for other places these five teams' rosters might be, or a roster put together from other sources): 15 returning players, so otherRosters listed holds them, marked assembledHere. Read twice: MaxPreps' 2025-26 varsity roster (last updated 2026-02-17) and its 2024-25 one. Each of the 15 players' MaxPreps career pages, read once, lists teams of Notre Dame only. Seniors left out: Penelope Hickson, Maise Street, Natalia Cuneo, Maddie Mitchell. Also left out: Cadence Goblirsch and Ashley Turek, class of 2027, on the 2024-25 roster and not on the 2025-26 one. Empty or without a player of this season: MaxPreps' 2026-27 roster and stats, Hudl's two soccer teams (263884: graduates; 831539: nobody), PrepSoccer and SportsRecruits (no team page), web searches for San Mateo Daily Journal stories of December 2026. Not read: ndhsb.org's team page, which answered with a browser check. No player of the 15 is on MaxPreps' 2026-27 basketball roster, the other winter team it lists."
       ],
       "players": [],
       "slug": "notre-dame-belmont",
@@ -2418,8 +3198,343 @@
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
-        "note": "ndhsb.org team page 'Soccer - Varsity Girls' (team-id 138) shows 2026-27 schedule (Dec 2026 games) only; no roster."
-      }
+        "note": "ndhsb.org team page 'Soccer - Varsity Girls' (team-id 138) shows 2026-27 schedule (Dec 2026 games) only; no roster. On 2026-12-22 it answered with a browser check and was not read again."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-22",
+        "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+        "summary": "A list put together by this site: MaxPreps lists nobody for 2026-27, and the school's site (ndhsb.org) showed no roster when last read (November 28, 2026), so these are the 15 returning players of last season's varsity, MaxPreps' 2025-26 roster (linked here; 19 players, 4 of them seniors who have graduated). None has been named on this season's team yet; no page read puts any of them at another school. Three are on Notre Dame's fall 2026 rosters: Brooklyn Denegri and Anne Nevarez (JV volleyball) and Charlotte Pottruck (water polo). Every grade is worked out from last season's roster and marked so; positions are last season's, or the season before's for Advani, Dorn, Leyte-Vidal and Milotich; numbers are left out. Emily Milotich is the spelling of the player's own claimed MaxPreps page (the 2025-26 roster writes 'Milotoch'). Anyone new to varsity this season is missing.",
+        "assembledHere": true,
+        "players": [
+          {
+            "firstName": "Kate",
+            "lastName": "Hickey",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Alexandrea",
+            "lastName": "Deal",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Emery",
+            "lastName": "Corrigan",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Leela",
+            "lastName": "Advani",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Addison",
+            "lastName": "Anderson",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Riley",
+            "lastName": "Blum",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Zoe",
+            "lastName": "Thompson",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Kaia",
+            "lastName": "Skoff",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Allison",
+            "lastName": "Dorn",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Brooklyn",
+            "lastName": "Denegri",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Lia",
+            "lastName": "Cottonaro",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Emily",
+            "lastName": "Milotich",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/athletes/emily-milotich/?careerid=qiio5r296va44"
+          },
+          {
+            "firstName": "Ella",
+            "lastName": "Leyte-Vidal",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Anne",
+            "lastName": "Nevarez",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          },
+          {
+            "firstName": "Charlotte",
+            "lastName": "Pottruck",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+          }
+        ]
+      },
+      "listedFills": [
+        {
+          "firstName": "Kate",
+          "lastName": "Hickey",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Kate Hickey as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "GK"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Kate Hickey, 'GK' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Alexandrea",
+          "lastName": "Deal",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Alexandrea Deal as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Emery",
+          "lastName": "Corrigan",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Emery Corrigan as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Leela",
+          "lastName": "Advani",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Leela Advani as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "F"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/24-25/roster/",
+            "confidence": "low",
+            "note": "MaxPreps' 2024-25 Notre Dame roster: Leela Advani, 'FORW' (read twice, 2026-12-22); a position two seasons old, the only one published."
+          }
+        },
+        {
+          "firstName": "Addison",
+          "lastName": "Anderson",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Addison Anderson as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Riley",
+          "lastName": "Blum",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Riley Blum as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Zoe",
+          "lastName": "Thompson",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Zoe Thompson as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Kaia",
+          "lastName": "Skoff",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Kaia Skoff as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Allison",
+          "lastName": "Dorn",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Allison Dorn as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "D"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/24-25/roster/",
+            "confidence": "low",
+            "note": "MaxPreps' 2024-25 Notre Dame roster: Allison Dorn, 'D' (read twice, 2026-12-22); a position two seasons old, the only one published."
+          }
+        },
+        {
+          "firstName": "Brooklyn",
+          "lastName": "Denegri",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Brooklyn Denegri as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Lia",
+          "lastName": "Cottonaro",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Lia Cottonaro as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Emily",
+          "lastName": "Milotich",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Emily Milotoch as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "GK"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/24-25/roster/",
+            "confidence": "low",
+            "note": "MaxPreps' 2024-25 Notre Dame roster: Emily Milotich, 'GK' (read twice, 2026-12-22); a position two seasons old, the only one published."
+          }
+        },
+        {
+          "firstName": "Ella",
+          "lastName": "Leyte-Vidal",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Ella Leyte-Vidal as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "F"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/24-25/roster/",
+            "confidence": "low",
+            "note": "MaxPreps' 2024-25 Notre Dame roster: Ella Leyte-Vidal, 'FORW' (read twice, 2026-12-22); a position two seasons old, the only one published."
+          }
+        },
+        {
+          "firstName": "Anne",
+          "lastName": "Nevarez",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Anne Nevarez as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Charlotte",
+          "lastName": "Pottruck",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Charlotte Pottruck as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "GK"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Notre Dame roster: Charlotte Pottruck, 'GK' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        }
+      ]
     },
     {
       "coaches": [],

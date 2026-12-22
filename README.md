@@ -900,10 +900,12 @@ profile and on the school's 2025-26 roster; see the 2026-12-18 entry under "Girl
 recruiting"), and since 2026-12-19 Sacred Heart Prep's and Aptos' girls soccer, lists this site put together
 (`assembledHere`; owner's decisions that day: ten players at SHP and fifteen at Aptos whom game stories, the school
 paper, last season's roster and the players' own pages place on the team; its summary says on the page that the list
-is put together and why; same entry). Such a list is read as its own source, `assembled-roster`, never as the
+is put together and why; same entry), and since 2026-12-22 Notre Dame Belmont's, Christopher's, Westmont's and The
+King's Academy's girls soccer the same way (15, 13, 15 and 10 players; "2026-12-22 (owner's ask): five soccer teams with
+no roster" there). Such a list is read as its own source, `assembled-roster`, never as the
 school's: each row names only the player and the page that places her, and every grade and position is a
-`listedFills` entry with its own page, kind and, for a grade worked out from another season, `derived`; Overfelt basketball's four names are
-`partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
+`listedFills` entry with its own page, kind and, for a grade worked out from another season, `derived`; Overfelt basketball's four names and,
+since 2026-12-22, Palo Alto girls soccer's six are `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
 Separately, every team of the four recruiting builds records where its school publishes its own varsity roster
 (`schoolRoster`, owner decision 2026-11-28, swept that day): the page's URL, the season it shows (an older season
 or none is kept and said), whether it lists anyone yet (`listsPlayers`), or `none` with what was looked at. Of 418
@@ -3658,6 +3660,31 @@ question on the registry's review list was read. Every page and source kept was 
 - **Left open:** St. Ignatius' Ethan Tam and Ethan Tom (basketball; one player or two), and spellings that differ
   between Hudl and MaxPreps with no third source (Kaminmura and Kamimura, Vasuvaden and Vasudevan, Seaborn and
   Seabron, Cattlemore and Cattermole, Meighan and Meighen among them).
+
+**2026-12-22 (owner's ask): five soccer teams with no roster.** Of the 52 highest-rated girls soccer teams, Palo Alto,
+Notre Dame Belmont, Christopher, The King's Academy and Westmont had no varsity roster. The owner asked for other places
+their rosters might be, or rosters put together from other sources. No source lists any of the five whole for 2026-27.
+Four now have a list put together here (`otherRosters` listed, `assembledHere`, read as `assembled-roster`), by the rule
+of 2026-12-18 (10 or more players found with high probability). Every page a value is cited to was read twice.
+
+- **Notre Dame Belmont, 15; Christopher, 13; Westmont, 15.** The returning players of MaxPreps' 2025-26 varsity roster:
+  everyone on it who was not a senior. None is named on this season's team by any page found, which each summary says on
+  the page; no page puts any of them at another school or on a winter basketball roster, and ten are on a team of the
+  school this fall. Grades are worked out from last season's (`derived`). Kayla Robles (Christopher) has none, as
+  MaxPreps' two rosters disagree. Players new to varsity this season are missing from all three.
+- **The King's Academy, 10.** MaxPreps has no 2025-26 roster. The Mercury News' 2026-27 preview names Isabelle Lee; five
+  are 2025-26 all-league players who were not seniors; four are on the team's Hudl page for this season, three of them on
+  MaxPreps' 2024-25 roster too. That Hudl page still lists graduates, so it is not taken whole. Left out: Madison Smith
+  (nothing but that page since 2023-24) and Reagan Connors (the name is on Willow Glen's JV this season).
+- **Palo Alto, none.** The student papers name six of last season's varsity who were not seniors, short of ten, so the
+  team is `partial` and its summary gives the six. Five more were last on a roster in 2024-25.
+- **One player, one record.** Five of the listed players were already known from another sport at the school and are
+  joined by `sameAs`: Anne Nevarez, Nora Gonsolin, Erika Toledano, Eleanor Graham and Sophie Giles (Sophia on the
+  volleyball roster).
+- **Student ID numbers in links (owner's ask).** MaxPreps builds a career link from the name a coach typed, so the 14
+  Silver Creek JV volleyball links still held the ID numbers that had been typed as names. `withoutStudentNumber`
+  (`lib/sources/maxpreps-roster.ts`) takes a run of four or more digits out of a career link's name part wherever one is
+  read; the link opens the same page, which MaxPreps finds by `careerid` alone. A test holds every data file to it.
 
 What the research did not reach, so that an absence here says little:
 
