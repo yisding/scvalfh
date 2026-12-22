@@ -1288,7 +1288,8 @@ budget and the JV tables are a different kind of claim, stated once at the top o
 - **Which JV games are league games.** MaxPreps' JV league flag (`contestType`) is not usable (it
   disagrees with the varsity game of the same day and pairing on 116 of 200 such games), so a JV game
   takes the classification of its varsity counterpart, the varsity game between the same two schools
-  within ±3 days (the nearest; two equally near decide nothing): it counts for that division's JV table
+  within ±3 days (the nearest; two equally near decide nothing; with none, a varsity game the fixture ledger moved is
+  read on the day MaxPreps lists it, since a school that entered the wrong day entered it for both levels): it counts for that division's JV table
   when the varsity game counts for its varsity table, and is non-league when the varsity game is. With
   no varsity game, a fixture on the league's official schedule that no varsity contest matched counts
   the same way. A game between two schools of different divisions, or against a school outside the
