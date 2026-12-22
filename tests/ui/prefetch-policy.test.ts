@@ -19,7 +19,7 @@
  * A singleton link is deliberately NOT covered. One speculative payload for the one page a reader
  * is being pointed at is prefetching doing its job; the cost only appears when the link is a row.
  *
- * Layout chrome is the other shape that opts out. The header, nav and footer (app/layout.tsx) are
+ * Layout chrome is the other shape that opts out. The header, nav and footer (components/layout/RootShell.tsx) are
  * on every page, so a default link there is a speculative download on every page load: the
  * wordmark, the header's search link, every NavLink, the More sheet's rows, the stale notice and
  * the footer's index (Attribution and the LastUpdated it renders) all carry the prop (components/layout/NavLink.tsx has the measurement).

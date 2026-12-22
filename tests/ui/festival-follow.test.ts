@@ -36,7 +36,7 @@ class FakeHtml {
 }
 
 /**
- * The script the root layout ships (app/layout.tsx), built the same way: the festival's follow stamp and notice
+ * The script the root layout ships (components/layout/RootShell.tsx), built the same way: the festival's follow stamp and notice
  * close, then Shooting Star Thanksgiving's (DESIGN §37), the National Indoor Tournament Qualifier season's (DESIGN §49.8)
  * and the NFHCA Winter Escape Showcase's (DESIGN §54), from the committed files.
  */
@@ -151,7 +151,7 @@ describe('the head script', () => {
   it('the stylesheet hides the notice under that stamp, and the layout ships the script to field hockey alone', () => {
     const css = readFileSync(path.join(REPO, 'app', 'globals.css'), 'utf8');
     expect(css).toContain(`html[${FEST_OVER_ATTR}] [data-festival-notice] { display: none; }`);
-    const layout = readFileSync(path.join(REPO, 'app', 'layout.tsx'), 'utf8');
+    const layout = readFileSync(path.join(REPO, 'components', 'layout', 'RootShell.tsx'), 'utf8');
     // The club league's head script takes the festival's place in the tree (no build has both), so a build with
     // neither renders the same children as before (DESIGN §41.8).
     expect(layout).toContain(

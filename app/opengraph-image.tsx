@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og';
 
 import { OG_SIZE } from '../components/metadata/og-theme';
-import { RegionCard, rootCardProps } from '../components/metadata/og-region-card';
 import { ROOT_OG_ALT } from '../components/layout/site';
 
 /**
@@ -22,6 +21,7 @@ export const alt = ROOT_OG_ALT;
 export const size = OG_SIZE;
 export const contentType = 'image/png';
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const { RegionCard, rootCardProps } = await import('../components/metadata/og-region-card');
   return new ImageResponse(<RegionCard {...rootCardProps()} />, { ...OG_SIZE });
 }

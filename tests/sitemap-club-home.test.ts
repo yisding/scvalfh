@@ -43,7 +43,7 @@ describe('the volleyball build’s addresses from before the club season’s hom
     const sitemap = (await import('../app/sitemap')).default;
     const expectations = await import('../scripts/lib/prerender-expectations');
     season = data.getSnapshot().season.year;
-    listed = sitemap().map((e) => new URL(e.url).pathname);
+    listed = (await sitemap()).map((e) => new URL(e.url).pathname);
     fixed = expectations.FIXED_PAGES;
     fails = [];
     families = expectations.expectedFamilies(data.getSnapshot(), (msg) => fails.push(msg));

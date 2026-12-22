@@ -30,7 +30,7 @@ interface Loaded {
   m: Model;
   ids: GameIds;
   pageParams: () => Array<{ id: string }>;
-  ogParams: () => Array<{ id: string }>;
+  ogParams: Array<{ id: string }>;
   renderPage: (id: string) => Promise<string>;
   metadata: (id: string) => Promise<import('next').Metadata>;
 }
@@ -54,7 +54,7 @@ async function loadModules(): Promise<Loaded> {
     m,
     ids,
     pageParams: page.generateStaticParams,
-    ogParams: og.generateStaticParams,
+    ogParams: await og.generateStaticParams(),
     renderPage: async (id) => {
       const el = await page.default({ params: Promise.resolve({ id: paramOf(id) }) } as never);
       return renderToStaticMarkup(el as ReactElement);
@@ -88,7 +88,7 @@ function counted(league: string, status: Game['status'] = 'final'): Game {
 describe('params (app/game/[id]/page.tsx and opengraph-image.tsx via game-view.ts gameStaticParams)', () => {
   it('page params === OG params, one per game: its slug, never an id', () => {
     const page = L.pageParams();
-    const og = L.ogParams();
+    const og = L.ogParams;
     expect(og, 'app/game/[id]/opengraph-image.tsx: OG params === page params').toEqual(page);
     const games = L.d.getGames();
     expect(page.length, 'components/game/game-view.ts gameStaticParams count').toBe(games.length);
@@ -366,7 +366,7 @@ describe('MCAL postseason note and superseded aliases (corpus copy)', () => {
     // si.com (`sblive:`) and San Diego bracket-sheet (`cifsds:`) ids alike: neither param list carries them,
     // so no page or card is prerendered that the redirect would hide.
     const page = S.pageParams().map((p) => p.id);
-    expect(S.ogParams().map((p) => p.id), 'app/game/[id]/opengraph-image.tsx: OG params === page params').toEqual(page);
+    expect(S.ogParams.map((p) => p.id), 'app/game/[id]/opengraph-image.tsx: OG params === page params').toEqual(page);
     const replaced = S.d.getGameById(target.contestId)!;
     for (const param of ['sblive-999999', 'cifsds-alpha-at-beta']) {
       expect(page, `components/game/game-view.ts gameStaticParams: no page for ${param}`).not.toContain(param);

@@ -7,7 +7,7 @@ import { describeGame } from '../ui/describe-game';
 import { fixtureOpponent } from './team-schedule';
 
 /*
- * The one-line game headlines the per-team OG card prints (app/teams/[slug]/opengraph-image.tsx).
+ * The one-line game headlines the per-team OG card prints (components/teams/team-og-card.tsx).
  */
 
 /**

@@ -72,8 +72,8 @@
  *
  * The stamp function is also kept on `window[PREFS_RESTAMP]`, so a `storage` event from another tab
  * can re-run EXACTLY this validation (ids, slug map, stale pin, region precedence) instead of a
- * second copy of it. React drops an inline <script> rendered inside <body>, so app/layout.tsx renders
- * it in <head> with `dangerouslySetInnerHTML`; `<html>` already carries `suppressHydrationWarning`.
+ * second copy of it. React drops an inline <script> rendered inside <body>, so components/layout/RootShell.tsx
+ * renders it in <head> with `dangerouslySetInnerHTML`; `<html>` already carries `suppressHydrationWarning`.
  */
 
 import { PINNED_TEAM_KEY } from './pinned-team-script';

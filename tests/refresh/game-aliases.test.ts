@@ -30,22 +30,22 @@ async function load(sport: SportId) {
   const pages = new Set(games.map((g) => g.slug!));
   const rules = new Map((await config.redirects!()).map((r) => [r.source, r]));
   /** One answer of the servers for `/game/<path>`: the path it redirects to, or undefined when nothing does. */
-  const hop = (path: string): string | undefined => {
+  const hop = async (path: string): Promise<string | undefined> => {
     const rule = rules.get(`/game/${path}`);
     if (rule) {
       expect(rule.permanent, `next.config.ts ${rule.source}`).toBe(true);
       return rule.destination.slice('/game/'.length);
     }
-    const res = proxy(new NextRequest(`https://example.test/game/${path}`));
+    const res = await proxy(new NextRequest(`https://example.test/game/${path}`));
     const location = res.headers.get('location');
     if (location === null) return undefined;
     expect(res.status, `proxy.ts /game/${path}`).toBe(308);
     return new URL(location).pathname.slice('/game/'.length);
   };
-  const follow = (path: string): { end: string | undefined; hops: number } => {
+  const follow = async (path: string): Promise<{ end: string | undefined; hops: number }> => {
     for (let hops = 0, at = path; hops <= 3; hops++) {
       if (pages.has(at.replace(/\/opengraph-image$/, '')) && hops > 0) return { end: at, hops };
-      const next = hop(at);
+      const next = await hop(at);
       if (next === undefined) return { end: undefined, hops };
       at = next;
     }
@@ -82,7 +82,7 @@ describe.each(REFRESH_SPORTS)('%s: every old game URL leads to its game', (sport
       for (const segment of new Set([...official, ...(game.aliases ?? [])])) {
         if (segment === game.slug) continue;
         for (const suffix of ['', '/opengraph-image']) {
-          const { end, hops } = m.follow(`${segment}${suffix}`);
+          const { end, hops } = await m.follow(`${segment}${suffix}`);
           if (end !== `${game.slug}${suffix}`) wrong.push(`/game/${segment}${suffix} → ${end} (expected ${game.slug}${suffix})`);
           if (hops > 2) wrong.push(`/game/${segment}${suffix} takes ${hops} redirects`);
           if (hops === 2 && suffix === '') twoHops++;
@@ -96,7 +96,7 @@ describe.each(REFRESH_SPORTS)('%s: every old game URL leads to its game', (sport
 
   it('proxy.ts leaves everything else alone', async () => {
     const m = await load(sport);
-    const passes = (path: string) => m.proxy(new NextRequest(`https://example.test${path}`)).headers.get('location') === null;
+    const passes = async (path: string) => (await m.proxy(new NextRequest(`https://example.test${path}`))).headers.get('location') === null;
     const game = m.games.find((g) => (g.aliases ?? []).some((a) => m.urls.isLegacyGameParam(a)));
     // A snapshot none of whose games was published before slugs has no old id URL to try.
     if (!game) return;
@@ -112,10 +112,10 @@ describe.each(REFRESH_SPORTS)('%s: every old game URL leads to its game', (sport
       `/game/${alias}/twitter-image`,
       '/game',
     ]) {
-      expect(passes(path), path).toBe(true);
+      expect(await passes(path), path).toBe(true);
     }
     // The query string survives, and a GUID is found in either case.
-    const res = m.proxy(new NextRequest(`https://example.test/game/${alias}?utm_source=share&x=1`));
+    const res = await m.proxy(new NextRequest(`https://example.test/game/${alias}?utm_source=share&x=1`));
     expect(res.status).toBe(308);
     expect(new URL(res.headers.get('location')!).pathname + new URL(res.headers.get('location')!).search).toBe(`/game/${game.slug}?utm_source=share&x=1`);
     const guid = m.games.find((g) => (g.aliases ?? []).includes(g.contestId) && /^[0-9a-f-]{36}$/.test(g.contestId));

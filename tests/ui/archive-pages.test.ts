@@ -297,12 +297,12 @@ describe('surfacing', () => {
     expect(brighton).toContain('href="/tournaments/nitq-brighton/2026"');
   });
 
-  it('the More sheet has no row of its own for the archive, and the sitemap and the prerender gate list the pages', () => {
+  it('the More sheet has no row of its own for the archive, and the sitemap and the prerender gate list the pages', async () => {
     expect(MORE_LINKS.map((l) => l.href)).not.toContain('/club-results');
     expect(MORE_LINKS).toContainEqual({ href: '/tournaments', label: 'Tournaments' });
     expect(FIXED_PAGES).not.toContain('club-results');
     expect(FIXED_PAGES).toContain('tournaments');
-    const urls = sitemap().map((u) => new URL(u.url).pathname);
+    const urls = (await sitemap()).map((u) => new URL(u.url).pathname);
     expect(urls.filter((u) => u.startsWith('/club-results'))).toEqual([]);
     for (const e of [...editions, ...getRankingEditions().filter((r) => !['nitq-brighton-2027', 'nitq-collegeville-2027', 'nitq-ithaca-2027'].includes(r.id))]) {
       expect(urls).toContain(editionHref(e));

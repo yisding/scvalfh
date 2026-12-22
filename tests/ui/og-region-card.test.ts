@@ -170,7 +170,7 @@ describe('the two-region leaders card (components/metadata/og-region-card.tsx)',
       ['app/standings/opengraph-image.tsx', standings],
     ] as const) {
       expect(mod.size, name).toEqual({ width: 1200, height: 630 });
-      const response = mod.default();
+      const response = await mod.default();
       const png = decodePng(Buffer.from(await response.arrayBuffer()));
       expect([png.width, png.height], name).toEqual([1200, 630]);
     }

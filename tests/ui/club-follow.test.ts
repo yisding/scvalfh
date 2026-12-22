@@ -374,7 +374,7 @@ describe('the follow limits and the build’s head scripts', () => {
     expect(parseClubFollows(Array.from({ length: 60 }, (_, i) => `2025-26/t${i}`).join(' '))).toHaveLength(40);
   });
 
-  it('has no build with both the festival and the club league (app/layout.tsx carries one of the two head scripts)', async () => {
+  it('has no build with both the festival and the club league (the root layout carries one of the two head scripts)', async () => {
     try {
       for (const sport of ['field-hockey', 'soccer', 'basketball', 'volleyball', 'val-soccer'] as const) {
         stubBuild(sport);

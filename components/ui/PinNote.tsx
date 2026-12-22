@@ -5,7 +5,7 @@ import Link from 'next/link';
  *
  * The pin lives in localStorage and the pages are static, so the server cannot know which row is
  * the reader's team. Every row instead carries `data-team-slug` and this hidden note; the
- * pinned-team head script (components/prefs/pinned-team-script.ts, run from app/layout.tsx's
+ * pinned-team head script (components/prefs/pinned-team-script.ts, run from components/layout/RootShell.tsx's
  * `<head>`; then components/prefs/PinnedTeamMarks.tsx after a client navigation) sets
  * `[data-pinned]` on the matching row, and app/globals.css displays the note inside that row
  * only. The accent rule beside a pinned row is then never the only thing saying "this is your

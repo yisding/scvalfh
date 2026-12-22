@@ -152,7 +152,7 @@ export function hasHistory(leagueId: LeagueId): boolean {
 /**
  * The last day any of the archive's sources was read or checked (YYYY-MM-DD): the latest
  * `retrievedOn` of a league's sources or a section's bracket, or `checkedOn` of an unavailable
- * league. It is the /history/2025-26 sitemap `lastmod` (app/sitemap.ts): the archive is a finished
+ * league. It is the /history/2025-26 sitemap `lastmod` (components/metadata/sitemap-entries.ts): the archive is a finished
  * season, so it changes only when a maintainer rebuilds it, never with the twice-daily snapshot.
  */
 export function getHistoryLastChecked(): string {
