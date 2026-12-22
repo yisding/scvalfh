@@ -60,8 +60,8 @@ export interface RatedEvent {
   divisions: Readonly<Record<string, GameAge>>;
   /**
    * The divisions are separate competitions, so a name in two of one age group is two squads (JPOL's Elite and its
-   * region's, §68.3), and each is read with its division after its name. Elsewhere it is one team at two stages, as in
-   * the National Indoor Tournament's pools and tiers.
+   * region's, §68.3; the U-14 National Indoor Tournament's two waves, §69.1), and each is read with its division after
+   * its name. Elsewhere it is one team at two stages, as in the U-16 and U-19 tournament's pools and tiers.
    */
   separateDivisions?: true;
 }
@@ -128,7 +128,7 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
   { id: 'rcc-region-11-2026', source: 'archive', role: 'championship', divisions: { 'U-16 Girls': 'u16', 'U-19 Girls': 'u19' } },
   ...RCC_2026_IDS.map((id): RatedEvent => ({ id, source: 'ranking', role: 'championship', divisions: rccDivisions(id) })),
   // The 2026 National Indoor Tournament: U-14's two waves, and U-16's and U-19's pools and the tiers after them.
-  { id: 'nit-u14-2026', source: 'archive', role: 'indoor', divisions: { 'Wave 1': 'u14', 'Wave 2': 'u14' } },
+  { id: 'nit-u14-2026', source: 'archive', role: 'indoor', divisions: { 'Wave 1': 'u14', 'Wave 2': 'u14' }, separateDivisions: true },
   { id: 'nit-u16-2026', source: 'archive', role: 'indoor', divisions: { 'U-16 Girls': 'u16', 'U-16 Girls Tiers': 'u16' } },
   { id: 'nit-richmond-2026', source: 'archive', role: 'indoor', divisions: { 'U-19 Girls': 'u19', 'U-19 Girls Tiers': 'u19' } },
   { id: 'cal-cup-2026', source: 'archive', role: 'showcase', divisions: { 'U16 Girls': 'u16', 'U19 Womens': 'u19' } },

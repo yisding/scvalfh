@@ -14,6 +14,18 @@
       "what": "USA Field Hockey’s U-19 club rankings, December 2026"
     },
     {
+      "url": "https://usafieldhockey.com/news/2025/march/19/usa-field-hockey-releases-updated-national-club-rankings-following-2025-sunshine-showcase",
+      "what": "USA Field Hockey’s March 2025 rankings, with places at Shooting Star Thanksgiving: which club’s a bare \"Rise\" or \"STYX\" there is"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/news/2025/december/04/usa-field-hockey-releases-updated-national-club-rankings-following-2025-festival",
+      "what": "USA Field Hockey’s December 2025 rankings"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/news/2026/july/16/usa-field-hockey-releases-updated-national-club-rankings-following-2026-club-season",
+      "what": "USA Field Hockey’s July 2026 rankings"
+    },
+    {
       "url": "https://www.usafieldhockey.com/news/2024/october/01/2024-25-u-16-girls-nitq-site-assignments",
       "what": "USA Field Hockey’s 2024-25 U-16 qualifier assignments: each site’s clubs and how many teams each enters"
     },
@@ -415,6 +427,9 @@
       "slug": "bison",
       "name": "Bison Field Hockey Club",
       "state": "PA",
+      "usafh": [
+        "Bison Field Hockey Club"
+      ],
       "match": [
         "bison"
       ],
@@ -673,6 +688,31 @@
         {
           "url": "https://bullcityfieldhockey.com/location/",
           "quote": "Indoor Training Site: Brodie Gym, 20 Brodie Gym Dr. Durham, NC 27708"
+        }
+      ]
+    },
+    {
+      "slug": "bulldogs",
+      "name": "Bulldogs Field Hockey Club",
+      "ratingName": "Bulldogs",
+      "state": "CA",
+      "usafh": [
+        "Bulldogs Field Hockey Club"
+      ],
+      "match": [],
+      "note": "The one \"Bulldogs\" in USA Field Hockey’s rankings, which give it the flight 8 place the 2025 Sunshine Showcase’s \"Bulldogs\" took.",
+      "region": "Moorpark, Calif.",
+      "california": true,
+      "siteClub": "bulldogs",
+      "website": "https://www.bulldogshc.com/",
+      "evidence": [
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351954/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Rankings_-_December_2026.pdf",
+          "quote": "Bulldogs Field Hockey Club CA 23.00 U19F8 T3 46.00 23.00"
+        },
+        {
+          "url": "https://www.bulldogshc.com/",
+          "quote": "BULLDOGS FIELD HOCKEY CLUB Harris Family Field, Field Hockey Stadium 75W7+Q3 Moorpark California"
         }
       ]
     },
@@ -1170,6 +1210,9 @@
       "slug": "delta",
       "name": "DELTA",
       "state": "CT",
+      "usafh": [
+        "DELTA"
+      ],
       "match": [
         "delta"
       ],
@@ -1282,8 +1325,21 @@
         {
           "url": "https://dmvprimefh.com/",
           "quote": "DMV Prime Field Hockey Club provides experienced, comprehensive recruiting support"
+        },
+        {
+          "url": "https://www.dcurbanmom.com/jforum/posts/list/1225/1115472.page",
+          "quote": "DMV Prime is not a rebrand of Husel of Jackals. It is a new club by former Jackal's coaches looking to create a competitive team."
+        },
+        {
+          "url": "https://www.dcurbanmom.com/jforum/posts/list/1225/1115472.page",
+          "quote": "Sounds like it may be organized by the person who founded the Jackals."
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351951/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Rankings_-_December_2026.pdf",
+          "quote": "DMV Prime MD 50.0 R7 10th 50.0 50.0"
         }
-      ]
+      ],
+      "note": "A new club of 2025, founded by Jackals’ founder and coaches after The St. James took that club over; not Jackals renamed (the owner, 2026-12-22). USA Field Hockey’s July 2026 U-14 and U-19 rankings moved Jackals’ earlier places to it; its U-16 rankings still list the two apart."
     },
     {
       "slug": "doral",
@@ -1510,6 +1566,9 @@
       "slug": "evolution",
       "name": "Evolution",
       "state": "MA",
+      "usafh": [
+        "Evolution Massachusetts FHC"
+      ],
       "match": [
         "evolution"
       ],
@@ -1804,6 +1863,9 @@
       "slug": "fsc",
       "name": "FSC",
       "state": "PA",
+      "usafh": [
+        "FSC"
+      ],
       "match": [
         "fsc"
       ],
@@ -2004,10 +2066,20 @@
     {
       "slug": "hb-field-hockey",
       "name": "HB Field Hockey",
+      "state": "CA",
+      "usafh": [
+        "HB Field Hockey Sharks"
+      ],
       "match": [
         "hb field hockey"
       ],
-      "note": "No page of its own was found (searched 2026-12-21), so it has no state."
+      "note": "No page of its own was found (searched 2026-12-21); its state is USA Field Hockey’s U-16 rankings’.",
+      "evidence": [
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351951/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Rankings_-_December_2026.pdf",
+          "quote": "HB Field Hockey Sharks CA 22.0"
+        }
+      ]
     },
     {
       "slug": "hereford",
@@ -2085,10 +2157,32 @@
     {
       "slug": "highland",
       "name": "Highland Field Hockey",
+      "state": "Canada",
       "match": [
         "highland"
       ],
-      "note": "No page of its own was found (searched 2026-12-21), so it has no state."
+      "note": "Highland Kelpies Field Hockey, an Ontario club that calls itself Highland Field Hockey: USA Field Hockey’s club finder gives that website for its member club Highland Field Hockey, with a map point in Ontario (its state field reads Oklahoma).",
+      "region": "Brampton, Ontario",
+      "website": "https://highlandkelpiesfieldhockey.ca/",
+      "description": "Ontario club offering training programs and tournament play for athletes of all skill levels, from beginners to elite players.",
+      "evidence": [
+        {
+          "url": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Highland&l=&d=",
+          "quote": "\"name\":\"Highland Field Hockey\" … \"geolocation\":{\"lng\":\"-79.6857128\",\"lat\":\"43.4264171\"} … {\"title\":\"Website\",\"value\":\"highlandkelpiesfieldhockey.com\"}"
+        },
+        {
+          "url": "https://www.fieldhockeyontario.com/clubs",
+          "quote": "Highland Kelpies Field Hockey - Brampton, ON"
+        },
+        {
+          "url": "https://highlandkelpiesfieldhockey.ca/",
+          "quote": "Highland Field Hockey offers a variety of training programs and tournament play opportunities to develop your skills, boost your confidence and help you reach your athletic dreams and goals. From beginners to elite players"
+        },
+        {
+          "url": "https://highlandkelpiesfieldhockey.ca/",
+          "quote": "A team environment where athletes of all skill levels can come and develop to their full potential!"
+        }
+      ]
     },
     {
       "slug": "horizon",
@@ -2246,6 +2340,9 @@
       "slug": "husel",
       "name": "HUSEL Field Hockey",
       "state": "VA",
+      "usafh": [
+        "HUSEL"
+      ],
       "match": [
         "husel"
       ],
@@ -2371,21 +2468,6 @@
       ]
     },
     {
-      "slug": "jackals",
-      "name": "Jackals",
-      "state": "MD",
-      "match": [
-        "jackals"
-      ],
-      "region": "Maryland",
-      "evidence": [
-        {
-          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
-          "quote": "Jackals Midnight Jackals MD"
-        }
-      ]
-    },
-    {
       "slug": "james-vick-dragons",
       "name": "James Vick Foundation Dragons",
       "state": "CT",
@@ -2496,7 +2578,7 @@
       "match": [
         "knights"
       ],
-      "note": "Not Mid-Jersey Knights. The club's site calls it both \"San Marcos Knights Field Hockey Club\" and \"Knights FHC\"; it names no town beyond that, and does not say how it stands to San Marcos High School's team, also the Knights.",
+      "note": "Not Mid-Jersey Knights. The club's site calls it both \"San Marcos Knights Field Hockey Club\" and \"Knights FHC\"; it names no town beyond that, and does not say how it stands to San Marcos High School's team, also the Knights. The \"Knights FHC\" of the 2025 Sunshine Showcase’s U-19 is this club’s, by its own post and USA Field Hockey’s rankings.",
       "region": "San Marcos, Calif.",
       "california": true,
       "siteClub": "knights-fhc",
@@ -2509,6 +2591,14 @@
         {
           "url": "https://knightsfieldhockeyclub.com/about",
           "quote": "ABOUT KNIGHTS FHC GIRLS FIELD HOCKEY"
+        },
+        {
+          "url": "https://www.instagram.com/knights_fhc/",
+          "quote": "Good luck to our U19 team who traveled to Orlando to play in the Sunshine Showcase"
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351954/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Rankings_-_December_2026.pdf",
+          "quote": "Knights FHC CA 12.00 U19F10 T5 24.00 12.00"
         }
       ]
     },
@@ -2726,6 +2816,9 @@
       "slug": "maine-rapids",
       "name": "Maine Rapids",
       "state": "ME",
+      "usafh": [
+        "Maine Rapids"
+      ],
       "match": [
         "maine rapids"
       ]
@@ -2744,6 +2837,7 @@
       "match": [
         "maine styx"
       ],
+      "note": "Calls itself STYX on its own site. A team printed \"STYX\" is its, where it was checked (teams): High Styx and Firestyx write their names out.",
       "region": "Maine",
       "website": "https://www.mainestyx.com/",
       "evidence": [
@@ -2758,6 +2852,18 @@
         {
           "url": "https://www.mainestyx.com/abouttheclub",
           "quote": "MAINE STYX Field Hockey's home base is out of Portland Maine but offers programs in pockets all across Maine."
+        },
+        {
+          "url": "https://www.mainestyx.com/abouttheclub",
+          "quote": "STYX is a year round field hockey club."
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398257/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Updated_Rankings_March_2025.pdf",
+          "quote": "MAINE STYX ME 170.00 U19D 5 79.00 79.00 R3 15th 50 50 U19E 3 82.00 41.00"
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398256/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Updated_Rankings_March_2025.pdf",
+          "quote": "MAINE STYX ME 70.0 U16K 2 70.0 70.0 R3 11th*"
         }
       ]
     },
@@ -2899,6 +3005,9 @@
       "slug": "meerkats",
       "name": "Meerkats",
       "state": "FL",
+      "usafh": [
+        "Meerkats"
+      ],
       "match": [
         "meerkats"
       ],
@@ -3656,12 +3765,22 @@
       "match": [
         "peak colorado"
       ],
+      "note": "Not Peak FH (Vt.).",
       "region": "Colorado Springs, Colo.",
       "website": "https://www.peakfieldhockey.com/",
+      "description": "A USA Field Hockey club in Colorado Springs that introduces athletes to the sport and offers skills training, clinics and travel play.",
       "evidence": [
         {
           "url": "https://www.peakfieldhockey.com/",
           "quote": "COLORADO SPRINGS, COLORADO"
+        },
+        {
+          "url": "https://www.peakfieldhockey.com/about-us",
+          "quote": "Peak Field Hockey is passionate about growing the game of field hockey in Colorado Springs An official club of USA field hockey focused on: introducing athletes to the sport"
+        },
+        {
+          "url": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Peak&l=&d=",
+          "quote": "\"name\":\"Peak Field Hockey (239105)\" … {\"title\":\"State\",\"value\":\"Colorado\"}"
         }
       ]
     },
@@ -3676,22 +3795,15 @@
         "peak fh",
         "peak"
       ],
-      "note": "Not Peak Colorado.",
-      "region": "Colorado Springs, Colo.",
-      "website": "https://www.peakfieldhockey.com/",
-      "description": "A USA Field Hockey club in Colorado Springs that introduces athletes to the sport and offers skills training, clinics and travel play.",
+      "note": "Not Peak Colorado: USA Field Hockey’s club finder registers Peak FH (239707, New Hampshire) and Peak Field Hockey (239105, Colorado Springs) apart. Its rankings list Peak FH in Vermont, with the Festivals of 2024 and 2025 and Region 3. No page of its own was found (searched 2026-12-22).",
       "evidence": [
         {
-          "url": "https://www.peakfieldhockey.com/",
-          "quote": "2024 USA FIELD HOCKEY BESSANT GROW THE GAME GRANTEE COLORADO SPRINGS, COLORADO"
+          "url": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Peak&l=&d=",
+          "quote": "\"name\":\"Peak FH (239707)\" … {\"title\":\"State\",\"value\":\"New Hampshire\"}"
         },
         {
-          "url": "https://www.peakfieldhockey.com/about-us",
-          "quote": "Peak Field Hockey is passionate about growing the game of field hockey in Colorado Springs An official club of USA field hockey focused on: introducing athletes to the sport"
-        },
-        {
-          "url": "https://www.peakfieldhockey.com/",
-          "quote": "Peak Field Hockey"
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351954/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Rankings_-_December_2026.pdf",
+          "quote": "Peak FH VT 73.00 U19W 4 96.00 48.00 R3 13th 50.00 25.00"
         }
       ]
     },
@@ -4257,28 +4369,44 @@
       ]
     },
     {
-      "slug": "rise",
-      "name": "Rise",
-      "state": "VA",
-      "match": [],
-      "region": "Virginia",
-      "evidence": [
-        {
-          "url": "https://jph.altiusrt.com/matches/10338",
-          "quote": "2025 Region 8: South U16 JPOL U16s Rise Up FHC 4 - 0 Official ' Relentless FHC"
-        },
-        {
-          "url": "https://jph.altiusrt.com/matches/10338",
-          "quote": "RISE v RFHC"
-        }
-      ]
-    },
-    {
       "slug": "rise-field-hockey",
       "name": "Rise Field Hockey",
+      "aliases": [
+        "rise"
+      ],
       "state": "IL",
-      "match": [],
-      "note": "Not Rise Up FHC (N.C.), nor the \"Rise\" of Shooting Star (the club rise), which no page ties to either."
+      "usafh": [
+        "Rise Field Hockey"
+      ],
+      "match": [
+        "rise field hockey"
+      ],
+      "note": "Not Rise Up FHC (S.C.), which plays Shooting Star's same U-19 division under its own name. A bare \"Rise\" is tied where it was checked (teams).",
+      "region": "Evanston, Oak Park and Glen Ellyn, Ill.",
+      "website": "https://www.risefieldhockey.com/",
+      "description": "Illinois club offering seasonal programs for grades K to 8 at local sites in Evanston, Oak Park and Glen Ellyn.",
+      "evidence": [
+        {
+          "url": "https://www.risefieldhockey.com/",
+          "quote": "RISE Field Hockey is excited to offer several programs for athletes in grades K - 8th this winter season, including our Youth Skill Programs at our local sites."
+        },
+        {
+          "url": "https://www.risefieldhockey.com/",
+          "quote": "Registration is now open for our early 2027 programs in Evanston , Oak Park , and Glen Ellyn ."
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398257/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Updated_Rankings_March_2025.pdf",
+          "quote": "Rise Field Hockey IL 161.50 U19G 2 79.00 79.00 U19C 4 85.00 42.50 R10 6th 80 40"
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398256/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Updated_Rankings_March_2025.pdf",
+          "quote": "Rise Field Hockey IL 249.5 U16F11 1 20.0 20.0 U16E 6 73.0 73.0 R10 6th 80.0 80.00 U16E 6 73.0 36.50"
+        },
+        {
+          "url": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Rise&l=&d=",
+          "quote": "Rise Field Hockey (235780)"
+        }
+      ]
     },
     {
       "slug": "rise-up",
@@ -4286,23 +4414,23 @@
       "aliases": [
         "rise-up-fhc"
       ],
-      "state": "NC",
+      "state": "SC",
       "usafh": [
         "Rise Up FHC"
       ],
       "match": [
         "rise up"
       ],
-      "note": "USA Field Hockey lists Rise Up under North Carolina at U-16 and South Carolina at U-19.",
-      "region": "Virginia",
+      "note": "USA Field Hockey’s club finder registers Rise Up FHC in South Carolina, as its rankings do at U-19; at U-16 they print North Carolina.",
+      "region": "South Carolina",
       "evidence": [
         {
-          "url": "https://jph.altiusrt.com/matches/10338",
-          "quote": "2025 Region 8: South U16 JPOL U16s Rise Up FHC 4 - 0 Official ' Relentless FHC"
+          "url": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Rise&l=&d=",
+          "quote": "\"name\":\"Rise Up FHC (239577)\" … {\"title\":\"State\",\"value\":\"South Carolina\"}"
         },
         {
           "url": "https://jph.altiusrt.com/matches/10338",
-          "quote": "2026 Region 8: South U16 JPOL U16 Womens JPH - Outdoor 25 Apr 2026 13:00 RISE v RFHC16"
+          "quote": "2025 Region 8: South U16 JPOL U16s Rise Up FHC 4 - 0 Official ' Relentless FHC"
         }
       ]
     },
@@ -4883,18 +5011,38 @@
     {
       "slug": "st-james",
       "name": "St James FHC",
+      "aliases": [
+        "jackals"
+      ],
       "state": "VA",
+      "usafh": [
+        "Jackals"
+      ],
       "match": [
         "st james",
         "st. james",
-        "the st. james"
+        "the st. james",
+        "jackals"
       ],
+      "note": "Jackals until 2025: The St. James took the club over and renamed it (the owner, 2026-12-22; its Instagram profile, thestj_fieldhockey, says it was formerly Jackals). USA Field Hockey’s December 2026 U-16 rankings still print Jackals, Md.",
       "region": "Springfield, Va.",
       "website": "https://sports.thestjames.com/field-hockey/",
       "evidence": [
         {
           "url": "https://sports.thestjames.com/field-hockey/",
           "quote": "The Premier Destination for Field Hockey in Springfield, VA"
+        },
+        {
+          "url": "https://www.dcurbanmom.com/jforum/posts/list/1225/1115472.page",
+          "quote": "I noticed they're rebranding to St.James rather than using the Jackals name."
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351951/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Rankings_-_December_2026.pdf",
+          "quote": "Jackals MD 36.0"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Jackals Midnight Jackals MD"
         }
       ]
     },
@@ -4973,7 +5121,7 @@
         "strikers",
         "striker stars"
       ],
-      "note": "USA Field Hockey gives Strikers Field Hockey the Region 3 places and the Sunshine 2026 flights \"Strikers\" took; the two Shooting Star \"Strikers\" teams no page ties to it are left out (teams). At Ithaca’s 2026-27 qualifier both \"Strikers\" teams are its: its own page congratulates its U-19s on qualifying that day, and Souderton Strikers write \"Souderton\".",
+      "note": "USA Field Hockey gives Strikers Field Hockey the Region 3 places and the Sunshine 2026 flights \"Strikers\" took. At Shooting Star too a bare \"Strikers\" is its: Souderton Strikers play the same tournament as \"Souderton Strikers\", in 2026 in the same U-19 division, as they did in 2019. At Ithaca’s 2026-27 qualifier both \"Strikers\" teams are its: its own page congratulates its U-19s on qualifying that day.",
       "region": "Stow, Mass.",
       "website": "https://strikersfieldhockey.com/",
       "evidence": [
@@ -5170,7 +5318,8 @@
       "name": "TC Shore Field Hockey",
       "state": "MD",
       "usafh": [
-        "TC Shore Field Hockey"
+        "TC Shore Field Hockey",
+        "Shore Field Hockey"
       ],
       "match": [
         "tc shore"
@@ -5855,68 +6004,85 @@
   ],
   "teams": [
     {
-      "name": "Knights FHC",
-      "club": "mid-jersey-knights",
-      "note": "Sunshine Showcase 2025 U-19 (January, Florida): Mid-Jersey Knights' site is knightsfhc.com, its U-16 team (\"Mid-Jersey Knights\") played the same event, and it plays the winter national events every year (NIT, Sunshine, Winter Escape); the California Knights' only games held are the Cal Cup's, in May. Owner's call, 2026-12-21: \"that one team is probably the mid Jersey Knights\"."
-    },
-    {
       "name": "Lightning Black",
       "club": null,
+      "events": [
+        "cal-cup-2026"
+      ],
       "note": "Cal Cup 2026 U-16: no page says whose."
     },
     {
       "name": "AIM",
       "club": null,
+      "events": [
+        "shootingstar-2025"
+      ],
       "note": "Shooting Star 2025 U-19: Aim FH's teams there are \"Aim Orange\"; no page says whether \"AIM\" is Aim FH's or AIM Athletes'."
-    },
-    {
-      "name": "Strikers U16",
-      "club": null,
-      "note": "Shooting Star 2025: no page ties it to Strikers Field Hockey (Mass.); Souderton Strikers (Pa.) also play."
-    },
-    {
-      "name": "Strikers U19",
-      "club": null,
-      "note": "Shooting Star 2026: as \"Strikers U16\"."
     },
     {
       "name": "Rye Knots*",
       "club": null,
+      "events": [
+        "shootingstar-2025"
+      ],
       "note": "Shooting Star 2025: no page says whose."
     },
     {
       "name": "Breakaway Recruit - Empower",
       "club": null,
+      "events": [
+        "shootingstar-2026"
+      ],
       "note": "Shooting Star 2026: a recruiting team with Empower's name; no page says whose players it had."
     },
     {
       "name": "Rise U19",
-      "club": null,
-      "note": "Shooting Star 2026: Rise Field Hockey (Ill.) and Rise Up FHC (N.C.) both play; no page says whose."
+      "club": "rise-field-hockey",
+      "events": [
+        "shootingstar-2026",
+        "winter-escape-2025"
+      ],
+      "note": "Shooting Star 2026 and Winter Escape 2025 (January): USA Field Hockey’s March 2025 rankings give Rise Field Hockey (Ill.) the Shooting Star places of 2023 and 2024 at this age; Rise Up FHC plays the same division under its own name."
     },
     {
       "name": "Rise u19",
-      "club": null,
-      "note": "Shooting Star 2025: as \"Rise U19\"."
+      "club": "rise-field-hockey",
+      "events": [
+        "shootingstar-2025",
+        "winter-escape-2026"
+      ],
+      "note": "Shooting Star 2025 and Winter Escape 2026 (January): as \"Rise U19\"; the 2027 Winter Escape prints \"Rise Field Hockey\"."
     },
     {
       "name": "STYX 16",
-      "club": null,
-      "note": "Shooting Star 2026: High Styx (Pa.), Maine Styx and Firestyx all play; no page says whose."
+      "club": "maine-styx",
+      "events": [
+        "shootingstar-2026"
+      ],
+      "note": "Shooting Star 2026: High Styx and Firestyx write their names out, High Styx in the same division; Maine Styx’s site calls the club STYX, and USA Field Hockey’s March 2025 rankings give MAINE STYX Shooting Star places at U-14, U-16 and U-19 in 2024."
     },
     {
       "name": "STYX 19",
-      "club": null,
+      "club": "maine-styx",
+      "events": [
+        "shootingstar-2026"
+      ],
       "note": "Shooting Star 2026: as \"STYX 16\"."
     },
     {
       "name": "STYX u16",
-      "club": null,
+      "club": "maine-styx",
+      "events": [
+        "shootingstar-2025"
+      ],
       "note": "Shooting Star 2025: as \"STYX 16\"."
     },
     {
       "name": "STYX u19",
-      "club": null,
+      "club": "maine-styx",
+      "events": [
+        "shootingstar-2025"
+      ],
       "note": "Shooting Star 2025: as \"STYX 16\"."
     },
     {
@@ -6054,17 +6220,26 @@
     },
     {
       "name": "Bulldogs",
-      "club": null,
-      "note": "Sunshine 2025 U-19: no page says whose."
+      "club": "bulldogs",
+      "events": [
+        "sunshine-showcase-2025"
+      ],
+      "note": "Sunshine 2025 U-19: USA Field Hockey’s rankings give Bulldogs Field Hockey Club (Calif.) this team’s place, tied third in flight 8."
     },
     {
       "name": "College Connection*",
       "club": null,
+      "events": [
+        "national-hockey-festival-2024"
+      ],
       "note": "Festival 2024 U-16: a showcase team, no page says whose."
     },
     {
       "name": "Elite",
       "club": null,
+      "events": [
+        "nitq-downingtown-2026"
+      ],
       "note": "Downingtown NITQ 2026 U-19: ELITE FHC and Elite H both play qualifiers; no page says whose."
     },
     {
@@ -6127,7 +6302,12 @@
     {
       "name": "Storm",
       "club": null,
-      "note": "Brighton NITQ 2025 U-16: no page says whose."
+      "events": [
+        "winter-escape-2026",
+        "nitq-brighton-2025",
+        "winter-escape-2025"
+      ],
+      "note": "No page says whose: Cleveland is the club one team short at Brighton’s 2025 U-16 qualifier, but nothing says it names a team Storm, and ST Storm (N.Y.) writes its name out."
     },
     {
       "name": "Surge Orange",
@@ -6226,21 +6406,33 @@
     {
       "name": "Hockey Rocks Gold",
       "club": null,
+      "events": [
+        "nif-2025"
+      ],
       "note": "NIF 2025 U-16: Saints FHC's teams play as \"Saints Hockey Rocks\", but no page says whether a bare \"Hockey Rocks\" is Saints'."
     },
     {
       "name": "Hockey Rocks",
       "club": null,
+      "events": [
+        "nif-2026"
+      ],
       "note": "NIF 2026 U-19: as \"Hockey Rocks Gold\"; \"Saints Hockey Rocks\" plays the same division as a team of its own."
     },
     {
       "name": "STORM U16",
       "club": null,
+      "events": [
+        "nif-2026"
+      ],
       "note": "NIF 2026 U-16: as \"Storm\"; no page says whose."
     },
     {
       "name": "STORM U19",
       "club": null,
+      "events": [
+        "nif-2026"
+      ],
       "note": "NIF 2026 U-19: as \"STORM U16\"."
     },
     {
@@ -6287,17 +6479,26 @@
     },
     {
       "name": "STYX",
-      "club": null,
+      "club": "maine-styx",
+      "events": [
+        "winter-escape-2026"
+      ],
       "note": "Winter Escape 2026: as \"STYX 16\"."
     },
     {
       "name": "TEAM YOLO 1",
       "club": null,
+      "events": [
+        "winter-escape-2026"
+      ],
       "note": "Winter Escape 2026: no page says whose."
     },
     {
       "name": "TEAM YOLO 2",
       "club": null,
+      "events": [
+        "winter-escape-2026"
+      ],
       "note": "Winter Escape 2026: as \"TEAM YOLO 1\"."
     },
     {
@@ -6307,27 +6508,42 @@
     },
     {
       "name": "Rise U16",
-      "club": null,
-      "note": "Winter Escape 2025: as \"Rise U19\"."
+      "club": "rise-field-hockey",
+      "events": [
+        "winter-escape-2025"
+      ],
+      "note": "Winter Escape 2025 (January): as \"Rise U19\", whose club had U-16 and U-19 teams at Shooting Star seven weeks before."
     },
     {
       "name": "STYX Green",
-      "club": null,
+      "club": "maine-styx",
+      "events": [
+        "winter-escape-2025"
+      ],
       "note": "Winter Escape 2025: as \"STYX 16\"."
     },
     {
       "name": "STYX White",
-      "club": null,
+      "club": "maine-styx",
+      "events": [
+        "winter-escape-2025"
+      ],
       "note": "Winter Escape 2025: as \"STYX 16\"."
     },
     {
       "name": "NFHCA House Team 1",
       "club": null,
+      "events": [
+        "winter-escape-2025"
+      ],
       "note": "Winter Escape 2025: the organizer’s own team, no club’s."
     },
     {
       "name": "NFHCA House Team 2",
       "club": null,
+      "events": [
+        "winter-escape-2025"
+      ],
       "note": "Winter Escape 2025: as \"NFHCA House Team 1\"."
     }
   ],
@@ -6493,7 +6709,7 @@
         "raiders",
         "red-knots",
         "relentless",
-        "rise",
+        "rise-field-hockey",
         "rise-up",
         "rye-fha",
         "saints-fhc",
@@ -6549,7 +6765,7 @@
             "next level u19 (pa)"
           ]
         },
-        "rise": {
+        "rise-field-hockey": {
           "match": [
             "rise"
           ]
@@ -6785,7 +7001,7 @@
         "ppa",
         "premier-fhc",
         "relentless",
-        "rise",
+        "rise-field-hockey",
         "rny",
         "rocky-mountain",
         "rush-devils",
@@ -6823,7 +7039,7 @@
           "website": null,
           "description": null
         },
-        "rise": {
+        "rise-field-hockey": {
           "match": [
             "rise"
           ]
