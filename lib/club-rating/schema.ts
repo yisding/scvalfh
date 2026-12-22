@@ -59,11 +59,16 @@ export const RatedClubSchema = z.object({
    * predicts a showcase or indoor game, where the club need not bring its best (§53.4).
    */
   effect: rating,
-  /** The most teams the club fielded at one event of the age group this season (§60). */
-  depth: z.number().int().min(1),
-  /** The middle 80% of the club's rank over resampled games: [10th percentile, 90th]. */
+  /** The club's depth in outdoor teams (§60, §64.2): its `fielded.outdoor`, or `indoorTeam` of its `fielded.indoor`, whichever is more; at least 1. */
+  depth: z.number().min(1),
+  /** The most teams the club fielded at one outdoor and at one indoor event of the age group this season, championships apart. */
+  fielded: z.object({ outdoor: z.number().int().min(0), indoor: z.number().int().min(0) }),
+  /**
+   * The middle 80% of the club's rank, [10th percentile, 90th], over draws of every club's strength as unsure as the
+   * season's games and last season's leave it (§64.3).
+   */
   range: z.tuple([rank, rank]),
-  /** The share of resamplings that put the club in the published top. */
+  /** The share of those draws that put the club in the published top. */
   pTop: z.number().min(0).max(1),
   games: z.number().int().min(1),
   events: z.array(slugId).min(1),
@@ -105,8 +110,12 @@ export const RatingFileSchema = z.object({
     priorShrink: z.record(z.enum(RATING_AGE_KEYS), z.number()),
     minGames: z.number().int(),
     depthSpread: z.number(),
+    indoorTeam: z.number(),
     lambdaTeam: z.number(),
-    resamples: z.number().int().min(1),
+    strengthVar: z.number(),
+    gameVar: z.object({ outdoor: z.number(), indoor: z.number(), festival: z.number() }),
+    drawMargin: z.number(),
+    draws: z.number().int().min(1),
     seed: z.number().int(),
   }),
   ages: z.object({ u14: RatedAgeSchema, u16: RatedAgeSchema, u19: RatedAgeSchema }),

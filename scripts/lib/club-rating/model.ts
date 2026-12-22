@@ -17,14 +17,19 @@
  *   program, shared by a club's three age groups, is pulled toward 0 with weight `lambdaProgram`; the age-group effect
  *   toward its prior (last season's, aged up: priorFrom) with `lambdaClub`, or toward 0, an average club, for a club last
  *   season did not see; the side's deviation toward 0 with `lambdaSide`. A team no club claims has no program.
- * - **Depth** (§60): a club's championship side is the best of its teams, so its deviation is pulled not toward 0 but
- *   toward `depthSpread` × the expected largest of k standard normal draws (expectedBest), k the most teams the club
- *   fielded at one event of the age group that season. A club seen with one team at a time has no lift.
+ * - **Depth** (§60, §64.2): a club's championship side is the best of its teams, so its deviation is pulled not toward 0
+ *   but toward `depthSpread` × the expected largest of k standard normal draws (expectedBest), k the club's depth: the
+ *   most teams it fielded at one outdoor event of the age group that season, or `indoorTeam` of the most it fielded at
+ *   one indoor event, whichever is more (an indoor squad is smaller). A club seen with one team at a time has no lift.
  * - **A club's effect** at an age group is program + age-group effect, its teams' average level: what predicts a
  *   showcase or indoor game, where the club need not bring its best (§53.4). **A club's rating** is its championship
  *   side's strength (USA Field Hockey counts a club's best team), or, until that side has played, the strength its depth
  *   expects of it (effect + lift): what predicts a championship game and what ranks clubs.
- * - **Ranges** come from resampling each event's games with replacement and refitting (resampleRanks).
+ * - **How sure it is** (§64.3): the pulls are a prior, so the fit is the middle of a distribution over every strength at
+ *   once, with covariance `strengthVar` × the inverse of the normal equations. Rank ranges are ranks in draws from it
+ *   (drawRanks): a club with few games, or one starting from last season alone, is as unsure as it should be.
+ * - **Odds** (§64.4): a game's margin is normal around the difference of the two strengths, with the variance of that
+ *   difference plus the game's own (`gameVar`); within `drawMargin` goals of level is a draw (gameOdds).
  *
  * The normal equations are solved by conjugate gradients (solveNormal): a season holds thousands of sides, too many for
  * a dense solve two hundred times over.
@@ -50,19 +55,44 @@ export interface RatingParams {
   minGames: number;
   /** The spread of a club's teams around its effect, in goals: what a club's depth lifts its championship side by (§60). */
   depthSpread: number;
+  /** What one indoor team counts for in a club's depth, against an outdoor team's 1 (§64.2). */
+  indoorTeam: number;
   /** The pull toward 0 of a named team's own level, shared by its sides at every event of a surface (§61); 0 for no such term. */
   lambdaTeam: number;
+  /** The variance of a strength per unit of the normal equations' inverse, in goals squared (§64.3). */
+  strengthVar: number;
+  /** A game's own variance, in goals squared, whatever the two strengths (§64.4). */
+  gameVar: { outdoor: number; indoor: number; festival: number };
+  /** A margin this near level, in goals, is a draw (§64.4). */
+  drawMargin: number;
 }
 
 /** EXPECTED_BEST[k]: the expected largest of k standard normal draws. */
 const EXPECTED_BEST = [0, 0, 0.564, 0.846, 1.029, 1.163, 1.267, 1.352, 1.424, 1.485, 1.539, 1.586, 1.629];
 
-/** How far above a club's average team its best of `depth` teams is expected to be, in spreads (§60): 0 for one team. */
+/**
+ * How far above a club's average team its best of `depth` teams is expected to be, in spreads (§60): 0 for one team. A
+ * depth between two whole numbers (indoor teams count for less than one, §64.2) is read between their values.
+ */
 export function expectedBest(depth: number): number {
-  return EXPECTED_BEST[Math.min(EXPECTED_BEST.length - 1, Math.max(1, Math.floor(depth)))]!;
+  const k = Math.min(EXPECTED_BEST.length - 1, Math.max(1, depth));
+  const below = Math.floor(k);
+  const at = EXPECTED_BEST[below]!;
+  return k === below ? at : at + (k - below) * (EXPECTED_BEST[below + 1]! - at);
 }
 
-/** Chosen on 2024-25 to 2026-27 by the forward-chain test (§53, §60): each event predicted from the games before it. */
+/** The most teams a club fielded at one event of the age group, outdoors and indoors (championship sides apart). */
+export interface Fielded {
+  outdoor: number;
+  indoor: number;
+}
+
+/** A club's depth in outdoor teams (§64.2): its outdoor teams, or its indoor ones at `indoorTeam` each, whichever is more; at least 1. */
+export function depthOf(fielded: Fielded | undefined, p: RatingParams): number {
+  return Math.max(1, fielded?.outdoor ?? 0, p.indoorTeam * (fielded?.indoor ?? 0));
+}
+
+/** Chosen on 2024-25 to 2026-27 by the forward-chain test (§53, §60, §64): each event predicted from the games before it. */
 export const DEFAULT_PARAMS: RatingParams = {
   cap: 5,
   lambdaProgram: 3,
@@ -72,8 +102,12 @@ export const DEFAULT_PARAMS: RatingParams = {
   festivalWeight: 0.25,
   priorShrink: { u14: 1, u16: 1, u19: 1 },
   minGames: 4,
-  depthSpread: 2,
+  depthSpread: 3,
+  indoorTeam: 0.6,
   lambdaTeam: 1,
+  strengthVar: 1,
+  gameVar: { outdoor: 3.1, indoor: 4.7, festival: 27 },
+  drawMargin: 0.4,
 };
 
 export interface SideKey {
@@ -87,6 +121,8 @@ export interface SideKey {
   attached: boolean;
   /** The named team the side is one outing of (§61): club, age group, surface and name; null for a championship side or a team no club claims. */
   team: string | null;
+  /** Where the club's team played, for its depth; null for a championship side or a team no club claims. */
+  surface: 'outdoor' | 'indoor' | null;
 }
 
 /** A game's weight in the fit: an outdoor game's 1, or the indoor or festival weight (§53.2, §55.3). */
@@ -106,11 +142,11 @@ export function sideOf(game: RatedGame, team: string, resolver: Resolver): SideK
   const name = team.trim().toLowerCase();
   if (club === null) {
     const key = `team:${game.event}:${age}:${name}`;
-    return { club: key, age, side: key, event: game.event, attached: false, team: null };
+    return { club: key, age, side: key, event: game.event, attached: false, team: null, surface: null };
   }
-  if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true, team: null };
+  if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true, team: null, surface: null };
   const surface = game.role === 'showcase' ? 'outdoor' : 'indoor';
-  return { club, age, side: `${club}|${age}|${game.event}|${name}`, event: game.event, attached: true, team: `${club}|${age}|${surface}|${name}` };
+  return { club, age, side: `${club}|${age}|${game.event}|${name}`, event: game.event, attached: true, team: `${club}|${age}|${surface}|${name}`, surface };
 }
 
 export interface SideResult {
@@ -131,8 +167,9 @@ export interface ClubResult {
   effect: number;
   /** The championship side's strength, or the strength the club's depth expects of it (§60); a team no club claims, its own. */
   rating: number;
-  /** The most teams the club fielded at one event of the age group (1 when only its championship side played). */
+  /** The club's depth in outdoor teams (depthOf): 1 when only its championship side played. */
   depth: number;
+  fielded: Fielded;
   /** Each named team's own level (§61), by SideKey.team: what a later outing of the team starts from. */
   teams: Map<string, number>;
   games: number;
@@ -163,7 +200,7 @@ interface Row {
 interface Design {
   programs: string[];
   /** `${club}|${age}` → the most teams the club fielded at one event (championship sides apart). */
-  depth: Map<string, number>;
+  fielded: Map<string, Fielded>;
   /** SideKey.team values, when lambdaTeam is set. */
   teams: string[];
   /** `${club}|${age}`. */
@@ -234,16 +271,18 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
     const kept = [...v].filter(([, c]) => c !== 0);
     return { idx: Int32Array.from(kept.map(([i]) => i)), coef: Float64Array.from(kept.map(([, c]) => c)), y, w };
   });
-  const fielded = new Map<string, number>();
-  const depth = new Map<string, number>();
+  const atEvent = new Map<string, number>();
+  const fielded = new Map<string, Fielded>();
   for (const s of sides) {
-    if (!s.attached || s.event === null) continue;
+    if (s.surface === null) continue;
     const ca = clubAgeKey(s.club, s.age);
-    const k = (fielded.get(`${ca}|${s.event}`) ?? 0) + 1;
-    fielded.set(`${ca}|${s.event}`, k);
-    depth.set(ca, Math.max(depth.get(ca) ?? 1, k));
+    const k = (atEvent.get(`${ca}|${s.event}`) ?? 0) + 1;
+    atEvent.set(`${ca}|${s.event}`, k);
+    if (!fielded.has(ca)) fielded.set(ca, { outdoor: 0, indoor: 0 });
+    const f = fielded.get(ca)!;
+    f[s.surface] = Math.max(f[s.surface], k);
   }
-  return { programs: [...programIndex.keys()], depth, teams: [...teamIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, eventsOf };
+  return { programs: [...programIndex.keys()], fielded, teams: [...teamIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, eventsOf };
 }
 
 /**
@@ -295,98 +334,126 @@ export function solveNormal(
 }
 
 /** What a club's depth lifts its championship side by, in goals. */
-const lift = (depth: number | undefined, p: RatingParams) => p.depthSpread * expectedBest(depth ?? 1);
+const lift = (fielded: Fielded | undefined, p: RatingParams) => p.depthSpread * expectedBest(depthOf(fielded, p));
 
 const EMPTY_PRIORS: SeasonPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
 
-function solve(d: Design, priors: SeasonPriors, p: RatingParams, weights?: ArrayLike<number>, start?: Float64Array): Float64Array {
-  const nP = d.programs.length;
-  const nC = d.clubAges.length;
-  const nS = d.sides.length;
-  const n = nP + nC + nS + d.teams.length;
-  const penalty = new Float64Array(n);
-  const b = new Float64Array(n);
-  penalty.fill(p.lambdaProgram, 0, nP);
-  d.clubAges.forEach(({ club, age }, i) => {
-    penalty[nP + i] = p.lambdaClub;
-    b[nP + i] = p.lambdaClub * (priors[age].get(club) ?? 0);
-  });
-  penalty.fill(p.lambdaSide, nP + nC, nP + nC + nS);
-  penalty.fill(p.lambdaTeam, nP + nC + nS);
-  d.sides.forEach((s, k) => {
-    if (s.attached && s.event === null) b[nP + nC + k] = p.lambdaSide * lift(d.depth.get(clubAgeKey(s.club, s.age)), p);
-  });
-  const diagonal = new Float64Array(penalty);
-  const rw = d.rows.map((row, r) => row.w * (weights ? weights[r]! : 1));
-  d.rows.forEach((row, r) => {
-    const w = rw[r]!;
-    if (w === 0) return;
-    for (let k = 0; k < row.idx.length; k++) {
-      b[row.idx[k]!] += w * row.coef[k]! * row.y;
-      diagonal[row.idx[k]!] += w * row.coef[k]! * row.coef[k]!;
-    }
-  });
-  const apply = (x: Float64Array, out: Float64Array) => {
-    for (let i = 0; i < n; i++) out[i] = penalty[i]! * x[i]!;
-    d.rows.forEach((row, r) => {
-      const w = rw[r]!;
-      if (w === 0) return;
-      let s = 0;
-      for (let k = 0; k < row.idx.length; k++) s += row.coef[k]! * x[row.idx[k]!]!;
-      s *= w;
-      for (let k = 0; k < row.idx.length; k++) out[row.idx[k]!] += s * row.coef[k]!;
-    });
-  };
-  return solveNormal(apply, diagonal, b, start);
+/** Where each kind of parameter starts in the solution: programs, club age groups, sides, named teams. */
+const offsets = (d: Design) => {
+  const clubAge = d.programs.length;
+  const side = clubAge + d.clubAges.length;
+  const team = side + d.sides.length;
+  return { clubAge, side, team, n: team + d.teams.length };
+};
+
+/** A season's normal equations: the matrix as a product, its diagonal, each parameter's pull and what it is pulled toward. */
+interface System {
+  n: number;
+  apply: (x: Float64Array, out: Float64Array) => void;
+  diagonal: Float64Array;
+  penalty: Float64Array;
+  mean: Float64Array;
+  /** The right-hand side for these margins (one per row) and prior means. */
+  rhs: (margins: ArrayLike<number>, means: Float64Array) => Float64Array;
 }
 
-function collect(d: Design, x: Float64Array, p: RatingParams, weights?: ArrayLike<number>): SeasonFit {
-  const nP = d.programs.length;
-  const nC = d.clubAges.length;
+function system(d: Design, priors: SeasonPriors, p: RatingParams): System {
+  const at = offsets(d);
+  const { n } = at;
+  const penalty = new Float64Array(n);
+  const mean = new Float64Array(n);
+  penalty.fill(p.lambdaProgram, 0, at.clubAge);
+  penalty.fill(p.lambdaClub, at.clubAge, at.side);
+  penalty.fill(p.lambdaSide, at.side, at.team);
+  penalty.fill(p.lambdaTeam, at.team);
+  d.clubAges.forEach(({ club, age }, i) => {
+    mean[at.clubAge + i] = priors[age].get(club) ?? 0;
+  });
+  d.sides.forEach((s, k) => {
+    if (s.attached && s.event === null) mean[at.side + k] = lift(d.fielded.get(clubAgeKey(s.club, s.age)), p);
+  });
+  // The rows end to end, so a product reads three flat arrays.
+  const from = new Int32Array(d.rows.length + 1);
+  d.rows.forEach((row, r) => (from[r + 1] = from[r]! + row.idx.length));
+  const idx = new Int32Array(from[d.rows.length]!);
+  const coef = new Float64Array(idx.length);
+  const w = Float64Array.from(d.rows, (row) => row.w);
+  const diagonal = new Float64Array(penalty);
+  d.rows.forEach((row, r) => {
+    idx.set(row.idx, from[r]!);
+    coef.set(row.coef, from[r]!);
+    for (let k = 0; k < row.idx.length; k++) diagonal[row.idx[k]!] += row.w * row.coef[k]! * row.coef[k]!;
+  });
+  const rows = d.rows.length;
+  return {
+    n,
+    diagonal,
+    penalty,
+    mean,
+    apply(x, out) {
+      for (let i = 0; i < n; i++) out[i] = penalty[i]! * x[i]!;
+      for (let r = 0; r < rows; r++) {
+        const end = from[r + 1]!;
+        let s = 0;
+        for (let k = from[r]!; k < end; k++) s += coef[k]! * x[idx[k]!]!;
+        s *= w[r]!;
+        for (let k = from[r]!; k < end; k++) out[idx[k]!] += s * coef[k]!;
+      }
+    },
+    rhs(margins, means) {
+      const b = new Float64Array(n);
+      for (let i = 0; i < n; i++) b[i] = penalty[i]! * means[i]!;
+      for (let r = 0; r < rows; r++) for (let k = from[r]!; k < from[r + 1]!; k++) b[idx[k]!] += w[r]! * coef[k]! * margins[r]!;
+      return b;
+    },
+  };
+}
+
+const marginsOf = (d: Design) => Float64Array.from(d.rows, (row) => row.y);
+
+function solve(d: Design, priors: SeasonPriors, p: RatingParams): Float64Array {
+  const sys = system(d, priors, p);
+  return solveNormal(sys.apply, sys.diagonal, sys.rhs(marginsOf(d), sys.mean));
+}
+
+function collect(d: Design, x: Float64Array, p: RatingParams): SeasonFit {
+  const at = offsets(d);
   const programIdx = new Map(d.programs.map((c, i) => [c, i]));
   const clubAgeIdx = new Map(d.clubAges.map(({ club, age }, i) => [clubAgeKey(club, age), i]));
   const teamIdx = new Map(d.teams.map((t, i) => [t, i]));
-  const teamBase = nP + nC + d.sides.length;
-  const played = new Map<string, number>();
-  if (weights) {
-    d.rows.forEach((row, r) => {
-      if (!weights[r]) return;
-      for (const i of row.idx) {
-        if (i < nP + nC || i >= nP + nC + d.sides.length) continue;
-        const side = d.sides[i - nP - nC]!.side;
-        played.set(side, (played.get(side) ?? 0) + weights[r]!);
-      }
-    });
-  }
   const out = Object.fromEntries(RATING_AGES.map((age) => [age, { clubs: new Map<string, ClubResult>() }])) as SeasonFit;
   d.sides.forEach((s, k) => {
-    const games = weights ? (played.get(s.side) ?? 0) : d.gamesOf.get(s.side)!;
-    if (games === 0) return;
     const ca = clubAgeKey(s.club, s.age);
     const program = s.attached ? x[programIdx.get(s.club)!]! : 0;
-    const effect = program + x[nP + clubAgeIdx.get(ca)!]!;
+    const effect = program + x[at.clubAge + clubAgeIdx.get(ca)!]!;
     const ti = s.team === null ? undefined : teamIdx.get(s.team);
-    const team = ti === undefined ? 0 : x[teamBase + ti]!;
-    const strength = effect + team + x[nP + nC + k]!;
+    const team = ti === undefined ? 0 : x[at.team + ti]!;
+    const strength = effect + team + x[at.side + k]!;
     const clubs = out[s.age].clubs;
     let club = clubs.get(s.club);
     if (!club) {
       // Until its championship side is met below, an attached club rates what its depth expects of that side.
-      const depth = d.depth.get(ca) ?? 1;
-      club = { club: s.club, attached: s.attached, program, effect, rating: s.attached ? effect + lift(depth, p) : -Infinity, depth, teams: new Map(), games: 0, events: [...d.eventsOf.get(ca)!], sides: [] };
+      const fielded = d.fielded.get(ca) ?? { outdoor: 0, indoor: 0 };
+      club = {
+        club: s.club,
+        attached: s.attached,
+        program,
+        effect,
+        rating: s.attached ? effect + lift(fielded, p) : -Infinity,
+        depth: depthOf(fielded, p),
+        fielded,
+        teams: new Map(),
+        games: d.clubGames.get(ca)!.length,
+        events: [...d.eventsOf.get(ca)!],
+        sides: [],
+      };
       clubs.set(s.club, club);
     }
     if (ti !== undefined) club.teams.set(s.team!, team);
-    club.sides.push({ side: s.side, club: s.club, event: s.event, teams: [...d.teamsOf.get(s.side)!], strength, games });
+    club.sides.push({ side: s.side, club: s.club, event: s.event, teams: [...d.teamsOf.get(s.side)!], strength, games: d.gamesOf.get(s.side)! });
     if (!s.attached) club.rating = Math.max(club.rating, strength);
     else if (s.event === null) club.rating = strength;
   });
-  for (const age of RATING_AGES) {
-    for (const c of out[age].clubs.values()) {
-      const idx = d.clubGames.get(clubAgeKey(c.club, age))!;
-      c.games = weights ? idx.reduce((n, i) => n + weights[i]!, 0) : idx.length;
-    }
-  }
   for (const age of RATING_AGES) for (const c of out[age].clubs.values()) c.sides.sort((a, b) => b.strength - a.strength);
   return out;
 }
@@ -452,45 +519,175 @@ export function seededRandom(seed: number): () => number {
   };
 }
 
-/** Per age group: club → its rank in each resampling it played in. */
+/** Two independent standard normal draws a call (Box-Muller), one at a time. */
+function normalDraws(random: () => number): () => number {
+  let spare: number | undefined;
+  return () => {
+    if (spare !== undefined) {
+      const z = spare;
+      spare = undefined;
+      return z;
+    }
+    const radius = Math.sqrt(-2 * Math.log(1 - random()));
+    const angle = 2 * Math.PI * random();
+    spare = radius * Math.sin(angle);
+    return radius * Math.cos(angle);
+  };
+}
+
+/** Per age group: club → its rank in each draw. */
 export type RankDraws = Record<RatingAge, Map<string, number[]>>;
 
 /**
- * Resamples each event's games of each age group with replacement (`resamples` times), refits the season with the
- * same priors and ranks each age group's `rankable` clubs by rating. A resampled game drawn k times weighs k.
+ * Ranks each age group's `rankable` clubs in `draws` draws of every strength at once, given the season's games and its
+ * priors (§64.3). A draw is exact for the model: each margin is shaken by its own noise and each parameter's prior mean
+ * by its prior's, and the season is solved again. A club whose championship side has not played draws that side too: how
+ * far it will stand from what the club's depth expects is not known yet.
  */
-export function resampleRanks(
+export function drawRanks(
   games: readonly RatedGame[],
   resolver: Resolver,
   priors: SeasonPriors,
   rankable: Readonly<Record<RatingAge, ReadonlySet<string>>>,
-  resamples: number,
+  draws: number,
   seed: number,
   p: RatingParams = DEFAULT_PARAMS,
 ): RankDraws {
   const d = design(games, resolver, p);
-  const full = solve(d, priors, p);
-  const groups = new Map<string, number[]>();
-  games.forEach((g, i) => {
-    const key = `${g.event}|${g.age}`;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key)!.push(i);
-  });
-  const random = seededRandom(seed);
+  const sys = system(d, priors, p);
+  const margins = marginsOf(d);
+  const full = solveNormal(sys.apply, sys.diagonal, sys.rhs(margins, sys.mean));
+  const normal = normalDraws(seededRandom(seed));
+  const played = new Set(d.sides.filter((s) => s.attached && s.event === null).map((s) => clubAgeKey(s.club, s.age)));
+  const sd = Math.sqrt(p.strengthVar);
   const ranks = Object.fromEntries(RATING_AGES.map((age) => [age, new Map<string, number[]>()])) as RankDraws;
-  for (let r = 0; r < resamples; r++) {
-    const w = new Float64Array(games.length);
-    for (const idx of groups.values()) for (let k = 0; k < idx.length; k++) w[idx[Math.floor(random() * idx.length)]!] += 1;
-    const fit = collect(d, solve(d, priors, p, w, full), p, w);
+  for (let r = 0; r < draws; r++) {
+    const y = margins.map((m, i) => m + (sd / Math.sqrt(d.rows[i]!.w)) * normal());
+    const means = sys.mean.map((m, i) => m + (sd / Math.sqrt(sys.penalty[i]!)) * normal());
+    const fit = collect(d, solveNormal(sys.apply, sys.diagonal, sys.rhs(y, means), full, 1e-6), p);
     for (const age of RATING_AGES) {
-      const order = [...fit[age].clubs.values()].filter((c) => rankable[age].has(c.club)).sort((a, b) => b.rating - a.rating);
-      order.forEach((c, i) => {
-        if (!ranks[age].has(c.club)) ranks[age].set(c.club, []);
-        ranks[age].get(c.club)!.push(i + 1);
-      });
+      const drawn = [...fit[age].clubs.values()]
+        .filter((c) => rankable[age].has(c.club))
+        .map((c) => ({ club: c.club, rating: c.rating + (played.has(clubAgeKey(c.club, age)) ? 0 : (sd / Math.sqrt(p.lambdaSide)) * normal()) }));
+      drawn
+        .sort((a, b) => b.rating - a.rating)
+        .forEach((c, i) => {
+          if (!ranks[age].has(c.club)) ranks[age].set(c.club, []);
+          ranks[age].get(c.club)!.push(i + 1);
+        });
     }
   }
   return ranks;
+}
+
+/** The standard normal distribution function (Abramowitz and Stegun 7.1.26, good to 1e-7). */
+function normalCdf(x: number): number {
+  const z = Math.abs(x) / Math.SQRT2;
+  const t = 1 / (1 + 0.3275911 * z);
+  const tail = ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z);
+  return x < 0 ? tail / 2 : 1 - tail / 2;
+}
+
+/** The chances of a game's three results, for its first team. */
+export interface Odds {
+  win: number;
+  draw: number;
+  loss: number;
+}
+
+/** The odds of a game whose predicted margin (first team less second, uncapped) is `margin`, itself uncertain by `variance` (§64.4). */
+export function gameOdds(margin: number, variance: number, role: RatedGame['role'], p: RatingParams = DEFAULT_PARAMS): Odds {
+  const own = role === 'indoor' ? p.gameVar.indoor : role === 'festival' ? p.gameVar.festival : p.gameVar.outdoor;
+  const sd = Math.sqrt(own + variance);
+  const win = 1 - normalCdf((p.drawMargin - margin) / sd);
+  const loss = normalCdf((-p.drawMargin - margin) / sd);
+  return { win, draw: 1 - win - loss, loss };
+}
+
+export interface MarginForecast {
+  game: RatedGame;
+  /** The predicted margin, first team less second (predictStrength's two strengths). */
+  margin: number;
+}
+
+export interface GameForecast extends MarginForecast {
+  /** How unsure that margin is, from the two strengths alone, in goals squared. */
+  variance: number;
+  odds: Odds;
+}
+
+/**
+ * The margins a fit and its priors predict for `upcoming`. A game of a team no club claims, of two teams of one club, or
+ * of a club neither the season nor the priors know is left out.
+ */
+export function forecastMargins(fit: SeasonFit, priors: SeasonPriors, upcoming: readonly RatedGame[], resolver: Resolver): MarginForecast[] {
+  return upcoming.flatMap((game) => {
+    const [x, y] = game.teams;
+    if (sideOf(game, x, resolver).club === sideOf(game, y, resolver).club) return [];
+    const a = predictStrength(fit, priors, game, x, resolver);
+    const b = predictStrength(fit, priors, game, y, resolver);
+    return a === undefined || b === undefined ? [] : [{ game, margin: a - b }];
+  });
+}
+
+/**
+ * forecastMargins of `upcoming` from a season's games so far (all of one season, none of them in `upcoming`), with each
+ * margin's uncertainty and the odds the two make (§64.4).
+ */
+export function forecastGames(
+  soFar: readonly RatedGame[],
+  upcoming: readonly RatedGame[],
+  resolver: Resolver,
+  priors: SeasonPriors = EMPTY_PRIORS,
+  p: RatingParams = DEFAULT_PARAMS,
+): GameForecast[] {
+  const d = design(soFar, resolver, p);
+  const sys = system(d, priors, p);
+  const fit = collect(d, solveNormal(sys.apply, sys.diagonal, sys.rhs(marginsOf(d), sys.mean)), p);
+  const at = offsets(d);
+  const programIdx = new Map(d.programs.map((c, i) => [c, i]));
+  const clubAgeIdx = new Map(d.clubAges.map(({ club, age }, i) => [clubAgeKey(club, age), at.clubAge + i]));
+  const sideIdx = new Map(d.sides.map((s, i) => [s.side, at.side + i]));
+  const teamIdx = new Map(d.teams.map((t, i) => [t, at.team + i]));
+  /** A team as the parameters it reads, the inverse applied to them, and the variance of the ones the season has not met. */
+  interface Reading {
+    params: number[];
+    inverse: Float64Array | null;
+    unmet: number;
+  }
+  const readings = new Map<string, Reading>();
+  // A variance's error is the square of the solution's, so a loose tolerance is within 0.2% of an exact one.
+  const reading = (game: RatedGame, team: string): Reading => {
+    const s = sideOf(game, team, resolver);
+    const cached = readings.get(s.team ?? s.side);
+    if (cached) return cached;
+    const params: number[] = [];
+    let unmet = 0;
+    const read = (i: number | undefined, lambda: number) => (i === undefined ? (unmet += 1 / lambda) : params.push(i));
+    read(programIdx.get(s.club), p.lambdaProgram);
+    read(clubAgeIdx.get(clubAgeKey(s.club, s.age)), p.lambdaClub);
+    if (s.event === null) read(sideIdx.get(s.side), p.lambdaSide);
+    else {
+      // A showcase or indoor side is new at every event; its named team may not be.
+      unmet += 1 / p.lambdaSide;
+      if (p.lambdaTeam > 0) read(teamIdx.get(s.team!), p.lambdaTeam);
+    }
+    let inverse: Float64Array | null = null;
+    if (params.length > 0) {
+      const c = new Float64Array(at.n);
+      for (const i of params) c[i] = 1;
+      inverse = solveNormal(sys.apply, sys.diagonal, c, undefined, 1e-2);
+    }
+    const made = { params, inverse, unmet };
+    readings.set(s.team ?? s.side, made);
+    return made;
+  };
+  const cross = (a: Reading, b: Reading) => (b.inverse === null ? 0 : a.params.reduce((sum, i) => sum + b.inverse![i]!, 0));
+  return forecastMargins(fit, priors, upcoming, resolver).map(({ game, margin }) => {
+    const [a, b] = [reading(game, game.teams[0]), reading(game, game.teams[1])];
+    const variance = p.strengthVar * (cross(a, a) + cross(b, b) - 2 * cross(a, b) + a.unmet + b.unmet);
+    return { game, margin, variance, odds: gameOdds(margin, variance, game.role, p) };
+  });
 }
 
 /** The q-quantile (0..1) of a list, by the nearest-rank method. */

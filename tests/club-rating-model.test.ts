@@ -1,7 +1,7 @@
 /**
  * The national club rating's model and identity rules (DESIGN §52, §53), on made-up games: what a side is, how a club's
- * rating is read, a club's depth (§60), the margin cap, the program shared across age groups, indoor and festival games, the predictor, the age-up prior
- * and the resampling (scripts/lib/club-rating/model.ts, identity.ts).
+ * rating is read, a club's depth (§60, §64.2), the margin cap, the program shared across age groups, indoor and festival
+ * games, the predictor, the age-up prior, the rank draws (§64.3) and the win odds (§64.4) (scripts/lib/club-rating/model.ts, identity.ts).
  */
 
 import { describe, expect, it } from 'vitest';
@@ -11,13 +11,16 @@ import type { RatedGame } from '../scripts/lib/club-rating/games';
 import { makeResolver, matchText } from '../scripts/lib/club-rating/identity';
 import {
   DEFAULT_PARAMS,
+  depthOf,
+  drawRanks,
   expectedBest,
   fitSeason,
+  forecastGames,
+  gameOdds,
   gameWeight,
   predictStrength,
   priorFrom,
   quantile,
-  resampleRanks,
   seededRandom,
   sideOf,
   solveNormal,
@@ -174,6 +177,26 @@ describe('the fit', () => {
     expect(alpha.rating).toBe(alpha.effect);
   });
 
+  it('counts an indoor team for less than an outdoor one, and takes the surface that says more (§64.2)', () => {
+    const k = DEFAULT_PARAMS.indoorTeam;
+    expect(k).toBeLessThan(1);
+    expect(depthOf({ outdoor: 3, indoor: 4 }, DEFAULT_PARAMS)).toBe(3);
+    expect(depthOf({ outdoor: 1, indoor: 5 }, DEFAULT_PARAMS)).toBeCloseTo(5 * k, 10);
+    // One indoor team is still a team, and a club with none counted is one team.
+    expect(depthOf({ outdoor: 0, indoor: 1 }, DEFAULT_PARAMS)).toBe(1);
+    expect(depthOf(undefined, DEFAULT_PARAMS)).toBe(1);
+
+    const teams = ['Alpha Red', 'Alpha Blue', 'Alpha Gold', 'Alpha White', 'Alpha Black'];
+    const at = (role: 'showcase' | 'indoor') => fitRatings(teams.map((t) => game('e', t, 'Bravo', 1, 1, role))).clubs.get('alpha')!;
+    expect(at('showcase')).toMatchObject({ depth: 5, fielded: { outdoor: 5, indoor: 0 } });
+    expect(at('indoor').fielded).toEqual({ outdoor: 0, indoor: 5 });
+    expect(at('indoor').depth).toBeCloseTo(5 * k, 10);
+    // A depth between two whole numbers lifts between them.
+    expect(expectedBest(2.5)).toBeCloseTo((expectedBest(2) + expectedBest(3)) / 2, 10);
+    expect(expectedBest(1)).toBe(0);
+    expect(expectedBest(99)).toBe(expectedBest(12));
+  });
+
   it('rates a club by its championship side once it has played, lifted by the club’s depth (§60)', () => {
     const showcase = [game('ss', 'Alpha U16 1', 'Bravo', 1, 0), game('ss', 'Alpha U16 2', 'Bravo', 0, 1), game('ss', 'Alpha U16 3', 'Charlie', 0, 0)];
     const championship = game('rcc', 'Alpha', 'Charlie', 0, 0, 'championship');
@@ -326,7 +349,7 @@ describe('the age-up prior', () => {
     clubs: new Map(
       Object.entries(effects).map(([c, effect]) => [
         c,
-        { club: c, attached: true, program: 0, effect, rating: effect, depth: 1, teams: new Map(), games: 5, events: ['e'], sides: [] },
+        { club: c, attached: true, program: 0, effect, rating: effect, depth: 1, fielded: { outdoor: 1, indoor: 0 }, teams: new Map(), games: 5, events: ['e'], sides: [] },
       ]),
     ),
   });
@@ -342,7 +365,7 @@ describe('the age-up prior', () => {
   });
 });
 
-describe('resampling', () => {
+describe('the rank draws and the win odds', () => {
   const games = [
     game('e', 'Alpha', 'Bravo', 3, 0),
     game('e', 'Bravo', 'Charlie', 1, 0),
@@ -351,16 +374,67 @@ describe('resampling', () => {
   ];
   const all = new Set(['alpha', 'bravo', 'charlie', 'delta']);
   const rankable = { u14: new Set<string>(), u16: all, u19: new Set<string>() };
+  const next = (a: string, b: string, role: RatedGame['role'] = 'championship') => game('ncc', a, b, 0, 0, role);
 
-  it('is the same for the same seed', () => {
-    const a = resampleRanks(games, resolver, noPriors, rankable, 20, 7);
-    const b = resampleRanks(games, resolver, noPriors, rankable, 20, 7);
+  it('are the same for the same seed, and rank every club in every draw', () => {
+    const a = drawRanks(games, resolver, noPriors, rankable, 20, 7);
+    const b = drawRanks(games, resolver, noPriors, rankable, 20, 7);
     expect([...a.u16]).toEqual([...b.u16]);
-    expect(a.u16.get('alpha')!.length).toBeGreaterThan(0);
+    expect([...a.u16.keys()].sort()).toEqual([...all]);
+    for (const ranks of a.u16.values()) expect(ranks).toHaveLength(20);
     expect(a.u14.size).toBe(0);
   });
 
-  it('draws from a seeded generator and reads quantiles by nearest rank', () => {
+  it('agree: the share of draws a club ranks above another is the chance its margin’s variance gives it (§64.3)', () => {
+    const pair = { ...rankable, u16: new Set(['alpha', 'charlie']) };
+    const priors: SeasonPriors = { ...noPriors, u16: new Map([['alpha', 1]]) };
+    for (const [soFar, unsure] of [
+      [games, 'no championship side yet'],
+      [[...games, game('rcc', 'Alpha', 'Delta', 1, 0, 'championship'), game('rcc', 'Charlie', 'Delta', 1, 0, 'championship')], 'both have played'],
+    ] as const) {
+      const [f] = forecastGames(soFar, [next('Alpha', 'Charlie')], resolver, priors);
+      const ranks = drawRanks(soFar, resolver, priors, pair, 4000, 3).u16.get('alpha')!;
+      const above = ranks.filter((r) => r === 1).length / ranks.length;
+      // With no luck of its own and no draws, a game's odds are the chance one strength is above the other.
+      const strengthOnly = { ...DEFAULT_PARAMS, gameVar: { outdoor: 0, indoor: 0, festival: 0 }, drawMargin: 0 };
+      const { win } = gameOdds(f!.margin, f!.variance, 'championship', strengthOnly);
+      expect(win, unsure).toBeGreaterThan(0.6);
+      expect(win, unsure).toBeLessThan(0.95);
+      expect(Math.abs(above - win), unsure).toBeLessThan(0.03);
+    }
+  });
+
+  it('are less sure of a club seen less: more games narrow a margin, a club known from last season alone widens it', () => {
+    const priors: SeasonPriors = { ...noPriors, u16: new Map([['rush-devils', 1]]) };
+    const variance = (soFar: RatedGame[], b: string) => forecastGames(soFar, [next('Alpha', b)], resolver, priors)[0]!.variance;
+    const more = [1, 2, 3, 4].flatMap((i) => games.map((g) => ({ ...g, event: `${g.event}${i}` })));
+    expect(variance([...games, ...more], 'Bravo')).toBeLessThan(variance(games, 'Bravo'));
+    expect(variance(games, 'Rush Devils')).toBeGreaterThan(variance(games, 'Bravo'));
+  });
+
+  it('forecast what predictStrength predicts, and leave out a game with no forecast', () => {
+    const fit = fitSeason(games, resolver, noPriors);
+    const upcoming = [next('Alpha', 'Delta', 'indoor'), next('Alpha', 'Mystery'), next('Alpha', 'Echo'), next('Alpha Red', 'Alpha Blue', 'showcase')];
+    const forecasts = forecastGames(games, upcoming, resolver, noPriors);
+    expect(forecasts.map((f) => f.game)).toEqual([upcoming[0]]);
+    const at = (t: string) => predictStrength(fit, noPriors, upcoming[0]!, t, resolver)!;
+    expect(forecasts[0]!.margin).toBeCloseTo(at('Alpha') - at('Delta'), 8);
+  });
+
+  it('give odds that sum to one, even for a level game, surer with a bigger margin and a surer one', () => {
+    const level = gameOdds(0, 1, 'championship');
+    expect(level.win).toBeCloseTo(level.loss, 6);
+    expect(level.win + level.draw + level.loss).toBeCloseTo(1, 10);
+    expect(level.draw).toBeGreaterThan(0);
+    expect(gameOdds(2, 1, 'championship').win).toBeGreaterThan(gameOdds(1, 1, 'championship').win);
+    expect(gameOdds(2, 1, 'championship').win).toBeGreaterThan(gameOdds(2, 4, 'championship').win);
+    expect(gameOdds(2, 1, 'championship').win).toBeCloseTo(gameOdds(-2, 1, 'championship').loss, 6);
+    // Indoor games are more a matter of luck, and a festival's scores more still.
+    expect(gameOdds(2, 1, 'showcase').win).toBeGreaterThan(gameOdds(2, 1, 'indoor').win);
+    expect(gameOdds(2, 1, 'indoor').win).toBeGreaterThan(gameOdds(2, 1, 'festival').win);
+  });
+
+  it('draw from a seeded generator and read quantiles by nearest rank', () => {
     const r1 = seededRandom(1);
     const r2 = seededRandom(1);
     expect([r1(), r1(), r1()]).toEqual([r2(), r2(), r2()]);

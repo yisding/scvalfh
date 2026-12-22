@@ -101,6 +101,11 @@ export const NationalClubTeamSchema = z.object({
   /** The team's name exactly as its event prints it, with no space around it (the resolver trims what it looks up). */
   name: text.refine((n) => n === n.trim(), 'a team name has no space before or after it'),
   club: slugId.nullable(),
+  /**
+   * The rated events the tie was checked at, for a name any club could use ("Thunder"). The tie itself is by name
+   * alone, so tests/club-rating-file.test.ts fails when the name plays another event, until that event is checked too.
+   */
+  events: z.array(slugId).min(1).optional(),
   note: text.optional(),
 });
 
@@ -124,7 +129,7 @@ export const ClubEventSchema = z.object({
   clubs: z.array(slugId),
   overrides: z.record(slugId, ClubEventOverrideSchema).optional(),
   /** A team name at the event tied to one of its clubs, or to none (it takes an automatic club of its own name). */
-  teams: z.array(NationalClubTeamSchema.omit({ note: true })).optional(),
+  teams: z.array(NationalClubTeamSchema.omit({ note: true, events: true })).optional(),
 });
 
 const NationalClubsObject = z.object({

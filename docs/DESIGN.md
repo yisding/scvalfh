@@ -7654,6 +7654,8 @@ the Sunshine Showcase (52.6).
 
 ### 52.1 The identity file
 
+> §64.1 (2026-12-22) ties 21 of the names left out since, and moves one that was tied wrongly.
+
 171 clubs, each with lower-case `match` prefixes tried as `festival-clubs.json`'s are (§35: the longest prefix a team
 name starts with, at a word boundary, after a leading age token, so 'U 16 Saints Hockey Rocks' is tried as 'saints
 hockey rocks'), and its name and state as USA Field Hockey's December 2026 rankings print them (`usafh`, the three PDFs
@@ -7743,7 +7745,7 @@ The weak pull of §51's exploratory model let a club seen at one showcase float:
 - **A club's rating** is its best side's strength (*since §60, its championship side's, or what its depth expects of that side*); it is ranked when it is in club-identity.json (now national-clubs.json, §56), of a US state (or of unknown
   state: not in USA Field Hockey's rankings), and has 4 games this season. Clubs from Canada and England are rated, so
   their games count, and not ranked.
-- **Ranges**: 200 resamplings of each event's games (seeded, so a rebuild is identical), the 10th and 90th percentile
+- **Ranges** (until §64.3): 200 resamplings of each event's games (seeded, so a rebuild is identical), the 10th and 90th percentile
   of each club's rank; `pTop` is the share of resamplings that put it in the top 10.
 - **Flags**: `west` (a western state, §51.6), `one-event` (seen at one event this season), `state-unknown`.
 
@@ -7878,6 +7880,8 @@ two teams of one club is one of the club's games.
 - The Winter Escape 2026's open division has no game whose two teams both name their age: it stays out.
 
 ### 53.8 The 2024-25 season, and where the rating stands (2026-12-20)
+
+> Where it stands now: §64.5.
 
 Owner asks, 2026-12-20, before merging: "So before merging I thought we said we could get the accuracy up to 80+.
 What changed?", then "Ok let's wait for the 24-25 data and see where we are." 80% was never measured: the best was
@@ -8590,6 +8594,8 @@ stands above the average grows with how many teams the club has.
 
 ### 60.2 The change
 
+> §64.2 (2026-12-22): an indoor team now counts 0.6 of an outdoor one, and `depthSpread` is 3.
+
 - **Depth**: for a club and age group, the most teams it fielded at one event of the season, championships apart
   (`depth` in `scripts/lib/club-rating/model.ts`; WC Eagles' U-16 is 11, from the 2026 U-16 NIT). Teams at one event,
   never events attended: a club that goes to six events with one team has a depth of 1.
@@ -8643,6 +8649,8 @@ game says a club's teams spread about as far as one game's margin does, some 2.5
 side was there at all: with neither it nor depth, the rating loses three points.
 
 ### 60.4 What it does to the rating
+
+> The rank ranges and shares in this table are the old resampling's, which were far too narrow (§64.3).
 
 | Top 10 | Mean rank range, places | Clubs in the top 10 in 90% of resamplings | Clubs kept |
 |---|---|---|---|
@@ -8824,3 +8832,159 @@ Field Hockey's December 2026 rankings; the rating printed them bare and flagged 
   side), HB Field Hockey, Highland Field Hockey, Steel FHC and Elevate/SURGE, for which no page was found, and PlayPro
   Global, a touring agency for Latin American players. CFHC is read as Cleveland Field Hockey Club (its own
   abbreviation, its 2021 team name "CFHC U16 Kilimanjaro", its festival gold), not Centercourt, which enters by name.
+
+## 64. The national club rating: more teams tied, indoor depth, honest ranges, win odds (2026-12-22)
+
+Owner asks, 2026-12-22: "Look at the rank ranges and also at matching more teams to clubs (correctly)", "Calculate the
+win percentage also and see how well the model does", and "Let's make the change for the indoor/outdoor depth
+calculation also." **No page shows the rating** still.
+
+### 64.1 More teams tied to clubs
+
+41 names were left out of the rating's clubs (240 of 20,818 team appearances). 21 are now tied; 20 names (94 appearances)
+stay out. The evidence is USA Field Hockey's qualifier **site assignments** (DATA-SOURCES §1.16l), which say how many
+teams each club sends to each site: where every other team at a site is accounted for, the one left over is the club
+that is one short. Its "NIT Qualified Teams" pages settle others by printing the fuller name.
+
+| Name as printed | Club | Why |
+|---|---|---|
+| Tsunami, Thunder, Lightning | Norlanco Stix | Qualified Teams prints "Norlanco Stix Tsunami" and "… Thunder"; Lightning is its second U-16 team at Ursinus |
+| Power Blue | PA Power | Qualified Teams prints "PA Power Blue" |
+| U16 Chi | TCOYO | Qualified Teams prints "TCOYO Chi" |
+| Six "Stampede" names | Williamsville Stampede | assigned to those sites; Capital District Stampede is assigned to Fitchburg alone |
+| U 19 SHR, Saint | Saints FHC | three U-19 teams assigned to Virginia Beach, the other two named; Region 8N's standings |
+| UN1TEDFH | Worcester County United | its site is headed "UN1TED FIELD HOCKEY" |
+| U16 Hawks | San Francisco Hawks | assigned to Louisville; the NFHCA lists its "U16 Hawks Blue" |
+| NEON, Shore Field Hockey, SI Huskies, Rebels U16, U16 Rise, Lions Cub Club | Hartford Havoc, TC Shore, Strong Island, MD Rebels, Rise Field Hockey (new), Lions Cub Club (new) | each entry's `note` |
+
+The lists also showed a **wrong tie**: "Typhoon" at Collegeville's 2025 U-19 qualifier was read as Typhoon Elite (Va.),
+which was assigned to North Lake alone. It is Norlanco Stix's second team there, so the bare prefix "typhoon" is gone.
+
+**A word any club could use is tied only where it was checked.** Such an entry lists its `events`, and
+`tests/club-rating-file.test.ts` fails when the name turns up at another one, until someone checks whose it is there.
+
+**Left out**, for want of a page: Storm, STORM U16 and U19 (Cleveland is the club one short at Brighton 2025, but
+nothing says it names a team Storm), Strikers U16 and U19, the four STYX, Rise U19 (two spellings), Rye Knots, AIM,
+Bulldogs, Breakaway Recruit - Empower, Lightning Black, Elite, Hockey Rocks, Hockey Rocks Gold and College Connection.
+
+### 64.2 An indoor team is less of a team
+
+Depth (§60) was the most teams a club fielded at one event, on any surface. An indoor squad is about half the size of an
+outdoor one, so a club looked deeper after an indoor event. Depth is now the larger of its outdoor teams at one event
+and **0.6** of its indoor teams at one (`indoorTeam`, `depthOf`); `expectedBest` is read between whole numbers. With depth
+no longer overstated, each team of it is worth more: `depthSpread` goes from 2 to **3**. The file gives both counts
+(`fielded`) beside `depth`.
+
+Championships, winners picked and margin error, all with 64.1's ties:
+
+| `indoorTeam`, `depthSpread` | 2024-25 | 2025-26 |
+|---|---|---|
+| 1, 2 (as it was) | 73.4%, 2.254 | 76.9%, 2.134 |
+| 1, 3 | 73.1%, 2.234 | 76.5%, 2.160 |
+| 0.8, 3 | 74.0%, 2.214 | 77.1%, 2.114 |
+| 0.6, 2 | 72.8%, 2.284 | 78.2%, 2.115 |
+| **0.6, 3** | **73.1%, 2.228** | **77.8%, 2.097** |
+| 0.5, 3 | 73.4%, 2.258 | 76.9%, 2.104 |
+| 0 (indoor teams not counted), 2 | 71.9%, 2.445 | 75.9%, 2.171 |
+
+The gain is small, about 0.03 goals a season, and the winners picked do not move beyond chance. It does not hang on
+the season it was picked on: 2024-25's best pair (0.8, 3) and 2025-26's (0.6, 2.75) each beat the old one on the other
+season too.
+
+**Tried and left out**: adding the two surfaces up (outdoor teams + 0.6 of indoor) predicts better still (2.173 and
+2.056 at a spread of 2.5), as counting events attended did in §60.5, and for the same reason it is not used: a club would
+rise for entering both kinds of event (§51.1). Outdoor depth alone wherever a club has any, a smaller spread indoors, and
+the average of the two were all worse than the larger of the two.
+
+### 64.3 Honest rank ranges
+
+**What was wrong.** A range was the middle 80% of a club's rank over 200 resamplings of the season's games. Each
+refit kept last season's starting point and the club's depth as if they were known exactly, and a club known mostly from
+last season hardly moved. Tested on past seasons, for clubs ranked on a given day, against where the same clubs stood at
+the season's end by the same method:
+
+| Ranges as of | Clubs | Old: held the final rank | New | Old width | New width |
+|---|---|---|---|---|---|
+| 2024-12-22 | 116 | 28% | 83% | 8 | 28 |
+| 2025-04-26, before the championships | 372 | 45% | 86% | 15 | 63 |
+| 2025-12-22 | 259 | 29% | 85% | 11 | 51 |
+| 2026-04-04, before the championships | 399 | 49% | 85% | 14 | 60 |
+
+An 80% range should hold about 80%, a little more here because a range includes both its ends. The widths are over
+every ranked club; the top 15 span about 22 before the championships.
+
+**What it is now** (`drawRanks`). The fit's pulls are a prior, so the fit is the middle of a distribution over every
+strength at once. Each of 1,000 draws shakes every game's margin and every starting point by its own uncertainty, solves
+the season again and ranks the clubs; a club whose championship side has not played draws that side too. That is an
+exact draw from the model's posterior, not an approximation of it. `strengthVar` sets its scale, 1 goal² per unit.
+
+**Is that scale right?** Two games of one team at one event share its strength and not their luck, so how far the
+rating misses in both together measures the strength's uncertainty alone. Measured against what the model says:
+championships 0.77 and 0.93 to 0.96 (2024-25 and 2025-26), showcases 1.9 to 2.0 and 2.4 to 2.7 (2025-26 on), indoor
+1.7 to 2.6 and 1.9 to 2.2. So 1 is about right, a little wide outdoors and a little narrow indoors.
+`tests/club-rating-model.test.ts` holds the draws to the variance `forecastGames` computes another way.
+
+**Limits.** Mid-championship (June 15) the ranges hold 92% and 96%: by then most of the season is in both sides of the
+comparison, so it says only that they are not too narrow. A final range has nothing later to be tested against. Depth
+is still what the club has shown so far; that it may bring more teams later is not drawn, and the December rows above
+include whatever that costs.
+
+### 64.4 Win odds
+
+A game's margin is taken as normal around the difference of the two strengths, with the variance of that difference (64.3)
+plus the game's own luck (`gameVar`: 3.1 goals² outdoors, 4.7 indoors, 27 at the indoor festivals); within 0.4 of a goal
+of level is a draw (`gameOdds`, `forecastGames`). In a championship game of ordinary uncertainty:
+
+| Better by | Win | Draw | Lose | Win, if someone must |
+|---|---|---|---|---|
+| 0.5 goals | 52% | 13% | 35% | 60% |
+| 1 | 60% | 12% | 28% | 68% |
+| 2 | 75% | 9% | 15% | 83% |
+| 3 | 86% | 6% | 7% | 92% |
+
+`pnpm build-club-rating --odds u19 "WC Eagles" "Windy City"` gives any pair's, as of the season's games.
+
+**How good they are.** `--check` scores every forecast by log loss (the penalty for the chance given to what happened;
+lower is better) against a coin flip that knows how often such games are drawn. To be fair, the numbers here are with
+the odds' four constants fitted on 2024-25 alone and scored on the later seasons, and the reverse:
+
+| Games | Log loss | Coin flip | Brier | Coin flip |
+|---|---|---|---|---|
+| Championships | 0.705 | 0.890 | 0.406 | 0.559 |
+| Showcases | 0.932 | 0.976 | 0.552 | 0.598 |
+| Indoor | 0.879 | 0.944 | 0.527 | 0.583 |
+| Festivals | 0.935 | 0.914 | 0.576 | 0.569 |
+| All | 0.867 | 0.945 | 0.516 | 0.583 |
+
+Favourites of decisive games, the same way: given 50-60%, they won 56%; 60-70%, 63%; 70-80%, 74%; 80-90%, 82%
+(said 85%); 90% and up, 92% (said 95%). As built, with the constants fitted on all three seasons, every band is within
+two points (`--check`).
+
+So the odds are useful for championships, modest for showcases and indoor games, and **no better than a coin flip at the
+National Indoor Festivals**, which is why §55.3 weighs those a quarter. They also say too many championship games will be
+drawn (10% against 7%). The model's other constants were chosen on these same seasons (§53, §60, 64.2), so only games not
+yet played are a clean test: 2027's championships should be scored before anything is tuned on them.
+
+### 64.5 Where the rating stands
+
+The forward-chain test, winners picked and margin error, before this section and after:
+
+| | Before | After |
+|---|---|---|
+| 2024-25 championships | 73.2% of 575, 2.251 | 73.1% of 580, 2.228 |
+| 2025-26 championships | 76.8% of 685, 2.136 | 77.8%, 2.097 |
+| 2025-26 showcases | 62.3% of 1,065, 2.692 | 62.6%, 2.691 |
+| 2025-26 indoor | 66.4% of 2,196, 3.089 | 66.4% of 2,238, 3.088 |
+| 2026-27 showcases | 67.3% of 588, 2.565 | 67.7%, 2.560 |
+| All seasons, all events | 66.6% of 7,147, 2.850 | 66.7% of 7,244, 2.846 |
+
+It picks winners about as well as it did. What changed is what it admits:
+
+| Top 10 | Mean range, places | In the top 10 in 90% of draws | Clubs kept |
+|---|---|---|---|
+| 2025-26 U-14 / U-16 / U-19 | 6.1 → 6.5 / 5.9 → 4.6 / 8.0 → 5.5 | 7 → 8 / 6 → 7 / 5 → 7 | 9 / 10 / 10 |
+| 2026-27 U-14 / U-16 / U-19 | 4.2 → 17.3 / 5.2 → 20.8 / 4.0 → 26.0 | 6 → 3 / 7 → 1 / 8 → 0 | 7 / 7 / 8 |
+
+A finished season's order is about as sure as it looked. This December's is not: in 2026-27 only WC Eagles at U-14 and
+U-16, and Main Line and Texas Pride at U-14, are in the top 10 in nine draws of ten, and at U-19 nobody is. That
+is one more reason to wait for the Sunshine Showcase before publishing (§51.5, §52.6).

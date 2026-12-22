@@ -12,6 +12,26 @@
     {
       "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351954/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Rankings_-_December_2026.pdf",
       "what": "USA Field Hockey’s U-19 club rankings, December 2026"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/news/2024/october/01/2024-25-u-16-girls-nitq-site-assignments",
+      "what": "USA Field Hockey’s 2024-25 U-16 qualifier assignments: each site’s clubs and how many teams each enters"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/news/2024/october/15/2024-25-u-19-girls-nitq-site-assignments",
+      "what": "The same for U-19"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/news/2025/october/17/usa-field-hockey-announced-2025-26-u-16-u-19-nitq-site-assignments",
+      "what": "USA Field Hockey’s 2025-26 U-16 and U-19 qualifier assignments"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "2025 NIT Qualified Teams: qualifiers’ teams, several under a fuller name than the results print"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/events/2026/February/13/nit/qualified-teams",
+      "what": "2026 NIT Qualified Teams"
     }
   ],
   "clubs": [
@@ -700,7 +720,6 @@
       "match": [
         "capital district stampede"
       ],
-      "note": "A bare \"Stampede\" team is tied to neither New York Stampede (teams).",
       "region": "East Greenbush, N.Y.",
       "website": "https://capitaldistrictstampede.com/",
       "evidence": [
@@ -712,7 +731,8 @@
           "url": "https://capitaldistrictstampede.com/about-us/",
           "quote": "East Greenbush, New York 12061"
         }
-      ]
+      ],
+      "note": "Plays under its full name; a bare \"Stampede\" is Williamsville’s (teams)."
     },
     {
       "slug": "centercourt",
@@ -2555,6 +2575,14 @@
       ]
     },
     {
+      "slug": "lions-cub-club",
+      "name": "Lions Cub Club",
+      "match": [
+        "lions cub club"
+      ],
+      "note": "No state: USA Field Hockey’s 2024-25 U-19 site assignments list it as a club at the United Sports Training Center (Downingtown, Pa.), and no other page was found."
+    },
+    {
       "slug": "live-oak",
       "name": "Live Oak Field Hockey",
       "state": "MI",
@@ -4204,6 +4232,13 @@
       ]
     },
     {
+      "slug": "rise-field-hockey",
+      "name": "Rise Field Hockey",
+      "state": "IL",
+      "match": [],
+      "note": "Not Rise Up FHC (N.C.), nor the \"Rise\" of Shooting Star (the club rise), which no page ties to either."
+    },
+    {
       "slug": "rise-up",
       "name": "Rise Up FHC",
       "aliases": [
@@ -4492,7 +4527,7 @@
         "sf hawks",
         "san francisco hawks"
       ],
-      "note": "Its teams play as \"SF Hawks\" (at the 2026 U-14 NIT \"SF Hawks U14 COED\", beside another club's \"SFH U14 Purple\"); a bare \"SFH\" is not theirs (Sun Field Hockey's, the club sun-field-hockey).",
+      "note": "Its teams play as \"SF Hawks\" (at the 2026 U-14 NIT \"SF Hawks U14 COED\", beside another club's \"SFH U14 Purple\"); a bare \"SFH\" is not theirs (Sun Field Hockey's, the club sun-field-hockey). \"U16 Hawks\" in 2024-25 is its team (teams).",
       "region": "San Francisco, Calif.",
       "california": true,
       "norCal": true,
@@ -5296,7 +5331,6 @@
         "Typhoon Elite"
       ],
       "match": [
-        "typhoon",
         "typhoon elite"
       ],
       "region": "Virginia",
@@ -5902,23 +5936,39 @@
     },
     {
       "name": "Stampede U14",
-      "club": null,
-      "note": "NIT 2026 U-14: Williamsville Stampede and Capital District Stampede are both New York clubs, and \"Capital District Stampede\" plays at the same NIT; no page says whose this is."
+      "club": "williamsville-stampede",
+      "events": [
+        "nit-u14-2026"
+      ],
+      "note": "Capital District Stampede plays the same NIT under its full name, and every bare \"Stampede\" USA Field Hockey’s assignments settle is Williamsville’s."
     },
     {
       "name": "Stampede U16 Lime",
-      "club": null,
-      "note": "Collegeville NITQ 2026 U-16: as \"Stampede U14\"."
+      "club": "williamsville-stampede",
+      "events": [
+        "nitq-collegeville-2026",
+        "nitq-collegeville-2027"
+      ],
+      "note": "As \"Stampede Field Hockey Black\", its other U-16 team at Ursinus in 2025-26; the club’s site lists a \"u16 Lime\" team."
     },
     {
       "name": "Power Blue",
-      "club": null,
-      "note": "NIT 2026 U-19: PA Power and PowerHouse both play; no page says whose."
+      "club": "pa-power",
+      "events": [
+        "nit-richmond-2026",
+        "nitq-york-2026",
+        "nitq-lock-haven-2026"
+      ],
+      "note": "USA Field Hockey’s 2025-26 site assignments give PA Power two U-16 teams at York (\"Pa Power\" is the other) and one U-19 at Lock Haven, and PowerHouse none at either; the 2026 NIT Qualified Teams page prints Lock Haven’s as \"PA Power Blue\"."
     },
     {
       "name": "U 19 SHR",
-      "club": null,
-      "note": "NIT 2026 U-19: no page says whose."
+      "club": "saints-fhc",
+      "events": [
+        "nit-richmond-2026",
+        "nitq-virginia-beach-2026"
+      ],
+      "note": "Saints Hockey Rocks: USA Field Hockey’s 2025-26 site assignments give Saints three U-19 teams at Virginia Beach, where \"Saints Blue\" and \"U 19 Saints Hockey Rocks\" are the other two."
     },
     {
       "name": "Havoc Neon U16",
@@ -5972,43 +6022,60 @@
     },
     {
       "name": "Lightning",
-      "club": null,
-      "note": "Collegeville NITQ 2026 U-16: no page says whose."
-    },
-    {
-      "name": "Lions Cub Club",
-      "club": null,
-      "note": "Downingtown NITQ 2025 U-19: no page says whose."
+      "club": "norlanco-stix",
+      "events": [
+        "nitq-collegeville-2025"
+      ],
+      "note": "USA Field Hockey’s 2024-25 U-16 site assignments give Norlanco Stix two teams at Ursinus: \"Thunder\" is one, and its U-14 team at the 2025 NIT is \"Lightning Norlanco Stix\"."
     },
     {
       "name": "NEON",
-      "club": null,
-      "note": "Fitchburg NITQ 2025 U-16: no page says whose."
+      "club": "hartford-havoc",
+      "events": [
+        "nitq-fitchburg-2025"
+      ],
+      "note": "USA Field Hockey’s 2024-25 U-16 site assignments give Hartford Havoc two teams at Fitchburg, and no other club assigned is short of one; it names teams \"Havoc Neon\" and \"HHFHC Neon\"."
     },
     {
       "name": "Saint",
-      "club": null,
-      "note": "RCC Region 8N 2025 U-19: no page says whose."
+      "club": "saints-fhc",
+      "events": [
+        "rcc-region-8n-u19-2025"
+      ],
+      "note": "USA Field Hockey’s 2025 Region 8N results list Saints in the U-19 final standings; the bracket prints \"Saint\" and no other Saints team."
     },
     {
       "name": "Shore Field Hockey",
-      "club": null,
-      "note": "Sunshine 2025: Shore Byrds and TC Shore are both clubs; no page says whose."
+      "club": "tc-shore",
+      "events": [
+        "sunshine-showcase-2025"
+      ],
+      "note": "USA Field Hockey’s 2024-25 U-19 site assignments enter \"Shore Field Hockey\" at Ursinus, where the team that played is \"TC Shore\"; Shore Byrds are listed by name (Virginia Beach)."
     },
     {
       "name": "Stampede Field Hockey Black",
-      "club": null,
-      "note": "Collegeville NITQ 2026 U-16: as \"Stampede U14\" (two New York Stampedes)."
+      "club": "williamsville-stampede",
+      "events": [
+        "nitq-collegeville-2026",
+        "nitq-lock-haven-2026"
+      ],
+      "note": "USA Field Hockey’s 2025-26 site assignments give Williamsville Stampede two U-16 teams at Ursinus and one U-19 at Lock Haven; Capital District Stampede is assigned to Fitchburg alone."
     },
     {
       "name": "Stampede Field Hockey Lime",
-      "club": null,
-      "note": "Monroeville NITQ 2026 U-19: as \"Stampede U14\"."
+      "club": "williamsville-stampede",
+      "events": [
+        "nitq-monroeville-2026"
+      ],
+      "note": "USA Field Hockey’s 2025-26 site assignments give Williamsville Stampede one U-19 team at All American+ (Monroeville), and Capital District Stampede none."
     },
     {
       "name": "U19 Stampede Lime",
-      "club": null,
-      "note": "NIT 2025 U-19: as \"Stampede U14\"."
+      "club": "williamsville-stampede",
+      "events": [
+        "nit-richmond-2025"
+      ],
+      "note": "The 2025 NIT Qualified Teams page prints Lock Haven’s U-19 qualifier as \"Williamsville Stampede Lime\"."
     },
     {
       "name": "Storm",
@@ -6022,33 +6089,57 @@
     },
     {
       "name": "Thunder",
-      "club": null,
-      "note": "NIT 2025 U-16: no page says whose."
+      "club": "norlanco-stix",
+      "events": [
+        "nit-u16-2025",
+        "nitq-collegeville-2025"
+      ],
+      "note": "The 2025 NIT Qualified Teams page prints Ursinus’s U-16 qualifier as \"Norlanco Stix Thunder\"."
     },
     {
       "name": "Tsunami",
-      "club": null,
-      "note": "NIT 2025 U-19: no page says whose."
+      "club": "norlanco-stix",
+      "events": [
+        "nit-richmond-2025",
+        "nitq-collegeville-2025"
+      ],
+      "note": "The 2025 NIT Qualified Teams page prints Ursinus’s U-19 qualifier as \"Norlanco Stix Tsunami\"."
     },
     {
       "name": "U16 Chi",
-      "club": null,
-      "note": "Virginia Beach NITQ 2026 U-16: no page says whose."
+      "club": "tcoyo",
+      "events": [
+        "nitq-virginia-beach-2026"
+      ],
+      "note": "The 2026 NIT Qualified Teams page prints Virginia Beach’s U-16 qualifier as \"TCOYO Chi\"."
     },
     {
       "name": "U16 Hawks",
-      "club": null,
-      "note": "Sunshine 2025 and NIT 2025 U-16: not SF Hawks, who play as \"SF Hawks\"; no page says whose."
+      "club": "sf-hawks",
+      "events": [
+        "sunshine-showcase-2025",
+        "nit-u16-2025",
+        "nitq-louisville-2025"
+      ],
+      "note": "USA Field Hockey’s 2024-25 U-16 site assignments give the Kentucky Expo Center one team of San Francisco Youth FH, and \"U16 Hawks\" is the one team there of no other club assigned; the club’s NFHCA recruiting page names its team \"U16 Hawks Blue\". The same name played Sunshine the week after and the NIT it qualified for (\"Hawks\" on the 2025 NIT Qualified Teams page)."
     },
     {
       "name": "U16 Rise",
-      "club": null,
-      "note": "RCC Region 10 2025 U-16: no page says whose."
+      "club": "rise-field-hockey",
+      "events": [
+        "rcc-region-10-2025"
+      ],
+      "note": "USA Field Hockey’s 2025 Region 10 results list Rise in the U-16 final standings; the Rise of Region 10 is Rise Field Hockey (Ill.)."
     },
     {
       "name": "UN1TEDFH",
-      "club": null,
-      "note": "NIT 2025 U-16: no page says whose."
+      "club": "wcufha",
+      "events": [
+        "nit-u16-2025",
+        "nitq-ithaca-2025",
+        "nitq-fitchburg-2025"
+      ],
+      "note": "Worcester County United’s own site is headed \"UN1TED FIELD HOCKEY\"; the 2024-25 site assignments give WCUFHA one team at each of the two qualifiers, where no other team is its."
     },
     {
       "name": "Little FireStyx",
@@ -6107,8 +6198,11 @@
     },
     {
       "name": "Rebels U16",
-      "club": null,
-      "note": "NIF Ocean City 2025 U-16: no page says whose."
+      "club": "md-rebels",
+      "events": [
+        "nif-ocean-city-2025"
+      ],
+      "note": "USA Field Hockey’s 2021 qualifier assignments list the Maryland club as \"Rebels\" and its teams as \"Rebels\" and \"MD Rebels\"; the festival is in Maryland."
     },
     {
       "name": "Xtremee",
@@ -6117,18 +6211,32 @@
     },
     {
       "name": "SI Huskies",
-      "club": null,
-      "note": "Ithaca NITQ 2027 U-16: no page says whose."
+      "club": "strong-island",
+      "events": [
+        "nitq-ithaca-2027"
+      ],
+      "note": "USA Field Hockey’s 2021 qualifier assignments: \"Strong Island Huskies Strong Island Field Hockey NY\". The qualifier’s own list (events.nitq) tied it already."
     },
     {
       "name": "Stampede U19 Black",
-      "club": null,
-      "note": "Ithaca NITQ 2027 U-19: as \"Stampede U14\" (two New York Stampedes; Capital District Stampede plays the same event under its full name)."
+      "club": "williamsville-stampede",
+      "events": [
+        "nitq-ithaca-2027"
+      ],
+      "note": "Capital District Stampede plays the same division under its full name; Williamsville Stampede’s site lists a \"u19 Black\" team, and every bare \"Stampede\" USA Field Hockey’s assignments settle is Williamsville’s."
     },
     {
       "name": "Surge Black",
       "club": "electric-surge",
       "note": "Ithaca NITQ 2027 U-19: as \"Surge Orange\"."
+    },
+    {
+      "name": "Typhoon",
+      "club": "norlanco-stix",
+      "events": [
+        "nitq-collegeville-2025"
+      ],
+      "note": "Not Typhoon Elite (Va.), which USA Field Hockey’s 2024-25 U-19 site assignments send to North Lake alone: they give Norlanco Stix two teams at Ursinus, and \"Tsunami\" is the other."
     }
   ],
   "events": {
@@ -6471,11 +6579,11 @@
         },
         {
           "name": "Stampede U19 Black",
-          "club": null
+          "club": "williamsville-stampede"
         },
         {
           "name": "Stampede U16 Lime",
-          "club": null
+          "club": "williamsville-stampede"
         },
         {
           "name": "U19 Purple",
