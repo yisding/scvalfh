@@ -9334,5 +9334,9 @@ Indoor Festivals (§55.3) under half a point in each season; half a point of one
 games make it four in 2024-25 (432 against 436 of 598) and two the other way in 2025-26 (532 against 530 of 685), so it now holds it
 over both seasons' 1,283 decided games together, and the margin error in each season as before.
 
-This season's top tens keep their places but for a step or two, with one real move: Uprise goes from 17th to 9th at U-19 on its
-three JPIL games. Four more clubs can be ranked at U-14 and U-16, and three more at U-19.
+This season's top tens keep their places but for a step or two, with one real move: Uprise goes from 17th to 9th at U-19, its
+rating from 1.96 to 2.57. Its three JPIL games on December 19 (8-1, 4-0 and 7-4, forecast at +2.0, −0.2 and +0.4) give 0.41 of
+that 0.61; the rest is its U-16 side's two wins in the same league, through the program, and last season's leagues. Without
+the three games it is 12th, as clubs near it fell and 9th to 22nd stand within three quarters of a goal. No one game carries
+it, but the margins do: had it won all three by one goal, it would be 12th too. Its range is 5th to 27th, and it ended the
+last two seasons 32nd and 33rd. Four more clubs can be ranked at U-14 and U-16, and three more at U-19.
