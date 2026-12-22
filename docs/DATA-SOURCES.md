@@ -5762,6 +5762,21 @@ December 2025, a second time in Ocean City, Md. ("NIF OC"). Listed in `scripts/l
   "PAAC TOUGH | PA Accelerated | PA"), and clubs seen nowhere else (Delaware Surge, RAM, CFHC, Beastie Elite, Steel
   FHC, Sistas with Stix). "SFH" (three Ocean City teams) is not SF Hawks: DESIGN §55.2 lists the ties.
 
+### 1.16l USA FIELD HOCKEY'S QUALIFIER SITE ASSIGNMENTS — for the club registry (`data/field-hockey/national-clubs.json`, DESIGN §64.1)
+
+Read 2026-12-22. Before each indoor season USA Field Hockey posts which clubs play which qualifier site and **how many
+teams each enters**, per age group. With a site's results that settles whose a bare "Thunder" is: the club one team short.
+
+- **Pages.** `usafieldhockey.com/news/2024/october/01/2024-25-u-16-girls-nitq-site-assignments`,
+  `…/2024/october/15/2024-25-u-19-girls-nitq-site-assignments` and
+  `…/2025/october/17/usa-field-hockey-announced-2025-26-u-16-u-19-nitq-site-assignments`. The 2021 assignments print team,
+  club and state on each row.
+- **Fuller names.** `…/events/2025/february/14/nit/qualified-teams` and `…/events/2026/February/13/nit/qualified-teams` often
+  print the club a results page leaves out ("Norlanco Stix Tsunami" for "Tsunami").
+- **Gotchas**: clubs enter under other names than they play ("Shore Field Hockey" is TC Shore, "WCUFHA" Worcester County
+  United, "San Francisco Youth FH" the Hawks); teams are added and withdrawn after posting, so a count settles a name
+  only where every other team at the site is accounted for.
+
 ## 2. Verified constants for 2026-27
 
 ```ts

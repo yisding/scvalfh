@@ -5,8 +5,11 @@
  *
  *   pnpm build-club-rating                   the latest season held
  *   pnpm build-club-rating --season 2025-26  another season
- *   pnpm build-club-rating --check           the forward-chain test instead (§53.1: prints, writes nothing)
- *   pnpm build-club-rating --resamples 50    fewer resamplings, for a quick look
+ *   pnpm build-club-rating --check           the forward-chain test instead (§53.1: prints, writes nothing): winners,
+ *                                            margins, win odds (§64.4) and the rank ranges (§64.3); --season for one season
+ *   pnpm build-club-rating --odds u19 "WC Eagles" "Windy City"
+ *                                            a championship game's win chances as of the season's games (writes nothing)
+ *   pnpm build-club-rating --draws 100       fewer draws for the rank ranges, for a quick look
  *
  * It names every team no club ties (add a prefix or a `teams` entry to national-clubs.json; tests/club-rating-file.test.ts fails
  * until each is tied or listed), and it fails, writing nothing, when such a team rates into the top (unattachedAbove).
@@ -15,17 +18,19 @@
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { buildRating, checkRating, DEFAULT_BUILD, poolChecks } from './lib/club-rating/build';
-import { RATING_AGES } from './lib/club-rating/events';
-import { readRatedGames, REPO_ROOT } from './lib/club-rating/games';
+import { buildRating, checkRanges, checkRating, DEFAULT_BUILD, poolChecks, seasonPriors, type PooledCheck } from './lib/club-rating/build';
+import { RATING_AGES, type RatingAge } from './lib/club-rating/events';
+import { readRatedGames, REPO_ROOT, type RatedGame } from './lib/club-rating/games';
 import { makeResolver, readIdentity } from './lib/club-rating/identity';
+import { forecastGames } from './lib/club-rating/model';
 
 export const RATING_DIR = 'data/field-hockey/club-rating';
 
 function main(argv: string[]): void {
   let season: string | undefined;
   let check = false;
-  let resamples = DEFAULT_BUILD.resamples;
+  let odds: { age: RatingAge; teams: [string, string] } | undefined;
+  let draws = DEFAULT_BUILD.draws;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const value = () => {
@@ -35,11 +40,16 @@ function main(argv: string[]): void {
     };
     if (a === '--season') season = value();
     else if (a === '--check') check = true;
-    else if (a === '--resamples') resamples = Number(value());
+    else if (a === '--odds') {
+      const asked = value();
+      const age = RATING_AGES.find((x) => x === asked);
+      if (!age) throw new Error(`build-club-rating: --odds takes an age group (${RATING_AGES.join(', ')}) and two teams`);
+      odds = { age, teams: [value(), value()] };
+    } else if (a === '--draws') draws = Number(value());
     else throw new Error(`build-club-rating: unknown argument ${a}`);
   }
   if (season !== undefined && !/^\d{4}-\d{2}$/.test(season)) throw new Error(`build-club-rating: --season takes 2026-27, not ${season}`);
-  if (!Number.isInteger(resamples) || resamples < 1) throw new Error('build-club-rating: --resamples takes a whole number');
+  if (!Number.isInteger(draws) || draws < 1) throw new Error('build-club-rating: --draws takes a whole number');
 
   const games = readRatedGames();
   const identity = readIdentity();
@@ -47,28 +57,54 @@ function main(argv: string[]): void {
   const target = season ?? latest;
 
   if (check) {
-    const line = (label: string, r: { hit: number; decisive: number; rmse: number; games: number }) =>
+    const percent = (x: number) => (x * 100).toFixed(1).padStart(5);
+    const line = (label: string, r: PooledCheck) =>
       console.log(
-        `${label.padEnd(26)} winner ${(r.hit * 100).toFixed(1).padStart(5)}% of ${String(r.decisive).padStart(4)}   margin RMSE ${r.rmse.toFixed(3)} over ${r.games}`,
+        `${label.padEnd(26)} winner ${percent(r.hit)}% of ${String(r.decisive).padStart(4)}   margin RMSE ${r.rmse.toFixed(3)} over ${String(r.games).padStart(4)}   odds log loss ${r.odds!.logLoss.toFixed(3)} (coin flip ${r.odds!.coinLoss.toFixed(3)})`,
       );
     const all = [];
-    for (const s of [...new Set(games.map((g) => g.season))].sort()) {
+    const seasons = [...new Set(games.map((g) => g.season))].sort().filter((s) => season === undefined || s === season);
+    for (const s of seasons) {
       const results = checkRating(games, identity, s);
       all.push(...results);
       for (const r of results) line(`${s} ${r.role} ${r.age}`, r);
       for (const role of ['championship', 'showcase', 'indoor', 'festival'] as const)
         if (results.some((r) => r.role === role)) line(`${s} ${role}`, poolChecks(results, role));
     }
-    line('all seasons, all events', poolChecks(all));
+    if (seasons.length !== 1) line('all seasons, all events', poolChecks(all));
+    console.log('\nFavourites of decisive games, by the chance they were given to win:');
+    for (const role of [undefined, 'championship', 'showcase', 'indoor', 'festival'] as const) {
+      console.log(`  ${role ?? 'all events'}`);
+      for (const b of poolChecks(all, role).odds!.bands)
+        if (b.games > 0) console.log(`    ${b.from * 100}-${b.from * 100 + 10}%  said ${percent(b.said)}%  won ${percent(b.won)}%  of ${b.games}`);
+    }
+    console.log('\nRank ranges (80%) before the first championship, against where the whole season says the clubs stood that day:');
+    for (const s of seasons) {
+      const c = checkRanges(games, identity, s);
+      if (c) console.log(`  ${s} before ${c.until}: ${percent(c.held)}% inside over ${c.clubs} clubs, ranges ${c.width.toFixed(1)} places wide on average, ${c.topWidth.toFixed(1)} in the top 10`);
+    }
     return;
   }
 
   const resolver = makeResolver(identity);
+  if (odds) {
+    const game: RatedGame = { event: 'odds', role: 'championship', season: target, age: odds.age, date: '', teams: odds.teams, score: [0, 0] };
+    const own = games.filter((g) => g.season === target);
+    const [forecast] = forecastGames(own, [game], resolver, seasonPriors(games, resolver, target) ?? undefined);
+    if (!forecast) throw new Error(`build-club-rating: no forecast for ${odds.teams.join(' v ')} at ${odds.age}: each must be another club seen this season or last`);
+    const [a, b] = odds.teams.map((t) => resolver.club(resolver.resolve(t).club!).name);
+    const chance = (x: number) => `${(x * 100).toFixed(0)}%`;
+    const { win, draw, loss } = forecast.odds;
+    console.log(`${target} ${odds.age.toUpperCase()}, a championship game: ${a} ${chance(win)}, draw ${chance(draw)}, ${b} ${chance(loss)}`);
+    const [better, share] = forecast.margin >= 0 ? [a, win] : [b, loss];
+    console.log(`${better} by ${Math.abs(forecast.margin).toFixed(1)} goals; if someone must win, ${better} ${chance(share / (win + loss))}`);
+    return;
+  }
   const untied = [...new Set(games.flatMap((g) => g.teams))].filter((t) => resolver.resolve(t).via === 'none').sort();
   if (untied.length > 0)
     console.warn(`build-club-rating: ${untied.length} team names no club or teams entry ties (rated alone): ${untied.join(', ')}`);
 
-  const rating = buildRating(games, identity, { ...DEFAULT_BUILD, resamples, season: target });
+  const rating = buildRating(games, identity, { ...DEFAULT_BUILD, draws, season: target });
   const file = path.join(REPO_ROOT, RATING_DIR, `${target}.json`);
   for (const age of RATING_AGES) {
     const a = rating.ages[age];

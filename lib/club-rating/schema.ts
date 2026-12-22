@@ -59,11 +59,20 @@ export const RatedClubSchema = z.object({
    * predicts a showcase or indoor game, where the club need not bring its best (§53.4).
    */
   effect: rating,
-  /** The most teams the club fielded at one event of the age group this season (§60). */
-  depth: z.number().int().min(1),
-  /** The middle 80% of the club's rank over resampled games: [10th percentile, 90th]. */
+  /**
+   * The club's depth in outdoor teams (§60, §64.2, §66): the average of its `deepest` two events, an indoor team counting
+   * `indoorTeam` of an outdoor one, and a second event not played counting as one team.
+   */
+  depth: z.number().min(1),
+  /** The one or two events the club fielded the most teams at this season, championships apart, deepest first. */
+  deepest: z.array(z.object({ event: slugId, teams: z.number().int().min(1) })).max(2),
+  /**
+   * Where the club stands today: the middle 80% of its rank, [10th percentile, 90th], over draws of every club's rating
+   * as unsure as the season's games and last season's leave it (§64.3). Not a forecast of its championship side, which
+   * may do better or worse than the club's depth expects (§65).
+   */
   range: z.tuple([rank, rank]),
-  /** The share of resamplings that put the club in the published top. */
+  /** The share of those draws that put the club in the published top. */
   pTop: z.number().min(0).max(1),
   games: z.number().int().min(1),
   events: z.array(slugId).min(1),
@@ -105,8 +114,13 @@ export const RatingFileSchema = z.object({
     priorShrink: z.record(z.enum(RATING_AGE_KEYS), z.number()),
     minGames: z.number().int(),
     depthSpread: z.number(),
+    indoorTeam: z.number(),
+    secondEvent: z.number(),
     lambdaTeam: z.number(),
-    resamples: z.number().int().min(1),
+    strengthVar: z.number(),
+    gameVar: z.object({ outdoor: z.number(), indoor: z.number(), festival: z.number() }),
+    drawMargin: z.number(),
+    draws: z.number().int().min(1),
     seed: z.number().int(),
   }),
   ages: z.object({ u14: RatedAgeSchema, u16: RatedAgeSchema, u19: RatedAgeSchema }),

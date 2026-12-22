@@ -1,8 +1,7 @@
 /**
  * The national club rating's data (DESIGN §52, §53, §56): the national club registry ties every team of every rated game, keeps
  * apart the clubs §51.2 found merged by name and joins the joint squads §51.3 decided; the rating files are what
- * `pnpm build-club-rating` makes of today's games; and every event is predicted from the games before it well enough
- * to publish (the forward-chain test, §53.1).
+ * `pnpm build-club-rating` makes of today's games. How well it predicts is tests/club-rating-forecast.test.ts.
  */
 
 import { readFileSync } from 'node:fs';
@@ -11,7 +10,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { RatingFileSchema, type RatingFile } from '../lib/club-rating/schema';
-import { buildRating, checkRating, DEFAULT_BUILD, poolChecks, seasonFits } from '../scripts/lib/club-rating/build';
+import { buildRating, DEFAULT_BUILD, seasonFits } from '../scripts/lib/club-rating/build';
 import { RATED_EVENTS, RATING_AGES } from '../scripts/lib/club-rating/events';
 import { readRatedGames } from '../scripts/lib/club-rating/games';
 import { makeResolver, readIdentity } from '../scripts/lib/club-rating/identity';
@@ -57,6 +56,15 @@ describe('the national club registry, as the rating reads it', () => {
     expect(identity.teams.filter((t) => !teamNames.has(t.name)).map((t) => t.name)).toEqual([]);
   });
 
+  it('ties a name any club could use only at the events it was checked at (§64.1)', () => {
+    const checked = identity.teams.filter((t) => t.events !== undefined);
+    expect(checked.length).toBeGreaterThanOrEqual(21);
+    for (const t of checked) {
+      const played = new Set(games.filter((g) => g.teams.some((n) => n.trim() === t.name)).map((g) => g.event));
+      expect([...played].sort(), `${t.name}: check whose it is at the new event, then add the event to its entry`).toEqual([...t.events!].sort());
+    }
+  });
+
   it('keeps apart the clubs a name alone merges (§51.2)', () => {
     const of = (team: string) => resolver.resolve(team).club;
     expect(of('Aim Orange U16')).toBe('aim-fh');
@@ -84,6 +92,13 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('Next Level u16 Grey')).toBe('next-level-md');
     expect(of('U19 Saints Hockey Rocks')).toBe('saints-fhc');
     expect(of('AIM')).toBeNull();
+    // Names no word of which is the club's, each by a page or an official team count (§64.1), beside one still open.
+    expect(of('UN1TEDFH')).toBe('wcufha');
+    expect(of('U 19 SHR')).toBe('saints-fhc');
+    expect(of('Tsunami')).toBe('norlanco-stix');
+    expect(of('Typhoon')).toBe('norlanco-stix');
+    expect(of('Stampede U19 Black')).toBe('williamsville-stampede');
+    expect(of('Storm')).toBeNull();
     // SFH plays eastern events, beside SF Hawks' own teams at the 2026 U-14 NIT (§55.2).
     expect(of('SFH U14 Purple')).toBe('sun-field-hockey');
     expect(of('Sun Field Hockey Orange')).toBe('sun-field-hockey');
@@ -135,69 +150,9 @@ describe('the model', () => {
     expect(wc.sides[0]!.strength - wc.sides[1]!.strength).toBeGreaterThan(3);
     // Before its championship side has played, the club rates what two teams' depth expects of its best (§60): above
     // its level, and no longer whichever side happened to do best.
-    expect(wc.depth).toBe(2);
-    expect(wc.rating).toBeCloseTo(wc.effect + DEFAULT_PARAMS.depthSpread * expectedBest(2), 10);
-  });
-});
-
-describe('the forward-chain test (§53.1): each event predicted from the season’s games before it', () => {
-  const results = ['2025-26', '2026-27'].flatMap((season) => checkRating(games, identity, season));
-  const of = (season: string) => results.filter((r) => r.season === season);
-
-  it('picks most championship winners, at every age, and their margins within 2.25 goals', () => {
-    const championships = of('2025-26').filter((r) => r.role === 'championship');
-    expect(championships.map((r) => r.age)).toEqual(['u14', 'u16', 'u19']);
-    for (const r of championships) {
-      expect(r.decisive, r.age).toBeGreaterThan(150);
-      expect(r.hit, r.age).toBeGreaterThan(0.7);
-    }
-    const pooled = poolChecks(of('2025-26'), 'championship');
-    expect(pooled.hit).toBeGreaterThan(0.75);
-    expect(pooled.rmse).toBeLessThan(2.25);
-  });
-
-  it('predicts the championships better with a club’s depth than without it, in both seasons (§60)', () => {
-    const champs = (season: string, depthSpread: number) =>
-      poolChecks(checkRating(games, identity, season, { ...DEFAULT_PARAMS, depthSpread }), 'championship');
-    for (const season of ['2024-25', '2025-26']) {
-      const [w, wo] = [champs(season, DEFAULT_PARAMS.depthSpread), champs(season, 0)];
-      expect(w.hit, season).toBeGreaterThan(wo.hit);
-      expect(w.rmse, season).toBeLessThan(wo.rmse - 0.1);
-    }
-  });
-
-  it('picks most showcase and indoor winners, from last season alone at this season’s first showcases', () => {
-    expect(poolChecks(of('2025-26'), 'showcase').hit).toBeGreaterThan(0.57);
-    expect(poolChecks(of('2026-27'), 'showcase').hit).toBeGreaterThan(0.64);
-    expect(poolChecks(results, 'indoor').hit).toBeGreaterThan(0.63);
-  });
-
-  it('predicts indoor games better for knowing a named team from its earlier events (§61)', () => {
-    const all = (lambdaTeam: number) =>
-      ['2024-25', '2025-26', '2026-27'].flatMap((season) => checkRating(games, identity, season, { ...DEFAULT_PARAMS, lambdaTeam }));
-    const [w, wo] = [all(DEFAULT_PARAMS.lambdaTeam), all(0)];
-    expect(poolChecks(w, 'indoor').hit).toBeGreaterThan(poolChecks(wo, 'indoor').hit + 0.02);
-    expect(poolChecks(w, 'indoor').rmse).toBeLessThan(poolChecks(wo, 'indoor').rmse - 0.05);
-    expect(poolChecks(w, 'championship').rmse).toBeLessThan(poolChecks(wo, 'championship').rmse);
-  });
-
-  it('weighs the National Indoor Festivals so they cost the championships next to nothing (§55.3)', () => {
-    const without = games.filter((g) => g.role !== 'festival');
-    expect(without.length).toBeLessThan(games.length);
-    const champs = (gs: typeof games, season: string) => poolChecks(checkRating(gs, identity, season), 'championship');
-    for (const season of ['2024-25', '2025-26']) {
-      const [w, wo] = [champs(games, season), champs(without, season)];
-      expect(w.hit, season).toBeGreaterThan(wo.hit - 0.005);
-      expect(w.rmse, season).toBeLessThan(wo.rmse + 0.01);
-    }
-  });
-
-  it('never predicts a game from itself or a later one: an event’s first day bounds what is fit', () => {
-    const nit = games.filter((g) => g.event === 'nit-u16-2026');
-    const first = nit.reduce((m, g) => (g.date < m ? g.date : m), nit[0]!.date);
-    const before = seasonFits(games, resolver, '2025-26', DEFAULT_BUILD.params, first).fits.u16;
-    expect([...before.clubs.values()].some((c) => c.events.includes('nit-u16-2026'))).toBe(false);
-    expect([...fitOf('2025-26').u16.clubs.values()].some((c) => c.events.includes('nit-u16-2026'))).toBe(true);
+    expect(wc.showings).toEqual([{ event: 'shootingstar-2026', surface: 'outdoor', teams: 2 }]);
+    expect(wc.depth).toBe(1.5);
+    expect(wc.rating).toBeCloseTo(wc.effect + DEFAULT_PARAMS.depthSpread * expectedBest(1.5), 10);
   });
 });
 
@@ -220,6 +175,9 @@ describe('the rating files', () => {
           expect(c.state === null || /^[A-Z]{2}$/.test(c.state), c.club).toBe(true);
         }
         for (const c of a.contenders) expect(c.range[0]).toBeLessThanOrEqual(10);
+        // A range is as unsure as last season's start and the games so far leave the club (§64.3): this December most of
+        // the top could still be anywhere in the first thirty.
+        if (!f.championships) expect(a.top.filter((c) => c.range[1] > 10).length, age).toBeGreaterThanOrEqual(5);
         const ratings = a.top.map((c) => c.rating);
         expect([...ratings].sort((x, y) => y - x)).toEqual(ratings);
       }

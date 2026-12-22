@@ -10,12 +10,16 @@ import type { RatedGame } from './games';
 import { makeResolver, type Resolver } from './identity';
 import {
   DEFAULT_PARAMS,
+  drawRanks,
   fitSeason,
-  predictStrength,
+  forecastGames,
+  forecastMargins,
+  lift,
   priorFrom,
   quantile,
-  resampleRanks,
   type ClubResult,
+  type MarginForecast,
+  type Odds,
   type RatingParams,
   type SeasonFit,
   type SeasonPriors,
@@ -29,12 +33,13 @@ const US_STATE = /^[A-Z]{2}$/;
 export interface BuildOptions {
   season: string;
   topSize: number;
-  resamples: number;
+  /** How many draws of every strength the rank ranges are read from (§64.3). */
+  draws: number;
   seed: number;
   params: RatingParams;
 }
 
-export const DEFAULT_BUILD: Omit<BuildOptions, 'season'> = { topSize: 10, resamples: 200, seed: 20261219, params: DEFAULT_PARAMS };
+export const DEFAULT_BUILD: Omit<BuildOptions, 'season'> = { topSize: 10, draws: 1000, seed: 20261219, params: DEFAULT_PARAMS };
 
 const round = (x: number, places = 2) => Math.round(x * 10 ** places) / 10 ** places;
 
@@ -77,37 +82,37 @@ function resolverId(r: Resolver): number {
   return resolverIds.get(r)!;
 }
 
+const byRating = (fits: SeasonFit, age: RatingAge) => [...fits[age].clubs.values()].sort((a, b) => b.rating - a.rating);
+
+/** Each age group's ranked clubs, best first: tied to a club, in the United States or of unknown state, with `minGames` games. */
+function rankedClubs(fits: SeasonFit, resolver: Resolver, p: RatingParams): Record<RatingAge, ClubResult[]> {
+  const isRanked = (c: ClubResult) => {
+    if (!c.attached || c.games < p.minGames) return false;
+    const state = resolver.club(c.club).state;
+    return state === null || US_STATE.test(state);
+  };
+  return Object.fromEntries(RATING_AGES.map((age) => [age, byRating(fits, age).filter(isRanked)])) as Record<RatingAge, ClubResult[]>;
+}
+
+const clubNames = (ranked: Record<RatingAge, ClubResult[]>) =>
+  Object.fromEntries(RATING_AGES.map((age) => [age, new Set(ranked[age].map((c) => c.club))])) as Record<RatingAge, Set<string>>;
+
 export function buildRating(games: readonly RatedGame[], identity: RatingIdentity, options: BuildOptions): RatingFile {
-  const { season, topSize, resamples, seed, params: p } = options;
+  const { season, topSize, draws, seed, params: p } = options;
   const resolver = makeResolver(identity);
   const own = games.filter((g) => g.season === season);
   if (own.length === 0) throw new Error(`club rating: no games in ${season}`);
   const { fits, priors } = seasonFits(games, resolver, season, p);
 
-  const isRankable = (c: ClubResult) => {
-    if (!c.attached || c.games < p.minGames) return false;
-    const state = resolver.club(c.club).state;
-    return state === null || US_STATE.test(state);
-  };
-  const order = (age: RatingAge) => [...fits[age].clubs.values()].sort((a, b) => b.rating - a.rating);
-  const rankedOf = Object.fromEntries(RATING_AGES.map((age) => [age, order(age).filter(isRankable)])) as Record<RatingAge, ClubResult[]>;
-  const draws = resampleRanks(
-    own,
-    resolver,
-    priors ?? NO_PRIORS,
-    Object.fromEntries(RATING_AGES.map((age) => [age, new Set(rankedOf[age].map((c) => c.club))])) as Record<RatingAge, Set<string>>,
-    resamples,
-    seed,
-    p,
-  );
+  const rankedOf = rankedClubs(fits, resolver, p);
+  const ranks = drawRanks(own, resolver, priors ?? NO_PRIORS, clubNames(rankedOf), draws, seed, p);
 
   const ages = Object.fromEntries(
     RATING_AGES.map((age) => {
       const ranked = rankedOf[age];
       const describe = (c: ClubResult, rank: number): RatedClub => {
         const club = resolver.club(c.club);
-        // A club no resampling ranked (it played no game drawn) takes its own rank as its range, and no top finish.
-        const r = draws[age].get(c.club) ?? [];
+        const r = ranks[age].get(c.club)!;
         const flags: RatedClub['flags'] = [];
         if (club.state !== null && WEST.has(club.state)) flags.push('west');
         if (c.events.length < 2) flags.push('one-event');
@@ -119,9 +124,10 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
           state: club.state,
           rating: round(c.rating),
           effect: round(c.effect),
-          depth: c.depth,
-          range: r.length > 0 ? [quantile(r, 0.1), quantile(r, 0.9)] : [rank, rank],
-          pTop: round(r.filter((x) => x <= topSize).length / resamples),
+          depth: round(c.depth),
+          deepest: c.showings.slice(0, 2).map(({ event, teams }) => ({ event, teams })),
+          range: [quantile(r, 0.1), quantile(r, 0.9)],
+          pTop: round(r.filter((x) => x <= topSize).length / draws),
           games: c.games,
           events: [...c.events].sort(),
           flags,
@@ -138,7 +144,7 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
           ranked: ranked.length,
           top,
           contenders: described.slice(topSize).filter((c) => c.range[0] <= topSize),
-          unattachedAbove: order(age)
+          unattachedAbove: byRating(fits, age)
             .filter((c) => !c.attached && c.rating > floor)
             .map((c) => ({ event: c.sides[0]!.event!, team: c.sides[0]!.teams[0]!, rating: round(c.rating) })),
         },
@@ -153,9 +159,29 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
     championships: own.some((g) => g.role === 'championship'),
     events: [...new Set(own.map((g) => g.event))],
     priorSeason: priors ? previousSeason(season) : null,
-    method: { ...p, resamples, seed },
+    method: { ...p, draws, seed },
     ages,
   });
+}
+
+/** How often the side given a chance in a band of winning (draws apart) won. */
+export interface OddsBand {
+  /** The band's floor, as a share: 0.5, 0.6, ... 0.9. */
+  from: number;
+  games: number;
+  /** The mean chance the favourites were given, and the share of them that won. */
+  said: number;
+  won: number;
+}
+
+/** How the win odds did (§64.4). */
+export interface OddsCheck {
+  /** The mean log loss over win, draw and loss: −ln of the chance given to what happened, lower is better. */
+  logLoss: number;
+  /** The same for a coin flip that knows how often these games are drawn: what odds must beat. */
+  coinLoss: number;
+  /** The favourites of the decisive games by the chance they were given to win one, in tenths from a half. */
+  bands: OddsBand[];
 }
 
 export interface CheckResult {
@@ -169,43 +195,72 @@ export interface CheckResult {
   decisive: number;
   /** Root mean square error of the predicted capped margin, draws included. */
   rmse: number;
+  /** Null when the check was run without odds. */
+  odds: OddsCheck | null;
+}
+
+const BAND_FLOORS = [0.5, 0.6, 0.7, 0.8, 0.9];
+
+interface CheckTally {
+  role: RatedEventRole;
+  age: RatingAge;
+  n: number;
+  decisive: number;
+  hits: number;
+  sse: number;
+  loss: number;
+  bands: { games: number; said: number; won: number }[];
 }
 
 /**
  * The forward-chain test (§53.1): every event of a season predicted from the season's games dated before its first day
- * (and the season's priors), never from its own or later games, by predictStrength. Each age group and kind of event
- * apart: a rating that predicts the championships well but the showcases badly, or the reverse, shows.
+ * (and the season's priors), never from its own or later games, by forecastGames. Each age group and kind of event
+ * apart: a rating that predicts the championships well but the showcases badly, or the reverse, shows. The odds take
+ * most of the time (each needs its margin's variance), so a check of the margins alone can leave them out.
  */
-export function checkRating(games: readonly RatedGame[], identity: RatingIdentity, season: string, p: RatingParams = DEFAULT_PARAMS): CheckResult[] {
+export function checkRating(
+  games: readonly RatedGame[],
+  identity: RatingIdentity,
+  season: string,
+  p: RatingParams = DEFAULT_PARAMS,
+  withOdds = true,
+): CheckResult[] {
   const resolver = makeResolver(identity);
+  const priors = seasonPriors(games, resolver, season, p) ?? NO_PRIORS;
   const own = games.filter((g) => g.season === season);
   const starts = new Map<string, string>();
   for (const g of own) if (!starts.has(g.event) || g.date < starts.get(g.event)!) starts.set(g.event, g.date);
-  const fits = new Map<string, { fits: SeasonFit; priors: SeasonPriors }>();
-  const tally = new Map<string, { role: RatedEventRole; age: RatingAge; n: number; decisive: number; hits: number; sse: number }>();
-  for (const g of own) {
-    const start = starts.get(g.event)!;
-    if (!fits.has(start)) {
-      const f = seasonFits(games, resolver, season, p, start);
-      fits.set(start, { fits: f.fits, priors: f.priors ?? NO_PRIORS });
-    }
-    const { fits: fit, priors } = fits.get(start)!;
-    const [a, b] = g.teams.map((t) => resolver.resolve(t).club);
-    if (!a || !b || a === b) continue;
-    const ra = predictStrength(fit, priors, g, g.teams[0], resolver);
-    const rb = predictStrength(fit, priors, g, g.teams[1], resolver);
-    if (ra === undefined || rb === undefined) continue;
-    const key = `${g.role} ${g.age}`;
-    if (!tally.has(key)) tally.set(key, { role: g.role, age: g.age, n: 0, decisive: 0, hits: 0, sse: 0 });
-    const t = tally.get(key)!;
-    const margin = Math.max(-p.cap, Math.min(p.cap, g.score[0] - g.score[1]));
-    t.n += 1;
-    // The margin is capped, so the prediction is too: a nine-goal forecast of a game that can count five is five.
-    t.sse += (margin - Math.max(-p.cap, Math.min(p.cap, ra - rb))) ** 2;
-    // A decisive game the rating calls level is a miss, not a game left out.
-    if (margin !== 0) {
-      t.decisive += 1;
-      if (ra !== rb && ra > rb === margin > 0) t.hits += 1;
+  const tally = new Map<string, CheckTally>();
+  for (const start of new Set(starts.values())) {
+    const soFar = own.filter((g) => g.date < start);
+    const upcoming = own.filter((g) => starts.get(g.event) === start);
+    const forecasts: (MarginForecast & { odds?: Odds })[] = withOdds
+      ? forecastGames(soFar, upcoming, resolver, priors, p)
+      : forecastMargins(fitSeason(soFar, resolver, priors, p), priors, upcoming, resolver);
+    for (const { game: g, margin: predicted, odds } of forecasts) {
+      const key = `${g.role} ${g.age}`;
+      if (!tally.has(key)) {
+        const bands = BAND_FLOORS.map(() => ({ games: 0, said: 0, won: 0 }));
+        tally.set(key, { role: g.role, age: g.age, n: 0, decisive: 0, hits: 0, sse: 0, loss: 0, bands });
+      }
+      const t = tally.get(key)!;
+      const margin = Math.max(-p.cap, Math.min(p.cap, g.score[0] - g.score[1]));
+      t.n += 1;
+      // The margin is capped, so the prediction is too: a nine-goal forecast of a game that can count five is five.
+      t.sse += (margin - Math.max(-p.cap, Math.min(p.cap, predicted))) ** 2;
+      if (odds) t.loss -= Math.log(Math.max(1e-9, margin > 0 ? odds.win : margin < 0 ? odds.loss : odds.draw));
+      // A decisive game the rating calls level is a miss, not a game left out.
+      if (margin !== 0) {
+        t.decisive += 1;
+        const right = predicted !== 0 && predicted > 0 === margin > 0;
+        if (right) t.hits += 1;
+        if (!odds) continue;
+        const said = Math.max(odds.win, odds.loss) / (odds.win + odds.loss);
+        const band = t.bands[Math.min(BAND_FLOORS.length - 1, Math.floor((said - 0.5) * 10 + 1e-9))]!;
+        band.games += 1;
+        band.said += said;
+        if (right) band.won += 1;
+      }
     }
   }
   const roles: RatedEventRole[] = ['championship', 'showcase', 'indoor', 'festival'];
@@ -219,15 +274,123 @@ export function checkRating(games: readonly RatedGame[], identity: RatingIdentit
       decisive: t.decisive,
       hit: t.decisive === 0 ? 0 : t.hits / t.decisive,
       rmse: Math.sqrt(t.sse / t.n),
+      odds: withOdds
+        ? {
+            logLoss: t.loss / t.n,
+            coinLoss: coinLoss(t.decisive, t.n),
+            bands: t.bands.map((b, i) => ({
+              from: BAND_FLOORS[i]!,
+              games: b.games,
+              said: b.games === 0 ? 0 : b.said / b.games,
+              won: b.games === 0 ? 0 : b.won / b.games,
+            })),
+          }
+        : null,
     }));
 }
 
+export interface RangeCheck {
+  season: string;
+  /** The ranges are as of the games before this day. */
+  until: string;
+  clubs: number;
+  /** The mean chance, with the whole season known, that a club's rank that day was inside its range: about 80% is honest. */
+  held: number;
+  /** The mean number of places a range spans, over every ranked club and over the ten best. */
+  width: number;
+  topWidth: number;
+}
+
+/**
+ * The rank ranges' own test (§65): the ranges a season's games before `until` give, against where the same clubs stood
+ * that day as the whole season tells it: each club's level with every game counted, and the depth it had shown by then.
+ * Hindsight is unsure too, so it is drawn as the ranges are. A season's `until` is by default its first championship
+ * day; null when it has had none.
+ */
+export function checkRanges(
+  games: readonly RatedGame[],
+  identity: RatingIdentity,
+  season: string,
+  until?: string,
+  draws = 200,
+  p: RatingParams = DEFAULT_PARAMS,
+): RangeCheck | null {
+  const resolver = makeResolver(identity);
+  const own = games.filter((g) => g.season === season);
+  const day = until ?? own.filter((g) => g.role === 'championship').reduce<string | undefined>((m, g) => (m === undefined || g.date < m ? g.date : m), undefined);
+  if (day === undefined) return null;
+  const { fits, priors: known } = seasonFits(games, resolver, season, p, day);
+  const priors = known ?? NO_PRIORS;
+  const rankedThen = rankedClubs(fits, resolver, p);
+  const names = clubNames(rankedThen);
+  const soFar = own.filter((g) => g.date < day);
+  const then = drawRanks(soFar, resolver, priors, names, draws, DEFAULT_BUILD.seed, p);
+  // A club is read as it was that day: by its championship side if that had played, else by its level and that day's depth.
+  const hindsight = drawRanks(own, resolver, priors, names, draws, DEFAULT_BUILD.seed + 1, p, (c, age) => {
+    const before = fits[age].clubs.get(c.club)!;
+    return before.sides.some((s) => s.event === null) ? c.rating : c.effect + lift(before.showings, p);
+  });
+  const rows = RATING_AGES.flatMap((age) =>
+    rankedThen[age].map((c, i) => {
+      const drawn = then[age].get(c.club)!;
+      const [low, high] = [quantile(drawn, 0.1), quantile(drawn, 0.9)];
+      const after = hindsight[age].get(c.club)!;
+      return { top: i < DEFAULT_BUILD.topSize, width: high - low + 1, held: after.filter((x) => x >= low && x <= high).length / after.length };
+    }),
+  );
+  const even = () => 1;
+  return {
+    season,
+    until: day,
+    clubs: rows.length,
+    held: weighted(rows, (r) => r.held, even),
+    width: weighted(rows, (r) => r.width, even),
+    topWidth: weighted(rows, (r) => r.width, (r) => (r.top ? 1 : 0)),
+  };
+}
+
+/** The log loss of giving each side half of the decisive share, and the draw the rest. */
+function coinLoss(decisive: number, games: number): number {
+  if (games === 0) return 0;
+  const share = decisive / games;
+  const part = (x: number, chance: number) => (x === 0 ? 0 : -x * Math.log(chance));
+  return part(share, share / 2) + part(1 - share, 1 - share);
+}
+
+export type PooledCheck = Omit<CheckResult, 'season' | 'role' | 'age'>;
+
+/** The mean of `of` over results, each weighing `weight`; 0 when nothing weighs. */
+function weighted<T>(results: readonly T[], of: (r: T) => number, weight: (r: T) => number): number {
+  const total = results.reduce((s, r) => s + weight(r), 0);
+  return total === 0 ? 0 : results.reduce((s, r) => s + of(r) * weight(r), 0) / total;
+}
+
 /** Results pooled over age groups (and roles, when `role` is omitted): what a test or a summary line reads. */
-export function poolChecks(results: readonly CheckResult[], role?: RatedEventRole): { games: number; decisive: number; hit: number; rmse: number } {
+export function poolChecks(results: readonly CheckResult[], role?: RatedEventRole): PooledCheck {
   const rs = results.filter((r) => role === undefined || r.role === role);
   const games = rs.reduce((s, r) => s + r.games, 0);
   const decisive = rs.reduce((s, r) => s + r.decisive, 0);
-  const hits = rs.reduce((s, r) => s + r.hit * r.decisive, 0);
-  const sse = rs.reduce((s, r) => s + r.rmse ** 2 * r.games, 0);
-  return { games, decisive, hit: decisive === 0 ? 0 : hits / decisive, rmse: games === 0 ? 0 : Math.sqrt(sse / games) };
+  const withOdds = rs.flatMap((r) => (r.odds ? [{ ...r.odds, games: r.games }] : []));
+  return {
+    games,
+    decisive,
+    hit: weighted(rs, (r) => r.hit, (r) => r.decisive),
+    rmse: Math.sqrt(weighted(rs, (r) => r.rmse ** 2, (r) => r.games)),
+    odds:
+      withOdds.length === rs.length
+        ? {
+            logLoss: weighted(withOdds, (r) => r.logLoss, (r) => r.games),
+            coinLoss: coinLoss(decisive, games),
+            bands: BAND_FLOORS.map((from, i) => {
+              const bands = withOdds.map((r) => r.bands[i]!);
+              return {
+                from,
+                games: bands.reduce((s, b) => s + b.games, 0),
+                said: weighted(bands, (b) => b.said, (b) => b.games),
+                won: weighted(bands, (b) => b.won, (b) => b.games),
+              };
+            }),
+          }
+        : null,
+  };
 }
