@@ -6,8 +6,8 @@
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +1 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "3bd0662f599661e35025d846b123ca24c9e6e70f7e03a2b43eda038ce84164a7",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
+  "contentHash": "ca494a8685e6e6d312a21942c1c7e031d9e24a9420cc6ae232c1a985f7256b62",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -89,13 +89,13 @@
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 35,
+    "agreements": 31,
     "backfilled": 5,
-    "compared": 94,
+    "compared": 90,
     "conflicts": 2,
     "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-22T12:55:44.672Z",
+  "fetchedAt": "2026-12-22T14:36:27.784Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -127,7 +127,7 @@
     {
       "backfilled": 0,
       "countedFinals": 1,
-      "finalsDelta": 1,
+      "finalsDelta": 0,
       "id": "wbal",
       "missingPast": 0,
       "reasons": [],
@@ -1172,27 +1172,12 @@
       "status": "ok"
     },
     {
-      "label": "sblive 3758-bval-hamilton scoreboard 2026-12-18",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
       "label": "sblive 3758-bval-hamilton scoreboard 2026-12-19",
       "rowCount": 2,
       "status": "ok"
     },
     {
-      "label": "sblive 3759-bval-santa-teresa scoreboard 2026-12-18",
-      "rowCount": 3,
-      "status": "ok"
-    },
-    {
       "label": "sblive 3759-bval-santa-teresa scoreboard 2026-12-19",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 3760-bval-west-valley scoreboard 2026-12-18",
       "rowCount": 0,
       "status": "ok"
     },
@@ -1227,12 +1212,27 @@
       "status": "ok"
     },
     {
+      "label": "sblive 3892-pcal-arroyo scoreboard 2026-12-21",
+      "rowCount": 0,
+      "status": "ok"
+    },
+    {
       "label": "sblive 3893-pcal-cypress scoreboard 2026-12-19",
       "rowCount": 0,
       "status": "ok"
     },
     {
+      "label": "sblive 3893-pcal-cypress scoreboard 2026-12-21",
+      "rowCount": 1,
+      "status": "ok"
+    },
+    {
       "label": "sblive 3894-pcal-gabilan scoreboard 2026-12-19",
+      "rowCount": 1,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 3894-pcal-gabilan scoreboard 2026-12-21",
       "rowCount": 1,
       "status": "ok"
     },
@@ -1242,8 +1242,18 @@
       "status": "ok"
     },
     {
+      "label": "sblive 3895-pcal-mission scoreboard 2026-12-21",
+      "rowCount": 0,
+      "status": "ok"
+    },
+    {
       "label": "sblive 3896-pcal-santa-lucia scoreboard 2026-12-19",
       "rowCount": 1,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 3896-pcal-santa-lucia scoreboard 2026-12-21",
+      "rowCount": 0,
       "status": "ok"
     },
     {
@@ -1272,11 +1282,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive 3913-scval-el-camino scoreboard 2026-12-18",
-      "rowCount": 3,
-      "status": "ok"
-    },
-    {
       "label": "sblive 3913-scval-el-camino scoreboard 2026-12-19",
       "rowCount": 0,
       "status": "ok"
@@ -1294,11 +1299,6 @@
     {
       "label": "sblive 3949-wbal-skyline scoreboard 2026-12-19",
       "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 3950-wcal scoreboard 2026-12-18",
-      "rowCount": 1,
       "status": "ok"
     },
     {
