@@ -444,7 +444,7 @@ Ocean City (`scripts/lib/nif-editions.ts`, §1.16k; DESIGN §55), checked by `te
 Hockey's leagues (`lib/club-rating/jph-editions.ts`), read by `pnpm fetch-jph-results`: run it with `--edition jpil-2027`, then
 `pnpm build-club-rating`, after each playing day until Feb 13, 2027. **Events still to capture: DESIGN §68.4.**
 
-**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64, §65, §66, §68; where it stands, §66.4; against the 2026 NCC, §67), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
+**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64, §65, §66, §68, §69; where it stands, §66.4; against the 2026 NCC, §67), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
 ties each TourneyMachine team to a club by hand, and
 
 ```

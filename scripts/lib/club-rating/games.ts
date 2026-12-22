@@ -4,7 +4,8 @@
  *
  * - A game counts only with a score and two teams. A level score is a draw, whatever shoot-out followed (§50, §51.4).
  * - A live file must hold the tournament its entry names, so next year's festival never stands in for this year's.
- * - An exhibition game in a live file is skipped, and so is a league's friendly (§68.3).
+ * - A game TourneyMachine marks an exhibition counts: it is a played game that only the standings leave out, and an
+ *   archived event's pages mark one with no more than a star on a name (§69.2). A league's friendly does not count (§68.3).
  */
 
 import { readFileSync } from 'node:fs';
@@ -94,7 +95,7 @@ function liveGames(root: string, ev: RatedEvent): RatedGame[] {
   for (const g of file.games) {
     const age = ages.get(g.divisionKey);
     const [a, b] = g.sides;
-    if (!age || g.status !== 'final' || !g.score || g.exhibition || !a.teamId || !b.teamId) continue;
+    if (!age || g.status !== 'final' || !g.score || !a.teamId || !b.teamId) continue;
     const date = g.start.slice(0, 10);
     out.push({
       event: ev.id,

@@ -25,6 +25,8 @@ interface HistoryEvent {
   role: RatedEvent['role'];
   /** TourneyMachine's division name → age group, for the rating: every other division is kept but not rated. */
   divisions: Readonly<Record<string, RatingAge>>;
+  /** As RatedEvent's: a name in two divisions of one age group is two teams. */
+  separateDivisions?: true;
   series: string;
   tournamentId: string;
   name: string;
@@ -122,6 +124,8 @@ const EVENTS: readonly HistoryEvent[] = [
     id: 'nit-u14-2025',
     role: 'indoor',
     divisions: { 'Wave 1': 'u14', 'Wave 2': 'u14' },
+    // "Krossfire U14" and "U14 Hammers Gold" are each in both waves, in two pools with five games in each (DESIGN §69.1).
+    separateDivisions: true,
     series: 'nit-u14',
     tournamentId: 'h202501311241283346b0278776eab4e',
     name: '2025 U-14 National Indoor Tournament',
@@ -186,4 +190,10 @@ const EVENTS: readonly HistoryEvent[] = [
 export const HISTORY_TM_EDITIONS: readonly TmEditionConfig[] = EVENTS.map(edition);
 
 /** The events as the rating reads them (lib/club-rating/rated-events.ts). */
-export const HISTORY_RATED_EVENTS: readonly RatedEvent[] = EVENTS.map(({ id, role, divisions }) => ({ id, source: 'ranking', role, divisions }));
+export const HISTORY_RATED_EVENTS: readonly RatedEvent[] = EVENTS.map(({ id, role, divisions, separateDivisions }) => ({
+  id,
+  source: 'ranking',
+  role,
+  divisions,
+  ...(separateDivisions ? { separateDivisions } : {}),
+}));

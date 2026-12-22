@@ -4713,8 +4713,9 @@ Maryland and Virginia"; STYX, from "Maine Styx Field Hockey"); a name two clubs 
 New York league; Summit is Summit Field Hockey of Bedford, N.H.); WCUFHA (its own site lists "Shooting Stars
 Thanksgiving Tournament"); Falcon FHC (Township of Washington, N.J., on its New York league record); Albion (Texas);
 Empower (Delaware, the 2021 NIT list); ADK ("New York", its New York/New England league and its name; a Round Lake
-article refused every fetch, so its words are not quoted); Rise Up and Rise (Virginia, Region 8 South league, Rise
-taken as Rise Up's league code); Elite H (Connecticut, CT Elite's "U16 Elite HC"); Sharks Select (Delaware, as
+article refused every fetch, so its words are not quoted); Rise Up and Rise (first put in Virginia, from a Region 8 South
+league match with Rise taken as Rise Up's league code; corrected 2026-12-22 to South Carolina and to Rise Field Hockey of
+Illinois, DESIGN §69.3); Elite H (Connecticut, CT Elite's "U16 Elite HC"); Sharks Select (Delaware, as
 Delaware Sharks' second U14 team, a grouping no page states). Allegiance is Providence, R.I., from its own site (the owner pointed to it: "Our main practice site is at the
 beautiful Moses Brown School, located in Providence, Rhode Island"). Shore Sticks is Worton, Md. (owner; its site: "a Recreational Youth Field
 Hockey League in Kent Country Maryland", first practices "at Worton Park"). The lone "Ignite" U19 team is its own club,
@@ -5529,6 +5530,20 @@ places tie bare TourneyMachine names to clubs ("Premier" at Region 3 is Premier 
   (Undertow )" with its space; the U-14 sheet labels both NCC columns "2025"; clubs from Canada and England are ranked
   with a country for a state. The web table can differ from the PDF (WC Eagles U-14: 625 on the web, 675 in the PDF):
   the PDFs are the source.
+- **Older lists** (read 2026-12-22 for DESIGN §69.3), each linked as three PDFs from a news page:
+  `usafieldhockey.com/news/2025/march/19/usa-field-hockey-releases-updated-national-club-rankings-following-2025-sunshine-showcase`,
+  `…/2025/december/04/usa-field-hockey-releases-updated-national-club-rankings-following-2025-festival` and
+  `…/2026/july/16/usa-field-hockey-releases-updated-national-club-rankings-following-2026-club-season`. Through July 2026 they
+  also credit **Shooting Star Thanksgiving** ("2024 SSTG", "2023 SSTG": "U19D 5" is fifth in the U-19 pool D), an event whose own
+  pages print bare names; December 2026's do not. A club renamed keeps its row: December 2025's "Jackals" is July 2026's
+  "DMV Prime".
+- **Gotcha: a credit can be wrong.** Three were found by setting each credit beside the games: HTC FHC has the place X-Calibur
+  took at the 2025 Festival (U-19 pool S), Rise Field Hockey the flight Rise Up FHC won at the 2025 Sunshine Showcase (U-16
+  flight 11), and Knights FHC of California a Sunshine 2025 U-19 place the registry gives Mid-Jersey Knights (the owner's
+  call). A credit settles a name together with another source, or where no other club could be meant.
+- **The club finder** (`usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=<name>&l=&d=`) answers JSON: each member
+  club's name and number, state, map point and often its website. It tells clubs of one name apart (Peak FH, N.H., from Peak
+  Field Hockey, Colo.); a club outside the U.S. can carry a wrong state (Highland Field Hockey of Ontario reads "Oklahoma").
 
 ### 1.16g NATIONAL INDOOR TOURNAMENT QUALIFIERS — results for the club rating (`data/field-hockey/ranking-results/nitq-*.json`)
 
@@ -5754,7 +5769,8 @@ December 2025, a second time in Ocean City, Md. ("NIF OC"). Listed in `scripts/l
   team's standings. Pool N has seven teams at five games each, so Wolfpack plays a sixth: P29 counts in Hammers U19
   Gray's row (0-5, 4 goals for, P29's 2 among them) and not in Wolfpack's (0-5 and 6 goals for, its other five
   games). The 2025 Ocean City U-12 crossovers carry the same star. Nothing on the page marks P29 an exhibition, and
-  the JSON feed's per-team `Team1Exhibition` flag is gone once an event ends (§1.16d), so the rating keeps it.
+  the JSON feed's per-team `Team1Exhibition` flag is gone once an event ends (§1.16d), so the rating keeps it, as
+  it keeps a live file's marked games (DESIGN §69.2).
 - **The team names** follow the qualifiers' ways (§1.16g): a club's teams by colour or number ("Freedom HKY 8",
   "Philly HC U16-3"), a trailing asterisk on some U-10 and U-12 names. New to these files: Summit Field Hockey's teams
   named for peaks ("Summit Monroe" in 2025, "U16 Monroe" in 2026), "PAAC" for PA Accelerated (USA Field Hockey's

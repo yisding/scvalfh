@@ -8213,7 +8213,7 @@ takes an automatic club by design.
   Evidence is the union of every file's, each quote once.
 - **Prefixes.** A tournament prefix is the club's own unless the rating ties that text, or a team name it lists,
   elsewhere; then it is the event's. So "styx" and "rise" are Shooting Star's and Winter Escape's alone (the rating
-  leaves "STYX 16" and "Rise U19" untied), as are "alpha - empower", "elevate/surge" and Shooting Star's three (and, until §63 tied it club-wide, "sws")
+  left "STYX 16" and "Rise U19" untied until §69.3, and ties each such name by hand), as are "alpha - empower", "elevate/surge" and Shooting Star's three (and, until §63 tied it club-wide, "sws")
   Next Level (PA) names.
 - **One team tie.** Winter Escape's "Ambush" is tied to no club: Charlotte Ambush is a Winter Escape club, and its
   rating prefix "ambush" would otherwise have taken a team the event left unattributed.
@@ -8865,6 +8865,8 @@ which was assigned to North Lake alone. It is Norlanco Stix's second team there,
 **A word any club could use is tied only where it was checked.** Such an entry lists its `events`, and
 `tests/club-rating-file.test.ts` fails when the name turns up at another one, until someone checks whose it is there.
 
+> §69.3 (2026-12-22) ties the Strikers, STYX, Rise and Bulldogs names below, from USA Field Hockey's older rankings.
+
 **Left out**, for want of a page: Storm, STORM U16 and U19 (Cleveland is the club one short at Brighton 2025, but
 nothing says it names a team Storm), Strikers U16 and U19, the four STYX, Rise U19 (two spellings), Rye Knots, AIM,
 Bulldogs, Breakaway Recruit - Empower, Lightning Black, Elite, Hockey Rocks, Hockey Rocks Gold and College Connection.
@@ -9340,3 +9342,87 @@ that 0.61; the rest is its U-16 side's two wins in the same league, through the 
 the three games it is 12th, as clubs near it fell and 9th to 22nd stand within three quarters of a goal. No one game carries
 it, but the margins do: had it won all three by one goal, it would be 12th too. Its range is 5th to 27th, and it ended the
 last two seasons 32nd and 33rd. Four more clubs can be ranked at U-14 and U-16, and three more at U-19.
+
+## 69. The national club rating: a check of its games and club ties (2026-12-22)
+
+Owner ask, 2026-12-22: "Look for data quality issues and club/team matching gaps for the rankings and fix them." Every
+rated game and every club tie was read again, and the ties compared with the places USA Field Hockey's rankings credit
+to each club. The rating now reads 11,983 games, and 75 of its 23,966 team appearances have no club, down from 145.
+
+**Found sound**: no team plays itself; no game is held twice (25 pairs met twice on a day, always at different scores); no
+team is printed under two names at one event. The printed pool tables agree with the games in 4,840 of 4,913 rows, and the
+other rows looked into are the source's own doing (a starred game left out of a team's table, a table that counts
+crossovers). Clubs play their own state's regional championship, but for a few near a border or far from any.
+
+### 69.1 A name in both waves of the U-14 National Indoor Tournament is two teams
+
+"Krossfire U14" and "U14 Hammers Gold" each played five games in Wave 1 and five in Wave 2 of the 2025 tournament, in
+different pools. The rating read each pair as one team playing ten games, so both clubs looked a team shallower than they
+were. The two U-14 tournaments now keep their waves apart (`separateDivisions`, §68.3). In 2024-25 Krossfire goes from 65th to
+44th at U-14, and Hammers from 85th to 69th. The 2026 waves share no name. The U-16 and U-19 tournaments' pools and tiers are
+still one team at two stages.
+
+### 69.2 An exhibition game counts
+
+TourneyMachine's live feed marks a game an exhibition when it is left out of the standings. Five of Shooting Star 2026's U-19
+games are: each is a fifth game for two teams whose records count their other four. The rating left them out, yet it kept
+the starred games of finished events, whose pages show no more than the star (DATA-SOURCES §1.16k). They are played
+games, so both kinds count, and an event's games no longer change when it moves to the archive.
+
+### 69.3 Clubs and names
+
+USA Field Hockey's rankings up to July 2026 also credit Shooting Star Thanksgiving, which the December 2026 lists dropped
+(DATA-SOURCES §1.16f). They settle most of what §64.1 left open:
+
+| Name as printed | Club | Why |
+|---|---|---|
+| STYX, STYX 16, 19, u16, u19, Green, White | Maine Styx | credited with Shooting Star 2024 at U-14, U-16 and U-19; its site calls the club STYX; High Styx and Firestyx write their names out |
+| Rise U16, U19, u19 | Rise Field Hockey (Ill.) | credited with Shooting Star 2023 and 2024 at U-16 and U-19; Rise Up FHC plays the same division under its own name; the 2027 Winter Escape prints "Rise Field Hockey" |
+| Strikers U16, U19 | Strikers Field Hockey (Mass.) | Souderton Strikers enter the same event as "Souderton Strikers", as they did in 2019; the event's own page already said so |
+| Bulldogs | Bulldogs Field Hockey Club (Calif., new) | credited with this team's place in flight 8 of the 2025 Sunshine Showcase |
+
+- **Jackals is DMV Prime.** The July 2026 U-19 rankings give DMV Prime the row that December 2025's give Jackals, place for
+  place. The two are one club now, so its 2024-25 season is the start of its 2025-26 one.
+- **"Rise" was listed twice**: a Virginia club on the Shooting Star and Winter Escape pages, from a Rise Up league match, and
+  Rise Field Hockey in the rating. They are one, and the Illinois club's.
+- **Addresses.** `jackals` and `rise` are aliases now, so their pages under `/national-clubs`, two days old, are gone (§59.2).
+- **Wrong profiles.** Peak FH (Vt.) carried the region, website and description of Peak Field Hockey of Colorado Springs, on the
+  festival's page too; they are the Colorado club's alone now. Rise Up FHC is a South Carolina club, not a Virginia one.
+- **States found**: HB Field Hockey (Calif., the U-16 rankings) and Highland Field Hockey (Brampton, Ontario).
+- **Still with no club** (15 names): Storm, STORM U16 and U19, AIM, Elite, Hockey Rocks and Hockey Rocks Gold, Rye Knots,
+  Lightning Black, Breakaway Recruit - Empower, and the sides that are no club's (College Connection, TEAM YOLO 1 and 2, the
+  two NFHCA House Teams).
+
+**One tie the rankings dispute, left as it is.** They credit the "Knights FHC" of the 2025 Sunshine Showcase's U-19 to
+the California Knights. The registry ties it to Mid-Jersey Knights, the owner's call (2026-12-21: "probably the mid Jersey
+Knights"). The rankings are not always right about whose a team is: they give X-Calibur's place at the 2025 Festival (U-19 pool S) to HTC
+FHC, which had no team there, and Rise Up FHC's flight win at Sunshine 2025 to Rise Field Hockey. So it stays until the
+owner says otherwise.
+
+### 69.4 A name left out lists its events too
+
+A tie to a word any club could use names the events it was checked at, and a test fails when it turns up at another
+(§64.1). A name left out did not, so "Storm", looked up for one qualifier, stayed untied without a word at two Winter Escapes.
+Every name with no club now lists its events, under the same test.
+
+### 69.5 Tried, and left out: one team under two spellings
+
+A named team (§61) is linked from event to event by its exact name, so "NEE BLACK" and "North East Elite Black" are two teams.
+Linking them (the club's own words, the age and "FHC" dropped, plain misspellings folded, two teams of one event never joined) predicts
+no better: margins over all events went from 2.833 to 2.834, 2.841 to 2.840 and 2.795 to 2.796 in the three seasons, all within chance. So
+names stay as printed.
+
+### 69.6 What it changed
+
+The forward-chain test (§53.1) over the games it could already forecast, before and after:
+
+| | Margin error | Winners picked |
+|---|---|---|
+| 2024-25 championships | 2.190 → 2.187 | 432 → 434 of 598 |
+| 2025-26 championships | 2.087 → 2.086 | 532 → 532 of 685 |
+| 2024-25 other events | 2.984 → 2.984 | 1,374 → 1,373 of 2,140 |
+| 2025-26 other events | 2.952 → 2.949 | 2,669 → 2,669 of 4,078 |
+| 2026-27, all so far | 2.801 → 2.801 | 632 → 636 of 971 |
+
+It can also forecast 80 games it could not. The gain is small, as a change to under one appearance in a hundred should make it.
+No club enters or leaves a top ten in either season, and none changes place there; what moves is the clubs named above, further down.

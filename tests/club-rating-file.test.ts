@@ -28,11 +28,39 @@ const ratingFile = (season: string): RatingFile =>
 describe('the rated games', () => {
   it('come from every listed event, scored, in the three age groups or an open division', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
-    expect(games.length).toBe(11978);
+    expect(games.length).toBe(11983);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);
     }
+  });
+
+  it('count a game a live file marks an exhibition, as an archived event’s starred games count (§69.2)', () => {
+    const live = RATED_EVENTS.find((e) => e.id === 'shootingstar-2026')!;
+    const file = JSON.parse(readFileSync(path.join(REPO, 'data/field-hockey', live.live!.file), 'utf8')) as { games: { exhibition: boolean }[] };
+    // A copy with every game marked reads as many games as the file itself, whatever it marks today.
+    for (const g of file.games) g.exhibition = true;
+    const root = mkdtempSync(path.join(tmpdir(), 'exhibition-'));
+    try {
+      mkdirSync(path.join(root, 'data/field-hockey'), { recursive: true });
+      writeFileSync(path.join(root, 'data/field-hockey', live.live!.file), JSON.stringify(file));
+      const read = readRatedGames(root, [live]);
+      expect(read.length).toBeGreaterThan(0);
+      expect(read).toEqual(games.filter((g) => g.event === live.id));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('keep the U-14 National Indoor Tournament’s two waves apart: a name in both is two teams (§69.1)', () => {
+    const nit = games.filter((g) => g.event === 'nit-u14-2025');
+    const played = (team: string) => nit.filter((g) => g.teams.includes(team)).length;
+    for (const team of ['Krossfire U14', 'U14 Hammers Gold']) {
+      expect([played(team), played(`${team} (Wave 1)`), played(`${team} (Wave 2)`)], team).toEqual([0, 5, 5]);
+    }
+    // No other name is in both, that year or the next.
+    const waves = games.filter((g) => /^nit-u14-/.test(g.event)).flatMap((g) => g.teams).filter((t) => /\(Wave \d\)$/.test(t));
+    expect(new Set(waves).size).toBe(4);
   });
 
   it('are an open division’s at the two Winter Escapes alone, one division for every high school age (§68.2)', () => {
@@ -82,9 +110,11 @@ describe('the national club registry, as the rating reads it', () => {
     expect(identity.teams.filter((t) => !teamNames.has(t.name)).map((t) => t.name)).toEqual([]);
   });
 
-  it('ties a name any club could use only at the events it was checked at (§64.1)', () => {
+  it('ties a name any club could use, or leaves it out, only at the events it was checked at (§64.1, §69.4)', () => {
+    // A name left out lists its events too: left out at one event, it may be a club's own at the next.
+    expect(identity.teams.filter((t) => t.club === null && t.events === undefined).map((t) => t.name)).toEqual([]);
     const checked = identity.teams.filter((t) => t.events !== undefined);
-    expect(checked.length).toBeGreaterThanOrEqual(21);
+    expect(checked.length).toBeGreaterThanOrEqual(47);
     for (const t of checked) {
       const played = new Set(games.filter((g) => g.teams.some((n) => n.trim() === t.name)).map((g) => g.event));
       expect([...played].sort(), `${t.name}: check whose it is at the new event, then add the event to its entry`).toEqual([...t.events!].sort());
@@ -103,7 +133,7 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('U16 BLUEGRASS PREMIERE')).toBe('bluegrass-premier');
     expect(of('Souderton Strikers')).toBe('souderton-strikers');
     expect(of('Strikers')).toBe('strikers-fh');
-    expect(of('Strikers U16')).toBeNull();
+    expect(of('Strikers U16')).toBe('strikers-fh');
     expect(of('Wolves')).toBe('washington-wolves');
     expect(of('NorCal Wolves U16')).toBe('norcal-impact');
     expect(of('Knights U16')).toBe('knights-fhc');
@@ -113,6 +143,7 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('Coastal')).toBe('coastal-fhc');
     expect(of('Coastal Clash U19')).toBe('coastal-clash');
     expect(of('Peak Colorado')).toBe('peak-colorado');
+    expect(of('Peak FH U19')).toBe('peak-fh');
     expect(of('Next Level-PA U14')).toBe('next-level-pa');
     expect(of('Next Level U19 (PA)')).toBe('next-level-pa');
     expect(of('Next Level u16 Grey')).toBe('next-level-md');
@@ -125,6 +156,14 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('Typhoon')).toBe('norlanco-stix');
     expect(of('Stampede U19 Black')).toBe('williamsville-stampede');
     expect(of('Storm')).toBeNull();
+    // Names USA Field Hockey's older rankings settle, and a club under its old name (§69.3).
+    for (const styx of ['STYX', 'STYX 16', 'STYX u19', 'STYX Green']) expect(of(styx), styx).toBe('maine-styx');
+    expect(of('High Styx U16')).toBe('high-styx');
+    expect(of('Little FireStyx')).toBe('firestyx');
+    for (const rise of ['Rise U19', 'Rise U16', 'Rise Field Hockey']) expect(of(rise), rise).toBe('rise-field-hockey');
+    expect(of('Rise Up FHC U19')).toBe('rise-up');
+    expect(of('Jackals U19 Midnight')).toBe('dmv-prime');
+    expect(of('Bulldogs')).toBe('bulldogs');
     // SFH plays eastern events, beside SF Hawks' own teams at the 2026 U-14 NIT (§55.2).
     expect(of('SFH U14 Purple')).toBe('sun-field-hockey');
     expect(of('Sun Field Hockey Orange')).toBe('sun-field-hockey');
