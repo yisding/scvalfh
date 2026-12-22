@@ -902,10 +902,11 @@ recruiting"), and since 2026-12-19 Sacred Heart Prep's and Aptos' girls soccer, 
 paper, last season's roster and the players' own pages place on the team; its summary says on the page that the list
 is put together and why; same entry), and since 2026-12-22 Notre Dame Belmont's, Christopher's, Westmont's and The
 King's Academy's girls soccer the same way (15, 13, 15 and 10 players; "2026-12-22 (owner's ask): five soccer teams with
-no roster" there). Such a list is read as its own source, `assembled-roster`, never as the
+no roster" there) and five field hockey teams' (Fountain Valley 14, Bonita Vista 11, Fallbrook 10, Monterey 8, Santa
+Catalina 6; "Partial lists for field hockey", below). Such a list is read as its own source, `assembled-roster`, never as the
 school's: each row names only the player and the page that places her, and every grade and position is a
 `listedFills` entry with its own page, kind and, for a grade worked out from another season, `derived`; Overfelt basketball's four names and,
-since 2026-12-22, Palo Alto girls soccer's six are `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
+since 2026-12-22, Palo Alto girls soccer's six and Silver Creek field hockey's three are `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
 Separately, every team of the four recruiting builds records where its school publishes its own varsity roster
 (`schoolRoster`, owner decision 2026-11-28, swept that day): the page's URL, the season it shows (an older season
 or none is kept and said), whether it lists anyone yet (`listsPlayers`), or `none` with what was looked at. Of 418
@@ -936,6 +937,31 @@ recorded one becoming the disagreement (`tests/team-rosters-build.test.ts`). Fir
 Harbor's listed players, from the class years on the team's 2025-26 Hudl roster, the same day 17 MaxPreps rows
 took a grade from their schools' Hudl rosters (San Dieguito Academy 16, Berkeley 1): 141 ungraded varsity rows
 became 115 (docs/DATA-SOURCES.md §1.1j, 2026-12-13).
+
+**Partial lists for field hockey (2026-12-22, owner's ask).** The owner asked for partial rosters for the field hockey
+teams with none, made the way soccer's were ("2026-12-19 (CodeRabbit on #382; the owner's leads)", below). Ten teams
+listed nobody. A list was put together where recent public pages place at least eight players on a team, and for Santa
+Catalina on the owner's leads; a smaller find is recorded and not listed. Every page cited was read twice.
+
+- **Fountain Valley, 14.** The players Baron News, the school paper, names in its two stories of this season's games,
+  13 of them with the grade a story gives.
+- **Bonita Vista, 11.** The ten non-seniors of MaxPreps' 2025-26 roster, four of them seen at the school this fall
+  or winter (the Crusader, the school paper; MaxPreps' 2026-27 soccer and basketball rosters), and Makena Edwards, whom
+  the Crusader has as a freshman on varsity. Two grades are blank, as MaxPreps and Hudl give different classes.
+- **Fallbrook, 10, and Monterey, 8.** The non-seniors of MaxPreps' 2025-26 rosters. No free-to-read page names either
+  team's players this season, and each list says so on the page. Monterey's Rory Wilson is one record with the JV
+  soccer row, which has the same MaxPreps career (`player-identity.json`).
+- **Santa Catalina, 6.** The players John Devine of the Monterey Herald names in three posts on X about this season's
+  games, all the owner's leads. The owner decided the same day that such a post may be cited: a post by a reporter named
+  in `lib/players/reporter-posts.ts` (Devine alone so far, each one added on the owner's word) may place a player on a
+  list put together here, by the post's own address. The build refuses any other social media there, and the rule for
+  club ties and commitments is unchanged. Five of the six are one record with their soccer row, which gives the grade.
+- **Silver Creek, `partial`.** The league's 2026-27 all-league list names three players; the page says who.
+- **No list: San Pasqual, Del Mar, Chaparral, El Capitan** (`none`). San Pasqual has one player, from a 2024-25
+  roster, the others nobody. Each team's notes in the file say what was read.
+- **Not used:** stories only a subscriber can read (the Monterey Herald's weekly preps notes, the San Diego
+  Union-Tribune's preseason story), The Village News, which refuses automated reads, any other social media, and names only a
+  recruiting page or an undated Hudl list gives.
 
 **The rosters the pages read (since 2026-12-05).** No page reads MaxPreps' capture, a school's list or the overlay's
 values directly. `pnpm build-players` builds `data/<sport>/team-rosters.json` from the player registry and those
@@ -1553,7 +1579,8 @@ The rules:
   and every URL is https. One exception (owner decision, 2026-11-28): a club tie may cite a YouTube video, by the
   video's own address only (`isTieSourceVideo`: `/watch?v=`, `/shorts/`, `youtu.be/`; never the home page or a
   channel), such as a school team's own channel posting a player's highlight video that names
-  her club; a club's website or record and a commitment still may not. A club's official Instagram account is linked from its page, but it lives in
+  her club; a club's website or record and a commitment still may not. (Rosters have
+  one of their own: a named reporter's post, "Partial lists for field hockey" above.) A club's official Instagram account is linked from its page, but it lives in
   `data/field-hockey/instagram.json`, not here, and is never a source (see "Instagram accounts").
 - **`unknown` is never called current.** A club a source names without saying whether the player
   is still with it reads "Listed by NCSA, 2025" (the date or season the source gives) on the club
@@ -6086,7 +6113,10 @@ Two `/leaders` boards per region weigh scoring by the defenses it came against
   Del Mar, Silver Creek, Sobrato, Monterey, Santa Catalina and Corning, and in Southern California
   Chaparral, Fountain Valley, Marina, Newport Harbor, Fallbrook, San Pasqual, Bonita Vista and El Capitan (since
   2026-11-26 Marina's and Newport Harbor's pages show their own sites' 20-name varsity lists instead, joined to
-  nothing: `otherRosters` `listed`). Marin Academy had none either until its 18
+  nothing: `otherRosters` `listed`; since 2026-12-22 Fountain Valley's, Bonita Vista's, Fallbrook's, Monterey's and Santa Catalina's show
+  partial lists this site put together, and Silver Creek's names three all-league players: "Partial lists for field
+  hockey" under "Rosters"). Of the ten empty that day, San Pasqual, Del Mar, Chaparral and El Capitan
+  still list nobody. Marin Academy had none either until its 18
   appeared on 2026-10-07; they agree with the school's own list (first names, last initials and class
   years) and were swept on 2026-10-07 (no profile, club or commitment found for any of them). Los Altos and Homestead publish no roster anywhere, and
   si.com's rosters were rejected as a source (names only, and often a different list of names).

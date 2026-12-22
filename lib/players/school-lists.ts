@@ -25,6 +25,7 @@
 import { z } from 'zod';
 
 import { nameKey } from './name-compare';
+import { isRefusedPlacement } from './reporter-posts';
 
 const text = z.string().min(1);
 const grade = z.number().int().min(9).max(12);
@@ -60,6 +61,7 @@ export const VarsitySchoolListInput = z.looseObject({
       continue;
     }
     if (p.source === undefined) ctx.addIssue({ code: 'custom', path: ['players', i, 'source'], message: `"${name}": a list put together here names the page that places each player` });
+    else if (isRefusedPlacement(p.source)) ctx.addIssue({ code: 'custom', path: ['players', i, 'source'], message: `"${name}": social media does not place a player, but for a named reporter's own post` });
     const stated = (['position', 'jersey', 'grade', 'height', 'captain'] as const).filter((f) => p[f] !== undefined && p[f] !== null);
     if (stated.length > 0) ctx.addIssue({ code: 'custom', path: ['players', i], message: `"${name}": a list put together here states no ${stated.join(', ')} of its own` });
   }

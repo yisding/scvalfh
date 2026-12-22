@@ -287,9 +287,10 @@ field, and a team page says nothing about other sources (`otherRosters` is absen
 The 53 Southern California entries, swept 2026-10-06, are the same: recruiting profiles only. On the 2026-10-04 MaxPreps rows alone, the EAL's 95 players have 95 grades and
 95 numbers, 56 positions and 7 heights. What a team page with no MaxPreps players says about other sources is
 recorded per team, not inferred: `otherRosters` (validated in `lib/players/rosters.ts`) is `none` (looked,
-no current roster anywhere: Del Mar, Silver Creek, Sobrato, Monterey, Santa Catalina), `partial`
-(a source lists current players in a form that cannot be joined, with a link: Marin Academy's
-school page, 18 players as first name, last initial and class year), `listed` (a source publishes the whole
+no current roster anywhere: Del Mar, Sobrato and, since 2026-12-22, San Pasqual, Chaparral and El
+Capitan), `partial` (a source lists current players in a form that cannot be joined, or only a few of them, with a
+link: Marin Academy's school page, 18 players as first name, last initial and class year; since 2026-12-22 Silver
+Creek's three on the league's all-league list), `listed` (a source publishes the whole
 current varsity list with full names, transcribed as written into `players`, each `{firstName, lastName,
 position}` with the source's own position text or null) or, when absent, not checked.
 Only `none` lets the page say "no other public source we checked has a current roster". A `listed`
@@ -303,7 +304,9 @@ athletics page links, http only: "2026 Varsity Team", 20 names as "Last, First",
 2026-08-01 as the preseason list). The same day's search found nothing current outside MaxPreps for the
 other ten empty field hockey teams (school sites, Hudl, league all-league lists, local and school papers),
 and school-paper game stories naming 14 Fountain Valley and 3 Bonita Vista players, too few to stand for a
-roster and not recorded; those ten entries are unchanged. A `listed` player may carry `profiles` (the same
+roster and not recorded; those ten entries were unchanged that day. Since 2026-12-22 five of the ten have a list this
+site put together (`assembledHere`): Fountain Valley 14, Bonita Vista 11, Fallbrook 10, Monterey 8, Santa Catalina 6 (the bullet "Partial
+lists for field hockey" below). A `listed` player may carry `profiles` (the same
 PlayerProfileSchema, at most one per platform and sport, never a MaxPreps page). With no grade to check a class
 year against, a page is linked only when it names the player and the school; the 2026-11-26 sweep linked 15 for
 13 of the 40 (rosters-enrichment.json, its last file note). A listed player's club tie is a membership like any
@@ -4472,6 +4475,22 @@ assembler per sport built the files from them with a second read, and they are k
   `/api/public/scheduler-teams/<id>/roster` (Main Beach 15 Elite's was empty). *ECNL*: Santa Cruz United's team page
   and the data it loads. *News*: the Santa Cruz Sentinel's all-SCCAL volleyball list, 2026-12-18 (names, schools and
   class words). *Colleges*: gobrynmawr.com and centennial.org for Bryn Mawr's soccer program.
+- **Partial lists for field hockey, 2026-12-22** (README, "Partial lists for field hockey"). Ten teams: every page a
+  value cites read twice. *MaxPreps*: varsity and JV roster pages for 2024-25 to 2026-27, the all-time, stats and
+  schedule pages, and other sports' rosters at the schools. Only Bonita Vista, Fallbrook and Monterey list players for
+  2025-26 (`maxpreps.com/ca/<city>/<team>/field-hockey/25-26/roster/`; San Pasqual and Santa Catalina for 2024-25). The
+  career pages of the players still in school agree with the rosters' classes. *Baron News* (Fountain Valley):
+  `baronnews.com/2026/09/28/…` and `/2026/10/14/…`; the first names Rogers in full only in its tags. *The Crusader*
+  (Bonita Vista): `bonitavistacrusader.org/20846`, `/20879` and `/21127` for this fall, `/18539` for a position. *BVAL*:
+  the all-league lists linked from `bval.org/all-league/` (Google Docs, read as text), 2024-25 to 2026-27. *Monterey
+  Herald*: the 2025 PCAL all-league team (`montereyherald.com/2025/11/10/pcal-field-hockey-all-league-team-2/`), whose
+  text the page serves. *John Devine on X* (Santa Catalina; the owner's leads, cited by the owner's decision that day,
+  `lib/players/reporter-posts.ts`): `x.com/JohnJDevine/status/2105695729687949781` (Oct. 1, 2026),
+  `/2107679848768688542` (Oct. 6) and `/2113480094056612283` (Oct. 22), read as text through `publish.twitter.com/oembed`; the grades are from MaxPreps'
+  2026-27 soccer roster. *Hudl*: the schools' field hockey teams through the public GraphQL endpoint (Bonita Vista's list
+  only; Silver Creek's and El Capitan's are empty). Not used: the Herald's and the San Diego Union-Tribune's other
+  stories, which serve their text to subscribers only (the sites' WordPress search returns it all the same, which is
+  no leave to use it), and The Village News (403 to automated reads).
 - **Five soccer teams with no roster, 2026-12-22** (README, "2026-12-22 (owner's ask): five soccer teams with no
   roster"). *MaxPreps*: the five teams' rosters for 2026-27 (empty) and 2023-24 to 2025-26, the career pages of the
   players on them, and the schools' other 2026-27 girls' rosters. *VNN school sites* (palyathletics.com,
