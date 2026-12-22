@@ -335,6 +335,17 @@ export function careerIdFromUrl(url: string | null): string | null {
   return m ? m[1] : null;
 }
 
+/**
+ * A career link with a student ID number taken out of its name part: `/athletes/00000000-smith/?careerid=…` →
+ * `/athletes/smith/?careerid=…`. MaxPreps builds that part from the row's two names, so a school that uploads its list
+ * with the ID where the first name goes (Silver Creek girls volleyball's JV, 2026-12-22) puts the number in every
+ * link. `careerid` alone finds the page, so the link still works. Four digits or more, as in the names
+ * (lib/sources/person-name.ts `withoutNoName`): "player-4" is MaxPreps' stand-in and stays.
+ */
+export function withoutStudentNumber(url: string | null): string | null {
+  return url === null ? null : url.replace(/(\/athletes\/)\d{4,}-(?=[^/?#])/i, '$1').replace(/(\/athletes\/[^/?#]+?)-\d{4,}(?=[/?#]|$)/i, '$1');
+}
+
 const str = (v: unknown): string | null =>
   typeof v === 'string' && v.trim() !== '' ? v.trim() : null;
 const int = (v: unknown): number | null =>
@@ -691,8 +702,8 @@ export function parseRosterPage(page: string, opts: ParseRosterOptions = {}): Ro
     canonicalUrl: pp.canonicalUrl ?? null,
     athleteCount: countData.athleteCount,
     staffCount: countData.staffCount,
-    // Recased only now, for the same reason.
-    players: players.map(withoutNullPart).map(recaseNameParts),
+    // Recased only now, for the same reason; and only now is a student ID taken out of a link, which the table's must match.
+    players: players.map(withoutNullPart).map(recaseNameParts).map((p) => ({ ...p, careerUrl: withoutStudentNumber(p.careerUrl) })),
     deletedRows,
     warnings,
   };
