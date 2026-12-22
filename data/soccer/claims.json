@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T22:12:02.309Z",
+  "fetchedAt": "2026-12-22T12:55:44.672Z",
   "fixtures": [
     {
       "claims": {
@@ -5752,8 +5752,7 @@
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6507887-king-city-vs-marina"
-            },
-            "seenAt": "2026-12-18T19:12:40.880Z"
+            }
           }
         ]
       },
@@ -7560,7 +7559,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T06:59:34",
+              "maxprepsModifiedOn": "2026-12-22T06:19:33",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -8336,32 +8335,31 @@
             "row": {
               "dateIso": "2026-12-04T14:30:00.000-08:00",
               "dateKey": "2026-12-04",
-              "gameTypeLabel": null,
+              "gameTypeLabel": "Non League",
               "isFinal": true,
               "isScored": true,
-              "origin": "scoreboard",
+              "origin": "team-games",
               "sbliveGameId": "7060812",
               "sides": [
                 {
                   "name": "Santa Catalina",
                   "sbliveSchoolId": "3824",
-                  "sbliveTeamId": null,
+                  "sbliveTeamId": "360066",
                   "score": 4,
                   "slug": "santa-catalina",
-                  "via": "school-id"
+                  "via": "team-id"
                 },
                 {
                   "name": "Seaside",
                   "sbliveSchoolId": "12100",
-                  "sbliveTeamId": null,
+                  "sbliveTeamId": "366551",
                   "score": 0,
                   "slug": "seaside",
-                  "via": "school-id"
+                  "via": "team-id"
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/7060812-seaside-vs-santa-catalina"
-            },
-            "seenAt": "2026-12-18T19:12:40.880Z"
+            }
           }
         ]
       },
@@ -14306,8 +14304,7 @@
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6919644-design-tech-vs-pinewood"
-            },
-            "seenAt": "2026-12-18T19:12:40.880Z"
+            }
           }
         ]
       },
@@ -21523,8 +21520,8 @@
             "away": {
               "city": "Woodside",
               "name": "Woodside",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "woodside",
               "teamId": "a35649f4-23d3-4986-bf27-8b517521d021"
             },
@@ -21537,13 +21534,13 @@
             "dateKey": "2026-12-17",
             "dateLocal": "2026-12-17T17:30:00",
             "dateUtc": "2026-12-18T01:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Mountain View",
               "name": "Saint Francis",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 4,
               "slug": "saint-francis",
               "teamId": "de6d3780-e8f6-4a2a-93f2-b5d89499f9b0"
             },
@@ -21556,13 +21553,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T04:29:20",
+              "maxprepsModifiedOn": "2026-12-22T01:44:49",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/saint-francis-mountain-view-vs-woodside/12-17-2026/?c=67cf6445-2614-43b5-a207-b129bcf3b1b6",
@@ -21573,67 +21570,7 @@
             }
           },
           "ref": "67cf6445-2614-43b5-a207-b129bcf3b1b6"
-        },
-        "sblive": [
-          {
-            "fill": {
-              "contestId": "67cf6445-2614-43b5-a207-b129bcf3b1b6",
-              "published": {
-                "away": {
-                  "result": "L",
-                  "score": 0
-                },
-                "backfill": {
-                  "maxpreps": null,
-                  "note": "MaxPreps lists this game without a score, so the score is si.com’s.",
-                  "rule": "score-pending",
-                  "sbliveGameId": "6891626"
-                },
-                "decider": "REG",
-                "forfeitBy": null,
-                "home": {
-                  "result": "W",
-                  "score": 4
-                },
-                "isForfeit": false,
-                "isOt": false,
-                "otPeriods": 0,
-                "sbliveUrl": "https://www.si.com/high-school/stats/california/girls-soccer/games/6891626-woodside-vs-saint-francis"
-              },
-              "rule": "score-pending"
-            },
-            "ref": "6891626",
-            "row": {
-              "dateIso": "2026-12-17T17:30:00.000-08:00",
-              "dateKey": "2026-12-17",
-              "gameTypeLabel": null,
-              "isFinal": true,
-              "isScored": true,
-              "origin": "scoreboard",
-              "sbliveGameId": "6891626",
-              "sides": [
-                {
-                  "name": "Saint Francis",
-                  "sbliveSchoolId": null,
-                  "sbliveTeamId": "359171",
-                  "score": 4,
-                  "slug": "saint-francis",
-                  "via": "team-id"
-                },
-                {
-                  "name": "Woodside",
-                  "sbliveSchoolId": "13212",
-                  "sbliveTeamId": null,
-                  "score": 0,
-                  "slug": "woodside",
-                  "via": "school-id"
-                }
-              ],
-              "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6891626-woodside-vs-saint-francis"
-            },
-            "seenAt": "2026-12-18T19:12:40.880Z"
-          }
-        ]
+        }
       },
       "id": "2026-12-15-name:woodside-at-saint-francis",
       "published": [
@@ -22382,8 +22319,8 @@
             },
             "contestId": "86bf9ad5-e02c-4c6b-8019-ad8665a93fb9",
             "contestTypes": {
-              "away": 0,
-              "home": 0
+              "away": 1,
+              "home": 1
             },
             "countsFor": null,
             "dateKey": "2026-12-17",
@@ -22401,14 +22338,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": true,
+            "isLeague": false,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": null,
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T16:57:32",
+              "maxprepsModifiedOn": "2026-12-22T01:02:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -22639,7 +22576,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T18:09:58",
+              "maxprepsModifiedOn": "2026-12-22T01:44:50",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -22673,7 +22610,7 @@
               "city": "Greenfield",
               "name": "Greenfield",
               "result": "W",
-              "score": 99,
+              "score": 5,
               "slug": "greenfield",
               "teamId": "0bb5dbd8-6792-415b-8118-196ee0132b56"
             },
@@ -22705,7 +22642,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T12:10:50",
+              "maxprepsModifiedOn": "2026-12-22T01:37:57",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -23251,8 +23188,8 @@
             "away": {
               "city": "San Francisco",
               "name": "Drew",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": null,
               "teamId": "0bc7d75c-9c4f-493f-ad2e-7a87edaa725d"
             },
@@ -23265,13 +23202,13 @@
             "dateKey": "2026-12-17",
             "dateLocal": "2026-12-17T15:15:00",
             "dateUtc": "2026-12-17T23:15:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
               "name": "Archbishop Riordan",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 4,
               "slug": "riordan",
               "teamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe"
             },
@@ -23284,13 +23221,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-08-16T20:41:56",
+              "maxprepsModifiedOn": "2026-12-22T03:02:39",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/archbishop-riordan-san-francisco-vs-drew-san-francisco/12-17-2026/?c=4feba784-5987-407b-9624-9ae1bebcc026",
@@ -23678,132 +23615,6 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "Morgan Hill",
-              "name": "Ann Sobrato",
-              "result": null,
-              "score": null,
-              "slug": "sobrato",
-              "teamId": "01bf9fda-9b10-4f04-9eef-3195d7d501dc"
-            },
-            "contestId": "17b958da-2d10-41f5-8a7c-b5a39b2e909c",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-12-17",
-            "dateLocal": "2026-12-17T19:00:00",
-            "dateUtc": "2026-12-18T03:00:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "San Jose",
-              "name": "Piedmont Hills",
-              "result": null,
-              "score": null,
-              "slug": "piedmont-hills",
-              "teamId": "2bbd7758-7073-4238-9aaf-8d4d7360b6b1"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T08:29:22",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "score-pending",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/ann-sobrato-morgan-hill-vs-piedmont-hills-san-jose/12-17-2026/?c=17b958da-2d10-41f5-8a7c-b5a39b2e909c",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/piedmont-hills-high-school-san-jose-ca/gam70d793b964?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
-            },
-            "venue": {
-              "text": "Piedmont Hills HS"
-            }
-          },
-          "ref": "17b958da-2d10-41f5-8a7c-b5a39b2e909c"
-        },
-        "sblive": [
-          {
-            "fill": {
-              "contestId": "17b958da-2d10-41f5-8a7c-b5a39b2e909c",
-              "published": {
-                "away": {
-                  "result": "L",
-                  "score": 3
-                },
-                "backfill": {
-                  "maxpreps": null,
-                  "note": "MaxPreps lists this game without a score, so the score is si.com’s.",
-                  "rule": "score-pending",
-                  "sbliveGameId": "6802518"
-                },
-                "decider": "REG",
-                "forfeitBy": null,
-                "home": {
-                  "result": "W",
-                  "score": 4
-                },
-                "isForfeit": false,
-                "isOt": false,
-                "otPeriods": 0,
-                "sbliveUrl": "https://www.si.com/high-school/stats/california/girls-soccer/games/6802518-ann-sobrato-vs-piedmont-hills"
-              },
-              "rule": "score-pending"
-            },
-            "ref": "6802518",
-            "row": {
-              "dateIso": "2026-12-17T19:00:00.000-08:00",
-              "dateKey": "2026-12-17",
-              "gameTypeLabel": null,
-              "isFinal": true,
-              "isScored": true,
-              "origin": "scoreboard",
-              "sbliveGameId": "6802518",
-              "sides": [
-                {
-                  "name": "Piedmont Hills",
-                  "sbliveSchoolId": "10747",
-                  "sbliveTeamId": null,
-                  "score": 4,
-                  "slug": "piedmont-hills",
-                  "via": "school-id"
-                },
-                {
-                  "name": "Ann Sobrato",
-                  "sbliveSchoolId": "12138",
-                  "sbliveTeamId": null,
-                  "score": 3,
-                  "slug": "sobrato",
-                  "via": "school-id"
-                }
-              ],
-              "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6802518-ann-sobrato-vs-piedmont-hills"
-            },
-            "seenAt": "2026-12-18T19:12:40.880Z"
-          }
-        ]
-      },
-      "id": "2026-12-17-sobrato-at-piedmont-hills",
-      "published": [
-        {
-          "contestId": "17b958da-2d10-41f5-8a7c-b5a39b2e909c"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
               "city": "San Jose",
               "name": "Yerba Buena",
               "result": "L",
@@ -23839,7 +23650,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T08:29:25",
+              "maxprepsModifiedOn": "2026-12-22T01:44:51",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -23905,8 +23716,8 @@
             "away": {
               "city": "San Jose",
               "name": "ACE Charter",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 9,
               "slug": "ace-charter",
               "teamId": "2b6a30cf-2b1d-4cee-92b8-da73dd638fe8"
             },
@@ -23919,13 +23730,13 @@
             "dateKey": "2026-12-18",
             "dateLocal": "2026-12-18T17:00:00",
             "dateUtc": "2026-12-19T01:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "KIPP Navigate College Prep",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "kipp-navigate",
               "teamId": "4953d6fd-9e58-4bbe-9210-7f34b8bcbac5"
             },
@@ -23938,13 +23749,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-04T12:53:28",
+              "maxprepsModifiedOn": "2026-12-22T06:16:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/ace-charter-san-jose-vs-kipp-navigate-college-prep-san-jose/12-18-2026/?c=655c2f24-41f6-4e65-8afc-9888df3453b2",
@@ -24037,8 +23848,8 @@
             "away": {
               "city": "San Francisco",
               "name": "Burton",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "burton",
               "teamId": "feb89b14-0af4-4872-92b0-428bb67d71ed"
             },
@@ -24051,13 +23862,13 @@
             "dateKey": "2026-12-18",
             "dateLocal": "2026-12-18T15:30:00",
             "dateUtc": "2026-12-18T23:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
               "name": "Balboa",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 6,
               "slug": "balboa-sf",
               "teamId": "002aed14-a824-4e03-9f22-c07fd4c125c1"
             },
@@ -24070,13 +23881,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-11T06:46:48",
+              "maxprepsModifiedOn": "2026-12-22T05:03:50",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/balboa-san-francisco-vs-burton-san-francisco/12-18-2026/?c=63b545f2-63c3-4c48-aaee-ff7b5bd56b89",
@@ -24103,8 +23914,8 @@
             "away": {
               "city": "Hillsborough",
               "name": "Crystal Springs Uplands",
-              "result": null,
-              "score": null,
+              "result": "T",
+              "score": 0,
               "slug": "crystal-springs",
               "teamId": "67c08b6d-5f06-432a-a783-aee8b2a7a939"
             },
@@ -24117,13 +23928,13 @@
             "dateKey": "2026-12-18",
             "dateLocal": "2026-12-18T15:30:00",
             "dateUtc": "2026-12-18T23:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Palo Alto",
               "name": "Castilleja",
-              "result": null,
-              "score": null,
+              "result": "T",
+              "score": 0,
               "slug": "castilleja",
               "teamId": "65205c0e-02f1-4b46-8b8a-e310b62d1249"
             },
@@ -24136,13 +23947,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-14T12:04:51",
+              "maxprepsModifiedOn": "2026-12-22T01:32:08",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/castilleja-palo-alto-vs-crystal-springs-uplands-hillsborough/12-18-2026/?c=d33b3b4e-fa19-4ddf-8564-b653447a305f",
@@ -24169,8 +23980,8 @@
             "away": {
               "city": "San Jose",
               "name": "Del Mar",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "del-mar",
               "teamId": "8c56113f-9229-43a2-a56e-4f8443494857"
             },
@@ -24183,13 +23994,13 @@
             "dateKey": "2026-12-18",
             "dateLocal": "2026-12-18T19:00:00",
             "dateUtc": "2026-12-19T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Milpitas",
               "name": "Milpitas",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 8,
               "slug": "milpitas",
               "teamId": "8ff5a211-5896-4289-9596-760a8179c34d"
             },
@@ -24202,13 +24013,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T04:59:23",
+              "maxprepsModifiedOn": "2026-12-22T01:32:08",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/del-mar-san-jose-vs-milpitas/12-18-2026/?c=4b8cb5e8-9259-4d6c-8acf-9259c54783d3",
@@ -24219,66 +24030,7 @@
             }
           },
           "ref": "4b8cb5e8-9259-4d6c-8acf-9259c54783d3"
-        },
-        "sblive": [
-          {
-            "fill": {
-              "contestId": "4b8cb5e8-9259-4d6c-8acf-9259c54783d3",
-              "published": {
-                "away": {
-                  "result": "L",
-                  "score": 0
-                },
-                "backfill": {
-                  "maxpreps": null,
-                  "note": "MaxPreps lists this game without a score, so the score is si.com’s.",
-                  "rule": "score-pending",
-                  "sbliveGameId": "6842083"
-                },
-                "decider": "REG",
-                "forfeitBy": null,
-                "home": {
-                  "result": "W",
-                  "score": 8
-                },
-                "isForfeit": false,
-                "isOt": false,
-                "otPeriods": 0,
-                "sbliveUrl": "https://www.si.com/high-school/stats/california/girls-soccer/games/6842083-del-mar-vs-milpitas"
-              },
-              "rule": "score-pending"
-            },
-            "ref": "6842083",
-            "row": {
-              "dateIso": "2026-12-18T19:00:00.000-08:00",
-              "dateKey": "2026-12-18",
-              "gameTypeLabel": "League",
-              "isFinal": true,
-              "isScored": true,
-              "origin": "team-games",
-              "sbliveGameId": "6842083",
-              "sides": [
-                {
-                  "name": "Del Mar",
-                  "sbliveSchoolId": "10196",
-                  "sbliveTeamId": "363440",
-                  "score": 0,
-                  "slug": "del-mar",
-                  "via": "team-id"
-                },
-                {
-                  "name": "Milpitas",
-                  "sbliveSchoolId": "12036",
-                  "sbliveTeamId": "366424",
-                  "score": 8,
-                  "slug": "milpitas",
-                  "via": "team-id"
-                }
-              ],
-              "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6842083-del-mar-vs-milpitas"
-            }
-          }
-        ]
+        }
       },
       "id": "2026-12-18-del-mar-at-milpitas",
       "published": [
@@ -24624,8 +24376,8 @@
             "away": {
               "city": "San Jose",
               "name": "Luis Valdez Leadership Academy",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 1,
               "slug": "luis-valdez",
               "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
             },
@@ -24638,13 +24390,13 @@
             "dateKey": "2026-12-18",
             "dateLocal": "2026-12-18T18:00:00",
             "dateUtc": "2026-12-19T02:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "East Palo Alto",
               "name": "Eastside College Prep",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 6,
               "slug": "eastside",
               "teamId": "aabdd1c5-8378-485d-91d3-75827048bf70"
             },
@@ -24657,13 +24409,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-01T19:03:07",
+              "maxprepsModifiedOn": "2026-12-22T01:37:56",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/eastside-college-prep-east-palo-alto-vs-luis-valdez-leadership-academy-san-jose/12-18-2026/?c=95d1f5f3-fe3b-4519-8928-391ed29a5a6f",
@@ -25251,7 +25003,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T22:29:32",
+              "maxprepsModifiedOn": "2026-12-22T00:27:07",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -25489,8 +25241,8 @@
             },
             "contestId": "700564e5-5d83-48e7-a6d2-d20a627e1491",
             "contestTypes": {
-              "away": 1,
-              "home": 1
+              "away": 2,
+              "home": 2
             },
             "countsFor": null,
             "dateKey": "2026-12-19",
@@ -25515,12 +25267,12 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T23:45:15",
+              "maxprepsModifiedOn": "2026-12-22T05:03:51",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
-            "site": "home",
+            "site": "neutral",
             "status": "final",
             "urls": {
               "goFan": null,
@@ -25746,8 +25498,8 @@
             "away": {
               "city": "Aptos",
               "name": "Aptos",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 1,
               "slug": "aptos",
               "teamId": "ebb8c443-1d2c-41d8-b859-67bce76d43b2"
             },
@@ -25760,13 +25512,13 @@
             "dateKey": "2026-12-21",
             "dateLocal": "2026-12-21T18:00:00",
             "dateUtc": "2026-12-22T02:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Los Gatos",
               "name": "Los Gatos",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 3,
               "slug": "los-gatos",
               "teamId": "bdb0b593-ef7f-4c69-8c2a-e0a48c934ca7"
             },
@@ -25779,13 +25531,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T18:15:18",
+              "maxprepsModifiedOn": "2026-12-22T05:13:16",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/aptos-vs-los-gatos/12-21-2026/?c=58d7e387-8e9d-40bb-b1ac-4a2c09b29e51",
@@ -25812,8 +25564,8 @@
             "away": {
               "city": "San Francisco",
               "name": "Sacred Heart Cathedral",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 1,
               "slug": "sacred-heart-cathedral",
               "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
             },
@@ -25826,13 +25578,13 @@
             "dateKey": "2026-12-21",
             "dateLocal": "2026-12-21T14:30:00",
             "dateUtc": "2026-12-21T22:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Woodside",
               "name": "Woodside",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "woodside",
               "teamId": "a35649f4-23d3-4986-bf27-8b517521d021"
             },
@@ -25845,17 +25597,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-29T22:55:18",
+              "maxprepsModifiedOn": "2026-12-22T01:25:25",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/sacred-heart-cathedral-preparatory-san-francisco-vs-woodside/12-21-2026/?c=e5025fb8-0d05-47c1-bb99-d1d1498e8550",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/woodside-high-school-woodside-ca/gambaa96b51d0?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/woodside-high-school-woodside-ca/gambaa96b51d0?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Woodside High School"
@@ -25878,8 +25630,8 @@
             "away": {
               "city": "Seaside",
               "name": "Seaside",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "seaside",
               "teamId": "c8520624-627b-4936-a892-fdc7ccdefea7"
             },
@@ -25892,13 +25644,13 @@
             "dateKey": "2026-12-21",
             "dateLocal": "2026-12-21T18:00:00",
             "dateUtc": "2026-12-22T02:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Watsonville",
               "name": "Watsonville",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 8,
               "slug": "watsonville",
               "teamId": "78ab1d8a-38ee-4c32-a9a5-ea05afd088a4"
             },
@@ -25911,17 +25663,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-07T16:59:39",
+              "maxprepsModifiedOn": "2026-12-22T07:55:15",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
-              "goFan": "https://gofan.co/event/7165297?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7165297?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/seaside-vs-watsonville/12-21-2026/?c=e7a6e685-0368-4e8d-b761-6857f493cb63",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/watsonville-high-school-watsonville-ca/gamf7bb1c481a?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/watsonville-high-school-watsonville-ca/gamf7bb1c481a?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Watzonville High School"
@@ -27281,7 +27033,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T00:31:41",
+              "maxprepsModifiedOn": "2026-12-22T08:30:23",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -35378,7 +35130,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-12T23:03:33",
+              "maxprepsModifiedOn": "2026-12-22T03:53:06",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -35444,7 +35196,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T21:29:20",
+              "maxprepsModifiedOn": "2026-12-22T08:29:58",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -36434,7 +36186,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T23:37:20",
+              "maxprepsModifiedOn": "2026-12-22T04:34:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -36789,7 +36541,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T01:29:22",
+              "maxprepsModifiedOn": "2026-12-22T04:53:56",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -37012,7 +36764,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T01:32:34",
+              "maxprepsModifiedOn": "2026-12-22T08:30:32",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -37078,7 +36830,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T01:31:55",
+              "maxprepsModifiedOn": "2026-12-22T08:30:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -37210,7 +36962,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T01:29:40",
+              "maxprepsModifiedOn": "2026-12-22T04:56:00",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -38039,8 +37791,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-01-12",
-            "dateLocal": "2027-01-12T16:30:00",
-            "dateUtc": "2027-01-13T00:30:00Z",
+            "dateLocal": "2027-01-12T16:00:00",
+            "dateUtc": "2027-01-13T00:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -38060,7 +37812,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T05:38:06",
+              "maxprepsModifiedOn": "2026-12-22T08:29:24",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -38126,7 +37878,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T01:31:29",
+              "maxprepsModifiedOn": "2026-12-22T05:00:25",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -38968,7 +38720,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T18:16:39",
+              "maxprepsModifiedOn": "2026-12-22T03:43:39",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -39389,7 +39141,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T01:32:07",
+              "maxprepsModifiedOn": "2026-12-22T05:00:36",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41959,7 +41711,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T10:58:21",
+              "maxprepsModifiedOn": "2026-12-22T08:30:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -45807,7 +45559,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T18:16:58",
+              "maxprepsModifiedOn": "2026-12-22T03:43:45",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -46500,7 +46252,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T22:09:15",
+              "maxprepsModifiedOn": "2026-12-22T05:13:59",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -58447,7 +58199,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T01:59:22",
+              "maxprepsModifiedOn": "2026-12-22T08:29:23",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -65085,8 +64837,8 @@
             },
             "contestId": "85734b4d-33ee-475e-9dbe-c9b72e9fad71",
             "contestTypes": {
-              "away": 1,
-              "home": 1
+              "away": 0,
+              "home": 0
             },
             "countsFor": null,
             "dateKey": "2027-01-30",
@@ -65104,14 +64856,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": false,
+            "isLeague": true,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "mt-hamilton",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T08:31:20",
+              "maxprepsModifiedOn": "2026-12-22T08:30:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -65160,7 +64912,6 @@
               "source": "bval-docx"
             }
           },
-          "leagueFlagNote": "the official BVAL schedule has this as a league game on 2027-01-30; MaxPreps flags it non-league",
           "ref": "mt-hamilton:2027-01-30:leigh@willow-glen"
         }
       },
@@ -69471,7 +69222,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T19:12:39",
+              "maxprepsModifiedOn": "2026-12-22T03:31:06",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -72808,7 +72559,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T17:30:15",
+              "maxprepsModifiedOn": "2026-12-22T08:30:36",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -80009,7 +79760,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T18:15:49",
+              "maxprepsModifiedOn": "2026-12-22T03:43:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },

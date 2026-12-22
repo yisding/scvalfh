@@ -40,7 +40,7 @@
     "multiSeason": 1849,
     "multiSport": 199,
     "nameOnly": 1193,
-    "observations": 36046,
+    "observations": 36060,
     "players": 17615,
     "review": 131,
     "stintConflicts": 229,
@@ -35144,6 +35144,11 @@
               "lastName": "Valencia",
               "name": "Alexa Valencia",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "03",
+              "name": "A. Valencia",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -36526,6 +36531,11 @@
               "lastName": "Munguia",
               "name": "Marali Munguia",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "16",
+              "name": "M. Munguia",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -173967,6 +173977,11 @@
               "lastName": "Fuentes",
               "name": "Anahi Fuentes",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "20",
+              "name": "A. Fuentes",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -246282,6 +246297,11 @@
               "lastName": "Manzo",
               "name": "Andrea Manzo",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "04",
+              "name": "A. Manzo",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -288642,6 +288662,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "07",
+              "name": "D. Ramos",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -311654,6 +311679,11 @@
               "lastName": "Navarro",
               "name": "Itzayana Navarro",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "05",
+              "name": "I. Navarro",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -590037,6 +590067,11 @@
               "lastName": "Mota",
               "name": "Kattya Mota",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "K. Mota",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -610286,6 +610321,11 @@
               "lastName": "Poot",
               "name": "Ingrid Poot",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "I. Poot",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -677486,6 +677526,11 @@
               "lastName": "Ramirez",
               "name": "Paula Ramirez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "09",
+              "name": "P. Ramirez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -679384,6 +679429,11 @@
               "lastName": "Morales",
               "name": "Tonantzin Morales",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "17",
+              "name": "T. Morales",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -681117,6 +681167,11 @@
               "lastName": "Tellez",
               "name": "Daniela Tellez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "D. Tellez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -856097,6 +856152,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "13",
+              "name": "L. Aguilar",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "maxpreps",
               "src": "profile",
@@ -921801,6 +921861,11 @@
               "lastName": "Garcia",
               "name": "Camila Garcia",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "C. Garcia",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -949366,6 +949431,11 @@
               "lastName": "Mendoza",
               "name": "Yesleth Mendoza",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "Y. Mendoza",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
