@@ -16,7 +16,7 @@ import { getLeague } from '../lib/leagues';
 import { roundSiteOf, withRoundSite } from '../lib/postseason/round-site';
 import { mergeJvAdded } from '../lib/jv/jv-added';
 import { fixtureGame, withFixtureGames } from '../lib/results/fixture-games';
-import { addedGame, applyResultCorrection, resolveResult, withAddedGames } from '../lib/results/result';
+import { addedGame, applyResultCorrection, resolveResult, stillUnmatched, withAddedGames } from '../lib/results/result';
 import type { AddedGame, OfficialFixture } from '../lib/types';
 import { game } from './game-builder';
 import { stubFinal2026Snapshot } from './helpers';
@@ -37,7 +37,8 @@ beforeAll(async () => {
 const FETCHED = '2026-11-14T12:00:00.000Z';
 
 describe('an official fixture no source lists is a game on the schedule', () => {
-  // PCAL's schedule has Santa Catalina at Greenfield on Oct 6; no source has a contest for it.
+  // PCAL's schedule has Santa Catalina at Greenfield on Oct 6; no feed has a contest for it. (The ledger lists it with
+  // a reporter's score since 2026-12-22, below; the rule here is of the league's schedule alone.)
   const fixture: OfficialFixture = {
     id: 'pcal:2026-10-06:santa-catalina@greenfield', league: 'pcal', division: 'pcal', dateKey: '2026-10-06', time: '16:00',
     awayName: 'Santa Catalina', homeName: 'Greenfield', awaySlug: 'santa-catalina', homeSlug: 'greenfield', source: 'pcal-pdf',
@@ -78,7 +79,32 @@ describe('an official fixture no source lists is a game on the schedule', () => 
     expect(data.getOfficialFixtures()).toEqual([]);
     const listed = data.getGames().filter((g) => isOfficialContestId(g.contestId) && g.official);
     expect(listed.length).toBeGreaterThan(0);
-    for (const g of listed) expect([g.home.score, g.countsFor], g.contestId).toEqual([null, g.official!.division]);
+    for (const g of listed) expect(g.countsFor, g.contestId).toBe(g.official!.division);
+  });
+
+  it('is counted as the league’s own once the ledger lists it with a score', () => {
+    const listing: AddedGame = {
+      dateKey: '2026-10-06', time: '16:00', home: 'greenfield', away: 'santa-catalina', goals: { greenfield: 1, 'santa-catalina': 2 },
+      forfeitBy: null, otPeriods: 0, from: 'derived', source: 'a reporter’s post', url: null, official: fixture.id,
+    };
+    const g = addedGame(listing, FETCHED)!;
+    expect(g.official).toEqual({ scheduledDate: '2026-10-06', division: 'pcal', source: 'pcal-pdf', fixtureId: fixture.id, pass: 'same-date' });
+    expect([g.status, g.countsFor, g.away.result]).toEqual(['final', 'pcal', 'W']);
+    expect(addedGame({ ...listing, official: undefined }, FETCHED)!.countsFor, 'the PCAL counts its own schedule only').toBeNull();
+    expect(addedGame({ ...listing, dateKey: '2026-10-07' }, FETCHED)!.official!.pass).toBe('rescheduled');
+    expect(addedGame({ ...listing, home: 'santa-catalina', away: 'greenfield' }, FETCHED)!.official!.pass).toBe('same-date-swapped');
+    // The fixture is that game now, so it is not missing as well.
+    expect(stillUnmatched([g], [fixture])).toEqual([]);
+    expect(stillUnmatched([], [fixture])).toEqual([fixture]);
+    // A feed's own game of the fixture, on whatever day, leaves nothing to list.
+    const fed = { ...game({ home: 'greenfield', away: 'santa-catalina', hs: 1, as: 2, date: '2026-10-08' }), official: g.official! };
+    expect(withAddedGames([fed], FETCHED, [listing])).toEqual([fed]);
+  });
+
+  it('and so the PCAL’s table has no result missing at the end of the 2026 season', () => {
+    expect(data.getMissingOfficialResults('pcal')).toEqual([]);
+    const greenfield = data.getGames().find((g) => g.official?.fixtureId === fixture.id)!;
+    expect([greenfield.contestId, greenfield.away.score, greenfield.home.score]).toEqual(['official:2026-10-06-santa-catalina-at-greenfield', 2, 1]);
   });
 });
 

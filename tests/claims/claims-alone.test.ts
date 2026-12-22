@@ -23,6 +23,7 @@ import type { ClaimsFile } from '../../lib/claims/types';
 import { FixtureMissing, type Transport } from '../../lib/pipeline/contract';
 import { SILENT_SINK } from '../../lib/pipeline/ledger';
 import { createPipelineContext, parseRunArgs, runPipeline } from '../../lib/pipeline/run';
+import { baseGameSlug } from '../../lib/game-slug';
 import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
 import type { Game, Snapshot } from '../../lib/types';
 import { REPO, corpusDir, final2026SnapshotRaw } from '../helpers';
@@ -81,7 +82,12 @@ describe('a run given only the claims file publishes the games written with it',
   /** The 2026 season's last snapshot (frozen, playoffs included) and the claims a run seeds from it. */
   let finished: { snapshot: Snapshot; claims: ClaimsFile };
   beforeAll(() => {
-    const snapshot = loadSnapshot(final2026SnapshotRaw());
+    const loaded = loadSnapshot(final2026SnapshotRaw());
+    // A game the ledger moved since the file was written keeps its URL as it loads; a run names it for its day.
+    const snapshot: Snapshot = {
+      ...loaded,
+      games: loaded.games.map((g) => (g.provenance.dateCorrection && !g.slug!.startsWith(g.dateKey) ? { ...g, slug: baseGameSlug(g) } : g)),
+    };
     finished = { snapshot, claims: claimsFromSnapshot(snapshot, ledgerEditor(snapshot.fetchedAt).view) as ClaimsFile };
   });
 

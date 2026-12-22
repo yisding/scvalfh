@@ -33,12 +33,13 @@
 import { classifyGames } from '../classify';
 import { SPORT_OVERTIME_IS_SUDDEN_VICTORY, byDateThenId, datesAtLocal, localDateKey, numberWord, sideOutcome } from '../format';
 import { officialContestId } from '../game-id';
-import { LEDGER_VIEW, type ResultCorrections } from '../fixtures/ledger';
+import { LEDGER_VIEW, officialFixtureParts, type ResultCorrections } from '../fixtures/ledger';
+import { findDivision } from '../leagues';
 import { isLevelWithWinner, settleLevelFinal } from '../postseason/level-final';
 import { SPORT } from '../sports/current';
 import { withRoundSite } from '../postseason/round-site';
 import { getTeamBySlug } from '../teams';
-import type { AddedGame, CifssConflictRow, Decider, Game, GameResult, GameSide, Outcome, ResultCorrection, Team } from '../types';
+import type { AddedGame, CifssConflictRow, Decider, Game, GameResult, GameSide, OfficialFixture, OfficialStamp, Outcome, ResultCorrection, Team } from '../types';
 import { boxGoals, boxOvertimeMinutes, withBoxScore, type BoxEvidence } from './box-evidence';
 import { shootoutRuleSectionOf } from './section-rule';
 
@@ -591,16 +592,33 @@ export function finalizeResult(
   return { ...read, result };
 }
 
+/** The official stamp of a listed game that is a league fixture (`AddedGame.official`), or null for any other. */
+function listedStamp(a: AddedGame): OfficialStamp | null {
+  const parts = a.official === undefined ? null : officialFixtureParts(a.official);
+  const division = parts ? findDivision(parts.division) : undefined;
+  if (!parts || !division || division.official.mode === 'none') return null;
+  return {
+    scheduledDate: parts.dateKey,
+    division: division.id,
+    source: division.official.source,
+    fixtureId: a.official as string,
+    pass: a.dateKey !== parts.dateKey ? 'rescheduled' : a.home === parts.home ? 'same-date' : 'same-date-swapped',
+    ...(a.jv ? { jv: a.jv } : {}),
+  };
+}
+
 /**
  * The game a fixture no feed lists is (lib/fixtures/ledger.ts LEDGER_VIEW.listed): contest id `official:<date>-<away>-at-<home>`, the
  * source's date, start, host and result, classified like any other game (lib/classify.ts), with the citation in
- * `provenance.resultCorrection` so the game page prints it. null when a school is outside the registry.
+ * `provenance.resultCorrection` so the game page prints it. One that is a league fixture carries that fixture's
+ * stamp, which is what counts it where the league's schedule decides (the PCAL). null when a school is outside the registry.
  */
 export function addedGame(a: AddedGame, fetchedAt: string): Game | null {
   const home = getTeamBySlug(a.home);
   const away = getTeamBySlug(a.away);
   if (!home || !away) return null;
   const scored = a.goals !== null && a.home in a.goals && a.away in a.goals;
+  const stamp = listedStamp(a);
   const h = scored ? (a.goals as Record<string, number>)[a.home] : null;
   const w = scored ? (a.goals as Record<string, number>)[a.away] : null;
   const forfeit = a.forfeitBy !== null;
@@ -630,6 +648,7 @@ export function addedGame(a: AddedGame, fetchedAt: string): Game | null {
     forfeitBy: scored && forfeit ? (a.forfeitBy === a.home ? 'home' : 'away') : null,
     decider: !scored ? null : forfeit ? 'FORFEIT' : overtimeDecider(a.otPeriods),
     shootout: null,
+    ...(stamp ? { official: stamp } : {}),
     venue: { text: a.note ?? null, ...(a.venue ? { name: a.venue } : {}) },
     urls: { maxpreps: null, nfhsStream: null, goFan: null },
     provenance: {
@@ -644,9 +663,9 @@ export function addedGame(a: AddedGame, fetchedAt: string): Game | null {
 
 /**
  * The fixtures of the ledger that no feed lists, as games to add to `games`: one is left out while a feed game of the
- * same two schools on the same date exists (the feed has it after all) or its id is already there, and none is added
- * to a file stamped before its day (or, for a game reported before it was played, before `reportedOn`) or without
- * both schools' games. In the ledger's order.
+ * same two schools on the same date exists (the feed has it after all), a game already carries the league fixture it
+ * is, or its id is already there, and none is added to a file stamped before its day (or, for a game reported before it
+ * was played, before `reportedOn`) or without both schools' games. In the ledger's order.
  */
 export function decideAddedGames(
   games: readonly Game[],
@@ -655,6 +674,7 @@ export function decideAddedGames(
 ): Game[] {
   const ids = new Set(games.map((g) => g.contestId));
   const pairOn = new Set(games.map((g) => `${g.dateKey}|${[g.home.slug, g.away.slug].sort().join('~')}`));
+  const stamped = new Set(games.flatMap((g) => (g.official ? [g.official.fixtureId] : [])));
   const more: Game[] = [];
   // Only into a file that could hold the game: one stamped on or after its day (an earlier capture never saw it),
   // or on or after the day a game still to be played was reported (`reportedOn`), whose games include both schools
@@ -664,11 +684,18 @@ export function decideAddedGames(
   for (const a of added) {
     if ((a.reportedOn ?? a.dateKey) > today || !slugs.has(a.home) || !slugs.has(a.away)) continue;
     const g = addedGame(a, fetchedAt);
+    if (g?.official && stamped.has(g.official.fixtureId)) continue;
     if (!g || ids.has(g.contestId) || pairOn.has(`${a.dateKey}|${[a.home, a.away].sort().join('~')}`)) continue;
     ids.add(g.contestId);
     more.push(g);
   }
   return more;
+}
+
+/** The league fixtures of `unmatched` that no game of `games` is: a listed game that names its fixture is that fixture. */
+export function stillUnmatched(games: readonly Game[], unmatched: readonly OfficialFixture[]): OfficialFixture[] {
+  const stamped = new Set(games.flatMap((g) => (g.official ? [g.official.fixtureId] : [])));
+  return unmatched.filter((f) => !stamped.has(f.id));
 }
 
 /** `games` with decideAddedGames' games, sorted by date then id; the same array when nothing is added. */

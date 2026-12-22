@@ -312,6 +312,11 @@ export interface AddedGame {
    * meeting): it is not flagged as a league game, so it counts for no table, as a MaxPreps non-league game would.
    */
   nonLeague?: true;
+  /**
+   * The league fixture this game is (`division:date:away@home`), where the league scheduled it and no feed has its
+   * result: the game carries that fixture's stamp, so it counts as the league's own and the fixture is not missing.
+   */
+  official?: string;
   /** The field the source names ('Pleasant Valley High School'). */
   venue?: string;
   /** The team the source says won a game it gives no score for: marked W and L on the sides, with no score. */
@@ -1136,7 +1141,7 @@ export interface ScoreConflictRow {
   dateKey: string;
   /** "Away at Home", using our display names. */
   label: string;
-  /** What we publish. MaxPreps is never overwritten. */
+  /** What MaxPreps lists: the published score, unless the fixture ledger records the result from another source. */
   maxpreps: { home: number; away: number };
   sblive: { home: number; away: number };
   /** false ⇒ the two SBLive names could not be matched to our home/away slots. */

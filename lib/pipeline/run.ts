@@ -87,6 +87,7 @@ import { applyFrozenLeagues, checkFinalsRegression, checkSystemic, fillClassific
 import { notAppliedReason } from './steps/official';
 import { decideResults, logResults } from './steps/results';
 import { boxEvidenceFrom, type BoxEvidence } from '../results/box-evidence';
+import { stillUnmatched } from '../results/result';
 import { stepCcsBrackets, stepVnn } from './steps/secondary';
 import { stepSdsSheet } from './steps/sds-sheet';
 import { stepStandings } from './steps/standings';
@@ -291,6 +292,7 @@ export async function runPipeline(ctx: PipelineContext, steps: PipelineSteps): P
   view.decide('results', 'box', boxEvidenceOf(ctx.claims, box));
   if (listed.length > 0) view.sortByDateThenId('results');
   publish('results');
+  state.unmatched = stillUnmatched(state.games, state.unmatched);
   logResults(ctx, resultsInput, state.games, new Set(listed.map((g) => g.contestId)));
 
   // 12 standings + health

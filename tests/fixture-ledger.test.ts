@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 
 import { LEDGER, LEDGER_VIEW, assertLedger, fixtureKey, ledgerProblems, ledgerView } from '../lib/fixtures/ledger';
 import type { CanonicalFixture, FixtureLedger } from '../lib/fixtures/shape';
+import { loadSnapshot } from '../lib/snapshot/snapshot-load';
 import type { Game } from '../lib/types';
 import { game, type GameSpec } from './game-builder';
 import { final2026SnapshotRaw } from './helpers';
@@ -17,6 +18,14 @@ import { final2026SnapshotRaw } from './helpers';
 const FALLBROOK = 'fc8be1f8-e3e6-48dc-8b7a-eebc0f1f2ce0';
 const TIE = '9ecb5378-55b3-4163-a0cc-7c8fc039ff47';
 const base: CanonicalFixture = { dateKey: '2026-09-29', home: 'fallbrook', away: 'valley-center', sources: { maxpreps: FALLBROOK } };
+/** A league fixture no feed lists, with its result from elsewhere. */
+const LISTED_FIXTURE: CanonicalFixture = {
+  dateKey: '2026-10-06',
+  home: 'greenfield',
+  away: 'santa-catalina',
+  sources: { official: 'pcal:2026-10-06:santa-catalina@greenfield' },
+  listing: { time: '16:00', goals: { greenfield: 1, 'santa-catalina': 2 }, forfeitBy: null, otPeriods: 0, from: 'derived', source: 'a reporter’s post', url: null },
+};
 const ledgerOf = (...fixtures: CanonicalFixture[]): FixtureLedger => ({ fixtures, rejected: {} });
 const violation = (ledger: FixtureLedger): string => {
   try {
@@ -66,6 +75,11 @@ describe('the ledger: one fixture per game', () => {
     ]);
     expect(view.results).toEqual({});
   });
+
+  it('gives a listed game the league fixture it names', () => {
+    const { listed } = ledgerView(ledgerOf(LISTED_FIXTURE));
+    expect(listed).toEqual([{ dateKey: '2026-10-06', home: 'greenfield', away: 'santa-catalina', ...LISTED_FIXTURE.listing, official: LISTED_FIXTURE.sources.official }]);
+  });
 });
 
 describe('assertLedger: what a fixture has to say', () => {
@@ -113,6 +127,11 @@ describe('assertLedger: what a fixture has to say', () => {
     expect(violation(ledgerOf({ ...linked, dateKey: '2026-09-09' }))).toMatch(/dateKey is the official date/);
     expect(violation(ledgerOf({ ...linked, home: 'los-altos' }))).toMatch(/its sides are not the two of/);
     expect(violation(ledgerOf({ ...linked, date: undefined }))).toMatch(/a league fixture played on another day needs a source/);
+    // With a listing, the league's own day is said by the fixture, and any other still needs a source.
+    expect(violation(ledgerOf(LISTED_FIXTURE))).toBe('');
+    expect(violation(ledgerOf({ ...LISTED_FIXTURE, date: { source: 'the calendar' } }))).toMatch(/dateKey is the official date/);
+    expect(violation(ledgerOf({ ...LISTED_FIXTURE, dateKey: '2026-10-08' }))).toMatch(/a league fixture played on another day needs a source/);
+    expect(violation(ledgerOf({ ...LISTED_FIXTURE, listing: { ...LISTED_FIXTURE.listing!, nonLeague: true } }))).toMatch(/a non-league game is no league fixture/);
   });
 });
 
@@ -145,7 +164,8 @@ describe('ledgerProblems: the ledger against what the sources gave', () => {
 
   it('finds every 2026 fixture’s contest in the season’s final snapshot as the game the fixture states', () => {
     // tests/fixtures/field-hockey-2026-final. A fixture of a later season is not in it, and says nothing here.
-    const raw = final2026SnapshotRaw() as { fetchedAt: string; games: Game[] };
+    // Read as the site reads it: a day cited since the file was written is applied as it loads.
+    const raw = loadSnapshot(final2026SnapshotRaw());
     expect(ledgerProblems(raw.games)).toEqual([]);
     const stored = new Set(raw.games.map((g) => g.contestId));
     const lastDay = raw.games.reduce((max, g) => (g.dateKey > max ? g.dateKey : max), '');

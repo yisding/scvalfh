@@ -19,7 +19,7 @@ import type { MaxprepsClaim, Reconstructed } from '../../lib/claims/types';
 import { datesAtLocal } from '../../lib/format';
 import { LEDGER_VIEW } from '../../lib/fixtures/ledger';
 import { GUID_RE } from '../../lib/game-id';
-import { applyDateCorrection, pacificMidnightUtc } from '../../lib/pipeline/normalize';
+import { applyDateCorrection, pacificMidnightUtc } from '../../lib/results/date-correction';
 import { flagConflictSentence, settleLevelFinal } from '../../lib/postseason/level-final';
 import { applyHostCorrection } from '../../lib/results/host-correction';
 import { applyResultCorrection } from '../../lib/results/result';

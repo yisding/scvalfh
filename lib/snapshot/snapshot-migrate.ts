@@ -37,7 +37,8 @@
  * load by `needsRecordedResults` / `recordStoredResults`, with the standings rows of the teams whose score,
  * winner or tally moved recomputed: Saint Francis 1, Archbishop Mitty 1 (the CCS semifinal of Nov 11, 2026) was
  * stored as a tie with a result conflict; Tamalpais 3, Marin Catholic 1 was 0-0 and a 3-1 shootout. Runs after
- * `reclassify`, so it reads the current tags.
+ * `reclassify`, so it reads the current tags. The ledger's other facts of a stored game arrive here too: its host, its
+ * day (2026-12-22), and a listed game that is a league fixture, which leaves `officialFixtures`.
  *
  * "Championship flag renamed" (v2 → v2, 2026-12-06). `season.sections[].holdsChampionship` was written as
  * `holdsFieldHockeyChampionship` by every build, soccer's and basketball's included. A file written under the old
@@ -48,19 +49,22 @@
  * All of them return v2 JSON, NOT yet parsed: the caller (`loadSnapshot`) runs it through `parseSnapshot`.
  */
 
+import { byDateThenId, localDateKey } from '../format';
 import { ccsBracketGames, playoffGamesStale } from '../postseason/ccs-bracket';
 import { classifyGame, classifyGames, postseasonTag } from '../classify';
 import { flagConflictSentence, mustHaveWinner } from '../postseason/level-final';
 import type { BoxEvidence } from '../results/box-evidence';
+import { applyDateCorrection } from '../results/date-correction';
 import { applyHostCorrection } from '../results/host-correction';
-import { excessOver, finalizeResult, withAddedGames } from '../results/result';
+import { excessOver, finalizeResult, stillUnmatched, withAddedGames } from '../results/result';
 import { stableStringify } from '../stable-json';
-import { EXCLUSIONS } from '../fixtures/ledger';
+import { EXCLUSIONS, LEDGER_VIEW } from '../fixtures/ledger';
 import { CCS, requireCcs } from '../league-config/sections';
 import { LEAGUES, LEAGUE_IDS, leagueOfDivision } from '../leagues';
 import { buildSeason, leagueWindowOf } from './season-build';
 import { buildCrossCheck } from '../standings/cross-check';
 import { assertFullTable, computeStandings, divisionGames } from '../standings/engine';
+import { missingOfficialResults } from '../standings/missing';
 import { TEAMS, getTeamById, teamOfSide, teamsInLeague } from '../teams';
 import type {
   CcsPlayoffs,
@@ -465,8 +469,8 @@ function exclusionOf(g: Game): { reason: 'ghost-team' | 'excluded-by-config'; no
 
 /** One stored game as the current rules record it (lib/results/result.ts), given the file's cifss conflict rows. */
 function recorded(g: Game, cifss: ReadonlyMap<string, CifssConflictRow>, box: BoxEvidence | undefined): Game {
-  // The host its fixture in the ledger names first, as the pipeline's normalize step does.
-  return finalizeResult(unfillSettledLevelScore(applyHostCorrection(g)), { cifss: cifss.get(g.contestId), box });
+  // The day and host its fixture in the ledger names first, as the pipeline's normalize step does.
+  return finalizeResult(unfillSettledLevelScore(applyHostCorrection(applyDateCorrection(g, LEDGER_VIEW.dates[g.contestId]))), { cifss: cifss.get(g.contestId), box });
 }
 
 function cifssRowsOf(raw: Json): Map<string, CifssConflictRow> {
@@ -520,6 +524,8 @@ export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
   const kept = withAddedGames(v2.games.filter((g) => exclusionOf(g) === null), v2.fetchedAt);
   const stored = new Map(v2.games.map((g) => [g.contestId, g]));
   const games = kept.map((g) => recorded(g, cifss, box));
+  // A game the ledger moved to another day takes its place in the file's order.
+  if (games.some((g, i) => g.dateKey !== kept[i].dateKey)) games.sort(byDateThenId);
   const unfilled: Game[] = [];
   games.forEach((g) => {
     const was = stored.get(g.contestId);
@@ -535,7 +541,7 @@ export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
     const moved =
       was.home.score !== g.home.score || was.away.score !== g.away.score || was.decider !== g.decider || was.otPeriods !== g.otPeriods ||
       was.home.result !== g.home.result || was.away.result !== g.away.result || stableStringify(was.shootout) !== stableStringify(g.shootout) ||
-      was.countsFor !== g.countsFor ||
+      was.countsFor !== g.countsFor || was.dateKey !== g.dateKey ||
       // the ledger's host or neutral site: the home, away and neutral records move with it.
       was.site !== g.site || was.home.teamId !== g.home.teamId;
     if (!moved) return;
@@ -582,19 +588,32 @@ export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
         }
       : v2.sbliveCrossCheck;
   const droppedIds = new Set(v2.dropped.map((d) => d.contestId));
+  // A league fixture a listed game is leaves the unmatched ones, as the pipeline's results step takes it out.
+  const officialFixtures = v2.officialFixtures && stillUnmatched(games, v2.officialFixtures);
+  const today = localDateKey(v2.fetchedAt);
   // The health counts of the changed divisions follow their games, as `reclassify` keeps them.
   const leagueHealth: LeagueHealth[] = v2.leagueHealth.map((h) => ({
     ...h,
     divisions: h.divisions.map((d): DivisionHealth => {
       if (!changed.has(d.divisionId)) return d;
       const counted = divisionGames(games, d.divisionId);
-      return { ...d, countedFinals: counted.length, backfilled: counted.filter((g) => g.provenance.scores === 'sblive').length };
+      const missing = missingOfficialResults(games, officialFixtures ?? [], d.divisionId, today).filter((r) => r.kind === 'missing').length;
+      return {
+        ...d,
+        countedFinals: counted.length,
+        backfilled: counted.filter((g) => g.provenance.scores === 'sblive').length,
+        ...(d.official
+          ? { official: { ...d.official, matched: d.official.total - (officialFixtures ?? []).filter((f) => f.division === d.divisionId).length, missingPast: missing } }
+          : {}),
+        ...(d.missingLeaguePast !== undefined ? { missingLeaguePast: missing } : {}),
+      };
     }),
   }));
   const out: Snapshot = {
     ...v2,
     games,
     standings,
+    ...(officialFixtures ? { officialFixtures } : {}),
     ...(changed.size > 0 ? { leagueHealth } : {}),
     dropped: [
       ...v2.dropped,

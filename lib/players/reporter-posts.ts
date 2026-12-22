@@ -4,9 +4,10 @@
  *
  * Social media is otherwise never a source on this site (BANNED_HOSTS, lib/players/clubs-schema.ts). A sports reporter
  * often posts a game's scorers and nothing else publishes them, so such a post may place a player on a team, on a list
- * this site put together (`otherRosters` listed with `assembledHere`, lib/players/rosters.ts), and nowhere else: a club
- * tie, a commitment and a club's website keep their own rules. Each reporter is added by name, on the owner's word,
- * and only a post's own address counts, never the account's page.
+ * this site put together (`otherRosters` listed with `assembledHere`, lib/players/rosters.ts). A game's result in the
+ * fixture ledger (lib/fixtures/), which already cites teams' own accounts, may cite one too (the owner's word the same
+ * day, for three of Santa Catalina's). A club tie, a commitment and a club's website keep their own rules. Each reporter
+ * is added by name, on the owner's word, and only a post's own address counts, never the account's page.
  */
 
 import { isBannedHost } from './clubs-schema';

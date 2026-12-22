@@ -5,17 +5,16 @@ import { describe, expect, it } from 'vitest';
 
 import { sideOutcome } from '../lib/format';
 import {
-  applyDateCorrection,
   applyExclusions,
   dateKeyOf,
   dedupePhantomPairs,
   normalizeGames,
-  pacificMidnightUtc,
   overtimeFromNote,
   splitLocation,
   toUtcIso,
   type Exclusions,
 } from '../lib/pipeline/normalize';
+import { applyDateCorrection, pacificMidnightUtc } from '../lib/results/date-correction';
 import { ScheduleResponseSchema, splitTbaRows, type ScheduleRow } from '../lib/sources/maxpreps';
 import { seasonWindowOf } from '../lib/snapshot/season-build';
 import { getTeamBySlug, resolveTeam } from '../lib/teams';
@@ -884,6 +883,12 @@ describe('normalize: a fixture of the ledger that cites another day than MaxPrep
     const fixed = normalizeGames(rows, { fetchedAt: at, dates }).games;
     expect(fixed.filter((g) => g.contestId !== id)).toEqual(plain.filter((g) => g.contestId !== id));
     expect(applyDateCorrection(plain[0], undefined)).toBe(plain[0]);
+    // A stored game that already has its day keeps it; a day cited anew still records what MaxPreps had.
+    const stored = fixed.find((g) => g.contestId === id)!;
+    expect(applyDateCorrection(stored, dates[id])).toBe(stored);
+    const again = applyDateCorrection(stored, { dateKey: '2026-09-28', source: 'another source' });
+    expect(again.dateKey).toBe('2026-09-28');
+    expect(again.provenance.dateCorrection).toEqual({ ...stored.provenance.dateCorrection, source: 'another source' });
   });
 
   it('puts a time-TBA date at Pacific midnight, in daylight and in standard time', () => {

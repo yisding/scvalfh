@@ -954,7 +954,8 @@ Catalina on the owner's leads; a smaller find is recorded and not listed. Every 
 - **Santa Catalina, 6.** The players John Devine of the Monterey Herald names in three posts on X about this season's
   games, all the owner's leads. The owner decided the same day that such a post may be cited: a post by a reporter named
   in `lib/players/reporter-posts.ts` (Devine alone so far, each one added on the owner's word) may place a player on a
-  list put together here, by the post's own address. The build refuses any other social media there, and the rule for
+  list put together here, by the post's own address, and a game's result in the fixture ledger may cite one (Santa
+  Catalina's three, docs/DATA-SOURCES.md §4.1). The build refuses any other social media there, and the rule for
   club ties and commitments is unchanged. Five of the six are one record with their soccer row, which gives the grade.
 - **Silver Creek, `partial`.** The league's 2026-27 all-league list names three players; the page says who.
 - **No list: San Pasqual, Del Mar, Chaparral, El Capitan** (`none`). San Pasqual has one player, from a 2024-25
@@ -1579,8 +1580,8 @@ The rules:
   and every URL is https. One exception (owner decision, 2026-11-28): a club tie may cite a YouTube video, by the
   video's own address only (`isTieSourceVideo`: `/watch?v=`, `/shorts/`, `youtu.be/`; never the home page or a
   channel), such as a school team's own channel posting a player's highlight video that names
-  her club; a club's website or record and a commitment still may not. (Rosters have
-  one of their own: a named reporter's post, "Partial lists for field hockey" above.) A club's official Instagram account is linked from its page, but it lives in
+  her club; a club's website or record and a commitment still may not. (Rosters and
+  game results have one of their own: a named reporter's post, "Partial lists for field hockey" above.) A club's official Instagram account is linked from its page, but it lives in
   `data/field-hockey/instagram.json`, not here, and is never a source (see "Instagram accounts").
 - **`unknown` is never called current.** A club a source names without saying whether the player
   is still with it reads "Listed by NCSA, 2025" (the date or season the source gives) on the club
