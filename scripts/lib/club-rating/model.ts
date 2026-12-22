@@ -27,7 +27,8 @@
  *   expects of it (effect + lift): what predicts a championship game and what ranks clubs.
  * - **How sure it is** (§64.3): the pulls are a prior, so the fit is the middle of a distribution over every strength at
  *   once, with covariance `strengthVar` × the inverse of the normal equations. Rank ranges are ranks in draws from it
- *   (drawRanks): a club with few games, or one starting from last season alone, is as unsure as it should be.
+ *   (drawRanks): a club with few games, or one starting from last season alone, is as unsure as it should be. They say
+ *   where a club stands today, by the same rating it is ranked by, not where its championship side will finish (§65).
  * - **Odds** (§64.4): a game's margin is normal around the difference of the two strengths, with the variance of that
  *   difference plus the game's own (`gameVar`); within `drawMargin` goals of level is a draw (gameOdds).
  *
@@ -334,7 +335,7 @@ export function solveNormal(
 }
 
 /** What a club's depth lifts its championship side by, in goals. */
-const lift = (fielded: Fielded | undefined, p: RatingParams) => p.depthSpread * expectedBest(depthOf(fielded, p));
+export const lift = (fielded: Fielded | undefined, p: RatingParams) => p.depthSpread * expectedBest(depthOf(fielded, p));
 
 const EMPTY_PRIORS: SeasonPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
 
@@ -541,8 +542,9 @@ export type RankDraws = Record<RatingAge, Map<string, number[]>>;
 /**
  * Ranks each age group's `rankable` clubs in `draws` draws of every strength at once, given the season's games and its
  * priors (§64.3). A draw is exact for the model: each margin is shaken by its own noise and each parameter's prior mean
- * by its prior's, and the season is solved again. A club whose championship side has not played draws that side too: how
- * far it will stand from what the club's depth expects is not known yet.
+ * by its prior's, and the season is solved again. Each draw ranks clubs by the rating they are listed by, so a range is
+ * about today: how far a championship side that has not played will stand from what its club's depth expects is not in
+ * it (§65), though it is in a game's odds (forecastGames). `ratingOf` ranks by another reading of the fit.
  */
 export function drawRanks(
   games: readonly RatedGame[],
@@ -552,13 +554,13 @@ export function drawRanks(
   draws: number,
   seed: number,
   p: RatingParams = DEFAULT_PARAMS,
+  ratingOf: (club: ClubResult, age: RatingAge) => number = (c) => c.rating,
 ): RankDraws {
   const d = design(games, resolver, p);
   const sys = system(d, priors, p);
   const margins = marginsOf(d);
   const full = solveNormal(sys.apply, sys.diagonal, sys.rhs(margins, sys.mean));
   const normal = normalDraws(seededRandom(seed));
-  const played = new Set(d.sides.filter((s) => s.attached && s.event === null).map((s) => clubAgeKey(s.club, s.age)));
   const sd = Math.sqrt(p.strengthVar);
   const ranks = Object.fromEntries(RATING_AGES.map((age) => [age, new Map<string, number[]>()])) as RankDraws;
   for (let r = 0; r < draws; r++) {
@@ -566,10 +568,9 @@ export function drawRanks(
     const means = sys.mean.map((m, i) => m + (sd / Math.sqrt(sys.penalty[i]!)) * normal());
     const fit = collect(d, solveNormal(sys.apply, sys.diagonal, sys.rhs(y, means), full, 1e-6), p);
     for (const age of RATING_AGES) {
-      const drawn = [...fit[age].clubs.values()]
+      [...fit[age].clubs.values()]
         .filter((c) => rankable[age].has(c.club))
-        .map((c) => ({ club: c.club, rating: c.rating + (played.has(clubAgeKey(c.club, age)) ? 0 : (sd / Math.sqrt(p.lambdaSide)) * normal()) }));
-      drawn
+        .map((c) => ({ club: c.club, rating: ratingOf(c, age) }))
         .sort((a, b) => b.rating - a.rating)
         .forEach((c, i) => {
           if (!ranks[age].has(c.club)) ranks[age].set(c.club, []);

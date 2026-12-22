@@ -64,8 +64,9 @@ export const RatedClubSchema = z.object({
   /** The most teams the club fielded at one outdoor and at one indoor event of the age group this season, championships apart. */
   fielded: z.object({ outdoor: z.number().int().min(0), indoor: z.number().int().min(0) }),
   /**
-   * The middle 80% of the club's rank, [10th percentile, 90th], over draws of every club's strength as unsure as the
-   * season's games and last season's leave it (§64.3).
+   * Where the club stands today: the middle 80% of its rank, [10th percentile, 90th], over draws of every club's rating
+   * as unsure as the season's games and last season's leave it (§64.3). Not a forecast of its championship side, which
+   * may do better or worse than the club's depth expects (§65).
    */
   range: z.tuple([rank, rank]),
   /** The share of those draws that put the club in the published top. */

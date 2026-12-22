@@ -397,7 +397,9 @@ describe('the rank draws and the win odds', () => {
       const above = ranks.filter((r) => r === 1).length / ranks.length;
       // With no luck of its own and no draws, a game's odds are the chance one strength is above the other.
       const strengthOnly = { ...DEFAULT_PARAMS, gameVar: { outdoor: 0, indoor: 0, festival: 0 }, drawMargin: 0 };
-      const { win } = gameOdds(f!.margin, f!.variance, 'championship', strengthOnly);
+      // A championship side still to play is in the odds and not in the ranks, which are about today (§65).
+      const toCome = (soFar as readonly RatedGame[]).some((g) => g.role === 'championship') ? 0 : 2 * (DEFAULT_PARAMS.strengthVar / DEFAULT_PARAMS.lambdaSide);
+      const { win } = gameOdds(f!.margin, f!.variance - toCome, 'championship', strengthOnly);
       expect(win, unsure).toBeGreaterThan(0.6);
       expect(win, unsure).toBeLessThan(0.95);
       expect(Math.abs(above - win), unsure).toBeLessThan(0.03);

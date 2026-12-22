@@ -1,7 +1,7 @@
 /**
- * How well the national club rating predicts (DESIGN §53.1, §64): every event from the games before it well enough to
- * publish, its win odds better than a coin flip and as sure as they say, and its rank ranges holding the ranks the
- * season ends with as often as they say.
+ * How well the national club rating predicts (DESIGN §53.1, §64, §65): every event from the games before it well enough to
+ * publish, its win odds better than a coin flip and as sure as they say, and its rank ranges holding where the clubs
+ * turn out to have stood as often as they say.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -115,13 +115,14 @@ describe('the win odds (§64.4)', () => {
   });
 });
 
-describe('the rank ranges (§64.3)', () => {
-  it('hold four in five of the ranks the season ends with, and not nearly all of them', () => {
+describe('the rank ranges (§64.3, §65)', () => {
+  it('hold four in five of the ranks the whole season says the clubs had that day', () => {
     for (const season of ['2024-25', '2025-26']) {
       const r = checkRanges(games, identity, season)!;
       expect(r.clubs, season).toBeGreaterThan(300);
-      expect(r.held, season).toBeGreaterThan(0.78);
-      expect(r.held, season).toBeLessThan(0.92);
+      expect(r.held, season).toBeGreaterThan(0.77);
+      expect(r.held, season).toBeLessThan(0.9);
+      expect(r.topWidth, season).toBeLessThan(r.width);
     }
     expect(checkRanges(games, identity, '2026-27')).toBeNull();
   });

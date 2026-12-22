@@ -78,10 +78,10 @@ function main(argv: string[]): void {
       for (const b of poolChecks(all, role).odds!.bands)
         if (b.games > 0) console.log(`    ${b.from * 100}-${b.from * 100 + 10}%  said ${percent(b.said)}%  won ${percent(b.won)}%  of ${b.games}`);
     }
-    console.log('\nRank ranges (80%) before the first championship, against the ranks at the season’s end:');
+    console.log('\nRank ranges (80%) before the first championship, against where the whole season says the clubs stood that day:');
     for (const s of seasons) {
       const c = checkRanges(games, identity, s);
-      if (c) console.log(`  ${s} before ${c.until}: ${percent(c.held)}% of ${c.clubs} clubs inside, ranges ${c.width.toFixed(1)} places wide on average`);
+      if (c) console.log(`  ${s} before ${c.until}: ${percent(c.held)}% inside over ${c.clubs} clubs, ranges ${c.width.toFixed(1)} places wide on average, ${c.topWidth.toFixed(1)} in the top 10`);
     }
     return;
   }

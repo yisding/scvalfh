@@ -441,7 +441,7 @@ the indoor qualifiers of 2024-25 to 2026-27 (`scripts/lib/nitq-editions.ts`, §1
 qualifiers posted as PDF sheets by `pnpm fetch-nitq-sheets`, and the National Indoor Festivals of Virginia Beach and
 Ocean City (`scripts/lib/nif-editions.ts`, §1.16k; DESIGN §55), checked by `tests/nif-results-file.test.ts`.
 
-**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64; where it stands, §64.5), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
+**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64, §65; where it stands, §64.5), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
 ties each TourneyMachine team to a club by hand, and
 
 ```
@@ -452,8 +452,8 @@ pnpm build-club-rating --check            # the forward-chain test: each event p
 pnpm build-club-rating --odds u19 "WC Eagles" "Windy City"   # a championship game's win chances as of today
 ```
 
-writes each age group's top 10 clubs with rank ranges, as wide as the games so far leave them: early in a season most
-of a top 10 spans twenty places or more (§64.3). A club is rated by its championship side, or, before that side
+writes each age group's top 10 clubs with rank ranges: where a club stands today, as unsure as the games so far leave it
+(§64.3, §65), not where it will finish. A club is rated by its championship side, or, before that side
 has played, by its teams' average level plus what its depth (the most teams it fielded at one event, an indoor team
 counting 0.6 of an outdoor one) expects of its best (DESIGN §60, §64.2). A team that keeps its name from one showcase or indoor event to the next carries part of its
 level with it (§61). No page shows it. A new event is added to

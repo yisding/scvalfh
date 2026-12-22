@@ -8898,6 +8898,9 @@ the average of the two were all worse than the larger of the two.
 
 ### 64.3 Honest rank ranges
 
+> §65 (2026-12-22) takes the championship side still to play out of the ranges: they now say where a club stands today.
+> The New columns below are the ranges before that.
+
 **What was wrong.** A range was the middle 80% of a club's rank over 200 resamplings of the season's games. Each
 refit kept last season's starting point and the club's depth as if they were known exactly, and a club known mostly from
 last season hardly moved. Tested on past seasons, for clubs ranked on a given day, against where the same clubs stood at
@@ -8967,6 +8970,8 @@ yet played are a clean test: 2027's championships should be scored before anythi
 
 ### 64.5 Where the rating stands
 
+> The ranges and 90% counts in the second table are §65's predecessors; its own are in 65.3.
+
 The forward-chain test, winners picked and margin error, before this section and after:
 
 | | Before | After |
@@ -8988,3 +8993,60 @@ It picks winners about as well as it did. What changed is what it admits:
 A finished season's order is about as sure as it looked. This December's is not: in 2026-27 only WC Eagles at U-14 and
 U-16, and Main Line and Texas Pride at U-14, are in the top 10 in nine draws of ten, and at U-19 nobody is. That
 is one more reason to wait for the Sunshine Showcase before publishing (§51.5, §52.6).
+
+## 65. The rank ranges say where a club stands today (2026-12-22)
+
+Owner ask, 2026-12-22, on §64.3: "So I think the range should represent what the estimated rank of the club is right now,
+not at the end of the season." **No page shows the rating** still.
+
+### 65.1 The change
+
+Until a club's championship side has played, §64.3's ranges also drew how far that side would stand from what the club's
+depth expects of it, with a spread of a goal. That is a forecast: nothing about it is known in December, and it was about
+three quarters of a rating's variance and half of a top-10 range's width. `drawRanks` now ranks each draw by the rating
+clubs are listed by, so a range is as unsure as the club's level is (the games so far and last season's start) and no
+more. A club whose championship side has played is read by that side, as before.
+
+Ranks and ratings do not move; `range`, `pTop` and the contenders do. Win odds (§64.4) keep the unseen side: a
+championship game is played by it.
+
+### 65.2 Are they honest?
+
+The final rank is the wrong test of a range about today, since clubs change place when their championship sides play. So
+`checkRanges` asks where the clubs stood *that day* as the whole season tells it: each club's level with every game
+counted, and the depth it had shown by then. Hindsight is unsure too and is drawn the same way; the share of it inside an
+honest 80% range is about 80%, or a little more, as a range includes both its ends.
+
+| Ranges as of | Clubs | §52's resampling | §65 | Width, all clubs | Width, top 10 |
+|---|---|---|---|---|---|
+| 2024-12-22 | 116 | 47% | 87% | 8 → 21 | 4 → 9 |
+| 2025-04-26, before the championships | 372 | 41% | 81% | 15 → 40 | 5 → 7 |
+| 2025-12-22 | 259 | 33% | 82% | 11 → 36 | 4 → 9 |
+| 2026-04-04, before the championships | 399 | 40% | 81% | 14 → 36 | 4 → 7 |
+
+So the first ranges were too narrow by this test as well, though not by as much as against the final rank.
+
+**How far to trust that.** Hindsight shares the earlier games and the model's own scale, so the test catches ranges that
+leave something out, as the resampling did, and barely notices a wrong `strengthVar` (0.6 would hold 79%, 2 would hold
+84%). Two others look at the scale itself, and disagree:
+
+- **How far levels moved** between the day and the season's end was 1.8 times (squared) what the model expects: a scale
+  that is too small, or clubs that really change during a season, which the model does not allow for.
+- **Two different teams of one club**, at one event against different clubs, share only the club's level. Indoors their
+  misses go together 1.1 times as much as the model says (80% sure of 0.5 to 1.7; 534 clubs at an event). Outdoors they go
+  *against* each other, since a club splits its players into a stronger and a weaker team, so it measures nothing there.
+
+`strengthVar` stays 1, between them.
+
+**What they do not say**: where a club will finish. For the top 10 on those four days, these ranges held the final rank
+54% of the time, against 85% for §64.3's.
+
+### 65.3 What it does to the ranges
+
+| Mean top-10 range, places | §52's | §64.3 | Now |
+|---|---|---|---|
+| 2025-26 U-14 / U-16 / U-19 | 6.1 / 5.9 / 8.0 | 6.5 / 4.6 / 5.5 | 4.6 / 4.5 / 5.4 |
+| 2026-27 U-14 / U-16 / U-19 | 4.2 / 5.2 / 4.0 | 17.3 / 20.8 / 26.0 | 8.9 / 10.4 / 11.3 |
+
+In 2026-27, 4, 3 and 3 clubs are in today's top 10 in nine draws of ten (3, 1 and 0 before). WC Eagles at U-19 goes from
+1-13 to 1-4.

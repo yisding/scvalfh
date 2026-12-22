@@ -57,7 +57,7 @@
           },
           "range": [
             1,
-            4
+            2
           ],
           "pTop": 1,
           "games": 10,
@@ -99,10 +99,10 @@
             "indoor": 0
           },
           "range": [
-            1,
-            8
+            2,
+            4
           ],
-          "pTop": 0.96,
+          "pTop": 1,
           "games": 15,
           "events": [
             "shootingstar-2026"
@@ -150,10 +150,10 @@
             "indoor": 0
           },
           "range": [
-            1,
-            8
+            2,
+            4
           ],
-          "pTop": 0.94,
+          "pTop": 1,
           "games": 10,
           "events": [
             "national-hockey-festival-2026"
@@ -193,10 +193,10 @@
             "indoor": 0
           },
           "range": [
-            2,
-            14
+            3,
+            6
           ],
-          "pTop": 0.83,
+          "pTop": 0.99,
           "games": 15,
           "events": [
             "national-hockey-festival-2026"
@@ -244,10 +244,10 @@
             "indoor": 0
           },
           "range": [
-            3,
-            22
+            4,
+            13
           ],
-          "pTop": 0.59,
+          "pTop": 0.84,
           "games": 10,
           "events": [
             "national-hockey-festival-2026"
@@ -287,10 +287,10 @@
             "indoor": 0
           },
           "range": [
-            4,
-            25
+            5,
+            14
           ],
-          "pTop": 0.52,
+          "pTop": 0.73,
           "games": 10,
           "events": [
             "national-hockey-festival-2026"
@@ -330,10 +330,10 @@
             "indoor": 0
           },
           "range": [
-            4,
-            25
+            5,
+            16
           ],
-          "pTop": 0.49,
+          "pTop": 0.68,
           "games": 10,
           "events": [
             "national-hockey-festival-2026"
@@ -373,10 +373,10 @@
             "indoor": 0
           },
           "range": [
-            4,
-            27
+            5,
+            17
           ],
-          "pTop": 0.42,
+          "pTop": 0.59,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -416,10 +416,10 @@
             "indoor": 0
           },
           "range": [
-            5,
-            30
+            6,
+            21
           ],
-          "pTop": 0.36,
+          "pTop": 0.43,
           "games": 5,
           "events": [
             "shootingstar-2026"
@@ -451,10 +451,10 @@
             "indoor": 0
           },
           "range": [
-            5,
-            30
+            7,
+            22
           ],
-          "pTop": 0.33,
+          "pTop": 0.38,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -497,9 +497,9 @@
           },
           "range": [
             6,
-            33
+            23
           ],
-          "pTop": 0.34,
+          "pTop": 0.35,
           "games": 5,
           "events": [
             "shootingstar-2026"
@@ -531,10 +531,10 @@
             "indoor": 0
           },
           "range": [
-            6,
-            33
+            7,
+            24
           ],
-          "pTop": 0.29,
+          "pTop": 0.3,
           "games": 5,
           "events": [
             "national-hockey-festival-2026"
@@ -566,10 +566,10 @@
             "indoor": 3
           },
           "range": [
-            7,
-            33
+            8,
+            24
           ],
-          "pTop": 0.28,
+          "pTop": 0.26,
           "games": 20,
           "events": [
             "nif-ocean-city-2026",
@@ -624,10 +624,10 @@
             "indoor": 0
           },
           "range": [
-            7,
-            35
+            8,
+            26
           ],
-          "pTop": 0.25,
+          "pTop": 0.21,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -667,10 +667,10 @@
             "indoor": 0
           },
           "range": [
-            6,
-            35
+            8,
+            27
           ],
-          "pTop": 0.25,
+          "pTop": 0.21,
           "games": 5,
           "events": [
             "shootingstar-2026"
@@ -702,10 +702,10 @@
             "indoor": 0
           },
           "range": [
-            7,
-            36
+            9,
+            26
           ],
-          "pTop": 0.22,
+          "pTop": 0.2,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -745,10 +745,10 @@
             "indoor": 2
           },
           "range": [
-            8,
-            37
+            10,
+            27
           ],
-          "pTop": 0.18,
+          "pTop": 0.14,
           "games": 15,
           "events": [
             "nif-ocean-city-2026",
@@ -795,10 +795,10 @@
             "indoor": 2
           },
           "range": [
-            8,
-            36
+            10,
+            28
           ],
-          "pTop": 0.16,
+          "pTop": 0.1,
           "games": 15,
           "events": [
             "nif-ocean-city-2026",
@@ -845,10 +845,10 @@
             "indoor": 0
           },
           "range": [
-            8,
-            39
+            10,
+            30
           ],
-          "pTop": 0.17,
+          "pTop": 0.13,
           "games": 5,
           "events": [
             "shootingstar-2026"
@@ -880,10 +880,10 @@
             "indoor": 0
           },
           "range": [
-            8,
-            39
+            10,
+            30
           ],
-          "pTop": 0.18,
+          "pTop": 0.11,
           "games": 5,
           "events": [
             "shootingstar-2026"
@@ -898,161 +898,6 @@
                 "Horizon U14 Orange"
               ],
               "rating": 1.51,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 21,
-          "club": "relentless",
-          "name": "Relentless Field Hockey",
-          "state": "VA",
-          "rating": 1.45,
-          "effect": 1.45,
-          "depth": 1,
-          "fielded": {
-            "outdoor": 1,
-            "indoor": 0
-          },
-          "range": [
-            9,
-            40
-          ],
-          "pTop": 0.15,
-          "games": 5,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Relentless U14 Blaze"
-              ],
-              "rating": -0.42,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 22,
-          "club": "h2o",
-          "name": "H2O",
-          "state": "MD",
-          "rating": 1.33,
-          "effect": 1.33,
-          "depth": 1,
-          "fielded": {
-            "outdoor": 1,
-            "indoor": 0
-          },
-          "range": [
-            9,
-            43
-          ],
-          "pTop": 0.12,
-          "games": 5,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "H2O U14"
-              ],
-              "rating": -0.2,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 23,
-          "club": "sun-field-hockey",
-          "name": "Sun Field Hockey",
-          "state": "MD",
-          "rating": 1.31,
-          "effect": 1.31,
-          "depth": 1,
-          "fielded": {
-            "outdoor": 0,
-            "indoor": 1
-          },
-          "range": [
-            9,
-            42
-          ],
-          "pTop": 0.14,
-          "games": 5,
-          "events": [
-            "nif-ocean-city-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "SFH U14 Purple"
-              ],
-              "rating": 3.34,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 24,
-          "club": "shore-byrds",
-          "name": "Shore Byrds",
-          "state": "DE",
-          "rating": 1.26,
-          "effect": 0.92,
-          "depth": 1.2,
-          "fielded": {
-            "outdoor": 1,
-            "indoor": 2
-          },
-          "range": [
-            10,
-            40
-          ],
-          "pTop": 0.11,
-          "games": 15,
-          "events": [
-            "nif-ocean-city-2026",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "Shore Byrds Orioles"
-              ],
-              "rating": 2.33,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Shore Byrd U14"
-              ],
-              "rating": 1.62,
-              "games": 5
-            },
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "Shore Byrds Herons"
-              ],
-              "rating": -0.76,
               "games": 5
             }
           ]
@@ -1078,7 +923,7 @@
           },
           "range": [
             1,
-            2
+            1
           ],
           "pTop": 1,
           "games": 20,
@@ -1137,9 +982,9 @@
           },
           "range": [
             2,
-            14
+            6
           ],
-          "pTop": 0.81,
+          "pTop": 0.99,
           "games": 13,
           "events": [
             "nitq-collegeville-2027",
@@ -1187,9 +1032,9 @@
           },
           "range": [
             2,
-            18
+            8
           ],
-          "pTop": 0.73,
+          "pTop": 0.96,
           "games": 26,
           "events": [
             "national-hockey-festival-2026",
@@ -1261,9 +1106,9 @@
           },
           "range": [
             3,
-            22
+            11
           ],
-          "pTop": 0.59,
+          "pTop": 0.88,
           "games": 28,
           "events": [
             "nitq-collegeville-2027",
@@ -1344,9 +1189,9 @@
           },
           "range": [
             3,
-            23
+            12
           ],
-          "pTop": 0.6,
+          "pTop": 0.85,
           "games": 25,
           "events": [
             "shootingstar-2026"
@@ -1411,9 +1256,9 @@
           },
           "range": [
             3,
-            26
+            14
           ],
-          "pTop": 0.56,
+          "pTop": 0.79,
           "games": 15,
           "events": [
             "national-hockey-festival-2026"
@@ -1461,10 +1306,10 @@
             "indoor": 0
           },
           "range": [
-            3,
-            28
+            4,
+            17
           ],
-          "pTop": 0.47,
+          "pTop": 0.62,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -1505,9 +1350,9 @@
           },
           "range": [
             4,
-            31
+            19
           ],
-          "pTop": 0.42,
+          "pTop": 0.52,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -1547,10 +1392,10 @@
             "indoor": 2
           },
           "range": [
-            4,
-            29
+            5,
+            17
           ],
-          "pTop": 0.39,
+          "pTop": 0.56,
           "games": 17,
           "events": [
             "national-hockey-festival-2026",
@@ -1605,10 +1450,10 @@
             "indoor": 0
           },
           "range": [
-            4,
-            34
+            5,
+            21
           ],
-          "pTop": 0.4,
+          "pTop": 0.47,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -1650,8 +1495,8 @@
             "indoor": 0
           },
           "range": [
-            4,
-            35
+            6,
+            22
           ],
           "pTop": 0.34,
           "games": 10,
@@ -1693,10 +1538,10 @@
             "indoor": 3
           },
           "range": [
-            5,
-            35
+            7,
+            21
           ],
-          "pTop": 0.31,
+          "pTop": 0.33,
           "games": 19,
           "events": [
             "nitq-collegeville-2027",
@@ -1759,10 +1604,10 @@
             "indoor": 2
           },
           "range": [
-            5,
-            34
+            7,
+            21
           ],
-          "pTop": 0.34,
+          "pTop": 0.28,
           "games": 23,
           "events": [
             "national-hockey-festival-2026",
@@ -1825,8 +1670,8 @@
             "indoor": 3
           },
           "range": [
-            5,
-            33
+            7,
+            21
           ],
           "pTop": 0.31,
           "games": 17,
@@ -1883,10 +1728,10 @@
             "indoor": 0
           },
           "range": [
-            5,
-            34
+            7,
+            24
           ],
-          "pTop": 0.33,
+          "pTop": 0.3,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -1926,10 +1771,10 @@
             "indoor": 0
           },
           "range": [
-            6,
-            38
+            8,
+            25
           ],
-          "pTop": 0.27,
+          "pTop": 0.24,
           "games": 15,
           "events": [
             "shootingstar-2026"
@@ -1977,10 +1822,10 @@
             "indoor": 3
           },
           "range": [
-            6,
-            40
+            10,
+            26
           ],
-          "pTop": 0.22,
+          "pTop": 0.11,
           "games": 20,
           "events": [
             "nitq-collegeville-2027",
@@ -2044,10 +1889,10 @@
             "indoor": 0
           },
           "range": [
-            7,
-            42
+            9,
+            30
           ],
-          "pTop": 0.23,
+          "pTop": 0.14,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -2073,267 +1918,6 @@
               "games": 5
             }
           ]
-        },
-        {
-          "rank": 19,
-          "club": "ifhck",
-          "name": "IFHCK",
-          "state": "KY",
-          "rating": 2.66,
-          "effect": 0.97,
-          "depth": 2,
-          "fielded": {
-            "outdoor": 2,
-            "indoor": 3
-          },
-          "range": [
-            8,
-            41
-          ],
-          "pTop": 0.18,
-          "games": 21,
-          "events": [
-            "national-hockey-festival-2026",
-            "nitq-brighton-2027"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nitq-brighton-2027",
-              "teams": [
-                "IFHCK Spirit"
-              ],
-              "rating": 2.52,
-              "games": 3
-            },
-            {
-              "event": "national-hockey-festival-2026",
-              "teams": [
-                "IFHCK Phoenix"
-              ],
-              "rating": 1.41,
-              "games": 5
-            },
-            {
-              "event": "nitq-brighton-2027",
-              "teams": [
-                "IFHCK Phoenix"
-              ],
-              "rating": 1.04,
-              "games": 4
-            },
-            {
-              "event": "nitq-brighton-2027",
-              "teams": [
-                "IFHCK Pegasus"
-              ],
-              "rating": 0.03,
-              "games": 4
-            },
-            {
-              "event": "national-hockey-festival-2026",
-              "teams": [
-                "IFHCK Spirit"
-              ],
-              "rating": -1.62,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 20,
-          "club": "powerhouse",
-          "name": "PowerHouse",
-          "state": "PA",
-          "rating": 2.52,
-          "effect": 0.83,
-          "depth": 2,
-          "fielded": {
-            "outdoor": 2,
-            "indoor": 0
-          },
-          "range": [
-            8,
-            48
-          ],
-          "pTop": 0.16,
-          "games": 10,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "PowerHouse Strikers U16"
-              ],
-              "rating": 1.53,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "PowerHouse Lightning U16"
-              ],
-              "rating": 1.5,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 21,
-          "club": "high-styx",
-          "name": "High Styx",
-          "state": "PA",
-          "rating": 2.26,
-          "effect": 0.23,
-          "depth": 2.4,
-          "fielded": {
-            "outdoor": 1,
-            "indoor": 4
-          },
-          "range": [
-            10,
-            49
-          ],
-          "pTop": 0.1,
-          "games": 24,
-          "events": [
-            "nif-ocean-city-2026",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "High Styx Blaze"
-              ],
-              "rating": 2.07,
-              "games": 5
-            },
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "High Styx Heat"
-              ],
-              "rating": 0.71,
-              "games": 5
-            },
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "High Styx Fire"
-              ],
-              "rating": 0.56,
-              "games": 5
-            },
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "High Styx Inferno"
-              ],
-              "rating": -0.86,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "High Styx U16"
-              ],
-              "rating": -1.27,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 22,
-          "club": "next-level-md",
-          "name": "Next Level (MD)",
-          "state": "MD",
-          "rating": 2.15,
-          "effect": 0.45,
-          "depth": 2,
-          "fielded": {
-            "outdoor": 2,
-            "indoor": 0
-          },
-          "range": [
-            9,
-            54
-          ],
-          "pTop": 0.12,
-          "games": 10,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Next Level U16 Blue"
-              ],
-              "rating": 0.54,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Next level U16 grey"
-              ],
-              "rating": -0.13,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 24,
-          "club": "jersey-intensity",
-          "name": "Jersey Intensity",
-          "state": "NJ",
-          "rating": 2.14,
-          "effect": 0.45,
-          "depth": 2,
-          "fielded": {
-            "outdoor": 2,
-            "indoor": 0
-          },
-          "range": [
-            9,
-            52
-          ],
-          "pTop": 0.12,
-          "games": 10,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Jersey Intensity U16 2"
-              ],
-              "rating": 0.3,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Jersey Intensity U16 Blue"
-              ],
-              "rating": -0.26,
-              "games": 5
-            }
-          ]
         }
       ],
       "unattachedAbove": []
@@ -2356,9 +1940,9 @@
           },
           "range": [
             1,
-            13
+            4
           ],
-          "pTop": 0.86,
+          "pTop": 0.99,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -2399,9 +1983,9 @@
           },
           "range": [
             1,
-            24
+            10
           ],
-          "pTop": 0.68,
+          "pTop": 0.93,
           "games": 17,
           "events": [
             "national-hockey-festival-2026",
@@ -2457,9 +2041,9 @@
           },
           "range": [
             2,
-            22
+            10
           ],
-          "pTop": 0.65,
+          "pTop": 0.92,
           "games": 20,
           "events": [
             "national-hockey-festival-2026",
@@ -2523,9 +2107,9 @@
           },
           "range": [
             2,
-            25
+            12
           ],
-          "pTop": 0.63,
+          "pTop": 0.85,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -2566,9 +2150,9 @@
           },
           "range": [
             2,
-            27
+            12
           ],
-          "pTop": 0.59,
+          "pTop": 0.83,
           "games": 8,
           "events": [
             "nitq-collegeville-2027",
@@ -2608,9 +2192,9 @@
           },
           "range": [
             2,
-            27
+            13
           ],
-          "pTop": 0.58,
+          "pTop": 0.8,
           "games": 14,
           "events": [
             "national-hockey-festival-2026",
@@ -2665,10 +2249,10 @@
             "indoor": 2
           },
           "range": [
-            2,
-            29
+            3,
+            13
           ],
-          "pTop": 0.55,
+          "pTop": 0.79,
           "games": 16,
           "events": [
             "nitq-collegeville-2027",
@@ -2724,9 +2308,9 @@
           },
           "range": [
             3,
-            32
+            16
           ],
-          "pTop": 0.47,
+          "pTop": 0.69,
           "games": 14,
           "events": [
             "shootingstar-2026"
@@ -2774,10 +2358,10 @@
             "indoor": 3
           },
           "range": [
-            3,
-            33
+            4,
+            16
           ],
-          "pTop": 0.45,
+          "pTop": 0.65,
           "games": 22,
           "events": [
             "nitq-collegeville-2027",
@@ -2850,9 +2434,9 @@
           },
           "range": [
             4,
-            40
+            21
           ],
-          "pTop": 0.38,
+          "pTop": 0.5,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -2895,10 +2479,10 @@
             "indoor": 1
           },
           "range": [
-            4,
-            40
+            5,
+            21
           ],
-          "pTop": 0.36,
+          "pTop": 0.46,
           "games": 13,
           "events": [
             "nitq-collegeville-2027",
@@ -2945,10 +2529,10 @@
             "indoor": 0
           },
           "range": [
-            5,
-            48
+            8,
+            28
           ],
-          "pTop": 0.26,
+          "pTop": 0.21,
           "games": 10,
           "events": [
             "national-hockey-festival-2026"
@@ -2988,10 +2572,10 @@
             "indoor": 0
           },
           "range": [
-            5,
-            53
+            8,
+            34
           ],
-          "pTop": 0.24,
+          "pTop": 0.17,
           "games": 5,
           "events": [
             "shootingstar-2026"
@@ -3023,10 +2607,10 @@
             "indoor": 2
           },
           "range": [
-            6,
-            54
+            9,
+            30
           ],
-          "pTop": 0.2,
+          "pTop": 0.18,
           "games": 13,
           "events": [
             "nitq-ithaca-2027",
@@ -3073,10 +2657,10 @@
             "indoor": 1
           },
           "range": [
-            6,
-            58
+            10,
+            38
           ],
-          "pTop": 0.19,
+          "pTop": 0.11,
           "games": 7,
           "events": [
             "nitq-collegeville-2027",
@@ -3115,10 +2699,10 @@
             "indoor": 0
           },
           "range": [
-            7,
-            62
+            10,
+            43
           ],
-          "pTop": 0.15,
+          "pTop": 0.11,
           "games": 5,
           "events": [
             "shootingstar-2026"
@@ -3133,355 +2717,6 @@
                 "UPRISE FHC U19"
               ],
               "rating": 3.08,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 17,
-          "club": "fh-life",
-          "name": "FH Life",
-          "state": "OH",
-          "rating": 1.98,
-          "effect": 0.63,
-          "depth": 1.8,
-          "fielded": {
-            "outdoor": 1,
-            "indoor": 3
-          },
-          "range": [
-            8,
-            57
-          ],
-          "pTop": 0.15,
-          "games": 15,
-          "events": [
-            "national-hockey-festival-2026",
-            "nitq-brighton-2027"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nitq-brighton-2027",
-              "teams": [
-                "FHL U19 Red"
-              ],
-              "rating": 2.4,
-              "games": 3
-            },
-            {
-              "event": "nitq-brighton-2027",
-              "teams": [
-                "FHL U19 Blue"
-              ],
-              "rating": 2.23,
-              "games": 4
-            },
-            {
-              "event": "national-hockey-festival-2026",
-              "teams": [
-                "FHL"
-              ],
-              "rating": 0.89,
-              "games": 5
-            },
-            {
-              "event": "nitq-brighton-2027",
-              "teams": [
-                "FHL U19 White"
-              ],
-              "rating": -1.09,
-              "games": 3
-            }
-          ]
-        },
-        {
-          "rank": 18,
-          "club": "wizards",
-          "name": "Wizards FHC",
-          "state": "MA",
-          "rating": 1.97,
-          "effect": 0.27,
-          "depth": 2,
-          "fielded": {
-            "outdoor": 2,
-            "indoor": 0
-          },
-          "range": [
-            8,
-            59
-          ],
-          "pTop": 0.15,
-          "games": 10,
-          "events": [
-            "national-hockey-festival-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "national-hockey-festival-2026",
-              "teams": [
-                "Wizards U19"
-              ],
-              "rating": 1.48,
-              "games": 5
-            },
-            {
-              "event": "national-hockey-festival-2026",
-              "teams": [
-                "Wizards U19 Black"
-              ],
-              "rating": -0.93,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 19,
-          "club": "warhawks",
-          "name": "Warhawks",
-          "state": "MD",
-          "rating": 1.96,
-          "effect": 1.96,
-          "depth": 1,
-          "fielded": {
-            "outdoor": 1,
-            "indoor": 0
-          },
-          "range": [
-            8,
-            60
-          ],
-          "pTop": 0.16,
-          "games": 5,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Warhawks U19"
-              ],
-              "rating": 1.71,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 20,
-          "club": "south-jersey-edge",
-          "name": "South Jersey Edge",
-          "state": "NJ",
-          "rating": 1.95,
-          "effect": 1.95,
-          "depth": 1,
-          "fielded": {
-            "outdoor": 1,
-            "indoor": 0
-          },
-          "range": [
-            7,
-            60
-          ],
-          "pTop": 0.16,
-          "games": 5,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "South Jersey Edge Pink"
-              ],
-              "rating": 2.99,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 21,
-          "club": "electric-surge",
-          "name": "Electric Surge",
-          "state": "PA",
-          "rating": 1.93,
-          "effect": 1.59,
-          "depth": 1.2,
-          "fielded": {
-            "outdoor": 1,
-            "indoor": 2
-          },
-          "range": [
-            9,
-            58
-          ],
-          "pTop": 0.14,
-          "games": 13,
-          "events": [
-            "nitq-ithaca-2027",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nitq-ithaca-2027",
-              "teams": [
-                "Surge Orange"
-              ],
-              "rating": 4.68,
-              "games": 4
-            },
-            {
-              "event": "nitq-ithaca-2027",
-              "teams": [
-                "Surge Black"
-              ],
-              "rating": 1.96,
-              "games": 4
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Electric Surge U19"
-              ],
-              "rating": -0.44,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 22,
-          "club": "somd-eliminators",
-          "name": "Southern Maryland Eliminators",
-          "state": "MD",
-          "rating": 1.87,
-          "effect": 1.87,
-          "depth": 1,
-          "fielded": {
-            "outdoor": 1,
-            "indoor": 0
-          },
-          "range": [
-            8,
-            62
-          ],
-          "pTop": 0.15,
-          "games": 5,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "SOMD Eliminators U19"
-              ],
-              "rating": 2.24,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 23,
-          "club": "fer-de-lance",
-          "name": "Fer De Lance FHC",
-          "state": "MI",
-          "rating": 1.76,
-          "effect": 0.41,
-          "depth": 1.8,
-          "fielded": {
-            "outdoor": 1,
-            "indoor": 3
-          },
-          "range": [
-            10,
-            63
-          ],
-          "pTop": 0.1,
-          "games": 15,
-          "events": [
-            "nitq-brighton-2027",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nitq-brighton-2027",
-              "teams": [
-                "FDL U19 Blue"
-              ],
-              "rating": 1.85,
-              "games": 3
-            },
-            {
-              "event": "nitq-brighton-2027",
-              "teams": [
-                "FDL U19 Orange"
-              ],
-              "rating": 0.9,
-              "games": 3
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "FDL U19"
-              ],
-              "rating": 0.67,
-              "games": 5
-            },
-            {
-              "event": "nitq-brighton-2027",
-              "teams": [
-                "FDL U19 White"
-              ],
-              "rating": -1.22,
-              "games": 4
-            }
-          ]
-        },
-        {
-          "rank": 24,
-          "club": "freedom-hky",
-          "name": "Freedom HKY",
-          "state": "MD",
-          "rating": 1.75,
-          "effect": 1.75,
-          "depth": 1,
-          "fielded": {
-            "outdoor": 1,
-            "indoor": 0
-          },
-          "range": [
-            10,
-            66
-          ],
-          "pTop": 0.11,
-          "games": 5,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Freedom HKY U19"
-              ],
-              "rating": 2.77,
               "games": 5
             }
           ]

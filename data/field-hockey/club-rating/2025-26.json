@@ -555,7 +555,7 @@
           },
           "range": [
             4,
-            8
+            7
           ],
           "pTop": 1,
           "games": 71,
@@ -688,9 +688,9 @@
           },
           "range": [
             5,
-            9
+            8
           ],
-          "pTop": 0.99,
+          "pTop": 1,
           "games": 42,
           "events": [
             "ncc-2026",
@@ -773,7 +773,7 @@
           },
           "range": [
             5,
-            9
+            8
           ],
           "pTop": 0.99,
           "games": 55,
@@ -882,9 +882,9 @@
           },
           "range": [
             6,
-            11
+            10
           ],
-          "pTop": 0.9,
+          "pTop": 0.94,
           "games": 43,
           "events": [
             "ncc-2026",
@@ -966,9 +966,9 @@
           },
           "range": [
             8,
-            16
+            15
           ],
-          "pTop": 0.48,
+          "pTop": 0.54,
           "games": 20,
           "events": [
             "ncc-2026",
@@ -1017,10 +1017,10 @@
             "indoor": 5
           },
           "range": [
-            5,
-            30
+            8,
+            19
           ],
-          "pTop": 0.39,
+          "pTop": 0.33,
           "games": 35,
           "events": [
             "nit-u14-2026",
@@ -1103,9 +1103,9 @@
           },
           "range": [
             10,
-            18
+            17
           ],
-          "pTop": 0.16,
+          "pTop": 0.22,
           "games": 42,
           "events": [
             "ncc-2026",
@@ -1189,7 +1189,7 @@
             10,
             18
           ],
-          "pTop": 0.15,
+          "pTop": 0.17,
           "games": 31,
           "events": [
             "ncc-2026",
@@ -1255,9 +1255,9 @@
           },
           "range": [
             10,
-            19
+            18
           ],
-          "pTop": 0.14,
+          "pTop": 0.16,
           "games": 20,
           "events": [
             "ncc-2026",
@@ -1307,9 +1307,9 @@
           },
           "range": [
             9,
-            21
+            20
           ],
-          "pTop": 0.22,
+          "pTop": 0.24,
           "games": 26,
           "events": [
             "nit-u14-2026",
@@ -1447,52 +1447,187 @@
           ]
         },
         {
-          "rank": 23,
-          "club": "alley-cats",
-          "name": "Alley Cats",
-          "state": "PA",
-          "rating": 2.76,
-          "effect": 1.41,
-          "depth": 1.8,
+          "rank": 16,
+          "club": "north-east-elite",
+          "name": "North East Elite",
+          "state": "NH",
+          "rating": 3.6,
+          "effect": 0.93,
+          "depth": 3,
           "fielded": {
-            "outdoor": 0,
-            "indoor": 3
+            "outdoor": 2,
+            "indoor": 5
           },
           "range": [
             10,
-            50
+            19
           ],
-          "pTop": 0.12,
-          "games": 15,
+          "pTop": 0.13,
+          "games": 46,
           "events": [
-            "nit-u14-2026"
+            "ncc-2026",
+            "nit-u14-2026",
+            "rcc-region-3-u14-2026",
+            "shootingstar-2025"
           ],
-          "flags": [
-            "one-event"
-          ],
+          "flags": [],
           "sides": [
             {
+              "event": null,
+              "teams": [
+                "NEE",
+                "NorthEast Elite"
+              ],
+              "rating": 3.6,
+              "games": 11
+            },
+            {
               "event": "nit-u14-2026",
               "teams": [
-                "AlleyCats"
+                "NEE U12"
               ],
-              "rating": 3.84,
+              "rating": 2.84,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "NEE GOLD"
+              ],
+              "rating": 2.69,
               "games": 5
             },
             {
               "event": "nit-u14-2026",
               "teams": [
-                "AlleyCats U14"
+                "NEE GOLD"
               ],
-              "rating": 0.51,
+              "rating": 0.83,
               "games": 5
             },
             {
               "event": "nit-u14-2026",
               "teams": [
-                "Alley Cats U14 NIT"
+                "NEE SILVER"
               ],
-              "rating": 0.37,
+              "rating": 0.18,
+              "games": 5
+            },
+            {
+              "event": "nit-u14-2026",
+              "teams": [
+                "NEE BLACK"
+              ],
+              "rating": 0.11,
+              "games": 5
+            },
+            {
+              "event": "nit-u14-2026",
+              "teams": [
+                "NEE GREEN"
+              ],
+              "rating": -0.12,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "NEE BLACK"
+              ],
+              "rating": -0.43,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 17,
+          "club": "fer-de-lance",
+          "name": "Fer De Lance FHC",
+          "state": "MI",
+          "rating": 3.55,
+          "effect": 0.17,
+          "depth": 2.4,
+          "fielded": {
+            "outdoor": 2,
+            "indoor": 4
+          },
+          "range": [
+            10,
+            20
+          ],
+          "pTop": 0.1,
+          "games": 45,
+          "events": [
+            "ncc-2026",
+            "nit-u14-2026",
+            "rcc-region-9-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "FDL"
+              ],
+              "rating": 3.55,
+              "games": 10
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "FDL U14 Diamond"
+              ],
+              "rating": 2.73,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "FDL U14 Venom"
+              ],
+              "rating": 0.42,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "FDL U14 Opal"
+              ],
+              "rating": -0.47,
+              "games": 5
+            },
+            {
+              "event": "nit-u14-2026",
+              "teams": [
+                "FDL U14 Diamond"
+              ],
+              "rating": -0.62,
+              "games": 5
+            },
+            {
+              "event": "nit-u14-2026",
+              "teams": [
+                "FDL U14 Emerald"
+              ],
+              "rating": -0.87,
+              "games": 5
+            },
+            {
+              "event": "nit-u14-2026",
+              "teams": [
+                "FDL U14 Opal"
+              ],
+              "rating": -1.75,
+              "games": 5
+            },
+            {
+              "event": "nit-u14-2026",
+              "teams": [
+                "FDL U14 Ruby"
+              ],
+              "rating": -3.38,
               "games": 5
             }
           ]
@@ -2047,7 +2182,7 @@
             4,
             8
           ],
-          "pTop": 0.99,
+          "pTop": 1,
           "games": 62,
           "events": [
             "national-hockey-festival-2025",
@@ -2615,7 +2750,7 @@
             8,
             14
           ],
-          "pTop": 0.58,
+          "pTop": 0.56,
           "games": 53,
           "events": [
             "national-hockey-festival-2025",
@@ -2726,7 +2861,7 @@
             8,
             14
           ],
-          "pTop": 0.52,
+          "pTop": 0.55,
           "games": 57,
           "events": [
             "ncc-2026",
@@ -2843,9 +2978,9 @@
           },
           "range": [
             8,
-            15
+            14
           ],
-          "pTop": 0.5,
+          "pTop": 0.53,
           "games": 84,
           "events": [
             "national-hockey-festival-2025",
@@ -3014,7 +3149,7 @@
             7,
             18
           ],
-          "pTop": 0.43,
+          "pTop": 0.41,
           "games": 53,
           "events": [
             "nit-u16-2026",
@@ -3138,9 +3273,9 @@
           },
           "range": [
             8,
-            22
+            21
           ],
-          "pTop": 0.27,
+          "pTop": 0.26,
           "games": 58,
           "events": [
             "nif-2026",
@@ -3274,7 +3409,7 @@
             10,
             19
           ],
-          "pTop": 0.15,
+          "pTop": 0.17,
           "games": 52,
           "events": [
             "national-hockey-festival-2025",
@@ -3381,10 +3516,10 @@
             "indoor": 3
           },
           "range": [
-            10,
-            22
+            9,
+            21
           ],
-          "pTop": 0.14,
+          "pTop": 0.18,
           "games": 40,
           "events": [
             "national-hockey-festival-2025",
@@ -3484,9 +3619,9 @@
           },
           "range": [
             10,
-            25
+            24
           ],
-          "pTop": 0.14,
+          "pTop": 0.13,
           "games": 54,
           "events": [
             "nit-u16-2026",
@@ -4234,7 +4369,7 @@
             4,
             9
           ],
-          "pTop": 0.98,
+          "pTop": 0.99,
           "games": 52,
           "events": [
             "ncc-2026",
@@ -4345,7 +4480,7 @@
             4,
             9
           ],
-          "pTop": 0.97,
+          "pTop": 0.99,
           "games": 70,
           "events": [
             "ncc-2026",
@@ -4489,7 +4624,7 @@
             3,
             11
           ],
-          "pTop": 0.89,
+          "pTop": 0.86,
           "games": 70,
           "events": [
             "nit-richmond-2026",
@@ -4733,9 +4868,9 @@
           },
           "range": [
             6,
-            12
+            11
           ],
-          "pTop": 0.78,
+          "pTop": 0.81,
           "games": 41,
           "events": [
             "ncc-2026",
@@ -4830,7 +4965,7 @@
             8,
             14
           ],
-          "pTop": 0.46,
+          "pTop": 0.5,
           "games": 51,
           "events": [
             "national-hockey-festival-2025",
@@ -4941,10 +5076,10 @@
             "indoor": 3
           },
           "range": [
-            8,
-            15
+            9,
+            14
           ],
-          "pTop": 0.4,
+          "pTop": 0.41,
           "games": 49,
           "events": [
             "ncc-2026",
@@ -5047,7 +5182,7 @@
             10,
             18
           ],
-          "pTop": 0.13,
+          "pTop": 0.12,
           "games": 43,
           "events": [
             "ncc-2026",
@@ -5130,6 +5265,91 @@
               ],
               "rating": -1.9,
               "games": 3
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "nj-grit",
+          "name": "NJ Grit FHC",
+          "state": "NJ",
+          "rating": 3.34,
+          "effect": 1.52,
+          "depth": 1.2,
+          "fielded": {
+            "outdoor": 1,
+            "indoor": 2
+          },
+          "range": [
+            10,
+            25
+          ],
+          "pTop": 0.11,
+          "games": 32,
+          "events": [
+            "nit-richmond-2026",
+            "nitq-ithaca-2026",
+            "rcc-region-6-u19-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "NJ GRIT"
+              ],
+              "rating": 3.34,
+              "games": 4
+            },
+            {
+              "event": "nit-richmond-2026",
+              "teams": [
+                "NJGRIT U19 Sapphire"
+              ],
+              "rating": 3.29,
+              "games": 5
+            },
+            {
+              "event": "nitq-ithaca-2026",
+              "teams": [
+                "NJGRIT U19 Sapphire"
+              ],
+              "rating": 2.74,
+              "games": 4
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "NJ GRIT U19"
+              ],
+              "rating": 1.64,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "NJ GRIT U19 Sapphire"
+              ],
+              "rating": 1.25,
+              "games": 5
+            },
+            {
+              "event": "nitq-ithaca-2026",
+              "teams": [
+                "NJGRIT U19 Tanzanite"
+              ],
+              "rating": 0.31,
+              "games": 4
+            },
+            {
+              "event": "nit-richmond-2026",
+              "teams": [
+                "NJGRIT U19 Tanzanite"
+              ],
+              "rating": -0.73,
+              "games": 5
             }
           ]
         }

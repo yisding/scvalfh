@@ -14,6 +14,7 @@ import {
   fitSeason,
   forecastGames,
   forecastMargins,
+  lift,
   priorFrom,
   quantile,
   type ClubResult,
@@ -293,16 +294,18 @@ export interface RangeCheck {
   /** The ranges are as of the games before this day. */
   until: string;
   clubs: number;
-  /** The share of clubs whose rank at the season's end fell inside the range they had then: 80% or a little more is honest. */
+  /** The mean chance, with the whole season known, that a club's rank that day was inside its range: about 80% is honest. */
   held: number;
-  /** The mean number of places a range spans. */
+  /** The mean number of places a range spans, over every ranked club and over the ten best. */
   width: number;
+  topWidth: number;
 }
 
 /**
- * The rank ranges' own test (§64.3): the ranges a season's games before `until` give, against where the same clubs rank
- * among themselves once the whole season is played. A season's `until` is by default its first championship day; null
- * when it has had none.
+ * The rank ranges' own test (§65): the ranges a season's games before `until` give, against where the same clubs stood
+ * that day as the whole season tells it: each club's level with every game counted, and the depth it had shown by then.
+ * Hindsight is unsure too, so it is drawn as the ranges are. A season's `until` is by default its first championship
+ * day; null when it has had none.
  */
 export function checkRanges(
   games: readonly RatedGame[],
@@ -316,24 +319,34 @@ export function checkRanges(
   const own = games.filter((g) => g.season === season);
   const day = until ?? own.filter((g) => g.role === 'championship').reduce<string | undefined>((m, g) => (m === undefined || g.date < m ? g.date : m), undefined);
   if (day === undefined) return null;
-  const { fits, priors } = seasonFits(games, resolver, season, p, day);
-  const then = clubNames(rankedClubs(fits, resolver, p));
+  const { fits, priors: known } = seasonFits(games, resolver, season, p, day);
+  const priors = known ?? NO_PRIORS;
+  const rankedThen = rankedClubs(fits, resolver, p);
+  const names = clubNames(rankedThen);
   const soFar = own.filter((g) => g.date < day);
-  const ranks = drawRanks(soFar, resolver, priors ?? NO_PRIORS, then, draws, DEFAULT_BUILD.seed, p);
-  const last = seasonFits(games, resolver, season, p).fits;
-  let [clubs, held, width] = [0, 0, 0];
-  for (const age of RATING_AGES) {
-    byRating(last, age)
-      .filter((c) => then[age].has(c.club))
-      .forEach((c, i) => {
-        const drawn = ranks[age].get(c.club)!;
-        const [low, high] = [quantile(drawn, 0.1), quantile(drawn, 0.9)];
-        clubs += 1;
-        width += high - low + 1;
-        if (i + 1 >= low && i + 1 <= high) held += 1;
-      });
-  }
-  return { season, until: day, clubs, held: clubs === 0 ? 0 : held / clubs, width: clubs === 0 ? 0 : width / clubs };
+  const then = drawRanks(soFar, resolver, priors, names, draws, DEFAULT_BUILD.seed, p);
+  // A club is read as it was that day: by its championship side if that had played, else by its level and that day's depth.
+  const hindsight = drawRanks(own, resolver, priors, names, draws, DEFAULT_BUILD.seed + 1, p, (c, age) => {
+    const before = fits[age].clubs.get(c.club)!;
+    return before.sides.some((s) => s.event === null) ? c.rating : c.effect + lift(before.fielded, p);
+  });
+  const rows = RATING_AGES.flatMap((age) =>
+    rankedThen[age].map((c, i) => {
+      const drawn = then[age].get(c.club)!;
+      const [low, high] = [quantile(drawn, 0.1), quantile(drawn, 0.9)];
+      const after = hindsight[age].get(c.club)!;
+      return { top: i < DEFAULT_BUILD.topSize, width: high - low + 1, held: after.filter((x) => x >= low && x <= high).length / after.length };
+    }),
+  );
+  const even = () => 1;
+  return {
+    season,
+    until: day,
+    clubs: rows.length,
+    held: weighted(rows, (r) => r.held, even),
+    width: weighted(rows, (r) => r.width, even),
+    topWidth: weighted(rows, (r) => r.width, (r) => (r.top ? 1 : 0)),
+  };
 }
 
 /** The log loss of giving each side half of the decisive share, and the draw the rest. */
