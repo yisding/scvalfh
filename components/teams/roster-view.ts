@@ -27,6 +27,7 @@
 
 import { getCommitsFile } from '../../lib/players/commits';
 import { dateWithYear, gradeWord, shortDate, toLocalTimestamp } from '../../lib/format';
+import { reporterPost } from '../../lib/players/reporter-posts';
 import { PROFILE_HOSTS } from '../../lib/players/rosters-schema';
 import {
   classOf,
@@ -517,6 +518,9 @@ function siteLabel(kind: RowSourceKind, host: string, url: string): string {
   // A list put together here may place a player by a MaxPreps roster of another season: it says which.
   const page = kind.startsWith('maxpreps-') || kind === 'placement' ? seasonPage(url) : null;
   if (page) return `MaxPreps ${page.label}`;
+  // Or by a named reporter's post: whose it is says more than "x.com".
+  const reporter = kind === 'placement' ? reporterPost(url) : null;
+  if (reporter) return `${reporter.name} (${reporter.outlet}) on X`;
   switch (kind) {
     case 'maxpreps-roster':
       return 'MaxPreps roster';

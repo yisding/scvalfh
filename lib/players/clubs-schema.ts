@@ -163,7 +163,8 @@ export const ONE_YEAR_OFF_KINDS = ['league-roster', 'sportsrecruits', 'ncsa', 'h
  * a subdomain of one (`www.instagram.com`, `m.facebook.com`) — never by substring, so `notx.com`
  * and `maxpreps.com` pass. The list covers the networks themselves and their short links (`fb.me`,
  * `instagr.am`, `t.co`, `youtu.be`), and is shared with data/commitments.json (lib/players/commits-schema.ts),
- * whose commitments are most often announced on one of them.
+ * whose commitments are most often announced on one of them. A roster list put together here is held to it too,
+ * but for a named reporter's own post (lib/players/reporter-posts.ts, owner decision 2026-12-22).
  */
 export const BANNED_HOSTS = [
   'instagram.com',

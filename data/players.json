@@ -38,13 +38,13 @@
     "classOfConflicts": 244,
     "clubOnly": 5326,
     "multiSeason": 1849,
-    "multiSport": 205,
-    "nameOnly": 1220,
-    "observations": 36541,
-    "players": 17650,
+    "multiSport": 210,
+    "nameOnly": 1221,
+    "observations": 36552,
+    "players": 17651,
     "review": 111,
     "stintConflicts": 240,
-    "stints": 20779,
+    "stints": 20785,
     "withCareer": 11104
   },
   "notes": [
@@ -190026,6 +190026,33 @@
         "Annie Beasley"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Annie Beasley",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/soccer/girls/winter/roster/"
+            },
+            {
+              "lastName": "Beasley",
+              "name": "Annie Beasley",
+              "src": "assembled-roster",
+              "url": "https://x.com/JohnJDevine/status/2105695729687949781"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "santa-catalina"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -561001,6 +561028,54 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p84b7084e43",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "lindapacheco",
+          "sport": "field-hockey",
+          "team": "santa-catalina"
+        }
+      ],
+      "name": "Linda Pacheco",
+      "nameParts": {
+        "first": "Linda",
+        "last": "Pacheco",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Linda Pacheco"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Linda Pacheco",
+          "observations": [
+            {
+              "lastName": "Pacheco",
+              "name": "Linda Pacheco",
+              "src": "assembled-roster",
+              "url": "https://x.com/JohnJDevine/status/2107679848768688542"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "santa-catalina"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -739290,6 +739365,33 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Vera Gutierrez",
+          "observations": [
+            {
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/soccer/girls/winter/roster/"
+            },
+            {
+              "lastName": "Gutierrez",
+              "name": "Vera Gutierrez",
+              "src": "assembled-roster",
+              "url": "https://x.com/JohnJDevine/status/2113480094056612283"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "santa-catalina"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
           "jersey": "11",
           "level": "varsity",
           "name": "Vera Gutierrez",
@@ -749554,6 +749656,33 @@
         "Josselyn Spear"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Josselyn Spear",
+          "observations": [
+            {
+              "grade": 9,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/soccer/girls/winter/roster/"
+            },
+            {
+              "lastName": "Spear",
+              "name": "Josselyn Spear",
+              "src": "assembled-roster",
+              "url": "https://x.com/JohnJDevine/status/2107679848768688542"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "santa-catalina"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -786896,17 +787025,21 @@
           "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": "21",
+          "jersey": null,
           "level": "varsity",
           "name": "Hope Yoshiyama",
           "observations": [
             {
-              "athleteId": "e9c99c97-4bea-43a2-a0ab-b61e703c7ced",
               "grade": 12,
-              "jersey": "21",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/soccer/girls/winter/roster/"
+            },
+            {
               "lastName": "Yoshiyama",
               "name": "Hope Yoshiyama",
-              "src": "maxpreps-roster"
+              "src": "assembled-roster",
+              "url": "https://x.com/JohnJDevine/status/2107679848768688542"
             },
             {
               "classOf": 2027,
@@ -786919,6 +787052,29 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/softball-recruiting/california/monterey/santa-catalina/hope-yoshiyama"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "santa-catalina"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "21",
+          "level": "varsity",
+          "name": "Hope Yoshiyama",
+          "observations": [
+            {
+              "athleteId": "e9c99c97-4bea-43a2-a0ab-b61e703c7ced",
+              "grade": 12,
+              "jersey": "21",
+              "lastName": "Yoshiyama",
+              "name": "Hope Yoshiyama",
+              "src": "maxpreps-roster"
             }
           ],
           "positions": [],
@@ -1056571,6 +1056727,33 @@
         "Paloma Reyes"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Paloma Reyes",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/soccer/girls/winter/roster/"
+            },
+            {
+              "lastName": "Reyes",
+              "name": "Paloma Reyes",
+              "src": "assembled-roster",
+              "url": "https://x.com/JohnJDevine/status/2107679848768688542"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "santa-catalina"
+        },
         {
           "captain": true,
           "conflicts": [],

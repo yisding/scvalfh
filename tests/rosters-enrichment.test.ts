@@ -34,6 +34,7 @@ import {
   listBehindGrade,
   type OtherRosters,
 } from '../lib/players/rosters';
+import { VarsitySchoolListInput } from '../lib/players/school-lists';
 import { TEAMS } from '../lib/teams';
 import { REPO } from './helpers';
 
@@ -144,6 +145,20 @@ describe('what other sources showed for a team (otherRosters)', () => {
     expect(ok(assembled([{ ...placed, position: 'GK' }]))).toBe(false);
     expect(ok(assembled([{ ...placed, jersey: '7' }]))).toBe(false);
     expect(ok(assembled([{ ...placed, height: '5\'6"' }]))).toBe(false);
+  });
+
+  it('a list put together here cites no social media but a named reporter\'s own post', () => {
+    const at = (source: string) => ({ ...listed([{ ...one, source }]), assembledHere: true });
+    const both = (source: string) => [OtherRostersSchema.safeParse(at(source)).success, VarsitySchoolListInput.safeParse(at(source)).success];
+    expect(both('https://x.com/JohnJDevine/status/2107679848768688542')).toEqual([true, true]);
+    for (const refused of [
+      'https://x.com/JohnJDevine',
+      'https://x.com/someone_else/status/2107679848768688542',
+      'https://m.facebook.com/JohnJDevine/status/2107679848768688542',
+      'https://www.instagram.com/p/abc123/',
+    ]) {
+      expect(both(refused), refused).toEqual([false, false]);
+    }
   });
 });
 

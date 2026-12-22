@@ -19,6 +19,7 @@ import { buildRosterView, profileLinks, seasonPage, type RosterView } from '../.
 import { LEAGUE_IDS } from '../../lib/leagues';
 import { getPlayerClubs } from '../../lib/players/clubs';
 import { getPlayerStats } from '../../lib/players/player-stats';
+import { reporterPost } from '../../lib/players/reporter-posts';
 import { getEnrichedTeamRoster, type MergedPlayer } from '../../lib/players/rosters';
 import { HAS_RECRUITING, LISTS_PLAYERS } from '../../lib/sports/current';
 import { TEAMS, teamsInLeague } from '../../lib/teams';
@@ -101,6 +102,9 @@ describe('the roster view of every team (components/teams/roster-view.ts)', () =
       for (const s of view.sources) {
         expect(s.url, slug).toMatch(/^https?:\/\//);
         if (seasonPage(s.url)) expect(s.label, `${slug} ${s.url}`).toMatch(/^MaxPreps 20\d\d-\d\d (JV )?roster: /);
+        // A reporter's post says whose it is (lib/players/reporter-posts.ts).
+        const reporter = reporterPost(s.url);
+        if (reporter) expect(s.label, `${slug} ${s.url}`).toContain(`${reporter.name} (${reporter.outlet}) on X`);
       }
       const linked = new Set(urls);
       const hosts = new Set(urls.map((url) => new URL(url).hostname));

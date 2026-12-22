@@ -54,6 +54,7 @@ import {
 import { maxPrepsCareerId } from './accounts-schema';
 import { accountsOfPerson, assertPlayerIndexSeason, isCareerPage } from './player-index';
 import { nicknameInQuotes } from './name-display';
+import { isRefusedPlacement } from './reporter-posts';
 import { reportDrift, type RosterDrift } from './roster-drift';
 import {
   ROSTER_LIST_SOURCES,
@@ -118,7 +119,8 @@ const ListedPlayerSchema = z
     captain: z.boolean().optional(),
     /**
      * A list this site put together (`assembledHere`) only: the page that places her on the team, which her name
-     * is read from (a game story naming her, last season's roster). Required there, and nowhere else.
+     * is read from (a game story naming her, last season's roster, a named reporter's post: reporter-posts.ts).
+     * Required there, and nowhere else.
      */
     source: httpUrl.optional(),
   })
@@ -163,6 +165,7 @@ export const OtherRostersSchema = z.discriminatedUnion('status', [
           continue;
         }
         if (p.source === undefined) ctx.addIssue({ code: 'custom', path: ['players', i, 'source'], message: `"${name}": a list put together here names the page that places each player` });
+        else if (isRefusedPlacement(p.source)) ctx.addIssue({ code: 'custom', path: ['players', i, 'source'], message: `"${name}": social media does not place a player, but for a named reporter's own post` });
         const stated = (['position', 'jersey', 'grade', 'height', 'captain'] as const).filter((f) => p[f] !== undefined && p[f] !== null);
         if (stated.length > 0) {
           ctx.addIssue({ code: 'custom', path: ['players', i], message: `"${name}": a list put together here states no ${stated.join(', ')} of its own; record it in listedFills with its page` });

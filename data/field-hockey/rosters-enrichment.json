@@ -23,7 +23,7 @@
     "2026-12-05, reconciled with a fresh read of every MaxPreps roster: MaxPreps now lists Marina (20 varsity rows, names only: the 20 names of the school’s own list, which otherRosters keeps) and respells Saint Francis’ Nora Lagenfeld as Langenfeld, the spelling the NFHCA watchlist already gave; Westview gained a row and a Hollister row a number. No record was added.",
     "2026-12-12, school roster pages, rows still blank (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): the 39 schoolRoster pages of teams with a blank grade or position were read again, twice, Home Campus ones with every player’s profile, and only rows still blank after MaxPreps and this file were filled: 63 grades, 8 positions and one number for 70 players at 12 schools (most at Southern California schools never swept before: Marina 20, Mira Mesa 17, Clairemont 8, Leland 6, Point Loma 5, Scripps Ranch 4). A grade sources already disagree on stays blank and the school’s value is recorded with them (Point Loma’s Ellie Kay is the one new such record). Home Campus profile grades are medium confidence; a profile position repeated on every season row is low, as in October.",
     "2026-12-13: grades from Hudl team rosters (kind hudl), for the varsity rows still ungraded at the 23 schools with any. Every field hockey team of each school on Hudl, every season, was read through its public GraphQL endpoint (the roster query its fan pages use), and a row was matched by name on its own school's teams; each cited roster page was then opened in a browser. Most of those Hudl rosters are empty (Los Altos, Canyon Crest, Mt. Carmel, Archie Williams, Thousand Oaks, Point Loma, Leland, Greenfield, Mission Vista) or name none of the ungraded players (Escondido, Live Oak, Helix, Rancho Bernardo; Homestead, Los Gatos, Redwood, Salinas, Westview, Granite Hills and Glendora have no field hockey team there). 26 grades: San Dieguito Academy 16 (the coach's 2026-27 roster gives each grade; high), Berkeley 1 (a 2026-27 class year on the school's JV team; medium) and Newport Harbor 9 (class years on the team's 2025-26 roster, derived, medium; two more left blank where the player's linked NCSA page gives another class). Newport Harbor's players are on the team site's list (otherRosters listed), which no MaxPreps row backs, so theirs are recorded under the team's listedFills, read by pnpm build-players as this file's grade for the listed player.",
-    "2026-12-22, partial rosters (owner's ask that day: “For the field hockey teams that don't have a roster still see if you can build partial rosters on the same way we did for soccer”): ten teams had nobody listed. Four now have a list this site put together (otherRosters listed, assembledHere; every grade and position a listedFills entry with its own page): Fountain Valley 14, Bonita Vista 11, Fallbrook 10 and Monterey 8. Silver Creek's three all-league players are recorded as partial. Santa Catalina (two well placed), San Pasqual (one), Del Mar, Chaparral and El Capitan (none) have no list; each team's notes say what was read. Every page a value cites was read twice. Nothing comes from social media, from a story behind a subscriber wall, or from a recruiting or club page."
+    "2026-12-22, partial rosters (owner's ask that day: “For the field hockey teams that don't have a roster still see if you can build partial rosters on the same way we did for soccer”): ten teams had nobody listed. Five now have a list this site put together (otherRosters listed, assembledHere; every grade and position a listedFills entry with its own page): Fountain Valley 14, Bonita Vista 11, Fallbrook 10, Monterey 8 and Santa Catalina 6 (on the owner's leads). Silver Creek's three all-league players are recorded as partial. San Pasqual (one), Del Mar, Chaparral and El Capitan (none) have no list; each team's notes say what was read. Every page a value cites was read twice. Nothing cites a story behind a subscriber wall, a recruiting or club page, or social media but for the three reporter's posts the owner allowed (lib/players/reporter-posts.ts)."
   ],
   "season": "26-27",
   "teams": [
@@ -6708,13 +6708,8 @@
       "coaches": [],
       "notes": [
         "MaxPreps lists no 2026-27 roster for Santa Catalina (status empty), so there are no rows to enrich. No school roster, PDF or school-paper piece was found.",
-        "2026-12-22 (owner's ask that day: partial rosters for the teams with none): too few found, none built. MaxPreps' latest roster is 2024-25 (14 players). Of its players still in school, recent open pages place two on the 2025 team: Paloma Reyes (a sophomore then; second team of the Monterey Herald's 2025 all-league team, https://www.montereyherald.com/2025/11/10/pcal-field-hockey-all-league-team-2/; a senior on this winter's soccer roster) and Isla Harrington (a freshman then), if the all-league sportsmanship team's 'Ireland Harrington' is the same player. Katalina Peck and Sophia Thompson, on the 2024-25 roster, look to be the Kali Peck and Sophie Thompson of this winter's soccer roster, and Evie Wright was on it too, but no open page puts any of the three on a later field hockey team. The Herald's subscriber-only stories were not used. santacatalina.org names no field hockey players."
+        "2026-12-22, partial roster put together (owner's ask that day, on leads the owner gave the same day): otherRosters listed holds the six players three posts by John Devine of the Monterey Herald name, each read twice: 'Hope Yoshiyama scores on an assist from Annie Beasley in Santa Catalina's 1-1 draw with Salinas in field hockey' (Oct. 1, 2026) and 'Hope Yoshiyama produces the game-winning goal in Catalina's 2-1 win over Greenfield in field hockey. Linda Pacheco adds a goal, with Paloma Reyes and Josselyn Spear both providing assists' (the evening of Oct. 6) and 'Vera Gutierrez scores the game winning goal in Santa Catalina's 1-0 win over Salinas in field hockey. Hope Yoshiyama adds an assist' (the evening of Oct. 22). A fourth, 'Paloma Reyes scores on an assist from Hope Yoshiyama in Santa Catalina's 1-0 win over Greenfield in field hockey' (Sept. 5), names nobody new. Cited by the owner's decision that day: a named reporter's post may place a player on a list put together here (lib/players/reporter-posts.ts). Pacheco is read as Catalina's, whose two goals the post gives, and is on no Greenfield roster; no page gives a grade. MaxPreps' latest field hockey roster is 2024-25 (14 players). Of its players who could still be at the school only Reyes, a sophomore then, is listed, who is also on the second team of the Herald's 2025 all-league team (https://www.montereyherald.com/2025/11/10/pcal-field-hockey-all-league-team-2/). Left out: Isla Harrington, a freshman then (the 'Ireland Harrington' of that all-league list is another player, a senior on MaxPreps' 2025-26 soccer roster); Katalina Peck and Sophia Thompson, who look to be the Kali Peck and Sophie Thompson of this winter's soccer roster; and Evie Wright. No open page puts any of the four on a later field hockey team. The Herald's subscriber-only stories were not used. santacatalina.org names no field hockey players."
       ],
-      "otherRosters": {
-        "status": "none",
-        "checkedOn": "2026-12-22",
-        "note": "No current roster anywhere, and too few players that recent public pages place on the team to put a partial list together (see notes, 2026-12-22)."
-      },
       "players": [],
       "slug": "santa-catalina",
       "sources": [],
@@ -6722,7 +6717,114 @@
         "status": "none",
         "checkedOn": "2026-11-28",
         "note": "santacatalina.org upper school athletics overview/calendar has no team or roster pages; only third-party (MileSplit, school newspaper) found."
-      }
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-22",
+        "source": "https://x.com/JohnJDevine/status/2107679848768688542",
+        "summary": "A partial list, put together by this site: neither MaxPreps nor the school lists anybody for 2026-27, so these are the six players whom John Devine, a Monterey Herald reporter, names in posts on three of this season's games: Hope Yoshiyama, Linda Pacheco, Paloma Reyes and Josselyn Spear in the 2-1 win at Greenfield (Oct. 6, 2026, linked here), Annie Beasley against Salinas (posted Oct. 1) and Vera Gutierrez in a 1-0 win over Salinas (posted Oct. 22). Each name links the post that names the player. The grades are from the school's 2026-27 soccer roster on MaxPreps; Pacheco is not on it, so has none. Anyone else on this season's team is missing.",
+        "assembledHere": true,
+        "players": [
+          {
+            "firstName": "Hope",
+            "lastName": "Yoshiyama",
+            "position": null,
+            "source": "https://x.com/JohnJDevine/status/2107679848768688542"
+          },
+          {
+            "firstName": "Linda",
+            "lastName": "Pacheco",
+            "position": null,
+            "source": "https://x.com/JohnJDevine/status/2107679848768688542"
+          },
+          {
+            "firstName": "Paloma",
+            "lastName": "Reyes",
+            "position": null,
+            "source": "https://x.com/JohnJDevine/status/2107679848768688542"
+          },
+          {
+            "firstName": "Josselyn",
+            "lastName": "Spear",
+            "position": null,
+            "source": "https://x.com/JohnJDevine/status/2107679848768688542"
+          },
+          {
+            "firstName": "Annie",
+            "lastName": "Beasley",
+            "position": null,
+            "source": "https://x.com/JohnJDevine/status/2105695729687949781"
+          },
+          {
+            "firstName": "Vera",
+            "lastName": "Gutierrez",
+            "position": null,
+            "source": "https://x.com/JohnJDevine/status/2113480094056612283"
+          }
+        ]
+      },
+      "listedFills": [
+        {
+          "firstName": "Hope",
+          "lastName": "Yoshiyama",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/soccer/girls/winter/roster/",
+            "confidence": "high",
+            "note": "MaxPreps' 2026-27 Santa Catalina girls soccer roster: Hope Yoshiyama, Sr. (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Paloma",
+          "lastName": "Reyes",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/soccer/girls/winter/roster/",
+            "confidence": "high",
+            "note": "MaxPreps' 2026-27 Santa Catalina girls soccer roster: Paloma Reyes, Sr. (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Josselyn",
+          "lastName": "Spear",
+          "grade": {
+            "value": 9,
+            "derived": false,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/soccer/girls/winter/roster/",
+            "confidence": "high",
+            "note": "MaxPreps' 2026-27 Santa Catalina girls soccer roster: Josselyn Spear, Fr. (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Annie",
+          "lastName": "Beasley",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/soccer/girls/winter/roster/",
+            "confidence": "high",
+            "note": "MaxPreps' 2026-27 Santa Catalina girls soccer roster: Annie Beasley, Sr. (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Vera",
+          "lastName": "Gutierrez",
+          "grade": {
+            "value": 10,
+            "derived": false,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/soccer/girls/winter/roster/",
+            "confidence": "high",
+            "note": "MaxPreps' 2026-27 Santa Catalina girls soccer roster: Vera Gutierrez, So. (read twice, 2026-12-22)."
+          }
+        }
+      ]
     },
     {
       "coaches": [
