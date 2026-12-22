@@ -9125,3 +9125,62 @@ championship eves. All of these constants were chosen on these seasons; 2027's c
   Festival, three at Brighton), with WC Eagles second on one event's two teams; WC Eagles is still first at U-14 and U-16. A
   top-10 range averages 12.3, 10.8 and 13.3 places at U-14, U-16 and U-19 (8.9, 10.4 and 11.3 before), since clubs
   that were apart by their bonuses are closer.
+
+## 67. The national club rating against the 2026 NCC, and Texas Pride (2026-12-22)
+
+Owner asks, 2026-12-22: "How well did the pre-NCC and post-NCC rankings line up with the NCC results", "Check why we might have
+missed U-19 by so much on the pre-NCC", and "look into the Region 10 issue". **Nothing in the model changes**; this says why.
+
+### 67.1 The rankings against the final places
+
+Rank correlation between a club's rank and its final place (22 places at U-16, where 18th and 20th are open, DATA-SOURCES),
+with the rating fitted on the games before June 22, 2026, and on the whole season, which has the NCC's own games in it:
+
+| | U-14 | U-16 | U-19 |
+|---|---|---|---|
+| Before the NCC | 0.81 | 0.81 | 0.59 |
+| After it | 0.92 | 0.88 | 0.79 |
+| What the model expects before it | 0.73 | 0.75 | 0.57 |
+| Knowing every side's true strength | 0.77 | 0.79 | 0.67 |
+| Had the higher-rated club won every game | 0.98 | 0.96 | 0.84 |
+
+The last three rows replay the event's own pools and bracket: the first two of them 4,000 times, with strengths drawn from the
+fit (§64.3) and each game's own noise, the last once with neither. The rating before the NCC picked 75% of its 193 decisive games (76%, 74% and 76% by age).
+
+**So U-19 was not predicted worse; its places say less.** Third in a pool of three places no better than 17th, and U-19's
+draw put the entrants rated 3rd, 4th and 5th in one pool and those rated 18th, 20th and 22nd in another. Gateway went 2-4 and
+placed 8th; X-Calibur went 3-2 and placed 17th. The field was closer too: apart from WC Eagles, its ratings spread 1.0
+goals, against 1.4 at U-14 and 1.3 at U-16. **Games, not places, are the test of this rating.**
+
+### 67.2 Region 10 is Texas Pride
+
+Against other regions' clubs at the NCC, Region 10's did 0.7 goals a game better than forecast in 2025 and 0.95 in 2026.
+Texas Pride alone did 1.5 and 1.7 better over its three teams; the region's others did 0.2 and 0.5, within luck.
+
+Texas Pride is past luck: of 45 clubs with 144 teams at the two NCCs, one this far from its forecasts turns up by
+chance about 0.3% of the time. It is as forecast at most showcases, below at several indoor qualifiers, and above by 1.4 to
+2.4 at the 2026 National Indoor Tournaments, so it may send its strongest squads to the events that matter most. Results alone
+cannot show that.
+
+### 67.3 What was tried, and left out
+
+How far a club's championship side ends above what its depth expects does carry over (r 0.58 between the two seasons, 88
+clubs), and the rating forgets it each summer. Adding it to the next season's prior, by club or as its region's mean, forwards
+and backwards since there are only two seasons (margin error at the NCC):
+
+| | 2026 from 2025 | 2025 from 2026 | The same, without Texas Pride's games |
+|---|---|---|---|
+| Now | 1.765 | 1.908 | 1.667, 1.835 |
+| The club's | 1.721 | 1.872 | 1.673, 1.825 |
+| Its region's mean | 1.726 | 1.869 | 1.672, 1.831 |
+
+The gain is one club's, one to one and a half standard errors, and the club's own makes the regional championships slightly worse
+(2.198 to 2.205, 2.338 to 2.347). Leaving indoor games out takes Texas Pride's gap to 1.0 but helps the other clubs in no
+consistent way; counting only the games since January, or since March, widens it. A term for one club would be a fit to its past, so there is none.
+Read Texas Pride's rank as probably a little low, and **try the carry again after the 2027 NCC**, the first with two seasons
+behind it.
+
+### 67.4 Level forecasts
+
+A forecast of exactly level has no favourite, so `--check` leaves it out of the bands that ask how often favourites win. It is
+still a miss in the share of winners picked. None of the 8,023 forecasts so far is level, so no figure changes.

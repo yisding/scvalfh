@@ -254,7 +254,8 @@ export function checkRating(
         t.decisive += 1;
         const right = predicted !== 0 && predicted > 0 === margin > 0;
         if (right) t.hits += 1;
-        if (!odds) continue;
+        // The bands ask how often a favourite wins, and a level forecast has none.
+        if (!odds || predicted === 0) continue;
         const said = Math.max(odds.win, odds.loss) / (odds.win + odds.loss);
         const band = t.bands[Math.min(BAND_FLOORS.length - 1, Math.floor((said - 0.5) * 10 + 1e-9))]!;
         band.games += 1;
