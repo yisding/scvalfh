@@ -104,7 +104,7 @@ export function parseFollows(value: string | null | undefined): string[] {
 export const FEST_OVER_ATTR = 'data-fest-over';
 
 /**
- * The head script (app/layout.tsx, after the pinned-team script). Per event it stamps the followed slugs on load,
+ * The head script (components/layout/RootShell.tsx, after the pinned-team script). Per event it stamps the followed slugs on load,
  * leaves `window.__sxFest` (the event's restamp global) for the hook's same-tab writes and restamps on another tab's
  * `storage` event; then one statement stamps `<html data-fest-over>` when the reader's clock is at or past `closesMs`, the instant the home page's festival
  * notice comes down (festivalNoticeCloses, embedded at build time). The notice is static and field hockey's last

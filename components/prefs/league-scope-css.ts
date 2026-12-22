@@ -1,5 +1,5 @@
 /**
- * The remembered league, the CSS half (SPEC §8.2). `app/layout.tsx` renders this as an UNLAYERED
+ * The remembered league, the CSS half (SPEC §8.2). `components/layout/RootShell.tsx` renders this as an UNLAYERED
  * inline `<style>` in `<head>`: Tailwind cannot generate a selector per (league id × attribute)
  * pair, and an unlayered rule outranks every `@layer`, utilities included, so the pre-paint state
  * always wins over a component's own classes.

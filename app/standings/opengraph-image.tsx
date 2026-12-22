@@ -3,7 +3,6 @@ import { ImageResponse } from 'next/og';
 import { LEAGUES_PROPER } from '../../lib/leagues';
 import { ordersByRecord } from '../../lib/standings/order';
 import { OG_SIZE } from '../../components/metadata/og-theme';
-import { RegionCard, standingsCardProps } from '../../components/metadata/og-region-card';
 import { SITE_NAME } from '../../components/layout/site';
 
 /**
@@ -24,6 +23,7 @@ export const alt = `${SITE_NAME} â€” standings for every league: each divisionâ€
 export const size = OG_SIZE;
 export const contentType = 'image/png';
 
-export default function StandingsOpengraphImage() {
+export default async function StandingsOpengraphImage() {
+  const { RegionCard, standingsCardProps } = await import('../../components/metadata/og-region-card');
   return new ImageResponse(<RegionCard {...standingsCardProps()} />, { ...OG_SIZE });
 }

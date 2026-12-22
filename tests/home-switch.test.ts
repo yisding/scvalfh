@@ -131,7 +131,7 @@ async function renderScoreView(): Promise<Rendered> {
   const NotFound = (await import('../app/not-found')).default;
   // A client module; it renders here because its effect does not run on the server.
   const ErrorPage = (await import('../app/error')).default;
-  const entries = (await import('../app/sitemap')).default();
+  const entries = await (await import('../app/sitemap')).default();
   return {
     listed: (path) => entries.find((e) => new URL(e.url).pathname === path),
     meta: await schedule.generateMetadata(),

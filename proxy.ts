@@ -1,7 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-import { legacyGameTarget } from './lib/game-aliases';
-
 /**
  * Old game URLs. Before slugs a game's page was `/game/<its contest id>`: a MaxPreps GUID, or `sblive-<n>`,
  * `cifsds-<away>-at-<home>`, `official-<date>-<away>-at-<home>` for a game MaxPreps did not list. Each is a
@@ -15,11 +13,16 @@ import { legacyGameTarget } from './lib/game-aliases';
  * date, which none of the four patterns match, so no page the site links to ever runs it. They are here and not in
  * next.config.ts `redirects()` because there is one per game published before slugs, past the 1,024 redirects a
  * config may carry on Vercel; the few renamed slugs, which a matcher could not tell from live ones, are there.
+ *
+ * The table is built from the whole snapshot, so it is imported for the request that needs it: the Worker loads this
+ * file when it starts (README "Cloudflare Workers", "Start-up").
  */
-export function proxy(request: NextRequest): NextResponse {
+export async function proxy(request: NextRequest): Promise<NextResponse> {
   const [, , param, ...rest] = request.nextUrl.pathname.split('/');
   const card = rest.length === 1 && rest[0] === 'opengraph-image';
-  const slug = rest.length === 0 || card ? legacyGameTarget(param ?? '') : undefined;
+  if (rest.length > 0 && !card) return NextResponse.next();
+  const { legacyGameTarget } = await import('./lib/game-aliases');
+  const slug = legacyGameTarget(param ?? '');
   if (slug === undefined) return NextResponse.next();
   const url = request.nextUrl.clone();
   url.pathname = `/game/${slug}${card ? '/opengraph-image' : ''}`;

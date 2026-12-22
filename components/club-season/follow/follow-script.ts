@@ -122,7 +122,7 @@ export function pruneFollows(
 }
 
 /**
- * The head script (app/layout.tsx, after the festival's, in the build that has the club league): stamps the followed
+ * The head script (components/layout/RootShell.tsx, after the festival's, in the build that has the club league): stamps the followed
  * entries on load, leaves `window.__sxClub` for the hook's same-tab writes and restamps on another tab's `storage` event.
  * Every value is a constant of this module; comparisons are written `>` so nothing in it can ever read as a closing tag.
  */

@@ -299,9 +299,9 @@ describe('/playoffs/mcal (rendered on the corpus snapshot)', () => {
 
   const text = () => textOf(html);
 
-  it('generates only the tournament leagues, for the page and its OG image alike', () => {
+  it('generates only the tournament leagues, for the page and its OG image alike', async () => {
     expect(page.generateStaticParams(), PAGE).toEqual([{ league: 'mcal' }]);
-    expect(og.generateStaticParams(), OG).toEqual(page.generateStaticParams());
+    expect(await og.generateStaticParams(), OG).toEqual(page.generateStaticParams());
     expect(data.tournamentStaticParams(), LEAGUE).toEqual(page.generateStaticParams());
     expect(page.dynamicParams, PAGE).toBe(false);
   });

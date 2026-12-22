@@ -1,5 +1,5 @@
 /**
- * When a page's content last changed, for the sitemap's `lastmod` (app/sitemap.ts).
+ * When a page's content last changed, for the sitemap's `lastmod` (components/metadata/sitemap-entries.ts).
  *
  * Google uses `lastmod` only from a sitemap whose dates are consistently right, and a sitemap that
  * stamps every URL with the snapshot's `fetchedAt` is not: twice a day, all ~1,000 game, date and

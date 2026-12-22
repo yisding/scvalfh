@@ -180,8 +180,8 @@ describe('surfacing', () => {
     expect(renderToStaticMarkup(createElement(TournamentsIndexPage))).toContain(`href="${BASE}"`);
   });
 
-  it('the sitemap and the prerender gate expect the page', () => {
-    const urls = sitemap().map((r) => new URL(r.url).pathname);
+  it('the sitemap and the prerender gate expect the page', async () => {
+    const urls = (await sitemap()).map((r) => new URL(r.url).pathname);
     expect(urls).toContain(BASE);
     expect(FIXED_PAGES).toContain('tournaments');
     expect(tournamentFamilies().tournamentEditions).toContain(BASE.slice(1));

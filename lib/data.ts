@@ -113,9 +113,9 @@ const bundledSnapshot = process.env.SCVAL_SPORT === 'basketball' ? bundledSnapsh
 /**
  * data/field-hockey/snapshot.json is IMPORTED, so every toolchain bundles it into the server code at build time:
  * Turbopack for `next build`, Vite/Rolldown for vinext's Node server and its Cloudflare Worker.
- * Nothing reads data/ from disk at run time. That is what lets the Worker start at all: workerd's
- * node:fs sees only /bundle, /tmp and /dev, and this module runs as a Worker instance starts (the
- * root layout and the dynamic metadata routes import it), so the old
+ * Nothing reads data/ from disk at run time. That is what lets the Worker serve at all: workerd's
+ * node:fs sees only /bundle, /tmp and /dev, and this module runs in the Worker, on an instance's first page (never
+ * as it starts, which has a second at most: README "Cloudflare Workers", "Start-up"), so the old
  * `readFileSync(path.join(process.cwd(), 'data', 'field-hockey', 'snapshot.json'))` threw before any request was
  * served. A missing file is now a build error (the import does not resolve): run `pnpm fetch-data`
  * first.

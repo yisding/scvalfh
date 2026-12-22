@@ -6340,6 +6340,26 @@ above holds there, ETag and 304 included (the patched Worker entry answers the 3
   WebAssembly renderer, so their PNGs are not byte-identical to the Node build's: same size and
   layout, with about 1-2% of pixels differing slightly in anti-aliasing.
 
+**Start-up.** Cloudflare runs a Worker's entry module, and everything it imports statically, before the Worker can take
+a request, and refuses an upload whose start-up takes more than a second of CPU (`Script startup exceeded CPU time
+limit`, code 10021; developers.cloudflare.com/workers/platform/limits/, read 2026-12-22: one second on both plans).
+Until 2026-12-22 that included the season's data, since vinext loads the root layout, every dynamic metadata route
+(the sitemap, the OG images) and `proxy.ts` at start, and all three read it. Now those files import what reads the data
+with an `import()`, when it is first needed. Soccer's Worker, on one machine (workerd's first import, eight runs each):
+
+| | Before | After |
+|---|---:|---:|
+| Loaded at start | 9,568 KB, 124 modules | 1,208 KB, 70 modules |
+| Time to start (median) | 536 ms | 38 ms |
+
+The data loads on an instance's first page instead, so that page waits for it as it waited for the start before; pages
+after it do not. **Keep it that way**: a file under `app/` that vinext loads at start (`layout.tsx`, `sitemap.ts`,
+`robots.ts`, `manifest.ts`, an `opengraph-image.tsx`, a root `not-found.tsx` or `error.tsx`) and `proxy.ts` may not
+import `lib/data.ts`, or anything that does, except through an `import()`: the contents are in `components/`
+(`components/layout/RootShell.tsx`, `components/metadata/sitemap-entries.ts`, the `*-og-card.tsx` files), the route
+file only asks for them. `scripts/assert-budgets.ts` adds up what each sport's built Worker loads at start
+(`scripts/lib/worker-startup.ts`) and fails over 1,600 KB, naming the largest modules and what imports each.
+
 **What the Worker ships.** The prerender runs the Worker bundle itself in Node, and that bundle is then
 uploaded, so whatever only the prerender needs ships too unless the build takes it out. Two steps in
 `vite.config.ts` take it out (measured on 2026-12-15, gzip -9 as `scripts/assert-budgets.ts` counts it):

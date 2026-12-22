@@ -7,7 +7,7 @@ high school season", owner, 2026-12-06): the 1,960 pathnames `app/sitemap.ts` li
 sitemap order, no address twice. Written on 2026-12-06, before any other change of that pull request, by
 
 ```
-SCVAL_SPORT=volleyball pnpm exec tsx -e "import sitemap from './app/sitemap'; console.log(JSON.stringify(sitemap().map((e) => new URL(e.url).pathname), null, 1));" > tests/fixtures/volleyball/sitemap-before-club-home.json
+SCVAL_SPORT=volleyball pnpm exec tsx -e "import sitemap from './app/sitemap'; sitemap().then((entries) => console.log(JSON.stringify(entries.map((e) => new URL(e.url).pathname), null, 1)));" > tests/fixtures/volleyball/sitemap-before-club-home.json
 ```
 
 `tests/sitemap-club-home.test.ts` holds every address on it but `/` to a prerendered page of the same kind after the

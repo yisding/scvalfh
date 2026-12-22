@@ -57,6 +57,7 @@
  * | Worker gzip, the basketball build                              | ≤ baseline + 2300 KB               |
  * | Worker gzip, the volleyball build                              | ≤ baseline + 2500 KB               |
  * | Worker gzip, the VAL's soccer build                            | ≤ baseline + 800 KB                |
+ * | JS the Worker loads at start, uncompressed, every build        | ≤ WORKER_STARTUP_MAX_BYTES         |
  *
  * THE SOUTHERN CALIFORNIA AMENDMENT (DESIGN §24), measured 2026-10-06. The 99-team, nine-league
  * build crossed nine lines of this table (the Worker among them) and came within 1 % of a tenth
@@ -165,6 +166,7 @@ import { archiveEditionsOf } from '../lib/tournaments/archive';
 import { TOURNAMENT_EDITIONS } from '../lib/tournaments/registry';
 import { BUILD_COMMAND, PAGES_DIR as APP, VINEXT } from './lib/built-pages';
 import { clientAssetsDir, firstLoadMeter, routePages, type PrerenderedRoute } from './lib/vinext-first-load';
+import { largestStartupModules, startupModules } from './lib/worker-startup';
 import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_CLUB_TEAM_GROUPS, HAS_FESTIVAL, SPORT_ID, bySport } from '../lib/sports/current';
 // ---- national clubs (DESIGN §59)
 import { HAS_NATIONAL_CLUBS } from '../lib/sports/current';
@@ -185,6 +187,8 @@ const WORKER_BUNDLE = '.cloudflare/output/v0/workers/default/bundle';
 // An empty SCVAL_SNAPSHOT means the bundled file, as lib/data.ts load() (the canonical rule) reads it.
 const SNAPSHOT = process.env.SCVAL_SNAPSHOT || `${DATA_DIR}/snapshot.json`;
 const KB = 1024;
+/** The one line every sport's Worker is held to for what it loads at start (README "Cloudflare Workers", "Start-up"). */
+const WORKER_STARTUP_MAX_BYTES = 1600 * KB;
 /**
  * What vinext's client runtime weighs over Next's, on every route alike (`--vinext`, header). Measured on 2026-12-14
  * (next 16.4.6, vinext 1.4.5) by building each of the five sports both ways at one instant and taking, route by route,
@@ -766,6 +770,15 @@ if (existsSync(WORKER_BUNDLE)) {
     const allowance = bySport({ 'field-hockey': 1000, soccer: 800, basketball: 1200, volleyball: 1600, 'val-soccer': -300 });
     const sign = allowance < 0 ? '-' : '+';
     check(`Worker gzip (${count} files)`, total, baseline.workerGzip + allowance * KB, `baseline ${sign} ${Math.abs(allowance)} KB, ${SPORT_ID}`);
+  }
+  // What the Worker loads before it can answer anything (README, "Start-up"). Cloudflare refuses an upload that takes
+  // more than a second of CPU to start. At 9.6 MB, most of it the season's data, soccer's took over half a second on a
+  // test machine, and its deploys were failing now and then (2026-12-22). A module that brings the data back in goes behind an `import()`, as app/layout.tsx does.
+  const startup = startupModules(WORKER_BUNDLE);
+  const startupBytes = startup.reduce((sum, m) => sum + m.bytes, 0);
+  check(`Worker start-up JS (${startup.length} modules)`, startupBytes, WORKER_STARTUP_MAX_BYTES, 'loaded before the first request');
+  if (startupBytes > WORKER_STARTUP_MAX_BYTES) {
+    failures.push(`the largest modules the Worker loads at start, and what imports each:\n     ${largestStartupModules(startup).join('\n     ')}`);
   }
 } else if (workerOnly) {
   failures.push(`${WORKER_BUNDLE} missing — run \`pnpm build:cloudflare\` first`);

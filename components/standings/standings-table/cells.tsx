@@ -136,7 +136,7 @@ export function tableRows(props: StandingsTableProps) {
 
   // The pages are static and the pin lives in localStorage, so every row carries `data-team-slug`,
   // and the pinned-team head script (components/prefs/pinned-team-script.ts, run from
-  // app/layout.tsx's <head>; then components/prefs/PinnedTeamMarks.tsx after a client navigation)
+  // components/layout/RootShell.tsx's <head>; then components/prefs/PinnedTeamMarks.tsx after a client navigation)
   // sets `[data-pinned]` on the matching row.
   const hrefOf = (row: StandingsRowData) => row.href ?? `/teams/${row.team.slug}`;
   const formLabel = (row: StandingsRowData) =>
