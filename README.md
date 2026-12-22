@@ -887,7 +887,8 @@ team's roster while MaxPreps lists nobody, shown under its own note and link ("T
 Marina's athletics site and Newport Harbor's team site since 2026-11-26, and since 2026-11-28 Serra's boys basketball
 and Sacred Heart Cathedral's, Hillsdale's and Scotts Valley's girls soccer, and since 2026-12-05 Saint Francis' girls
 soccer, from the roster graphic its team Instagram posted (21 players with positions; the post's numbers and grades are
-kept in the team's notes, as a listed player has no field for them, and its coaches are the team's), and since 2026-12-15
+kept in the team's notes, as a listed player has no field for them, and its coaches are the team's; since 2026-12-22 the list is
+read from the school's own page instead, 20 players with numbers, grades, positions and heights), and since 2026-12-15
 Santa Cruz', King City's and Castilleja's girls soccer, from the team's own Hudl roster (owner decision that day: a Hudl
 roster is the list while MaxPreps lists nobody where its class years are all current ones, as Hudl copies a roster into
 the next season; 22, 19 and 16 players with numbers, class years read as grades, and positions where given; Castilleja's
@@ -1476,6 +1477,8 @@ lists, four of them two teams each (Bellarmine, Sacred Heart Cathedral, Saint Fr
 roster pages, Home Campus and 5 Star sites (5 Star's level menu loads a roster fragment, `readUrl`), Hillsdale's
 rosters tab, the CIF-CCS roster Mountain View embeds, Branham's Google Doc and the Santa Cruz boosters' page. Girls
 soccer: Sacred Heart Cathedral's and Saint Francis'. The file's notes name the schools looked at that list nobody.
+On 2026-12-22 Saint Francis' site had all three girls soccer rosters: its JV list (18 players) was added to
+`data/soccer/jv-rosters-school-sites.json`, and its freshman list, re-read, was the same 18.
 
 **MaxPreps' freshman roster pages (since 2026-12-15).** `pnpm fetch-rosters --level freshman` reads every registry
 school's MaxPreps freshman roster page (`<freshman team URL>roster/`, read with the freshman season id, lib/season.ts
@@ -2961,6 +2964,9 @@ on 2026-11-21:
   read"), so `lib/players/commits.ts` joins it as it does any row, and it shows on her row and on /commits (row id
   `<team>-<playerId>`, as every commitment's is), its class year the sources' one where her list gives no grade; once
   MaxPreps lists the team it follows her MaxPreps row.
+  Since 2026-12-22 (owner's word) the varsity list is the school's own page, sfhsathletics.com, which has 20 of the 21:
+  Kiyomi Yoshimura is on none of the school's three rosters, so what is filed under her, the Texas commitment included,
+  is kept and shown nowhere until a roster lists her.
   /recruiting lists those rows with the rest (commitment, clubs and profiles, as on the team page), and a team page's /recruiting link counts them, so Saint Francis, Marina and Newport Harbor's listed
   players appear there.
 
@@ -3386,7 +3392,7 @@ or more players are found with high probability.
   story has Djacga committed to Harvard. That one junior is Djacga (2025-26 all-league), so Brooke Amirkhan was not on
   last season's varsity and nothing places her on this one: she was taken off the list, and her club tie with her.
   The owner reports she appears to be at Saint Francis this year; she is not on Saint Francis' 21-player varsity
-  list (read 2026-12-05) and its JV has no list, so she is on no tracked roster. Then PrepSoccer (the owner's leads):
+  list (read 2026-12-05) or on the school's varsity, JV or freshman page (read 2026-12-22), so she is on no tracked roster. Then PrepSoccer (the owner's leads):
   its SHP team page lists three players, each on a page she has claimed: Aris Yu, Averie Sui (5'8", F/M, 1974 Newark
   FC) and Zoe Roeder, a freshman (class of 2030, 5'7", D/F, MVLA ECNL), who was added, the page placing her at the
   school though not naming its team; the three pages are linked as PrepSoccer profiles (`player-accounts.json`).

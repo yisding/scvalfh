@@ -2444,174 +2444,188 @@
       "notes": [
         "2026-12-05: the team’s own Instagram (sfhs_girlssoccer, linked from the school’s athletics site; data/soccer/instagram.json) posted its varsity roster graphic, “SFHS Girls Varsity Soccer 2026 Team Roster”, captioned “Introducing your 2026-2027 Girls Varsity Soccer Roster!” (two days old in the owner’s screenshot of the post, sent 2026-12-05). Its 21 players are otherRosters `listed`, with the post’s numbers, grades and positions (the numbers and grades added 2026-12-05, from the same graphic), and its coaches are the coaches here (team managers and the athletic director are left out).",
         "2026-12-05, recruiting (README, \"Girls soccer and boys basketball: recruiting\"): the 21 listed players searched on PrepSoccer, NCSA, SportsRecruits, Hudl, SoccerWire, TopDrawerSoccer and the clubs' pages. 18 recruiting pages for 14 players (data/player-accounts.json: 11 claimed PrepSoccer pages, 6 NCSA, 1 Hudl; Sophie Dettling's and Emmy Salita's PrepSoccer pages name the school and city in plain text with no school link, which counts by the owner's decision of 2026-12-05); 20 club ties from the kept league rosters (MVLA 16, Bay Area Surf 2, De Anza Force 1, Almaden FC 1), 10 of them high where a page names school and club; seven commitments (data/commitments.json). Nothing found for Sloane Guido or Payton Hahn; Cho Morales is left untied (the rosters' Chandra Morales, class of 2030, is on both MVLA's and Bay Area Surf's teams, and no page ties either name to the school).",
-        "2026-12-12, school roster: the school’s own athletics site (sfhsathletics.com, Sidearm) now has its “2026-2027 Women’s Varsity Soccer Roster” (read twice): 20 players, each the listed player of the same name with the same number, grade and position as the Instagram graphic, plus a height for each. Kiyomi Yoshimura (#10 on the graphic) is not on it. The listed list is left as the Instagram’s (MaxPreps still lists nobody); whether to read the team’s list from the school’s page instead, which would add the heights and drop Kiyomi Yoshimura, is the owner’s call."
+        "2026-12-12, school roster: the school’s own athletics site (sfhsathletics.com, Sidearm) now has its “2026-2027 Women’s Varsity Soccer Roster” (read twice): 20 players, each the listed player of the same name with the same number, grade and position as the Instagram graphic, plus a height for each. Kiyomi Yoshimura (#10 on the graphic) is not on it. The listed list is left as the Instagram’s (MaxPreps still lists nobody); whether to read the team’s list from the school’s page instead, which would add the heights and drop Kiyomi Yoshimura, is the owner’s call.",
+        "2026-12-22 (owner’s word: the school’s site has the full program now, update the rosters): the varsity list is read from the school’s own page instead of the Instagram graphic. Same 20 players as on 2026-12-12, numbers, grades and positions unchanged, now with heights. Kiyomi Yoshimura (#10, grade 11 on the 2026-12-03 graphic) is still not on the page, and is on neither the JV nor the freshman page, so she is off the list; her recruiting pages, club tie and commitment to Texas stay filed under her and show again if a roster lists her. The JV list (18) is new in jv-rosters-school-sites.json; the freshman list was re-read and is unchanged. The coaches are still the Instagram post’s: the site’s roster pages name none."
       ],
       "players": [],
       "slug": "saint-francis",
       "sources": [],
       "otherRosters": {
         "status": "listed",
-        "checkedOn": "2026-12-05",
-        "source": "https://www.instagram.com/sfhs_girlssoccer/",
-        "summary": "The team’s own Instagram (sfhs_girlssoccer, linked from the school’s athletics site) posted these 21 players as its 2026-27 Girls Varsity Soccer roster on 2026-12-03, by number, grade and position; MaxPreps lists nobody, and the athletics site’s roster page still shows 2025-26. Positions are the post’s own (GK, DEF, MID, FWD).",
+        "checkedOn": "2026-12-22",
+        "source": "https://sfhsathletics.com/sports/womens-soccer/roster",
+        "summary": "The school’s athletics site (sfhsathletics.com) lists these 20 players on its 2026-2027 Women’s Varsity Soccer roster, by number, position, class and height (re-read 2026-12-22); MaxPreps lists nobody. Positions are the site’s own (GK, DEF, MID, FWD).",
         "players": [
           {
             "firstName": "Anneliese",
             "lastName": "Braun",
             "position": "GK",
             "jersey": "1",
-            "grade": 11
+            "grade": 11,
+            "height": "6'0\""
           },
           {
             "firstName": "Mehr",
             "lastName": "Khera",
             "position": "DEF",
             "jersey": "2",
-            "grade": 12
+            "grade": 12,
+            "height": "5'3\""
           },
           {
             "firstName": "Kendall",
             "lastName": "Koury",
             "position": "DEF",
             "jersey": "3",
-            "grade": 12
+            "grade": 12,
+            "height": "5'6\""
           },
           {
             "firstName": "Makena",
             "lastName": "Mercer",
             "position": "DEF",
             "jersey": "4",
-            "grade": 10
+            "grade": 10,
+            "height": "5'4\""
           },
           {
             "firstName": "Tori",
             "lastName": "Williams",
             "position": "DEF",
             "jersey": "5",
-            "grade": 11
+            "grade": 11,
+            "height": "5'9\""
           },
           {
             "firstName": "Sophie",
             "lastName": "McCarthy",
             "position": "MID",
             "jersey": "6",
-            "grade": 12
+            "grade": 12,
+            "height": "5'1\""
           },
           {
             "firstName": "Emmy",
             "lastName": "Salita",
             "position": "FWD",
             "jersey": "7",
-            "grade": 12
+            "grade": 12,
+            "height": "5'5\""
           },
           {
             "firstName": "Lynn",
             "lastName": "Byun",
             "position": "MID",
             "jersey": "8",
-            "grade": 11
+            "grade": 11,
+            "height": "5'4\""
           },
           {
             "firstName": "Maya",
             "lastName": "Meltz",
             "position": "FWD",
             "jersey": "9",
-            "grade": 11
-          },
-          {
-            "firstName": "Kiyomi",
-            "lastName": "Yoshimura",
-            "position": "MID",
-            "jersey": "10",
-            "grade": 11
+            "grade": 11,
+            "height": "5'4\""
           },
           {
             "firstName": "Caroline",
             "lastName": "Mortimore",
             "position": "FWD",
             "jersey": "11",
-            "grade": 10
+            "grade": 10,
+            "height": "5'7\""
           },
           {
             "firstName": "Sophia",
             "lastName": "Malloy",
             "position": "GK",
             "jersey": "12",
-            "grade": 11
+            "grade": 11,
+            "height": "5'9\""
           },
           {
             "firstName": "Kenzie",
             "lastName": "Washington",
             "position": "MID",
             "jersey": "13",
-            "grade": 9
+            "grade": 9,
+            "height": "5'3\""
           },
           {
             "firstName": "Kaylie",
             "lastName": "Giusti",
             "position": "MID",
             "jersey": "14",
-            "grade": 11
+            "grade": 11,
+            "height": "5'6\""
           },
           {
             "firstName": "Sophie",
             "lastName": "Stewart",
             "position": "DEF",
             "jersey": "15",
-            "grade": 9
+            "grade": 9,
+            "height": "5'8\""
           },
           {
             "firstName": "Kyla",
             "lastName": "Cumby",
             "position": "FWD",
             "jersey": "16",
-            "grade": 9
+            "grade": 9,
+            "height": "5'6\""
           },
           {
             "firstName": "Sloane",
             "lastName": "Guido",
             "position": "FWD",
             "jersey": "17",
-            "grade": 10
+            "grade": 10,
+            "height": "5'4\""
           },
           {
             "firstName": "Cho",
             "lastName": "Morales",
             "position": "FWD",
             "jersey": "18",
-            "grade": 9
+            "grade": 9,
+            "height": "5'4\""
           },
           {
             "firstName": "Amanda",
             "lastName": "Au",
             "position": "MID",
             "jersey": "20",
-            "grade": 11
+            "grade": 11,
+            "height": "5'2\""
           },
           {
             "firstName": "Payton",
             "lastName": "Hahn",
             "position": "DEF",
             "jersey": "23",
-            "grade": 10
+            "grade": 10,
+            "height": "5'4\""
           },
           {
             "firstName": "Sophie",
             "lastName": "Dettling",
             "position": "GK",
             "jersey": "25",
-            "grade": 12
+            "grade": 12,
+            "height": "5'5\""
           }
         ]
       },
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-12-12",
+        "checkedOn": "2026-12-22",
         "url": "https://sfhsathletics.com/sports/womens-soccer/roster",
         "season": "2026-27",
         "seasonEvidence": "2026-2027 Women's Varsity Soccer Roster",
         "listsPlayers": true,
-        "note": "The school’s Sidearm athletics site. Re-read 2026-12-12 (twice): the 2026-2027 varsity roster is now up, 20 players with number, position (GK, DEF, MID, FWD), class and height. sfhs.com blocks automated access (403)."
+        "note": "The school’s Sidearm athletics site. Re-read 2026-12-22: 20 players with number, position (GK, DEF, MID, FWD), class and height, the same as on 2026-12-12. sfhs.com blocks automated access (403)."
       }
     },
     {

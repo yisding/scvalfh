@@ -1,6 +1,6 @@
 {
   "builtBy": "Transcribed by hand from a school's own JV girls soccer list: one entry per school that publishes one for the build's season. Mitty's (2026-12-15) is the first.",
-  "capturedAt": "2026-12-19",
+  "capturedAt": "2026-12-22",
   "notes": [
     "A school’s own JV list, transcribed as the school printed it: name, number, grade, position and height where the page gives them, null where it does not. Nothing is guessed. A name printed all in lower case or all in capitals is re-cased the way MaxPreps roster rows are (lib/sources/person-name.ts recaseName).",
     "The team page shows the fuller of this list and MaxPreps’ JV roster (data/jv-rosters.json), each counted without the players on the varsity roster; the school’s own list on a tie (lib/jv/jv-rosters.ts).",
@@ -8,7 +8,8 @@
     "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read.",
     "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address: mitty.com publishes no roster page, and MaxPreps’ Mitty JV girls soccer page lists nobody. Transcribed as the app prints it (number and grade; the app gives no positions). The app also lists a team manager on each (Juliana Alarcon, “Manager - FR”, on the JV; Coralie Snapp, “Manager - SR”, on the freshman team), left out: a manager is not a player.",
     "Cupertino’s list (2026-12-19) is the JV list on the school’s girls soccer page (chs.fuhsd.org), given by the owner as the page prints it: name and year (grade), no numbers or positions; the page answers automated reads with a Cloudflare check. Two grades disagreed with other sources. Miraya Vardhan is printed in grade 9, but SCVAL’s 2025-26 El Camino JV all-league list names her a freshman (data/soccer/official/scval-all-league-2025-26.json); corrected by hand to grade 10 at the owner’s call. Brianna Sulocha is listed in grade 11, kept as printed. The school’s field hockey page printed grade 9 for her (read 2026-11-06); the owner judged grade 11 right, and the field hockey list is corrected to match (data/field-hockey/jv-rosters-school-sites.json).",
-    "Sequoia’s list (2026-12-19) is the JV Roster tab of the head coach’s Google Sheet, which the school’s girls soccer page links (owner’s word; sequoiahs.org answers automated reads with a Cloudflare check). Transcribed as the sheet prints it: number, last and first name, and grade (a column headed “Grad Year” that holds 9 and 10); no positions. Read twice through Google’s Sheets API."
+    "Sequoia’s list (2026-12-19) is the JV Roster tab of the head coach’s Google Sheet, which the school’s girls soccer page links (owner’s word; sequoiahs.org answers automated reads with a Cloudflare check). Transcribed as the sheet prints it: number, last and first name, and grade (a column headed “Grad Year” that holds 9 and 10); no positions. Read twice through Google’s Sheets API.",
+    "Saint Francis’ list (2026-12-22) is the school’s Sidearm roster page for 2026-27 (sfhsathletics.com): number, position, class (Fr. as grade 9, So. as 10) and height for all 18. MaxPreps’ Saint Francis JV girls soccer page lists nobody."
   ],
   "teams": [
     {
@@ -472,6 +473,160 @@
       "season": "2026-27",
       "seasonEvidence": "The sheet is titled “Girls Soccer Schedule 2026-27” and the JV tab is headed for the 12/17/2026 game at Las Lomas.",
       "slug": "sequoia"
+    },
+    {
+      "checkedOn": "2026-12-22",
+      "pageUrl": "https://sfhsathletics.com/sports/jv-womens-soccer/roster",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'6\"",
+          "jersey": "1",
+          "name": "Samantha Correa",
+          "position": "GK"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'7\"",
+          "jersey": "2",
+          "name": "Mila Zanghi",
+          "position": "DEF"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'7\"",
+          "jersey": "3",
+          "name": "Ella Connaghan",
+          "position": "FWD"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'2\"",
+          "jersey": "4",
+          "name": "Ellie Mejias",
+          "position": "DEF"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'4\"",
+          "jersey": "5",
+          "name": "Bryn Bragg",
+          "position": "FWD"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'5\"",
+          "jersey": "6",
+          "name": "Ciara Lee",
+          "position": "MID"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'5\"",
+          "jersey": "7",
+          "name": "Gabi Basterra",
+          "position": "FWD"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'5\"",
+          "jersey": "8",
+          "name": "Lily Meltz",
+          "position": "MID"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'4\"",
+          "jersey": "9",
+          "name": "Lauren Trombatore",
+          "position": "MID"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'3\"",
+          "jersey": "10",
+          "name": "Meredy Vathana",
+          "position": "MID"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'7\"",
+          "jersey": "11",
+          "name": "Cali Martire",
+          "position": "FWD"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'3\"",
+          "jersey": "12",
+          "name": "Colby Draeger",
+          "position": "GK"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'6\"",
+          "jersey": "13",
+          "name": "Caitlin O'Brien",
+          "position": "MID"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'4\"",
+          "jersey": "14",
+          "name": "Alexis Trenh",
+          "position": "DEF"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'4\"",
+          "jersey": "15",
+          "name": "Rebekah Malloy",
+          "position": "DEF"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'3\"",
+          "jersey": "17",
+          "name": "Emilia Smith",
+          "position": "MID"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'3\"",
+          "jersey": "20",
+          "name": "June Loera",
+          "position": "DEF"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'2\"",
+          "jersey": "24",
+          "name": "Molly McGinn",
+          "position": "DEF"
+        }
+      ],
+      "readUrl": "https://sfhsathletics.com/sports/jv-womens-soccer/roster",
+      "season": "2026-27",
+      "seasonEvidence": "The page’s heading is “2026-2027 Women’s JV Soccer Roster”, every player Fr. or So.",
+      "slug": "saint-francis"
     }
   ]
 }

@@ -4504,6 +4504,9 @@ assembler per sport built the files from them with a second read, and they are k
   Santa Cruz Sentinel. *League*: the WBAL's 2025-26 all-league page. *PrepSoccer*: `prepsoccer.com/team/ca/<school>/`.
   Not read: ndhsb.org's, tka.org's and chs.gilroyunified.org's team pages, which answered with a browser check, and
   smdailyjournal.com's search (403).
+- **Saint Francis' girls soccer rosters, 2026-12-22** (README, "Freshman rosters"). `sfhsathletics.com/sports/<sport>/roster`
+  for `womens-soccer`, `jv-womens-soccer` and `freshman-womens-soccer`: Sidearm pages that answer plain requests, each
+  headed 2026-2027, with number, position, class and height (20, 18 and 18 players). They name no coaches.
 - **The two lists put together here, each player's page, 2026-12-19** (README, "2026-12-19 (CodeRabbit on #382; the
   owner's leads)"). *Santa Cruz Sentinel*: its WordPress search
   (`santacruzsentinel.com/wp-json/wp/v2/posts?search=Aptos%20girls%20soccer&after=…`), every story since 2025-11-15

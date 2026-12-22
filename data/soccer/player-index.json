@@ -152,7 +152,6 @@
     "p191dc936bd": [["topdrawersoccer","https://www.topdrawersoccer.com/club-player-profile/catherine-kung/pid-179856",["soccer"],2030]],
     "p194de7af5a": [["hudl","https://www.hudl.com/profile/24870688",["soccer"],2028],["hudl","https://www.hudl.com/profile/27335363",["flag-football"],2028]],
     "p195f9fe831": [["maxpreps","https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/samia-ducker/?careerid=6kho6mvebjjh1",null,2030],["hudl","https://www.hudl.com/profile/26940321",["soccer"],2030]],
-    "p198655b5db": [["prepsoccer","https://prepsoccer.com/player/kiyomi-yoshimura/",["soccer"],2028],["hudl","https://www.hudl.com/profile/23710577",["soccer"],2028],["soccerwire","https://www.soccerwire.com/player/kiyomi-yoshimura/",["soccer"],2028],["topdrawersoccer","https://www.topdrawersoccer.com/club-player-profile/kiyomi-yoshimura/pid-164302",["soccer"],2028]],
     "p19871e3000": [["hudl","https://www.hudl.com/profile/25459363",["soccer"],2028]],
     "p1a05887780": [["hudl","https://www.hudl.com/profile/25053303",["soccer"],2027],["sportsrecruits","https://my.sportsrecruits.com/athlete/abigail_ma3",["soccer"],2027]],
     "p1a42e051dd": [["hudl","https://www.hudl.com/profile/16930014",["soccer","football"],2028]],
@@ -1233,6 +1232,7 @@
   "gone": [
     ["p0bdde0e756","mitty"],
     ["p0c9f5da05f","half-moon-bay"],
+    ["p198655b5db","saint-francis"],
     ["p46d1893ff8","crystal-springs"],
     ["p47e92d0945","mills"],
     ["p5672937591","los-altos"],
