@@ -31,9 +31,10 @@ const rank = z.number().int().min(1);
 
 /**
  * `west`: a club of a western state, tied to the rest by few games (§51.6); `one-event`: seen at one event this season;
- * `state-unknown`: not in USA Field Hockey's rankings, so its state is not known here.
+ * `state-unknown`: not in USA Field Hockey's rankings, so its state is not known here; `7v7`: ranked on its 7v7 games, with
+ * fewer than `minGames` others this season (§70.2).
  */
-export const RATING_FLAGS = ['west', 'one-event', 'state-unknown'] as const;
+export const RATING_FLAGS = ['west', 'one-event', 'state-unknown', '7v7'] as const;
 
 export const RatedSideSchema = z.object({
   /** The event the side played (a showcase or an indoor event), or null for the club's championship side across its RCC and NCC. */
@@ -76,8 +77,8 @@ export const RatedClubSchema = z.object({
   range: z.tuple([rank, rank]),
   /** The share of those draws that put the club in the published top. */
   pTop: z.number().min(0).max(1),
-  /** Its games in the age group, its 7v7 and co-ed teams' apart: what `minGames` counts. */
-  games: z.number().int().min(1),
+  /** Its games in the age group, its 7v7 and co-ed teams' apart. `minGames` counts these and `smallGames`. */
+  games: z.number().int().min(0),
   /** Its open teams' games (the Winter Escape's, §68.2), which count half toward its U-16 and half toward its U-19; 0 at U-14. */
   openGames: z.number().int().min(0),
   /** Its 7v7 teams' games, which count as an 11v11 team's do, and its co-ed indoor teams', which count as a festival's (§70). */

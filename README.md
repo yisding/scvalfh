@@ -459,8 +459,8 @@ writes each age group's top 10 clubs with rank ranges: where a club stands today
 (§64.3, §65), not where it will finish. A club is rated by its championship side, or, before that side
 has played, by its teams' average level plus what its depth (the teams it fielded at its two deepest events, averaged,
 an indoor team counting 0.8 of an outdoor one and a second event not yet played as one team) expects of its best (DESIGN §60, §66). A team that keeps its name from one showcase or indoor event to the next carries part of its
-level with it (§61). Since §70 the rating also reads 7v7 divisions, girls' and co-ed, and co-ed indoor ones, from U-14 up: they tell about a club's level, and
-count toward neither its depth nor the four games it needs to be ranked. No page shows it. A new event is added to
+level with it (§61). Since §70 the rating also reads 7v7 divisions, girls' and co-ed, and co-ed indoor ones, from U-14 up: they tell about a club's level and
+not its depth, and 7v7 games count toward the four a club needs to be ranked (flagged `7v7` where it has too few others). No page shows it. A new event is added to
 `lib/club-rating/rated-events.ts` (a 7v7, 6v6 or co-ed division with its `kinds`), and its new team names tied in `data/field-hockey/national-clubs.json` (`tests/club-rating-file.test.ts`
 names any that are not, and any one-word name, such as "Thunder", tied at other events and not yet checked at this one).
 

@@ -48,15 +48,15 @@
       "games": 229,
       "smallGames": 93,
       "coedGames": 0,
-      "ranked": 60,
+      "ranked": 83,
       "top": [
         {
           "rank": 1,
           "club": "wc-eagles",
           "name": "WC Eagles",
           "state": "PA",
-          "rating": 4.86,
-          "effect": 4.01,
+          "rating": 4.87,
+          "effect": 4.03,
           "depth": 1.5,
           "deepest": [
             {
@@ -85,7 +85,7 @@
               "teams": [
                 "WC Eagles U14 1"
               ],
-              "rating": 5.55,
+              "rating": 5.57,
               "games": 5
             },
             {
@@ -93,7 +93,7 @@
               "teams": [
                 "WC Eagles U14 2"
               ],
-              "rating": 3.44,
+              "rating": 3.47,
               "games": 5
             }
           ]
@@ -103,8 +103,8 @@
           "club": "mayhem",
           "name": "Main Line (Mayhem)",
           "state": "PA",
-          "rating": 3.87,
-          "effect": 2.18,
+          "rating": 3.88,
+          "effect": 2.19,
           "depth": 2,
           "deepest": [
             {
@@ -133,7 +133,7 @@
               "teams": [
                 "MAYHEM U14 Yellow"
               ],
-              "rating": 3.8,
+              "rating": 3.83,
               "games": 5
             },
             {
@@ -141,7 +141,7 @@
               "teams": [
                 "MAYHEM U14 Black"
               ],
-              "rating": 2.18,
+              "rating": 2.19,
               "games": 5
             },
             {
@@ -149,7 +149,7 @@
               "teams": [
                 "MAYHEM U14 White"
               ],
-              "rating": 1.29,
+              "rating": 1.3,
               "games": 5
             }
           ]
@@ -159,8 +159,8 @@
           "club": "texas-pride",
           "name": "Texas Pride",
           "state": "TX",
-          "rating": 3.67,
-          "effect": 2.83,
+          "rating": 3.68,
+          "effect": 2.84,
           "depth": 1.5,
           "deepest": [
             {
@@ -189,7 +189,7 @@
               "teams": [
                 "Texas Pride White"
               ],
-              "rating": 4.69,
+              "rating": 4.7,
               "games": 5
             },
             {
@@ -197,7 +197,7 @@
               "teams": [
                 "Texas Pride Red"
               ],
-              "rating": 4.57,
+              "rating": 4.58,
               "games": 5
             }
           ]
@@ -207,8 +207,8 @@
           "club": "gateway",
           "name": "Gateway FH",
           "state": "MO",
-          "rating": 3,
-          "effect": 1.3,
+          "rating": 3.01,
+          "effect": 1.31,
           "depth": 2,
           "deepest": [
             {
@@ -218,9 +218,9 @@
           ],
           "range": [
             3,
-            9
+            10
           ],
-          "pTop": 0.94,
+          "pTop": 0.93,
           "games": 15,
           "openGames": 0,
           "smallGames": 0,
@@ -237,7 +237,7 @@
               "teams": [
                 "U14 Gateway Red Stripes"
               ],
-              "rating": 2.98,
+              "rating": 2.99,
               "games": 5
             },
             {
@@ -245,7 +245,7 @@
               "teams": [
                 "U14 Gateway Red Stars"
               ],
-              "rating": 2.29,
+              "rating": 2.3,
               "games": 5
             },
             {
@@ -253,17 +253,54 @@
               "teams": [
                 "U14 Gateway White"
               ],
-              "rating": -1.7,
+              "rating": -1.69,
               "games": 5
             }
           ]
         },
         {
           "rank": 5,
+          "club": "key-biscayne",
+          "name": "Key Biscayne Field Hockey",
+          "state": "FL",
+          "rating": 2.43,
+          "effect": 2.43,
+          "depth": 1,
+          "deepest": [],
+          "range": [
+            4,
+            20
+          ],
+          "pTop": 0.64,
+          "games": 0,
+          "openGames": 0,
+          "smallGames": 5,
+          "coedGames": 0,
+          "events": [
+            "national-hockey-festival-2026"
+          ],
+          "flags": [
+            "one-event",
+            "7v7"
+          ],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2026",
+              "kind": "small",
+              "teams": [
+                "Key Biscayne Field Hockey U14"
+              ],
+              "rating": 3.81,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 6,
           "club": "agh",
           "name": "AGH Field Hockey Club",
           "state": "CT",
-          "rating": 2.16,
+          "rating": 2.17,
           "effect": 1.32,
           "depth": 1.5,
           "deepest": [
@@ -274,9 +311,9 @@
           ],
           "range": [
             5,
-            20
+            22
           ],
-          "pTop": 0.56,
+          "pTop": 0.5,
           "games": 10,
           "openGames": 0,
           "smallGames": 0,
@@ -293,7 +330,7 @@
               "teams": [
                 "AGH U14 1"
               ],
-              "rating": 4.91,
+              "rating": 4.92,
               "games": 5
             },
             {
@@ -301,18 +338,18 @@
               "teams": [
                 "AGH U14 2"
               ],
-              "rating": 0.45,
+              "rating": 0.46,
               "games": 5
             }
           ]
         },
         {
-          "rank": 6,
+          "rank": 7,
           "club": "warhawks",
           "name": "Warhawks",
           "state": "MD",
-          "rating": 2.15,
-          "effect": 1.64,
+          "rating": 2.16,
+          "effect": 1.66,
           "depth": 1.3,
           "deepest": [
             {
@@ -326,9 +363,9 @@
           ],
           "range": [
             5,
-            20
+            22
           ],
-          "pTop": 0.56,
+          "pTop": 0.52,
           "games": 15,
           "openGames": 0,
           "smallGames": 0,
@@ -344,7 +381,7 @@
               "teams": [
                 "Warhawks U14 Black"
               ],
-              "rating": 2.78,
+              "rating": 2.79,
               "games": 5
             },
             {
@@ -352,7 +389,7 @@
               "teams": [
                 "Warhawks U14 Black"
               ],
-              "rating": 1.1,
+              "rating": 1.14,
               "games": 5
             },
             {
@@ -360,18 +397,18 @@
               "teams": [
                 "Warhawks U14 Grey"
               ],
-              "rating": 0.4,
+              "rating": 0.41,
               "games": 5
             }
           ]
         },
         {
-          "rank": 7,
+          "rank": 8,
           "club": "washington-wolves",
           "name": "Washington Wolves",
           "state": "MD",
-          "rating": 2.15,
-          "effect": 2.15,
+          "rating": 2.16,
+          "effect": 2.16,
           "depth": 1,
           "deepest": [
             {
@@ -381,9 +418,9 @@
           ],
           "range": [
             4,
-            22
+            24
           ],
-          "pTop": 0.55,
+          "pTop": 0.51,
           "games": 5,
           "openGames": 0,
           "smallGames": 0,
@@ -400,117 +437,18 @@
               "teams": [
                 "Washington Wolves U14"
               ],
-              "rating": 4.22,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 8,
-          "club": "spirit-of-usa",
-          "name": "Spirit of USA",
-          "state": "NJ",
-          "rating": 2.03,
-          "effect": 2.03,
-          "depth": 1,
-          "deepest": [
-            {
-              "event": "national-hockey-festival-2026",
-              "teams": 1
-            }
-          ],
-          "range": [
-            5,
-            24
-          ],
-          "pTop": 0.45,
-          "games": 5,
-          "openGames": 0,
-          "smallGames": 0,
-          "coedGames": 0,
-          "events": [
-            "national-hockey-festival-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "national-hockey-festival-2026",
-              "teams": [
-                "Spirit of USA"
-              ],
-              "rating": 1.02,
+              "rating": 4.25,
               "games": 5
             }
           ]
         },
         {
           "rank": 9,
-          "club": "freedom-hky",
-          "name": "Freedom HKY",
-          "state": "MD",
-          "rating": 2.01,
-          "effect": 1.5,
-          "depth": 1.3,
-          "deepest": [
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": 2
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": 1
-            }
-          ],
-          "range": [
-            5,
-            22
-          ],
-          "pTop": 0.45,
-          "games": 15,
-          "openGames": 0,
-          "smallGames": 0,
-          "coedGames": 0,
-          "events": [
-            "nif-ocean-city-2026",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "Freedom HKY Black"
-              ],
-              "rating": 2.74,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Freedom HKY U14"
-              ],
-              "rating": 1.82,
-              "games": 5
-            },
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "Freedom HKY Yellow"
-              ],
-              "rating": 1.07,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 10,
           "club": "focus",
           "name": "Focus FH",
           "state": "VA",
-          "rating": 2.01,
-          "effect": 2.01,
+          "rating": 2.09,
+          "effect": 2.09,
           "depth": 1,
           "deepest": [
             {
@@ -520,9 +458,9 @@
           ],
           "range": [
             5,
-            24
+            26
           ],
-          "pTop": 0.48,
+          "pTop": 0.47,
           "games": 5,
           "openGames": 0,
           "smallGames": 0,
@@ -539,7 +477,47 @@
               "teams": [
                 "Focus White"
               ],
-              "rating": 2.18,
+              "rating": 2.21,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "spirit-of-usa",
+          "name": "Spirit of USA",
+          "state": "NJ",
+          "rating": 2.04,
+          "effect": 2.04,
+          "depth": 1,
+          "deepest": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": 1
+            }
+          ],
+          "range": [
+            5,
+            26
+          ],
+          "pTop": 0.41,
+          "games": 5,
+          "openGames": 0,
+          "smallGames": 0,
+          "coedGames": 0,
+          "events": [
+            "national-hockey-festival-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "Spirit of USA"
+              ],
+              "rating": 1.03,
               "games": 5
             }
           ]
@@ -548,11 +526,70 @@
       "contenders": [
         {
           "rank": 11,
+          "club": "freedom-hky",
+          "name": "Freedom HKY",
+          "state": "MD",
+          "rating": 2.02,
+          "effect": 1.52,
+          "depth": 1.3,
+          "deepest": [
+            {
+              "event": "nif-ocean-city-2026",
+              "teams": 2
+            },
+            {
+              "event": "shootingstar-2026",
+              "teams": 1
+            }
+          ],
+          "range": [
+            5,
+            24
+          ],
+          "pTop": 0.41,
+          "games": 15,
+          "openGames": 0,
+          "smallGames": 0,
+          "coedGames": 0,
+          "events": [
+            "nif-ocean-city-2026",
+            "shootingstar-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "nif-ocean-city-2026",
+              "teams": [
+                "Freedom HKY Black"
+              ],
+              "rating": 2.75,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2026",
+              "teams": [
+                "Freedom HKY U14"
+              ],
+              "rating": 1.83,
+              "games": 5
+            },
+            {
+              "event": "nif-ocean-city-2026",
+              "teams": [
+                "Freedom HKY Yellow"
+              ],
+              "rating": 1.07,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 12,
           "club": "windy-city",
           "name": "Windy City",
           "state": "IL",
-          "rating": 1.91,
-          "effect": 1.06,
+          "rating": 1.92,
+          "effect": 1.07,
           "depth": 1.5,
           "deepest": [
             {
@@ -562,9 +599,9 @@
           ],
           "range": [
             6,
-            24
+            27
           ],
-          "pTop": 0.42,
+          "pTop": 0.37,
           "games": 10,
           "openGames": 0,
           "smallGames": 0,
@@ -581,7 +618,7 @@
               "teams": [
                 "Windy City Spark"
               ],
-              "rating": 0.31,
+              "rating": 0.32,
               "games": 5
             },
             {
@@ -589,18 +626,18 @@
               "teams": [
                 "Windy City Blaze"
               ],
-              "rating": -0.79,
+              "rating": -0.78,
               "games": 5
             }
           ]
         },
         {
-          "rank": 12,
+          "rank": 13,
           "club": "high-styx",
           "name": "High Styx",
           "state": "PA",
           "rating": 1.86,
-          "effect": 0.67,
+          "effect": 0.68,
           "depth": 1.7,
           "deepest": [
             {
@@ -613,10 +650,10 @@
             }
           ],
           "range": [
-            6,
-            24
+            7,
+            27
           ],
-          "pTop": 0.37,
+          "pTop": 0.3,
           "games": 20,
           "openGames": 0,
           "smallGames": 0,
@@ -640,7 +677,7 @@
               "teams": [
                 "High Styx Lightning"
               ],
-              "rating": 0.91,
+              "rating": 0.92,
               "games": 5
             },
             {
@@ -656,18 +693,18 @@
               "teams": [
                 "High Styx Storm"
               ],
-              "rating": -0.21,
+              "rating": -0.2,
               "games": 5
             }
           ]
         },
         {
-          "rank": 13,
+          "rank": 14,
           "club": "ifhck",
           "name": "IFHCK",
           "state": "KY",
-          "rating": 1.82,
-          "effect": 0.98,
+          "rating": 1.83,
+          "effect": 0.99,
           "depth": 1.5,
           "deepest": [
             {
@@ -676,10 +713,10 @@
             }
           ],
           "range": [
-            6,
-            25
+            7,
+            28
           ],
-          "pTop": 0.32,
+          "pTop": 0.28,
           "games": 10,
           "openGames": 0,
           "smallGames": 0,
@@ -696,7 +733,7 @@
               "teams": [
                 "IFHCK Ice"
               ],
-              "rating": 1.23,
+              "rating": 1.24,
               "games": 5
             },
             {
@@ -704,98 +741,18 @@
               "teams": [
                 "IFHCK Fire"
               ],
-              "rating": 0.17,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 14,
-          "club": "sun-field-hockey",
-          "name": "Sun Field Hockey",
-          "state": "MD",
-          "rating": 1.55,
-          "effect": 1.55,
-          "depth": 1,
-          "deepest": [
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": 1
-            }
-          ],
-          "range": [
-            7,
-            32
-          ],
-          "pTop": 0.24,
-          "games": 5,
-          "openGames": 0,
-          "smallGames": 0,
-          "coedGames": 0,
-          "events": [
-            "nif-ocean-city-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "SFH U14 Purple"
-              ],
-              "rating": 3.51,
+              "rating": 0.18,
               "games": 5
             }
           ]
         },
         {
           "rank": 15,
-          "club": "relentless",
-          "name": "Relentless Field Hockey",
-          "state": "VA",
-          "rating": 1.54,
-          "effect": 1.54,
-          "depth": 1,
-          "deepest": [
-            {
-              "event": "shootingstar-2026",
-              "teams": 1
-            }
-          ],
-          "range": [
-            7,
-            33
-          ],
-          "pTop": 0.2,
-          "games": 5,
-          "openGames": 0,
-          "smallGames": 0,
-          "coedGames": 0,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Relentless U14 Blaze"
-              ],
-              "rating": -0.42,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 16,
           "club": "bull-city",
           "name": "Bull City",
           "state": "NC",
-          "rating": 1.51,
-          "effect": 1.51,
+          "rating": 1.66,
+          "effect": 1.66,
           "depth": 1,
           "deepest": [
             {
@@ -805,9 +762,9 @@
           ],
           "range": [
             8,
-            31
+            32
           ],
-          "pTop": 0.19,
+          "pTop": 0.21,
           "games": 5,
           "openGames": 0,
           "smallGames": 5,
@@ -824,7 +781,7 @@
               "teams": [
                 "BULL CITY U14 Black"
               ],
-              "rating": 1.25,
+              "rating": 1.29,
               "games": 5
             },
             {
@@ -833,18 +790,58 @@
               "teams": [
                 "BULL CITY BRONZE U14"
               ],
-              "rating": -2.12,
+              "rating": -2.08,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 16,
+          "club": "sun-field-hockey",
+          "name": "Sun Field Hockey",
+          "state": "MD",
+          "rating": 1.55,
+          "effect": 1.55,
+          "depth": 1,
+          "deepest": [
+            {
+              "event": "nif-ocean-city-2026",
+              "teams": 1
+            }
+          ],
+          "range": [
+            8,
+            36
+          ],
+          "pTop": 0.19,
+          "games": 5,
+          "openGames": 0,
+          "smallGames": 0,
+          "coedGames": 0,
+          "events": [
+            "nif-ocean-city-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "nif-ocean-city-2026",
+              "teams": [
+                "SFH U14 Purple"
+              ],
+              "rating": 3.52,
               "games": 5
             }
           ]
         },
         {
           "rank": 17,
-          "club": "pa-united",
-          "name": "PA United",
-          "state": "PA",
-          "rating": 1.46,
-          "effect": 1.46,
+          "club": "relentless",
+          "name": "Relentless Field Hockey",
+          "state": "VA",
+          "rating": 1.55,
+          "effect": 1.55,
           "depth": 1,
           "deepest": [
             {
@@ -854,9 +851,49 @@
           ],
           "range": [
             8,
-            34
+            37
           ],
-          "pTop": 0.17,
+          "pTop": 0.18,
+          "games": 5,
+          "openGames": 0,
+          "smallGames": 0,
+          "coedGames": 0,
+          "events": [
+            "shootingstar-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "shootingstar-2026",
+              "teams": [
+                "Relentless U14 Blaze"
+              ],
+              "rating": -0.39,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 18,
+          "club": "pa-united",
+          "name": "PA United",
+          "state": "PA",
+          "rating": 1.47,
+          "effect": 1.47,
+          "depth": 1,
+          "deepest": [
+            {
+              "event": "shootingstar-2026",
+              "teams": 1
+            }
+          ],
+          "range": [
+            9,
+            39
+          ],
+          "pTop": 0.14,
           "games": 5,
           "openGames": 0,
           "smallGames": 0,
@@ -873,17 +910,17 @@
               "teams": [
                 "PA United U14"
               ],
-              "rating": -0.03,
+              "rating": -0.02,
               "games": 5
             }
           ]
         },
         {
-          "rank": 18,
+          "rank": 19,
           "club": "cape-ann",
           "name": "Cape Ann FHC",
           "state": "MA",
-          "rating": 1.45,
+          "rating": 1.46,
           "effect": 0.95,
           "depth": 1.3,
           "deepest": [
@@ -897,10 +934,10 @@
             }
           ],
           "range": [
-            9,
-            32
+            10,
+            37
           ],
-          "pTop": 0.14,
+          "pTop": 0.11,
           "games": 12,
           "openGames": 0,
           "smallGames": 0,
@@ -924,7 +961,7 @@
               "teams": [
                 "Cape Ann FHC Black"
               ],
-              "rating": 3.23,
+              "rating": 3.24,
               "games": 4
             },
             {
@@ -932,126 +969,18 @@
               "teams": [
                 "Cape Ann FHC Black"
               ],
-              "rating": -0.01,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 19,
-          "club": "shore-byrds",
-          "name": "Shore Byrds",
-          "state": "DE",
-          "rating": 1.37,
-          "effect": 0.86,
-          "depth": 1.3,
-          "deepest": [
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": 2
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": 1
-            }
-          ],
-          "range": [
-            10,
-            32
-          ],
-          "pTop": 0.1,
-          "games": 15,
-          "openGames": 0,
-          "smallGames": 1,
-          "coedGames": 0,
-          "events": [
-            "nif-ocean-city-2026",
-            "shootingstar-2026"
-          ],
-          "flags": [],
-          "sides": [
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "Shore Byrds Orioles"
-              ],
-              "rating": 2.28,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Shore Byrd U14"
-              ],
-              "rating": 1.65,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "kind": "small",
-              "teams": [
-                "Shore Byrds"
-              ],
-              "rating": -0.39,
-              "games": 1
-            },
-            {
-              "event": "nif-ocean-city-2026",
-              "teams": [
-                "Shore Byrds Herons"
-              ],
-              "rating": -0.66,
+              "rating": 0,
               "games": 5
             }
           ]
         },
         {
           "rank": 20,
-          "club": "h2o",
-          "name": "H2O",
-          "state": "MD",
-          "rating": 1.36,
-          "effect": 1.36,
-          "depth": 1,
-          "deepest": [
-            {
-              "event": "shootingstar-2026",
-              "teams": 1
-            }
-          ],
-          "range": [
-            8,
-            35
-          ],
-          "pTop": 0.16,
-          "games": 5,
-          "openGames": 0,
-          "smallGames": 0,
-          "coedGames": 0,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "H2O U14"
-              ],
-              "rating": -0.34,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 21,
           "club": "patriot",
           "name": "Patriot Field Hockey",
           "state": "MA",
-          "rating": 1.36,
-          "effect": 0.52,
+          "rating": 1.38,
+          "effect": 0.53,
           "depth": 1.5,
           "deepest": [
             {
@@ -1060,10 +989,10 @@
             }
           ],
           "range": [
-            9,
-            34
+            10,
+            39
           ],
-          "pTop": 0.13,
+          "pTop": 0.1,
           "games": 10,
           "openGames": 0,
           "smallGames": 0,
@@ -1080,7 +1009,7 @@
               "teams": [
                 "Patriot U14-2"
               ],
-              "rating": 1.19,
+              "rating": 1.2,
               "games": 5
             },
             {
@@ -1088,18 +1017,18 @@
               "teams": [
                 "Patriot U14 1"
               ],
-              "rating": 0.4,
+              "rating": 0.44,
               "games": 5
             }
           ]
         },
         {
           "rank": 22,
-          "club": "horizon",
-          "name": "Horizon",
-          "state": "PA",
-          "rating": 1.34,
-          "effect": 1.34,
+          "club": "h2o",
+          "name": "H2O",
+          "state": "MD",
+          "rating": 1.37,
+          "effect": 1.37,
           "depth": 1,
           "deepest": [
             {
@@ -1108,13 +1037,13 @@
             }
           ],
           "range": [
-            10,
-            35
+            9,
+            41
           ],
-          "pTop": 0.12,
+          "pTop": 0.13,
           "games": 5,
           "openGames": 0,
-          "smallGames": 5,
+          "smallGames": 0,
           "coedGames": 0,
           "events": [
             "shootingstar-2026"
@@ -1126,18 +1055,9 @@
             {
               "event": "shootingstar-2026",
               "teams": [
-                "Horizon U14 Orange"
+                "H2O U14"
               ],
-              "rating": 1.5,
-              "games": 5
-            },
-            {
-              "event": "shootingstar-2026",
-              "kind": "small",
-              "teams": [
-                "Horizon U14 Blue"
-              ],
-              "rating": 0.11,
+              "rating": -0.33,
               "games": 5
             }
           ]
@@ -1156,8 +1076,8 @@
           "club": "wc-eagles",
           "name": "WC Eagles",
           "state": "PA",
-          "rating": 5.9,
-          "effect": 3.78,
+          "rating": 5.91,
+          "effect": 3.79,
           "depth": 2.5,
           "deepest": [
             {
@@ -1186,7 +1106,7 @@
               "teams": [
                 "WC Eagles U16 1"
               ],
-              "rating": 4.92,
+              "rating": 4.93,
               "games": 5
             },
             {
@@ -1194,7 +1114,7 @@
               "teams": [
                 "WC Eagles U16 3"
               ],
-              "rating": 4.69,
+              "rating": 4.7,
               "games": 5
             },
             {
@@ -1202,7 +1122,7 @@
               "teams": [
                 "WC Eagles U16 2"
               ],
-              "rating": 4.3,
+              "rating": 4.33,
               "games": 5
             },
             {
@@ -1210,7 +1130,7 @@
               "teams": [
                 "WC Eagles U16 4"
               ],
-              "rating": 1.96,
+              "rating": 1.98,
               "games": 5
             }
           ]
@@ -1220,8 +1140,8 @@
           "club": "texas-pride",
           "name": "Texas Pride",
           "state": "TX",
-          "rating": 4.05,
-          "effect": 1.77,
+          "rating": 4.06,
+          "effect": 1.78,
           "depth": 2.7,
           "deepest": [
             {
@@ -1269,7 +1189,7 @@
               "teams": [
                 "Texas Pride White"
               ],
-              "rating": 1.01,
+              "rating": 1.02,
               "games": 4
             },
             {
@@ -1293,7 +1213,7 @@
               "teams": [
                 "Texas Pride Blue"
               ],
-              "rating": 0.43,
+              "rating": 0.44,
               "games": 3
             }
           ]
@@ -1303,8 +1223,8 @@
           "club": "next-level-pa",
           "name": "Next Level (PA)",
           "state": "PA",
-          "rating": 3.91,
-          "effect": 3.06,
+          "rating": 3.92,
+          "effect": 3.07,
           "depth": 1.5,
           "deepest": [
             {
@@ -1336,7 +1256,7 @@
               "teams": [
                 "Next Level (PA) U16 Maize"
               ],
-              "rating": 3.93,
+              "rating": 3.94,
               "games": 3
             },
             {
@@ -1344,7 +1264,7 @@
               "teams": [
                 "Next Level Maize (PA)"
               ],
-              "rating": 3.02,
+              "rating": 3.03,
               "games": 5
             },
             {
@@ -1352,7 +1272,7 @@
               "teams": [
                 "Next Level Blue (PA)"
               ],
-              "rating": 0.56,
+              "rating": 0.58,
               "games": 5
             }
           ]
@@ -1362,8 +1282,8 @@
           "club": "mayhem",
           "name": "Main Line (Mayhem)",
           "state": "PA",
-          "rating": 3.72,
-          "effect": 1.44,
+          "rating": 3.73,
+          "effect": 1.45,
           "depth": 2.7,
           "deepest": [
             {
@@ -1396,7 +1316,7 @@
               "teams": [
                 "MAYHEM Blizzard"
               ],
-              "rating": 2.58,
+              "rating": 2.59,
               "games": 3
             },
             {
@@ -1412,7 +1332,7 @@
               "teams": [
                 "MAYHEM U16 Black"
               ],
-              "rating": 1.67,
+              "rating": 1.68,
               "games": 5
             },
             {
@@ -1420,7 +1340,7 @@
               "teams": [
                 "MAYHEM U16 Yellow"
               ],
-              "rating": 1,
+              "rating": 1.02,
               "games": 5
             },
             {
@@ -1428,7 +1348,7 @@
               "teams": [
                 "MAYHEM U16 White"
               ],
-              "rating": 0.67,
+              "rating": 0.68,
               "games": 5
             },
             {
@@ -1436,7 +1356,7 @@
               "teams": [
                 "MAYHEM Blaze"
               ],
-              "rating": 0.15,
+              "rating": 0.16,
               "games": 3
             },
             {
@@ -1444,7 +1364,7 @@
               "teams": [
                 "MAYHEM Tempest"
               ],
-              "rating": -1.12,
+              "rating": -1.11,
               "games": 3
             }
           ]
@@ -1454,8 +1374,8 @@
           "club": "pa-revolution",
           "name": "PA Revolution",
           "state": "PA",
-          "rating": 3.34,
-          "effect": 1.48,
+          "rating": 3.35,
+          "effect": 1.49,
           "depth": 2.2,
           "deepest": [
             {
@@ -1495,7 +1415,7 @@
               "teams": [
                 "Pa Revs U16 Pink"
               ],
-              "rating": 3.36,
+              "rating": 3.37,
               "games": 5
             },
             {
@@ -1503,7 +1423,7 @@
               "teams": [
                 "Pa Revs Ignite"
               ],
-              "rating": 1.93,
+              "rating": 1.94,
               "games": 3
             },
             {
@@ -1511,7 +1431,7 @@
               "teams": [
                 "Pa Revs Garnet"
               ],
-              "rating": 0.57,
+              "rating": 0.58,
               "games": 3
             },
             {
@@ -1519,7 +1439,7 @@
               "teams": [
                 "Pa Revs Titanium"
               ],
-              "rating": -0.23,
+              "rating": -0.22,
               "games": 3
             }
           ]
@@ -1529,8 +1449,8 @@
           "club": "agh",
           "name": "AGH Field Hockey Club",
           "state": "CT",
-          "rating": 3.09,
-          "effect": 1.4,
+          "rating": 3.1,
+          "effect": 1.41,
           "depth": 2,
           "deepest": [
             {
@@ -1559,7 +1479,7 @@
               "teams": [
                 "AGH U16 1"
               ],
-              "rating": 2.77,
+              "rating": 2.78,
               "games": 5
             },
             {
@@ -1567,7 +1487,7 @@
               "teams": [
                 "AGH U16 3"
               ],
-              "rating": 0.66,
+              "rating": 0.67,
               "games": 5
             },
             {
@@ -1575,7 +1495,7 @@
               "teams": [
                 "AGH U16 2"
               ],
-              "rating": 0.57,
+              "rating": 0.58,
               "games": 5
             }
           ]
@@ -1585,7 +1505,7 @@
           "club": "windy-city",
           "name": "Windy City",
           "state": "IL",
-          "rating": 3.08,
+          "rating": 3.09,
           "effect": 1.73,
           "depth": 1.8,
           "deepest": [
@@ -1602,7 +1522,7 @@
             4,
             18
           ],
-          "pTop": 0.6,
+          "pTop": 0.59,
           "games": 17,
           "openGames": 0,
           "smallGames": 0,
@@ -1618,7 +1538,7 @@
               "teams": [
                 "Windy City Blizzard"
               ],
-              "rating": 3.41,
+              "rating": 3.42,
               "games": 4
             },
             {
@@ -1626,7 +1546,7 @@
               "teams": [
                 "Windy City Frost"
               ],
-              "rating": 2.2,
+              "rating": 2.21,
               "games": 3
             },
             {
@@ -1634,7 +1554,7 @@
               "teams": [
                 "Windy City Flame"
               ],
-              "rating": 1.57,
+              "rating": 1.58,
               "games": 5
             },
             {
@@ -1642,7 +1562,7 @@
               "teams": [
                 "Windy City Inferno"
               ],
-              "rating": 1.02,
+              "rating": 1.03,
               "games": 5
             }
           ]
@@ -1652,7 +1572,7 @@
           "club": "north-east-elite",
           "name": "North East Elite",
           "state": "NH",
-          "rating": 3.02,
+          "rating": 3.03,
           "effect": 0.32,
           "depth": 3.3,
           "deepest": [
@@ -1685,7 +1605,7 @@
               "teams": [
                 "NEE U16 White"
               ],
-              "rating": 2.32,
+              "rating": 2.33,
               "games": 4
             },
             {
@@ -1693,7 +1613,7 @@
               "teams": [
                 "NEE U16 BLACK"
               ],
-              "rating": 1.28,
+              "rating": 1.29,
               "games": 5
             },
             {
@@ -1725,7 +1645,7 @@
               "teams": [
                 "NEE U16 Red"
               ],
-              "rating": -0.52,
+              "rating": -0.51,
               "games": 4
             },
             {
@@ -1743,8 +1663,8 @@
           "club": "spirit-of-usa",
           "name": "Spirit of USA",
           "state": "NJ",
-          "rating": 2.95,
-          "effect": 1.77,
+          "rating": 2.96,
+          "effect": 1.78,
           "depth": 1.7,
           "deepest": [
             {
@@ -1760,7 +1680,7 @@
             5,
             20
           ],
-          "pTop": 0.5,
+          "pTop": 0.49,
           "games": 17,
           "openGames": 0,
           "smallGames": 0,
@@ -1776,7 +1696,7 @@
               "teams": [
                 "Spirit of USA 1"
               ],
-              "rating": 3.13,
+              "rating": 3.14,
               "games": 4
             },
             {
@@ -1784,7 +1704,7 @@
               "teams": [
                 "Spirit of USA 3"
               ],
-              "rating": 3.06,
+              "rating": 3.07,
               "games": 4
             },
             {
@@ -1800,7 +1720,7 @@
               "teams": [
                 "Spirit of USA 2"
               ],
-              "rating": -2.43,
+              "rating": -2.42,
               "games": 4
             }
           ]
@@ -1810,8 +1730,8 @@
           "club": "warhawks",
           "name": "Warhawks",
           "state": "MD",
-          "rating": 2.88,
-          "effect": 2.04,
+          "rating": 2.89,
+          "effect": 2.05,
           "depth": 1.5,
           "deepest": [
             {
@@ -1843,7 +1763,7 @@
               "teams": [
                 "Warhawks FHC"
               ],
-              "rating": 2.65,
+              "rating": 2.66,
               "games": 2
             },
             {
@@ -1851,7 +1771,7 @@
               "teams": [
                 "Warhawks U16 Red"
               ],
-              "rating": 2.48,
+              "rating": 2.5,
               "games": 5
             },
             {
@@ -1859,7 +1779,7 @@
               "teams": [
                 "Warhawks U16 Black"
               ],
-              "rating": 0.64,
+              "rating": 0.65,
               "games": 5
             }
           ]
@@ -1871,8 +1791,8 @@
           "club": "ifhck",
           "name": "IFHCK",
           "state": "KY",
-          "rating": 2.87,
-          "effect": 1.01,
+          "rating": 2.88,
+          "effect": 1.02,
           "depth": 2.2,
           "deepest": [
             {
@@ -1904,7 +1824,7 @@
               "teams": [
                 "IFHCK Spirit"
               ],
-              "rating": 2.56,
+              "rating": 2.57,
               "games": 3
             },
             {
@@ -1920,7 +1840,7 @@
               "teams": [
                 "IFHCK Phoenix"
               ],
-              "rating": 1.09,
+              "rating": 1.1,
               "games": 4
             },
             {
@@ -1928,7 +1848,7 @@
               "teams": [
                 "IFHCK Pegasus"
               ],
-              "rating": 0.06,
+              "rating": 0.07,
               "games": 4
             },
             {
@@ -1946,8 +1866,8 @@
           "club": "relentless",
           "name": "Relentless Field Hockey",
           "state": "VA",
-          "rating": 2.69,
-          "effect": 1.85,
+          "rating": 2.71,
+          "effect": 1.86,
           "depth": 1.5,
           "deepest": [
             {
@@ -1959,7 +1879,7 @@
             6,
             27
           ],
-          "pTop": 0.33,
+          "pTop": 0.34,
           "games": 10,
           "openGames": 0,
           "smallGames": 0,
@@ -1976,7 +1896,7 @@
               "teams": [
                 "Relentless U16 Blaze"
               ],
-              "rating": 2.73,
+              "rating": 2.74,
               "games": 5
             },
             {
@@ -1984,7 +1904,7 @@
               "teams": [
                 "Relentless U16 Flame"
               ],
-              "rating": 1.81,
+              "rating": 1.83,
               "games": 5
             }
           ]
@@ -1994,8 +1914,8 @@
           "club": "gateway",
           "name": "Gateway FH",
           "state": "MO",
-          "rating": 2.62,
-          "effect": 0.68,
+          "rating": 2.63,
+          "effect": 0.69,
           "depth": 2.3,
           "deepest": [
             {
@@ -2011,7 +1931,7 @@
             7,
             25
           ],
-          "pTop": 0.26,
+          "pTop": 0.25,
           "games": 23,
           "openGames": 0,
           "smallGames": 0,
@@ -2027,7 +1947,7 @@
               "teams": [
                 "Gateway Stars U16"
               ],
-              "rating": 1.36,
+              "rating": 1.37,
               "games": 4
             },
             {
@@ -2035,7 +1955,7 @@
               "teams": [
                 "U16 Gateway Red Stripes"
               ],
-              "rating": 0.91,
+              "rating": 0.92,
               "games": 5
             },
             {
@@ -2051,7 +1971,7 @@
               "teams": [
                 "Gateway Stripes U16"
               ],
-              "rating": -0.07,
+              "rating": -0.06,
               "games": 4
             },
             {
@@ -2059,7 +1979,7 @@
               "teams": [
                 "U16 Gateway White"
               ],
-              "rating": -0.78,
+              "rating": -0.77,
               "games": 5
             }
           ]
@@ -2069,8 +1989,8 @@
           "club": "focus",
           "name": "Focus FH",
           "state": "VA",
-          "rating": 2.59,
-          "effect": 1.75,
+          "rating": 2.63,
+          "effect": 1.78,
           "depth": 1.5,
           "deepest": [
             {
@@ -2082,7 +2002,7 @@
             6,
             28
           ],
-          "pTop": 0.28,
+          "pTop": 0.29,
           "games": 10,
           "openGames": 0,
           "smallGames": 0,
@@ -2099,7 +2019,7 @@
               "teams": [
                 "Focus Magenta"
               ],
-              "rating": 1.55,
+              "rating": 1.56,
               "games": 5
             },
             {
@@ -2107,7 +2027,7 @@
               "teams": [
                 "Focus Pink"
               ],
-              "rating": 1.49,
+              "rating": 1.5,
               "games": 5
             }
           ]
@@ -2117,8 +2037,8 @@
           "club": "electric-surge",
           "name": "Electric Surge",
           "state": "PA",
-          "rating": 2.57,
-          "effect": 1.39,
+          "rating": 2.58,
+          "effect": 1.4,
           "depth": 1.7,
           "deepest": [
             {
@@ -2151,7 +2071,7 @@
               "teams": [
                 "Electric Surge"
               ],
-              "rating": 4.4,
+              "rating": 4.41,
               "games": 3
             },
             {
@@ -2159,7 +2079,7 @@
               "teams": [
                 "Electric Surge"
               ],
-              "rating": 3.1,
+              "rating": 3.11,
               "games": 4
             },
             {
@@ -2167,7 +2087,7 @@
               "teams": [
                 "Electric Surge Blizzard"
               ],
-              "rating": 2.55,
+              "rating": 2.56,
               "games": 4
             },
             {
@@ -2175,7 +2095,7 @@
               "teams": [
                 "Electric Surge U16"
               ],
-              "rating": 1.97,
+              "rating": 1.99,
               "games": 5
             },
             {
@@ -2193,8 +2113,8 @@
           "club": "uprise",
           "name": "UPRISE",
           "state": "NJ",
-          "rating": 2.5,
-          "effect": 2.5,
+          "rating": 2.51,
+          "effect": 2.51,
           "depth": 1,
           "deepest": [
             {
@@ -2226,7 +2146,7 @@
               "teams": [
                 "Uprise FHC"
               ],
-              "rating": 3.76,
+              "rating": 3.77,
               "games": 2
             },
             {
@@ -2234,7 +2154,7 @@
               "teams": [
                 "UPRISE FHC U16"
               ],
-              "rating": 2.52,
+              "rating": 2.53,
               "games": 5
             }
           ]
@@ -2245,7 +2165,7 @@
           "name": "H2O",
           "state": "MD",
           "rating": 2.49,
-          "effect": 1.64,
+          "effect": 1.65,
           "depth": 1.5,
           "deepest": [
             {
@@ -2261,7 +2181,7 @@
             8,
             29
           ],
-          "pTop": 0.22,
+          "pTop": 0.21,
           "games": 12,
           "openGames": 0,
           "smallGames": 0,
@@ -2285,7 +2205,7 @@
               "teams": [
                 "H2O U16"
               ],
-              "rating": 1.32,
+              "rating": 1.33,
               "games": 5
             },
             {
@@ -2293,7 +2213,7 @@
               "teams": [
                 "H2O U16 2"
               ],
-              "rating": 0.79,
+              "rating": 0.8,
               "games": 5
             }
           ]
@@ -2303,8 +2223,8 @@
           "club": "horizon",
           "name": "Horizon",
           "state": "PA",
-          "rating": 2.16,
-          "effect": 1.31,
+          "rating": 2.17,
+          "effect": 1.32,
           "depth": 1.5,
           "deepest": [
             {
@@ -2333,7 +2253,7 @@
               "teams": [
                 "Horizon U16 Flash"
               ],
-              "rating": 2.23,
+              "rating": 2.25,
               "games": 5
             },
             {
@@ -2341,7 +2261,7 @@
               "teams": [
                 "Horizon U16 Fire"
               ],
-              "rating": 1.01,
+              "rating": 1.02,
               "games": 5
             }
           ]
@@ -2360,8 +2280,8 @@
           "club": "windy-city",
           "name": "Windy City",
           "state": "IL",
-          "rating": 3.83,
-          "effect": 1.97,
+          "rating": 3.84,
+          "effect": 1.98,
           "depth": 2.2,
           "deepest": [
             {
@@ -2393,7 +2313,7 @@
               "teams": [
                 "Windy City Fire"
               ],
-              "rating": 3.71,
+              "rating": 3.72,
               "games": 5
             },
             {
@@ -2401,7 +2321,7 @@
               "teams": [
                 "Windy City Freeze"
               ],
-              "rating": 2.48,
+              "rating": 2.49,
               "games": 4
             },
             {
@@ -2417,7 +2337,7 @@
               "teams": [
                 "Windy City Storm"
               ],
-              "rating": 1.76,
+              "rating": 1.77,
               "games": 5
             },
             {
@@ -2435,7 +2355,7 @@
           "club": "spirit-of-usa",
           "name": "Spirit of USA",
           "state": "NJ",
-          "rating": 3.61,
+          "rating": 3.62,
           "effect": 2.43,
           "depth": 1.7,
           "deepest": [
@@ -2468,7 +2388,7 @@
               "teams": [
                 "Spirit of USA 2"
               ],
-              "rating": 4.69,
+              "rating": 4.7,
               "games": 4
             },
             {
@@ -2476,7 +2396,7 @@
               "teams": [
                 "Spirit of USA 1"
               ],
-              "rating": 3.03,
+              "rating": 3.04,
               "games": 4
             },
             {
@@ -2484,7 +2404,7 @@
               "teams": [
                 "Spirit of USA 3"
               ],
-              "rating": 2.87,
+              "rating": 2.88,
               "games": 4
             },
             {
@@ -2492,7 +2412,7 @@
               "teams": [
                 "Spirit of USA U19"
               ],
-              "rating": 1.28,
+              "rating": 1.29,
               "games": 5
             }
           ]
@@ -2502,7 +2422,7 @@
           "club": "wc-eagles",
           "name": "WC Eagles",
           "state": "PA",
-          "rating": 3.47,
+          "rating": 3.48,
           "effect": 2.63,
           "depth": 1.5,
           "deepest": [
@@ -2540,7 +2460,7 @@
               "teams": [
                 "WC Eagles U19 1"
               ],
-              "rating": -2.27,
+              "rating": -2.26,
               "games": 5
             }
           ]
@@ -2550,8 +2470,8 @@
           "club": "next-level-pa",
           "name": "Next Level (PA)",
           "state": "PA",
-          "rating": 3.43,
-          "effect": 3.43,
+          "rating": 3.44,
+          "effect": 3.44,
           "depth": 1,
           "deepest": [
             {
@@ -2583,7 +2503,7 @@
               "teams": [
                 "Next Level PA"
               ],
-              "rating": 5.23,
+              "rating": 5.24,
               "games": 3
             },
             {
@@ -2591,7 +2511,7 @@
               "teams": [
                 "Next Level U19 (PA)"
               ],
-              "rating": 2.9,
+              "rating": 2.91,
               "games": 5
             }
           ]
@@ -2601,8 +2521,8 @@
           "club": "mayhem",
           "name": "Main Line (Mayhem)",
           "state": "PA",
-          "rating": 3.38,
-          "effect": 1.69,
+          "rating": 3.39,
+          "effect": 1.7,
           "depth": 2,
           "deepest": [
             {
@@ -2643,7 +2563,7 @@
               "teams": [
                 "MAYHEM Force"
               ],
-              "rating": 3.17,
+              "rating": 3.18,
               "games": 3
             },
             {
@@ -2651,7 +2571,7 @@
               "teams": [
                 "MAYHEM Firecrackers"
               ],
-              "rating": 1.92,
+              "rating": 1.93,
               "games": 3
             },
             {
@@ -2659,7 +2579,7 @@
               "teams": [
                 "MAYHEM U19 Black"
               ],
-              "rating": 1.44,
+              "rating": 1.45,
               "games": 5
             },
             {
@@ -2667,7 +2587,7 @@
               "teams": [
                 "MAYHEM Rage"
               ],
-              "rating": 0.39,
+              "rating": 0.4,
               "games": 4
             },
             {
@@ -2675,7 +2595,7 @@
               "teams": [
                 "MAYHEM Fever"
               ],
-              "rating": -0.55,
+              "rating": -0.54,
               "games": 4
             }
           ]
@@ -2685,8 +2605,8 @@
           "club": "texas-pride",
           "name": "Texas Pride",
           "state": "TX",
-          "rating": 3.26,
-          "effect": 2.08,
+          "rating": 3.27,
+          "effect": 2.09,
           "depth": 1.7,
           "deepest": [
             {
@@ -2718,7 +2638,7 @@
               "teams": [
                 "Texas Pride Red"
               ],
-              "rating": 4,
+              "rating": 4.01,
               "games": 3
             },
             {
@@ -2742,7 +2662,7 @@
               "teams": [
                 "Texas Pride White"
               ],
-              "rating": -1.21,
+              "rating": -1.2,
               "games": 3
             }
           ]
@@ -2752,8 +2672,8 @@
           "club": "pa-revolution",
           "name": "PA Revolution",
           "state": "PA",
-          "rating": 2.94,
-          "effect": 1.59,
+          "rating": 2.95,
+          "effect": 1.6,
           "depth": 1.8,
           "deepest": [
             {
@@ -2785,7 +2705,7 @@
               "teams": [
                 "Pa Revs Graphite"
               ],
-              "rating": 2.25,
+              "rating": 2.26,
               "games": 3
             },
             {
@@ -2801,7 +2721,7 @@
               "teams": [
                 "Pa Revs Coral"
               ],
-              "rating": 1.39,
+              "rating": 1.4,
               "games": 3
             },
             {
@@ -2819,8 +2739,8 @@
           "club": "uprise",
           "name": "UPRISE",
           "state": "NJ",
-          "rating": 2.56,
-          "effect": 2.56,
+          "rating": 2.57,
+          "effect": 2.57,
           "depth": 1,
           "deepest": [
             {
@@ -2836,7 +2756,7 @@
             4,
             26
           ],
-          "pTop": 0.45,
+          "pTop": 0.44,
           "games": 8,
           "openGames": 0,
           "smallGames": 0,
@@ -2860,7 +2780,7 @@
               "teams": [
                 "UPRISE FHC U19"
               ],
-              "rating": 3.2,
+              "rating": 3.21,
               "games": 5
             }
           ]
@@ -2900,7 +2820,7 @@
               "teams": [
                 "BULL CITY U19 Black"
               ],
-              "rating": 2.76,
+              "rating": 2.77,
               "games": 5
             },
             {
@@ -2908,7 +2828,7 @@
               "teams": [
                 "BULL CITY BRONZE U19"
               ],
-              "rating": 0.49,
+              "rating": 0.5,
               "games": 5
             }
           ]
@@ -2918,7 +2838,7 @@
           "club": "nj-grit",
           "name": "NJ Grit FHC",
           "state": "NJ",
-          "rating": 2.39,
+          "rating": 2.4,
           "effect": 1.89,
           "depth": 1.3,
           "deepest": [
@@ -2933,7 +2853,7 @@
           ],
           "range": [
             6,
-            27
+            28
           ],
           "pTop": 0.35,
           "games": 13,
@@ -2951,7 +2871,7 @@
               "teams": [
                 "NJ GRIT U19 Sapphire"
               ],
-              "rating": 3.18,
+              "rating": 3.19,
               "games": 4
             },
             {
@@ -2959,7 +2879,7 @@
               "teams": [
                 "NJ GRIT U19 Tanzanite"
               ],
-              "rating": 2.25,
+              "rating": 2.26,
               "games": 4
             },
             {
@@ -2979,8 +2899,8 @@
           "club": "warhawks",
           "name": "Warhawks",
           "state": "MD",
-          "rating": 2.2,
-          "effect": 2.2,
+          "rating": 2.21,
+          "effect": 2.21,
           "depth": 1,
           "deepest": [
             {
@@ -3030,8 +2950,8 @@
           "club": "focus",
           "name": "Focus FH",
           "state": "VA",
-          "rating": 2.17,
-          "effect": 2.17,
+          "rating": 2.18,
+          "effect": 2.18,
           "depth": 1,
           "deepest": [
             {
@@ -3043,7 +2963,7 @@
             7,
             36
           ],
-          "pTop": 0.26,
+          "pTop": 0.25,
           "games": 5,
           "openGames": 0,
           "smallGames": 0,
@@ -3060,7 +2980,7 @@
               "teams": [
                 "Focus Black"
               ],
-              "rating": 3.99,
+              "rating": 4,
               "games": 5
             }
           ]
@@ -3070,8 +2990,8 @@
           "club": "new-heights",
           "name": "New Heights",
           "state": "NJ",
-          "rating": 2.07,
-          "effect": 1.06,
+          "rating": 2.08,
+          "effect": 1.07,
           "depth": 1.6,
           "deepest": [
             {
@@ -3104,7 +3024,7 @@
               "teams": [
                 "New Heights U19 Red"
               ],
-              "rating": 2.39,
+              "rating": 2.4,
               "games": 5
             },
             {
@@ -3128,7 +3048,7 @@
               "teams": [
                 "New Heights U19 White"
               ],
-              "rating": 0.35,
+              "rating": 0.36,
               "games": 3
             },
             {
@@ -3146,8 +3066,8 @@
           "club": "south-jersey-edge",
           "name": "South Jersey Edge",
           "state": "NJ",
-          "rating": 2.04,
-          "effect": 2.04,
+          "rating": 2.05,
+          "effect": 2.05,
           "depth": 1,
           "deepest": [
             {
@@ -3186,7 +3106,7 @@
           "club": "electric-surge",
           "name": "Electric Surge",
           "state": "PA",
-          "rating": 2.03,
+          "rating": 2.04,
           "effect": 1.53,
           "depth": 1.3,
           "deepest": [
@@ -3227,7 +3147,7 @@
               "teams": [
                 "Surge Black"
               ],
-              "rating": 1.98,
+              "rating": 1.99,
               "games": 4
             },
             {
@@ -3235,7 +3155,7 @@
               "teams": [
                 "Electric Surge U19"
               ],
-              "rating": -0.63,
+              "rating": -0.62,
               "games": 5
             }
           ]
@@ -3245,7 +3165,7 @@
           "club": "wizards",
           "name": "Wizards FHC",
           "state": "MA",
-          "rating": 2,
+          "rating": 2.01,
           "effect": 0.65,
           "depth": 1.8,
           "deepest": [
@@ -3278,7 +3198,7 @@
               "teams": [
                 "Wizards 1"
               ],
-              "rating": 2.01,
+              "rating": 2.02,
               "games": 4
             },
             {
@@ -3286,7 +3206,7 @@
               "teams": [
                 "Wizards U19"
               ],
-              "rating": 1.61,
+              "rating": 1.62,
               "games": 5
             },
             {
@@ -3294,7 +3214,7 @@
               "teams": [
                 "Wizards II"
               ],
-              "rating": 1.2,
+              "rating": 1.21,
               "games": 4
             },
             {
@@ -3312,7 +3232,7 @@
           "club": "powerhouse",
           "name": "PowerHouse",
           "state": "PA",
-          "rating": 1.98,
+          "rating": 1.99,
           "effect": 1.14,
           "depth": 1.5,
           "deepest": [
@@ -3345,7 +3265,7 @@
               "teams": [
                 "PowerHouse Strikers U19"
               ],
-              "rating": 2.15,
+              "rating": 2.16,
               "games": 5
             },
             {
@@ -3361,7 +3281,7 @@
               "teams": [
                 "PowerHouse Lightning U19"
               ],
-              "rating": 0.22,
+              "rating": 0.23,
               "games": 5
             }
           ]
@@ -3371,8 +3291,8 @@
           "club": "colorado-bears",
           "name": "Colorado Bears",
           "state": "CO",
-          "rating": 1.95,
-          "effect": 1.1,
+          "rating": 1.97,
+          "effect": 1.12,
           "depth": 1.5,
           "deepest": [
             {
@@ -3402,7 +3322,7 @@
               "teams": [
                 "Colorado Bears NAVY"
               ],
-              "rating": 3.07,
+              "rating": 3.08,
               "games": 5
             },
             {
@@ -3420,8 +3340,8 @@
           "club": "somd-eliminators",
           "name": "Southern Maryland Eliminators",
           "state": "MD",
-          "rating": 1.89,
-          "effect": 1.89,
+          "rating": 1.9,
+          "effect": 1.9,
           "depth": 1,
           "deepest": [
             {
@@ -3450,7 +3370,7 @@
               "teams": [
                 "SOMD Eliminators U19"
               ],
-              "rating": 2.15,
+              "rating": 2.16,
               "games": 5
             }
           ]

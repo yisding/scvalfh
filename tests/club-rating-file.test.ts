@@ -268,6 +268,18 @@ describe('the rating files', () => {
     expect(ratingFile('2026-27')).toEqual(built);
   }, 60_000);
 
+  it('ranks a club on its 7v7 games, flagged, and not on co-ed indoor ones (§70.2)', () => {
+    const { u14 } = buildRating(games, identity, { ...DEFAULT_BUILD, season: '2025-26', topSize: 500, draws: 1 }).ages;
+    expect(u14.top).toHaveLength(u14.ranked);
+    const hayward = u14.top.find((c) => c.club === 'hayward-hawks')!;
+    expect([hayward.games, hayward.smallGames]).toEqual([0, 10]);
+    expect(hayward.flags).toContain('7v7');
+    // Ten games in co-ed indoor divisions and no other.
+    const { firestyx } = Object.fromEntries(fitOf('2025-26').u14.clubs);
+    expect([firestyx!.games, firestyx!.smallGames, firestyx!.coedGames]).toEqual([0, 0, 10]);
+    expect(u14.top.some((c) => c.club === 'firestyx')).toBe(false);
+  }, 60_000);
+
   for (const season of ['2025-26', '2026-27']) {
     it(`${season}: publishes ten clubs an age group, ranked 1 to 10, with ranges and no club-less team above them`, () => {
       const f = ratingFile(season);
@@ -280,9 +292,10 @@ describe('the rating files', () => {
           expect(c.range[0]).toBeLessThanOrEqual(c.range[1]);
           expect(c.state === null || /^[A-Z]{2}$/.test(c.state), c.club).toBe(true);
         }
-        // 7v7 and co-ed games are counted apart, and never toward the games a ranked club needs (§70).
+        // 7v7 and co-ed games are counted apart; a ranked club's games may be 7v7 ones, and it is flagged where they must be (§70.2).
         for (const c of [...a.top, ...a.contenders]) {
-          expect(c.games, c.club).toBeGreaterThanOrEqual(DEFAULT_PARAMS.minGames);
+          expect(c.games + c.smallGames, c.club).toBeGreaterThanOrEqual(DEFAULT_PARAMS.minGames);
+          expect(c.flags.includes('7v7'), c.club).toBe(c.games < DEFAULT_PARAMS.minGames);
           const kindGames = (kind: string) => c.sides.filter((s) => s.kind === kind).reduce((n, s) => n + s.games, 0);
           // Two of a club's teams meeting is one game of the club's.
           expect(c.smallGames, c.club).toBeLessThanOrEqual(kindGames('small'));

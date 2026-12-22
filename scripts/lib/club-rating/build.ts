@@ -41,7 +41,8 @@ export interface BuildOptions {
 
 export const DEFAULT_BUILD: Omit<BuildOptions, 'season'> = { topSize: 10, draws: 1000, seed: 20261219, params: DEFAULT_PARAMS };
 
-const round = (x: number, places = 2) => Math.round(x * 10 ** places) / 10 ** places;
+/** Never -0, which JSON writes as 0. */
+const round = (x: number, places = 2) => Math.round(x * 10 ** places) / 10 ** places + 0;
 
 const NO_PRIORS: SeasonPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
 
@@ -84,10 +85,10 @@ function resolverId(r: Resolver): number {
 
 const byRating = (fits: SeasonFit, age: RatingAge) => [...fits[age].clubs.values()].sort((a, b) => b.rating - a.rating);
 
-/** Each age group's ranked clubs, best first: tied to a club, in the United States or of unknown state, with `minGames` games. */
+/** Each age group's ranked clubs, best first: tied to a club, in the United States or of unknown state, with `minGames` games, 7v7 ones counted (§70.2). */
 function rankedClubs(fits: SeasonFit, resolver: Resolver, p: RatingParams): Record<RatingAge, ClubResult[]> {
   const isRanked = (c: ClubResult) => {
-    if (!c.attached || c.games < p.minGames) return false;
+    if (!c.attached || c.games + c.smallGames < p.minGames) return false;
     const state = resolver.club(c.club).state;
     return state === null || US_STATE.test(state);
   };
@@ -117,6 +118,7 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
         if (club.state !== null && WEST.has(club.state)) flags.push('west');
         if (c.events.length < 2) flags.push('one-event');
         if (club.state === null) flags.push('state-unknown');
+        if (c.games < p.minGames) flags.push('7v7');
         return {
           rank,
           club: c.club,

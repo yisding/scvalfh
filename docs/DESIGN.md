@@ -9479,8 +9479,13 @@ A division of an event can now be of another kind than the event (`kinds` in `li
 
 - **A side of its own.** "Warhawks U14" played both the 11v11 and the 7v7 of the 2026 Sunshine Showcase: two teams, two
   sides, and two named teams (§61). Both draw on one club level and one program.
-- **No depth, and no place in the ranking.** These teams are not counted in a club's depth (§60), and their games not in
-  the four a club needs to be ranked. The file prints them apart (`smallGames`, `coedGames`), as it does an open team's.
+- **No depth.** These teams are not counted in a club's depth (§60). The file prints their games apart (`smallGames`,
+  `coedGames`), as it does an open team's.
+- **A club can be ranked on 7v7 games** (owner, 2026-12-22: "Allow clubs to be ranked on 7v7 results"): they count toward
+  the four a club needs, and a club with fewer than four others is flagged `7v7`. Co-ed indoor games do not count. This
+  changes who is ranked, no rating and no forecast. Such clubs are read fairly: in the 232 games they went on to play in
+  other U-14 divisions, they did 0.27 goals better than forecast (± 0.26), and the forecast missed by 2.95, as for clubs
+  with four to seven other games (2.94).
 - **Margins as they are.** A 7v7 U-14 game ends as far apart as an 11v11 one (3.22 goals on average against 3.23), so
   nothing is rescaled.
 - **Odds.** 7v7 winners are harder to call, so a 7v7 game's own variance is 10 against an 11v11 game's 3.1 (`gameVar`;
@@ -9500,12 +9505,12 @@ result.
 
 | `reserve` | 7v7 games forecast (margin error) | U-14, squared error against no new games |
 |---|---|---|
-| 0 | 3.06 | -0.133 |
-| 0.5 | 2.99 | -0.124 |
-| **1** | **2.94** | **-0.113** |
-| 1.5 | 2.92 | -0.101 |
+| 0 | 3.07 | -0.135 |
+| 0.5 | 3.00 | -0.126 |
+| **1** | **2.95** | **-0.116** |
+| 1.5 | 2.93 | -0.103 |
 
-U-14 as a whole is forecast a hair worse for it, its championships a hair better (-0.048 against -0.033) and the 7v7 games
+U-14 as a whole is forecast a hair worse for it, its championships a hair better (-0.066 against -0.052) and the 7v7 games
 much better; 1 is the round number between, and half a goal either way changes little.
 
 ### 70.4 Tried, and chosen between
@@ -9518,8 +9523,10 @@ forecast; t is the change over its standard error, games of one event and age gr
 | Girls' 7v7 alone | -0.097 | -2.5 |
 | Co-ed 7v7 alone | -0.022 | -2.1 |
 | All 7v7 | -0.114 | -2.6 |
-| Co-ed indoor alone | +0.001 | 0.1 |
-| **All, as built** | **-0.113** | **-3.0** |
+| Co-ed indoor alone | -0.001 | -0.1 |
+| **All, as built** | **-0.116** | **-3.1** |
+
+The trials below were run before Bull City's indoor teams were tied (70.5), when "as built" was -0.113.
 
 - **Chance does not do this.** Thirty copies with the new games' winners flipped at random changed U-14 by +0.006 on
   average, and the best of them by -0.060.
@@ -9551,10 +9558,11 @@ forecast; t is the change over its standard error, games of one event and age gr
 | U14 Hawks | San Francisco Hawks | as "U16 Hawks" at the same event |
 | Philly Hockey U14 | Philly Hockey Club | the December 2026 rankings give the club a U-14 place at that showcase |
 | Cville U14 Black; U14 BLUE Eliminators | Focus; SOMD Eliminators | the same festival prints "Focus Cville U14 White" and "U16 SOMD Eliminators Blue" |
+| U14 BLACK INDOOR (NIF 2026) | Bull City | it won Pool E, and USA Field Hockey's [recap](https://www.usafieldhockey.com/news/2026/february/18/2026-nif-wraps-up-in-virginia-beach) gives U-14 "E: Bull City Black" (the owner saw it) |
+| U14 BRONZE INDOOR (NIF 2026) | Bull City | inferred: the only other team there named that way, and Bull City enters a Black and a Bronze side together elsewhere |
 | U14 Lafayette | Summit | a White Mountains peak, as "U16 Monroe" (§55.2); the 2025 U-14 NIT prints "Summit Lafayette" |
 
-Left with no club: SC Elite, STORM U14 (as §55.2's), and "U14 BLACK INDOOR" and "U14 BRONZE INDOOR" at the 2026 NIF. The
-last two look like Bull City's, which names teams Black and Bronze, but no page says so.
+Left with no club: SC Elite, and STORM U14 (as §55.2's).
 
 The national club pages (§59.3) list a team only in a division the rating reads, so they now list these teams too, and the
 three new clubs have pages.
@@ -9567,23 +9575,27 @@ of it:
 | | Margin error | Winners picked |
 |---|---|---|
 | 2024-25 championships | 2.191 → 2.194 | 440 → 445 of 607 |
-| 2025-26 championships | 2.086 → 2.078 | 532 → 533 of 685 |
-| U-14, championships | 2.197 → 2.182 | 302 → 308 |
-| U-14, other events | 3.031 → 3.000 | 836 → 833 |
-| U-16, U-19 and open | 2.828 → 2.827 | 4,541 → 4,538 |
-| All | 2.835 → 2.828 | 5,679 → 5,679 of 8,532 |
+| 2025-26 championships | 2.086 → 2.074 | 532 → 533 of 685 |
+| U-14, championships | 2.197 → 2.178 | 302 → 309 |
+| U-14, other events | 3.031 → 3.001 | 836 → 833 |
+| U-16, U-19 and open | 2.828 → 2.827 | 4,541 → 4,535 |
+| All | 2.835 → 2.828 | 5,679 → 5,677 of 8,532 |
 
 **A real gain in U-14 margins, and none in how many winners it picks overall.** It can also forecast 94 more 11v11 and
 indoor games, of clubs first seen at 7v7, and picks 59 of their 85 winners. The new games themselves are hard: it picks
-103 of 192 at 7v7 and 60 of 91 in co-ed indoor. The rank ranges still hold as often as they say (81.4% and 81.1%, for
-80%).
+103 of 192 at 7v7 and 66 of 98 in co-ed indoor. The rank ranges still hold about as often as they say (81.5% and 80.8%,
+for 80%).
+
+**U-14 ranks more clubs**: 142 in 2025-26, 24 of them on 7v7 games alone, and 83 in 2026-27, 23 of them so. Hayward Hawks
+is one, 39th in 2025-26 (9-1, at the 2025 Festival and Cal Cup 2026). The file lists the top ten and the clubs whose range
+reaches it, so most of them are ranked and not listed.
 
 **2025-26's top tens are unchanged**, in names and order, at every age. In 2026-27, with no championship played yet:
 
-- **U-14**: Bull City goes from 5th to 16th and Freedom HKY enters 9th. Bull City's 11v11 side went 2-2-1 at Shooting
-  Star, and its 7v7 side lost there by 11-0 and 12-0, 3-0 and 1-0 and drew one. That reading is the one the test bears out
-  (70.4), but it rests on five games. The six clubs from 5th to 10th stand within a sixth of a goal of each other: Bull
-  City's range was 4th to 21st and is 8th to 31st.
+- **U-14**: Key Biscayne enters 5th, on five 7v7 games alone: it won them all at the 2026 Festival, 43-0, and its range is
+  4th to 20th. Bull City goes from 5th to 15th: its 11v11 side went 2-2-1 at Shooting Star, and its 7v7 side lost there by
+  11-0 and 12-0, 3-0 and 1-0 and drew one. That reading is the one the test bears out (70.4), but it rests on five games.
+  The six clubs from 6th to 11th stand within a sixth of a goal of each other.
 - **U-16**: Warhawks and IFHCK swap 10th and 11th. **U-19**: Uprise and Bull City swap 8th and 9th.
 
 **After the 2027 Winter Escape**, its "U14 7v7 Division" goes in with the line §68.2 gives.

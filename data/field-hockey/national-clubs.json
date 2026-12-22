@@ -6710,19 +6710,19 @@
     },
     {
       "name": "U14 BLACK INDOOR",
-      "club": null,
+      "club": "bull-city",
       "events": [
         "nif-2026"
       ],
-      "note": "NIF 2026 U-14: names no club. Bull City has teams called Black and Bronze and played the festival, but no page says these are its."
+      "note": "NIF 2026 U-14: it won Pool E, and USA Field Hockey’s recap of the festival gives U-14 “E: Bull City Black” (https://www.usafieldhockey.com/news/2026/february/18/2026-nif-wraps-up-in-virginia-beach)."
     },
     {
       "name": "U14 BRONZE INDOOR",
-      "club": null,
+      "club": "bull-city",
       "events": [
         "nif-2026"
       ],
-      "note": "As \"U14 BLACK INDOOR\"."
+      "note": "NIF 2026 U-14: the only other team there named as \"U14 BLACK INDOOR\", which is Bull City Black. Bull City enters a Black and a Bronze side together (NIT U-16 2025 and 2026, Shooting Star 2026). No page names this one."
     }
   ],
   "events": {

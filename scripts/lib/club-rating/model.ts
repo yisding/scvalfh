@@ -33,7 +33,7 @@
  * - **7v7 and co-ed teams** (§70): a game seven or six a side (`small`) weighs what an 11v11 one does, and an indoor
  *   game of a division co-ed teams play in (`coed`) what a National Indoor Festival's does. Each tells about the club's
  *   level at the age group through a named team and a side of its own, never an eleven's of the same name; it shows no
- *   depth, and its games are not counted toward `minGames`. A club that brings an eleven to the same event keeps its
+ *   depth. 7v7 games count toward `minGames`, co-ed indoor ones do not (§70.2). A club that brings an eleven to the same event keeps its
  *   stronger players for it, so its 7v7 side there is expected `reserve` goals below the club's level.
  * - **How sure it is** (§64.3): the pulls are a prior, so the fit is the middle of a distribution over every strength at
  *   once, with covariance `strengthVar` × the inverse of the normal equations. Rank ranges are ranks in draws from it
@@ -249,7 +249,7 @@ export interface ClubResult {
   showings: Showing[];
   /** Each named team's own level (§61), by SideKey.team: what a later outing of the team starts from. */
   teams: Map<string, number>;
-  /** Its games in the age group, its 7v7 and co-ed teams' apart: what `minGames` counts. */
+  /** Its games in the age group, its 7v7 and co-ed teams' apart. `minGames` counts these and `smallGames`. */
   games: number;
   /** Its open teams' games (§68.2), the same for its U-16 and U-19. */
   openGames: number;
