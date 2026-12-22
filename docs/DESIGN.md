@@ -9158,9 +9158,19 @@ Against other regions' clubs at the NCC, Region 10's did 0.7 goals a game better
 Texas Pride alone did 1.5 and 1.7 better over its three teams; the region's others did 0.2 and 0.5, within luck.
 
 Texas Pride is past luck: of 45 clubs with 144 teams at the two NCCs, one this far from its forecasts turns up by
-chance about 0.3% of the time. It is as forecast at most showcases, below at several indoor qualifiers, and above by 1.4 to
-2.4 at the 2026 National Indoor Tournaments, so it may send its strongest squads to the events that matter most. Results alone
-cannot show that.
+chance about 0.3% of the time. By kind of event (goals a game better than forecast, ± one standard error by team):
+
+| | All | 2024-25 | 2025-26 | 2026-27 so far |
+|---|---|---|---|---|
+| NCC (36 games) | +1.6 ± 0.4 | +1.5 | +1.7 | |
+| National Indoor Tournaments (92) | +1.1 ± 0.4 | +0.2 | +1.8 | |
+| Regional championships (24) | +0.1 ± 0.35 | −0.5 | +0.7 | |
+| Showcases (116) | −0.1 ± 0.4 | 0.0 | −0.35 | +0.5 |
+| Indoor qualifiers (64) | −0.4 ± 0.6 | −0.3 | 0.0 | −1.1 |
+
+**It is the national finals**: both NCCs, and the 2026 indoor finals but not 2025's. A stronger squad for the finals would
+look like this, but the regional championships are a championship side's too and show nothing over two seasons. There it met
+only its region's clubs, and never beat Windy City in six games. Results alone cannot say why.
 
 ### 67.3 What was tried, and left out
 
