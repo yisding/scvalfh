@@ -30,7 +30,8 @@
     "Round of 2026-12-16 (owner’s request for another club, recruiting page and commitment search). pnpm compare-club-rosters:volleyball over the kept copy as refreshed that day (the 2027 Power League now has 90 teams listing players) reported 28 exact-name matches and 22 under another form of the name that clubs.json did not cite. Every cited TM2Sign roster was re-read live the same day (one request at a time, 1.2 s apart). New ties, 28, all medium on a roster alone, current: White Stone U15 Aquamarine (2026-27) for Wilcox’s Anna Wang and the JV players Rana Erel, Raim Kim and Srivardhini Pragadesh (Cupertino), Vera Lau (Santa Clara), Disha Gande (Saratoga) and Xinya Li (BASIS Silicon Valley); IMUA’s 2026-27 teams for Kohana Gustus and Natalie Banuelos (Soledad), Audrey Chernetsky (Palma), Mikaela Villa (Seaside), Bella Clawson (Monterey, ‘Isabella’), and on JV Jordyn Rodriguez, Derynn Day and Zoe Manai (Hollister) and Selena Pacheco (Palma, ‘Selena Becerra Pacheco’); Apex 18 (2026-27) for Pioneer’s Gigi Hernandez (‘Giuliana’, playing up a year); Morgan Hill 15 Black (2026-27) for Oakwood JV’s Anuhea Shiveley; Main Beach 15 Power Marc (2026-27) for Scotts Valley JV’s Etana Bryntenson (‘Brynteson’); and on 2025-26 rosters under another form of the name Gwyn Dominguez (Salinas, SAND 16-Black), Arianna Khan (Design Tech, Red Rock 17 Salomon, ‘Ariana’), Annabelle Hua (Nueva, Red Rock 15 Joey, ‘Annebelle’), Langley Vasallo (Nueva, Academy West 16 HP-1, ‘Vassallo’), Francesca Manalastas (Summit Shasta, COV Team FB 18-1, a middle name), Maddie Wilson (SF Christian, Blue Banner BBV 15 - Lucky, ‘Madeline’, playing up), and on JV Jordan Mejia Villalobos (Aragon, ENCORE 14 Navy Wolfpack) and Allie Fisher (Burlingame, Blue Banner BBV 15 - Abby) and Cynthia Li (BASIS Silicon Valley, Vision 13 White, ‘Wanqi (Cynthia) Li’). Nine ties at the same club gained the roster: a 2026-27 IMUA roster, now the shown team, for Briana Perez, Silvia Hernandez, Kiah Rivera, Violet Salazar, Kaylie Villarreal, Serenity Campbell, Olivia Porcello and McKinleigh Pinkas, and ENCORE 15 Red’s 2025-26 roster for Laney Mock (‘Annika (Laney) Mock’; her tie now current, 2025-26). Not tied: names the live roster no longer lists (Chloë Singer-Smith, Lylah South, Madison Song and Kaitlyn Hagen on Main Beach 15 Elite Gino, emptied; Hannah Kapadia on IMUA 16 National Veronica; Ilene Cortina on IMUA 15 National Sina; Abbie Johnson on Main Beach 15 Power); and matches on another surname or a class far off, read as other players: Summit Shasta’s Isla Chung (Academy North 16 HP-1’s Isla Chang, 16s), Mid-Peninsula’s Naomi Nielson (ITVC’s Naomi Wilson), SF Christian’s Emely Mendoza (Diablo 16-1 Black’s Emily Mendoza, three classes off, an East Bay club), Washington’s Yingting Yu (Slainte’s Daisy Yu) and Cristo Rey JV’s Ashley Luna (Academy West’s Ashley Lung). Not tied either: Mills JV’s Bella Liang (class of 2029) on Red Rock 16 Christian, whose ‘Isabella Liang’ the club-people round of 2026-12-14 found on Saint Francis’ past MaxPreps rosters, class of 2028 (data/volleyball/club-people.json); Langley Vasallo’s and Arianna Khan’s club-person records, which that round had already placed at Nueva and Design Tech, were removed once their ties were made (pnpm build-players asks it of a club person who is a school player’s).",
     "Round of 2026-12-18 (owner's request to add the ties the weekly roster check, issue #371, still listed). After the round of 2026-12-16, pnpm compare-club-rosters:volleyball over the copy read 2026-12-16 still listed 5 exact-name matches and 8 under another form of the name that clubs.json did not cite, all 13 left out by that round. The rosters of the 7 it had left out because the live roster no longer listed the name were re-read on TM2Sign on 2026-12-18 (one request at a time, more than a second apart). Three are listed again and are tied: Ilene Cortina (Soledad) on IMUA 15 National Sina and Hannah Kapadia (Aptos, 'Hanna') on IMUA 16 National Veronica, 2026-27 rosters added to their IMUA ties, which now show those teams, current for 2026-27; and Monte Vista Christian's Abbie Johnson ('Abigail') on Main Beach 15 Power of the 2026 league, a new tie, medium, current for 2025-26. Main Beach 15 Elite Gino (2026-27) still lists nobody, so Chloë Singer-Smith, Lylah South, Madison Song and Kaitlyn Hagen stay untied until it lists players again. The six the round of 2026-12-16 read as other players (Isla Chung, Naomi Nielson, Emely Mendoza, Yingting Yu, Ashley Luna, Bella Liang) are unchanged: still not tied, and not yet in notSame.",
     "The 2026-12-18 NCSA round (README, the 2026-12-18 entry): each school's NCSA athlete list was read and matched against its rows, and 3 ties come from the dated Club Information lines of the newly linked pages, all high (the page names the school): Natalia Marchand-Fontanez (Branham JV) at Fusion Volleyball, current (“2026 Fusion CA (15-1 Power )”), and at MVVC, past (its sand program, 2025); Evelyn Tran (Piedmont Hills JV) at Fusion Volleyball, past (2025).",
-    "Round of 2026-12-18, the six other-form matches (owner's decision, by name): the round of 2026-12-16 had read all six as other players. Washington's Yingting Yu is the 'Daisy Yu' of Slainte 15-WHITE (2025-26): the owner cited her MaxPreps career page, and Washington's MaxPreps roster names her 'Yingting \"Daisy\" Yu'; a new tie, medium, current for 2025-26, rosterName 'Daisy Yu' (the live roster re-read the same day still lists her). The other five are ruled out in notSame: Bella Liang (Mills JV; Red Rock's 'Isabella Liang' is Saint Francis' class of 2028), Emely Mendoza (SF Christian; Diablo 16-1 Black's 'Emily Mendoza'), Isla Chung (Summit Shasta; Academy North 16 HP-1's 'Isla Chang'), Naomi Nielson (Mid-Peninsula; ITVC 16 Margaret's 'Naomi Wilson') and Ashley Luna (Cristo Rey San Jose JV; Academy West 14 HP-3's 'Ashley Lung'). pnpm compare-club-rosters:volleyball then lists no other-form match clubs.json does not cite; the four exact-name matches on Main Beach 15 Elite Gino wait for its roster to list players again."
+    "Round of 2026-12-18, the six other-form matches (owner's decision, by name): the round of 2026-12-16 had read all six as other players. Washington's Yingting Yu is the 'Daisy Yu' of Slainte 15-WHITE (2025-26): the owner cited her MaxPreps career page, and Washington's MaxPreps roster names her 'Yingting \"Daisy\" Yu'; a new tie, medium, current for 2025-26, rosterName 'Daisy Yu' (the live roster re-read the same day still lists her). The other five are ruled out in notSame: Bella Liang (Mills JV; Red Rock's 'Isabella Liang' is Saint Francis' class of 2028), Emely Mendoza (SF Christian; Diablo 16-1 Black's 'Emily Mendoza'), Isla Chung (Summit Shasta; Academy North 16 HP-1's 'Isla Chang'), Naomi Nielson (Mid-Peninsula; ITVC 16 Margaret's 'Naomi Wilson') and Ashley Luna (Cristo Rey San Jose JV; Academy West 14 HP-3's 'Ashley Lung'). pnpm compare-club-rosters:volleyball then lists no other-form match clubs.json does not cite; the four exact-name matches on Main Beach 15 Elite Gino wait for its roster to list players again.",
+    "Round of 2026-12-22 (README, the 2026-12-22 round): three new ties for two players and three changed. New: Sydney Elliott (Harbor) at Sand City (high, status unknown: the player's NCSA page dates it 2027); Holly Hamman (Harbor) at Sand Santa Cruz and, earlier, Main Beach (medium, from the league rosters, which spell the name Hamann). Changed: Cecile Novembre (Harbor) at Vision is high and dated 2026-12-18 (the Santa Cruz Sentinel names the school and the club); Evie Malone (Willow Glen) at Fusion is medium, since MaxPreps changed the roster grade and the page's class is now one year off; Chloe Schantz's (Santa Cruz) class at Main Beach now agrees. Not tied: Main Beach 15 Elite's live roster was empty that day."
   ],
   "clubs": [
     {
@@ -12954,7 +12955,7 @@
       "clubTeam": "17.1 Titanium",
       "status": "unknown",
       "asOf": null,
-      "confidence": "high",
+      "confidence": "medium",
       "sources": [
         {
           "url": "https://my.sportsrecruits.com/athlete/evie_malone2",
@@ -12962,10 +12963,11 @@
           "quote": "17.1 Titanium, Fusion Volleyball Girls",
           "statedSchool": "Willow Glen High School",
           "statedClassYear": 2027,
-          "sourceDate": null
+          "sourceDate": null,
+          "classYearDiffers": true
         }
       ],
-      "basis": "Her own SportsRecruits volleyball profile (The page names Willow Glen High School and class of 2027, which agrees with the roster.) lists the club (San Jose) in its CLUB/TEAMS block, as a roster the club itself keeps on SportsRecruits. Script-drawn content, read from the profile JSON in separate fetches that agree; the page gives no season or date, so the status is unknown."
+      "basis": "Her own SportsRecruits volleyball profile (The page names Willow Glen High School; its class of 2027 is one year off the class of 2028 the roster's grade 11 gives, since MaxPreps changed the grade from 12: medium for that, on the owner's word of 2026-12-14.) lists the club (San Jose) in its CLUB/TEAMS block, as a roster the club itself keeps on SportsRecruits. Script-drawn content, read from the profile JSON in separate fetches that agree; the page gives no season or date, so the status is unknown."
     },
     {
       "playerId": "p09b8daf44e",
@@ -28631,7 +28633,7 @@
     },
     {
       "playerId": "pee5e18d023",
-      "name": "Abigail MA",
+      "name": "Abigail Ma",
       "club": "red-rock-volleyball",
       "clubTeam": "Red Rock 15 Harley - Redwood City",
       "status": "current",
@@ -33124,7 +33126,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Main Beach 16 Elite (16s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Main Beach 16 Elite (16s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-22: the roster now shows grade 11 (class of 2028; MaxPreps' 12 is corrected by the Santa Cruz Sentinel's all-SCCAL list), which the 16s age group admits too."
     },
     {
       "playerId": "p939e745cb3",
@@ -33205,11 +33207,10 @@
           "quote": "Main Beach / Santa Cruz High Scholl / 2028",
           "statedSchool": "Santa Cruz High Scholl",
           "statedClassYear": 2028,
-          "sourceDate": null,
-          "classYearDiffers": true
+          "sourceDate": null
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2027 NCVA Girls Power League (the 2026-27 club season): Main Beach 17 Elite (17s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. Her own Prep Dig player page, SportsRecruits volleyball profile names the club and Santa Cruz High Scholl, and the club's league roster lists her (2025-26 Main Beach 16 Elite). She is on its list under that name.  The page gives the class of 2028, a year off the class of 2027 her school's roster grade gives; linked on the owner's word of 2026-12-14 that a class year one off is still the same player when the page names her school and club (its source is marked classYearDiffers). Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2027 NCVA Girls Power League (the 2026-27 club season): Main Beach 17 Elite (17s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. Her own Prep Dig player page, SportsRecruits volleyball profile names the club and Santa Cruz High Scholl, and the club's league roster lists her (2025-26 Main Beach 16 Elite). She is on its list under that name.  The page gives the class of 2028, a year off the class of 2027 her school's roster grade gives; linked on the owner's word of 2026-12-14 that a class year one off is still the same player when the page names her school and club (its source is marked classYearDiffers). Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice. 2026-12-22: the roster now shows grade 11 (class of 2028; MaxPreps' 12 is corrected by the Santa Cruz Sentinel's all-SCCAL list), so the page's class agrees and its source is no longer marked classYearDiffers."
     },
     {
       "playerId": "p2d66279ae1",
@@ -41707,7 +41708,7 @@
       "club": "vision-volleyball-club",
       "clubTeam": "Vision 17 Gold",
       "status": "current",
-      "asOf": "2025-26",
+      "asOf": "2026-12-18",
       "confidence": "high",
       "sources": [
         {
@@ -41733,9 +41734,17 @@
           "statedSchool": "Harbor",
           "statedClassYear": 2027,
           "sourceDate": null
+        },
+        {
+          "url": "https://www.santacruzsentinel.com/2026/12/18/harbor-outside-hitter-cecile-novembre-named-mvp-2026-all-sccal-girls-volleyball/",
+          "kind": "news",
+          "quote": "She’s in her second season playing for Vision Volleyball Club in San Jose.",
+          "statedSchool": "Harbor High",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-12-18"
         }
       ],
-      "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): Vision 17 Gold (17s; the class of 2027 its age group admits) lists 'Cecile Novembre', the row's name; her class of 2027 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. Her own pages (Hudl profile, Prep Dig player page) name Harbor High School and the class of 2027, and name this club, so the pages together name the player, the club and her high school: high confidence. Until this tie she was a club person (data/volleyball/club-people.json, pa99e6075dc, from the 2026-12-14 club round), as Harbor's lists named nobody; that record is now this one's (her id a former id). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+      "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): Vision 17 Gold (17s; the class of 2027 its age group admits) lists 'Cecile Novembre', the row's name; her class of 2027 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. Her own pages (Hudl profile, Prep Dig player page) name Harbor High School and the class of 2027, and name this club, so the pages together name the player, the club and her high school: high confidence. Until this tie she was a club person (data/volleyball/club-people.json, pa99e6075dc, from the 2026-12-14 club round), as Harbor's lists named nobody; that record is now this one's (her id a former id). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie). 2026-12-22: the Santa Cruz Sentinel's all-SCCAL story of 2026-12-18, which names the player, Harbor High and the senior year, says the player is in a second season with Vision: high, current, dated by the story."
     },
     {
       "playerId": "p6c97aa8f59",
@@ -41766,7 +41775,7 @@
       "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): SAND 18-Gold (18s; the classes of 2027 and 2028 its age group admits) lists 'Dylan Schutz', the row's name; her class of 2027 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. Her own pages (Hudl profile) name Harbor High School and the class of 2027, and name this club, so the pages together name the player, the club and her high school: high confidence. Until this tie she was a club person (data/volleyball/club-people.json, pf41f857af5, from the 2026-12-14 club round), as Harbor's lists named nobody; that record is now this one's (her id a former id). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
     },
     {
-      "playerId": "pbaafa5d2ca",
+      "playerId": "pcead1f4664",
       "name": "Elise Dawson",
       "club": "main-beach-volleyball-club",
       "clubTeam": "Main Beach 17 Elite",
@@ -41924,6 +41933,68 @@
         }
       ],
       "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): Main Beach 17 Elite (17s; the class of 2027 its age group admits) lists 'Sydney Elliott', the row's name; her class of 2027 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. Her own pages (Hudl profile) name Harbor High School and the class of 2027, and name this club, so the pages together name the player, the club and her high school: high confidence. Until this tie she was a club person (data/volleyball/club-people.json, p25943589bd, from the 2026-12-14 club round), as Harbor's lists named nobody; that record is now this one's (her id a former id). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "pc1afdc58db",
+      "name": "Sydney Elliott",
+      "club": "sand-city-volleyball-club",
+      "clubTeam": "18 GOLD",
+      "status": "unknown",
+      "asOf": "2027",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/santa-cruz/harbor-high-school1/sydney-elliott12",
+          "kind": "ncsa",
+          "quote": "2027 Sand City Volleyball (18 GOLD) 2026 Main Beach Volleyball (17 Elite)",
+          "statedSchool": "Harbor High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing."
+    },
+    {
+      "playerId": "pbe081a8f99",
+      "name": "Holly Hamman",
+      "club": "sand-santa-cruz-volleyball",
+      "clubTeam": "Sand Santa Cruz 17 Claire",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/272721/roster",
+          "kind": "league-roster",
+          "quote": "Sand Santa Cruz 17 Claire (17s) | Hamann, Holly",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27",
+          "rosterName": "Holly Hamann"
+        }
+      ],
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). 2027 NCVA Girls Power League (the 2026-27 club season): Sand Santa Cruz 17 Claire (17s; the classes of 2027 and 2028 its age group admits) lists 'Holly Hamann', one letter from the row's 'Holly Hamman' (Harbor's list, the team's own Hudl roster); the row's class of 2028 is one of them. Its other players include Santa Cruz High's Ella Godsy, and no other tracked school has a Holly of either spelling. Read from the kept copy (data/volleyball/club-rosters.json) and twice on the live roster, 2026-12-22."
+    },
+    {
+      "playerId": "pbe081a8f99",
+      "name": "Holly Hamman",
+      "club": "main-beach-volleyball-club",
+      "clubTeam": "Main Beach 16 Power",
+      "status": "past",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246778/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 16 Power (16s) | Hamann, Holly",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Holly Hamann"
+        }
+      ],
+      "basis": "A league roster alone, which names no school: medium confidence (the league-roster rule, README \"Club rosters in the other sports\"). 2026 NCVA Girls Power League (the 2025-26 club season): Main Beach 16 Power (16s; the classes of 2027 and 2028 its age group admits) lists 'Holly Hamann', one letter from the row's 'Holly Hamman'; Aptos' Kaia Harrah is on the same roster. The 2026-27 roster has the player at Sand Santa Cruz (the other tie), so past. Read from the kept copy and on the live roster, 2026-12-22."
     }
   ],
   "notSame": [

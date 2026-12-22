@@ -151,7 +151,7 @@ export function TeamJvRoster({ view }: { view: TeamJvRosterView }) {
             <p className="mt-1 mb-0">
               Profile links go to {level} players&rsquo; own recruiting pages on {listWords(view.profilePlatforms)},
               each matched to a player here by name, sport, and school or class year. No one has searched
-              for {level} players&rsquo; pages, so most players with a profile have no link.
+              for {level} players one by one, so a player with no link may still have a profile.
             </p>
           )
         ) : null}

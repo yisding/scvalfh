@@ -1,6 +1,6 @@
 {
   "builtBy": "Merged on 2026-11-26 from each build's data/<sport>/commits.json (each round as `rounds` records it), by person (data/players.json id). A college two files held is one record, with both files' programs and sources; a commitment two files held (Katarina Smith's, in field hockey and soccer) is one, the better-sourced record with the other's sources added.",
-  "capturedAt": "2026-12-19",
+  "capturedAt": "2026-12-22",
   "notes": [
     "Each person's college commitment, in any sport, under the person's registry id (data/players.json): a person has at most one. A build shows the commitments of the people on its varsity rosters this season, found through data/<sport>/player-index.json, so a two-sport player's commitment is on both builds' pages and stays with her from season to season.",
     "The research rules are each round's (`rounds`, README \"College commitments\"): official sources only, social media only as an official account's post, every commitment checked twice. `pnpm build-players` keeps the file keyed (an id the registry retires is rewritten to the one that stays, `name` to the official name); nothing else in it is ever written by a script."
@@ -34,7 +34,7 @@
     },
     "soccer": {
       "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15), on 2026-12-05 over Saint Francis’s list (README, \"Girls soccer and boys basketball: recruiting\"), and one commitment added on 2026-12-06 from a school's own article read for a club tie, and a round on 2026-12-12 over every soccer row after MaxPreps' refresh of 2026-12-11. A round on 2026-12-13 over every row of all four builds (README \"College commitments\", DATA-SOURCES §1.15). A round on 2026-12-19 over the 15 teams rated highest by Elo (README, \"Girls soccer and boys basketball: recruiting\", the 2026-12-19 entry), with St. Ignatius' players' own SportsRecruits pages and Aptos' list put together that day. One commitment added on 2026-12-19 from a player's own TopDrawerSoccer page, which the owner confirmed with the school paper's article (Leah McDowell, Sequoia, to Loyola Marymount).",
-      "capturedAt": "2026-12-19",
+      "capturedAt": "2026-12-22",
       "notes": [
         "Players on the tracked girls varsity soccer rosters a public page says have committed to, or signed with, a college team, in soccer or any other sport. The rules are field hockey's (README, \"College commitments\"): the page names the player, the college and the sport, and either names her high school or gives the roster's class year with a hometown in the school's own area (a row with no grade needs the school, with one exception below); offers, interests, visits and camps are not commitments; a social-media post counts only from an official college, school or club account (none is cited here).",
         "22 commitments: 19 soccer, 1 field hockey, 1 softball, 1 track and field; 1 signed; 9 high, 13 medium (counted 2026-11-25). Allison Park's (Illinois) is signed: the college's own signing release names her with her high school. Isabella Cain's row on Los Gatos' roster has no grade: her sources (TopDrawerSoccer) give class of 2028 and Los Gatos as her hometown but name no school, so her commitment is medium confidence. Kat Smith's is a field hockey commitment (Ithaca), on her soccer roster row.",
@@ -46,7 +46,8 @@
         "2026-12-05, Saint Francis (Mountain View): the 21 players its team Instagram listed for 2026-27 (MaxPreps lists nobody), each searched on PrepSoccer, SoccerWire, TopDrawerSoccer, NCSA, SportsRecruits, Hudl, MVLA's, Bay Area Surf's and De Anza Force's commitment pages and the web. Seven commitments, all soccer: six high, Mehr Khera (Pittsburgh), Anneliese Braun, Tori Williams and Kiyomi Yoshimura (Texas), Sophia Malloy (Colorado), Lynn Byun (Arizona State); and one medium, Sophie McCarthy (Loyola Marymount). McCarthy's was left out of the first pass, when only her unclaimed PrepSoccer page stated it; the owner then pointed to MVLA's Facebook post, and the same post on MVLA's own commitments page (its #mvlacommits feed, page 2, dated 2025-11-04) ties it to her through her club team, so it was added that day (LMU's soccer program added to its college record).",
         "2026-12-06, Sacred Heart Cathedral: Francesca Johnson to Duke, high, added at the owner's request. The school's own article (shcathletics.com, 2026-02-12, 'Johnson '27 Commits to Duke') was read that day for her Bay Area Surf club tie (data/soccer/clubs.json); her claimed PrepSoccer page (school, class of 2027, 'Duke Committed on08/30/2025') and SoccerWire's player page agree. Duke's record is new (Division I, Atlantic Coast Conference, from NCAA.com's school page and the ACC's 2026 women's soccer standings; goduke.com and the NCAA directory answered HTTP 403 and were not read). Not a round: nobody else on the rosters posted since 2026-12-03 was searched for a commitment that day.",
         "2026-12-12, a round over every soccer row after MaxPreps' roster refresh of 2026-12-11: TopDrawerSoccer's California commitment search (2027 227 players, 2028 129, none for 2029 and 2030) and its roundups, SoccerWire's October and November 2026 lists (December's not yet posted), PrepSoccer's California list (174) and claimed player pages, Sacred Heart Cathedral's Early Signing Day story, twelve clubs' home and college pages (none named a player not already in the file), and the players' own SportsRecruits pages from an address probe. Every quote was read twice in separate fetches. Added four, all high: Billie McCann (Hillsdale) to Louisville and Kenna Owen (Burlingame) to Columbia, juniors whose claimed PrepSoccer pages and PrepSoccer's California list name the school, with TopDrawerSoccer's roundups and profiles agreeing; Alice Forster (Sacred Heart Cathedral) to Northern Colorado, signed, from the school's own Early Signing Day story of 2026-12-04 (Northern Colorado's record is new: NCAA Division I, Big Sky Conference); and Kelilah Spirn (Lowell) to UC Santa Cruz, from her own SportsRecruits page, which names Lowell (UC Santa Cruz's record is new: Division III, Coast-to-Coast Athletic Conference). Francesca Johnson's Duke commitment is now signed, on the same Sacred Heart Cathedral story. Left out again: Sophia Norton (Piedmont Hills) to Cincinnati: her claimed PrepSoccer page still shows 'Cincinnati Committed' and PrepSoccer's California list now carries the entry dated 12/10/26, but TopDrawerSoccer no longer shows it and Cincinnati's own signing release of 2026-11-11 names three other players, so the commitment may have lapsed; for the owner.",
-        "Round of 2026-12-13, all four sports: two new commitments and one change on soccer rows. Sophia Norton (Piedmont Hills, class of 2027) to Cincinnati (her own claimed PrepSoccer page and PrepSoccer's California list, 12/10/26; high). Sabina Sutaria (Menlo School, class of 2027) signed with UC Irvine in water polo (UC Irvine's release of Nov 23, 2026 and Menlo School's story of Nov 11; high). Delaney Kumer (Carlmont) is now signed with UC Davis and high: UC Davis' release of Dec 11, 2026 lists her among its signees with Carlmont HS. Not restored: Zuri Brandt's Washington commitment (removed 2026-11-25), as MaxPreps' Mitty roster still does not list her. Read, matched against every row of all four builds (11,357 varsity and JV rows): SportsRecruits' commits feed whole (program ids 1 to 3,800; 88,891 records on 1,464 programs, 14,548 of the class of 2027 or later; every name-and-class match's profile opened, all but two out-of-state namesakes); every linked recruiting page re-read (599 SportsRecruits, 600 NCSA, 65 Prep Hoops, 51 PrepSoccer, 53 MAX Field Hockey, 17 FieldLevel); the field hockey, volleyball, lacrosse, softball, water polo and track lists and clubs' commitment pages; TopDrawerSoccer, SoccerWire and PrepSoccer; Prep Hoops, Prep Redzone, VerbalCommits, On3/Rivals' California rankings and Prep Baseball Report; 27,662 stories of Nov 25 to Dec 13 on 904 Sidearm college hosts and 2,727 on 43 others (about 1,370 signing stories opened); 86 local and student papers' sites and about 30 schools' news pages. docs/DATA-SOURCES.md §1.15 says what was not read."
+        "Round of 2026-12-13, all four sports: two new commitments and one change on soccer rows. Sophia Norton (Piedmont Hills, class of 2027) to Cincinnati (her own claimed PrepSoccer page and PrepSoccer's California list, 12/10/26; high). Sabina Sutaria (Menlo School, class of 2027) signed with UC Irvine in water polo (UC Irvine's release of Nov 23, 2026 and Menlo School's story of Nov 11; high). Delaney Kumer (Carlmont) is now signed with UC Davis and high: UC Davis' release of Dec 11, 2026 lists her among its signees with Carlmont HS. Not restored: Zuri Brandt's Washington commitment (removed 2026-11-25), as MaxPreps' Mitty roster still does not list her. Read, matched against every row of all four builds (11,357 varsity and JV rows): SportsRecruits' commits feed whole (program ids 1 to 3,800; 88,891 records on 1,464 programs, 14,548 of the class of 2027 or later; every name-and-class match's profile opened, all but two out-of-state namesakes); every linked recruiting page re-read (599 SportsRecruits, 600 NCSA, 65 Prep Hoops, 51 PrepSoccer, 53 MAX Field Hockey, 17 FieldLevel); the field hockey, volleyball, lacrosse, softball, water polo and track lists and clubs' commitment pages; TopDrawerSoccer, SoccerWire and PrepSoccer; Prep Hoops, Prep Redzone, VerbalCommits, On3/Rivals' California rankings and Prep Baseball Report; 27,662 stories of Nov 25 to Dec 13 on 904 Sidearm college hosts and 2,727 on 43 others (about 1,370 signing stories opened); 86 local and student papers' sites and about 30 schools' news pages. docs/DATA-SOURCES.md §1.15 says what was not read.",
+        "2026-12-22: Lila Latta (Carlmont, class of 2027) to Bryn Mawr, soccer, high, from the player's own SportsRecruits page (commitment created 2026-12-20). Bryn Mawr's record gains its soccer program. Read that day: every linked SportsRecruits page of the classes of 2027 and 2028 and of no class (433; one did not answer), the linked TopDrawerSoccer, Prep Hoops, PrepSoccer and SoccerWire pages (167), and twelve public commitment lists, matched against every row of the four builds; nothing else was new. A Harbor volleyball senior's commitment, left out while Harbor had no roster, is still left out: a news story of 2026-12-18 says it no longer stands."
       ]
     },
     "basketball": {
@@ -285,6 +286,12 @@
           "division": "ncaa-d3",
           "conference": "Centennial Conference",
           "url": "https://gobrynmawr.com/sports/womens-basketball"
+        },
+        {
+          "sport": "soccer",
+          "division": "ncaa-d3",
+          "conference": "Centennial Conference",
+          "url": "https://gobrynmawr.com/sports/womens-soccer"
         }
       ],
       "sources": [
@@ -299,9 +306,17 @@
         {
           "url": "https://centennial.org/standings.aspx?path=wbball",
           "what": "The Centennial Conference's own 2025-26 Women's Basketball Standings list Bryn Mawr, so the conference is confirmed from the conference's site."
+        },
+        {
+          "url": "https://gobrynmawr.com/sports/womens-soccer",
+          "what": "Bryn Mawr athletics women's soccer page (HTTP 200, read 2026-12-22); the college's teams play in the Centennial Conference, NCAA Division III, as for basketball."
+        },
+        {
+          "url": "https://centennial.org/standings.aspx?path=wsoc",
+          "what": "The Centennial Conference's own women's soccer standings list Bryn Mawr (read 2026-12-22)."
         }
       ],
-      "checkedOn": "2026-10-04"
+      "checkedOn": "2026-12-22"
     },
     {
       "slug": "bucknell",
@@ -6508,6 +6523,26 @@
         }
       ],
       "basis": "The Raven Report, Sequoia High School's student news site (Eamon Aldous, November 30, 2026), says Sequoia junior Leah McDowell, the girls varsity team's captain and a midfielder, committed to Loyola Marymount University for soccer on September 20, 2026, and names her club, De Anza Force; a junior is the roster's grade 11. Her TopDrawerSoccer page (class of 2028, De Anza Force SC, linked as likely hers on 2026-12-19) gives Loyola Marymount too. Found on that page in the 2026-12-19 TopDrawerSoccer round and confirmed by the owner with the article the same day; both read 2026-12-19. LMU is NCAA Division I (West Coast Conference)."
+    },
+    {
+      "playerId": "pc443725bd0",
+      "name": "Lila Latta",
+      "college": "bryn-mawr",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-12-20",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/lila_latta",
+          "kind": "sportsrecruits",
+          "quote": "Lila Latta … 2027 … Belmont, CA … 09 GA, Silicon Valley Soccer Academy … Carlmont High School Belmont, CA; profile data: \"commitmentCollegeName\":\"Bryn Mawr College\"",
+          "statedSchool": "Carlmont High School",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-12-20"
+        }
+      ],
+      "basis": "The player's own SportsRecruits soccer profile (already linked in data/player-accounts.json) names Carlmont High School, Belmont, class of 2027, and the commitment to Bryn Mawr College (commitment record created 2026-12-20; the page's data files the program under the Centennial Conference, and calls it Division I, which is its error: Bryn Mawr is Division III). Club Silicon Valley Soccer Academy agrees with clubs.json. Found by the 2026-12-22 re-read of every linked SportsRecruits page of the classes of 2027 and 2028; read three times in separate fetches that day, agreeing."
     }
   ]
 }

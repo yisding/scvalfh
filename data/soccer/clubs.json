@@ -43,7 +43,8 @@
     "The 2026-12-18 club reverse search (README, the 2026-12-18 club entry): the 28 roster matches compare-club-rosters held back with an untied club were searched for each player's school; none is tied, every page found naming another school (Mitty, Burlingame, Saint Francis, Pioneer, the Urban School) or none (Stella Yerena and Ally Solano agree on name and class alone).",
     "The follow-up of 2026-12-18 (README, the 2026-12-18 club entry): on the owner's report, with her own Instagram profile, which verifies but is not cited, Stella Yerena (Monte Vista Christian) is tied to Santa Cruz United and Almaden FC, high; and, by the same pattern on the owner's word to use best judgment, Ally Solano (Hollister) to the same two clubs, medium; and Rancho San Juan's Kaylee Hernandez to El Camino FC Salinas, medium (the club in her school's city; the other row of the name is Gunn's JV, 70 miles away). Extended web searches confirmed that others stand (Genesis Burgos Hernandez is Kehillah's; Alessandra Huerta is a Half Moon Bay freshman, not of the G2008/09 team). The other soccer cases the reverse search left out stand: each page found names another school, or the class or name disagrees by more than a year or a form.",
     "1974 Newark FC, 2026-12-19 (owner's request, and the owner gave its site, newarksoccer.org): a record written from the club's own site (Newark, East Bay; since 1974; Girls Academy and NorCal Premier girls teams), its GotSport club id 13073 mapped in club-rosters.json. Four ties followed: Averie Sui (Sacred Heart Prep; her PrepSoccer page names the club, high, the GA 09/10 roster that also lists her at Silicon Valley SA settled by it), Dhiaan Plaha (Santa Clara; her NCSA page's 2026 line, high) and, by the league-roster rule on GA 10/11 alone (medium), Tsehai Melendez (Santa Clara) and Tatum Hadfield (Valley Christian). Not linked: Bella Torres (GA 08/09), a name at Capuchino and Soledad; Nayelli Sanchez (Cristo Rey San Jose, GA 08/09), class year differs.",
-    "Aptos, 2026-12-19 (its list put together that day, README): ten ties, from pnpm compare-club-rosters over the kept copy and the players' own pages: Isabella Hartnett at De Anza Force (high: her SportsRecruits page and the Santa Cruz Sentinel name the school and the club), Scarlett Stateler at Monterey Surf, Ava Marcus at Pajaro Valley (PV United), Tayanna Bonilla and Emilie Santiago at Almaden FC (its GA teams on Hudl), and Aubrie Ford, Pierce Culbertson, Aria Slawinski (class year one off), Amilia Federman ('Amelia') and Kate Deteso ('Kathleen') at Santa Cruz United, all medium. Not tied: Emilie Santiago's 'Santiago-Merino' rows on three GotSport lists. 1974 Newark FC, the same day (the owner asked for other players on its rosters): its girls teams on GotSport Rankings (15 found; the GA, ORANGE and BLACK teams of high school age read from the members API, 55 names), Hudl (four girls teams, empty), PrepSoccer's program page (three players, none tracked), its own site (no rosters) and web searches: no new tie. The near-misses stand apart: Monterey's Kylee Williams (GA 09/10's Kyla Williams, another spelling, 80 miles away), the freshman Kayla Perezes of Half Moon Bay and Monterey (GA 08/09's Kayla Perez-Soriano), and Cristo Rey San Jose's Nayelli Sanchez, whose namesake on GA 08/09 goes to Vallejo High (the owner, 2026-12-19)."
+    "Aptos, 2026-12-19 (its list put together that day, README): ten ties, from pnpm compare-club-rosters over the kept copy and the players' own pages: Isabella Hartnett at De Anza Force (high: her SportsRecruits page and the Santa Cruz Sentinel name the school and the club), Scarlett Stateler at Monterey Surf, Ava Marcus at Pajaro Valley (PV United), Tayanna Bonilla and Emilie Santiago at Almaden FC (its GA teams on Hudl), and Aubrie Ford, Pierce Culbertson, Aria Slawinski (class year one off), Amilia Federman ('Amelia') and Kate Deteso ('Kathleen') at Santa Cruz United, all medium. Not tied: Emilie Santiago's 'Santiago-Merino' rows on three GotSport lists. 1974 Newark FC, the same day (the owner asked for other players on its rosters): its girls teams on GotSport Rankings (15 found; the GA, ORANGE and BLACK teams of high school age read from the members API, 55 names), Hudl (four girls teams, empty), PrepSoccer's program page (three players, none tracked), its own site (no rosters) and web searches: no new tie. The near-misses stand apart: Monterey's Kylee Williams (GA 09/10's Kyla Williams, another spelling, 80 miles away), the freshman Kayla Perezes of Half Moon Bay and Monterey (GA 08/09's Kayla Perez-Soriano), and Cristo Rey San Jose's Nayelli Sanchez, whose namesake on GA 08/09 goes to Vallejo High (the owner, 2026-12-19).",
+    "Round of 2026-12-22 (README, the 2026-12-22 round): four new ties and one raised, each source read twice. New: Sophia Forbus (Harbor) at Santa Cruz United (medium, the league's own 2026-27 roster); Amelia Sinphanich (St. Ignatius) earlier at De Anza Force (high, the player's NCSA page); Makena Reeves (Lincoln, San Francisco) at SF United and Lizete Quintero (San Jose) at North Valley Youth Soccer League (medium: each NCSA page names a look-alike school and is linked as likely the player's). Raised to high: Ava Abadou (St. Ignatius) at MVLA. Clubs on the pages with no record, so not tied: SF Nighthawks, IMG Academy, Santa Rosa United, Juventus Sport Club."
   ],
   "clubs": [
     {
@@ -10570,7 +10571,7 @@
     },
     {
       "playerId": "p13e00c0cc5",
-      "name": "Addison Obrien",
+      "name": "Addison O'Brien",
       "club": "de-anza-force",
       "clubTeam": "Force (CA) ECNL G2009/10",
       "status": "current",
@@ -23515,7 +23516,7 @@
       "clubTeam": "MVLA ECNL RL G2009/10",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/24895/40777",
@@ -23524,9 +23525,17 @@
           "statedSchool": null,
           "statedClassYear": 2028,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/st-ignatius-college-preparatory1/ava-abadou",
+          "kind": "ncsa",
+          "quote": "2026 MVLA 10G ECNL-RL (ECNL-RL)",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2028,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL RL Girls Golden State 2026-27: MVLA ECNL RL G2009/10 (class year 2028, First Team Player) lists 'Ava Abadou'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "ECNL RL Girls Golden State 2026-27: MVLA ECNL RL G2009/10 (class year 2028, First Team Player) lists 'Ava Abadou'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day. 2026-12-22: the player's own NCSA page, which names St. Ignatius and the class of 2028, lists the club for 2026, so the tie is high. It also lists SF Nighthawks (2026), a club with no record, so not tied."
     },
     {
       "playerId": "p31ec74fad1",
@@ -25059,6 +25068,86 @@
         }
       ],
       "basis": "The club's roster on GotSport Rankings (NorCal N1 League 2026-27 on GotSport Rankings: N1 G2010/11 Madrid (CA) (born 2010/2011; the page gives no class year or date)) lists a player of this name; under the league-roster rule's birth-year tier (lib/players/club-rosters.ts) the class of 2029 is one those birth years admit. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Los Altos, in the South Bay). Medium. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data GotSport's roster page loads, its members API). She is on Sequoia's JV list, so the tie is served on her JV row."
+    },
+    {
+      "playerId": "p4717ab0f7a",
+      "name": "Makena Reeves",
+      "club": "sf-united-fc",
+      "clubTeam": "ECNL RL",
+      "status": "unknown",
+      "asOf": "2025",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/abraham-lincoln-high-school8/makena-reeves",
+          "kind": "ncsa",
+          "quote": "2025 SF United FC (ECNL RL) 2024 IMG Academy (U15 Elite) Starting Striker 2024 SF United FC (NPL)",
+          "statedSchool": "Abraham Lincoln High School (San Jose; the player's is San Francisco's, see the account's note)",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the look-alike Lincoln in San Jose and is linked as likely the player's (the account's note says why; medium for that); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing. No record, so not tied: IMG Academy."
+    },
+    {
+      "playerId": "pc2d5536ac2",
+      "name": "Lizete Quintero",
+      "club": "north-valley-youth-soccer-league",
+      "clubTeam": "U17 silver",
+      "status": "current",
+      "asOf": "2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/san-jose-community-high-school/lizete-quintero",
+          "kind": "ncsa",
+          "quote": "2026 North Valley United (U17 silver )",
+          "statedSchool": "San Jose Community High School (the look-alike of San Jose High School)",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the look-alike San Jose Community High School and is linked as likely the player's (the account's note says why; medium for that); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing."
+    },
+    {
+      "playerId": "p3d87d5d5d4",
+      "name": "Amelia Isabella Sinphanich",
+      "club": "de-anza-force",
+      "clubTeam": "ECNL RL",
+      "status": "past",
+      "asOf": "2025",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/st-ignatius-college-preparatory1/amelia-sinphanich",
+          "kind": "ncsa",
+          "quote": "2025 De Anza Force (ECNL RL)",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing. The league's 2026-27 roster has the player at Los Gatos United (the player's other tie), so this one is past."
+    },
+    {
+      "playerId": "pbc9996e42e",
+      "name": "Sophia Forbus",
+      "club": "santa-cruz-united-fc",
+      "clubTeam": "Santa Cruz United FC ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/104960/41211",
+          "kind": "league-roster",
+          "quote": "Santa Cruz United FC ECNL RL G2010/11 | Forbus, Sophia | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: Santa Cruz United FC ECNL RL G2010/11) lists a player of this name with class year 2029, which agrees with the roster grade. No page names the school: the match rests on the name, the class year and the club's location (Santa Cruz, Harbor's own city). The name is on one tracked school's rosters and, at that class year, on one club's rosters in the leagues kept. Medium. Read from the kept copy (data/soccer/club-rosters.json) and again in the data the live team page loads, 2026-12-22."
     }
   ],
   "notSame": [
