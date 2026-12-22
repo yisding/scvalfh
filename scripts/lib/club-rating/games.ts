@@ -4,7 +4,7 @@
  *
  * - A game counts only with a score and two teams. A level score is a draw, whatever shoot-out followed (§50, §51.4).
  * - A live file must hold the tournament its entry names, so next year's festival never stands in for this year's.
- * - An exhibition game in a live file is skipped.
+ * - An exhibition game in a live file is skipped, and so is a league's friendly (§68.3).
  */
 
 import { readFileSync } from 'node:fs';
@@ -13,13 +13,14 @@ import path from 'node:path';
 import { FestivalFileSchema } from '../../../lib/festival/festival-schema';
 import { PastEditionSchema, type PastEdition } from '../../../lib/past-results/schema';
 import { RANKING_RESULTS_DIR } from '../../../lib/past-results/ranking-results';
-import { RATED_EVENTS, seasonOf, type RatedEvent, type RatedEventRole, type RatingAge } from './events';
+import { RATED_EVENTS, seasonOf, type RatedEvent, type RatedEventRole, type GameAge } from './events';
 
 export interface RatedGame {
   event: string;
   role: RatedEventRole;
   season: string;
-  age: RatingAge;
+  /** Its age group, or `open` (lib/club-rating/rated-events.ts GAME_AGES, §68.2). */
+  age: GameAge;
   /** YYYY-MM-DD. */
   date: string;
   /** The two teams' names as the source prints them. */
@@ -46,7 +47,7 @@ function archivedGames(edition: PastEdition, ev: RatedEvent): RatedGame[] {
     const names = new Map(division.teams.map((t) => [t.key, t.name]));
     for (const g of division.games) {
       const [a, b] = g.sides;
-      if (!g.score || !a.team || !b.team) continue;
+      if (!g.score || !a.team || !b.team || g.label === 'Friendly') continue;
       const date = g.date ?? edition.start;
       out.push({
         event: ev.id,
@@ -69,7 +70,7 @@ function liveGames(root: string, ev: RatedEvent): RatedGame[] {
   if (file.tournament.id !== live.tournamentId) {
     throw new Error(`club rating: ${live.file} holds tournament ${file.tournament.id}, not ${ev.id}'s ${live.tournamentId}`);
   }
-  const ages = new Map<number, RatingAge>();
+  const ages = new Map<number, GameAge>();
   const seen = new Set<string>();
   for (const d of file.divisions) {
     const age = ev.divisions[d.name];

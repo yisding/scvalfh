@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-21",
+  "checkedOn": "2026-12-22",
   "sources": [
     {
       "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351947/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Rankings_-_December_2026.pdf",
@@ -503,7 +503,8 @@
         "Blue Star"
       ],
       "match": [
-        "blue star"
+        "blue star",
+        "blue stars"
       ],
       "region": "Medford, N.J.",
       "website": "https://www.bluestarfieldhockey.com/",
@@ -528,8 +529,13 @@
         {
           "url": "https://www.bluestarfieldhockey.com/",
           "quote": "Official Site of Blue Star Field Hockey"
+        },
+        {
+          "url": "https://jph.altiusrt.com/competitions/222",
+          "quote": "2025 Region 6: New Jersey U16 JPOL … Blue Stars"
         }
-      ]
+      ],
+      "note": "Junior Premier Hockey prints it \"Blue Stars\", in its New Jersey region; USA Field Hockey lists no other New Jersey club of the name."
     },
     {
       "slug": "blue-stripe",
@@ -929,7 +935,8 @@
         "Colorado Bears"
       ],
       "match": [
-        "colorado bears"
+        "colorado bears",
+        "co bears"
       ],
       "region": "Denver and Boulder, Colo.",
       "website": "https://coloradobears.com/",
@@ -946,6 +953,10 @@
         {
           "url": "https://coloradobears.com/",
           "quote": "Shooting Star Easter Tournament Concludes"
+        },
+        {
+          "url": "https://tourneymachine.com/Public/Results/Division.aspx?IDTournament=h202412151542386269632aafbbac140&IDDivision=h2024121517325386335e05ea1b42048",
+          "quote": "CO Bears U16 … CO Bears U19"
         }
       ]
     },
@@ -1006,7 +1017,8 @@
       "name": "Cross River Combo",
       "state": "NY",
       "match": [
-        "cross river combo"
+        "cross river combo",
+        "cross-river combo"
       ],
       "region": "New Paltz, N.Y.",
       "website": "https://sites.google.com/view/crossrivercombo/home",
@@ -1027,6 +1039,10 @@
         {
           "url": "https://sites.google.com/view/crossrivercombo/home",
           "quote": "Located in New Paltz, New York, the Cross River Combo Field Hockey Club reaches participants from 1st grade to Adult. The club offers opportunities for recreation, development, and showcasing at college recruitment tournaments."
+        },
+        {
+          "url": "https://jph.altiusrt.com/competitions/232",
+          "quote": "2025 Region 1-4: New England/New York U19 JPOL … Cross-River Combo"
         }
       ]
     },
@@ -2578,9 +2594,16 @@
       "slug": "lions-cub-club",
       "name": "Lions Cub Club",
       "match": [
-        "lions cub club"
+        "lions cub club",
+        "lion cub club"
       ],
-      "note": "No state: USA Field Hockey’s 2024-25 U-19 site assignments list it as a club at the United Sports Training Center (Downingtown, Pa.), and no other page was found."
+      "note": "No state: USA Field Hockey’s 2024-25 U-19 site assignments list it as a club at the United Sports Training Center (Downingtown, Pa.), and no other page was found.",
+      "evidence": [
+        {
+          "url": "https://tourneymachine.com/Public/Results/Division.aspx?IDTournament=h202412151542386269632aafbbac140&IDDivision=h2024121517325386335e05ea1b42048",
+          "quote": "Lion Cub Club"
+        }
+      ]
     },
     {
       "slug": "live-oak",
@@ -2746,8 +2769,16 @@
         "Majestx"
       ],
       "match": [
-        "majestx"
-      ]
+        "majestx",
+        "majestyx"
+      ],
+      "evidence": [
+        {
+          "url": "https://jph.altiusrt.com/competitions/225",
+          "quote": "2025 Region 7: Chesapeake U19 JPOL … Majestyx Field Hockey Club_B"
+        }
+      ],
+      "note": "Junior Premier Hockey prints it \"Majestyx\", in its Chesapeake region (Maryland, Virginia and D.C. clubs)."
     },
     {
       "slug": "marabona",
@@ -3053,7 +3084,8 @@
       "name": "New Jersey Spartans FHC",
       "state": "NJ",
       "match": [
-        "new jersey spartans"
+        "new jersey spartans",
+        "nj spartans"
       ],
       "region": "Basking Ridge, N.J.",
       "website": "https://njspartansfieldhockey.teamsnapsites.com/",
@@ -3061,6 +3093,10 @@
         {
           "url": "https://njspartansfieldhockey.teamsnapsites.com/?p=36",
           "quote": "NJ Spartans is a field hockey club for all ages based out of Basking Ridge, NJ"
+        },
+        {
+          "url": "https://tourneymachine.com/Public/Results/Division.aspx?IDTournament=h202412151542386269632aafbbac140&IDDivision=h2024121517325386335e05ea1b42048",
+          "quote": "NJ Spartans"
         }
       ]
     },
@@ -3890,7 +3926,8 @@
         "PowerHouse"
       ],
       "match": [
-        "powerhouse"
+        "powerhouse",
+        "power house"
       ],
       "region": "Wayne, Pa.",
       "website": "https://powerhousefieldhockey.com",
@@ -3911,8 +3948,13 @@
         {
           "url": "https://sportsrecruits.com/organization/powerhousefieldhockeyclub",
           "quote": "Location: Wayne, Pennsylvania"
+        },
+        {
+          "url": "https://jph.altiusrt.com/competitions/223",
+          "quote": "2025 Region 5: Pennsylvania U19 JPOL … Power House FH"
         }
-      ]
+      ],
+      "note": "Junior Premier Hockey prints it \"Power House FH\", in its Pennsylvania region."
     },
     {
       "slug": "ppa",
@@ -5786,7 +5828,8 @@
       ],
       "match": [
         "nova field hockey xtreme",
-        "xtreme"
+        "xtreme",
+        "nova fh xtreme"
       ],
       "region": "Virginia",
       "website": "https://novafieldhockeyxtreme.com/",
@@ -5802,6 +5845,10 @@
         {
           "url": "https://novafieldhockeyxtreme.com/",
           "quote": "NoVa Xtreme offers programs for all levels of play."
+        },
+        {
+          "url": "https://jph.altiusrt.com/competitions/228",
+          "quote": "2025 Region 8: South U16 JPOL … NoVa FH Xtreme"
         }
       ]
     }
@@ -6237,6 +6284,51 @@
         "nitq-collegeville-2025"
       ],
       "note": "Not Typhoon Elite (Va.), which USA Field Hockey’s 2024-25 U-19 site assignments send to North Lake alone: they give Norlanco Stix two teams at Ursinus, and \"Tsunami\" is the other."
+    },
+    {
+      "name": "STYX",
+      "club": null,
+      "note": "Winter Escape 2026: as \"STYX 16\"."
+    },
+    {
+      "name": "TEAM YOLO 1",
+      "club": null,
+      "note": "Winter Escape 2026: no page says whose."
+    },
+    {
+      "name": "TEAM YOLO 2",
+      "club": null,
+      "note": "Winter Escape 2026: as \"TEAM YOLO 1\"."
+    },
+    {
+      "name": "NorCal Badgers",
+      "club": "norcal-impact",
+      "note": "Winter Escape 2025: the Badgers are a NorCal Impact team (\"Impact - Badgers\", data/field-hockey/clubs.json), as NorCal Wolves is."
+    },
+    {
+      "name": "Rise U16",
+      "club": null,
+      "note": "Winter Escape 2025: as \"Rise U19\"."
+    },
+    {
+      "name": "STYX Green",
+      "club": null,
+      "note": "Winter Escape 2025: as \"STYX 16\"."
+    },
+    {
+      "name": "STYX White",
+      "club": null,
+      "note": "Winter Escape 2025: as \"STYX 16\"."
+    },
+    {
+      "name": "NFHCA House Team 1",
+      "club": null,
+      "note": "Winter Escape 2025: the organizer’s own team, no club’s."
+    },
+    {
+      "name": "NFHCA House Team 2",
+      "club": null,
+      "note": "Winter Escape 2025: as \"NFHCA House Team 1\"."
     }
   ],
   "events": {

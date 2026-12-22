@@ -14,7 +14,7 @@
 
 import { clubDisplayName, getClub } from '../../lib/players/clubs';
 import { CLUB_REGION_SITE_REGION } from '../../lib/players/clubs-schema';
-import { dateSpan, ordinal, shortDate } from '../../lib/format';
+import { dateSpan, dateWithYear, ordinal, shortDate } from '../../lib/format';
 import type { PastDivision, PastEdition, PastGame, PastMissingEvent, PastPoolRow, PastRegion, PastTeam } from '../../lib/past-results/past-results';
 import { teamClubSlugs } from '../../lib/past-results/schema';
 import type { RegionId } from '../../lib/types';
@@ -43,9 +43,21 @@ export function teamHref(e: Pick<PastEdition, 'id' | 'series'>, d: Pick<PastDivi
   return `${divisionHref(e, d)}#${teamAnchor(t)}`;
 }
 
-/** 'Jan 23–25, 2026'; 'Apr 18, 2026' for one day. */
+/** 'Jan 23–25, 2026'; 'Apr 18, 2026' for one day; 'Dec 20, 2025–Feb 14, 2026' for a winter league. */
 export function editionWhen(e: Pick<PastEdition, 'start' | 'end'>): string {
-  return `${dateSpan(e.start, e.end ?? e.start)}, ${(e.end ?? e.start).slice(0, 4)}`;
+  const end = e.end ?? e.start;
+  if (e.start.slice(0, 4) !== end.slice(0, 4)) return `${dateWithYear(e.start)}–${dateWithYear(end)}`;
+  return `${dateSpan(e.start, end)}, ${end.slice(0, 4)}`;
+}
+
+/** Whether the file was read before the edition's last day: a league's season captured while it is played (DESIGN §68.3). */
+export function underWay(e: Pick<PastEdition, 'start' | 'end' | 'capturedOn' | 'divisions'>): boolean {
+  return e.capturedOn <= (e.end ?? e.start) && e.divisions.some((d) => d.games.some((g) => g.score === null && g.winner === null));
+}
+
+/** Games with a result: a score, or a winner alone (a forfeit). */
+export function playedGames(e: Pick<PastEdition, 'divisions'>): number {
+  return e.divisions.reduce((n, d) => n + d.games.filter((g) => g.score !== null || g.winner !== null).length, 0);
 }
 
 export const REGION_HEADINGS: Readonly<Record<PastRegion, string>> = {

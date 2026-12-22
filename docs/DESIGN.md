@@ -7715,7 +7715,7 @@ Festival 2026 and Shooting Star 2026, read from the live files (`festival.json`,
 the tournament the entry names: 765 games. Left out: the Winter Escape's open division (its teams mostly name no age),
 Cal Cup 2025 (May 2025, a season with nothing else held), indoor, 7v7, co-ed and adult divisions. *Revised by §53.2: the
 build now also reads the 2026 National Indoor Tournament and the indoor qualifiers, as indoor events (4,565 games in
-all).*
+all). Revised by §68: it reads the Winter Escape's open division too, each team half U-16 and half U-19.*
 
 **Before Festival 2027 replaces `festival.json`** (and Shooting Star 2027 `shootingstar.json`), the 2026 events must be
 archived and their entries moved to `archive`, or the build stops: it checks the tournament id.
@@ -7776,7 +7776,7 @@ rebuilt here: USA Field Hockey's table is not in the repo).
 **After Sunshine 2027** (January 22–24): capture it into the archive (`fetch-past-results`, a new entry beside
 `sunshine-showcase-2026` in `scripts/lib/past-results-editions.ts`), add it to `RATED_EVENTS`, tie its new team names
 (the test lists them), run `pnpm build-club-rating`, and read every top-10 club's flags and sides before anything is
-shown. The Winter Escape 2027's open division stays out unless its teams name their ages.
+shown. The Winter Escape 2027's open division is added the same way (§68.2).
 
 ## 53. The national club rating, sharpened: indoor games, programs, the forward-chain test (2026-12-20)
 
@@ -7875,9 +7875,9 @@ two teams of one club is one of the club's games.
   (`scripts/lib/nitq-sheets.ts`), one per site and age group, listed in `NITQ_SHEET_SITES` with the aliases a sheet's
   crossovers need ("NL Blue" for "Next Level u16 Blue"). Most of 2025-26's sites turned out to be on TourneyMachine
   after all (§53.8); Meadowbrook alone posted sheets, and The Training Center's results are nowhere to be found.
-- **2024-25**: captured (§53.8), but for the 2024 Shooting Star, the 2025 Winter Escape, two 2025 regional brackets
-  and Region 5's U-19 sheet.
-- The Winter Escape 2026's open division has no game whose two teams both name their age: it stays out.
+- **2024-25**: captured (§53.8), but for the 2024 Shooting Star, two 2025 regional brackets and Region 5's U-19 sheet.
+- The Winter Escape's open division, left out here because its teams name no age, is rated since §68.2, 2025's with it.
+- **Every other event still to capture is listed in §68.4.**
 
 ### 53.8 The 2024-25 season, and where the rating stands (2026-12-20)
 
@@ -8128,8 +8128,9 @@ club's program, which its championship side shares (§53.3). So festivals are a 
 Winners picked (margin error in goals), measured on 2026-12-21 with all four festivals and the SFH split (55.2). "Every
 outdoor game" pools the championship and showcase lines of all three seasons. "Not rated" and 0 differ only in which games the check can predict: at 0 a
 club the festivals alone had shown counts as known, so its later games are predicted too. 0.25 is within a fifth of a
-point of leaving the festivals out on every outdoor line, and keeps their games in the fit. `tests/club-rating-file.test.ts` holds the
-championships within half a point and a hundredth of a goal of leaving them out.
+point of leaving the festivals out on every outdoor line, and keeps their games in the fit. `tests/club-rating-forecast.test.ts` holds the
+championships within half a point and a hundredth of a goal of leaving them out (the winners over both seasons together
+since §68.5).
 
 ### 55.4 What the festivals add
 
@@ -9198,3 +9199,136 @@ behind it.
 
 A forecast of exactly level has no favourite, so `--check` leaves it out of the bands that ask how often favourites win. It is
 still a miss in the share of winners picked. None of the 8,023 forecasts so far is level, so no figure changes.
+
+## 68. The national club rating: more events, and the Winter Escape's open division (2026-12-22)
+
+Owner ask, 2026-12-22: "Yes, add the Winter Classic and the Junior Premier leagues. Also solve the Winter Escape data
+issue. And add the other tournaments to the docs as events for us to capture." The rating now reads 11,978 games, 1,569 more
+than before. Sources: DATA-SOURCES §1.16m. **No page shows the rating** still; the events themselves have pages, as every
+file of `ranking-results/` does (§58).
+
+### 68.1 The Cape Ann Winter Classic
+
+Cape Ann's indoor tournament in Fitchburg, Mass., December 19-20, 2026: 40 teams, 80 games at U-14, U-16 and U-19, rated as
+`indoor`. Tournaments run by clubs or by the coaches' association are listed in `lib/club-rating/club-event-editions.ts`.
+
+### 68.2 An open division's team is half its club's U-16 and half its U-19
+
+**The ages were never missing.** The NFHCA's Winter Escape plays one 11v11 division for every high school age: "11v11 games for
+2027-2030 grads", a few eighth graders allowed. So a team there is no age group's, and only 26 of the 213 teams of 2025 and 2026 name an age.
+
+An open team (`open`, `GAME_AGES`) is therefore read as **half its club's U-16 and half its U-19**: its strength is the
+club's program, plus half of each age group's effect, plus the named team's level and the side's own deviation (§52.4,
+§61). One game is one row of the fit, so it counts once and tells half as much about each age group. An open team shows no
+depth (§60: depth is teams of one age group), and its games are not games of either (`openGames` beside `games` in the file),
+so a club cannot be ranked on them alone. They move both effects, and with them the next season's prior.
+
+The 2025 edition, which §53.8 says was not found, was: its TourneyMachine id was in DATA-SOURCES §1.16b. Two seasons to
+test on, then. Margin error at the later championships, and at the Winter Escape itself forecast from what came before it
+(both in goals):
+
+| The open division read as | 2024-25 championships | 2025-26 championships | Winter Escape 2025 | Winter Escape 2026 |
+|---|---|---|---|---|
+| Not rated | 2.205 | 2.087 | | |
+| **Half U-16, half U-19** | **2.194** | **2.089** | **2.505** | **2.286** |
+| U-19 | 2.211 | 2.091 | 2.508 | 2.323 |
+| U-16 | 2.191 | 2.095 | 2.562 | 2.304 |
+| Both, each game counted twice | 2.200 | 2.101 | | |
+
+The differences are small, but half and half is best or within 0.003 of it in every column. It also lets 20 more 2024-25
+championship games be forecast (clubs first seen at the Winter Escape).
+
+**After the 2027 edition** (January 15-17; the file already refreshes itself, §54), add this line to `RATED_EVENTS` and rebuild.
+Not before: the file changes while it is played, and the rating's own files would no longer match it.
+
+```ts
+{ id: 'winter-escape-2027', source: 'live', role: 'showcase', live: { file: 'winterescape.json', tournamentId: 'h202612141629277157413823fd9174a' }, divisions: { 'OPEN Division': 'open' } },
+```
+
+### 68.3 Junior Premier Hockey's leagues
+
+The Junior Premier Indoor League (JPIL: U-16 and U-19, December to February) and Outdoor League (JPOL: 11v11, April to June)
+are the largest club competitions the rating did not read: 1,138 games since December 2024, 1,035 of them with a score. `pnpm
+fetch-jph-results` reads them from AltiusLive, one edition per season (`jpil-2027`), one division per competition
+(`lib/club-rating/jph-editions.ts`).
+
+- **Roles.** JPIL is `indoor` and JPOL a `showcase`. A club may enter Elite and its region's league with two teams, so neither
+  is a championship side; reading JPOL 2026 as a championship took the margin error at the events after it from 2.10 to 2.39.
+- **"Coed" is a setting, not a co-ed division.** Six of the 28 competitions are marked so. Junior Premier Hockey lets a boy play for a
+  girls' club team if its opponents agree, at most one on the field indoors and two outdoors, none in JPOL Elite. They are the
+  same girls' club teams, so all are rated; without the marked ones the 2024-25 gain at other events shrinks from 0.053 to 0.008
+  (squared goals). Co-ed divisions, where teams enter as co-ed, still are not rated (§51.1).
+- **Not rated**: 22 forfeits (listed with their winner and no score) and 15 played friendlies.
+- **Names.** Five clubs are printed another way (Power House FH, NoVa FH Xtreme, Majestyx, Blue Stars, Cross-River Combo),
+  each tied by its region, with the page in its registry entry.
+- **This winter's league is under way** (20 of 101 games played by December 22). Its page says so and lists the games to come. Run
+  `pnpm fetch-jph-results --edition jpil-2027` and `pnpm build-club-rating` after each playing day.
+
+### 68.4 Events to capture
+
+**Watch for the TourneyMachine id while an event is current.** Its search
+(`https://api.tourneymachine.com/v2/Tournaments/Search?query=hockey&per_page=100`) lists only current and coming events; a
+finished one is found only by its id. Check it weekly from October to June, and write new ids here.
+
+*Next, in order of date:*
+
+| Event | When | How |
+|---|---|---|
+| National Indoor Tournament Qualifiers, 11 sites left | Dec 27, 2026 to Jan 18, 2027 | §53.7. Downingtown is `h202612191954499434c2b27ecd9c841` |
+| JPIL 2026-27, the rest | to Feb 13, 2027 | `fetch-jph-results --edition jpil-2027` |
+| Winter Escape 2027 | Jan 15-17, Sanford, Fla. | the line in §68.2 |
+| Sunshine Showcase 2027 | Jan 22-24, Kissimmee, Fla. | §52.6's steps |
+| National Indoor Tournament and Festival 2027 | February | as 2026's (§53.8, §55) |
+| JPOL 2027 | April to June | new competition ids, listed at jph.altiusrt.com/competitions |
+| Regional and National Club Championships 2027 | April to July | as 2026's (§50, §44) |
+
+*Outdoor 11v11 events the rating has never read:*
+
+| Event | Last held | What it adds, and what is missing |
+|---|---|---|
+| Battle of the Giants (Texas Pride's) | Jun 12-14, 2026, Duke; 2024 and 2025 at Lafayette College, Easton, Pa. | Windy City, Focus, Bull City, Centercourt, Warhawks and Texas Pride, just before the NCC: the strongest field of any. No scores published; ask Texas Pride (txpridefh.com/battle-of-the-giants.html) |
+| Spring Flick (Premier Sticks) | Apr 18-19, 2026, United Sports, Downingtown, Pa. | U-14, U-16, U-19 in spring, when there is little else. No results found; unitedsports.net/premiersticksfh |
+| United Club League, spring, and Pre-Festival | Mar 28 to May 17, 2026; November | 11v11 at United Sports. No results found |
+| Windy City Pumpkin Classic | Oct 25, 2026, Northfield, Ill. | 24 U-14 teams, in October, before any other event. On TourneyMachine about two weeks before |
+| Southern Showdown | Apr 18-19, 2026, Charlotte, N.C. | the South, thin in the rating |
+| Regional Cup | May 9-10, 2026, St. Louis | the Midwest, thin too |
+| UC Davis 11v11 | February | **California**: its Region 11 championship is the hardest to forecast (half its games have a club not seen before). Last year's scores were never posted: ask the organizer |
+
+*Smaller indoor events, optional* (each on TourneyMachine):
+
+| Event | When | Id |
+|---|---|---|
+| Shooting Star Nor'easter, Manheim, Pa. | Dec 28-29, 2026 | `h20261208202602877c5486f0e852a46` |
+| HCRP Holiday Hockey, Ellicott City, Md. | Dec 20, 2026 | `h20261212155529006679091ac8b0546` |
+| HCRP Resolution Rumble, Ellicott City, Md. | Dec 27, 2026 | `h20261215130524581ae7123c9584b4d` |
+| H2O Holiday Hockey | Dec 19, 2026 | `h2026080218573934906065a68c0404a` |
+| H2O B'more Bash | Feb 6, 2027 | `h20260803123335974a2a3418f026049` |
+| Premier Sticks Winter Series | winter 2026-27 | `h20261104173402631ad66e2be53894a` |
+
+**Where a new event would help most** is where clubs meet nobody else's: New England (margin error 2.51 at its two regional
+championships, and 38 of their 219 games had a club not seen before) and California (20 of 41), before these additions.
+
+**Tested and left out:** the Premier Sticks United Club League, indoor (`h2026081020400639631f43ba446f046`). The rating picked 52%
+of its winners, and its own earlier days did not predict its later ones.
+
+### 68.5 What it changed
+
+The forward-chain test (§53.1) over the games it could already forecast, before and after:
+
+| | Margin error | Winners picked |
+|---|---|---|
+| 2024-25 championships | 2.205 → 2.182 | 425 → 417 of 580 |
+| 2025-26 championships | 2.087 → 2.086 | 532 → 532 of 685 |
+| 2024-25 other events | 2.984 → 2.975 | 1,048 → 1,050 of 1,607 |
+| 2025-26 other events | 3.005 → 2.998 | 2,254 → 2,267 of 3,495 |
+
+**A small gain in margins, and none to speak of in winners** (seven more of 6,367). Three of the four margins are better by about two standard errors,
+and the 2025-26 championships are level. The eight fewer winners in 2024-25 are thirteen lost and five gained, in games forecast
+nearly level (on average within a third of a goal, before and after).
+
+Those near-level games also moved one test. `tests/club-rating-forecast.test.ts` held the winners lost to counting the National
+Indoor Festivals (§55.3) under half a point in each season; half a point of one season is three games. It now holds it over both
+seasons' 1,265 decided games together, and the margin error in each season as before.
+
+This season's top tens keep their places but for a step or two, with one real move: Uprise goes from 17th to 9th at U-19 on its
+three JPIL games. Four more clubs can be ranked at U-14 and U-16, and three more at U-19.

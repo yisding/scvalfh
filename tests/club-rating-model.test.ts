@@ -1,6 +1,6 @@
 /**
  * The national club rating's model and identity rules (DESIGN §52, §53), on made-up games: what a side is, how a club's
- * rating is read, a club's depth (§60, §64.2, §66), the margin cap, the program shared across age groups, indoor and festival
+ * rating is read, a club's depth (§60, §64.2, §66), an open team (§68.2), the margin cap, the program shared across age groups, indoor and festival
  * games, the predictor, the age-up prior, the rank draws (§64.3) and the win odds (§64.4) (scripts/lib/club-rating/model.ts, identity.ts).
  */
 
@@ -345,6 +345,68 @@ describe('the fit', () => {
   });
 });
 
+describe('an open division’s team (§68.2): half its club’s U-16, half its U-19', () => {
+  const open = (a: string, b: string, ga: number, gb: number) => game('wes', a, b, ga, gb, 'showcase', 'open');
+  /** What an age group's fit says of a club it holds. */
+  const club = (fit: ReturnType<typeof fitSeason>, age: 'u16' | 'u19', slug: string) => fit[age].clubs.get(slug)!;
+
+  it('is one side whose strength is the mean of the two effects, its team’s level and its own', () => {
+    // The two age groups pull the club apart: strong at U-16, weak at U-19.
+    const games = [game('a', 'Alpha', 'Bravo', 4, 0), game('a', 'Alpha', 'Bravo', 0, 4, 'showcase', 'u19'), open('Alpha', 'Charlie', 2, 0)];
+    const fit = fitSeason(games, resolver);
+    const [u16, u19] = [club(fit, 'u16', 'alpha'), club(fit, 'u19', 'alpha')];
+    expect(u16.effect).toBeGreaterThan(u19.effect);
+    const side = u16.sides.find((s) => s.event === 'wes')!;
+    expect(u19.sides.find((s) => s.event === 'wes')).toEqual(side);
+    const level = u16.teams.get('alpha|open|outdoor|alpha')!;
+    expect(u19.teams.get('alpha|open|outdoor|alpha')).toBe(level);
+    // Its own deviation is the rest, small and with the result.
+    const own = side.strength - (u16.effect + u19.effect) / 2 - level;
+    expect(own).toBeGreaterThan(0);
+    expect(own).toBeLessThan(1);
+  });
+
+  it('tells of both age groups, each less than a game of its own would', () => {
+    const at = (age: RatedGame['age']) => fitSeason([game('wes', 'Alpha', 'Bravo', 3, 0, 'showcase', age)], resolver);
+    const rise = (fit: ReturnType<typeof fitSeason>, age: 'u16' | 'u19') => (fit[age].clubs.get('alpha')?.effect ?? 0) - (fit[age].clubs.get('alpha')?.program ?? 0);
+    const half = at('open');
+    expect(rise(half, 'u16')).toBeGreaterThan(0);
+    expect(rise(half, 'u16')).toBeCloseTo(rise(half, 'u19'), 10);
+    expect(rise(half, 'u16')).toBeLessThan(rise(at('u16'), 'u16'));
+    expect(half.u14.clubs.size).toBe(0);
+  });
+
+  it('shows no depth and is no game of either age group, so its games alone rank no club', () => {
+    const fit = fitSeason([open('Alpha 1', 'Bravo', 2, 0), open('Alpha 2', 'Bravo', 1, 0), open('Alpha 1', 'Charlie', 1, 0), game('a', 'Alpha', 'Bravo', 1, 0)], resolver);
+    const alpha = club(fit, 'u16', 'alpha');
+    expect([alpha.games, alpha.openGames]).toEqual([1, 3]);
+    expect(alpha.showings).toEqual([{ event: 'a', surface: 'outdoor', teams: 1 }]);
+    expect([club(fit, 'u19', 'alpha').games, club(fit, 'u19', 'alpha').openGames]).toEqual([0, 3]);
+    expect(club(fit, 'u19', 'alpha').showings).toEqual([]);
+  });
+
+  it('is in no age group’s fit when no club claims it, though its opponents are rated from the game', () => {
+    const fit = fitSeason([open('Mystery', 'Bravo', 0, 3)], resolver);
+    expect([...fit.u16.clubs.keys()]).toEqual(['bravo']);
+    expect(club(fit, 'u16', 'bravo').effect).toBeGreaterThan(0);
+  });
+
+  it('is predicted from the mean of the two age groups, or the one that is known', () => {
+    const fit = fitSeason([game('a', 'Alpha', 'Bravo', 4, 0), game('a', 'Alpha', 'Bravo', 0, 1, 'showcase', 'u19')], resolver);
+    const priors: SeasonPriors = { ...noPriors, u19: new Map([['delta', 1.25]]) };
+    const at = (team: string) => predictStrength(fit, priors, open(team, 'Bravo', 0, 0), team, resolver);
+    expect(at('Alpha')).toBeCloseTo((club(fit, 'u16', 'alpha').effect + club(fit, 'u19', 'alpha').effect) / 2, 10);
+    expect(at('Delta')).toBe(1.25);
+    expect(at('Mystery')).toBeUndefined();
+    const soFar = [game('a', 'Alpha', 'Bravo', 4, 0), game('a', 'Alpha', 'Bravo', 0, 1, 'showcase', 'u19')];
+    const [f] = forecastGames(soFar, [open('Alpha', 'Bravo', 0, 0)], resolver, noPriors);
+    expect(f!.margin).toBeCloseTo(at('Alpha')! - at('Bravo')!, 8);
+    // Its two effects are half each, so their errors count a quarter each: surer than two clubs never seen at either.
+    expect(f!.variance).toBeGreaterThan(0);
+    expect(f!.variance).toBeLessThan(forecastGames(soFar, [open('Charlie', 'Delta', 0, 0)], resolver, { ...noPriors, u16: new Map([['charlie', 0], ['delta', 0]]) })[0]!.variance);
+  });
+});
+
 describe('the predictor', () => {
   const games = [
     game('ss', 'Alpha U16 1', 'Bravo', 4, 0),
@@ -377,7 +439,7 @@ describe('the age-up prior', () => {
     clubs: new Map(
       Object.entries(effects).map(([c, effect]) => [
         c,
-        { club: c, attached: true, program: 0, effect, rating: effect, depth: 1, showings: [], teams: new Map(), games: 5, events: ['e'], sides: [] },
+        { club: c, attached: true, program: 0, effect, rating: effect, depth: 1, showings: [], teams: new Map(), games: 5, openGames: 0, events: ['e'], sides: [] },
       ]),
     ),
   });

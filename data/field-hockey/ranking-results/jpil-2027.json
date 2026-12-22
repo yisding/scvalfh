@@ -1,0 +1,2545 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-22",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Court 1",
+          "label": null,
+          "number": "01",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 2",
+          "label": null,
+          "number": "02",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 1",
+          "label": null,
+          "number": "03",
+          "pool": null,
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 2",
+          "label": null,
+          "number": "04",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            },
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": null
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 1",
+          "label": null,
+          "number": "05",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 2",
+          "label": null,
+          "number": "06",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 1",
+          "label": null,
+          "number": "07",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Viper FHC",
+              "seed": null,
+              "team": "viper-fhc"
+            },
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 1",
+          "label": null,
+          "number": "08",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            },
+            {
+              "label": "Viper FHC",
+              "seed": null,
+              "team": "viper-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 1",
+          "label": null,
+          "number": "09",
+          "pool": null,
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            },
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 1",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 2",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 1",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 2",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 1",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 2",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            },
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 1",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            },
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 1",
+          "label": null,
+          "number": "17",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Viper FHC",
+              "seed": null,
+              "team": "viper-fhc"
+            },
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 1",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            },
+            {
+              "label": "Viper FHC",
+              "seed": null,
+              "team": "viper-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 1",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 2",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Viper FHC",
+              "seed": null,
+              "team": "viper-fhc"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 2",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 1",
+          "label": null,
+          "number": "23",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            },
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 2",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            },
+            {
+              "label": "Viper FHC",
+              "seed": null,
+              "team": "viper-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 1",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 1",
+          "label": null,
+          "number": "26",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            },
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            },
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "29",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Viper FHC",
+              "seed": null,
+              "team": "viper-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            },
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            },
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "33",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Viper FHC",
+              "seed": null,
+              "team": "viper-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            },
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "36",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 1",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "8th U16",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "9th U16s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 2",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "5th U16s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "6th U16s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 1",
+          "label": null,
+          "number": "39",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "4th U16s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "5th U16s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 2",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "7th U16s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "8th U16s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 1",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "6th U16s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "4th U16s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 2",
+          "label": null,
+          "number": "42",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "7th U16s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "9th U16s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 1",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "2nd U16s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "3rd U16s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 1",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "1st U16s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "2nd U16s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 1",
+          "label": null,
+          "number": "45",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "3rd U16s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "1st U16s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": null
+        }
+      ],
+      "name": "U-16",
+      "note": null,
+      "placements": [],
+      "pools": [],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "alley-cats-fhc",
+          "name": "Alley Cats FHC"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "pa-united-fh",
+          "name": "PA United FH"
+        },
+        {
+          "club": null,
+          "key": "philly-hc",
+          "name": "Philly HC"
+        },
+        {
+          "club": null,
+          "key": "princeton-fhc",
+          "name": "Princeton FHC"
+        },
+        {
+          "club": null,
+          "key": "uprise-fhc",
+          "name": "Uprise FHC"
+        },
+        {
+          "club": null,
+          "key": "viper-fhc",
+          "name": "Viper FHC"
+        },
+        {
+          "club": null,
+          "key": "warhawks-fhc",
+          "name": "Warhawks FHC"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-fhc",
+          "name": "X-Calibur FHC"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Court 1",
+          "label": null,
+          "number": "01",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            },
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 2",
+          "label": null,
+          "number": "02",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 1",
+          "label": null,
+          "number": "03",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 2",
+          "label": null,
+          "number": "04",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            },
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 1",
+          "label": null,
+          "number": "05",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 2",
+          "label": null,
+          "number": "06",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 2",
+          "label": null,
+          "number": "07",
+          "pool": null,
+          "score": [
+            7,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 1",
+          "label": null,
+          "number": "08",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch FHC",
+              "seed": null,
+              "team": "total-dutch-fhc"
+            },
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 2",
+          "label": null,
+          "number": "09",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            },
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 1",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Court 2",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Total Dutch FHC",
+              "seed": null,
+              "team": "total-dutch-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 1",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 2",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            },
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 1",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 2",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 1",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Total Dutch FHC",
+              "seed": null,
+              "team": "total-dutch-fhc"
+            },
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 2",
+          "label": null,
+          "number": "17",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            },
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 2",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 1",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            },
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 2",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Total Dutch FHC",
+              "seed": null,
+              "team": "total-dutch-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-09",
+          "field": "Court 2",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            },
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 1",
+          "label": null,
+          "number": "23",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Total Dutch FHC",
+              "seed": null,
+              "team": "total-dutch-fhc"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 2",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            },
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 1",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Total Dutch FHC",
+              "seed": null,
+              "team": "total-dutch-fhc"
+            },
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 2",
+          "label": null,
+          "number": "26",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            },
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            },
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 2",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 1",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 2",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 1",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-16",
+          "field": "Court 2",
+          "label": null,
+          "number": "33",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "33",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Total Dutch FHC",
+              "seed": null,
+              "team": "total-dutch-fhc"
+            },
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "36",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Total Dutch FHC",
+              "seed": null,
+              "team": "total-dutch-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "39",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Warhawks FHC",
+              "seed": null,
+              "team": "warhawks-fhc"
+            },
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            },
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "42",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            },
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "29",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            },
+            {
+              "label": "Total Dutch FHC",
+              "seed": null,
+              "team": "total-dutch-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "X-Calibur FHC",
+              "seed": null,
+              "team": "x-calibur-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": null
+        },
+        {
+          "date": "2027-01-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Alley Cats FHC",
+              "seed": null,
+              "team": "alley-cats-fhc"
+            },
+            {
+              "label": "PA United FH",
+              "seed": null,
+              "team": "pa-united-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 1",
+          "label": null,
+          "number": "45",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "5th U19s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "8th U19s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 2",
+          "label": null,
+          "number": "46",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "6th U19s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "7th U19s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 1",
+          "label": null,
+          "number": "47",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Loser Match 45",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Loser Match 46",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 2",
+          "label": null,
+          "number": "48",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Winner Match 45",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Winner Match 46",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 2",
+          "label": "Friendly",
+          "number": "49",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "9th U19s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Viper FHC",
+              "seed": null,
+              "team": "viper-fhc"
+            }
+          ],
+          "stage": "other",
+          "time": "13:10",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 1",
+          "label": null,
+          "number": "50",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "1st U19s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "4th U19s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 2",
+          "label": null,
+          "number": "51",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "2nd U19s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "3rd U19s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 2",
+          "label": null,
+          "number": "52",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "10th U19s",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "9th U19s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 1",
+          "label": null,
+          "number": "53",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Winner 50",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Winner 51",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 2",
+          "label": null,
+          "number": "54",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Loser 50",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Loser 51",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2027-02-13",
+          "field": "Court 2",
+          "label": "Friendly",
+          "number": "55",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Viper FHC",
+              "seed": null,
+              "team": "viper-fhc"
+            },
+            {
+              "label": "10th U19s",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "other",
+          "time": "16:30",
+          "winner": null
+        }
+      ],
+      "name": "U-19",
+      "note": null,
+      "placements": [],
+      "pools": [],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "alley-cats-fhc",
+          "name": "Alley Cats FHC"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity-fh",
+          "name": "Jersey Intensity FH"
+        },
+        {
+          "club": null,
+          "key": "pa-united-fh",
+          "name": "PA United FH"
+        },
+        {
+          "club": null,
+          "key": "philly-hc",
+          "name": "Philly HC"
+        },
+        {
+          "club": null,
+          "key": "princeton-fhc",
+          "name": "Princeton FHC"
+        },
+        {
+          "club": null,
+          "key": "total-dutch-fhc",
+          "name": "Total Dutch FHC"
+        },
+        {
+          "club": null,
+          "key": "uprise-fhc",
+          "name": "Uprise FHC"
+        },
+        {
+          "club": null,
+          "key": "viper-fhc",
+          "name": "Viper FHC"
+        },
+        {
+          "club": null,
+          "key": "warhawks-fhc",
+          "name": "Warhawks FHC"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-fhc",
+          "name": "X-Calibur FHC"
+        }
+      ]
+    }
+  ],
+  "end": "2027-02-13",
+  "id": "jpil-2027",
+  "kind": "league",
+  "name": "2027 Junior Premier Indoor League",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "The season is under way: these are the scores posted by Dec 22, 2026, and its last games are on Feb 13, 2027.",
+    "Captured as an input to the national club rating. A forfeit is listed with no score, and a friendly counts toward no rating."
+  ],
+  "organizer": "Junior Premier Hockey",
+  "place": "Pottstown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://jph.altiusrt.com/competitions",
+  "series": "jpil",
+  "sources": [
+    {
+      "quote": "2027 U16 JPIL Elite",
+      "url": "https://jph.altiusrt.com/competitions/251",
+      "what": "Junior Premier Hockey’s results for U-16, on AltiusLive"
+    },
+    {
+      "quote": "2027 U19 JPIL Elite",
+      "url": "https://jph.altiusrt.com/competitions/250",
+      "what": "Junior Premier Hockey’s results for U-19, on AltiusLive"
+    }
+  ],
+  "start": "2026-12-19",
+  "venue": null
+}

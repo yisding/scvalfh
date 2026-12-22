@@ -15,20 +15,37 @@
  * festival is where clubs bring their second and third teams, and at an indoor game's weight its games cost the
  * forward-chain test about a point of championship winners (§55.3).
  *
- * Left out on purpose: the Winter Escape's open division (no game of 2026's has two teams that name their age), indoor
- * events other than USA Field Hockey's, 7v7 divisions, and adult and boys' divisions. Cal Cup 2025 (May 2025), left out
+ * Since §68 the list also holds clubs' own tournaments (lib/club-rating/club-event-editions.ts), Junior Premier Hockey's
+ * two leagues (jph-editions.ts) and the Winter Escape's open division, whose teams are half U-16 and half U-19 (`open`).
+ *
+ * Left out on purpose: 7v7 divisions, divisions for co-ed, adult and boys' teams, and the events §68.4 tested and
+ * skipped; it also lists the ones still to capture. The 2027 Winter Escape is not listed until it is over: its file is
+ * refreshed while it is played, and the rating's own files are not (§68.2 has its line). Cal Cup 2025 (May 2025), left out
  * while 2024-25 had no other event to tie it to, is rated since 2024-25 was captured (DESIGN §53.8).
  *
  * Pure, with no filesystem, so the scripts (scripts/lib/club-rating/, which re-exports it) and the site read one
  * definition: the national club pages tie an archived team to a club only in a division named here (DESIGN §59.3).
  */
 
+import { CLUB_EVENT_RATED } from './club-event-editions';
+import { JPH_RATED_EVENTS } from './jph-editions';
 import { NIF_RATED_EVENTS } from './nif-editions';
 import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS, nitqDivisions } from './nitq-editions';
 import { HISTORY_RATED_EVENTS } from './history-editions';
 
 export const RATING_AGES = ['u14', 'u16', 'u19'] as const;
 export type RatingAge = (typeof RATING_AGES)[number];
+
+/**
+ * A rated game's age: an age group's, or `open`, one division for high school girls of every age (the Winter Escape's:
+ * "11v11 games for 2027-2030 grads"). Such a team is no age group's, and no source says which of its players are: it is
+ * read as half its club's U-16 and half its U-19 (DESIGN §68.2).
+ */
+export const GAME_AGES = [...RATING_AGES, 'open'] as const;
+export type GameAge = (typeof GAME_AGES)[number];
+
+/** The age groups an open division's teams are drawn from, in equal parts (§68.2). */
+export const OPEN_AGES = ['u16', 'u19'] as const satisfies readonly RatingAge[];
 
 export type RatedEventRole = 'championship' | 'showcase' | 'indoor' | 'festival';
 
@@ -39,8 +56,8 @@ export interface RatedEvent {
   role: RatedEventRole;
   /** A live file's name under data/field-hockey/, and the TourneyMachine tournament it must hold. */
   live?: { file: string; tournamentId: string };
-  /** Division name, exactly as the file prints it → age group. Every other division is skipped. */
-  divisions: Readonly<Record<string, RatingAge>>;
+  /** Division name, exactly as the file prints it → age group, or `open`. Every other division is skipped. */
+  divisions: Readonly<Record<string, GameAge>>;
 }
 
 const RCC_DIVISIONS: Readonly<Record<RatingAge, string>> = { u14: 'U-14 Girls', u16: 'U-16 Girls', u19: 'U-19 Girls' };
@@ -100,6 +117,8 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
     role: 'showcase',
     divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls': 'u16', 'U-19 Girls': 'u19' },
   },
+  // One division for high school girls of every age (§68.2).
+  { id: 'winter-escape-2026', source: 'archive', role: 'showcase', divisions: { 'OPEN DIVISION': 'open' } },
   { id: 'rcc-region-11-2026', source: 'archive', role: 'championship', divisions: { 'U-16 Girls': 'u16', 'U-19 Girls': 'u19' } },
   ...RCC_2026_IDS.map((id): RatedEvent => ({ id, source: 'ranking', role: 'championship', divisions: rccDivisions(id) })),
   // The 2026 National Indoor Tournament: U-14's two waves, and U-16's and U-19's pools and the tiers after them.
@@ -129,6 +148,9 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
   ),
   // Every National Indoor Festival captured (lib/club-rating/nif-editions.ts), Virginia Beach's and Ocean City's, as festivals.
   ...NIF_RATED_EVENTS,
+  // Clubs' own tournaments, and Junior Premier Hockey's indoor and outdoor leagues, whatever their season.
+  ...CLUB_EVENT_RATED,
+  ...JPH_RATED_EVENTS,
 ];
 
 /**

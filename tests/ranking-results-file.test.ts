@@ -10,6 +10,8 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { CLUB_EVENT_TM_EDITIONS } from '../lib/club-rating/club-event-editions';
+import { JPH_EDITIONS } from '../lib/club-rating/jph-editions';
 import { getPastEditions } from '../lib/past-results/past-results';
 import { NIF_TM_EDITIONS } from '../scripts/lib/nif-editions';
 import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS } from '../scripts/lib/nitq-editions';
@@ -21,8 +23,9 @@ import { REPO } from './helpers';
 
 const all = readRankingEditions(REPO);
 /**
- * The 2026 regional championships; the qualifiers and the National Indoor Festivals have tests of their own
- * (tests/nitq-results-file.test.ts, tests/nif-results-file.test.ts), and the 2024-25 events theirs below.
+ * The 2026 regional championships; the qualifiers, the National Indoor Festivals, Junior Premier Hockey's leagues and
+ * clubs' own tournaments have tests of their own (tests/nitq-results-file.test.ts, tests/nif-results-file.test.ts,
+ * tests/jph-results.test.ts, tests/club-event-results-file.test.ts), and the 2024-25 events theirs below.
  */
 const rcc2026 = new Set(RANKING_TM_EDITIONS.map((c) => c.id));
 const editions = all.filter((e) => rcc2026.has(e.id));
@@ -33,13 +36,13 @@ const teamName = (id: string, age: string, key: string | undefined) =>
     .teams.find((t) => t.key === key)?.name;
 
 describe('the files', () => {
-  it('are the capture list’s, one per TourneyMachine tournament, each named for its id', () => {
+  it('are the capture lists’, one per TourneyMachine tournament or league season, each named for its id', () => {
     const files = readdirSync(path.join(REPO, RANKING_RESULTS_DIR))
       .filter((f) => f.endsWith('.json'))
       .map((f) => f.slice(0, -'.json'.length))
       .sort();
-    const configs = [...RANKING_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS, ...NIF_TM_EDITIONS];
-    expect(files).toEqual([...configs, ...NITQ_SHEET_SITES].map((c) => c.id).sort());
+    const configs = [...RANKING_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS, ...NIF_TM_EDITIONS, ...CLUB_EVENT_TM_EDITIONS];
+    expect(files).toEqual([...configs, ...NITQ_SHEET_SITES, ...JPH_EDITIONS].map((c) => c.id).sort());
     expect(editions).toHaveLength(21);
     for (const c of configs) expect(all.find((e) => e.id === c.id)!.resultsUrl, c.id).toContain(c.tournamentId);
   });

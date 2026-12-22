@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 
 import { RatingFileSchema, type RatingFile } from '../lib/club-rating/schema';
 import { buildRating, DEFAULT_BUILD, seasonFits } from '../scripts/lib/club-rating/build';
-import { RATED_EVENTS, RATING_AGES } from '../scripts/lib/club-rating/events';
+import { GAME_AGES, RATED_EVENTS, RATING_AGES } from '../scripts/lib/club-rating/events';
 import { readRatedGames } from '../scripts/lib/club-rating/games';
 import { makeResolver, readIdentity } from '../scripts/lib/club-rating/identity';
 import { DEFAULT_PARAMS, expectedBest } from '../scripts/lib/club-rating/model';
@@ -25,13 +25,22 @@ const ratingFile = (season: string): RatingFile =>
   RatingFileSchema.parse(JSON.parse(readFileSync(path.join(REPO, 'data/field-hockey/club-rating', `${season}.json`), 'utf8')));
 
 describe('the rated games', () => {
-  it('come from every listed event, scored, in the three age groups', () => {
+  it('come from every listed event, scored, in the three age groups or an open division', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
-    expect(games.length).toBe(10409);
+    expect(games.length).toBe(11978);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
-      expect(RATING_AGES).toContain(g.age);
+      expect(GAME_AGES).toContain(g.age);
     }
+  });
+
+  it('are an open division’s at the two Winter Escapes alone, one division for every high school age (§68.2)', () => {
+    const open = games.filter((g) => g.age === 'open');
+    expect(new Set(open.map((g) => g.event))).toEqual(new Set(['winter-escape-2025', 'winter-escape-2026']));
+    expect(open).toHaveLength(215 + 254);
+    // The line DESIGN §68.2 gives for the 2027 edition reads its file, whose games count once it is over and listed.
+    const next = { id: 'winter-escape-2027', source: 'live', role: 'showcase', live: { file: 'winterescape.json', tournamentId: 'h202612141629277157413823fd9174a' }, divisions: { 'OPEN Division': 'open' } } as const;
+    expect(readRatedGames(REPO, [next]).every((g) => g.age === 'open' && g.season === '2026-27')).toBe(true);
   });
 });
 
@@ -129,7 +138,7 @@ describe('the national club registry, as the rating reads it', () => {
 });
 
 describe('the model', () => {
-  it('rates Rush Devils from its championship side and the two clubs’ Cal Cup teams', () => {
+  it('rates Rush Devils from its championship side, its Winter Escape team and the two clubs’ Cal Cup teams', () => {
     const u19 = fitOf('2025-26').u19;
     const rush = u19.clubs.get('rush-devils')!;
     const sides = rush.sides.map((s) => JSON.stringify([s.event, s.teams])).sort();
@@ -137,7 +146,8 @@ describe('the model', () => {
       JSON.stringify(['cal-cup-2026', ['RUSH']]),
       JSON.stringify(['cal-cup-2026', ['VCRD']]),
       JSON.stringify([null, ['Rush Devils']]),
-    ]);
+      JSON.stringify(['winter-escape-2026', ['RUSH Devils']]),
+    ].sort());
     const championship = games.filter((g) => g.age === 'u19' && g.role === 'championship' && g.teams.includes('Rush Devils'));
     expect(new Set(championship.map((g) => g.event))).toEqual(new Set(['rcc-region-11-2026', 'ncc-2026']));
     expect(u19.clubs.has('rush')).toBe(false);
@@ -200,6 +210,8 @@ describe('the rating files', () => {
     expect(f.championships).toBe(false);
     expect(f.priorSeason).toBe('2025-26');
     expect(f.events.sort()).toEqual([
+      'cape-ann-winter-classic-2026',
+      'jpil-2027',
       'national-hockey-festival-2026',
       'nif-ocean-city-2026',
       'nitq-brighton-2027',

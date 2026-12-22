@@ -373,6 +373,31 @@ describe('a ranking-only edition (data/field-hockey/ranking-results, DESIGN §58
     expect(d.note && text).toContain('qualified for the National Club Championship.');
   });
 
+  it('a league with no pool tables says nothing of any, prints its forfeits, and spans two years in words (§68.3)', async () => {
+    const html = render(await EditionPage('jpil-2026'));
+    const text = stripTags(html);
+    expect(text).toContain('Dec 20, 2025–Feb 14, 2026');
+    expect(text).toContain('open one for every score.');
+    expect(text).not.toMatch(/pool table/i);
+    expect((await editionMetadataRoute(params(routeParams('jpil-2026')))).description).not.toMatch(/pool table/);
+    const division = stripTags(render(await DivisionPage('jpil-2026', 'u19')));
+    expect(division.replace(/\s+/g, ' ')).toContain('Champion: Alley Cats');
+    expect(division).toContain('Forfeit');
+    expect(division).not.toMatch(/pool table/i);
+  });
+
+  it('a league’s season read while it is played says so, and lists its games to come', async () => {
+    const e = fileOf('jpil-2027');
+    const text = stripTags(render(await EditionPage(e.id)));
+    const played = e.divisions.flatMap((d) => d.games).filter((g) => g.score !== null).length;
+    const series = stripTags(render(await SeriesRoute(params({ series: 'jpil' }))));
+    if (e.capturedOn <= e.end!) {
+      expect(text).toContain('The season is under way: these are the scores posted by');
+      expect(stripTags(render(await DivisionPage(e.id, 'u16')))).toContain('The season is under way: the scores posted by');
+      expect(series).toContain(`Under way · ${played} of 101 games played`);
+    } else expect(series).not.toContain('Under way');
+  });
+
   it('a division with no place named says so', async () => {
     const file = getRankingEditions().find((e) => e.series.startsWith('nitq-') && e.divisions.some((d) => d.placements.length === 0))!;
     const d = file.divisions.find((x) => x.placements.length === 0)!;

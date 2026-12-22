@@ -1,0 +1,4335 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-22",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            1,
+            12
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            4,
+            16
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "9",
+          "pool": null,
+          "score": [
+            18,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            14,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            },
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "17",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "23",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": [
+            17,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "26",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "29",
+          "pool": null,
+          "score": [
+            1,
+            11
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "33",
+          "pool": null,
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "36",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": [
+            16,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "39",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": [
+            3,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "42",
+          "pool": null,
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": [
+            14,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": [
+            5,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "45",
+          "pool": null,
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "46",
+          "pool": null,
+          "score": [
+            8,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "47",
+          "pool": null,
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "48",
+          "pool": null,
+          "score": [
+            8,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "49",
+          "pool": null,
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "50",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "51",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "52",
+          "pool": null,
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "53",
+          "pool": null,
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "54",
+          "pool": null,
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "55",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "56",
+          "pool": null,
+          "score": [
+            5,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "57",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "58",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "59",
+          "pool": null,
+          "score": [
+            2,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "60",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "61",
+          "pool": null,
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "62",
+          "pool": null,
+          "score": [
+            9,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "63",
+          "pool": null,
+          "score": [
+            11,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "64",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "65",
+          "pool": null,
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "19:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "66",
+          "pool": null,
+          "score": [
+            7,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "19:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Crossovers 1",
+          "number": "67",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            },
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Crossovers 2",
+          "number": "68",
+          "pool": null,
+          "score": [
+            5,
+            5
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Classification 9/10th",
+          "number": "69",
+          "pool": null,
+          "score": [
+            9,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars Pink",
+              "seed": null,
+              "team": "blue-stars-pink"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "placement",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Classification 11/12th",
+          "number": "70",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14s",
+              "seed": null,
+              "team": "freedom-hky-14s"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "placement",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Crossover 3",
+          "number": "71",
+          "pool": null,
+          "score": [
+            7,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Crossover 4",
+          "number": "72",
+          "pool": null,
+          "score": [
+            5,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Classification 5/6th",
+          "number": "73",
+          "pool": null,
+          "score": [
+            5,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "placement",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Classification 7/8th",
+          "number": "74",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "placement",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Semi Final 1",
+          "number": "75",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Semi Final 2",
+          "number": "76",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Finals",
+          "number": "77",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "final",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Classification 3/4th",
+          "number": "78",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "placement",
+          "time": "17:20",
+          "winner": 1
+        }
+      ],
+      "name": "U-16",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "uprise-fhc"
+        },
+        {
+          "place": 2,
+          "team": "next-level"
+        },
+        {
+          "place": 3,
+          "team": "warhawks-fh"
+        },
+        {
+          "place": 4,
+          "team": "alley-cats"
+        },
+        {
+          "place": 5,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 6,
+          "team": "central-penn-fh"
+        },
+        {
+          "place": 7,
+          "team": "metro-hc"
+        },
+        {
+          "place": 8,
+          "team": "h2o"
+        },
+        {
+          "place": 9,
+          "team": "blue-stars-pink"
+        },
+        {
+          "place": 10,
+          "team": "majestyx-field-hockey-club"
+        },
+        {
+          "place": 11,
+          "team": "freedom-hky-14s"
+        },
+        {
+          "place": 12,
+          "team": "fsc"
+        }
+      ],
+      "pools": [],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "uprise-fhc",
+          "name": "Uprise FHC"
+        },
+        {
+          "club": null,
+          "key": "next-level",
+          "name": "Next Level"
+        },
+        {
+          "club": null,
+          "key": "warhawks-fh",
+          "name": "Warhawks FH"
+        },
+        {
+          "club": null,
+          "key": "alley-cats",
+          "name": "Alley Cats"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "central-penn-fh",
+          "name": "Central Penn FH"
+        },
+        {
+          "club": null,
+          "key": "metro-hc",
+          "name": "Metro HC"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "blue-stars-pink",
+          "name": "Blue Stars Pink"
+        },
+        {
+          "club": null,
+          "key": "majestyx-field-hockey-club",
+          "name": "Majestyx Field Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-14s",
+          "name": "Freedom HKY 14s"
+        },
+        {
+          "club": null,
+          "key": "fsc",
+          "name": "FSC"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            4,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            5,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            7,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "9",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Court 2",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            12,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            10,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "17",
+          "pool": null,
+          "score": [
+            14,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            17,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            4,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "23",
+          "pool": null,
+          "score": [
+            19,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 1",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-28",
+          "field": "Court 2",
+          "label": null,
+          "number": "26",
+          "pool": null,
+          "score": [
+            10,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "29",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "33",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": null
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "36",
+          "pool": null,
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "39",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "42",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "45",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": null
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "46",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "47",
+          "pool": null,
+          "score": [
+            2,
+            8
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "48",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "49",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            },
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "50",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "51",
+          "pool": null,
+          "score": [
+            4,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "52",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "53",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "54",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "55",
+          "pool": null,
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "56",
+          "pool": null,
+          "score": [
+            3,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "57",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "58",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "59",
+          "pool": null,
+          "score": [
+            3,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "60",
+          "pool": null,
+          "score": [
+            15,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "61",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "62",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "63",
+          "pool": null,
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "64",
+          "pool": null,
+          "score": [
+            4,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 1",
+          "label": null,
+          "number": "65",
+          "pool": null,
+          "score": [
+            7,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-08",
+          "field": "Court 2",
+          "label": null,
+          "number": "66",
+          "pool": null,
+          "score": [
+            10,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Crossovers 1",
+          "number": "67",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Crossovers 2",
+          "number": "68",
+          "pool": null,
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Classification 9/10th",
+          "number": "69",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Majestyx Field Hockey Club",
+              "seed": null,
+              "team": "majestyx-field-hockey-club"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "placement",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Classification 11/12th",
+          "number": "70",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Stateline FH",
+              "seed": null,
+              "team": "stateline-fh"
+            }
+          ],
+          "stage": "placement",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Crossover 3",
+          "number": "71",
+          "pool": null,
+          "score": [
+            5,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Crossover 4",
+          "number": "72",
+          "pool": null,
+          "score": [
+            2,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Classification 5/6th",
+          "number": "73",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Jersey Intensity FH",
+              "seed": null,
+              "team": "jersey-intensity-fh"
+            }
+          ],
+          "stage": "placement",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Classification 7/8th",
+          "number": "74",
+          "pool": null,
+          "score": [
+            4,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "placement",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Semi Final 1",
+          "number": "75",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Semi Final 2",
+          "number": "76",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 1",
+          "label": "Finals",
+          "number": "77",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "final",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-02-15",
+          "field": "Court 2",
+          "label": "Classification 3/4th",
+          "number": "78",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "placement",
+          "time": "18:10",
+          "winner": 1
+        }
+      ],
+      "name": "U-19",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 2,
+          "team": "central-penn-fh"
+        },
+        {
+          "place": 3,
+          "team": "uprise-fhc"
+        },
+        {
+          "place": 4,
+          "team": "h2o"
+        },
+        {
+          "place": 5,
+          "team": "warhawks-fh"
+        },
+        {
+          "place": 6,
+          "team": "jersey-intensity-fh"
+        },
+        {
+          "place": 7,
+          "team": "alley-cats"
+        },
+        {
+          "place": 8,
+          "team": "metro-hc"
+        },
+        {
+          "place": 9,
+          "team": "fsc"
+        },
+        {
+          "place": 10,
+          "team": "majestyx-field-hockey-club"
+        },
+        {
+          "place": 11,
+          "team": "princeton-fhc"
+        },
+        {
+          "place": 12,
+          "team": "stateline-fh"
+        }
+      ],
+      "pools": [],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "central-penn-fh",
+          "name": "Central Penn FH"
+        },
+        {
+          "club": null,
+          "key": "uprise-fhc",
+          "name": "Uprise FHC"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "warhawks-fh",
+          "name": "Warhawks FH"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity-fh",
+          "name": "Jersey Intensity FH"
+        },
+        {
+          "club": null,
+          "key": "alley-cats",
+          "name": "Alley Cats"
+        },
+        {
+          "club": null,
+          "key": "metro-hc",
+          "name": "Metro HC"
+        },
+        {
+          "club": null,
+          "key": "fsc",
+          "name": "FSC"
+        },
+        {
+          "club": null,
+          "key": "majestyx-field-hockey-club",
+          "name": "Majestyx Field Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "princeton-fhc",
+          "name": "Princeton FHC"
+        },
+        {
+          "club": null,
+          "key": "stateline-fh",
+          "name": "Stateline FH"
+        }
+      ]
+    }
+  ],
+  "end": "2025-02-15",
+  "id": "jpil-2025",
+  "kind": "league",
+  "name": "2025 Junior Premier Indoor League",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating. A forfeit is listed with no score, and a friendly counts toward no rating."
+  ],
+  "organizer": "Junior Premier Hockey",
+  "place": "Pottstown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://jph.altiusrt.com/competitions",
+  "series": "jpil",
+  "sources": [
+    {
+      "quote": "2025 JPIL Elite U16",
+      "url": "https://jph.altiusrt.com/competitions/215",
+      "what": "Junior Premier Hockey’s results for U-16, on AltiusLive"
+    },
+    {
+      "quote": "2025 JPIL Elite U19",
+      "url": "https://jph.altiusrt.com/competitions/216",
+      "what": "Junior Premier Hockey’s results for U-19, on AltiusLive"
+    }
+  ],
+  "start": "2024-12-21",
+  "venue": null
+}

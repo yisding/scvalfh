@@ -1,0 +1,7344 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-22",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P5",
+          "pool": "B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PREMIER U16",
+              "seed": null,
+              "team": "premier-u16"
+            },
+            {
+              "label": "PANTHERS UNITED - BLACK",
+              "seed": null,
+              "team": "panthers-united-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P6",
+          "pool": "B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEPA Force",
+              "seed": null,
+              "team": "nepa-force"
+            },
+            {
+              "label": "Relentless Blaze",
+              "seed": null,
+              "team": "relentless-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P7",
+          "pool": "B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City White",
+              "seed": null,
+              "team": "windy-city-white"
+            },
+            {
+              "label": "Florida United U16",
+              "seed": null,
+              "team": "florida-united-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P8",
+          "pool": "B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle White",
+              "seed": null,
+              "team": "pinnacle-white"
+            },
+            {
+              "label": "MAYHEM Black",
+              "seed": null,
+              "team": "mayhem-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P185",
+          "pool": "F",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U16",
+              "seed": null,
+              "team": "krossfire-u16"
+            },
+            {
+              "label": "WCU Red",
+              "seed": null,
+              "team": "wcu-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P186",
+          "pool": "F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "New England Stars",
+              "seed": null,
+              "team": "new-england-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P187",
+          "pool": "F",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NFHCA House Team 2",
+              "seed": null,
+              "team": "nfhca-house-team-2"
+            },
+            {
+              "label": "Falcon Black",
+              "seed": null,
+              "team": "falcon-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P188",
+          "pool": "F",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U16",
+              "seed": null,
+              "team": "surf-and-sand-u16"
+            },
+            {
+              "label": "Charlotte Ambush White",
+              "seed": null,
+              "team": "charlotte-ambush-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P189",
+          "pool": "F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "RNY Field Hockey",
+              "seed": null,
+              "team": "rny-field-hockey"
+            },
+            {
+              "label": "Live Oak Field Hockey",
+              "seed": null,
+              "team": "live-oak-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P10",
+          "pool": "C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P11",
+          "pool": "C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rise U16",
+              "seed": null,
+              "team": "rise-u16"
+            },
+            {
+              "label": "STYX White",
+              "seed": null,
+              "team": "styx-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P12",
+          "pool": "C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Gateway U15",
+              "seed": null,
+              "team": "gateway-u15"
+            },
+            {
+              "label": "Shore Byrds South",
+              "seed": null,
+              "team": "shore-byrds-south"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P13",
+          "pool": "C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pa Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            },
+            {
+              "label": "Summit FHC",
+              "seed": null,
+              "team": "summit-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P18",
+          "pool": "D",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Relentless Ignite",
+              "seed": null,
+              "team": "relentless-ignite"
+            },
+            {
+              "label": "MAYHEM Yellow",
+              "seed": null,
+              "team": "mayhem-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P19",
+          "pool": "E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cross River Combo",
+              "seed": null,
+              "team": "cross-river-combo"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P20",
+          "pool": "E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper",
+              "seed": null,
+              "team": "viper"
+            },
+            {
+              "label": "NJ Spartans",
+              "seed": null,
+              "team": "nj-spartans"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P21",
+          "pool": "E",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Green",
+              "seed": null,
+              "team": "centercourt-fhc-green"
+            },
+            {
+              "label": "Storm",
+              "seed": null,
+              "team": "storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P22",
+          "pool": "E",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "New Heights Black",
+              "seed": null,
+              "team": "new-heights-black"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P1",
+          "pool": "A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Gateway U16",
+              "seed": null,
+              "team": "gateway-u16"
+            },
+            {
+              "label": "Omega FH Club",
+              "seed": null,
+              "team": "omega-fh-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P2",
+          "pool": "A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P3",
+          "pool": "A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC EAGLES U16",
+              "seed": null,
+              "team": "wc-eagles-u16"
+            },
+            {
+              "label": "Playpro Global",
+              "seed": null,
+              "team": "playpro-global"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P4",
+          "pool": "A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P9",
+          "pool": "C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            },
+            {
+              "label": "Centercourt FHC Blue",
+              "seed": null,
+              "team": "centercourt-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P14",
+          "pool": "D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            },
+            {
+              "label": "FHCC U16",
+              "seed": null,
+              "team": "fhcc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P15",
+          "pool": "D",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "CO Bears U16",
+              "seed": null,
+              "team": "co-bears-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P16",
+          "pool": "D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon Orange",
+              "seed": null,
+              "team": "horizon-orange"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P17",
+          "pool": "D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": null,
+              "team": "mid-jersey-knights"
+            },
+            {
+              "label": "Bluegrass Elite",
+              "seed": null,
+              "team": "bluegrass-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P33",
+          "pool": "H",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P34",
+          "pool": "H",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush Purple",
+              "seed": null,
+              "team": "charlotte-ambush-purple"
+            },
+            {
+              "label": "Oranje",
+              "seed": null,
+              "team": "oranje"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P35",
+          "pool": "H",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe Field Hockey Club",
+              "seed": null,
+              "team": "blue-stripe-field-hockey-club"
+            },
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P36",
+          "pool": "H",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "New Heights Red",
+              "seed": null,
+              "team": "new-heights-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P50",
+          "pool": "M",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "JHS FHC",
+              "seed": null,
+              "team": "jhs-fhc"
+            },
+            {
+              "label": "Cross River Combo Navy",
+              "seed": null,
+              "team": "cross-river-combo-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P51",
+          "pool": "M",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Falcon Orange",
+              "seed": null,
+              "team": "falcon-orange"
+            },
+            {
+              "label": "PPA Fury",
+              "seed": null,
+              "team": "ppa-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P52",
+          "pool": "M",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Rocky Mountain FHC",
+              "seed": null,
+              "team": "rocky-mountain-fhc"
+            },
+            {
+              "label": "Krossfire FHC 1619",
+              "seed": null,
+              "team": "krossfire-fhc-1619"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P53",
+          "pool": "M",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U19",
+              "seed": null,
+              "team": "surf-and-sand-u19"
+            },
+            {
+              "label": "CO Bears U19",
+              "seed": null,
+              "team": "co-bears-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P54",
+          "pool": "M",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cowtown FHC",
+              "seed": null,
+              "team": "cowtown-fhc"
+            },
+            {
+              "label": "Coyotes Fiji",
+              "seed": null,
+              "team": "coyotes-fiji"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P38",
+          "pool": "J",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "East End FH",
+              "seed": null,
+              "team": "east-end-fh"
+            },
+            {
+              "label": "Evolution FHC",
+              "seed": null,
+              "team": "evolution-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P39",
+          "pool": "J",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx",
+              "seed": null,
+              "team": "high-styx"
+            },
+            {
+              "label": "Lion Cub Club",
+              "seed": null,
+              "team": "lion-cub-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P40",
+          "pool": "J",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Phoenix Elite",
+              "seed": null,
+              "team": "phoenix-elite"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P45",
+          "pool": "L",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            },
+            {
+              "label": "NorCal Badgers",
+              "seed": null,
+              "team": "norcal-badgers"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P190",
+          "pool": "G",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Aim Field Hockey",
+              "seed": null,
+              "team": "aim-field-hockey"
+            },
+            {
+              "label": "Lonestar",
+              "seed": null,
+              "team": "lonestar"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P191",
+          "pool": "G",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Atlanta FHC",
+              "seed": null,
+              "team": "atlanta-fhc"
+            },
+            {
+              "label": "HTC-CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P192",
+          "pool": "G",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley",
+              "seed": null,
+              "team": "hudson-valley"
+            },
+            {
+              "label": "NJ STARZ U19 Black",
+              "seed": null,
+              "team": "nj-starz-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P193",
+          "pool": "G",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P194",
+          "pool": "G",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NorCal Wolves",
+              "seed": null,
+              "team": "norcal-wolves"
+            },
+            {
+              "label": "Total Dutch Orange",
+              "seed": null,
+              "team": "total-dutch-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P37",
+          "pool": "J",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P46",
+          "pool": "L",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "NFHCA House Team 1",
+              "seed": null,
+              "team": "nfhca-house-team-1"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P47",
+          "pool": "L",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rise U19",
+              "seed": null,
+              "team": "rise-u19"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P48",
+          "pool": "L",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "STYX Green",
+              "seed": null,
+              "team": "styx-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P49",
+          "pool": "L",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Florida United U19",
+              "seed": null,
+              "team": "florida-united-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P203",
+          "pool": "K",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P204",
+          "pool": "K",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PATRIOT",
+              "seed": null,
+              "team": "patriot"
+            },
+            {
+              "label": "FHCC U19",
+              "seed": null,
+              "team": "fhcc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P205",
+          "pool": "K",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds North",
+              "seed": null,
+              "team": "shore-byrds-north"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-17",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P206",
+          "pool": "K",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Blue",
+              "seed": null,
+              "team": "pinnacle-blue"
+            },
+            {
+              "label": "Windy City Black",
+              "seed": null,
+              "team": "windy-city-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P59",
+          "pool": "B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PANTHERS UNITED - BLACK",
+              "seed": null,
+              "team": "panthers-united-black"
+            },
+            {
+              "label": "NEPA Force",
+              "seed": null,
+              "team": "nepa-force"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P60",
+          "pool": "B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PREMIER U16",
+              "seed": null,
+              "team": "premier-u16"
+            },
+            {
+              "label": "Windy City White",
+              "seed": null,
+              "team": "windy-city-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P61",
+          "pool": "B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless Blaze",
+              "seed": null,
+              "team": "relentless-blaze"
+            },
+            {
+              "label": "Pinnacle White",
+              "seed": null,
+              "team": "pinnacle-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P62",
+          "pool": "B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Florida United U16",
+              "seed": null,
+              "team": "florida-united-u16"
+            },
+            {
+              "label": "MAYHEM Black",
+              "seed": null,
+              "team": "mayhem-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P131",
+          "pool": "F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "Krossfire U16",
+              "seed": null,
+              "team": "krossfire-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P132",
+          "pool": "F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCU Red",
+              "seed": null,
+              "team": "wcu-red"
+            },
+            {
+              "label": "NFHCA House Team 2",
+              "seed": null,
+              "team": "nfhca-house-team-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P133",
+          "pool": "F",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New England Stars",
+              "seed": null,
+              "team": "new-england-stars"
+            },
+            {
+              "label": "Surf & Sand U16",
+              "seed": null,
+              "team": "surf-and-sand-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P134",
+          "pool": "F",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Falcon Black",
+              "seed": null,
+              "team": "falcon-black"
+            },
+            {
+              "label": "RNY Field Hockey",
+              "seed": null,
+              "team": "rny-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P135",
+          "pool": "F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush White",
+              "seed": null,
+              "team": "charlotte-ambush-white"
+            },
+            {
+              "label": "Live Oak Field Hockey",
+              "seed": null,
+              "team": "live-oak-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P64",
+          "pool": "C",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            },
+            {
+              "label": "Rise U16",
+              "seed": null,
+              "team": "rise-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P65",
+          "pool": "C",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Gateway U15",
+              "seed": null,
+              "team": "gateway-u15"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P66",
+          "pool": "C",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "STYX White",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "Pa Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P67",
+          "pool": "C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds South",
+              "seed": null,
+              "team": "shore-byrds-south"
+            },
+            {
+              "label": "Summit FHC",
+              "seed": null,
+              "team": "summit-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P72",
+          "pool": "D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Elite",
+              "seed": null,
+              "team": "bluegrass-elite"
+            },
+            {
+              "label": "MAYHEM Yellow",
+              "seed": null,
+              "team": "mayhem-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P73",
+          "pool": "E",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Viper",
+              "seed": null,
+              "team": "viper"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P74",
+          "pool": "E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cross River Combo",
+              "seed": null,
+              "team": "cross-river-combo"
+            },
+            {
+              "label": "Centercourt FHC Green",
+              "seed": null,
+              "team": "centercourt-fhc-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P75",
+          "pool": "E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NJ Spartans",
+              "seed": null,
+              "team": "nj-spartans"
+            },
+            {
+              "label": "New Heights Black",
+              "seed": null,
+              "team": "new-heights-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P76",
+          "pool": "E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Storm",
+              "seed": null,
+              "team": "storm"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P55",
+          "pool": "A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Omega FH Club",
+              "seed": null,
+              "team": "omega-fh-club"
+            },
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P56",
+          "pool": "A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Gateway U16",
+              "seed": null,
+              "team": "gateway-u16"
+            },
+            {
+              "label": "WC EAGLES U16",
+              "seed": null,
+              "team": "wc-eagles-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P57",
+          "pool": "A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P58",
+          "pool": "A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Playpro Global",
+              "seed": null,
+              "team": "playpro-global"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P63",
+          "pool": "C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Blue",
+              "seed": null,
+              "team": "centercourt-fhc-blue"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P68",
+          "pool": "D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHCC U16",
+              "seed": null,
+              "team": "fhcc-u16"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P69",
+          "pool": "D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            },
+            {
+              "label": "Horizon Orange",
+              "seed": null,
+              "team": "horizon-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P70",
+          "pool": "D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CO Bears U16",
+              "seed": null,
+              "team": "co-bears-u16"
+            },
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": null,
+              "team": "mid-jersey-knights"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P71",
+          "pool": "D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            },
+            {
+              "label": "Relentless Ignite",
+              "seed": null,
+              "team": "relentless-ignite"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P28",
+          "pool": "G",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Aim Field Hockey",
+              "seed": null,
+              "team": "aim-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P29",
+          "pool": "G",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley",
+              "seed": null,
+              "team": "hudson-valley"
+            },
+            {
+              "label": "NorCal Wolves",
+              "seed": null,
+              "team": "norcal-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P30",
+          "pool": "G",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Atlanta FHC",
+              "seed": null,
+              "team": "atlanta-fhc"
+            },
+            {
+              "label": "Total Dutch Orange",
+              "seed": null,
+              "team": "total-dutch-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P31",
+          "pool": "G",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Lonestar",
+              "seed": null,
+              "team": "lonestar"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P32",
+          "pool": "G",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC-CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "NJ STARZ U19 Black",
+              "seed": null,
+              "team": "nj-starz-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P92",
+          "pool": "J",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "High Styx",
+              "seed": null,
+              "team": "high-styx"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P93",
+          "pool": "J",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Evolution FHC",
+              "seed": null,
+              "team": "evolution-fhc"
+            },
+            {
+              "label": "Phoenix Elite",
+              "seed": null,
+              "team": "phoenix-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P94",
+          "pool": "J",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Lion Cub Club",
+              "seed": null,
+              "team": "lion-cub-club"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P100",
+          "pool": "L",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            },
+            {
+              "label": "Rise U19",
+              "seed": null,
+              "team": "rise-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P41",
+          "pool": "K",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Blue",
+              "seed": null,
+              "team": "pinnacle-blue"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P42",
+          "pool": "K",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds North",
+              "seed": null,
+              "team": "shore-byrds-north"
+            },
+            {
+              "label": "Windy City Black",
+              "seed": null,
+              "team": "windy-city-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P43",
+          "pool": "K",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PATRIOT",
+              "seed": null,
+              "team": "patriot"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P44",
+          "pool": "K",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            },
+            {
+              "label": "FHCC U19",
+              "seed": null,
+              "team": "fhcc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P91",
+          "pool": "J",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "East End FH",
+              "seed": null,
+              "team": "east-end-fh"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P99",
+          "pool": "L",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NorCal Badgers",
+              "seed": null,
+              "team": "norcal-badgers"
+            },
+            {
+              "label": "NFHCA House Team 1",
+              "seed": null,
+              "team": "nfhca-house-team-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P101",
+          "pool": "L",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P102",
+          "pool": "L",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P103",
+          "pool": "L",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "STYX Green",
+              "seed": null,
+              "team": "styx-green"
+            },
+            {
+              "label": "Florida United U19",
+              "seed": null,
+              "team": "florida-united-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P87",
+          "pool": "H",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "Charlotte Ambush Purple",
+              "seed": null,
+              "team": "charlotte-ambush-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P88",
+          "pool": "H",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            },
+            {
+              "label": "Blue Stripe Field Hockey Club",
+              "seed": null,
+              "team": "blue-stripe-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P89",
+          "pool": "H",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Oranje",
+              "seed": null,
+              "team": "oranje"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P90",
+          "pool": "H",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "New Heights Red",
+              "seed": null,
+              "team": "new-heights-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P104",
+          "pool": "M",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cross River Combo Navy",
+              "seed": null,
+              "team": "cross-river-combo-navy"
+            },
+            {
+              "label": "Falcon Orange",
+              "seed": null,
+              "team": "falcon-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P105",
+          "pool": "M",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "JHS FHC",
+              "seed": null,
+              "team": "jhs-fhc"
+            },
+            {
+              "label": "Rocky Mountain FHC",
+              "seed": null,
+              "team": "rocky-mountain-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P106",
+          "pool": "M",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA Fury",
+              "seed": null,
+              "team": "ppa-fury"
+            },
+            {
+              "label": "Surf & Sand U19",
+              "seed": null,
+              "team": "surf-and-sand-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P107",
+          "pool": "M",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC 1619",
+              "seed": null,
+              "team": "krossfire-fhc-1619"
+            },
+            {
+              "label": "Cowtown FHC",
+              "seed": null,
+              "team": "cowtown-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P108",
+          "pool": "M",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CO Bears U19",
+              "seed": null,
+              "team": "co-bears-u19"
+            },
+            {
+              "label": "Coyotes Fiji",
+              "seed": null,
+              "team": "coyotes-fiji"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P23",
+          "pool": "F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U16",
+              "seed": null,
+              "team": "surf-and-sand-u16"
+            },
+            {
+              "label": "Krossfire U16",
+              "seed": null,
+              "team": "krossfire-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P24",
+          "pool": "F",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NFHCA House Team 2",
+              "seed": null,
+              "team": "nfhca-house-team-2"
+            },
+            {
+              "label": "RNY Field Hockey",
+              "seed": null,
+              "team": "rny-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P25",
+          "pool": "F",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "Live Oak Field Hockey",
+              "seed": null,
+              "team": "live-oak-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P26",
+          "pool": "F",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WCU Red",
+              "seed": null,
+              "team": "wcu-red"
+            },
+            {
+              "label": "Charlotte Ambush White",
+              "seed": null,
+              "team": "charlotte-ambush-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P27",
+          "pool": "F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New England Stars",
+              "seed": null,
+              "team": "new-england-stars"
+            },
+            {
+              "label": "Falcon Black",
+              "seed": null,
+              "team": "falcon-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P113",
+          "pool": "B",
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Windy City White",
+              "seed": null,
+              "team": "windy-city-white"
+            },
+            {
+              "label": "PANTHERS UNITED - BLACK",
+              "seed": null,
+              "team": "panthers-united-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P114",
+          "pool": "B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle White",
+              "seed": null,
+              "team": "pinnacle-white"
+            },
+            {
+              "label": "NEPA Force",
+              "seed": null,
+              "team": "nepa-force"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P115",
+          "pool": "B",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM Black",
+              "seed": null,
+              "team": "mayhem-black"
+            },
+            {
+              "label": "PREMIER U16",
+              "seed": null,
+              "team": "premier-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P116",
+          "pool": "B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Florida United U16",
+              "seed": null,
+              "team": "florida-united-u16"
+            },
+            {
+              "label": "Relentless Blaze",
+              "seed": null,
+              "team": "relentless-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P117",
+          "pool": "C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Rise U16",
+              "seed": null,
+              "team": "rise-u16"
+            },
+            {
+              "label": "Centercourt FHC Blue",
+              "seed": null,
+              "team": "centercourt-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P118",
+          "pool": "C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Gateway U15",
+              "seed": null,
+              "team": "gateway-u15"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P119",
+          "pool": "C",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Pa Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            },
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P120",
+          "pool": "C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Summit FHC",
+              "seed": null,
+              "team": "summit-fhc"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P121",
+          "pool": "C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds South",
+              "seed": null,
+              "team": "shore-byrds-south"
+            },
+            {
+              "label": "STYX White",
+              "seed": null,
+              "team": "styx-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P125",
+          "pool": "D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM Yellow",
+              "seed": null,
+              "team": "mayhem-yellow"
+            },
+            {
+              "label": "CO Bears U16",
+              "seed": null,
+              "team": "co-bears-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P181",
+          "pool": "E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "New Heights Black",
+              "seed": null,
+              "team": "new-heights-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P183",
+          "pool": "E",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper",
+              "seed": null,
+              "team": "viper"
+            },
+            {
+              "label": "Storm",
+              "seed": null,
+              "team": "storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P184",
+          "pool": "E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cross River Combo",
+              "seed": null,
+              "team": "cross-river-combo"
+            },
+            {
+              "label": "NJ Spartans",
+              "seed": null,
+              "team": "nj-spartans"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P109",
+          "pool": "A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC EAGLES U16",
+              "seed": null,
+              "team": "wc-eagles-u16"
+            },
+            {
+              "label": "Omega FH Club",
+              "seed": null,
+              "team": "omega-fh-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P110",
+          "pool": "A",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P111",
+          "pool": "A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            },
+            {
+              "label": "Gateway U16",
+              "seed": null,
+              "team": "gateway-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P112",
+          "pool": "A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Playpro Global",
+              "seed": null,
+              "team": "playpro-global"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P122",
+          "pool": "D",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon Orange",
+              "seed": null,
+              "team": "horizon-orange"
+            },
+            {
+              "label": "FHCC U16",
+              "seed": null,
+              "team": "fhcc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P123",
+          "pool": "D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": null,
+              "team": "mid-jersey-knights"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P124",
+          "pool": "D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless Ignite",
+              "seed": null,
+              "team": "relentless-ignite"
+            },
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P126",
+          "pool": "D",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Elite",
+              "seed": null,
+              "team": "bluegrass-elite"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P182",
+          "pool": "E",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Green",
+              "seed": null,
+              "team": "centercourt-fhc-green"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P95",
+          "pool": "K",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "Shore Byrds North",
+              "seed": null,
+              "team": "shore-byrds-north"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P96",
+          "pool": "K",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Blue",
+              "seed": null,
+              "team": "pinnacle-blue"
+            },
+            {
+              "label": "PATRIOT",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P98",
+          "pool": "K",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            },
+            {
+              "label": "FHCC U19",
+              "seed": null,
+              "team": "fhcc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P145",
+          "pool": "J",
+          "score": [
+            2,
+            7
+          ],
+          "sides": [
+            {
+              "label": "High Styx",
+              "seed": null,
+              "team": "high-styx"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P153",
+          "pool": "L",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rise U19",
+              "seed": null,
+              "team": "rise-u19"
+            },
+            {
+              "label": "NorCal Badgers",
+              "seed": null,
+              "team": "norcal-badgers"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P154",
+          "pool": "L",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "NFHCA House Team 1",
+              "seed": null,
+              "team": "nfhca-house-team-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P155",
+          "pool": "L",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P156",
+          "pool": "L",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Florida United U19",
+              "seed": null,
+              "team": "florida-united-u19"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P157",
+          "pool": "L",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "STYX Green",
+              "seed": null,
+              "team": "styx-green"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P82",
+          "pool": "G",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Aim Field Hockey",
+              "seed": null,
+              "team": "aim-field-hockey"
+            },
+            {
+              "label": "Hudson Valley",
+              "seed": null,
+              "team": "hudson-valley"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P83",
+          "pool": "G",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Atlanta FHC",
+              "seed": null,
+              "team": "atlanta-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P84",
+          "pool": "G",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NorCal Wolves",
+              "seed": null,
+              "team": "norcal-wolves"
+            },
+            {
+              "label": "Lonestar",
+              "seed": null,
+              "team": "lonestar"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P85",
+          "pool": "G",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch Orange",
+              "seed": null,
+              "team": "total-dutch-orange"
+            },
+            {
+              "label": "HTC-CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P86",
+          "pool": "G",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            },
+            {
+              "label": "NJ STARZ U19 Black",
+              "seed": null,
+              "team": "nj-starz-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P97",
+          "pool": "K",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City Black",
+              "seed": null,
+              "team": "windy-city-black"
+            },
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P146",
+          "pool": "J",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Phoenix Elite",
+              "seed": null,
+              "team": "phoenix-elite"
+            },
+            {
+              "label": "East End FH",
+              "seed": null,
+              "team": "east-end-fh"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P147",
+          "pool": "J",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P148",
+          "pool": "J",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Lion Cub Club",
+              "seed": null,
+              "team": "lion-cub-club"
+            },
+            {
+              "label": "Evolution FHC",
+              "seed": null,
+              "team": "evolution-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P141",
+          "pool": "H",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe Field Hockey Club",
+              "seed": null,
+              "team": "blue-stripe-field-hockey-club"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P142",
+          "pool": "H",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "Charlotte Ambush Purple",
+              "seed": null,
+              "team": "charlotte-ambush-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P143",
+          "pool": "H",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights Red",
+              "seed": null,
+              "team": "new-heights-red"
+            },
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P144",
+          "pool": "H",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "Oranje",
+              "seed": null,
+              "team": "oranje"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P158",
+          "pool": "M",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rocky Mountain FHC",
+              "seed": null,
+              "team": "rocky-mountain-fhc"
+            },
+            {
+              "label": "Cross River Combo Navy",
+              "seed": null,
+              "team": "cross-river-combo-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P159",
+          "pool": "M",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U19",
+              "seed": null,
+              "team": "surf-and-sand-u19"
+            },
+            {
+              "label": "Falcon Orange",
+              "seed": null,
+              "team": "falcon-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P160",
+          "pool": "M",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cowtown FHC",
+              "seed": null,
+              "team": "cowtown-fhc"
+            },
+            {
+              "label": "JHS FHC",
+              "seed": null,
+              "team": "jhs-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P161",
+          "pool": "M",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Coyotes Fiji",
+              "seed": null,
+              "team": "coyotes-fiji"
+            },
+            {
+              "label": "PPA Fury",
+              "seed": null,
+              "team": "ppa-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P162",
+          "pool": "M",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CO Bears U19",
+              "seed": null,
+              "team": "co-bears-u19"
+            },
+            {
+              "label": "Krossfire FHC 1619",
+              "seed": null,
+              "team": "krossfire-fhc-1619"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P77",
+          "pool": "F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U16",
+              "seed": null,
+              "team": "krossfire-u16"
+            },
+            {
+              "label": "NFHCA House Team 2",
+              "seed": null,
+              "team": "nfhca-house-team-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P78",
+          "pool": "F",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U16",
+              "seed": null,
+              "team": "surf-and-sand-u16"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P79",
+          "pool": "F",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "RNY Field Hockey",
+              "seed": null,
+              "team": "rny-field-hockey"
+            },
+            {
+              "label": "WCU Red",
+              "seed": null,
+              "team": "wcu-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P80",
+          "pool": "F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Live Oak Field Hockey",
+              "seed": null,
+              "team": "live-oak-field-hockey"
+            },
+            {
+              "label": "New England Stars",
+              "seed": null,
+              "team": "new-england-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P81",
+          "pool": "F",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush White",
+              "seed": null,
+              "team": "charlotte-ambush-white"
+            },
+            {
+              "label": "Falcon Black",
+              "seed": null,
+              "team": "falcon-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P167",
+          "pool": "B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PANTHERS UNITED - BLACK",
+              "seed": null,
+              "team": "panthers-united-black"
+            },
+            {
+              "label": "Pinnacle White",
+              "seed": null,
+              "team": "pinnacle-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P168",
+          "pool": "B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Windy City White",
+              "seed": null,
+              "team": "windy-city-white"
+            },
+            {
+              "label": "MAYHEM Black",
+              "seed": null,
+              "team": "mayhem-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P169",
+          "pool": "B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEPA Force",
+              "seed": null,
+              "team": "nepa-force"
+            },
+            {
+              "label": "Florida United U16",
+              "seed": null,
+              "team": "florida-united-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P170",
+          "pool": "B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PREMIER U16",
+              "seed": null,
+              "team": "premier-u16"
+            },
+            {
+              "label": "Relentless Blaze",
+              "seed": null,
+              "team": "relentless-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P127",
+          "pool": "E",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Green",
+              "seed": null,
+              "team": "centercourt-fhc-green"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P128",
+          "pool": "E",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New Heights Black",
+              "seed": null,
+              "team": "new-heights-black"
+            },
+            {
+              "label": "Viper",
+              "seed": null,
+              "team": "viper"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P129",
+          "pool": "E",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "Cross River Combo",
+              "seed": null,
+              "team": "cross-river-combo"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P130",
+          "pool": "E",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Storm",
+              "seed": null,
+              "team": "storm"
+            },
+            {
+              "label": "NJ Spartans",
+              "seed": null,
+              "team": "nj-spartans"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P172",
+          "pool": "C",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Rise U16",
+              "seed": null,
+              "team": "rise-u16"
+            },
+            {
+              "label": "Pa Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P173",
+          "pool": "C",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Summit FHC",
+              "seed": null,
+              "team": "summit-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P174",
+          "pool": "C",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            },
+            {
+              "label": "Shore Byrds South",
+              "seed": null,
+              "team": "shore-byrds-south"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P175",
+          "pool": "C",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "STYX White",
+              "seed": null,
+              "team": "styx-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P178",
+          "pool": "D",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "MAYHEM Yellow",
+              "seed": null,
+              "team": "mayhem-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P163",
+          "pool": "A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Omega FH Club",
+              "seed": null,
+              "team": "omega-fh-club"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P164",
+          "pool": "A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC EAGLES U16",
+              "seed": null,
+              "team": "wc-eagles-u16"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P165",
+          "pool": "A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "Playpro Global",
+              "seed": null,
+              "team": "playpro-global"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P166",
+          "pool": "A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Gateway U16",
+              "seed": null,
+              "team": "gateway-u16"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P171",
+          "pool": "C",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Blue",
+              "seed": null,
+              "team": "centercourt-fhc-blue"
+            },
+            {
+              "label": "Gateway U15",
+              "seed": null,
+              "team": "gateway-u15"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P176",
+          "pool": "D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHCC U16",
+              "seed": null,
+              "team": "fhcc-u16"
+            },
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": null,
+              "team": "mid-jersey-knights"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P177",
+          "pool": "D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon Orange",
+              "seed": null,
+              "team": "horizon-orange"
+            },
+            {
+              "label": "Relentless Ignite",
+              "seed": null,
+              "team": "relentless-ignite"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P179",
+          "pool": "D",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            },
+            {
+              "label": "Bluegrass Elite",
+              "seed": null,
+              "team": "bluegrass-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P180",
+          "pool": "D",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CO Bears U16",
+              "seed": null,
+              "team": "co-bears-u16"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P136",
+          "pool": "G",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Atlanta FHC",
+              "seed": null,
+              "team": "atlanta-fhc"
+            },
+            {
+              "label": "Aim Field Hockey",
+              "seed": null,
+              "team": "aim-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P137",
+          "pool": "G",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Lonestar",
+              "seed": null,
+              "team": "lonestar"
+            },
+            {
+              "label": "Hudson Valley",
+              "seed": null,
+              "team": "hudson-valley"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P138",
+          "pool": "G",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC-CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P139",
+          "pool": "G",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJ STARZ U19 Black",
+              "seed": null,
+              "team": "nj-starz-u19-black"
+            },
+            {
+              "label": "NorCal Wolves",
+              "seed": null,
+              "team": "norcal-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P140",
+          "pool": "G",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            },
+            {
+              "label": "Total Dutch Orange",
+              "seed": null,
+              "team": "total-dutch-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P150",
+          "pool": "K",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            },
+            {
+              "label": "Shore Byrds North",
+              "seed": null,
+              "team": "shore-byrds-north"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P200",
+          "pool": "J",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx",
+              "seed": null,
+              "team": "high-styx"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P201",
+          "pool": "J",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "East End FH",
+              "seed": null,
+              "team": "east-end-fh"
+            },
+            {
+              "label": "Lion Cub Club",
+              "seed": null,
+              "team": "lion-cub-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P202",
+          "pool": "J",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Evolution FHC",
+              "seed": null,
+              "team": "evolution-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P149",
+          "pool": "K",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PATRIOT",
+              "seed": null,
+              "team": "patriot"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P151",
+          "pool": "K",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHCC U19",
+              "seed": null,
+              "team": "fhcc-u19"
+            },
+            {
+              "label": "Pinnacle Blue",
+              "seed": null,
+              "team": "pinnacle-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P152",
+          "pool": "K",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            },
+            {
+              "label": "Windy City Black",
+              "seed": null,
+              "team": "windy-city-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P199",
+          "pool": "J",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Phoenix Elite",
+              "seed": null,
+              "team": "phoenix-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P207",
+          "pool": "L",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NorCal Badgers",
+              "seed": null,
+              "team": "norcal-badgers"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P208",
+          "pool": "L",
+          "score": null,
+          "sides": [
+            {
+              "label": "Rise U19",
+              "seed": null,
+              "team": "rise-u19"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": null
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P209",
+          "pool": "L",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "NFHCA House Team 1",
+              "seed": null,
+              "team": "nfhca-house-team-1"
+            },
+            {
+              "label": "Florida United U19",
+              "seed": null,
+              "team": "florida-united-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P210",
+          "pool": "L",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            },
+            {
+              "label": "STYX Green",
+              "seed": null,
+              "team": "styx-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P211",
+          "pool": "L",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A1",
+          "label": null,
+          "number": "P195",
+          "pool": "H",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A2",
+          "label": null,
+          "number": "P196",
+          "pool": "H",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe Field Hockey Club",
+              "seed": null,
+              "team": "blue-stripe-field-hockey-club"
+            },
+            {
+              "label": "New Heights Red",
+              "seed": null,
+              "team": "new-heights-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A3",
+          "label": null,
+          "number": "P197",
+          "pool": "H",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush Purple",
+              "seed": null,
+              "team": "charlotte-ambush-purple"
+            },
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - A4",
+          "label": null,
+          "number": "P198",
+          "pool": "H",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            },
+            {
+              "label": "Oranje",
+              "seed": null,
+              "team": "oranje"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B1",
+          "label": null,
+          "number": "P212",
+          "pool": "M",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cross River Combo Navy",
+              "seed": null,
+              "team": "cross-river-combo-navy"
+            },
+            {
+              "label": "Surf & Sand U19",
+              "seed": null,
+              "team": "surf-and-sand-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B2",
+          "label": null,
+          "number": "P213",
+          "pool": "M",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Rocky Mountain FHC",
+              "seed": null,
+              "team": "rocky-mountain-fhc"
+            },
+            {
+              "label": "Cowtown FHC",
+              "seed": null,
+              "team": "cowtown-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B3",
+          "label": null,
+          "number": "P214",
+          "pool": "M",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Falcon Orange",
+              "seed": null,
+              "team": "falcon-orange"
+            },
+            {
+              "label": "Coyotes Fiji",
+              "seed": null,
+              "team": "coyotes-fiji"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B4",
+          "label": null,
+          "number": "P215",
+          "pool": "M",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "JHS FHC",
+              "seed": null,
+              "team": "jhs-fhc"
+            },
+            {
+              "label": "CO Bears U19",
+              "seed": null,
+              "team": "co-bears-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Boombah Sports Complex - B5",
+          "label": null,
+          "number": "P216",
+          "pool": "M",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA Fury",
+              "seed": null,
+              "team": "ppa-fury"
+            },
+            {
+              "label": "Krossfire FHC 1619",
+              "seed": null,
+              "team": "krossfire-fhc-1619"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        }
+      ],
+      "name": "OPEN DIVISION",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "texas-pride-red",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "gateway-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "wizards",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "playpro-global",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "omega-fh-club",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "key-biscayne-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "delaware-sharks",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "wc-eagles-u16",
+              "w": 2
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "panthers-united-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "windy-city-white",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "relentless-blaze",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "premier-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 3,
+              "team": "pinnacle-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "nepa-force",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "mayhem-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "florida-united-u16",
+              "w": 2
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "high-voltage",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "centercourt-fhc-blue",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "washington-wolves",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "summit-fhc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "styx-white",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "south-jersey-edge",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "shore-byrds-south",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "rise-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "pa-revolution",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "gateway-u15",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "co-bears-u16",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "fhcc-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "empower",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "cape-cod-fhc",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "bluegrass-elite",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "relentless-ignite",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "mid-jersey-knights",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "horizon-orange",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "mayhem-yellow",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "blue-star",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "electric-surge",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "nj-spartans",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "htc",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "cross-river-combo",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "new-heights-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "centercourt-fhc-green",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "viper",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "storm",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "nfhca-house-team-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "live-oak-field-hockey",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "charlotte-ambush-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "rny-field-hockey",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "new-england-stars",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "surf-and-sand-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "krossfire-u16",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "falcon-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "long-island-gray",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "wcu-red",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "G",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "nee-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "norcal-wolves",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "htc-ca",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "lonestar",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "aim-field-hockey",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "nj-starz-u19-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "atlanta-fhc",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "total-dutch-orange",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "hudson-valley",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "green-mountain-girls",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "H",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "jersey-intensity",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "new-heights-red",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "charlotte-ambush-purple",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "oranje",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "nee-green",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "cape-ann-fhc-black",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "blue-stripe-field-hockey-club",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "allegiance",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "J",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "east-end-fh",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "phoenix-elite",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "evolution-fhc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "true-grit",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "high-styx",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-hockey",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "lion-cub-club",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "long-island-mint",
+              "w": 3
+            }
+          ]
+        },
+        {
+          "name": "K",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "shore-byrds-north",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "pinnacle-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "new-york-h-c",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "windy-city-black",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "seacoast-gold",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "patriot",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "nj-grit",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "fhcc-u19",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "L",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "wc-eagles",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "nfhca-house-team-1",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "florida-united-u19",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "ct-elite",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "styx-green",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "rise-u19",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "warhawks",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "norcal-badgers",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "xtreme",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "M",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "jhs-fhc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "coyotes-fiji",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "ppa-fury",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "surf-and-sand-u19",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "krossfire-fhc-1619",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "falcon-orange",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "cowtown-fhc",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "cross-river-combo-navy",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "rocky-mountain-fhc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": null,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "co-bears-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "open-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim-field-hockey",
+          "name": "Aim Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "allegiance",
+          "name": "Allegiance"
+        },
+        {
+          "club": null,
+          "key": "alpha-hockey",
+          "name": "Alpha Hockey"
+        },
+        {
+          "club": null,
+          "key": "atlanta-fhc",
+          "name": "Atlanta FHC"
+        },
+        {
+          "club": null,
+          "key": "blue-star",
+          "name": "Blue Star"
+        },
+        {
+          "club": null,
+          "key": "blue-stripe-field-hockey-club",
+          "name": "Blue Stripe Field Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "bluegrass-elite",
+          "name": "Bluegrass Elite"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-black",
+          "name": "Cape Ann FHC Black"
+        },
+        {
+          "club": null,
+          "key": "cape-cod-fhc",
+          "name": "Cape Cod FHC"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-blue",
+          "name": "Centercourt FHC Blue"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-green",
+          "name": "Centercourt FHC Green"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush-purple",
+          "name": "Charlotte Ambush Purple"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush-white",
+          "name": "Charlotte Ambush White"
+        },
+        {
+          "club": null,
+          "key": "co-bears-u16",
+          "name": "CO Bears U16"
+        },
+        {
+          "club": null,
+          "key": "co-bears-u19",
+          "name": "CO Bears U19"
+        },
+        {
+          "club": null,
+          "key": "cowtown-fhc",
+          "name": "Cowtown FHC"
+        },
+        {
+          "club": null,
+          "key": "coyotes-fiji",
+          "name": "Coyotes Fiji"
+        },
+        {
+          "club": null,
+          "key": "cross-river-combo",
+          "name": "Cross River Combo"
+        },
+        {
+          "club": null,
+          "key": "cross-river-combo-navy",
+          "name": "Cross River Combo Navy"
+        },
+        {
+          "club": null,
+          "key": "ct-elite",
+          "name": "CT Elite"
+        },
+        {
+          "club": null,
+          "key": "delaware-sharks",
+          "name": "Delaware Sharks"
+        },
+        {
+          "club": null,
+          "key": "east-end-fh",
+          "name": "East End FH"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "empower",
+          "name": "Empower"
+        },
+        {
+          "club": null,
+          "key": "evolution-fhc",
+          "name": "Evolution FHC"
+        },
+        {
+          "club": null,
+          "key": "falcon-black",
+          "name": "Falcon Black"
+        },
+        {
+          "club": null,
+          "key": "falcon-orange",
+          "name": "Falcon Orange"
+        },
+        {
+          "club": null,
+          "key": "fhcc-u16",
+          "name": "FHCC U16"
+        },
+        {
+          "club": null,
+          "key": "fhcc-u19",
+          "name": "FHCC U19"
+        },
+        {
+          "club": null,
+          "key": "florida-united-u16",
+          "name": "Florida United U16"
+        },
+        {
+          "club": null,
+          "key": "florida-united-u19",
+          "name": "Florida United U19"
+        },
+        {
+          "club": null,
+          "key": "gateway-u15",
+          "name": "Gateway U15"
+        },
+        {
+          "club": null,
+          "key": "gateway-u16",
+          "name": "Gateway U16"
+        },
+        {
+          "club": null,
+          "key": "green-mountain-girls",
+          "name": "Green Mountain Girls"
+        },
+        {
+          "club": null,
+          "key": "high-styx",
+          "name": "High Styx"
+        },
+        {
+          "club": null,
+          "key": "high-voltage",
+          "name": "High Voltage"
+        },
+        {
+          "club": null,
+          "key": "horizon-orange",
+          "name": "Horizon Orange"
+        },
+        {
+          "club": null,
+          "key": "htc",
+          "name": "HTC"
+        },
+        {
+          "club": null,
+          "key": "htc-ca",
+          "name": "HTC-CA"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley",
+          "name": "Hudson Valley"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity",
+          "name": "Jersey Intensity"
+        },
+        {
+          "club": null,
+          "key": "jhs-fhc",
+          "name": "JHS FHC"
+        },
+        {
+          "club": null,
+          "key": "key-biscayne-field-hockey",
+          "name": "Key Biscayne Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "krossfire-fhc-1619",
+          "name": "Krossfire FHC 1619"
+        },
+        {
+          "club": null,
+          "key": "krossfire-u16",
+          "name": "Krossfire U16"
+        },
+        {
+          "club": null,
+          "key": "lion-cub-club",
+          "name": "Lion Cub Club"
+        },
+        {
+          "club": null,
+          "key": "live-oak-field-hockey",
+          "name": "Live Oak Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "lonestar",
+          "name": "Lonestar"
+        },
+        {
+          "club": null,
+          "key": "long-island-gray",
+          "name": "Long Island Gray"
+        },
+        {
+          "club": null,
+          "key": "long-island-mint",
+          "name": "Long Island Mint"
+        },
+        {
+          "club": null,
+          "key": "mayhem-black",
+          "name": "MAYHEM Black"
+        },
+        {
+          "club": null,
+          "key": "mayhem-yellow",
+          "name": "MAYHEM Yellow"
+        },
+        {
+          "club": null,
+          "key": "mid-jersey-knights",
+          "name": "Mid-Jersey Knights"
+        },
+        {
+          "club": null,
+          "key": "nee-black",
+          "name": "NEE Black"
+        },
+        {
+          "club": null,
+          "key": "nee-green",
+          "name": "NEE Green"
+        },
+        {
+          "club": null,
+          "key": "nepa-force",
+          "name": "NEPA Force"
+        },
+        {
+          "club": null,
+          "key": "new-england-stars",
+          "name": "New England Stars"
+        },
+        {
+          "club": null,
+          "key": "new-heights-black",
+          "name": "New Heights Black"
+        },
+        {
+          "club": null,
+          "key": "new-heights-red",
+          "name": "New Heights Red"
+        },
+        {
+          "club": null,
+          "key": "new-york-h-c",
+          "name": "New York H.C."
+        },
+        {
+          "club": null,
+          "key": "nfhca-house-team-1",
+          "name": "NFHCA House Team 1"
+        },
+        {
+          "club": null,
+          "key": "nfhca-house-team-2",
+          "name": "NFHCA House Team 2"
+        },
+        {
+          "club": null,
+          "key": "nj-grit",
+          "name": "NJ GRIT"
+        },
+        {
+          "club": null,
+          "key": "nj-spartans",
+          "name": "NJ Spartans"
+        },
+        {
+          "club": null,
+          "key": "nj-starz-u19-black",
+          "name": "NJ STARZ U19 Black"
+        },
+        {
+          "club": null,
+          "key": "norcal-badgers",
+          "name": "NorCal Badgers"
+        },
+        {
+          "club": null,
+          "key": "norcal-wolves",
+          "name": "NorCal Wolves"
+        },
+        {
+          "club": null,
+          "key": "omega-fh-club",
+          "name": "Omega FH Club"
+        },
+        {
+          "club": null,
+          "key": "oranje",
+          "name": "Oranje"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution",
+          "name": "Pa Revolution"
+        },
+        {
+          "club": null,
+          "key": "panthers-united-black",
+          "name": "PANTHERS UNITED - BLACK"
+        },
+        {
+          "club": null,
+          "key": "patriot",
+          "name": "PATRIOT"
+        },
+        {
+          "club": null,
+          "key": "phoenix-elite",
+          "name": "Phoenix Elite"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-blue",
+          "name": "Pinnacle Blue"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-white",
+          "name": "Pinnacle White"
+        },
+        {
+          "club": null,
+          "key": "playpro-global",
+          "name": "Playpro Global"
+        },
+        {
+          "club": null,
+          "key": "ppa-fury",
+          "name": "PPA Fury"
+        },
+        {
+          "club": null,
+          "key": "premier-u16",
+          "name": "PREMIER U16"
+        },
+        {
+          "club": null,
+          "key": "relentless-blaze",
+          "name": "Relentless Blaze"
+        },
+        {
+          "club": null,
+          "key": "relentless-ignite",
+          "name": "Relentless Ignite"
+        },
+        {
+          "club": null,
+          "key": "rise-u16",
+          "name": "Rise U16"
+        },
+        {
+          "club": null,
+          "key": "rise-u19",
+          "name": "Rise U19"
+        },
+        {
+          "club": null,
+          "key": "rny-field-hockey",
+          "name": "RNY Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "rocky-mountain-fhc",
+          "name": "Rocky Mountain FHC"
+        },
+        {
+          "club": null,
+          "key": "seacoast-black",
+          "name": "Seacoast Black"
+        },
+        {
+          "club": null,
+          "key": "seacoast-gold",
+          "name": "Seacoast Gold"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-north",
+          "name": "Shore Byrds North"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-south",
+          "name": "Shore Byrds South"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge",
+          "name": "South Jersey Edge"
+        },
+        {
+          "club": null,
+          "key": "storm",
+          "name": "Storm"
+        },
+        {
+          "club": null,
+          "key": "styx-green",
+          "name": "STYX Green"
+        },
+        {
+          "club": null,
+          "key": "styx-white",
+          "name": "STYX White"
+        },
+        {
+          "club": null,
+          "key": "summit-fhc",
+          "name": "Summit FHC"
+        },
+        {
+          "club": null,
+          "key": "surf-and-sand-u16",
+          "name": "Surf & Sand U16"
+        },
+        {
+          "club": null,
+          "key": "surf-and-sand-u19",
+          "name": "Surf & Sand U19"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-red",
+          "name": "Texas Pride Red"
+        },
+        {
+          "club": null,
+          "key": "total-dutch-orange",
+          "name": "Total Dutch Orange"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "viper",
+          "name": "Viper"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves",
+          "name": "Washington Wolves"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles",
+          "name": "WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u16",
+          "name": "WC EAGLES U16"
+        },
+        {
+          "club": null,
+          "key": "wcu-red",
+          "name": "WCU Red"
+        },
+        {
+          "club": null,
+          "key": "windy-city-black",
+          "name": "Windy City Black"
+        },
+        {
+          "club": null,
+          "key": "windy-city-white",
+          "name": "Windy City White"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        },
+        {
+          "club": null,
+          "key": "xtreme",
+          "name": "Xtreme"
+        }
+      ]
+    }
+  ],
+  "end": "2025-01-19",
+  "id": "winter-escape-2025",
+  "kind": "national-event",
+  "name": "2025 NFHCA Winter Escape Showcase",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating. A college-recruiting showcase of one 11v11 division for every high school age; no team finished first.",
+    "TourneyMachine’s goalie and shooter showcase and its two skills-station listings are not games and are left out."
+  ],
+  "organizer": "NFHCA and Performance Sport Events",
+  "place": "Sanford, Fla.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202412151542386269632aafbbac140",
+  "series": "winter-escape",
+  "sources": [
+    {
+      "quote": "NFHCA Winter Escape Showcase 2025 Jan 17 - 19, 2025 Sanford, FL",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202412151542386269632aafbbac140",
+      "what": "TourneyMachine’s results for the NFHCA Winter Escape Showcase 2025"
+    },
+    {
+      "quote": "11v11 games for 2027-2030 grads. Each team has option to roster maximum of four 2031 grad athletes. … Two teams per club may participate per division.",
+      "url": "https://nfhca.org/events/winter-escape-showcase/",
+      "what": "The NFHCA’s page for the showcase (its 11v11 division is for every high school age; read for the 2027 event)"
+    }
+  ],
+  "start": "2025-01-17",
+  "venue": "Boombah Sports Complex"
+}

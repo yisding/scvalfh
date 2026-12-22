@@ -86,8 +86,10 @@ describe('the forward-chain test (§53.1): each event predicted from the season�
           for (const { game, margin } of forecastMargins(fits, priors ?? { u14: new Map(), u16: new Map(), u19: new Map() }, championships, resolver)) {
             const cap = (x: number) => Math.max(-p.cap, Math.min(p.cap, x));
             const miss = cap(game.score[0] - game.score[1]) - cap(margin);
+            const { age } = game;
+            if (age === 'open') throw new Error('no championship is an open division');
             game.teams.forEach((t, i) => {
-              const showings = fits[game.age].clubs.get(resolver.resolve(t).club!)?.showings;
+              const showings = fits[age].clubs.get(resolver.resolve(t).club!)?.showings;
               if (showings?.length === 1 && showings[0]!.teams > 1) misses.push(i === 0 ? miss : -miss);
             });
           }
@@ -118,11 +120,18 @@ describe('the forward-chain test (§53.1): each event predicted from the season�
     const without = games.filter((g) => g.role !== 'festival');
     expect(without.length).toBeLessThan(games.length);
     const champs = (gs: typeof games, season: string) => poolChecks(margins(gs, season), 'championship');
+    // Winners over both seasons' 1,265 decided games: in one season half a point is three games, which chance alone moves
+    // either way (§68.5). The margin error, steadier, is held in each.
+    const won = { with: 0, without: 0, of: 0 };
     for (const season of ['2024-25', '2025-26']) {
       const [w, wo] = [champs(games, season), champs(without, season)];
-      expect(w.hit, season).toBeGreaterThan(wo.hit - 0.005);
+      won.with += w.hit * w.decisive;
+      won.without += wo.hit * wo.decisive;
+      won.of += w.decisive;
+      expect(w.decisive, season).toBe(wo.decisive);
       expect(w.rmse, season).toBeLessThan(wo.rmse + 0.01);
     }
+    expect(won.with / won.of).toBeGreaterThan(won.without / won.of - 0.005);
   });
 
   it('never predicts a game from itself or a later one: an event’s first day bounds what is fit', () => {

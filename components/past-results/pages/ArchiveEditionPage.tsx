@@ -29,11 +29,15 @@ import ArchiveChrome from './ArchiveChrome';
 /** Whether any division names a champion or another place, for the description. */
 const placesNamed = (e: ArchiveEdition) => e.file.divisions.some((d) => d.placements.length > 0);
 
+/** Whether any division prints a pool table: a league's page may print none (Junior Premier Hockey's, DESIGN §68.3). */
+const hasPools = (e: ArchiveEdition['file']) => e.divisions.some((d) => d.pools.length > 0);
+
 export function archiveEditionMetadata(edition: ArchiveEdition): Metadata {
   const e = edition.file;
   const view = buildEditionView(e);
   const title = `${e.name} results`;
-  const what = placesNamed(edition) ? 'pool tables, scores and champions' : 'pool tables and scores';
+  const tables = hasPools(e);
+  const what = placesNamed(edition) ? (tables ? 'pool tables, scores and champions' : 'scores and champions') : tables ? 'pool tables and scores' : 'scores';
   const description = `Results of the ${e.name}, ${view.when}${e.place ? `, ${e.place}` : ''}: ${plural(e.divisions.length, 'division')}, with ${what} as ${e.organizer} published them. Unofficial.`;
   return {
     title,
@@ -64,7 +68,7 @@ export function ArchiveEditionPage({ edition }: { edition: ArchiveEdition }) {
       />
       <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">
         {e.venue ? `Played at ${e.venue}${e.place ? ` in ${e.place}` : ''}` : `Played${e.place ? ` in ${e.place}` : ''}`} and run by {e.organizer}.{' '}
-        {plural(e.divisions.length, 'division')}; open one for its pool tables and every score.
+        {plural(e.divisions.length, 'division')}; open one for {hasPools(e) ? 'its pool tables and every score' : 'every score'}.
       </p>
       {view.next || e.resultsUrl ? (
         <ul className="sx-linkrow">

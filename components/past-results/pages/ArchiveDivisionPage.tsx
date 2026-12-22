@@ -5,9 +5,10 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import ExternalLink from '../../ui/ExternalLink';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
+import { dateWithYear } from '../../../lib/format';
 import { HAS_CLUB_RESULTS } from '../../../lib/sports/current';
 import type { ArchiveEdition } from '../../../lib/tournaments/archive';
-import { buildDivisionView, divisionHref } from '../past-results-view';
+import { buildDivisionView, divisionHref, underWay } from '../past-results-view';
 import LocalTeamList from '../LocalTeamList';
 import PastGameList from '../PastGameList';
 import PastPoolTable from '../PastPoolTable';
@@ -74,7 +75,9 @@ export function ArchiveDivisionPage({ edition, division }: { edition: ArchiveEdi
           ))}
         </ul>
       ) : (
-        <p className="mt-4 mb-0 text-body text-ink-2">The source names no champion for this division.</p>
+        <p className="mt-4 mb-0 text-body text-ink-2">
+          {underWay(e) ? `The season is under way: the scores posted by ${dateWithYear(e.capturedOn)}.` : 'The source names no champion for this division.'}
+        </p>
       )}
       {d.note ? <p className="mt-2 mb-0 max-w-prose text-cell text-ink-2">{d.note}</p> : null}
       {e.resultsUrl || view.rosters.length > 0 ? (

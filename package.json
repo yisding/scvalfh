@@ -23,6 +23,7 @@
     "fetch-prior-players": "tsx scripts/fetch-prior-players.ts",
     "fetch-past-results": "tsx scripts/fetch-past-results.ts",
     "fetch-nitq-sheets": "tsx scripts/fetch-nitq-sheets.ts",
+    "fetch-jph-results": "tsx scripts/fetch-jph-results.ts",
     "build-club-rating": "tsx scripts/build-club-rating.ts",
     "build-players": "tsx scripts/build-players.ts",
     "fetch-club-rosters": "node scripts/fetch-club-rosters.mjs",
