@@ -89,8 +89,9 @@ export function parseAltiusMatches(html: string): AltiusMatches {
   for (const row of rowsOf(html)) {
     const cells = cellsOf(row);
     const number = text(cells[0] ?? '');
-    if (cells.length < 6 || !/^\d+$/.test(number)) continue;
+    if (!/^\d+$/.test(number)) continue;
     const at = `${title} game ${number}`;
+    if (cells.length < 6) throw new Error(`${at}: ${cells.length} cells in its row, expected at least 6`);
     const when = /data-datetimelocal\w*="(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}):\d{2}"/.exec(cells[1]!);
     if (!when) throw new Error(`${at}: no day and time`);
     const details = text(cells[2]!);
@@ -121,7 +122,9 @@ export function parseAltiusTeams(html: string): AltiusTeam[] {
   if (!table) throw new Error('AltiusLive teams page: no team table');
   const teams = rowsOf(table).flatMap((row): AltiusTeam[] => {
     const cells = cellsOf(row).map(text);
-    if (cells.length < 3) return [];
+    // The heading row has no data cell.
+    if (cells.length === 0) return [];
+    if (cells.length < 3) throw new Error(`AltiusLive teams page: row not read: ${cells.join(' | ')}`);
     const [name, code, standing] = cells as [string, string, string];
     if (!name || !code || !/^\d*$/.test(standing)) throw new Error(`AltiusLive teams page: row not read: ${cells.join(' | ')}`);
     return [{ name, code, standing: standing ? Number(standing) : null }];

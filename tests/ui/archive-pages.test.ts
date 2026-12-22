@@ -20,7 +20,7 @@ import IndexRoute from '../../app/tournaments/page';
 import SeriesRoute from '../../app/tournaments/[series]/page';
 import { eventRow } from '../../components/club-calendar/calendar-view';
 import { MORE_LINKS } from '../../components/layout/BottomTabBar';
-import { buildHubView, divisionHref, editionHref, finishWords, nextLink, poolRanks, teamRecord } from '../../components/past-results/past-results-view';
+import { buildHubView, divisionHref, editionHref, finishWords, nextLink, playedGames, poolRanks, teamRecord, underWay } from '../../components/past-results/past-results-view';
 import { getPastEditions, getPastMissing } from '../../lib/past-results/past-results';
 import { getRankingEditions } from '../../lib/past-results/ranking-results';
 import type { PastDivision, PastEdition, PastPoolRow } from '../../lib/past-results/schema';
@@ -402,6 +402,15 @@ describe('a ranking-only edition (data/field-hockey/ranking-results, DESIGN §58
       expect(stripTags(render(await DivisionPage(e.id, 'u16')))).toContain('The season is under way: the scores posted by');
       expect(series).toContain(`Under way · ${played} of 101 games played`);
     } else expect(series).not.toContain('Under way');
+  });
+
+  it('a season whose last game open is a forfeit by both sides is not under way (§68.3)', () => {
+    const e = fileOf('jpol-2025');
+    const open = e.divisions.flatMap((d) => d.games).filter((g) => g.score === null && g.winner === null);
+    expect(open.map((g) => /forfeit$/i.test(g.label ?? ''))).toEqual([true]);
+    const lastDay = { ...e, capturedOn: e.end! };
+    expect(underWay(lastDay)).toBe(false);
+    expect(playedGames(lastDay)).toBe(442);
   });
 
   it('a division with no place named says so', async () => {

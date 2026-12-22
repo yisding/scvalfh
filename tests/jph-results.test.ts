@@ -71,6 +71,12 @@ describe('AltiusLive’s pages', () => {
     expect(games[4]).toMatchObject({ sides: ['Winner 3', 'ALPHA'], detail: 'Classification A (9-11th)', score: null, status: 'upcoming' });
   });
 
+  it('fail on a game’s or a team’s row with a cell missing, rather than leave it out', () => {
+    const short = '<tr><td>6</td><td>x</td><td>ALPHA v CH (U16s)</td><td>1 - 0</td><td>Official</td></tr>';
+    expect(() => parseAltiusMatches(matchesPage(matchRow(1, '2026-12-19 08:00', 'ALPHA v CH (U16s)', '2 - 1', 'Official') + short))).toThrow('game 6: 5 cells');
+    expect(() => parseAltiusTeams(TEAMS.replace(/<\/table>$/, '<tr><td>Delta</td><td>DE</td></tr></table>'))).toThrow('row not read: Delta | DE');
+  });
+
   it('give each team its name, code and standing, blank before there is one', () => {
     expect(parseAltiusTeams(TEAMS)).toEqual([
       { name: 'Alpha & Co', code: 'ALPHA', standing: null },

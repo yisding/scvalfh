@@ -4,7 +4,8 @@
  * `pnpm build-club-rating` makes of today's games. How well it predicts is tests/club-rating-forecast.test.ts.
  */
 
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -40,7 +41,23 @@ describe('the rated games', () => {
     expect(open).toHaveLength(215 + 254);
     // The line DESIGN §68.2 gives for the 2027 edition reads its file, whose games count once it is over and listed.
     const next = { id: 'winter-escape-2027', source: 'live', role: 'showcase', live: { file: 'winterescape.json', tournamentId: 'h202612141629277157413823fd9174a' }, divisions: { 'OPEN Division': 'open' } } as const;
-    expect(readRatedGames(REPO, [next]).every((g) => g.age === 'open' && g.season === '2026-27')).toBe(true);
+    const file = JSON.parse(readFileSync(path.join(REPO, 'data/field-hockey/winterescape.json'), 'utf8')) as {
+      divisions: { key: number; name: string }[];
+      games: { divisionKey: number; exhibition: boolean; status: string; score: [number, number] | null; sides: { teamId: string | null }[] }[];
+    };
+    const open27 = file.divisions.find((d) => d.name === 'OPEN Division')!.key;
+    const played = file.games.find((g) => g.divisionKey === open27 && !g.exhibition && g.sides.every((s) => s.teamId))!;
+    // A copy with that one game over and no other, whatever the file holds today.
+    for (const g of file.games) Object.assign(g, g === played ? { status: 'final', score: [2, 1] } : { status: 'scheduled', score: null });
+    const root = mkdtempSync(path.join(tmpdir(), 'winter-escape-'));
+    try {
+      mkdirSync(path.join(root, 'data/field-hockey'), { recursive: true });
+      writeFileSync(path.join(root, 'data/field-hockey/winterescape.json'), JSON.stringify(file));
+      const read = readRatedGames(root, [next]);
+      expect(read.map((g) => [g.age, g.season, g.role, g.score])).toEqual([['open', '2026-27', 'showcase', [2, 1]]]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
 

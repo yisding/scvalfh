@@ -8,7 +8,7 @@
  *   pnpm fetch-jph-results --capture <dir>           also save the pages read
  *   pnpm fetch-jph-results --from <dir>              read saved pages instead of the network
  *   pnpm fetch-jph-results --captured-on YYYY-MM-DD  stamp the files with this day (default: today, UTC)
- *   pnpm fetch-jph-results --dry-run                 read and report, write nothing
+ *   pnpm fetch-jph-results --dry-run                 read and report, write no results file (--capture still saves its pages)
  *
  * Two pages a competition, one request at a time, a second apart (lib/sources/http.ts). A page the parser cannot read, a
  * competition under another name, or games outside the listed dates fails the run and writes nothing for that edition.

@@ -50,14 +50,19 @@ export function editionWhen(e: Pick<PastEdition, 'start' | 'end'>): string {
   return `${dateSpan(e.start, end)}, ${end.slice(0, 4)}`;
 }
 
+const isForfeit = (g: Pick<PastGame, 'label'>) => /forfeit$/i.test(g.label ?? '');
+
+/** Whether a game is over: a score, a winner alone (a forfeit), or a forfeit by both, which has neither (§68.3). */
+const isDecided = (g: Pick<PastGame, 'score' | 'winner' | 'label'>) => g.score !== null || g.winner !== null || isForfeit(g);
+
 /** Whether the file was read before the edition's last day: a league's season captured while it is played (DESIGN §68.3). */
 export function underWay(e: Pick<PastEdition, 'start' | 'end' | 'capturedOn' | 'divisions'>): boolean {
-  return e.capturedOn <= (e.end ?? e.start) && e.divisions.some((d) => d.games.some((g) => g.score === null && g.winner === null));
+  return e.capturedOn <= (e.end ?? e.start) && e.divisions.some((d) => d.games.some((g) => !isDecided(g)));
 }
 
-/** Games with a result: a score, or a winner alone (a forfeit). */
+/** Games that are over, forfeits included. */
 export function playedGames(e: Pick<PastEdition, 'divisions'>): number {
-  return e.divisions.reduce((n, d) => n + d.games.filter((g) => g.score !== null || g.winner !== null).length, 0);
+  return e.divisions.reduce((n, d) => n + d.games.filter(isDecided).length, 0);
 }
 
 export const REGION_HEADINGS: Readonly<Record<PastRegion, string>> = {
@@ -447,7 +452,7 @@ function stageWords(g: PastGame): string {
   switch (g.stage) {
     case 'pool':
       // The label repeats the pool, but for a forfeit's ("Pool A, forfeit"), which has no score to show it was decided.
-      return g.label && g.score === null && g.winner !== null ? g.label : (g.pool ?? 'Pool game');
+      return g.label && isForfeit(g) ? g.label : (g.pool ?? 'Pool game');
     case 'crossover':
       // The label is usually "Crossover" itself ("Crossover 1" too): "Crossover, Crossover: …" said it twice.
       if (!g.label) return 'Crossover';
