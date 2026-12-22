@@ -74,7 +74,10 @@ export const RatedClubSchema = z.object({
   range: z.tuple([rank, rank]),
   /** The share of those draws that put the club in the published top. */
   pTop: z.number().min(0).max(1),
+  /** Its games in the age group. */
   games: z.number().int().min(1),
+  /** Its open teams' games (the Winter Escape's, §68.2), which count half toward its U-16 and half toward its U-19; 0 at U-14. */
+  openGames: z.number().int().min(0),
   events: z.array(slugId).min(1),
   flags: z.array(z.enum(RATING_FLAGS)),
   sides: z.array(RatedSideSchema).min(1),

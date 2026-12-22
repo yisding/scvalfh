@@ -26,6 +26,10 @@
  *   showcase or indoor game, where the club need not bring its best (§53.4). **A club's rating** is its championship
  *   side's strength (USA Field Hockey counts a club's best team), or, until that side has played, the strength its depth
  *   expects of it (effect + lift): what predicts a championship game and what ranks clubs.
+ * - **An open team** (§68.2) plays in one division for high school girls of every age (the Winter Escape's), and is no age
+ *   group's: its strength is the club's program + half its U-16 and half its U-19 age-group effects + the named team's
+ *   level + the side's deviation, so one game tells about both ages, half as much each. It shows no depth, and its games
+ *   are not games of either age group (minGames).
  * - **How sure it is** (§64.3): the pulls are a prior, so the fit is the middle of a distribution over every strength at
  *   once, with covariance `strengthVar` × the inverse of the normal equations. Rank ranges are ranks in draws from it
  *   (drawRanks): a club with few games, or one starting from last season alone, is as unsure as it should be. They say
@@ -37,7 +41,7 @@
  * a dense solve two hundred times over.
  */
 
-import { RATING_AGES, type RatingAge } from './events';
+import { OPEN_AGES, RATING_AGES, type GameAge, type RatingAge } from './events';
 import type { RatedGame } from './games';
 import type { Resolver } from './identity';
 
@@ -131,7 +135,7 @@ export const DEFAULT_PARAMS: RatingParams = {
 export interface SideKey {
   /** The club the side counts for: a club slug, or `team:<event>:<age>:<name>` for a team no club claims. */
   club: string;
-  age: RatingAge;
+  age: GameAge;
   /** Unique within the fit. */
   side: string;
   /** The side's event, or null for a championship side. */
@@ -139,7 +143,7 @@ export interface SideKey {
   attached: boolean;
   /** The named team the side is one outing of (§61): club, age group, surface and name; null for a championship side or a team no club claims. */
   team: string | null;
-  /** Where the club's team played, for its depth; null for a championship side or a team no club claims. */
+  /** Where the club's team played, for its depth; null for a championship side, an open team or a team no club claims. */
   surface: 'outdoor' | 'indoor' | null;
 }
 
@@ -164,7 +168,17 @@ export function sideOf(game: RatedGame, team: string, resolver: Resolver): SideK
   }
   if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true, team: null, surface: null };
   const surface = game.role === 'showcase' ? 'outdoor' : 'indoor';
-  return { club, age, side: `${club}|${age}|${game.event}|${name}`, event: game.event, attached: true, team: `${club}|${age}|${surface}|${name}`, surface };
+  const named = `${club}|${age}|${surface}|${name}`;
+  return { club, age, side: `${club}|${age}|${game.event}|${name}`, event: game.event, attached: true, team: named, surface: age === 'open' ? null : surface };
+}
+
+/**
+ * The age-group effects a side's strength reads, and how much of each: its own age group's alone, an open team's club's
+ * U-16 and U-19 in equal parts (§68.2). A team no club claims has one of its own, whatever its division.
+ */
+function levelsOf(s: SideKey): ReadonlyArray<{ age: GameAge; share: number }> {
+  if (s.age !== 'open' || !s.attached) return [{ age: s.age, share: 1 }];
+  return OPEN_AGES.map((age) => ({ age, share: 1 / OPEN_AGES.length }));
 }
 
 export interface SideResult {
@@ -191,8 +205,12 @@ export interface ClubResult {
   showings: Showing[];
   /** Each named team's own level (§61), by SideKey.team: what a later outing of the team starts from. */
   teams: Map<string, number>;
+  /** Its games in the age group. */
   games: number;
+  /** Its open teams' games (§68.2), the same for its U-16 and U-19. */
+  openGames: number;
   events: string[];
+  /** Its sides in the age group, and its open teams at U-16 and U-19 alike. */
   sides: SideResult[];
 }
 
@@ -208,7 +226,7 @@ export type Priors = ReadonlyMap<string, number>;
 export type SeasonPriors = Readonly<Record<RatingAge, Priors>>;
 
 interface Row {
-  /** Parameter indexes with their coefficients (+1 side A, −1 side B), merged and nonzero. */
+  /** Parameter indexes with their coefficients (+1 side A, −1 side B; an open team's shares, §68.2), merged and nonzero. */
   idx: Int32Array;
   coef: Float64Array;
   y: number;
@@ -222,19 +240,19 @@ interface Design {
   showings: Map<string, Showing[]>;
   /** SideKey.team values, when lambdaTeam is set. */
   teams: string[];
-  /** `${club}|${age}`. */
-  clubAges: Array<{ club: string; age: RatingAge }>;
+  /** `${club}|${age}`; the age `open` is only a team's that no club claims. */
+  clubAges: Array<{ club: string; age: GameAge }>;
   sides: SideKey[];
   rows: Row[];
   teamsOf: Map<string, Set<string>>;
   gamesOf: Map<string, number>;
-  /** `${club}|${age}` → the indexes of its games, each once (two of its teams meeting is one game of the club's). */
+  /** `${club}|${age}`, `open` too → the indexes of its games, each once (two of its teams meeting is one game of the club's). */
   clubGames: Map<string, number[]>;
   /** `${club}|${age}` → events. */
   eventsOf: Map<string, Set<string>>;
 }
 
-const clubAgeKey = (club: string, age: RatingAge) => `${club}|${age}`;
+const clubAgeKey = (club: string, age: GameAge) => `${club}|${age}`;
 
 function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams): Design {
   const programIndex = new Map<string, number>();
@@ -252,10 +270,14 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
     const ab: [SideKey, SideKey] = [sideOf(g, g.teams[0], resolver), sideOf(g, g.teams[1], resolver)];
     ab.forEach((s, k) => {
       if (s.attached && !programIndex.has(s.club)) programIndex.set(s.club, programIndex.size);
-      const ca = clubAgeKey(s.club, s.age);
-      if (!clubAgeIndex.has(ca)) {
-        clubAgeIndex.set(ca, clubAgeIndex.size);
-        clubAges.push({ club: s.club, age: s.age });
+      for (const { age } of levelsOf(s)) {
+        const ca = clubAgeKey(s.club, age);
+        if (!clubAgeIndex.has(ca)) {
+          clubAgeIndex.set(ca, clubAgeIndex.size);
+          clubAges.push({ club: s.club, age });
+        }
+        if (!eventsOf.has(ca)) eventsOf.set(ca, new Set());
+        eventsOf.get(ca)!.add(g.event);
       }
       if (!sideIndex.has(s.side)) {
         sideIndex.set(s.side, sideIndex.size);
@@ -265,10 +287,9 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
       if (p.lambdaTeam > 0 && s.team !== null && !teamIndex.has(s.team)) teamIndex.set(s.team, teamIndex.size);
       teamsOf.get(s.side)!.add(g.teams[k]!.trim());
       gamesOf.set(s.side, (gamesOf.get(s.side) ?? 0) + 1);
-      if (!eventsOf.has(ca)) eventsOf.set(ca, new Set());
-      eventsOf.get(ca)!.add(g.event);
-      if (!clubGames.has(ca)) clubGames.set(ca, []);
-      const list = clubGames.get(ca)!;
+      const played = clubAgeKey(s.club, s.age);
+      if (!clubGames.has(played)) clubGames.set(played, []);
+      const list = clubGames.get(played)!;
       if (list.at(-1) !== gi) list.push(gi);
     });
     const margin = g.score[0] - g.score[1];
@@ -281,9 +302,9 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
     const v = new Map<number, number>();
     ab.forEach((s, k) => {
       const sign = k === 0 ? 1 : -1;
-      const add = (i: number) => v.set(i, (v.get(i) ?? 0) + sign);
+      const add = (i: number, share = 1) => v.set(i, (v.get(i) ?? 0) + sign * share);
       if (s.attached) add(programIndex.get(s.club)!);
-      add(nP + clubAgeIndex.get(clubAgeKey(s.club, s.age))!);
+      for (const { age, share } of levelsOf(s)) add(nP + clubAgeIndex.get(clubAgeKey(s.club, age))!, share);
       add(nP + nC + sideIndex.get(s.side)!);
       if (p.lambdaTeam > 0 && s.team !== null) add(nP + nC + nS + teamIndex.get(s.team)!);
     });
@@ -384,7 +405,7 @@ function system(d: Design, priors: SeasonPriors, p: RatingParams): System {
   penalty.fill(p.lambdaSide, at.side, at.team);
   penalty.fill(p.lambdaTeam, at.team);
   d.clubAges.forEach(({ club, age }, i) => {
-    mean[at.clubAge + i] = priors[age].get(club) ?? 0;
+    mean[at.clubAge + i] = age === 'open' ? 0 : (priors[age].get(club) ?? 0);
   });
   d.sides.forEach((s, k) => {
     if (s.attached && s.event === null) mean[at.side + k] = lift(d.showings.get(clubAgeKey(s.club, s.age)), p);
@@ -440,36 +461,42 @@ function collect(d: Design, x: Float64Array, p: RatingParams): SeasonFit {
   const teamIdx = new Map(d.teams.map((t, i) => [t, i]));
   const out = Object.fromEntries(RATING_AGES.map((age) => [age, { clubs: new Map<string, ClubResult>() }])) as SeasonFit;
   d.sides.forEach((s, k) => {
-    const ca = clubAgeKey(s.club, s.age);
     const program = s.attached ? x[programIdx.get(s.club)!]! : 0;
-    const effect = program + x[at.clubAge + clubAgeIdx.get(ca)!]!;
+    const levels = levelsOf(s).map(({ age, share }) => ({ age, share, effect: program + x[at.clubAge + clubAgeIdx.get(clubAgeKey(s.club, age))!]! }));
     const ti = s.team === null ? undefined : teamIdx.get(s.team);
     const team = ti === undefined ? 0 : x[at.team + ti]!;
-    const strength = effect + team + x[at.side + k]!;
-    const clubs = out[s.age].clubs;
-    let club = clubs.get(s.club);
-    if (!club) {
-      // Until its championship side is met below, an attached club rates what its depth expects of that side.
-      const showings = d.showings.get(ca) ?? [];
-      club = {
-        club: s.club,
-        attached: s.attached,
-        program,
-        effect,
-        rating: s.attached ? effect + lift(showings, p) : -Infinity,
-        depth: depthOf(showings, p),
-        showings: deepestFirst(showings, p),
-        teams: new Map(),
-        games: d.clubGames.get(ca)!.length,
-        events: [...d.eventsOf.get(ca)!],
-        sides: [],
-      };
-      clubs.set(s.club, club);
+    const strength = levels.reduce((sum, l) => sum + l.share * l.effect, 0) + team + x[at.side + k]!;
+    for (const { age, effect } of levels) {
+      // An open team no club claims is in no age group's fit: it counted only for its opponents.
+      if (age === 'open') continue;
+      const ca = clubAgeKey(s.club, age);
+      const { clubs } = out[age];
+      let club = clubs.get(s.club);
+      if (!club) {
+        // Until its championship side is met below, an attached club rates what its depth expects of that side.
+        const showings = d.showings.get(ca) ?? [];
+        const openAge = (OPEN_AGES as readonly RatingAge[]).includes(age);
+        club = {
+          club: s.club,
+          attached: s.attached,
+          program,
+          effect,
+          rating: s.attached ? effect + lift(showings, p) : -Infinity,
+          depth: depthOf(showings, p),
+          showings: deepestFirst(showings, p),
+          teams: new Map(),
+          games: d.clubGames.get(ca)?.length ?? 0,
+          openGames: openAge ? (d.clubGames.get(clubAgeKey(s.club, 'open'))?.length ?? 0) : 0,
+          events: [...d.eventsOf.get(ca)!],
+          sides: [],
+        };
+        clubs.set(s.club, club);
+      }
+      if (ti !== undefined) club.teams.set(s.team!, team);
+      club.sides.push({ side: s.side, club: s.club, event: s.event, teams: [...d.teamsOf.get(s.side)!], strength, games: d.gamesOf.get(s.side)! });
+      if (!s.attached) club.rating = Math.max(club.rating, strength);
+      else if (s.event === null) club.rating = strength;
     }
-    if (ti !== undefined) club.teams.set(s.team!, team);
-    club.sides.push({ side: s.side, club: s.club, event: s.event, teams: [...d.teamsOf.get(s.side)!], strength, games: d.gamesOf.get(s.side)! });
-    if (!s.attached) club.rating = Math.max(club.rating, strength);
-    else if (s.event === null) club.rating = strength;
   });
   for (const age of RATING_AGES) for (const c of out[age].clubs.values()) c.sides.sort((a, b) => b.strength - a.strength);
   return out;
@@ -490,12 +517,18 @@ export function fitSeason(
  * The strength the rating gives one team of a game before it is played (§53.4, §60): at a championship the club's
  * rating (its championship side's strength once it has played, till then what its depth expects of it), and at a
  * showcase or indoor event the club's effect, plus the named team's level when the team has played before (§61); else
- * the club's prior. Undefined for a team no club claims, or a club
- * neither the fit nor the prior knows.
+ * the club's prior. An open team's is the mean of its club's U-16 and U-19 (§68.2), or the one that is known. Undefined
+ * for a team no club claims, or a club neither the fit nor the prior knows.
  */
 export function predictStrength(fit: SeasonFit, priors: SeasonPriors, game: RatedGame, team: string, resolver: Resolver): number | undefined {
   const side = sideOf(game, team, resolver);
   if (!side.attached) return undefined;
+  if (game.age === 'open') {
+    const known = OPEN_AGES.flatMap((age) => fit[age].clubs.get(side.club)?.effect ?? priors[age].get(side.club) ?? []);
+    if (known.length === 0) return undefined;
+    const level = OPEN_AGES.map((age) => fit[age].clubs.get(side.club)?.teams.get(side.team!)).find((x) => x !== undefined);
+    return known.reduce((a, b) => a + b, 0) / known.length + (level ?? 0);
+  }
   const club = fit[game.age].clubs.get(side.club);
   if (club) {
     return game.role === 'championship' ? club.rating : club.effect + (club.teams.get(side.team!) ?? 0);
@@ -669,7 +702,8 @@ export function forecastGames(
   const teamIdx = new Map(d.teams.map((t, i) => [t, at.team + i]));
   /** A team as the parameters it reads, the inverse applied to them, and the variance of the ones the season has not met. */
   interface Reading {
-    params: number[];
+    /** Each parameter's index and share (1 but for an open team's two age-group effects). */
+    params: Array<[number, number]>;
     inverse: Float64Array | null;
     unmet: number;
   }
@@ -679,11 +713,11 @@ export function forecastGames(
     const s = sideOf(game, team, resolver);
     const cached = readings.get(s.team ?? s.side);
     if (cached) return cached;
-    const params: number[] = [];
+    const params: Reading['params'] = [];
     let unmet = 0;
-    const read = (i: number | undefined, lambda: number) => (i === undefined ? (unmet += 1 / lambda) : params.push(i));
+    const read = (i: number | undefined, lambda: number, share = 1) => (i === undefined ? (unmet += share ** 2 / lambda) : params.push([i, share]));
     read(programIdx.get(s.club), p.lambdaProgram);
-    read(clubAgeIdx.get(clubAgeKey(s.club, s.age)), p.lambdaClub);
+    for (const { age, share } of levelsOf(s)) read(clubAgeIdx.get(clubAgeKey(s.club, age)), p.lambdaClub, share);
     if (s.event === null) read(sideIdx.get(s.side), p.lambdaSide);
     else {
       // A showcase or indoor side is new at every event; its named team may not be.
@@ -693,14 +727,14 @@ export function forecastGames(
     let inverse: Float64Array | null = null;
     if (params.length > 0) {
       const c = new Float64Array(at.n);
-      for (const i of params) c[i] = 1;
+      for (const [i, share] of params) c[i] = share;
       inverse = solveNormal(sys.apply, sys.diagonal, c, undefined, 1e-2);
     }
     const made = { params, inverse, unmet };
     readings.set(s.team ?? s.side, made);
     return made;
   };
-  const cross = (a: Reading, b: Reading) => (b.inverse === null ? 0 : a.params.reduce((sum, i) => sum + b.inverse![i]!, 0));
+  const cross = (a: Reading, b: Reading) => (b.inverse === null ? 0 : a.params.reduce((sum, [i, share]) => sum + share * b.inverse![i]!, 0));
   return forecastMargins(fit, priors, upcoming, resolver).map(({ game, margin }) => {
     const [a, b] = [reading(game, game.teams[0]), reading(game, game.teams[1])];
     const variance = p.strengthVar * (cross(a, a) + cross(b, b) - 2 * cross(a, b) + a.unmet + b.unmet);

@@ -5,7 +5,7 @@
  */
 
 import { RatingFileSchema, type RatedClub, type RatingFile, type RatingIdentity } from '../../../lib/club-rating/schema';
-import { previousSeason, RATING_AGES, type RatedEventRole, type RatingAge } from './events';
+import { GAME_AGES, previousSeason, RATING_AGES, type GameAge, type RatedEventRole, type RatingAge } from './events';
 import type { RatedGame } from './games';
 import { makeResolver, type Resolver } from './identity';
 import {
@@ -129,6 +129,7 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
           range: [quantile(r, 0.1), quantile(r, 0.9)],
           pTop: round(r.filter((x) => x <= topSize).length / draws),
           games: c.games,
+          openGames: c.openGames,
           events: [...c.events].sort(),
           flags,
           sides: c.sides.map((s) => ({ event: s.event, teams: [...s.teams].sort(), rating: round(s.strength), games: s.games })),
@@ -187,7 +188,7 @@ export interface OddsCheck {
 export interface CheckResult {
   season: string;
   role: RatedEventRole;
-  age: RatingAge;
+  age: GameAge;
   /** Games predicted: two different clubs, each known beforehand (from the season's earlier games or the prior). */
   games: number;
   /** Of those, the decisive ones whose winner the rating picked, as a share. */
@@ -203,7 +204,7 @@ const BAND_FLOORS = [0.5, 0.6, 0.7, 0.8, 0.9];
 
 interface CheckTally {
   role: RatedEventRole;
-  age: RatingAge;
+  age: GameAge;
   n: number;
   decisive: number;
   hits: number;
@@ -266,7 +267,7 @@ export function checkRating(
   }
   const roles: RatedEventRole[] = ['championship', 'showcase', 'indoor', 'festival'];
   return [...tally.values()]
-    .sort((x, y) => roles.indexOf(x.role) - roles.indexOf(y.role) || RATING_AGES.indexOf(x.age) - RATING_AGES.indexOf(y.age))
+    .sort((x, y) => roles.indexOf(x.role) - roles.indexOf(y.role) || GAME_AGES.indexOf(x.age) - GAME_AGES.indexOf(y.age))
     .map((t) => ({
       season,
       role: t.role,

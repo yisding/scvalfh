@@ -1,0 +1,2816 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-22",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            4,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Summit Field Hockey",
+              "seed": null,
+              "team": "summit-field-hockey"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers u14 #1",
+              "seed": null,
+              "team": "strikers-u14-1"
+            },
+            {
+              "label": "Premier White Stripes",
+              "seed": null,
+              "team": "premier-white-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE U14 Red",
+              "seed": null,
+              "team": "nee-u14-red"
+            },
+            {
+              "label": "Premier Blue Stripes",
+              "seed": null,
+              "team": "premier-blue-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:27",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE U14 White",
+              "seed": null,
+              "team": "nee-u14-white"
+            },
+            {
+              "label": "Strikers u14 #3",
+              "seed": null,
+              "team": "strikers-u14-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:27",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CT Elite I",
+              "seed": null,
+              "team": "ct-elite-i"
+            },
+            {
+              "label": "Summit Field Hockey",
+              "seed": null,
+              "team": "summit-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:54",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "Strikers u14 #1",
+              "seed": null,
+              "team": "strikers-u14-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:54",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards U14 II",
+              "seed": null,
+              "team": "wizards-u14-ii"
+            },
+            {
+              "label": "NEE U14 Red",
+              "seed": null,
+              "team": "nee-u14-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:21",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards U14 I",
+              "seed": null,
+              "team": "wizards-u14-i"
+            },
+            {
+              "label": "NEE U14 White",
+              "seed": null,
+              "team": "nee-u14-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:21",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            7,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "CT Elite I",
+              "seed": null,
+              "team": "ct-elite-i"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Premier White Stripes",
+              "seed": null,
+              "team": "premier-white-stripes"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue Stripes",
+              "seed": null,
+              "team": "premier-blue-stripes"
+            },
+            {
+              "label": "Wizards U14 II",
+              "seed": null,
+              "team": "wizards-u14-ii"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strikers u14 #3",
+              "seed": null,
+              "team": "strikers-u14-3"
+            },
+            {
+              "label": "Wizards U14 I",
+              "seed": null,
+              "team": "wizards-u14-i"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": 1,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": 1,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:42",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue Stripes",
+              "seed": 1,
+              "team": "premier-blue-stripes"
+            },
+            {
+              "label": "Wizards U14 I",
+              "seed": 1,
+              "team": "wizards-u14-i"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:42",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Wizards U14 II",
+              "seed": 2,
+              "team": "wizards-u14-ii"
+            },
+            {
+              "label": "NEE U14 White",
+              "seed": 2,
+              "team": "nee-u14-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:09",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Field Hockey",
+              "seed": 2,
+              "team": "summit-field-hockey"
+            },
+            {
+              "label": "Strikers u14 #1",
+              "seed": 2,
+              "team": "strikers-u14-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:09",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE U14 Red",
+              "seed": 3,
+              "team": "nee-u14-red"
+            },
+            {
+              "label": "Strikers u14 #3",
+              "seed": 3,
+              "team": "strikers-u14-3"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite I",
+              "seed": 3,
+              "team": "ct-elite-i"
+            },
+            {
+              "label": "Premier White Stripes",
+              "seed": 3,
+              "team": "premier-white-stripes"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue Stripes",
+              "seed": 1,
+              "team": "premier-blue-stripes"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": 1,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:03",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Wizards U14 I",
+              "seed": 1,
+              "team": "wizards-u14-i"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": 1,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:03",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "NEE U14 White",
+              "seed": 2,
+              "team": "nee-u14-white"
+            },
+            {
+              "label": "Strikers u14 #1",
+              "seed": 2,
+              "team": "strikers-u14-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Wizards U14 II",
+              "seed": 2,
+              "team": "wizards-u14-ii"
+            },
+            {
+              "label": "Summit Field Hockey",
+              "seed": 2,
+              "team": "summit-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Strikers u14 #3",
+              "seed": 3,
+              "team": "strikers-u14-3"
+            },
+            {
+              "label": "Premier White Stripes",
+              "seed": 3,
+              "team": "premier-white-stripes"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:57",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B14",
+          "pool": null,
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "NEE U14 Red",
+              "seed": 3,
+              "team": "nee-u14-red"
+            },
+            {
+              "label": "CT Elite I",
+              "seed": 3,
+              "team": "ct-elite-i"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:57",
+          "winner": 1
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "cape-ann-fhc-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "summit-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "ct-elite-i",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "cape-ann-fhc-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "strikers-u14-1",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "premier-white-stripes",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 3,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "premier-blue-stripes",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 1,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "wizards-u14-ii",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 1,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "nee-u14-red",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 5,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "wizards-u14-i",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 2,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "nee-u14-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 0,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "strikers-u14-3",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "cape-ann-fhc-black",
+          "name": "Cape Ann FHC Black"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-white",
+          "name": "Cape Ann FHC White"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-i",
+          "name": "CT Elite I"
+        },
+        {
+          "club": null,
+          "key": "nee-u14-red",
+          "name": "NEE U14 Red"
+        },
+        {
+          "club": null,
+          "key": "nee-u14-white",
+          "name": "NEE U14 White"
+        },
+        {
+          "club": null,
+          "key": "premier-blue-stripes",
+          "name": "Premier Blue Stripes"
+        },
+        {
+          "club": null,
+          "key": "premier-white-stripes",
+          "name": "Premier White Stripes"
+        },
+        {
+          "club": null,
+          "key": "strikers-u14-1",
+          "name": "Strikers u14 #1"
+        },
+        {
+          "club": null,
+          "key": "strikers-u14-3",
+          "name": "Strikers u14 #3"
+        },
+        {
+          "club": null,
+          "key": "summit-field-hockey",
+          "name": "Summit Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "wizards-u14-i",
+          "name": "Wizards U14 I"
+        },
+        {
+          "club": null,
+          "key": "wizards-u14-ii",
+          "name": "Wizards U14 II"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 #1",
+              "seed": null,
+              "team": "strikers-u16-1"
+            },
+            {
+              "label": "Wizards U16 I",
+              "seed": null,
+              "team": "wizards-u16-i"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            },
+            {
+              "label": "Premier White",
+              "seed": null,
+              "team": "premier-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Field Hockey",
+              "seed": null,
+              "team": "summit-field-hockey"
+            },
+            {
+              "label": "Wizards U16 II",
+              "seed": null,
+              "team": "wizards-u16-ii"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:57",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 #4",
+              "seed": null,
+              "team": "strikers-u16-4"
+            },
+            {
+              "label": "Seacoast 2",
+              "seed": null,
+              "team": "seacoast-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:57",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards U16 I",
+              "seed": null,
+              "team": "wizards-u16-i"
+            },
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 #1",
+              "seed": null,
+              "team": "strikers-u16-1"
+            },
+            {
+              "label": "Premier White",
+              "seed": null,
+              "team": "premier-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards U16 II",
+              "seed": null,
+              "team": "wizards-u16-ii"
+            },
+            {
+              "label": "Strikers u16 #4",
+              "seed": null,
+              "team": "strikers-u16-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:51",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            15,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Field Hockey",
+              "seed": null,
+              "team": "summit-field-hockey"
+            },
+            {
+              "label": "Seacoast 2",
+              "seed": null,
+              "team": "seacoast-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:51",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool C",
+          "score": [
+            2,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Premier White",
+              "seed": null,
+              "team": "premier-white"
+            },
+            {
+              "label": "Wizards U16 I",
+              "seed": null,
+              "team": "wizards-u16-i"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:18",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool C",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 #1",
+              "seed": null,
+              "team": "strikers-u16-1"
+            },
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:18",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool D",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Seacoast 2",
+              "seed": null,
+              "team": "seacoast-2"
+            },
+            {
+              "label": "Wizards U16 II",
+              "seed": null,
+              "team": "wizards-u16-ii"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool D",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Field Hockey",
+              "seed": null,
+              "team": "summit-field-hockey"
+            },
+            {
+              "label": "Strikers u16 #4",
+              "seed": null,
+              "team": "strikers-u16-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards U16 I",
+              "seed": 2,
+              "team": "wizards-u16-i"
+            },
+            {
+              "label": "Wizards U16 II",
+              "seed": 2,
+              "team": "wizards-u16-ii"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Orange",
+              "seed": 1,
+              "team": "allegiance-orange"
+            },
+            {
+              "label": "Summit Field Hockey",
+              "seed": 1,
+              "team": "summit-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier White",
+              "seed": 4,
+              "team": "premier-white"
+            },
+            {
+              "label": "Seacoast 2",
+              "seed": 4,
+              "team": "seacoast-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:39",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 #1",
+              "seed": 3,
+              "team": "strikers-u16-1"
+            },
+            {
+              "label": "Strikers u16 #4",
+              "seed": 3,
+              "team": "strikers-u16-4"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:39",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White (U14)",
+              "seed": null,
+              "team": "cape-ann-fhc-white-u14"
+            },
+            {
+              "label": "NEE U16 White",
+              "seed": null,
+              "team": "nee-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:06",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast 1",
+              "seed": null,
+              "team": "seacoast-1"
+            },
+            {
+              "label": "CT Elite I",
+              "seed": null,
+              "team": "ct-elite-i"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:06",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite II",
+              "seed": null,
+              "team": "ct-elite-ii"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:33",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue",
+              "seed": null,
+              "team": "premier-blue"
+            },
+            {
+              "label": "NEE U16 Red",
+              "seed": null,
+              "team": "nee-u16-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:33",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE U16 White",
+              "seed": null,
+              "team": "nee-u16-white"
+            },
+            {
+              "label": "Seacoast 1",
+              "seed": null,
+              "team": "seacoast-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White (U14)",
+              "seed": null,
+              "team": "cape-ann-fhc-white-u14"
+            },
+            {
+              "label": "CT Elite I",
+              "seed": null,
+              "team": "ct-elite-i"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "Premier Blue",
+              "seed": null,
+              "team": "premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:27",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CT Elite II",
+              "seed": null,
+              "team": "ct-elite-ii"
+            },
+            {
+              "label": "NEE U16 Red",
+              "seed": null,
+              "team": "nee-u16-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:27",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite I",
+              "seed": null,
+              "team": "ct-elite-i"
+            },
+            {
+              "label": "NEE U16 White",
+              "seed": null,
+              "team": "nee-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:54",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White (U14)",
+              "seed": null,
+              "team": "cape-ann-fhc-white-u14"
+            },
+            {
+              "label": "Seacoast 1",
+              "seed": null,
+              "team": "seacoast-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:54",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE U16 Red",
+              "seed": null,
+              "team": "nee-u16-red"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:21",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite II",
+              "seed": null,
+              "team": "ct-elite-ii"
+            },
+            {
+              "label": "Premier Blue",
+              "seed": null,
+              "team": "premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:21",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE U16 White",
+              "seed": 1,
+              "team": "nee-u16-white"
+            },
+            {
+              "label": "CT Elite II",
+              "seed": 1,
+              "team": "ct-elite-ii"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            9,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White (U14)",
+              "seed": 2,
+              "team": "cape-ann-fhc-white-u14"
+            },
+            {
+              "label": "Premier Blue",
+              "seed": 2,
+              "team": "premier-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite I",
+              "seed": 3,
+              "team": "ct-elite-i"
+            },
+            {
+              "label": "NEE U16 Red",
+              "seed": 3,
+              "team": "nee-u16-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast 1",
+              "seed": 4,
+              "team": "seacoast-1"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": 4,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:15",
+          "winner": 1
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "nee-u16-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 9,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "cape-ann-fhc-white-u14",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "ct-elite-i",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-1",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "ct-elite-ii",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "premier-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 5,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "nee-u16-red",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "cape-ann-fhc-white",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 11,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "allegiance-orange",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "wizards-u16-i",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "strikers-u16-1",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 5,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "premier-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 31,
+              "gf": 31,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "summit-field-hockey",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 12,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "wizards-u16-ii",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "strikers-u16-4",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -26,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-2",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance-orange",
+          "name": "Allegiance Orange"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-white",
+          "name": "Cape Ann FHC White"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-white-u14",
+          "name": "Cape Ann FHC White (U14)"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-i",
+          "name": "CT Elite I"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-ii",
+          "name": "CT Elite II"
+        },
+        {
+          "club": null,
+          "key": "nee-u16-red",
+          "name": "NEE U16 Red"
+        },
+        {
+          "club": null,
+          "key": "nee-u16-white",
+          "name": "NEE U16 White"
+        },
+        {
+          "club": null,
+          "key": "premier-blue",
+          "name": "Premier Blue"
+        },
+        {
+          "club": null,
+          "key": "premier-white",
+          "name": "Premier White"
+        },
+        {
+          "club": null,
+          "key": "seacoast-1",
+          "name": "Seacoast 1"
+        },
+        {
+          "club": null,
+          "key": "seacoast-2",
+          "name": "Seacoast 2"
+        },
+        {
+          "club": null,
+          "key": "strikers-u16-1",
+          "name": "Strikers u16 #1"
+        },
+        {
+          "club": null,
+          "key": "strikers-u16-4",
+          "name": "Strikers u16 #4"
+        },
+        {
+          "club": null,
+          "key": "summit-field-hockey",
+          "name": "Summit Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "wizards-u16-i",
+          "name": "Wizards U16 I"
+        },
+        {
+          "club": null,
+          "key": "wizards-u16-ii",
+          "name": "Wizards U16 II"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            3,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Premier White",
+              "seed": null,
+              "team": "premier-white"
+            },
+            {
+              "label": "Seacoast 1",
+              "seed": null,
+              "team": "seacoast-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "NEE U19 Silver",
+              "seed": null,
+              "team": "nee-u19-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards II",
+              "seed": null,
+              "team": "wizards-ii"
+            },
+            {
+              "label": "Premier White",
+              "seed": null,
+              "team": "premier-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:51",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:51",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE U19 Red",
+              "seed": null,
+              "team": "nee-u19-red"
+            },
+            {
+              "label": "Seacoast 2",
+              "seed": null,
+              "team": "seacoast-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:18",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool D",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black (U16)",
+              "seed": null,
+              "team": "cape-ann-fhc-black-u16"
+            },
+            {
+              "label": "Wizards 1",
+              "seed": null,
+              "team": "wizards-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:18",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers u19 #1",
+              "seed": null,
+              "team": "strikers-u19-1"
+            },
+            {
+              "label": "NEE U19 Red",
+              "seed": null,
+              "team": "nee-u19-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Field Hockey",
+              "seed": null,
+              "team": "summit-field-hockey"
+            },
+            {
+              "label": "Cape Ann FHC Black (U16)",
+              "seed": null,
+              "team": "cape-ann-fhc-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast 1",
+              "seed": null,
+              "team": "seacoast-1"
+            },
+            {
+              "label": "Wizards II",
+              "seed": null,
+              "team": "wizards-ii"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE U19 Silver",
+              "seed": null,
+              "team": "nee-u19-silver"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool C",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast 2",
+              "seed": null,
+              "team": "seacoast-2"
+            },
+            {
+              "label": "Strikers u19 #1",
+              "seed": null,
+              "team": "strikers-u19-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:39",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool D",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards 1",
+              "seed": null,
+              "team": "wizards-1"
+            },
+            {
+              "label": "Summit Field Hockey",
+              "seed": null,
+              "team": "summit-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:39",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast 1",
+              "seed": 1,
+              "team": "seacoast-1"
+            },
+            {
+              "label": "NEE U19 Silver",
+              "seed": 1,
+              "team": "nee-u19-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:06",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers u19 #1",
+              "seed": 1,
+              "team": "strikers-u19-1"
+            },
+            {
+              "label": "Wizards 1",
+              "seed": 1,
+              "team": "wizards-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:06",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast 2",
+              "seed": 2,
+              "team": "seacoast-2"
+            },
+            {
+              "label": "Summit Field Hockey",
+              "seed": 2,
+              "team": "summit-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:33",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards II",
+              "seed": 2,
+              "team": "wizards-ii"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": 2,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:33",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NEE U19 Red",
+              "seed": 3,
+              "team": "nee-u19-red"
+            },
+            {
+              "label": "Cape Ann FHC Black (U16)",
+              "seed": 3,
+              "team": "cape-ann-fhc-black-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Premier White",
+              "seed": 3,
+              "team": "premier-white"
+            },
+            {
+              "label": "True Grit",
+              "seed": 3,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strikers u19 #1",
+              "seed": 1,
+              "team": "strikers-u19-1"
+            },
+            {
+              "label": "Seacoast 1",
+              "seed": 1,
+              "team": "seacoast-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:27",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards 1",
+              "seed": 1,
+              "team": "wizards-1"
+            },
+            {
+              "label": "NEE U19 Silver",
+              "seed": 1,
+              "team": "nee-u19-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:27",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Field Hockey",
+              "seed": 2,
+              "team": "summit-field-hockey"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": 2,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:54",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast 2",
+              "seed": 2,
+              "team": "seacoast-2"
+            },
+            {
+              "label": "Wizards II",
+              "seed": 2,
+              "team": "wizards-ii"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:54",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black (U16)",
+              "seed": 3,
+              "team": "cape-ann-fhc-black-u16"
+            },
+            {
+              "label": "True Grit",
+              "seed": 3,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:21",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B14",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE U19 Red",
+              "seed": 3,
+              "team": "nee-u19-red"
+            },
+            {
+              "label": "Premier White",
+              "seed": 3,
+              "team": "premier-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:21",
+          "winner": 1
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "wizards-ii",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "premier-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "nee-u19-silver",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "cape-ann-fhc-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "true-grit",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "strikers-u19-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 3,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-2",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "nee-u19-red",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "wizards-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "summit-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 0,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "cape-ann-fhc-black-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "cape-ann-fhc-black",
+          "name": "Cape Ann FHC Black"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-black-u16",
+          "name": "Cape Ann FHC Black (U16)"
+        },
+        {
+          "club": null,
+          "key": "nee-u19-red",
+          "name": "NEE U19 Red"
+        },
+        {
+          "club": null,
+          "key": "nee-u19-silver",
+          "name": "NEE U19 Silver"
+        },
+        {
+          "club": null,
+          "key": "premier-white",
+          "name": "Premier White"
+        },
+        {
+          "club": null,
+          "key": "seacoast-1",
+          "name": "Seacoast 1"
+        },
+        {
+          "club": null,
+          "key": "seacoast-2",
+          "name": "Seacoast 2"
+        },
+        {
+          "club": null,
+          "key": "strikers-u19-1",
+          "name": "Strikers u19 #1"
+        },
+        {
+          "club": null,
+          "key": "summit-field-hockey",
+          "name": "Summit Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wizards-1",
+          "name": "Wizards 1"
+        },
+        {
+          "club": null,
+          "key": "wizards-ii",
+          "name": "Wizards II"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-20",
+  "id": "cape-ann-winter-classic-2026",
+  "kind": "indoor-tournament",
+  "name": "2026 Cape Ann Winter Classic",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating. Its U-12 division is not kept."
+  ],
+  "organizer": "Cape Ann Field Hockey Club",
+  "place": "Fitchburg, Mass.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026120411292754868bde49dd11141",
+  "series": "cape-ann-winter-classic",
+  "sources": [
+    {
+      "quote": "2026 Winter Classic Dec 19 - 20, 2026 Fitchburg, MA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026120411292754868bde49dd11141",
+      "what": "TourneyMachine’s results for the 2026 Winter Classic"
+    },
+    {
+      "quote": "Cape Ann Winter Classic FIH INDOOR Dates: December 19, 2026: U12 & U16 December 20, 2026: U14 & U19 Location: Game On Fitchburg MA",
+      "url": "https://www.capeannfhc.com/page/tournaments",
+      "what": "Cape Ann Field Hockey Club’s tournaments page (dates, age groups, venue, and that it is indoor)"
+    }
+  ],
+  "start": "2026-12-19",
+  "venue": "Game On"
+}

@@ -9,7 +9,7 @@ import { TOURNAMENTS_PATH, seriesPath, type TournamentEdition, type TournamentSe
 import { builtEditions, builtSeriesOf, registryEditions, seriesName } from '../../lib/tournaments/tournaments';
 import { festivalModel } from '../festival/festival-model';
 import { eventDates, eventPlace, statusLine } from '../festival/hub-view';
-import { buildHubView, editionCard, type HubView } from '../past-results/past-results-view';
+import { buildHubView, editionCard, playedGames, underWay, type HubView } from '../past-results/past-results-view';
 
 /**
  * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2, §58: each edition with
@@ -152,8 +152,8 @@ function archiveSummary(e: ArchiveEdition): EditionSummary {
     name: e.file.name,
     dates: datesWithYear(e.file.start, e.file.end ?? e.file.start),
     place: e.file.place ?? '',
-    status: card.counts,
-    phase: 'played',
+    status: underWay(e.file) ? `Under way · ${playedGames(e.file)} of ${plural(e.file.divisions.reduce((n, d) => n + d.games.length, 0), 'game')} played` : card.counts,
+    phase: underWay(e.file) ? 'underway' : 'played',
     startDate: e.file.start,
     champions: card.champions,
   };

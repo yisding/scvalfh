@@ -14,9 +14,10 @@
  * Two lists, each written to its own folder:
  *   - `past` (the default): scripts/lib/past-results-editions.ts → data/field-hockey/past-results/, the archive
  *     /club-results prints.
- *   - `ranking`: scripts/lib/ranking-results-editions.ts, rating-history-editions.ts, nitq-editions.ts and nif-editions.ts →
- *     data/field-hockey/ranking-results/, events kept only as inputs to a national club rating (DESIGN §50, §53, §55): the
- *     site prints none of them.
+ *   - `ranking`: scripts/lib/ranking-results-editions.ts, rating-history-editions.ts, nitq-editions.ts and
+ *     nif-editions.ts, and lib/club-rating/club-event-editions.ts (clubs' own tournaments, §68.1) →
+ *     data/field-hockey/ranking-results/, events kept as inputs to a national club rating (DESIGN §50, §53, §55); the
+ *     site prints them as tournament editions with no club ties (§58).
  *
  * A finished event's JSON feed is gone (DATA-SOURCES §1.16b), so this reads the two public pages that still answer:
  * the tournament page once, then each division's page, through lib/sources/http.ts (one request at a time, a second
@@ -41,6 +42,7 @@ import {
 } from '../lib/sources/tourneymachine-html';
 import { stableStringify } from '../lib/stable-json';
 import { runCliIfMain } from './cli';
+import { CLUB_EVENT_TM_EDITIONS } from '../lib/club-rating/club-event-editions';
 import { TM_EDITIONS } from './lib/past-results-editions';
 import { NIF_TM_EDITIONS } from './lib/nif-editions';
 import { NITQ_TM_EDITIONS } from './lib/nitq-editions';
@@ -54,7 +56,7 @@ const USAGE =
 /** Each list of editions and the folder, under data/field-hockey/, its files are written to. */
 export const EDITION_SETS = {
   past: { editions: TM_EDITIONS, folder: 'past-results' },
-  ranking: { editions: [...RANKING_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS, ...NIF_TM_EDITIONS], folder: 'ranking-results' },
+  ranking: { editions: [...RANKING_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS, ...NIF_TM_EDITIONS, ...CLUB_EVENT_TM_EDITIONS], folder: 'ranking-results' },
 } as const satisfies Record<string, { editions: readonly TmEditionConfig[]; folder: string }>;
 type SetName = keyof typeof EDITION_SETS;
 

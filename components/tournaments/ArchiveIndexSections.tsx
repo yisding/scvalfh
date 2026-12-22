@@ -187,9 +187,10 @@ export function MoreResultsSection({ groups }: { groups: readonly ArchiveSeriesG
     <section aria-labelledby="more-results" className="sx-section">
       <SectionHeader id="more-results" kicker="More results" meta={plural(n, 'edition')} />
       <p className="mt-0 max-w-prose text-cell text-ink-2">
-        USA Field Hockey’s regional club championships, indoor qualifiers and festivals, and earlier editions of the events
-        above, as TourneyMachine published them: pool tables, scores and the places the source names. Their teams are not
-        tied to the clubs on this site.
+        USA Field Hockey’s regional club championships, indoor qualifiers and festivals, Junior Premier Hockey’s leagues,
+        clubs’ own tournaments and earlier editions of the events above, as TourneyMachine and the leagues’ results site
+        published them: scores, pool tables and the places the source names. Their teams are not tied to the clubs on
+        this site.
       </p>
       <ul className="m-0 list-none p-0">
         {groups.map((g) => (

@@ -20,7 +20,7 @@ import IndexRoute from '../../app/tournaments/page';
 import SeriesRoute from '../../app/tournaments/[series]/page';
 import { eventRow } from '../../components/club-calendar/calendar-view';
 import { MORE_LINKS } from '../../components/layout/BottomTabBar';
-import { buildHubView, divisionHref, editionHref, finishWords, nextLink, poolRanks, teamRecord } from '../../components/past-results/past-results-view';
+import { buildHubView, divisionHref, editionHref, finishWords, nextLink, playedGames, poolRanks, teamRecord, underWay } from '../../components/past-results/past-results-view';
 import { getPastEditions, getPastMissing } from '../../lib/past-results/past-results';
 import { getRankingEditions } from '../../lib/past-results/ranking-results';
 import type { PastDivision, PastEdition, PastPoolRow } from '../../lib/past-results/schema';
@@ -371,6 +371,46 @@ describe('a ranking-only edition (data/field-hockey/ranking-results, DESIGN §58
     expect(html).not.toContain('sx-self');
     expect(html.match(/class="sx-game[ "]/g)?.length ?? 0).toBe(d.games.length);
     expect(d.note && text).toContain('qualified for the National Club Championship.');
+  });
+
+  it('a league with no pool tables says nothing of any, prints its forfeits, and spans two years in words (§68.3)', async () => {
+    const html = render(await EditionPage('jpil-2026'));
+    const text = stripTags(html);
+    expect(text).toContain('Dec 20, 2025–Feb 14, 2026');
+    expect(text).toContain('open one for every score.');
+    expect(text).not.toMatch(/pool table/i);
+    expect((await editionMetadataRoute(params(routeParams('jpil-2026')))).description).not.toMatch(/pool table/);
+    const division = stripTags(render(await DivisionPage('jpil-2026', 'u19')));
+    expect(division.replace(/\s+/g, ' ')).toContain('Champion: Alley Cats');
+    expect(division).toContain('Forfeit');
+    expect(division).not.toMatch(/pool table/i);
+    // A pool game's forfeit is named too: it has no score to show it was decided.
+    const pooled = fileOf('jpol-2026').divisions.find((d) => d.name === 'U-14 Combined')!;
+    const forfeits = pooled.games.filter((g) => g.stage === 'pool' && g.score === null && g.winner !== null);
+    expect(forfeits).toHaveLength(2);
+    const pooledText = stripTags(render(await DivisionPage('jpol-2026', pooled.slug)));
+    for (const g of forfeits) expect(pooledText).toContain(`${g.pool}, forfeit`);
+  });
+
+  it('a league’s season read while it is played says so, and lists its games to come', async () => {
+    const e = fileOf('jpil-2027');
+    const text = stripTags(render(await EditionPage(e.id)));
+    const played = e.divisions.flatMap((d) => d.games).filter((g) => g.score !== null).length;
+    const series = stripTags(render(await SeriesRoute(params({ series: 'jpil' }))));
+    if (e.capturedOn <= e.end!) {
+      expect(text).toContain('The season is under way: these are the scores posted by');
+      expect(stripTags(render(await DivisionPage(e.id, 'u16')))).toContain('The season is under way: the scores posted by');
+      expect(series).toContain(`Under way · ${played} of 101 games played`);
+    } else expect(series).not.toContain('Under way');
+  });
+
+  it('a season whose last game open is a forfeit by both sides is not under way (§68.3)', () => {
+    const e = fileOf('jpol-2025');
+    const open = e.divisions.flatMap((d) => d.games).filter((g) => g.score === null && g.winner === null);
+    expect(open.map((g) => /forfeit$/i.test(g.label ?? ''))).toEqual([true]);
+    const lastDay = { ...e, capturedOn: e.end! };
+    expect(underWay(lastDay)).toBe(false);
+    expect(playedGames(lastDay)).toBe(442);
   });
 
   it('a division with no place named says so', async () => {

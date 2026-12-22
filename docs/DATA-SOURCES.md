@@ -5581,9 +5581,9 @@ TourneyMachine's page as its source: the rating reads games, not placements.
   Feb. 14-17, U-19 Richmond Feb. 21-23, U-16 Manheim Feb. 28-Mar. 2), the 2025 NCC (`…/2025/June/24/ncc`, Virginia
   Beach, June 24-July 2) and the 2025 RCC (`…/2025/april/26/rcc/results/r<region>`, 17 tournaments from Apr. 26 to
   June 15).
-- **Not found**: the 2024 Shooting Star Thanksgiving Showcase and the 2025 Winter Escape (no page links a
-  TourneyMachine event, and a search of TourneyMachine's sequential short codes over the likely creation dates found
-  neither); the 2025 Region 7 U-16 (its "Download Full Results" link is `#`) and Region 8N U-14 (its link points at
+- **Not found**: the 2024 Shooting Star Thanksgiving Showcase (no page links a TourneyMachine event, and a search of
+  TourneyMachine's sequential short codes over the likely creation dates did not find it; the 2025 Winter Escape, missed
+  the same way, was captured on 2026-12-22 by the id in §1.16b: §1.16m); the 2025 Region 7 U-16 (its "Download Full Results" link is `#`) and Region 8N U-14 (its link points at
   U-16's tournament) brackets; Region 5's 2025 U-19, posted only as a PDF sheet
   (`…/2025%20NCC/RCC/Results/2025_R5_U19_RCC_Results.pdf`, not read: the sheet reader is the qualifiers').
 - **Gotchas**: TourneyMachine's Tournament pages answer a Cloudflare challenge after a few dozen quick requests; the
@@ -5776,6 +5776,30 @@ teams each enters**, per age group. With a site's results that settles whose a b
 - **Gotchas**: clubs enter under other names than they play ("Shore Field Hockey" is TC Shore, "WCUFHA" Worcester County
   United, "San Francisco Youth FH" the Hawks); teams are added and withdrawn after posting, so a count settles a name
   only where every other team at the site is accounted for.
+
+### 1.16m CLUBS' TOURNAMENTS, THE 2025 WINTER ESCAPE AND JUNIOR PREMIER HOCKEY — for the club rating (`data/field-hockey/ranking-results/`)
+
+Read 2026-12-22 for DESIGN §68.
+
+- **On TourneyMachine** (`lib/club-rating/club-event-editions.ts`, `pnpm fetch-past-results --set ranking`): the Cape Ann
+  Winter Classic (`h2026120411292754868bde49dd11141`, Fitchburg, Mass., Dec 19-20, 2026; its U-12 division is not kept) and
+  the 2025 Winter Escape (`h202412151542386269632aafbbac140`, Sanford, Fla., Jan 17-19, 2025: one open division of 108 teams
+  and 216 games, one never scored). A finished tournament's pages still answer after two years, if its id is known.
+- **The search that finds ids.** `https://api.tourneymachine.com/v2/Tournaments/Search?query=hockey&per_page=100` answers a
+  plain GET with JSON. It lists current and coming tournaments only, so an id must be saved before its event is over.
+- **What the Winter Escape's open division is.** The NFHCA's page (nfhca.org/events/winter-escape-showcase/): "11v11 games for
+  2027-2030 grads. Each team has option to roster maximum of four 2031 grad athletes. … Two teams per club may participate
+  per division."
+- **Junior Premier Hockey** (`lib/club-rating/jph-editions.ts`, `pnpm fetch-jph-results`): `jph.altiusrt.com/competitions` lists
+  every competition; `/competitions/<id>/matches` and `/teams` are plain HTML, read by `lib/sources/altius.ts` (both leagues,
+  28 competitions from December 2024 on). Earlier seasons are there and not captured, as no season before 2024-25 is rated.
+- **Gotchas.** A forfeit is printed with a score and told apart only by its status ("Official Forfeit"); a friendly only by its title; final standings
+  exist for the pooled divisions with shared places, so no placement is kept. The leagues' "Coed" and "Womens" settings differ
+  between competitions of one league and do not say who plays: the Boys' Participation Policy does
+  (juniorpremierhockey.com, `RULES-JPH-Boys-Policy-20250401.pdf`: "A maximum of one boy per team will be permitted on the field
+  of play" indoors, two outdoors, "no boys are permitted to participate in any age division of a JPOL Elite competition").
+- **Looked for and not found**: scores of the Battle of the Giants, the Spring Flick, the Southern Showdown, the Regional Cup, the
+  spring United Club League and last February's UC Davis 11v11 (DESIGN §68.4 lists how to catch the next ones).
 
 ## 2. Verified constants for 2026-27
 

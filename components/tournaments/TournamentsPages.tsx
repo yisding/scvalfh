@@ -31,7 +31,7 @@ export function tournamentsMetadata(): Metadata {
   const parts = [`${plural(n, 'event')} under way or coming, with scores, pool tables and clubs from TourneyMachine`];
   if (view.lastSeason) parts.push(`last season’s results of ${plural(view.lastSeason.editionCount, 'event')} Northern California club teams played in`);
   const more = view.more.reduce((k, g) => k + g.editions.length, 0);
-  if (more > 0) parts.push(`${plural(more, 'more edition')} of USA Field Hockey’s events`);
+  if (more > 0) parts.push(`${plural(more, 'more edition')} of national events and leagues`);
   const description = `The club field hockey tournaments this site follows: ${parts.join('; ')}. Unofficial.`;
   return {
     title: INDEX_TITLE,
@@ -139,7 +139,7 @@ export function seriesMetadata(slug: string): Metadata {
   const view = HAS_FESTIVAL ? buildSeriesView(slug) : undefined;
   if (!view) return { title: 'Page not found' };
   const title = view.series.name;
-  const description = `Every edition of the ${view.series.name} on this site, run by ${view.series.organizer}: ${plural(view.editions.length, 'edition')}, with scores and pool tables. Unofficial.`;
+  const description = `Every edition of the ${view.series.name} on this site, run by ${view.series.organizer}: ${plural(view.editions.length, 'edition')}, with scores and standings. Unofficial.`;
   const url = seriesPath(slug);
   return { title, description, alternates: { canonical: url }, openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url } };
 }
