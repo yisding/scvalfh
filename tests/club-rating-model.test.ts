@@ -309,6 +309,15 @@ describe('the fit', () => {
     expect(half.clubs.get('alpha')!.rating).toBeGreaterThan(0);
   });
 
+  it('ranks clubs in draws when a kind of game weighs nothing', () => {
+    const games = [game('ss', 'Alpha', 'Bravo', 2, 0), game('nit', 'Alpha', 'Bravo', 0, 5, 'indoor')];
+    const rankable = { u14: new Set<string>(), u16: new Set(['alpha', 'bravo']), u19: new Set<string>() };
+    const ranks = drawRanks(games, resolver, noPriors, rankable, 50, 7, { ...DEFAULT_PARAMS, indoorWeight: 0 }).u16;
+    expect(ranks.get('alpha')).toHaveLength(50);
+    // The indoor loss is left out, so the club that won outdoors is first in most draws.
+    expect(ranks.get('alpha')!.filter((r) => r === 1).length).toBeGreaterThan(25);
+  });
+
   it('weighs a festival game by festivalWeight, apart from indoor games (§55.3)', () => {
     expect(gameWeight(game('nif', 'Alpha', 'Bravo', 3, 0, 'festival'), DEFAULT_PARAMS)).toBe(DEFAULT_PARAMS.festivalWeight);
     expect(gameWeight(game('nit', 'Alpha', 'Bravo', 3, 0, 'indoor'), DEFAULT_PARAMS)).toBe(DEFAULT_PARAMS.indoorWeight);

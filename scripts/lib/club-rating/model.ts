@@ -580,7 +580,8 @@ export function drawRanks(
   const sd = Math.sqrt(p.strengthVar);
   const ranks = Object.fromEntries(RATING_AGES.map((age) => [age, new Map<string, number[]>()])) as RankDraws;
   for (let r = 0; r < draws; r++) {
-    const y = margins.map((m, i) => m + (sd / Math.sqrt(d.rows[i]!.w)) * normal());
+    // A game that weighs nothing says nothing, so it has no noise to draw (its variance would be infinite).
+    const y = margins.map((m, i) => (d.rows[i]!.w === 0 ? m : m + (sd / Math.sqrt(d.rows[i]!.w)) * normal()));
     const means = sys.mean.map((m, i) => m + (sd / Math.sqrt(sys.penalty[i]!)) * normal());
     const fit = collect(d, solveNormal(sys.apply, sys.diagonal, sys.rhs(y, means), full, 1e-6), p);
     for (const age of RATING_AGES) {
