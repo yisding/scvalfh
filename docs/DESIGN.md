@@ -9157,8 +9157,10 @@ goals, against 1.4 at U-14 and 1.3 at U-16. **Games, not places, are the test of
 Against other regions' clubs at the NCC, Region 10's did 0.7 goals a game better than forecast in 2025 and 0.95 in 2026.
 Texas Pride alone did 1.5 and 1.7 better over its three teams; the region's others did 0.2 and 0.5, within luck.
 
-Texas Pride is past luck: of 45 clubs with 144 teams at the two NCCs, one this far from its forecasts turns up by
-chance about 0.3% of the time. By kind of event (goals a game better than forecast, ± one standard error by team):
+Texas Pride's NCCs are past luck. Shuffle every team's result at every event, a club's teams at one event tending to miss
+together as they do, and one of the 45 clubs at the two NCCs ends this far from its forecasts 0.5% of the time. It repeated,
+too: of the 17 clubs with two or more teams at both, it was the furthest above forecast each year. By kind of event (goals a
+game better than forecast, ± one standard error by team):
 
 | | All | 2024-25 | 2025-26 | 2026-27 so far |
 |---|---|---|---|---|
@@ -9168,9 +9170,11 @@ chance about 0.3% of the time. By kind of event (goals a game better than foreca
 | Showcases (116) | −0.1 ± 0.4 | 0.0 | −0.35 | +0.5 |
 | Indoor qualifiers (64) | −0.4 ± 0.6 | −0.3 | 0.0 | −1.1 |
 
-**It is the national finals**: both NCCs, and the 2026 indoor finals but not 2025's. A stronger squad for the finals would
-look like this, but the regional championships are a championship side's too and show nothing over two seasons. There it met
-only its region's clubs, and never beat Windy City in six games. Results alone cannot say why.
+**It is the NCC, both years.** The indoor finals did not repeat (22nd of 70 clubs above forecast in 2025, first in 2026), and
+on their own are what luck gives some club among a hundred; so is a gap this large in some club's mix of the five kinds, 12%
+of the time. A stronger squad for the finals would look like this, but the regional championships are a championship side's
+too and show nothing over two seasons. There it met only its region's clubs, and never beat Windy City in six games. Results
+alone cannot say why.
 
 ### 67.3 What was tried, and left out
 
