@@ -37,14 +37,14 @@
   "counts": {
     "classOfConflicts": 244,
     "clubOnly": 5326,
-    "multiSeason": 1849,
-    "multiSport": 210,
-    "nameOnly": 1221,
-    "observations": 36552,
-    "players": 17651,
+    "multiSeason": 1857,
+    "multiSport": 215,
+    "nameOnly": 1256,
+    "observations": 36670,
+    "players": 17686,
     "review": 111,
     "stintConflicts": 240,
-    "stints": 20785,
+    "stints": 20838,
     "withCareer": 11104
   },
   "notes": [
@@ -47968,6 +47968,61 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "eastlake"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0bbf23fff3",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "addisonserrin",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Addison Serrin",
+      "nameParts": {
+        "first": "Addison",
+        "last": "Serrin",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Addison Serrin"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Addison Serrin",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Serrin",
+              "name": "Addison Serrin",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
         }
       ]
     },
@@ -110076,6 +110131,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1a11b3db59",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "leahwelelatafari",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Leah Welela Tafari",
+      "nameParts": {
+        "first": "Leah",
+        "last": "Welela Tafari",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Leah Welela Tafari"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Leah Welela Tafari",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Welela Tafari",
+              "name": "Leah Welela Tafari",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -121567,6 +121677,34 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "christopher"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Alia Herrera",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Herrera",
+              "name": "Alia Herrera",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "christopher"
         }
@@ -159814,7 +159952,9 @@
       "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p6e5edee176"
+      ],
       "id": "p2552db8d1c",
       "identifiers": [
         {
@@ -159893,6 +160033,34 @@
           "positions": [],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "westmont"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Eleanor Graham",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Graham",
+              "name": "Eleanor Graham",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "westmont"
         }
       ]
@@ -174787,6 +174955,70 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p28b2b8afc5",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "veronicajohnston",
+          "sport": "soccer",
+          "team": "kings-academy"
+        }
+      ],
+      "name": "Veronica Johnston",
+      "nameParts": {
+        "first": "Veronica",
+        "last": "Johnston",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Veronica Johnston"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Veronica Johnston",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "positions": [
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "lastName": "Johnston",
+              "name": "Veronica Johnston",
+              "src": "assembled-roster",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "kings-academy"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -184680,6 +184912,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2b40472d28",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "isabellelee",
+          "sport": "soccer",
+          "team": "kings-academy"
+        }
+      ],
+      "name": "Isabelle Lee",
+      "nameParts": {
+        "first": "Isabelle",
+        "last": "Lee",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isabelle Lee"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Isabelle Lee",
+          "observations": [
+            {
+              "grade": 11,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.mercurynews.com/2026/12/04/girls-soccer-preview-2026-27-rankings-storylines-players-to-watch-more/"
+            },
+            {
+              "lastName": "Lee",
+              "name": "Isabelle Lee",
+              "src": "assembled-roster",
+              "url": "https://www.mercurynews.com/2026/12/04/girls-soccer-preview-2026-27-rankings-storylines-players-to-watch-more/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "kings-academy"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -186877,6 +187163,61 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "sacred-heart-cathedral"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2bc896de75",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "lujyneshalaby",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Lujyne Shalaby",
+      "nameParts": {
+        "first": "Lujyne",
+        "last": "Shalaby",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Lujyne Shalaby"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Lujyne Shalaby",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Shalaby",
+              "name": "Lujyne Shalaby",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
         }
       ]
     },
@@ -204127,6 +204468,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2fc0ec975c",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "liacottonaro",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Lia Cottonaro",
+      "nameParts": {
+        "first": "Lia",
+        "last": "Cottonaro",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Lia Cottonaro"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Lia Cottonaro",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Cottonaro",
+              "name": "Lia Cottonaro",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -211713,7 +212109,9 @@
       "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p166316241f"
+      ],
       "id": "p3188f58028",
       "identifiers": [
         {
@@ -211754,6 +212152,34 @@
           "positions": [],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "christopher"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Nora Gonsolin",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Gonsolin",
+              "name": "Nora Gonsolin",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "christopher"
         }
       ]
@@ -216349,6 +216775,34 @@
           "season": "25-26",
           "sport": "soccer",
           "team": "christopher"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Rylie Costa",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Costa",
+              "name": "Rylie Costa",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "christopher"
         }
       ]
     },
@@ -218585,6 +219039,71 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "northern-nevada-juniors-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p331f6d29bd",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "allisondorn",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Allison Dorn",
+      "nameParts": {
+        "first": "Allison",
+        "last": "Dorn",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Allison Dorn"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Allison Dorn",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/24-25/roster/"
+            },
+            {
+              "lastName": "Dorn",
+              "name": "Allison Dorn",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
         }
       ]
     },
@@ -228103,6 +228622,71 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "bonita"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p353a4f545a",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "emilymilotich",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Emily Milotich",
+      "nameParts": {
+        "first": "Emily",
+        "last": "Milotich",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Emily Milotich"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Emily Milotich",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "GK"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/24-25/roster/"
+            },
+            {
+              "lastName": "Milotich",
+              "name": "Emily Milotich",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/athletes/emily-milotich/?careerid=qiio5r296va44"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
         }
       ]
     },
@@ -238277,6 +238861,7 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [
+        "p5153869584",
         "pcc94d9cb5b"
       ],
       "id": "p380ab65632",
@@ -238352,6 +238937,34 @@
           "positions": [],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "christopher"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Erika Toledano",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Toledano",
+              "name": "Erika Toledano",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "christopher"
         }
       ]
@@ -253830,6 +254443,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3b6734441e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "loganunderwood",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Logan Underwood",
+      "nameParts": {
+        "first": "Logan",
+        "last": "Underwood",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Logan Underwood"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Logan Underwood",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Underwood",
+              "name": "Logan Underwood",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -266868,6 +267536,34 @@
           "positions": [],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "christopher"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Delilah Cortez",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Cortez",
+              "name": "Delilah Cortez",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "christopher"
         }
       ]
@@ -290738,7 +291434,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p43c64f1331",
@@ -290778,6 +291474,43 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "kings-academy"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Clementine Xiong",
+          "observations": [
+            {
+              "grade": 11,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "positions": [
+                "F"
+              ],
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "lastName": "Xiong",
+              "name": "Clementine Xiong",
+              "src": "assembled-roster",
+              "url": "https://hs.wbalsports.org/alsocg2526.html"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
           "sport": "soccer",
           "team": "kings-academy"
         }
@@ -365376,6 +366109,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p557883c172",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "emmagonsolin",
+          "sport": "soccer",
+          "team": "christopher"
+        }
+      ],
+      "name": "Emma Gonsolin",
+      "nameParts": {
+        "first": "Emma",
+        "last": "Gonsolin",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Emma Gonsolin"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Emma Gonsolin",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Gonsolin",
+              "name": "Emma Gonsolin",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "christopher"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -393652,6 +394440,116 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5c4941e98e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "avagolshan",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Ava Golshan",
+      "nameParts": {
+        "first": "Ava",
+        "last": "Golshan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ava Golshan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Ava Golshan",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Golshan",
+              "name": "Ava Golshan",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5c497bd601",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "rileyblum",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Riley Blum",
+      "nameParts": {
+        "first": "Riley",
+        "last": "Blum",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Riley Blum"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Riley Blum",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Blum",
+              "name": "Riley Blum",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -416664,6 +417562,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "burlingame"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p61cd2c49c1",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "isabellaherrera",
+          "sport": "soccer",
+          "team": "christopher"
+        }
+      ],
+      "name": "Isabella Herrera",
+      "nameParts": {
+        "first": "Isabella",
+        "last": "Herrera",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isabella Herrera"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Isabella Herrera",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Herrera",
+              "name": "Isabella Herrera",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "christopher"
         }
       ]
     },
@@ -461587,10 +462540,17 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "nickname",
+          "name": "Sophie Giles"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p9f46b2f8ec"
+      ],
       "id": "p6c88e64af2",
       "identifiers": [
         {
@@ -461604,10 +462564,11 @@
         "first": "Sophia",
         "last": "Giles",
         "middle": null,
-        "nickname": null
+        "nickname": "Sophie"
       },
       "names": [
-        "Sophia Giles"
+        "Sophia Giles",
+        "Sophie Giles"
       ],
       "stints": [
         {
@@ -461634,6 +462595,43 @@
           "positions": [],
           "season": "25-26",
           "sport": "volleyball",
+          "team": "kings-academy"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Sophie Giles",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "positions": [
+                "GK"
+              ],
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "lastName": "Giles",
+              "name": "Sophie Giles",
+              "src": "assembled-roster",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "kings-academy"
         },
         {
@@ -474346,6 +475344,46 @@
           "positions": [],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "christopher"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Alyssa Montejano",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F",
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Montejano",
+              "name": "Alyssa Montejano",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F",
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "christopher"
         }
       ]
@@ -507765,6 +508803,54 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p778464a7e2",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kaylarobles",
+          "sport": "soccer",
+          "team": "christopher"
+        }
+      ],
+      "name": "Kayla Robles",
+      "nameParts": {
+        "first": "Kayla",
+        "last": "Robles",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kayla Robles"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kayla Robles",
+          "observations": [
+            {
+              "lastName": "Robles",
+              "name": "Kayla Robles",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "christopher"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p77875dc0b0",
       "identifiers": [
         {
@@ -519391,6 +520477,61 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "mission-hills"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p7a92ddb269",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "jordynpowell",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Jordyn Powell",
+      "nameParts": {
+        "first": "Jordyn",
+        "last": "Powell",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Jordyn Powell"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Jordyn Powell",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Powell",
+              "name": "Jordyn Powell",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
         }
       ]
     },
@@ -565973,6 +567114,67 @@
       ]
     },
     {
+      "aliases": [
+        {
+          "kind": "nickname",
+          "name": "Maria (Lupe) Santos"
+        }
+      ],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p85a8374f50",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "marialupesantos",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Maria Santos",
+      "nameParts": {
+        "first": "Maria",
+        "last": "Santos",
+        "middle": null,
+        "nickname": "Lupe"
+      },
+      "names": [
+        "Maria Santos",
+        "Maria (Lupe) Santos"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Maria (Lupe) Santos",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Santos",
+              "name": "Maria (Lupe) Santos",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ]
+    },
+    {
       "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
@@ -606332,6 +607534,70 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8e739e7def",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "rianageorge",
+          "sport": "soccer",
+          "team": "kings-academy"
+        }
+      ],
+      "name": "Riana George",
+      "nameParts": {
+        "first": "Riana",
+        "last": "George",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Riana George"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Riana George",
+          "observations": [
+            {
+              "grade": 10,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "positions": [
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "lastName": "George",
+              "name": "Riana George",
+              "src": "assembled-roster",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "kings-academy"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -607055,6 +608321,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8e8f4dbcf6",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "natashacuryea",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Natasha Curyea",
+      "nameParts": {
+        "first": "Natasha",
+        "last": "Curyea",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Natasha Curyea"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Natasha Curyea",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Curyea",
+              "name": "Natasha Curyea",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -607274,6 +608595,27 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "kings-academy"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Evin Shanafelt",
+          "observations": [
+            {
+              "lastName": "Shanafelt",
+              "name": "Evin Shanafelt",
+              "src": "assembled-roster",
+              "url": "https://hs.wbalsports.org/alsocg2526.html"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "kings-academy"
         }
@@ -619333,6 +620675,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9155f9497d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kaivalyagajula",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Kaivalya Gajula",
+      "nameParts": {
+        "first": "Kaivalya",
+        "last": "Gajula",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kaivalya Gajula"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kaivalya Gajula",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Gajula",
+              "name": "Kaivalya Gajula",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -621251,6 +622648,61 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "mission-bay"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p91cb57ff28",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "luzsantos",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Luz Santos",
+      "nameParts": {
+        "first": "Luz",
+        "last": "Santos",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Luz Santos"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Luz Santos",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Santos",
+              "name": "Luz Santos",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
         }
       ]
     },
@@ -642685,6 +644137,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p97b30c4075",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kaialee",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Kaia Lee",
+      "nameParts": {
+        "first": "Kaia",
+        "last": "Lee",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kaia Lee"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kaia Lee",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Lee",
+              "name": "Kaia Lee",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -643441,6 +644948,61 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "sobrato"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p97fb55dadc",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "michelleespinosa",
+          "sport": "soccer",
+          "team": "christopher"
+        }
+      ],
+      "name": "Michelle Espinosa",
+      "nameParts": {
+        "first": "Michelle",
+        "last": "Espinosa",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Michelle Espinosa"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Michelle Espinosa",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Espinosa",
+              "name": "Michelle Espinosa",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "christopher"
         }
       ]
     },
@@ -661364,6 +662926,61 @@
       ]
     },
     {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9c905c56fa",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "zoethompson",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Zoe Thompson",
+      "nameParts": {
+        "first": "Zoe",
+        "last": "Thompson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Zoe Thompson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Zoe Thompson",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Thompson",
+              "name": "Zoe Thompson",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ]
+    },
+    {
       "aliases": [
         {
           "kind": "nickname",
@@ -666295,7 +667912,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p31ee711dac"
+      ],
       "id": "p9db45b91b6",
       "identifiers": [
         {
@@ -666315,6 +667934,34 @@
         "Anne Nevarez"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Anne Nevarez",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Nevarez",
+              "name": "Anne Nevarez",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -677922,6 +679569,34 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "christopher"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Josie Luna",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Luna",
+              "name": "Josie Luna",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "christopher"
         }
@@ -690842,8 +692517,13 @@
       ]
     },
     {
-      "aliases": [],
-      "classOf": null,
+      "aliases": [
+        {
+          "kind": "variant",
+          "name": "Ella Leyte Vidal"
+        }
+      ],
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pa3f9535065",
@@ -690855,14 +692535,15 @@
           "team": "notre-dame-belmont"
         }
       ],
-      "name": "Ella Leyte Vidal",
+      "name": "Ella Leyte-Vidal",
       "nameParts": {
         "first": "Ella",
-        "last": "Vidal",
-        "middle": "Leyte",
+        "last": "Leyte-Vidal",
+        "middle": null,
         "nickname": null
       },
       "names": [
+        "Ella Leyte-Vidal",
         "Ella Leyte Vidal"
       ],
       "stints": [
@@ -690883,6 +692564,44 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Ella Leyte-Vidal",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/24-25/roster/"
+            },
+            {
+              "lastName": "Leyte-Vidal",
+              "name": "Ella Leyte-Vidal",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
           "sport": "soccer",
           "team": "notre-dame-belmont"
         }
@@ -724507,6 +726226,51 @@
           "captain": false,
           "conflicts": [],
           "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Emerson Kjellesvig",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "positions": [
+                "F",
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "lastName": "Kjellesvig",
+              "name": "Emerson Kjellesvig",
+              "src": "assembled-roster",
+              "url": "https://hs.wbalsports.org/alsocg2526.html"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/sunnyvale/kings-academy-knights/athletes/emerson-kjellesvig/?careerid=stdh0tb2d6jdd"
+            }
+          ],
+          "positions": [
+            "F",
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "kings-academy"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
           "height": "6'0\"",
           "jersey": "24",
           "level": "varsity",
@@ -724535,12 +726299,6 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/20876441"
-            },
-            {
-              "classOf": 2027,
-              "kind": "maxpreps",
-              "src": "profile",
-              "url": "https://www.maxpreps.com/ca/sunnyvale/kings-academy-knights/athletes/emerson-kjellesvig/?careerid=stdh0tb2d6jdd"
             }
           ],
           "positions": [
@@ -735966,6 +737724,71 @@
           "season": "25-26",
           "sport": "field-hockey",
           "team": "valley-center"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "paee760052f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "charlottepottruck",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Charlotte Pottruck",
+      "nameParts": {
+        "first": "Charlotte",
+        "last": "Pottruck",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Charlotte Pottruck"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Charlotte Pottruck",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "GK"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Pottruck",
+              "name": "Charlotte Pottruck",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
         }
       ]
     },
@@ -752207,6 +754030,61 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "los-altos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb2c472c658",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kaiaskoff",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Kaia Skoff",
+      "nameParts": {
+        "first": "Kaia",
+        "last": "Skoff",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kaia Skoff"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kaia Skoff",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Skoff",
+              "name": "Kaia Skoff",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
         }
       ]
     },
@@ -771161,7 +773039,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pb7fe734343",
@@ -771201,6 +773079,45 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "kings-academy"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Ashley Luong",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "positions": [
+                "M",
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "lastName": "Luong",
+              "name": "Ashley Luong",
+              "src": "assembled-roster",
+              "url": "https://hs.wbalsports.org/alsocg2526.html"
+            }
+          ],
+          "positions": [
+            "M",
+            "D"
+          ],
+          "season": "26-27",
           "sport": "soccer",
           "team": "kings-academy"
         }
@@ -792036,6 +793953,61 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "burlingame"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pbd1594e5ab",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "addisonanderson",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Addison Anderson",
+      "nameParts": {
+        "first": "Addison",
+        "last": "Anderson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Addison Anderson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Addison Anderson",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Anderson",
+              "name": "Addison Anderson",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
         }
       ]
     },
@@ -844993,6 +846965,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pca71ffc0e0",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "alexandreadeal",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Alexandrea Deal",
+      "nameParts": {
+        "first": "Alexandrea",
+        "last": "Deal",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Alexandrea Deal"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Alexandrea Deal",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Deal",
+              "name": "Alexandrea Deal",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -853479,6 +855506,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "red-rock-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pccaaa788ad",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "emerycorrigan",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Emery Corrigan",
+      "nameParts": {
+        "first": "Emery",
+        "last": "Corrigan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Emery Corrigan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Emery Corrigan",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Corrigan",
+              "name": "Emery Corrigan",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
         }
       ]
     },
@@ -865319,6 +867401,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pcf705773f3",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ninvehbetvarda",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Ninveh Bet-Varda",
+      "nameParts": {
+        "first": "Ninveh",
+        "last": "Bet-Varda",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ninveh Bet-Varda"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Ninveh Bet-Varda",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Bet-Varda",
+              "name": "Ninveh Bet-Varda",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -872734,6 +874871,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "synergyforce-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd146ebf295",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "averieseymour",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Averie Seymour",
+      "nameParts": {
+        "first": "Averie",
+        "last": "Seymour",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Averie Seymour"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Averie Seymour",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Seymour",
+              "name": "Averie Seymour",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
         }
       ]
     },
@@ -889003,6 +891195,34 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "christopher"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Sophie McGhie",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "McGhie",
+              "name": "Sophie McGhie",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "christopher"
         },
@@ -947969,6 +950189,71 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pe3d45f5d0a",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "leelaadvani",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Leela Advani",
+      "nameParts": {
+        "first": "Leela",
+        "last": "Advani",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Leela Advani"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Leela Advani",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/24-25/roster/"
+            },
+            {
+              "lastName": "Advani",
+              "name": "Leela Advani",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -989280,6 +991565,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "ped9a8428e8",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "allisontorres",
+          "sport": "soccer",
+          "team": "christopher"
+        }
+      ],
+      "name": "Allison Torres",
+      "nameParts": {
+        "first": "Allison",
+        "last": "Torres",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Allison Torres"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Allison Torres",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Torres",
+              "name": "Allison Torres",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "christopher"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -996938,6 +999278,71 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pef65f9a81a",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "katehickey",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ],
+      "name": "Kate Hickey",
+      "nameParts": {
+        "first": "Kate",
+        "last": "Hickey",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kate Hickey"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kate Hickey",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "GK"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Hickey",
+              "name": "Kate Hickey",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -997372,6 +999777,72 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "805-elite-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pef90785638",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "anniemao",
+          "sport": "soccer",
+          "team": "kings-academy"
+        }
+      ],
+      "name": "Annie Mao",
+      "nameParts": {
+        "first": "Annie",
+        "last": "Mao",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Annie Mao"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Annie Mao",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "positions": [
+                "D",
+                "F"
+              ],
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "lastName": "Mao",
+              "name": "Annie Mao",
+              "src": "assembled-roster",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D",
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "kings-academy"
         }
       ]
     },
@@ -1014563,7 +1017034,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pf41e5c4bcf",
@@ -1014603,6 +1017074,33 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "kings-academy"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Yeonu Na",
+          "observations": [
+            {
+              "grade": 11,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer/roster"
+            },
+            {
+              "lastName": "Na",
+              "name": "Yeonu Na",
+              "src": "assembled-roster",
+              "url": "https://hs.wbalsports.org/alsocg2526.html"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "kings-academy"
         }
@@ -1030354,6 +1032852,34 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Brooklyn Denegri",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Denegri",
+              "name": "Brooklyn Denegri",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "notre-dame-belmont"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
           "jersey": "18",
           "level": "jv",
           "name": "Brooklyn Denegri",
@@ -1037842,6 +1040368,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "club-solano-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf9d5ed5b39",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "malianistler",
+          "sport": "soccer",
+          "team": "westmont"
+        }
+      ],
+      "name": "Malia Nistler",
+      "nameParts": {
+        "first": "Malia",
+        "last": "Nistler",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Malia Nistler"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Malia Nistler",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Nistler",
+              "name": "Malia Nistler",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "westmont"
         }
       ]
     },

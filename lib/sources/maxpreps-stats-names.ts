@@ -23,7 +23,7 @@
 import { z } from 'zod';
 
 import { MaxPrepsError } from './maxpreps';
-import { careerIdFromUrl } from './maxpreps-roster';
+import { careerIdFromUrl, withoutStudentNumber } from './maxpreps-roster';
 import { recaseName } from './person-name';
 
 const CellSchema = z.looseObject({
@@ -182,7 +182,7 @@ export function parseStatSheetNames(raw: unknown, opts: ParseStatSheetNamesOptio
         const cell = row.columns[nameAt];
         const shortName = recaseName(cell.value?.trim() ?? '');
         if (!shortName) fail(`${where}: a row has no player name`);
-        const careerUrl = cell.href?.trim() || null;
+        const careerUrl = withoutStudentNumber(cell.href?.trim() || null);
         const careerId = careerIdFromUrl(careerUrl);
         const rawJersey = jerseyAt >= 0 ? row.columns[jerseyAt].value?.trim() || null : null;
         const jersey = rawJersey === '-' ? null : rawJersey;

@@ -41,7 +41,7 @@
 import { z } from 'zod';
 
 import { MaxPrepsError, type MaxPrepsClient } from './maxpreps';
-import { careerIdFromUrl, jerseyOf } from './maxpreps-roster';
+import { careerIdFromUrl, jerseyOf, withoutStudentNumber } from './maxpreps-roster';
 import { recaseName } from './person-name';
 import { isPlaceholderName } from '../players/placeholder-name';
 import {
@@ -450,7 +450,7 @@ export function parsePlayerStats(
         const nameCell = row.columns[nameAt];
         const shortName = recaseName(nameCell.value?.trim() ?? '');
         if (!shortName) fail(`${where}: a row has no player name`, url);
-        const careerUrl = nameCell.href?.trim() || null;
+        const careerUrl = withoutStudentNumber(nameCell.href?.trim() || null);
         const careerId = careerIdFromUrl(careerUrl);
         // The roster parser's rule: a cell with no letter or digit ("-!", ".", "#") or "N/A" is no number.
         // The key of a row with no career link keeps the cell as printed, so two players of one short name with
