@@ -22,7 +22,8 @@
     "2026-11-26, the players no sweep had reached: the 75 varsity rows MaxPreps added on 2026-11-13 at 22 schools (not Sobrato’s 20, searched that day, nor the six JV-list players who joined their varsity rosters), and the 40 players of Marina’s and Newport Harbor’s own 2026 varsity lists (otherRosters `listed`). Sources: a SportsRecruits address probe in every sport (about 2,650 addresses, suffixes to 12 or 15, nicknames), every Hudl team of the 24 schools in every sport and season 2021 to 2026 through its public GraphQL endpoint plus a Hudl name search for every player, NCSA’s school pages and a name address for every player, FieldLevel, MAX Field Hockey, and each MaxPreps row’s career page for its claimed flag (MaxPreps answered 403 to about half the requests; every page loaded on spaced retries). Each kept page was read twice by the pass that found it and re-opened by an independent refuter, which kept all 34. Linked: 19 pages for 14 MaxPreps rows (8 claimed MaxPreps pages: Hollister’s Gabriella Sanchez, Corning’s Harley Slye, Shelby Peterson, Makayla Lodin, Aliza Thuemler and Anaya Sherrod, Lassen’s Austan Mueller and Mt. Carmel’s Aashi Gauba; 5 Hudl pages, among them Stevenson’s Mia Jose filed under softball, the sport of the page’s own headline team; 3 SportsRecruits, among them Gilroy’s Claudia Lei on class of 2029 and a Gilroy hometown, the page naming no school; 2 NCSA; 1 FieldLevel), and 15 pages for 13 listed players (Marina 1, Newport Harbor 12), each naming the player and the school, as the rule asks of a player with no grade. Harper Morris’s NCSA page (2029) and Teagan Joob’s (2028) each disagree by a year with a private Hudl roster entry; both stay linked with the conflict in their note. 20 of the 75 rows also sit on MaxPreps’ JV rosters, as 147 varsity rows do; pages go on the varsity row as before. Not linked: Lassen’s Austan Mueller’s softball page (class 2030, no school or California place), Westview’s Navaeh Sotto’s (spelled Nevaeh, no school or place); 329 other pages, namesakes or bare. Private Hudl profiles: Corning’s Jade Prado and Vanessa Espinoza; Newport Harbor’s Clark, Davidson, Joob, Morris.",
     "2026-12-05, reconciled with a fresh read of every MaxPreps roster: MaxPreps now lists Marina (20 varsity rows, names only: the 20 names of the school’s own list, which otherRosters keeps) and respells Saint Francis’ Nora Lagenfeld as Langenfeld, the spelling the NFHCA watchlist already gave; Westview gained a row and a Hollister row a number. No record was added.",
     "2026-12-12, school roster pages, rows still blank (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): the 39 schoolRoster pages of teams with a blank grade or position were read again, twice, Home Campus ones with every player’s profile, and only rows still blank after MaxPreps and this file were filled: 63 grades, 8 positions and one number for 70 players at 12 schools (most at Southern California schools never swept before: Marina 20, Mira Mesa 17, Clairemont 8, Leland 6, Point Loma 5, Scripps Ranch 4). A grade sources already disagree on stays blank and the school’s value is recorded with them (Point Loma’s Ellie Kay is the one new such record). Home Campus profile grades are medium confidence; a profile position repeated on every season row is low, as in October.",
-    "2026-12-13: grades from Hudl team rosters (kind hudl), for the varsity rows still ungraded at the 23 schools with any. Every field hockey team of each school on Hudl, every season, was read through its public GraphQL endpoint (the roster query its fan pages use), and a row was matched by name on its own school's teams; each cited roster page was then opened in a browser. Most of those Hudl rosters are empty (Los Altos, Canyon Crest, Mt. Carmel, Archie Williams, Thousand Oaks, Point Loma, Leland, Greenfield, Mission Vista) or name none of the ungraded players (Escondido, Live Oak, Helix, Rancho Bernardo; Homestead, Los Gatos, Redwood, Salinas, Westview, Granite Hills and Glendora have no field hockey team there). 26 grades: San Dieguito Academy 16 (the coach's 2026-27 roster gives each grade; high), Berkeley 1 (a 2026-27 class year on the school's JV team; medium) and Newport Harbor 9 (class years on the team's 2025-26 roster, derived, medium; two more left blank where the player's linked NCSA page gives another class). Newport Harbor's players are on the team site's list (otherRosters listed), which no MaxPreps row backs, so theirs are recorded under the team's listedFills, read by pnpm build-players as this file's grade for the listed player."
+    "2026-12-13: grades from Hudl team rosters (kind hudl), for the varsity rows still ungraded at the 23 schools with any. Every field hockey team of each school on Hudl, every season, was read through its public GraphQL endpoint (the roster query its fan pages use), and a row was matched by name on its own school's teams; each cited roster page was then opened in a browser. Most of those Hudl rosters are empty (Los Altos, Canyon Crest, Mt. Carmel, Archie Williams, Thousand Oaks, Point Loma, Leland, Greenfield, Mission Vista) or name none of the ungraded players (Escondido, Live Oak, Helix, Rancho Bernardo; Homestead, Los Gatos, Redwood, Salinas, Westview, Granite Hills and Glendora have no field hockey team there). 26 grades: San Dieguito Academy 16 (the coach's 2026-27 roster gives each grade; high), Berkeley 1 (a 2026-27 class year on the school's JV team; medium) and Newport Harbor 9 (class years on the team's 2025-26 roster, derived, medium; two more left blank where the player's linked NCSA page gives another class). Newport Harbor's players are on the team site's list (otherRosters listed), which no MaxPreps row backs, so theirs are recorded under the team's listedFills, read by pnpm build-players as this file's grade for the listed player.",
+    "2026-12-22, partial rosters (owner's ask that day: “For the field hockey teams that don't have a roster still see if you can build partial rosters on the same way we did for soccer”): ten teams had nobody listed. Four now have a list this site put together (otherRosters listed, assembledHere; every grade and position a listedFills entry with its own page): Fountain Valley 14, Bonita Vista 11, Fallbrook 10 and Monterey 8. Silver Creek's three all-league players are recorded as partial. Santa Catalina (two well placed), San Pasqual (one), Del Mar, Chaparral and El Capitan (none) have no list; each team's notes say what was read. Every page a value cites was read twice. Nothing comes from social media, from a story behind a subscriber wall, or from a recruiting or club page."
   ],
   "season": "26-27",
   "teams": [
@@ -5379,12 +5380,13 @@
         }
       ],
       "notes": [
-        "MaxPreps publishes no athletes for Del Mar (status empty); the school's field hockey page and team overview publish no roster either, so there are no players to enrich. MaxPreps' staff list also names Brandon Cedillo (the school's Brandon Cedillo Mora)."
+        "MaxPreps publishes no athletes for Del Mar (status empty); the school's field hockey page and team overview publish no roster either, so there are no players to enrich. MaxPreps' staff list also names Brandon Cedillo (the school's Brandon Cedillo Mora).",
+        "2026-12-22 (owner's ask that day: partial rosters for the teams with none): nobody found. MaxPreps has no Del Mar roster for 2024-25 to 2026-27, varsity or JV; the BVAL all-league lists for those three seasons (https://bval.org/all-league/) name no Del Mar player; Hudl has no field hockey team there."
       ],
       "otherRosters": {
-        "checkedOn": "2026-10-03",
-        "note": "The school's field hockey page and Sports Teams overview name the coach but publish no roster.",
-        "status": "none"
+        "status": "none",
+        "checkedOn": "2026-12-22",
+        "note": "The school's field hockey page and Sports Teams overview name the coach but publish no roster; the league's all-league lists for 2024-25 to 2026-27 name no Del Mar player."
       },
       "players": [],
       "slug": "del-mar",
@@ -5576,12 +5578,14 @@
         }
       ],
       "notes": [
-        "MaxPreps publishes no athletes for Silver Creek (status empty); the school's fall sports page lists field hockey but no roster or coach, so there are no players to enrich. The coach is as MaxPreps lists her. (silvercreekathletics.com is a different school, in Indiana, and was not used.)"
+        "MaxPreps publishes no athletes for Silver Creek (status empty); the school's fall sports page lists field hockey but no roster or coach, so there are no players to enrich. The coach is as MaxPreps lists her. (silvercreekathletics.com is a different school, in Indiana, and was not used.)",
+        "2026-12-22 (owner's ask that day: partial rosters for the teams with none): only the league's 2026-27 all-league list (linked from https://bval.org/all-league/, read twice) names anyone on this season's team, three players, too few to stand for a roster, so they are recorded as otherRosters partial, as Overfelt basketball's four are. Read and empty: MaxPreps' rosters for 2024-25 to 2026-27, varsity and JV, and Hudl's team 844250."
       ],
       "otherRosters": {
-        "checkedOn": "2026-10-03",
-        "note": "The school's fall sports page lists field hockey but no roster or coach.",
-        "status": "none"
+        "status": "partial",
+        "checkedOn": "2026-12-22",
+        "source": "https://docs.google.com/document/d/1QmdYHE-GZb3RtZXyBmR09mjA0-8Er-Wz/edit",
+        "summary": "The Blossom Valley Athletic League's 2026-27 all-league list for the Santa Teresa Division names three of this season's Silver Creek players: Jennifer Tran (first team), Kathy Phan and Vivian Lam (second team). It gives no year or position for them. We found no list of the whole team."
       },
       "players": [],
       "slug": "silver-creek",
@@ -5918,13 +5922,9 @@
       "notes": [
         "MaxPreps lists no 2026-27 roster for Monterey (status empty), so there are no rows to enrich. No school roster, PDF or school-paper piece was found. MaxPreps' team page names the coaches only as R. McCormick and T. Fernandez Herrera.",
         "2026-12-05: MaxPreps' most recent Monterey roster is 2025-26 (18 varsity players, read that day; its 2023-24 and 2024-25 varsity rosters list 15 and 16, and it has no JV roster for any of those seasons). Its 2025-26 juniors and sophomores (Charlotte Burnett, Quinn Murphy, Rory Wilson, Alicia Rodger, Maddi Burnham, Eunice Geronimo, Ava Adame, Evelyn Munoz) are the players who could return in 2026-27; nothing confirms who did.",
-        "2026-12-05: the CIF Sac-Joaquin-branded rosters site (Mascot Media) lists 38 girls' field hockey athletes for Monterey High School Toreadores (https://www.cifsjs.org/school/2635021/roster/16/2), by name only, with no season, level, grade or number. It is not the current roster. Read against MaxPreps it is the program of 2023-24: its first 16 names, in their own alphabetical run (Bommarito to Tinoco), hold 14 of the 15 on MaxPreps' 2023-24 varsity (Amy Mendez Rodriguez read as MaxPreps' Amy Melendez), three of them seniors that year (Melina Jones, Elva Mayora, Jacqueline Hernandez), plus Kendall Conlin (on no MaxPreps roster) and Nicolas Fisher (varsity 2024-25 and 2025-26). The other 22, a second alphabetical run (Arrazola Corro to Velarde), are mostly that year's JV and younger players: Hoffman, Espiritu Pineda, Morales Maldonado and Nuovo are on the 2024-25 varsity, Cordova, Rodger and Eunice Geronimo on the 2025-26 varsity, and Remi Morgan, whom MaxPreps puts on the 2023-24 varsity, is in this run too, so the split is not clean. Eunice Jeronimo Ramirez is listed twice (MaxPreps' all-time list also has a Madai Jeronimo Ramirez). By MaxPreps' grades about 30 of the 38 have graduated. None of the 38 full names is in any club roster, JV roster or other team's data on this site; Hudl's Monterey team (607424) has not been used since 2020; searches of SI/ScoreBook Live and the Monterey Herald found scores but no names."
+        "2026-12-05: the CIF Sac-Joaquin-branded rosters site (Mascot Media) lists 38 girls' field hockey athletes for Monterey High School Toreadores (https://www.cifsjs.org/school/2635021/roster/16/2), by name only, with no season, level, grade or number. It is not the current roster. Read against MaxPreps it is the program of 2023-24: its first 16 names, in their own alphabetical run (Bommarito to Tinoco), hold 14 of the 15 on MaxPreps' 2023-24 varsity (Amy Mendez Rodriguez read as MaxPreps' Amy Melendez), three of them seniors that year (Melina Jones, Elva Mayora, Jacqueline Hernandez), plus Kendall Conlin (on no MaxPreps roster) and Nicolas Fisher (varsity 2024-25 and 2025-26). The other 22, a second alphabetical run (Arrazola Corro to Velarde), are mostly that year's JV and younger players: Hoffman, Espiritu Pineda, Morales Maldonado and Nuovo are on the 2024-25 varsity, Cordova, Rodger and Eunice Geronimo on the 2025-26 varsity, and Remi Morgan, whom MaxPreps puts on the 2023-24 varsity, is in this run too, so the split is not clean. Eunice Jeronimo Ramirez is listed twice (MaxPreps' all-time list also has a Madai Jeronimo Ramirez). By MaxPreps' grades about 30 of the 38 have graduated. None of the 38 full names is in any club roster, JV roster or other team's data on this site; Hudl's Monterey team (607424) has not been used since 2020; searches of SI/ScoreBook Live and the Monterey Herald found scores but no names.",
+        "2026-12-22, partial roster put together (owner's ask that day): otherRosters listed holds the eight returning players the note of 2026-12-05 names, from MaxPreps' 2025-26 roster, read twice. The Monterey Herald's 2025 all-league team (https://www.montereyherald.com/2025/11/10/pcal-field-hockey-all-league-team-2/) has Rory Wilson on the first team and Quinn Murphy on the sportsmanship team; it also has 'Madeline Rodriguez, Monterey', who is on no MaxPreps roster and has no class year, so is left out. The Herald's subscriber-only stories were not used."
       ],
-      "otherRosters": {
-        "checkedOn": "2026-12-05",
-        "note": "No current roster outside MaxPreps: the school's athletics roster page is a 404 (2026-12-05), and the only other list found, 38 names on the CIF Sac-Joaquin-branded rosters site (cifsjs.org), is the program of 2023-24, not 2026-27 (see notes). MaxPreps' most recent roster page is 2025-26.",
-        "status": "none"
-      },
       "players": [],
       "slug": "monterey",
       "sources": [],
@@ -5932,7 +5932,237 @@
         "status": "none",
         "checkedOn": "2026-12-05",
         "note": "School's Bound athletics site page https://www.mhsgodores.com/sport/field%20hockey/girls/?tab=roster (found via search) returned an HTTP 403 Cloudflare block to curl and fetch on 2026-11-28 and again on 2026-12-05; the site's owner opened it in a browser on 2026-12-05 and it is a 404, so the school publishes no roster there. montereyhigh.mpusd.net athletics pages have no roster."
-      }
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-22",
+        "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+        "summary": "A partial list, put together by this site: neither MaxPreps nor the school lists anybody for 2026-27, so these are the eight players of MaxPreps' 2025-26 roster (linked here; 18 players, ten of them seniors) who had not graduated. Rory Wilson, on the 2025 all-league first team, is on the school's JV soccer roster this winter; no page we found names this season's field hockey team, so nothing confirms that each of them came back. Grades are worked out from last season's roster and marked so, but for Wilson's, which the soccer roster gives; positions are last season's. Anyone new to varsity this season is missing.",
+        "assembledHere": true,
+        "players": [
+          {
+            "firstName": "Charlotte",
+            "lastName": "Burnett",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Quinn",
+            "lastName": "Murphy",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Rory",
+            "lastName": "Wilson",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Alicia",
+            "lastName": "Rodger",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Maddi",
+            "lastName": "Burnham",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Eunice",
+            "lastName": "Geronimo",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Ava",
+            "lastName": "Adame",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Evelyn",
+            "lastName": "Munoz",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+          }
+        ]
+      },
+      "listedFills": [
+        {
+          "firstName": "Charlotte",
+          "lastName": "Burnett",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Charlotte Burnett as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "F",
+              "M"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Charlotte Burnett, 'F, M' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Quinn",
+          "lastName": "Murphy",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Quinn Murphy as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "F",
+              "M"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Quinn Murphy, 'F, M' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Rory",
+          "lastName": "Wilson",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/soccer/girls/jv/winter/roster/",
+            "confidence": "high",
+            "note": "MaxPreps' 2026-27 Monterey JV girls soccer roster: Rory Wilson, Sr., the same MaxPreps career as on the 2025-26 field hockey roster, which has a junior (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "F"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Rory Wilson, 'F' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Alicia",
+          "lastName": "Rodger",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Alicia Rodger as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "M"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Alicia Rodger, 'M' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Maddi",
+          "lastName": "Burnham",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Maddi Burnham as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "D"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Maddi Burnham, 'D' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Eunice",
+          "lastName": "Geronimo",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Eunice Geronimo as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "F",
+              "M"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Eunice Geronimo, 'F, M' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Ava",
+          "lastName": "Adame",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Ava Adame as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "F"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Ava Adame, 'F' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Evelyn",
+          "lastName": "Munoz",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Evelyn Munoz as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "F"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Monterey roster: Evelyn Munoz, 'F' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        }
+      ]
     },
     {
       "coaches": [
@@ -6477,12 +6707,13 @@
     {
       "coaches": [],
       "notes": [
-        "MaxPreps lists no 2026-27 roster for Santa Catalina (status empty), so there are no rows to enrich. No school roster, PDF or school-paper piece was found."
+        "MaxPreps lists no 2026-27 roster for Santa Catalina (status empty), so there are no rows to enrich. No school roster, PDF or school-paper piece was found.",
+        "2026-12-22 (owner's ask that day: partial rosters for the teams with none): too few found, none built. MaxPreps' latest roster is 2024-25 (14 players). Of its players still in school, recent open pages place two on the 2025 team: Paloma Reyes (a sophomore then; second team of the Monterey Herald's 2025 all-league team, https://www.montereyherald.com/2025/11/10/pcal-field-hockey-all-league-team-2/; a senior on this winter's soccer roster) and Isla Harrington (a freshman then), if the all-league sportsmanship team's 'Ireland Harrington' is the same player. Katalina Peck and Sophia Thompson, on the 2024-25 roster, look to be the Kali Peck and Sophie Thompson of this winter's soccer roster, and Evie Wright was on it too, but no open page puts any of the three on a later field hockey team. The Herald's subscriber-only stories were not used. santacatalina.org names no field hockey players."
       ],
       "otherRosters": {
-        "checkedOn": "2026-10-03",
-        "note": "No school roster, roster PDF or school-paper piece was found.",
-        "status": "none"
+        "status": "none",
+        "checkedOn": "2026-12-22",
+        "note": "No current roster anywhere, and too few players that recent public pages place on the team to put a partial list together (see notes, 2026-12-22)."
       },
       "players": [],
       "slug": "santa-catalina",
@@ -8187,7 +8418,8 @@
       "notes": [
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: MaxPreps lists no players for this team, so there is no row to link a page to.",
         "MaxPreps lists no varsity players, so there is nobody to link. Hudl lists no field hockey team for Chaparral High School (Temecula); NCSA has a Chaparral page (chaparral-high-school9) that was not read player by player.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled.",
+        "2026-12-22 (owner's ask that day: partial rosters for the teams with none): nobody found. MaxPreps has no roster for 2024-25 to 2026-27, varsity or JV; its older ones are too old for anyone to still be in school. NCSA's Chaparral page was not used: a recruiting profile fills no roster."
       ],
       "players": [],
       "slug": "chaparral",
@@ -8196,6 +8428,11 @@
         "status": "none",
         "checkedOn": "2026-11-28",
         "note": "chs.tvusd.k12.ca.us/athletics and fall-sports pages have no field hockey roster; chaparralathletics.com is a different school (Cowboys); only NFHS/ScoreBook Live found."
+      },
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-12-22",
+        "note": "No current roster outside MaxPreps: the school's site has none and Hudl lists no field hockey team."
       }
     },
     {
@@ -8234,7 +8471,8 @@
       "notes": [
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: MaxPreps lists no players for this team, so there is no row to link a page to.",
         "MaxPreps lists no varsity players, so there is nobody to link. Hudl lists no field hockey team for Fountain Valley High School.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled.",
+        "2026-12-22, partial roster put together (owner's ask that day: partial rosters for the field hockey teams with none, as for soccer): otherRosters listed holds the 14 players Baron News (baronnews.com), the school paper, names in its two stories of the 2026 season, each read twice. Its story of Sept. 28 writes only 'Rogers' in the text and 'Scarlett Rogers' in its tags. Olivia Maae is 'Mae' in the story of Oct. 14, which calls her co-captain. The 'Nguyen' among the 'defensive players' may be Rylee or Zoe, so neither has a position. Read and empty: MaxPreps' 2024-25 to 2026-27 varsity and JV rosters; Hudl has no field hockey team there."
       ],
       "players": [],
       "slug": "fountain-valley",
@@ -8247,7 +8485,285 @@
         "seasonEvidence": null,
         "listsPlayers": false,
         "note": "Official PlayOn site roster page https://www.fvhsathletics.com/sport/girls-field-hockey/roster?team=7813003&year=2026-2027 shows '2026-2027 roster' with coaches but 'No roster for 2026-2027 Varsity Girls Field Hockey'; earlier years not available (Team Roster Not Found). Re-read 2026-12-12 (twice): unchanged; MaxPreps lists nobody."
-      }
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-22",
+        "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+        "summary": "A partial list, put together by this site: neither MaxPreps nor the school lists anybody for 2026-27, so these are the 14 players the school paper, Baron News, names in its stories of this season's games against Chaparral (Sept. 18, 2026, linked here) and Edison (Oct. 9). Each name links the story that spells it so. Every grade is the one a story gives; Scarlett Rogers' is left blank, as none does. A position is shown only where a story states one. Anyone the two stories do not name is missing.",
+        "assembledHere": true,
+        "players": [
+          {
+            "firstName": "Haylee",
+            "lastName": "Vu",
+            "position": null,
+            "source": "https://baronnews.com/2026/10/14/fvhs-girls-field-hockey-electrocuted-by-edison-chargers/"
+          },
+          {
+            "firstName": "Melanie",
+            "lastName": "Valladolid",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          },
+          {
+            "firstName": "Kathlyn",
+            "lastName": "Tran",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          },
+          {
+            "firstName": "Kaile",
+            "lastName": "Hathaway",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          },
+          {
+            "firstName": "Madison",
+            "lastName": "Tran",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          },
+          {
+            "firstName": "Olivia",
+            "lastName": "Maae",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          },
+          {
+            "firstName": "Natalie",
+            "lastName": "Pedersen",
+            "position": null,
+            "source": "https://baronnews.com/2026/10/14/fvhs-girls-field-hockey-electrocuted-by-edison-chargers/"
+          },
+          {
+            "firstName": "Liliana",
+            "lastName": "Bess",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          },
+          {
+            "firstName": "Iris",
+            "lastName": "Le",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          },
+          {
+            "firstName": "Ellie",
+            "lastName": "Tran",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          },
+          {
+            "firstName": "Sharon",
+            "lastName": "Perez",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          },
+          {
+            "firstName": "Rylee",
+            "lastName": "Nguyen",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          },
+          {
+            "firstName": "Zoe",
+            "lastName": "Nguyen",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          },
+          {
+            "firstName": "Scarlett",
+            "lastName": "Rogers",
+            "position": null,
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+          }
+        ]
+      },
+      "listedFills": [
+        {
+          "firstName": "Haylee",
+          "lastName": "Vu",
+          "grade": {
+            "value": 11,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/10/14/fvhs-girls-field-hockey-electrocuted-by-edison-chargers/",
+            "confidence": "medium",
+            "note": "Baron News, Oct. 14, 2026: 'Junior Haylee Vu' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Melanie",
+          "lastName": "Valladolid",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'senior Melanie Valladolid', as in the paper's story of Oct. 14; its story of October 2024 called her a junior, which both of this season's contradict (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "D"
+            ],
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'valuable defensive players Kathlyn Tran, Nguyen and senior Melanie Valladolid' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Kathlyn",
+          "lastName": "Tran",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'senior Kathlyn Tran', as in the paper's story of Oct. 14 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "D"
+            ],
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'valuable defensive players Kathlyn Tran, Nguyen and senior Melanie Valladolid' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Kaile",
+          "lastName": "Hathaway",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'senior Kaile Hathaway', as in the paper's story of Oct. 14 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Madison",
+          "lastName": "Tran",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'senior Madison Tran', as in the paper's story of Oct. 14 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Olivia",
+          "lastName": "Maae",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'Senior Olivia Maae'; the paper's story of Oct. 14 writes 'Senior and co-captain Olivia Mae' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Natalie",
+          "lastName": "Pedersen",
+          "grade": {
+            "value": 10,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/10/14/fvhs-girls-field-hockey-electrocuted-by-edison-chargers/",
+            "confidence": "medium",
+            "note": "Baron News, Oct. 14, 2026: 'sophomore goalie Natalie Pedersen' (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "G"
+            ],
+            "kind": "news",
+            "source": "https://baronnews.com/2026/10/14/fvhs-girls-field-hockey-electrocuted-by-edison-chargers/",
+            "confidence": "medium",
+            "note": "Baron News, Oct. 14, 2026: 'sophomore goalie Natalie Pedersen' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Liliana",
+          "lastName": "Bess",
+          "grade": {
+            "value": 11,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'junior Liliana Bess' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Iris",
+          "lastName": "Le",
+          "grade": {
+            "value": 11,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'junior Iris Le' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Ellie",
+          "lastName": "Tran",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'senior Ellie Tran' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Sharon",
+          "lastName": "Perez",
+          "grade": {
+            "value": 10,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'sophomore Sharon Perez' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Rylee",
+          "lastName": "Nguyen",
+          "grade": {
+            "value": 11,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'junior Rylee Nguyen' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Zoe",
+          "lastName": "Nguyen",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/",
+            "confidence": "medium",
+            "note": "Baron News, Sept. 28, 2026: 'Senior Zoe Nguyen' (read twice, 2026-12-22)."
+          }
+        }
+      ]
     },
     {
       "coaches": [],
@@ -12774,7 +13290,8 @@
       "notes": [
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: MaxPreps lists no players for this team, so there is no row to link a page to.",
         "MaxPreps has no rows for this team, so nothing to tie (NCSA's Fallbrook page lists 11 field hockey names and FieldLevel's lists 7 athletes, none checked against a roster; Hudl has no field hockey team there).",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled.",
+        "2026-12-22, partial roster put together (owner's ask that day): otherRosters listed holds the ten non-seniors of MaxPreps' 2025-26 varsity roster (18 players), read twice, as is each cited page. Morgan Michalke is a junior on both the 2024-25 and 2025-26 rosters; the claimed career page says class of 2027. Not used: The Village News (villagenews.com) refuses automated reads (403), and the San Diego Union-Tribune's 2026 preseason story is for subscribers only. MaxPreps' 2026-27 varsity and JV rosters list nobody; NCSA's and FieldLevel's names were not used: a recruiting page fills no roster."
       ],
       "players": [],
       "slug": "fallbrook",
@@ -12783,7 +13300,207 @@
         "status": "none",
         "checkedOn": "2026-11-28",
         "note": "fallbrookhs.org sports contact/athletics pages list coach Melissa Palmer only; old fallbrookhs.fuhsd.net Field Hockey page could not be reached (DNS). Team Google site fallbrookfieldhockeyteam is old/unofficial."
-      }
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-22",
+        "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/",
+        "summary": "A partial list, put together by this site: neither MaxPreps nor the school lists anybody for 2026-27, so these are the ten players of MaxPreps' 2025-26 roster (linked here; 18 players, eight of them seniors) who had not graduated. We found no free-to-read page that names this season's team, so nothing here confirms that each of them came back. Grades are worked out from that roster, Morgan Michalke's from the class year on the player's claimed MaxPreps page, and marked so. Anyone new to varsity this season is missing.",
+        "assembledHere": true,
+        "players": [
+          {
+            "firstName": "Madison",
+            "lastName": "Haines",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Gabriela",
+            "lastName": "Melendez",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Morgan",
+            "lastName": "Michalke",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Kora",
+            "lastName": "Mochel",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Wendy",
+            "lastName": "Rivera",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Molly",
+            "lastName": "Schmierer",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Eleanore",
+            "lastName": "Phipps",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Kostadina",
+            "lastName": "Angelopoulos",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Addison",
+            "lastName": "Hoye",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Caymbry",
+            "lastName": "Hamblin",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+          }
+        ]
+      },
+      "listedFills": [
+        {
+          "firstName": "Madison",
+          "lastName": "Haines",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Fallbrook roster: Madison Haines as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Gabriela",
+          "lastName": "Melendez",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Fallbrook roster: Gabriela Melendez as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Morgan",
+          "lastName": "Michalke",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/athletes/morgan-michalke/?careerid=9pul6vk9kbei2",
+            "confidence": "medium",
+            "note": "The player's MaxPreps career page, claimed: 'Senior • 2027' -> grade 12 in 2026-27; MaxPreps' 2025-26 roster has the player a junior, and so does its 2024-25 one (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Kora",
+          "lastName": "Mochel",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Fallbrook roster: Kora Mochel as So. -> grade 11 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Wendy",
+          "lastName": "Rivera",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Fallbrook roster: Wendy Rivera as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Molly",
+          "lastName": "Schmierer",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Fallbrook roster: Molly Schmierer as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Eleanore",
+          "lastName": "Phipps",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Fallbrook roster: Eleanore Phipps as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Kostadina",
+          "lastName": "Angelopoulos",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Fallbrook roster: Kostadina Angelopoulos as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "G"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Fallbrook roster: Kostadina Angelopoulos, 'G' (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Addison",
+          "lastName": "Hoye",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Fallbrook roster: Addison Hoye as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Caymbry",
+          "lastName": "Hamblin",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Fallbrook roster: Caymbry Hamblin as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        }
+      ]
     },
     {
       "coaches": [],
@@ -13571,7 +14288,8 @@
       "notes": [
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: MaxPreps lists no players for this team, so there is no row to link a page to.",
         "MaxPreps has no rows for this team, so nothing to tie (Hudl's Girls' Varsity Field Hockey team 240200 has a 2023 roster and NCSA lists Annelise Hansen, Kyra Reyes and Mackenzie Leso; none checked against a roster).",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled.",
+        "2026-12-22 (owner's ask that day: partial rosters for the teams with none): one player found, none built. MaxPreps' latest roster is 2024-25 (nine players); only Tiana Jimenez, a sophomore then and class of 2027 on a claimed career page, would still be at the school. No 2026 story we could read names a player."
       ],
       "players": [],
       "slug": "san-pasqual",
@@ -13580,6 +14298,11 @@
         "status": "none",
         "checkedOn": "2026-11-28",
         "note": "sphsgoldeneagles.org Field Hockey page has only the staff tab (coach Rosene Shaw); no roster."
+      },
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-12-22",
+        "note": "No current roster outside MaxPreps: the school's page has only the coach. MaxPreps' latest roster is 2024-25, with one player who would still be at the school."
       }
     },
     {
@@ -13654,7 +14377,8 @@
       "notes": [
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: MaxPreps lists no players for this team, so there is no row to link a page to.",
         "Bonita Vista has no MaxPreps roster rows on MaxPreps, so there is nobody to tie. Its Hudl team (Womens Varsity FieldHockey, team 645082) holds 34 profiles from the 2024 season and 12 from 2023; none was matched to a roster.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled.",
+        "2026-12-22, partial roster put together (owner's ask that day): otherRosters listed holds 11 players, ten returning non-seniors of MaxPreps' 2025-26 roster (its seniors: Valdez, Ella Roberts, Koeppen, Phelps, Gil, Rueda) and Makena Edwards from the Crusader (bonitavistacrusader.org), whose sports stories since August 2025 were read; each cited page read twice. Two grades are blank because sources disagree: MaxPreps' 2025-26 roster has Viviana Yufe and Valentina Killacky as freshmen (class of 2029; Killacky's career page is claimed and says the same), and Hudl's team list (team 645082) has both in the class of 2028. Six names only Hudl's list gives (Angel Plascencia, Ivana Castillo, Kaia Carrera, Callie Hicks, Hayden Rodriguez, Emma Willard) are left out: several share a varsity player's number, so they look like the 2025-26 JV, and nothing places them on this varsity."
       ],
       "players": [],
       "slug": "bonita-vista",
@@ -13663,7 +14387,201 @@
         "status": "none",
         "checkedOn": "2026-11-28",
         "note": "bvh.sweetwaterschools.org Athletics page has only clearance forms; no field hockey page or roster found."
-      }
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-22",
+        "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/",
+        "summary": "A partial list, put together by this site: neither MaxPreps nor the school lists anybody for 2026-27. Ten are the players of MaxPreps' 2025-26 roster (linked here; 16 players, six of them seniors) who had not graduated. This fall the school paper, the Crusader, quotes one of them, Addalynn Dewyea, as a field hockey player and names Jolie Liken-Lopez as a senior, and Alyssa Roberts and Maegan Delacruz are on the school's rosters this winter; no page we found says the other six are back on the team. The eleventh is Makena Edwards, a freshman on varsity in the Crusader of Oct. 8, 2026. Each name links the page that places the player on the team. A grade worked out from last season's roster is marked so; Viviana Yufe's and Valentina Killacky's are left blank, as sources disagree. Anyone else new this season is missing.",
+        "assembledHere": true,
+        "players": [
+          {
+            "firstName": "Makena",
+            "lastName": "Edwards",
+            "position": null,
+            "source": "https://bonitavistacrusader.org/20846/sports/young-and-dedicated/"
+          },
+          {
+            "firstName": "Addalynn",
+            "lastName": "Dewyea",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Jolie",
+            "lastName": "Liken-Lopez",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Alyssa",
+            "lastName": "Roberts",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Maegan",
+            "lastName": "Delacruz",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Gemma",
+            "lastName": "Mashburn",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Sakura",
+            "lastName": "Becerra Contreras",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Viviana",
+            "lastName": "Yufe",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Valentina",
+            "lastName": "Killacky",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Javei",
+            "lastName": "Dewyea",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+          },
+          {
+            "firstName": "Hannah",
+            "lastName": "Grace",
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+          }
+        ]
+      },
+      "listedFills": [
+        {
+          "firstName": "Makena",
+          "lastName": "Edwards",
+          "grade": {
+            "value": 9,
+            "derived": false,
+            "kind": "news",
+            "source": "https://bonitavistacrusader.org/20846/sports/young-and-dedicated/",
+            "confidence": "medium",
+            "note": "The Crusader, Oct. 8, 2026: 'freshman varsity field hockey player Makena Edwards' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Addalynn",
+          "lastName": "Dewyea",
+          "grade": {
+            "value": 10,
+            "derived": false,
+            "kind": "news",
+            "source": "https://bonitavistacrusader.org/20879/sports/athlete-speak-on-weather/",
+            "confidence": "medium",
+            "note": "The Crusader, Sept. 15, 2026: 'Addalyn Dewyea (She/Her): Sophomore, Field Hockey'; MaxPreps and the paper's story of Aug. 22, 2025 spell the name Addalynn (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Jolie",
+          "lastName": "Liken-Lopez",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://bonitavistacrusader.org/21127/sports/roller-hockey-students-fight-to-keep-the-puck-sliding/",
+            "confidence": "medium",
+            "note": "The Crusader, Oct. 16, 2026: 'Senior Roller Hockey player Jolie Liken-Lopez'; MaxPreps writes 'Liken-lopez' (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Alyssa",
+          "lastName": "Roberts",
+          "grade": {
+            "value": 10,
+            "derived": false,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/soccer/girls/winter/roster/",
+            "confidence": "high",
+            "note": "MaxPreps' 2026-27 Bonita Vista girls soccer roster: Alyssa Roberts, So., the same MaxPreps career as on the 2025-26 field hockey roster (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Maegan",
+          "lastName": "Delacruz",
+          "grade": {
+            "value": 10,
+            "derived": false,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/basketball/girls/winter/roster/",
+            "confidence": "high",
+            "note": "MaxPreps' 2026-27 Bonita Vista girls basketball roster: Maegan Delacruz, So., the same MaxPreps career as on the 2025-26 field hockey roster (read twice, 2026-12-22)."
+          },
+          "positions": {
+            "value": [
+              "G"
+            ],
+            "kind": "news",
+            "source": "https://bonitavistacrusader.org/18539/sports/lady-barons-field-hockey-defeated-by-clairemont-5-0/",
+            "confidence": "medium",
+            "note": "The Crusader, Aug. 22, 2025: 'BVH goalkeeper and freshman, Meagan De La Cruz (6)', the number MaxPreps' 2025-26 roster gives Maegan Delacruz (read twice, 2026-12-22); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Gemma",
+          "lastName": "Mashburn",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Bonita Vista roster: Gemma Mashburn as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Sakura",
+          "lastName": "Becerra Contreras",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Bonita Vista roster: Sakura Becerra Contreras as Fr. -> grade 10 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Javei",
+          "lastName": "Dewyea",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Bonita Vista roster: Javei Dewyea as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        },
+        {
+          "firstName": "Hannah",
+          "lastName": "Grace",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Bonita Vista roster: Hannah Grace as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-22)."
+          }
+        }
+      ]
     },
     {
       "coaches": [],
@@ -14115,7 +15033,8 @@
       "notes": [
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: MaxPreps lists no players for this team, so there is no row to link a page to.",
         "El Capitan has no MaxPreps roster rows on MaxPreps, so there is nobody to tie. Its Hudl field hockey team (780953) has empty rosters for 2023-2026; FieldLevel lists the team page with no athletes.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled.",
+        "2026-12-22 (owner's ask that day: partial rosters for the teams with none): nobody found. MaxPreps has no roster for 2024-25 to 2026-27, varsity or JV; East County Sports' 2026 stories name no El Capitan player; Hudl's team is empty."
       ],
       "players": [],
       "slug": "el-capitan",
@@ -14124,6 +15043,11 @@
         "status": "none",
         "checkedOn": "2026-11-28",
         "note": "elcapitan.guhsd.net Athletics and Coach Contacts/Team Info pages (general info, no field hockey roster); no separate athletics site found via domain guesses or search."
+      },
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-12-22",
+        "note": "No current roster outside MaxPreps: the school's site has none, and Hudl's team (780953) lists nobody for 2023 to 2026."
       }
     },
     {

@@ -38,13 +38,13 @@
     "classOfConflicts": 244,
     "clubOnly": 5326,
     "multiSeason": 1849,
-    "multiSport": 204,
-    "nameOnly": 1178,
-    "observations": 36445,
-    "players": 17608,
+    "multiSport": 205,
+    "nameOnly": 1220,
+    "observations": 36541,
+    "players": 17650,
     "review": 111,
     "stintConflicts": 240,
-    "stints": 20736,
+    "stints": 20779,
     "withCareer": 11104
   },
   "notes": [
@@ -4425,6 +4425,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "infinite-training-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p00fe473c56",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "hannahgrace",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ],
+      "name": "Hannah Grace",
+      "nameParts": {
+        "first": "Hannah",
+        "last": "Grace",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Hannah Grace"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Hannah Grace",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Grace",
+              "name": "Hannah Grace",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
         }
       ]
     },
@@ -45770,6 +45825,61 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p0b4fc08b0d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "javeidewyea",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ],
+      "name": "Javei Dewyea",
+      "nameParts": {
+        "first": "Javei",
+        "last": "Dewyea",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Javei Dewyea"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Javei Dewyea",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Dewyea",
+              "name": "Javei Dewyea",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p0b4fd777ee",
       "identifiers": [
         {
@@ -78827,6 +78937,61 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p12e9bc4723",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "mollyschmierer",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ],
+      "name": "Molly Schmierer",
+      "nameParts": {
+        "first": "Molly",
+        "last": "Schmierer",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Molly Schmierer"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Molly Schmierer",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Schmierer",
+              "name": "Molly Schmierer",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p12ece5bce1",
       "identifiers": [
         {
@@ -106733,6 +106898,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1979457270",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "hayleevu",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Haylee Vu",
+      "nameParts": {
+        "first": "Haylee",
+        "last": "Vu",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Haylee Vu"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Haylee Vu",
+          "observations": [
+            {
+              "grade": 11,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/10/14/fvhs-girls-field-hockey-electrocuted-by-edison-chargers/"
+            },
+            {
+              "lastName": "Vu",
+              "name": "Haylee Vu",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/10/14/fvhs-girls-field-hockey-electrocuted-by-edison-chargers/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2031,
       "classOfConflicts": [],
       "formerIds": [],
@@ -108996,6 +109215,54 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "marshall-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p19e6a070d7",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "valentinakillacky",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ],
+      "name": "Valentina Killacky",
+      "nameParts": {
+        "first": "Valentina",
+        "last": "Killacky",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Valentina Killacky"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Valentina Killacky",
+          "observations": [
+            {
+              "lastName": "Killacky",
+              "name": "Valentina Killacky",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
         }
       ]
     },
@@ -117389,6 +117656,60 @@
           "season": "25-26",
           "sport": "field-hockey",
           "team": "valley-christian"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1ba503c5ad",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "lilianabess",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Liliana Bess",
+      "nameParts": {
+        "first": "Liliana",
+        "last": "Bess",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Liliana Bess"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Liliana Bess",
+          "observations": [
+            {
+              "grade": 11,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "lastName": "Bess",
+              "name": "Liliana Bess",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
         }
       ]
     },
@@ -158692,6 +159013,73 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p25237df63c",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "quinnmurphy",
+          "sport": "field-hockey",
+          "team": "monterey"
+        }
+      ],
+      "name": "Quinn Murphy",
+      "nameParts": {
+        "first": "Quinn",
+        "last": "Murphy",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Quinn Murphy"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Quinn Murphy",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F",
+                "M"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Murphy",
+              "name": "Quinn Murphy",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F",
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "monterey"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -196700,6 +197088,54 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2e25da120c",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "scarlettrogers",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Scarlett Rogers",
+      "nameParts": {
+        "first": "Scarlett",
+        "last": "Rogers",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Scarlett Rogers"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Scarlett Rogers",
+          "observations": [
+            {
+              "lastName": "Rogers",
+              "name": "Scarlett Rogers",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -196918,6 +197354,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "albany-berkeley-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2e3284f022",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "caymbryhamblin",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ],
+      "name": "Caymbry Hamblin",
+      "nameParts": {
+        "first": "Caymbry",
+        "last": "Hamblin",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Caymbry Hamblin"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Caymbry Hamblin",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Hamblin",
+              "name": "Caymbry Hamblin",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fallbrook"
         }
       ]
     },
@@ -208157,6 +208648,61 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "temecula-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p30da1127b4",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sakurabecerracontreras",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ],
+      "name": "Sakura Becerra Contreras",
+      "nameParts": {
+        "first": "Sakura",
+        "last": "Becerra Contreras",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sakura Becerra Contreras"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Sakura Becerra Contreras",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Becerra Contreras",
+              "name": "Sakura Becerra Contreras",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
         }
       ]
     },
@@ -225365,6 +225911,61 @@
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p34dd8a2739",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "koramochel",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ],
+      "name": "Kora Mochel",
+      "nameParts": {
+        "first": "Kora",
+        "last": "Mochel",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kora Mochel"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kora Mochel",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Mochel",
+              "name": "Kora Mochel",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p34de77fb31",
       "identifiers": [
         {
@@ -226225,6 +226826,71 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "silver-creek"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p350d398b77",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "evelynmunoz",
+          "sport": "field-hockey",
+          "team": "monterey"
+        }
+      ],
+      "name": "Evelyn Munoz",
+      "nameParts": {
+        "first": "Evelyn",
+        "last": "Munoz",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Evelyn Munoz"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Evelyn Munoz",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Munoz",
+              "name": "Evelyn Munoz",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "monterey"
         }
       ]
     },
@@ -247816,6 +248482,60 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "los-altos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3a40ccd695",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "addalynndewyea",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ],
+      "name": "Addalynn Dewyea",
+      "nameParts": {
+        "first": "Addalynn",
+        "last": "Dewyea",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Addalynn Dewyea"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Addalynn Dewyea",
+          "observations": [
+            {
+              "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://bonitavistacrusader.org/20879/sports/athlete-speak-on-weather/"
+            },
+            {
+              "lastName": "Dewyea",
+              "name": "Addalynn Dewyea",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
         }
       ]
     },
@@ -281946,6 +282666,60 @@
       ]
     },
     {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p421f328c2d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ryleenguyen",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Rylee Nguyen",
+      "nameParts": {
+        "first": "Rylee",
+        "last": "Nguyen",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Rylee Nguyen"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Rylee Nguyen",
+          "observations": [
+            {
+              "grade": 11,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "lastName": "Nguyen",
+              "name": "Rylee Nguyen",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ]
+    },
+    {
       "aliases": [
         {
           "kind": "short-form",
@@ -290554,6 +291328,73 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "legend-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p43ddc06593",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "charlotteburnett",
+          "sport": "field-hockey",
+          "team": "monterey"
+        }
+      ],
+      "name": "Charlotte Burnett",
+      "nameParts": {
+        "first": "Charlotte",
+        "last": "Burnett",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Charlotte Burnett"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Charlotte Burnett",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F",
+                "M"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Burnett",
+              "name": "Charlotte Burnett",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F",
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "monterey"
         }
       ]
     },
@@ -300269,6 +301110,60 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "lowell"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p461e5626c3",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ellietran",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Ellie Tran",
+      "nameParts": {
+        "first": "Ellie",
+        "last": "Tran",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ellie Tran"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Ellie Tran",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "lastName": "Tran",
+              "name": "Ellie Tran",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
         }
       ]
     },
@@ -328844,6 +329739,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p4ce142d730",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sharonperez",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Sharon Perez",
+      "nameParts": {
+        "first": "Sharon",
+        "last": "Perez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sharon Perez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Sharon Perez",
+          "observations": [
+            {
+              "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "lastName": "Perez",
+              "name": "Sharon Perez",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -340942,6 +341891,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p4fe225bbc6",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "irisle",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Iris Le",
+      "nameParts": {
+        "first": "Iris",
+        "last": "Le",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Iris Le"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Iris Le",
+          "observations": [
+            {
+              "grade": 11,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "lastName": "Le",
+              "name": "Iris Le",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -351149,6 +352152,70 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "lynbrook"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p526212a698",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "nataliepedersen",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Natalie Pedersen",
+      "nameParts": {
+        "first": "Natalie",
+        "last": "Pedersen",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Natalie Pedersen"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Natalie Pedersen",
+          "observations": [
+            {
+              "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/10/14/fvhs-girls-field-hockey-electrocuted-by-edison-chargers/"
+            },
+            {
+              "kind": "news",
+              "positions": [
+                "G"
+              ],
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/10/14/fvhs-girls-field-hockey-electrocuted-by-edison-chargers/"
+            },
+            {
+              "lastName": "Pedersen",
+              "name": "Natalie Pedersen",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/10/14/fvhs-girls-field-hockey-electrocuted-by-edison-chargers/"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
         }
       ]
     },
@@ -379328,6 +380395,60 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "bay-area-eagles-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p58fdb9dd8e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "madisontran",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Madison Tran",
+      "nameParts": {
+        "first": "Madison",
+        "last": "Tran",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Madison Tran"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Madison Tran",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "lastName": "Tran",
+              "name": "Madison Tran",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
         }
       ]
     },
@@ -469234,6 +470355,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p6e6c497d55",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "eleanorephipps",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ],
+      "name": "Eleanore Phipps",
+      "nameParts": {
+        "first": "Eleanore",
+        "last": "Phipps",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Eleanore Phipps"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Eleanore Phipps",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Phipps",
+              "name": "Eleanore Phipps",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -471544,6 +472720,61 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "milpitas"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p6efa6f5af9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "wendyrivera",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ],
+      "name": "Wendy Rivera",
+      "nameParts": {
+        "first": "Wendy",
+        "last": "Rivera",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Wendy Rivera"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Wendy Rivera",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Rivera",
+              "name": "Wendy Rivera",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fallbrook"
         }
       ]
     },
@@ -498053,6 +499284,61 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "kipp-san-jose"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p756a3ecefa",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "gemmamashburn",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ],
+      "name": "Gemma Mashburn",
+      "nameParts": {
+        "first": "Gemma",
+        "last": "Mashburn",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Gemma Mashburn"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Gemma Mashburn",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Mashburn",
+              "name": "Gemma Mashburn",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
         }
       ]
     },
@@ -653724,6 +655010,71 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p9afd40be81",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "maddiburnham",
+          "sport": "field-hockey",
+          "team": "monterey"
+        }
+      ],
+      "name": "Maddi Burnham",
+      "nameParts": {
+        "first": "Maddi",
+        "last": "Burnham",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Maddi Burnham"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Maddi Burnham",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Burnham",
+              "name": "Maddi Burnham",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "monterey"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p9b01e39a3b",
       "identifiers": [
         {
@@ -660126,6 +661477,70 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9c9d036a19",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kathlyntran",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Kathlyn Tran",
+      "nameParts": {
+        "first": "Kathlyn",
+        "last": "Tran",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kathlyn Tran"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kathlyn Tran",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "kind": "news",
+              "positions": [
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "lastName": "Tran",
+              "name": "Kathlyn Tran",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -664847,6 +666262,71 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "notre-dame-belmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9db7d5749e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kostadinaangelopoulos",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ],
+      "name": "Kostadina Angelopoulos",
+      "nameParts": {
+        "first": "Kostadina",
+        "last": "Angelopoulos",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kostadina Angelopoulos"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kostadina Angelopoulos",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "G"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Angelopoulos",
+              "name": "Kostadina Angelopoulos",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fallbrook"
         }
       ]
     },
@@ -678292,6 +679772,54 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "seaside"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa12dfb9388",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "vivianayufe",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ],
+      "name": "Viviana Yufe",
+      "nameParts": {
+        "first": "Viviana",
+        "last": "Yufe",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Viviana Yufe"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Viviana Yufe",
+          "observations": [
+            {
+              "lastName": "Yufe",
+              "name": "Viviana Yufe",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
         }
       ]
     },
@@ -707683,6 +709211,71 @@
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pa8a9548514",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "avaadame",
+          "sport": "field-hockey",
+          "team": "monterey"
+        }
+      ],
+      "name": "Ava Adame",
+      "nameParts": {
+        "first": "Ava",
+        "last": "Adame",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ava Adame"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Ava Adame",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Adame",
+              "name": "Ava Adame",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "monterey"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pa8adbbb199",
       "identifiers": [
         {
@@ -719126,6 +720719,71 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pab6a079038",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "aliciarodger",
+          "sport": "field-hockey",
+          "team": "monterey"
+        }
+      ],
+      "name": "Alicia Rodger",
+      "nameParts": {
+        "first": "Alicia",
+        "last": "Rodger",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Alicia Rodger"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Alicia Rodger",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "M"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Rodger",
+              "name": "Alicia Rodger",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "monterey"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -719188,6 +720846,60 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "sf-elite-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pab7251cce9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "jolielikenlopez",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ],
+      "name": "Jolie Liken-Lopez",
+      "nameParts": {
+        "first": "Jolie",
+        "last": "Liken-Lopez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Jolie Liken-Lopez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Jolie Liken-Lopez",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://bonitavistacrusader.org/21127/sports/roller-hockey-students-fight-to-keep-the-puck-sliding/"
+            },
+            {
+              "lastName": "Liken-Lopez",
+              "name": "Jolie Liken-Lopez",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
         }
       ]
     },
@@ -761047,6 +762759,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb5e57d4729",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "zoenguyen",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Zoe Nguyen",
+      "nameParts": {
+        "first": "Zoe",
+        "last": "Nguyen",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Zoe Nguyen"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Zoe Nguyen",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "lastName": "Nguyen",
+              "name": "Zoe Nguyen",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -763911,6 +765677,61 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "glendora"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb6a10eda14",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "madisonhaines",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ],
+      "name": "Madison Haines",
+      "nameParts": {
+        "first": "Madison",
+        "last": "Haines",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Madison Haines"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Madison Haines",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Haines",
+              "name": "Madison Haines",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fallbrook"
         }
       ]
     },
@@ -769875,6 +771696,73 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "live-oak"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb8302ffdb8",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "eunicegeronimo",
+          "sport": "field-hockey",
+          "team": "monterey"
+        }
+      ],
+      "name": "Eunice Geronimo",
+      "nameParts": {
+        "first": "Eunice",
+        "last": "Geronimo",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Eunice Geronimo"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Eunice Geronimo",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F",
+                "M"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Geronimo",
+              "name": "Eunice Geronimo",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F",
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "monterey"
         }
       ]
     },
@@ -813902,6 +815790,70 @@
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pc2ce481e48",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "maegandelacruz",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ],
+      "name": "Maegan Delacruz",
+      "nameParts": {
+        "first": "Maegan",
+        "last": "Delacruz",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Maegan Delacruz"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Maegan Delacruz",
+          "observations": [
+            {
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/basketball/girls/winter/roster/"
+            },
+            {
+              "kind": "news",
+              "positions": [
+                "G"
+              ],
+              "src": "enrichment",
+              "url": "https://bonitavistacrusader.org/18539/sports/lady-barons-field-hockey-defeated-by-clairemont-5-0/"
+            },
+            {
+              "lastName": "Delacruz",
+              "name": "Maegan Delacruz",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pc2d033759c",
       "identifiers": [
         {
@@ -814029,6 +815981,43 @@
         "Rory Wilson"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Rory Wilson",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/soccer/girls/jv/winter/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Wilson",
+              "name": "Rory Wilson",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "monterey"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -927825,6 +929814,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pdf18a96b2d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "gabrielamelendez",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ],
+      "name": "Gabriela Melendez",
+      "nameParts": {
+        "first": "Gabriela",
+        "last": "Melendez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Gabriela Melendez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Gabriela Melendez",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Melendez",
+              "name": "Gabriela Melendez",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [
@@ -936586,6 +938630,60 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "soquel"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pe1b521f4d9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "oliviamaae",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Olivia Maae",
+      "nameParts": {
+        "first": "Olivia",
+        "last": "Maae",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Olivia Maae"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Olivia Maae",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "lastName": "Maae",
+              "name": "Olivia Maae",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
         }
       ]
     },
@@ -971402,6 +973500,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pea17fedd36",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "morganmichalke",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ],
+      "name": "Morgan Michalke",
+      "nameParts": {
+        "first": "Morgan",
+        "last": "Michalke",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Morgan Michalke"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Morgan Michalke",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/athletes/morgan-michalke/?careerid=9pul6vk9kbei2"
+            },
+            {
+              "lastName": "Michalke",
+              "name": "Morgan Michalke",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -987842,6 +989995,70 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pedeb52d8a5",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "melanievalladolid",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Melanie Valladolid",
+      "nameParts": {
+        "first": "Melanie",
+        "last": "Valladolid",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Melanie Valladolid"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Melanie Valladolid",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "kind": "news",
+              "positions": [
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "lastName": "Valladolid",
+              "name": "Melanie Valladolid",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -990204,6 +992421,60 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "stratford"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pee66997a02",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "alyssaroberts",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ],
+      "name": "Alyssa Roberts",
+      "nameParts": {
+        "first": "Alyssa",
+        "last": "Roberts",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Alyssa Roberts"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Alyssa Roberts",
+          "observations": [
+            {
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/soccer/girls/winter/roster/"
+            },
+            {
+              "lastName": "Roberts",
+              "name": "Alyssa Roberts",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/chula-vista/bonita-vista-barons/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
         }
       ]
     },
@@ -996224,6 +998495,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "peff5801d04",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kailehathaway",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ],
+      "name": "Kaile Hathaway",
+      "nameParts": {
+        "first": "Kaile",
+        "last": "Hathaway",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kaile Hathaway"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kaile Hathaway",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            },
+            {
+              "lastName": "Hathaway",
+              "name": "Kaile Hathaway",
+              "src": "assembled-roster",
+              "url": "https://baronnews.com/2026/09/28/fvhs-girls-field-hockey-sweeps-the-field-with-3-1-victory/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fountain-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -997689,6 +1000014,60 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "sobrato"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf086646501",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "makenaedwards",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
+        }
+      ],
+      "name": "Makena Edwards",
+      "nameParts": {
+        "first": "Makena",
+        "last": "Edwards",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Makena Edwards"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Makena Edwards",
+          "observations": [
+            {
+              "grade": 9,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://bonitavistacrusader.org/20846/sports/young-and-dedicated/"
+            },
+            {
+              "lastName": "Edwards",
+              "name": "Makena Edwards",
+              "src": "assembled-roster",
+              "url": "https://bonitavistacrusader.org/20846/sports/young-and-dedicated/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "bonita-vista"
         }
       ]
     },
@@ -1046664,6 +1049043,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "sf-elite-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pfc58e24456",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "addisonhoye",
+          "sport": "field-hockey",
+          "team": "fallbrook"
+        }
+      ],
+      "name": "Addison Hoye",
+      "nameParts": {
+        "first": "Addison",
+        "last": "Hoye",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Addison Hoye"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Addison Hoye",
+          "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            },
+            {
+              "lastName": "Hoye",
+              "name": "Addison Hoye",
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/fallbrook/fallbrook-warriors/field-hockey/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "fallbrook"
         }
       ]
     },

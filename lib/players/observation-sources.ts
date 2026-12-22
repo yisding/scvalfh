@@ -27,7 +27,8 @@ export const OBSERVATION_SOURCES = [
   /**
    * a varsity list this site put together from several pages where neither the school nor MaxPreps lists the team
    * (data/<sport>/rosters-enrichment.json otherRosters `listed` with `assembledHere`: Sacred Heart Prep's and Aptos'
-   * girls soccer, 2026-12-19); `url` is the page that places the player, and it states her name and nothing else
+   * girls soccer, 2026-12-19; Fountain Valley's, Bonita Vista's, Fallbrook's and Monterey's field hockey, 2026-12-22);
+   * `url` is the page that places the player, and it states the player's name and nothing else
    */
   'assembled-roster',
   /** the team's MaxPreps season stat sheet (data/field-hockey/player-stats.json, data/field-hockey/prior-players.json) */
