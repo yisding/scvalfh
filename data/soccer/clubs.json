@@ -44,7 +44,8 @@
     "The follow-up of 2026-12-18 (README, the 2026-12-18 club entry): on the owner's report, with her own Instagram profile, which verifies but is not cited, Stella Yerena (Monte Vista Christian) is tied to Santa Cruz United and Almaden FC, high; and, by the same pattern on the owner's word to use best judgment, Ally Solano (Hollister) to the same two clubs, medium; and Rancho San Juan's Kaylee Hernandez to El Camino FC Salinas, medium (the club in her school's city; the other row of the name is Gunn's JV, 70 miles away). Extended web searches confirmed that others stand (Genesis Burgos Hernandez is Kehillah's; Alessandra Huerta is a Half Moon Bay freshman, not of the G2008/09 team). The other soccer cases the reverse search left out stand: each page found names another school, or the class or name disagrees by more than a year or a form.",
     "1974 Newark FC, 2026-12-19 (owner's request, and the owner gave its site, newarksoccer.org): a record written from the club's own site (Newark, East Bay; since 1974; Girls Academy and NorCal Premier girls teams), its GotSport club id 13073 mapped in club-rosters.json. Four ties followed: Averie Sui (Sacred Heart Prep; her PrepSoccer page names the club, high, the GA 09/10 roster that also lists her at Silicon Valley SA settled by it), Dhiaan Plaha (Santa Clara; her NCSA page's 2026 line, high) and, by the league-roster rule on GA 10/11 alone (medium), Tsehai Melendez (Santa Clara) and Tatum Hadfield (Valley Christian). Not linked: Bella Torres (GA 08/09), a name at Capuchino and Soledad; Nayelli Sanchez (Cristo Rey San Jose, GA 08/09), class year differs.",
     "Aptos, 2026-12-19 (its list put together that day, README): ten ties, from pnpm compare-club-rosters over the kept copy and the players' own pages: Isabella Hartnett at De Anza Force (high: her SportsRecruits page and the Santa Cruz Sentinel name the school and the club), Scarlett Stateler at Monterey Surf, Ava Marcus at Pajaro Valley (PV United), Tayanna Bonilla and Emilie Santiago at Almaden FC (its GA teams on Hudl), and Aubrie Ford, Pierce Culbertson, Aria Slawinski (class year one off), Amilia Federman ('Amelia') and Kate Deteso ('Kathleen') at Santa Cruz United, all medium. Not tied: Emilie Santiago's 'Santiago-Merino' rows on three GotSport lists. 1974 Newark FC, the same day (the owner asked for other players on its rosters): its girls teams on GotSport Rankings (15 found; the GA, ORANGE and BLACK teams of high school age read from the members API, 55 names), Hudl (four girls teams, empty), PrepSoccer's program page (three players, none tracked), its own site (no rosters) and web searches: no new tie. The near-misses stand apart: Monterey's Kylee Williams (GA 09/10's Kyla Williams, another spelling, 80 miles away), the freshman Kayla Perezes of Half Moon Bay and Monterey (GA 08/09's Kayla Perez-Soriano), and Cristo Rey San Jose's Nayelli Sanchez, whose namesake on GA 08/09 goes to Vallejo High (the owner, 2026-12-19).",
-    "Round of 2026-12-22 (README, the 2026-12-22 round): four new ties and one raised, each source read twice. New: Sophia Forbus (Harbor) at Santa Cruz United (medium, the league's own 2026-27 roster); Amelia Sinphanich (St. Ignatius) earlier at De Anza Force (high, the player's NCSA page); Makena Reeves (Lincoln, San Francisco) at SF United and Lizete Quintero (San Jose) at North Valley Youth Soccer League (medium: each NCSA page names a look-alike school and is linked as likely the player's). Raised to high: Ava Abadou (St. Ignatius) at MVLA. Clubs on the pages with no record, so not tied: SF Nighthawks, IMG Academy, Santa Rosa United, Juventus Sport Club."
+    "Round of 2026-12-22 (README, the 2026-12-22 round): four new ties and one raised, each source read twice. New: Sophia Forbus (Harbor) at Santa Cruz United (medium, the league's own 2026-27 roster); Amelia Sinphanich (St. Ignatius) earlier at De Anza Force (high, the player's NCSA page); Makena Reeves (Lincoln, San Francisco) at SF United and Lizete Quintero (San Jose) at North Valley Youth Soccer League (medium: each NCSA page names a look-alike school and is linked as likely the player's). Raised to high: Ava Abadou (St. Ignatius) at MVLA. Clubs on the pages with no record, so not tied: SF Nighthawks, IMG Academy, Santa Rosa United, Juventus Sport Club.",
+    "Saint Francis' JV, 2026-12-22 (README, \"2026-12-22 (owner's ask): Saint Francis girls soccer, player by player\"): ten ties for eight of its 18 JV players, whose list the school posted that day. Six from the leagues' 2026-27 rosters (Samantha Correa, Ellie Mejias and Gabi Basterra at MVLA, Ciara Lee at Bay Area Surf, Alexis Trenh at De Anza Force, Rebekah Malloy at Los Gatos United), one from a roster whose class year is a year off (Mila Zanghi at Bay Area Surf), and three from Cali Martire's own pages (MVLA, SVSA, Palo Alto SC). High where the player's page names the school, else medium. Mejias is the roster's Elena and Basterra its Gabriela Basterra Ronda."
   ],
   "clubs": [
     {
@@ -25148,6 +25149,225 @@
         }
       ],
       "basis": "League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: Santa Cruz United FC ECNL RL G2010/11) lists a player of this name with class year 2029, which agrees with the roster grade. No page names the school: the match rests on the name, the class year and the club's location (Santa Cruz, Harbor's own city). The name is on one tracked school's rosters and, at that class year, on one club's rosters in the leagues kept. Medium. Read from the kept copy (data/soccer/club-rosters.json) and again in the data the live team page loads, 2026-12-22."
+    },
+    {
+      "playerId": "p2707337116",
+      "name": "Samantha Correa",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/82271/40776",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL RL G2010/11 | Correa, Samantha | Goal Keeper | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "ECNL RL Girls Golden State 2026-27: MVLA ECNL RL G2010/11 (class year 2029, First Team Player) lists 'Samantha Correa'. Its class year agrees with her grade (2029), and Saint Francis' own JV list (sfhsathletics.com, 2026-12-22) has her a goalkeeper too. No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-22 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once the school's JV list was added, and every cited roster read again live the same day on Athlete One's team page. She is on Saint Francis' JV list, so the tie is served on her JV row."
+    },
+    {
+      "playerId": "pf69590fad0",
+      "name": "Ciara Lee",
+      "club": "bay-area-surf",
+      "clubTeam": "Bay Area Surf ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/102889/40776",
+          "kind": "league-roster",
+          "quote": "Bay Area Surf ECNL RL G2010/11 | Lee, Ciara | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/95767/40778",
+          "kind": "league-roster",
+          "quote": "Bay Area Surf - ECNL RL G2008/09 | Lee, Ciara | Midfielder | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "ECNL RL Girls Golden State 2026-27: Bay Area Surf ECNL RL G2010/11 (class year 2029, First Team Player) and G2008/09 (Club Player Pool) list 'Ciara Lee'. Their class year agrees with her grade (2029). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-22 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once the school's JV list was added, and every cited roster read again live the same day on Athlete One's team page. She is on Saint Francis' JV list, so the tie is served on her JV row."
+    },
+    {
+      "playerId": "pafac3093f3",
+      "name": "Alexis Trenh",
+      "club": "de-anza-force",
+      "clubTeam": "Force (CA) ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/94954/40776",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL RL G2010/11 | Trenh, Alexis | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/saint-francis-high-school/alexis-trenh",
+          "kind": "ncsa",
+          "quote": "2026 De Anza Force (ECNL-RL)",
+          "statedSchool": "Saint Francis High School (Mountain View)",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2010/11 (class year 2029, First Team Player) lists 'Alexis Trenh'. Its class year agrees with her grade (2029). No other tracked school has the name on its varsity or JV rows. Her own NCSA page names Saint Francis, the class of 2029 and De Anza Force for 2026: high. Status current: the season's roster lists her. Found 2026-12-22 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once the school's JV list was added, and every cited roster read again live the same day on Athlete One's team page. She is on Saint Francis' JV list, so the tie is served on her JV row."
+    },
+    {
+      "playerId": "pab067e9065",
+      "name": "Rebekah Malloy",
+      "club": "los-gatos-united-soccer-club",
+      "clubTeam": "Los Gatos United Soccer Club ECNL RL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/131746/41210",
+          "kind": "league-roster",
+          "quote": "Los Gatos United Soccer Club ECNL RL G2011/12 | Malloy, Rebekah | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "ECNL RL Girls NorCal 2026-27: Los Gatos United Soccer Club ECNL RL G2011/12 (class year 2030, First Team Player) lists 'Rebekah Malloy'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-22 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once the school's JV list was added, and every cited roster read again live the same day on Athlete One's team page. She is on Saint Francis' JV list, so the tie is served on her JV row."
+    },
+    {
+      "playerId": "pb6fe34858e",
+      "name": "Ellie Mejias",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL RL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/103537/40775",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL RL G2011/12 | Mejias, Elena | Mid/Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27",
+          "rosterName": "Elena Mejias"
+        }
+      ],
+      "basis": "ECNL RL Girls Golden State 2026-27: MVLA ECNL RL G2011/12 (class year 2030, First Team Player) lists 'Elena Mejias', of which Ellie is a short form. Its class year agrees with her grade (2030). No tracked school has another Mejias of the class, and no other kept club roster lists the surname. The school's list has her a defender, the roster a midfielder and defender. Her schoolmate Gabi Basterra is on the same team. No page names the school or joins the two names: medium. Status current: the season's roster lists her. Found 2026-12-22 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once the school's JV list was added, and every cited roster read again live the same day on Athlete One's team page. She is on Saint Francis' JV list, so the tie is served on her JV row."
+    },
+    {
+      "playerId": "pca87782034",
+      "name": "Gabi Basterra",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL RL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/103537/40775",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL RL G2011/12 | Basterra Ronda, Gabriela | Fwd/Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27",
+          "rosterName": "Gabriela Basterra Ronda"
+        }
+      ],
+      "basis": "ECNL RL Girls Golden State 2026-27: MVLA ECNL RL G2011/12 (class year 2030, First Team Player) lists 'Gabriela Basterra Ronda': the long form of Gabi, and both surnames where the school's list has the first. Its class year agrees with her grade (2030). No other tracked school has a Basterra, and no other kept club roster lists the surname. The school's list has her a forward, as the roster does. Her schoolmate Ellie Mejias is on the same team. The pair of names is judged one player in lib/players/club-rosters.ts (ONE_PLAYER_NAMES). No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-22 by surname in the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once the school's JV list was added, and every cited roster read again live the same day on Athlete One's team page. She is on Saint Francis' JV list, so the tie is served on her JV row."
+    },
+    {
+      "playerId": "p430915b071",
+      "name": "Mila Zanghi",
+      "club": "bay-area-surf",
+      "clubTeam": "Bay Area Surf - ECNL G2012/13",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/115151/40576",
+          "kind": "league-roster",
+          "quote": "Bay Area Surf - ECNL G2012/13 | Zanghi, Mila | Defender | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27",
+          "classYearDiffers": true
+        }
+      ],
+      "basis": "ECNL Girls Northern Cal 2026-27: Bay Area Surf - ECNL G2012/13 lists 'Mila Zanghi' in its Club Player Pool with the class year 2029, one year off the class of 2030 her grade gives; the source is marked classYearDiffers under the owner's decision of 2026-12-14 (one year off is still the same player when she is very likely the same: a distinctive name, on this one club's rosters, at a club near the school). Both the school and the roster have her a defender. The team is younger than either class, so the printed year is likely a slip. No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-22 by surname in the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once the school's JV list was added, and every cited roster read again live the same day on Athlete One's team page. She is on Saint Francis' JV list, so the tie is served on her JV row."
+    },
+    {
+      "playerId": "p33b0b0d447",
+      "name": "Cali Martire",
+      "club": "mvla-soccer-club",
+      "clubTeam": "N1",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-school24/calista-martire4",
+          "kind": "ncsa",
+          "quote": "2029 MVLA (N1)",
+          "statedSchool": "St Francis High School - Mountain View",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build), which calls her Calista Martire, names the school and its city, so it is linked under rule (a); its 'Club Information' line is quoted. The line is dated 2029, her class year, which says nothing of the season: unknown. The parenthetical is the league or tier the page gives, not a team label. MVLA is also the club in the page's heading. No kept MVLA roster lists her. Read twice, 2026-12-22 (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”)."
+    },
+    {
+      "playerId": "p33b0b0d447",
+      "name": "Cali Martire",
+      "club": "silicon-valley-soccer-academy",
+      "clubTeam": "GA or ECRL",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-school24/calista-martire4",
+          "kind": "ncsa",
+          "quote": "2029 SVSA (GA or ECRL)",
+          "statedSchool": "St Francis High School - Mountain View",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build), which calls her Calista Martire, names the school and its city, so it is linked under rule (a); its 'Club Information' line is quoted. The line is dated 2029, her class year, which says nothing of the season: unknown. The parenthetical is the league or tier the page gives, not a team label. The page's heading gives MVLA as her club, so this is likely the earlier one. Read twice, 2026-12-22 (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”)."
+    },
+    {
+      "playerId": "p33b0b0d447",
+      "name": "Cali Martire",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "11G, GA & NPL",
+      "status": "past",
+      "asOf": "2024",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/25566595",
+          "kind": "hudl",
+          "quote": "11G, GA & NPL - Palo Alto Soccer Club (2024)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; the name, class year and position are her NCSA page's), lists this club team. Medium: the page names no school. Status past: the entry ends in 2024. Read twice, 2026-12-22 (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”)."
     }
   ],
   "notSame": [

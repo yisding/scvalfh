@@ -40,7 +40,7 @@
     "multiSeason": 1878,
     "multiSport": 217,
     "nameOnly": 1272,
-    "observations": 36735,
+    "observations": 36755,
     "players": 17728,
     "review": 111,
     "stintConflicts": 240,
@@ -88203,6 +88203,11 @@
               "kind": "topdrawersoccer",
               "src": "profile",
               "url": "https://www.topdrawersoccer.com/club-player-profile/sophie-dettling/pid-166387"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23392115"
             }
           ],
           "positions": [
@@ -222478,6 +222483,18 @@
               ],
               "src": "school-jv-roster",
               "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-school24/calista-martire4"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25566595"
             }
           ],
           "positions": [
@@ -248405,6 +248422,12 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/32077462"
             }
           ],
           "positions": [
@@ -323924,6 +323947,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21672544"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/mehr_khera"
             }
           ],
           "positions": [
@@ -357795,6 +357824,24 @@
               ],
               "src": "school-jv-roster",
               "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/saint-francis-high-school/june-loera2"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-track-recruiting/california/mountain-view/saint-francis-high-school/june-loera4"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27615781"
             }
           ],
           "positions": [
@@ -424759,6 +424806,11 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961854"
             }
           ],
           "positions": [
@@ -531318,6 +531370,12 @@
               "kind": "topdrawersoccer",
               "src": "profile",
               "url": "https://www.topdrawersoccer.com/club-player-profile/anneliese-braun/pid-171333"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/anneliese_braun"
             }
           ],
           "positions": [
@@ -540347,6 +540405,18 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/ava_kalbali"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26954236"
             }
           ],
           "positions": [
@@ -578819,6 +578889,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/maya-meltz/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/maya_meltz"
             }
           ],
           "positions": [
@@ -671216,6 +671292,12 @@
               "kind": "soccerwire",
               "src": "profile",
               "url": "https://www.soccerwire.com/player/sophia-malloy/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/sophia_malloy"
             }
           ],
           "positions": [
@@ -685129,6 +685211,12 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24154609"
             }
           ],
           "positions": [
@@ -743416,6 +743504,12 @@
               ],
               "src": "school-jv-roster",
               "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/saint-francis-high-school/alexis-trenh"
             }
           ],
           "positions": [
@@ -782587,6 +782681,12 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/32077463"
             }
           ],
           "positions": [
@@ -826992,6 +827092,12 @@
               ],
               "src": "school-jv-roster",
               "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27831773"
             }
           ],
           "positions": [
@@ -876869,6 +876975,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/25415185"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/sophie-mccarthy/"
             }
           ],
           "positions": [
@@ -981278,6 +981390,12 @@
               ],
               "src": "school-jv-roster",
               "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27608201"
             }
           ],
           "positions": [

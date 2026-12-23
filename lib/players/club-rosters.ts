@@ -512,8 +512,9 @@ export function birthYearsFromTeamName(teamName: string): number[] | null {
  * 2026-12-14: "use your best judgment to figure out if it's the same person"). Each pair rests on the player's own
  * recruiting page, which names her school, her class year as the school's roster gives it and the club's team, and
  * which an earlier round had already linked to the school's player (data/player-accounts.json): a name the page and
- * the club roster give and the school's roster shortens. Never a rule: a hyphenated surname stays whole elsewhere
- * ("Sam Smith-Jones" is not "Sam Smith"), and "Millie" is no short form of any name in lib/players/nicknames.ts.
+ * the club roster give and the school's roster shortens; a pair with no such page says what it rests on. Never a
+ * rule: a hyphenated surname stays whole elsewhere ("Sam Smith-Jones" is not "Sam Smith"), and "Millie" is no short
+ * form of any name in lib/players/nicknames.ts.
  */
 const ONE_PLAYER_NAMES: ReadonlyArray<readonly [string, string]> = [
   // Monterey; Sand City's SAND 17-Gold (2025-26); her Hudl profile names Monterey High School and the class of 2027.
@@ -535,7 +536,18 @@ const ONE_PLAYER_NAMES: ReadonlyArray<readonly [string, string]> = [
   // Monterey, class of 2029; IMUA 15 National Veronica (2025-26) as Katelyn Gera: her MaxPreps career (66dr9mvkfb3sc)
   // names her Katy on Monterey's JV, and IMUA plays in Marina, next to Monterey (2026-12-14, the second web round).
   ['Katy Gera', 'Katelyn Gera'],
+  // Saint Francis (Mountain View) JV, class of 2030; MVLA ECNL RL G2011/12 (2026-27) as Gabriela Basterra Ronda: a short
+  // form of the first name and a second surname left out, each of which the rules read alone but not together. No page of
+  // hers joins the two: it rests on a surname no other tracked school or kept club roster has, the class year, the
+  // position (forward) and a schoolmate on the team (2026-12-22).
+  ['Gabi Basterra', 'Gabriela Basterra Ronda'],
 ];
+
+/** The names (as `nameKey`s) a person has judged to be the same player as this one (`ONE_PLAYER_NAMES`). */
+const judgedOneWith = (name: string): string[] => {
+  const key = nameKey(name);
+  return ONE_PLAYER_NAMES.flatMap(([a, b]) => (nameKey(a) === key ? [nameKey(b)] : nameKey(b) === key ? [nameKey(a)] : []));
+};
 
 /** "Delaney Kumer": the roster's two fields as one name. */
 /**
@@ -551,7 +563,7 @@ const ONE_PLAYER_NAMES: ReadonlyArray<readonly [string, string]> = [
  * Or a pair a person has judged one player by name (`ONE_PLAYER_NAMES`), which no rule here reads as one.
  */
 export function isAnotherFormOf(rowName: string, rosterName: string): boolean {
-  if (ONE_PLAYER_NAMES.some(([a, b]) => (nameKey(a) === nameKey(rowName) && nameKey(b) === nameKey(rosterName)) || (nameKey(a) === nameKey(rosterName) && nameKey(b) === nameKey(rowName)))) return true;
+  if (judgedOneWith(rowName).includes(nameKey(rosterName))) return true;
   const row = nameTokens(rowName);
   const roster = nameTokens(rosterName);
   if (row.length < 2 || roster.length < 2) return false;
@@ -675,7 +687,7 @@ function withoutGeneration(name: string): string {
 /**
  * The keys two names must share one of for `isAnotherFormOf` to hold, so that a comparison need not try every
  * pair: the first name (a surname respelled keeps it), the whole surname, and its last word (a middle name left
- * out). A superset: `isAnotherFormOf` still decides.
+ * out). A superset, but for a judged pair (`ONE_PLAYER_NAMES`), looked up by itself: `isAnotherFormOf` still decides.
  */
 function formKeys(name: string): { first: string | null; surname: string; last: string } {
   const words = surnameWords(name);
@@ -814,6 +826,8 @@ export function compareClubRosters(
       ...(index.surname.get(k.surname) ?? []),
       ...(index.last.get(k.surname) ?? []),
       ...(index.surname.get(k.last) ?? []),
+      // A judged pair need share no key ("Gabi Basterra", "Gabriela Basterra Ronda").
+      ...judgedOneWith(row.fullName).flatMap((judged) => byName.get(judged) ?? []),
     ]);
     return [...candidates].filter((h) => nameKey(rosterName(h.player)) !== key && !ruledOut(row, h) && (isAnotherFormOf(row.fullName, rosterName(h.player)) || (row.shownName !== undefined && isAnotherFormOf(row.shownName, rosterName(h.player)))));
   };

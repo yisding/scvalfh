@@ -77,6 +77,8 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
     expect(isAnotherFormOf('Luella Larochelle-Tran', 'Luella LaRochelle')).toBe(true); // the owner's word, 2026-12-14
     expect(isAnotherFormOf('Catarina Brione', 'Catarina Brione de Oliveira')).toBe(true);
     expect(isAnotherFormOf('Luella Larochelle-Smith', 'Luella LaRochelle')).toBe(false); // the pair, not the shape
+    expect(isAnotherFormOf('Gabi Basterra', 'Gabriela Basterra Ronda')).toBe(true); // 2026-12-22
+    expect(isAnotherFormOf('Gabi Herrera', 'Gabriela Herrera Ronda')).toBe(false);
     expect(isAnotherFormOf('Della Daniels', 'Della Smith-Rienecker')).toBe(false);
     expect(isAnotherFormOf('Catie Hubbard', 'Catherine Hubbard')).toBe(true); // a short form (lib/players/nicknames.ts)
     expect(isAnotherFormOf('Rosa Ana-Lopez', 'Ana Lopez')).toBe(false);
