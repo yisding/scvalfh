@@ -40,10 +40,10 @@
     "multiSeason": 1878,
     "multiSport": 217,
     "nameOnly": 1272,
-    "observations": 36755,
+    "observations": 36756,
     "players": 17728,
     "review": 111,
-    "stintConflicts": 240,
+    "stintConflicts": 242,
     "stints": 20903,
     "withCareer": 11104
   },
@@ -379450,7 +379450,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "32",
+              "other": "24",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 11,
           "height": "6'1\"",
           "jersey": "32",
@@ -379468,6 +379475,11 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "C. Artiga",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -402719,11 +402731,6 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster"
-            },
-            {
-              "jersey": "5",
-              "name": "E. Wong",
-              "src": "maxpreps-stats"
             },
             {
               "classOf": 2030,
@@ -546960,7 +546967,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "3",
+              "other": "45",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 9,
           "height": "5'5\"",
           "jersey": "3",
@@ -546978,6 +546992,11 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "jersey": "45",
+              "name": "A. Baston",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
