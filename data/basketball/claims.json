@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T06:21:11.707Z",
+  "fetchedAt": "2026-12-23T15:13:12.407Z",
   "fixtures": [
     {
       "claims": {
@@ -11517,7 +11517,7 @@
             "urls": {
               "goFan": "https://gofan.co/event/7129181?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/harbor-santa-cruz-vs-north-valley-baptist-santa-clara/12-3-2026/?c=a35cd8ba-821b-49ef-a0cd-24b24d51b0ad",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/harbor-high-school-santa-cruz-ca/gamf7b3f2503d?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/harbor-high-school-santa-cruz-ca/gam9d3936b5c9?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -12497,12 +12497,12 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T14:16:03",
+              "maxprepsModifiedOn": "2026-12-23T10:14:28",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
-            "site": "home",
+            "site": "neutral",
             "status": "final",
             "urls": {
               "goFan": null,
@@ -17544,12 +17544,12 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "San Mateo",
-              "name": "Junípero Serra",
-              "result": "W",
-              "score": 68,
-              "slug": "serra",
-              "teamId": "16e16363-66d8-45af-b777-7820b3256850"
+              "city": "San Francisco",
+              "name": "Lick-Wilmerding",
+              "result": "L",
+              "score": 35,
+              "slug": null,
+              "teamId": "527c7df0-94c7-4aa2-991c-ef86f4235d4e"
             },
             "contestId": "643c9663-0aef-4d1f-8e0c-816c4bd5ac2e",
             "contestTypes": {
@@ -17563,12 +17563,12 @@
             "decider": "REG",
             "forfeitBy": null,
             "home": {
-              "city": "San Francisco",
-              "name": "Lick-Wilmerding",
-              "result": "L",
-              "score": 35,
-              "slug": null,
-              "teamId": "527c7df0-94c7-4aa2-991c-ef86f4235d4e"
+              "city": "San Mateo",
+              "name": "Junípero Serra",
+              "result": "W",
+              "score": 68,
+              "slug": "serra",
+              "teamId": "16e16363-66d8-45af-b777-7820b3256850"
             },
             "isDateTba": false,
             "isForfeit": false,
@@ -17579,12 +17579,12 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T19:10:03",
+              "maxprepsModifiedOn": "2026-12-23T10:14:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
-            "site": "home",
+            "site": "neutral",
             "status": "final",
             "urls": {
               "goFan": null,
@@ -37121,7 +37121,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-23T06:21:11.707Z",
+          "builtAt": "2026-12-23T15:13:12.407Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -44920,7 +44920,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T05:34:25",
+              "maxprepsModifiedOn": "2026-12-23T15:04:06",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -45302,8 +45302,8 @@
             "away": {
               "city": "Milpitas",
               "name": "Milpitas",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 44,
               "slug": "milpitas",
               "teamId": "8ff5a211-5896-4289-9596-760a8179c34d"
             },
@@ -45316,13 +45316,13 @@
             "dateKey": "2026-12-22",
             "dateLocal": "2026-12-22T12:30:00",
             "dateUtc": "2026-12-22T20:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "Willow Glen",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 64,
               "slug": "willow-glen",
               "teamId": "e0d5f596-a80c-4142-9c2a-e2bee576fdc9"
             },
@@ -45335,13 +45335,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-09T00:02:57",
+              "maxprepsModifiedOn": "2026-12-23T07:20:10",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/6786722?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/milpitas-vs-willow-glen-san-jose/12-22-2026/?c=e0ea5f12-078c-4fec-8e54-afabf2611aaa",
@@ -45368,8 +45368,8 @@
             "away": {
               "city": "Cupertino",
               "name": "Monta Vista",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 45,
               "slug": "monta-vista",
               "teamId": "405614ad-a015-4270-b527-18e899c90824"
             },
@@ -45382,13 +45382,13 @@
             "dateKey": "2026-12-22",
             "dateLocal": "2026-12-22T18:00:00",
             "dateUtc": "2026-12-23T02:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Walnut Creek",
               "name": "Northgate",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 60,
               "slug": null,
               "teamId": "1c17eb45-514a-4595-acac-36f7eff4fd57"
             },
@@ -45401,13 +45401,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-11T05:09:09",
+              "maxprepsModifiedOn": "2026-12-23T15:04:03",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/monta-vista-cupertino-vs-northgate-walnut-creek/12-22-2026/?c=6cdd45f0-8c22-45c5-a2a7-05f7a4a21cce",
@@ -45863,7 +45863,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T03:55:20",
+              "maxprepsModifiedOn": "2026-12-23T08:31:52",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -46160,8 +46160,8 @@
             "away": {
               "city": "Watsonville",
               "name": "Watsonville",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 36,
               "slug": "watsonville",
               "teamId": "78ab1d8a-38ee-4c32-a9a5-ea05afd088a4"
             },
@@ -46174,13 +46174,13 @@
             "dateKey": "2026-12-22",
             "dateLocal": "2026-12-22T19:00:00",
             "dateUtc": "2026-12-23T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Aptos",
               "name": "Aptos",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 60,
               "slug": "aptos",
               "teamId": "ebb8c443-1d2c-41d8-b859-67bce76d43b2"
             },
@@ -46193,13 +46193,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T02:35:45",
+              "maxprepsModifiedOn": "2026-12-23T06:35:07",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7170858?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/aptos-vs-watsonville/12-22-2026/?c=97181673-c28b-40bb-bf8c-b55e94ef1f27",
@@ -52957,6 +52957,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "King City",
+              "name": "King City",
+              "result": null,
+              "score": null,
+              "slug": "king-city",
+              "teamId": "0539f031-d94b-48f4-bd7f-7f9374edacb8"
+            },
+            "contestId": "bf7b2c1f-611d-424a-8182-5ae1b46100d0",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-05",
+            "dateLocal": "2027-01-05T19:00:00",
+            "dateUtc": "2027-01-06T03:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Watsonville",
+              "name": "Pajaro Valley",
+              "result": null,
+              "score": null,
+              "slug": "pajaro-valley",
+              "teamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "cypress",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-23T06:35:32",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/king-city-vs-pajaro-valley-watsonville/1-5-2027/?c=bf7b2c1f-611d-424a-8182-5ae1b46100d0",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/pajaro-valley-high-school-watsonville-ca/gam636e60e3b0?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "bf7b2c1f-611d-424a-8182-5ae1b46100d0"
+        }
+      },
+      "id": "2027-01-05-king-city-at-pajaro-valley",
+      "published": [
+        {
+          "contestId": "bf7b2c1f-611d-424a-8182-5ae1b46100d0"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "San Jose",
               "name": "KIPP San Jose Collegiate",
               "result": null,
@@ -57470,6 +57536,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Watsonville",
+              "name": "Pajaro Valley",
+              "result": null,
+              "score": null,
+              "slug": "pajaro-valley",
+              "teamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d"
+            },
+            "contestId": "e77cf1c4-33e5-4232-9dc1-aeefd6a051a2",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-07",
+            "dateLocal": "2027-01-07T19:00:00",
+            "dateUtc": "2027-01-08T03:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Gonzales",
+              "name": "Gonzales",
+              "result": null,
+              "score": null,
+              "slug": "gonzales",
+              "teamId": "eea80135-d43b-4ba1-b650-4c4e1b38eea2"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "cypress",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-23T06:36:17",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/gonzales-vs-pajaro-valley-watsonville/1-7-2027/?c=e77cf1c4-33e5-4232-9dc1-aeefd6a051a2",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/gonzales-high-school-gonzales-ca/gam489ea054d3?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "e77cf1c4-33e5-4232-9dc1-aeefd6a051a2"
+        }
+      },
+      "id": "2027-01-07-pajaro-valley-at-gonzales",
+      "published": [
+        {
+          "contestId": "e77cf1c4-33e5-4232-9dc1-aeefd6a051a2"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Seaside",
               "name": "Seaside",
               "result": null,
@@ -60507,7 +60639,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T20:32:15",
+              "maxprepsModifiedOn": "2026-12-23T08:31:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -67830,6 +67962,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Castroville",
+              "name": "North Monterey County",
+              "result": null,
+              "score": null,
+              "slug": "north-monterey-county",
+              "teamId": "03d12475-a2f6-44c3-9332-0f682de3a31f"
+            },
+            "contestId": "16c334f2-7253-4ff9-9ef1-7eea7f367fe3",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-13",
+            "dateLocal": "2027-01-13T19:00:00",
+            "dateUtc": "2027-01-14T03:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Watsonville",
+              "name": "Pajaro Valley",
+              "result": null,
+              "score": null,
+              "slug": "pajaro-valley",
+              "teamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "cypress",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-23T06:37:36",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/north-monterey-county-castroville-vs-pajaro-valley-watsonville/1-13-2027/?c=16c334f2-7253-4ff9-9ef1-7eea7f367fe3",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/pajaro-valley-high-school-watsonville-ca/gam11fb6e6cde?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "16c334f2-7253-4ff9-9ef1-7eea7f367fe3"
+        }
+      },
+      "id": "2027-01-13-north-monterey-county-at-pajaro-valley",
+      "published": [
+        {
+          "contestId": "16c334f2-7253-4ff9-9ef1-7eea7f367fe3"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Salinas",
               "name": "North Salinas",
               "result": null,
@@ -73103,7 +73301,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T22:14:05",
+              "maxprepsModifiedOn": "2026-12-23T08:31:00",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -75997,6 +76195,72 @@
       "published": [
         {
           "contestId": "16205676-1da1-4f20-9c31-cc2024b256c7"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Salinas",
+              "name": "Everett Alvarez",
+              "result": null,
+              "score": null,
+              "slug": "everett-alvarez",
+              "teamId": "783e6de8-bd47-447c-9a87-3923e84f99e0"
+            },
+            "contestId": "09d4fc7b-e250-4a2a-8f39-524f6836577f",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-19",
+            "dateLocal": "2027-01-19T19:00:00",
+            "dateUtc": "2027-01-20T03:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Watsonville",
+              "name": "Pajaro Valley",
+              "result": null,
+              "score": null,
+              "slug": "pajaro-valley",
+              "teamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "cypress",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-23T06:38:47",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/everett-alvarez-salinas-vs-pajaro-valley-watsonville/1-19-2027/?c=09d4fc7b-e250-4a2a-8f39-524f6836577f",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/pajaro-valley-high-school-watsonville-ca/gam9c358de604?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "09d4fc7b-e250-4a2a-8f39-524f6836577f"
+        }
+      },
+      "id": "2027-01-19-everett-alvarez-at-pajaro-valley",
+      "published": [
+        {
+          "contestId": "09d4fc7b-e250-4a2a-8f39-524f6836577f"
         }
       ]
     },
@@ -97312,7 +97576,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T18:23:10",
+              "maxprepsModifiedOn": "2026-12-23T15:08:00",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
