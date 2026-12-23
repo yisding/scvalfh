@@ -74,6 +74,7 @@
     "secondEvent": 0.5,
     "lambdaTeam": 1,
     "reserve": 1,
+    "seededMargin": 0.6,
     "strengthVar": 1,
     "gameVar": {
       "outdoor": 3.1,

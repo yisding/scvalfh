@@ -6723,6 +6723,30 @@
         "nif-2026"
       ],
       "note": "NIF 2026 U-14: the only other team there named as \"U14 BLACK INDOOR\", which is Bull City Black. Bull City enters a Black and a Bronze side together (NIT U-16 2025 and 2026, Shooting Star 2026). No page names this one."
+    },
+    {
+      "name": "DE Silvertips U16",
+      "club": "delaware-sharks",
+      "events": [
+        "premier-sticks-winter-series-2026-12-19"
+      ],
+      "note": "Premier Sticks Winter Series, December 19, 2026, U-16: inferred. Delaware Sharks plays as \"DE Sharks\", and its three teams there are each \"DE\" and a kind of shark (silvertips, bullsharks, \"baysharks\"). No page names them."
+    },
+    {
+      "name": "DE Bullsharks U16",
+      "club": "delaware-sharks",
+      "events": [
+        "premier-sticks-winter-series-2026-12-19"
+      ],
+      "note": "Premier Sticks Winter Series, December 19, 2026, U-16: inferred. Delaware Sharks plays as \"DE Sharks\", and its three teams there are each \"DE\" and a kind of shark (silvertips, bullsharks, \"baysharks\"). No page names them."
+    },
+    {
+      "name": "DE Baysharks U19",
+      "club": "delaware-sharks",
+      "events": [
+        "premier-sticks-winter-series-2026-12-19"
+      ],
+      "note": "Premier Sticks Winter Series, December 19, 2026, U-19: inferred. Delaware Sharks plays as \"DE Sharks\", and its three teams there are each \"DE\" and a kind of shark (silvertips, bullsharks, \"baysharks\"). No page names them."
     }
   ],
   "events": {

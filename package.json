@@ -25,6 +25,7 @@
     "fetch-nitq-sheets": "tsx scripts/fetch-nitq-sheets.ts",
     "fetch-jph-results": "tsx scripts/fetch-jph-results.ts",
     "build-club-rating": "tsx scripts/build-club-rating.ts",
+    "club-forecasts": "tsx scripts/club-forecasts.ts",
     "build-players": "tsx scripts/build-players.ts",
     "fetch-club-rosters": "node scripts/fetch-club-rosters.mjs",
     "compare-club-rosters": "SCVAL_SPORT=soccer tsx scripts/compare-club-rosters.ts",

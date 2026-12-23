@@ -1,0 +1,954 @@
+{
+ "event": "arctic-bash-2027",
+ "freezes": [
+  {
+   "frozenOn": "2026-12-23",
+   "from": {
+    "games": 1484,
+    "through": "2026-12-20"
+   },
+   "method": {
+    "cap": 5,
+    "lambdaProgram": 3,
+    "lambdaClub": 3,
+    "lambdaSide": 1,
+    "indoorWeight": 1,
+    "festivalWeight": 0.25,
+    "priorShrink": {
+     "u14": 1,
+     "u16": 1,
+     "u19": 1
+    },
+    "minGames": 4,
+    "depthSpread": 3,
+    "indoorTeam": 0.8,
+    "secondEvent": 0.5,
+    "lambdaTeam": 1,
+    "reserve": 1,
+    "seededMargin": 0.6,
+    "strengthVar": 1,
+    "gameVar": {
+     "outdoor": 3.1,
+     "indoor": 4.7,
+     "festival": 27,
+     "small": 10
+    },
+    "drawMargin": 0.4
+   },
+   "games": [
+    {
+     "date": "2027-01-02",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "WCU Red",
+      "Seacoast Navy"
+     ],
+     "clubs": [
+      "wcufha",
+      "seacoast-united"
+     ],
+     "margin": 1.756,
+     "odds": [
+      0.668,
+      0.087,
+      0.245
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "True Grit",
+      "NEE Green"
+     ],
+     "clubs": [
+      "true-grit",
+      "north-east-elite"
+     ],
+     "margin": -0.691,
+     "odds": [
+      0.362,
+      0.1,
+      0.537
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Premier White Stripes",
+      "Strikers"
+     ],
+     "clubs": [
+      "premier-fhc",
+      "strikers-fh"
+     ],
+     "margin": -0.21,
+     "odds": [
+      0.418,
+      0.107,
+      0.474
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Seacoast White",
+      "WCU White"
+     ],
+     "clubs": [
+      "seacoast-united",
+      "wcufha"
+     ],
+     "margin": -1.756,
+     "odds": [
+      0.245,
+      0.087,
+      0.668
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "True Grit",
+      "Premier White Stars"
+     ],
+     "clubs": [
+      "true-grit",
+      "premier-fhc"
+     ],
+     "margin": -0.266,
+     "odds": [
+      0.415,
+      0.102,
+      0.483
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Premier White Stripes",
+      "NEE White"
+     ],
+     "clubs": [
+      "premier-fhc",
+      "north-east-elite"
+     ],
+     "margin": -0.78,
+     "odds": [
+      0.344,
+      0.104,
+      0.551
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "NEE Green",
+      "Premier White Stars"
+     ],
+     "clubs": [
+      "north-east-elite",
+      "premier-fhc"
+     ],
+     "margin": 0.425,
+     "odds": [
+      0.503,
+      0.103,
+      0.394
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Strikers",
+      "NEE White"
+     ],
+     "clubs": [
+      "strikers-fh",
+      "north-east-elite"
+     ],
+     "margin": -0.57,
+     "odds": [
+      0.375,
+      0.102,
+      0.522
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "True Grit",
+      "NEE Green"
+     ],
+     "clubs": [
+      "true-grit",
+      "north-east-elite"
+     ],
+     "margin": -0.899,
+     "odds": [
+      0.337,
+      0.099,
+      0.564
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "WCU Red",
+      "Premier Blue"
+     ],
+     "clubs": [
+      "wcufha",
+      "premier-fhc"
+     ],
+     "margin": 0.014,
+     "odds": [
+      0.449,
+      0.106,
+      0.445
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Premier White",
+      "Summit Madison"
+     ],
+     "clubs": [
+      "premier-fhc",
+      "summit"
+     ],
+     "margin": -1.695,
+     "odds": [
+      0.24,
+      0.091,
+      0.669
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Seacoast Navy - MA",
+      "NEE Silver"
+     ],
+     "clubs": [
+      "seacoast-united",
+      "north-east-elite"
+     ],
+     "margin": -2.396,
+     "odds": [
+      0.18,
+      0.077,
+      0.743
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "True Grit",
+      "WCU Red"
+     ],
+     "clubs": [
+      "true-grit",
+      "wcufha"
+     ],
+     "margin": 0.119,
+     "odds": [
+      0.464,
+      0.102,
+      0.434
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "NEE Green",
+      "Premier Blue"
+     ],
+     "clubs": [
+      "north-east-elite",
+      "premier-fhc"
+     ],
+     "margin": 1.031,
+     "odds": [
+      0.585,
+      0.102,
+      0.313
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Premier White",
+      "Seacoast Navy - MA"
+     ],
+     "clubs": [
+      "premier-fhc",
+      "seacoast-united"
+     ],
+     "margin": 1.076,
+     "odds": [
+      0.59,
+      0.1,
+      0.31
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Summit Madison",
+      "NEE Silver"
+     ],
+     "clubs": [
+      "summit",
+      "north-east-elite"
+     ],
+     "margin": 0.375,
+     "odds": [
+      0.497,
+      0.103,
+      0.4
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "True Grit",
+      "Premier Blue"
+     ],
+     "clubs": [
+      "true-grit",
+      "premier-fhc"
+     ],
+     "margin": 0.133,
+     "odds": [
+      0.465,
+      0.105,
+      0.43
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "NEE Green",
+      "WCU Red"
+     ],
+     "clubs": [
+      "north-east-elite",
+      "wcufha"
+     ],
+     "margin": 1.018,
+     "odds": [
+      0.58,
+      0.098,
+      0.322
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Premier White",
+      "NEE Silver"
+     ],
+     "clubs": [
+      "premier-fhc",
+      "north-east-elite"
+     ],
+     "margin": -1.32,
+     "odds": [
+      0.28,
+      0.098,
+      0.623
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Summit Madison",
+      "Seacoast Navy - MA"
+     ],
+     "clubs": [
+      "summit",
+      "seacoast-united"
+     ],
+     "margin": 2.771,
+     "odds": [
+      0.779,
+      0.069,
+      0.152
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Seacoast Navy - NH",
+      "Hartford Havoc"
+     ],
+     "clubs": [
+      "seacoast-united",
+      "hartford-havoc"
+     ],
+     "margin": -2.442,
+     "odds": [
+      0.181,
+      0.075,
+      0.744
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Summit Moriah",
+      "Strikers"
+     ],
+     "clubs": [
+      "summit",
+      "strikers-fh"
+     ],
+     "margin": 2.084,
+     "odds": [
+      0.714,
+      0.084,
+      0.202
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Summit Moriah",
+      "Hartford Havoc"
+     ],
+     "clubs": [
+      "summit",
+      "hartford-havoc"
+     ],
+     "margin": 0.329,
+     "odds": [
+      0.491,
+      0.102,
+      0.408
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Seacoast Navy - NH",
+      "Strikers"
+     ],
+     "clubs": [
+      "seacoast-united",
+      "strikers-fh"
+     ],
+     "margin": -0.687,
+     "odds": [
+      0.357,
+      0.104,
+      0.538
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "WCU White",
+      "Hartford Havoc"
+     ],
+     "clubs": [
+      "wcufha",
+      "hartford-havoc"
+     ],
+     "margin": -1.064,
+     "odds": [
+      0.32,
+      0.096,
+      0.584
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Seacoast Navy - NH",
+      "Summit Moriah"
+     ],
+     "clubs": [
+      "seacoast-united",
+      "summit"
+     ],
+     "margin": -2.771,
+     "odds": [
+      0.152,
+      0.069,
+      0.779
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Summit Moriah",
+      "WCU White"
+     ],
+     "clubs": [
+      "summit",
+      "wcufha"
+     ],
+     "margin": 1.393,
+     "odds": [
+      0.626,
+      0.093,
+      0.281
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Hartford Havoc",
+      "Strikers"
+     ],
+     "clubs": [
+      "hartford-havoc",
+      "strikers-fh"
+     ],
+     "margin": 1.755,
+     "odds": [
+      0.674,
+      0.089,
+      0.237
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Seacoast Navy - NH",
+      "WCU White"
+     ],
+     "clubs": [
+      "seacoast-united",
+      "wcufha"
+     ],
+     "margin": -1.378,
+     "odds": [
+      0.283,
+      0.093,
+      0.624
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Strikers",
+      "WCU White"
+     ],
+     "clubs": [
+      "strikers-fh",
+      "wcufha"
+     ],
+     "margin": -0.691,
+     "odds": [
+      0.358,
+      0.104,
+      0.539
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Strikers 1",
+      "WCU Red"
+     ],
+     "clubs": [
+      "strikers-fh",
+      "wcufha"
+     ],
+     "margin": 1.484,
+     "odds": [
+      0.637,
+      0.092,
+      0.271
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Premier White",
+      "NEE Silver"
+     ],
+     "clubs": [
+      "premier-fhc",
+      "north-east-elite"
+     ],
+     "margin": -0.965,
+     "odds": [
+      0.322,
+      0.102,
+      0.576
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "NEE Green",
+      "Strikers 2"
+     ],
+     "clubs": [
+      "north-east-elite",
+      "strikers-fh"
+     ],
+     "margin": -0.625,
+     "odds": [
+      0.368,
+      0.102,
+      0.529
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Seacoast Navy - NH",
+      "Allegiance U19"
+     ],
+     "clubs": [
+      "seacoast-united",
+      "allegiance"
+     ],
+     "margin": -1.936,
+     "odds": [
+      0.225,
+      0.085,
+      0.69
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Strikers 1",
+      "Premier White"
+     ],
+     "clubs": [
+      "strikers-fh",
+      "premier-fhc"
+     ],
+     "margin": 1.59,
+     "odds": [
+      0.656,
+      0.093,
+      0.251
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "WCU Red",
+      "NEE Silver"
+     ],
+     "clubs": [
+      "wcufha",
+      "north-east-elite"
+     ],
+     "margin": -0.858,
+     "odds": [
+      0.341,
+      0.1,
+      0.559
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "NEE Green",
+      "Seacoast Navy - NH"
+     ],
+     "clubs": [
+      "north-east-elite",
+      "seacoast-united"
+     ],
+     "margin": 0.849,
+     "odds": [
+      0.559,
+      0.1,
+      0.341
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Strikers 2",
+      "Allegiance U19"
+     ],
+     "clubs": [
+      "strikers-fh",
+      "allegiance"
+     ],
+     "margin": -0.461,
+     "odds": [
+      0.39,
+      0.102,
+      0.508
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Strikers 1",
+      "NEE Silver"
+     ],
+     "clubs": [
+      "strikers-fh",
+      "north-east-elite"
+     ],
+     "margin": 0.625,
+     "odds": [
+      0.529,
+      0.102,
+      0.368
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "WCU Red",
+      "Premier White"
+     ],
+     "clubs": [
+      "wcufha",
+      "premier-fhc"
+     ],
+     "margin": 0.106,
+     "odds": [
+      0.461,
+      0.106,
+      0.433
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "NEE Green",
+      "Allegiance U19"
+     ],
+     "clubs": [
+      "north-east-elite",
+      "allegiance"
+     ],
+     "margin": -1.087,
+     "odds": [
+      0.314,
+      0.097,
+      0.588
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Strikers 2",
+      "Seacoast Navy - NH"
+     ],
+     "clubs": [
+      "strikers-fh",
+      "seacoast-united"
+     ],
+     "margin": 1.475,
+     "odds": [
+      0.637,
+      0.093,
+      0.27
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Seacoast Navy - MA",
+      "Summit Waumbek"
+     ],
+     "clubs": [
+      "seacoast-united",
+      "summit"
+     ],
+     "margin": -1.108,
+     "odds": [
+      0.312,
+      0.097,
+      0.591
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Summit Kinsman",
+      "True Grit"
+     ],
+     "clubs": [
+      "summit",
+      "true-grit"
+     ],
+     "margin": 1.656,
+     "odds": [
+      0.663,
+      0.092,
+      0.245
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Seacoast Navy - MA",
+      "NEE White"
+     ],
+     "clubs": [
+      "seacoast-united",
+      "north-east-elite"
+     ],
+     "margin": -0.849,
+     "odds": [
+      0.341,
+      0.1,
+      0.559
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Summit Kinsman",
+      "Strikers 3"
+     ],
+     "clubs": [
+      "summit",
+      "strikers-fh"
+     ],
+     "margin": -0.367,
+     "odds": [
+      0.402,
+      0.103,
+      0.496
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Summit Waumbek",
+      "NEE White"
+     ],
+     "clubs": [
+      "summit",
+      "north-east-elite"
+     ],
+     "margin": 0.258,
+     "odds": [
+      0.482,
+      0.103,
+      0.415
+     ]
+    },
+    {
+     "date": "2027-01-03",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "True Grit",
+      "Strikers 3"
+     ],
+     "clubs": [
+      "true-grit",
+      "strikers-fh"
+     ],
+     "margin": -2.023,
+     "odds": [
+      0.207,
+      0.085,
+      0.708
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1353 @@
+{
+ "event": "nitq-downingtown-2027",
+ "freezes": [
+  {
+   "frozenOn": "2026-12-23",
+   "from": {
+    "games": 1484,
+    "through": "2026-12-20"
+   },
+   "method": {
+    "cap": 5,
+    "lambdaProgram": 3,
+    "lambdaClub": 3,
+    "lambdaSide": 1,
+    "indoorWeight": 1,
+    "festivalWeight": 0.25,
+    "priorShrink": {
+     "u14": 1,
+     "u16": 1,
+     "u19": 1
+    },
+    "minGames": 4,
+    "depthSpread": 3,
+    "indoorTeam": 0.8,
+    "secondEvent": 0.5,
+    "lambdaTeam": 1,
+    "reserve": 1,
+    "seededMargin": 0.6,
+    "strengthVar": 1,
+    "gameVar": {
+     "outdoor": 3.1,
+     "indoor": 4.7,
+     "festival": 27,
+     "small": 10
+    },
+    "drawMargin": 0.4
+   },
+   "games": [
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Warhawks U16 Red",
+      "UPRISE U14"
+     ],
+     "clubs": [
+      "warhawks",
+      "uprise"
+     ],
+     "margin": -0.427,
+     "odds": [
+      0.394,
+      0.103,
+      0.503
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "WC Eagles U16 I",
+      "Delaware Sharks U!6"
+     ],
+     "clubs": [
+      "wc-eagles",
+      "delaware-sharks"
+     ],
+     "margin": 3.406,
+     "odds": [
+      0.837,
+      0.056,
+      0.107
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "South Jersey Edge 1",
+      "Horizon Fury"
+     ],
+     "clubs": [
+      "south-jersey-edge",
+      "horizon"
+     ],
+     "margin": 0.483,
+     "odds": [
+      0.511,
+      0.102,
+      0.387
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Pa Revs Slate",
+      "viper white"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "viper"
+     ],
+     "margin": -0.148,
+     "odds": [
+      0.43,
+      0.103,
+      0.467
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Delaware Sharks U!6",
+      "Warhawks U16 Red"
+     ],
+     "clubs": [
+      "delaware-sharks",
+      "warhawks"
+     ],
+     "margin": -1.657,
+     "odds": [
+      0.251,
+      0.09,
+      0.659
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "UPRISE U14",
+      "WC Eagles U16 I"
+     ],
+     "clubs": [
+      "uprise",
+      "wc-eagles"
+     ],
+     "margin": -1.323,
+     "odds": [
+      0.287,
+      0.095,
+      0.618
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Horizon Fury",
+      "Pa Revs Slate"
+     ],
+     "clubs": [
+      "horizon",
+      "pa-revolution"
+     ],
+     "margin": -0.384,
+     "odds": [
+      0.398,
+      0.104,
+      0.498
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "viper white",
+      "South Jersey Edge 1"
+     ],
+     "clubs": [
+      "viper",
+      "south-jersey-edge"
+     ],
+     "margin": 0.048,
+     "odds": [
+      0.455,
+      0.102,
+      0.443
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Warhawks U16 Red",
+      "WC Eagles U16 I"
+     ],
+     "clubs": [
+      "warhawks",
+      "wc-eagles"
+     ],
+     "margin": -1.75,
+     "odds": [
+      0.241,
+      0.088,
+      0.671
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Delaware Sharks U!6",
+      "UPRISE U14"
+     ],
+     "clubs": [
+      "delaware-sharks",
+      "uprise"
+     ],
+     "margin": -2.083,
+     "odds": [
+      0.209,
+      0.083,
+      0.708
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Horizon Fury",
+      "viper white"
+     ],
+     "clubs": [
+      "horizon",
+      "viper"
+     ],
+     "margin": -0.531,
+     "odds": [
+      0.382,
+      0.101,
+      0.517
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Pa Revs Slate",
+      "South Jersey Edge 1"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "south-jersey-edge"
+     ],
+     "margin": -0.1,
+     "odds": [
+      0.436,
+      0.103,
+      0.461
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "AlleyCats",
+      "viper navy"
+     ],
+     "clubs": [
+      "alley-cats",
+      "viper"
+     ],
+     "margin": -0.443,
+     "odds": [
+      0.393,
+      0.101,
+      0.506
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Pa Revs Carbon",
+      "Krossfire FHC16"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "krossfire"
+     ],
+     "margin": 1.297,
+     "odds": [
+      0.614,
+      0.094,
+      0.292
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "WC Eagles U16 H",
+      "UPRISE U16 Purple"
+     ],
+     "clubs": [
+      "wc-eagles",
+      "uprise"
+     ],
+     "margin": 1.323,
+     "odds": [
+      0.618,
+      0.095,
+      0.287
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Horizon Fire",
+      "SYR U16"
+     ],
+     "clubs": [
+      "horizon",
+      "syr"
+     ],
+     "margin": 1.348,
+     "odds": [
+      0.62,
+      0.093,
+      0.287
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Krossfire FHC16",
+      "AlleyCats"
+     ],
+     "clubs": [
+      "krossfire",
+      "alley-cats"
+     ],
+     "margin": -1.001,
+     "odds": [
+      0.327,
+      0.097,
+      0.576
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "viper navy",
+      "Pa Revs Carbon"
+     ],
+     "clubs": [
+      "viper",
+      "pa-revolution"
+     ],
+     "margin": 0.148,
+     "odds": [
+      0.467,
+      0.103,
+      0.43
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "SYR U16",
+      "WC Eagles U16 H"
+     ],
+     "clubs": [
+      "syr",
+      "wc-eagles"
+     ],
+     "margin": -3.817,
+     "odds": [
+      0.088,
+      0.048,
+      0.864
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "UPRISE U16 Purple",
+      "Horizon Fire"
+     ],
+     "clubs": [
+      "uprise",
+      "horizon"
+     ],
+     "margin": 1.146,
+     "odds": [
+      0.596,
+      0.097,
+      0.307
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "AlleyCats",
+      "Pa Revs Carbon"
+     ],
+     "clubs": [
+      "alley-cats",
+      "pa-revolution"
+     ],
+     "margin": -0.296,
+     "odds": [
+      0.41,
+      0.103,
+      0.486
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Krossfire FHC16",
+      "viper navy"
+     ],
+     "clubs": [
+      "krossfire",
+      "viper"
+     ],
+     "margin": -1.445,
+     "odds": [
+      0.278,
+      0.091,
+      0.63
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Horizon Fire",
+      "WC Eagles U16 H"
+     ],
+     "clubs": [
+      "horizon",
+      "wc-eagles"
+     ],
+     "margin": -2.469,
+     "odds": [
+      0.173,
+      0.075,
+      0.751
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "UPRISE U16 Purple",
+      "SYR U16"
+     ],
+     "clubs": [
+      "uprise",
+      "syr"
+     ],
+     "margin": 2.494,
+     "odds": [
+      0.749,
+      0.074,
+      0.177
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "UPRISE U16 Gold",
+      "Horizon Fierce"
+     ],
+     "clubs": [
+      "uprise",
+      "horizon"
+     ],
+     "margin": 1.146,
+     "odds": [
+      0.596,
+      0.097,
+      0.307
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Viper red",
+      "Total Dutch Light Blue"
+     ],
+     "clubs": [
+      "viper",
+      "total-dutch"
+     ],
+     "margin": 1.908,
+     "odds": [
+      0.685,
+      0.085,
+      0.23
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Pa Revs Coral",
+      "H2O U16"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "h2o"
+     ],
+     "margin": -0.166,
+     "odds": [
+      0.426,
+      0.105,
+      0.469
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "W C EAGLES U16 G",
+      "Warhawks U16 Gray"
+     ],
+     "clubs": [
+      "wc-eagles",
+      "warhawks"
+     ],
+     "margin": 1.75,
+     "odds": [
+      0.671,
+      0.088,
+      0.241
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Horizon Fierce",
+      "Viper red"
+     ],
+     "clubs": [
+      "horizon",
+      "viper"
+     ],
+     "margin": -0.531,
+     "odds": [
+      0.382,
+      0.101,
+      0.517
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Total Dutch Light Blue",
+      "UPRISE U16 Gold"
+     ],
+     "clubs": [
+      "total-dutch",
+      "uprise"
+     ],
+     "margin": -2.523,
+     "odds": [
+      0.173,
+      0.074,
+      0.754
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Warhawks U16 Gray",
+      "Pa Revs Coral"
+     ],
+     "clubs": [
+      "warhawks",
+      "pa-revolution"
+     ],
+     "margin": 0.336,
+     "odds": [
+      0.492,
+      0.104,
+      0.405
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "H2O U16",
+      "W C EAGLES U16 G"
+     ],
+     "clubs": [
+      "h2o",
+      "wc-eagles"
+     ],
+     "margin": -1.92,
+     "odds": [
+      0.223,
+      0.086,
+      0.691
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Total Dutch Light Blue",
+      "Horizon Fierce"
+     ],
+     "clubs": [
+      "total-dutch",
+      "horizon"
+     ],
+     "margin": -1.377,
+     "odds": [
+      0.282,
+      0.093,
+      0.624
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "UPRISE U16 Gold",
+      "Viper red"
+     ],
+     "clubs": [
+      "uprise",
+      "viper"
+     ],
+     "margin": 0.615,
+     "odds": [
+      0.528,
+      0.101,
+      0.372
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "W C EAGLES U16 G",
+      "Pa Revs Coral"
+     ],
+     "clubs": [
+      "wc-eagles",
+      "pa-revolution"
+     ],
+     "margin": 2.086,
+     "odds": [
+      0.71,
+      0.083,
+      0.207
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "H2O U16",
+      "Warhawks U16 Gray"
+     ],
+     "clubs": [
+      "h2o",
+      "warhawks"
+     ],
+     "margin": -0.17,
+     "odds": [
+      0.426,
+      0.104,
+      0.47
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Warhawks U19 Black",
+      "Pa Revs Steel"
+     ],
+     "clubs": [
+      "warhawks",
+      "pa-revolution"
+     ],
+     "margin": 0.131,
+     "odds": [
+      0.465,
+      0.104,
+      0.431
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PPA Fire",
+      "Freedom HKY 1"
+     ],
+     "clubs": [
+      "ppa",
+      "freedom-hky"
+     ],
+     "margin": -1.877,
+     "odds": [
+      0.223,
+      0.088,
+      0.69
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "South Jersey Edge 2",
+      "H2O Pink"
+     ],
+     "clubs": [
+      "south-jersey-edge",
+      "h2o"
+     ],
+     "margin": 0.561,
+     "odds": [
+      0.521,
+      0.101,
+      0.378
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "WC EAGLES U19 H",
+      "Warhawks U19 Black"
+     ],
+     "clubs": [
+      "wc-eagles",
+      "warhawks"
+     ],
+     "margin": 0.438,
+     "odds": [
+      0.505,
+      0.102,
+      0.393
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 1",
+      "South Jersey Edge 2"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "south-jersey-edge"
+     ],
+     "margin": 0.131,
+     "odds": [
+      0.464,
+      0.106,
+      0.43
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "H2O Pink",
+      "PPA Fire"
+     ],
+     "clubs": [
+      "h2o",
+      "ppa"
+     ],
+     "margin": 1.185,
+     "odds": [
+      0.6,
+      0.096,
+      0.304
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Pa Revs Steel",
+      "WC EAGLES U19 H"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "wc-eagles"
+     ],
+     "margin": -0.569,
+     "odds": [
+      0.376,
+      0.102,
+      0.522
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "H2O Pink",
+      "Freedom HKY 1"
+     ],
+     "clubs": [
+      "h2o",
+      "freedom-hky"
+     ],
+     "margin": -0.692,
+     "odds": [
+      0.357,
+      0.104,
+      0.539
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PPA Fire",
+      "South Jersey Edge 2"
+     ],
+     "clubs": [
+      "ppa",
+      "south-jersey-edge"
+     ],
+     "margin": -1.745,
+     "odds": [
+      0.245,
+      0.088,
+      0.668
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "WC EAGLES U19 I",
+      "Total Dutch Orange"
+     ],
+     "clubs": [
+      "wc-eagles",
+      "total-dutch"
+     ],
+     "margin": 2.146,
+     "odds": [
+      0.714,
+      0.081,
+      0.205
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Warhawks U19 Gray",
+      "DE Sharks White"
+     ],
+     "clubs": [
+      "warhawks",
+      "delaware-sharks"
+     ],
+     "margin": 1.998,
+     "odds": [
+      0.699,
+      0.084,
+      0.217
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "UPRISE Gold",
+      "PA United Magenta"
+     ],
+     "clubs": [
+      "uprise",
+      "pa-united"
+     ],
+     "margin": 2.008,
+     "odds": [
+      0.7,
+      0.084,
+      0.216
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "AlleyCats U19",
+      "Freedom HKY"
+     ],
+     "clubs": [
+      "alley-cats",
+      "freedom-hky"
+     ],
+     "margin": 0.256,
+     "odds": [
+      0.481,
+      0.103,
+      0.415
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "DE Sharks White",
+      "WC EAGLES U19 I"
+     ],
+     "clubs": [
+      "delaware-sharks",
+      "wc-eagles"
+     ],
+     "margin": -2.436,
+     "odds": [
+      0.178,
+      0.076,
+      0.746
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Total Dutch Orange",
+      "Warhawks U19 Gray"
+     ],
+     "clubs": [
+      "total-dutch",
+      "warhawks"
+     ],
+     "margin": -1.707,
+     "odds": [
+      0.248,
+      0.088,
+      0.664
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PA United Magenta",
+      "AlleyCats U19"
+     ],
+     "clubs": [
+      "pa-united",
+      "alley-cats"
+     ],
+     "margin": -1.166,
+     "odds": [
+      0.305,
+      0.097,
+      0.599
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY",
+      "UPRISE Gold"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "uprise"
+     ],
+     "margin": -1.098,
+     "odds": [
+      0.313,
+      0.097,
+      0.59
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Warhawks U19 Gray",
+      "WC EAGLES U19 I"
+     ],
+     "clubs": [
+      "warhawks",
+      "wc-eagles"
+     ],
+     "margin": -0.438,
+     "odds": [
+      0.393,
+      0.102,
+      0.505
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Total Dutch Orange",
+      "DE Sharks White"
+     ],
+     "clubs": [
+      "total-dutch",
+      "delaware-sharks"
+     ],
+     "margin": 0.29,
+     "odds": [
+      0.486,
+      0.103,
+      0.411
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY",
+      "PA United Magenta"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "pa-united"
+     ],
+     "margin": 0.91,
+     "odds": [
+      0.567,
+      0.1,
+      0.333
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "UPRISE Gold",
+      "AlleyCats U19"
+     ],
+     "clubs": [
+      "uprise",
+      "alley-cats"
+     ],
+     "margin": 0.842,
+     "odds": [
+      0.557,
+      0.099,
+      0.344
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Uprise U19 Purple",
+      "PPA Heat"
+     ],
+     "clubs": [
+      "uprise",
+      "ppa"
+     ],
+     "margin": 2.243,
+     "odds": [
+      0.725,
+      0.079,
+      0.196
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "WC EAGLES U19 G",
+      "PA United Silver"
+     ],
+     "clubs": [
+      "wc-eagles",
+      "pa-united"
+     ],
+     "margin": 2.102,
+     "odds": [
+      0.711,
+      0.082,
+      0.207
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "South Jersey Edge 1",
+      "Freedom HKY 2"
+     ],
+     "clubs": [
+      "south-jersey-edge",
+      "freedom-hky"
+     ],
+     "margin": 1.67,
+     "odds": [
+      0.664,
+      0.091,
+      0.245
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Pa Revs Quartz",
+      "Warhawks U19 White"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "warhawks"
+     ],
+     "margin": -0.131,
+     "odds": [
+      0.431,
+      0.104,
+      0.465
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PA United Silver",
+      "Uprise U19 Purple"
+     ],
+     "clubs": [
+      "pa-united",
+      "uprise"
+     ],
+     "margin": -2.008,
+     "odds": [
+      0.216,
+      0.084,
+      0.7
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PPA Heat",
+      "WC EAGLES U19 G"
+     ],
+     "clubs": [
+      "ppa",
+      "wc-eagles"
+     ],
+     "margin": -2.337,
+     "odds": [
+      0.187,
+      0.078,
+      0.735
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Warhawks U19 White",
+      "South Jersey Edge 1"
+     ],
+     "clubs": [
+      "warhawks",
+      "south-jersey-edge"
+     ],
+     "margin": 0.154,
+     "odds": [
+      0.468,
+      0.102,
+      0.429
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 2",
+      "Pa Revs Quartz"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "pa-revolution"
+     ],
+     "margin": -1.693,
+     "odds": [
+      0.24,
+      0.091,
+      0.669
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "WC EAGLES U19 G",
+      "Uprise U19 Purple"
+     ],
+     "clubs": [
+      "wc-eagles",
+      "uprise"
+     ],
+     "margin": 0.095,
+     "odds": [
+      0.461,
+      0.103,
+      0.436
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PPA Heat",
+      "PA United Silver"
+     ],
+     "clubs": [
+      "ppa",
+      "pa-united"
+     ],
+     "margin": -0.235,
+     "odds": [
+      0.418,
+      0.104,
+      0.479
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "South Jersey Edge 1",
+      "Pa Revs Quartz"
+     ],
+     "clubs": [
+      "south-jersey-edge",
+      "pa-revolution"
+     ],
+     "margin": -0.023,
+     "odds": [
+      0.445,
+      0.103,
+      0.451
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Warhawks U19 White",
+      "Freedom HKY 2"
+     ],
+     "clubs": [
+      "warhawks",
+      "freedom-hky"
+     ],
+     "margin": 1.824,
+     "odds": [
+      0.683,
+      0.089,
+      0.228
+     ]
+    }
+   ]
+  }
+ ]
+}

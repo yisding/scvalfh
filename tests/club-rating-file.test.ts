@@ -11,6 +11,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { RatingFileSchema, type RatingFile } from '../lib/club-rating/schema';
+import { UPCOMING_EVENTS } from '../lib/club-rating/upcoming-events';
 import { buildRating, DEFAULT_BUILD, seasonFits } from '../scripts/lib/club-rating/build';
 import { GAME_AGES, RATED_EVENTS, RATING_AGES } from '../scripts/lib/club-rating/events';
 import { readRatedGames } from '../scripts/lib/club-rating/games';
@@ -30,7 +31,7 @@ describe('the rated games', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
     // 11,983 girls' eleven a side and indoor, 385 of 7v7 and 122 in co-ed indoor divisions (§70).
     const of = (role: string) => games.filter((g) => g.role === role).length;
-    expect([games.length, of('small'), of('coed')]).toEqual([12490, 385, 122]);
+    expect([games.length, of('small'), of('coed')]).toEqual([12662, 385, 122]);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);
@@ -97,8 +98,8 @@ describe('the rated games', () => {
     const open = games.filter((g) => g.age === 'open');
     expect(new Set(open.map((g) => g.event))).toEqual(new Set(['winter-escape-2025', 'winter-escape-2026']));
     expect(open).toHaveLength(215 + 254);
-    // The line DESIGN §68.2 gives for the 2027 edition reads its file, whose games count once it is over and listed.
-    const next = { id: 'winter-escape-2027', source: 'live', role: 'showcase', live: { file: 'winterescape.json', tournamentId: 'h202612141629277157413823fd9174a' }, divisions: { 'OPEN Division': 'open', 'U14 7v7 Division': 'u14' }, kinds: { 'U14 7v7 Division': 'small' } } as const;
+    // The 2027 edition's entry reads its file, whose games count once it is over and listed.
+    const next = UPCOMING_EVENTS.find((u) => u.event.id === 'winter-escape-2027')!.event;
     const file = JSON.parse(readFileSync(path.join(REPO, 'data/field-hockey/winterescape.json'), 'utf8')) as {
       divisions: { key: number; name: string }[];
       games: { divisionKey: number; exhibition: boolean; status: string; score: [number, number] | null; sides: { teamId: string | null }[] }[];
@@ -329,12 +330,15 @@ describe('the rating files', () => {
     expect(f.priorSeason).toBe('2025-26');
     expect(f.events.sort()).toEqual([
       'cape-ann-winter-classic-2026',
+      'h2o-holiday-hockey-2026',
+      'hcrp-holiday-hockey-2026',
       'jpil-2027',
       'national-hockey-festival-2026',
       'nif-ocean-city-2026',
       'nitq-brighton-2027',
       'nitq-collegeville-2027',
       'nitq-ithaca-2027',
+      'premier-sticks-winter-series-2026-12-19',
       'shootingstar-2026',
     ]);
   });

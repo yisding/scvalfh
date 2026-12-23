@@ -1,0 +1,707 @@
+{
+ "event": "hcrp-resolution-rumble-2026",
+ "freezes": [
+  {
+   "frozenOn": "2026-12-23",
+   "from": {
+    "games": 1484,
+    "through": "2026-12-20"
+   },
+   "method": {
+    "cap": 5,
+    "lambdaProgram": 3,
+    "lambdaClub": 3,
+    "lambdaSide": 1,
+    "indoorWeight": 1,
+    "festivalWeight": 0.25,
+    "priorShrink": {
+     "u14": 1,
+     "u16": 1,
+     "u19": 1
+    },
+    "minGames": 4,
+    "depthSpread": 3,
+    "indoorTeam": 0.8,
+    "secondEvent": 0.5,
+    "lambdaTeam": 1,
+    "reserve": 1,
+    "seededMargin": 0.6,
+    "strengthVar": 1,
+    "gameVar": {
+     "outdoor": 3.1,
+     "indoor": 4.7,
+     "festival": 27,
+     "small": 10
+    },
+    "drawMargin": 0.4
+   },
+   "games": [
+    {
+     "date": "2026-12-27",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Alpha",
+      "DMV Prime"
+     ],
+     "clubs": [
+      "alpha-empower",
+      "dmv-prime"
+     ],
+     "margin": 0.993,
+     "odds": [
+      0.578,
+      0.101,
+      0.321
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "TC Shore",
+      "DMV Prime"
+     ],
+     "clubs": [
+      "tc-shore",
+      "dmv-prime"
+     ],
+     "margin": 2.855,
+     "odds": [
+      0.785,
+      0.067,
+      0.147
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 1",
+      "TC Shore"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "tc-shore"
+     ],
+     "margin": 0.091,
+     "odds": [
+      0.459,
+      0.107,
+      0.435
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 2",
+      "Alpha"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "alpha-empower"
+     ],
+     "margin": 1.182,
+     "odds": [
+      0.608,
+      0.102,
+      0.29
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 1",
+      "Alpha"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "alpha-empower"
+     ],
+     "margin": 1.952,
+     "odds": [
+      0.706,
+      0.088,
+      0.205
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 2",
+      "DMV Prime"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "dmv-prime"
+     ],
+     "margin": 2.175,
+     "odds": [
+      0.723,
+      0.082,
+      0.195
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 1",
+      "DMV Prime"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "dmv-prime"
+     ],
+     "margin": 2.945,
+     "odds": [
+      0.802,
+      0.066,
+      0.132
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Alpha",
+      "TC Shore"
+     ],
+     "clubs": [
+      "alpha-empower",
+      "tc-shore"
+     ],
+     "margin": -1.862,
+     "odds": [
+      0.222,
+      0.088,
+      0.689
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 2",
+      "TC Shore"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "tc-shore"
+     ],
+     "margin": -0.679,
+     "odds": [
+      0.359,
+      0.104,
+      0.537
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Relentless 1",
+      "Alpha 1"
+     ],
+     "clubs": [
+      "relentless",
+      "alpha-empower"
+     ],
+     "margin": 2.373,
+     "odds": [
+      0.739,
+      0.077,
+      0.184
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 1",
+      "Alpha 2"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "alpha-empower"
+     ],
+     "margin": 1.66,
+     "odds": [
+      0.665,
+      0.092,
+      0.243
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 2",
+      "Relentless 1"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "relentless"
+     ],
+     "margin": -1.924,
+     "odds": [
+      0.218,
+      0.087,
+      0.695
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Relentless 2",
+      "Alpha 1"
+     ],
+     "clubs": [
+      "relentless",
+      "alpha-empower"
+     ],
+     "margin": 2.373,
+     "odds": [
+      0.739,
+      0.077,
+      0.184
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Relentless 3",
+      "TC Shore"
+     ],
+     "clubs": [
+      "relentless",
+      "tc-shore"
+     ],
+     "margin": 0.704,
+     "odds": [
+      0.539,
+      0.1,
+      0.36
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 1",
+      "Relentless 2"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "relentless"
+     ],
+     "margin": -0.713,
+     "odds": [
+      0.354,
+      0.104,
+      0.542
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Relentless 1",
+      "Alpha 2"
+     ],
+     "clubs": [
+      "relentless",
+      "alpha-empower"
+     ],
+     "margin": 2.373,
+     "odds": [
+      0.739,
+      0.077,
+      0.184
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 2",
+      "Relentless 3"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "relentless"
+     ],
+     "margin": -1.924,
+     "odds": [
+      0.218,
+      0.087,
+      0.695
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Alpha 1",
+      "TC Shore"
+     ],
+     "clubs": [
+      "alpha-empower",
+      "tc-shore"
+     ],
+     "margin": -1.669,
+     "odds": [
+      0.251,
+      0.089,
+      0.66
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 1",
+      "Relentless 1"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "relentless"
+     ],
+     "margin": -0.713,
+     "odds": [
+      0.354,
+      0.104,
+      0.542
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Relentless 2",
+      "Alpha 2"
+     ],
+     "clubs": [
+      "relentless",
+      "alpha-empower"
+     ],
+     "margin": 2.373,
+     "odds": [
+      0.739,
+      0.077,
+      0.184
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 2",
+      "TC Shore"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "tc-shore"
+     ],
+     "margin": -1.22,
+     "odds": [
+      0.293,
+      0.098,
+      0.608
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Relentless 3",
+      "Alpha 1"
+     ],
+     "clubs": [
+      "relentless",
+      "alpha-empower"
+     ],
+     "margin": 2.373,
+     "odds": [
+      0.739,
+      0.077,
+      0.184
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 1",
+      "Relentless 3"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "relentless"
+     ],
+     "margin": -0.713,
+     "odds": [
+      0.354,
+      0.104,
+      0.542
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY 2",
+      "Relentless 2"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "relentless"
+     ],
+     "margin": -1.924,
+     "odds": [
+      0.218,
+      0.087,
+      0.695
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Alpha 2",
+      "TC Shore"
+     ],
+     "clubs": [
+      "alpha-empower",
+      "tc-shore"
+     ],
+     "margin": -1.669,
+     "odds": [
+      0.251,
+      0.089,
+      0.66
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY",
+      "Relentless 1"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "relentless"
+     ],
+     "margin": 0.143,
+     "odds": [
+      0.467,
+      0.103,
+      0.43
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Relentless 2",
+      "TC Shore"
+     ],
+     "clubs": [
+      "relentless",
+      "tc-shore"
+     ],
+     "margin": 0.061,
+     "odds": [
+      0.457,
+      0.102,
+      0.441
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Relentless 3",
+      "Alpha"
+     ],
+     "clubs": [
+      "relentless",
+      "alpha-empower"
+     ],
+     "margin": 0.878,
+     "odds": [
+      0.562,
+      0.099,
+      0.339
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY",
+      "Alpha"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "alpha-empower"
+     ],
+     "margin": 1.021,
+     "odds": [
+      0.581,
+      0.099,
+      0.321
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Relentless 1",
+      "TC Shore"
+     ],
+     "clubs": [
+      "relentless",
+      "tc-shore"
+     ],
+     "margin": 0.061,
+     "odds": [
+      0.457,
+      0.102,
+      0.441
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY",
+      "Relentless 3"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "relentless"
+     ],
+     "margin": 0.143,
+     "odds": [
+      0.467,
+      0.103,
+      0.43
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Alpha",
+      "TC Shore"
+     ],
+     "clubs": [
+      "alpha-empower",
+      "tc-shore"
+     ],
+     "margin": -0.817,
+     "odds": [
+      0.347,
+      0.099,
+      0.553
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Freedom HKY",
+      "Relentless 2"
+     ],
+     "clubs": [
+      "freedom-hky",
+      "relentless"
+     ],
+     "margin": 0.143,
+     "odds": [
+      0.467,
+      0.103,
+      0.43
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Relentless 1",
+      "Alpha"
+     ],
+     "clubs": [
+      "relentless",
+      "alpha-empower"
+     ],
+     "margin": 0.878,
+     "odds": [
+      0.562,
+      0.099,
+      0.339
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Relentless 3",
+      "TC Shore"
+     ],
+     "clubs": [
+      "relentless",
+      "tc-shore"
+     ],
+     "margin": 0.061,
+     "odds": [
+      0.457,
+      0.102,
+      0.441
+     ]
+    }
+   ]
+  }
+ ]
+}

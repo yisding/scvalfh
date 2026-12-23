@@ -42,6 +42,10 @@
  * - **Odds** (§64.4): a game's margin is normal around the difference of the two strengths, with the variance of that
  *   difference plus the game's own (`gameVar`); within `drawMargin` goals of level is a draw (gameOdds).
  *
+ * - **Pools drawn by strength** (§71.2): where an organizer puts like with like (Shooting Star, the National Hockey
+ *   Festival), being put together says two teams are close, as one more look at them level would: the forecast margin and
+ *   its variance are both multiplied by `seededMargin`. The favourite stays the favourite; ratings do not read it.
+ *
  * The normal equations are solved by conjugate gradients (solveNormal): a season holds thousands of sides, too many for
  * a dense solve two hundred times over.
  */
@@ -74,6 +78,8 @@ export interface RatingParams {
   lambdaTeam: number;
   /** How far below its club's level a 7v7 side is expected to play where the club also has an eleven, in goals (§70.3). */
   reserve: number;
+  /** What a forecast margin and its variance are multiplied by where pools were drawn by strength (§71.2); it moves odds, never a rating. */
+  seededMargin: number;
   /** The variance of a strength per unit of the normal equations' inverse, in goals squared (§64.3). */
   strengthVar: number;
   /** A game's own variance, in goals squared, whatever the two strengths (§64.4); a co-ed indoor game's is a festival's (§70.2). */
@@ -135,6 +141,7 @@ export const DEFAULT_PARAMS: RatingParams = {
   secondEvent: 0.5,
   lambdaTeam: 1,
   reserve: 1,
+  seededMargin: 0.6,
   strengthVar: 1,
   gameVar: { outdoor: 3.1, indoor: 4.7, festival: 27, small: 10 },
   drawMargin: 0.4,
@@ -743,7 +750,7 @@ export interface GameForecast extends MarginForecast {
 }
 
 /**
- * The margins a fit and its priors predict for `upcoming`. A game of a team no club claims, of two teams of one club, or
+ * The margins a fit and its priors predict for `upcoming`, nearer level where pools were drawn by strength (§71.2). A game of a team no club claims, of two teams of one club, or
  * of a club neither the season nor the priors know is left out. Which clubs bring an eleven, and so hold back their 7v7
  * sides (§70.3), is read from `upcoming` too: an event's entries are known before it is played.
  */
@@ -761,7 +768,7 @@ export function forecastMargins(
     if (sx.club === sy.club) return [];
     const a = predictStrength(fit, priors, game, x, resolver);
     const b = predictStrength(fit, priors, game, y, resolver);
-    return a === undefined || b === undefined ? [] : [{ game, margin: a - heldBack(sx, eleven, p) - (b - heldBack(sy, eleven, p)) }];
+    return a === undefined || b === undefined ? [] : [{ game, margin: (a - heldBack(sx, eleven, p) - (b - heldBack(sy, eleven, p))) * (game.seeded ? p.seededMargin : 1) }];
   });
 }
 
@@ -821,7 +828,7 @@ export function forecastGames(
   const cross = (a: Reading, b: Reading) => (b.inverse === null ? 0 : a.params.reduce((sum, [i, share]) => sum + share * b.inverse![i]!, 0));
   return forecastMargins(fit, priors, upcoming, resolver, p).map(({ game, margin }) => {
     const [a, b] = [reading(game, game.teams[0]), reading(game, game.teams[1])];
-    const variance = p.strengthVar * (cross(a, a) + cross(b, b) - 2 * cross(a, b) + a.unmet + b.unmet);
+    const variance = (game.seeded ? p.seededMargin : 1) * p.strengthVar * (cross(a, a) + cross(b, b) - 2 * cross(a, b) + a.unmet + b.unmet);
     return { game, margin, variance, odds: gameOdds(margin, variance, game.role, p) };
   });
 }

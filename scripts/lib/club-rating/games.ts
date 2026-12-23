@@ -28,6 +28,8 @@ export interface RatedGame {
   /** The two teams' names as the source prints them, with the division after a name two squads share (`separateDivisions`). */
   teams: [string, string];
   score: [number, number];
+  /** Its event's pools were drawn by strength (RatedEvent.seededPools, §71.2). */
+  seeded?: true;
 }
 
 export const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -39,7 +41,8 @@ function readArchived(root: string, folder: string, ev: RatedEvent): PastEdition
   return edition;
 }
 
-function archivedGames(edition: PastEdition, ev: RatedEvent): RatedGame[] {
+/** An edition's rated games: the scored ones, or, when `scheduled`, those with two teams and no score yet (each read as 0-0). */
+function archivedGames(edition: PastEdition, ev: RatedEvent, scheduled = false): RatedGame[] {
   const out: RatedGame[] = [];
   const seen = new Set<string>();
   // The names two squads of one age group share, in an event whose divisions are separate competitions.
@@ -58,7 +61,8 @@ function archivedGames(edition: PastEdition, ev: RatedEvent): RatedGame[] {
     const names = new Map(division.teams.map((t) => [t.key, (fielded.get(nameKey(age, t.name)) ?? 1) > 1 ? `${t.name} (${division.name})` : t.name]));
     for (const g of division.games) {
       const [a, b] = g.sides;
-      if (!g.score || !a.team || !b.team || g.label === 'Friendly') continue;
+      if ((g.score === null) !== scheduled || !a.team || !b.team || g.label === 'Friendly') continue;
+      const score = g.score ?? [0, 0];
       const date = g.date ?? edition.start;
       out.push({
         event: ev.id,
@@ -67,7 +71,8 @@ function archivedGames(edition: PastEdition, ev: RatedEvent): RatedGame[] {
         age,
         date,
         teams: [names.get(a.team)!, names.get(b.team)!],
-        score: [g.score[0], g.score[1]],
+        score: [score[0], score[1]],
+        ...(ev.seededPools ? { seeded: true } : {}),
       });
     }
   }
@@ -75,7 +80,8 @@ function archivedGames(edition: PastEdition, ev: RatedEvent): RatedGame[] {
   return out;
 }
 
-function liveGames(root: string, ev: RatedEvent): RatedGame[] {
+/** As archivedGames, of a file the festival pipeline refreshes. */
+function liveGames(root: string, ev: RatedEvent, scheduled = false): RatedGame[] {
   const live = ev.live!;
   const file = FestivalFileSchema.parse(JSON.parse(readFileSync(path.join(root, 'data/field-hockey', live.file), 'utf8')));
   if (file.tournament.id !== live.tournamentId) {
@@ -96,7 +102,8 @@ function liveGames(root: string, ev: RatedEvent): RatedGame[] {
   for (const g of file.games) {
     const division = rated.get(g.divisionKey);
     const [a, b] = g.sides;
-    if (!division || g.status !== 'final' || !g.score || !a.teamId || !b.teamId) continue;
+    if (!division || !a.teamId || !b.teamId || (scheduled ? g.status !== 'scheduled' : g.status !== 'final' || !g.score)) continue;
+    const score = scheduled ? [0, 0] : g.score!;
     const date = g.start.slice(0, 10);
     out.push({
       event: ev.id,
@@ -105,7 +112,8 @@ function liveGames(root: string, ev: RatedEvent): RatedGame[] {
       age: division.age,
       date,
       teams: [names.get(a.teamId)!, names.get(b.teamId)!],
-      score: [g.score[0], g.score[1]],
+      score: [score[0]!, score[1]!],
+      ...(ev.seededPools ? { seeded: true } : {}),
     });
   }
   return out;
@@ -120,9 +128,16 @@ function checkDivisions(ev: RatedEvent, seen: Set<string>): void {
 
 /** Every rated game, in event-list order. Throws on a missing file, division or tournament. */
 export function readRatedGames(root: string = REPO_ROOT, events: readonly RatedEvent[] = RATED_EVENTS): RatedGame[] {
-  return events.flatMap((ev) => {
-    if (ev.source === 'live') return liveGames(root, ev);
-    const folder = ev.source === 'archive' ? 'data/field-hockey/past-results' : RANKING_RESULTS_DIR;
-    return archivedGames(readArchived(root, folder, ev), ev);
-  });
+  return events.flatMap((ev) => readEvent(root, ev, false));
+}
+
+/** The games of an event's committed file that are still to play, both teams named, each with a score of 0-0 that means nothing. */
+export function readScheduledGames(ev: RatedEvent, root: string = REPO_ROOT): RatedGame[] {
+  return readEvent(root, ev, true);
+}
+
+function readEvent(root: string, ev: RatedEvent, scheduled: boolean): RatedGame[] {
+  if (ev.source === 'live') return liveGames(root, ev, scheduled);
+  const folder = ev.source === 'archive' ? 'data/field-hockey/past-results' : RANKING_RESULTS_DIR;
+  return archivedGames(readArchived(root, folder, ev), ev, scheduled);
 }
