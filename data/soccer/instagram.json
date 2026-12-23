@@ -1,6 +1,6 @@
 {
-  "builtBy": "Research by hand on 2026-11-14 for the 60 girls soccer teams: the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 116 girls soccer teams then without a record (the registry having grown to 123): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. A third round the same day, after the owner gave Cupertino’s, Los Altos’s and Lynbrook’s accounts, requested likely handles for the 111 teams then without a record (each school’s name, short name and initials with girlssoccer, gsoccer, wsoccer, womenssoccer, soccer and their . and _ forms, about 10,000) as public profile pages in Chromium, which Instagram answered; each profile that exists and could be the team’s was opened and kept only when its name, bio, highlights or link places it at the school. The owner has since placed or given more, each note says so; the latest, Aptos’s (in place of a guessed account) on 2026-12-05, and Westmont’s and Sacred Heart Prep’s on 2026-12-06.",
-  "capturedAt": "2026-12-06",
+  "builtBy": "Research by hand on 2026-11-14 for the 60 girls soccer teams: the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 116 girls soccer teams then without a record (the registry having grown to 123): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. A third round the same day, after the owner gave Cupertino’s, Los Altos’s and Lynbrook’s accounts, requested likely handles for the 111 teams then without a record (each school’s name, short name and initials with girlssoccer, gsoccer, wsoccer, womenssoccer, soccer and their . and _ forms, about 10,000) as public profile pages in Chromium, which Instagram answered; each profile that exists and could be the team’s was opened and kept only when its name, bio, highlights or link places it at the school. The owner has since placed or given more, each note says so; the latest, Aptos’s (in place of a guessed account) on 2026-12-05, and Westmont’s and Sacred Heart Prep’s on 2026-12-06. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 55 of the 61 clubs have one.",
+  "capturedAt": "2026-12-23",
   "notes": [
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its girls soccer program’s own, or one the school’s boys and girls soccer teams share (its note says so); never a boys-only account, the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
@@ -554,7 +554,393 @@
       "checkedOn": "2026-12-06"
     }
   ],
-  "clubs": [],
+  "clubs": [
+    {
+      "slug": "mvla-soccer-club",
+      "handle": "mvlasoccerclub",
+      "foundAt": "https://www.mvlasc.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"MVLA Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "de-anza-force",
+      "handle": "deanzaforcesoccer",
+      "foundAt": "https://deanzaforce.org/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "palo-alto-soccer-club",
+      "handle": "paloalto_sc",
+      "foundAt": "https://www.pasoccerclub.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Palo Alto Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "silicon-valley-soccer-academy",
+      "handle": "siliconvalleysoccer",
+      "foundAt": "https://www.svsa.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"SVSA\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "bay-area-surf",
+      "handle": "fcbayareasurf",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Bay Area Surf\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "santa-clara-sporting-club",
+      "handle": "santaclarasportingclub",
+      "foundAt": "https://www.santaclarasporting.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Santa Clara Sporting Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "almaden-fc",
+      "handle": "almaden.fc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "los-gatos-united-soccer-club",
+      "handle": "losgatosunited",
+      "foundAt": "https://losgatosunited.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Los Gatos United Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "west-valley-soccer-club",
+      "handle": "west_valley_soccer_club",
+      "foundAt": "https://www.westvalleysoccer.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"West Valley Youth Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "red-star-soccer-academy",
+      "handle": "redstarsoccer",
+      "foundAt": "https://www.redstarsoccer.net/",
+      "note": "Linked from the club’s own website. Profile opened: \"Red Star Soccer Academy\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "stanford-strikers-fc",
+      "handle": "stanfordstrikersfc",
+      "foundAt": "https://www.stanfordstrikers.org/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "san-jose-rush",
+      "handle": "sanjoserush",
+      "foundAt": "https://www.sanjoserush.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"San Jose Rush\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "sunnyvale-alliance-soccer-club",
+      "handle": "sunnyvalealliancesc",
+      "foundAt": "https://sunnyvalesoccer.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Sunnyvale Alliance Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "ov-toros-fc",
+      "handle": "ovtorosfc",
+      "foundAt": "https://ovtorosfc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"OVTorosFC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "santa-clara-lions-fc",
+      "handle": "santaclaralionsfc",
+      "foundAt": "https://santaclaralionssoccer.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Santa Clara Lions\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "central-valley-san-jose-youth-soccer-league",
+      "handle": "cvsanjose_soccer",
+      "foundAt": "https://www.cvysl.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Central Valley San Jose Youth Soccer\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "fc-milpitas",
+      "handle": "fc_milpitas_ysl",
+      "foundAt": "https://mysleague.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Nanci Santiago\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "allstars-sc",
+      "handle": "allstars_soccer_club",
+      "foundAt": "https://www.allstarssc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Allstars SC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "sentinels-soccer-club",
+      "handle": "sentinels.soccer.club",
+      "foundAt": "https://sentinelssoccerclub.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Sentinels Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "infinity-sports-club",
+      "handle": "infinitysportsclub",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Infinity Sports Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "jsc-soccer-club",
+      "handle": "jscsoccerclub",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"JSC Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "san-carlos-united",
+      "handle": "sancarlosunited",
+      "foundAt": "https://www.sancarlosunited.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"San Carlos United\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "peninsula-youth-soccer-club",
+      "handle": "pysc_soccer",
+      "foundAt": "https://www.peninsula-soccer.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Peninsula Youth Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "athletic-soccer-club-bay-area",
+      "handle": "athletic.soccer.club",
+      "foundAt": "https://athleticsoccerclub.org/register/california/norcal/bay-area/bay-area-about-us/",
+      "note": "Linked from the club’s own website. Profile opened: \"Athletic Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "albion-sc-silicon-valley",
+      "handle": "albionscsiliconvalley",
+      "foundAt": "https://www.albionscsiliconvalley.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"ALBION SC Silicon Valley\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "burlingame-soccer-club",
+      "handle": "burlingamesoccerclub",
+      "foundAt": "https://www.burlingamesoccerclub.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"BurlingameSoccerClub\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "half-moon-bay-soccer-club",
+      "handle": "hmbsoccerclub",
+      "foundAt": "https://www.hmbsoccerclub.com/",
+      "note": "Linked from the club’s own website. Profile opened",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "wsc-crush",
+      "handle": "wsc.crush",
+      "foundAt": "https://www.woodsidesoccerclub.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"WSC CRUSH - Player/Personal Development\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "belmont-united-soccer-club",
+      "handle": "belmontunitedsc",
+      "foundAt": "https://belmontunited.net/",
+      "note": "Linked from the club’s own website. Profile opened: \"Belmont United\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "aaysa",
+      "handle": "aaysacademy",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"AAYSA SOCCER\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "madera-roja-fc",
+      "handle": "maderarojafutbolclub",
+      "foundAt": "https://www.maderarojafc.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Madera Roja\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "san-bruno-lowen-83",
+      "handle": "lowen83fc",
+      "foundAt": "https://www.lowen83fc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Lowen83 FC San Bruno\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "sf-glens-soccer-club",
+      "handle": "sfglenssc",
+      "foundAt": "https://www.sfglenssc.org",
+      "note": "Linked from the club’s own website. Profile opened: \"San Francisco Glens SC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "san-francisco-elite-academy",
+      "handle": "sfeliteacademy",
+      "foundAt": "https://www.sfelitesc.org",
+      "note": "Linked from the club’s own website. Profile opened: \"San Francisco Elite Academy\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "san-francisco-vikings-youth-soccer-club",
+      "handle": "sfvikingsclub",
+      "foundAt": "https://sfvikings.org",
+      "note": "Linked from the club’s own website. Profile opened: \"San Francisco Vikings SC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "san-francisco-seals",
+      "handle": "sfsealssoccer",
+      "foundAt": "https://www.sfseals.com",
+      "note": "Linked from the club’s own website. Profile opened: \"San Francisco Seals Soccer\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "sf-aftershocks-fc",
+      "handle": "sfaftershocksfc",
+      "foundAt": "https://www.sfaftershocks.com",
+      "note": "Linked from the club’s own website. Profile opened: \"SF Aftershocks FC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "girls-unite-soccer-club",
+      "handle": "girls_unite_premier",
+      "foundAt": "https://girlsunite.org",
+      "note": "Linked from the club’s own website. Profile opened",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "sf-united-fc",
+      "handle": "sfunitedfc",
+      "foundAt": "https://sf-united.com",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "dnamo-fc",
+      "handle": "dnamofc",
+      "foundAt": "https://www.dnamofc.com",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "golden-gate-soccer-club",
+      "handle": "goldengatesoccer",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Golden Gate Soccer, LLC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "santa-cruz-united-fc",
+      "handle": "santacruzutdfc",
+      "foundAt": "https://www.scunited.org",
+      "note": "Linked from the club’s own website. Profile opened: \"Santa Cruz United F.C.\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "santa-cruz-city-youth-soccer-club",
+      "handle": "santa_cruz_city_soccer",
+      "foundAt": "https://www.santacruzcitysoccer.com",
+      "note": "Linked from the club’s own website. Profile opened: \"Santa Cruz City Soccer\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "santa-cruz-mid-county-youth-soccer-club",
+      "handle": "midcountysoccer",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Mid County Youth Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "pajaro-valley-youth-soccer-club",
+      "handle": "pvunitedsoccer",
+      "foundAt": "https://pvysc.net",
+      "note": "Linked from the club’s own website. Profile opened: \"PV United\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "el-camino-fc-salinas",
+      "handle": "ecfcsalinas",
+      "foundAt": "https://www.ecfcsalinas.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"El Camino F.C. Salinas\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "monterey-surf-soccer-club",
+      "handle": "montereysurfsc",
+      "foundAt": "https://www.montereysurf.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Monterey Surf Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "hollister-tremors",
+      "handle": "hollistertremors",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Hollister Tremors Soccer\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "north-valley-youth-soccer-league",
+      "handle": "nvysl_sanjose",
+      "foundAt": "https://www.nvysl.net/",
+      "note": "Linked from the club’s own website. Profile opened: \"NVYSL\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "silicon-valley-eagles",
+      "handle": "siliconvalleyeagles",
+      "foundAt": "https://www.siliconvalleyeagles.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Silicon Valley Soccer Academy\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "pacifica-united-soccer-club",
+      "handle": "pacificaunitedsc",
+      "foundAt": "https://pacificaunited.org/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "mustang-soccer-league",
+      "handle": "mustangsoccerclub",
+      "foundAt": "https://mustangsoccer.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Mustang Soccer Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "pleasanton-rage",
+      "handle": "pleasantonrage",
+      "foundAt": "https://pleasantonrage.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Pleasanton RAGE\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "marin-fc",
+      "handle": "marinfootballclub",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Marin FC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "1974-newark-fc",
+      "handle": "1974newarkfc",
+      "foundAt": "https://www.newarksoccer.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"1974 Newark FC\"",
+      "checkedOn": "2026-12-23"
+    }
+  ],
   "rejected": [
     {
       "handle": "homesteadgsoccer",
@@ -897,6 +1283,24 @@
       "slug": "aptos",
       "why": "Kept by the handle-guessing round of 2026-11-27 (\"Aptos Girls Soccer Team\"); the owner says it is a different account and gave aptoshighgirlssoccer.",
       "checkedOn": "2026-12-05"
+    },
+    {
+      "handle": "almadensoccer",
+      "slug": "almaden-fc",
+      "why": "linked from the club’s website, but the account is gone",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "handle": "fcbayarea",
+      "slug": "bay-area-surf",
+      "why": "linked from the club’s website, but an empty account with no posts",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "handle": "svslvsoccerclub",
+      "slug": "svslv-soccer-club",
+      "why": "the account is gone",
+      "checkedOn": "2026-12-23"
     }
   ]
 }

@@ -89,13 +89,19 @@ export function ClubPage({ event, club }: { event: FestivalKey; club: string }) 
           </ExternalLink>
         ) : null}
         {/* For the page's plain text (a search snippet); the flex row draws no space. */}
-        {view.website && view.site ? ' ' : null}
+        {view.website && view.instagram ? ' ' : null}
+        {view.instagram ? (
+          <ExternalLink href={view.instagram} className="sx-action">
+            Instagram
+          </ExternalLink>
+        ) : null}
+        {(view.website || view.instagram) && view.site ? ' ' : null}
         {view.site ? (
           <Link href={view.site.href} prefetch={false} className="sx-action">
             Club page on this site
           </Link>
         ) : null}
-        {(view.website || view.site) && national ? ' ' : null}
+        {(view.website || view.instagram || view.site) && national ? ' ' : null}
         {national ? (
           <Link href={nationalClubPath(national.club.slug)} prefetch={false} className="sx-action">
             Every tournament for {national.club.name}

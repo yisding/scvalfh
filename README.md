@@ -1996,6 +1996,13 @@ owner then gave Los Altos's, Homestead's, Valley Christian's and Lynbrook's, and
 of the account a search had found. On 2026-11-27 the owner gave Saratoga's (`togafieldhockey`): 58 records for 55
 of the 102 teams. On 2026-12-05 the owner gave Del Mar's (`donsfieldhockey`): 59 records for 56.
 
+On 2026-12-23 every club then without a record was researched, in all four sports: 22 of the 29 field hockey clubs,
+55 of the 61 soccer clubs, 67 of the 77 volleyball clubs and 28 of the 58 basketball clubs have an account now. The
+same round covered the national clubs of `national-clubs.json`, whose accounts are the field hockey file's `national`
+list (129 records; a national club with a `siteClub` reads that club's record in `clubs`): the
+/national-clubs pages and the tournaments' club and team pages link them beside the club's website. How each was
+checked, and what was turned down: DATA-SOURCES §1.10.
+
 The soccer, basketball and volleyball builds read their own files (`data/soccer/`, `data/basketball/`,
 `data/volleyball/`), researched on 2026-11-14 under the same rule for that build's program: the girls
 soccer, boys basketball or girls volleyball program's own account, or one the school's boys and girls
@@ -2794,7 +2801,7 @@ by source. Counted from the files on 2026-11-14:
   Vision to Archbishop Mitty); Eileen Pfeffer signed with Nevada (Nevada's signing-day release of 2026-11-11 names
   her with Saint Ignatius College Preparatory); and new sources for Chayse Courtney (the Mercury News' deck and
   photo caption of 2026-11-07, "Stanford-bound"), Maura Hambly and Aanya Hotha (Vision's page).
-- **Instagram** (`instagram.json`): 27 clubs' accounts, each linked from the club's own site, and 24 of the 60
+- **Instagram** (`instagram.json`): 67 of the 77 clubs' accounts (2026-12-23), and 24 of the 60
   teams' (2026-11-27; see "Instagram accounts").
 
 What the research did not reach, so that an absence here says little:

@@ -100,6 +100,12 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
             Club website
           </ExternalLink>
         ) : null}
+        {view.club.website && view.club.instagram ? ' ' : null}
+        {view.club.instagram ? (
+          <ExternalLink href={view.club.instagram} className="sx-action">
+            Club Instagram
+          </ExternalLink>
+        ) : null}
       </div>
       <dl className="mt-3 mb-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-body">
         <dt className="text-ink-2">Record</dt>

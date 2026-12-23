@@ -3495,7 +3495,17 @@ school's, `northsalinas_soccer` the boys', and `vchs_girlssoccer` and `nmcgirlss
 list (handle, the team it was checked for, why, the day), so a later round need not check it again. It is
 never linked, and a handle cannot be both a record and rejected (invariant 5 of `lib/social/instagram.ts`).
 Soccer's list holds 57: this round's, the earlier soccer rounds' named above, and `aptossoccer` (2026-12-05). The other builds'
-files have none yet.
+files had none before the clubs' round below.
+
+**The clubs' round, 2026-12-23.** Every club without a record, in the four sports' `clubs.json` and in
+`national-clubs.json`. Each club's own website was opened in Chromium (home page, then its contact and about pages) and
+the Instagram links in its HTML collected; the rest were searched for by name, limited to `instagram.com`, and kept only
+where the profile's name or bio places it at the club. Every handle was then opened as a public profile page, anonymously
+and three at a time. Instagram answers about half such views with its login page, at random and for good handles too, so
+several passes were made over what was left; a login page is not evidence that an account is missing, but "Profile isn't
+available" is. A record still unopened says so in its note, and was kept only when the club's own site links it or the
+search result was plain. What opening them caught: six clubs' own sites link an account that is deleted or empty (Almaden
+FC, Bay Area Surf, Vibe, Oakland Soldiers, Ballerz United, HUSEL); these are in each file's `rejected`, with the namesakes.
 
 ### 1.11 VOLLEYBALL RECRUITING — profiles, clubs and commitments (`data/volleyball/*.json`)
 

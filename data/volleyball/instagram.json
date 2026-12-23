@@ -1,6 +1,6 @@
 {
-  "builtBy": "Research by hand on 2026-11-13 and 2026-11-14. Clubs: the clubs’ own websites, read for the Instagram account each links. Teams (2026-11-14, the 41 girls volleyball teams): the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every team profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 50 girls volleyball teams then without a record (the registry having grown to 60): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on.",
-  "capturedAt": "2026-11-27",
+  "builtBy": "Research by hand on 2026-11-13 and 2026-11-14. Clubs: the clubs’ own websites, read for the Instagram account each links. Teams (2026-11-14, the 41 girls volleyball teams): the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every team profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 50 girls volleyball teams then without a record (the registry having grown to 60): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 67 of the 77 clubs have one.",
+  "capturedAt": "2026-12-23",
   "notes": [
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its girls volleyball program’s own, or one the school’s girls and boys teams share (its note says so); never a boys-only account, the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
@@ -390,6 +390,294 @@
       "foundAt": "https://www.kamikazevolleyball.com/",
       "note": "Linked from the club’s own website",
       "checkedOn": "2026-11-14"
+    },
+    {
+      "slug": "stingray-volleyball-club",
+      "handle": "stingrayvbc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "eclipse-volleyball-club",
+      "handle": "eclipsevolley",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Eclipse Volleyball Club (CA)\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "encore-volleyball-club",
+      "handle": "encorevbc",
+      "foundAt": "https://www.encorevolleyball.com/contact",
+      "note": "Linked from the club’s own website. Profile opened: \"Encore Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "imua-volleyball-club",
+      "handle": "jasoncompanion",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"IMUA Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "tropical-touch-volleyball-club",
+      "handle": "tropicaltouch_vbc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Official Tropical Touch Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "marin-volleyball-club",
+      "handle": "marinvolleyball",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Marin Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "club-415-volleyball",
+      "handle": "club415volleyball",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Club 415 Volleyball\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "rage-westside-volleyball-club",
+      "handle": "rage_westside_vbc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "spikeright-volleyball-club",
+      "handle": "spikerightvc",
+      "foundAt": "https://www.spikeright.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"SpikeRight Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "urban-volleyball-athletic-club",
+      "handle": "urbanvolleyballac",
+      "foundAt": "https://urbanvolleyballac.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "wink-volleyball",
+      "handle": "winkvolleyball",
+      "foundAt": "https://winkvb.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "brx-volleyball-club",
+      "handle": "brxvolleyballclub",
+      "foundAt": "https://www.brxvolleyballclub.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"BRX volleyball club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "high-tide-volleyball-club",
+      "handle": "hightidevbc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"High Tide Volleyball\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "pacifica-ignite-volleyball-club",
+      "handle": "pacificaignitevbc",
+      "foundAt": "https://www.pacificaignitevbc.org/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "diablo-valley-volleyball-club",
+      "handle": "diablovolleyball",
+      "foundAt": "https://diablovolleyball.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Diablo Valley Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "vibe-volleyball-club",
+      "handle": "vibe.volleyballclub",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"VIBE Volleyball\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "danville-volleyball-club",
+      "handle": "danvillevbc",
+      "foundAt": "https://www.danvillevolleyballclub.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Danville Volleyball Club 🏐\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "lakas-volleyball-club",
+      "handle": "lakasvb",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Lakas Volleyball\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "bay-area-eagles-volleyball-club",
+      "handle": "bayareaeaglesvolleyballclub",
+      "foundAt": "https://bayareaeagles.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Bay Area Eagles Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "napa-storm-volleyball-club",
+      "handle": "napastormvbc",
+      "foundAt": "https://www.napastorm.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "albany-berkeley-volleyball",
+      "handle": "abv.flash",
+      "foundAt": "https://www.abvolleyball.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Albany Berkeley Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "infinite-training-volleyball-club",
+      "handle": "_infinitetrainingvc",
+      "foundAt": "https://www.infinitetrainingvc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Infinite Training Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "aura-volleyball-club",
+      "handle": "auravolleyballbayarea",
+      "foundAt": "https://www.auravolleyballclub.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Aura Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "east-bay-strike-volleyball-club",
+      "handle": "ebsvolleyballclub",
+      "foundAt": "https://www.ebsvolleyball.com/",
+      "note": "Named on the club’s own website. Profile opened: \"Cesar Ebs\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "enspire-volleyball-club",
+      "handle": "enspirevolleyballclub",
+      "foundAt": "https://enspirevolleyball.org/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "cove-volleyball-club",
+      "handle": "covevbc",
+      "foundAt": "https://www.covevbc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Cove Volleyball Club Monterey Bay\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "riptide-volleyball-club",
+      "handle": "riptide.volleyball.club",
+      "foundAt": "https://riptidevc831.com/",
+      "note": "Linked from the club’s own website. Profile opened",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "hive-volleyball-club",
+      "handle": "hivevbc",
+      "foundAt": "https://hivevolleyballclub.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "805-elite-volleyball-club",
+      "handle": "805elite",
+      "foundAt": "https://www.805elitevolleyball.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"805 Elite Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "element-volleyball-club",
+      "handle": "elementvbc",
+      "foundAt": "https://elementvolleyballclub.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"ElementVBC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "omni-volleyball-club",
+      "handle": "omnivolleyball",
+      "foundAt": "https://omnivolleyball.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"OMNI Volleyball\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "synergyforce-volleyball-club",
+      "handle": "synergyforcevbc",
+      "foundAt": "https://synergyforcevbc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"SynergyForce Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "rage-volleyball-club",
+      "handle": "rage_volleyball_club_",
+      "foundAt": "https://ragevball.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Rage Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "valley-volleyball-academy",
+      "handle": "valleyvbacademy",
+      "foundAt": null,
+      "note": "Named as its volleyball account in the bio of @valleyathleticsco, which the club’s own website links. Profile opened: \"Valley Volleyball Academy | Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "club-solano-volleyball",
+      "handle": "club.solano.volleyball",
+      "foundAt": "https://www.clubsolano.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Club Solano Volleyball\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "northern-nevada-juniors-volleyball-club",
+      "handle": "nnjvolleyball",
+      "foundAt": "https://nnjvball.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Northern Nevada Juniors\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "tstreet-sierra-nevada-volleyball-club",
+      "handle": "tstreetsierranevada",
+      "foundAt": null,
+      "note": "Search result naming the club; its bio links tstreetvolleyball.com. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "golden-state-volleyball-club",
+      "handle": "goldenstatevolleyballclub",
+      "foundAt": "https://www.goldenstatevolleyballclub.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"GSVC🏐\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "dynamix-volleyball-club",
+      "handle": "dynamixvbc",
+      "foundAt": "https://dynamixvbc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Dynamix Volleyball Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "northern-california-volleyball-club",
+      "handle": "ncvcsacramento",
+      "foundAt": "https://www.ncvcvolleyball.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"NCVC\"",
+      "checkedOn": "2026-12-23"
+    }
+  ],
+  "rejected": [
+    {
+      "handle": "vibe_volleyballclub",
+      "slug": "vibe-volleyball-club",
+      "why": "linked from the club’s website, but the account is gone",
+      "checkedOn": "2026-12-23"
     }
   ]
 }

@@ -17,6 +17,7 @@ import {
   getTeamInstagram,
   instagramUrl,
   loadInstagram,
+  nationalClubInstagramUrl,
   type InstagramFile,
 } from '../lib/social/instagram';
 import { REPO } from './helpers';
@@ -49,6 +50,14 @@ describe('data/field-hockey/instagram.json', () => {
       const f = JSON.parse(readFileSync(path.join(REPO, 'data', sport, 'instagram.json'), 'utf8')) as unknown;
       expect(InstagramFileSchema.safeParse(f).success, sport).toBe(true);
     }
+  });
+
+  it('serves a national club its own record, or its club page’s when it has one', () => {
+    const own = file.national[0]!;
+    expect(nationalClubInstagramUrl(own.slug, null)).toBe(instagramUrl(own.handle));
+    const site = file.clubs[0]!;
+    expect(nationalClubInstagramUrl('any-slug', site.slug)).toBe(instagramUrl(site.handle));
+    expect(nationalClubInstagramUrl('no-such-club', undefined)).toBeNull();
   });
 });
 
@@ -91,14 +100,27 @@ describe('loadInstagram refuses a bad file', () => {
     expect(() => loadInstagram(g)).toThrow();
   });
 
+  it('a national record for no club, for one with a page at /clubs, or listed twice', () => {
+    const f = copy();
+    f.national[0]!.slug = 'no-such-club';
+    expect(() => loadInstagram(f)).toThrow('national no-such-club: not a club in data/field-hockey/national-clubs.json');
+    const g = copy();
+    g.national[0]!.slug = 'sf-hawks';
+    expect(() => loadInstagram(g)).toThrow(/national sf-hawks: its record belongs in clubs/);
+    const h = copy();
+    h.national.push({ ...h.national[0]!, handle: 'another.handle' });
+    expect(() => loadInstagram(h)).toThrow(/listed twice/);
+  });
+
   it('a rejected profile for no team, listed twice, or a record’s own handle', () => {
     const team = raw.teams[0]!;
     const turnedDown = { handle: 'some.namesake', slug: team.slug, why: 'a namesake elsewhere', checkedOn: '2026-11-27' };
     const ok = copy();
     ok.rejected = [turnedDown];
     expect(loadInstagram(ok).rejected).toEqual([turnedDown]);
-    // A file without the list (every file before it) loads with none.
-    expect(loadInstagram(copy()).rejected).toEqual([]);
+    // A file without the list loads with none.
+    const { rejected: _, ...without } = copy();
+    expect(loadInstagram(without).rejected).toEqual([]);
     const f = copy();
     f.rejected = [{ ...turnedDown, slug: 'no-such-team' }];
     expect(() => loadInstagram(f)).toThrow('data/field-hockey/instagram.json: rejected no-such-team: not a registry team or a club');
