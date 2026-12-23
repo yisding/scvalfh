@@ -394,7 +394,7 @@ with its season already played, so the postseason code ran on real results the d
   offline. `data/players.json` was rebuilt with the fourth sport.
 - **JV rosters from the schools' sites** (added 2026-11-14). `data/volleyball/jv-rosters-school-sites.json`
   holds the 2026-27 JV lists 13 of the 41 schools publish themselves, found in a sweep of every school's
-  site; README, "Girls volleyball", names each source and what was left out.
+  site; README, "Girls volleyball", names each source and what was left out. Ten more schools' were added 2026-12-23.
 - **Deploy.** `update-data-volleyball.yml` (Aug–Nov, twenty minutes after field hockey's refresh; weekly, Saturday mornings, since 2026-11-21), ci's
   `volleyball` job, the deploy gate's matrix and `scripts/vercel-ignore-build.sh` know the fourth sport. The
   hosting project and its domain are the owner's to create.

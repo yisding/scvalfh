@@ -1,10 +1,13 @@
 {
   "builtBy": "Transcribed by hand from a school's own JV girls soccer list: one entry per school that publishes one for the build's season. Mitty's (2026-12-15) is the first.",
-  "capturedAt": "2026-12-22",
+  "capturedAt": "2026-12-23",
   "notes": [
     "A school’s own JV list, transcribed as the school printed it: name, number, grade, position and height where the page gives them, null where it does not. Nothing is guessed. A name printed all in lower case or all in capitals is re-cased the way MaxPreps roster rows are (lib/sources/person-name.ts recaseName).",
     "The team page shows the fuller of this list and MaxPreps’ JV roster (data/jv-rosters.json), each counted without the players on the varsity roster; the school’s own list on a tie (lib/jv/jv-rosters.ts).",
     "Grades come from the page’s grade or class word, or from a graduating year (the class of 2030 are 2026-27’s freshmen). A captain is marked only where the page marks one.",
+    "Nine lists read 2026-12-23, each twice, for schools whose varsity or freshman list the site already had from the school. Sacred Heart Cathedral, Valley Christian, Riordan (Sidearm): number and class; Sacred Heart Cathedral’s number column reads “gk” for Olivia Lalosh, so she has no number and GK as her position, and its Elea Lewy and Naomi O’Malley have no number; Valley Christian’s Gianna Focaracci is printed “18/31”. Burlingame (5 Star): name and grade. Hillsdale (the JV tab of its rosters page): name and grade. Presentation (a PDF the school serves): number and graduating year; its two team managers are left out. Scotts Valley (the JV list under the varsity one on its girls soccer page, which renders by script, so read in a headless browser) and Santa Cruz (the JV Team column of the boosters’ page): names only.",
+    "Monta Vista’s list (2026-12-23) names two players MaxPreps’ JV roster does not, Tiffany Kwok and Daeun Lee, and all 28 it does: a Home Campus list prints names only, so each grade, and a number or position where there is one, is from the player’s own profile page on the same site, the number and position only from the profile’s line for this team this season.",
+    "Looked for and not found, 2026-12-23: St. Ignatius’ JV page still shows 2025-26; Santa Clara’s names the 19 players MaxPreps’ does (one of them twice), so it is not transcribed; Ann Sobrato’s olinesports page names no season; Overfelt’s, MacDonald’s, Aptos’, Menlo-Atherton’s, Mills’, Milpitas’, Palo Alto’s, San Mateo’s, Watsonville’s, Westmont’s and Aragon’s JV levels list nobody for 2026-27; Homestead’s, Pioneer’s, Capuchino’s, Carlmont’s, Half Moon Bay’s, Terra Nova’s, KIPP San Jose Collegiate’s and Los Altos’ sites say “No roster”; Mountain View’s JV tab embeds an empty roster. Wilcox’s site answers automated reads with a Cloudflare check, so it was not read.",
     "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read.",
     "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address: mitty.com publishes no roster page, and MaxPreps’ Mitty JV girls soccer page lists nobody. Transcribed as the app prints it (number and grade; the app gives no positions). The app also lists a team manager on each (Juliana Alarcon, “Manager - FR”, on the JV; Coralie Snapp, “Manager - SR”, on the freshman team), left out: a manager is not a player.",
     "Cupertino’s list (2026-12-19) is the JV list on the school’s girls soccer page (chs.fuhsd.org), given by the owner as the page prints it: name and year (grade), no numbers or positions; the page answers automated reads with a Cloudflare check. Two grades disagreed with other sources. Miraya Vardhan is printed in grade 9, but SCVAL’s 2025-26 El Camino JV all-league list names her a freshman (data/soccer/official/scval-all-league-2025-26.json); corrected by hand to grade 10 at the owner’s call. Brianna Sulocha is listed in grade 11, kept as printed. The school’s field hockey page printed grade 9 for her (read 2026-11-06); the owner judged grade 11 right, and the field hockey list is corrected to match (data/field-hockey/jv-rosters-school-sites.json).",
@@ -627,6 +630,1608 @@
       "season": "2026-27",
       "seasonEvidence": "The page’s heading is “2026-2027 Women’s JV Soccer Roster”, every player Fr. or So.",
       "slug": "saint-francis"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.burlingameathletics.com/sport/soccer/girls/?tab=roster",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Ava Caponigro",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Chloe Chew",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Isabella Cunningham",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Chelsea Doss",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Nadine Dunne",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Genevieve Glavin",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Adelaide Huysmans",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Luna Johnstone",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Leila Mudd",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Siena Pariani",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Mae Paulsen",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Siena Podesta",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Aubrey Sauer",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Riya Sharma",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Cara Tajeldin",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Claire Tan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Alanna Torres",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.burlingameathletics.com/sport/RefreshRosterAthleteStyle2ViewComponent/147133?schoolYear=2026-2027",
+      "season": "2026-27",
+      "seasonEvidence": "Read with schoolYear=2026-2027 for the team the page’s level selector names “Junior Varsity” (147133); schoolYear=2025-2026 returns a different list of 15.",
+      "slug": "burlingame"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.hillsdaleathletics.com/girlssoccer-rosters",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Leila Basovich-Nazarian",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Waverly Birkett",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Valeria Carranza",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Camila Cosmos",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Gabriella Delgado",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Brisen Denney",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Gemma Dito",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Julia Heneghan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Rosemary Keithley",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Maizy Knox",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Kathryn Lee",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Anagha Manikandan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Emilia Musante",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Noelle Owyang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Harleen Sohal",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Elyse Tennant",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Zoe Tennis",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Mia Torgerson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Italia Torrano",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.hillsdaleathletics.com/layout_container/show_layout_tab?layout_container_id=101183987&page_node_id=5359324&tab_element_id=303625",
+      "season": "2026-27",
+      "seasonEvidence": "The page’s JV tab is headed “JV GIRLS SOCCER 2026-27”.",
+      "slug": "hillsdale"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.matadorathletics.org/lower/soccer-girls-junior-varsity/roster/?selected_year=2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Virika Agarwal",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Iyra Ahmed",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Izma Ahmed",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Shriya Alampalli",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Rania Asim",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Disha Atreyas",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "35",
+          "name": "Amy Bastola",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Tina Brumand",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Casey Chacko",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "8",
+          "name": "Aaliyah De Jesus",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "50",
+          "name": "Maahi Dev",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Lilianna Diaz",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "9",
+          "name": "Sofia Grigolia",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "15",
+          "name": "Evelynn Hufnagel",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "name": "Aaminah Khan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Tiffany Kwok",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Daeun Lee",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Loraini Logavatu",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Mia Nazareno",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Nirvi Pabboju",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Hanna Park",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Yuna Park",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Belen Perez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
+          "name": "Aashi Raj",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Arya Rao",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "70",
+          "name": "Ritika Sane",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "18",
+          "name": "Kavya Thyagarajan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Alice Tie",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Sanvi Upadhayay",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Zainub Fatima",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.matadorathletics.org/lower/soccer-girls-junior-varsity/roster/?selected_year=2026",
+      "season": "2026-27",
+      "seasonEvidence": "The JV roster page has “2026-27” selected in its season picker.",
+      "slug": "monta-vista"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.presentationhs.org/uploaded/2026-27_JV_Soccer_Roster.pdf",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "1",
+          "name": "Nikki Azimi",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "2",
+          "name": "Graciela Asbun",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "3",
+          "name": "Rosemarie Prendergast",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "4",
+          "name": "Safia Chattergoon",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "name": "Olivia Franceschi",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "6",
+          "name": "Insiya Husain",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "7",
+          "name": "Kayla Ha",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "8",
+          "name": "Elizabeth Fallon",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "9",
+          "name": "Soraya Andino-Talavera",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "name": "Amelia Gallardo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "11",
+          "name": "Ella Flood Ochoa",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "name": "Mia Bunney",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "13",
+          "name": "Julissa Ayala",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "name": "Leela Norwood",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "16",
+          "name": "Miriam Solnit",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "14/17",
+          "name": "Ayline Nolasco",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "18",
+          "name": "Olivia Hernandez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "19",
+          "name": "Natalie Havens",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "21",
+          "name": "Anaya Shahabdeen",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.presentationhs.org/uploaded/2026-27_JV_Soccer_Roster.pdf",
+      "season": "2026-27",
+      "seasonEvidence": "The PDF is headed “2026-27 JV Soccer Roster” and dated 11/18/2026.",
+      "slug": "presentation"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://riordanathletics.com/sports/jv-girls-soccer/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "1",
+          "name": "Saoirse Roman",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "name": "Elony Sanchez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "name": "Arianna Thumas",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "5",
+          "name": "Meleah Ramirez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "7",
+          "name": "Sydney Loeb",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "8",
+          "name": "Ella Tang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "9",
+          "name": "Mazie Pfeffer",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "10",
+          "name": "Soleil Campbell",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "name": "Kiah Nanda",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "name": "Lucia Federico",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "13",
+          "name": "Daniella Monroy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "14",
+          "name": "Orla Evans",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "name": "Mylene Bouchard",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "16",
+          "name": "Raini Baker",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "18",
+          "name": "Marissa Johnson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "19",
+          "name": "Jenny Wang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "22",
+          "name": "Marina Perry",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "24",
+          "name": "Adela Watson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Maria Eduarda Santos De Mato",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Andrea Gonzalez",
+          "position": null
+        }
+      ],
+      "readUrl": "https://riordanathletics.com/sports/jv-girls-soccer/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 JV Girls’ Soccer Roster”.",
+      "slug": "riordan"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://shcathletics.com/sports/girls-junior-varsity-soccer/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "1",
+          "name": "Giselle Garlow",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "name": "Gianna Cardinale",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "4",
+          "name": "Millie Shapiro",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "name": "Tatum Kim",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "6",
+          "name": "Luna Sanchez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "7",
+          "name": "Addie Yandel",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "8",
+          "name": "Mia Rodriguez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "9",
+          "name": "Rachel Keenan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "name": "Katherine Van",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "name": "Macy Carver",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "name": "Angelena Rael",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "13",
+          "name": "Kristina Martinez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "15",
+          "name": "Sienna Tomaszewicz",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "16",
+          "name": "Maren Prothro",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "17",
+          "name": "Winter Campra-Brantley",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "19",
+          "name": "Annalee Nist",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "20",
+          "name": "Rosa Edmonds",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
+          "name": "Jacqui Kunene",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "24",
+          "name": "Sloane Heilmann",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "26",
+          "name": "Layla Pszonowsky",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "39",
+          "name": "Aaliyah Howard",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Elea Lewy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Naomi O'Malley",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Olivia Lalosh",
+          "position": "GK"
+        }
+      ],
+      "readUrl": "https://shcathletics.com/sports/girls-junior-varsity-soccer/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 Girls Soccer (JV) Roster”.",
+      "slug": "sacred-heart-cathedral"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://schscardinalclub.org/teams/girls-soccer/",
+      "players": [
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Vivienne Bench",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Ellie Boutelle",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Ella Boyd",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Makayla Charles",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Adelaide Clarke",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Penelope Cook",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Bridget Cosner",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Sarai Duarte",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Grace Falconer",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Camryn Fetke",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Asure Henton",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Alice Hohn",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Jasmin Kang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Shayla Keene",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Lia Michaelis",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Luthien Mohamed",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Olympia Park",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Nella Ponik",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Morgan Reaney",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Ruby Rumrill",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Emma Steele",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Lucy Turecki",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Seanna Valencia Price",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Gemma Watt",
+          "position": null
+        }
+      ],
+      "readUrl": "https://schscardinalclub.org/teams/girls-soccer/",
+      "season": "2026-27",
+      "seasonEvidence": "The boosters’ page is headed “2026/2027 Team Roster”; this is its JV Team column.",
+      "slug": "santa-cruz"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls",
+      "players": [
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Claire Balla",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Gaby Boffy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Liana Campbell",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Bethany Casillas",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Marley Dahlen",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Skylar Dowling",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Blake Fiorita",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Liz Francisco",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Gigi Gauthier",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Abbey Grundy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Lily Petrakis",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Josie Rauch",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Riley Smith",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Emma Stanton",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Gabi Trask",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Olivia Waelty",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Camille Zwerling",
+          "position": null
+        }
+      ],
+      "readUrl": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls",
+      "season": "2026-27",
+      "seasonEvidence": "The list is headed “2026/27 JV ROSTER”.",
+      "slug": "scotts-valley"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://gowarriors.net/sports/jvwsoc/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "1",
+          "name": "Maya Pryor",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "name": "Leah Skenduli",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "5",
+          "name": "Allie Borello",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "6",
+          "name": "Yamilet Quintana",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "7",
+          "name": "Serena Fitzgerald",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "8",
+          "name": "Aasha Azad",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "name": "Savannah Boghos",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "name": "Ava Thompson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "12",
+          "name": "Ella Jones",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "13",
+          "name": "Elia Zhang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "14",
+          "name": "Natalie Phan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "16",
+          "name": "Rebekah Varghese",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "17",
+          "name": "Faith Kim",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "18/31",
+          "name": "Gianna Focaracci",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "19",
+          "name": "Briana Gonzelez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "20",
+          "name": "Hillary Bui",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "22",
+          "name": "Noelle Kraver",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "23",
+          "name": "Lauren Fiore",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "24",
+          "name": "Ashley Mao",
+          "position": null
+        }
+      ],
+      "readUrl": "https://gowarriors.net/sports/jvwsoc/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 Junior Varsity Women’s Soccer Roster”.",
+      "slug": "valley-christian"
     }
   ]
 }

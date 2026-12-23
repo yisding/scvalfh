@@ -2157,8 +2157,91 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
-      ]
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13).",
+        "2026-12-23, school roster: the 13 names under “2026 VARSITY ROSTER” on the school’s girls volleyball page are otherRosters `listed` while MaxPreps lists nobody. The page gives names only."
+      ],
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-23",
+        "source": "https://svhs.scottsvalleyusd.org/o/svhs/page/volleyball-girls",
+        "summary": "The school’s own girls volleyball page lists 13 players under “2026 VARSITY ROSTER”, by name only. MaxPreps lists nobody.",
+        "players": [
+          {
+            "firstName": "Ava",
+            "lastName": "Aldana",
+            "position": null
+          },
+          {
+            "firstName": "Paige",
+            "lastName": "Anderson",
+            "position": null
+          },
+          {
+            "firstName": "Ava",
+            "lastName": "Dumesny",
+            "position": null
+          },
+          {
+            "firstName": "Gigi",
+            "lastName": "Gauthier",
+            "position": null
+          },
+          {
+            "firstName": "Grace",
+            "lastName": "Gonzales",
+            "position": null
+          },
+          {
+            "firstName": "Shino",
+            "lastName": "Hashiguchi-Rosoff",
+            "position": null
+          },
+          {
+            "firstName": "Riley",
+            "lastName": "Kilpatrick",
+            "position": null
+          },
+          {
+            "firstName": "Remi",
+            "lastName": "Maeda",
+            "position": null
+          },
+          {
+            "firstName": "Stesha",
+            "lastName": "Nikolaeva",
+            "position": null
+          },
+          {
+            "firstName": "Zoe",
+            "lastName": "Norris",
+            "position": null
+          },
+          {
+            "firstName": "Alessandra",
+            "lastName": "Scaglia",
+            "position": null
+          },
+          {
+            "firstName": "Dylan",
+            "lastName": "Wing",
+            "position": null
+          },
+          {
+            "firstName": "Yi",
+            "lastName": "Zhang",
+            "position": null
+          }
+        ]
+      },
+      "schoolRoster": {
+        "status": "found",
+        "checkedOn": "2026-12-23",
+        "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/volleyball-girls",
+        "season": "2026-27",
+        "seasonEvidence": "Volleyball - Girls page, heading '2026 VARSITY ROSTER' (separate '2026 JV ROSTER' heading follows)",
+        "listsPlayers": true,
+        "note": "The page otherRosters reads (listed): 13 players by name only. The JV’s 10 are in jv-rosters-school-sites.json. The page renders by script, so it was read in a headless browser."
+      }
     },
     {
       "slug": "soquel",
@@ -2319,8 +2402,128 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
-      ]
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13).",
+        "2026-12-23, school roster: the school’s varsity list for 2026-2027 (read twice) names 14 players with number and grade; MaxPreps names one of them, Emily Gonzalez. By the owner’s decision that day the school’s list is the team’s roster (`listOfRecord`)."
+      ],
+      "schoolRoster": {
+        "status": "found",
+        "checkedOn": "2026-12-23",
+        "url": "https://www.everettalvarezathletics.com/sport/volleyball/girls/?tab=roster",
+        "season": "2026-27",
+        "seasonEvidence": "Read with schoolYear=2026-2027 for the Varsity team (114117); schoolYear=2025-2026 returns a different list",
+        "listsPlayers": true,
+        "note": "The page otherRosters reads (listed): everettalvarezathletics.com (5 Star): 14 varsity players with number and grade. The JV’s 10 are in jv-rosters-school-sites.json."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-23",
+        "source": "https://www.everettalvarezathletics.com/sport/volleyball/girls/?tab=roster",
+        "summary": "The school’s own roster page, everettalvarezathletics.com, lists 14 varsity players for 2026-27 with numbers and grades. MaxPreps lists one of them.",
+        "players": [
+          {
+            "firstName": "Layla",
+            "lastName": "Ward",
+            "position": null,
+            "jersey": "1",
+            "grade": 9
+          },
+          {
+            "firstName": "Richelle",
+            "lastName": "Publico",
+            "position": null,
+            "jersey": "2",
+            "grade": 11
+          },
+          {
+            "firstName": "Alexis",
+            "lastName": "Winant",
+            "position": null,
+            "jersey": "3",
+            "grade": 12
+          },
+          {
+            "firstName": "Julissa",
+            "lastName": "Vigil",
+            "position": null,
+            "jersey": "4",
+            "grade": 10
+          },
+          {
+            "firstName": "Hailey",
+            "lastName": "Cazares",
+            "position": null,
+            "jersey": "5",
+            "grade": 12
+          },
+          {
+            "firstName": "Emily",
+            "lastName": "Gonzalez",
+            "position": null,
+            "jersey": "6",
+            "grade": 11
+          },
+          {
+            "firstName": "Yaretzi",
+            "lastName": "Guerrero-Verduzco",
+            "position": null,
+            "jersey": "7",
+            "grade": 12
+          },
+          {
+            "firstName": "Talalelei",
+            "lastName": "Tuiolosega Ojendis",
+            "position": null,
+            "jersey": "8",
+            "grade": 12
+          },
+          {
+            "firstName": "Jessica",
+            "lastName": "Anyanwu",
+            "position": null,
+            "jersey": "10",
+            "grade": 11
+          },
+          {
+            "firstName": "Giselle",
+            "lastName": "Perea",
+            "position": null,
+            "jersey": "11",
+            "grade": 12
+          },
+          {
+            "firstName": "Mia",
+            "lastName": "Prado",
+            "position": null,
+            "jersey": "12",
+            "grade": 12
+          },
+          {
+            "firstName": "Seleen",
+            "lastName": "Amador",
+            "position": null,
+            "jersey": "22",
+            "grade": 11
+          },
+          {
+            "firstName": "Evelyn",
+            "lastName": "Ramirez",
+            "position": null,
+            "jersey": "28",
+            "grade": 12
+          },
+          {
+            "firstName": "Alana",
+            "lastName": "Becerra",
+            "position": null,
+            "jersey": "30",
+            "grade": 12
+          }
+        ]
+      },
+      "listOfRecord": {
+        "varsity": "school",
+        "basis": "Owner’s decision, 2026-12-23: the school’s own list says who is on Everett Alvarez’s varsity. It names 14 players; MaxPreps’ roster (read 2026-12-22) names one of them, Emily Gonzalez."
+      }
     },
     {
       "slug": "greenfield",
@@ -2575,8 +2778,114 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
-      ]
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13).",
+        "2026-12-23, school roster: the school’s athletics site (ksjcathletics.com, read twice) lists 12 varsity players for 2026-2027 with number, graduating year and position, and by the owner’s decision that day its list is the team’s roster (`listOfRecord`). MaxPreps lists nine of them; the other three are Patty Le (on MaxPreps’ JV roster), Kiara Lovato and Samantha Ibanez."
+      ],
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-23",
+        "source": "https://ksjcathletics.com/sport/girls-volleyball/roster?team=7898346&year=2026-2027",
+        "summary": "The school’s own roster page, ksjcathletics.com, lists 12 varsity players for 2026-27 with numbers, graduating years and positions. MaxPreps lists nine of them.",
+        "players": [
+          {
+            "firstName": "Gabby",
+            "lastName": "Milton",
+            "position": "MH, OH",
+            "jersey": "2",
+            "grade": 9
+          },
+          {
+            "firstName": "Patty",
+            "lastName": "Le",
+            "position": "MH, OPP",
+            "jersey": "12",
+            "grade": 10
+          },
+          {
+            "firstName": "Bailey",
+            "lastName": "Vo",
+            "position": "MH, OPP",
+            "jersey": "1",
+            "grade": 10
+          },
+          {
+            "firstName": "Penelope",
+            "lastName": "Freitas",
+            "position": "OH",
+            "jersey": "9",
+            "grade": 11
+          },
+          {
+            "firstName": "Pearl",
+            "lastName": "Le",
+            "position": "MH",
+            "jersey": "17",
+            "grade": 10
+          },
+          {
+            "firstName": "Kiara",
+            "lastName": "Lovato",
+            "position": "DS, OH, OPP",
+            "jersey": "14",
+            "grade": 11
+          },
+          {
+            "firstName": "Jiana",
+            "lastName": "Juni",
+            "position": "OPP, OH, S",
+            "jersey": "5",
+            "grade": 9
+          },
+          {
+            "firstName": "Samantha",
+            "lastName": "Ibanez",
+            "position": "MH",
+            "jersey": "3",
+            "grade": 12
+          },
+          {
+            "firstName": "Kayli",
+            "lastName": "Ramirez Rivas",
+            "position": "MH",
+            "jersey": "11",
+            "grade": 11
+          },
+          {
+            "firstName": "Diana",
+            "lastName": "Vu",
+            "position": "OPP, OH, L",
+            "jersey": "8",
+            "grade": 10
+          },
+          {
+            "firstName": "Diana",
+            "lastName": "Chacon",
+            "position": "L",
+            "jersey": "4",
+            "grade": 10
+          },
+          {
+            "firstName": "Angella",
+            "lastName": "Dinh",
+            "position": "S",
+            "jersey": "7",
+            "grade": 11
+          }
+        ]
+      },
+      "listOfRecord": {
+        "varsity": "school",
+        "basis": "Owner’s decision, 2026-12-23 (where MaxPreps lists very few players and the school’s own list is more complete, the school’s list is the roster): the school’s page names 12 players, among them all nine on MaxPreps’ roster (read 2026-12-22)."
+      },
+      "schoolRoster": {
+        "status": "found",
+        "checkedOn": "2026-12-23",
+        "url": "https://ksjcathletics.com/sport/girls-volleyball/roster?team=7898346&year=2026-2027",
+        "season": "2026-27",
+        "seasonEvidence": "Girls Varsity Volleyball Roster, heading \"2026-2027 roster\"; the page for 2025-2026 says \"Team Roster Not Found\"",
+        "listsPlayers": true,
+        "note": "The page otherRosters reads (listed): ksjcathletics.com (PlayOn), 12 players."
+      }
     },
     {
       "slug": "pacific-bay-christian",

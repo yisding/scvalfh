@@ -907,7 +907,8 @@ paper, last season's roster and the players' own pages place on the team; its su
 is put together and why; same entry), and since 2026-12-22 Notre Dame Belmont's, Christopher's, Westmont's and The
 King's Academy's girls soccer the same way (15, 13, 15 and 10 players; "2026-12-22 (owner's ask): five soccer teams with
 no roster" there) and five field hockey teams' (Fountain Valley 14, Bonita Vista 11, Fallbrook 10, Monterey 8, Santa
-Catalina 6; "Partial lists for field hockey", below). Such a list is read as its own source, `assembled-roster`, never as the
+Catalina 6; "Partial lists for field hockey", below). Since 2026-12-23 Riordan's girls soccer (18 players) and Scotts
+Valley's girls volleyball (13) are read from the schools' own pages. A list put together here is read as its own source, `assembled-roster`, never as the
 school's: each row names only the player and the page that places her, and every grade and position is a
 `listedFills` entry with its own page, kind and, for a grade worked out from another season, `derived`; Overfelt basketball's four names and,
 since 2026-12-22, Palo Alto girls soccer's six and Silver Creek field hockey's three are `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
@@ -985,6 +986,11 @@ team's MaxPreps roster is the worse one, a person says so in the overlay, per te
 ```json
 "listOfRecord": { "varsity": "school", "basis": "MaxPreps lists last season's 14; the school's page lists this season's 22 (read 2026-12-05)." }
 ```
+
+Four varsities are set so: Scotts Valley girls soccer (2026-12-05), and since 2026-12-23, by the owner's decision that
+the school's list is the roster where MaxPreps lists very few players and the school's is more complete, Everett
+Alvarez girls volleyball (the school's 14 players, MaxPreps' one), KIPP San Jose Collegiate girls volleyball (12, nine)
+and St. Francis of Watsonville girls soccer (13, nine). Each of the three school lists names everyone MaxPreps does.
 
 (`varsity` and `jv` each `maxpreps` or `school`; a list that names nobody is not taken, and the build warns.) MaxPreps'
 rows then fill and disagree as the school's would have. A school's list is one thing to the build whichever file it
@@ -1064,14 +1070,15 @@ roster, where one was found: 48 schools on 2026-11-06 (`lib/jv/jv-rosters.ts`, s
 - `data/field-hockey/jv-rosters.json`: each school's MaxPreps JV roster page (`<team URL>jv/roster/`, the JV sport
   season), read by `pnpm fetch-rosters --level jv` with the varsity parser and the varsity file's contract,
   by hand like the varsity rosters. On 2026-11-06 it lists 508 players for 34 of the 102 schools.
-- `data/field-hockey/jv-rosters-school-sites.json`: the 2026-27 JV lists 29 schools publish on their own athletics
-  sites (or a page the school links as its roster, or its athletics app), transcribed on 2026-11-06 (Mitty's on 2026-12-15) with the evidence for each
+- `data/field-hockey/jv-rosters-school-sites.json`: the 2026-27 JV lists 32 schools publish on their own athletics
+  sites (or a page the school links as its roster, or its athletics app), transcribed on 2026-11-06 (Mitty's on 2026-12-15; Lynbrook's,
+  Huntington Beach's and La Jolla Country Day's on 2026-12-23) with the evidence for each
   list's season: Sidearm (Saint Francis, St. Ignatius), 5 Star (Los Gatos, Palo Alto, Helix, Bonita), 14
   homecampus sites (`/lower/field-hockey-junior-varsity/roster/?selected_year=2026`), and one page each
   for Fremont (a Google Sheet), Branham (a Google Doc), Cupertino and Bishop's (Finalsite), Lick-Wilmerding
   and Marin Catholic (Blackbaud), Great Oak (SportsEngine) and Poway (its program's site); Mitty's, which no web page
   carries, from the owner's screenshots of the school's athletics app (no address, as with Cupertino basketball's
-  scorebook list). 506 players.
+  scorebook list). 553 players.
 
 A player on the varsity roster the page shows is not repeated on the JV list, which counts them: several
 MaxPreps JV pages carry the whole program (Marin Academy's lists its 18 varsity players with their
@@ -1484,6 +1491,31 @@ rosters tab, the CIF-CCS roster Mountain View embeds, Branham's Google Doc and t
 soccer: Sacred Heart Cathedral's and Saint Francis'. The file's notes name the schools looked at that list nobody.
 On 2026-12-22 Saint Francis' site had all three girls soccer rosters: its JV list (18 players) was added to
 `data/soccer/jv-rosters-school-sites.json`, and its freshman list, re-read, was the same 18.
+
+**2026-12-23 (owner's ask): the levels a school's site has and ours lacked.** The school posted Sacred Heart Cathedral's girls
+soccer JV list, and the owner asked for the other schools where one level's roster came from the school's site and the
+rest were missing. Every such school's site that answers a plain request or a headless browser was read, for all three levels, and each
+list kept was read twice. A
+list was added where our page showed nobody for the level, or where the school names more players than MaxPreps:
+
+- *Girls soccer.* JV: Sacred Heart Cathedral 24, Burlingame 17, Hillsdale 19, Monta Vista 30 (MaxPreps 28), Presentation
+  19, Riordan 20, Santa Cruz 24, Scotts Valley 17, Valley Christian 19. Freshmen: Burlingame 23. Varsity: Riordan 18.
+- *Boys basketball.* JV: Bellarmine 15, Everett Alvarez 8, Gunn 16, Monta Vista 12, Overfelt 5, Palma 15, Riordan 16
+  (MaxPreps 13), Saint Francis 14, St. Francis of Watsonville 8, St. Ignatius 15, Santa Clara 14 (MaxPreps 13), Saratoga
+  11, Scotts Valley 11, Serra 15. Freshmen: Riordan's Frosh A 9 and Frosh B 13, Serra's Freshman Blue 12 and Freshmen
+  Gold 13, St. Francis of Watsonville 4.
+- *Girls volleyball.* JV: Aptos 13, Everett Alvarez 10, Half Moon Bay 13, Riordan 17, St. Ignatius 14, Salinas 12, San
+  Mateo 15, Santa Cruz 14, Scotts Valley 10 (MaxPreps 9), Valley Christian 11. Varsity: Scotts Valley 13. Many of these
+  sites have a freshman list too, but the volleyball and field hockey builds have no freshman level.
+- *Field hockey.* JV: Huntington Beach 19, La Jolla Country Day 12, Lynbrook 16.
+
+The counts are the schools'; a player also on the varsity is shown there. What was left out, and why, is in each
+`*-rosters-school-sites.json` file's notes. The new players have not been searched for recruiting pages, club ties or
+commitments. The same day the owner asked for the schools where MaxPreps lists very few players: every varsity of the
+four builds with under 10 (basketball, volleyball) or 13 (soccer, field hockey) was looked up on its school's site.
+Three have a fuller list there and are read from it (`listOfRecord`, "The rosters the pages read", above). The rest
+publish none that could be read (DATA-SOURCES, "Schools with a level missing, 2026-12-23"), Overfelt's boys basketball
+page names four to MaxPreps' eight, and Watsonville's girls volleyball page is empty.
 
 **MaxPreps' freshman roster pages (since 2026-12-15).** `pnpm fetch-rosters --level freshman` reads every registry
 school's MaxPreps freshman roster page (`<freshman team URL>roster/`, read with the freshman season id, lib/season.ts
@@ -2495,8 +2527,9 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
   the school boards (record, league record, average margin in sets, Elo). 23 of the 41 teams had entered
   stats on 2026-11-14. A roster's positions read Outside hitter, Middle blocker, Setter, Libero and so on.
 - **JV rosters**: MaxPreps' JV roster pages list players for 25 of the 41 schools, and
-  `data/volleyball/jv-rosters-school-sites.json` transcribes the 2026-27 JV lists 13 schools publish themselves
-  (173 players, read 2026-11-14 in a sweep of all 41 schools' sites): Gunn, Leland, Lynbrook, Monta Vista,
+  `data/volleyball/jv-rosters-school-sites.json` transcribes the 2026-27 JV lists 23 schools publish themselves
+  (302 players). Ten were added on 2026-12-23 ("Freshman rosters", above, lists them). The first 13 (173 players) were
+  read on 2026-11-14 in a sweep of the then 41 schools' sites: Gunn, Leland, Lynbrook, Monta Vista,
   Santa Clara, Saratoga and Willow Glen (homecampus, `/lower/volleyball-girls-junior-varsity/roster/`), Los
   Gatos and Palo Alto (5 Star), Fremont (its roster page's JV sheet), Cupertino (chs.fuhsd.org's JV tab),
   Branham (a Google Doc its fall sports page links) and Yerba Buena (ybsn.org, the student sports site its

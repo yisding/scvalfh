@@ -1,11 +1,14 @@
 {
-  "builtBy": "Transcribed by hand. Basketball has two JV lists no athletics site publishes: Cupertino’s, from the team’s own scorebook, and Mitty’s, from the school’s athletics app.",
-  "capturedAt": "2026-12-15",
+  "builtBy": "Transcribed by hand from the schools’ own JV boys basketball lists. The first two are lists no athletics site publishes: Cupertino’s, from the team’s own scorebook, and Mitty’s, from the school’s athletics app. The rest were read on the schools’ sites on 2026-12-23.",
+  "capturedAt": "2026-12-23",
   "notes": [
     "A school’s own JV list, transcribed as written: name and number where given, null where not. Nothing is guessed. A name written all in capitals is re-cased the way MaxPreps roster rows are (lib/sources/person-name.ts recaseName).",
     "The team page shows the fuller of this list and MaxPreps’ JV roster (data/basketball/jv-rosters.json), each counted without the players on the varsity roster; the school’s own list on a tie (lib/jv/jv-rosters.ts).",
     "Cupertino (2026-11-28, corrected the same day): the team’s scorebook page for its 2026-11-27 JV game against Evergreen Valley (MaxPreps: a 24-62 loss; the page’s final, 24, is Cupertino’s), photographed and sent to the site’s owner, lists 14 players by first name and number, as written (#31 \"Siddi\"). The list first entered here (Caleb #0, Chris #1 … Krish #33, 18 players) was the wrong team’s side of the book and is replaced. The owner added Harry, with no number yet. At the owner’s request the list gives first names only, but for the two players MaxPreps’ Cupertino JV roster (read 2026-11-28) names: Nevan Molina (MaxPreps #1, the scorebook’s #2) and Michael Cutsail (#21 on both); MaxPreps’ other eight JV rows are the varsity roster’s players. Looked for the others’ last names, 2026-11-28 and 2026-11-29: the school’s athletics site (chs.fuhsd.org) shows boys basketball’s varsity and JV rosters as \"To be determined\", and its other boys’ and coed rosters (football, water polo, cross country; the winter and spring sports list no one yet) confirm none of them; nor do SI’s (High School On SI) Cupertino boys’ rosters for 2024-25 to 2026-27, track and field’s included, which show at most 24 players a season and no JV or freshman lists. A few share a first name with a player there, which identifies nobody. No public page carries the list, so readUrl and pageUrl are null.",
-    "Mitty (2026-12-15): the owner’s screenshots of the school’s athletics app (mitty.com publishes no roster page, and MaxPreps’ Mitty JV page lists nobody), so readUrl and pageUrl are null. Transcribed as the app prints it: number, name and class (FR, SO, JR as grades 9 to 11); the app gives no positions. Marco Ortega and Jayvee Mangoba are also on MaxPreps’ varsity roster, in grade 10 there; the app calls both juniors."
+    "Mitty (2026-12-15): the owner’s screenshots of the school’s athletics app (mitty.com publishes no roster page, and MaxPreps’ Mitty JV page lists nobody), so readUrl and pageUrl are null. Transcribed as the app prints it: number, name and class (FR, SO, JR as grades 9 to 11); the app gives no positions. Marco Ortega and Jayvee Mangoba are also on MaxPreps’ varsity roster, in grade 10 there; the app calls both juniors.",
+    "Fourteen lists read on the schools’ sites 2026-12-23, each twice. Sidearm (Bellarmine, Palma, Riordan, Saint Francis, Serra, St. Ignatius): number and class, with a position from Bellarmine, Saint Francis and Serra and a height from those three and St. Ignatius; Serra prints its names in capitals and lists three managers (Johan Bandoc, Koa Kanematsu, Gabe Presa), left out; Palma gives Vincent Tommy’s class as “Rs.”, so he has no grade. Home Campus (Gunn, Monta Vista, Overfelt, St. Francis of Watsonville, Santa Clara, Saratoga): a Home Campus list prints names only, so each grade, and a number or position where there is one, is from the player’s own profile page on the same site, the number and position only from the profile’s line for this team this season (Santa Clara’s list itself gives grades, numbers and positions). Everett Alvarez (5 Star): name and grade. Scotts Valley (the JV list under the varsity one on its boys basketball page): names only. Overfelt’s list names five players and its varsity page four, so it may not be complete.",
+    "Riordan’s and Santa Clara’s lists each name one player more than MaxPreps’ JV roster: Jude Gale and Noa Tesimale.",
+    "Looked for and not found, 2026-12-23: Valley Christian’s JV page still shows 2025-26; San Mateo’s names ten, four of them on the varsity roster, so MaxPreps’ JV list is the fuller one; Aptos’, Menlo-Atherton’s, Mills’, Milpitas’, Watsonville’s, Westmont’s and Aragon’s JV levels list nobody for 2026-27; Homestead’s, Pioneer’s, Capuchino’s, Carlmont’s, Half Moon Bay’s, Terra Nova’s and KIPP San Jose Collegiate’s sites say “No roster”; Mountain View’s JV tab embeds an empty roster."
   ],
   "teams": [
     {
@@ -251,6 +254,1546 @@
       "season": "2026-27",
       "seasonEvidence": "Given by the owner on 2026-12-15 as screenshots of the “Mens Junior Varsity Basketball” roster in the Archbishop Mitty Athletics app, which mitty.com’s athletics pages name as where rosters are (no web page carries the list); Marco Ortega and Jayvee Mangoba are on MaxPreps’ 2026-27 Mitty varsity roster (where both are in grade 10; the app calls both juniors, kept as the app prints it).",
       "slug": "mitty"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://bcpathletics.com/sports/jv-mens-basketball/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'10\"",
+          "jersey": "0",
+          "name": "Vincenzo Fumia",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'7\"",
+          "jersey": "1",
+          "name": "Jordan Marsh",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'10\"",
+          "jersey": "2",
+          "name": "Bryce Hong",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'1\"",
+          "jersey": "3",
+          "name": "Spencer White",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'9\"",
+          "jersey": "4",
+          "name": "Dominic Wayne",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'10\"",
+          "jersey": "5",
+          "name": "Netta Hamer",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'11\"",
+          "jersey": "10",
+          "name": "Diego Lleverino",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'11\"",
+          "jersey": "11",
+          "name": "Santiago Rico",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'1\"",
+          "jersey": "13",
+          "name": "Colin Kilian",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "6'3\"",
+          "jersey": "15",
+          "name": "Nicco Silvas",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'1\"",
+          "jersey": "20",
+          "name": "Lucas Micun",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'8\"",
+          "jersey": "22",
+          "name": "Ethan Yamanaka",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'10\"",
+          "jersey": "23",
+          "name": "Dylan Pina",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'11\"",
+          "jersey": "25",
+          "name": "Valen Latu",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'0\"",
+          "jersey": "32",
+          "name": "Vita Keanaaina",
+          "position": "F"
+        }
+      ],
+      "readUrl": "https://bcpathletics.com/sports/jv-mens-basketball/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 JV Men’s Basketball Roster”.",
+      "slug": "bellarmine"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.everettalvarezathletics.com/sport/basketball/boys/?tab=roster",
+      "players": [
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Robert Arriola",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Julian Castillo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Israel Cruz-Avila",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "David Garcia",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Isaiah Jones",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Lenny Leal",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Anthony Martinez-Rincon",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Jayden Ortega",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.everettalvarezathletics.com/sport/RefreshRosterAthleteStyle2ViewComponent/123017?schoolYear=2026-2027",
+      "season": "2026-27",
+      "seasonEvidence": "Read with schoolYear=2026-2027 for the team the page’s level selector names “Junior Varsity” (123017); schoolYear=2025-2026 returns a different list of 10.",
+      "slug": "everett-alvarez"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.gunnathletics.com/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Baadj Ahluwalia",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "William Halverson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Russell Huang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Lucas Li",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Armand Listoe",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Wesley Miles",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Aliyar Mukhoryapov",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Yuto Niwa",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Lukas Ortiz-Sy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Navid Salehi-Had",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Austin Schmidt",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Jaymus Sullivan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Luke Wang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Matthew Wang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Binglin Zhong",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Maxwell Khavari",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.gunnathletics.com/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "season": "2026-27",
+      "seasonEvidence": "The JV roster page has “2026-27” selected in its season picker.",
+      "slug": "gunn"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.matadorathletics.org/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Jay Annapillai",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Bryan Chen",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Theodore Chou",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Gautham Karthik",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Aarav Lath",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Marcus Lee",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Tejeshwar Marupadige",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Vivaan Naggar",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Vihaan Paradkar",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Kushal Rajalingari",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Vedant Verma",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Hubert Yang",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.matadorathletics.org/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "season": "2026-27",
+      "seasonEvidence": "The JV roster page has “2026-27” selected in its season picker.",
+      "slug": "monta-vista"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.wcoathletics.com/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Lucas Abal",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Jeymack Cruz",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Gionni Fuentes",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Jeremiah Saoimanulua",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Jeffrey Tilofaga",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.wcoathletics.com/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "season": "2026-27",
+      "seasonEvidence": "The JV roster page has “2026-27” selected in its season picker.",
+      "slug": "overfelt"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://palmaathletics.org/sports/junior-varsity-boys-basketball/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "1",
+          "name": "Corbin Hoover",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "name": "Trey Nunes",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "4",
+          "name": "Jay Lopez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "name": "Angel Galan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "13",
+          "name": "Gabe Munoz",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "15",
+          "name": "Kaleb Inobaya",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "18",
+          "name": "Malachi Henderson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "19",
+          "name": "Riley Langley",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
+          "name": "Andre Cannon",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "22",
+          "name": "Dylan Hosford",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "24",
+          "name": "Lucas Graef",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "25",
+          "name": "Aiden Delucchi",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "27",
+          "name": "Jacob Madueno",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "34",
+          "name": "Cesar Chavez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Vincent Tommy",
+          "position": null
+        }
+      ],
+      "readUrl": "https://palmaathletics.org/sports/junior-varsity-boys-basketball/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 Boys JV Basketball Roster”.",
+      "slug": "palma"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://riordanathletics.com/sports/jv-boys-basketball/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "1",
+          "name": "Vince Poole",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "2",
+          "name": "Malik Key",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "name": "Marcel Banks",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "name": "Osei Johnson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "11",
+          "name": "Roger Torres Gutierrez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "name": "Dylan Currie",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "13",
+          "name": "Talor Travis",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "20",
+          "name": "Rhys Miller",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "21",
+          "name": "Noah Costopulos",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "22",
+          "name": "Lee Phillips",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "23",
+          "name": "Jahmir Dickson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "24",
+          "name": "Tristan Guandique",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "33",
+          "name": "Kane Scott",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Jude Gale",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Yichen Gao",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Justin Harris",
+          "position": null
+        }
+      ],
+      "readUrl": "https://riordanathletics.com/sports/jv-boys-basketball/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 JV Boys’ Basketball Roster”.",
+      "slug": "riordan"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://sfhsathletics.com/sports/jv-mens-basketball/roster",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'9\"",
+          "jersey": "2",
+          "name": "Russell Davis",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'0\"",
+          "jersey": "3",
+          "name": "Amari Cacao",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'11\"",
+          "jersey": "4",
+          "name": "Riggs Thomas",
+          "position": "Forward"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'10\"",
+          "jersey": "10",
+          "name": "Cody Shellito",
+          "position": "Forward"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'0\"",
+          "jersey": "11",
+          "name": "Theo Scolnick",
+          "position": "Forward"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'0\"",
+          "jersey": "12",
+          "name": "Rowan Eggers",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'10\"",
+          "jersey": "13",
+          "name": "Jimmy Swanson",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": "5'10\"",
+          "jersey": "20",
+          "name": "Nick Teano",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'3\"",
+          "jersey": "21",
+          "name": "Dom Pham",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'1\"",
+          "jersey": "22",
+          "name": "Nick Hartwig",
+          "position": "Forward"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'1\"",
+          "jersey": "23",
+          "name": "Ryan Aldrich",
+          "position": "Forward"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'8\"",
+          "jersey": "24",
+          "name": "Liam Sustiguer",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'3\"",
+          "jersey": "33",
+          "name": "Ishaan Thakur",
+          "position": "Forward"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'0\"",
+          "jersey": "34",
+          "name": "Taehoon Kim",
+          "position": "Forward"
+        }
+      ],
+      "readUrl": "https://sfhsathletics.com/sports/jv-mens-basketball/roster",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-2027 Men’s JV Basketball Roster”.",
+      "slug": "saint-francis"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.schsathletics.com/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "2",
+          "name": "Kari McBride",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "4",
+          "name": "Nathan Shin",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "4",
+          "name": "Noa Tesimale",
+          "position": "PG"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "name": "Ian Denny",
+          "position": "PG"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "10",
+          "name": "Lucas Contente Balla",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "name": "Yaozeng Huang",
+          "position": "F, SF"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "name": "Austin Leader",
+          "position": "G, SF"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
+          "name": "Nicholas DeRuna",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "22",
+          "name": "Evann Sun",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "23",
+          "name": "Owen Grace",
+          "position": "C"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "24",
+          "name": "Iliaz Kolasinac",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "25",
+          "name": "Elijah Palomino",
+          "position": "G, SF"
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "33",
+          "name": "Arya Gupta",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "34",
+          "name": "Abdulwahab Nurahmed",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.schsathletics.com/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "season": "2026-27",
+      "seasonEvidence": "The JV roster page has “2026-27” selected in its season picker.",
+      "slug": "santa-clara"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.shs-athletics.com/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Ren Cai",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Corey Chiang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Lucas Choi",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Chance Coss",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Austen Gho",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Jake He",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Evan Huang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Vyom Pandita",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Kavish Shah",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Mason Sheehy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Kian Soltani",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.shs-athletics.com/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "season": "2026-27",
+      "seasonEvidence": "The JV roster page has “2026-27” selected in its season picker.",
+      "slug": "saratoga"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://svhs.scottsvalleyusd.org/o/svhs/page/basketball-boys",
+      "players": [
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Eli Cox",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Daniel Young",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Max Toker",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Freddy Padilla",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Charlie Torres",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Jett Blackbrook",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Brodie Michaelis",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Kaden Rice",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Nico Gutierrez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Nico Arenas",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Ben Pao",
+          "position": null
+        }
+      ],
+      "readUrl": "https://svhs.scottsvalleyusd.org/o/svhs/page/basketball-boys",
+      "season": "2026-27",
+      "seasonEvidence": "The list is headed “2026/27 JV ROSTER”.",
+      "slug": "scotts-valley"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://padreathletics.com/sports/junior-varsity-basketball/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'2\"",
+          "jersey": "0",
+          "name": "Koichiro Nakahara",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'6\"",
+          "jersey": "2",
+          "name": "Robinson Romero",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'8\"",
+          "jersey": "4",
+          "name": "Johnny Tantillo",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'9\"",
+          "jersey": "10",
+          "name": "Chase Serefan",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "name": "Lucas Nguyen",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "13",
+          "name": "Kalani Bermudez",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'2\"",
+          "jersey": "14",
+          "name": "Parker Frazier",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
+          "name": "Sean Basanez",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'9\"",
+          "jersey": "22",
+          "name": "Tristan Trinidad",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'9\"",
+          "jersey": "24",
+          "name": "Tyler Lee",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'3\"",
+          "jersey": "30",
+          "name": "William Bunke",
+          "position": "C"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'3\"",
+          "jersey": "32",
+          "name": "Robert Taimani-Hayes",
+          "position": "C"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'2\"",
+          "jersey": "33",
+          "name": "Alessandro De Leon",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'8\"",
+          "jersey": null,
+          "name": "Sebastian Chevez-Leonard",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'9\"",
+          "jersey": null,
+          "name": "Lucas Yamamoto",
+          "position": "G"
+        }
+      ],
+      "readUrl": "https://padreathletics.com/sports/junior-varsity-basketball/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 Junior Varsity Basketball Roster”.",
+      "slug": "serra"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://stfrancisscp.homecampus.com/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Armaan Acosta",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Justin Barraza",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Brooks Drake",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Cruz Gomez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Daniel Gutierrez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Ethan Ramos",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Ayden Torres",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Santiago Zermeno",
+          "position": null
+        }
+      ],
+      "readUrl": "https://stfrancisscp.homecampus.com/lower/basketball-boys-junior-varsity/roster/?selected_year=2026",
+      "season": "2026-27",
+      "seasonEvidence": "The JV roster page has “2026-27” selected in its season picker.",
+      "slug": "st-francis-watsonville"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://siwildcats.com/sports/mensjvbasketball/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 11,
+          "height": "5'11\"",
+          "jersey": "1",
+          "name": "Tino Tijerino",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'8\"",
+          "jersey": "2",
+          "name": "Nate Arceneaux",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'1\"",
+          "jersey": "3",
+          "name": "Griffin Luceno",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'11\"",
+          "jersey": "4",
+          "name": "LJ Coffey",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'0\"",
+          "jersey": "5",
+          "name": "Ashton Burdette",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'2\"",
+          "jersey": "10",
+          "name": "Brennan Lewis",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'1\"",
+          "jersey": "11",
+          "name": "Ethan Harry",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'11\"",
+          "jersey": "12",
+          "name": "Charlie Piliero",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'3\"",
+          "jersey": "14",
+          "name": "Cody Kavanagh",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "5'11\"",
+          "jersey": "15",
+          "name": "Cody Gottas",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'0\"",
+          "jersey": "20",
+          "name": "Miles Middleton",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": "6'0\"",
+          "jersey": "21",
+          "name": "Ashton Ting",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'1\"",
+          "jersey": "22",
+          "name": "Zecco Giometti",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'6\"",
+          "jersey": "25",
+          "name": "Clyde Williams",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": "6'2\"",
+          "jersey": "32",
+          "name": "Emerson Hummel",
+          "position": null
+        }
+      ],
+      "readUrl": "https://siwildcats.com/sports/mensjvbasketball/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 Men’s Basketball (JV) Roster”.",
+      "slug": "st-ignatius"
     }
   ]
 }
