@@ -119,7 +119,8 @@ describe('loadInstagram refuses a bad file', () => {
     ok.rejected = [turnedDown];
     expect(loadInstagram(ok).rejected).toEqual([turnedDown]);
     // A file without the list loads with none.
-    const { rejected: _, ...without } = copy();
+    const without: Partial<InstagramFile> = copy();
+    delete without.rejected;
     expect(loadInstagram(without).rejected).toEqual([]);
     const f = copy();
     f.rejected = [{ ...turnedDown, slug: 'no-such-team' }];
