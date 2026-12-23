@@ -1916,6 +1916,22 @@
       "name": "Sophie Giles",
       "careerId": "iv9e7vf66o544",
       "basis": "One player. \"Sophie Giles\": soccer 26-27 varsity grade 12 (The King's Academy's list put together by this site, from the team's Hudl page, #5, class of 2027). \"Sophia Giles\": volleyball 25-26 and 26-27 varsity #5 grade 12 (MaxPreps rosters). Same school and class; Hudl's list of the volleyball team has #5 under both spellings, and Sophie Giles' own SportsRecruits page (class of 2027, The King's Academy) says that in high school she plays volleyball and soccer. Decided 2026-12-22."
+    },
+    {
+      "sport": "soccer",
+      "team": "saint-francis",
+      "name": "Ella Connaghan",
+      "isName": "Ella Connaghan",
+      "isSport": "field-hockey",
+      "basis": "One player in two sports. \"Ella Connaghan\": soccer 26-27 jv #3 grade 10 (school's JV list). \"Ella Connaghan\": field-hockey 26-27 jv #22 grade 10 (school's JV list). Same school and class, both of the school's roster pages give Hillview as her earlier school, and no other player of either team has the name. Decided 2026-12-22."
+    },
+    {
+      "sport": "soccer",
+      "team": "saint-francis",
+      "name": "Caitlin O'Brien",
+      "isName": "Caitlin O' Brien",
+      "isSport": "field-hockey",
+      "basis": "One player in two sports. \"Caitlin O'Brien\": soccer 26-27 jv #13 grade 10 (school's JV list). \"Caitlin O' Brien\": field-hockey 26-27 jv #21 grade 10 (school's JV list). Same school and class, both of the school's roster pages give St. Christopher as her earlier school, and no other player of either team has the name. Decided 2026-12-22."
     }
   ],
   "rowSplits": [
@@ -2187,6 +2203,13 @@
       "name": "Zirui Walter LU",
       "official": "Walter Lu",
       "basis": "MaxPreps' freshman roster writes \"Walter (Zirui) Lu\"; the school's freshman list writes the given name first and the last name in capitals (\"Zirui Walter LU\"). Decided 2026-12-22."
+    },
+    {
+      "sport": "soccer",
+      "team": "saint-francis",
+      "name": "Caitlin O'Brien",
+      "official": "Caitlin O'Brien",
+      "basis": "The school's JV soccer page writes \"O'Brien\"; its JV field hockey page's \"O' Brien\" has a stray space. Decided 2026-12-22."
     }
   ]
 }

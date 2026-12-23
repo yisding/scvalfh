@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 244,
-    "clubOnly": 5326,
-    "multiSeason": 1857,
-    "multiSport": 215,
-    "nameOnly": 1256,
-    "observations": 36670,
-    "players": 17686,
+    "clubOnly": 5352,
+    "multiSeason": 1878,
+    "multiSport": 217,
+    "nameOnly": 1272,
+    "observations": 36755,
+    "players": 17728,
     "review": 111,
     "stintConflicts": 240,
-    "stints": 20838,
+    "stints": 20903,
     "withCareer": 11104
   },
   "notes": [
@@ -23999,6 +23999,55 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p05eee2f8a5",
+      "identifiers": [
+        {
+          "club": "kalani-volleyball",
+          "kind": "club-roster",
+          "name": "virginiaharvey",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Virginia Harvey",
+      "nameParts": {
+        "first": "Virginia",
+        "last": "Harvey",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Virginia Harvey"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "2",
+          "level": "club",
+          "name": "Virginia Harvey",
+          "observations": [
+            {
+              "jersey": "2",
+              "lastName": "Harvey",
+              "name": "Virginia Harvey",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p05f5ee72fd",
       "identifiers": [
         {
@@ -28772,6 +28821,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "club-solano-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p071d704fad",
+      "identifiers": [
+        {
+          "club": "x-team-volleyball",
+          "kind": "club-roster",
+          "name": "mayadargell",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Maya Dargell",
+      "nameParts": {
+        "first": "Maya",
+        "last": "Dargell",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Maya Dargell"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "15",
+          "level": "club",
+          "name": "Maya Dargell",
+          "observations": [
+            {
+              "jersey": "15",
+              "lastName": "Dargell",
+              "name": "Maya Dargell",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
         }
       ]
     },
@@ -57510,6 +57608,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "x-team-volleyball"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "31",
+          "level": "club",
+          "name": "Hailey Lai",
+          "observations": [
+            {
+              "jersey": "31",
+              "lastName": "Lai",
+              "name": "Hailey Lai",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
         }
       ]
     },
@@ -67986,6 +68106,55 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p1013616288",
+      "identifiers": [
+        {
+          "club": "rage-volleyball-club",
+          "kind": "club-roster",
+          "name": "sheahardcastle",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Shea Hardcastle",
+      "nameParts": {
+        "first": "Shea",
+        "last": "Hardcastle",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Shea Hardcastle"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "15",
+          "level": "club",
+          "name": "Shea Hardcastle",
+          "observations": [
+            {
+              "jersey": "15",
+              "lastName": "Hardcastle",
+              "name": "Shea Hardcastle",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273247/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p1014ffafc2",
       "identifiers": [
         {
@@ -71001,6 +71170,55 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "marshall-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p10f19dc285",
+      "identifiers": [
+        {
+          "club": "x-team-volleyball",
+          "kind": "club-roster",
+          "name": "samanthalui",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Samantha Lui",
+      "nameParts": {
+        "first": "Samantha",
+        "last": "Lui",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Samantha Lui"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "9",
+          "level": "club",
+          "name": "Samantha Lui",
+          "observations": [
+            {
+              "jersey": "9",
+              "lastName": "Lui",
+              "name": "Samantha Lui",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
         }
       ]
     },
@@ -87939,13 +88157,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 12,
-          "height": null,
+          "height": "5'5\"",
           "jersey": "25",
           "level": "varsity",
           "name": "Sophie Dettling",
           "observations": [
             {
               "grade": 12,
+              "height": "5'5\"",
               "jersey": "25",
               "lastName": "Dettling",
               "name": "Sophie Dettling",
@@ -87953,7 +88172,7 @@
                 "GK"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2027,
@@ -87984,6 +88203,11 @@
               "kind": "topdrawersoccer",
               "src": "profile",
               "url": "https://www.topdrawersoccer.com/club-player-profile/sophie-dettling/pid-166387"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23392115"
             }
           ],
           "positions": [
@@ -107282,6 +107506,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 11,
           "height": null,
           "jersey": "10",
@@ -116349,6 +116574,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "95",
+          "level": "club",
+          "name": "Siliana Faataualofa",
+          "observations": [
+            {
+              "jersey": "95",
+              "lastName": "Faataualofa",
+              "name": "Siliana Faataualofa",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273247/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -120535,6 +120782,55 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1c482cf67d",
+      "identifiers": [
+        {
+          "club": "kalani-volleyball",
+          "kind": "club-roster",
+          "name": "charlottesteinbauer",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Charlotte Steinbauer",
+      "nameParts": {
+        "first": "Charlotte",
+        "last": "Steinbauer",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Charlotte Steinbauer"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "3",
+          "level": "club",
+          "name": "Charlotte Steinbauer",
+          "observations": [
+            {
+              "jersey": "3",
+              "lastName": "Steinbauer",
+              "name": "Charlotte Steinbauer",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2031,
       "classOfConflicts": [],
       "formerIds": [],
@@ -123915,6 +124211,28 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "11",
+          "level": "club",
+          "name": "Alexa Yepez",
+          "observations": [
+            {
+              "jersey": "11",
+              "lastName": "Yepez",
+              "name": "Alexa Yepez",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273245/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
         }
@@ -149319,6 +149637,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "51",
+          "level": "club",
+          "name": "Hope Carson",
+          "observations": [
+            {
+              "jersey": "51",
+              "lastName": "Carson",
+              "name": "Hope Carson",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273247/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -152418,6 +152758,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "red-rock-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p23c9a2d64e",
+      "identifiers": [
+        {
+          "club": "kalani-volleyball",
+          "kind": "club-roster",
+          "name": "islafay",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Isla Fay",
+      "nameParts": {
+        "first": "Isla",
+        "last": "Fay",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isla Fay"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "4",
+          "level": "club",
+          "name": "Isla Fay",
+          "observations": [
+            {
+              "jersey": "4",
+              "lastName": "Fay",
+              "name": "Isla Fay",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
         }
       ]
     },
@@ -167476,6 +167865,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2707337116",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "samanthacorrea",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Samantha Correa",
+      "nameParts": {
+        "first": "Samantha",
+        "last": "Correa",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Samantha Correa"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'6\"",
+          "jersey": "1",
+          "level": "jv",
+          "name": "Samantha Correa",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'6\"",
+              "jersey": "1",
+              "name": "Samantha Correa",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -181944,6 +182388,55 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2a889d76cf",
+      "identifiers": [
+        {
+          "club": "rage-volleyball-club",
+          "kind": "club-roster",
+          "name": "anistonhunt",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Aniston Hunt",
+      "nameParts": {
+        "first": "Aniston",
+        "last": "Hunt",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Aniston Hunt"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "3",
+          "level": "club",
+          "name": "Aniston Hunt",
+          "observations": [
+            {
+              "jersey": "3",
+              "lastName": "Hunt",
+              "name": "Aniston Hunt",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273247/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -183303,13 +183796,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 9,
-          "height": null,
+          "height": "5'4\"",
           "jersey": "18",
           "level": "varsity",
           "name": "Cho Morales",
           "observations": [
             {
               "grade": 9,
+              "height": "5'4\"",
               "jersey": "18",
               "lastName": "Morales",
               "name": "Cho Morales",
@@ -183317,7 +183811,7 @@
                 "FWD"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             }
           ],
           "positions": [
@@ -192640,6 +193134,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "imua-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2d101db3cc",
+      "identifiers": [
+        {
+          "club": "diablo-valley-volleyball-club",
+          "kind": "club-roster",
+          "name": "evahartvickson",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Eva Hartvickson",
+      "nameParts": {
+        "first": "Eva",
+        "last": "Hartvickson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Eva Hartvickson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "99",
+          "level": "club",
+          "name": "Eva Hartvickson",
+          "observations": [
+            {
+              "jersey": "99",
+              "lastName": "Hartvickson",
+              "name": "Eva Hartvickson",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273731/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "diablo-valley-volleyball-club"
         }
       ]
     },
@@ -205481,6 +206024,55 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p2ff214a04d",
+      "identifiers": [
+        {
+          "club": "rage-volleyball-club",
+          "kind": "club-roster",
+          "name": "mileycardoso",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Miley Cardoso",
+      "nameParts": {
+        "first": "Miley",
+        "last": "Cardoso",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Miley Cardoso"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "7",
+          "level": "club",
+          "name": "Miley Cardoso",
+          "observations": [
+            {
+              "jersey": "7",
+              "lastName": "Cardoso",
+              "name": "Miley Cardoso",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273245/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p2ff42112db",
       "identifiers": [
         {
@@ -212957,6 +213549,28 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "5",
+          "level": "club",
+          "name": "Emma Brim",
+          "observations": [
+            {
+              "jersey": "5",
+              "lastName": "Brim",
+              "name": "Emma Brim",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273247/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
         }
@@ -221827,6 +222441,73 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p33b0b0d447",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "calimartire",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Cali Martire",
+      "nameParts": {
+        "first": "Cali",
+        "last": "Martire",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Cali Martire"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'7\"",
+          "jersey": "11",
+          "level": "jv",
+          "name": "Cali Martire",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'7\"",
+              "jersey": "11",
+              "name": "Cali Martire",
+              "positions": [
+                "FWD"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-school24/calista-martire4"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25566595"
+            }
+          ],
+          "positions": [
+            "FWD"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -221909,13 +222590,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": null,
+          "height": "5'2\"",
           "jersey": "20",
           "level": "varsity",
           "name": "Amanda Au",
           "observations": [
             {
               "grade": 11,
+              "height": "5'2\"",
               "jersey": "20",
               "lastName": "Au",
               "name": "Amanda Au",
@@ -221923,7 +222605,7 @@
                 "MID"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2028,
@@ -233346,6 +234028,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "24",
+          "level": "club",
+          "name": "Dylan Pereira",
+          "observations": [
+            {
+              "jersey": "24",
+              "lastName": "Pereira",
+              "name": "Dylan Pereira",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273245/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -240617,6 +241321,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "5",
+          "level": "club",
+          "name": "Ashley Prakash",
+          "observations": [
+            {
+              "jersey": "5",
+              "lastName": "Prakash",
+              "name": "Ashley Prakash",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273245/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -247696,6 +248422,12 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/32077462"
             }
           ],
           "positions": [
@@ -258692,6 +259424,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3c3f7207dd",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "emiliasmith",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Emilia Smith",
+      "nameParts": {
+        "first": "Emilia",
+        "last": "Smith",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Emilia Smith"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'3\"",
+          "jersey": "17",
+          "level": "jv",
+          "name": "Emilia Smith",
+          "observations": [
+            {
+              "grade": 9,
+              "height": "5'3\"",
+              "jersey": "17",
+              "name": "Emilia Smith",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -259206,7 +259993,12 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "spelling",
+          "name": "Caitlin O' Brien"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -259217,16 +260009,23 @@
           "name": "caitlinobrien",
           "sport": "field-hockey",
           "team": "saint-francis"
+        },
+        {
+          "kind": "name",
+          "name": "caitlinobrien",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ],
-      "name": "Caitlin O' Brien",
+      "name": "Caitlin O'Brien",
       "nameParts": {
         "first": "Caitlin",
-        "last": "Brien",
-        "middle": "O'",
+        "last": "O'Brien",
+        "middle": null,
         "nickname": null
       },
       "names": [
+        "Caitlin O'Brien",
         "Caitlin O' Brien"
       ],
       "stints": [
@@ -259256,6 +260055,34 @@
           ],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "saint-francis"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'6\"",
+          "jersey": "13",
+          "level": "jv",
+          "name": "Caitlin O'Brien",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'6\"",
+              "jersey": "13",
+              "name": "Caitlin O'Brien",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "saint-francis"
         }
       ]
@@ -261279,13 +262106,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 9,
-          "height": null,
+          "height": "5'8\"",
           "jersey": "15",
           "level": "varsity",
           "name": "Sophie Stewart",
           "observations": [
             {
               "grade": 9,
+              "height": "5'8\"",
               "jersey": "15",
               "lastName": "Stewart",
               "name": "Sophie Stewart",
@@ -261293,7 +262121,7 @@
                 "DEF"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2030,
@@ -278815,6 +279643,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "2",
+          "level": "club",
+          "name": "Kennedy Everhart",
+          "observations": [
+            {
+              "jersey": "2",
+              "lastName": "Everhart",
+              "name": "Kennedy Everhart",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273247/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -287928,6 +288778,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "vision-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p430915b071",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "milazanghi",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Mila Zanghi",
+      "nameParts": {
+        "first": "Mila",
+        "last": "Zanghi",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Mila Zanghi"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'7\"",
+          "jersey": "2",
+          "level": "jv",
+          "name": "Mila Zanghi",
+          "observations": [
+            {
+              "grade": 9,
+              "height": "5'7\"",
+              "jersey": "2",
+              "name": "Mila Zanghi",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -318583,6 +319488,55 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p49e1a8dfc3",
+      "identifiers": [
+        {
+          "club": "rage-volleyball-club",
+          "kind": "club-roster",
+          "name": "emeryvisaraga",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Emery Visaraga",
+      "nameParts": {
+        "first": "Emery",
+        "last": "Visaraga",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Emery Visaraga"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "4",
+          "level": "club",
+          "name": "Emery Visaraga",
+          "observations": [
+            {
+              "jersey": "4",
+              "lastName": "Visaraga",
+              "name": "Emery Visaraga",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273245/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -322947,13 +323901,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 12,
-          "height": null,
+          "height": "5'3\"",
           "jersey": "2",
           "level": "varsity",
           "name": "Mehr Khera",
           "observations": [
             {
               "grade": 12,
+              "height": "5'3\"",
               "jersey": "2",
               "lastName": "Khera",
               "name": "Mehr Khera",
@@ -322961,7 +323916,7 @@
                 "DEF"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2027,
@@ -322992,6 +323947,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21672544"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/mehr_khera"
             }
           ],
           "positions": [
@@ -338032,13 +338993,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 9,
-          "height": null,
+          "height": "5'3\"",
           "jersey": "13",
           "level": "varsity",
           "name": "Kenzie Washington",
           "observations": [
             {
               "grade": 9,
+              "height": "5'3\"",
               "jersey": "13",
               "lastName": "Washington",
               "name": "Kenzie Washington",
@@ -338046,7 +339008,7 @@
                 "MID"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2030,
@@ -338409,6 +339371,55 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "saratoga"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p4eddd7c8b5",
+      "identifiers": [
+        {
+          "club": "x-team-volleyball",
+          "kind": "club-roster",
+          "name": "remimuraoka",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Remi Muraoka",
+      "nameParts": {
+        "first": "Remi",
+        "last": "Muraoka",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Remi Muraoka"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "13",
+          "level": "club",
+          "name": "Remi Muraoka",
+          "observations": [
+            {
+              "jersey": "13",
+              "lastName": "Muraoka",
+              "name": "Remi Muraoka",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
         }
       ]
     },
@@ -356771,6 +357782,79 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p535f8acc0e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "juneloera",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "June Loera",
+      "nameParts": {
+        "first": "June",
+        "last": "Loera",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "June Loera"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'3\"",
+          "jersey": "20",
+          "level": "jv",
+          "name": "June Loera",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'3\"",
+              "jersey": "20",
+              "name": "June Loera",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/saint-francis-high-school/june-loera2"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-track-recruiting/california/mountain-view/saint-francis-high-school/june-loera4"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27615781"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -362306,13 +363390,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": null,
+          "height": "5'6\"",
           "jersey": "14",
           "level": "varsity",
           "name": "Kaylie Giusti",
           "observations": [
             {
               "grade": 11,
+              "height": "5'6\"",
               "jersey": "14",
               "lastName": "Giusti",
               "name": "Kaylie Giusti",
@@ -362320,7 +363405,7 @@
                 "MID"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2028,
@@ -369534,13 +370619,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 9,
-          "height": null,
+          "height": "5'6\"",
           "jersey": "16",
           "level": "varsity",
           "name": "Kyla Cumby",
           "observations": [
             {
               "grade": 9,
+              "height": "5'6\"",
               "jersey": "16",
               "lastName": "Cumby",
               "name": "Kyla Cumby",
@@ -369548,7 +370634,7 @@
                 "FWD"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2030,
@@ -388427,6 +389513,55 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5ad878ccba",
+      "identifiers": [
+        {
+          "club": "x-team-volleyball",
+          "kind": "club-roster",
+          "name": "haileytoatelegese",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Hailey Toatelegese",
+      "nameParts": {
+        "first": "Hailey",
+        "last": "Toatelegese",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Hailey Toatelegese"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "7",
+          "level": "club",
+          "name": "Hailey Toatelegese",
+          "observations": [
+            {
+              "jersey": "7",
+              "lastName": "Toatelegese",
+              "name": "Hailey Toatelegese",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -393062,6 +394197,28 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "31",
+          "level": "club",
+          "name": "Mary Ustach",
+          "observations": [
+            {
+              "jersey": "31",
+              "lastName": "Ustach",
+              "name": "Mary Ustach",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273247/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
         }
@@ -405989,6 +407146,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "mountain-view-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5ee88446cd",
+      "identifiers": [
+        {
+          "club": "rage-volleyball-club",
+          "kind": "club-roster",
+          "name": "reeseahlem",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Reese Ahlem",
+      "nameParts": {
+        "first": "Reese",
+        "last": "Ahlem",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Reese Ahlem"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "11",
+          "level": "club",
+          "name": "Reese Ahlem",
+          "observations": [
+            {
+              "jersey": "11",
+              "lastName": "Ahlem",
+              "name": "Reese Ahlem",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273247/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -423600,6 +424806,11 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961854"
             }
           ],
           "positions": [
@@ -430309,6 +431520,61 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "university-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p64c852c6ca",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "mollymcginn",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Molly McGinn",
+      "nameParts": {
+        "first": "Molly",
+        "last": "McGinn",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Molly McGinn"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'2\"",
+          "jersey": "24",
+          "level": "jv",
+          "name": "Molly McGinn",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'2\"",
+              "jersey": "24",
+              "name": "Molly McGinn",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -477171,6 +478437,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "kalani-volleyball"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "1",
+          "level": "club",
+          "name": "Peniane Lelea",
+          "observations": [
+            {
+              "jersey": "1",
+              "lastName": "Lelea",
+              "name": "Peniane Lelea",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
         }
       ]
     },
@@ -500280,6 +501568,55 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "oakwood"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p7566c5e811",
+      "identifiers": [
+        {
+          "club": "kalani-volleyball",
+          "kind": "club-roster",
+          "name": "isabelmoellering",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Isabel Moellering",
+      "nameParts": {
+        "first": "Isabel",
+        "last": "Moellering",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isabel Moellering"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "9",
+          "level": "club",
+          "name": "Isabel Moellering",
+          "observations": [
+            {
+              "jersey": "9",
+              "lastName": "Moellering",
+              "name": "Isabel Moellering",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
         }
       ]
     },
@@ -529993,13 +531330,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": null,
+          "height": "6'0\"",
           "jersey": "1",
           "level": "varsity",
           "name": "Anneliese Braun",
           "observations": [
             {
               "grade": 11,
+              "height": "6'0\"",
               "jersey": "1",
               "lastName": "Braun",
               "name": "Anneliese Braun",
@@ -530007,7 +531345,7 @@
                 "GK"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2028,
@@ -530032,6 +531370,12 @@
               "kind": "topdrawersoccer",
               "src": "profile",
               "url": "https://www.topdrawersoccer.com/club-player-profile/anneliese-braun/pid-171333"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/anneliese_braun"
             }
           ],
           "positions": [
@@ -538875,6 +540219,55 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p7f19ce4e77",
+      "identifiers": [
+        {
+          "club": "kalani-volleyball",
+          "kind": "club-roster",
+          "name": "dariahmartin",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Dariah Martin",
+      "nameParts": {
+        "first": "Dariah",
+        "last": "Martin",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Dariah Martin"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "18",
+          "level": "club",
+          "name": "Dariah Martin",
+          "observations": [
+            {
+              "jersey": "18",
+              "lastName": "Martin",
+              "name": "Dariah Martin",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p7f1b9d5836",
       "identifiers": [
         {
@@ -539012,6 +540405,18 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/ava_kalbali"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26954236"
             }
           ],
           "positions": [
@@ -544103,6 +545508,55 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p80330f5745",
+      "identifiers": [
+        {
+          "club": "kalani-volleyball",
+          "kind": "club-roster",
+          "name": "madwoahutchful",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Madwoa Hutchful",
+      "nameParts": {
+        "first": "Madwoa",
+        "last": "Hutchful",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Madwoa Hutchful"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "12",
+          "level": "club",
+          "name": "Madwoa Hutchful",
+          "observations": [
+            {
+              "jersey": "12",
+              "lastName": "Hutchful",
+              "name": "Madwoa Hutchful",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -548146,13 +549600,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": null,
+          "height": "5'9\"",
           "jersey": "5",
           "level": "varsity",
           "name": "Tori Williams",
           "observations": [
             {
               "grade": 11,
+              "height": "5'9\"",
               "jersey": "5",
               "lastName": "Williams",
               "name": "Tori Williams",
@@ -548160,7 +549615,7 @@
                 "DEF"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2028,
@@ -577406,13 +578861,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": null,
+          "height": "5'4\"",
           "jersey": "9",
           "level": "varsity",
           "name": "Maya Meltz",
           "observations": [
             {
               "grade": 11,
+              "height": "5'4\"",
               "jersey": "9",
               "lastName": "Meltz",
               "name": "Maya Meltz",
@@ -577420,7 +578876,7 @@
                 "FWD"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2028,
@@ -577433,6 +578889,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/maya-meltz/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/maya_meltz"
             }
           ],
           "positions": [
@@ -577856,13 +579318,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 10,
-          "height": null,
+          "height": "5'4\"",
           "jersey": "4",
           "level": "varsity",
           "name": "Makena Mercer",
           "observations": [
             {
               "grade": 10,
+              "height": "5'4\"",
               "jersey": "4",
               "lastName": "Mercer",
               "name": "Makena Mercer",
@@ -577870,7 +579333,7 @@
                 "DEF"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2029,
@@ -604777,6 +606240,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "4",
+          "level": "club",
+          "name": "Erin Chunn",
+          "observations": [
+            {
+              "jersey": "4",
+              "lastName": "Chunn",
+              "name": "Erin Chunn",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273247/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -610775,6 +612260,28 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "7",
+          "level": "club",
+          "name": "Iris Chen",
+          "observations": [
+            {
+              "jersey": "7",
+              "lastName": "Chen",
+              "name": "Iris Chen",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "volleyball",
           "team": "kalani-volleyball"
         }
@@ -650482,6 +651989,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9941f2b5aa",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "meredyvathana",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Meredy Vathana",
+      "nameParts": {
+        "first": "Meredy",
+        "last": "Vathana",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Meredy Vathana"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'3\"",
+          "jersey": "10",
+          "level": "jv",
+          "name": "Meredy Vathana",
+          "observations": [
+            {
+              "grade": 9,
+              "height": "5'3\"",
+              "jersey": "10",
+              "name": "Meredy Vathana",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -669696,13 +671258,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": null,
+          "height": "5'9\"",
           "jersey": "12",
           "level": "varsity",
           "name": "Sophia Malloy",
           "observations": [
             {
               "grade": 11,
+              "height": "5'9\"",
               "jersey": "12",
               "lastName": "Malloy",
               "name": "Sophia Malloy",
@@ -669710,7 +671273,7 @@
                 "GK"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2028,
@@ -669729,6 +671292,12 @@
               "kind": "soccerwire",
               "src": "profile",
               "url": "https://www.soccerwire.com/player/sophia-malloy/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/sophia_malloy"
             }
           ],
           "positions": [
@@ -674505,6 +676074,61 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "westmoor"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9f95edbeb1",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "laurentrombatore",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Lauren Trombatore",
+      "nameParts": {
+        "first": "Lauren",
+        "last": "Trombatore",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Lauren Trombatore"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'4\"",
+          "jersey": "9",
+          "level": "jv",
+          "name": "Lauren Trombatore",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'4\"",
+              "jersey": "9",
+              "name": "Lauren Trombatore",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -680598,6 +682222,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "1",
+          "level": "club",
+          "name": "Teairra Kenner",
+          "observations": [
+            {
+              "jersey": "1",
+              "lastName": "Kenner",
+              "name": "Teairra Kenner",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273245/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -683565,6 +685211,12 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24154609"
             }
           ],
           "positions": [
@@ -689911,6 +691563,55 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "menlo"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa35cce651b",
+      "identifiers": [
+        {
+          "club": "x-team-volleyball",
+          "kind": "club-roster",
+          "name": "alexischoi",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Alexis Choi",
+      "nameParts": {
+        "first": "Alexis",
+        "last": "Choi",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Alexis Choi"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "21",
+          "level": "club",
+          "name": "Alexis Choi",
+          "observations": [
+            {
+              "jersey": "21",
+              "lastName": "Choi",
+              "name": "Alexis Choi",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
         }
       ]
     },
@@ -709104,6 +710805,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "x-team-volleyball"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "10",
+          "level": "club",
+          "name": "Kristyn Lee",
+          "observations": [
+            {
+              "jersey": "10",
+              "lastName": "Lee",
+              "name": "Kristyn Lee",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
         }
       ]
     },
@@ -711261,6 +712984,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "22",
+          "level": "club",
+          "name": "Ella McCain",
+          "observations": [
+            {
+              "jersey": "22",
+              "lastName": "McCain",
+              "name": "Ella McCain",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273245/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -711690,13 +713435,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 12,
-          "height": null,
+          "height": "5'5\"",
           "jersey": "7",
           "level": "varsity",
           "name": "Emmy Salita",
           "observations": [
             {
               "grade": 12,
+              "height": "5'5\"",
               "jersey": "7",
               "lastName": "Salita",
               "name": "Emmy Salita",
@@ -711704,7 +713450,7 @@
                 "FWD"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2027,
@@ -717359,6 +719105,28 @@
               "name": "Sophie Hambali",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/246010/roster"
+            }
+          ],
+          "positions": [],
+          "season": "25-26",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "83",
+          "level": "club",
+          "name": "Sophie Hambali",
+          "observations": [
+            {
+              "jersey": "83",
+              "lastName": "Hambali",
+              "name": "Sophie Hambali",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
             },
             {
               "classOf": 2029,
@@ -717374,7 +719142,7 @@
             }
           ],
           "positions": [],
-          "season": "25-26",
+          "season": "26-27",
           "sport": "volleyball",
           "team": "x-team-volleyball"
         }
@@ -720588,6 +722356,61 @@
           "season": "25-26",
           "sport": "basketball",
           "team": "san-jose"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pab067e9065",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "rebekahmalloy",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Rebekah Malloy",
+      "nameParts": {
+        "first": "Rebekah",
+        "last": "Malloy",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Rebekah Malloy"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'4\"",
+          "jersey": "15",
+          "level": "jv",
+          "name": "Rebekah Malloy",
+          "observations": [
+            {
+              "grade": 9,
+              "height": "5'4\"",
+              "jersey": "15",
+              "name": "Rebekah Malloy",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -726763,6 +728586,28 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "18",
+          "level": "club",
+          "name": "Olivia Piazza",
+          "observations": [
+            {
+              "jersey": "18",
+              "lastName": "Piazza",
+              "name": "Olivia Piazza",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273247/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
         }
@@ -733755,6 +735600,28 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "12",
+          "level": "club",
+          "name": "Kassandra Ponce",
+          "observations": [
+            {
+              "jersey": "12",
+              "lastName": "Ponce",
+              "name": "Kassandra Ponce",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273247/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
         }
@@ -741595,6 +743462,67 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pafac3093f3",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "alexistrenh",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Alexis Trenh",
+      "nameParts": {
+        "first": "Alexis",
+        "last": "Trenh",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Alexis Trenh"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'4\"",
+          "jersey": "14",
+          "level": "jv",
+          "name": "Alexis Trenh",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'4\"",
+              "jersey": "14",
+              "name": "Alexis Trenh",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/saint-francis-high-school/alexis-trenh"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -744839,6 +746767,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "kalani-volleyball"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "6",
+          "level": "club",
+          "name": "Natalie Orille",
+          "observations": [
+            {
+              "jersey": "6",
+              "lastName": "Orille",
+              "name": "Natalie Orille",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
         }
       ]
     },
@@ -747757,13 +749707,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 10,
-          "height": null,
+          "height": "5'7\"",
           "jersey": "11",
           "level": "varsity",
           "name": "Caroline Mortimore",
           "observations": [
             {
               "grade": 10,
+              "height": "5'7\"",
               "jersey": "11",
               "lastName": "Mortimore",
               "name": "Caroline Mortimore",
@@ -747771,7 +749722,7 @@
                 "FWD"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2029,
@@ -767166,6 +769117,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "x-team-volleyball"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "27",
+          "level": "club",
+          "name": "Marybelle Lobo",
+          "observations": [
+            {
+              "jersey": "27",
+              "lastName": "Lobo",
+              "name": "Marybelle Lobo",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
         }
       ]
     },
@@ -769393,6 +771366,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb6fe34858e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "elliemejias",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Ellie Mejias",
+      "nameParts": {
+        "first": "Ellie",
+        "last": "Mejias",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ellie Mejias"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'2\"",
+          "jersey": "4",
+          "level": "jv",
+          "name": "Ellie Mejias",
+          "observations": [
+            {
+              "grade": 9,
+              "height": "5'2\"",
+              "jersey": "4",
+              "name": "Ellie Mejias",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -776055,13 +778083,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 10,
-          "height": null,
+          "height": "5'4\"",
           "jersey": "17",
           "level": "varsity",
           "name": "Sloane Guido",
           "observations": [
             {
               "grade": 10,
+              "height": "5'4\"",
               "jersey": "17",
               "lastName": "Guido",
               "name": "Sloane Guido",
@@ -776069,7 +778098,7 @@
                 "FWD"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             }
           ],
           "positions": [
@@ -780652,6 +782681,12 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/32077463"
             }
           ],
           "positions": [
@@ -784859,6 +786894,55 @@
       ]
     },
     {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pba7355e65b",
+      "identifiers": [
+        {
+          "club": "x-team-volleyball",
+          "kind": "club-roster",
+          "name": "natchakhachondechakul",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Natcha Khachondechakul",
+      "nameParts": {
+        "first": "Natcha",
+        "last": "Khachondechakul",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Natcha Khachondechakul"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "1",
+          "level": "club",
+          "name": "Natcha Khachondechakul",
+          "observations": [
+            {
+              "jersey": "1",
+              "lastName": "Khachondechakul",
+              "name": "Natcha Khachondechakul",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
+        }
+      ]
+    },
+    {
       "aliases": [
         {
           "kind": "nickname",
@@ -786008,6 +788092,55 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "la-jolla-country-day"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pbac35f1038",
+      "identifiers": [
+        {
+          "club": "rage-volleyball-club",
+          "kind": "club-roster",
+          "name": "islahinchey",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Isla Hinchey",
+      "nameParts": {
+        "first": "Isla",
+        "last": "Hinchey",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isla Hinchey"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "6",
+          "level": "club",
+          "name": "Isla Hinchey",
+          "observations": [
+            {
+              "jersey": "6",
+              "lastName": "Hinchey",
+              "name": "Isla Hinchey",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273245/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -824917,6 +827050,67 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc44a5921b5",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "colbydraeger",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Colby Draeger",
+      "nameParts": {
+        "first": "Colby",
+        "last": "Draeger",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Colby Draeger"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'3\"",
+          "jersey": "12",
+          "level": "jv",
+          "name": "Colby Draeger",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'3\"",
+              "jersey": "12",
+              "name": "Colby Draeger",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27831773"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -830653,6 +832847,55 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pc61e895071",
+      "identifiers": [
+        {
+          "club": "rage-volleyball-club",
+          "kind": "club-roster",
+          "name": "isabellachavez",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Isabella Chavez",
+      "nameParts": {
+        "first": "Isabella",
+        "last": "Chavez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isabella Chavez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "21",
+          "level": "club",
+          "name": "Isabella Chavez",
+          "observations": [
+            {
+              "jersey": "21",
+              "lastName": "Chavez",
+              "name": "Isabella Chavez",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273245/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pc62200d570",
       "identifiers": [
         {
@@ -835816,6 +838059,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc75c5ad99d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "lilymeltz",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Lily Meltz",
+      "nameParts": {
+        "first": "Lily",
+        "last": "Meltz",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Lily Meltz"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'5\"",
+          "jersey": "8",
+          "level": "jv",
+          "name": "Lily Meltz",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'5\"",
+              "jersey": "8",
+              "name": "Lily Meltz",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -837214,6 +839512,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "golden-state-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc7be871700",
+      "identifiers": [
+        {
+          "club": "x-team-volleyball",
+          "kind": "club-roster",
+          "name": "sheriselai",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Sherise Lai",
+      "nameParts": {
+        "first": "Sherise",
+        "last": "Lai",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sherise Lai"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "11",
+          "level": "club",
+          "name": "Sherise Lai",
+          "observations": [
+            {
+              "jersey": "11",
+              "lastName": "Lai",
+              "name": "Sherise Lai",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
         }
       ]
     },
@@ -847343,6 +849690,61 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "ica-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pca87782034",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "gabibasterra",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Gabi Basterra",
+      "nameParts": {
+        "first": "Gabi",
+        "last": "Basterra",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Gabi Basterra"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'5\"",
+          "jersey": "7",
+          "level": "jv",
+          "name": "Gabi Basterra",
+          "observations": [
+            {
+              "grade": 9,
+              "height": "5'5\"",
+              "jersey": "7",
+              "name": "Gabi Basterra",
+              "positions": [
+                "FWD"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "FWD"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -874545,13 +876947,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 12,
-          "height": null,
+          "height": "5'1\"",
           "jersey": "6",
           "level": "varsity",
           "name": "Sophie McCarthy",
           "observations": [
             {
               "grade": 12,
+              "height": "5'1\"",
               "jersey": "6",
               "lastName": "McCarthy",
               "name": "Sophie McCarthy",
@@ -874559,7 +876962,7 @@
                 "MID"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2027,
@@ -874572,6 +876975,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/25415185"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/sophie-mccarthy/"
             }
           ],
           "positions": [
@@ -885679,6 +888088,12 @@
           "name": "ellaconnaghan",
           "sport": "field-hockey",
           "team": "saint-francis"
+        },
+        {
+          "kind": "name",
+          "name": "ellaconnaghan",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ],
       "name": "Ella Connaghan",
@@ -885717,6 +888132,34 @@
           ],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "saint-francis"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'7\"",
+          "jersey": "3",
+          "level": "jv",
+          "name": "Ella Connaghan",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'7\"",
+              "jersey": "3",
+              "name": "Ella Connaghan",
+              "positions": [
+                "FWD"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "FWD"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "saint-francis"
         }
       ]
@@ -892655,6 +895098,55 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "pacific-collegiate"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd54c913fa0",
+      "identifiers": [
+        {
+          "club": "kalani-volleyball",
+          "kind": "club-roster",
+          "name": "danitymarquez",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Danity Marquez",
+      "nameParts": {
+        "first": "Danity",
+        "last": "Marquez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Danity Marquez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "8",
+          "level": "club",
+          "name": "Danity Marquez",
+          "observations": [
+            {
+              "jersey": "8",
+              "lastName": "Marquez",
+              "name": "Danity Marquez",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
         }
       ]
     },
@@ -901301,6 +903793,55 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "oconnell"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd778e7a78a",
+      "identifiers": [
+        {
+          "club": "rage-volleyball-club",
+          "kind": "club-roster",
+          "name": "amyngo",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Amy Ngo",
+      "nameParts": {
+        "first": "Amy",
+        "last": "Ngo",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Amy Ngo"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "3",
+          "level": "club",
+          "name": "Amy Ngo",
+          "observations": [
+            {
+              "jersey": "3",
+              "lastName": "Ngo",
+              "name": "Amy Ngo",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273245/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -927365,6 +929906,28 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "14",
+          "level": "club",
+          "name": "Esme Davis",
+          "observations": [
+            {
+              "jersey": "14",
+              "lastName": "Davis",
+              "name": "Esme Davis",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273245/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "rage-volleyball-club"
         }
       ]
     },
@@ -948729,6 +951292,55 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pe3712b6b3b",
+      "identifiers": [
+        {
+          "club": "kalani-volleyball",
+          "kind": "club-roster",
+          "name": "jayabasra",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Jaya Basra",
+      "nameParts": {
+        "first": "Jaya",
+        "last": "Basra",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Jaya Basra"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "5",
+          "level": "club",
+          "name": "Jaya Basra",
+          "observations": [
+            {
+              "jersey": "5",
+              "lastName": "Basra",
+              "name": "Jaya Basra",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -952444,6 +955056,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "absolute-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pe474f4e47c",
+      "identifiers": [
+        {
+          "club": "x-team-volleyball",
+          "kind": "club-roster",
+          "name": "addisonchan",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Addison Chan",
+      "nameParts": {
+        "first": "Addison",
+        "last": "Chan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Addison Chan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "14",
+          "level": "club",
+          "name": "Addison Chan",
+          "observations": [
+            {
+              "jersey": "14",
+              "lastName": "Chan",
+              "name": "Addison Chan",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "x-team-volleyball"
         }
       ]
     },
@@ -978687,6 +981348,67 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "peab8bf2822",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "brynbragg",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Bryn Bragg",
+      "nameParts": {
+        "first": "Bryn",
+        "last": "Bragg",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Bryn Bragg"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'4\"",
+          "jersey": "5",
+          "level": "jv",
+          "name": "Bryn Bragg",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'4\"",
+              "jersey": "5",
+              "name": "Bryn Bragg",
+              "positions": [
+                "FWD"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27608201"
+            }
+          ],
+          "positions": [
+            "FWD"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -1004473,13 +1007195,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 12,
-          "height": null,
+          "height": "5'6\"",
           "jersey": "3",
           "level": "varsity",
           "name": "Kendall Koury",
           "observations": [
             {
               "grade": 12,
+              "height": "5'6\"",
               "jersey": "3",
               "lastName": "Koury",
               "name": "Kendall Koury",
@@ -1004487,7 +1007210,7 @@
                 "DEF"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2027,
@@ -1021254,13 +1023977,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 10,
-          "height": null,
+          "height": "5'4\"",
           "jersey": "23",
           "level": "varsity",
           "name": "Payton Hahn",
           "observations": [
             {
               "grade": 10,
+              "height": "5'4\"",
               "jersey": "23",
               "lastName": "Hahn",
               "name": "Payton Hahn",
@@ -1021268,7 +1023992,7 @@
                 "DEF"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             }
           ],
           "positions": [
@@ -1026794,6 +1029518,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "sf-elite-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf69590fad0",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ciaralee",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Ciara Lee",
+      "nameParts": {
+        "first": "Ciara",
+        "last": "Lee",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ciara Lee"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'5\"",
+          "jersey": "6",
+          "level": "jv",
+          "name": "Ciara Lee",
+          "observations": [
+            {
+              "grade": 10,
+              "height": "5'5\"",
+              "jersey": "6",
+              "name": "Ciara Lee",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-jv-roster",
+              "url": "https://sfhsathletics.com/sports/jv-womens-soccer/roster"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -1032955,13 +1035734,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": null,
+          "height": "5'4\"",
           "jersey": "8",
           "level": "varsity",
           "name": "Lynn Byun",
           "observations": [
             {
               "grade": 11,
+              "height": "5'4\"",
               "jersey": "8",
               "lastName": "Byun",
               "name": "Lynn Byun",
@@ -1032969,7 +1035749,7 @@
                 "MID"
               ],
               "src": "school-roster",
-              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+              "url": "https://sfhsathletics.com/sports/womens-soccer/roster"
             },
             {
               "classOf": 2028,
@@ -1057578,6 +1060358,55 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "galileo"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pfdc98d3448",
+      "identifiers": [
+        {
+          "club": "kalani-volleyball",
+          "kind": "club-roster",
+          "name": "madelinetumale",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Madeline Tumale",
+      "nameParts": {
+        "first": "Madeline",
+        "last": "Tumale",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Madeline Tumale"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "22",
+          "level": "club",
+          "name": "Madeline Tumale",
+          "observations": [
+            {
+              "jersey": "22",
+              "lastName": "Tumale",
+              "name": "Madeline Tumale",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/276133/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "kalani-volleyball"
         }
       ]
     },

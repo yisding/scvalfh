@@ -888,7 +888,8 @@ team's roster while MaxPreps lists nobody, shown under its own note and link ("T
 Marina's athletics site and Newport Harbor's team site since 2026-11-26, and since 2026-11-28 Serra's boys basketball
 and Sacred Heart Cathedral's, Hillsdale's and Scotts Valley's girls soccer, and since 2026-12-05 Saint Francis' girls
 soccer, from the roster graphic its team Instagram posted (21 players with positions; the post's numbers and grades are
-kept in the team's notes, as a listed player has no field for them, and its coaches are the team's), and since 2026-12-15
+kept in the team's notes, as a listed player has no field for them, and its coaches are the team's; since 2026-12-22 the list is
+read from the school's own page instead, 20 players with numbers, grades, positions and heights), and since 2026-12-15
 Santa Cruz', King City's and Castilleja's girls soccer, from the team's own Hudl roster (owner decision that day: a Hudl
 roster is the list while MaxPreps lists nobody where its class years are all current ones, as Hudl copies a roster into
 the next season; 22, 19 and 16 players with numbers, class years read as grades, and positions where given; Castilleja's
@@ -1477,6 +1478,8 @@ lists, four of them two teams each (Bellarmine, Sacred Heart Cathedral, Saint Fr
 roster pages, Home Campus and 5 Star sites (5 Star's level menu loads a roster fragment, `readUrl`), Hillsdale's
 rosters tab, the CIF-CCS roster Mountain View embeds, Branham's Google Doc and the Santa Cruz boosters' page. Girls
 soccer: Sacred Heart Cathedral's and Saint Francis'. The file's notes name the schools looked at that list nobody.
+On 2026-12-22 Saint Francis' site had all three girls soccer rosters: its JV list (18 players) was added to
+`data/soccer/jv-rosters-school-sites.json`, and its freshman list, re-read, was the same 18.
 
 **MaxPreps' freshman roster pages (since 2026-12-15).** `pnpm fetch-rosters --level freshman` reads every registry
 school's MaxPreps freshman roster page (`<freshman team URL>roster/`, read with the freshman season id, lib/season.ts
@@ -1500,8 +1503,9 @@ the list: below varsity no stat line joins to it. A school's two freshman lists 
 API, and the team page shows the list after the JV roster, in the JV roster's section (`components/jv/TeamJvRoster.tsx`,
 `view.level` 'freshman'), under a heading for each of a school's freshman teams where it fields two. Only a school some
 source lists freshman players for has the section. Its rows link a player's own recruiting pages where
-`data/player-accounts.json` has them; no one has searched for freshman players one by one (the 2026-12-22
-round matched whole Hudl and NCSA school lists against them), and the footnote says so.
+`data/player-accounts.json` has them; most freshman players have not been searched for one by one (the 2026-12-22
+round matched whole Hudl and NCSA school lists against them; only Saint Francis' girls soccer freshmen were looked up by
+name, the same day), and the footnote says so.
 
 The pages (`components/freshman/`, built on the JV lists' rows and kept as plain as the level's data). What the two
 levels' lists work out the same way (a list's days, the hub's two windows and its row cap, a team's next game, a
@@ -2962,6 +2966,9 @@ on 2026-11-21:
   read"), so `lib/players/commits.ts` joins it as it does any row, and it shows on her row and on /commits (row id
   `<team>-<playerId>`, as every commitment's is), its class year the sources' one where her list gives no grade; once
   MaxPreps lists the team it follows her MaxPreps row.
+  Since 2026-12-22 (owner's word) the varsity list is the school's own page, sfhsathletics.com, which has 20 of the 21:
+  Kiyomi Yoshimura is on none of the school's three rosters, so what is filed under her, the Texas commitment included,
+  is kept and shown nowhere until a roster lists her.
   /recruiting lists those rows with the rest (commitment, clubs and profiles, as on the team page), and a team page's /recruiting link counts them, so Saint Francis, Marina and Newport Harbor's listed
   players appear there.
 
@@ -3387,7 +3394,7 @@ or more players are found with high probability.
   story has Djacga committed to Harvard. That one junior is Djacga (2025-26 all-league), so Brooke Amirkhan was not on
   last season's varsity and nothing places her on this one: she was taken off the list, and her club tie with her.
   The owner reports she appears to be at Saint Francis this year; she is not on Saint Francis' 21-player varsity
-  list (read 2026-12-05) and its JV has no list, so she is on no tracked roster. Then PrepSoccer (the owner's leads):
+  list (read 2026-12-05) or on the school's varsity, JV or freshman page (read 2026-12-22), so she is on no tracked roster. Then PrepSoccer (the owner's leads):
   its SHP team page lists three players, each on a page she has claimed: Aris Yu, Averie Sui (5'8", F/M, 1974 Newark
   FC) and Zoe Roeder, a freshman (class of 2030, 5'7", D/F, MVLA ECNL), who was added, the page placing her at the
   school though not naming its team; the three pages are linked as PrepSoccer profiles (`player-accounts.json`).
@@ -3713,6 +3720,33 @@ of 2026-12-18 (10 or more players found with high probability). Every page a val
   Silver Creek JV volleyball links still held the ID numbers that had been typed as names. `withoutStudentNumber`
   (`lib/sources/maxpreps-roster.ts`) takes a run of four or more digits out of a career link's name part wherever one is
   read; the link opens the same page, which MaxPreps finds by `careerid` alone. A test holds every data file to it.
+
+**2026-12-22 (owner's ask): Saint Francis girls soccer, player by player.** The school posted its varsity, JV and freshman
+rosters that day ("Freshman rosters", above), and the owner asked for the players' club ties, recruiting pages and
+commitments. All 56 players (20 varsity, 18 JV, 18 freshmen) were looked for by name. Every page and roster kept was read
+twice.
+
+- **Recruiting pages: 20 for 16 players.** *JV, 8 for 5*: Cali Martire (NCSA and Hudl, both as Calista), Alexis Trenh
+  (NCSA), June Loera (NCSA for soccer and for track, and Hudl for flag football), Bryn Bragg (Hudl, flag football) and
+  Colby Draeger (Hudl, water polo). *Freshmen, 6 for 5*: Ava Kalbali (SportsRecruits and Hudl), Nora Langenfeld and
+  Alexis Bonham (Hudl), Lia Malae and Reese Henricks (Hudl, flag football). *Varsity, 6*: Anneliese Braun, Mehr Khera,
+  Sophia Malloy and Maya Meltz (SportsRecruits; Meltz's is a softball page), Sophie Dettling (Hudl) and Sophie McCarthy
+  (SoccerWire). Eight name no school and are linked as likely the player's, each note giving the evidence: Martire's,
+  Kalbali's, Langenfeld's, Bonham's and Dettling's Hudl pages, and Malloy's, Meltz's and McCarthy's; the last two rest on
+  the least (name, class year and California).
+- **Club ties: 10 for 8 JV players** (`data/soccer/clubs.json`, last note). MVLA: Samantha Correa, Ellie Mejias (the
+  roster's Elena), Gabi Basterra (its Gabriela Basterra Ronda, accepted on the owner's word, `ONE_PLAYER_NAMES`) and Cali
+  Martire. Bay Area Surf: Ciara Lee and Mila Zanghi. De Anza Force: Alexis Trenh. Los Gatos United: Rebekah Malloy.
+  Martire's pages also list SVSA and Palo Alto SC. Zanghi's roster row gives a class year one off her grade
+  (`classYearDiffers`). The varsity's ties stand. Freshman rows show no club ties, so none were filed for them.
+- **Commitments: none new.** The seven varsity commitments on file stand. MVLA's and SVSA's commitment pages, SoccerWire's
+  October and November 2026 lists, TopDrawerSoccer's search, the players' own pages and a web search show no other.
+- **Not linked.** Charlie Nemire's Hudl page (private); a softball page for Lily Meltz on SportsRecruits (class of 2029 and
+  nothing else); unclaimed PrepSoccer pages (McCarthy, Mortimore, Giusti, Cumby); TopDrawerSoccer pages with nothing of the
+  player's own (McCarthy, Sophia Malloy). Cho Morales, Sloane Guido and Payton Hahn still have no page, and Cho Morales no
+  club tie: nothing joins her to the rosters' Chandra Morales.
+- **NCSA's lists are not whole.** Trenh's and both of Loera's pages are on none of the three school lists NCSA keeps for
+  Saint Francis. An NCSA address answers under any school's name, so a name probe needs only the player's name and a number.
 
 What the research did not reach, so that an absence here says little:
 

@@ -28,7 +28,8 @@
         "2026-12-03: the JV girls soccer rows were looked for again (README \"Girls soccer and boys basketball: recruiting\", \"The 2026-12-03 round\"; DATA-SOURCES §1.15). The JV list's footnote dates the profiles from this round; the earlier round was 2026-11-21.",
         "2026-12-03, PrepSoccer: the address probe of that day (data/soccer/rosters-enrichment.json's notes) covered every JV row; one JV player's claimed page is linked (Lelie Vatton Raclot, Willow Glen).",
         "2026-12-15, a partial search: NCSA's school page for Mitty, whose new JV list was the only one looked at; one page linked (Julia Braidish). No other JV player's page was looked for or read again, so capturedAt stays 2026-12-03 (README, the 2026-12-15 entry).",
-        "2026-12-22, a partial search: each school's public Hudl team rosters in this sport (the JV teams' too) and NCSA's page for each school were read whole and matched against the lists by name. 2 JV players gained a page, each read twice. No player was searched for one by one, so capturedAt stays 2026-12-03."
+        "2026-12-22, a partial search: each school's public Hudl team rosters in this sport (the JV teams' too) and NCSA's page for each school were read whole and matched against the lists by name. 2 JV players gained a page, each read twice. No player was searched for one by one, so capturedAt stays 2026-12-03.",
+        "2026-12-22, Saint Francis only (the owner's ask; README \"2026-12-22 (owner's ask): Saint Francis girls soccer, player by player\"): its 18 JV and 18 freshman players, new to the lists that day, were searched for one by one on Hudl, NCSA, SportsRecruits, PrepSoccer, SoccerWire and TopDrawerSoccer, and their pages read twice: 8 pages for 5 JV players and 6 for 5 freshmen. No other school's players were looked for, so capturedAt stays 2026-12-03."
       ]
     },
     "basketball": {
@@ -15330,6 +15331,21 @@
           ],
           "classOf": 2027,
           "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (St. Francis-Mountain View for Saint Francis) and class of 2027 agrees with grade 12. Page: “Sophie Dettling”; Goalkeeper, class of 2027; club: De Anza Force SC; high school: St. Francis-Mountain View; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23392115",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: goalkeeper on De Anza Force's ECNL G2008/09, the team clubs.json ties her to; the one Hudl page of the name). The page states no class year. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“location San Mateo, CA; GK; teams: Force (CA) ECNL G2008/09 (De Anza Force, Soccer, 2023 - 2025), Force (CA) ECNL G2009/10 (De Anza Force, Soccer, 2025)”)."
         }
       ]
     },
@@ -38118,6 +38134,42 @@
       ]
     },
     {
+      "playerId": "p33b0b0d447",
+      "name": "Cali Martire",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-school24/calista-martire4",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. The page names her Calista Martire, the full form of the roster's Cali; no other player of the surname is on a tracked roster. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“CALISTA MARTIRE '29 RECRUITING PROFILE; St Francis High School - Mountain View; Mountain View, CA; Club MVLA; Forward”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25566595",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: the name Calista Martire, as her NCSA page has it; forward, as there; club Palo Alto Soccer Club, whose Girls Academy side is SVSA, which her NCSA page lists; page location Palo Alto, CA, in the school's area); class of 2029 agrees with the roster. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“graduationYear 2029; location Palo Alto, CA; teams: 11G, GA & NPL (Palo Alto Soccer Club, Soccer, 2024)”)."
+        }
+      ]
+    },
+    {
       "playerId": "p33b29e2559",
       "name": "Cameron Ly",
       "accounts": [
@@ -42275,6 +42327,27 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p39f7083113",
+      "name": "Lia Malae",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/32077462",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. On the freshman list. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“teams: Saint Francis High School - Girls JV Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
         }
       ]
     },
@@ -55486,6 +55559,21 @@
           ],
           "classOf": 2027,
           "note": "On Saint Francis High School's own girls soccer team on Hudl (SFHS Girls Varsity Soccer, 2023 - Present); class of 2027 agrees with the roster. Found by the 2026-12-22 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/mehr_khera",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“classYear 2027; High school: Saint Francis High School, Mountain View, CA; club: Bay Area Surf; hometown: San Jose, CA”)."
         }
       ]
     },
@@ -60731,6 +60819,57 @@
           ],
           "classOf": 2029,
           "note": "SportsRecruits lacrosse profile: class of 2029, Encinitas, CA. It names the school's own team (Mad Dog Girls Lacrosse - West Elite), so it is linked on that. Found by the 2026-10-12 address probe and re-read."
+        }
+      ]
+    },
+    {
+      "playerId": "p535f8acc0e",
+      "name": "June Loera",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/saint-francis-high-school/june-loera2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. NCSA's own school lists leave it out; its address answers. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“JUNE LOERA '29 RECRUITING PROFILE; Saint Francis High School (Mountain View); Mountain View, CA; Women's Soccer; Center Back”)."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-track-recruiting/california/mountain-view/saint-francis-high-school/june-loera4",
+          "sports": [
+            "track-and-field"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page, a track one: it names the row’s school; class of 2029 agrees with the roster, and it lists soccer, eight years, as her other sport. NCSA's own school lists leave it out; its address answers. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“JUNE LOERA '29 RECRUITING PROFILE; Saint Francis High School (Mountain View); Mountain View, CA; Women's Track; 300M Hurdles”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27615781",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“teams: Saint Francis High School - Girls Varsity Flag Football (Football, 2026 - Present); graduationYear: 2029”)."
         }
       ]
     },
@@ -71591,6 +71730,27 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        }
+      ]
+    },
+    {
+      "playerId": "p632fcdf141",
+      "name": "Alexis Bonham",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961854",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; page location San Jose, CA, is in the school's area; its team, the club's under-15 Girls Academy side, is a freshman's age group; the one Hudl page of the name in California). The page states no class year. On the freshman list. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“location San Jose, CA; teams: AFC U15 GA (Almaden FC, Soccer, 2024 - Present)”)."
         }
       ]
     },
@@ -89411,6 +89571,21 @@
           ],
           "classOf": 2028,
           "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (St. Francis-Mountain View for Saint Francis) and class of 2028 agrees with grade 11. Page: “Anneliese Braun”; Goalkeeper, class of 2028; club: Mtn. View Los Altos SC; high school: St. Francis-Mountain View; region: Northern California & Hawaii; college: Texas. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/anneliese_braun",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names the row’s school; class of 2028 agrees with the roster. It shows the commitment to Texas that data/commitments.json records. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“classYear 2028; High school: Saint Francis, Mountain View, CA; club: MVLA, ECNL 09; hometown: Los Altos, CA; University of Texas - Austin”)."
         }
       ]
     },
@@ -91226,6 +91401,42 @@
           ],
           "classOf": 2027,
           "note": "On Archbishop Riordan High School's own volleyball team on Hudl (Archbishop Riordan High School - Girls' Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p7f1f0dca65",
+      "name": "Ava Kalbali",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/ava_kalbali",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page: it states the row’s class year and a hometown in the school’s area; class of 2030 agrees with the roster. On the freshman list. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“classYear 2030; hometown: Los Altos, CA (zip 94024); team: Silicon Valley Soccer Academy (SVSA) – Girls Academy U15”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26954236",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Palo Alto Soccer Club's SVSA side, the club her SportsRecruits page names; page location Palo Alto, CA, in the school's area); class of 2030 agrees with the roster. On the freshman list. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“graduationYear 2030; location Palo Alto, CA; teams: SVSA 12G GA (Palo Alto Soccer Club, Soccer, 2025)”)."
         }
       ]
     },
@@ -97474,6 +97685,21 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (“Player Claimed: This player is currently claimed”): it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: Claimed page; class of 2028 agrees with grade 11; ‘attends in California’; the only PrepSoccer page of the name, so the only one in California. Lacks: no school, no club (clubs.json ties her to MVLA), no city. Weaker); class of 2028 agrees with the roster. Found by the 2026-12-19 PrepSoccer address probe over every soccer row (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”) and read twice, 2026-12-19 (“Maya Meltz is a Defender in the 2028 class. Meltz attends in California. Meltz's Player Profile was created on March 10, 2023.”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/maya_meltz",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page, a softball one: it names no school, club or city, and is linked as likely hers under the owner’s rule of 2026-12-16 (weaker; evidence: class of 2028 agrees with the roster; its state is California; the one SportsRecruits page of an uncommon name). Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“classYear 2028; hometown: CA; Softball; SS”)."
         }
       ]
     },
@@ -113686,6 +113912,21 @@
           ],
           "classOf": 2028,
           "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-09-11, last changed 2026-09-11). It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club Mountain View Los Altos SC (MVLA), the club clubs.json ties her to (MVLA ECNL G2008/09); location California; committed to Colorado Women, the commitment data/commitments.json records for her; the one SoccerWire page of the name). Page: “Sophia Malloy”; no high school; graduation: 2028; youth club: Mountain View Los Altos SC (MVLA); committed: Colorado Women; location: CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sophia_malloy",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names no school, club or city, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with the roster; zip 95008, Campbell, is in the school's area; the one SportsRecruits page of the name). Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“classYear 2028; hometown: (zip 95008)”)."
         }
       ]
     },
@@ -116384,6 +116625,21 @@
           ],
           "classOf": 2030,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24154609",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Palo Alto Soccer Club is near the school; page location Palo Alto, CA, in the school's area; the only other Hudl page of the name is hers on the school's field hockey team); class of 2030 agrees with the roster. On the freshman list. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“graduationYear 2030; location Palo Alto, CA; teams: SVSA 12G GA (Palo Alto Soccer Club, Soccer, 2024 - 2025)”)."
         }
       ]
     },
@@ -125870,6 +126126,27 @@
       ]
     },
     {
+      "playerId": "pafac3093f3",
+      "name": "Alexis Trenh",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/saint-francis-high-school/alexis-trenh",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. NCSA's own school lists leave it out; its address answers. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“ALEXIS TRENH '29 RECRUITING PROFILE; Saint Francis High School (Mountain View); Mountain View, CA; Club De Anza Force; Center Back”)."
+        }
+      ]
+    },
+    {
       "playerId": "pafc21c9516",
       "name": "Jaelyn Kinnaird",
       "accounts": [
@@ -132018,6 +132295,27 @@
           ],
           "classOf": null,
           "note": "Her Hudl profile names her club (26-27 16 Black; Diablo Valley Volleyball Club); no class year. On Diablo Valley Volleyball Club's league roster (2025-26 Diablo 15-1 Black, 2026-27 Diablo 16-1 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pb9a30ab3a0",
+      "name": "Reese Henricks",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/32077463",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. On the freshman list. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“teams: Saint Francis High School - Girls JV Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
         }
       ]
     },
@@ -139933,6 +140231,27 @@
           ],
           "classOf": null,
           "note": "Her Hudl profile names her club (17 National; 805 Elite Volleyball); no class year. On 805 Elite Volleyball Club's league roster (2025-26 805 Elite 17 National). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pc44a5921b5",
+      "name": "Colby Draeger",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27831773",
+          "sports": [
+            "water-polo"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“teams: Saint Francis High School - Girls Frosh/Soph Water Polo (Water Polo, 2025); graduationYear: 2029”)."
         }
       ]
     },
@@ -148170,6 +148489,21 @@
           ],
           "classOf": 2027,
           "note": "On Saint Francis High School's own girls soccer team on Hudl (Girls Varsity Soccer (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/sophie-mccarthy/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SoccerWire player page (owner decision, 2026-12-19: SoccerWire player pages are the player's own). It names no school or club, and is linked as likely hers under the owner’s rule of 2026-12-16 (weaker; evidence: class of 2027 agrees with grade 12; midfielder, as her club roster has her; location California; the one SoccerWire page of the name). Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“graduation: 2027; Location: CA, United States; Position: Midfielder”)."
         }
       ]
     },
@@ -166236,6 +166570,27 @@
           ],
           "classOf": 2027,
           "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); Castilleja School - Girls Flag Football (Football, 2023 - 2025); graduationYear: 2027”)."
+        }
+      ]
+    },
+    {
+      "playerId": "peab8bf2822",
+      "name": "Bryn Bragg",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27608201",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-22 search of Saint Francis' girls soccer players one by one (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”) and read twice, 2026-12-22 (“teams: Saint Francis High School - Girls Varsity Flag Football (Football, 2025 - Present); graduationYear: 2029”)."
         }
       ]
     },

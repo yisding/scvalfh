@@ -1,11 +1,11 @@
 {
   "builtBy": "Transcribed by hand from the schools’ own freshman girls soccer lists: one entry per school squad that a school publishes for the build’s season. Mitty’s (2026-12-15) were the first; the schools’ sites were read in a browser on 2026-12-15.",
-  "capturedAt": "2026-12-15",
+  "capturedAt": "2026-12-22",
   "notes": [
     "A school’s own freshman list, in the shape of jv-rosters-school-sites.json with the squad’s own name where a school fields two (lib/jv/jv-site-rosters-schema.ts), and read the same way (lib/players/school-lists.ts): `pnpm build-players` files each listed player under the freshman level in data/players.json, and the team page shows the fuller of the school’s lists and MaxPreps’ freshman roster (data/soccer/freshman-rosters.json), each counted without the players on the varsity and JV rosters; the school’s on a tie.",
     "Transcribed as each page prints it: name, and number, grade, position and height where it gives them, null where it does not. Nothing is guessed; a team manager is left out (a manager is not a player).",
     "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address. Transcribed as the app prints it (number and grade; the app gives no positions). The app also lists a team manager on each (Juliana Alarcon, “Manager - FR”, on the JV; Coralie Snapp, “Manager - SR”, on the freshman team), left out: a manager is not a player.",
-    "Sacred Heart Cathedral and Saint Francis (2026-12-15): the schools’ Sidearm roster pages for 2026-27, read in a browser, Fr. as grade 9. Sacred Heart Cathedral’s number column reads “gk” for Lilah Franco-Cohen: no number, GK kept as her position.",
+    "Sacred Heart Cathedral and Saint Francis (2026-12-15): the schools’ Sidearm roster pages for 2026-27, read in a browser, Fr. as grade 9. Sacred Heart Cathedral’s number column reads “gk” for Lilah Franco-Cohen: no number, GK kept as her position. Saint Francis’ was re-read 2026-12-22: the same 18 players.",
     "Looked for and not found, 2026-12-15: St. Ignatius’ frosh girls soccer page still shows 2025-26; Burlingame’s and Menlo-Atherton’s freshman levels list nobody for 2026-27; Palo Alto, San Mateo, Los Gatos, Aragon, Everett Alvarez, Milpitas, Westmont, Watsonville, Mills and Aptos list only varsity and JV.",
     "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read."
   ],
@@ -297,7 +297,7 @@
       "squad": null
     },
     {
-      "checkedOn": "2026-12-15",
+      "checkedOn": "2026-12-22",
       "pageUrl": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster",
       "players": [
         {
