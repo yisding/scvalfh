@@ -3734,7 +3734,7 @@ twice.
   Kalbali's, Langenfeld's, Bonham's and Dettling's Hudl pages, and Malloy's, Meltz's and McCarthy's; the last two rest on
   the least (name, class year and California).
 - **Club ties: 10 for 8 JV players** (`data/soccer/clubs.json`, last note). MVLA: Samantha Correa, Ellie Mejias (the
-  roster's Elena), Gabi Basterra (its Gabriela Basterra Ronda, a pair judged by hand, `ONE_PLAYER_NAMES`) and Cali
+  roster's Elena), Gabi Basterra (its Gabriela Basterra Ronda, accepted on the owner's word, `ONE_PLAYER_NAMES`) and Cali
   Martire. Bay Area Surf: Ciara Lee and Mila Zanghi. De Anza Force: Alexis Trenh. Los Gatos United: Rebekah Malloy.
   Martire's pages also list SVSA and Palo Alto SC. Zanghi's roster row gives a class year one off her grade
   (`classYearDiffers`). The varsity's ties stand. Freshman rows show no club ties, so none were filed for them.

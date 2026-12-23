@@ -539,7 +539,7 @@ const ONE_PLAYER_NAMES: ReadonlyArray<readonly [string, string]> = [
   // Saint Francis (Mountain View) JV, class of 2030; MVLA ECNL RL G2011/12 (2026-27) as Gabriela Basterra Ronda: a short
   // form of the first name and a second surname left out, each of which the rules read alone but not together. No page of
   // hers joins the two: it rests on a surname no other tracked school or kept club roster has, the class year, the
-  // position (forward) and a schoolmate on the team (2026-12-22).
+  // position (forward) and a schoolmate on the team (the owner's word, 2026-12-22).
   ['Gabi Basterra', 'Gabriela Basterra Ronda'],
 ];
 
