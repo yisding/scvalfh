@@ -45,6 +45,18 @@ describe('reading a result sheet', () => {
     ]);
   });
 
+  it('marks the games below a "DAY TWO BEGINS" line as the second day’s', () => {
+    const rows = [
+      ' 3:00 PM      1         8         X-Calibur                 0         vs      12              WC Eagles',
+      '                             DAY TWO BEGINS | POOL PLAY CONTINUES',
+      '4:00 PM      1         19         WC EAGLES          6        vs               1               MAYHEM        1st, 2nd',
+    ].join('\n');
+    expect(parseSheet(rows)).toEqual([
+      { time: '15:00', court: '1', number: '8', teams: ['X-Calibur', 'WC Eagles'], score: [0, 12] },
+      { day: 2, time: '16:00', court: '1', number: '19', teams: ['WC EAGLES', 'MAYHEM'], score: [6, 1] },
+    ]);
+  });
+
   it('settles a crossover’s shorter name only by an alias, and another letter case by itself', () => {
     const games = parseSheet(sheet);
     expect(() => teamNames(games)).toThrow(/"NL Blue" is printed once/);

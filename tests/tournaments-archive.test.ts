@@ -33,9 +33,9 @@ const dupes = (xs: readonly string[]) => xs.filter((x, i) => xs.indexOf(x) !== i
 const LIVE_OVERLAP = ['nitq-brighton-2027', 'nitq-collegeville-2027', 'nitq-ithaca-2027'];
 
 describe('every file is one edition at one address, and back', () => {
-  it('reads 16 past-results and 86 ranking-results files, the same the repository holds', () => {
+  it('reads 16 past-results and 87 ranking-results files, the same the repository holds', () => {
     expect(past).toHaveLength(16);
-    expect(ranking).toHaveLength(86);
+    expect(ranking).toHaveLength(87);
     expect(readPastEditions(REPO).map((e) => e.id)).toEqual(past.map((e) => e.id));
     expect(readRankingEditions(REPO).map((e) => e.id)).toEqual(ranking.map((e) => e.id));
   });
@@ -61,7 +61,7 @@ describe('every file is one edition at one address, and back', () => {
   it('every file but the live overlaps is an archive edition, found again by its params and its id', () => {
     const archive = archiveEditions();
     expect(archive.map((e) => e.archiveId).sort()).toEqual(files.map((f) => f.id).filter((id) => !LIVE_OVERLAP.includes(id)).sort());
-    expect(archive).toHaveLength(99);
+    expect(archive).toHaveLength(100);
     for (const e of archive) {
       expect(archiveEditionAt(e.series, e.edition)).toBe(e);
       expect(builtEdition(e.series, e.edition)).toBe(e);
@@ -105,11 +105,11 @@ describe('an overlap: the registry’s edition wins', () => {
 });
 
 describe('no route collisions', () => {
-  it('no archived division of the 251 is one of an edition’s static segments, nor any division of the three live overlaps', () => {
+  it('no archived division of the 252 is one of an edition’s static segments, nor any division of the three live overlaps', () => {
     const divisions = files.flatMap((f) => f.divisions.map((d) => `${f.id}/${d.slug}`));
-    expect(divisions).toHaveLength(251);
+    expect(divisions).toHaveLength(252);
     for (const f of files) for (const d of f.divisions) expect(EDITION_STATIC_SEGMENTS as readonly string[], `${f.id}/${d.slug}`).not.toContain(d.slug);
-    expect(archiveDivisionParams()).toHaveLength(251 - 6);
+    expect(archiveDivisionParams()).toHaveLength(252 - 6);
   });
 });
 
