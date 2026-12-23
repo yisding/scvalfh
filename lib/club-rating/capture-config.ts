@@ -56,12 +56,14 @@ export interface NitqSheet {
   division: 'U-16 Girls' | 'U-19 Girls';
   /** The day the sheet's games were played (USA Field Hockey's host page gives each site's days). */
   date: string;
+  /** The day of the games below the sheet's "DAY TWO BEGINS" line; required when it prints one. */
+  dayTwo?: string;
   /** Printed name → the team's name as its pool games print it, for names a crossover shortens. */
   aliases?: Readonly<Record<string, string>>;
 }
 
 export interface NitqSheetSite {
-  /** `nitq-<site>-<year>`. */
+  /** `nitq-<site>-<year>`, or a Regional Club Championship's id (lib/club-rating/history-editions.ts). */
   id: string;
   series: string;
   name: string;
@@ -71,5 +73,12 @@ export interface NitqSheetSite {
   place: string;
   sources: PastSource[];
   notes: string[];
+  /** What an outdoor championship's sheets print in place of a qualifier's. */
+  outdoor?: {
+    /** The sheets' heading, verbatim. */
+    heading: string;
+    /** What they are the results of: 'the championship'. */
+    event: string;
+  };
   sheets: readonly NitqSheet[];
 }

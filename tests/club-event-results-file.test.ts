@@ -52,7 +52,7 @@ describe('tournaments run by clubs and the coaches’ association', () => {
     ]);
   });
 
-  it('hold three more of December 2026, from U-14 up (§71.1)', () => {
+  it('hold three more of December 2026, from U-14 up (§72.1)', () => {
     const held = (id: string) => files.find((f) => f.id === id)!.divisions.map((d) => [d.name, d.teams.length, d.games.length]);
     expect(held('h2o-holiday-hockey-2026')).toEqual([['U14', 8, 16], ['U16', 8, 16]]);
     expect(held('hcrp-holiday-hockey-2026')).toEqual([['U14', 7, 15], ['U16', 7, 15], ['U19', 6, 13]]);

@@ -1,5 +1,5 @@
 /**
- * The events still to play that the national club rating forecasts before they start (DESIGN §71.3). `pnpm club-forecasts`
+ * The events still to play that the national club rating forecasts before they start (DESIGN §72.3). `pnpm club-forecasts`
  * reads their schedules and freezes a forecast of each game into data/field-hockey/club-rating/forecasts/<id>.json.
  *
  * An entry is the event as RATED_EVENTS will list it, under the same id, so its results find its forecasts. A schedule comes

@@ -1,5 +1,5 @@
 /**
- * The frozen forecasts of the national club rating (DESIGN §71.3): what it said of a game before the game was played, kept
+ * The frozen forecasts of the national club rating (DESIGN §72.3): what it said of a game before the game was played, kept
  * as it was said. The forward-chain test (§53.1) replays the past with a model chosen on that past; these are the only
  * forecasts no later choice can have touched. Pure but for readForecastLogs.
  *

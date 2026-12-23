@@ -1,0 +1,610 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-23",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-04-26",
+          "field": "Field 1",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "other",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-26",
+          "field": "Field 1",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-26",
+          "field": "Field 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-26",
+          "field": "Field 1",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2025-04-26",
+          "field": "Field 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-26",
+          "field": "Field 1",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2025-04-26",
+          "field": "Field 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-26",
+          "field": "Field 1",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC EAGLES",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "other",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "POWERHOUSE",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "ELEC SURGE",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "PA UNITED",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA REVOLUTION",
+              "seed": null,
+              "team": "pa-revolution"
+            },
+            {
+              "label": "XCALIBUR",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC EAGLES",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "ELEC SURGE",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "POWERHOUSE",
+              "seed": null,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "17",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "XCALIBUR",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA UNITED",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "PA REVOLUTION",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC EAGLES",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "MAYHEM",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "ELEC SURGE",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "XCALIBUR",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "other",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "POWERHOUSE",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "PA REVOLUTION",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "other",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Field 1",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "PA UNITED",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "other",
+          "time": "19:00",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "cpfh",
+          "name": "CPFH"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "mayhem",
+          "name": "Mayhem"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution",
+          "name": "PA Revolution"
+        },
+        {
+          "club": null,
+          "key": "pa-united",
+          "name": "PA United"
+        },
+        {
+          "club": null,
+          "key": "powerhouse",
+          "name": "PowerHouse"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles",
+          "name": "WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "x-calibur",
+          "name": "X-Calibur"
+        }
+      ]
+    }
+  ],
+  "end": "2025-04-27",
+  "id": "rcc-region-5-u19-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 5 (U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating (its 2024-25 season, the prior of 2025-26).",
+    "Read from USA Field Hockey’s results sheet, which prints each game’s score, not its stage."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Spring City, Pa.",
+  "region": "national",
+  "resultsUrl": "https://res.cloudinary.com/usopc-prod/image/upload/v1745941722/NGB%20Field%20Hockey/Events/2025%20NCC/RCC/Results/2025_R5_U19_RCC_Results.pdf",
+  "series": "rcc-region-5",
+  "sources": [
+    {
+      "quote": "Regional Club Championship Game-By-Game Results",
+      "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1745941722/NGB%20Field%20Hockey/Events/2025%20NCC/RCC/Results/2025_R5_U19_RCC_Results.pdf",
+      "what": "USA Field Hockey’s U-19 Girls game-by-game results sheet for the championship (PDF)"
+    },
+    {
+      "quote": "Region 5 … April 26-27 U-19 The Training Center Spring City, Pa.",
+      "url": "https://www.usafieldhockey.com/events/2025/april/26/rcc",
+      "what": "USA Field Hockey’s page for the 2025 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2025-04-26",
+  "venue": "The Training Center"
+}

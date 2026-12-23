@@ -560,7 +560,7 @@
               "teams": [
                 "U14 Gateway White"
               ],
-              "rating": 1.99,
+              "rating": 2,
               "games": 5
             },
             {
@@ -815,7 +815,7 @@
               "teams": [
                 "Warhawks U14 Coral"
               ],
-              "rating": 2.87,
+              "rating": 2.88,
               "games": 5
             },
             {
@@ -1465,7 +1465,7 @@
               "teams": [
                 "Next Level (PA)"
               ],
-              "rating": 4.32,
+              "rating": 4.33,
               "games": 8
             },
             {
@@ -1790,7 +1790,7 @@
               "teams": [
                 "Freedom HKY 9"
               ],
-              "rating": 0.26,
+              "rating": 0.27,
               "games": 5
             },
             {
@@ -2203,7 +2203,7 @@
               "teams": [
                 "WC Eagles White"
               ],
-              "rating": 0.45,
+              "rating": 0.46,
               "games": 5
             }
           ]
@@ -2452,7 +2452,7 @@
               "teams": [
                 "AGH U16 4"
               ],
-              "rating": 1.36,
+              "rating": 1.37,
               "games": 4
             },
             {
@@ -2662,7 +2662,7 @@
               "teams": [
                 "Texas Pride Blue"
               ],
-              "rating": -0.2,
+              "rating": -0.19,
               "games": 4
             },
             {
@@ -2681,7 +2681,7 @@
           "name": "Main Line (Mayhem)",
           "state": "PA",
           "rating": 5.28,
-          "effect": 2.3,
+          "effect": 2.29,
           "depth": 3.9,
           "deepest": [
             {
@@ -2842,7 +2842,7 @@
               "teams": [
                 "MAYHEM Whiteout"
               ],
-              "rating": 1.68,
+              "rating": 1.69,
               "games": 5
             },
             {
@@ -2892,7 +2892,7 @@
           "club": "south-jersey-edge",
           "name": "South Jersey Edge",
           "state": "NJ",
-          "rating": 5.24,
+          "rating": 5.25,
           "effect": 2.36,
           "depth": 1.8,
           "deepest": [
@@ -2941,7 +2941,7 @@
               "teams": [
                 "South Jersey Edge"
               ],
-              "rating": 5.24,
+              "rating": 5.25,
               "games": 11
             },
             {
@@ -4498,7 +4498,7 @@
               "teams": [
                 "WC Eagles U19 Orange"
               ],
-              "rating": 5.26,
+              "rating": 5.25,
               "games": 5
             },
             {
@@ -4538,7 +4538,7 @@
               "teams": [
                 "W C EAGLES D"
               ],
-              "rating": 4.69,
+              "rating": 4.7,
               "games": 4
             },
             {
@@ -4578,7 +4578,7 @@
               "teams": [
                 "WC Eagles U19 K"
               ],
-              "rating": 4.09,
+              "rating": 4.1,
               "games": 4
             },
             {
@@ -4642,7 +4642,7 @@
               "teams": [
                 "WC Eagles U19 L"
               ],
-              "rating": 1.76,
+              "rating": 1.75,
               "games": 3
             },
             {
@@ -4666,7 +4666,7 @@
               "teams": [
                 "WC EAGLES U19 2"
               ],
-              "rating": -0.5,
+              "rating": -0.49,
               "games": 5
             }
           ]
@@ -4822,7 +4822,7 @@
           "name": "Texas Pride",
           "state": "TX",
           "rating": 5.19,
-          "effect": 2.21,
+          "effect": 2.22,
           "depth": 1.8,
           "deepest": [
             {
@@ -4877,7 +4877,7 @@
               "teams": [
                 "Texas Pride Red"
               ],
-              "rating": 5.05,
+              "rating": 5.06,
               "games": 5
             },
             {
@@ -5104,7 +5104,7 @@
           "name": "Central Penn Field Hockey (CPFH)",
           "state": "PA",
           "rating": 4.85,
-          "effect": 1.6,
+          "effect": 1.56,
           "depth": 2.4,
           "deepest": [
             {
@@ -5149,7 +5149,7 @@
               "teams": [
                 "CPFH AMETHYST"
               ],
-              "rating": 4.57,
+              "rating": 4.56,
               "games": 5
             },
             {
@@ -5157,7 +5157,7 @@
               "teams": [
                 "U19 CPFH Lilac"
               ],
-              "rating": 4.33,
+              "rating": 4.32,
               "games": 5
             },
             {
@@ -5165,7 +5165,7 @@
               "teams": [
                 "CPFH Lilac"
               ],
-              "rating": 4.04,
+              "rating": 4.03,
               "games": 4
             },
             {
@@ -5197,7 +5197,7 @@
               "teams": [
                 "CPFH Violet"
               ],
-              "rating": -0.54,
+              "rating": -0.55,
               "games": 5
             },
             {
@@ -5205,7 +5205,7 @@
               "teams": [
                 "CPFH Violet"
               ],
-              "rating": -0.62,
+              "rating": -0.63,
               "games": 3
             },
             {
@@ -5213,7 +5213,7 @@
               "teams": [
                 "CPFH Orchid"
               ],
-              "rating": -1.81,
+              "rating": -1.82,
               "games": 4
             }
           ]
@@ -5224,7 +5224,7 @@
           "name": "Main Line (Mayhem)",
           "state": "PA",
           "rating": 4.78,
-          "effect": 2.13,
+          "effect": 2.14,
           "depth": 3,
           "deepest": [
             {
@@ -5319,7 +5319,7 @@
               "teams": [
                 "Mayhem Fury"
               ],
-              "rating": 2.73,
+              "rating": 2.74,
               "games": 5
             },
             {
@@ -5351,7 +5351,7 @@
               "teams": [
                 "MAYHEM Whiteout"
               ],
-              "rating": 1.68,
+              "rating": 1.69,
               "games": 5
             },
             {
@@ -5359,7 +5359,7 @@
               "teams": [
                 "MAYHEM Wildfire"
               ],
-              "rating": 1.59,
+              "rating": 1.6,
               "games": 5
             },
             {
@@ -5383,7 +5383,7 @@
               "teams": [
                 "MAYHEM U19 Force"
               ],
-              "rating": 1.21,
+              "rating": 1.22,
               "games": 5
             },
             {
@@ -5513,7 +5513,7 @@
               "teams": [
                 "NEE BLACK U19"
               ],
-              "rating": 1.47,
+              "rating": 1.48,
               "games": 5
             },
             {
@@ -5553,7 +5553,7 @@
               "teams": [
                 "NEE GREEN"
               ],
-              "rating": -0.33,
+              "rating": -0.32,
               "games": 4
             },
             {
@@ -5870,7 +5870,7 @@
               "teams": [
                 "X-Calibur FHC U19"
               ],
-              "rating": 2.85,
+              "rating": 2.86,
               "games": 4
             },
             {
@@ -5960,7 +5960,7 @@
             }
           ],
           "range": [
-            8,
+            9,
             14
           ],
           "pTop": 0.41,
@@ -6121,7 +6121,7 @@
               "teams": [
                 "Centercourt FHC Blue"
               ],
-              "rating": 2.58,
+              "rating": 2.59,
               "games": 4
             },
             {
@@ -6129,7 +6129,7 @@
               "teams": [
                 "Centercourt FHC U19 Blue"
               ],
-              "rating": 2.33,
+              "rating": 2.34,
               "games": 4
             },
             {
@@ -6177,7 +6177,7 @@
               "teams": [
                 "Centercourt FHC U19 Green"
               ],
-              "rating": -1,
+              "rating": -1.01,
               "games": 3
             },
             {
@@ -6185,7 +6185,7 @@
               "teams": [
                 "Centercourt FHC U19 White"
               ],
-              "rating": -1.86,
+              "rating": -1.87,
               "games": 3
             }
           ]
@@ -6280,7 +6280,7 @@
               "teams": [
                 "NJGRIT U19 Tanzanite"
               ],
-              "rating": 0.33,
+              "rating": 0.34,
               "games": 4
             },
             {

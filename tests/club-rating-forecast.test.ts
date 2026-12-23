@@ -165,7 +165,7 @@ describe('the forward-chain test (§53.1): each event predicted from the season�
     expect(held.rmse).toBeLessThan(not.rmse - 0.05);
   });
 
-  it('forecasts events whose pools were drawn by strength better for pulling them toward level, in both seasons (§71.2)', () => {
+  it('forecasts events whose pools were drawn by strength better for pulling them toward level, in both seasons (§72.2)', () => {
     for (const season of ['2025-26', '2026-27']) {
       const seeded = games.filter((g) => g.season === season && g.seeded && g.role === 'showcase');
       expect(seeded.length, season).toBeGreaterThan(700);

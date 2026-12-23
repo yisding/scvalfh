@@ -1,5 +1,5 @@
 /**
- * The frozen forecasts (DESIGN §71.3): made only before a game's day, never changed, and scored against the right game.
+ * The frozen forecasts (DESIGN §72.3): made only before a game's day, never changed, and scored against the right game.
  */
 
 import { describe, expect, it } from 'vitest';

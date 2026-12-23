@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * Freezes the national club rating's forecasts of games before they are played, and scores them after (DESIGN §71.3).
+ * Freezes the national club rating's forecasts of games before they are played, and scores them after (DESIGN §72.3).
  *
  *   pnpm club-forecasts                       freeze every listed event's games of the next 14 days
  *   pnpm club-forecasts --event <id>          one event of lib/club-rating/upcoming-events.ts

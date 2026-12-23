@@ -86,7 +86,7 @@ export interface RatedEvent {
    */
   separateDivisions?: true;
   /**
-   * The organizer drew the pools by strength, checked against last season's levels (§71.2): teams that meet are closer
+   * The organizer drew the pools by strength, checked against last season's levels (§72.2): teams that meet are closer
    * than their clubs are, so forecasts of its games are pulled toward level (RatingParams.seededMargin).
    */
   seededPools?: true;

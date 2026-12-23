@@ -9244,7 +9244,7 @@ The differences are small, but half and half is best or within 0.003 of it in ev
 championship games be forecast (clubs first seen at the Winter Escape).
 
 **After the 2027 edition** (January 15-17; the file already refreshes itself, §54), move this entry from `UPCOMING_EVENTS`
-(`lib/club-rating/upcoming-events.ts`, §71.3) to `RATED_EVENTS` and rebuild.
+(`lib/club-rating/upcoming-events.ts`, §72.3) to `RATED_EVENTS` and rebuild.
 Not before: the file changes while it is played, and the rating's own files would no longer match it.
 
 ```ts
@@ -9291,12 +9291,25 @@ finished one is found only by its id. Check it weekly from October to June, and 
 | Event | When | How |
 |---|---|---|
 | National Indoor Tournament Qualifiers, 11 sites left | Dec 27, 2026 to Jan 18, 2027 | §53.7. Downingtown is `h202612191954499434c2b27ecd9c841` |
+| Santa Jam, Hampton, N.H. | Dec 27, 2026 | `h20261202183243513f47c8431098145`: see below |
+| Arctic Bash, Hampton, N.H. | Jan 2-3, 2027 | `h20261222153341402e646898c429545`: see below |
 | JPIL 2026-27, the rest | to Feb 13, 2027 | `fetch-jph-results --edition jpil-2027` |
 | Winter Escape 2027 | Jan 15-17, Sanford, Fla. | the line in §68.2 |
 | Sunshine Showcase 2027 | Jan 22-24, Kissimmee, Fla. | §52.6's steps, its U-14 7v7 and co-ed divisions as `small` (§70.2) |
 | National Indoor Tournament and Festival 2027 | February | as 2026's (§53.8, §55) |
 | JPOL 2027 | April to June | new competition ids, listed at jph.altiusrt.com/competitions |
 | Regional and National Club Championships 2027 | April to July | as 2026's (§50, §44) |
+
+**The two in New Hampshire** (found 2026-12-23; TourneyMachine lists both under the organizer "Zero Gravity Basketball", as it
+does Shooting Star's Nor'easter and the Winter Escape) are in New England, one of the two places a new event would help most
+(below). Their pages listed teams that day and no games played:
+
+- **Arctic Bash** first: U-14, U-16 and U-19, 19 teams, every one tied already (North East Elite, Seacoast United, Summit, WCUFHA,
+  Premier, Allegiance, Strikers). Its "OPEN U10/U12" is too young to rate.
+- **Santa Jam** is small: five U-14 teams and three in an "Open U16/U19", which would be an `open` division (§68.2). Four names need
+  a club: Billerica Blaze U14, Londonderry, STYX - HS (Maine Styx?) and Eagles House Team. Its U-10 and U-12 are too young.
+
+After each: read its divisions' format, then add it to `lib/club-rating/club-event-editions.ts`.
 
 *Outdoor 11v11 events the rating has never read:*
 
@@ -9317,8 +9330,7 @@ finished one is found only by its id. Check it weekly from October to June, and 
 | Shooting Star Nor'easter, Manheim, Pa. | Dec 28-29, 2026 | `h20261208202602877c5486f0e852a46` |
 | HCRP Resolution Rumble, Ellicott City, Md. | Dec 27, 2026 | `h20261215130524581ae7123c9584b4d` |
 | H2O B'more Bash | Feb 6, 2027 | `h20260803123335974a2a3418f026049` |
-| Arctic Bash, Hampton, N.H. (New England) | Jan 2-3, 2027 | `h20261222153341402e646898c429545` |
-| Premier Sticks Winter Series, Downingtown, Pa. | Saturdays to Feb 27, 2027, each day a tournament of its own | December 19's is captured (§71.1); the others' ids are found in the search each week |
+| Premier Sticks Winter Series, Downingtown, Pa. | Saturdays to Feb 27, 2027, each day a tournament of its own | December 19's is captured (§72.1); the others' ids are found in the search each week |
 
 **Where a new event would help most** is where clubs meet nobody else's: New England (margin error 2.51 at its two regional
 championships, and 38 of their 219 games had a club not seen before) and California (20 of 41), before these additions.
@@ -9600,15 +9612,37 @@ reaches it, so most of them are ranked and not listed.
 
 **After the 2027 Winter Escape**, its "U14 7v7 Division" goes in with the line §68.2 gives.
 
-## 71. The national club rating: three more events, Thanksgiving's odds, and frozen forecasts (2026-12-23)
+## 71. The national club rating: Region 5's 2025 U-19 championship (2026-12-23)
+
+Owner ask, 2026-12-23, after "Are there any tournaments that our club ratings don't yet ingest but really should?": "Add Region
+5 & backlog". The backlog's two new events are in §68.4.
+
+§53.8 left out the 2025 Region 5 U-19 championship (April 26-27, 2025, Spring City, Pa.) because USA Field Hockey posted it only as a PDF. It
+is the qualifiers' kind of sheet (§53), so `pnpm fetch-nitq-sheets --edition rcc-region-5-u19-2025` now reads it: 8 clubs, 20 games,
+all scored, rated as a `championship`. Its entry is `HISTORY_SHEET_EDITIONS` in `lib/club-rating/history-editions.ts`.
+
+- **Two days on one page.** The games below "DAY TWO BEGINS" take the sheet's `dayTwo`; a sheet with a second day and an entry
+  without one, or the reverse, stops the capture.
+- **Names.** The second day is in capitals, with "ELEC SURGE" and "XCALIBUR" shortened; the entry's aliases name each team as the
+  first day does. All eight were tied to clubs already.
+- **Checked** against USA Field Hockey's final standings: the last four games, for 1st, 3rd, 5th and 7th, give its order.
+
+**It changes little**, as twenty games of the season before should: no top ten changes in names or order in either season.
+In the forward-chain test (§53.1) the 2025-26 championships go from 77.9% to 78.1% of winners picked with the same margin error
+(2.071), and showcases and indoor events lose 0.1 to 0.2 points of winners with theirs the same. All of that is within luck; it is in because it is a
+championship, not for a gain.
+
+Still missing from the 2025 regionals: Region 7 U-16 and Region 8N U-14, whose results USA Field Hockey does not link.
+
+## 72. The national club rating: three more events, Thanksgiving's odds, and frozen forecasts (2026-12-23)
 
 Owner asks, 2026-12-23: "Think through how we can further improve the club ratings/rankings for field hockey", then "Do both"
 (capture December's events and freeze forecasts) and "Also do the Thanksgiving odds correction." **No page shows the
 rating** still.
 
-### 71.1 Three more December tournaments
+### 72.1 Three more December tournaments
 
-The rating reads 12,662 games, 172 more than in §70. All three are indoor, six a side
+The rating reads 12,682 games, 172 more than in §71. All three are indoor, six a side
 (DATA-SOURCES §1.16m), and rated as `indoor`: H2O's Holiday Hockey (32 games), Howard County Recreation and Parks' Holiday
 Hockey (43, its three finals never scored) and December 19 of Premier Sticks' Indoor Winter Series (100). Each says something:
 forecast from the games before it, the margin error was 2.82, 2.50 and 2.79 goals, against 2.96, 3.51 and 3.03 for
@@ -9622,7 +9656,7 @@ calling every game level.
   range of 4th to 21st; Horizon and Freedom HKY enter 7th and 9th. At U-16 H2O goes from 17th to 6th, and at U-19 PowerHouse
   from 17th to 8th. Every newcomer's range runs to 17th or beyond.
 
-### 71.2 Pools drawn by strength
+### 72.2 Pools drawn by strength
 
 At Shooting Star and the National Hockey Festival, forecasts ran too sure: a goal of forecast margin came true as 0.52 of a goal
 in 2025 and 0.68 in 2026. The reason is the draw. Of the variance in last season's levels among the teams entered, 27% to 30%
@@ -9644,7 +9678,7 @@ Fitted on one year and tried on the other, the margin gains hold: 2025's error f
 favourite stays the favourite, and no rating or rank reads it. Telling the fit itself which teams shared a pool was tried too,
 and predicts no better. Mark Thanksgiving 2027's events when they are listed, and any other only after the same shuffle.
 
-### 71.3 Forecasts frozen before the games
+### 72.3 Forecasts frozen before the games
 
 Every constant of this model was chosen on the seasons it is tested on, so §64.4 asked for games not yet played. `pnpm
 club-forecasts` now writes what the rating says of each game before its day to
@@ -9662,9 +9696,9 @@ The routine, for an event in `lib/club-rating/upcoming-events.ts`:
 Frozen on 2026-12-23: 185 games of the Downingtown qualifier, the Resolution Rumble, the Nor'easter and the Arctic Bash. **Still
 to freeze: Junior Premier's league before January 9, 16 and 30 and February 13, the Winter Escape before January 15**, the
 Sunshine Showcase, the National Indoor Tournament, and above all the 2027 championships. Judge a change to the model by these
-games first. Santa Jam (Hampton, N.H., Dec 27) is left out: most of its teams are towns', schools' or no club's.
+games first. Santa Jam (Hampton, N.H., Dec 27) is not forecast: most of its teams are towns', schools' or no club's.
 
-### 71.4 Tried, and left out
+### 72.4 Tried, and left out
 
 About 45 variants on 9,913 forecasts (winners picked, log loss and margin error, errors clustered by event):
 

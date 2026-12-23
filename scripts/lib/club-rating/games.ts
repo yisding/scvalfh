@@ -28,7 +28,7 @@ export interface RatedGame {
   /** The two teams' names as the source prints them, with the division after a name two squads share (`separateDivisions`). */
   teams: [string, string];
   score: [number, number];
-  /** Its event's pools were drawn by strength (RatedEvent.seededPools, §71.2). */
+  /** Its event's pools were drawn by strength (RatedEvent.seededPools, §72.2). */
   seeded?: true;
 }
 

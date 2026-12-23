@@ -42,7 +42,7 @@
  * - **Odds** (§64.4): a game's margin is normal around the difference of the two strengths, with the variance of that
  *   difference plus the game's own (`gameVar`); within `drawMargin` goals of level is a draw (gameOdds).
  *
- * - **Pools drawn by strength** (§71.2): where an organizer puts like with like (Shooting Star, the National Hockey
+ * - **Pools drawn by strength** (§72.2): where an organizer puts like with like (Shooting Star, the National Hockey
  *   Festival), being put together says two teams are close, as one more look at them level would: the forecast margin and
  *   its variance are both multiplied by `seededMargin`. The favourite stays the favourite; ratings do not read it.
  *
@@ -78,7 +78,7 @@ export interface RatingParams {
   lambdaTeam: number;
   /** How far below its club's level a 7v7 side is expected to play where the club also has an eleven, in goals (§70.3). */
   reserve: number;
-  /** What a forecast margin and its variance are multiplied by where pools were drawn by strength (§71.2); it moves odds, never a rating. */
+  /** What a forecast margin and its variance are multiplied by where pools were drawn by strength (§72.2); it moves odds, never a rating. */
   seededMargin: number;
   /** The variance of a strength per unit of the normal equations' inverse, in goals squared (§64.3). */
   strengthVar: number;
@@ -750,7 +750,7 @@ export interface GameForecast extends MarginForecast {
 }
 
 /**
- * The margins a fit and its priors predict for `upcoming`, nearer level where pools were drawn by strength (§71.2). A game of a team no club claims, of two teams of one club, or
+ * The margins a fit and its priors predict for `upcoming`, nearer level where pools were drawn by strength (§72.2). A game of a team no club claims, of two teams of one club, or
  * of a club neither the season nor the priors know is left out. Which clubs bring an eleven, and so hold back their 7v7
  * sides (§70.3), is read from `upcoming` too: an event's entries are known before it is played.
  */

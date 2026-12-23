@@ -17,7 +17,7 @@ import { NIF_TM_EDITIONS } from '../scripts/lib/nif-editions';
 import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS } from '../scripts/lib/nitq-editions';
 import { RANKING_TM_EDITIONS, rccEdition } from '../scripts/lib/ranking-results-editions';
 import { RATED_EVENTS } from '../scripts/lib/club-rating/events';
-import { HISTORY_RATED_EVENTS, HISTORY_TM_EDITIONS } from '../scripts/lib/rating-history-editions';
+import { HISTORY_RATED_EVENTS, HISTORY_SHEET_EDITIONS, HISTORY_TM_EDITIONS } from '../scripts/lib/rating-history-editions';
 import { RANKING_RESULTS_DIR, readRankingEditions } from '../lib/past-results/ranking-results';
 import { REPO } from './helpers';
 
@@ -42,7 +42,7 @@ describe('the files', () => {
       .map((f) => f.slice(0, -'.json'.length))
       .sort();
     const configs = [...RANKING_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS, ...NIF_TM_EDITIONS, ...CLUB_EVENT_TM_EDITIONS];
-    expect(files).toEqual([...configs, ...NITQ_SHEET_SITES, ...JPH_EDITIONS].map((c) => c.id).sort());
+    expect(files).toEqual([...configs, ...NITQ_SHEET_SITES, ...HISTORY_SHEET_EDITIONS, ...JPH_EDITIONS].map((c) => c.id).sort());
     expect(editions).toHaveLength(21);
     for (const c of configs) expect(all.find((e) => e.id === c.id)!.resultsUrl, c.id).toContain(c.tournamentId);
   });
@@ -212,13 +212,27 @@ describe('the 2024-25 events (scripts/lib/rating-history-editions.ts)', () => {
     }
   });
 
+  it('Region 5’s U-19 championship, from its PDF sheet: two days, eight clubs, and USA Field Hockey’s final standings', () => {
+    const e = all.find((x) => x.id === 'rcc-region-5-u19-2025')!;
+    expect(e.resultsUrl).toBe(HISTORY_SHEET_EDITIONS[0]!.sheets[0]!.url);
+    const [d] = e.divisions;
+    expect(d!.format).toBeNull();
+    expect(d!.teams.map((t) => t.name)).toEqual(['CPFH', 'Electric Surge', 'Mayhem', 'PA Revolution', 'PA United', 'PowerHouse', 'WC Eagles', 'X-Calibur']);
+    const days = d!.games.map((g) => g.date);
+    expect([days.filter((x) => x === '2025-04-26').length, days.filter((x) => x === '2025-04-27').length]).toEqual([8, 12]);
+    // Every club plays five games, the last for a place: 1st, 3rd, 5th and 7th, as the page's standings list them.
+    for (const t of d!.teams) expect(d!.games.filter((g) => g.sides.some((s) => s.team === t.key)), t.name).toHaveLength(5);
+    const placing = d!.games.slice(-4).map((g) => [g.sides[g.winner!].team, g.sides[1 - g.winner!]!.team]);
+    expect(placing.flat()).toEqual(['wc-eagles', 'mayhem', 'x-calibur', 'electric-surge', 'powerhouse', 'pa-revolution', 'pa-united', 'cpfh']);
+  });
+
   it('are all rated, every rated division one the file holds', () => {
     for (const r of HISTORY_RATED_EVENTS) {
       expect(RATED_EVENTS).toContainEqual(r);
       const names = all.find((e) => e.id === r.id)!.divisions.map((d) => d.name);
       for (const division of Object.keys(r.divisions)) expect(names, r.id).toContain(division);
     }
-    expect(HISTORY_RATED_EVENTS.filter((r) => r.role === 'championship')).toHaveLength(18);
+    expect(HISTORY_RATED_EVENTS.filter((r) => r.role === 'championship')).toHaveLength(19);
     expect(RATED_EVENTS.find((r) => r.id === 'cal-cup-2025')?.divisions).toEqual({ 'Women’s U19': 'u19' });
   });
 });

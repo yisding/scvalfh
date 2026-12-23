@@ -31,7 +31,7 @@ describe('the rated games', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
     // 11,983 girls' eleven a side and indoor, 385 of 7v7 and 122 in co-ed indoor divisions (§70).
     const of = (role: string) => games.filter((g) => g.role === role).length;
-    expect([games.length, of('small'), of('coed')]).toEqual([12662, 385, 122]);
+    expect([games.length, of('small'), of('coed')]).toEqual([12682, 385, 122]);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);

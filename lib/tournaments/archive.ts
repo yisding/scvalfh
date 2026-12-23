@@ -83,6 +83,8 @@ export function archiveEditionsOf(past: readonly PastEdition[], ranking: readonl
  * from year to year, or one that names the edition's divisions rather than the event.
  */
 const SERIES_NAMES: Readonly<Record<string, string>> = {
+  // Each playing day is a tournament of its own, named for its date.
+  'premier-sticks-winter-series': 'Premier Sticks Indoor Winter Series',
   'nit-richmond': 'National Indoor Tournament, Richmond',
   'nit-u14': 'U-14 National Indoor Tournament',
   'nit-u16': 'U-16 National Indoor Tournament',
