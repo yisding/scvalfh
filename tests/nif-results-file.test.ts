@@ -2,7 +2,7 @@
  * USA Field Hockey's National Indoor Festivals kept as inputs to the national club rating
  * (data/field-hockey/ranking-results/nif-*.json, scripts/lib/nif-editions.ts, DESIGN §55, DATA-SOURCES §1.16k): every
  * festival listed is captured whole, after it ended, and the rating reads its girls' U-14 (where TourneyMachine names it
- * girls), U-16 and U-19 divisions as festivals, never a co-ed one.
+ * girls), U-16 and U-19 divisions as festivals, and any other U-14 as one co-ed teams play in (§70).
  */
 
 import { describe, expect, it } from 'vitest';
@@ -50,20 +50,24 @@ describe('what the rating reads', () => {
     }
   });
 
-  it('never a co-ed division, and U-14 only where TourneyMachine names it girls', () => {
+  it('U-14 as girls’ only where TourneyMachine names it girls, else as a division co-ed teams play in (§70)', () => {
     for (const r of NIF_RATED_EVENTS) {
       for (const [division, age] of Object.entries(r.divisions)) {
-        expect(division, r.id).not.toMatch(/co-?ed/i);
-        if (age === 'u14') expect(division, r.id).toMatch(/girls/i);
+        expect(r.kinds?.[division], `${r.id} ${division}`).toBe(age === 'u14' && !/girls/i.test(division) ? 'coed' : undefined);
       }
     }
-    // The 2026 NIF prints U-14 Co-Ed and Girls teams in one "U14" division: not rated.
-    expect(NIF_RATED_EVENTS.find((r) => r.id === 'nif-2026')!.divisions).toEqual({ U16: 'u16', U19: 'u19' });
-    expect(NIF_RATED_EVENTS.find((r) => r.id === 'nif-2025')!.divisions).toEqual({ 'Girls U-14': 'u14', 'Girls U-16': 'u16', 'Girls U-19': 'u19' });
+    // The 2026 NIF prints U-14 Co-Ed and Girls teams in one "U14" division; the 2025 one kept them apart.
+    expect(NIF_RATED_EVENTS.find((r) => r.id === 'nif-2026')).toMatchObject({ divisions: { U14: 'u14', U16: 'u16', U19: 'u19' }, kinds: { U14: 'coed' } });
+    expect(NIF_RATED_EVENTS.find((r) => r.id === 'nif-2025')).toMatchObject({
+      divisions: { 'Girls U-14': 'u14', 'Co-Ed U-14': 'u14', 'Girls U-16': 'u16', 'Girls U-19': 'u19' },
+      kinds: { 'Co-Ed U-14': 'coed' },
+    });
+    // U-12 and younger are captured and never rated (§70.4).
+    for (const r of NIF_RATED_EVENTS) expect(Object.keys(r.divisions).filter((d) => /U-?(10|12)/.test(d)), r.id).toEqual([]);
   });
 
   it('reads each festival’s games into the season it was played in', () => {
-    const games = readRatedGames(REPO).filter((g) => g.role === 'festival');
+    const games = readRatedGames(REPO).filter((g) => g.role === 'festival' || g.role === 'coed');
     const seasons = Object.fromEntries(NIF_TM_EDITIONS.map((c) => [c.id, new Set(games.filter((g) => g.event === c.id).map((g) => g.season))]));
     expect(seasons['nif-2025']).toEqual(new Set(['2024-25']));
     expect(seasons['nif-2026']).toEqual(new Set(['2025-26']));

@@ -14,11 +14,12 @@ import path from 'node:path';
 import { FestivalFileSchema } from '../../../lib/festival/festival-schema';
 import { PastEditionSchema, type PastEdition } from '../../../lib/past-results/schema';
 import { RANKING_RESULTS_DIR } from '../../../lib/past-results/ranking-results';
-import { RATED_EVENTS, seasonOf, type RatedEvent, type RatedEventRole, type GameAge } from './events';
+import { RATED_EVENTS, seasonOf, type GameRole, type RatedEvent, type GameAge } from './events';
 
 export interface RatedGame {
   event: string;
-  role: RatedEventRole;
+  /** Its event's role, or its division's kind where that is 7v7 or co-ed (§70). */
+  role: GameRole;
   season: string;
   /** Its age group, or `open` (lib/club-rating/rated-events.ts GAME_AGES, §68.2). */
   age: GameAge;
@@ -61,7 +62,7 @@ function archivedGames(edition: PastEdition, ev: RatedEvent): RatedGame[] {
       const date = g.date ?? edition.start;
       out.push({
         event: ev.id,
-        role: ev.role,
+        role: ev.kinds?.[division.name] ?? ev.role,
         season: seasonOf(date),
         age,
         date,
@@ -80,12 +81,12 @@ function liveGames(root: string, ev: RatedEvent): RatedGame[] {
   if (file.tournament.id !== live.tournamentId) {
     throw new Error(`club rating: ${live.file} holds tournament ${file.tournament.id}, not ${ev.id}'s ${live.tournamentId}`);
   }
-  const ages = new Map<number, GameAge>();
+  const rated = new Map<number, { age: GameAge; role: GameRole }>();
   const seen = new Set<string>();
   for (const d of file.divisions) {
     const age = ev.divisions[d.name];
     if (age) {
-      ages.set(d.key, age);
+      rated.set(d.key, { age, role: ev.kinds?.[d.name] ?? ev.role });
       seen.add(d.name);
     }
   }
@@ -93,15 +94,15 @@ function liveGames(root: string, ev: RatedEvent): RatedGame[] {
   const names = new Map(file.teams.map((t) => [t.id, t.name]));
   const out: RatedGame[] = [];
   for (const g of file.games) {
-    const age = ages.get(g.divisionKey);
+    const division = rated.get(g.divisionKey);
     const [a, b] = g.sides;
-    if (!age || g.status !== 'final' || !g.score || !a.teamId || !b.teamId) continue;
+    if (!division || g.status !== 'final' || !g.score || !a.teamId || !b.teamId) continue;
     const date = g.start.slice(0, 10);
     out.push({
       event: ev.id,
-      role: ev.role,
+      role: division.role,
       season: seasonOf(date),
-      age,
+      age: division.age,
       date,
       teams: [names.get(a.teamId)!, names.get(b.teamId)!],
       score: [g.score[0], g.score[1]],
@@ -113,6 +114,8 @@ function liveGames(root: string, ev: RatedEvent): RatedGame[] {
 function checkDivisions(ev: RatedEvent, seen: Set<string>): void {
   const missing = Object.keys(ev.divisions).filter((d) => !seen.has(d));
   if (missing.length > 0) throw new Error(`club rating: ${ev.id} has no division ${missing.join(', ')}`);
+  const unrated = Object.keys(ev.kinds ?? {}).filter((d) => !(d in ev.divisions));
+  if (unrated.length > 0) throw new Error(`club rating: ${ev.id} names a kind for ${unrated.join(', ')}, which it does not rate`);
 }
 
 /** Every rated game, in event-list order. Throws on a missing file, division or tournament. */

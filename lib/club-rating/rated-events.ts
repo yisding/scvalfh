@@ -18,8 +18,11 @@
  * Since §68 the list also holds clubs' own tournaments (lib/club-rating/club-event-editions.ts), Junior Premier Hockey's
  * two leagues (jph-editions.ts) and the Winter Escape's open division, whose teams are half U-16 and half U-19 (`open`).
  *
- * Left out on purpose: 7v7 divisions, divisions for co-ed, adult and boys' teams, and the events §68.4 tested and
- * skipped; it also lists the ones still to capture. The 2027 Winter Escape is not listed until it is over: its file is
+ * Since §70 it holds the U-14 to U-19 divisions that are not girls' eleven a side too, each named in `kinds`: 7v7 (and
+ * 6v6, once one posts scores) as `small`, girls' or co-ed, and the indoor festivals' co-ed U-14 as `coed`.
+ *
+ * Left out on purpose: U-12 and younger (tested, §70.4), divisions for adult and boys' teams, and the events §68.4
+ * tested and skipped; it also lists the ones still to capture. The 2027 Winter Escape is not listed until it is over: its file is
  * refreshed while it is played, and the rating's own files are not (§68.2 has its line). Cal Cup 2025 (May 2025), left out
  * while 2024-25 had no other event to tie it to, is rated since 2024-25 was captured (DESIGN §53.8).
  *
@@ -49,6 +52,22 @@ export const OPEN_AGES = ['u16', 'u19'] as const satisfies readonly RatingAge[];
 
 export type RatedEventRole = 'championship' | 'showcase' | 'indoor' | 'festival';
 
+/**
+ * What a division that is not girls' eleven a side, nor a girls' indoor one, is (§70):
+ *
+ * - `small`: seven or six a side outdoors, girls' or co-ed. A game counts as an 11v11 showcase game does.
+ * - `coed`: an indoor division co-ed teams play in, some of them beside girls' teams. A game weighs what a National Indoor
+ *   Festival's does.
+ *
+ * Both tell about a club's level at the age group, and neither about its depth or its place in the ranking's minimum of
+ * games: a 7v7 or co-ed team is no squad the club could send to a championship.
+ */
+export type DivisionKind = 'small' | 'coed';
+
+/** What a rated game is: its division's kind, or else its event's role. */
+export type GameRole = RatedEventRole | DivisionKind;
+export const GAME_ROLES = ['championship', 'showcase', 'indoor', 'festival', 'small', 'coed'] as const satisfies readonly GameRole[];
+
 export interface RatedEvent {
   /** The edition id (archive, ranking) or this list's own id for a live file. */
   id: string;
@@ -58,6 +77,8 @@ export interface RatedEvent {
   live?: { file: string; tournamentId: string };
   /** Division name, exactly as the file prints it → age group, or `open`. Every other division is skipped. */
   divisions: Readonly<Record<string, GameAge>>;
+  /** The rated divisions that are 7v7 (or 6v6) or co-ed (§70), by name; every other is of the event's role. */
+  kinds?: Readonly<Record<string, DivisionKind>>;
   /**
    * The divisions are separate competitions, so a name in two of one age group is two squads (JPOL's Elite and its
    * region's, §68.3; the U-14 National Indoor Tournament's two waves, §69.1), and each is read with its division after
@@ -109,19 +130,22 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
     id: 'shootingstar-2025',
     source: 'archive',
     role: 'showcase',
-    divisions: { 'U14 11v11 Team Division': 'u14', 'U16 Team Division': 'u16', 'U19 Team Division': 'u19' },
+    divisions: { 'U14 11v11 Team Division': 'u14', 'U16 Team Division': 'u16', 'U19 Team Division': 'u19', 'U14 7v7 GIRLS Team Division': 'u14' },
+    kinds: { 'U14 7v7 GIRLS Team Division': 'small' },
   },
   {
     id: 'national-hockey-festival-2025',
     source: 'archive',
     role: 'showcase',
-    divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls 11v11': 'u16', 'U-19 Girls 11v11': 'u19' },
+    divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls 11v11': 'u16', 'U-19 Girls 11v11': 'u19', 'U-14 Girls 7v7': 'u14', 'U-14 Co-Ed': 'u14' },
+    kinds: { 'U-14 Girls 7v7': 'small', 'U-14 Co-Ed': 'small' },
   },
   {
     id: 'sunshine-showcase-2026',
     source: 'archive',
     role: 'showcase',
-    divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls': 'u16', 'U-19 Girls': 'u19' },
+    divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls': 'u16', 'U-19 Girls': 'u19', 'U-14 Girls 7v7': 'u14', 'U-14 Co-Ed': 'u14' },
+    kinds: { 'U-14 Girls 7v7': 'small', 'U-14 Co-Ed': 'small' },
   },
   // One division for high school girls of every age (§68.2).
   { id: 'winter-escape-2026', source: 'archive', role: 'showcase', divisions: { 'OPEN DIVISION': 'open' } },
@@ -131,7 +155,16 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
   { id: 'nit-u14-2026', source: 'archive', role: 'indoor', divisions: { 'Wave 1': 'u14', 'Wave 2': 'u14' }, separateDivisions: true },
   { id: 'nit-u16-2026', source: 'archive', role: 'indoor', divisions: { 'U-16 Girls': 'u16', 'U-16 Girls Tiers': 'u16' } },
   { id: 'nit-richmond-2026', source: 'archive', role: 'indoor', divisions: { 'U-19 Girls': 'u19', 'U-19 Girls Tiers': 'u19' } },
-  { id: 'cal-cup-2026', source: 'archive', role: 'showcase', divisions: { 'U16 Girls': 'u16', 'U19 Womens': 'u19' } },
+  // A 7v7 day of the Bay Area's clubs (§70.2).
+  { id: 'infinity-spring-fling-2026', source: 'archive', role: 'showcase', divisions: { 'U19 Girls': 'u19' }, kinds: { 'U19 Girls': 'small' } },
+  // Its U-14 is 7v7, its U-16 and U-19 are 11v11.
+  {
+    id: 'cal-cup-2026',
+    source: 'archive',
+    role: 'showcase',
+    divisions: { 'U16 Girls': 'u16', 'U19 Womens': 'u19', 'U14 Girls': 'u14' },
+    kinds: { 'U14 Girls': 'small' },
+  },
   { id: 'ncc-2026', source: 'archive', role: 'championship', divisions: { 'U14 Girls': 'u14', 'U16 Girls': 'u16', 'U19 Girls': 'u19' } },
   // 2026-27
   {
@@ -139,14 +172,22 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
     source: 'live',
     role: 'showcase',
     live: { file: 'festival.json', tournamentId: 'h20260601141424398b290c0851f3e4c' },
-    divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls 11v11': 'u16', 'U-19 Girls 11v11': 'u19' },
+    divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls 11v11': 'u16', 'U-19 Girls 11v11': 'u19', 'U-14 Girls 7v7': 'u14', 'U14 Co-Ed 7v7': 'u14' },
+    kinds: { 'U-14 Girls 7v7': 'small', 'U14 Co-Ed 7v7': 'small' },
   },
   {
     id: 'shootingstar-2026',
     source: 'live',
     role: 'showcase',
     live: { file: 'shootingstar.json', tournamentId: 'h20261020204131274ce70eb3d24cd40' },
-    divisions: { 'U14 11v11 Team Division': 'u14', 'U16 Team Division': 'u16', 'U19 Team Division': 'u19' },
+    divisions: {
+      'U14 11v11 Team Division': 'u14',
+      'U16 Team Division': 'u16',
+      'U19 Team Division': 'u19',
+      'U14 7v7 GIRLS Team Division': 'u14',
+      'U14 7v7 Co-Ed Team Division': 'u14',
+    },
+    kinds: { 'U14 7v7 GIRLS Team Division': 'small', 'U14 7v7 Co-Ed Team Division': 'small' },
   },
   // Every National Indoor Tournament Qualifier captured (lib/club-rating/nitq-editions.ts), whatever its season.
   ...[...NITQ_SHEET_SITES, ...NITQ_TM_EDITIONS].map(

@@ -73,9 +73,15 @@ function edition(id: string, divisions: Record<string, string>): PastEdition {
 describe('which team is whose', () => {
   it('ties an archived team only in a division the rating reads', () => {
     expect(isRatedArchiveDivision('cal-cup-2026', 'U16 Girls')).toBe(true);
-    expect(isRatedArchiveDivision('cal-cup-2026', 'U14 Girls')).toBe(false);
-    const ties = archivedTies(registry, [edition('cal-cup-2026', { 'U16 Girls': 'RUSH', 'U14 Girls': 'RUSH' })]);
-    expect(ties.map((t) => [t.club, t.team.kind === 'archive' ? t.team.division.name : null])).toEqual([['rush', 'U16 Girls']]);
+    // Its 7v7 U-14 too (DESIGN §70), and no boys' or younger division.
+    expect(isRatedArchiveDivision('cal-cup-2026', 'U14 Girls')).toBe(true);
+    expect(isRatedArchiveDivision('cal-cup-2026', 'U14 Boys')).toBe(false);
+    expect(isRatedArchiveDivision('cal-cup-2026', 'U12 Mixed')).toBe(false);
+    const ties = archivedTies(registry, [edition('cal-cup-2026', { 'U16 Girls': 'RUSH', 'U14 Girls': 'RUSH', 'U14 Boys': 'RUSH', 'U12 Mixed': 'RUSH' })]);
+    expect(ties.map((t) => [t.club, t.team.kind === 'archive' ? t.team.division.name : null])).toEqual([
+      ['rush', 'U16 Girls'],
+      ['rush', 'U14 Girls'],
+    ]);
     // The same name in a file the rating never reads is no one's.
     expect(archivedTies(registry, [edition('stanford-6s-2026', { 'U14 Co-Ed': 'RUSH' })])).toEqual([]);
   });

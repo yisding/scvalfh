@@ -28,7 +28,9 @@ const ratingFile = (season: string): RatingFile =>
 describe('the rated games', () => {
   it('come from every listed event, scored, in the three age groups or an open division', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
-    expect(games.length).toBe(11983);
+    // 11,983 girls' eleven a side and indoor, 385 of 7v7 and 122 in co-ed indoor divisions (§70).
+    const of = (role: string) => games.filter((g) => g.role === role).length;
+    expect([games.length, of('small'), of('coed')]).toEqual([12490, 385, 122]);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);
@@ -63,26 +65,59 @@ describe('the rated games', () => {
     expect(new Set(waves).size).toBe(4);
   });
 
+  it('are 7v7 at the U-14s that TourneyMachine or the Cal Cup plays so and one U-19, and co-ed indoor at three festivals’ U-14 (§70.2)', () => {
+    const divisions = (kind: string) => RATED_EVENTS.flatMap((e) => Object.entries(e.kinds ?? {}).filter(([, k]) => k === kind).map(([d]) => `${e.id} ${d}`)).sort();
+    expect(divisions('small')).toEqual([
+      'cal-cup-2026 U14 Girls',
+      'infinity-spring-fling-2026 U19 Girls',
+      'national-hockey-festival-2024 U14 Co-ed (7v7)',
+      'national-hockey-festival-2024 U14 Girls (7v7)',
+      'national-hockey-festival-2025 U-14 Co-Ed',
+      'national-hockey-festival-2025 U-14 Girls 7v7',
+      'national-hockey-festival-2026 U-14 Girls 7v7',
+      'national-hockey-festival-2026 U14 Co-Ed 7v7',
+      'shootingstar-2025 U14 7v7 GIRLS Team Division',
+      'shootingstar-2026 U14 7v7 Co-Ed Team Division',
+      'shootingstar-2026 U14 7v7 GIRLS Team Division',
+      'sunshine-showcase-2025 U-14 Co-Ed',
+      'sunshine-showcase-2025 U-14 Girls 7v7',
+      'sunshine-showcase-2026 U-14 Co-Ed',
+      'sunshine-showcase-2026 U-14 Girls 7v7',
+    ]);
+    expect(divisions('coed')).toEqual(['nif-2025 Co-Ed U-14', 'nif-2026 U14', 'nif-ocean-city-2025 U14']);
+    // Every rated division that says it is 7v7 or co-ed is read as one, and none that says it is eleven a side.
+    for (const e of RATED_EVENTS)
+      for (const d of Object.keys(e.divisions)) {
+        if (/7v7|6v6|co-?ed/i.test(d)) expect(e.kinds?.[d], `${e.id} ${d}`).toBeDefined();
+        if (/11v11/i.test(d)) expect(e.kinds?.[d], `${e.id} ${d}`).toBeUndefined();
+      }
+  });
+
   it('are an open division’s at the two Winter Escapes alone, one division for every high school age (§68.2)', () => {
     const open = games.filter((g) => g.age === 'open');
     expect(new Set(open.map((g) => g.event))).toEqual(new Set(['winter-escape-2025', 'winter-escape-2026']));
     expect(open).toHaveLength(215 + 254);
     // The line DESIGN §68.2 gives for the 2027 edition reads its file, whose games count once it is over and listed.
-    const next = { id: 'winter-escape-2027', source: 'live', role: 'showcase', live: { file: 'winterescape.json', tournamentId: 'h202612141629277157413823fd9174a' }, divisions: { 'OPEN Division': 'open' } } as const;
+    const next = { id: 'winter-escape-2027', source: 'live', role: 'showcase', live: { file: 'winterescape.json', tournamentId: 'h202612141629277157413823fd9174a' }, divisions: { 'OPEN Division': 'open', 'U14 7v7 Division': 'u14' }, kinds: { 'U14 7v7 Division': 'small' } } as const;
     const file = JSON.parse(readFileSync(path.join(REPO, 'data/field-hockey/winterescape.json'), 'utf8')) as {
       divisions: { key: number; name: string }[];
       games: { divisionKey: number; exhibition: boolean; status: string; score: [number, number] | null; sides: { teamId: string | null }[] }[];
     };
-    const open27 = file.divisions.find((d) => d.name === 'OPEN Division')!.key;
-    const played = file.games.find((g) => g.divisionKey === open27 && !g.exhibition && g.sides.every((s) => s.teamId))!;
-    // A copy with that one game over and no other, whatever the file holds today.
-    for (const g of file.games) Object.assign(g, g === played ? { status: 'final', score: [2, 1] } : { status: 'scheduled', score: null });
+    const played = ['OPEN Division', 'U14 7v7 Division'].map((name) => {
+      const { key } = file.divisions.find((d) => d.name === name)!;
+      return file.games.find((g) => g.divisionKey === key && !g.exhibition && g.sides.every((s) => s.teamId))!;
+    });
+    // A copy with those two games over and no other, whatever the file holds today.
+    for (const g of file.games) Object.assign(g, played.includes(g) ? { status: 'final', score: [2, 1] } : { status: 'scheduled', score: null });
     const root = mkdtempSync(path.join(tmpdir(), 'winter-escape-'));
     try {
       mkdirSync(path.join(root, 'data/field-hockey'), { recursive: true });
       writeFileSync(path.join(root, 'data/field-hockey/winterescape.json'), JSON.stringify(file));
       const read = readRatedGames(root, [next]);
-      expect(read.map((g) => [g.age, g.season, g.role, g.score])).toEqual([['open', '2026-27', 'showcase', [2, 1]]]);
+      expect(read.map((g) => [g.age, g.season, g.role, g.score]).sort()).toEqual([
+        ['open', '2026-27', 'showcase', [2, 1]],
+        ['u14', '2026-27', 'small', [2, 1]],
+      ]);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
@@ -114,7 +149,7 @@ describe('the national club registry, as the rating reads it', () => {
     // A name left out lists its events too: left out at one event, it may be a club's own at the next.
     expect(identity.teams.filter((t) => t.club === null && t.events === undefined).map((t) => t.name)).toEqual([]);
     const checked = identity.teams.filter((t) => t.events !== undefined);
-    expect(checked.length).toBeGreaterThanOrEqual(47);
+    expect(checked.length).toBeGreaterThanOrEqual(62);
     for (const t of checked) {
       const played = new Set(games.filter((g) => g.teams.some((n) => n.trim() === t.name)).map((g) => g.event));
       expect([...played].sort(), `${t.name}: check whose it is at the new event, then add the event to its entry`).toEqual([...t.events!].sort());
@@ -169,6 +204,10 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('SFH U14 Purple')).toBe('sun-field-hockey');
     expect(of('Sun Field Hockey Orange')).toBe('sun-field-hockey');
     expect(of('SF Hawks U14 COED')).toBe('sf-hawks');
+    // 7v7 and co-ed teams' names (§70.5): Cal Cup's clubs, and a bare "Lightning" is still Norlanco Stix's.
+    expect(['Kings', 'LA Tigers', 'Lightning Black', 'Bulldogs Field Hockey Club'].map(of)).toEqual(['kings', 'la-tigers', 'lightning', 'bulldogs']);
+    expect(of('Lightning')).toBe('norlanco-stix');
+    expect([of('Impact Badgers'), of('Fly19 Black'), of('U14 Hawks'), of('U14 Lafayette')]).toEqual(['norcal-impact', 'san-jose-fly', 'sf-hawks', 'summit']);
   });
 
   it('ranks Rush Devils and Alpha/Empower as one line each, and Elevate/SURGE apart from both parents (§51.3)', () => {
@@ -229,6 +268,18 @@ describe('the rating files', () => {
     expect(ratingFile('2026-27')).toEqual(built);
   }, 60_000);
 
+  it('ranks a club on its 7v7 games, flagged, and not on co-ed indoor ones (§70.2)', () => {
+    const { u14 } = buildRating(games, identity, { ...DEFAULT_BUILD, season: '2025-26', topSize: 500, draws: 1 }).ages;
+    expect(u14.top).toHaveLength(u14.ranked);
+    const hayward = u14.top.find((c) => c.club === 'hayward-hawks')!;
+    expect([hayward.games, hayward.smallGames]).toEqual([0, 10]);
+    expect(hayward.flags).toContain('7v7');
+    // Ten games in co-ed indoor divisions and no other.
+    const { firestyx } = Object.fromEntries(fitOf('2025-26').u14.clubs);
+    expect([firestyx!.games, firestyx!.smallGames, firestyx!.coedGames]).toEqual([0, 0, 10]);
+    expect(u14.top.some((c) => c.club === 'firestyx')).toBe(false);
+  }, 60_000);
+
   for (const season of ['2025-26', '2026-27']) {
     it(`${season}: publishes ten clubs an age group, ranked 1 to 10, with ranges and no club-less team above them`, () => {
       const f = ratingFile(season);
@@ -240,6 +291,16 @@ describe('the rating files', () => {
         for (const c of [...a.top, ...a.contenders]) {
           expect(c.range[0]).toBeLessThanOrEqual(c.range[1]);
           expect(c.state === null || /^[A-Z]{2}$/.test(c.state), c.club).toBe(true);
+        }
+        // 7v7 and co-ed games are counted apart; a ranked club's games may be 7v7 ones, and it is flagged where they must be (§70.2).
+        for (const c of [...a.top, ...a.contenders]) {
+          expect(c.games + c.smallGames, c.club).toBeGreaterThanOrEqual(DEFAULT_PARAMS.minGames);
+          expect(c.flags.includes('7v7'), c.club).toBe(c.games < DEFAULT_PARAMS.minGames);
+          const kindGames = (kind: string) => c.sides.filter((s) => s.kind === kind).reduce((n, s) => n + s.games, 0);
+          // Two of a club's teams meeting is one game of the club's.
+          expect(c.smallGames, c.club).toBeLessThanOrEqual(kindGames('small'));
+          expect(c.smallGames > 0, c.club).toBe(kindGames('small') > 0);
+          expect(c.coedGames > 0, c.club).toBe(kindGames('coed') > 0);
         }
         for (const c of a.contenders) expect(c.range[0]).toBeLessThanOrEqual(10);
         // A range is as unsure as last season's start and the games so far leave the club (§64.3): this December most of

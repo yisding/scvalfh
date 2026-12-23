@@ -23,8 +23,15 @@ const checks = (season: string) => {
   if (!checked.has(season)) checked.set(season, checkRating(games, identity, season));
   return checked.get(season)!;
 };
-/** A season's check of the margins alone, for comparing choices. */
-const margins = (gs: typeof games, season: string, p = DEFAULT_PARAMS) => checkRating(gs, identity, season, p, false);
+const marginsOf = new WeakMap<typeof games, Map<string, CheckResult[]>>();
+/** A season's check of the margins alone, for comparing choices; each list of games and choice run once. */
+const margins = (gs: typeof games, season: string, p = DEFAULT_PARAMS) => {
+  if (!marginsOf.has(gs)) marginsOf.set(gs, new Map());
+  const runs = marginsOf.get(gs)!;
+  const key = `${season} ${JSON.stringify(p)}`;
+  if (!runs.has(key)) runs.set(key, checkRating(gs, identity, season, p, false));
+  return runs.get(key)!;
+};
 
 describe('the forward-chain test (§53.1): each event predicted from the season’s games before it', () => {
   const results = [...checks('2025-26'), ...checks('2026-27')];
@@ -132,6 +139,30 @@ describe('the forward-chain test (§53.1): each event predicted from the season�
       expect(w.rmse, season).toBeLessThan(wo.rmse + 0.01);
     }
     expect(won.with / won.of).toBeGreaterThan(won.without / won.of - 0.005);
+  });
+
+  it('knows U-14 better for its 7v7 and co-ed games, and the championships no worse (§70)', () => {
+    const fresh = (g: (typeof games)[number]) => g.role === 'small' || g.role === 'coed';
+    const without = games.filter((g) => !fresh(g));
+    expect(games.length - without.length).toBeGreaterThan(500);
+    const seasons = ['2024-25', '2025-26', '2026-27'];
+    // Scored on the games both can forecast: girls' eleven a side and indoor.
+    const [w, wo] = [games, without].map((gs) => seasons.flatMap((s) => margins(gs, s)).filter((r) => r.role !== 'small' && r.role !== 'coed'));
+    const u14 = (rs: CheckResult[]) => poolChecks(rs.filter((r) => r.age === 'u14'));
+    expect(u14(wo!).games).toBeGreaterThan(1800);
+    expect(u14(w!).games).toBeGreaterThan(u14(wo!).games + 50);
+    expect(u14(w!).rmse).toBeLessThan(u14(wo!).rmse - 0.01);
+    expect(poolChecks(w!).rmse).toBeLessThan(poolChecks(wo!).rmse);
+    const [cw, cwo] = [poolChecks(w!, 'championship'), poolChecks(wo!, 'championship')];
+    expect(cw.rmse).toBeLessThan(cwo.rmse);
+    expect(cw.hit * cw.decisive).toBeGreaterThanOrEqual(cwo.hit * cwo.decisive);
+  });
+
+  it('forecasts 7v7 games better for knowing a side beside its club’s eleven is the reserve (§70.3)', () => {
+    const small = (reserve: number) => poolChecks(['2024-25', '2025-26', '2026-27'].flatMap((s) => margins(games, s, { ...DEFAULT_PARAMS, reserve })), 'small');
+    const [held, not] = [small(DEFAULT_PARAMS.reserve), small(0)];
+    expect(held.games).toBeGreaterThan(200);
+    expect(held.rmse).toBeLessThan(not.rmse - 0.05);
   });
 
   it('never predicts a game from itself or a later one: an event’s first day bounds what is fit', () => {

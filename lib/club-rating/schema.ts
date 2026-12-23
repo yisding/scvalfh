@@ -31,13 +31,16 @@ const rank = z.number().int().min(1);
 
 /**
  * `west`: a club of a western state, tied to the rest by few games (§51.6); `one-event`: seen at one event this season;
- * `state-unknown`: not in USA Field Hockey's rankings, so its state is not known here.
+ * `state-unknown`: not in USA Field Hockey's rankings, so its state is not known here; `7v7`: ranked on its 7v7 games, with
+ * fewer than `minGames` others this season (§70.2).
  */
-export const RATING_FLAGS = ['west', 'one-event', 'state-unknown'] as const;
+export const RATING_FLAGS = ['west', 'one-event', 'state-unknown', '7v7'] as const;
 
 export const RatedSideSchema = z.object({
   /** The event the side played (a showcase or an indoor event), or null for the club's championship side across its RCC and NCC. */
   event: slugId.nullable(),
+  /** `small` for a 7v7 (or 6v6) side, girls' or co-ed, `coed` for one in a co-ed indoor division; absent for every other (§70). */
+  kind: z.enum(['small', 'coed']).optional(),
   /** The team's names as printed. */
   teams: z.array(text).min(1),
   rating,
@@ -74,17 +77,23 @@ export const RatedClubSchema = z.object({
   range: z.tuple([rank, rank]),
   /** The share of those draws that put the club in the published top. */
   pTop: z.number().min(0).max(1),
-  /** Its games in the age group. */
-  games: z.number().int().min(1),
+  /** Its games in the age group, its 7v7 and co-ed teams' apart. `minGames` counts these and `smallGames`. */
+  games: z.number().int().min(0),
   /** Its open teams' games (the Winter Escape's, §68.2), which count half toward its U-16 and half toward its U-19; 0 at U-14. */
   openGames: z.number().int().min(0),
+  /** Its 7v7 teams' games, which count as an 11v11 team's do, and its co-ed indoor teams', which count as a festival's (§70). */
+  smallGames: z.number().int().min(0),
+  coedGames: z.number().int().min(0),
   events: z.array(slugId).min(1),
   flags: z.array(z.enum(RATING_FLAGS)),
   sides: z.array(RatedSideSchema).min(1),
 });
 
 export const RatedAgeSchema = z.object({
+  /** The age group's rated games, its 7v7 and co-ed divisions' apart. */
   games: z.number().int().min(0),
+  smallGames: z.number().int().min(0),
+  coedGames: z.number().int().min(0),
   /**
    * Clubs ranked: tied to a club of national-clubs.json, in the United States (or of unknown state), with `minGames` games this
    * season. Unattached teams and clubs from abroad are rated (their games count) and never ranked.
@@ -120,8 +129,9 @@ export const RatingFileSchema = z.object({
     indoorTeam: z.number(),
     secondEvent: z.number(),
     lambdaTeam: z.number(),
+    reserve: z.number(),
     strengthVar: z.number(),
-    gameVar: z.object({ outdoor: z.number(), indoor: z.number(), festival: z.number() }),
+    gameVar: z.object({ outdoor: z.number(), indoor: z.number(), festival: z.number(), small: z.number() }),
     drawMargin: z.number(),
     draws: z.number().int().min(1),
     seed: z.number().int(),
