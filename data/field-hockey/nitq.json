@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-21T20:19:47.998Z",
+      "fetchedAt": "2026-12-23T11:24:09.982Z",
       "fields": [
         {
           "id": "field-1",
@@ -5844,7 +5844,7 @@
           "score": null,
           "sides": [
             {
-              "label": "PPA 2",
+              "label": "PPA Fire",
               "source": null,
               "teamId": "h202612192106493149d5810fd777a44"
             },
@@ -6057,7 +6057,7 @@
               "teamId": "h20261219210649314ae678486d70746"
             },
             {
-              "label": "PPA 2",
+              "label": "PPA Fire",
               "source": null,
               "teamId": "h202612192106493149d5810fd777a44"
             }
@@ -6208,7 +6208,7 @@
           "score": null,
           "sides": [
             {
-              "label": "PPA 2",
+              "label": "PPA Fire",
               "source": null,
               "teamId": "h202612192106493149d5810fd777a44"
             },
@@ -7492,7 +7492,7 @@
               "teamId": "h202612192106493143870cfe6d5a440"
             },
             {
-              "label": "PPA 1",
+              "label": "PPA Heat",
               "source": null,
               "teamId": "h20261219210649314dd51f51b749a47"
             }
@@ -7695,7 +7695,7 @@
           "score": null,
           "sides": [
             {
-              "label": "PPA 1",
+              "label": "PPA Heat",
               "source": null,
               "teamId": "h20261219210649314dd51f51b749a47"
             },
@@ -7903,7 +7903,7 @@
           "score": null,
           "sides": [
             {
-              "label": "PPA 1",
+              "label": "PPA Heat",
               "source": null,
               "teamId": "h20261219210649314dd51f51b749a47"
             },
@@ -8302,7 +8302,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/21/2026 2:45:02 PM",
+      "sourceVersion": "v6_12/22/2026 4:33:02 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -8850,24 +8850,8 @@
         },
         {
           "divisionKey": 2,
-          "id": "h20261219210649314dd51f51b749a47",
-          "name": "PPA 1",
-          "poolId": "h202612191954499434ad2c4a4479f4c-c",
-          "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
-            "t": 0,
-            "w": 0
-          },
-          "slug": "u19-ppa-1"
-        },
-        {
-          "divisionKey": 2,
           "id": "h202612192106493149d5810fd777a44",
-          "name": "PPA 2",
+          "name": "PPA Fire",
           "poolId": "h202612191954499434ad2c4a4479f4c-f",
           "record": {
             "ga": 0,
@@ -8878,7 +8862,23 @@
             "t": 0,
             "w": 0
           },
-          "slug": "u19-ppa-2"
+          "slug": "u19-ppa-fire"
+        },
+        {
+          "divisionKey": 2,
+          "id": "h20261219210649314dd51f51b749a47",
+          "name": "PPA Heat",
+          "poolId": "h202612191954499434ad2c4a4479f4c-c",
+          "record": {
+            "ga": 0,
+            "gd": 0,
+            "gf": 0,
+            "l": 0,
+            "pts": 0,
+            "t": 0,
+            "w": 0
+          },
+          "slug": "u19-ppa-heat"
         },
         {
           "divisionKey": 2,
