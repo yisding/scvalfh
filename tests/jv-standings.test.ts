@@ -20,6 +20,7 @@ import {
   JV_COUNTERPART_WINDOW_DAYS,
   JV_STANDINGS_MIN_REPORTED_SHARE,
   classifyJvGames,
+  jvVarsityTwins,
   computeJvStandings,
   withJvClassification,
 } from '../lib/jv/jv-standings';
@@ -64,6 +65,19 @@ describe('classifyJvGames: a JV game takes its varsity counterpart’s classific
     expect(c.get(near.contestId)?.kind).toBe('league');
     expect(JV_COUNTERPART_WINDOW_DAYS).toBe(3);
     expect(c.get(far.contestId)).toEqual({ kind: 'uncounted', reason: 'no-varsity-counterpart', division: 'de-anza' });
+  });
+
+  it('reads a varsity game the ledger moved on the day MaxPreps lists it, where no game is near on its own day', () => {
+    // MaxPreps has both levels on Sep 24, and the varsity game was played on Sep 14.
+    const moved = { ...varsityLeague, provenance: { ...varsityLeague.provenance, dateCorrection: { maxprepsDateLocal: '2026-09-24T16:00:00', maxprepsTimeTba: false, source: 'the school’s calendar' } } };
+    const beside = jv({ home: 'saint-francis', away: 'fremont', date: '2026-09-24' });
+    const league = { kind: 'league', division: 'de-anza', via: 'varsity-game', ref: moved.contestId };
+    expect(classifyJvGames([beside], [moved], []).get(beside.contestId)).toEqual(league);
+    expect(classifyJvGames([beside], [varsityLeague], []).get(beside.contestId)?.kind, 'not moved').toBe('uncounted');
+    expect(jvVarsityTwins([beside], [moved]).jvOf.get(moved.contestId)).toBe(beside.contestId);
+    // A game near on its own day comes first, however near the moved one's listed day is.
+    const played = game({ home: 'fremont', away: 'saint-francis', date: '2026-09-26', hs: 0, as: 2 });
+    expect(classifyJvGames([beside], [moved, played], []).get(beside.contestId)).toEqual({ ...league, ref: played.contestId });
   });
 
   it('classifies a York game as Santa Catalina’s, whose JV slot York plays on PCAL’s schedule', () => {

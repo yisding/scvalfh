@@ -15,7 +15,8 @@
  *  - the league fixture named in `sources.official` is this game, so the league's schedule, si.com's score for it
  *    and the JV game that goes with it are looked for on the fixture's day and at its host;
  *  - a fixture with a `listing` is on no feed: the listing is the citing source's account of it (start, site,
- *    result), and the game is on the schedule from it until a feed lists the pair on that day.
+ *    result), and the game is on the schedule from it until a feed lists the pair on that day. Where the league
+ *    scheduled it, `sources.official` names the league's fixture too, and the game counts as that fixture.
  *
  * A game with no fixture is published as the sources have it: the ledger holds only the games a person has had to
  * say something about. A fact is never stated twice: a game with a corrected date and a corrected result is one
@@ -31,10 +32,10 @@ export interface FixtureCitation {
 }
 
 /**
- * What the citing source says of a game no feed lists (lib/types.ts AddedGame, without the day and the sides,
- * which are the fixture's own).
+ * What the citing source says of a game no feed lists (lib/types.ts AddedGame, without the day, the sides and
+ * the league fixture, which are the fixture's own).
  */
-export type FixtureListing = Omit<AddedGame, 'dateKey' | 'home' | 'away'>;
+export type FixtureListing = Omit<AddedGame, 'dateKey' | 'home' | 'away' | 'official'>;
 
 export interface CanonicalFixture {
   /** The day the game was played (YYYY-MM-DD), as this site records it. */
@@ -50,7 +51,8 @@ export interface CanonicalFixture {
     maxprepsDuplicates?: Readonly<Record<ContestId, string>>;
     /**
      * The league fixture (`division:date:away@home`) that is this game, where it was played on another day, and
-     * maybe at the other school, than the league's document says, and MaxPreps has no contest for it.
+     * maybe at the other school, than the league's document says, and MaxPreps has no contest for it. With a
+     * `listing`, the league fixture the listed game is, on the league's day or another.
      */
     official?: string;
   };

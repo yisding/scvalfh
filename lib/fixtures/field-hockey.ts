@@ -528,6 +528,60 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
         url: 'https://www.instagram.com/p/Defq2JemLgM/',
       },
     },
+    // PCAL, Santa Catalina's season (owner, 2026-12-22: correct all three from John Devine's posts on X; Devine covers
+    // the league for the Monterey Herald). Each post read twice, through publish.twitter.com/oembed.
+    //  - Sep 30 at Salinas, 1-1: Devine's post of Oct 1; si.com (6641900) has 1-1 on the game's page and on both teams'
+    //    schedules. MaxPreps alone has Salinas 1-0, a final entered with no goal by period for Salinas.
+    //  - Oct 6 at Greenfield, 2-1: on the league's schedule and on si.com's (6783666, no score), and not on MaxPreps.
+    //    The league, si.com and Santa Catalina's own calendar all have 4:00 PM. The calendar marks it a home game and
+    //    gives a 2:00 departure; the league and si.com have Greenfield as host, which is followed.
+    //  - Salinas again, 1-0: MaxPreps, si.com and the league have it on Oct 29 with no score. Santa Catalina's athletics
+    //    calendar (read Dec 22, 2026) has it on Thu Oct 22 at 4:45 PM at York School, where the team plays its home
+    //    games, and Devine posted the result at 8:58 PM that day.
+    {
+      dateKey: '2026-09-30',
+      home: 'salinas',
+      away: 'santa-catalina',
+      sources: { maxpreps: '1b7ee7fb-a566-4e17-ac6d-543e08869c65' },
+      result: {
+        goals: { salinas: 1, 'santa-catalina': 1 },
+        otPeriods: 0,
+        shootout: null,
+        source: 'John Devine of the Monterey Herald, Oct 1, 2026: “Hope Yoshiyama scores on an assist from Annie Beasley in Santa Catalina’s 1-1 draw with Salinas”; si.com has 1-1 too, and MaxPreps has Salinas 1-0',
+        url: 'https://x.com/JohnJDevine/status/2105695729687949781',
+      },
+    },
+    {
+      dateKey: '2026-10-06',
+      home: 'greenfield',
+      away: 'santa-catalina',
+      sources: { official: 'pcal:2026-10-06:santa-catalina@greenfield' },
+      listing: {
+        time: '16:00',
+        goals: { 'santa-catalina': 2, greenfield: 1 },
+        forfeitBy: null,
+        otPeriods: 0,
+        from: 'derived',
+        source: 'John Devine of the Monterey Herald, Oct 6, 2026: “Hope Yoshiyama produces the game-winning goal in Catalina’s 2-1 win over Greenfield”; the game is on the PCAL’s schedule, and MaxPreps does not list it',
+        url: 'https://x.com/JohnJDevine/status/2107679848768688542',
+      },
+    },
+    {
+      dateKey: '2026-10-22',
+      home: 'santa-catalina',
+      away: 'salinas',
+      sources: { maxpreps: 'ee1b713f-7a4a-4601-90a2-f7e5e608ffd4' },
+      date: {
+        source: 'Santa Catalina’s athletics calendar has the game on Oct 22 at 4:45 PM, and John Devine of the Monterey Herald posted the result that evening; MaxPreps and the PCAL’s schedule have Oct 29',
+      },
+      result: {
+        goals: { 'santa-catalina': 1, salinas: 0 },
+        otPeriods: 0,
+        shootout: null,
+        source: 'John Devine of the Monterey Herald, Oct 22, 2026: “Vera Gutierrez scores the game winning goal in Santa Catalina’s 1-0 win over Salinas”; MaxPreps lists the game with no score',
+        url: 'https://x.com/JohnJDevine/status/2113480094056612283',
+      },
+    },
     // The LAFHA Tournament of Champions' third-place game, Thu Oct 29: on no MaxPreps schedule. Daily Pilot (Los
     // Angeles Times), Oct 30, 2026, in its report of the final: Edison beat Newport Harbor 3-2 in sudden-death
     // overtime in the third-place game (given by the owner, 2026-11-14). Miller Field is where Huntington Beach's

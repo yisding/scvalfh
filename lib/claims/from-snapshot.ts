@@ -23,7 +23,7 @@ import { datesAtLocal, localDateKey } from '../format';
 import { fixtureKey } from '../fixtures/ledger';
 import { GUID_RE } from '../game-id';
 import { getSection } from '../leagues';
-import { pacificMidnightUtc } from '../pipeline/normalize';
+import { pacificMidnightUtc } from '../results/date-correction';
 import { flagConflictSentence, isLevelWithWinner, unsettleLevelFinal } from '../postseason/level-final';
 import { roundSiteOf } from '../postseason/round-site';
 import { unswapHost } from '../results/host-correction';

@@ -90,6 +90,7 @@ import type {
   Record3,
   RegionId,
   SbliveCrossCheck,
+  ScoreConflictRow,
   SeasonPhase,
   SectionId,
   Snapshot,
@@ -199,12 +200,31 @@ export function getCrossCheck(filter: { league?: LeagueId } = {}): readonly Cros
 }
 
 /**
+ * A stored disagreement as the site words it. The stored note ends "MaxPreps’ score stands", which is not so of a game
+ * whose result the fixture ledger records (`provenance.resultCorrection`): that one says what is shown instead.
+ */
+function conflictAsShown(row: ScoreConflictRow): ScoreConflictRow {
+  const g = snapshot.games.find((x) => x.contestId === row.contestId);
+  if (!g?.provenance.resultCorrection || g.home.score === null || g.away.score === null) return row;
+  const { maxpreps, sblive } = row;
+  return {
+    ...row,
+    note: `Sources disagree: MaxPreps lists ${maxpreps.away}-${maxpreps.home} (${g.away.name}\u2013${g.home.name}); si.com reports ${sblive.away}-${sblive.home}. We show ${g.away.score}-${g.home.score}, from the source cited on the game\u2019s page.`,
+  };
+}
+
+const sbliveCrossCheck: SbliveCrossCheck | undefined = snapshot.sbliveCrossCheck && {
+  ...snapshot.sbliveCrossCheck,
+  conflicts: snapshot.sbliveCrossCheck.conflicts.map(conflictAsShown),
+};
+
+/**
  * The si.com SCORE cross-check. Undefined when the step was skipped. `conflicts` are plain
- * disagreements (MaxPreps stays, D2 rule 5); `sbliveOnlyScored` are si.com scores D2 did NOT
- * publish, with the reason; `backfilled` are the si.com values D2 did publish (rules 2-4).
+ * disagreements (MaxPreps stays, D2 rule 5, unless the fixture ledger records the result); `sbliveOnlyScored` are
+ * si.com scores D2 did NOT publish, with the reason; `backfilled` are the si.com values D2 did publish (rules 2-4).
  */
 export function getSbliveCrossCheck(): SbliveCrossCheck | undefined {
-  return snapshot.sbliveCrossCheck;
+  return sbliveCrossCheck;
 }
 
 /**

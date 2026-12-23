@@ -35,7 +35,7 @@ export function SbliveCrossCheckSummary({ cross }: SbliveCrossCheckSummaryProps)
         {compared === 1 ? 'those' : 'them'} had a score on both sides: {agreements} agreed on both
         numbers exactly
         {conflicts.length > 0
-          ? `, ${conflicts.length} disagreed. Where neither of the clearly-wrong checks applies we publish MaxPreps’ score, and every disagreement is listed below.`
+          ? `, ${conflicts.length} disagreed. Where neither of the clearly-wrong checks applies we publish MaxPreps’ score unless its row says otherwise, and every disagreement is listed below.`
           : ' and none disagreed.'}
         {unscored > 0
           ? ` The other ${unscored} ${unscored === 1 ? 'has' : 'have'} no score on si.com yet.`

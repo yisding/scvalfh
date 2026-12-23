@@ -90,6 +90,21 @@ function nearest<T extends { dateKey: string }>(date: string, candidates: readon
   return near[0].c;
 }
 
+/**
+ * The varsity game nearest a JV date. Where none is near on its own day, one the fixture ledger moved is read on the
+ * day MaxPreps lists it (`provenance.dateCorrection`): a school that entered the wrong day entered it for both levels.
+ */
+function nearestVarsity(date: string, varsityGames: readonly Game[]): Game | 'ambiguous' | null {
+  const twin = nearest(date, varsityGames);
+  if (twin !== null) return twin;
+  const listed = varsityGames.flatMap((game) => {
+    const moved = game.provenance.dateCorrection;
+    return moved ? [{ dateKey: moved.maxprepsDateLocal.slice(0, 10), game }] : [];
+  });
+  const was = nearest(date, listed);
+  return was === null || was === 'ambiguous' ? was : was.game;
+}
+
 /** Every JV game's classification (rules 1-4 above), by contest id. */
 export function classifyJvGames(
   jvGames: readonly Game[],
@@ -153,7 +168,7 @@ export function classifyJvGames(
       out.set(g.contestId, { kind: 'non-league', reason: 'off-jv-schedule' });
       continue;
     }
-    const twin = nearest(g.dateKey, varsityByPair.get(key) ?? []);
+    const twin = nearestVarsity(g.dateKey, varsityByPair.get(key) ?? []);
     if (twin === 'ambiguous') {
       out.set(
         g.contestId,
@@ -196,7 +211,7 @@ export function classifyJvGames(
 
 /**
  * Each JV game's varsity game: the varsity game of the same two schools nearest its date within
- * JV_COUNTERPART_WINDOW_DAYS, by the rule classifyJvGames reads a twin by (a JV slot team plays for its
+ * JV_COUNTERPART_WINDOW_DAYS (of the day MaxPreps lists, for a game the ledger moved), by the rule classifyJvGames reads a twin by (a JV slot team plays for its
  * school; two equally near decide nothing). Both lists read it: the JV game page names its varsity game, and
  * the varsity game page its JV game, so the link is kept only where it is one-to-one: a varsity game two JV
  * games point at (a JV doubleheader beside one varsity game) links neither of them back.
@@ -215,7 +230,7 @@ export function jvVarsityTwins(
   for (const g of jvGames) {
     const key = pairOf({ home: { slug: slotSlug(g.home) }, away: { slug: slotSlug(g.away) } });
     if (!key) continue;
-    const twin = nearest(g.dateKey, varsityByPair.get(key) ?? []);
+    const twin = nearestVarsity(g.dateKey, varsityByPair.get(key) ?? []);
     if (!twin || twin === 'ambiguous') continue;
     varsityOf.set(g.contestId, twin);
     claims.set(twin.contestId, [...(claims.get(twin.contestId) ?? []), g.contestId]);

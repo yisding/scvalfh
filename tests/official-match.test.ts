@@ -636,7 +636,8 @@ describe('decideOfficialMatches + applyOfficialDecision on the corpora', () => {
     }
     expect(seen).toEqual([
       { unmatched: 0, warnings: 0, passes: { 'same-date': 60 } },
-      { unmatched: 8, warnings: 12, passes: { 'same-date': 22, 'same-date-swapped': 4, rescheduled: 8 } },
+      // Salinas at Santa Catalina is one of the nine: the ledger has it on Oct 22, and the league on Oct 29.
+      { unmatched: 8, warnings: 13, passes: { 'same-date': 21, 'same-date-swapped': 4, rescheduled: 9 } },
       { unmatched: 0, warnings: 7, passes: { 'same-date': 65, 'same-date-swapped': 5, rescheduled: 2 } },
     ]);
     expect(games.filter((g) => g.official)).toHaveLength(60 + 34 + 72);

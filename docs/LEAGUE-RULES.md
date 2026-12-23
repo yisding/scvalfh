@@ -84,7 +84,7 @@ sides with goals tracked do not total the game's score, so a box score never dec
 |---|---|---|
 | two sources agree on another score, and no box score has MaxPreps' figure where they differ | that score, `inferred`; MaxPreps' kept in `provenance.adjudicated` | San Pasqual 0, Mission Hills 1 on MaxPreps; si.com 1-2 and Mission Hills' box score 2 goals: **1–2** |
 | one source differs and a box score has MaxPreps' figure | MaxPreps' score, `confirmed` | Carmel 4, Santa Catalina 0; si.com 3-0; Carmel's box score 4 |
-| one source gives a different outcome and nothing settles it | MaxPreps' score, `disputed` | Salinas 1, Santa Catalina 0; si.com 1-1 |
+| one source gives a different outcome and nothing settles it | MaxPreps' score, `disputed` | Salinas 1, Santa Catalina 0; si.com 1-1 (until a reporter's post settled it as 1-1, 2026-12-22) |
 | level with the winner marked, and both teams' box scores total the level score | the game was level in play, so it was settled after it: `shootout`, `inferred`, no tally | Saint Francis 1, Archbishop Mitty 1 (CCS semifinal): one goal in each box score |
 | a goalkeeper's box score has overtime minutes and MaxPreps counts no overtime | one overtime period (`provenance.overtimeEvidence`) | Los Altos 2, Stevenson 2: 7 overtime minutes, the SCVAL period |
 
@@ -163,7 +163,8 @@ on the schedule whether or not MaxPreps lists it).
   never 0-0. It goes the day a source lists the game, which takes over its page: the same URL when the date is
   the same (`/game/<date>-<away>-at-<home>`), a redirect to the new one otherwise (the next run records it in
   `supersededGames` and the game's `aliases`; `lib/game-urls.ts`). On 2026-11-13 that is one PCAL fixture (Santa Catalina at
-  Greenfield, Oct 6), 88 girls soccer fixtures and 26 boys basketball fixtures. The site adds them when it reads
+  Greenfield, Oct 6), 88 girls soccer fixtures and 26 boys basketball fixtures. The PCAL one has had a score since 2026-12-22 (Santa Catalina 2, Greenfield 1, a listing in
+  the fixture ledger that names the league's fixture). The site adds them when it reads
   the snapshot; the stored file keeps them as fixtures for the pipeline's matcher.
 - *A game from another official source* (the fixture ledger’s listings, lib/fixtures/, each with its citation). Poway's forfeit to
   Valley Center on Oct 30 is on the San Diego Section's score listing (cifsshome.org) and on no MaxPreps schedule;

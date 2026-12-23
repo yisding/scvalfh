@@ -22,11 +22,12 @@
  *   4. `dedupePhantomPairs` — same-division phantom duplicates only
  */
 
-import { byDateThenId, shootoutPhrases, toLocalTimestamp } from '../format';
-import { LEDGER_VIEW, type DateCorrection, type DateCorrections, type HostCorrections } from '../fixtures/ledger';
+import { byDateThenId, shootoutPhrases } from '../format';
+import { LEDGER_VIEW, type DateCorrections, type HostCorrections } from '../fixtures/ledger';
 import { GUID_RE } from '../game-id';
 import type { DataQualityConfig, SectionConfig } from '../league-config/shape';
 import { getLeague, getSection } from '../leagues';
+import { applyDateCorrection } from '../results/date-correction';
 import { applyHostCorrection } from '../results/host-correction';
 import { flagConflictSentence, isLevelWithWinner } from '../postseason/level-final';
 import { SPORT } from '../sports/current';
@@ -116,40 +117,6 @@ function statusFromContestState(state: number, isLive: boolean): GameStatus {
 /** YYYY-MM-DD from a naive local timestamp — no Date involved, so no zone can shift it. */
 export function dateKeyOf(dateLocal: string): string {
   return dateLocal.slice(0, 10);
-}
-
-/**
- * The UTC instant of midnight, America/Los_Angeles, on a date key: the `dateUtc` every time-TBA row
- * carries (MaxPreps stores such a row at local midnight, e.g. '2026-09-29T00:00:00' ↔ '2026-09-29T07:00:00Z').
- * Midnight is never inside a DST jump in this zone (the clocks change at 2 AM), so one of the two offsets fits.
- */
-export function pacificMidnightUtc(dateKey: string): string {
-  for (const hours of [7, 8]) {
-    const iso = `${dateKey}T0${hours}:00:00Z`;
-    if (toLocalTimestamp(iso) === `${dateKey}T00:00:00`) return iso;
-  }
-  throw new Error(`normalize: no Pacific midnight for ${dateKey}`);
-}
-
-/**
- * A contest on the day its fixture in the ledger cites (lib/fixtures/ledger.ts LEDGER_VIEW.dates): the date key,
- * a time-TBA local midnight and its UTC instant, consistent with every other time-TBA row, and the provenance
- * the game page prints (MaxPreps' own date and the fixture's source). The result, sides and flags are untouched.
- */
-export function applyDateCorrection(game: Game, override: DateCorrection | undefined): Game {
-  if (!override) return game;
-  return {
-    ...game,
-    dateLocal: `${override.dateKey}T00:00:00`,
-    dateUtc: pacificMidnightUtc(override.dateKey),
-    dateKey: override.dateKey,
-    isDateTba: false,
-    isTimeTba: true,
-    provenance: {
-      ...game.provenance,
-      dateCorrection: { maxprepsDateLocal: game.dateLocal, maxprepsTimeTba: game.isTimeTba, source: override.source },
-    },
-  };
 }
 
 /** `calculatedFields.contestDateInGMT` is UTC but unsuffixed; make it explicit. */

@@ -14,7 +14,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { sideOutcome } from '../lib/format';
+import { byDateThenId, sideOutcome } from '../lib/format';
 import { ccsBracketGames } from '../lib/postseason/ccs-bracket';
 import { isUnsettledLevelFinal, settleLevelFinal } from '../lib/postseason/level-final';
 import { requireCcs } from '../lib/league-config/sections';
@@ -544,6 +544,37 @@ describe('the "recorded results" upgrade: a level postseason final marked W and 
     for (const g of [regular, unmarked, forfeit]) expect(isUnsettledLevelFinal(g), g.contestId).toBe(false);
     expect(settleLevelFinal(regular)).toBe(regular);
     expect(sideOutcome(regular, 'home')).toBe('T');
+  });
+});
+
+describe('the "recorded results" upgrade: a day and a league fixture the ledger states after the file was written (2026-12-22)', () => {
+  // Santa Catalina's 2026 season in the frozen file: Salinas' visit dated Oct 29 with no score (played Oct 22), and
+  // the league's Oct 6 game at Greenfield among the fixtures no source lists.
+  const REMATCH = 'ee1b713f-7a4a-4601-90a2-f7e5e608ffd4';
+  const raw = final2026SnapshotRaw() as Snapshot;
+  const loaded = loadSnapshot(raw);
+  const pcal = (s: Snapshot) => s.leagueHealth.flatMap((h) => h.divisions).find((d) => d.divisionId === 'pcal')!;
+
+  it('moves the game to its day, with its result, in the file’s order, at the URL it was published at', () => {
+    const before = raw.games.find((g) => g.contestId === REMATCH)!;
+    const after = loaded.games.find((g) => g.contestId === REMATCH)!;
+    expect([before.dateKey, before.status]).toEqual(['2026-10-29', 'score-pending']);
+    expect([after.dateKey, after.isTimeTba, after.status, after.home.score, after.away.score]).toEqual(['2026-10-22', true, 'final', 1, 0]);
+    expect(after.provenance.dateCorrection).toMatchObject({ maxprepsDateLocal: before.dateLocal, maxprepsTimeTba: before.isTimeTba });
+    expect(after.official).toEqual({ ...before.official, pass: 'rescheduled' });
+    expect(after.slug).toBe(before.slug);
+    expect(loaded.games).toEqual([...loaded.games].sort(byDateThenId));
+    expect(needsRecordedResults(loaded)).toBe(false);
+  });
+
+  it('counts the listed game as the league’s fixture: none is unmatched, none is missing', () => {
+    expect(raw.officialFixtures!.map((f) => f.id)).toEqual(['pcal:2026-10-06:santa-catalina@greenfield']);
+    expect(loaded.officialFixtures).toEqual([]);
+    expect([pcal(raw).countedFinals, pcal(raw).official!.matched, pcal(raw).official!.missingPast]).toEqual([40, 41, 2]);
+    expect([pcal(loaded).countedFinals, pcal(loaded).official!.matched, pcal(loaded).official!.missingPast]).toEqual([42, 42, 0]);
+    const row = (slug: string) => loaded.standings.find((r) => r.division === 'pcal' && r.slug === slug)!.computed;
+    expect(row('santa-catalina')).toMatchObject({ w: 3, l: 8, t: 1, pts: 10, place: 5 });
+    expect(row('salinas')).toMatchObject({ w: 2, l: 9, t: 1, pts: 7, place: 6 });
   });
 });
 

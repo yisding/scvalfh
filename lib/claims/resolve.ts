@@ -23,7 +23,7 @@ import { classifyGames } from '../classify';
 import { applyBackfillDecision } from '../crosscheck/backfill';
 import { applyReconcile } from '../crosscheck/crosscheck';
 import { applyOfficialDecision } from '../official/match';
-import { applyDateCorrection } from '../pipeline/normalize';
+import { applyDateCorrection } from '../results/date-correction';
 import { settleLevelFinal } from '../postseason/level-final';
 import { applySdsSheetDecision } from '../postseason/sds-sheet-results';
 import { applyHostCorrection } from '../results/host-correction';

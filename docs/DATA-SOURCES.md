@@ -6359,10 +6359,21 @@ ledger every run (§4.2).
 | `sources.maxpreps` | the MaxPreps contest that is this game | takes from it whatever the fixture does not state: start time, score, links |
 | `sources.maxprepsDuplicates` | other MaxPreps rows for the same game, each with why | drops them (`dropped`, 'excluded-by-config') |
 | `sources.official` | the league fixture that is this game, played on another day or at the other school | looks for si.com's score and lists the game on the ledger's day, at its host |
+| `sources.official` with a `listing` | the league fixture the listed game is, on the league's own day or another | gives the game the fixture's stamp, so it counts as the league's own and the fixture is no longer missing |
 | `date` (a citation) | the fixture's day is not the one MaxPreps gives | publishes the fixture's day, time TBA; MaxPreps' date is kept in `provenance.dateCorrection` |
 | `host` (a citation) | the fixture's host is the school MaxPreps lists as visitor | swaps the sides; MaxPreps' host is kept in `provenance.hostCorrection` |
 | `result` (cited) | the goals in play, overtime and tally a better source records, or the winner alone | publishes it; MaxPreps' result is kept in `provenance.resultCorrection` (or `reportedWinner`) |
 | `listing` (cited) | the game is on no feed: the source's own account of it | puts it on the schedule (`official:<date>-<away>-at-<home>`) until a feed lists the pair that day |
+
+An edit reaches the site without a refetch: the snapshot loader applies the ledger's days, hosts, results and listings to
+the committed file as it reads it (`recordStoredResults` in `lib/snapshot/snapshot-migrate.ts`; the days since
+2026-12-22). A game moved that way keeps the URL it was published at until the next run names it for its day.
+
+Besides the teams' own accounts, a result may cite a post on X by a reporter named in `lib/players/reporter-posts.ts` (John
+Devine of the Monterey Herald alone so far; owner decision, 2026-12-22). Santa Catalina's 2026 season has three, all
+from Devine's posts: 1-1 at Salinas on Sep 30, where MaxPreps has Salinas 1-0 and si.com 1-1; 2-1 at Greenfield on Oct 6,
+a league fixture on no feed; and 1-0 over Salinas, which MaxPreps and the league date Oct 29 and the school's athletics
+calendar (`santacatalina.org/athletics-calendar/athletics-schedule`) Oct 22, the evening Devine posted the score.
 
 The ledger's `rejected` list holds MaxPreps rows that are no game at all (a scrimmage, a row for a game never
 played); they are dropped and are no fixture's.

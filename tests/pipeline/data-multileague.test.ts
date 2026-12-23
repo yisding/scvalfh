@@ -202,16 +202,18 @@ describe('both runs: the corpus leagues through lib/data', () => {
 });
 
 describe('with si.com (the cron default): D2 fills exactly three PCAL games', () => {
-  it('PCAL table: STE 18, HOL 15, CAR 12, MON 9, SAL 6, CAT 3, GRE 0', () => {
-    expect(table(rowsOf(withSblive(), 'pcal', 'pcal')), 'lib/standings/engine.ts computeStandings: PCAL table with si.com').toEqual([
+  it('PCAL table: STE 18, HOL 15, CAR 12, MON 9, SAL and CAT 4 (their 1-1 of Sep 30, from the ledger), GRE 0', () => {
+    const rows = rowsOf(withSblive(), 'pcal', 'pcal');
+    expect(table(rows), 'lib/standings/engine.ts computeStandings: PCAL table with si.com').toEqual([
       'stevenson 1 18',
       'hollister 2 15',
       'carmel 3 12',
       'monterey 4 9',
-      'salinas 5 6',
-      'santa-catalina 6 3',
+      'salinas 5= 4',
+      'santa-catalina 5= 4',
       'greenfield 7 0',
     ]);
+    expect(rows.find((r) => r.slug === 'salinas')?.tiebreak.resolvedBy, 'lib/standings/engine.ts: SAL/CAT tie below 2nd').toBe('no-rule');
   });
 
   it('publishes exactly three BackfillRows: 6541425 and 6543072 (absent-fixture), 6499423 (score-pending)', () => {
@@ -268,19 +270,18 @@ describe('with si.com (the cron default): D2 fills exactly three PCAL games', ()
 });
 
 describe('with --no-sblive: no si.com input, so the three PCAL results stay missing', () => {
-  it('PCAL table: STE 15, HOL 12 (head-to-head over CAR), CAR 12, MON 9, SAL 6, then GRE and CAT sharing 6th', () => {
+  it('PCAL table: STE 15, HOL 12 (head-to-head over CAR), CAR 12, MON 9, SAL 4, CAT 1 (their 1-1 of Sep 30, from the ledger), GRE 0', () => {
     const rows = rowsOf(withoutSblive(), 'pcal', 'pcal');
     expect(table(rows), 'lib/standings/engine.ts computeStandings: PCAL table without si.com').toEqual([
       'stevenson 1 15',
       'hollister 2 12',
       'carmel 3 12',
       'monterey 4 9',
-      'salinas 5 6',
-      'greenfield 6= 0',
-      'santa-catalina 6= 0',
+      'salinas 5 4',
+      'santa-catalina 6 1',
+      'greenfield 7 0',
     ]);
     expect(rows.find((r) => r.slug === 'hollister')?.tiebreak.resolvedBy, 'lib/standings/engine.ts: HOL/CAR tie for 2nd').toBe('head-to-head');
-    expect(rows.find((r) => r.slug === 'greenfield')?.tiebreak.resolvedBy, 'lib/standings/engine.ts: GRE/CAT tie below 2nd').toBe('no-rule');
   });
 
   it('publishes no si.com score and lists the three PCAL results as missing', () => {

@@ -12,7 +12,7 @@
  *              default:  EXCLUSIONS, lib/snapshot/snapshot-migrate.ts
  *   dates      the day of a fixture whose MaxPreps contest is dated otherwise, by contest
  *              pipeline: lib/claims/resolve.ts resolveMaxprepsClaim (applyDateCorrection)
- *              default:  lib/pipeline/normalize.ts normalizeGames (scripts/fetch-jv.ts, tests)
+ *              default:  lib/pipeline/normalize.ts normalizeGames (scripts/fetch-jv.ts, tests), lib/snapshot/snapshot-migrate.ts
  *   hosts      the host of a fixture whose MaxPreps contest lists the other school, or a neutral site where it
  *              lists either, by contest
  *              pipeline: lib/claims/resolve.ts resolveMaxprepsClaim (applyHostCorrection)
@@ -110,7 +110,7 @@ export function ledgerView(ledger: FixtureLedger): LedgerView {
       if (f.result) results[id] = f.result;
     }
     Object.assign(rejected, f.sources.maxprepsDuplicates ?? {});
-    if (f.listing) listed.push({ dateKey: f.dateKey, home: f.home, away: f.away, ...f.listing });
+    if (f.listing) listed.push({ dateKey: f.dateKey, home: f.home, away: f.away, ...f.listing, ...(f.sources.official !== undefined ? { official: f.sources.official } : {}) });
     if (f.sources.official !== undefined && f.date) moves[f.sources.official] = { dateKey: f.dateKey, home: f.home, source: f.date.source };
   }
   return { byContest, rejected, dates, hosts, results, listed, moves };
@@ -119,6 +119,12 @@ export function ledgerView(ledger: FixtureLedger): LedgerView {
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const OFFICIAL_FIXTURE_RE = /^([a-z0-9-]+):(\d{4}-\d{2}-\d{2}):([a-z0-9-]+)@([a-z0-9-]+)$/;
+
+/** A league fixture's id (`division:date:away@home`) read apart, or null for anything else. */
+export function officialFixtureParts(id: string): { division: string; dateKey: string; away: string; home: string } | null {
+  const m = OFFICIAL_FIXTURE_RE.exec(id);
+  return m ? { division: m[1], dateKey: m[2], away: m[3], home: m[4] } : null;
+}
 
 /** One sentence without a final period. */
 const isCitation = (s: string): boolean => s.trim() !== '' && !/\.$/.test(s.trim());
@@ -188,18 +194,21 @@ export function assertLedger(ledger: FixtureLedger): void {
     if (official !== undefined) {
       if (officials.has(official)) fail(`${key}: league fixture ${official} is named twice in the ledger`);
       officials.add(official);
-      const parts = OFFICIAL_FIXTURE_RE.exec(official);
-      const division = parts ? findDivision(parts[1]) : undefined;
+      const parts = officialFixtureParts(official);
+      const division = parts ? findDivision(parts.division) : undefined;
       if (!parts || !division) {
         fail(`${key}: ${official} is not an official fixture id of a configured division`);
       } else {
         const window = getSection(leagueOfDivision(division.id).sectionId).seasonWindow;
         if (f.dateKey < window.start || f.dateKey > window.end) fail(`${key}: ${f.dateKey} is outside its section's season window`);
         if (maxpreps === undefined) {
-          if (f.dateKey === parts[2]) fail(`${key}: dateKey is the official date of ${official}`);
-          if (!f.date) fail(`${key}: a league fixture played on another day needs a source`);
+          // On the league's own day only a listing has anything to say of it: the result.
+          if (f.dateKey === parts.dateKey && (!f.listing || f.date)) fail(`${key}: dateKey is the official date of ${official}`);
+          if (f.dateKey !== parts.dateKey && !f.date) fail(`${key}: a league fixture played on another day needs a source`);
         }
-        if (![parts[3], parts[4]].includes(f.home) || ![parts[3], parts[4]].includes(f.away)) fail(`${key}: its sides are not the two of ${official}`);
+        if (f.listing?.nonLeague) fail(`${key}: a non-league game is no league fixture`);
+        if (division.official.mode === 'none') fail(`${key}: ${division.id} publishes no official schedule`);
+        if (![parts.home, parts.away].includes(f.home) || ![parts.home, parts.away].includes(f.away)) fail(`${key}: its sides are not the two of ${official}`);
       }
     }
 
