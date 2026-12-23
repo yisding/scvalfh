@@ -18,11 +18,13 @@
  * Invariants, checked once at module scope so a bad file fails at import:
  *   1. a team slug is a registry team; a club slug is a club in data/field-hockey/clubs.json
  *   2. no slug appears twice in its list (a team at most once per level: varsity, and JV when the JV team
- *      keeps its own account), and no handle is two records'
+ *      keeps its own account), and no handle is two records', but a national club's and its same-slug club's
  *   3. a handle is an Instagram username: lower case, letters, digits, `.` and `_`, at most 30
  *   4. `foundAt`, when set, is https and not social media
  *   5. a `rejected` profile names a registry team or club it was checked for, is listed once, and is no record's
  *      handle (it is never linked: the list only saves a later round from checking it again)
+ *   6. a `national` slug is a club in data/field-hockey/national-clubs.json with no `siteClub`: a club with a page at
+ *      /clubs has its record in `clubs`, and its national and tournament pages read that one
  *
  * One file per sport, as data/field-hockey/clubs.json: data/soccer/, data/basketball/ and data/volleyball/ hold that
  * build's programs' accounts (girls soccer, boys basketball, girls volleyball; an account the school's
@@ -37,6 +39,7 @@ import bundledVolleyball from '../../data/volleyball/instagram.json';
 import bundledSoccer from '../../data/soccer/instagram.json';
 import bundledValSoccer from '../../data/val-soccer/instagram.json';
 import { validateData } from '../data-file';
+import { getNationalClubs } from '../national-clubs/national-clubs';
 import { getClub } from '../players/clubs';
 import { sourceUrl } from '../players/clubs-schema';
 import { calendarDateKey, slugId } from '../schema-primitives';
@@ -82,7 +85,7 @@ export type TeamInstagram = z.infer<typeof TeamInstagramSchema>;
  */
 export const RejectedInstagramSchema = z.strictObject({
   handle: instagramHandle,
-  /** The team (or club) it was checked for. */
+  /** The team, club or national club it was checked for. */
   slug: slugId,
   /** Why it is not that team's ("Port Angeles, Washington's"; "boys only"; "says it is not affiliated"). */
   why: text,
@@ -99,6 +102,8 @@ export const InstagramFileSchema = z.strictObject({
   notes: z.array(text),
   teams: z.array(TeamInstagramSchema),
   clubs: z.array(InstagramAccountSchema),
+  /** The national clubs' accounts (data/field-hockey/national-clubs.json slugs, invariant 6); field hockey's file alone has them. */
+  national: z.array(InstagramAccountSchema).default([]),
   /** Profiles checked and turned down (invariant 5); absent in a file that keeps none. */
   rejected: z.array(RejectedInstagramSchema).default([]),
 });
@@ -128,15 +133,26 @@ export function loadInstagram(raw: unknown): InstagramFile {
     if (seenClubs.has(a.slug)) fail('clubs', a.slug, 'listed twice');
     seenClubs.add(a.slug);
   }
+  // Only a file with national records reads the registry: the other sports' files have none.
+  const nationalClubs = new Map((file.national.length > 0 ? getNationalClubs().clubs : []).map((c) => [c.slug, c]));
+  const seenNational = new Set<string>();
+  for (const a of file.national) {
+    const club = nationalClubs.get(a.slug);
+    if (!club) return fail('national', a.slug, 'not a club in data/field-hockey/national-clubs.json');
+    if (club.siteClub !== undefined) fail('national', a.slug, `its record belongs in clubs, as ${club.siteClub}`);
+    if (seenNational.has(a.slug)) fail('national', a.slug, 'listed twice');
+    seenNational.add(a.slug);
+  }
   const owner = new Map<string, string>();
-  for (const [list, a] of [...file.teams.map((t) => ['teams', t] as const), ...file.clubs.map((c) => ['clubs', c] as const)]) {
+  for (const [list, a] of [...file.teams.map((t) => ['teams', t] as const), ...file.clubs.map((c) => ['clubs', c] as const), ...file.national.map((c) => ['national', c] as const)]) {
     const other = owner.get(a.handle);
-    if (other) fail(list, a.slug, `handle ${a.handle} is already ${other}'s`);
+    // RUSH is in both registries under one slug with no `siteClub` tying them: one club, one account.
+    if (other && !(list === 'national' && other === a.slug)) fail(list, a.slug, `handle ${a.handle} is already ${other}'s`);
     owner.set(a.handle, `${a.slug}${'level' in a ? ` ${a.level}` : ''}`);
   }
   const seenRejected = new Set<string>();
   for (const r of file.rejected) {
-    if (!teamSlugs.has(r.slug) && !getClub(r.slug)) fail('rejected', r.slug, 'not a registry team or a club');
+    if (!teamSlugs.has(r.slug) && !getClub(r.slug) && !getNationalClubs().clubs.some((c) => c.slug === r.slug)) fail('rejected', r.slug, 'not a registry team or a club');
     if (seenRejected.has(r.handle)) fail('rejected', r.slug, `${r.handle} listed twice`);
     seenRejected.add(r.handle);
     const other = owner.get(r.handle);
@@ -148,6 +164,7 @@ export function loadInstagram(raw: unknown): InstagramFile {
 const FILE = loadInstagram(bundled);
 const BY_TEAM = new Map(FILE.teams.map((a) => [`${a.slug} ${a.level}`, a]));
 const BY_CLUB = new Map(FILE.clubs.map((a) => [a.slug, a]));
+const BY_NATIONAL = new Map(FILE.national.map((a) => [a.slug, a]));
 
 export function getInstagramFile(): InstagramFile {
   return FILE;
@@ -166,4 +183,13 @@ export function getTeamInstagram(slug: string, level: InstagramLevel = 'varsity'
 /** A club's official account, when the file has one. */
 export function getClubInstagram(slug: string): InstagramAccount | null {
   return BY_CLUB.get(slug) ?? null;
+}
+
+/**
+ * The profile address of a national club's account (a national-clubs.json slug, and its `siteClub` when it has a page at
+ * /clubs, whose record it then shares), or null when the file has none.
+ */
+export function nationalClubInstagramUrl(slug: string, siteClub: string | null | undefined): string | null {
+  const account = siteClub ? BY_CLUB.get(siteClub) : BY_NATIONAL.get(slug);
+  return account ? instagramUrl(account.handle) : null;
 }

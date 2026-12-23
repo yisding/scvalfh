@@ -189,12 +189,19 @@ export function NationalClubPage({ slug }: { slug: string }) {
           The teams of {view.programs.join(' and ')}, {view.programs.length === 1 ? 'a program' : 'programs'} of {view.name}, are listed with its own.
         </p>
       ) : null}
-      {view.website || view.site.length > 0 ? (
+      {view.website || view.instagram || view.site.length > 0 ? (
         <ul className="sx-linkrow">
           {view.website ? (
             <li>
               <ExternalLink href={view.website} className="sx-action">
                 Club website
+              </ExternalLink>
+            </li>
+          ) : null}
+          {view.instagram ? (
+            <li>
+              <ExternalLink href={view.instagram} className="sx-action">
+                Instagram
               </ExternalLink>
             </li>
           ) : null}

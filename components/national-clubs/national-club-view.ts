@@ -29,6 +29,7 @@ import {
   type NationalTeam,
 } from '../../lib/national-clubs/directory';
 import type { NationalClub } from '../../lib/national-clubs/schema';
+import { nationalClubInstagramUrl } from '../../lib/social/instagram';
 import { stateName } from './states';
 
 // ---------------------------------------------------------------- the index
@@ -150,6 +151,8 @@ export interface NationalClubView {
   /** Its hometown as the registry has it, else its state's name, else null. */
   where: string | null;
   website: string | null;
+  /** Its official Instagram account's address (data/field-hockey/instagram.json). */
+  instagram: string | null;
   description: string | null;
   /** This club's pages on this site (/clubs/<slug>): its own, or a joint squad's clubs'. */
   site: SiteLink[];
@@ -284,6 +287,7 @@ export function buildNationalClubView(page: NationalClubPage, deps: NationalView
     name: c.name,
     where: c.region ?? (c.state ? stateName(c.state) : null),
     website: c.website ?? null,
+    instagram: nationalClubInstagramUrl(c.slug, c.siteClub),
     description: c.description ?? null,
     site: siteLinks,
     jointOf: c.joint ? c.joint.members.map((m) => ({ name: nameOf(m), href: deps.hasPage(m) ? nationalClubPath(m) : null })) : null,

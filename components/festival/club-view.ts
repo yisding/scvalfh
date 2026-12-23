@@ -15,6 +15,7 @@ import {
   type TeamCardModel,
   type TeamGameModel,
 } from './festival-model';
+import { nationalClubInstagramUrl } from '../../lib/social/instagram';
 import { cardOf } from './qualify-view';
 import { siteClubInfo, type SiteClubInfo, type SiteClubLookup } from './site-clubs';
 
@@ -50,6 +51,8 @@ export interface ClubViewModel {
   description: string | null;
   /** Its own website: the event's (national-clubs.json), else its page's on this site. */
   website: string | null;
+  /** Its official Instagram account's address (data/field-hockey/instagram.json). */
+  instagram: string | null;
   california: boolean;
   curated: boolean;
   site: { name: string; href: string } | null;
@@ -70,12 +73,13 @@ export interface ClubViewModel {
   finals: number;
 }
 
-/** What a festival page says about a club: hometown, one-sentence description and website. */
+/** What a festival page says about a club: hometown, one-sentence description, website and Instagram account. */
 export interface ClubProfileModel {
   /** 'San Francisco, Calif.', or null when nothing confirms one. */
   region: string | null;
   description: string | null;
   website: string | null;
+  instagram: string | null;
 }
 
 /**
@@ -88,6 +92,7 @@ export function clubProfile(club: FestivalClub, info: SiteClubInfo | null): Club
     region: club.region ?? info?.regionLabel ?? null,
     description: club.description ?? info?.description ?? null,
     website: club.website ?? info?.website ?? null,
+    instagram: nationalClubInstagramUrl(club.slug, club.siteClub),
   };
 }
 

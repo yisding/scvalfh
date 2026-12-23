@@ -146,6 +146,7 @@ import { ARCHIVE_LINES, PUBLIC_TERMS } from './public-terms';
 import { HAS_CLUB_RESULTS, HAS_RECRUITING, SPORT, LISTS_PLAYERS } from '../lib/sports/current';
 // ---- national clubs (DESIGN §59)
 import { getNationalClubs } from '../lib/national-clubs/national-clubs';
+import { getInstagramFile } from '../lib/social/instagram';
 import { HAS_NATIONAL_CLUBS } from '../lib/sports/current';
 // ---- end national clubs
 import { ARCHIVE_SEASON } from '../lib/season';
@@ -286,7 +287,7 @@ function ncvaProperNouns(): string[] {
 }
 
 /**
- * The tournaments' team and club names (and slugs, and a club website's host) that hold "eliminat" (lib/festival/events.ts:
+ * The tournaments' team and club names (and slugs, a club website's host and its Instagram handle) that hold "eliminat" (lib/festival/events.ts:
  * Shooting Star's "SOMD Eliminators U12", club "SOMD Eliminators", /tournaments/shootingstar/2026/teams/u12-somd-eliminators,
  * somdeliminators.sportngin.com): proper nouns TourneyMachine and the club print, cut from a page before the /eliminat/i check, so only this site's own words are held to it.
  * Longest first, so a team name goes before its club's shorter one.
@@ -310,6 +311,8 @@ const EVENT_NAMES: string[] = [
   // ---- national clubs (DESIGN §59): a club page prints the registry's names, slugs and website hosts; the archive's
   // team names and keys it prints are the lines above.
   ...(HAS_NATIONAL_CLUBS ? getNationalClubs().clubs : []).flatMap((c) => [c.name, c.slug, ...(c.website ? [c.website.replace(/^https:\/\//, '')] : [])]),
+  // The handles of the Instagram accounts their pages link (instagram.com/somdeliminators).
+  ...getInstagramFile().national.map((a) => a.handle),
   // ---- end national clubs
 ]
   .filter((n) => /eliminat/i.test(n))

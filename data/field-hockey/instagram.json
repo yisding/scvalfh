@@ -1,10 +1,11 @@
 {
-  "builtBy": "Research by hand on 2026-11-13: the clubs’ own websites (read by script, in Chromium where the links are rendered by script); for the teams, the schools’, districts’ and athletics departments’ sites and the programs’ own sites, student papers, search results and the owner’s own reports and confirmations. Each record’s note says where its handle was found. A second round on 2026-11-14 went back over the 64 teams and 9 clubs then without a record (their schools’ athletics and team pages, program sites and student papers read by script, and searches limited to Instagram), opening each profile it kept in a browser: it added one team (Tamalpais) and two clubs; the owner then gave four SCVAL teams’ accounts, and trying likely handles found seven BVAL teams’. On 2026-11-15 the owner gave four San Diego teams’ accounts (San Marcos, Poway, Bishop’s, Canyon Hills) and Archbishop Mitty’s current one. On 2026-11-16 the owner gave Davis’s account, replacing the one found by search; on 2026-11-27 Saratoga’s, and on 2026-12-05 Del Mar’s.",
-  "capturedAt": "2026-12-05",
+  "builtBy": "Research by hand on 2026-11-13: the clubs’ own websites (read by script, in Chromium where the links are rendered by script); for the teams, the schools’, districts’ and athletics departments’ sites and the programs’ own sites, student papers, search results and the owner’s own reports and confirmations. Each record’s note says where its handle was found. A second round on 2026-11-14 went back over the 64 teams and 9 clubs then without a record (their schools’ athletics and team pages, program sites and student papers read by script, and searches limited to Instagram), opening each profile it kept in a browser: it added one team (Tamalpais) and two clubs; the owner then gave four SCVAL teams’ accounts, and trying likely handles found seven BVAL teams’. On 2026-11-15 the owner gave four San Diego teams’ accounts (San Marcos, Poway, Bishop’s, Canyon Hills) and Archbishop Mitty’s current one. On 2026-11-16 the owner gave Davis’s account, replacing the one found by search; on 2026-11-27 Saratoga’s, and on 2026-12-05 Del Mar’s. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 22 of the 29 clubs have one, and 129 of the 229 national clubs (16 more are clubs with a page here, whose record is in `clubs`).",
+  "capturedAt": "2026-12-23",
   "notes": [
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its field hockey program’s own (level varsity), or its JV team’s own (level jv); never the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
-    "No record means no account we could find and check on the day, not that there is none."
+    "No record means no account we could find and check on the day, not that there is none.",
+    "`national` holds the accounts of the clubs of national-clubs.json that have no page at /clubs; one that has reads its record in `clubs`."
   ],
   "teams": [
     {
@@ -627,6 +628,944 @@
       "foundAt": null,
       "note": "Not on the club’s site, which says only \"Find us on FaceBook\". Found by search. Profile opened: \"OC\", bio \"Est. 1987 Orange County’s Premier Field Hockey Club\", linking surfersfieldhockey.org; the club’s own site says it has existed since 1987 and is \"fondly known as Surfers\".",
       "checkedOn": "2026-11-14"
+    },
+    {
+      "slug": "infinity",
+      "handle": "infinitysportsclub",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Infinity Sports Club\"",
+      "checkedOn": "2026-12-23"
+    }
+  ],
+  "national": [
+    {
+      "slug": "adk",
+      "handle": "adkfieldhockey",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Adk Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "agh",
+      "handle": "agh_fieldhockey",
+      "foundAt": "https://aghockeyclub.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"AGH Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "aim-athletes",
+      "handle": "aimathletes",
+      "foundAt": "https://www.aimathletes.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Amy Krompinger\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "aim-fh",
+      "handle": "aimfieldhockey",
+      "foundAt": "https://aimfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Aim Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "albion",
+      "handle": "afhchockey",
+      "foundAt": "https://albionfieldhockey.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Albion Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "allegiance",
+      "handle": "allegiancefieldhockey",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Leslie Jones\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "alley-cats",
+      "handle": "alleycatsfieldhockey",
+      "foundAt": "https://alleycatsfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "ascend",
+      "handle": "ascendfhc",
+      "foundAt": "https://www.ascendfhc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Ascend Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "atlanta-fhc",
+      "handle": "atlantafhc",
+      "foundAt": "https://www.atlantafhc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Atlanta Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "ava-magic",
+      "handle": "avamagicfhc",
+      "foundAt": "https://avamagicfhc.sportngin.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"AVA Magic Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "bison",
+      "handle": "bison_fhc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Bison Club Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "blue-lions",
+      "handle": "bluelionsfhc",
+      "foundAt": "https://www.bluelionsfhc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Blue Lions Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "blue-star",
+      "handle": "bluestarfieldhockey",
+      "foundAt": "https://www.bluestarfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Blue Star Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "bluegrass-premier",
+      "handle": "bluegrassfh",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Bluegrass Premier Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "brave",
+      "handle": "bravefhc",
+      "foundAt": "https://bravefhc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"BRAVE FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "bsc-gryphons",
+      "handle": "gryphons_fhc",
+      "foundAt": null,
+      "note": "Linked from the club’s Facebook page, the only site it has. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "buffalo-fhc",
+      "handle": "buffalo_fhc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "bull-city",
+      "handle": "bullcityfh",
+      "foundAt": "https://bullcityfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Bull City Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "capital-district-stampede",
+      "handle": "cd_stampede_field_hockey",
+      "foundAt": "https://capitaldistrictstampede.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Capital District Stampede Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "centercourt",
+      "handle": "centercourtfh",
+      "foundAt": "https://centercourtacademy.com/sports/field-hockey/",
+      "note": "Linked from the club’s own website. Profile opened: \"Centercourt Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "central-penn",
+      "handle": "centralpenn_fh",
+      "foundAt": "https://centralpennfh.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Central Penn Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "cfhc",
+      "handle": "clevelandfieldhockey",
+      "foundAt": "https://www.clevelandfieldhockey.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Cleveland Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "charlotte-ambush",
+      "handle": "charlotteambush",
+      "foundAt": "https://www.charlotteambush.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Charlotte Ambush FH Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "cny",
+      "handle": "cny_fh",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"CNY field hockey club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "coastal-fhc",
+      "handle": "coastalfieldhockeyclub",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Coastal Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "colorado-bears",
+      "handle": "coloradobearsfh",
+      "foundAt": "https://coloradobears.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Colorado Bears Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "cowtown",
+      "handle": "cowtownfieldhockey",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Cowtown Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "ct-elite",
+      "handle": "ctelitehc",
+      "foundAt": "https://ctelitefieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"CT Elite Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "delaware-sharks",
+      "handle": "delawaresharksfhc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Delaware Sharks FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "delta",
+      "handle": "delta_fieldhockey",
+      "foundAt": "https://www.deltafieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"DELTA Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "dynasty",
+      "handle": "dynastyfieldhockey",
+      "foundAt": "https://dynastyfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Dynasty Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "east-end",
+      "handle": "eastendlifh",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "electric-surge",
+      "handle": "surge_fhc",
+      "foundAt": "https://www.surgefhc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Electric Surge FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "elevate",
+      "handle": "elevate_fhc",
+      "foundAt": "https://www.elevatefieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Elevate Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "empower-fha",
+      "handle": "empowerfha",
+      "foundAt": "https://empowerfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Empower Field Hockey Academy\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "evolution",
+      "handle": "evolutionfhc",
+      "foundAt": "https://evolutionfhc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Evolution FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "falcon",
+      "handle": "falconathleticsnj",
+      "foundAt": "https://falconathleticsfieldhockey.sportngin.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "fh-life",
+      "handle": "fhlifeclub",
+      "foundAt": "https://fieldhockeylife.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"FHL Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "fhcc",
+      "handle": "fieldhockeyclubct",
+      "foundAt": null,
+      "note": "Search result naming the club; its bio says FHCC and links the club’s own website. Profile opened: \"Field Hockey Club of CT\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "freedom-hky",
+      "handle": "freedom_hky",
+      "foundAt": "https://www.freedomhky.com/contact-us/",
+      "note": "Linked from the club’s own website. Profile opened: \"Freedom HKY\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "frontier",
+      "handle": "frontierfieldhockey",
+      "foundAt": "https://www.frontierfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Frontier Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "gateway",
+      "handle": "gatewayfieldhockey",
+      "foundAt": "https://gatewayfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Gateway Field hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "green-mountain-girls",
+      "handle": "gmgfhc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Green Mountain Girls FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "h2o",
+      "handle": "h2ofieldhockey",
+      "foundAt": "https://www.h2ofieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"H2O Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "hammers",
+      "handle": "hammersfh",
+      "foundAt": "https://hammersfh.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Hammers Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "high-styx",
+      "handle": "highstyx",
+      "foundAt": null,
+      "note": "Linked from the club’s Facebook page, the only site it has. Profile opened: \"High Styx\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "high-voltage",
+      "handle": "high.voltage.fh",
+      "foundAt": "https://highvoltagefieldhockey.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"High Voltage Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "highland",
+      "handle": "highlandkelpiesfieldhockey",
+      "foundAt": "https://highlandkelpiesfieldhockey.ca/",
+      "note": "Linked from the club’s own website. Profile opened: \"Highland Kelpies Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "horizon",
+      "handle": "horizonfhc",
+      "foundAt": "https://horizonfhc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Horizon Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "hymax",
+      "handle": "hymaxhockeyclub",
+      "foundAt": "https://hymaxfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Hymax Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "ifhck",
+      "handle": "_ifhck",
+      "foundAt": "https://ifhckfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"IFHCK\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "james-vick-dragons",
+      "handle": "jvfsports",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"The James Vick Foundation\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "jersey-intensity",
+      "handle": "jerseyintensityfh",
+      "foundAt": "https://www.intensityfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Jersey Intensity\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "key-biscayne",
+      "handle": "key_biscayne_fh",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Key Biscayne Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "koa-sports",
+      "handle": "koafieldhockey",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Koa Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "krossfire",
+      "handle": "krossfire_fhc",
+      "foundAt": "https://www.krossfirefhc.org/",
+      "note": "Linked from the club’s own website. Profile opened",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "legacy-academy",
+      "handle": "legacyacademysports",
+      "foundAt": "https://www.legacyacademysports.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Legacy Academy Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "lions-cub-club",
+      "handle": "lioncubclub",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Lions Cub Club Field hockey 🏑\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "live-oak",
+      "handle": "liveoakfhclub",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Liveoakfhclub\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "lone-star",
+      "handle": "lonestarfh",
+      "foundAt": "https://www.lonestarfhc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Lone Star Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "long-island",
+      "handle": "longislandfieldhockey",
+      "foundAt": "https://www.longislandfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Long Island Field Hockey, Inc.\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "louisville-magic",
+      "handle": "louisvillemagicfhc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Louisville Magic FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "maine-rapids",
+      "handle": "mainerapids",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Maine Rapids Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "maine-styx",
+      "handle": "mainestyxfh",
+      "foundAt": null,
+      "note": "Linked from the club’s Facebook page, the only site it has. Profile opened: \"MAINE STYX Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "marojoka",
+      "handle": "marojoka",
+      "foundAt": "https://www.marojoka.org",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "maryland-legacy",
+      "handle": "mdlegacyfieldhockey",
+      "foundAt": "https://www.marylandlegacyfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Maryland Legacy Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "mayhem",
+      "handle": "main.line.mayhem",
+      "foundAt": "https://www.mainlinefieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"MAYHEM Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "meerkats",
+      "handle": "meerkatsfield",
+      "foundAt": "https://www.meerkatsfieldhockey.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"Meerkats Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "mid-jersey-knights",
+      "handle": "knightsfhc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Mid-Jersey Knights FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "new-england-stars",
+      "handle": "starsfieldhockey",
+      "foundAt": "https://www.nestarsfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"New England Stars Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "new-heights",
+      "handle": "newheightsfhclub",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"New Heights Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "new-jersey-spartans",
+      "handle": "njspartansfhc",
+      "foundAt": "https://njspartansfieldhockey.teamsnapsites.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"NJ Spartans Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "new-york-elite",
+      "handle": "newyorkelitefh",
+      "foundAt": "https://www.newyorkelitefieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "new-york-hc",
+      "handle": "h.c.newyork",
+      "foundAt": "https://www.newyorkhockeyclub.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"New York Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "next-level-md",
+      "handle": "nextlevelfhockey",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Next Level Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "next-level-pa",
+      "handle": "nextlevelfhclub",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Next Level Field Hockey Club (PA)\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "north-east-elite",
+      "handle": "neefieldhockey",
+      "foundAt": "https://www.northeastelitefh.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"NorthEast Elite\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "omega",
+      "handle": "omega_field_hockey_club",
+      "foundAt": "https://omegafieldhockeyclub.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "oranje",
+      "handle": "gottaloveitoranje",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Oranje FH Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "pa-revolution",
+      "handle": "parevsfhc",
+      "foundAt": "https://parevsfh.wixsite.com/website",
+      "note": "Linked from the club’s own website. Profile opened: \"PA Revs FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "pa-united",
+      "handle": "paunitedfieldhockey",
+      "foundAt": "https://paunitedfh.com",
+      "note": "Linked from the club’s own website. Profile opened",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "patriot",
+      "handle": "patriotfieldhockey",
+      "foundAt": "https://patriotfh.com",
+      "note": "Linked from the club’s own website. Profile opened: \"Patriot Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "peak-colorado",
+      "handle": "peakfieldhockeycolorado",
+      "foundAt": "https://www.peakfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Peak Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "phoenix-elite",
+      "handle": "phoenixelitenj",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Phoenix Elite Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "pinnacle",
+      "handle": "pinnaclepeepsmi",
+      "foundAt": "https://pinnaclefieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"PINNACLE FIELD HOCKEY\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "pittsburgh-venom",
+      "handle": "pittsburghvenom",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Pittsburgh Venom FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "polar-bears",
+      "handle": "polar_bearsfh",
+      "foundAt": "https://polarbearsfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Polar Bears Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "powerhouse",
+      "handle": "powerhousefh",
+      "foundAt": "https://powerhousefieldhockey.com",
+      "note": "Linked from the club’s own website. Profile opened: \"PowerHouse Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "ppa",
+      "handle": "ppa_fieldhockey",
+      "foundAt": "https://www.ppa-field-hockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Phoenix Performance Academy Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "premier-fhc",
+      "handle": "premierfieldhockeyclub",
+      "foundAt": "https://premierfhclub.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Carrie Wernig - Kim Carney\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "prestige",
+      "handle": "prestigefieldhockey1",
+      "foundAt": "https://www.prestigefieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Prestige Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "princeton-fhc",
+      "handle": "princetonfhc",
+      "foundAt": "https://www.princetonfhc.com",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "raiders",
+      "handle": "raidersfh",
+      "foundAt": "https://www.raidersfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Raiders Field Hockey ☠️🏑\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "red-knots",
+      "handle": "redknotsfieldhockeyclub",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Red Knots Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "relentless",
+      "handle": "relentlessfieldhockey",
+      "foundAt": "https://www.relentlessfieldhockey.com",
+      "note": "Linked from the club’s own website. Profile opened: \"Relentless Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "richmond-panthers-united",
+      "handle": "panthersfieldhockey",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Panthers United Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "rny",
+      "handle": "rnyfcyouth",
+      "foundAt": "https://www.rnyfc-youth.com/page/show/7334850-field-hockey",
+      "note": "Linked from the club’s own website. Profile opened: \"Rochester New York FC Youth\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "rob-short-academy",
+      "handle": "rscoaching13",
+      "foundAt": "https://www.robshortcoaching.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Rob Short Coaching\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "rocky-mountain",
+      "handle": "rockymountainfhc",
+      "foundAt": "https://rockymtnfhc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Rocky Mountain Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "rush",
+      "handle": "rushfieldhockey",
+      "foundAt": null,
+      "note": "The account of its record in `clubs`, the same club. Profile opened: \"RUSH Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "rye-fha",
+      "handle": "ryefhacademy",
+      "foundAt": "https://www.ryefhacademy.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Rye FHA\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "seacoast-united",
+      "handle": "seacoast_fh",
+      "foundAt": "https://seacoastfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Seacoast Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "shore-byrds",
+      "handle": "shorebyrdshockey",
+      "foundAt": "https://www.shorebyrdsfieldhockey.com",
+      "note": "Linked from the club’s own website. Profile opened: \"Shore Byrds Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "sistas-with-stix",
+      "handle": "sistas_with_stixfh",
+      "foundAt": "https://www.sistaswithstixfieldhockeyllc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Sistas With Stix FH\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "somd-eliminators",
+      "handle": "somdeliminators",
+      "foundAt": "https://somdeliminators.sportngin.com",
+      "note": "Linked from the club’s own website. Profile opened: \"SOMD Eliminators FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "souderton-strikers",
+      "handle": "soudertonstrikersfh",
+      "foundAt": "https://sites.google.com/view/soudertonstrikersfh/home",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "south-jersey-edge",
+      "handle": "southjerseyedge",
+      "foundAt": null,
+      "note": "Named as the club’s account in the bio of @southjerseyedgetraining. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "spirit-of-usa",
+      "handle": "spirit_of_usa",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Spirit of USA Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "st-james",
+      "handle": "thestj_sports",
+      "foundAt": "https://sports.thestjames.com/field-hockey/",
+      "note": "Linked from the club’s own website. Profile opened: \"The St. James Sports\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "stateline",
+      "handle": "statelinefh",
+      "foundAt": "https://www.statelinefieldhockey.com/contact-us",
+      "note": "Linked from the club’s own website. Profile opened: \"Stateline Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "strikers-fh",
+      "handle": "strikersfieldhockey",
+      "foundAt": "https://strikersfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "strong-island",
+      "handle": "strongislandfhockey",
+      "foundAt": "https://www.strongislandfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Strong Island Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "summit",
+      "handle": "summit_fhc",
+      "foundAt": "https://summitfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "sun-field-hockey",
+      "handle": "sunfieldhockey",
+      "foundAt": "https://sunfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "surf-and-sand",
+      "handle": "surfandsandfhc",
+      "foundAt": "https://www.surfandsandfieldhockey.com",
+      "note": "Linked from the club’s own website. Profile opened: \"Surf & Sand Field Hockey Club & Events\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "tcoyo",
+      "handle": "tcoyohockey",
+      "foundAt": "https://www.tcoyohockey.org/",
+      "note": "Linked from the club’s own website. Profile opened: \"TCOYO Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "texas-pride",
+      "handle": "txpridefh",
+      "foundAt": "https://txpridefh.com",
+      "note": "Linked from the club’s own website. Profile opened: \"Texas Pride FH Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "tidewater",
+      "handle": "undertowfhclub",
+      "foundAt": "https://www.tidewaterundertow.com",
+      "note": "Linked from the club’s own website. Profile opened: \"Undertow Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "total-dutch",
+      "handle": "total_dutch",
+      "foundAt": "https://www.totaldutchfh.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Total Dutch Field Hockey 🏑\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "uprise",
+      "handle": "uprise_fhc",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"UPRISE FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "vcrd",
+      "handle": "_vcrd_",
+      "foundAt": null,
+      "note": "The account of its record in `clubs`, the same club. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "warhawks",
+      "handle": "warhawksfhc",
+      "foundAt": "https://warhawksfieldhockey.com",
+      "note": "Linked from the club’s own website. Profile opened: \"Warhawks Field Hockey Club\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "wcufha",
+      "handle": "wcun1tedfh",
+      "foundAt": "https://wcunitedfh.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Worcester County United Field Hockey Club (WCU)\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "williamsville-stampede",
+      "handle": "williamsvillestampedefh",
+      "foundAt": "https://williamsvillestampede.teamsnapsites.com",
+      "note": "Linked from the club’s own website. Profile opened: \"Williamsville Stampede Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "windy-city",
+      "handle": "windycityfh",
+      "foundAt": null,
+      "note": "Search result naming the club. Profile opened: \"Windy City Field Hockey\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "wizards",
+      "handle": "wizardsfieldhockey",
+      "foundAt": "https://wizardsfieldhockey.com",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "wvfhc",
+      "handle": "wvfhc",
+      "foundAt": "https://wvfhc.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"West Vancouver FHC\"",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "xcalibur",
+      "handle": "xcaliburfh",
+      "foundAt": "https://xcaliburfieldhockeyclub.com",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "xtreme",
+      "handle": "novafieldhockeyxtreme",
+      "foundAt": "https://novafieldhockeyxtreme.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"NoVa Field Hockey Xtreme\"",
+      "checkedOn": "2026-12-23"
+    }
+  ],
+  "rejected": [
+    {
+      "handle": "clashcoastal",
+      "slug": "coastal-clash",
+      "why": "a CrossFit competition, not the club",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "handle": "huselcoach",
+      "slug": "husel",
+      "why": "linked from the club’s website, but the account is gone",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "handle": "metro_hockeyclub",
+      "slug": "metro-hc",
+      "why": "the account is gone",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "handle": "_floridaunited",
+      "slug": "florida-united",
+      "why": "a girls’ soccer academy",
+      "checkedOn": "2026-12-23"
     }
   ]
 }
