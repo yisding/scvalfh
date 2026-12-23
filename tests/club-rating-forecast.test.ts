@@ -6,10 +6,10 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { checkRanges, checkRating, DEFAULT_BUILD, poolChecks, seasonFits, type CheckResult } from '../scripts/lib/club-rating/build';
+import { checkRanges, checkRating, DEFAULT_BUILD, poolChecks, scoreForecasts, seasonFits, seasonPriors, type CheckResult } from '../scripts/lib/club-rating/build';
 import { readRatedGames } from '../scripts/lib/club-rating/games';
 import { makeResolver, readIdentity } from '../scripts/lib/club-rating/identity';
-import { DEFAULT_PARAMS, forecastMargins } from '../scripts/lib/club-rating/model';
+import { DEFAULT_PARAMS, forecastGames, forecastMargins } from '../scripts/lib/club-rating/model';
 import { REPO } from './helpers';
 
 const games = readRatedGames(REPO);
@@ -163,6 +163,22 @@ describe('the forward-chain test (§53.1): each event predicted from the season�
     const [held, not] = [small(DEFAULT_PARAMS.reserve), small(0)];
     expect(held.games).toBeGreaterThan(200);
     expect(held.rmse).toBeLessThan(not.rmse - 0.05);
+  });
+
+  it('forecasts events whose pools were drawn by strength better for pulling them toward level, in both seasons (§72.2)', () => {
+    for (const season of ['2025-26', '2026-27']) {
+      const seeded = games.filter((g) => g.season === season && g.seeded && g.role === 'showcase');
+      expect(seeded.length, season).toBeGreaterThan(700);
+      const priors = seasonPriors(games, resolver, season)!;
+      const start = seeded.reduce((m, g) => (g.date < m ? g.date : m), seeded[0]!.date);
+      const soFar = games.filter((g) => g.season === season && g.date < start);
+      const run = (seededMargin: number) => poolChecks(scoreForecasts(forecastGames(soFar, seeded, resolver, priors, { ...DEFAULT_PARAMS, seededMargin }), season));
+      const [pulled, not] = [run(DEFAULT_PARAMS.seededMargin), run(1)];
+      expect(pulled.rmse, season).toBeLessThan(not.rmse - 0.03);
+      expect(pulled.odds!.logLoss, season).toBeLessThan(not.odds!.logLoss - 0.005);
+      // The favourites stay who they were.
+      expect(pulled.hit, season).toBe(not.hit);
+    }
   });
 
   it('never predicts a game from itself or a later one: an event’s first day bounds what is fit', () => {

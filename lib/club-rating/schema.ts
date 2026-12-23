@@ -130,6 +130,7 @@ export const RatingFileSchema = z.object({
     secondEvent: z.number(),
     lambdaTeam: z.number(),
     reserve: z.number(),
+    seededMargin: z.number(),
     strengthVar: z.number(),
     gameVar: z.object({ outdoor: z.number(), indoor: z.number(), festival: z.number(), small: z.number() }),
     drawMargin: z.number(),

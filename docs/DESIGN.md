@@ -9243,7 +9243,8 @@ test on, then. Margin error at the later championships, and at the Winter Escape
 The differences are small, but half and half is best or within 0.003 of it in every column. It also lets 20 more 2024-25
 championship games be forecast (clubs first seen at the Winter Escape).
 
-**After the 2027 edition** (January 15-17; the file already refreshes itself, §54), add this line to `RATED_EVENTS` and rebuild.
+**After the 2027 edition** (January 15-17; the file already refreshes itself, §54), move this entry from `UPCOMING_EVENTS`
+(`lib/club-rating/upcoming-events.ts`, §72.3) to `RATED_EVENTS` and rebuild.
 Not before: the file changes while it is played, and the rating's own files would no longer match it.
 
 ```ts
@@ -9327,11 +9328,9 @@ After each: read its divisions' format, then add it to `lib/club-rating/club-eve
 | Event | When | Id |
 |---|---|---|
 | Shooting Star Nor'easter, Manheim, Pa. | Dec 28-29, 2026 | `h20261208202602877c5486f0e852a46` |
-| HCRP Holiday Hockey, Ellicott City, Md. | Dec 20, 2026 | `h20261212155529006679091ac8b0546` |
 | HCRP Resolution Rumble, Ellicott City, Md. | Dec 27, 2026 | `h20261215130524581ae7123c9584b4d` |
-| H2O Holiday Hockey | Dec 19, 2026 | `h2026080218573934906065a68c0404a` |
 | H2O B'more Bash | Feb 6, 2027 | `h20260803123335974a2a3418f026049` |
-| Premier Sticks Winter Series | winter 2026-27 | `h20261104173402631ad66e2be53894a` |
+| Premier Sticks Winter Series, Downingtown, Pa. | Saturdays to Feb 27, 2027, each day a tournament of its own | December 19's is captured (§72.1); the others' ids are found in the search each week |
 
 **Where a new event would help most** is where clubs meet nobody else's: New England (margin error 2.51 at its two regional
 championships, and 38 of their 219 games had a club not seen before) and California (20 of 41), before these additions.
@@ -9634,3 +9633,82 @@ In the forward-chain test (§53.1) the 2025-26 championships go from 77.9% to 78
 championship, not for a gain.
 
 Still missing from the 2025 regionals: Region 7 U-16 and Region 8N U-14, whose results USA Field Hockey does not link.
+
+## 72. The national club rating: three more events, Thanksgiving's odds, and frozen forecasts (2026-12-23)
+
+Owner asks, 2026-12-23: "Think through how we can further improve the club ratings/rankings for field hockey", then "Do both"
+(capture December's events and freeze forecasts) and "Also do the Thanksgiving odds correction." **No page shows the
+rating** still.
+
+### 72.1 Three more December tournaments
+
+The rating reads 12,682 games, 172 more than in §71. All three are indoor, six a side
+(DATA-SOURCES §1.16m), and rated as `indoor`: H2O's Holiday Hockey (32 games), Howard County Recreation and Parks' Holiday
+Hockey (43, its three finals never scored) and December 19 of Premier Sticks' Indoor Winter Series (100). Each says something:
+forecast from the games before it, the margin error was 2.82, 2.50 and 2.79 goals, against 2.96, 3.51 and 3.03 for
+calling every game level.
+
+- **One boy, or two, may play** in some of these divisions. They are the same girls' club teams, as in Junior Premier Hockey's
+  (§68.3), so they are not `coed`.
+- **"DE Silvertips", "DE Bullsharks" and "DE Baysharks"** are read as Delaware Sharks', which plays as "DE Sharks". This is
+  inferred: no page names them.
+- **What moved in 2026-27.** At U-14 Southern Maryland Eliminators enter 5th on four games, won by 7, 3, 3 and 7 goals, with a
+  range of 4th to 21st; Horizon and Freedom HKY enter 7th and 9th. At U-16 H2O goes from 17th to 6th, and at U-19 PowerHouse
+  from 17th to 8th. Every newcomer's range runs to 17th or beyond.
+
+### 72.2 Pools drawn by strength
+
+At Shooting Star and the National Hockey Festival, forecasts ran too sure: a goal of forecast margin came true as 0.52 of a goal
+in 2025 and 0.68 in 2026. The reason is the draw. Of the variance in last season's levels among the teams entered, 27% to 30%
+lay between pools, where a random draw puts 15% to 16% (1,000 shuffles each; p 0.001 to 0.03 at all four). The 2026 Sunshine
+Showcase's pools show none of it (20% against 25%). Two teams put in one pool are closer than their clubs' levels say.
+
+So `RatedEvent.seededPools` marks the four, and there a forecast's margin **and its variance** are multiplied by
+`seededMargin`, 0.6: what one more look at the two teams, finding them level, would do to both.
+
+| Showcase games, margin error and odds' log loss | Thanksgiving 2025 (703) | Thanksgiving 2026 (721) |
+|---|---|---|
+| As it was | 2.604, 0.998 | 2.566, 0.973 |
+| 0.8 | 2.559, 0.990 | 2.530, 0.967 |
+| **0.6** | **2.538, 0.984** | **2.527, 0.965** |
+| 0.5 | 2.536, 0.982 | 2.537, 0.967 |
+
+Fitted on one year and tried on the other, the margin gains hold: 2025's error falls clearly (t -4.0), 2026's within its noise
+(t -1.2). Showcase favourites given 80-90% said 84% and won 78%; they now say 84% and win 82%. **It moves odds alone**: the
+favourite stays the favourite, and no rating or rank reads it. Telling the fit itself which teams shared a pool was tried too,
+and predicts no better. Mark Thanksgiving 2027's events when they are listed, and any other only after the same shuffle.
+
+### 72.3 Forecasts frozen before the games
+
+Every constant of this model was chosen on the seasons it is tested on, so §64.4 asked for games not yet played. `pnpm
+club-forecasts` now writes what the rating says of each game before its day to
+`data/field-hockey/club-rating/forecasts/<event>.json`: the margin, the odds, the clubs the teams were read as, the model's
+constants and the games it knew. A game is frozen once, only before its own day (UTC), and never changed; the contract
+refuses anything else, and the commit dates it.
+
+The routine, for an event in `lib/club-rating/upcoming-events.ts`:
+
+1. **A day or two before**: capture the newest results, `pnpm club-forecasts`, commit and merge before the first game. Run it
+   again on later evenings for games whose teams have become known.
+2. **After**: capture the event under the same id, move its entry to the rated events, tie its new names.
+3. `pnpm club-forecasts --score`.
+
+Frozen on 2026-12-23: 185 games of the Downingtown qualifier, the Resolution Rumble, the Nor'easter and the Arctic Bash. **Still
+to freeze: Junior Premier's league before January 9, 16 and 30 and February 13, the Winter Escape before January 15**, the
+Sunshine Showcase, the National Indoor Tournament, and above all the 2027 championships. Judge a change to the model by these
+games first. Santa Jam (Hampton, N.H., Dec 27) is not forecast: most of its teams are towns', schools' or no club's.
+
+### 72.4 Tried, and left out
+
+About 45 variants on 9,913 forecasts (winners picked, log loss and margin error, errors clustered by event):
+
+- **A club's state or region as a term of its own, a margin read as a ratio, a log or a square root, a bonus for winning, less
+  weight on surprising results** (Student's t), **championship games at double weight**: nothing, or worse.
+- **Last season's level held harder for clubs seen more in it**: better over 2025-26 (t -2.7 to -4.1), and nothing over 2026-27
+  (t 0.1), so not taken. The nearest miss; try it on the frozen games.
+- **Who played**: AltiusLive's match pages have a line-up table, empty in the 21 matches looked at.
+
+**What is left to gain.** Were every side's true strength known, the model's own noise says 79% of championship winners would be
+picked, against 76% now; where the side had already played it is 76%, and 76% is what it picks. At showcases it is 81%
+against 65%, and by the model's own account most of that gap is which players a club brought, not how good the club is. More
+events and better knowledge of the teams are worth more than another constant.

@@ -1,0 +1,669 @@
+{
+ "event": "shootingstar-noreaster-2026",
+ "freezes": [
+  {
+   "frozenOn": "2026-12-23",
+   "from": {
+    "games": 1484,
+    "through": "2026-12-20"
+   },
+   "method": {
+    "cap": 5,
+    "lambdaProgram": 3,
+    "lambdaClub": 3,
+    "lambdaSide": 1,
+    "indoorWeight": 1,
+    "festivalWeight": 0.25,
+    "priorShrink": {
+     "u14": 1,
+     "u16": 1,
+     "u19": 1
+    },
+    "minGames": 4,
+    "depthSpread": 3,
+    "indoorTeam": 0.8,
+    "secondEvent": 0.5,
+    "lambdaTeam": 1,
+    "reserve": 1,
+    "seededMargin": 0.6,
+    "strengthVar": 1,
+    "gameVar": {
+     "outdoor": 3.1,
+     "indoor": 4.7,
+     "festival": 27,
+     "small": 10
+    },
+    "drawMargin": 0.4
+   },
+   "games": [
+    {
+     "date": "2026-12-28",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Mayhem Black",
+      "PA Revs Black"
+     ],
+     "clubs": [
+      "mayhem",
+      "pa-revolution"
+     ],
+     "margin": 0.382,
+     "odds": [
+      0.498,
+      0.103,
+      0.399
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "PA United",
+      "PA Revs Green"
+     ],
+     "clubs": [
+      "pa-united",
+      "pa-revolution"
+     ],
+     "margin": -0.46,
+     "odds": [
+      0.39,
+      0.102,
+      0.508
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "PA Revs Black",
+      "PA United"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "pa-united"
+     ],
+     "margin": 0.46,
+     "odds": [
+      0.508,
+      0.102,
+      0.39
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Mayhem Black",
+      "PA Revs Green"
+     ],
+     "clubs": [
+      "mayhem",
+      "pa-revolution"
+     ],
+     "margin": 0.382,
+     "odds": [
+      0.498,
+      0.103,
+      0.399
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u14",
+     "role": "indoor",
+     "teams": [
+      "Mayhem Black",
+      "PA United"
+     ],
+     "clubs": [
+      "mayhem",
+      "pa-united"
+     ],
+     "margin": 0.842,
+     "odds": [
+      0.557,
+      0.1,
+      0.342
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Steel FHC Navy",
+      "PA Revs"
+     ],
+     "clubs": [
+      "steel-fhc",
+      "pa-revolution"
+     ],
+     "margin": -2.329,
+     "odds": [
+      0.187,
+      0.078,
+      0.735
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "PA Power",
+      "SYR White"
+     ],
+     "clubs": [
+      "pa-power",
+      "syr"
+     ],
+     "margin": -0.636,
+     "odds": [
+      0.372,
+      0.098,
+      0.53
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "PA United",
+      "SYR Black"
+     ],
+     "clubs": [
+      "pa-united",
+      "syr"
+     ],
+     "margin": 1.158,
+     "odds": [
+      0.596,
+      0.096,
+      0.308
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "PA Revs",
+      "PA Power"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "pa-power"
+     ],
+     "margin": 2.367,
+     "odds": [
+      0.737,
+      0.077,
+      0.186
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Steel FHC Navy",
+      "PA United"
+     ],
+     "clubs": [
+      "steel-fhc",
+      "pa-united"
+     ],
+     "margin": -1.756,
+     "odds": [
+      0.242,
+      0.088,
+      0.67
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "PA United",
+      "PA Revs"
+     ],
+     "clubs": [
+      "pa-united",
+      "pa-revolution"
+     ],
+     "margin": -0.573,
+     "odds": [
+      0.374,
+      0.103,
+      0.523
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "SYR Black",
+      "PA Power"
+     ],
+     "clubs": [
+      "syr",
+      "pa-power"
+     ],
+     "margin": 0.636,
+     "odds": [
+      0.53,
+      0.098,
+      0.372
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "SYR White",
+      "Steel FHC Navy"
+     ],
+     "clubs": [
+      "syr",
+      "steel-fhc"
+     ],
+     "margin": 0.598,
+     "odds": [
+      0.525,
+      0.1,
+      0.375
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "PA Revs",
+      "SYR Black"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "syr"
+     ],
+     "margin": 1.732,
+     "odds": [
+      0.666,
+      0.088,
+      0.246
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "PA Power",
+      "Steel FHC Navy"
+     ],
+     "clubs": [
+      "pa-power",
+      "steel-fhc"
+     ],
+     "margin": -0.038,
+     "odds": [
+      0.444,
+      0.101,
+      0.454
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "PA United",
+      "SYR White"
+     ],
+     "clubs": [
+      "pa-united",
+      "syr"
+     ],
+     "margin": 1.158,
+     "odds": [
+      0.596,
+      0.096,
+      0.308
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "SYR White",
+      "PA Revs"
+     ],
+     "clubs": [
+      "syr",
+      "pa-revolution"
+     ],
+     "margin": -1.732,
+     "odds": [
+      0.246,
+      0.088,
+      0.666
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "Steel FHC Navy",
+      "SYR Black"
+     ],
+     "clubs": [
+      "steel-fhc",
+      "syr"
+     ],
+     "margin": -0.598,
+     "odds": [
+      0.375,
+      0.1,
+      0.525
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "age": "u16",
+     "role": "indoor",
+     "teams": [
+      "PA Power",
+      "PA United"
+     ],
+     "clubs": [
+      "pa-power",
+      "pa-united"
+     ],
+     "margin": -1.794,
+     "odds": [
+      0.24,
+      0.087,
+      0.673
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "SYR Black",
+      "Blue Lions FHC"
+     ],
+     "clubs": [
+      "syr",
+      "blue-lions"
+     ],
+     "margin": 0.693,
+     "odds": [
+      0.537,
+      0.099,
+      0.364
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "SYR White",
+      "PA United"
+     ],
+     "clubs": [
+      "syr",
+      "pa-united"
+     ],
+     "margin": -0.645,
+     "odds": [
+      0.368,
+      0.1,
+      0.531
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PA Revs",
+      "Electric Surge"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "electric-surge"
+     ],
+     "margin": 0.545,
+     "odds": [
+      0.519,
+      0.103,
+      0.378
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Blue Lions FHC",
+      "SYR White"
+     ],
+     "clubs": [
+      "blue-lions",
+      "syr"
+     ],
+     "margin": -0.693,
+     "odds": [
+      0.364,
+      0.099,
+      0.537
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "SYR Black",
+      "PA Revs"
+     ],
+     "clubs": [
+      "syr",
+      "pa-revolution"
+     ],
+     "margin": -2.178,
+     "odds": [
+      0.203,
+      0.08,
+      0.717
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PA United",
+      "Electric Surge"
+     ],
+     "clubs": [
+      "pa-united",
+      "electric-surge"
+     ],
+     "margin": -0.988,
+     "odds": [
+      0.325,
+      0.099,
+      0.576
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Electric Surge",
+      "SYR White"
+     ],
+     "clubs": [
+      "electric-surge",
+      "syr"
+     ],
+     "margin": 1.633,
+     "odds": [
+      0.654,
+      0.089,
+      0.257
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PA Revs",
+      "Blue Lions FHC"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "blue-lions"
+     ],
+     "margin": 2.871,
+     "odds": [
+      0.789,
+      0.067,
+      0.144
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PA United",
+      "SYR Black"
+     ],
+     "clubs": [
+      "pa-united",
+      "syr"
+     ],
+     "margin": 0.645,
+     "odds": [
+      0.531,
+      0.1,
+      0.368
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "Blue Lions FHC",
+      "Electric Surge"
+     ],
+     "clubs": [
+      "blue-lions",
+      "electric-surge"
+     ],
+     "margin": -2.326,
+     "odds": [
+      0.189,
+      0.078,
+      0.733
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PA Revs",
+      "PA United"
+     ],
+     "clubs": [
+      "pa-revolution",
+      "pa-united"
+     ],
+     "margin": 1.533,
+     "odds": [
+      0.645,
+      0.092,
+      0.262
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "SYR Black",
+      "Electric Surge"
+     ],
+     "clubs": [
+      "syr",
+      "electric-surge"
+     ],
+     "margin": -1.633,
+     "odds": [
+      0.257,
+      0.089,
+      0.654
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "PA United",
+      "Blue Lions FHC"
+     ],
+     "clubs": [
+      "pa-united",
+      "blue-lions"
+     ],
+     "margin": 1.338,
+     "odds": [
+      0.62,
+      0.094,
+      0.286
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "age": "u19",
+     "role": "indoor",
+     "teams": [
+      "SYR White",
+      "PA Revs"
+     ],
+     "clubs": [
+      "syr",
+      "pa-revolution"
+     ],
+     "margin": -2.178,
+     "odds": [
+      0.203,
+      0.08,
+      0.717
+     ]
+    }
+   ]
+  }
+ ]
+}

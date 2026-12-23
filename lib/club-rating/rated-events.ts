@@ -85,6 +85,11 @@ export interface RatedEvent {
    * its name. Elsewhere it is one team at two stages, as in the U-16 and U-19 tournament's pools and tiers.
    */
   separateDivisions?: true;
+  /**
+   * The organizer drew the pools by strength, checked against last season's levels (§72.2): teams that meet are closer
+   * than their clubs are, so forecasts of its games are pulled toward level (RatingParams.seededMargin).
+   */
+  seededPools?: true;
 }
 
 const RCC_DIVISIONS: Readonly<Record<RatingAge, string>> = { u14: 'U-14 Girls', u16: 'U-16 Girls', u19: 'U-19 Girls' };
@@ -130,6 +135,7 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
     id: 'shootingstar-2025',
     source: 'archive',
     role: 'showcase',
+    seededPools: true,
     divisions: { 'U14 11v11 Team Division': 'u14', 'U16 Team Division': 'u16', 'U19 Team Division': 'u19', 'U14 7v7 GIRLS Team Division': 'u14' },
     kinds: { 'U14 7v7 GIRLS Team Division': 'small' },
   },
@@ -137,6 +143,7 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
     id: 'national-hockey-festival-2025',
     source: 'archive',
     role: 'showcase',
+    seededPools: true,
     divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls 11v11': 'u16', 'U-19 Girls 11v11': 'u19', 'U-14 Girls 7v7': 'u14', 'U-14 Co-Ed': 'u14' },
     kinds: { 'U-14 Girls 7v7': 'small', 'U-14 Co-Ed': 'small' },
   },
@@ -171,6 +178,7 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
     id: 'national-hockey-festival-2026',
     source: 'live',
     role: 'showcase',
+    seededPools: true,
     live: { file: 'festival.json', tournamentId: 'h20260601141424398b290c0851f3e4c' },
     divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls 11v11': 'u16', 'U-19 Girls 11v11': 'u19', 'U-14 Girls 7v7': 'u14', 'U14 Co-Ed 7v7': 'u14' },
     kinds: { 'U-14 Girls 7v7': 'small', 'U14 Co-Ed 7v7': 'small' },
@@ -179,6 +187,7 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
     id: 'shootingstar-2026',
     source: 'live',
     role: 'showcase',
+    seededPools: true,
     live: { file: 'shootingstar.json', tournamentId: 'h20261020204131274ce70eb3d24cd40' },
     divisions: {
       'U14 11v11 Team Division': 'u14',

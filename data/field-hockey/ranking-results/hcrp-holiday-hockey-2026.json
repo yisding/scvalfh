@@ -1,0 +1,1500 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-23",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "U14 Ram",
+              "seed": null,
+              "team": "u14-ram"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U14 Purple",
+              "seed": null,
+              "team": "ava-magic-u14-purple"
+            },
+            {
+              "label": "The St. James Field Hockey",
+              "seed": null,
+              "team": "the-st-james-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "AVA Magic U14 Purple",
+              "seed": null,
+              "team": "ava-magic-u14-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "The St. James Field Hockey",
+              "seed": null,
+              "team": "the-st-james-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "U14 Ram",
+              "seed": null,
+              "team": "u14-ram"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "The St. James Field Hockey",
+              "seed": null,
+              "team": "the-st-james-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "U14 Ram",
+              "seed": null,
+              "team": "u14-ram"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "AVA Magic U14 Purple",
+              "seed": null,
+              "team": "ava-magic-u14-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U14 Purple",
+              "seed": null,
+              "team": "ava-magic-u14-purple"
+            },
+            {
+              "label": "U14 Ram",
+              "seed": null,
+              "team": "u14-ram"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "The St. James Field Hockey",
+              "seed": null,
+              "team": "the-st-james-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "SOMD Eliminators",
+              "seed": 1,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "AVA Magic U14 Purple",
+              "seed": 2,
+              "team": "ava-magic-u14-purple"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": null
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 20,
+              "gf": 22,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "somd-eliminators",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 14,
+              "gf": 16,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "ava-magic-u14-purple",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": 7,
+              "gf": 12,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky-1",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "alpha-hockey",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -5,
+              "gf": 5,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 1
+            },
+            {
+              "ga": 20,
+              "gd": -18,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "u14-ram",
+              "w": 0
+            },
+            {
+              "ga": 18,
+              "gd": -18,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "the-st-james-field-hockey",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-hockey",
+          "name": "Alpha Hockey"
+        },
+        {
+          "club": null,
+          "key": "ava-magic-u14-purple",
+          "name": "AVA Magic U14 Purple"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "somd-eliminators",
+          "name": "SOMD Eliminators"
+        },
+        {
+          "club": null,
+          "key": "the-st-james-field-hockey",
+          "name": "The St. James Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "u14-ram",
+          "name": "U14 Ram"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "U16 RAM",
+              "seed": null,
+              "team": "u16-ram"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SOMD Eliminators Blue",
+              "seed": null,
+              "team": "somd-eliminators-blue"
+            },
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U16 Purple",
+              "seed": null,
+              "team": "ava-magic-u16-purple"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "SOMD Eliminators Blue",
+              "seed": null,
+              "team": "somd-eliminators-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U16 Purple",
+              "seed": null,
+              "team": "ava-magic-u16-purple"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U16 RAM",
+              "seed": null,
+              "team": "u16-ram"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U16 Purple",
+              "seed": null,
+              "team": "ava-magic-u16-purple"
+            },
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SOMD Eliminators Blue",
+              "seed": null,
+              "team": "somd-eliminators-blue"
+            },
+            {
+              "label": "U16 RAM",
+              "seed": null,
+              "team": "u16-ram"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U16 Purple",
+              "seed": null,
+              "team": "ava-magic-u16-purple"
+            },
+            {
+              "label": "U16 RAM",
+              "seed": null,
+              "team": "u16-ram"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SOMD Eliminators Blue",
+              "seed": null,
+              "team": "somd-eliminators-blue"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "SOMD Eliminators Blue",
+              "seed": 1,
+              "team": "somd-eliminators-blue"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": 2,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:30",
+          "winner": null
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 25,
+              "gf": 25,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "somd-eliminators-blue",
+              "w": 4
+            },
+            {
+              "ga": 6,
+              "gd": 7,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-1",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 5,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "ava-magic-u16-purple",
+              "w": 3
+            },
+            {
+              "ga": 10,
+              "gd": -7,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "the-st-james-field-hockey-club",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 0,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 2
+            },
+            {
+              "ga": 13,
+              "gd": -13,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-hockey",
+              "w": 0
+            },
+            {
+              "ga": 20,
+              "gd": -17,
+              "gf": 3,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "u16-ram",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-hockey",
+          "name": "Alpha Hockey"
+        },
+        {
+          "club": null,
+          "key": "ava-magic-u16-purple",
+          "name": "AVA Magic U16 Purple"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "somd-eliminators-blue",
+          "name": "SOMD Eliminators Blue"
+        },
+        {
+          "club": null,
+          "key": "the-st-james-field-hockey-club",
+          "name": "The St. James Field Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "u16-ram",
+          "name": "U16 RAM"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 RAM",
+              "seed": null,
+              "team": "u19-ram"
+            },
+            {
+              "label": "U19 RAM White",
+              "seed": null,
+              "team": "u19-ram-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "U19 RAM",
+              "seed": null,
+              "team": "u19-ram"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "U19 RAM White",
+              "seed": null,
+              "team": "u19-ram-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool C",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U19 RAM",
+              "seed": null,
+              "team": "u19-ram"
+            },
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "U19 RAM White",
+              "seed": null,
+              "team": "u19-ram-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool C",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "U19 RAM White",
+              "seed": null,
+              "team": "u19-ram-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 RAM",
+              "seed": null,
+              "team": "u19-ram"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": 1,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": 2,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": null
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 12,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "washington-wolves-black",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 18,
+              "gf": 24,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-1",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 8,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "washington-wolves-green",
+              "w": 3
+            },
+            {
+              "ga": 12,
+              "gd": -10,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -8,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "u19-ram",
+              "w": 1
+            },
+            {
+              "ga": 25,
+              "gd": -20,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "u19-ram-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "u19-ram",
+          "name": "U19 RAM"
+        },
+        {
+          "club": null,
+          "key": "u19-ram-white",
+          "name": "U19 RAM White"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-black",
+          "name": "Washington Wolves Black"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-green",
+          "name": "Washington Wolves Green"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-20",
+  "id": "hcrp-holiday-hockey-2026",
+  "kind": "indoor-tournament",
+  "name": "2026 HCRP Holiday Hockey",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating. TourneyMachine had posted no score for any of its three finals when it was read."
+  ],
+  "organizer": "Howard County Recreation and Parks",
+  "place": "Ellicott City, Md.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261212155529006679091ac8b0546",
+  "series": "hcrp-holiday-hockey",
+  "sources": [
+    {
+      "quote": "HCRP Holiday Hockey Field Hockey Tournament Dec 20, 2026 Ellicott City, MD",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261212155529006679091ac8b0546",
+      "what": "TourneyMachine’s results for the HCRP Holiday Hockey Field Hockey Tournament"
+    },
+    {
+      "quote": "Youth Indoor Tournament Rules … Six players per team on the field at one time. Each youth age division is allowed one male player on the field at a time.",
+      "url": "https://assets.tourneymachine.com/Tournament/h20261212155529006679091ac8b0546/Youth-Indoor-Tournament-Rules-2026.pdf",
+      "what": "The tournament’s rules, linked from its TourneyMachine page (that it is indoor, six a side, for clubs’ girls’ teams with at most one boy on the field)"
+    }
+  ],
+  "start": "2026-12-20",
+  "venue": "Meadowbrook Athletic Complex"
+}

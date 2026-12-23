@@ -243,38 +243,49 @@ export function checkRating(
   const own = games.filter((g) => g.season === season);
   const starts = new Map<string, string>();
   for (const g of own) if (!starts.has(g.event) || g.date < starts.get(g.event)!) starts.set(g.event, g.date);
-  const tally = new Map<string, CheckTally>();
+  const forecasts: (MarginForecast & { odds?: Odds })[] = [];
   for (const start of new Set(starts.values())) {
     const soFar = own.filter((g) => g.date < start);
     const upcoming = own.filter((g) => starts.get(g.event) === start);
-    const forecasts: (MarginForecast & { odds?: Odds })[] = withOdds
-      ? forecastGames(soFar, upcoming, resolver, priors, p)
-      : forecastMargins(fitSeason(soFar, resolver, priors, p), priors, upcoming, resolver, p);
-    for (const { game: g, margin: predicted, odds } of forecasts) {
-      const key = `${g.role} ${g.age}`;
-      if (!tally.has(key)) {
-        const bands = BAND_FLOORS.map(() => ({ games: 0, said: 0, won: 0 }));
-        tally.set(key, { role: g.role, age: g.age, n: 0, decisive: 0, hits: 0, sse: 0, loss: 0, bands });
-      }
-      const t = tally.get(key)!;
-      const margin = Math.max(-p.cap, Math.min(p.cap, g.score[0] - g.score[1]));
-      t.n += 1;
-      // The margin is capped, so the prediction is too: a nine-goal forecast of a game that can count five is five.
-      t.sse += (margin - Math.max(-p.cap, Math.min(p.cap, predicted))) ** 2;
-      if (odds) t.loss -= Math.log(Math.max(1e-9, margin > 0 ? odds.win : margin < 0 ? odds.loss : odds.draw));
-      // A decisive game the rating calls level is a miss, not a game left out.
-      if (margin !== 0) {
-        t.decisive += 1;
-        const right = predicted !== 0 && predicted > 0 === margin > 0;
-        if (right) t.hits += 1;
-        // The bands ask how often a favourite wins, and a level forecast has none.
-        if (!odds || predicted === 0) continue;
-        const said = Math.max(odds.win, odds.loss) / (odds.win + odds.loss);
-        const band = t.bands[Math.min(BAND_FLOORS.length - 1, Math.floor((said - 0.5) * 10 + 1e-9))]!;
-        band.games += 1;
-        band.said += said;
-        if (right) band.won += 1;
-      }
+    forecasts.push(
+      ...(withOdds ? forecastGames(soFar, upcoming, resolver, priors, p) : forecastMargins(fitSeason(soFar, resolver, priors, p), priors, upcoming, resolver, p)),
+    );
+  }
+  return scoreForecasts(forecasts, season, p, withOdds);
+}
+
+/** How forecasts of one season's games did against the scores the games hold, by kind of event and age group. */
+export function scoreForecasts(
+  forecasts: readonly (MarginForecast & { odds?: Odds })[],
+  season: string,
+  p: RatingParams = DEFAULT_PARAMS,
+  withOdds = true,
+): CheckResult[] {
+  const tally = new Map<string, CheckTally>();
+  for (const { game: g, margin: predicted, odds } of forecasts) {
+    const key = `${g.role} ${g.age}`;
+    if (!tally.has(key)) {
+      const bands = BAND_FLOORS.map(() => ({ games: 0, said: 0, won: 0 }));
+      tally.set(key, { role: g.role, age: g.age, n: 0, decisive: 0, hits: 0, sse: 0, loss: 0, bands });
+    }
+    const t = tally.get(key)!;
+    const margin = Math.max(-p.cap, Math.min(p.cap, g.score[0] - g.score[1]));
+    t.n += 1;
+    // The margin is capped, so the prediction is too: a nine-goal forecast of a game that can count five is five.
+    t.sse += (margin - Math.max(-p.cap, Math.min(p.cap, predicted))) ** 2;
+    if (odds) t.loss -= Math.log(Math.max(1e-9, margin > 0 ? odds.win : margin < 0 ? odds.loss : odds.draw));
+    // A decisive game the rating calls level is a miss, not a game left out.
+    if (margin !== 0) {
+      t.decisive += 1;
+      const right = predicted !== 0 && predicted > 0 === margin > 0;
+      if (right) t.hits += 1;
+      // The bands ask how often a favourite wins, and a level forecast has none.
+      if (!odds || predicted === 0) continue;
+      const said = Math.max(odds.win, odds.loss) / (odds.win + odds.loss);
+      const band = t.bands[Math.min(BAND_FLOORS.length - 1, Math.floor((said - 0.5) * 10 + 1e-9))]!;
+      band.games += 1;
+      band.said += said;
+      if (right) band.won += 1;
     }
   }
   return [...tally.values()]

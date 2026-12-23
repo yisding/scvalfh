@@ -5865,6 +5865,10 @@ Read 2026-12-22 for DESIGN §68.
   Winter Classic (`h2026120411292754868bde49dd11141`, Fitchburg, Mass., Dec 19-20, 2026; its U-12 division is not kept) and
   the 2025 Winter Escape (`h202412151542386269632aafbbac140`, Sanford, Fla., Jan 17-19, 2025: one open division of 108 teams
   and 216 games, one never scored). A finished tournament's pages still answer after two years, if its id is known.
+- **Three more, read 2026-12-23 for DESIGN §72.1**: H2O's Holiday Hockey (`h2026080218573934906065a68c0404a`, Owings Mills, Md.,
+  Dec 19, 2026), Howard County's Holiday Hockey (`h20261212155529006679091ac8b0546`, Ellicott City, Md., Dec 20; no score for its
+  three finals) and Premier Sticks' Indoor Winter Series, December 19 (`h20261104173402631ad66e2be53894a`, Downingtown, Pa.). A
+  tournament's page links its rules, which say what the page does not: that these are indoor, six a side.
 - **The search that finds ids.** `https://api.tourneymachine.com/v2/Tournaments/Search?query=hockey&per_page=100` answers a
   plain GET with JSON. It lists current and coming tournaments only, so an id must be saved before its event is over.
 - **What the Winter Escape's open division is.** The NFHCA's page (nfhca.org/events/winter-escape-showcase/): "11v11 games for

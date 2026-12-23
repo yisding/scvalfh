@@ -11,6 +11,8 @@ import { readRankingEditions } from '../lib/past-results/ranking-results';
 import { RATED_EVENTS } from '../scripts/lib/club-rating/events';
 import { REPO } from './helpers';
 
+const UNSCORED: Readonly<Record<string, number>> = { 'winter-escape-2025': 1, 'hcrp-holiday-hockey-2026': 3 };
+
 const files = CLUB_EVENT_TM_EDITIONS.map((c) => readRankingEditions(REPO).find((e) => e.id === c.id)!);
 
 describe('tournaments run by clubs and the coaches’ association', () => {
@@ -21,8 +23,8 @@ describe('tournaments run by clubs and the coaches’ association', () => {
       expect(e.capturedOn > (e.end ?? e.start), c.id).toBe(true);
       expect(e.sources, c.id).toHaveLength(2);
       expect(e.divisions.every((d) => d.teams.every((t) => t.club === null))).toBe(true);
-      // TourneyMachine never scored one of the 2025 Winter Escape's 216 games.
-      expect(e.divisions.flatMap((d) => d.games).filter((g) => g.score === null).length, c.id).toBe(c.id === 'winter-escape-2025' ? 1 : 0);
+      // TourneyMachine never scored one of the 2025 Winter Escape's 216 games, nor Howard County's three finals.
+      expect(e.divisions.flatMap((d) => d.games).filter((g) => g.score === null).length, c.id).toBe(UNSCORED[c.id] ?? 0);
     }
   });
 
@@ -48,5 +50,14 @@ describe('tournaments run by clubs and the coaches’ association', () => {
       ['U16', 16, 32],
       ['U19', 12, 24],
     ]);
+  });
+
+  it('hold three more of December 2026, from U-14 up (§72.1)', () => {
+    const held = (id: string) => files.find((f) => f.id === id)!.divisions.map((d) => [d.name, d.teams.length, d.games.length]);
+    expect(held('h2o-holiday-hockey-2026')).toEqual([['U14', 8, 16], ['U16', 8, 16]]);
+    expect(held('hcrp-holiday-hockey-2026')).toEqual([['U14', 7, 15], ['U16', 7, 15], ['U19', 6, 13]]);
+    const series = held('premier-sticks-winter-series-2026-12-19');
+    expect(series.map(([name]) => name).every((n) => /^U1[469] /.test(String(n)))).toBe(true);
+    expect([series.length, series.reduce((n, d) => n + Number(d[2]), 0)]).toEqual([8, 100]);
   });
 });

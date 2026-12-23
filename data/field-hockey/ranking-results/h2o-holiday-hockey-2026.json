@@ -1,0 +1,1155 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-23",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool Vixen",
+          "score": [
+            0,
+            14
+          ],
+          "sides": [
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            },
+            {
+              "label": "H2O Blue",
+              "seed": null,
+              "team": "h2o-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool Prancer",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TC Shore Red",
+              "seed": null,
+              "team": "tc-shore-red"
+            },
+            {
+              "label": "H2O White",
+              "seed": null,
+              "team": "h2o-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool Vixen",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            },
+            {
+              "label": "TC Shore Blue",
+              "seed": null,
+              "team": "tc-shore-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool Prancer",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Sun Field Hockey Orange",
+              "seed": null,
+              "team": "sun-field-hockey-orange"
+            },
+            {
+              "label": "Delaware Sharks U14",
+              "seed": null,
+              "team": "delaware-sharks-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool Vixen",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O Blue",
+              "seed": null,
+              "team": "h2o-blue"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool Vixen",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            },
+            {
+              "label": "TC Shore Blue",
+              "seed": null,
+              "team": "tc-shore-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool Prancer",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TC Shore Red",
+              "seed": null,
+              "team": "tc-shore-red"
+            },
+            {
+              "label": "Delaware Sharks U14",
+              "seed": null,
+              "team": "delaware-sharks-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool Prancer",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "H2O White",
+              "seed": null,
+              "team": "h2o-white"
+            },
+            {
+              "label": "Sun Field Hockey Orange",
+              "seed": null,
+              "team": "sun-field-hockey-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool Vixen",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "TC Shore Blue",
+              "seed": null,
+              "team": "tc-shore-blue"
+            },
+            {
+              "label": "H2O Blue",
+              "seed": null,
+              "team": "h2o-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool Vixen",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool Prancer",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks U14",
+              "seed": null,
+              "team": "delaware-sharks-u14"
+            },
+            {
+              "label": "H2O White",
+              "seed": null,
+              "team": "h2o-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool Prancer",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TC Shore Red",
+              "seed": null,
+              "team": "tc-shore-red"
+            },
+            {
+              "label": "Sun Field Hockey Orange",
+              "seed": null,
+              "team": "sun-field-hockey-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O Blue",
+              "seed": 1,
+              "team": "h2o-blue"
+            },
+            {
+              "label": "Sun Field Hockey Orange",
+              "seed": 1,
+              "team": "sun-field-hockey-orange"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers",
+              "seed": 3,
+              "team": "hammers"
+            },
+            {
+              "label": "TC Shore Red",
+              "seed": 3,
+              "team": "tc-shore-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha",
+              "seed": 4,
+              "team": "alpha"
+            },
+            {
+              "label": "H2O White",
+              "seed": 4,
+              "team": "h2o-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TC Shore Blue",
+              "seed": 2,
+              "team": "tc-shore-blue"
+            },
+            {
+              "label": "Delaware Sharks U14",
+              "seed": 2,
+              "team": "delaware-sharks-u14"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:15",
+          "winner": 0
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool Prancer",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 2,
+              "gf": 4,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "sun-field-hockey-orange",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "delaware-sharks-u14",
+              "w": 1
+            },
+            {
+              "ga": 1,
+              "gd": 0,
+              "gf": 1,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "tc-shore-red",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -3,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "h2o-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool Vixen",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 25,
+              "gf": 26,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "h2o-blue",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 8,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "tc-shore-blue",
+              "w": 2
+            },
+            {
+              "ga": 19,
+              "gd": -18,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "hammers",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -15,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "alpha",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha",
+          "name": "Alpha"
+        },
+        {
+          "club": null,
+          "key": "delaware-sharks-u14",
+          "name": "Delaware Sharks U14"
+        },
+        {
+          "club": null,
+          "key": "h2o-blue",
+          "name": "H2O Blue"
+        },
+        {
+          "club": null,
+          "key": "h2o-white",
+          "name": "H2O White"
+        },
+        {
+          "club": null,
+          "key": "hammers",
+          "name": "Hammers"
+        },
+        {
+          "club": null,
+          "key": "sun-field-hockey-orange",
+          "name": "Sun Field Hockey Orange"
+        },
+        {
+          "club": null,
+          "key": "tc-shore-blue",
+          "name": "TC Shore Blue"
+        },
+        {
+          "club": null,
+          "key": "tc-shore-red",
+          "name": "TC Shore Red"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool Dancer",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O Silver",
+              "seed": null,
+              "team": "h2o-silver"
+            },
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool Dancer",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SOMD Eliminators Blue",
+              "seed": null,
+              "team": "somd-eliminators-blue"
+            },
+            {
+              "label": "TC Shore Red",
+              "seed": null,
+              "team": "tc-shore-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool Blitzen",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O Gold",
+              "seed": null,
+              "team": "h2o-gold"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool Blitzen",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            },
+            {
+              "label": "TC Shore Blue",
+              "seed": null,
+              "team": "tc-shore-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool Dancer",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            },
+            {
+              "label": "SOMD Eliminators Blue",
+              "seed": null,
+              "team": "somd-eliminators-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool Dancer",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O Silver",
+              "seed": null,
+              "team": "h2o-silver"
+            },
+            {
+              "label": "TC Shore Red",
+              "seed": null,
+              "team": "tc-shore-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool Blitzen",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            },
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool Blitzen",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "H2O Gold",
+              "seed": null,
+              "team": "h2o-gold"
+            },
+            {
+              "label": "TC Shore Blue",
+              "seed": null,
+              "team": "tc-shore-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:35",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool Dancer",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TC Shore Red",
+              "seed": null,
+              "team": "tc-shore-red"
+            },
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool Dancer",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "H2O Silver",
+              "seed": null,
+              "team": "h2o-silver"
+            },
+            {
+              "label": "SOMD Eliminators Blue",
+              "seed": null,
+              "team": "somd-eliminators-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool Blitzen",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TC Shore Blue",
+              "seed": null,
+              "team": "tc-shore-blue"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool Blitzen",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O Gold",
+              "seed": null,
+              "team": "h2o-gold"
+            },
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TC Shore Blue",
+              "seed": 1,
+              "team": "tc-shore-blue"
+            },
+            {
+              "label": "SOMD Eliminators Blue",
+              "seed": 1,
+              "team": "somd-eliminators-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "H2O Gold",
+              "seed": 2,
+              "team": "h2o-gold"
+            },
+            {
+              "label": "H2O Silver",
+              "seed": 2,
+              "team": "h2o-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": 3,
+              "team": "xtreme"
+            },
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": 3,
+              "team": "maryland-legacy-steel"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Garrison Forest School - Field 3",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Hammers",
+              "seed": 4,
+              "team": "hammers"
+            },
+            {
+              "label": "TC Shore Red",
+              "seed": 4,
+              "team": "tc-shore-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:40",
+          "winner": 1
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool Blitzen",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 11,
+              "gf": 11,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "tc-shore-blue",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "h2o-gold",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "xtreme",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -9,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "hammers",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool Dancer",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "somd-eliminators-blue",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 1,
+              "gf": 3,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "h2o-silver",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -3,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "maryland-legacy-steel",
+              "w": 0
+            },
+            {
+              "ga": 6,
+              "gd": -4,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "tc-shore-red",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "h2o-gold",
+          "name": "H2O Gold"
+        },
+        {
+          "club": null,
+          "key": "h2o-silver",
+          "name": "H2O Silver"
+        },
+        {
+          "club": null,
+          "key": "hammers",
+          "name": "Hammers"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-steel",
+          "name": "Maryland Legacy Steel"
+        },
+        {
+          "club": null,
+          "key": "somd-eliminators-blue",
+          "name": "SOMD Eliminators Blue"
+        },
+        {
+          "club": null,
+          "key": "tc-shore-blue",
+          "name": "TC Shore Blue"
+        },
+        {
+          "club": null,
+          "key": "tc-shore-red",
+          "name": "TC Shore Red"
+        },
+        {
+          "club": null,
+          "key": "xtreme",
+          "name": "Xtreme"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-19",
+  "id": "h2o-holiday-hockey-2026",
+  "kind": "indoor-tournament",
+  "name": "2026 H2O Holiday Hockey",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating. Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "H2O Field Hockey",
+  "place": "Owings Mills, Md.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026080218573934906065a68c0404a",
+  "series": "h2o-holiday-hockey",
+  "sources": [
+    {
+      "quote": "H2O's Holiday Hockey 2026 Dec 19, 2026 Owings Mills, MD",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026080218573934906065a68c0404a",
+      "what": "TourneyMachine’s results for the H2O's Holiday Hockey 2026"
+    },
+    {
+      "quote": "H2O Indoor Tournament Rules … Six players per team on the field at one time",
+      "url": "https://assets.tourneymachine.com/Tournament/h2026080218573934906065a68c0404a/Indoor-Tournament-rules.pdf",
+      "what": "H2O’s rules for the tournament, linked from its TourneyMachine page (that it is indoor, six a side)"
+    }
+  ],
+  "start": "2026-12-19",
+  "venue": "Garrison Forest School"
+}
