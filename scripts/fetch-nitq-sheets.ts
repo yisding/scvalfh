@@ -2,7 +2,8 @@
 /**
  * Capture USA Field Hockey's National Indoor Tournament Qualifier result sheets (PDFs, scripts/lib/nitq-sheets.ts) into
  * data/field-hockey/ranking-results/<id>.json, as inputs to the national club rating (DESIGN §53, DATA-SOURCES §1.16g).
- * The sites are listed in scripts/lib/nitq-editions.ts (NITQ_SHEET_SITES); qualifiers run on TourneyMachine are
+ * The sites are listed in scripts/lib/nitq-editions.ts (NITQ_SHEET_SITES), with the one Regional Club Championship posted
+ * the same way (HISTORY_SHEET_EDITIONS, scripts/lib/rating-history-editions.ts, DESIGN §71); qualifiers run on TourneyMachine are
  * captured by `pnpm fetch-past-results --set ranking` instead.
  *
  *   pnpm fetch-nitq-sheets                          every site in the list
@@ -28,6 +29,9 @@ import { stableStringify } from '../lib/stable-json';
 import { runCliIfMain } from './cli';
 import { NITQ_SHEET_SITES } from './lib/nitq-editions';
 import { assembleSheetEdition, type NitqSheetSite } from './lib/nitq-sheets';
+import { HISTORY_SHEET_EDITIONS } from './lib/rating-history-editions';
+
+const SHEET_EDITIONS: readonly NitqSheetSite[] = [...NITQ_SHEET_SITES, ...HISTORY_SHEET_EDITIONS];
 
 const USAGE = 'Usage: pnpm fetch-nitq-sheets [--edition <id>] [--capture <dir>] [--from <dir>] [--captured-on YYYY-MM-DD] [--dry-run]';
 
@@ -63,10 +67,10 @@ function parseArgs(argv: readonly string[]): Args | null {
     } else throw new Error(`unknown flag ${flag}\n${USAGE}`);
   }
   if (edition !== null) {
-    const one = NITQ_SHEET_SITES.find((s) => s.id === edition);
-    if (!one) throw new Error(`unknown sheet edition ${edition}: expected one of ${NITQ_SHEET_SITES.map((s) => s.id).join(', ')}`);
+    const one = SHEET_EDITIONS.find((s) => s.id === edition);
+    if (!one) throw new Error(`unknown sheet edition ${edition}: expected one of ${SHEET_EDITIONS.map((s) => s.id).join(', ')}`);
     args.sites = [one];
-  } else args.sites = [...NITQ_SHEET_SITES];
+  } else args.sites = [...SHEET_EDITIONS];
   return args;
 }
 

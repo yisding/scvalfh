@@ -5660,8 +5660,10 @@ TourneyMachine's page as its source: the rating reads games, not placements.
 - **Not found**: the 2024 Shooting Star Thanksgiving Showcase (no page links a TourneyMachine event, and a search of
   TourneyMachine's sequential short codes over the likely creation dates did not find it; the 2025 Winter Escape, missed
   the same way, was captured on 2026-12-22 by the id in §1.16b: §1.16m); the 2025 Region 7 U-16 (its "Download Full Results" link is `#`) and Region 8N U-14 (its link points at
-  U-16's tournament) brackets; Region 5's 2025 U-19, posted only as a PDF sheet
-  (`…/2025%20NCC/RCC/Results/2025_R5_U19_RCC_Results.pdf`, not read: the sheet reader is the qualifiers').
+  U-16's tournament) brackets.
+- **On a PDF sheet**: Region 5's 2025 U-19 (Spring City, Apr. 26-27; `…/2025%20NCC/RCC/Results/2025_R5_U19_RCC_Results.pdf`,
+  "Download Full Results" on `…/rcc/results/r5`), read 2026-12-23 by the qualifiers' sheet reader (`pnpm fetch-nitq-sheets`,
+  DESIGN §71): both days on one page, 20 games. The dates and venue are the championships' main page's (`…/2025/april/26/rcc`).
 - **Gotchas**: TourneyMachine's Tournament pages answer a Cloudflare challenge after a few dozen quick requests; the
   capture's one request a second, one edition at a time, got through. The 2024 Festival has a "Gk/Shooter Showcase"
   division with no games, and the 2025 U-19 NIT a U-17 Boys' pool with no team and a "Pool KK" with none in U-19's

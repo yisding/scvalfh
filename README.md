@@ -438,13 +438,13 @@ pnpm fetch-past-results --set ranking --capture /tmp/tm-rcc   # all 21; --editio
 alone. The same folder holds the 2024-25 season (the 2024 Festival,
 the 2025 Sunshine Showcase, NIT, regionals and NCC: `scripts/lib/rating-history-editions.ts`, DATA-SOURCES §1.16h) and
 the indoor qualifiers of 2024-25 to 2026-27 (`scripts/lib/nitq-editions.ts`, §1.16g), captured the same way, the
-qualifiers posted as PDF sheets by `pnpm fetch-nitq-sheets`, and the National Indoor Festivals of Virginia Beach and
+qualifiers and the one regional posted as PDF sheets by `pnpm fetch-nitq-sheets` (DESIGN §71), and the National Indoor Festivals of Virginia Beach and
 Ocean City (`scripts/lib/nif-editions.ts`, §1.16k; DESIGN §55), checked by `tests/nif-results-file.test.ts`; and since DESIGN
 §68, the 2025 Winter Escape and clubs' own tournaments (`lib/club-rating/club-event-editions.ts`) and Junior Premier
 Hockey's leagues (`lib/club-rating/jph-editions.ts`), read by `pnpm fetch-jph-results`: run it with `--edition jpil-2027`, then
 `pnpm build-club-rating`, after each playing day until Feb 13, 2027. **Events still to capture: DESIGN §68.4.**
 
-**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64, §65, §66, §68, §69, §70; where it stands, §66.4; against the 2026 NCC, §67), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
+**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64, §65, §66, §68, §69, §70, §71; where it stands, §66.4; against the 2026 NCC, §67), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
 ties each TourneyMachine team to a club by hand, and
 
 ```

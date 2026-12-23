@@ -11,12 +11,17 @@
  * without the place): a team's name is the one it plays under at least twice, a name in
  * another letter case is the same team, and any other name printed once must be named in the sheet's `aliases`, or the
  * sheet is refused. The game keeps the name as printed (its side's label) and the team's key.
+ *
+ * Region 5's 2025 U-19 Regional Club Championship was posted on the same kind of sheet (DESIGN §71): two days on one
+ * page, parted by a "DAY TWO BEGINS" line, and fields for courts.
  */
 
 import type { PastDivision, PastEdition, PastGame } from '../../lib/past-results/schema';
 import { pastDivisionSlug } from './past-results-tm';
 
 export interface SheetGame {
+  /** 2 for a game below the sheet's "DAY TWO BEGINS" line; absent on the first day. */
+  day?: 2;
   /** HH:MM, 24-hour. */
   time: string;
   court: string;
@@ -35,7 +40,9 @@ const crossoverName = (name: string) => name.trim().replace(/^[A-H]\d{1,2}\s+-\s
 /** The game rows of a sheet's text. Throws on a line that starts like a game row and does not read as one. */
 export function parseSheet(text: string): SheetGame[] {
   const games: SheetGame[] = [];
+  let dayTwo = false;
   for (const line of text.split('\n')) {
+    if (/^\s*DAY TWO BEGINS\b/i.test(line)) dayTwo = true;
     if (!/^\s*\d{1,2}:\d{2}\s*[AP]M\b/i.test(line)) continue;
     // A row the sheet leaves unfilled: no team on either side (a pool's last round that some 2024-25 sheets print empty).
     if (EMPTY.test(line)) continue;
@@ -48,6 +55,7 @@ export function parseSheet(text: string): SheetGame[] {
     let hour = Number(m[1]) % 12;
     if (m[3]!.toUpperCase() === 'PM') hour += 12;
     games.push({
+      ...(dayTwo ? { day: 2 as const } : {}),
       time: `${String(hour).padStart(2, '0')}:${m[2]}`,
       court: m[4]!,
       number: m[5]!,
@@ -107,6 +115,7 @@ export function assembleSheetEdition(site: NitqSheetSite, texts: ReadonlyMap<str
     const text = texts.get(sheet.url);
     if (text === undefined) throw new Error(`${site.id}: no text for ${sheet.url}`);
     const games = parseSheet(text);
+    if (games.some((g) => g.day === 2) !== (sheet.dayTwo !== undefined)) throw new Error(`${site.id}: a second day on the sheet or in its entry, not both`);
     const names = teamNames(games, sheet.aliases);
     const teamKeys = new Map<string, string>();
     for (const team of new Set(names.values())) {
@@ -116,9 +125,9 @@ export function assembleSheetEdition(site: NitqSheetSite, texts: ReadonlyMap<str
     }
     const pastGames: PastGame[] = games.map((g) => ({
       number: g.number,
-      date: sheet.date,
+      date: g.day === 2 ? sheet.dayTwo! : sheet.date,
       time: g.time,
-      field: `Court ${g.court}`,
+      field: `${site.outdoor ? 'Field' : 'Court'} ${g.court}`,
       stage: 'other',
       label: null,
       pool: null,
@@ -129,7 +138,7 @@ export function assembleSheetEdition(site: NitqSheetSite, texts: ReadonlyMap<str
     return {
       slug: pastDivisionSlug(sheet.division),
       name: sheet.division,
-      format: 'indoor',
+      format: site.outdoor ? null : 'indoor',
       teams: [...teamKeys]
         .map(([name, key]) => ({ key, name, club: null }))
         .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })),
@@ -159,8 +168,8 @@ export function assembleSheetEdition(site: NitqSheetSite, texts: ReadonlyMap<str
     sources: [
       ...site.sheets.map((s) => ({
         url: s.url,
-        what: `USA Field Hockey’s ${s.division} game-by-game results sheet for the qualifier (PDF)`,
-        quote: 'National Indoor Tournament Qualifier Game-By-Game Results',
+        what: `USA Field Hockey’s ${s.division} game-by-game results sheet for ${site.outdoor?.event ?? 'the qualifier'} (PDF)`,
+        quote: site.outdoor?.heading ?? 'National Indoor Tournament Qualifier Game-By-Game Results',
       })),
       ...site.sources,
     ],

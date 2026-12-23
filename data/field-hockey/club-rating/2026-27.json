@@ -55,7 +55,7 @@
           "club": "wc-eagles",
           "name": "WC Eagles",
           "state": "PA",
-          "rating": 4.87,
+          "rating": 4.88,
           "effect": 4.03,
           "depth": 1.5,
           "deepest": [
@@ -290,7 +290,7 @@
               "teams": [
                 "Key Biscayne Field Hockey U14"
               ],
-              "rating": 3.81,
+              "rating": 3.82,
               "games": 5
             }
           ]
@@ -653,7 +653,7 @@
             7,
             27
           ],
-          "pTop": 0.3,
+          "pTop": 0.29,
           "games": 20,
           "openGames": 0,
           "smallGames": 0,
@@ -733,7 +733,7 @@
               "teams": [
                 "IFHCK Ice"
               ],
-              "rating": 1.24,
+              "rating": 1.25,
               "games": 5
             },
             {
@@ -1023,12 +1023,12 @@
           ]
         },
         {
-          "rank": 22,
+          "rank": 21,
           "club": "h2o",
           "name": "H2O",
           "state": "MD",
-          "rating": 1.37,
-          "effect": 1.37,
+          "rating": 1.38,
+          "effect": 1.38,
           "depth": 1,
           "deepest": [
             {
@@ -1356,7 +1356,7 @@
               "teams": [
                 "MAYHEM Blaze"
               ],
-              "rating": 0.16,
+              "rating": 0.15,
               "games": 3
             },
             {
@@ -1391,7 +1391,7 @@
             3,
             14
           ],
-          "pTop": 0.79,
+          "pTop": 0.78,
           "games": 19,
           "openGames": 0,
           "smallGames": 0,
@@ -2555,7 +2555,7 @@
               "teams": [
                 "MAYHEM Fusion"
               ],
-              "rating": 3.37,
+              "rating": 3.38,
               "games": 3
             },
             {
@@ -2689,7 +2689,7 @@
             3,
             16
           ],
-          "pTop": 0.68,
+          "pTop": 0.69,
           "games": 16,
           "openGames": 0,
           "smallGames": 0,
@@ -3106,8 +3106,8 @@
           "club": "electric-surge",
           "name": "Electric Surge",
           "state": "PA",
-          "rating": 2.04,
-          "effect": 1.53,
+          "rating": 2.05,
+          "effect": 1.54,
           "depth": 1.3,
           "deepest": [
             {
@@ -3139,7 +3139,7 @@
               "teams": [
                 "Surge Orange"
               ],
-              "rating": 4.74,
+              "rating": 4.75,
               "games": 4
             },
             {
@@ -3232,8 +3232,8 @@
           "club": "powerhouse",
           "name": "PowerHouse",
           "state": "PA",
-          "rating": 1.99,
-          "effect": 1.14,
+          "rating": 2,
+          "effect": 1.15,
           "depth": 1.5,
           "deepest": [
             {
@@ -3249,7 +3249,7 @@
             10,
             38
           ],
-          "pTop": 0.12,
+          "pTop": 0.13,
           "games": 13,
           "openGames": 0,
           "smallGames": 0,
@@ -3273,7 +3273,7 @@
               "teams": [
                 "PowerHouse U19 Bronze"
               ],
-              "rating": 1.37,
+              "rating": 1.38,
               "games": 3
             },
             {

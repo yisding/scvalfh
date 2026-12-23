@@ -12,12 +12,13 @@
  * the rating reads the games alone, so no placement or qualifier from another page is kept.
  *
  * Not captured, for want of a source: the 2024 Shooting Star Thanksgiving Showcase and the 2025 Winter Escape (no
- * TourneyMachine page found), the 2025 Region 7 U-16 and Region 8N U-14 championships (USA Field Hockey links no
- * results), and Region 5's U-19 championship (a PDF sheet only).
+ * TourneyMachine page found; the Winter Escape since: club-event-editions.ts), and the 2025 Region 7 U-16 and Region 8N
+ * U-14 championships (USA Field Hockey links no results). Region 5's U-19 championship was posted as a PDF sheet only:
+ * HISTORY_SHEET_EDITIONS, captured by `pnpm fetch-nitq-sheets` (DESIGN §71).
  */
 
 import type { DivisionKind, RatedEvent, RatingAge } from './rated-events';
-import type { TmEditionConfig } from './capture-config';
+import type { NitqSheetSite, TmEditionConfig } from './capture-config';
 
 interface HistoryEvent {
   id: string;
@@ -193,12 +194,52 @@ const EVENTS: readonly HistoryEvent[] = [
 
 export const HISTORY_TM_EDITIONS: readonly TmEditionConfig[] = EVENTS.map(edition);
 
+/** The championship USA Field Hockey posted as a result sheet, not on TourneyMachine (DESIGN §71). */
+export const HISTORY_SHEET_EDITIONS: readonly NitqSheetSite[] = [
+  {
+    id: 'rcc-region-5-u19-2025',
+    series: 'rcc-region-5',
+    name: '2025 Regional Club Championship, Region 5 (U-19)',
+    start: '2025-04-26',
+    end: '2025-04-27',
+    venue: 'The Training Center',
+    place: 'Spring City, Pa.',
+    sources: [
+      {
+        url: 'https://www.usafieldhockey.com/events/2025/april/26/rcc',
+        what: 'USA Field Hockey’s page for the 2025 Regional Club Championships (each region’s dates and venues)',
+        quote: 'Region 5 … April 26-27 U-19 The Training Center Spring City, Pa.',
+      },
+    ],
+    notes: [NOTE, 'Read from USA Field Hockey’s results sheet, which prints each game’s score, not its stage.'],
+    outdoor: { heading: 'Regional Club Championship Game-By-Game Results', event: 'the championship' },
+    sheets: [
+      {
+        url: 'https://res.cloudinary.com/usopc-prod/image/upload/v1745941722/NGB%20Field%20Hockey/Events/2025%20NCC/RCC/Results/2025_R5_U19_RCC_Results.pdf',
+        division: 'U-19 Girls',
+        date: '2025-04-26',
+        dayTwo: '2025-04-27',
+        // The second day is in capitals, two names shortened: each team by its name on the first.
+        aliases: {
+          'ELEC SURGE': 'Electric Surge',
+          MAYHEM: 'Mayhem',
+          'PA REVOLUTION': 'PA Revolution',
+          'PA UNITED': 'PA United',
+          POWERHOUSE: 'PowerHouse',
+          'WC EAGLES': 'WC Eagles',
+          XCALIBUR: 'X-Calibur',
+        },
+      },
+    ],
+  },
+];
+
 /** The events as the rating reads them (lib/club-rating/rated-events.ts). */
-export const HISTORY_RATED_EVENTS: readonly RatedEvent[] = EVENTS.map(({ id, role, divisions, kinds, separateDivisions }) => ({
-  id,
-  source: 'ranking',
-  role,
-  divisions,
-  ...(kinds ? { kinds } : {}),
-  ...(separateDivisions ? { separateDivisions } : {}),
-}));
+export const HISTORY_RATED_EVENTS: readonly RatedEvent[] = [
+  ...EVENTS.map(ratedEvent),
+  { id: 'rcc-region-5-u19-2025', source: 'ranking', role: 'championship', divisions: { 'U-19 Girls': 'u19' } },
+];
+
+function ratedEvent({ id, role, divisions, kinds, separateDivisions }: HistoryEvent): RatedEvent {
+  return { id, source: 'ranking', role, divisions, ...(kinds ? { kinds } : {}), ...(separateDivisions ? { separateDivisions } : {}) };
+}

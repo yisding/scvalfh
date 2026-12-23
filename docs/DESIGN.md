@@ -9290,12 +9290,25 @@ finished one is found only by its id. Check it weekly from October to June, and 
 | Event | When | How |
 |---|---|---|
 | National Indoor Tournament Qualifiers, 11 sites left | Dec 27, 2026 to Jan 18, 2027 | §53.7. Downingtown is `h202612191954499434c2b27ecd9c841` |
+| Santa Jam, Hampton, N.H. | Dec 27, 2026 | `h20261202183243513f47c8431098145`: see below |
+| Arctic Bash, Hampton, N.H. | Jan 2-3, 2027 | `h20261222153341402e646898c429545`: see below |
 | JPIL 2026-27, the rest | to Feb 13, 2027 | `fetch-jph-results --edition jpil-2027` |
 | Winter Escape 2027 | Jan 15-17, Sanford, Fla. | the line in §68.2 |
 | Sunshine Showcase 2027 | Jan 22-24, Kissimmee, Fla. | §52.6's steps, its U-14 7v7 and co-ed divisions as `small` (§70.2) |
 | National Indoor Tournament and Festival 2027 | February | as 2026's (§53.8, §55) |
 | JPOL 2027 | April to June | new competition ids, listed at jph.altiusrt.com/competitions |
 | Regional and National Club Championships 2027 | April to July | as 2026's (§50, §44) |
+
+**The two in New Hampshire** (found 2026-12-23; TourneyMachine lists both under the organizer "Zero Gravity Basketball", as it
+does Shooting Star's Nor'easter and the Winter Escape) are in New England, one of the two places a new event would help most
+(below). Their pages listed teams that day and no games played:
+
+- **Arctic Bash** first: U-14, U-16 and U-19, 19 teams, every one tied already (North East Elite, Seacoast United, Summit, WCUFHA,
+  Premier, Allegiance, Strikers). Its "OPEN U10/U12" is too young to rate.
+- **Santa Jam** is small: five U-14 teams and three in an "Open U16/U19", which would be an `open` division (§68.2). Four names need
+  a club: Billerica Blaze U14, Londonderry, STYX - HS (Maine Styx?) and Eagles House Team. Its U-10 and U-12 are too young.
+
+After each: read its divisions' format, then add it to `lib/club-rating/club-event-editions.ts`.
 
 *Outdoor 11v11 events the rating has never read:*
 
@@ -9599,3 +9612,25 @@ reaches it, so most of them are ranked and not listed.
 - **U-16**: Warhawks and IFHCK swap 10th and 11th. **U-19**: Uprise and Bull City swap 8th and 9th.
 
 **After the 2027 Winter Escape**, its "U14 7v7 Division" goes in with the line §68.2 gives.
+
+## 71. The national club rating: Region 5's 2025 U-19 championship (2026-12-23)
+
+Owner ask, 2026-12-23, after "Are there any tournaments that our club ratings don't yet ingest but really should?": "Add Region
+5 & backlog". The backlog's two new events are in §68.4.
+
+§53.8 left out the 2025 Region 5 U-19 championship (April 26-27, 2025, Spring City, Pa.) because USA Field Hockey posted it only as a PDF. It
+is the qualifiers' kind of sheet (§53), so `pnpm fetch-nitq-sheets --edition rcc-region-5-u19-2025` now reads it: 8 clubs, 20 games,
+all scored, rated as a `championship`. Its entry is `HISTORY_SHEET_EDITIONS` in `lib/club-rating/history-editions.ts`.
+
+- **Two days on one page.** The games below "DAY TWO BEGINS" take the sheet's `dayTwo`; a sheet with a second day and an entry
+  without one, or the reverse, stops the capture.
+- **Names.** The second day is in capitals, with "ELEC SURGE" and "XCALIBUR" shortened; the entry's aliases name each team as the
+  first day does. All eight were tied to clubs already.
+- **Checked** against USA Field Hockey's final standings: the last four games, for 1st, 3rd, 5th and 7th, give its order.
+
+**It changes little**, as twenty games of the season before should: no top ten changes in names or order in either season.
+In the forward-chain test (§53.1) the 2025-26 championships go from 77.9% to 78.1% of winners picked with the same margin error
+(2.071), and showcases and indoor events lose 0.1 to 0.2 points of winners with theirs the same. All of that is within luck; it is in because it is a
+championship, not for a gain.
+
+Still missing from the 2025 regionals: Region 7 U-16 and Region 8N U-14, whose results USA Field Hockey does not link.
