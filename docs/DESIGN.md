@@ -7649,7 +7649,8 @@ the Sunshine Showcase (52.6).
 - `scripts/lib/club-rating/`: `events.ts` (the events rated, by hand), `games.ts` (their games), `identity.ts` (team →
   club), `model.ts` (the fit, the prior, the resampling), `build.ts` (a season's rating and the §51.7 checks).
 - `pnpm build-club-rating [--season 2025-26] [--check]` writes `data/field-hockey/club-rating/<season>.json`: each age
-  group's top 10 with rank ranges, the clubs whose range reaches into the top 10, and the sides behind each club.
+  group's top 10 with rank ranges, the clubs whose range reaches into the top 10, and the sides behind each club. *Since
+  §73, every ranked club.*
 - `tests/club-rating-model.test.ts` (the rules, on made-up games) and `tests/club-rating-file.test.ts` (the identity
   file against every rated game, the checks, and this season's file against a rebuild).
 
@@ -9600,7 +9601,7 @@ for 80%).
 
 **U-14 ranks more clubs**: 142 in 2025-26, 24 of them on 7v7 games alone, and 83 in 2026-27, 23 of them so. Hayward Hawks
 is one, 39th in 2025-26 (9-1, at the 2025 Festival and Cal Cup 2026). The file lists the top ten and the clubs whose range
-reaches it, so most of them are ranked and not listed.
+reaches it, so most of them are ranked and not listed. *Since §73 it lists every one.*
 
 **2025-26's top tens are unchanged**, in names and order, at every age. In 2026-27, with no championship played yet:
 
@@ -9712,3 +9713,31 @@ About 45 variants on 9,913 forecasts (winners picked, log loss and margin error,
 picked, against 76% now; where the side had already played it is 76%, and 76% is what it picks. At showcases it is 81%
 against 65%, and by the model's own account most of that gap is which players a club brought, not how good the club is. More
 events and better knowledge of the teams are worth more than another constant.
+
+## 73. The national club rating lists every club (2026-12-23)
+
+Owner ask, 2026-12-23: "Let's update our own club rating so that it covers the entire set of clubs not just the top 10." §52's
+top 10 was the owner's "for now". **No page shows the rating** still.
+
+An age group in `data/field-hockey/club-rating/<season>.json` now has:
+
+- **`clubs`**, every ranked club, best first, each with what the top 10 had: rating, depth, range, games, flags and sides. It takes the
+  place of `top`, `contenders` (the clubs whose range reached the top 10) and the count `ranked`.
+- **`unranked`**, every other club seen, by name, with why: `abroad`, or `few-games`. The rules for a rank are §52.4's and §70.2's as they
+  were: a club of the United States, or of unknown state, with four games of its own.
+
+| Clubs | U-14 | U-16 | U-19 |
+|---|---|---|---|
+| 2025-26, listed before | 16 | 15 | 13 |
+| 2025-26, ranked, and not | 142, 4 | 150, 17 | 161, 12 |
+| 2026-27, listed before | 21 | 20 | 20 |
+| 2026-27, ranked, and not | 90, 1 | 102, 4 | 119, 6 |
+
+**No rating, rank or range moves**: every ranked club was already in the draws (§64.3), and the file cut the list. The ranges'
+own test (§65.2) was always over every ranked club, so it speaks for the whole list.
+
+- **Read the range, not the place, in the middle of the list.** Clubs there stand close together: a range spans up to 64 places
+  in 2025-26 and up to 55 in 2026-27.
+- **`topSize` stays 10**, as the top that `pTop` speaks of and that no team without a club may rate into (`unattachedAbove`). Below it
+  such a team is left out, as `teams` in the registry says and why: in 2026-27 one with five games, "Breakaway Recruit -
+  Empower", which would be 41st at U-19.

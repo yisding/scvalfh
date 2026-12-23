@@ -1,7 +1,7 @@
 /**
  * Builds a season's national club rating (DESIGN §52): reads the rated events' games (scripts/lib/club-rating/events.ts)
  * and the national club registry (data/field-hockey/national-clubs.json, DESIGN §56), and writes
- * data/field-hockey/club-rating/<season>.json, each age group's top clubs with their rank ranges.
+ * data/field-hockey/club-rating/<season>.json, every club of each age group with its rank range (DESIGN §73).
  *
  *   pnpm build-club-rating                   the latest season held
  *   pnpm build-club-rating --season 2025-26  another season
@@ -12,7 +12,7 @@
  *   pnpm build-club-rating --draws 100       fewer draws for the rank ranges, for a quick look
  *
  * It names every team no club ties (add a prefix or a `teams` entry to national-clubs.json; tests/club-rating-file.test.ts fails
- * until each is tied or listed), and it fails, writing nothing, when such a team rates into the top (unattachedAbove).
+ * until each is tied or listed), and it fails, writing nothing, when such a team rates into the top ten (unattachedAbove).
  */
 
 import { writeFileSync } from 'node:fs';
@@ -109,17 +109,16 @@ function main(argv: string[]): void {
   const file = path.join(REPO_ROOT, RATING_DIR, `${target}.json`);
   for (const age of RATING_AGES) {
     const a = rating.ages[age];
-    console.log(`\n${age.toUpperCase()}: ${a.games} games${a.smallGames + a.coedGames > 0 ? ` (and ${a.smallGames} 7v7, ${a.coedGames} co-ed indoor)` : ''}, ${a.ranked} clubs ranked`);
-    for (const c of a.top) {
+    console.log(`\n${age.toUpperCase()}: ${a.games} games${a.smallGames + a.coedGames > 0 ? ` (and ${a.smallGames} 7v7, ${a.coedGames} co-ed indoor)` : ''}, ${a.clubs.length} clubs ranked`);
+    for (const c of a.clubs) {
       console.log(
-        `  ${String(c.rank).padStart(2)}. ${c.name.padEnd(34)} ${c.rating.toFixed(2).padStart(6)}  ranks ${c.range[0]}-${c.range[1]}  top-${rating.topSize} ${(c.pTop * 100).toFixed(0)}%  ${c.flags.join(' ')}`,
+        `  ${String(c.rank).padStart(3)}. ${c.name.padEnd(34)} ${c.rating.toFixed(2).padStart(6)}  ranks ${c.range[0]}-${c.range[1]}  top-${rating.topSize} ${(c.pTop * 100).toFixed(0)}%  ${c.flags.join(' ')}`,
       );
     }
-    for (const c of a.contenders)
-      console.log(`      ${c.name.padEnd(34)} ${c.rating.toFixed(2).padStart(6)}  ranks ${c.range[0]}-${c.range[1]}  (contender)`);
+    if (a.unranked.length > 0) console.log(`  not ranked: ${a.unranked.map((c) => `${c.name} (${c.why === 'abroad' ? c.state : 'few games'})`).join(', ')}`);
     for (const u of a.unattachedAbove) console.log(`  !! unattached ${u.team} (${u.event}) rates ${u.rating}`);
   }
-  // A team no club ties rating into the top would be published as a hole in it: keep the file there is.
+  // A team no club ties rating into the top ten would be published as a hole in it: keep the file there is.
   const unattached = RATING_AGES.flatMap((age) => rating.ages[age].unattachedAbove);
   if (unattached.length > 0) {
     process.exitCode = 1;

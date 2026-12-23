@@ -75,7 +75,7 @@ export const RatedClubSchema = z.object({
    * may do better or worse than the club's depth expects (§65).
    */
   range: z.tuple([rank, rank]),
-  /** The share of those draws that put the club in the published top. */
+  /** The share of those draws that put the club in the first `topSize`. */
   pTop: z.number().min(0).max(1),
   /** Its games in the age group, its 7v7 and co-ed teams' apart. `minGames` counts these and `smallGames`. */
   games: z.number().int().min(0),
@@ -89,20 +89,37 @@ export const RatedClubSchema = z.object({
   sides: z.array(RatedSideSchema).min(1),
 });
 
+/**
+ * Why a club seen this season has no rank (§73): `abroad`, a club of another country; `few-games`, fewer than `minGames` games
+ * of its own in the age group, 7v7 ones counted and open and co-ed ones not.
+ */
+export const UNRANKED_REASONS = ['abroad', 'few-games'] as const;
+
+export const UnrankedClubSchema = z.object({
+  club: slugId,
+  name: text,
+  state: text.nullable(),
+  why: z.enum(UNRANKED_REASONS),
+  /** Its games, counted as a ranked club's are. */
+  games: z.number().int().min(0),
+  openGames: z.number().int().min(0),
+  smallGames: z.number().int().min(0),
+  coedGames: z.number().int().min(0),
+});
+
 export const RatedAgeSchema = z.object({
   /** The age group's rated games, its 7v7 and co-ed divisions' apart. */
   games: z.number().int().min(0),
   smallGames: z.number().int().min(0),
   coedGames: z.number().int().min(0),
   /**
-   * Clubs ranked: tied to a club of national-clubs.json, in the United States (or of unknown state), with `minGames` games this
-   * season. Unattached teams and clubs from abroad are rated (their games count) and never ranked.
+   * Every club ranked, best first (§73): tied to a club of national-clubs.json, in the United States (or of unknown state),
+   * with `minGames` games this season. Unattached teams and clubs from abroad are rated (their games count) and never ranked.
    */
-  ranked: z.number().int().min(0),
-  top: z.array(RatedClubSchema),
-  /** Clubs below the top whose range reaches into it, best first. */
-  contenders: z.array(RatedClubSchema),
-  /** Unattached teams (no club in national-clubs.json) rated above the last club of the top: they need a club before publishing. */
+  clubs: z.array(RatedClubSchema),
+  /** Every other club seen this season, by name, with why it has no rank. */
+  unranked: z.array(UnrankedClubSchema),
+  /** Unattached teams (no club in national-clubs.json) rated above the `topSize`th club: they need a club before publishing. */
   unattachedAbove: z.array(z.object({ event: slugId, team: text, rating })),
 });
 
@@ -110,7 +127,7 @@ export const RatingFileSchema = z.object({
   season: z.string().regex(/^\d{4}-\d{2}$/),
   /** The last day of play counted. */
   asOf: calendarDateKey,
-  /** How many clubs are published per age group. */
+  /** How many places the top is, for `pTop` and `unattachedAbove`: every ranked club is listed, in it or not (§73). */
   topSize: z.number().int().min(1),
   /** Whether a Regional or National Club Championship of the season has been played (§51.5): false is provisional. */
   championships: z.boolean(),
@@ -142,5 +159,6 @@ export const RatingFileSchema = z.object({
 
 export type RatedSide = z.infer<typeof RatedSideSchema>;
 export type RatedClub = z.infer<typeof RatedClubSchema>;
+export type UnrankedClub = z.infer<typeof UnrankedClubSchema>;
 export type RatedAge = z.infer<typeof RatedAgeSchema>;
 export type RatingFile = z.infer<typeof RatingFileSchema>;
