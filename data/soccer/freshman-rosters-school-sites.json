@@ -1,12 +1,13 @@
 {
   "builtBy": "Transcribed by hand from the schools’ own freshman girls soccer lists: one entry per school squad that a school publishes for the build’s season. Mitty’s (2026-12-15) were the first; the schools’ sites were read in a browser on 2026-12-15.",
-  "capturedAt": "2026-12-22",
+  "capturedAt": "2026-12-23",
   "notes": [
     "A school’s own freshman list, in the shape of jv-rosters-school-sites.json with the squad’s own name where a school fields two (lib/jv/jv-site-rosters-schema.ts), and read the same way (lib/players/school-lists.ts): `pnpm build-players` files each listed player under the freshman level in data/players.json, and the team page shows the fuller of the school’s lists and MaxPreps’ freshman roster (data/soccer/freshman-rosters.json), each counted without the players on the varsity and JV rosters; the school’s on a tie.",
     "Transcribed as each page prints it: name, and number, grade, position and height where it gives them, null where it does not. Nothing is guessed; a team manager is left out (a manager is not a player).",
     "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address. Transcribed as the app prints it (number and grade; the app gives no positions). The app also lists a team manager on each (Juliana Alarcon, “Manager - FR”, on the JV; Coralie Snapp, “Manager - SR”, on the freshman team), left out: a manager is not a player.",
     "Sacred Heart Cathedral and Saint Francis (2026-12-15): the schools’ Sidearm roster pages for 2026-27, read in a browser, Fr. as grade 9. Sacred Heart Cathedral’s number column reads “gk” for Lilah Franco-Cohen: no number, GK kept as her position. Saint Francis’ was re-read 2026-12-22: the same 18 players.",
-    "Looked for and not found, 2026-12-15: St. Ignatius’ frosh girls soccer page still shows 2025-26; Burlingame’s and Menlo-Atherton’s freshman levels list nobody for 2026-27; Palo Alto, San Mateo, Los Gatos, Aragon, Everett Alvarez, Milpitas, Westmont, Watsonville, Mills and Aptos list only varsity and JV.",
+    "Looked for and not found, 2026-12-15: St. Ignatius’ frosh girls soccer page still shows 2025-26; Burlingame’s (which has listed players since; next note) and Menlo-Atherton’s freshman levels list nobody for 2026-27; Palo Alto, San Mateo, Los Gatos, Aragon, Everett Alvarez, Milpitas, Westmont, Watsonville, Mills and Aptos list only varsity and JV.",
+    "Burlingame’s list (2026-12-23) is the roster fragment the school’s 5 Star page loads for its Freshman level: name and grade for 23 players. The page prints two names with a question mark after the first, “Mila? Skokan” and “Victoria? Vazquez”; they are entered without it. Ava Caponigro is on its JV list too.",
     "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read."
   ],
   "teams": [
@@ -449,6 +450,201 @@
       "season": "2026-27",
       "seasonEvidence": "The page’s heading is “2026-2027 Women’s Freshman Soccer Roster”, every player Fr.",
       "slug": "saint-francis",
+      "squad": null
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.burlingameathletics.com/sport/soccer/girls/?tab=roster",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Tatiana Argel Doria",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Alma Barakat",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Tselmuun Batzorig",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Roua Bayoumi",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Libby Berger",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Heather Buckingham",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Ava Caponigro",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Maya Elshenawy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Izabella Gabourie",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Adeline Jakobowski",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Alice Koopmans",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Adriance Martinez Baquedano",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Suri McIlwain",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Roya Mohazzabi",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Mia Ricardo Barreto",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Sofia Rodriguez Batista",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Charlie Sennett",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Mila Skokan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Natalia Tarango",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Tessa Tokarchuk",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Giuliana Valldejuli Belli",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Victoria Vazquez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Asmin Zira",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.burlingameathletics.com/sport/RefreshRosterAthleteStyle2ViewComponent/147132?schoolYear=2026-2027",
+      "season": "2026-27",
+      "seasonEvidence": "Read with schoolYear=2026-2027 for the team the page’s level selector names “Freshman” (147132); schoolYear=2025-2026 lists nobody.",
+      "slug": "burlingame",
       "squad": null
     }
   ]

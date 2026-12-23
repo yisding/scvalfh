@@ -314,7 +314,8 @@ other (§1.1j2, "Listed players' ties"): Anna Schwab and Kate Shepherd, both VCR
 the team's roster while MaxPreps lists nobody (its *list of record*: README, "The rosters the pages read"), each
 player an ordinary roster row, and a listed player may carry the number, grade, height and captain's mark her list
 gives. A person may also name the school's list as a team's list of record while MaxPreps does list the team
-(`listOfRecord`, with its `basis`), where MaxPreps' roster is the worse one; none is set today. The
+(`listOfRecord`, with its `basis`), where MaxPreps' roster is the worse one; no field hockey team has it (README, "The rosters the pages read", names the
+four in the other builds). The
 coaches and sources found for such a team still show under its empty state. Where a coach left
 MaxPreps blank, the school's own public roster often is not. A one-off sweep on 2026-10-02 (16
 teams; official athletics sites, one roster PDF, two school papers, MaxPreps career and JV pages)
@@ -3095,8 +3096,8 @@ tables of their own are computed (`lib/jv/jv-standings.ts`, last bullet). Read 2
   four people). Where both sources list a school, the page shows the one with more JV players once
   the varsity players are out, the school's on a tie, and names the other. Checked with no 2026-27 JV
   list: Homestead, Valley Christian, Los Altos, Mitty, Presentation (its 2026-27 PDF is varsity only),
-  the homecampus JV pages of Granite Hills, Lynbrook, Salinas, Willow Glen, Marina and Mira Mesa (empty
-  for 2026-27), Southwest and Saratoga (varsity only), Thousand Oaks, Berkeley (newest JV list 2025),
+  the homecampus JV pages of Granite Hills, Lynbrook (16 players since, read 2026-12-23), Salinas, Willow Glen, Marina
+  and Mira Mesa (empty for 2026-27), Southwest and Saratoga (varsity only), Thousand Oaks, Berkeley (newest JV list 2025),
   Torrey Pines (last season's list), Canyon Crest Academy (2025 only), York, and most other schools'
   sites, which publish none. Not reachable: hw.com and Valley Center's district site (bot challenge),
   edisonfieldhockey.com and Monterey's site (the proxy cannot reach them); Bonita Vista has no athletics
@@ -4517,6 +4518,28 @@ assembler per sport built the files from them with a second read, and they are k
 - **Saint Francis' girls soccer rosters, 2026-12-22** (README, "Freshman rosters"). `sfhsathletics.com/sports/<sport>/roster`
   for `womens-soccer`, `jv-womens-soccer` and `freshman-womens-soccer`: Sidearm pages that answer plain requests, each
   headed 2026-2027, with number, position, class and height (20, 18 and 18 players). They name no coaches.
+- **Schools with a level missing, 2026-12-23** (README, "Freshman rosters"). Every school of the four builds with a list
+  from its own site for one level was read for the others. *Sidearm* (`/sports/<sport>/roster`, the season as a last
+  part, `/2026-27` or `/2026`): shcathletics.com, gowarriors.net, riordanathletics.com, sfhsathletics.com,
+  siwildcats.com, bcpathletics.com, padreathletics.com and palmaathletics.org. The page's own heading names the season,
+  and an address without the season can serve last year's or a 404. *Home Campus*
+  (`/lower/<sport>-junior-varsity/roster/?selected_year=2026`, `-freshman` for the third level): the list prints names;
+  each player's `/player/<name>` page has the grade and her teams by year, with a number and position where entered.
+  *5 Star* (`/sport/RefreshRosterAthleteStyle2ViewComponent/<team id>?schoolYear=2026-2027`): the ids are in the
+  level menu or tabs. *PlayOn* (`/sport/<sport>/roster?team=<id>&year=2026-2027`): hmbhsathletics.com and
+  ksjcathletics.com have volleyball lists; the rest say "No roster". *Others*: hillsdaleathletics.com's rosters tabs,
+  Presentation's `presentationhs.org/uploaded/2026-27_JV_Soccer_Roster.pdf` (the site's pages answer with a browser
+  check, the PDF does not), schscardinalclub.org (Santa Cruz's boosters), hbfieldhockey.com, and
+  svhs.scottsvalleyusd.org, which renders by script and was read in a headless browser.
+- **Varsities MaxPreps lists few players for, 2026-12-23** (README, the same section). Looked up on the schools' own sites
+  with a crawl of their athletics pages and, for most, a web search. *A fuller list*: everettalvarezathletics.com and
+  ksjcathletics.com (volleyball), stfrancisscp.homecampus.com (soccer). *No player list on the pages read*: Harbor
+  (soccer), O'Connell (soccer and basketball), Marshall, Silver Creek, KIPP Navigate, Mountain View Academy (basketball),
+  King City, Pescadero, San Francisco Christian (volleyball), Greenfield (field hockey). *Answered with a browser check or a refusal*: North
+  Salinas, Chartwell, East Palo Alto Academy, Mid-Peninsula (basketball; all four recorded as having no roster page on
+  2026-11-28), Summit Prep (volleyball). *Not reached*: KIPP San Francisco and RISE University Prep (basketball), St.
+  Abraham's (volleyball). Also looked at, where we show nobody: Santa Catalina's, York's, Kirby's, Khan Lab's and Terra
+  Nova's volleyball pages name no players.
 - **Saint Francis girls soccer, player by player, 2026-12-22** (README, "2026-12-22 (owner's ask): Saint Francis girls
   soccer, player by player"). Every name form of the 56 players. *Hudl* (`hudl.com/api/public/graphql/query`): the
   school's girls' and flag football, water polo, field hockey, lacrosse, volleyball and basketball teams' rosters for

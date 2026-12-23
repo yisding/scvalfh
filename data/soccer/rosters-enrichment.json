@@ -2185,19 +2185,153 @@
     {
       "coaches": [],
       "notes": [
-        "2026-12-12, school roster: the school’s Sidearm roster page (read twice) still offers only its 2025-26 season, so nothing from it is used; MaxPreps lists nobody for 2026-27."
+        "2026-12-23, school roster: the school’s Sidearm page now has its 2026-27 season, and its 18 varsity players, with number and class, are otherRosters `listed` while MaxPreps lists nobody. It gives no positions or heights. On 2026-12-12 it still offered only 2025-26."
       ],
       "players": [],
       "slug": "riordan",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-12-12",
+        "checkedOn": "2026-12-23",
         "url": "https://riordanathletics.com/sports/womens-soccer/roster",
-        "season": "2025-26",
-        "seasonEvidence": "2025-26 Varsity Girls' Soccer Roster",
+        "season": "2026-27",
+        "seasonEvidence": "2026-27 Varsity Girls' Soccer Roster",
         "listsPlayers": true,
-        "note": "riordanathletics.com (Sidearm) girls soccer roster: latest/only season in selector is '2025-26 Varsity Girls' Soccer Roster'; no 2026-27 roster yet. Re-read 2026-12-12 (twice): the season selector still offers only 2025-26."
+        "note": "The page otherRosters reads (listed): riordanathletics.com (Sidearm), 18 players with number and class. The JV’s page, sports/jv-girls-soccer/roster, is in jv-rosters-school-sites.json."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-23",
+        "source": "https://riordanathletics.com/sports/womens-soccer/roster/2026-27",
+        "summary": "The school’s own roster page, riordanathletics.com, lists 18 varsity players for 2026-27 with numbers and class years. MaxPreps lists nobody.",
+        "players": [
+          {
+            "firstName": "Nova",
+            "lastName": "Fiordalis",
+            "position": null,
+            "jersey": "1",
+            "grade": 12
+          },
+          {
+            "firstName": "Elise",
+            "lastName": "Fong",
+            "position": null,
+            "jersey": "2",
+            "grade": 12
+          },
+          {
+            "firstName": "Miranda",
+            "lastName": "Paschke",
+            "position": null,
+            "jersey": "3",
+            "grade": 10
+          },
+          {
+            "firstName": "Mia",
+            "lastName": "Hojo",
+            "position": null,
+            "jersey": "4",
+            "grade": 11
+          },
+          {
+            "firstName": "Jill",
+            "lastName": "Paculba",
+            "position": null,
+            "jersey": "5",
+            "grade": 12
+          },
+          {
+            "firstName": "Elise",
+            "lastName": "Robinson",
+            "position": null,
+            "jersey": "7",
+            "grade": 11
+          },
+          {
+            "firstName": "Hang",
+            "lastName": "Nguyen",
+            "position": null,
+            "jersey": "8",
+            "grade": 12
+          },
+          {
+            "firstName": "Delaney",
+            "lastName": "Nemes",
+            "position": null,
+            "jersey": "9",
+            "grade": 9
+          },
+          {
+            "firstName": "Lyla",
+            "lastName": "De Leon-Ramirez",
+            "position": null,
+            "jersey": "10",
+            "grade": 9
+          },
+          {
+            "firstName": "Bailey",
+            "lastName": "Moore",
+            "position": null,
+            "jersey": "12",
+            "grade": 11
+          },
+          {
+            "firstName": "Grace",
+            "lastName": "Longaway",
+            "position": null,
+            "jersey": "13",
+            "grade": 11
+          },
+          {
+            "firstName": "Daphne",
+            "lastName": "Dueber",
+            "position": null,
+            "jersey": "14",
+            "grade": 10
+          },
+          {
+            "firstName": "Khloe",
+            "lastName": "Garcia Cruz",
+            "position": null,
+            "jersey": "15",
+            "grade": 9
+          },
+          {
+            "firstName": "Ava",
+            "lastName": "Larson",
+            "position": null,
+            "jersey": "17",
+            "grade": 11
+          },
+          {
+            "firstName": "Malea",
+            "lastName": "Boman",
+            "position": null,
+            "jersey": "18",
+            "grade": 11
+          },
+          {
+            "firstName": "Kayla",
+            "lastName": "Rosario",
+            "position": null,
+            "jersey": "23",
+            "grade": 10
+          },
+          {
+            "firstName": "Lucia",
+            "lastName": "Barry",
+            "position": null,
+            "jersey": "24",
+            "grade": 9
+          },
+          {
+            "firstName": "Carmen",
+            "lastName": "Giuffre",
+            "position": null,
+            "jersey": "25",
+            "grade": 12
+          }
+        ]
       }
     },
     {
@@ -6069,7 +6203,8 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): 1 linked for 1 of the 8 players (1 SportsRecruits).",
-        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s Home Campus site (stfrancisscp.homecampus.com, the address its boys basketball roster is on) has a 2026-27 girls varsity soccer roster of 13 names (read twice). All 9 of MaxPreps’ players are on it, and their blank grades take the grade on each player’s profile page (9 grades, medium confidence: a profile grade is not dated to a season). Eden Findrick, Anna Rose Samarani, Michelle Tannaci and Alyssandra Peterson are on the school’s list only and are not added."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s Home Campus site (stfrancisscp.homecampus.com, the address its boys basketball roster is on) has a 2026-27 girls varsity soccer roster of 13 names (read twice). All 9 of MaxPreps’ players are on it, and their blank grades take the grade on each player’s profile page (9 grades, medium confidence: a profile grade is not dated to a season). Eden Findrick, Anna Rose Samarani, Michelle Tannaci and Alyssandra Peterson are on the school’s list only and are not added.",
+        "2026-12-23, school roster: the same 13 names (read twice), and by the owner’s decision that day the school’s list is now the team’s roster (`listOfRecord`), so Eden Findrick, Anna Rose Samarani, Michelle Tannaci and Alyssandra Peterson are on it. MaxPreps has Samarani and Peterson as its whole JV roster; the school’s JV page lists nobody."
       ],
       "players": [
         {
@@ -6274,12 +6409,102 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-12-12",
+        "checkedOn": "2026-12-23",
         "url": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
         "season": "2026-27",
         "seasonEvidence": "Soccer, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Found 2026-12-12: the school’s Home Campus athletics site (the address its boys basketball roster is on; go-sharks.net does not resolve). 13 names; each player’s grade is on her profile page."
+        "note": "The page otherRosters reads (listed). Found 2026-12-12: the school’s Home Campus athletics site (the address its boys basketball roster is on; go-sharks.net does not resolve). 13 names; each player’s grade is on her profile page. Re-read 2026-12-23: the same 13."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-23",
+        "source": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
+        "summary": "The school’s own roster page, stfrancisscp.homecampus.com, lists 13 varsity players for 2026-27. MaxPreps lists nine of them. Each grade is from the player’s profile page on the school’s site.",
+        "players": [
+          {
+            "firstName": "Abigail",
+            "lastName": "Bedolla",
+            "position": null,
+            "grade": 11
+          },
+          {
+            "firstName": "Gabriella",
+            "lastName": "Bocanegra",
+            "position": null,
+            "grade": 11
+          },
+          {
+            "firstName": "Avery",
+            "lastName": "Campbell",
+            "position": null,
+            "grade": 9
+          },
+          {
+            "firstName": "Ella",
+            "lastName": "Dewig",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Eden",
+            "lastName": "Findrick",
+            "position": null,
+            "grade": 10
+          },
+          {
+            "firstName": "Alia",
+            "lastName": "Gutierrez",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Mia",
+            "lastName": "Willow Martinez",
+            "position": null,
+            "grade": 10
+          },
+          {
+            "firstName": "Lea",
+            "lastName": "Rose Padilla",
+            "position": null,
+            "grade": 11
+          },
+          {
+            "firstName": "Anna",
+            "lastName": "Rose Samarani",
+            "position": null,
+            "grade": 9
+          },
+          {
+            "firstName": "Michelle",
+            "lastName": "Tannaci",
+            "position": null,
+            "grade": 10
+          },
+          {
+            "firstName": "Bella",
+            "lastName": "Valentina Vargas-Sanchez",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Caitlin",
+            "lastName": "Zanger",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Alyssandra",
+            "lastName": "Peterson",
+            "position": null,
+            "grade": 11
+          }
+        ]
+      },
+      "listOfRecord": {
+        "varsity": "school",
+        "basis": "Owner’s decision, 2026-12-23 (where MaxPreps lists very few players and the school’s own list is more complete, the school’s list is the roster): the school’s page names 13 players, among them all nine on MaxPreps’ roster (read 2026-12-22)."
       }
     },
     {

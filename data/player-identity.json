@@ -1932,6 +1932,114 @@
       "isName": "Caitlin O' Brien",
       "isSport": "field-hockey",
       "basis": "One player in two sports. \"Caitlin O'Brien\": soccer 26-27 jv #13 grade 10 (school's JV list). \"Caitlin O' Brien\": field-hockey 26-27 jv #21 grade 10 (school's JV list). Same school and class, both of the school's roster pages give St. Christopher as her earlier school, and no other player of either team has the name. Decided 2026-12-22."
+    },
+    {
+      "sport": "basketball",
+      "team": "riordan",
+      "name": "Lee Phillips",
+      "careerId": "av7umrnve17aa",
+      "basis": "One player. \"Lee Philips\": basketball 26-27 jv #22 grade 11 (MaxPreps JV roster). \"Lee Phillips\": basketball 26-27 jv #22 grade 11 (school's JV list). Same school, both class of 2028. No other player of the team has either name. MaxPreps and the school list one #22; the surnames differ by an l. Decided 2026-12-23."
+    },
+    {
+      "sport": "basketball",
+      "team": "riordan",
+      "name": "Roger Torres Gutierrez",
+      "careerId": "4s96em86asaue",
+      "basis": "One player. \"Roger Torres Guiterrez\": basketball 26-27 jv #11 grade 11 (MaxPreps JV roster). \"Roger Torres Gutierrez\": basketball 26-27 jv #11 grade 11 (school's JV list). Same school, both class of 2028. No other player of the team has either name. MaxPreps and the school list one #11; MaxPreps' \"Guiterrez\" turns two letters round. Decided 2026-12-23."
+    },
+    {
+      "sport": "volleyball",
+      "team": "scotts-valley",
+      "name": "Etana Brynteson",
+      "careerId": "p89on7498dp55",
+      "basis": "One player. \"Etana Bryntenson\": volleyball 26-27 jv #3 grade 9 (MaxPreps JV roster). \"Etana Brynteson\": volleyball 26-27 jv (school's JV list). Same school, classes of 2030 and unknown. No other player of the team has either name. Each list has one Etana; the surnames differ by an n. Decided 2026-12-23."
+    },
+    {
+      "sport": "soccer",
+      "team": "presentation",
+      "name": "Ella Flood Ochoa",
+      "careerId": "9caid8h2jh133",
+      "basis": "One player in two sports. \"Ella Flood Ochoa\": field hockey 26-27 varsity #3 grade 9 (MaxPreps roster). \"Ella Flood Ochoa\": soccer 26-27 jv #11 grade 9 (school's JV list). Same school and class, and no other player of either team has the name. Decided 2026-12-23."
+    },
+    {
+      "sport": "soccer",
+      "team": "valley-christian",
+      "name": "Allie Borello",
+      "careerId": "rnsrr90brrig0",
+      "basis": "One player in two sports. \"Allie Borello\": field hockey 26-27 varsity #25 grade 9 (MaxPreps roster). \"Allie Borello\": soccer 26-27 jv #5 grade 9 (school's JV list). Same school and class, and no other player of either team has the name. Decided 2026-12-23."
+    },
+    {
+      "sport": "soccer",
+      "team": "valley-christian",
+      "name": "Leah Skenduli",
+      "careerId": "n248b8cn52utd",
+      "basis": "One player in two sports. \"Leah Skenduli\": field hockey 26-27 varsity #19 grade 9 (MaxPreps roster). \"Leah Skenduli\": soccer 26-27 jv #2 grade 9 (school's JV list). Same school and class, and no other player of either team has the name. Decided 2026-12-23."
+    },
+    {
+      "sport": "volleyball",
+      "team": "everett-alvarez",
+      "name": "Layla Ward",
+      "careerId": "fa53jv05ahm11",
+      "basis": "One player in two sports. \"Layla Ward\": soccer 26-27 varsity #9 grade 9 (MaxPreps roster). \"Layla Ward\": volleyball 26-27 varsity #1 grade 9 (school's varsity list). Same school and class, and no other player of either team has the name. Decided 2026-12-23."
+    },
+    {
+      "sport": "volleyball",
+      "team": "everett-alvarez",
+      "name": "Stephanie Rivera",
+      "careerId": "ev64ugrg680ue",
+      "basis": "One player in two sports. \"Stephanie Rivera\": soccer 26-27 varsity #4 grade 11 (MaxPreps roster). \"Stephanie Rivera\": volleyball 26-27 jv grade 11 (school's JV list). Same school and class, and no other player of either team has the name. Decided 2026-12-23."
+    },
+    {
+      "sport": "volleyball",
+      "team": "kipp-san-jose",
+      "name": "Kiara Lovato",
+      "careerId": "3kkg6u51bo4n7",
+      "basis": "One player in two sports. \"Kiara Lovato\": soccer 26-27 varsity grade 11 (MaxPreps roster); soccer 26-27 jv (MaxPreps JV roster). \"Kiara Lovato\": volleyball 26-27 varsity #14 grade 11 (school's varsity list). Same school and class, and no other player of either team has the name. Decided 2026-12-23."
+    },
+    {
+      "sport": "volleyball",
+      "team": "kipp-san-jose",
+      "name": "Samantha Ibanez",
+      "careerId": "ju1najtlj5j55",
+      "basis": "One player in two sports. \"Samantha Ibañez\": soccer 26-27 varsity grade 12 (MaxPreps roster); soccer 26-27 jv (MaxPreps JV roster). \"Samantha Ibanez\": volleyball 26-27 varsity #3 grade 12 (school's varsity list). Same school and class; MaxPreps writes the soccer row with a tilde and the school's volleyball page without, and no other player of either team has the name. Decided 2026-12-23."
+    },
+    {
+      "sport": "volleyball",
+      "team": "valley-christian",
+      "name": "Gianna Focaracci",
+      "isName": "Gianna Focaracci",
+      "isSport": "soccer",
+      "basis": "One player in two sports. \"Gianna Focaracci\": soccer 26-27 jv #18/31 grade 9 (school's JV list). \"Gianna Focaracci\": volleyball 26-27 jv #5 grade 9 (school's JV list). Same school and class, and no other player of either team has the name. Decided 2026-12-23."
+    },
+    {
+      "sport": "volleyball",
+      "team": "scotts-valley",
+      "name": "Gigi Gauthier",
+      "isName": "Gigi Gauthier",
+      "isSport": "soccer",
+      "basis": "One player in two sports. \"Gigi Gauthier\": soccer 26-27 jv (school's JV list). \"Gigi Gauthier\": volleyball 26-27 varsity (school's varsity list). Both are the school's own lists of this season; neither gives this player's grade here, but the name is an unusual one and no other player of either team has it. Decided 2026-12-23."
+    },
+    {
+      "sport": "volleyball",
+      "team": "scotts-valley",
+      "name": "Lily Petrakis",
+      "isName": "Lily Petrakis",
+      "isSport": "soccer",
+      "basis": "One player in two sports. \"Lily Petrakis\": soccer 26-27 jv (school's JV list). \"Lily Petrakis\": volleyball 26-27 jv (school's JV list). Both are the school's own lists of this season; neither gives this player's grade here, but the name is an unusual one and no other player of either team has it. Decided 2026-12-23."
+    },
+    {
+      "sport": "soccer",
+      "team": "scotts-valley",
+      "name": "Skylar Dowling",
+      "careerId": "f0c3d10fu05vf",
+      "basis": "One player in two sports. \"Skylar Dowling\": volleyball 26-27 jv #8 grade 9 (MaxPreps JV roster, school's JV list). \"Skylar Dowling\": soccer 26-27 jv (school's JV list). Same school and season; the soccer list gives no grade, but the name is an unusual one and no other player of either team has it. Decided 2026-12-23."
+    },
+    {
+      "sport": "soccer",
+      "team": "st-francis-watsonville",
+      "name": "Michelle Tannaci",
+      "careerId": "ufls2j60l40vf",
+      "basis": "One player in two sports. \"Michelle Tannaci\": volleyball 25-26 varsity #1 grade 9 (MaxPreps stat sheet); volleyball 26-27 varsity grade 10 (MaxPreps roster). \"Michelle Tannaci\": soccer 26-27 varsity grade 10 (school's varsity list). The profile page on the school's own site (stfrancisscp.homecampus.com/player/michelle-tannaci, read 2026-12-23) lists both teams for 2026. Decided 2026-12-23."
     }
   ],
   "rowSplits": [
@@ -2062,6 +2170,24 @@
         "Lucas Lam"
       ],
       "basis": "Two people. \"Logan Lam\": basketball 26-27 freshman #15 grade 9 (MaxPreps freshman roster). \"Lucas Lam\": basketball 26-27 jv #3 grade 10 (MaxPreps JV roster). Listed in the same season with different first names, numbers and grades. Decided 2026-12-22."
+    },
+    {
+      "sport": "basketball",
+      "team": "gunn",
+      "names": [
+        "Matthew Huang",
+        "Matthew Wang"
+      ],
+      "basis": "Two people. \"Matthew Huang\": basketball 26-27 freshman (school's freshman list). \"Matthew Wang\": basketball 26-27 jv grade 10 (school's JV list). Listed in the same season, classes of unknown and 2029. No other player of the team has either name. Different surnames on two of the school's teams, one season. Decided 2026-12-23."
+    },
+    {
+      "sport": "soccer",
+      "team": "santa-cruz",
+      "names": [
+        "Sage Valencia Price",
+        "Seanna Valencia Price"
+      ],
+      "basis": "Two people. \"Sage Valencia Price\": soccer 26-27 varsity #12 grade 11 (school's varsity list, recruiting profile (ncsa)). \"Seanna Valencia Price\": soccer 26-27 jv (school's JV list). Listed in the same season, classes of 2028 and unknown. No other player of the team has either name. The boosters' page lists both, Sage in its Varsity Team column and Seanna in its JV Team column. Decided 2026-12-23."
     }
   ],
   "names": [
@@ -2210,6 +2336,13 @@
       "name": "Caitlin O'Brien",
       "official": "Caitlin O'Brien",
       "basis": "The school's JV soccer page writes \"O'Brien\"; its JV field hockey page's \"O' Brien\" has a stray space. Decided 2026-12-22."
+    },
+    {
+      "sport": "basketball",
+      "team": "riordan",
+      "name": "Roger Torres Guiterrez",
+      "official": "Roger Torres Gutierrez",
+      "basis": "The school's JV page writes \"Gutierrez\", the usual form of the family name; MaxPreps' \"Guiterrez\" turns two letters round. Decided 2026-12-23."
     }
   ]
 }

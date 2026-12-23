@@ -1,12 +1,13 @@
 {
   "builtBy": "Transcribed by hand from the schools’ own freshman boys basketball lists: one entry per school squad that a school publishes for the build’s season. Mitty’s (2026-12-15) were the first; the schools’ sites were read in a browser on 2026-12-15.",
-  "capturedAt": "2026-12-15",
+  "capturedAt": "2026-12-23",
   "notes": [
     "A school’s own freshman list, in the shape of jv-rosters-school-sites.json with the squad’s own name where a school fields two (lib/jv/jv-site-rosters-schema.ts), and read the same way (lib/players/school-lists.ts): `pnpm build-players` files each listed player under the freshman level in data/players.json, and the team page shows the fuller of the school’s lists and MaxPreps’ freshman roster (data/basketball/freshman-rosters.json), each counted without the players on the varsity and JV rosters; the school’s on a tie.",
     "Transcribed as each page prints it: name, and number, grade, position and height where it gives them, null where it does not. Nothing is guessed; a team manager is left out (a manager is not a player).",
     "Mitty (2026-12-15): the owner’s screenshots of the school’s athletics app, which lists two freshman teams, “Mens Freshman A Basketball” (13 players) and “Mens Freshman B Basketball” (11, the whole list, the owner confirmed), so readUrl and pageUrl are null. Transcribed as the app prints it: number, name and class (every player FR, grade 9); the app gives no positions.",
     "The schools’ own sites, read in a browser 2026-12-15. Sidearm sites (Bellarmine, Palma, Sacred Heart Cathedral, Saint Francis, St. Ignatius): each squad’s roster page for 2026-27, Fr. as grade 9; Sacred Heart Cathedral’s Frosh A lists John Borgards as its manager and St. Ignatius’ Frosh Red lists Jack Culos under the number “Manager”, both left out. Home Campus sites (Gunn, Leland, Lynbrook, Salinas, Santa Clara, Saratoga): names only. 5 Star sites (Burlingame, Everett Alvarez, Los Gatos, Palo Alto, San Mateo): the roster fragment the page’s Freshman level loads; Everett Alvarez’s lists two sophomores, kept with their grade 10. Hillsdale: the Freshmen tab of its rosters page. Mountain View: the CIF-CCS roster its Freshmen tab embeds. Branham: the Google Doc its Winter Sports page links (two sophomores). Santa Cruz: the Frosh column of the boosters’ (SCHS Cardinal Club) boys basketball roster.",
-    "Looked for and not found, 2026-12-15: Serra’s 2026-27 Freshman Blue and Freshmen Gold pages list nobody; Aragon’s, Menlo-Atherton’s, Mills’, Westmont’s, Watsonville’s and Aptos’ freshman levels list nobody for 2026-27; Valley Christian’s freshman page still shows 2025-26; Riordan’s and Woodside’s sites name a freshman coach only.",
+    "Looked for and not found, 2026-12-15: Serra’s 2026-27 Freshman Blue and Freshmen Gold pages list nobody (they have listed players since; next note); Aragon’s, Menlo-Atherton’s, Mills’, Westmont’s, Watsonville’s and Aptos’ freshman levels list nobody for 2026-27; Valley Christian’s freshman page still shows 2025-26; Riordan’s (the same) and Woodside’s sites name a freshman coach only.",
+    "Five lists of three schools read 2026-12-23, each twice. Riordan’s Frosh A and Frosh B and Serra’s Freshman Blue and Freshmen Gold (Sidearm): class, with number, position and height from Serra, whose Freshmen Gold page lists three managers (Patrick Aguirre, Jayden Luo, Emmit Vergara), left out. St. Francis of Watsonville (Home Campus): four players; a Home Campus list prints names only, so each grade, and a number or position where there is one, is from the player’s own profile page on the same site, the number and position only from the profile’s line for this team this season.",
     "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read."
   ],
   "teams": [
@@ -2791,6 +2792,469 @@
       "seasonEvidence": "The page’s heading is “2026-27 Men’s Basketball (Frosh Red) Roster”, every player Fr.",
       "slug": "st-ignatius",
       "squad": "Frosh Red"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://riordanathletics.com/sports/frosh-a-boys-basketball/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Aiden Choi",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Dominic Drummond Murray",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Jacob Gaddi",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Myles Lagandaon",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Oliver Maino",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Christopher Moreno",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Deacon Nash",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "McKinley Pointer",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "George Ruiz",
+          "position": null
+        }
+      ],
+      "readUrl": "https://riordanathletics.com/sports/frosh-a-boys-basketball/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 Frosh A Boys’ Basketball Roster”.",
+      "slug": "riordan",
+      "squad": "Frosh A"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://riordanathletics.com/sports/frosh-b-boys-basketball/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Abdullah Albasiri",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Roman Barrozo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Keoni James Benitez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Jaxon Crosby",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Kingston Deguzman",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Kieran Anthony Dulce-Asis",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Alexander Gee",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Andrew Ha",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Matthew Hanna",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Vincent Tio Martinez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Tobias Phan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Caleb Simpson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Landon Wong",
+          "position": null
+        }
+      ],
+      "readUrl": "https://riordanathletics.com/sports/frosh-b-boys-basketball/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 Frosh B Boys’ Basketball Roster”.",
+      "slug": "riordan",
+      "squad": "Frosh B"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://padreathletics.com/sports/freshman-blue-basketball/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'10\"",
+          "jersey": "0",
+          "name": "John Bello",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'4\"",
+          "jersey": "1",
+          "name": "Seth Wong",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'10\"",
+          "jersey": "2",
+          "name": "Vince Paguia",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'7\"",
+          "jersey": "3",
+          "name": "Sian Galvan",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'7\"",
+          "jersey": "5",
+          "name": "Colin Wu",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'8\"",
+          "jersey": "10",
+          "name": "Aiden Loo",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'10\"",
+          "jersey": "11",
+          "name": "Miller Tronnes",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'7\"",
+          "jersey": "12",
+          "name": "Lorenzo Ledesma",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'11\"",
+          "jersey": "20",
+          "name": "Liam Goehl",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'10\"",
+          "jersey": "23",
+          "name": "JJ Moore",
+          "position": "G"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "6'2\"",
+          "jersey": "24",
+          "name": "James Nicholas",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "6'3\"",
+          "jersey": "30",
+          "name": "BJ Butler",
+          "position": "C"
+        }
+      ],
+      "readUrl": "https://padreathletics.com/sports/freshman-blue-basketball/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 Freshman Blue Basketball Roster”.",
+      "slug": "serra",
+      "squad": "Freshman Blue"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://padreathletics.com/sports/freshmen-gold-basketball/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'5\"",
+          "jersey": "0",
+          "name": "Giordan Bueno",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'6\"",
+          "jersey": "1",
+          "name": "Matthew Espiritu",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "name": "Alex Yadudev",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'6\"",
+          "jersey": "3",
+          "name": "Angel Flores",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'7\"",
+          "jersey": "4",
+          "name": "Jackson Alvarez",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'8\"",
+          "jersey": "5",
+          "name": "Jonathan Kunz",
+          "position": "Forward"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "6'1\"",
+          "jersey": "10",
+          "name": "Sebastain Hyde-Dunn",
+          "position": "Forward"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'10\"",
+          "jersey": "12",
+          "name": "Jaren Santos",
+          "position": "Center"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'8\"",
+          "jersey": "13",
+          "name": "Mason Stevenson",
+          "position": "Forward"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'11\"",
+          "jersey": "15",
+          "name": "Jayden Lopez",
+          "position": "Forward"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'9\"",
+          "jersey": "22",
+          "name": "Vincey Ruis",
+          "position": "Guard"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'8\"",
+          "jersey": "24",
+          "name": "Donavan Porcher",
+          "position": "Forward"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "6'2\"",
+          "jersey": "33",
+          "name": "Seven Pangilinan-Adams",
+          "position": "Center"
+        }
+      ],
+      "readUrl": "https://padreathletics.com/sports/freshmen-gold-basketball/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-27 Freshmen Gold Basketball Roster”.",
+      "slug": "serra",
+      "squad": "Freshmen Gold"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://stfrancisscp.homecampus.com/lower/basketball-boys-freshman/roster/?selected_year=2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Noe Fabian",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Leo Guernaccini",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Bernardo Renteria",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Rylan Wood",
+          "position": null
+        }
+      ],
+      "readUrl": "https://stfrancisscp.homecampus.com/lower/basketball-boys-freshman/roster/?selected_year=2026",
+      "season": "2026-27",
+      "seasonEvidence": "The freshman roster page has “2026-27” selected in its season picker.",
+      "slug": "st-francis-watsonville",
+      "squad": null
     }
   ]
 }

@@ -1,11 +1,13 @@
 {
-  "builtBy": "Read on 2026-11-14 from each school’s own athletics site or the page it links as its roster (readUrl), transformed by a script and checked against the page by hand: one entry per school whose site publishes a current-season JV girls volleyball roster.",
-  "capturedAt": "2026-11-14",
+  "builtBy": "Read on 2026-11-14, and on 2026-12-23 for ten more schools, from each school’s own athletics site or the page it links as its roster (readUrl), transformed by a script and checked against the page by hand: one entry per school whose site publishes a current-season JV girls volleyball roster.",
+  "capturedAt": "2026-12-23",
   "notes": [
     "A school’s own JV list, transcribed as the school printed it: name, number, grade, position and height where the page gives them, null where it does not. Nothing is guessed. A name printed all in lower case or all in capitals is re-cased the way MaxPreps roster rows are (lib/sources/person-name.ts recaseName).",
     "The team page shows the fuller of this list and MaxPreps’ JV roster (data/volleyball/jv-rosters.json), each counted without the players on the varsity roster; the school’s own list on a tie (lib/jv/jv-rosters.ts).",
     "Grades come from the page’s grade or class word. A captain is marked only where the page marks one.",
     "Left out: MacDonald’s page (its Varsity column is MaxPreps’ 2025-26 varsity roster, 11 of 14, so the list is last season’s) and Ann Sobrato’s olinesports JV page (no season named; five of its twelve are on this season’s varsity roster and one was on last season’s).",
+    "Ten lists read 2026-12-23, each twice. Riordan, St. Ignatius and Valley Christian (Sidearm): number and class. Aptos, Everett Alvarez and San Mateo (5 Star): name and grade, with numbers from Aptos. Half Moon Bay: name and graduating year. Salinas: a Home Campus list prints names only, so each grade, and a number or position where there is one, is from the player’s own profile page on the same site, the number and position only from the profile’s line for this team this season. Santa Cruz (the Junior Varsity column of the boosters’ page) and Scotts Valley (the JV list under the varsity one on its girls volleyball page): names only; Scotts Valley’s names Lily Petrakis, whom MaxPreps’ JV roster does not.",
+    "Looked for and not found, 2026-12-23: St. Francis of Watsonville’s JV page names one player; Hillsdale’s says “coming soon”.",
     "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read."
   ],
   "teams": [
@@ -1522,6 +1524,1138 @@
       "season": "2026-27",
       "seasonEvidence": "The page is titled “Girls Vb roster 26-27” and lists these names under its “JV” heading; Yerba Buena’s athletics page links the site as “YB Sports Page”.",
       "slug": "yerba-buena"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.aptosathletics.com/sport/volleyball/girls/?tab=roster",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "name": "Grace Martinez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "4",
+          "name": "Jada Allshouse",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "name": "Giselle Candau",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "6",
+          "name": "Ember Jordan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "7",
+          "name": "Ada Erikson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "8",
+          "name": "Rylie Dresser",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "name": "Xiola Zellner",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "name": "Vivi Rola",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "12",
+          "name": "Dayanna Olaya",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "14",
+          "name": "Emiko Pozzi",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "name": "Shayla Healy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "16",
+          "name": "Lenna Jordan",
+          "position": "Setter"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "17",
+          "name": "Raven Harrah",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.aptosathletics.com/sport/RefreshRosterAthleteStyle2ViewComponent/152299?schoolYear=2026-2027",
+      "season": "2026-27",
+      "seasonEvidence": "Read with schoolYear=2026-2027 for the team the page’s level selector names “Junior Varsity” (152299); schoolYear=2025-2026 lists nobody.",
+      "slug": "aptos"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.everettalvarezathletics.com/sport/volleyball/girls/?tab=roster",
+      "players": [
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Alyssa Contreras",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Heidi Dimas",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Britany Fletes",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Morgan Hernandez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Samantha Lopez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Emelyn Medina",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Ece Mutlusen",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Stephanie Rivera",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Chantel Sanchez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Ximena Villa",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.everettalvarezathletics.com/sport/RefreshRosterAthleteStyle2ViewComponent/127414?schoolYear=2026-2027",
+      "season": "2026-27",
+      "seasonEvidence": "Read with schoolYear=2026-2027 for the team the page’s level selector names “Junior Varsity” (127414); schoolYear=2025-2026 returns a different list of 11.",
+      "slug": "everett-alvarez"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.hmbhsathletics.com/sport/girls-volleyball/roster?team=7813496&year=2026-2027",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Abigail Sullivan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Jesse Perkins",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Ryan D'Orio",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Sophie Alboszta",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Sophia Ortega",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Reina Sills",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Abigail O'Sullivan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Addison Goodell",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Sevie Sills",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Morgan Pastorino",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Taylor Mills",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Haeden Johnson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Mackenzie Katout",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.hmbhsathletics.com/sport/girls-volleyball/roster?team=7813496&year=2026-2027",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026-2027 roster” for the Girls Junior Varsity Volleyball team.",
+      "slug": "half-moon-bay"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://riordanathletics.com/sports/jv-girls-volleyball/roster/2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "1",
+          "name": "Brooklyn O'Leary",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "2",
+          "name": "Sherise Lai",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "name": "Amaiya Guillermo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "4",
+          "name": "Samantha Alejandrino",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "name": "Ana Navarro",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "6",
+          "name": "Soleil Villarin",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "7",
+          "name": "Caitlyn Mae Jacinto",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "8",
+          "name": "Nadya Lopez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "8",
+          "name": "Maria Salido Lopez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "9",
+          "name": "Samantha Lui",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "name": "Remi Muraoka",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "14",
+          "name": "Mieke Thompson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "17",
+          "name": "Regla Di Benedetto Serrano",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "18",
+          "name": "Daniela Arozamena",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "20",
+          "name": "Sofia Nelson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
+          "name": "Kennedy Peterson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "24",
+          "name": "Amelia Vega",
+          "position": null
+        }
+      ],
+      "readUrl": "https://riordanathletics.com/sports/jv-girls-volleyball/roster/2026",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026 JV Girls’ Volleyball Roster”.",
+      "slug": "riordan"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.salinascowboys.com/lower/volleyball-girls-junior-varsity/roster/?selected_year=2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Sophia Fernandez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Kylee Johnson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Adelheid Larick",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Saylor Lyon",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Lauren Miller",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Madison Odello",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Sofia Ornelas",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Nyla Lani Pascua",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Aubry Randolph",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Isabella Rios",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Jazlynn Tejeda",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Guadalupe Mora",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.salinascowboys.com/lower/volleyball-girls-junior-varsity/roster/?selected_year=2026",
+      "season": "2026-27",
+      "seasonEvidence": "The JV roster page has “2026-27” selected in its season picker.",
+      "slug": "salinas"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://www.sanmateoathletics.org/sport/volleyball/girls/?tab=roster",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Hanna Alsalte",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Kate Chow",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Maryjoe Alisha Del Rosario",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Zoe Fanourgiakis",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Lucia Finau Taualo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Regina Hernandez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Elysse Ho",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Lucianna Maza",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Ella Nekota",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Lorelai Shub",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Chloe Van Valkenburg",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Allison Yoshioka",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Courtney Yu",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Kai Yuen",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Bella Zamora",
+          "position": null
+        }
+      ],
+      "readUrl": "https://www.sanmateoathletics.org/sport/RefreshRosterAthleteStyle2ViewComponent/150190?schoolYear=2026-2027",
+      "season": "2026-27",
+      "seasonEvidence": "Read with schoolYear=2026-2027 for the team the page’s level selector names “Junior Varsity” (150190); schoolYear=2025-2026 lists nobody.",
+      "slug": "san-mateo"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://schscardinalclub.org/teams/girls-volleyball/",
+      "players": [
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Maddy Beauregard",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Frankie Charron",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Lauren Cowden",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Catherin Easter",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Nadia Flores",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Ella Huerta",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Jianna Martinez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Sienna Neel",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Maize Peelo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Audrey Stewart",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Blake Sutlick",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Emma Thomas",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Sofia Treadwell",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Amaya Vazquez Sawley",
+          "position": null
+        }
+      ],
+      "readUrl": "https://schscardinalclub.org/teams/girls-volleyball/",
+      "season": "2026-27",
+      "seasonEvidence": "The page names no season. Its Varsity column is MaxPreps’ 2026-27 Santa Cruz varsity roster, all 16 players; this is its Junior Varsity column.",
+      "slug": "santa-cruz"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://svhs.scottsvalleyusd.org/o/svhs/page/volleyball-girls",
+      "players": [
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Naomi Adams",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Etana Brynteson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Vivian Chomentowski",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Cecelia DeVivo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Skylar Dowling",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Adelyn Flores",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Alexandra Lock",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Susana Ochoa",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Lily Petrakis",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "name": "Ellery Terrell",
+          "position": null
+        }
+      ],
+      "readUrl": "https://svhs.scottsvalleyusd.org/o/svhs/page/volleyball-girls",
+      "season": "2026-27",
+      "seasonEvidence": "The list is headed “2026 JV ROSTER”.",
+      "slug": "scotts-valley"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://siwildcats.com/sports/womens-jv-volleyball/roster/2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "name": "Hannah Kost",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "4",
+          "name": "Isabelle Leung",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "name": "Aayla Soemitro",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "6",
+          "name": "Chloe Torres",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "7",
+          "name": "Kwankao Loughlin",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "8",
+          "name": "Madison Morelli",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "9",
+          "name": "Maya Ikonomov",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "10",
+          "name": "Brianna Lew",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "name": "Liliana Martinez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "14",
+          "name": "Gabrielle Duggan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "name": "Charlotte Adami",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "17",
+          "name": "Leia Schmidt",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "18",
+          "name": "Allison Magher",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "26",
+          "name": "Sloane McFadden",
+          "position": null
+        }
+      ],
+      "readUrl": "https://siwildcats.com/sports/womens-jv-volleyball/roster/2026",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026 Women’s Volleyball (JV) Roster”.",
+      "slug": "st-ignatius"
+    },
+    {
+      "checkedOn": "2026-12-23",
+      "pageUrl": "https://gowarriors.net/sports/jvwvb/roster/2026",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "name": "Greta Kullolli",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "name": "Myra Bhatia",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "4",
+          "name": "Olivia Kang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "8",
+          "name": "Aislynn Hembree",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "name": "Jasmine Taylor",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "16",
+          "name": "Kalena Roman",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "17",
+          "name": "Annaia Redmond",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "1",
+          "name": "Sahana Sivanatham",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "5",
+          "name": "Gianna Focaracci",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "14",
+          "name": "Serena Wu",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "name": "Ahaana Kandadai",
+          "position": null
+        }
+      ],
+      "readUrl": "https://gowarriors.net/sports/jvwvb/roster/2026",
+      "season": "2026-27",
+      "seasonEvidence": "The page is headed “2026 Junior Varsity Women’s Volleyball Roster”.",
+      "slug": "valley-christian"
     }
   ]
 }
