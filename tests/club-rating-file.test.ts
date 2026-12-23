@@ -270,31 +270,32 @@ describe('the rating files', () => {
   }, 60_000);
 
   it('ranks a club on its 7v7 games, flagged, and not on co-ed indoor ones (§70.2)', () => {
-    const { u14 } = buildRating(games, identity, { ...DEFAULT_BUILD, season: '2025-26', topSize: 500, draws: 1 }).ages;
-    expect(u14.top).toHaveLength(u14.ranked);
-    const hayward = u14.top.find((c) => c.club === 'hayward-hawks')!;
+    const { u14 } = buildRating(games, identity, { ...DEFAULT_BUILD, season: '2025-26', draws: 1 }).ages;
+    const hayward = u14.clubs.find((c) => c.club === 'hayward-hawks')!;
     expect([hayward.games, hayward.smallGames]).toEqual([0, 10]);
     expect(hayward.flags).toContain('7v7');
     // Ten games in co-ed indoor divisions and no other.
     const { firestyx } = Object.fromEntries(fitOf('2025-26').u14.clubs);
     expect([firestyx!.games, firestyx!.smallGames, firestyx!.coedGames]).toEqual([0, 0, 10]);
-    expect(u14.top.some((c) => c.club === 'firestyx')).toBe(false);
+    expect(u14.clubs.some((c) => c.club === 'firestyx')).toBe(false);
+    expect(u14.unranked.find((c) => c.club === 'firestyx')).toMatchObject({ why: 'few-games', games: 0, smallGames: 0, coedGames: 10 });
   }, 60_000);
 
   for (const season of ['2025-26', '2026-27']) {
-    it(`${season}: publishes ten clubs an age group, ranked 1 to 10, with ranges and no club-less team above them`, () => {
+    it(`${season}: lists every ranked club of an age group, with ranges, and no club-less team above the tenth (§73)`, () => {
       const f = ratingFile(season);
       expect(f.topSize).toBe(10);
       for (const age of RATING_AGES) {
         const a = f.ages[age];
-        expect(a.top.map((c) => c.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+        expect(a.clubs.length, age).toBeGreaterThanOrEqual(90);
+        expect(a.clubs.map((c) => c.rank)).toEqual(a.clubs.map((_, i) => i + 1));
         expect(a.unattachedAbove).toEqual([]);
-        for (const c of [...a.top, ...a.contenders]) {
+        for (const c of a.clubs) {
           expect(c.range[0]).toBeLessThanOrEqual(c.range[1]);
           expect(c.state === null || /^[A-Z]{2}$/.test(c.state), c.club).toBe(true);
         }
         // 7v7 and co-ed games are counted apart; a ranked club's games may be 7v7 ones, and it is flagged where they must be (§70.2).
-        for (const c of [...a.top, ...a.contenders]) {
+        for (const c of a.clubs) {
           expect(c.games + c.smallGames, c.club).toBeGreaterThanOrEqual(DEFAULT_PARAMS.minGames);
           expect(c.flags.includes('7v7'), c.club).toBe(c.games < DEFAULT_PARAMS.minGames);
           const kindGames = (kind: string) => c.sides.filter((s) => s.kind === kind).reduce((n, s) => n + s.games, 0);
@@ -303,12 +304,27 @@ describe('the rating files', () => {
           expect(c.smallGames > 0, c.club).toBe(kindGames('small') > 0);
           expect(c.coedGames > 0, c.club).toBe(kindGames('coed') > 0);
         }
-        for (const c of a.contenders) expect(c.range[0]).toBeLessThanOrEqual(10);
         // A range is as unsure as last season's start and the games so far leave the club (§64.3): this December most of
         // the top could still be anywhere in the first thirty.
-        if (!f.championships) expect(a.top.filter((c) => c.range[1] > 10).length, age).toBeGreaterThanOrEqual(5);
-        const ratings = a.top.map((c) => c.rating);
+        if (!f.championships) expect(a.clubs.slice(0, 10).filter((c) => c.range[1] > 10).length, age).toBeGreaterThanOrEqual(5);
+        const ratings = a.clubs.map((c) => c.rating);
         expect([...ratings].sort((x, y) => y - x)).toEqual(ratings);
+      }
+    });
+  }
+
+  for (const season of ['2025-26', '2026-27']) {
+    it(`${season}: names every club seen in an age group once, ranked or with why it is not (§73)`, () => {
+      const f = ratingFile(season);
+      const fits = fitOf(season);
+      for (const age of RATING_AGES) {
+        const { clubs, unranked } = f.ages[age];
+        const seen = [...fits[age].clubs.values()].filter((c) => c.attached).map((c) => c.club);
+        expect([...clubs, ...unranked].map((c) => c.club).sort(), age).toEqual(seen.sort());
+        for (const c of unranked) {
+          expect(c.why === 'abroad', c.club).toBe(c.state !== null && !/^[A-Z]{2}$/.test(c.state));
+          if (c.why === 'few-games') expect(c.games + c.smallGames, c.club).toBeLessThan(DEFAULT_PARAMS.minGames);
+        }
       }
     });
   }
@@ -318,9 +334,9 @@ describe('the rating files', () => {
     expect(f.championships).toBe(true);
     expect(f.priorSeason).toBe('2024-25');
     for (const age of RATING_AGES) {
-      expect(f.ages[age].top[0]!.club).toBe('wc-eagles');
+      expect(f.ages[age].clubs[0]!.club).toBe('wc-eagles');
       const fit = fitOf('2025-26')[age];
-      for (const c of f.ages[age].top) expect(Math.round(fit.clubs.get(c.club)!.rating * 100) / 100, c.club).toBe(c.rating);
+      for (const c of f.ages[age].clubs) expect(Math.round(fit.clubs.get(c.club)!.rating * 100) / 100, c.club).toBe(c.rating);
     }
   });
 

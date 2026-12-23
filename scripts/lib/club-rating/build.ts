@@ -1,10 +1,10 @@
 /**
- * A season's national club rating, from its games and the national club registry (DESIGN §52, §56): the published top of each
- * age group with rank ranges, the clubs whose range reaches into it, and the checks a rating must pass before anyone
+ * A season's national club rating, from its games and the national club registry (DESIGN §52, §56): every ranked club of each
+ * age group with its rank range, the clubs seen and not ranked (§73), and the checks a rating must pass before anyone
  * reads it (§51.7, the forward-chain test of §53.1). Pure apart from what it is given.
  */
 
-import { RatingFileSchema, type RatedClub, type RatingFile, type RatingIdentity } from '../../../lib/club-rating/schema';
+import { RatingFileSchema, type RatedClub, type RatingFile, type RatingIdentity, type UnrankedClub } from '../../../lib/club-rating/schema';
 import { GAME_AGES, GAME_ROLES, previousSeason, RATING_AGES, type GameAge, type GameRole, type RatingAge } from './events';
 import type { RatedGame } from './games';
 import { makeResolver, type Resolver } from './identity';
@@ -32,6 +32,7 @@ const US_STATE = /^[A-Z]{2}$/;
 
 export interface BuildOptions {
   season: string;
+  /** How many places `pTop` and `unattachedAbove` call the top; every ranked club is listed. */
   topSize: number;
   /** How many draws of every strength the rank ranges are read from (§64.3). */
   draws: number;
@@ -85,13 +86,16 @@ function resolverId(r: Resolver): number {
 
 const byRating = (fits: SeasonFit, age: RatingAge) => [...fits[age].clubs.values()].sort((a, b) => b.rating - a.rating);
 
-/** Each age group's ranked clubs, best first: tied to a club, in the United States or of unknown state, with `minGames` games, 7v7 ones counted (§70.2). */
+/** Why a club is not ranked, or null when it is: in the United States or of unknown state, with `minGames` games, 7v7 ones counted (§70.2). */
+function whyUnranked(c: ClubResult, resolver: Resolver, p: RatingParams): UnrankedClub['why'] | null {
+  const state = resolver.club(c.club).state;
+  if (state !== null && !US_STATE.test(state)) return 'abroad';
+  return c.games + c.smallGames < p.minGames ? 'few-games' : null;
+}
+
+/** Each age group's ranked clubs, best first; a team no club ties is never one. */
 function rankedClubs(fits: SeasonFit, resolver: Resolver, p: RatingParams): Record<RatingAge, ClubResult[]> {
-  const isRanked = (c: ClubResult) => {
-    if (!c.attached || c.games + c.smallGames < p.minGames) return false;
-    const state = resolver.club(c.club).state;
-    return state === null || US_STATE.test(state);
-  };
+  const isRanked = (c: ClubResult) => c.attached && whyUnranked(c, resolver, p) === null;
   return Object.fromEntries(RATING_AGES.map((age) => [age, byRating(fits, age).filter(isRanked)])) as Record<RatingAge, ClubResult[]>;
 }
 
@@ -145,18 +149,22 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
           })),
         };
       };
-      const described = ranked.map((c, k) => describe(c, k + 1));
-      const top = described.slice(0, topSize);
-      const floor = top.length > 0 ? ranked[top.length - 1]!.rating : Infinity;
+      const unranked = [...fits[age].clubs.values()].flatMap((c): UnrankedClub[] => {
+        const why = c.attached ? whyUnranked(c, resolver, p) : null;
+        if (why === null) return [];
+        const { name, state } = resolver.club(c.club);
+        const { games: played, openGames, smallGames, coedGames } = c;
+        return [{ club: c.club, name, state, why, games: played, openGames, smallGames, coedGames }];
+      });
+      const floor = ranked[Math.min(topSize, ranked.length) - 1]?.rating ?? Infinity;
       return [
         age,
         {
           games: own.filter((g) => g.age === age && g.role !== 'small' && g.role !== 'coed').length,
           smallGames: own.filter((g) => g.age === age && g.role === 'small').length,
           coedGames: own.filter((g) => g.age === age && g.role === 'coed').length,
-          ranked: ranked.length,
-          top,
-          contenders: described.slice(topSize).filter((c) => c.range[0] <= topSize),
+          clubs: ranked.map((c, k) => describe(c, k + 1)),
+          unranked: unranked.sort((a, b) => a.name.localeCompare(b.name, 'en')),
           unattachedAbove: byRating(fits, age)
             .filter((c) => !c.attached && c.rating > floor)
             .map((c) => ({ event: c.sides[0]!.event!, team: c.sides[0]!.teams[0]!, rating: round(c.rating) })),
