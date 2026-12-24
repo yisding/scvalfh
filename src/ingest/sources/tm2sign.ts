@@ -59,7 +59,7 @@
 import { z } from 'zod';
 
 import { type HttpClient, sleepReal } from './http';
-import { recaseNameParts } from '../../domain/names/confirmed-spellings';
+import { recaseNameParts } from '../../domain/names/recase-name';
 
 const API = 'https://tm2sign.com/api/public';
 

@@ -1,5 +1,5 @@
 /**
- * si.com JV team pages → the scored JV finals data/field-hockey/jv.json keeps (src/domain/levels/jv-schema.ts JvSbliveRow).
+ * si.com JV team pages → the scored JV finals data/field-hockey/jv.json keeps (src/domain/levels/level-file-schema.ts JvSbliveRow).
  *
  * The page is the same `teams/Games` payload as a varsity team's (src/ingest/sources/sblive.ts
  * TeamGamesPropsSchema); what differs is identity. A JV side is ours only when its si.com team id
@@ -15,7 +15,7 @@
 
 import { localDateKey } from '../../core/dates';
 import { JV_SLUG_BY_SBLIVE_ID } from '../../domain/levels/jv-teams';
-import type { JvSbliveRow } from '../../domain/levels/jv-schema';
+import type { JvSbliveRow } from '../../domain/levels/level-file-schema';
 import type { TeamSlug } from '../../model/ids';
 import {
   SbliveError,

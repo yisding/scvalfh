@@ -32,7 +32,7 @@ describe('a level freshman final in basketball', () => {
     vi.resetModules();
     const { TEAMS } = await import('../../../../src/catalog/teams/teams');
     const { game } = await import('../../../support/game-builder');
-    const { countJv } = await import('../../../../src/domain/levels/jv-schema');
+    const { countJv } = await import('../../../../src/domain/levels/level-file-schema');
     const committed = JSON.parse(readFileSync(path.join(REPO, 'data', 'basketball', 'freshman.json'), 'utf8')) as {
       teams: Parameters<typeof countJv>[0];
       [key: string]: unknown;

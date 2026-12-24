@@ -33,7 +33,7 @@ import { z } from 'zod';
 
 import { htmlUnescape } from './http';
 import { MaxPrepsError, NEXT_DATA_RE } from './maxpreps';
-import { recaseNameParts } from '../../domain/names/confirmed-spellings';
+import { recaseNameParts } from '../../domain/names/recase-name';
 import { SPORT_SEASON_ID, maxprepsJvTeamUrl, maxprepsLevelTeamUrl } from '../../catalog/sports/current-season';
 import { isPlaceholderRow } from '../../domain/names/placeholder-name';
 import { GRADE_CLASSES } from '../../domain/players/class-years';

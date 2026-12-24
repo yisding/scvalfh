@@ -32,7 +32,7 @@ import {
   type GoalieStatKey,
 } from '../../../src/domain/players/player-stats-schema';
 import { RostersSchema } from '../../../src/domain/players/roster-capture-schema';
-import { recaseName } from '../../../src/domain/names/confirmed-spellings';
+import { recaseName } from '../../../src/domain/names/recase-name';
 import { SPORT_SEASON_ID } from '../../../src/catalog/sports/current-season';
 import { TEAMS as REGISTRY, teamsInLeague } from '../../../src/catalog/teams/teams';
 import { FIXTURE_DIR } from '../../support/helpers';

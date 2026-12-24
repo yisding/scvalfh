@@ -1,13 +1,12 @@
 /**
- * How the site writes a nickname a name carries: in straight double quotes, never in parentheses (the owner's word,
- * 2026-12-14: "use quotes not parentheses across the board for nicknames"). "Elizabeth (Ellie) Suarez", as a roster
- * types it, is shown as 'Elizabeth "Ellie" Suarez'; curly quotes are written straight, and a run of spaces is one
- * ("YuEn   (Aries) Ng"). Parentheses that hold no nickname stay as typed: a pronunciation ("Ava Bella (ah-Va) Spencer",
- * lower case), a note ("(GK)" is all capitals only when it trails the name), and anything after the last name
- * ("Audrey Pin (Gamecho)"), since a nickname goes before it.
+ * How the site writes a nickname a name carries: in straight double quotes, never in parentheses, everywhere a name is
+ * shown. "Ann (Annie) Smith", as a roster types it, is 'Ann "Annie" Smith'; curly quotes are written straight, and a run
+ * of spaces is one. Parentheses that hold no nickname stay as typed: a pronunciation ("Ann (ah-Nn) Smith", lower case), a
+ * note ("(GK)" is all capitals only when it trails the name), and anything after the last name ("Ann Lee (Smith)"),
+ * since a nickname goes before it.
  *
  * Pure, and free of the registry: the pages call it on any name they show that no registry row stands behind (a club
- * league roster's row), and lib/players/nickname.ts on every player's.
+ * league roster's row), and src/domain/players/roster-row.ts on every roster row's.
  */
 export function nicknameInQuotes(name: string): string {
   return name

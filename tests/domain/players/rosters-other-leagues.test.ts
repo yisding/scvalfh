@@ -26,7 +26,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { recaseName } from '../../../src/domain/names/confirmed-spellings';
+import { recaseName } from '../../../src/domain/names/recase-name';
 import { PlayerStatsFileSchema, type PlayerStatsFile } from '../../../src/domain/players/player-stats-schema';
 import { RostersSchema, type Rosters } from '../../../src/domain/players/roster-capture-schema';
 import { parsePlayerStats, joinToRoster } from '../../../src/ingest/sources/maxpreps-player-stats';
@@ -143,7 +143,7 @@ describe('roster pages of BVAL, PCAL and MCAL teams', () => {
       const page = parseRoster(slug);
       if (!page.players.length) continue;
       const table = parseRosterTable(html(slug))!;
-      // The table shows MaxPreps' own spelling; the page's names come back recased (src/domain/names/confirmed-spellings.ts).
+      // The table shows MaxPreps' own spelling; the page's names come back recased (src/domain/names/recase-name.ts).
       expect(table.map((r) => recaseName(r.name)).sort(), slug).toEqual(page.players.map((p) => p.fullName).sort());
     }
   });

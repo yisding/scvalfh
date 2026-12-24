@@ -25,7 +25,7 @@ describe('scripts/fetch-jv.ts --level freshman, offline over the WCAL captures',
     // The soccer build's script, run in this process (tests/support/run-main.ts).
     vi.stubEnv('SCVAL_SPORT', 'soccer');
     vi.resetModules();
-    const fr = await import('../../../src/store/levels/freshman');
+    const fr = await import('../../../src/domain/levels/freshman-file');
     const { main } = await import('../../../scripts/refresh/fetch-jv');
     const out = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-freshman-')), 'freshman.json');
     const r = await runMain(main, ['--level', 'freshman', '--fixtures', FIXTURES, '--leagues', 'wcal', '--out', out, '--fetched-at', fetchedAt]);

@@ -15,7 +15,7 @@ import { describe, expect, it } from 'vitest';
 import TeamJvRoster from '../../../src/site/features/levels/TeamJvRoster';
 import { buildTeamJvRosterView } from '../../../src/site/features/levels/jv-roster-view';
 import { getJvRoster } from '../../../src/store/levels/jv-rosters';
-import { JvSiteRostersFileSchema } from '../../../src/domain/levels/jv-site-rosters-schema';
+import { JvSiteRostersFileSchema } from '../../../src/domain/levels/school-site-rosters-schema';
 import { readJvSiteRosters, readRosterCapture } from '../../../src/ingest/player-registry/roster-captures';
 import { getEnrichedTeamRoster } from '../../../src/store/players/rosters';
 import { ROSTER_TEAM_COUNT, RostersSchema } from '../../../src/domain/players/roster-capture-schema';

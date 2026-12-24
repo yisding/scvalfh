@@ -2,7 +2,7 @@
 /**
  * `--level freshman` (added 2026-11-25, girls soccer and boys basketball: owner decision) reads the freshman level the
  * same way: each school's MaxPreps schedule feed with the freshman season id (src/catalog/sports/current-season.ts FRESHMAN_SPORT_SEASON_ID)
- * instead of the JV one, into data/<sport>/freshman.json, a file of the JV file's shape (src/domain/levels/jv-schema.ts). It reads
+ * instead of the JV one, into data/<sport>/freshman.json, a file of the JV file's shape (src/domain/levels/level-file-schema.ts). It reads
  * MaxPreps only: si.com is unavailable for every school, and none of the JV file's other sources (school sites, league
  * schedules) is read. A build with no freshman season id (the fall sports, the VAL) refuses the flag. Captures and
  * fixtures are `freshman-sched-<slug>.json`. Everything else below holds for both levels.
@@ -97,7 +97,7 @@ import {
   type JvSbliveRow,
   type JvSourceState,
   type JvTeam,
-} from '../../src/domain/levels/jv-schema';
+} from '../../src/domain/levels/level-file-schema';
 import { jvMaxprepsScheduleUrl, jvSbliveGamesUrl, jvSbliveTeamId } from '../../src/domain/levels/jv-teams';
 import { INDEPENDENT_LEAGUES, LEAGUES_PROPER } from '../../src/catalog/leagues/leagues';
 import { seasonWindowBounds } from '../../src/catalog/leagues/league-rules';

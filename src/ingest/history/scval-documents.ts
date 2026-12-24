@@ -19,7 +19,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { divisionsOf, getLeague } from '../../catalog/leagues/leagues';
-import { recaseName } from '../../domain/names/confirmed-spellings';
+import { recaseName } from '../../domain/names/recase-name';
 import { HttpClient } from '../sources/http';
 import { hasPdftotext, parseStandingsPdfText, pdfToText } from '../sources/scval-pdf';
 import { SPORT_SEASON } from '../../catalog/sports/current';
@@ -147,7 +147,7 @@ export async function buildScvalDocumentsHistory(opts: {
     if (!slug) problems.push(`all-league school "${school}" (${where}) resolves to no registry team`);
     if (grade === null && !unreadable) problems.push(`all-league year "${year}" of ${name} (${where}) is not a grade`);
     if (grade !== null && unreadable) problems.push(`all-league year "${year}" of ${name} (${where}) is listed as unreadable and is a grade`);
-    // The name as printed, with the rosters' recasing and confirmed spellings (src/domain/names/confirmed-spellings.ts).
+    // The name as printed, with the rosters' recasing and confirmed spellings (src/domain/names/recase-name.ts).
     return { player: recaseName(name), school, slug, position: position.trim() || null, year: grade };
   };
 

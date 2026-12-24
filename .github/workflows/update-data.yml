@@ -368,7 +368,7 @@ jobs:
           # the content check.
           if git diff --quiet -- data/field-hockey/player-stats.json; then STATS=false; else STATS=true; fi
           # The JV games: fetch-jv leaves the file untouched when only its stamps would change
-          # (jvContentKey in src/domain/levels/jv-schema.ts), so a plain diff is the content check here too.
+          # (jvContentKey in src/domain/levels/level-file-schema.ts), so a plain diff is the content check here too.
           if git diff --quiet -- data/field-hockey/jv.json; then JV=false; else JV=true; fi
           echo "snapshot=$SNAPSHOT" >> "$GITHUB_OUTPUT"
           echo "stats=$STATS" >> "$GITHUB_OUTPUT"

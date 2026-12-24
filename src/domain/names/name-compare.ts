@@ -1,6 +1,6 @@
 /**
- * Comparing spellings of a name: the folding, the words and the distances every name rule in
- * lib/players/ is built on. Pure, and safe for any bundle.
+ * Comparing spellings of a name: the folding, the words and the distances every name rule in this folder is built on.
+ * Pure, and safe for any bundle.
  */
 
 /** Letters NFKD leaves whole: folded by hand so "Đỗ" and "Do", "Søren" and "Soren" are one name. */

@@ -18,7 +18,7 @@
  */
 
 import { getFreshmanSquad } from '../players/rosters';
-import { squadRoster, type JvRoster } from './jv-rosters';
+import { squadRoster, type JvRoster } from '../../domain/levels/level-roster';
 import type { TeamSlug } from '../../model/ids';
 
 /** A school's freshman roster: a JV roster's fields, at the freshman level. */

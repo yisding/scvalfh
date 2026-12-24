@@ -14,7 +14,7 @@ import { buildTeamJvRosterView } from '../../../src/site/features/levels/jv-rost
 import { profileLinks } from '../../../src/site/shared/players/profile-links';
 import { buildRecruitingView } from '../../../src/site/features/recruiting/recruiting-view';
 import { getJvProfilesFile } from '../../../src/store/levels/jv-profiles';
-import { getJvRoster, nameKey } from '../../../src/store/levels/jv-rosters';
+import { getJvRoster } from '../../../src/store/levels/jv-rosters';
 import { readAccountsFile } from '../../../src/ingest/player-registry/registry-file';
 import { getEnrichedTeamRoster, getRosterEnrichment, shownNameOf } from '../../../src/store/players/rosters';
 import { classOf } from '../../../src/domain/players/class-years';
@@ -22,10 +22,21 @@ import type { TeamSlug } from '../../../src/model/ids';
 import { REPO } from '../../support/helpers';
 import { textOf } from '../../support/html-text';
 
+/** A name as this test compares two sources' spellings of it: case, accents and punctuation aside, its words kept apart. */
+function nameWords(name: string): string {
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z ]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 const file = getJvProfilesFile();
 /** A JV row's pages, by either spelling of the player's name. */
 const getJvPlayerProfiles = (slug: TeamSlug, name: string) =>
-  getJvRoster(slug)?.players.find((p) => nameKey(p.fullName) === nameKey(name) || (p.sourceName !== null && nameKey(p.sourceName) === nameKey(name)))?.profiles ?? [];
+  getJvRoster(slug)?.players.find((p) => nameWords(p.fullName) === nameWords(name) || (p.sourceName !== null && nameWords(p.sourceName) === nameWords(name)))?.profiles ?? [];
 const accounts = readAccountsFile(REPO)!;
 /** Every JV list row with a profile, as the site shows it. */
 const entries = file.teams.flatMap((t) => t.players.map((p) => ({ slug: t.slug, ...p })));
@@ -50,8 +61,8 @@ describe('the JV lists\u2019 recruiting pages', () => {
       const roster = getJvRoster(e.slug);
       expect(roster, e.slug).not.toBeNull();
       expect(roster!.players.some((p) => p.key === e.key && p.fullName === e.name), `${e.slug}: ${e.name}`).toBe(true);
-      const varsity = (getEnrichedTeamRoster(e.slug)?.players ?? []).map((p) => nameKey(p.fullName));
-      expect(varsity, `${e.slug}: ${e.name}`).not.toContain(nameKey(e.name));
+      const varsity = (getEnrichedTeamRoster(e.slug)?.players ?? []).map((p) => nameWords(p.fullName));
+      expect(varsity, `${e.slug}: ${e.name}`).not.toContain(nameWords(e.name));
       expect(getJvPlayerProfiles(e.slug, e.name)).toEqual(e.profiles);
     }
   });

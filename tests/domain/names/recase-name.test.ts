@@ -8,7 +8,8 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { NAME_SPELLINGS, recaseName, recaseNameParts } from '../../../src/domain/names/confirmed-spellings';
+import { NAME_SPELLINGS } from '../../../src/domain/names/confirmed-spellings';
+import { recaseName, recaseNameParts } from '../../../src/domain/names/recase-name';
 import { REPO } from '../../support/helpers';
 
 describe('recaseName', () => {

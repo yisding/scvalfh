@@ -34,7 +34,7 @@
 import { byDateThenId } from '../games/game-order';
 import { datesOf, dayDiff } from '../../core/dates';
 import { sbliveContestId } from '../games/game-id';
-import type { JvSbliveRow } from './jv-schema';
+import type { JvSbliveRow } from './level-file-schema';
 import { JV_OUTSIDE_TEAMS, jvSlotTeamFor, type JvSlotTeam } from './jv-teams';
 import type { SportScoring } from '../../catalog/sports/shape';
 import { getTeamBySlug } from '../../catalog/teams/teams';

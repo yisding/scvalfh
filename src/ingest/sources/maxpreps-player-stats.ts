@@ -42,7 +42,7 @@ import { z } from 'zod';
 
 import { MaxPrepsError, type MaxPrepsClient } from './maxpreps';
 import { careerIdFromUrl, jerseyOf, withoutStudentNumber } from './maxpreps-roster';
-import { recaseName } from '../../domain/names/confirmed-spellings';
+import { recaseName } from '../../domain/names/recase-name';
 import { isPlaceholderName } from '../../domain/names/placeholder-name';
 import {
   FIELD_STAT_KEYS,

@@ -9,6 +9,7 @@ import { GRADE_CLASSES } from './class-years';
 import type { PlayerProfile } from './player-profile';
 import { CONFLICT_KINDS } from './roster-overlay-schema';
 import type { Cite, LineConflict, RosterLine, RosterListSource, SquadLevel } from './team-rosters-schema';
+import type { Squad, SquadList } from './team-rosters-schema';
 
 /**
  * The kinds of page a value or a disagreement cites: the overlay's kinds, and MaxPreps' own roster pages as the other
@@ -236,4 +237,21 @@ export function sortedPlayers<P extends Pick<MergedPlayer, 'jersey' | 'lastName'
   return players.sort(
     (a, b) => num(a.jersey) - num(b.jersey) || (a.jersey ?? '').localeCompare(b.jersey ?? '') || byName(a, b),
   );
+}
+
+/** One MaxPreps or school list of a squad, as a page names it. */
+export type RosterList = SquadList;
+
+/** A team's squad at one level, as the pages read it. */
+export interface TeamSquad {
+  /** The list that says who is on the squad; null when no list names anybody. */
+  record: RosterListSource | null;
+  /** 'curated' when a person chose the list (rosters-enrichment.json `listOfRecord`). */
+  chosenBy: Squad['chosenBy'];
+  /** Every list known for the squad, the list of record first. */
+  lists: readonly RosterList[];
+  /** The players, in the list of record's own order. */
+  players: MergedPlayer[];
+  /** Players the list of record names who are left off because they are on the team's other squad. */
+  elsewhere: number;
 }

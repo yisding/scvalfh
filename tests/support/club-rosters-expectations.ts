@@ -23,7 +23,7 @@ import { describeChange } from '../../src/ingest/club-rosters/club-rosters-chang
 import type { ClubsView } from '../../src/domain/clubs/clubs-schema';
 import { checkCitations, copyText, findCarriedTies, findMovedTies, staleCitationsOf } from '../../src/ingest/club-rosters/moved-ties';
 import { nameKey } from '../../src/domain/names/name-compare';
-import { recaseName } from '../../src/domain/names/confirmed-spellings';
+import { recaseName } from '../../src/domain/names/recase-name';
 import { eventUrl, rosterUrl } from '../../src/ingest/sources/tm2sign';
 import { rosterTeamId } from '../../src/domain/clubs/tm2-roster-address';
 

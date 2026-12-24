@@ -175,7 +175,7 @@ describe('a name for a row MaxPreps names nobody on', () => {
   });
 });
 
-describe('src/store/players/rosters.ts merged view', () => {
+describe('src/domain/players/roster-row.ts merged view', () => {
   const KINDS: ReadonlySet<string> = new Set([...CONFLICT_KINDS, 'maxpreps-roster']);
 
   it('has a view of every registry team, with the coaches, sources and notes the overlay holds for it', () => {

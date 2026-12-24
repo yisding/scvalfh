@@ -1,27 +1,23 @@
 /**
- * The Zod contract for data/field-hockey/jv.json — every registry school's JV games: MaxPreps' JV schedule
- * feeds, plus the scored si.com JV finals that src/domain/levels/jv-merge.ts may supplement them with.
+ * The Zod contract for a level's games below varsity: data/<sport>/jv.json, every registry school's JV games (MaxPreps'
+ * JV schedule feeds, plus the scored si.com JV finals that src/domain/levels/jv-merge.ts may supplement them with), and
+ * data/<sport>/freshman.json, the same shape read from MaxPreps alone (src/domain/levels/freshman-file.ts adds its rules).
  *
- * Separate from src/store/levels/jv.ts (the read API, which imports the file) so scripts/refresh/fetch-jv.ts can
- * validate what it is about to write without importing what it is about to overwrite — the same
- * split as src/domain/players/player-stats-schema.ts / src/store/players/player-stats.ts.
- *
- * The file stores what each source said, not a blend: `games` are MaxPreps' JV contests exactly as
- * src/ingest/sources/maxpreps-games.ts builds a varsity game from a schedule row, and `sblive` are si.com's scored JV
- * finals. What the site shows is `mergeJv(games, sblive, today)`, a pure function of the file, so
- * a failed feed's rows can be carried forward per source and the merge is decided again on every
- * load.
+ * Kept apart from the read APIs (src/store/levels/), so scripts/refresh/fetch-jv.ts can validate what it is about to
+ * write without importing what it is about to overwrite. The file stores what each source said, not a blend: `games` are
+ * MaxPreps' contests exactly as src/ingest/sources/maxpreps-games.ts builds a varsity game from a schedule row, and
+ * `sblive` are si.com's scored JV finals. The merge is a pure function of the file, decided again on every load, so a
+ * failed feed's rows can be carried forward per source.
  *
  * Invariants:
- *   1. exactly one team per registry team (102), in registry order, each with its registry id
- *   2. every game is a valid Game (the snapshot's own GameSchema: never 0-0 on a non-final, a final
- *      has two numbers), a MaxPreps contest (never `sblive:`), unique, with a registry side
- *   3. every si.com row is a scored final, unique by si.com game id, with at least one side whose
- *      si.com JV team id is a registry school's, and two different teams
+ *   1. exactly one team per registry team, in registry order, each with its registry id
+ *   2. every game is a valid Game (the snapshot's own GameSchema: never 0-0 on a non-final, a final has two numbers), a
+ *      MaxPreps contest (never `sblive:`), unique, with a registry side
+ *   3. every si.com row is a scored final, unique by si.com game id, with at least one side whose si.com JV team id is a
+ *      registry school's, and two different teams
  *   4. a team's status says what the run did for it, per source; counts are recomputed, never trusted
- *   5. stored JV games are unclassified (countsFor and postseason null): the file holds what MaxPreps
- *      said, and src/domain/levels/jv-standings.ts decides at load which JV table a game counts for, from its
- *      varsity counterpart
+ *   5. stored games are unclassified (countsFor and postseason null): src/domain/levels/jv-standings.ts decides at load
+ *      which JV table a game counts for, from its varsity counterpart
  */
 
 import { z } from 'zod';
@@ -36,7 +32,7 @@ import { HAS_MAXPREPS } from '../../catalog/sports/current';
 import { TEAMS, getTeamBySlug } from '../../catalog/teams/teams';
 
 const JV_SLUGS: ReadonlySet<string> = new Set(TEAMS.map((t) => t.slug));
-/** How many teams a JV file holds: TEAMS.length (102). */
+/** How many teams a level's file holds: TEAMS.length. */
 export const JV_TEAM_COUNT = JV_SLUGS.size;
 
 const teamSlug = slugId.refine((slug) => JV_SLUGS.has(slug), 'not a registry team slug');

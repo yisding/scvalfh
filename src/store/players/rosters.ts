@@ -41,7 +41,7 @@ import type {
   SchoolRoster,
 } from '../../domain/players/roster-overlay-schema';
 import { NOT_CHECKED, RosterEnrichmentSchema, TeamFactsFileSchema } from '../../domain/players/roster-overlay-schema';
-import type { MergedPlayer } from '../../domain/players/roster-row';
+import type { MergedPlayer, RosterList, TeamSquad } from '../../domain/players/roster-row';
 import { rowOf, shownByName } from '../../domain/players/roster-row';
 import { pagesForRow } from '../../domain/players/row-profiles';
 import type {
@@ -64,10 +64,10 @@ const MODULE = 'src/store/players/rosters.ts';
 /** What MaxPreps' read of a team's roster page came to (src/domain/players/roster-capture-schema.ts TeamRosterStatus). */
 export type TeamRosterStatus = NonNullable<SquadList['status']>;
 
-// ---------------------------------------------------------------- the files
-
 const file: TeamRostersFile = validateData('team-rosters', TeamRostersFileSchema, readOverride(MODULE, 'SCVAL_TEAM_ROSTERS', bundledTeamRosters));
+
 if (file.sport !== SPORT_ID) throw new Error(`team-rosters is ${file.sport}'s, this build is ${SPORT_ID}'s`);
+
 assertPlayerIndexSeason(file.season);
 
 function loadEnrichment(): RosterEnrichment {
@@ -83,11 +83,15 @@ function loadEnrichment(): RosterEnrichment {
 }
 
 const enrichment = loadEnrichment();
+
 const teamFacts = validateData('rosters-enrichment team facts', TeamFactsFileSchema, readOverride(MODULE, 'SCVAL_ROSTERS_ENRICHMENT', bundledRostersEnrichment));
 
 const OTHER_ROSTERS = new Map(teamFacts.teams.map((t) => [t.slug, t.otherRosters ?? NOT_CHECKED]));
+
 const SCHOOL_ROSTERS = new Map(teamFacts.teams.flatMap((t) => (t.schoolRoster ? [[t.slug, t.schoolRoster] as const] : [])));
+
 const LIST_OF_RECORD = new Map(teamFacts.teams.flatMap((t) => (t.listOfRecord ? [[t.slug, t.listOfRecord] as const] : [])));
+
 const ENRICHMENT_BY_SLUG = new Map<string, EnrichedTeam>(enrichment.teams.map((t) => [t.slug, t]));
 
 // What the overlay says that no squad shows (a record no roster row answers to any more, a statement the list rules out): said.
@@ -103,25 +107,6 @@ export function getSchoolRoster(slug: string): SchoolRoster | null {
 /** A person's choice of list of record for the team (ListOfRecordSchema), or null: the rule decides. */
 export function getListOfRecord(slug: string): ListOfRecord | null {
   return LIST_OF_RECORD.get(slug) ?? null;
-}
-
-// ---------------------------------------------------------------- the squads
-
-/** One MaxPreps or school list of a squad, as a page names it. */
-export type RosterList = SquadList;
-
-/** A team's squad at one level, as the pages read it. */
-export interface TeamSquad {
-  /** The list that says who is on the squad; null when no list names anybody. */
-  record: RosterListSource | null;
-  /** 'curated' when a person chose the list (rosters-enrichment.json `listOfRecord`). */
-  chosenBy: Squad['chosenBy'];
-  /** Every list known for the squad, the list of record first. */
-  lists: readonly RosterList[];
-  /** The players, in the list of record's own order. */
-  players: MergedPlayer[];
-  /** Players the list of record names who are left off because they are on the team's other squad. */
-  elsewhere: number;
 }
 
 export interface MergedTeamRoster {

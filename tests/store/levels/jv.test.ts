@@ -1,6 +1,6 @@
 /**
  * JV games: the si.com JV id map, the si.com JV page parser, the MaxPreps-first merge
- * (src/domain/levels/jv-merge.ts), the file's contract (src/domain/levels/jv-schema.ts) and scripts/refresh/fetch-jv.ts run offline over the PCAL
+ * (src/domain/levels/jv-merge.ts), the file's contract (src/domain/levels/level-file-schema.ts) and scripts/refresh/fetch-jv.ts run offline over the PCAL
  * captures in tests/fixtures/jv (README there). The contract and the script are held on a file built from those
  * captures, made once; the script's `main` runs in this process (tests/support/run-main.ts) and one test spawns it.
  *
@@ -19,7 +19,7 @@ import { getJvCorrections, getJvGamesForTeam, getJvMerge, getJvTables } from '..
 import { JV_CORRECTIONS, applyJvCorrections } from '../../../src/domain/levels/jv-corrections';
 import { JV_FILL_NOTE, isPossibleLevelScore, mergeJv } from '../../../src/domain/levels/jv-merge';
 import { JV_SCHOOL_SITES, mergeJvSchoolSites, schoolSiteResults, type JvSchoolSite } from '../../../src/domain/levels/jv-school-sites';
-import { JvFileSchema, countJv, jvContentKey, type JvFile, type JvSbliveRow } from '../../../src/domain/levels/jv-schema';
+import { JvFileSchema, countJv, jvContentKey, type JvFile, type JvSbliveRow } from '../../../src/domain/levels/level-file-schema';
 import {
   JV_OUTSIDE_TEAMS,
   JV_SBLIVE_PATHS,

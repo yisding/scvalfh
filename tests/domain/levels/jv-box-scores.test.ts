@@ -14,7 +14,7 @@ import path from 'node:path';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { JvFileSchema, JvTeamSchema, type JvFile } from '../../../src/domain/levels/jv-schema';
+import { JvFileSchema, JvTeamSchema, type JvFile } from '../../../src/domain/levels/level-file-schema';
 import { main } from '../../../scripts/refresh/fetch-jv';
 import { REPO } from '../../support/helpers';
 import { runMain } from '../../support/run-main';

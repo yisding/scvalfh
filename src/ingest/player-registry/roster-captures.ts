@@ -1,7 +1,7 @@
 /**
  * Reading one sport's roster captures from disk, under their own contracts: MaxPreps' varsity and JV roster pages
  * (data/<sport>/rosters.json, jv-rosters.json: src/domain/players/roster-capture-schema.ts RostersSchema) and the schools' own
- * JV and freshman lists (jv-rosters-school-sites.json, freshman-rosters-school-sites.json: src/domain/levels/jv-site-rosters-schema.ts).
+ * JV and freshman lists (jv-rosters-school-sites.json, freshman-rosters-school-sites.json: src/domain/levels/school-site-rosters-schema.ts).
  *
  * For scripts and tests only. The site does not read a capture: it reads the rosters `pnpm build-players` publishes
  * from the registry (data/<sport>/team-rosters.json, src/store/players/rosters.ts), so no capture is bundled and no module
@@ -13,7 +13,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { validateData } from '../../core/schema-primitives';
-import { FreshmanSiteRostersFileSchema, JvSiteRostersFileSchema, type FreshmanSiteRostersFile, type JvSiteRostersFile } from '../../domain/levels/jv-site-rosters-schema';
+import { FreshmanSiteRostersFileSchema, JvSiteRostersFileSchema, type FreshmanSiteRostersFile, type JvSiteRostersFile } from '../../domain/levels/school-site-rosters-schema';
 import { DATA_DIR } from '../../catalog/sports/current';
 import { RostersSchema, type Rosters } from '../../domain/players/roster-capture-schema';
 

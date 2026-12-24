@@ -19,7 +19,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { divisionsOf, getLeague } from '../../catalog/leagues/leagues';
-import { recaseName } from '../../domain/names/confirmed-spellings';
+import { recaseName } from '../../domain/names/recase-name';
 import { SPORT } from '../../catalog/sports/current';
 import { TEAMS, teamsInLeague } from '../../catalog/teams/teams';
 import { resolveTeam } from '../../catalog/teams/resolve-team';
@@ -156,7 +156,7 @@ export function buildLeagueDocumentsHistory(
     const grade = year.trim() === '' ? null : gradeOf(year);
     if (!slug) say(`all-league school "${school}" (${where}) resolves to no team of the league or its former members`);
     if (year.trim() !== '' && grade === null) say(`all-league year "${year}" of ${name} (${where}) is not a grade`);
-    // The name as printed, with the rosters' recasing and confirmed spellings (src/domain/names/confirmed-spellings.ts).
+    // The name as printed, with the rosters' recasing and confirmed spellings (src/domain/names/recase-name.ts).
     return { player: recaseName(name), school, slug, position: position.trim() || null, year: grade };
   };
 

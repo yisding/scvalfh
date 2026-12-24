@@ -43,7 +43,7 @@ import { getJvCorrections, getJvFile, getJvMerge, getJvSchoolSiteMerge, getJvTab
 import type { JvCorrectionResult } from '../../../domain/levels/jv-corrections';
 import type { JvMergeResult } from '../../../domain/levels/jv-merge';
 import { getJvRoster } from '../../../store/levels/jv-rosters';
-import type { JvFile } from '../../../domain/levels/jv-schema';
+import type { JvFile } from '../../../domain/levels/level-file-schema';
 import type { JvSchoolSiteMergeResult } from '../../../domain/levels/jv-school-sites';
 import type { JvDivisionTable } from '../../../domain/levels/jv-standings';
 import type { LeagueConfig, SectionConfig } from '../../../catalog/leagues/config/shape';

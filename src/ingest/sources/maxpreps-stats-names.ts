@@ -24,7 +24,7 @@ import { z } from 'zod';
 
 import { MaxPrepsError } from './maxpreps';
 import { careerIdFromUrl, withoutStudentNumber } from './maxpreps-roster';
-import { recaseName } from '../../domain/names/confirmed-spellings';
+import { recaseName } from '../../domain/names/recase-name';
 
 const CellSchema = z.looseObject({
   value: z.string().nullable(),
