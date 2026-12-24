@@ -43,7 +43,10 @@ export const VolleyballResultsSchema = z
     /** The club season, named for the years it spans: 2025-26. */
     season: z.string().regex(/^\d{4}-\d{2}$/),
     capturedOn: calendarDateKey,
-    /** True when only the pools and brackets with a Northern California team were read. */
+    /**
+     * True where some of the event's matches are missing: at AES, all but the pools and brackets with a Northern California
+     * team; at SportWrench, those with no result yet; at TM2Sign, the rounds whose results are switched off.
+     */
     partial: z.boolean(),
     divisions: z.array(text).min(1),
     teams: z.array(ResultTeamSchema).min(1),

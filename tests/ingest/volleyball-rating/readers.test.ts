@@ -72,7 +72,7 @@ describe('an event of TM2Sign', () => {
   it('is its girls’ scored matches on their Pacific days, with no hidden round, no boys’ team, no set never played and no match its own winner contradicts', async () => {
     const file = await readTm2Results(source(tm2()).get, 7, DAY);
     expect(file).toEqual({
-      id: 'tm2sign-7', name: 'Winter Classic', source: 'tm2sign', url: eventUrl(7), season: '2025-26', capturedOn: DAY, partial: false, divisions: ['15 Open'],
+      id: 'tm2sign-7', name: 'Winter Classic', source: 'tm2sign', url: eventUrl(7), season: '2025-26', capturedOn: DAY, partial: true, divisions: ['15 Open'],
       // Another region's team goes by its code and club: its own name, here a coach's, is not kept.
       teams: [['G15ALPHA1NC', 'Alpha 15-1', 'Alpha VBC'], ['G15OTHER1SC', null, 'Other VBC'], [null, 'No Code 15', null]],
       matches: [['2026-01-10', 0, 0, 1, '25-20 23-25 15-10'], ['2026-01-10', 0, 2, 0, '10-25']],

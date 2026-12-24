@@ -6,7 +6,11 @@ import { sameTeams, wordsOf, type TeamRow } from '../../../src/ingest/volleyball
 
 /** A row of its own event and its own day, unless told otherwise. */
 let next = 0;
-const row = (code: string | null, name: string | null, { event = `event ${++next}`, days = [`day of ${event}`], place = event }: { event?: string; days?: string[]; place?: string } = {}): TeamRow => ({ code, name, event, days: new Set(days), place });
+const row = (
+  code: string | null,
+  name: string | null,
+  { event = `event ${++next}`, days = [`day of ${event}`], place = event, club = null }: { event?: string; days?: string[]; place?: string; club?: string | null } = {},
+): TeamRow => ({ code, name, club, event, days: new Set(days), place });
 /** The rows' teams as letters: `AAB` for two rows of one team and one of another. */
 const teams = (...rows: TeamRow[]) => sameTeams(rows).map((t) => String.fromCharCode(65 + t)).join('');
 
@@ -33,6 +37,15 @@ describe('two rows are one team', () => {
 
   it('of one code renamed, when nothing shows them to be two', () => {
     expect(teams(row('G14ALPHA1NC', 'Alpha 14 Jo'), row('G14ALPHA1NC', 'Alpha 14 Sam'))).toBe('AA');
+    // An event that prints no code says nothing against it: no code is not another code.
+    expect(teams(row('G18SPARK1NC', 'Spark 18-1 Jo'), row(null, 'Spark 18-1 Jo'), row('G18SPARK1NC', 'SVC 18 1'))).toBe('AAA');
+    // Nor do an age two names share and one they do not.
+    expect(teams(row('G14ALPHA1NC', 'Alpha 13/14 Jo'), row('G14ALPHA1NC', 'Alpha 14 Sam'))).toBe('AA');
+  });
+
+  it('though its name has no code at an event where another row of the name is a second team', () => {
+    const there = { event: 'league', days: ['2026-05-16'] };
+    expect(teams(row('G17ALPHA1NC', 'Alpha 17', there), row(null, 'Alpha 17', there), row(null, 'Alpha 17'))).toBe('ABA');
   });
 });
 
@@ -40,6 +53,20 @@ describe('two rows are two teams', () => {
   it('of one code, renamed, that played on one day', () => {
     const [black, white] = ['Bravo 15 Local Black', 'Bravo 15 National White'];
     expect(teams(row('G15BRAVO3NC', black, { days: ['2024-01-14'] }), row('G15BRAVO3NC', white, { days: ['2024-01-14'] }))).toBe('AB');
+  });
+
+  it('of one code whose names are alike, that played at one event on one day', () => {
+    const there = { event: 'cup', days: ['2026-04-24'] };
+    expect(teams(row('G14ALPHA1NC', 'Alpha Elite 13/14', there), row('G14ALPHA1NC', 'Alpha Elite 14s', there))).toBe('AB');
+  });
+
+  it('of one code whose names have no age in common: an event gave one the other’s code', () => {
+    expect(teams(row('G18ALPHA1NC', 'Alpha 18 Jo'), row('G18ALPHA1NC', 'Alpha 15 Sam'))).toBe('AB');
+  });
+
+  it('with one name that two clubs print', () => {
+    expect(teams(row('G16ALPHA2NC', 'SVC 16-1', { club: 'ALPHA-NC' }), row('G16SPARK1NC', 'SVC 16 1', { club: 'SPARK-NC' }))).toBe('AB');
+    expect(teams(row('G16ALPHA2NC', 'SVC 16-1', { club: 'ALPHA-NC' }), row('G16SPARK1NC', 'SVC 16 1'))).toBe('AA');
   });
 
   it('with one name that has no age: a whole club’s, not a team’s', () => {

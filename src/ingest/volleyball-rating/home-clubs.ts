@@ -35,6 +35,8 @@ export const SAME_CLUB: Readonly<Record<string, string>> = {
   'WVBN4-NC': 'STAVB-NC', // Stockton Aces Volleyball Club
   'WYBBT-NC': 'VLSDK-NC', // B.A.S. Volleyball Club, the Storm teams
   // Printed with no club name, or another year's, but with the same team names.
+  'ALBVC-NC': 'ALVBC-NC', // ABV Flash, two letters of the code changed about: Flash 14 Katie, 15 Dave, 15 Isabella and 16 Caroline under both
+  'APEXX-NC': 'XPAEV-NC', // Apex Volleyball Club - San Jose
   '96729-NC': 'PLUMA-NC', // PVC Sarah, plumas volleyball club
   'BAEG1-NC': 'BAEAG-NC', // Bay Area Eagles 10U
   'MATRX-NC': 'COVCC-NC', // Matrix 14U Kaitlin 2026, as Chico Matrix's Matrix 14U Olivia 2025

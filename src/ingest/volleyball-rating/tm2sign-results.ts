@@ -63,7 +63,7 @@ export async function readTm2Results(get: Get, eventId: number, capturedOn: stri
     source: 'tm2sign',
     url: eventUrl(eventId),
     capturedOn,
-    partial: false,
+    partial: hidden.size > 0,
     divisions: divisions.map((d) => ({ id: d.id, name: d.name })),
     teams: teams.map((t) => ({ id: t.id, code: t.alternate_identifier, name: t.name, club: t.club_name })),
     matches,
