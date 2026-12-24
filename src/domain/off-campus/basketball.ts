@@ -1,7 +1,11 @@
 /** Boys basketball's entries in the off-campus table (./shape.ts). Read 2026-12-24. */
 
+import { aaaGames } from './aaa';
 import { mountainViewAtLosAltos } from './mountain-view';
 import type { OffCampusTable } from './shape';
+
+/** The AAA's varsity schedule as of Dec 22, 2026: KIPP San Francisco, Sterne and Wallenberg host at halls in the city. */
+const AAA_SCHEDULE = 'https://docs.google.com/spreadsheets/d/1h1MQxPAbtXUD-RFhWUPbFZvzyzoS0tQL-KGZbOOsAkI/edit';
 
 export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
   notes: {
@@ -89,6 +93,20 @@ export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
   },
   seasons: { 'mountain-view': mountainViewAtLosAltos },
   games: {
+    ...aaaGames(AAA_SCHEDULE, { place: 'Willie Mays Boys & Girls Club' }, 'the Willie Mays Boys & Girls Club', [
+      '4323eab3-9e51-4276-9014-42f1af0b8b78',
+      '292b466b-37c5-4587-a761-a79aa00969d6',
+      'e235c3e2-7d42-44bc-b4dc-d0ec8501c0d8',
+    ]),
+    ...aaaGames(AAA_SCHEDULE, { place: 'Kezar Pavilion' }, 'Kezar Pavilion', ['03de2f23-42fb-49f2-b664-97a04623ae67']),
+    // As the note of Sterne's Feb 10 game has it: a church's gym, and not which.
+    ...aaaGames(AAA_SCHEDULE, null, '“Greek Orthodox”, not at the school', [
+      'a7a71042-2686-4ba3-be7d-b8bd201c2409',
+      'ffb99eb9-aa14-4eaf-a675-c1263c5eaeec',
+      '2f68fcc7-4f9c-4609-a04d-869867b7b804',
+      'f6672639-dd12-422f-afbc-f40d7e8e599f',
+    ]),
+    ...aaaGames(AAA_SCHEDULE, 'sf-international', 'SF International', ['38efe3e9-5b3e-4b61-8bae-a591ef013836']),
     '4ac4b004-4d2b-4dee-baf4-e39b83030e7f': {
       at: 'menlo-atherton',
       source:
