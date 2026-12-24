@@ -243,11 +243,14 @@ export function byDateKey(
 
 // ---------------------------------------------------------------- instants
 
-/** An ISO UTC instant, expressed in America/Los_Angeles. This is the only Intl use here. */
-export function zonedParts(instantIso: string): DateParts {
-  const at = new Date(instantIso);
-  if (Number.isNaN(at.getTime())) throw new Error(`format: not an instant: ${instantIso}`);
-  const fmt = new Intl.DateTimeFormat('en-US', {
+/**
+ * One formatter for every call, made at the first. Each `Intl.DateTimeFormat` holds about 30 KB outside the JavaScript
+ * heap, where the garbage collector does not count it: one per call left 200 MB behind each time a process of the build
+ * loaded the snapshot.
+ */
+let losAngeles: Intl.DateTimeFormat | undefined;
+function losAngelesFormat(): Intl.DateTimeFormat {
+  return (losAngeles ??= new Intl.DateTimeFormat('en-US', {
     timeZone: TIME_ZONE,
     year: 'numeric',
     month: '2-digit',
@@ -256,9 +259,15 @@ export function zonedParts(instantIso: string): DateParts {
     minute: '2-digit',
     second: '2-digit',
     hourCycle: 'h23',
-  });
+  }));
+}
+
+/** An ISO UTC instant, expressed in America/Los_Angeles. This is the only Intl use here. */
+export function zonedParts(instantIso: string): DateParts {
+  const at = new Date(instantIso);
+  if (Number.isNaN(at.getTime())) throw new Error(`format: not an instant: ${instantIso}`);
   const found: Record<string, string> = {};
-  for (const part of fmt.formatToParts(at)) {
+  for (const part of losAngelesFormat().formatToParts(at)) {
     if (part.type !== 'literal') found[part.type] = part.value;
   }
   return {

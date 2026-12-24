@@ -27,6 +27,7 @@ import bundledNitq from '../../data/field-hockey/nitq.json';
 import bundledNitqQualified from '../../data/field-hockey/nitq-qualified.json';
 import bundledWinterEscape from '../../data/field-hockey/winterescape.json';
 import { validateData } from '../data-file';
+import { compareNames } from '../name-order';
 import { getNationalClubs } from '../national-clubs/national-clubs';
 import { eventClubs, eventMatcher, type EventClub, type EventClubs } from '../national-clubs/registry';
 import { FESTIVAL_EVENTS, nitqSiteEvent, type FestivalEventId, type FestivalEventInfo } from './events';
@@ -318,7 +319,7 @@ export function resolveFestivalClubs(festival: FestivalFile, clubs: FestivalClub
   }
   const all = [...out.values()];
   return {
-    clubs: all.filter((c) => c.teamIds.length > 0).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) || a.slug.localeCompare(b.slug)),
+    clubs: all.filter((c) => c.teamIds.length > 0).sort((a, b) => compareNames(a.name, b.name) || a.slug.localeCompare(b.slug)),
     clubOfTeam,
     unmatched: all.filter((c) => c.curated && c.teamIds.length === 0).map((c) => c.slug),
   };

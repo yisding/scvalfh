@@ -4,7 +4,7 @@
  * site built from stale files.
  *
  * The build is walked from what it starts from (app/, components/, proxy.ts, cloudflare.config.ts, next.config.ts
- * and vite.config.ts) on the import graph the boundary tests walk (tests/import-graph.ts). Two things are held:
+ * with the script it runs, and vite.config.ts) on the import graph the boundary tests walk (tests/import-graph.ts). Two things are held:
  * - no module it reaches imports a file under a path every Worker leaves out (docs/, tests/, .github/, the root's
  *   Markdown), whether the specifier names the file or a folder whose index it resolves to;
  * - every use of a value imported from a sport's data folder sits where only that sport's build evaluates it: under
@@ -30,7 +30,7 @@ import { bannedChain, repoPath, resolveFile, runtimeImports, sourceFiles, specif
 const ENTRIES = [
   ...sourceFiles(path.join(ROOT, 'app')),
   ...sourceFiles(path.join(ROOT, 'components')),
-  ...['proxy.ts', 'cloudflare.config.ts', 'next.config.ts', 'vite.config.ts'].map((f) => path.join(ROOT, f)),
+  ...['proxy.ts', 'cloudflare.config.ts', 'next.config.ts', 'scripts/print-redirects.ts', 'vite.config.ts'].map((f) => path.join(ROOT, f)),
 ].sort();
 
 /** A watch path as a test of a repo-relative path: `dir/*` is the folder itself and everything under it. */

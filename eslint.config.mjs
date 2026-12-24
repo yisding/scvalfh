@@ -152,10 +152,30 @@ const LAYER_ZONES = [
   },
 ];
 
+/* A formatter or a collator holds memory the garbage collector does not count: 200 MB a process, one made per call. */
+const ONE_COLLATOR = {
+  files: ["app/**", "components/**", "lib/**"],
+  ignores: ["lib/sources/**"], // the refresh scripts' alone, never in a build
+  rules: {
+    "no-restricted-syntax": [
+      "error",
+      {
+        selector: "CallExpression[callee.property.name='localeCompare'][arguments.length>2]",
+        message: "Options make localeCompare build a collator per call: share one Intl.Collator (lib/name-order.ts).",
+      },
+      {
+        selector: ":function NewExpression[callee.object.name='Intl']:not(AssignmentExpression > NewExpression)",
+        message: "Make an Intl object once, for the module or at the first call, never per call (lib/format.ts).",
+      },
+    ],
+  },
+};
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   ...LAYER_ZONES,
+  ONE_COLLATOR,
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

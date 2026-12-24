@@ -67,11 +67,12 @@ const utcTime = z
     return Number.isFinite(t) && new Date(t).toISOString().slice(0, 19) === v.slice(0, 19);
   }, 'not a real UTC time');
 
+/** One formatter for every call: each holds about 30 KB the garbage collector does not count (lib/format.ts). */
+const PACIFIC_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' });
+
 /** The Pacific day of an instant, as TM2Sign's `filter[date]` and an age group's days count it. */
 export function pacificDay(instant: string): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(
-    new Date(instant),
-  );
+  return PACIFIC_DAY.format(new Date(instant));
 }
 
 export const NcvaEventSchema = z.strictObject({

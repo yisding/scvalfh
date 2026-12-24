@@ -257,9 +257,12 @@ export interface LeagueIndex {
 const byStart = (a: NcvaMatch, b: NcvaMatch): number =>
   a.start < b.start ? -1 : a.start > b.start ? 1 : compareLabels(a.label, b.label);
 
+/** One collator for every comparison (lib/name-order.ts says why): a build makes some 38,000 of them. */
+const LABEL_ORDER = new Intl.Collator('en', { numeric: true });
+
 /** Labels in reading order: '…M2' before '…M10'. */
 export function compareLabels(a: string, b: string): number {
-  return a.localeCompare(b, 'en', { numeric: true });
+  return LABEL_ORDER.compare(a, b);
 }
 
 const cache = new WeakMap<NcvaEventFile, LeagueIndex>();

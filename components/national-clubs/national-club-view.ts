@@ -19,6 +19,7 @@ import { editionWhen, finishWords, recordWords, teamAnchor, teamRecord, type Clu
 import { getFestival } from '../../lib/festival/festival';
 import { eventPlace } from '../festival/hub-view';
 import { plural } from '../../lib/format';
+import { compareNames } from '../../lib/name-order';
 import { archiveDivisionPath, archiveEditionPath } from '../../lib/national-clubs/archive';
 import {
   nationalClubPath,
@@ -80,7 +81,7 @@ function squadNote(club: NationalClub, nameOf: (slug: string) => string): string
  * group A to Z by club name.
  */
 export function buildNationalIndex(pages: readonly NationalClubPage[], nameOf: (slug: string) => string): NationalIndexView {
-  const byName = (a: NationalClubRow, b: NationalClubRow) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) || a.slug.localeCompare(b.slug);
+  const byName = (a: NationalClubRow, b: NationalClubRow) => compareNames(a.name, b.name) || a.slug.localeCompare(b.slug);
   const groups = new Map<string, NationalClubGroup>();
   for (const p of pages) {
     const c = p.club;

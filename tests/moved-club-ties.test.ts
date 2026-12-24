@@ -648,7 +648,7 @@ describe('the kept roster copy reaches a build through one reader only', () => {
   const entries = [
     ...sourceFiles(path.join(REPO, 'app')),
     ...sourceFiles(path.join(REPO, 'components')),
-    ...['proxy.ts', 'cloudflare.config.ts', 'next.config.ts', 'vite.config.ts'].map((f) => path.join(REPO, f)),
+    ...['proxy.ts', 'cloudflare.config.ts', 'next.config.ts', 'scripts/print-redirects.ts', 'vite.config.ts'].map((f) => path.join(REPO, f)),
   ];
   const reached = new Set<string>();
   for (const stack = [...entries]; stack.length > 0; ) {

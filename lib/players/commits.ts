@@ -33,6 +33,7 @@
  */
 import bundled from '../../data/commitments.json';
 import { validateData } from '../data-file';
+import { compareNames } from '../name-order';
 import {
   CommitsFileSchema,
   type College,
@@ -211,7 +212,7 @@ const ORDERED: readonly Commitment[] = [...file.commitments]
 
 /** Colleges in display order: alphabetical by display name ("Stanford", "UC Davis"), then by slug. */
 const byCollegeName = (a: College, b: College): number =>
-  collegeDisplayName(a).localeCompare(collegeDisplayName(b), 'en', { sensitivity: 'base' }) || a.slug.localeCompare(b.slug);
+  compareNames(collegeDisplayName(a), collegeDisplayName(b)) || a.slug.localeCompare(b.slug);
 
 const COLLEGES_ORDERED: readonly College[] = [...file.colleges].sort(byCollegeName);
 

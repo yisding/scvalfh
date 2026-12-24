@@ -91,3 +91,22 @@ describe('lint layer zones (eslint.config.mjs)', () => {
     expect(await restrictedImports(`import x from '../claims/store';`, 'lib/pipeline/x.ts')).toEqual([]);
   });
 });
+
+describe('Intl objects are shared (eslint.config.mjs)', () => {
+  const fires = async (code: string, filePath: string): Promise<boolean> => {
+    const [result] = await eslint.lintText(`${code}\n`, { filePath });
+    return result.messages.some((m) => m.ruleId === 'no-restricted-syntax');
+  };
+
+  it('refuses localeCompare with options, and allows it without', async () => {
+    expect(await fires(`export const by = (a: string, b: string) => a.localeCompare(b, 'en', { numeric: true });`, 'lib/x.ts')).toBe(true);
+    expect(await fires(`export const by = (a: string, b: string) => a.localeCompare(b, 'en');`, 'lib/x.ts')).toBe(false);
+  });
+
+  it('refuses an Intl object made per call, and allows one of the module or kept from the first call', async () => {
+    expect(await fires(`export const day = (at: Date) => new Intl.DateTimeFormat('en-US').format(at);`, 'components/x/y.ts')).toBe(true);
+    expect(await fires(`export function day(at: Date) { const f = new Intl.DateTimeFormat('en-US'); return f.format(at); }`, 'app/x/page.tsx')).toBe(true);
+    expect(await fires(`const DAY = new Intl.DateTimeFormat('en-US');\nexport const day = (at: Date) => DAY.format(at);`, 'lib/x.ts')).toBe(false);
+    expect(await fires(`let f: Intl.DateTimeFormat | undefined;\nexport const day = (at: Date) => (f ??= new Intl.DateTimeFormat('en-US')).format(at);`, 'lib/x.ts')).toBe(false);
+  });
+});

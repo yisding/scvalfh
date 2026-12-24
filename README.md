@@ -2266,6 +2266,16 @@ rewrites `tsconfig.json` when it is off. **A new data JSON import needs a sideca
 existing one. `tests/json-sidecars.test.ts` fails when one is missing, because the typecheck itself
 would pass, only slower and heavier.
 
+**Build memory.** A build is one main process and up to three that render pages, and each of them loads the season's data,
+so whatever loading it leaves behind counts four times. Two rules keep that small, and tests/build-memory.test.ts and
+eslint.config.mjs hold them. An `Intl` formatter or collator is made once and shared: each holds some 30 KB outside the
+JavaScript heap, where the garbage collector does not count it, and one per call came to 200 MB a process. And
+`next.config.ts`, which every one of those processes loads, imports no data: the redirects, which need the games and the
+teams, are printed by a short process of their own (`scripts/print-redirects.ts`). Measured on 2026-12-24 with volleyball,
+the largest site, on four cores, all processes together at the highest moment: `next build` went from 5.6 GB to 4.2 GB
+and the Worker build from 6.9 GB to 4.5 GB, with the same output. Cloudflare's build machines have
+[8 GB](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/).
+
 Imports are relative everywhere (`app/`, `components/`, `lib/`, `scripts/`, `tests/`), never the
 `@/` alias that `tsconfig.json` declares: Vitest has no path alias (`vitest.config.mts`), and the
 tests import pages, view builders and route modules directly (tests/ui/schedule-view.test.ts renders
