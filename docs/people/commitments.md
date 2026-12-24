@@ -15,7 +15,7 @@ conference and its page on the college's athletics site: a college's teams can s
 divisions and conferences), and the pages each fact was read from; the file holds only colleges and
 programs somebody committed to.
 
-The rules are the clubs' (see "Clubs"): the same linking rule (the page names the player and the
+The rules are the clubs' (see [Clubs](clubs.md#clubs)): the same linking rule (the page names the player and the
 college in the context of one sport, and either the high school, or a class year that agrees with the
 roster grade plus a location in the school's half of the state), the same privacy posture (only tracked varsity
 rows, by the roster's spelling; quotes and bases kept, never rendered, and `pnpm assert:copy` fails
@@ -75,7 +75,7 @@ longer fails when something under `app/` or `src/site/` names the files. Last se
 They follow `data/commitments.json`'s rules ("College commitments") and reuse its source, college and program shapes
 (`src/ingest/player-registry/prior-commits-schema.ts`), with these differences:
 
-- A commitment names its player by the registry's `playerId` ("The player registry"), with MaxPreps' `careerId`
+- A commitment names its player by the registry's `playerId` ([The player registry](registry.md#the-player-registry)), with MaxPreps' `careerId`
   checked against it, because these players are last season's rows, not this season's roster rows. `grade` is
   the 2025-26 grade (10 or 11). A player the registry has never seen is named instead by `careerId` and
   `seasonRoster` (the team's MaxPreps `…/25-26/roster/` page).

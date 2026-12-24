@@ -109,7 +109,7 @@ All of these are bold entries in [research/soccer-and-basketball.md](research/so
 
 | Cited as | Now |
 |---|---|
-| "Club volleyball on the volleyball build" | [design/club-season-plan.md](design/club-season-plan.md) |
+| "Club volleyball on the volleyball build", and "Events" in it | [design/club-season-plan.md](design/club-season-plan.md) |
 
 ### Section numbers of documents that were never in this repository
 

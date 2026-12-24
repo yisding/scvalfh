@@ -1,6 +1,6 @@
 # Girls soccer
 
-One sport per build (docs/MULTI-SPORT.md). `SCVAL_SPORT` picks it: unset (or `field-hockey`) builds this
+One sport per build ([why](one-build-per-sport.md)). `SCVAL_SPORT` picks it: unset (or `field-hockey`) builds this
 site; `soccer` builds the girls soccer site (SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL) from `data/soccer/`. Every command takes it:
 
 ```bash
@@ -19,9 +19,8 @@ What the soccer build has: SCVAL's two divisions from the official 2026-27 girls
 `data/soccer/official/scval-2026.json`), the SCVAL Soccer By-Laws' 3-1-0 points, head-to-head tiebreak and
 CCS ladder (De Anza 1-3 and El Camino 1 are automatic), standings, schedules, scores, team and game pages,
 leaders, JV, /playoffs and /history/2025-26 (SCVAL's 2025-26 final standings, varsity and JV, and all-league
-teams, from SCVAL's own PDFs, and the WCAL's and the WBAL's from theirs; see "Last season's standings in the soccer
-and basketball builds" and "WCAL and WBAL last season"), and, since 2026-11-21, /clubs, /clubs/[slug], /commits
-and /recruiting ("Girls soccer and boys basketball: recruiting"). What it leaves out: /club-calendar, the VNN
+teams, from SCVAL's own PDFs, and the WCAL's and the WBAL's from theirs; see [Last season's standings in the soccer and basketball builds](../history.md#last-seasons-standings-in-the-soccer-and-basketball-builds) and [WCAL and WBAL last season](../history.md#wcal-and-wbal-last-season)), and, since 2026-11-21, /clubs, /clubs/[slug], /commits
+and /recruiting ([Girls soccer and boys basketball: recruiting](../research/soccer-and-basketball.md#girls-soccer-and-boys-basketball-recruiting)). What it leaves out: /club-calendar, the VNN
 calendars and the region toggle. It reads si.com's girls soccer pages as field hockey reads its own: the scores
 cross-check MaxPreps' and backfill a missing one under the same rules, except that a MaxPreps 0-0 is never
 replaced (a draw is a real soccer result; `SPORT.sblive.replacesZeroZeroTies`), and each school's si.com JV team
@@ -58,7 +57,7 @@ aside), and the field hockey tests, golden files and asserts pass as they were.
   (`highSeedHostsThrough`), and MaxPreps' tournament (`tournament`, `bracketUrl`). Those fields are nullable
   in `CcsConfig`, the snapshot schema and every reader.
 - **Data.** Under `data/soccer/`: the snapshot, JV, rosters, player stats and last season's games come
-  from the usual fetchers (README, "Girls soccer"); the official fixtures are transcribed; the 2025-26
+  from the usual fetchers ([Girls soccer](#girls-soccer)); the official fixtures are transcribed; the 2025-26
   archive (`history-2025-26.json`) is built by `scripts/season/build-history.ts` from SCVAL's standings
   PDF and a hand transcription of its all-league PDFs (`official/scval-all-league-2025-26.json`), and BVAL's
   standings sheet (added 2026-11-16), and
@@ -73,12 +72,12 @@ aside), and the field hockey tests, golden files and asserts pass as they were.
 
 Not done yet, for the owner to decide or schedule:
 
-- **Deploy.** The soccer site is a second Vercel project on soccer.ncfh.net (README, "Deploy notes"):
+- **Deploy.** The soccer site is a second Vercel project on soccer.ncfh.net ([Deploy notes](../deployment.md#building-and-deploying)):
   `SCVAL_SPORT=soccer`, its own `SITE_URL`, and `scripts/vercel-ignore-build.sh` as each project's Ignored
   Build Step. `update-data-soccer.yml` refreshes `data/soccer/` Nov–Mar, and ci's `soccer` job builds and
   asserts it. Each sport also has its own Cloudflare Worker (`cloudflare.config.ts` names it from
   `SCVAL_SPORT`: `scvalfh`, `scvalfh-soccer`, `scvalfh-basketball`), built and deployed by Cloudflare Workers
-  Builds on every push to `main` (README, "Cloudflare Workers"), and ci's `soccer` and `basketball` jobs build
+  Builds on every push to `main` ([Cloudflare Workers](../deployment.md#cloudflare-workers)), and ci's `soccer` and `basketball` jobs build
   and package it. Not done: the
   smoke and axe passes on the soccer build (`scripts/checks/smoke-server.sh` and `scripts/checks/a11y-axe.mjs` name field
   hockey's leagues and regions).

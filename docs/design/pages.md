@@ -10,7 +10,7 @@
 | `/standings` | "Where do we stand?" Both divisions, De Anza first, `#de-anza` / `#el-camino` anchors | static | — |
 | `/schedule` | "What's the whole season look like?" All ~174 contests, date-grouped | static shell + client filters | — |
 | `/scores/[date]` | "What were Tuesday's scores?" One day's slate | static, `generateStaticParams` over every date with a contest (~50) | `date` = `YYYY-MM-DD` |
-| `/game/[id]` | "What was the final, and can I send it to the group chat?" | static, `generateStaticParams` over all 174 games | `id` = the game's slug (`2026-10-06-santa-catalina-at-greenfield`: README, "Game URLs"); every URL it had before redirects to it |
+| `/game/[id]` | "What was the final, and can I send it to the group chat?" | static, `generateStaticParams` over all 174 games | `id` = the game's slug (`2026-10-06-santa-catalina-at-greenfield`: [Game URLs](../routes.md#game-urls)); every URL it had before redirects to it |
 | `/teams` | "Find my school." 16 monogram tiles by division | static | — |
 | `/teams/[slug]` | "How is *my* team doing?" | static, `generateStaticParams` over 16 | `slug` = `homestead`, `los-gatos`, … |
 | `/playoffs` | "Are we in, and who do we play?" Two modes on `snapshot.playoffs.seededAt` | static | — |

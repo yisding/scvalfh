@@ -50,7 +50,7 @@
   Sheet, readable as CSV without a login). The owner pasted 2026's sheet into `SDS_BRACKET_SHEET_URL`
   (`src/catalog/leagues/config/sections.ts`, which `bracketSheetUrl` in `sdsPostseason`, `src/catalog/leagues/config/field-hockey/sds.ts`, reads)
   and transcribed the placed teams and round dates into `data/field-hockey/sds-brackets-2026.json` on 2026-11-03, from which the
-  site draws the Section's brackets (see "Postseason bracket files"). Nothing reads the sheet itself
+  site draws the Section's brackets (see [Postseason bracket files](operations/curated-files.md#postseason-bracket-files)). Nothing reads the sheet itself
   (docs.google.com has never been read from Actions), so the drawing is only
   as current as the file: a later change to the sheet does not show until the file is edited, and the schema
   cannot tell two teams typed into each other's places. Results come from MaxPreps, so a game it lacks leaves its
@@ -89,7 +89,7 @@
   Nov 7 are tagged by that date window even without the bracket fields (cross-league rounds included). No feed
   carries a seed and no published MaxPreps bracket page has been captured to parse, so the seeds come only from
   `data/field-hockey/ccs-bracket-2026.json`, which the owner filled on 2026-11-03 from MaxPreps' tournament page (see
-  "Postseason bracket files"); a later change to that page shows only once the file is edited. Without the file
+  [Postseason bracket files](operations/curated-files.md#postseason-bracket-files)); a later change to that page shows only once the file is edited. Without the file
   the bracket draws the games MaxPreps lists, unseeded, and a division the feed does not name is drawn without a
   division label. The
   page never promises a same-evening bracket: the data refresh runs twice a day, observed 3-6 hours late, so it
@@ -187,7 +187,7 @@
   are thin where coaches do not enter them (on 2026-10-05 MaxPreps had no score for any past BVAL or
   PCAL JV league game; si.com fills part of PCAL's), JV rosters are on MaxPreps for 11 schools and JV
   stats for 4, neither of which the site shows, and nothing says authoritatively which schools field a
-  JV team (York, PCAL's JV-only member, appears only as an opponent). See "JV games".
+  JV team (York, PCAL's JV-only member, appears only as an opponent). See [JV games](jv-and-freshman.md#jv-games).
 - **The header wordmark is NorCal again, and its 2026-10-04 measurements apply.** The site name,
   wordmark, home h1 and manifest stay NorCal (owner decision, 2026-10-06; DESIGN §24.1), so the widths
   measured in Chromium on 2026-10-04 and recorded in `src/site/shell/SiteHeader.tsx` stand ("NorCal HS FH" 115 px with its padding below 1280 px, the full wordmark 193 px from

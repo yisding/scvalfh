@@ -51,7 +51,7 @@ what was looked at. What a team with no MaxPreps players may say about other sou
 per team (`otherRosters`: `none`, `partial` with what the source lists and a link, as for Marin
 Academy's first-name-and-initial list, or `listed`: a source's whole current varsity list, transcribed as
 written (a name and position, and a number, grade, height or captain's mark where the list gives one), which is the
-team's roster while MaxPreps lists nobody, shown under its own note and link ("The rosters the pages read", below), as for
+team's roster while MaxPreps lists nobody, shown under its own note and link ([The rosters the pages read](#rosters)), as for
 Marina's athletics site and Newport Harbor's team site since 2026-11-26, and since 2026-11-28 Serra's boys basketball
 and Sacred Heart Cathedral's, Hillsdale's and Scotts Valley's girls soccer, and since 2026-12-05 Saint Francis' girls
 soccer, from the roster graphic its team Instagram posted (21 players with positions; the post's numbers and grades are
@@ -65,8 +65,7 @@ volleyball by the same rule (owner's word that day; 15 players, classes of 2027 
 club rosters, now carry their club ties and the club-person records they had are theirs), and since 2026-12-18 St. Ignatius' girls
 soccer, from the team's own SportsRecruits page (owner's word that day: build a roster where 10 or more players are
 found with high probability; 15 returning varsity players with class years read as grades, each confirmed on her own
-profile and on the school's 2025-26 roster; see the 2026-12-18 entry under "Girls soccer and boys basketball:
-recruiting"), and since 2026-12-19 Sacred Heart Prep's and Aptos' girls soccer, lists this site put together
+profile and on the school's 2025-26 roster; see the 2026-12-18 entry under [Girls soccer and boys basketball: recruiting](../research/soccer-and-basketball.md#girls-soccer-and-boys-basketball-recruiting)), and since 2026-12-19 Sacred Heart Prep's and Aptos' girls soccer, lists this site put together
 (`assembledHere`; owner's decisions that day: ten players at SHP and fifteen at Aptos whom game stories, the school
 paper, last season's roster and the players' own pages place on the team; its summary says on the page that the list
 is put together and why; same entry), and since 2026-12-22 Notre Dame Belmont's, Christopher's, Westmont's and The
@@ -88,8 +87,7 @@ way, under the player's `conflicts`. A person can say otherwise in three ways, e
 2026-11-21 a grade conflict may be marked `rosterBehind`: the cited page shows that MaxPreps' roster still carries
 last season's grade, so `other` is exactly `kept` + 1 (one such conflict a player, on a grade MaxPreps shows). Since
 2026-12-05 the roster shows the corrected grade, marked †, and prints MaxPreps' own beside the row as the
-disagreement; a class year a profile, club-tie or commitment source states may be either grade's ("Girls soccer and
-boys basketball: recruiting"). Since 2026-12-05 a conflict on any field may be marked `preferred`, with a `note`
+disagreement; a class year a profile, club-tie or commitment source states may be either grade's ([Girls soccer and boys basketball: recruiting](../research/soccer-and-basketball.md#girls-soccer-and-boys-basketball-recruiting)). Since 2026-12-05 a conflict on any field may be marked `preferred`, with a `note`
 saying why the cited page is the right one: the roster shows the page's value and prints the list's own as the
 disagreement, for as long as MaxPreps shows the value it was marked against (`kept`); once MaxPreps changes it the
 mark lapses, the list's value shows again and `pnpm roster-drift` says a person should re-read it. And a team may

@@ -54,7 +54,7 @@ where the source marks a winner in a competition that cannot end level.
 
 `src/domain/results/result.ts` decides it from every source's score and flags, and from our own cited corrections in
 `src/domain/corrections/`. Every source is wrong now and then, so they are weighed: a score that is not MaxPreps' is
-published when two others agree on it and nothing supports MaxPreps'. LEAGUE-RULES.md, "How a game's result is read", has
+published when two others agree on it and nothing supports MaxPreps'. LEAGUE-RULES.md, [How a game's result is read](LEAGUE-RULES.md#how-a-games-result-is-read-overtime-shootouts-and-level-scores), has
 every case, in all the sports. When si.com's score may stand in for MaxPreps' is in
 [pipeline.md](pipeline.md#maxpreps-and-sicom).
 

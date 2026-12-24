@@ -183,10 +183,10 @@ PlayerProfileSchema, at most one per platform and sport, never a MaxPreps page).
 year against, a page is linked only when it names the player and the school; the 2026-11-26 sweep linked 15 for
 13 of the 40 (rosters-enrichment.json, its last file note). A listed player's club tie is a membership like any
 other (§1.1j2, "Listed players' ties"): Anna Schwab and Kate Shepherd, both VCRD. Since 2026-12-05 a `listed` list is
-the team's roster while MaxPreps lists nobody (its *list of record*: README, "The rosters the pages read"), each
+the team's roster while MaxPreps lists nobody (its *list of record*: [The rosters the pages read](../people/rosters.md#rosters)), each
 player an ordinary roster row, and a listed player may carry the number, grade, height and captain's mark her list
 gives. A person may also name the school's list as a team's list of record while MaxPreps does list the team
-(`listOfRecord`, with its `basis`), where MaxPreps' roster is the worse one; no field hockey team has it (README, "The rosters the pages read", names the
+(`listOfRecord`, with its `basis`), where MaxPreps' roster is the worse one; no field hockey team has it ([The rosters the pages read](../people/rosters.md#rosters), names the
 four in the other builds). The
 coaches and sources found for such a team still show under its empty state. Where a coach left
 MaxPreps blank, the school's own public roster often is not. A one-off sweep on 2026-10-02 (16
@@ -888,7 +888,7 @@ one, and the 2026-11-14 build's HTML and RSC payloads contain none.)
   (since 2026-12-05) is the rosters the pages read: each team's varsity and JV squad, read from a list of record
   (MaxPreps where it lists anyone, else the school's list; for JV the fuller list; or the one a person names in the
   overlay's `listOfRecord`), every row named by its person, with the other sources' fills and disagreements
-  (README, "The rosters the pages read"). `data/<sport>/player-index.json` is what the pages show of those people's
+  ([The rosters the pages read](../people/rosters.md#rosters)). `data/<sport>/player-index.json` is what the pages show of those people's
   recruiting pages, and the people something is filed under whom no roster lists any more. The loaders find people
   through them, and both are held to be what a build writes (`tests/ingest/player-registry/players-registry.test.ts`). The build also keeps
   the person-filed files keyed: an id it retires (two records found to be one person) is rewritten to the one

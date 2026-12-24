@@ -7,7 +7,7 @@ leagues ECNL runs: ECNL Girls Northern Cal and the ECNL Regional League's two co
 Premier's) and Golden State (the second teams of the 12 ECNL Northern Cal clubs), the GU14 through GU18/19 age
 groups; and, kept by hand since 2026-11-25, the Girls Academy teams U14 through U19 of the eight clubs in GA's
 Northwest conference (league `ga`, below). It is there so that a high school roster can be compared with the club
-rosters the day a school posts it, without reading the leagues' pages again. The other recruiting builds keep one too since 2026-11-27 ("Club rosters in the other sports", below). ECNL's three leagues, read on
+rosters the day a school posts it, without reading the leagues' pages again. The other recruiting builds keep one too since 2026-11-27 ([Club rosters in the other sports](#club-rosters-in-the-other-sports)). ECNL's three leagues, read on
 2026-11-24: **256 teams of 55 clubs, 4,421 players** (60 ECNL teams of 12 clubs, 139 NorCal Regional League teams of
 43, 57 Golden State teams of the 12 ECNL clubs); Golden State was added that day, the other two leagues first read on
 2026-11-22. Girls Academy, read on 2026-11-25: **38 teams of 8 clubs, 440 rows**; NorCal Premier's N1 and Fall leagues, read the same day for fifteen clubs: **46 teams, 198 rows** (below); Almaden FC's GA teams on Hudl, read on 2026-11-26: **5 teams, 87 rows**, which replace the club's GotSport GA rosters in the comparison, and OV Toros FC's N1 and Fall League teams the same day: **6 teams, 43 rows** (below); Monterey Surf's three N1 teams, also read on 2026-11-26: **3 teams, 38 rows** (below); and, the same day, the N1 and Fall League teams of 23 more clubs with a record and of five clubs given one: **90 teams, 214 rows** (below). In all 444 teams, 5,441 players.
@@ -94,7 +94,7 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
 
 ## Club rosters in the other sports
 
-Girls soccer's kept copy of its leagues' club rosters ("Girls soccer: club rosters", above) has one for each of the
+Girls soccer's kept copy of its leagues' club rosters ([Girls soccer: club rosters](#girls-soccer-club-rosters)) has one for each of the
 other three recruiting builds since 2026-11-27, in the same file shape (`ClubRostersFileSchema`,
 `src/ingest/club-rosters/club-rosters.ts`) under each sport's data directory, compared with the high school rosters by the same
 script and the same league-roster rule. Each is a kept copy for comparison only: **never rendered, imported by nothing
@@ -113,7 +113,7 @@ pnpm moved-club-ties:volleyball         # the ties whose cited TM2Sign roster no
 pnpm club-rosters-changed <a> <b>       # whether a refetched copy differs from the committed one beyond its dates
 ```
 
-Volleyball's is on a weekly cron from December 15 to the end of February ("The weekly volleyball roster check", above);
+Volleyball's is on a weekly cron from December 15 to the end of February ([The weekly volleyball roster check](../operations/runbook.md#the-weekly-volleyball-roster-check));
 the other two are not: run one when its club season turns over (basketball in the spring) and compare again after a
 school's roster changes. Each fetch carries `clubSlugs` (a source's club → its `clubs.json` record, kept by hand) over
 from the file it replaces; volleyball's keeps only the entries for clubs the new copy holds, and prints the ones it drops
@@ -131,7 +131,7 @@ player; a teammate with her surname and a nickname-form first name is never take
 not have it: a row the fetch's read-once rule leaves unread, a team that never listed anyone, a tie added by hand to an
 address not in the copy), *club differs* (its team is another club's now, or a club the copy does not map) and *team
 differs* (the team's name or age group is not the one the tie's quote gives). A roster the source emptied, or dropped from
-the league, is not a finding: the fetch carries it forward ("An emptied roster is carried forward", above), the copy still
+the league, is not a finding: the fetch carries it forward ([An emptied roster is carried forward](#club-rosters-in-the-other-sports)), the copy still
 lists her, and the tie stands (owner decision, 2026-12-12). The report has three sections: the current ties' findings, the
 rows a person acts on, each with the player, her school, the tie's club and club team, the cited roster, what is wrong, and
 the team of her club (else of the league, by her exact name) the copy lists her on now; the findings of ties that are not

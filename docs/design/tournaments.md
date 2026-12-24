@@ -6,8 +6,7 @@ The high school season ends in November; the club season runs from December to J
 gained one page for it: `/club-calendar`, the tournaments, league days and national events Northern
 California club teams play in, from the build's `data/<sport>/club-events.json`: field hockey's (research by hand
 on 2026-11-13, read from the organizers' own pages; `docs/DATA-SOURCES.md` §1.9) and, since 2026-12-06,
-volleyball's (the NCVA's girls' events, read from ncva.com and TM2Sign's public events list; §1.18; README "Club
-calendar"). Nothing refreshes either. Everything in §1-§32 still stands.
+volleyball's (the NCVA's girls' events, read from ncva.com and TM2Sign's public events list; §1.18; [Club calendar](../club-calendar.md#the-club-calendar)). Nothing refreshes either. Everything in §1-§32 still stands.
 
 ### 34.1 Where it fits, and why
 

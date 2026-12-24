@@ -14,8 +14,8 @@ tests; its `SEASON_START` and `SEASON_END` are held to the sections' windows by
 (`inSeasonWindow` in `src/ingest/pipeline/steps/window-step.ts`, over the sections' season windows in
 `src/catalog/leagues/config/sections.ts`; `fetch-player-stats` imports the same function): a run outside it exits without
 writing anything. Right after `fetch-data` it runs `pnpm fetch-player-stats` (all 102 teams; see
-"Player stats" below) and then `pnpm fetch-jv` (see "JV games" below), each allowed to fail without
-stopping the run. It runs the refresh tests (`tests/refresh`; see "Tests") against what it just wrote; if they fail, it tests
+[Player stats](../people/player-stats.md#player-stats)) and then `pnpm fetch-jv` (see [JV games](../jv-and-freshman.md#jv-games)), each allowed to fail without
+stopping the run. It runs the refresh tests (`tests/refresh`; see [Tests](../development.md#tests)) against what it just wrote; if they fail, it tests
 again without this run's `data/field-hockey/jv.json`, then (keeping the new JV file) without this run's
 `data/field-hockey/player-stats.json`, and only then without either, so a JV or stats file the tests refuse never
 blocks the snapshot commit and never costs the other file's refresh (the job Summary says when a file
@@ -39,7 +39,7 @@ For this to work on a deployed copy of this repo:
 2. Under **Settings → Actions → General → Workflow permissions**, select **"Read and write
    permissions"** (the job needs `contents: write` to commit the refreshed snapshot back to the
    branch — already declared in the workflow, but the repo-level default must allow it).
-3. Connect your host (see "Deploy notes") to redeploy automatically on push to `main` — most
+3. Connect your host (see [Deploy notes](../deployment.md#building-and-deploying)) to redeploy automatically on push to `main` — most
    static hosts do this without any extra configuration once the repo is linked.
 
 ## The festival refresh
@@ -92,7 +92,7 @@ hour after the day's last (DESIGN §54.5).
 
 ## The weekly volleyball roster check
 
-`.github/workflows/update-club-rosters-volleyball.yml` (2026-12-12; docs/MULTI-SPORT.md, club volleyball, item 2b) re-reads
+`.github/workflows/update-club-rosters-volleyball.yml` (2026-12-12; [the plan](../design/club-season-plan.md), item 2b) re-reads
 the NCVA Girls Power League's rosters while the 2027 league's fill, and tells a person what the new copy turned up. It runs
 Tuesdays at 10:23 UTC (2:23 AM Pacific): December 15, 22 and 29 and every Tuesday of January and February, 11 runs from
 Dec 15 2026 to Feb 23 2027, and no other month in any year (the lines carry no year, so a later winter fires the same
@@ -209,7 +209,7 @@ reads it, so the site it builds is the one already live.
 
 ## The NCVA league refresh
 
-`.github/workflows/update-data-ncva.yml` (2026-12-12; docs/MULTI-SPORT.md, club volleyball, item 8; DESIGN §42) keeps the
+`.github/workflows/update-data-ncva.yml` (2026-12-12; [the plan](../design/club-season-plan.md), item 8; DESIGN §42) keeps the
 volleyball build's club season current: twice a day it reads the 2027 NCVA Girls Power League (TM2Sign event 2585,
 Jan 9 – May 23, 2027) whole with `pnpm fetch-ncva`, and commits `data/volleyball/ncva-<key>-<season>.json` (`ncva-power-league-2026-27.json` for this one) only
 when a fact of the file changed (`ncvaContentKey`: everything the file holds but the read's time, so a fact no page shows,
@@ -339,7 +339,7 @@ worst) makes that run's rebase conflict: the run pushes nothing, says so in its 
 retry; the hand-made file stands and the next run reads the source again on top of it.
 
 **Turning the season over.** For the 2028 league: a new `current` entry in the registry (and the 2027 one becomes
-`archive` when the build rolls, "Rolling a build to a new season"), and `NCVA_READ_BEFORE` in the workflow moved to the
+`archive` when the build rolls, [Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season)), and `NCVA_READ_BEFORE` in the workflow moved to the
 day after the new league's last day. Once the 2027 entry is `archive`, neither the workflow nor a plain `pnpm fetch-ncva`
 reads it again (both read only `current` entries): its file under the archive's name is fetched by name, `pnpm
 fetch-ncva --event power-league --season archive`, and the plain `pnpm fetch-ncva` reads the new current event. Rewrite the NCVA block of `tests/operations/workflows.test.ts` with them: it hard-codes the 2027
@@ -371,7 +371,7 @@ Flags on `fetch-data` (`pnpm fetch-data --help` prints them, as does the header 
 
 | Flag | Effect |
 |---|---|
-| `--fixtures <dir>` | run entirely offline against a manifest-driven corpus (see "Corpus and capture") |
+| `--fixtures <dir>` | run entirely offline against a manifest-driven corpus (see [Corpus and capture](curated-files.md#corpus-and-capture)) |
 | `--variant <dir>` | with `--fixtures`, overlay a variant corpus on top (repeatable) |
 | `--capture <dir>` | live run that also records every response into a new corpus at `<dir>` |
 | `--leagues scval,bval` | fetch only these leagues; the others are carried from the previous snapshot, frozen |

@@ -13,7 +13,7 @@ choice, and without JavaScript both regions show, NorCal first. Every California
 a 2026 varsity game on MaxPreps (2026-10-06) is covered; other teams appear only as opponents (this is the site's scope
 note, `SITE_SCOPE_NOTE` in `src/site/metadata/site.ts`). A static Next.js site rebuilt from one JSON
 snapshot, refreshed twice a day in season by a scheduled GitHub Actions job. The same source also
-builds and serves on vinext (Vite), on Node and as a Cloudflare Worker; see "Deploy notes".
+builds and serves on vinext (Vite), on Node and as a Cloudflare Worker; see [Deploy notes](deployment.md#building-and-deploying).
 
 **Girls soccer (every CCS league: SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL; two CCS independents; and the San Francisco Section's AAA, 2026-27).** The same code builds
 a second site, NorCal High School Girls Soccer, when `SCVAL_SPORT=soccer` is set: the SCVAL's 15 girls soccer teams (De
@@ -21,13 +21,11 @@ Anza 7, El Camino 8), the BVAL's 26 (Mt. Hamilton 8, Santa Teresa 8, West Valley
 (Foothill 7, Skyline 6), the PAL's 16 (Bay 7, Ocean 9), the SCCAL's 6, the PCAL's 27 (Gabilan 7, Mission 7, Cypress 6,
 Santa Lucia 7), the PSAL's 14 (Bay 7, Central 7), the AAA's 13 (Division I 6, Division II 7) and two CCS independents,
 Oakwood and Luis Valdez Leadership Academy, 138 teams, winter 2026-27, from the data under `data/soccer/`. The
-WCAL and the WBAL were added on 2026-11-14 (see "WCAL and WBAL in the soccer build"), the PAL and the SCCAL on
-2026-11-21 (see "PAL and SCCAL in the winter builds"), the PCAL and the PSAL on 2026-11-25 (see "PCAL and PSAL in the
-winter builds"), the AAA on 2026-12-07 (see "AAA and CCS independents in the winter builds"), the two independents on
-2026-12-15 (see "CCS independents in the soccer build"). It has the recruiting
+WCAL and the WBAL were added on 2026-11-14 (see [WCAL and WBAL in the soccer build](#wcal-and-wbal-in-the-soccer-build)), the PAL and the SCCAL on
+2026-11-21 (see [PAL and SCCAL in the winter builds](#pal-and-sccal-in-the-winter-builds)), the PCAL and the PSAL on 2026-11-25 (see [PCAL and PSAL in the winter builds](#pcal-and-psal-in-the-winter-builds)), the AAA on 2026-12-07 (see [AAA and CCS independents in the winter builds](#aaa-and-ccs-independents-in-the-winter-builds)), the two independents on
+2026-12-15 (see [CCS independents in the soccer build](#ccs-independents-in-the-soccer-build)). It has the recruiting
 pages too (/clubs, /commits, /recruiting), from research
-of 2026-11-21. See "Girls soccer" and "Girls soccer and boys basketball: recruiting" under "Local development" and
-docs/MULTI-SPORT.md.
+of 2026-11-21. See [Girls soccer](sports/soccer.md#girls-soccer) and [Girls soccer and boys basketball: recruiting](research/soccer-and-basketball.md#girls-soccer-and-boys-basketball-recruiting).
 
 **Boys basketball (every CCS league: SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL; the CCS independents; and the San Francisco Section's AAA, 2026-27).** The same code
 builds a third site, NorCal High School Boys Basketball, when `SCVAL_SPORT=basketball` is set: the SCVAL's 15 boys
@@ -37,24 +35,23 @@ Valley 7), the WCAL's 8, the WBAL's 8, the PAL's 16 (Bay 8, Ocean 8), the SCCAL'
 2 7) and the eight CCS independents, 158 teams, winter 2026-27, from the
 data under `data/basketball/`, with tables ordered on the league record and a JV schedule read from SCVAL's and BVAL's
 own documents. BVAL was added to both winter builds on 2026-11-13 so the ratings count SCVAL's many non-league games
-against BVAL schools (see "BVAL in the winter builds"); the WCAL, the WBAL, the PAL and the SCCAL on 2026-11-21 (see
-"PAL and SCCAL in the winter builds"); the PCAL and the PSAL on 2026-11-25 (see "PCAL and PSAL in the winter builds");
-the AAA and the CCS independents on 2026-12-07 (see "AAA and CCS independents in the winter builds"). It has the
+against BVAL schools (see [BVAL in the winter builds](#bval-in-the-winter-builds)); the WCAL, the WBAL, the PAL and the SCCAL on 2026-11-21 (see
+[PAL and SCCAL in the winter builds](#pal-and-sccal-in-the-winter-builds)); the PCAL and the PSAL on 2026-11-25 (see [PCAL and PSAL in the winter builds](#pcal-and-psal-in-the-winter-builds));
+the AAA and the CCS independents on 2026-12-07 (see [AAA and CCS independents in the winter builds](#aaa-and-ccs-independents-in-the-winter-builds)). It has the
 recruiting pages too (/clubs, /commits, /recruiting), from research of 2026-11-21. See
-"Boys basketball" and "Girls soccer and boys basketball: recruiting" under "Local development" and docs/MULTI-SPORT.md.
+[Boys basketball](sports/basketball.md#boys-basketball) and [Girls soccer and boys basketball: recruiting](research/soccer-and-basketball.md#girls-soccer-and-boys-basketball-recruiting).
 
 **Girls volleyball (every CCS league, the CCS independents and the AAA, 2026).** The same code builds a fourth site, NorCal High School Girls
 Volleyball, when `SCVAL_SPORT=volleyball` is set: the SCVAL's 15 girls volleyball teams (De Anza 7, El Camino 8),
 the BVAL's 26 (Mt. Hamilton 6, Santa Teresa 6, Almaden Valley 6, West Valley 8), the WCAL's 6 and the WBAL's 13
-(Foothill 7, Skyline 6; both leagues added 2026-11-14, see "WCAL and WBAL in the volleyball build"); and since
+(Foothill 7, Skyline 6; both leagues added 2026-11-14, see [WCAL and WBAL in the volleyball build](#wcal-and-wbal-in-the-volleyball-build)); and since
 2026-12-13 the PAL's 16, the SCCAL's 7, the PCAL's 31, the PSAL's 24, the AAA's 13 and the CCS independents' 9 (see
-"The rest of the CCS and the AAA in the volleyball build"), 160 teams, fall 2026, from the data
+[The rest of the CCS and the AAA in the volleyball build](#the-rest-of-the-ccs-and-the-aaa-in-the-volleyball-build)), 160 teams, fall 2026, from the data
 under `data/volleyball/`, with a match's score read as its sets won, tables ordered on the league record and
 player stats per set. Its /playoffs draws one bracket per division, read whole from MaxPreps' tournament pages
 (`playoffs.brackets`): every CIF State division (its NorCal regional, then the state final), then every CCS
-division, the Open Division and Divisions 1-5 (see "Every CCS division and NorCal regional"). It has field hockey's recruiting pages too (/clubs,
-/commits, /recruiting), from research of 2026-11-13 and 2026-11-14 (commitments again on 2026-11-22; the 100 teams added on 2026-12-13 the same day). See "Girls volleyball" and "Girls volleyball: recruiting"
-under "Local development" and docs/MULTI-SPORT.md.
+division, the Open Division and Divisions 1-5 (see [Every CCS division and NorCal regional](history.md#every-ccs-division-and-norcal-regional)). It has field hockey's recruiting pages too (/clubs,
+/commits, /recruiting), from research of 2026-11-13 and 2026-11-14 (commitments again on 2026-11-22; the 100 teams added on 2026-12-13 the same day). See [Girls volleyball](sports/volleyball.md#girls-volleyball) and [Girls volleyball: recruiting](research/volleyball.md#girls-volleyball-recruiting).
 
 **Middle school girls soccer: the Valley Athletic League (VAL, 2026-27).** The same code builds a fifth site, VAL Middle
 School Girls Soccer, when `SCVAL_SPORT=val-soccer` is set: the eleven middle schools of the Cupertino Union, Los Altos,
@@ -62,8 +59,7 @@ Mountain View Whisman and Sunnyvale school districts, winter 2026-27 (Dec 14 - F
 `data/val-soccer/`. It is the first build whose games do not come from MaxPreps, which carries none of these schools:
 its pipeline's primary source is the league's own site, valleyal.org (TeamSideline), whose 7th/8th grade schedule
 page is the site's tables, schedule and playoffs, and whose 6th/7th grade page is its second level, on the pages the
-high school sites use for JV. The site names no player. See "Middle school girls soccer: the VAL" under "Local
-development" and docs/MULTI-SPORT.md.
+high school sites use for JV. The site names no player. See [Middle school girls soccer: the VAL](sports/val-soccer.md#middle-school-girls-soccer-the-val).
 
 Unofficial. Not affiliated with SCVAL, BVAL, PCAL, MCAL, EAL, the Sunset, City, North County or Metro
 leagues, CIF-CCS, CIF-NCS, CIF-NS, CIF-SS, CIF-SDS, the San Diego Field Hockey Officials
@@ -126,7 +122,7 @@ the San Diego Section playoffs (Nov 2-14, Open 8,
 Division I 12, Division II 12) are placed by the Section from its power rankings, a designated league
 champion is guaranteed at least a play-in, and the site states that rule and never projects a seed; the
 owner transcribed the Section's published brackets into `data/field-hockey/sds-brackets-2026.json` on 2026-11-03, and the
-site draws them (see "Postseason bracket files").
+site draws them (see [Postseason bracket files](operations/curated-files.md#postseason-bracket-files)).
 The 2025-26 history covers SCVAL (official PDFs) and BVAL (official
 Google Sheet and all-league documents); PCAL, MCAL, EAL, the Sunset, City, North County and Metro are
 marked unavailable on the page, with the reason (we found no official 2025-26 final standings: PCAL's
@@ -259,8 +255,7 @@ between two members of one division inside its league play (`classification: 'me
   harvest only. si.com's team search adds El Camino and Jefferson (both sports) and Serra (basketball) to the
   statewide namesakes (`STATEWIDE_AMBIGUOUS` in `src/ingest/sources/sblive.ts`), which resolve by id alone.
 - **Last season**: /history/2025-26 has the PAL's 2025-26 standings (both sports) and the WCAL's and the WBAL's boys
-  basketball standings, varsity and JV, from each league's own documents (see "PAL, WCAL and WBAL last season in the
-  winter builds"). The SCCAL's card says it publishes no standings (`sccalNoStandings` in `scripts/season/build-history.ts`).
+  basketball standings, varsity and JV, from each league's own documents (see [PAL, WCAL and WBAL last season in the winter builds](history.md#pal-wcal-and-wbal-last-season-in-the-winter-builds)). The SCCAL's card says it publishes no standings (`sccalNoStandings` in `scripts/season/build-history.ts`).
 - **Snapshots written before a league was added** load through `addConfiguredLeagues`
   (`src/domain/snapshot/snapshot-migrate.ts`), which now also takes the CCS berth table afresh from config, so the first
   refresh after this change carries the previous snapshot instead of starting from nothing.
@@ -295,7 +290,7 @@ league's own schedule, which is not copied.
   that day; the missing ones are listed from the schedule. `rules.notFixtures` keeps MaxPreps' Dec 12 King City at
   North Salinas, a preseason game, from being taken for the Jan 22 fixture 41 days away. Santa Catalina (`CAT`) and
   York (`YOR`) are two Santa Lucia members with 12 games each; York's JV-only pairing with Santa Catalina is field
-  hockey's alone (see "JV games"), and soccer's old York JV addresses redirect to Santa Catalina's (`src/store/redirects/jv-games.ts`).
+  hockey's alone (see [JV games](jv-and-freshman.md#jv-games)), and soccer's old York JV addresses redirect to Santa Catalina's (`src/store/redirects/jv-games.ts`).
 - **PSAL** (`src/catalog/leagues/config/soccer/psal.ts, src/catalog/leagues/config/basketball/psal.ts`, `src/catalog/teams/registry/soccer/psal.ts, src/catalog/teams/registry/basketball/psal.ts`): small
   private and charter schools from Pacifica to San Jose, from the league's Google Sheets of 2026-27 schedules and its
   Constitution, both linked from sites.google.com/almaheights.org/psal. Girls soccer: Bay 7 and Central 7, Jan 6 to
@@ -382,7 +377,7 @@ its aliases never collide with San Jose's Lincoln.
   - not counted as a league.
 
   None has girls soccer. The soccer build's own CCS independents, two league schools with no girls soccer league,
-  came later (see "CCS independents in the soccer build").
+  came later (see [CCS independents in the soccer build](#ccs-independents-in-the-soccer-build)).
 - **si.com**: every new team's si.com team id and JV page (`src/domain/levels/jv-teams.ts`) were read 2026-12-07 through
   si.com's team search by name and city.
   - si.com has no team for Calvary Christian Academy or Chesterton Academy (`noSblive` in `tests/support/sblive-winter.ts`).
@@ -424,7 +419,7 @@ registry, and they meet each other twice (Nov 30, Dec 2).
 - **Hudl** (`data/soccer/hudl-teams.json`, 2026-12-15): neither has a girls soccer team there. Oakwood is Hudl's
   organization 79598, whose one team is a varsity basketball team. Luis Valdez is not on Hudl under its own name,
   "Luis Valdez Leadership Academy" or "LVLA".
-- **Recruiting** (2026-12-15, the rules of "Girls soccer and boys basketball: recruiting"). Luis Valdez has no
+- **Recruiting** (2026-12-15, the rules of [Girls soccer and boys basketball: recruiting](research/soccer-and-basketball.md#girls-soccer-and-boys-basketball-recruiting)). Luis Valdez has no
   MaxPreps roster yet, varsity or JV, so it had nobody to look up. For Oakwood's 16 varsity players the sweep read
   their MaxPreps career pages (twice), ran Hudl's athlete search by name, looked up NCSA by name (bare address and
   suffixes 1 and 2), and probed SportsRecruits (100 addresses) and PrepSoccer (16 addresses, all 404). Neither
@@ -447,7 +442,7 @@ registry, and they meet each other twice (Nov 30, Dec 2).
 ### WCAL and WBAL in the soccer build
 
 The soccer build also covers the West Catholic Athletic League and the West Bay Athletic League (owner request,
-2026-11-14); the basketball build has had them since 2026-11-21 (see "PAL and SCCAL in the winter builds"). The
+2026-11-14); the basketball build has had them since 2026-11-21 (see [PAL and SCCAL in the winter builds](#pal-and-sccal-in-the-winter-builds)). The
 soccer registry held 60 teams with them, 82 with the PAL and the SCCAL.
 
 - **WCAL** (`src/catalog/leagues/config/soccer/wcal.ts`, `src/catalog/teams/registry/soccer/wcal.ts`): six teams in one table, Archbishop
@@ -477,7 +472,7 @@ soccer registry held 60 teams with them, 82 with the PAL and the SCCAL.
 - **MaxPreps** keeps Presentation's girls soccer team in no league, so its West Bay Foothill table has six rows
   (`maxprepsMissing`); its WCAL and West Bay Skyline tables match the leagues'.
 - **Last season**: /history/2025-26 has both leagues' 2025-26 final standings and all-league teams, from their own
-  documents (transcribed 2026-11-16; see "WCAL and WBAL last season"). Until then both cards were marked
+  documents (transcribed 2026-11-16; see [WCAL and WBAL last season](history.md#wcal-and-wbal-last-season)). Until then both cards were marked
   unavailable; an earlier version of the WBAL card said the site kept no standings archive, which was wrong and
   was corrected the same day.
 - **Addresses** for the nineteen schools are MaxPreps' school fields (`src/catalog/schools/table`), and the fourteen
@@ -514,7 +509,7 @@ rules. The registry holds 60 teams.
   schools only; the round of 2026-11-14 searched the nineteen WCAL and WBAL schools by the same methods ("Girls
   volleyball: recruiting").
 - **Last season**: /history/2025-26 has both leagues' 2025 final standings and all-league teams, from their own
-  documents (transcribed 2026-11-16; see "WCAL and WBAL last season").
+  documents (transcribed 2026-11-16; see [WCAL and WBAL last season](history.md#wcal-and-wbal-last-season)).
 - **The test corpus** (`tests/fixtures/corpus/volleyball-2026-11-14/`) was recaptured on 2026-11-14 with all four
   leagues.
 
@@ -567,4 +562,4 @@ otherwise the CCS's League Placement and Classification by Sport 2026-27 ("Updat
 - **Hudl** (`data/volleyball/hudl-teams.json`): 35 of the 100 new teams have a varsity girls volleyball page on Hudl's
   fan site, found the same way as the first 60's and opened in a browser on 2026-12-13, so 80 of the 160 teams link
   one. The other 65 are in `unmatched` with the reason.
-- **Recruiting** (since the same day): the 100 teams were swept for recruiting pages, clubs and commitments; see "Girls volleyball: recruiting".
+- **Recruiting** (since the same day): the 100 teams were swept for recruiting pages, clubs and commitments; see [Girls volleyball: recruiting](research/volleyball.md#girls-volleyball-recruiting).

@@ -3,10 +3,10 @@
 ## JV games
 
 Every team page has a "JV games" section (`#jv`) and every day page a JV block after the varsity
-games; `/jv` is the JV hub and `/jv/<league>` a league's whole JV season by date (see "The JV pages"
+games; `/jv` is the JV hub and `/jv/<league>` a league's whole JV season by date (see [The JV pages](#the-jv-pages)
 below). They are the school's junior varsity games, **kept apart from varsity**. No varsity standings table,
 record, form strip, leader board, Elo rating or postseason picture reads them; they have JV tables
-of their own on `/jv` (see "JV standings" below), and a team page's JV header names the team's JV
+of their own on `/jv` (see [JV standings](#jv-standings)), and a team page's JV header names the team's JV
 place when its table is shown and links it.
 
 ### The JV pages
@@ -330,7 +330,7 @@ The counts are the schools'; a player also on the varsity is shown there. What w
 `*-rosters-school-sites.json` file's notes. The new players have not been searched for recruiting pages, club ties or
 commitments. The same day the owner asked for the schools where MaxPreps lists very few players: every varsity of the
 four builds with under 10 (basketball, volleyball) or 13 (soccer, field hockey) was looked up on its school's site.
-Three have a fuller list there and are read from it (`listOfRecord`, "The rosters the pages read", above). The rest
+Three have a fuller list there and are read from it (`listOfRecord`, [The rosters the pages read](people/rosters.md#rosters)). The rest
 publish none that could be read (DATA-SOURCES, "Schools with a level missing, 2026-12-23"), Overfelt's boys basketball
 page names four to MaxPreps' eight, and Watsonville's girls volleyball page is empty.
 
@@ -381,7 +381,7 @@ its own games and its own row builder:
   none of these (the hub is a 404, the two families have no params).
 
 - **"Non Freshman Opponent"** (`505c1a99-…`) is MaxPreps' placeholder in a freshman schedule for a varsity, JV or
-  club side it does not name, as "Non JV Opponent" is in a JV one (see "Games between two levels"); it is named
+  club side it does not name, as "Non JV Opponent" is in a JV one (see [Games between two levels](#games-between-two-levels)); it is named
   "Non-freshman team".
 - **"Freshman Opponent"** (`b51244ab-…`, city "Intl") stands for an opponent not set yet, as "Tournament Opponent"
   does on varsity: a game against it is not listed (`FRESHMAN_PLACEHOLDER_IDS`; Westmoor's three basketball rows of

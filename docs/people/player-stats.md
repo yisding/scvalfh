@@ -51,7 +51,7 @@ team totals is not noticed until something else in the row changes. On 2026-10-2
 4,811 player lines on 69 teams, about 58 KB of gzip JSON in the Worker bundle (which moved the Worker budget, DESIGN §24.6).
 
 The same file feeds the player boards on `/leaders` (`src/site/features/leaders/player-boards.ts`): most
-points, Elo-adjusted points (see "Elo-adjusted goals and points"), assists, saves and clean sheets
+points, Elo-adjusted points (see [Elo-adjusted goals and points](../ratings.md#elo-adjusted-goals-and-points)), assists, saves and clean sheets
 (MaxPreps' goalkeeper "shutouts"), one set of boards per region.
 A player can only appear where the coach tracks that stat, so each board says how many teams it
 covers and names the ones it leaves out, a 0 never makes a board, and the page names every team

@@ -16,7 +16,7 @@ characters, and the school, class year and date the page states. `basis` says, f
 what the match rests on.
 
 The rules:
-- **The linking rule is the recruiting-profile rule** (see "Rosters"): a public page must name the
+- **The linking rule is the recruiting-profile rule** (see [Rosters](rosters.md#rosters)): a public page must name the
   player and a field hockey club, and either name the player's high school, or give a class year
   that agrees with the roster grade together with a location in the school's half of the state,
   Northern or Southern California ("CA", or a hometown with no state, is not enough). A name alone
@@ -41,7 +41,7 @@ The rules:
   channel), such as a school team's own channel posting a player's highlight video that names
   her club; a club's website or record and a commitment still may not. (Rosters and
   game results have one of their own: a named reporter's post, "Partial lists for field hockey" above.) A club's official Instagram account is linked from its page, but it lives in
-  `data/field-hockey/instagram.json`, not here, and is never a source (see "Instagram accounts").
+  `data/field-hockey/instagram.json`, not here, and is never a source (see [Instagram accounts](../links-and-mascots.md#instagram-accounts)).
 - **`unknown` is never called current.** A club a source names without saying whether the player
   is still with it reads "Listed by NCSA, 2025" (the date or season the source gives) on the club
   page and "Listed club" on the roster; a `past` one reads "Earlier".
@@ -97,7 +97,7 @@ player never holds back a refresh's other roster changes. `pnpm roster-drift` li
 file; the refreshes turn each line into a warning on the run page, and CI fails a pull request only for drift on
 records the pull request itself added or edited. A player index of another season than the rosters' still
 throws at import (rebuild the registry). Re-check a drifting membership's sources, then edit or drop it by hand.
-Never prune it automatically. A membership names the player by her registry id (see "The player registry"),
+Never prune it automatically. A membership names the player by her registry id (see [The player registry](registry.md#the-player-registry)),
 which does not change with the season: a rollover needs no re-keying, and a person on no row this season keeps
 her ties, shown nowhere.
 

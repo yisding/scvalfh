@@ -79,10 +79,9 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
   their own documents ("WCAL and WBAL last season"). BVAL is marked unavailable, as in the winter builds.
 
 What it leaves out: si.com (the winter builds read it; this one does not yet), the VNN calendars and the region
-toggle. /club-calendar is on since 2026-12-06 ("Club calendar").
+toggle. /club-calendar is on since 2026-12-06 ([Club calendar](../club-calendar.md#the-club-calendar)).
 
-**The club season's home** (owner, 2026-12-06; DESIGN §40; docs/MULTI-SPORT.md, "Club volleyball on the volleyball
-build"). From December 2026 until the build rolls to its next high school season in August, volleyball's `/` is the
+**The club season's home** (owner, 2026-12-06; DESIGN §40; [Club volleyball on the volleyball build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06)). From December 2026 until the build rolls to its next high school season in August, volleyball's `/` is the
 club season's hub, not the score view: `SPORT_HOME` is `'club-season'` in `src/catalog/sports/current.ts`, and
 `src/catalog/sports/home.ts` spells out what follows from it. The hub's own address is `/club-season` (`SPORT_FEATURES.clubHub`),
 which stays a page after August. It holds three blocks: "High school season" first (links to the final scores at
@@ -92,15 +91,14 @@ first visit, and every link that meant today's scores points there. The header g
 link, on a tighter row from 768 to 1279px, and the More sheet a first row for it, above the reader's team. Every
 other address of the build keeps its page: `tests/site/shell/sitemap-club-home.test.ts` holds every address of the sitemap
 from before the switch (`tests/fixtures/volleyball/sitemap-before-club-home.json`) but `/` to a prerendered page
-of the same kind. The test and its fixture last until the build rolls to 2027-28 ("Rolling a build to a new
-season", step 2). The hub's league blocks, the league's pages and the refresh are later pull requests of the plan.
+of the same kind. The test and its fixture last until the build rolls to 2027-28 ([Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season), step 2). The hub's league blocks, the league's pages and the refresh are later pull requests of the plan.
 
-**The NCVA event file** (2026-12-12; docs/MULTI-SPORT.md, "Ready to build", item 3). `pnpm fetch-ncva` reads one NCVA
+**The NCVA event file** (2026-12-12; [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 3). `pnpm fetch-ncva` reads one NCVA
 event whole from TM2Sign's public API (DATA-SOURCES §1.18) into `data/volleyball/ncva-<key>-<season>.json`: its age
 groups, rounds, groups, pools and brackets, sites and courts, teams, matches with each set's points, and the league
 standings. Which event a key and a season slot name is `src/domain/club-season/ncva-events.ts`'s registry (`power-league`: the 2026
 Power League, event 2136, as the build's archive season 2025-26, and since item 8 the 2027 league, event 2585, as its
-current season 2026-27, with no file until its results are public: "The NCVA league refresh"). With no `--event` the
+current season 2026-27, with no file until its results are public: [The NCVA league refresh](../operations/runbook.md#the-ncva-league-refresh)). With no `--event` the
 fetch reads the current entries only, never an archive one (`--event power-league --season archive` re-reads 2136), and
 `--status <file>` writes what became of each event as JSON, ids and counts only, for the workflow. A flag that is on
 with no age group the registry keeps listed yet writes nothing, when no file is committed, and says so (`no-age-groups`). An archive entry keeps the 13s through 18s, a
@@ -127,7 +125,7 @@ and its club record is the one any of its rows' clubs maps to.
 **The file is read at build time only** (`src/store/club-season/ncva.ts`, with `node:fs`, never imported), so it is never in the
 Cloudflare Worker: a page that shows it is prerendered (`dynamicParams = false`), and on the Worker the loader gives
 no events. `tests/data/ncva-file.test.ts` fails on any import of an `ncva-*.json` file.
-**The league's pages** (2026-12-12; DESIGN §41; docs/MULTI-SPORT.md, "Ready to build", item 5a), behind
+**The league's pages** (2026-12-12; DESIGN §41; [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 5a), behind
 `SPORT_FEATURES.clubLeague` (volleyball only): an age group's page, one page per round of it, and a team's season page
 (routes above), a page for every day of play, and on `/club-season` one block per league (item 5b: where the league stands, its days, its age groups with the top of their standings). Every number on them is the file's:
 the standings as the NCVA gives them, pool tables counted from the matches, brackets drawn from the matches' tracking
@@ -143,7 +141,7 @@ SCVAL_SPORT=volleyball SCVAL_A11Y_SCORE_VIEW=/schedule node scripts/checks/a11y-
 ```
 **Following club teams** (2026-12-12; DESIGN §41.8; item 5b). A team page's "Follow" button stores the team in its season, `<season>/<slug>` (`2025-26/g16aaa1nc`; the slug is its code in lower case, or `<event key>-<row id>` for a team with no code), in this browser's `localStorage` under `scvalfh.clubTeams`, space-separated, at most 40, the festival's pattern with a list of its own: a head script stamps `<html data-club-follow="…">` before first paint and a generated stylesheet reveals the hub's link to `/club-season/your-teams` (hiding the hub's sentence on how to follow), the cards on that page and the day pages' "Teams you follow" block, and stars the team on every day page, so no page waits for JavaScript and nothing shifts. The season is part of the entry because a club gives a code to another group of players the next season: last season's follow finds last season's team only. An entry of any other form (a bare slug) is dropped where it is read. A slug the team had earlier in its season (`formerSlugs`, in any of the season's events) finds the team too, on every page. With 40 stored, the button is disabled and links "Your teams". The feature ships two small scripts and the head script: the button on team pages and a piece on `/club-season/your-teams` that prunes the stored list (a team the build no longer has stops counting toward the 40; a former slug becomes the current one); a list that holds only teams with no page here shows a line saying so on that page until it is pruned. Both scripts are imported inside a branch folded on `SCVAL_SPORT`, so the other builds carry neither.
 
-**How a tie reaches a team's page** (2026-12-12; "Ready to build", item 4). A tie made from a league roster cites its address
+**How a tie reaches a team's page** (2026-12-12; [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 4). A tie made from a league roster cites its address
 (`…/scheduler-teams/<id>/roster`), and `<id>` is a row id of a team in the event file; `joinClubTeams`
 (`src/domain/clubs/club-teams.ts`, pure, given `ncvaEvents()` and the ties) gives `playerId → club teams`, `club team → playerIds`
 and the events a club plays, from the row id and the source's `sourceDate` (the club season), never from the free-text club
@@ -257,7 +255,7 @@ older field hockey Hudl profiles of Brooke Willoughby, Kate Watkins and Madison 
 Roxana Jafarpur, Sophie Sant and Colette von Klemperer), and Gia Johnson's tie to SAND 18-Black, her club person's
 Hudl page now her second (her school's profile, active in November 2026, primary). Two such pages are gone (Camryn
 Anderson's second Hudl profile, Scarlett Gammack's second SportsRecruits page).
-**The club page** (2026-12-12; DESIGN §17.7; "Ready to build", item 6), behind `SPORT_FEATURES.clubTeamGroups`
+**The club page** (2026-12-12; DESIGN §17.7; [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 6), behind `SPORT_FEATURES.clubTeamGroups`
 (volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links it lists its teams, one
 section a season, newest first ("2025-26 teams", with the read's stamp), each team once however many of the season's
 events it is in, by age group oldest first, each by its page's title linking its season page, with its standing in each
@@ -269,7 +267,7 @@ lists; then its players, grouped by team when two thirds of those with a current
 2025-26 file: 48 clubs with 422 teams, 24 of those clubs with players grouped by team; 494 of the 803 rows the club
 pages list are under a team (147 teams), 309 in full rows. Soccer's and basketball's club pages take the rule in a
 pull request of their own, by turning the switch on and feeding it their teams; the other builds' pages are unchanged.
-**The school's side** (2026-12-12; DESIGN §17.4, §17.8; "Ready to build", item 7), behind the same switch: on a team page's
+**The school's side** (2026-12-12; DESIGN §17.4, §17.8; [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 7), behind the same switch: on a team page's
 roster and JV roster and on `/recruiting`, a club line gains the NCVA team her tie cites, with its season in the link
 ("Vision (2025-26: Vision 17 Blue)"), where the join gives a team whose page exists and whose club is the tie's; and a
 school's team page gains "Players by club team" above the roster's footnote (`summarizeClubTeams`,
@@ -315,8 +313,7 @@ with its season already played, so the postseason code ran on real results the d
   draws one bracket per division (`src/site/shared/brackets/published-brackets-view.ts`, `TournamentBrackets.tsx`):
   the CIF State divisions first, each as the NorCal regional and the state final, then the CCS's Open Division and
   Divisions 1-5. Since 2026-11-29 every division is drawn, ours in it or not, and step 09 reads every CIF State
-  division from the championship's division list (resource `tournament-divisions`; README "Every CCS division and
-  NorCal regional"). A game's "Bracket" link lands on its own card, a CIF State game's included (`bracket-link.ts`). Basketball
+  division from the championship's division list (resource `tournament-divisions`; [Every CCS division and NorCal regional](../history.md#every-ccs-division-and-norcal-regional)). A game's "Bracket" link lands on its own card, a CIF State game's included (`bracket-link.ts`). Basketball
   and soccer take the same path once MaxPreps publishes their brackets.
 - **Stats.** The parser's column maps, the team tables, the box score and the player boards have a volleyball
   branch each, built on basketball's one-line-per-player model with rates per set played.
@@ -325,7 +322,7 @@ with its season already played, so the postseason code ran on real results the d
   offline. `data/players.json` was rebuilt with the fourth sport.
 - **JV rosters from the schools' sites** (added 2026-11-14). `data/volleyball/jv-rosters-school-sites.json`
   holds the 2026-27 JV lists 13 of the 41 schools publish themselves, found in a sweep of every school's
-  site; README, "Girls volleyball", names each source and what was left out. Ten more schools' were added 2026-12-23.
+  site; [Girls volleyball](#girls-volleyball), names each source and what was left out. Ten more schools' were added 2026-12-23.
 - **Deploy.** `update-data-volleyball.yml` (Aug–Nov, twenty minutes after field hockey's refresh; weekly, Saturday mornings, since 2026-11-21), ci's
   `volleyball` job, the deploy gate's matrix and `scripts/vercel-ignore-build.sh` know the fourth sport. The
   hosting project and its domain are the owner's to create.
@@ -333,7 +330,7 @@ with its season already played, so the postseason code ran on real results the d
 **Recruiting (2026-11-13).** The owner asked for "a search for recruiting pages, commits, and clubs for
 volleyball like we did for field hockey". The volleyball build now has /clubs, /clubs/[slug], /commits and
 /recruiting (`HAS_RECRUITING`), from `data/volleyball/{clubs,rosters-enrichment,instagram}.json`
-(README, "Girls volleyball: recruiting"; DATA-SOURCES §1.11). What made the pages every recruiting build's:
+([Girls volleyball: recruiting](../research/volleyball.md#girls-volleyball-recruiting); DATA-SOURCES §1.11). What made the pages every recruiting build's:
 
 - A profile or a commitment in the build's own sport names no sport, whichever build it is
   (`src/domain/players/rosters-schema.ts` and `src/site/features/commits/commit-view.ts` compare with `SPORT_ID`, where they
@@ -352,8 +349,7 @@ volleyball like we did for field hockey". The volleyball build now has /clubs, /
 **Recruiting, winter builds (2026-11-21).** The owner asked to "run the recruiting pages search for both soccer and
 basketball". The soccer and basketball builds now have /clubs, /clubs/[slug], /commits and /recruiting
 (`HAS_RECRUITING` is every high school build's; `val-soccer`, which lists no players, stays without them), from
-`data/{soccer,basketball}/{clubs,rosters-enrichment}.json` (README, "Girls soccer and boys
-basketball: recruiting"; DATA-SOURCES §1.15). The owner also asked that last season's soccer commitments of players
+`data/{soccer,basketball}/{clubs,rosters-enrichment}.json` ([Girls soccer and boys basketball: recruiting](../research/soccer-and-basketball.md#girls-soccer-and-boys-basketball-recruiting); DATA-SOURCES §1.15). The owner also asked that last season's soccer commitments of players
 now on a roster be shown with no label of their own, that the two-year colleges' levels be added, and, when the
 research found MaxPreps' winter rosters a season behind on grades, to "accept the players with outdated grades for
 now". What made that possible:
@@ -375,14 +371,14 @@ now". What made that possible:
   build: her recruiting pages in `data/player-accounts.json`, her college commitment in `data/commitments.json`, and
   her ties to a sport's clubs in that sport's `clubs.json` `memberships`. Each build finds the people on its rows
   through `data/<sport>/team-rosters.json` and `data/<sport>/player-index.json`, which `pnpm build-players` writes, so a two-sport player's pages and
-  commitment show on both builds' rosters from one record (README, "The player registry").
+  commitment show on both builds' rosters from one record ([The player registry](../people/registry.md#the-player-registry)).
 - Stale grades: a grade conflict in the roster overlay may be marked `rosterBehind` (`other` exactly `kept` + 1),
   and may cite a recruiting profile or a scouting site (`CONFLICT_KINDS`, `src/domain/players/rosters-schema.ts`). Profiles,
   club ties and commitments check a stated class year through one function, `classYearAgrees`
   (`src/store/players/rosters.ts`, called by `src/store/players/roster-join.ts`), which accepts the corrected class on a marked
   row. Until 2026-12-05 the roster kept MaxPreps' grade and said MaxPreps shows last season's; since then every
   page shows the corrected grade, marked as from the cited page, and the roster prints MaxPreps' own as the
-  disagreement (README, "The rosters the pages read"). 109 basketball rows and 2 soccer rows carry the marker.
+  disagreement ([The rosters the pages read](../people/rosters.md#rosters)). 109 basketball rows and 2 soccer rows carry the marker.
 - Since 2026-12-05 every build's pages read `data/<sport>/team-rosters.json`, which `pnpm build-players` writes from
   the registry: a team's roster is read from a list of record (MaxPreps, a school's own list where MaxPreps lists
   nobody, or the one a person names in the overlay's `listOfRecord`), and a conflict marked `preferred` shows the
@@ -391,20 +387,18 @@ now". What made that possible:
 **WCAL and WBAL (2026-11-14).** The owner asked for the two leagues on the volleyball site too.
 `src/catalog/leagues/config/volleyball/{wcal,wbal}.ts` and `src/catalog/teams/registry/volleyball/{wcal,wbal}.ts` add the same 19 schools
 as soccer, in volleyball's own WBAL divisions (60 teams); league matches are read by membership, the corpus was
-recaptured with all four leagues, and a second recruiting round (2026-11-14) covered the new schools (README, "WCAL
-and WBAL in the volleyball build", "Girls volleyball: recruiting").
+recaptured with all four leagues, and a second recruiting round (2026-11-14) covered the new schools ([WCAL and WBAL in the volleyball build](../coverage.md#wcal-and-wbal-in-the-volleyball-build), [Girls volleyball: recruiting](../research/volleyball.md#girls-volleyball-recruiting)).
 
 **The rest of the CCS and the AAA (2026-12-13).** The owner asked for volleyball across all of the CCS and the AAA,
 "like basketball and soccer", independents included. `src/catalog/leagues/config/volleyball/{pal,sccal,pcal,psal,aaa,independents}.ts`
 and their registries add 100 teams (160 in all), the `sfs` section joins `VOLLEYBALL_SECTIONS`, and four schools join
 `src/catalog/schools/table/ccs.ts`. The season was over, so the data was fetched once with `--force`. Last season's standings
 come from the AAA's own table; the other new leagues publish none that a script can read. Their recruiting sweep and the
-PAL's own volleyball documents (its site refuses scripts) are not done (README, "The rest of the CCS and the AAA in the
-volleyball build"). The volleyball Worker grew with the data, 2,859,357 B to 3,669,357 B gzip, so its line in
+PAL's own volleyball documents (its site refuses scripts) are not done ([The rest of the CCS and the AAA in the volleyball build](../coverage.md#the-rest-of-the-ccs-and-the-aaa-in-the-volleyball-build)). The volleyball Worker grew with the data, 2,859,357 B to 3,669,357 B gzip, so its line in
 `scripts/checks/assert-budgets.ts` moved from baseline + 1700 KB to + 2500 KB (92 % used), by the rule of every earlier move.
 
 Not done yet: a refit of the rating constants on finished seasons; the CCS Volleyball Bylaws' allocation;
 BVAL's 2025-26 standings; "match" for "game" in the site's own copy; the
 smoke and axe passes on the volleyball build; the volleyball programs' own Instagram
-accounts. The club season has a plan, and its league half is built (items 1 to 8 under "Ready to build"; item 8b, the
+accounts. The club season has a plan, and its league half is built (items 1 to 8 under [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06); item 8b, the
 tournaments and the Premier League are not): the next section.

@@ -65,7 +65,7 @@ registry id, so it follows her from season to season, school to school, squad to
 | `data/volleyball/club-people.json` | a volleyball club person's high school and commitment as her own pages give them, and rows of another club that are hers (`alsoOn`) | her rows on the club team pages, through `data/volleyball/club-player-index.json` |
 
 Her *home row* in a build is her row on her team's varsity squad, else her row on its JV squad
-(`data/<sport>/team-rosters.json`, "The rosters the pages read" above): a player a list names twice is one row, and a
+(`data/<sport>/team-rosters.json`, [The rosters the pages read](rosters.md#rosters)): a player a list names twice is one row, and a
 player on a varsity roster shows nothing on the JV list. A person only a list that is not her squad's list of record
 names has no row, so what is filed under her is kept and shown nowhere until a list of record names her.
 

@@ -9,7 +9,7 @@
 > decision in it was later overridden by
 > `docs/BYLAWS-2026-27.md` (fetched after this document was written): **§1.2's "No PTS column"
 > is superseded — the by-laws (Article VI §2) make points the official ordering key, so the
-> standings table DOES show a PTS column.** See `README.md` ("How standings are computed") and
+> standings table DOES show a PTS column.** See [standings.md](../standings.md) and
 > `docs/BYLAWS-2026-27.md` for the current rule.
 >
 > **Later still: now five leagues and 49 teams (§22).** The Eastern Athletic League joined as a

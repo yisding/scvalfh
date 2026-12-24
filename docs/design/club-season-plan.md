@@ -31,7 +31,7 @@ the first pull request ("The home page and the high school season" below).
 **Decided (owner, 2026-12-06).**
 
 - The 30 clubs of the 2027 league registered in the local regions that had no record get one (done the same day,
-  pull request #288: README, "Girls volleyball: recruiting", "The Power League's other local clubs"; one of them,
+  pull request #288: [Girls volleyball: recruiting](../research/volleyball.md#girls-volleyball-recruiting), "The Power League's other local clubs"; one of them,
   Napa Storm, turned out to run in Napa). "Local" below means a league club with a record in
   `data/volleyball/clubs.json` in
   `LOCAL_REGIONS`: 63 of the league's 120 clubs.
@@ -206,8 +206,7 @@ read from its site, and the league's) and two lists of its players. Instead, one
 is Scores"). In the volleyball build it becomes the club season's home in the first pull request:
 
 - *One switch.* A per-build `SPORT_HOME` in `src/catalog/sports/current.ts`: `'scores'` in every build but volleyball's,
-  `'club-season'` there until the season rollover in August sets it back (README, "Rolling a build to a new
-  season", gains the step). Every rule below reads it, so the switch and its undoing are one line each.
+  `'club-season'` there until the season rollover in August sets it back ([Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season), gains the step). Every rule below reads it, so the switch and its undoing are one line each.
 - *The club home.* `/` renders the club season's hub, whose own address is `/club-season`, as `/` and `/schedule`
   share the score view today. The hub keeps that address after August, so no link to it breaks. Before the
   league's pages land it holds the season's calendar (`/club-calendar`'s list: the Power League's days and sites,
@@ -307,7 +306,7 @@ December"). What the review changed:
        same way later, which ends the build minutes altogether. Needs the owner: a Cloudflare API token that can
        edit Workers, saved with the account id as repository secrets, and the volleyball Worker's build settings
        (its build command and `SITE_URL`), read from the dashboard into the workflow. This is the GitHub Actions
-       deploy removed on 2026-12-03 (README, "How the sites deploy"), which never ran because no token was set,
+       deploy removed on 2026-12-03 ([How the sites deploy](../deployment.md#how-the-sites-deploy)), which never ran because no token was set,
        now for one Worker and with one uploader. Moving only the tournament commits, and leaving people's commits
        on Workers Builds, would make two uploaders, where an older upload can land after a newer one; so the
        whole Worker moves.
@@ -590,7 +589,7 @@ tests and green on its own:
    `tests/site/prefs/home-switch.test.ts`, which walks the page's static imports, since the new `/schedule` budget row's line
    is above the leak's weight); the sitemap test and its fixture last until the build rolls to
    2027-28, and every other test of the switch forces it (`tests/support/home-build.ts`), so the undo is the word and one
-   test line (README, "Rolling a build to a new season", step 2). The calendar file left out the Girls 18s Sierra
+   test line ([Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season), step 2). The calendar file left out the Girls 18s Sierra
    National Qualifier (TM2Sign 2584), a girls' event not then on the list under "Events" (added the same day, on
    the owner's decision), and links no registration or results page.
 2. *The source.* `src/ingest/sources/tm2sign.ts` (addresses, paging, a pure `normalize`), and the roster fetch moved onto
@@ -633,7 +632,7 @@ tests and green on its own:
    a person to read, and its report of a tie whose cited roster no longer lists the player. It commits the
    refreshed roster copy and keeps one issue for the two reports ("Reviewed before the rest is built"). It writes
    no tie.
-   **Done, 2026-12-12** (README, "The weekly volleyball roster check"; DATA-SOURCES §1.17), with these departures:
+   **Done, 2026-12-12** ([The weekly volleyball roster check](../operations/runbook.md#the-weekly-volleyball-roster-check); DATA-SOURCES §1.17), with these departures:
    the workflow is `update-club-rosters-volleyball.yml`, on Tuesdays at 10:23 UTC (2:23 AM Pacific): cron cannot say
    "weekly from the 15th", so December has the dates 15, 22 and 29 and January and February every Tuesday, 11 runs from
    Dec 15 2026 to Feb 23 2027, and in a later year the same lines fire on whatever weekday the December dates fall
@@ -717,7 +716,7 @@ tests and green on its own:
    written before a public flag first turns on, that a flag turned off leaves its results out of the file, that a
    read which changes no shown fact writes nothing, and that every team's club slug is a record's ("Reviewed before
    the rest is built": the content key, the club's slug, and the proof that the file stays out of the Worker).
-   **Done, 2026-12-12** (DATA-SOURCES §1.18, "The whole read"; README, "Girls volleyball"), with these departures:
+   **Done, 2026-12-12** (DATA-SOURCES §1.18, "The whole read"; [Girls volleyball](../sports/volleyball.md#girls-volleyball)), with these departures:
    a registry entry names a season slot (`current` or `archive`), not a season, so 2136 is `power-league`'s
    `archive` and the file's season is computed from the build's; `day` is kept out of the keys, and
    `seasonFileNames` gives volleyball's names as a list (`ncvaEvents`). Each entry carries its ages, by its slot
@@ -771,7 +770,7 @@ tests and green on its own:
    (`tests/fixtures/tm2sign/whole-read-2136-2026-12-12T0615Z.json`) is the first read's capture cut to 25 answers,
    its envelopes' counts rewritten to the rows kept; its 13s answers are empty, so its 13s team rows have no match.
 4. *The join.* Ties to teams by cited row id, with the check above.
-   **Done, 2026-12-12** (README, "Girls volleyball"), with these departures: the join is `src/domain/clubs/club-teams.ts`
+   **Done, 2026-12-12** ([Girls volleyball](../sports/volleyball.md#girls-volleyball)), with these departures: the join is `src/domain/clubs/club-teams.ts`
    (`joinClubTeams(entries, ties)`, pure, with the file's teams and the ties handed to it; it sits beside the ties and the
    kept-roster code, where the pages' other club code is, and `src/domain/club-season/` stays the file's registry, schema and loader), and
    the pages hand it `ncvaEvents()` and `getVarsityClubAffiliations()` with `getJvClubAffiliations()`, the ties
@@ -827,7 +826,7 @@ tests and green on its own:
    5a. An age group (`/club-season/<season>/<key>/<age group>`) and a team's season
    (`/clubs/<slug>/<season>/<team>`), built on the 2026 league; the event files kept out of the Worker, by the
    loader item 3 proved; the smoke and axe scripts taught the volleyball build's club pages and run on it in ci.
-   **Done, 2026-12-12** (DESIGN §41; README, "Live routes" and "Girls volleyball"), with these departures:
+   **Done, 2026-12-12** (DESIGN §41; [Live routes](../routes.md#live-routes) and "Girls volleyball"), with these departures:
    - The rounds are pages of their own, `/club-season/<season>/<key>/<age group>/<round>` (44 for 2025-26), and the age
      group page holds the standings and a link per round. One page per age group would be 92,187 to 443,288 B of HTML
      gzip (level 6; the 14s 7.57 MB before compression), up to 3.7 × `schedule`'s baseline, past the 2.0 × line, which
@@ -908,7 +907,7 @@ tests and green on its own:
 
    5b. A day of play (`/club-season/<season>/day/<date>`), the follow list (and /about's count of what the
    browser stores) and the hub's league blocks.
-   **Done, 2026-12-12** (DESIGN §41.7 to §41.10; README, "Live routes" and "Following club teams"), with these
+   **Done, 2026-12-12** (DESIGN §41.7 to §41.10; [Live routes](../routes.md#live-routes) and "Following club teams"), with these
    departures, each the builder's own decision for the owner to confirm unless it says otherwise:
    - One page for every day of a season, not one per event: when two events play on one day, the page has a section
      for each. The archived season has one event, so the committed pages show one section; two events on one day are
@@ -1069,7 +1068,7 @@ tests and green on its own:
 6. *The club page.* `/clubs/<slug>` reworked and `/clubs` gaining each club's teams; the grouping of players by
    team (volleyball's build first; the rule is shared, so soccer and basketball take it in a pull request of their
    own in mid-season).
-   **Done, 2026-12-12** (DESIGN §17.7; README, "Girls volleyball"), with these departures:
+   **Done, 2026-12-12** (DESIGN §17.7; [Girls volleyball](../sports/volleyball.md#girls-volleyball)), with these departures:
    - The switch is a flag of its own, `clubTeamGroups` (`SPORT_FEATURES`, `HAS_CLUB_TEAM_GROUPS`), on in volleyball's
      build only, so soccer and basketball turn it on in one line, and item 7's summary can follow it. The rule is
      `groupByTeam` (`src/domain/clubs/club-team-groups.ts`), pure over the page's rows and each team's list of rows, with no
@@ -1142,7 +1141,7 @@ tests and green on its own:
      page 36,382 B (Vision, every player in a full row). `assert:prerender` 2,444 pages (521 league pages hold their data, 48 of them club pages).
 7. *The links from the school's side.* The roster row, `/recruiting`, and the summary above a roster's footnote
    (on in volleyball's build; the other builds with the recruiting pages take it with the grouping).
-   **Done, 2026-12-12** (DESIGN §17.4 and §17.8; README, "Girls volleyball"), with these departures:
+   **Done, 2026-12-12** (DESIGN §17.4 and §17.8; [Girls volleyball](../sports/volleyball.md#girls-volleyball)), with these departures:
    - The switch is item 6's `clubTeamGroups`, not one of its own: the plan says the other builds "take it with the
      grouping", and one line then turns on the club page's grouping, the team links and the summary together. The links
      also need the event files (`clubLeague`), so a build with the switch on and no file links nothing. With the switch off
@@ -1230,7 +1229,7 @@ tests and green on its own:
    built. The tournaments follow it, from January ("Order of work", step 5), the first bringing the day read, the
    frequent lines from listed days, "Live" inside their windows, the retried push in `update-data-sport.yml` and
    commits only on a shown change (option 2 under "Reviewed").
-   **Done, 2026-12-12** (DESIGN §42; README, "The NCVA league refresh"; DATA-SOURCES §1.18, "The refresh"), with these
+   **Done, 2026-12-12** (DESIGN §42; [The NCVA league refresh](../operations/runbook.md#the-ncva-league-refresh); DATA-SOURCES §1.18, "The refresh"), with these
    departures (each decided in building item 8):
    - Event 2585's results were not public on 2026-12-12 (one request that day: its flag still off), so no
      `ncva-power-league-2026-27.json` is committed. The registry holds the entry with no file: a `current` entry may have

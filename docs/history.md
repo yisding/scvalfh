@@ -4,7 +4,7 @@
 
 `SCVAL_SPORT=soccer pnpm build-history` (or `basketball`, or `volleyball`) writes `data/<sport>/history-2025-26.json`:
 SCVAL's entry, BVAL's marked unavailable (above), and in the soccer and volleyball builds the WCAL's and the WBAL's
-(see "WCAL and WBAL last season"). SCVAL's comes from two inputs (`src/ingest/history/scval-documents.ts`):
+(see [WCAL and WBAL last season](#wcal-and-wbal-last-season)). SCVAL's comes from two inputs (`src/ingest/history/scval-documents.ts`):
 
 - the standings PDF on `https://www.scval.com/standings/` ("SCVAL 2025-26 Girls' Soccer Standings.pdf", "SCVAL
   2025-26 Boys' Basketball standings.pdf"), read by field hockey's parser; `--from
@@ -107,7 +107,7 @@ feeds (a CCS game whose MaxPreps bracket name says pool play; `uncoveredBracketG
 `data/basketball/history-brackets-2025-26.json`, and the archive names the Open Division's champion with the other
 divisions'.
 
-Last season's results seed the Elo rating (see "How Elo ratings are computed"), and unlike its
+Last season's results seed the Elo rating (see [How Elo ratings are computed](ratings.md#how-elo-ratings-are-computed)), and unlike its
 standings they are on MaxPreps: the schedule read takes a season id, and each team's
 `team-context/v1` lists every season it has played. Once the new season is in
 `src/catalog/sports/field-hockey.ts`, run `pnpm fetch-prior-season` once to replace `data/field-hockey/prior-season.json`
@@ -120,8 +120,7 @@ pnpm fetch-prior-season --dry-run        # fetch and report, write nothing
 ```
 
 Before any of this overwrites `data/field-hockey/rosters.json`, run `pnpm build-players` so the season just finished
-is in the player registry, and afterwards `pnpm fetch-prior-players` for its stat sheets (see "The player
-registry").
+is in the player registry, and afterwards `pnpm fetch-prior-players` for its stat sheets (see [The player registry](people/registry.md#the-player-registry)).
 
 It writes every final between two registry teams, nothing else, and writes nothing at all if a
 feed fails, a live row is dated outside the season, or two teams' feeds disagree on a game (a

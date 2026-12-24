@@ -5,8 +5,7 @@
 The volleyball build's high school season ended with its last scheduled refresh on Nov 28; the area's club season
 runs January to May. The owner asked for club volleyball on the volleyball site and decided, on 2026-12-06, that `/`
 there becomes the club season's home from the first pull request until the build rolls to its next high school
-season in August, with every high school address keeping its page (docs/MULTI-SPORT.md, "Club volleyball on the
-volleyball build", "The home page and the high school season"). This section is that first pull request. It wins over
+season in August, with every high school address keeping its page ([Club volleyball on the volleyball build](club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), "The home page and the high school season"). This section is that first pull request. It wins over
 §33's "Home is Scores" and its Chrome line in the volleyball build; the other four builds keep both as they were.
 
 ### 40.1 The switch
@@ -26,7 +25,7 @@ volleyball build", "The home page and the high school season"). This section is 
   sitemap and linked from `/club-calendar`'s link row ("Club season", wherever `HAS_CLUB_HUB`), so no link to it
   breaks.
 - **The August undo** is the word in current.ts and one test line, volleyball's entry of `COMMITTED_HOME` in
-  tests/site/prefs/home-switch.test.ts (README, "Rolling a build to a new season", step 2). Every other test of the switch forces
+  tests/site/prefs/home-switch.test.ts ([Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season), step 2). Every other test of the switch forces
   it (tests/support/home-build.ts `stubBuild(sport, home)`, a `vi.doMock` of src/catalog/sports/current.ts) and runs for both values,
   so both states stay tested whichever is committed. tests/site/shell/sitemap-club-home.test.ts and its fixture are the 2026-27
   season's and are deleted at the rollover (40.5).
@@ -154,7 +153,7 @@ the smoke and axe passes had not run in CI on the volleyball build. Both are now
 
 ## 41. The NCVA league's pages on the volleyball build (2026-12-12)
 
-docs/MULTI-SPORT.md, "Ready to build", item 5a. The first pages that show an NCVA event file (`src/domain/club-season/`, DATA-SOURCES
+[Ready to build](club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 5a. The first pages that show an NCVA event file (`src/domain/club-season/`, DATA-SOURCES
 §1.18), built on the archived 2026 Power League (event 2136, `data/volleyball/ncva-power-league-2025-26.json`,
 every round public and played). Item 5b adds the day page (§41.7), the follow list (§41.8) and the hub's league
 blocks (§41.9); §41.10 has its measurements.
@@ -556,7 +555,7 @@ The plan: "the league's standings, its next day of play and last season's final 
   the hub: `/` HTML 56.8 KB gzip against 5a's 21.0 (58,158 B; 718,913 B raw, the cards 186,463 B and the reveal stylesheet
   25,961 B, the one the followed teams' page then carried,
   and the cards again in the RSC payload, 32.7 KB against 11.9). The reviewer's decision, recorded as a departure for the
-  owner to confirm (docs/MULTI-SPORT.md, 5b): the cards moved to `/club-season/your-teams` (§41.8). The hub keeps the
+  owner to confirm ([the plan](club-season-plan.md), 5b): the cards moved to `/club-season/your-teams` (§41.8). The hub keeps the
   sentence on how to follow and a hidden link "Your teams" to that page; the head script's `data-club-follow` stamp
   swaps one for the other through a 142-byte stylesheet (it hides `[data-club-empty]` and shows `[data-club-yours]`),
   before first paint, so no script runs on the hub and nothing moves. The first version's 78-byte sheet showed the link
@@ -660,11 +659,11 @@ UVA 18 Matt, was its 13th. Printed as given, that order read as a ranking and wa
 
 ## 42. Launch: the NCVA league's refresh and the club season's scope text (2026-12-12)
 
-docs/MULTI-SPORT.md, "Club volleyball on the volleyball build", item 8. The 2027 Power League (TM2Sign event 2585) in the
+[Club volleyball on the volleyball build](club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 8. The 2027 Power League (TM2Sign event 2585) in the
 registry with no file yet, `update-data-ncva.yml` to read it twice a day, and the text that says the volleyball build also
 follows the club season. On 2026-12-12 the event's results were not public (DATA-SOURCES §1.18), so nothing here has
 read a 2027 match yet: the workflow lands first, and its first run after the NCVA turns the results on is the first fetch.
-Every decision below not attributed to the plan was decided in building item 8. README, "The NCVA league refresh", is the
+Every decision below not attributed to the plan was decided in building item 8. [The NCVA league refresh](../operations/runbook.md#the-ncva-league-refresh), is the
 operator's page.
 
 ### 42.1 A registered event with no file
@@ -741,7 +740,7 @@ operator's page.
   timeout (130 minutes) fits the fetch and two gates, the push step's (70) one install of 10 minutes and one gate, each
   bound with its 30-second kill window; a test ties them together and holds the push script to one gate call. Not
   gated: the typecheck, the lint, the smoke test and axe, which only ci runs and a pushed commit does not start; a failed deploy shows as the Workers Builds check on the commit. The gate's build is a departure from the plan, which named the suite alone
-  (docs/MULTI-SPORT.md item 8, for the owner to confirm).
+  ([the plan](club-season-plan.md), item 8, for the owner to confirm).
 - **What the NCVA withdraws leaves the site on the next build, and only the withdrawal skips the gate** (narrowed in the
   second review). An event file `written` with a flag turned off is a withdrawal; the fetch also writes its withdrawal
   alone (`withdrawalOnly` in `src/ingest/ncva/ncva-event.ts`: the committed file with only the flags that turned off turned
@@ -892,7 +891,7 @@ league's rosters, which was "never rendered", is now read by the build.
   (`src/domain/club-season/ncva-events.ts` `ages`, by the event's id): the 2026 league's 18s, 53 teams, 52 listing players, 618
   players. They were kept with no class (`classYears: []`), never compared; later the same day (owner's decision)
   they took the classes of 2027 and 2028, the players who played up on them, since their own classes have
-  graduated (README, "Club rosters in the other sports"). And the row that
+  graduated ([Club rosters in the other sports](../people/club-rosters.md#club-rosters-in-the-other-sports)). And the row that
   is read for a team entered under two codes names the other row (`sameRoster`), so the second code's page finds the
   one roster (Danville 13 Mikey, row 258110). The 53 rosters were read on 2026-12-13 and added to the read of
   2026-12-12; nothing else of the copy changed.
@@ -1143,7 +1142,7 @@ The owner's decision of 2026-12-14: "For club players in volleyball without a hi
 evidence of a high school link through recruiting pages. Link all the recruiting pages you can find for the players.
 Let's give volleyball club players a full player record in our data jsons like high school players. If you find links
 to schools outside of our covered high schools display them also." It extends §43.6's "any other player's recruiting"
-and replaces README's "Players on club rosters alone are not people here" for volleyball.
+and replaces [Players on club rosters alone are not people here](../people/registry.md#the-player-registry) for volleyball.
 
 ### 47.1 Club people in the registry
 

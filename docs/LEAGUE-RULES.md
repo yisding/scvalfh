@@ -8,7 +8,7 @@ Diego Section's City, North County and Metro conferences) publish no points rule
 schedule at all: this site orders their tables by its own 3-1-0 points and says so on every page
 (`orderScope: 'site'`). The Southern Section's five LA independents (Bonita, Chaminade, Glendora,
 Harvard-Westlake and Thousand Oaks) are not a league; the site tables their games against each other by its
-own 3-1-0 points: see "LA independents" below.
+own 3-1-0 points: see [LA independents](#la-independents).
 The leagues differ in the tiebreak chain, in how a tie among three or more teams is worked through, in how a division champion is
 named and in what the postseason looks like. Every rule below is data in `src/catalog/leagues/config/` (a file per league) with the
 by-law citation beside it; one engine (`src/domain/standings/engine.ts`) runs them, and `/about#rules-<league>`
@@ -692,7 +692,7 @@ Huntington Beach, Marina, Newport Harbor, Temecula Valley and Thousand Oaks; it 
 Chaminade and Harvard-Westlake, which do field teams [V]. Harvard-Westlake, Thousand Oaks and Glendora are
 each the only field hockey team in their all-sports MaxPreps league (League B, Marmonte, Palomares) with no
 league-flagged game [V], and Bonita and Chaminade play them and each other, so the site covers the five as
-a group ("LA independents" below), never as Sunset teams. Mayfair has a 2026-27 MaxPreps
+a group ([LA independents](#la-independents)), never as Sunset teams. Mayfair has a 2026-27 MaxPreps
 team but no game and is not on the participating list [V].
 
 **Known data gaps.** MaxPreps' Sunset table holds three of the eight (with Bonita and Chaminade) and orders
@@ -1132,7 +1132,7 @@ II) is from the Section's 2026 Divisions sheet; the site projects no place and p
 place down the ladder reads "Placed by the Section" (badge "By selection"). Once the Section publishes its
 brackets after the Sat Oct 31 seeding meeting; the owner transcribed them into `data/field-hockey/sds-brackets-2026.json` on
 2026-11-03, and `/playoffs#sds-bracket` draws them, places as bare numerals, with MaxPreps' results joined to each card (see
-"Postseason bracket files"). MaxPreps' San Diego tables do not
+[Postseason bracket files](operations/curated-files.md#postseason-bracket-files)). MaxPreps' San Diego tables do not
 follow the alignment (it has no Valley table, files Metro Mesa's five teams under "Metro- South Bay",
 and its City Eastern, Avocado and "Grossmont" tables each leave out or add teams), so every San Diego table is
 labelled informational and the known cause is printed beside the comparison.

@@ -24,7 +24,7 @@ own origin (a subdomain such as `soccer.` is a hosting choice on top of this). W
   league"), so they are per sport by nature.
 
 The cost is that a page showing one school across several sports needs links between origins: the footer links every other
-sport's site, and a team page links the same school's page on each site that covers it ("Links between the sport sites"
+sport's site, and a team page links the same school's page on each site that covers it ([Links between the sport sites](#links-between-the-sport-sites)
 below).
 
 Not every sport has every page. `SPORT_FEATURES` in `src/catalog/sports/current.ts` says which: the recruiting pages in
@@ -139,7 +139,7 @@ marked "Done" became a setting of the sport.
     sport. A level final marked W and L in a game that must have a winner (any postseason game; any
     basketball game) is the marked side's win (`src/domain/postseason/tied-final.ts`). Soccer's overtime is never
     counted ('OT'), basketball's always is ('3 OT'), and a coach's overtime note is believed on any score
-    in both. docs/LEAGUE-RULES.md, "How a game's result is read", has the table.
+    in both. docs/LEAGUE-RULES.md, [How a game's result is read](../LEAGUE-RULES.md#how-a-games-result-is-read-overtime-shootouts-and-level-scores), has the table.
   - Done (2026-11-13): `Game.result` and `src/domain/results/result.ts` are every sport's: the recorded winner, ending
     and certainty of each final, the reading of a second source's score, and cited corrections
     (the fixture ledger’s result, src/domain/corrections/, one list per sport).

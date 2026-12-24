@@ -583,7 +583,7 @@ figures above are this build's. The home-page keyboard probe passed: Tab to "SoC
 `data-region="socal"`, renders the SoCal blocks, hides the NorCal ones and keeps focus on the
 button. axe-core 4.13 found 0 serious or critical violations over 176 page loads (the install is
 pinned to 4.13: 4.14.0, published 2026-10-05, flags three pre-existing label patterns — see
-README "Known limitations").
+[Known limitations](../known-limitations.md#known-limitations)).
 
 ### 24.4 Southern California postseason surfaces
 
@@ -735,7 +735,7 @@ addition there will cross it.
   556 B over. By the same rule the allowance became **baseline + 1600 KB = 3,064,051 (90% used)**.
   Keeping each sport's Worker to its own configs would take that growth back out; it is not done yet.
 
-  **2026-12-15.** It is done, and next/og is out too (README, "What the Worker ships"): the build puts a stub in
+  **2026-12-15.** It is done, and next/og is out too ([What the Worker ships](../deployment.md#what-the-worker-ships)): the build puts a stub in
   place of next/og once the prerender has drawn every image (`scripts/bundler/worker-prerender-only.ts`) and folds
   `bySport` so each Worker holds only its own sport's registry and league configs (`scripts/bundler/fold-by-sport.ts`).
   Measured before → after, gzip -9 KB: field hockey 3,073.4 → 2,102.3, soccer 2,972.6 → 1,991.4, basketball

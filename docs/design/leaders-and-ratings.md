@@ -118,7 +118,7 @@ Every team gets an Elo rating: on its own page, and the ten highest on `/leaders
 wins where §1-§19 disagree. Everything else stands: static rendering, "today" from the snapshot,
 no new hue (§6.4, §15.5) and no new chart (decision 8: the rating is a card and a table). It is the
 first number on the site that comes from a model, so it keeps §19.2: computed from the snapshot's
-results by a documented model (`src/domain/ratings/ratings.ts`; README "How Elo ratings are computed"), read as
+results by a documented model (`src/domain/ratings/ratings.ts`; [How Elo ratings are computed](../ratings.md#how-elo-ratings-are-computed)), read as
 an estimate, linked to its method, and never a status: it orders no table, berth or seed.
 
 ### 20.1 The rating
@@ -135,7 +135,7 @@ snapshot always builds the same numbers (one linear solve in a fixed order).
 
 Replayed day by day, each day predicted from only the games before it, the start from last season
 raised the winners picked from 79% to 89% in 2026 (through Oct 2) and from 84% to 88% in 2025-26;
-the README's "How Elo ratings are computed" has the rest. No page prints a win probability for a
+[How Elo ratings are computed](../ratings.md#how-elo-ratings-are-computed) has the rest. No page prints a win probability for a
 game; the board's note says only what a 400-point gap means on the scale.
 
 ### 20.2 Where it shows
@@ -195,7 +195,7 @@ The owner asked for two more rankings: Elo-adjusted points for players and Elo-a
 teams. This section wins where §16, §20 and §23 disagree. Everything else stands: the boards are
 tables ranked 1, 2, 2, 4, once per region with suffixed ids (§24), and the page ships no client
 component. Like the Elo rating (§19.2, §20), both are estimates from a documented model
-(`src/domain/ratings/adjusted-scoring.ts`; README "Elo-adjusted goals and points"), never a status.
+(`src/domain/ratings/adjusted-scoring.ts`; [Elo-adjusted goals and points](../ratings.md#elo-adjusted-goals-and-points)), never a status.
 
 - **The model.** A Poisson attack-defense model anchored on Elo (Maher 1982; Dixon-Coles 1997;
   shrinkage as Baio-Blangiardo 2010): log expected goals = μ + h·host + a·s_team + u_team −
@@ -208,8 +208,7 @@ component. Like the Elo rating (§19.2, §20), both are estimates from a documen
   Poisson log-likelihood, against no adjustment, the opponent's Elo alone (an earlier draft of these
   boards: a tenfold fall in goals per 1000 points) and an attack-defense model with no Elo. It has the
   best likelihood on the board's teams; the no-Elo model is about level overall and better on RMSE, so
-  the deciding reason is that this one builds on the site's one Elo table. The README's "Elo-adjusted
-  goals and points" has the table and the caveats (extrapolation at the extremes, ratings that include
+  the deciding reason is that this one builds on the site's one Elo table. The [Elo-adjusted goals and points](../ratings.md#elo-adjusted-goals-and-points) has the table and the caveats (extrapolation at the extremes, ratings that include
   the game weighed, lagging player totals).
 - **Most Elo-adjusted goals per game** (`#adjusted-goals`), the school board after "Most goals per
   game": GP (games counted), Avg (raw goals per game over the same games) and Adj (two places,
@@ -221,7 +220,7 @@ component. Like the Elo rating (§19.2, §20), both are estimates from a documen
   × (the team's schedule factor, two places; "Schedule factor" to a screen reader) and Adj (Pts
   times the × as printed, one place, ranked on as printed). Season totals have no per-game split,
   so this is the only adjustment the data in hand allows. MaxPreps' per-game box scores were read
-  and tested (README "Elo-adjusted goals and points"): weighing each game's points by its own
+  and tested ([Elo-adjusted goals and points](../ratings.md#elo-adjusted-goals-and-points)): weighing each game's points by its own
   opponent predicted a player's later points worse than the team's schedule, so they are not
   fetched. Only a player whose team is past the Elo board's minimum is
   ranked; the note names any team that enters points but has no factor yet, and its "From N teams"

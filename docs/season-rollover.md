@@ -32,7 +32,7 @@ object, and `src/catalog/sports/all-seasons.ts` computes what is named after a s
 3. **Run `pnpm exec vitest run tests/architecture/season-names.test.ts`.** It fails at each place that still names the old
    season, and those are the next steps.
 4. **The bracket files.** Add `data/<sport>/ccs-bracket-<year>.json` and `sds-brackets-<year>.json` for the new year
-   (an empty bracket until the section publishes one: see "Postseason bracket files"), delete the old year's, and
+   (an empty bracket until the section publishes one: see [Postseason bracket files](operations/curated-files.md#postseason-bracket-files)), delete the old year's, and
    change the two imports of the sport in `src/store/postseason/ccs-bracket.ts` and `src/store/postseason/sds-brackets-file.ts`.
    The pages' files are static imports, because a Worker has no filesystem and a bundler needs the name spelled out.
 5. **The leagues' schedules.** A league's transcribed schedule is `data/<sport>/official/<league>-<year>.json`. The
@@ -76,7 +76,7 @@ festival and upcoming-event configs (`src/domain/tournaments/`), the club-roster
 `LEAGUES`, and so the weekly roster check's December dates, which fire on whatever weekday they fall until the league
 list is rolled), and volleyball's home page switch and the sitemap fixture of step 2. **Rolling volleyball's `LEAGUES`**
 drops a league whose teams the committed copy lists, so the weekly roster check refuses every refresh after it as short
-until a person refreshes by hand once and commits the copy ("The weekly volleyball roster check", "When a refresh is
+until a person refreshes by hand once and commits the copy ([The weekly volleyball roster check](operations/runbook.md#the-weekly-volleyball-roster-check), "When a refresh is
 refused": the commands are there and in the issue).
 
 ## Next-season bootstrap
@@ -112,7 +112,7 @@ postseason pieces: the MaxPreps tournament page's path (`ccsBracketPath` in `src
 the CCS tournament and division bracket ids (`CCS.tournament` in `src/catalog/leagues/config/sections.ts`, from
 that page's URL keys), and two new owner files, `data/field-hockey/ccs-bracket-<year>.json` and
 `data/field-hockey/sds-brackets-<year>.json`, which the imports in `src/store/postseason/ccs-bracket.ts` and
-`src/store/postseason/sds-brackets-file.ts` name (see "Postseason bracket files").
+`src/store/postseason/sds-brackets-file.ts` name (see [Postseason bracket files](operations/curated-files.md#postseason-bracket-files)).
 
 Once a season is finished, its final standings are only available from each league's own
 end-of-season documents (a MaxPreps league URL's year segment is cosmetic and always serves the

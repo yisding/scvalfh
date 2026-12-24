@@ -4,8 +4,7 @@
 
 The site gained club field hockey: which youth clubs the players on the 43 tracked varsity rosters
 play for, or played for, according to public pages that name both. The data is `data/field-hockey/clubs.json`,
-research done by hand on 2026-10-03 and checked twice (`docs/DATA-SOURCES.md` §1.1j2, README
-"Clubs"); nothing refreshes it. This section records what the pages answer, the rules they keep and
+research done by hand on 2026-10-03 and checked twice (`docs/DATA-SOURCES.md` §1.1j2, [Clubs](../people/clubs.md#clubs)); nothing refreshes it. This section records what the pages answer, the rules they keep and
 how they are laid out. Everything in §1-§15 still stands: static rendering, the rule-and-kicker
 headers, two data hues, lists that reflow, the phone-first chrome.
 
@@ -167,7 +166,7 @@ question first, and the first club page in the sitemap is the longest (`/clubs/s
 
 ### 17.7 The club page in the club season (volleyball, 2026-12-12)
 
-docs/MULTI-SPORT.md, "One club page, and what the other sports get", and "Ready to build", item 6. In the volleyball
+[One club page, and what the other sports get](club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), and [Ready to build](club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 6. In the volleyball
 build `/clubs/<slug>` is the only page a club has in the NCVA league: the event has no club pages of its own, and its
 standings, rounds and team pages link here (§41). Two switches decide it: `clubLeague` gives the event files (§41.1)
 and `clubTeamGroups` (`SPORT_FEATURES`, `HAS_CLUB_TEAM_GROUPS`; volleyball's alone) turns on the teams and the grouping.
@@ -196,7 +195,7 @@ Every other build's club pages and `/clubs` are byte for byte what they were.
   or an event whose results are not public, §41.3; none for a finished season); and how many of this site's tracked
   players its page lists ("4 tracked players"). An age group with no standings (none published, or a round hidden: the
   file then holds none) gives no line. The plan's "its place, its next day of play"
-  is the line; no court and no hour (MULTI-SPORT, "Decided": a name meets a court and an hour only on the team's page).
+  is the line; no court and no hour ([Decided](club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06): a name meets a court and an hour only on the team's page).
 - **Players by team.** When the club's players are grouped (below), each team's players follow its line, name and
   school only ("Amelie Bellemans (Castilleja), …", "(Monta Vista, JV)" for a JV player), each name linking her row on
   the school's team page (`#player-…`, `#jv-roster`); the grade, the status words and the sources are on the team's
@@ -238,7 +237,7 @@ Every other build's club pages and `/clubs` are byte for byte what they were.
 
 ### 17.8 The school's players by club team (volleyball, 2026-12-12)
 
-docs/MULTI-SPORT.md, "Ready to build", item 7. On a school's team page, after the roster's list and its legend, the page
+[Ready to build](club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 7. On a school's team page, after the roster's list and its legend, the page
 gains "Players by club team" (an h3 in a `section` of its own, so nothing after it falls under the heading), the roster's
 players by the club teams their ties cite: one line of links per group, each a team's name linking its page and how many of
 the roster's players are on it ("Vision 17 Blue 3 players"). The legend stays directly under the list it explains (the
@@ -273,8 +272,7 @@ The site gained college commitments: which players on the tracked varsity roster
 the EAL) a public page says have committed to play a sport in college, and where. It began with
 field hockey only and took in every sport on 2026-10-04 (§21.7). The data is `data/commitments.json` (until
 2026-11-26 `data/field-hockey/commits.json` (gone); one file for every build since, each commitment under its person),
-research done by hand and checked twice (`docs/DATA-SOURCES.md` §1.1j3, README "College
-commitments"); nothing refreshes it. It follows the clubs amendment (§17) wherever the two could
+research done by hand and checked twice (`docs/DATA-SOURCES.md` §1.1j3, [College commitments](../people/commitments.md#college-commitments)); nothing refreshes it. It follows the clubs amendment (§17) wherever the two could
 differ: the same matching rule, the same privacy posture, the same row and list layout. This section
 records what is new and where it departs.
 

@@ -159,8 +159,7 @@ Black" on Roseville's Gold Cup page) does not put that club on the event; a mont
 
 ### 1.17 CLUB ROSTERS IN THE OTHER SPORTS — kept copies (`data/{volleyball,basketball,field-hockey}/club-rosters.json`)
 
-Probed 2026-11-27 (Circuit Stats 2026-11-29), one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round (README,
-"Club rosters in the other sports"). What was looked for: a league- or event-wide public source of club team rosters,
+Probed 2026-11-27 (Circuit Stats 2026-11-29), one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round ([Club rosters in the other sports](../people/club-rosters.md#club-rosters-in-the-other-sports)). What was looked for: a league- or event-wide public source of club team rosters,
 as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
 
 - **TM2Sign, the NCVA's event system** (volleyball; `pnpm fetch-club-rosters:volleyball`). ncva.com's results all
@@ -177,7 +176,7 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   second rows in "18/17 League" that have no `club_team_id`, whose rosters answered empty, are left out); the 2027 league: 594 teams 14s-18s, 42
   with players on 2026-11-27 (it starts Jan 9, 2027). 1,185 roster requests and 2 team lists, no 403 or 429.
   Read again on 2026-12-12: 591 and 600 teams, 579 and 81 listing players, and three 2027 rosters that came back
-  empty carried forward with the players they listed on 2026-11-27 (README, "An emptied roster is carried forward");
+  empty carried forward with the players they listed on 2026-11-27 ([An emptied roster is carried forward](../people/club-rosters.md#club-rosters-in-the-other-sports));
   the kept copy again leaves out the three "18/17 League" rows, which the fetch's rule no longer reads: 1,188 teams,
   7,872 players. Since 2026-12-13 the copy is also what a club team's season page lists its roster from (DESIGN §43,
   the owner's decision), so the fetch keeps every age group an event file keeps: the 2026 league's 18s were read that
@@ -201,8 +200,7 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   the earlier script wrote from a made-up set of answers. The event-registration list the app loads gives each club's city, used to tell clubs of one name apart (RAGE VBC is
   Ripon's, NCVC Grass Valley's). A row has no class year: the team's age group admits two classes (USA Volleyball's
   July 1 age definition and California's September 1 cutoff), `classYears` in the file.
-- **The weekly check of the TM2Sign copy** (volleyball; built 2026-12-12, its gates corrected the same day; README, "The
-  weekly volleyball roster check"). `update-club-rosters-volleyball.yml` runs the fetch above on Tuesdays at 10:23 UTC from
+- **The weekly check of the TM2Sign copy** (volleyball; built 2026-12-12, its gates corrected the same day; [The weekly volleyball roster check](../operations/runbook.md#the-weekly-volleyball-roster-check)). `update-club-rosters-volleyball.yml` runs the fetch above on Tuesdays at 10:23 UTC from
   Dec 15 2026 to Feb 23 2027 (11 runs; about 1,190 requests, a second apart, so 20 to 25 minutes) and commits the file only
   when its content changed: the fetch dates its read (`fetchedAt`, and each league's note, "588 teams read on 2026-11-27"),
   so the content key (`src/ingest/club-rosters/club-rosters-change.ts`) leaves those two out (the stored list below and each team's
@@ -246,7 +244,7 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   club renamed at the source is repaired by hand: a person adds the new name to `clubSlugs`, which the suite accepts once
   the copy holds teams of that name, and the next fetch keeps. A refresh refused as short is, for a short answer, nothing
   to act on (the next run reads again); when the league's event is gone or the fetch's `LEAGUES` was rolled to a new
-  season, the refusal repeats and a person refreshes by hand once (the issue and the README give the commands: fetch,
+  season, the refusal repeats and a person refreshes by hand once (the issue and [the runbook](../operations/runbook.md#the-weekly-volleyball-roster-check) give the commands: fetch,
   `--write`, `club-rosters-changed`, `pnpm test`, commit); there is no per-league override. A fetch that fails every week
   on a 404 for a league's list means the event is gone: remove it from `LEAGUES`. The first run reads the 2027
   league's rosters as they stand in mid December, which is also the first test of the workflow itself (it cannot run
@@ -324,10 +322,10 @@ Probed 2026-12-05, one request at a time about a second apart, no login, no CAPT
 question: once the high school volleyball season is over, is there enough public data to follow Northern California
 girls club volleyball through its season, as `/festival` follows a field hockey event (§1.16)? Answer: yes, for the
 NCVA's own events; no schedule or result is fetched yet; the 2026-27 calendar below is kept by hand in
-`data/volleyball/club-events.json` (README, "Club calendar"). §1.17's roster fetch uses the same API, since
+`data/volleyball/club-events.json` ([Club calendar](../club-calendar.md#the-club-calendar)). §1.17's roster fetch uses the same API, since
 2026-12-06 through the module below. Probed again on 2026-12-06
 (about 160 requests in two passes, the same way), which settled the questions marked "2026-12-06" below; the plan
-built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build". A third pass that day (30
+built on this is [Club volleyball on the volleyball build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06). A third pass that day (30
 requests to check each call's shape, 18 for the captures and 5 more to settle the `Unavailable` label (the
 Premier League's match pages 4, 5, 26 and 30 and match 824778 again), under a generic client name) built
 `src/ingest/sources/tm2sign.ts`: the address of every call below, how a list is paged, and a pure `normalize` of their
@@ -363,7 +361,7 @@ which settled the bullets marked "2026-12-12".
     probably be listed nearer its date" may not hold: an event can exist and be missing from the list. The Girls 18s
     Sierra National Qualifier (2584, Feb 26–28, 2027, SAFE Credit Union Convention Center, Sacramento) exists the
     same way. It was first left out of the calendar file, not being on the plan's list of events, and was added on
-    the owner's decision the same day (MULTI-SPORT, "Decided", events). Its registration is on OttoEvent until
+    the owner's decision the same day ([Decided](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), events). Its registration is on OttoEvent until
     Dec 14, so TM2Sign held one team for it that day. Last season's (2149, the 2026 No Dinx/NCVA Sierra National
     Qualifier, Feb 28 – Mar 2, 2026, results public), read whole for its teams the same day: 117 teams, 112 18s
     and 5 17s; 62 Northern California codes and 55 of other regions; 43 codes also in the 2026 Power League, all
@@ -463,7 +461,7 @@ which settled the bullets marked "2026-12-12".
   its club) and `club_meta`: the club's name, alias, USAV club code, website where it gave one, and its registered
   address with city, zip and coordinates. It also holds a phone number and user ids, which nothing here keeps. The
   registered address is sometimes a mailing address away from where the club plays (Napa Storm's is in El Cerrito,
-  Albany Berkeley Volleyball Club's in Hercules). The 844 rows are 120 clubs; README, "Girls volleyball: recruiting",
+  Albany Berkeley Volleyball Club's in Hercules). The 844 rows are 120 clubs; [Girls volleyball: recruiting](../research/volleyball.md#girls-volleyball-recruiting),
   has which of them have a record.
 - **`is_published` is not the visibility flag.** All 100 matches on the first page carry `is_published: false`, though
   finished, scored and locked (`is_locked: true`), while the event and the round both say results are public (the
@@ -563,9 +561,8 @@ which settled the bullets marked "2026-12-12".
   than Pacific fail the read. The captures in `tests/fixtures/tm2sign/` had the officials' slots removed before they
   were committed and hold no roster.
 - **The whole read (2026-12-12).** `pnpm fetch-ncva --event power-league --season archive` read event 2136 with the
-  site's User-Agent, one request a second, into `data/volleyball/ncva-power-league-2025-26.json` (README, "Girls
-  volleyball"). Read three times that day: twice for the 14s to 18s (252 requests in 252 seconds each; the second
-  changed no shown fact), then, once the archive was to keep the 13s too (the plan's review of 2026-12-12; MULTI-SPORT, item 3), for the
+  site's User-Agent, one request a second, into `data/volleyball/ncva-power-league-2025-26.json` ([Girls volleyball](../sports/volleyball.md#girls-volleyball)). Read three times that day: twice for the 14s to 18s (252 requests in 252 seconds each; the second
+  changed no shown fact), then, once the archive was to keep the 13s too (the plan's review of 2026-12-12; [the plan](../design/club-season-plan.md), item 3), for the
   seven age groups of 13s to 18s ("18 Championship", "17 Championship", "16", "15", "14", "13", "18/17 League"):
   286 requests in 286 seconds. The requests: the event and its age groups (2), each kept age group's rounds and
   standings (14), the event's groups, courts and teams 20 to a page (17, 12 and 45), and each kept age group's pools
@@ -619,7 +616,7 @@ which settled the bullets marked "2026-12-12".
   still `false`, and the event record otherwise as on 2026-12-06 (28 `event_dates`, Jan 9 to May 23, 2027,
   `America/Los_Angeles`). The captures of 2026-12-06 hold the rest: age groups `[]`, matches `total` 0, 845 team rows.
   So the fetch stops after its first request (`private`) and writes nothing, and no 2026-27 file is committed.
-- **The refresh (2026-12-12, item 8; README, "The NCVA league refresh"; DESIGN §42).** The registry
+- **The refresh (2026-12-12, item 8; [The NCVA league refresh](../operations/runbook.md#the-ncva-league-refresh); DESIGN §42).** The registry
   (`src/domain/club-season/ncva-events.ts`) holds the 2027 league as `power-league` `current`, event 2585, 14s to 18s; a current entry may
   have no file, and the loader skips it until it has one. `.github/workflows/update-data-ncva.yml` runs `pnpm
   fetch-ncva` at 13:20 and 07:20 UTC, December to May, until the night read of May 23 (a run starts only before
@@ -666,5 +663,4 @@ which settled the bullets marked "2026-12-12".
   their teams through §1.17's `clubSlugs`, and the schedule by day, court site and time. Refreshed twice a day, as the
   high school seasons are, and every 10 to 15 minutes only on a one-off tournament's days, like the festival
   workflows (owner, 2026-12-06). The plan, with its requirements and
-  the owner's decisions (all taken on 2026-12-06), is docs/MULTI-SPORT.md, "Club volleyball on the volleyball
-  build".
+  the owner's decisions (all taken on 2026-12-06), is [Club volleyball on the volleyball build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06).

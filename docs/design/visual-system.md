@@ -969,7 +969,7 @@ neighbouring label is longer.
   a card with three or more division columns puts the stats under the name rather than ellipsize it.
 
 **Not changed (owner calls).** League games still carry their league chip in a league context
-(§5.4 says they carry none; the README says JV rows carry it), and the decider tag stays in the
+(§5.4 says they carry none; [the JV pages](../jv-and-freshman.md#the-jv-pages) say JV rows carry it), and the decider tag stays in the
 status line rather than after the score (§7.4). Home's mini standings keep their GD bars on phones,
 where about a third of the names wrap; `/leaders` player rows keep their full school · league ·
 grade · position line, which wraps on some rows. The arrows →, ← and ↗ are still glyphs from a

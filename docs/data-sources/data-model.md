@@ -51,7 +51,7 @@ Load-bearing rules baked into it:
   `backfill` record (rule, si.com game id, MaxPreps' value) and, where si.com overrode MaxPreps,
   `scoreConflict`. A si.com-only game has the contest id `sblive:<si.com game id>`; its page, like every
   game's, is at its slug (`Game.slug`: `/game/<date>-<away>-at-<home>`, `src/domain/games/game-slug.ts`), and
-  `Game.aliases` lists every other URL segment it was published at, each a redirect to the slug (README, "Game URLs").
+  `Game.aliases` lists every other URL segment it was published at, each a redirect to the slug ([Game URLs](../routes.md#game-urls)).
 - `Standing.computed` (ours, from game rows) is the display source of truth; `Standing.reported`
   (MaxPreps' own numbers) is kept for cross-check and freshness display — see §2,
   `docs/LEAGUE-RULES.md` and `docs/BYLAWS-2026-27.md` for the ordering rules.

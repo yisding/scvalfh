@@ -136,7 +136,7 @@ Two `/leaders` boards per region weigh scoring by the defenses it came against
   coach's totals lag behind them; and points from games against schools outside the covered leagues
   (no rating, so left out of the factor) are multiplied by it too.
 - **Per-game box scores were tested for this board, and are not used here.** (The game pages show
-  them since 2026-10-24; see "Player stats".) MaxPreps publishes each team's box score
+  them since 2026-10-24; see [Player stats](people/player-stats.md#player-stats).) MaxPreps publishes each team's box score
   for each game whose stats a coach entered (an undocumented `team-contest-player-stats` endpoint,
   `?teamId=&contestId=`, the season rollup's shape, listing only players who recorded a stat). On
   2026-10-15 all 518 of them were read (63 teams, 1,846 scoring lines; 481 add up to their game's
