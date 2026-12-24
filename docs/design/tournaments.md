@@ -1204,5 +1204,5 @@ sport's build, and `src/store/tournaments/ranking-results.ts` stays the one modu
   979,885,283 bytes (measured 2026-12-21 after `pnpm build:vinext`), so by the rule in `next.config.ts` (at least 2 ×
   the folder, rounded up to a multiple of 128 MB) `cacheMaxMemorySize` is now **1,920 MB**, from 1,664 MB (1.78 ×).
 - **The archive's addresses.** An archived edition links `/tournaments/<series>/<edition>` and its division page
-  below it (§58). `archiveEditionPath` and `archiveDivisionPath` in `src/store/tournaments/national-club-archive.ts` take them from the
+  below it (§58). `archiveEditionPath` and `archiveDivisionPath` in `src/domain/tournaments/archive-editions.ts` take them from the
   registry's `archiveAddress`, the same function the archive's pages and redirects use.

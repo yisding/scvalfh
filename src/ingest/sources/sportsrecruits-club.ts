@@ -89,7 +89,7 @@ export interface RosterTeam {
   season: string;
   /** The team's roster address: what tells two teams apart. */
   url: string;
-  /** The classes its age group admits (src/store/clubs/club-recruiting.ts `classesOfTeam`). */
+  /** The classes its age group admits (src/domain/clubs/club-recruiting.ts `classesOfTeam`). */
   classes: { first: number; last: number };
   /** Its players' names. */
   names: readonly string[];

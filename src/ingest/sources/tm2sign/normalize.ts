@@ -248,7 +248,7 @@ export function normalizeStandings(rows: unknown, divisionId: number): Tm2Divisi
 /**
  * A roster's players, in the roster's order: each name trimmed (none given reads as ''), a row with both names
  * blank left out, with her `uniform_number` where the roster gives one. A name typed in capitals or with none is
- * recased by the rule every roster's names are (src/domain/names/confirmed-spellings.ts `recaseNameParts`: one decision from the
+ * recased by the rule every roster's names are (src/domain/names/recase-name.ts `recaseNameParts`: one decision from the
  * two names together, so "Jessy DE CASTRO" is "Jessy De Castro" and "Anna de la Cruz" keeps its "de la"); a compare
  * reads names without case (`nameKey`), so no match changes with it. Its `staff` are never copied. A ZodError on an
  * answer that is not a roster: one with no `players` list (an empty team's is `[]`), so an error answered with a 200

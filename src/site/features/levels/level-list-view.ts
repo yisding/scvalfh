@@ -36,7 +36,7 @@ export interface LevelDayView extends ScoreMarks {
 /**
  * One day's games of the level; with `region`, only those with a registry side in it (the day page's `#jv` and
  * `#jv-socal` blocks, DESIGN §24.3), and with `league`, only those with a side in that league (a league tab's slice,
- * as `gamesOfLeague` of src/site/features/schedule/day-summary.ts slices the varsity groups). The marks count those
+ * as `gamesOfLeague` of src/site/features/schedule/day-groups.ts slices the varsity groups). The marks count those
  * games alone. A game with a side in each region would be in both blocks, each the schedule of that region's team.
  */
 export function buildLevelDay(level: Level, dateKey: string, scope: { region?: RegionId; league?: LeagueId } = {}): LevelDayView {

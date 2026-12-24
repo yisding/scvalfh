@@ -15,7 +15,7 @@ import type { TeamsidelineGame as Row, TeamsidelinePage, TeamsidelineSide } from
 
 /*
  * What a row becomes:
- *  - A side is the registry team whose alias the page's team name is (src/catalog/teams/teams.ts resolveTeam: 'Blach Falcons'); a
+ *  - A side is the registry team whose alias the page's team name is (src/catalog/teams/resolve-team.ts resolveTeam: 'Blach Falcons'); a
  *    name no alias holds is a side that is not ours (teamId and slug null), and the run warns.
  *  - The contest id is the page's level and the two sides (src/domain/games/game-id.ts teamsidelineContestId), so a game the
  *    league moves to another day keeps its id and its page. A playoff row is a game only once both of its sides are

@@ -1,5 +1,5 @@
 /**
- * One registry seed: the source of a Team (src/catalog/teams/teams.ts `toTeam`), and how a registry file writes one.
+ * One registry seed: the source of a Team (src/catalog/teams/table.ts `toTeam`), and how a registry file writes one.
  *
  * A registry file (beside this one) lists its league's teams as `TeamEntry`s: the school, by its slug in the school
  * table (src/catalog/schools/table/), and what is this sport's team's alone. `teamSeeds` joins each entry to its school and

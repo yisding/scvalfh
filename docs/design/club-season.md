@@ -89,7 +89,7 @@ season in August, with every high school address keeping its page ([Club volleyb
 - **`/` carries only the page it renders.** app/page.tsx imports the score view and its blocks
   (src/site/features/home/HomeScoreDay.tsx) with `await import()` only inside a branch on the literal
   `process.env.SCVAL_HOME`, which next.config.ts's `env` and vite.config.ts's `define` inline from SPORT_HOME
-  (src/catalog/sports/current.ts SPORT_HOMES). With the static import the volleyball build's `/` weighed 492,358 B, `/schedule`'s
+  (src/catalog/sports/home-switch.ts SPORT_HOMES). With the static import the volleyball build's `/` weighed 492,358 B, `/schedule`'s
   weight, for a "Find your team" chunk it never renders (10,697 B; found driving the built site, 2026-12-06). Field
   hockey's `/` keeps the block: 493,145 B at 2026-12-06T12:00:00Z (`/about` 482,448 B). tests/site/prefs/home-switch.test.ts
   holds the import.

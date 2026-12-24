@@ -31,7 +31,7 @@ if (!existsSync(PAGES_DIR)) {
 const files = (readdirSync(PAGES_DIR, { recursive: true }) as string[])
   .map((f) => f.split(path.sep).join('/'))
   .filter((f) => f.endsWith('.html'))
-  // A recruiting route is a 404 in a build without them (src/catalog/sports/current.ts HAS_RECRUITING): nothing to check.
+  // A recruiting route is a 404 in a build without them (src/catalog/sports/features.ts HAS_RECRUITING): nothing to check.
   .filter((f) => HAS_RECRUITING || !/^(clubs|commits|recruiting)(\.html$|\/)/.test(f));
 
 const report = new CopyReport();

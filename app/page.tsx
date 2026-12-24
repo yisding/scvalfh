@@ -7,7 +7,7 @@ import { HOME_IS_CLUB_SEASON } from '../src/catalog/sports/home';
 import { SCORES_METADATA } from '../src/site/features/home/home-metadata';
 
 /**
- * `/` is this build's home (src/catalog/sports/current.ts SPORT_HOME, src/catalog/sports/home.ts): the Scores page in
+ * `/` is this build's home (src/catalog/sports/home-switch.ts SPORT_HOME, src/catalog/sports/home.ts): the Scores page in
  * every build but volleyball's (DESIGN §33, "Home is Scores"), where from December to the August rollover it is the club
  * season's hub, the page of /club-season (src/site/features/club-season/pages/ClubSeasonPage.tsx, DESIGN §40).
  *

@@ -46,7 +46,7 @@ export const ALL_FIXED_PAGES = [
 const FESTIVAL_PAGES: readonly string[] = ['tournaments'];
 
 /**
- * The fixed pages this build prerenders: a route this sport's build does not have (src/catalog/sports/current.ts
+ * The fixed pages this build prerenders: a route this sport's build does not have (src/catalog/sports/features.ts
  * HAS_RECRUITING: every high school build, not the VAL's; HAS_CLUB_CALENDAR: field hockey and volleyball;
  * HAS_CLUB_HUB: volleyball; HAS_FESTIVAL: field hockey) is
  * a 404 there, which `next build` writes as a not-found page and vinext skips, so it is not expected.

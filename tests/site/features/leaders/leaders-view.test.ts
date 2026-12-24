@@ -1,5 +1,5 @@
 /**
- * `src/site/features/leaders/leaders-view.ts`, `LeaderBoardTable` and the /leaders page (DESIGN §16).
+ * `src/site/features/leaders/LeaderBoardTable.tsx`, `LeaderBoardTable` and the /leaders page (DESIGN §16).
  *
  * The page's promises: a player's number is the one on their team page and a school's record the one
  * in its standings row; a board ranks with shared places (1, 2, 2, 4) and lists the places to 10th

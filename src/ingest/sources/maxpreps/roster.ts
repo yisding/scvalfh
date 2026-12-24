@@ -88,7 +88,7 @@ export function careerIdFromUrl(url: string | null): string | null {
  * `/athletes/smith/?careerid=…`. MaxPreps builds that part from the row's two names, so a school that uploads its list
  * with the ID where the first name goes (Silver Creek girls volleyball's JV, 2026-12-22) puts the number in every
  * link. `careerid` alone finds the page, so the link still works. Four digits or more, as in the names
- * (src/domain/names/confirmed-spellings.ts `withoutNoName`): "player-4" is MaxPreps' stand-in and stays.
+ * (src/domain/names/recase-name.ts `withoutNoName`): "player-4" is MaxPreps' stand-in and stays.
  */
 export function withoutStudentNumber(url: string | null): string | null {
   return url === null ? null : url.replace(/(\/athletes\/)\d{4,}-(?=[^/?#])/i, '$1').replace(/(\/athletes\/[^/?#]+?)-\d{4,}(?=[/?#]|$)/i, '$1');

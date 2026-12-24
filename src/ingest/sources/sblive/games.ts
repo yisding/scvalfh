@@ -205,7 +205,7 @@ function scoreboardDayRows(
   // `&page=2` and `&cursor=` all return the same first 24), so a later page cannot be read from here.
   // With the Southern California teams a busy day passes 24, so a truncated day is said, never silently
   // taken for the whole day: it only lowers coverage (the run reads that day's league scoreboards, and an uncovered
-  // game is planned for a team page or waits for a later run; src/ingest/crosscheck/backfill.ts scoreboardCoverage is
+  // game is planned for a team page or waits for a later run; src/ingest/crosscheck/backfill/sblive-rows.ts scoreboardCoverage is
   // positive-only), never a conclusion. A league page is never cut (DATA-SOURCES §1.2 caveat 10).
   const total = games.totalCount ?? null;
   const truncated = Boolean(games.pageInfo?.hasNextPage) || (total !== null && total > games.nodes.length);

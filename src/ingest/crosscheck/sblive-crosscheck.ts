@@ -37,7 +37,7 @@ import type { SbliveGame, SbliveSide } from '../sources/sblive/games';
  * crossCheckSkipReason); nothing here reads a MaxPreps league table, so nothing here changes for it.
  */
 
-/** The same key `sblivePairKey` gives (src/catalog/teams/teams.ts sideJoinKey), so the two halves of the join agree exactly. */
+/** The same key `sblivePairKey` gives (src/catalog/teams/team-keys.ts sideJoinKey), so the two halves of the join agree exactly. */
 export function gamePairKey(game: Pick<Game, 'home' | 'away'>): string {
   return unorderedPairKey(sideJoinKey(game.home), sideJoinKey(game.away));
 }

@@ -85,7 +85,7 @@ describe('parsePlayerStats over the captures', () => {
       const rows = (
         JSON.parse(NEXT_DATA_RE.exec(html)![1]) as { props: { pageProps: { athleteData: unknown[][] } } }
       ).props.pageProps.athleteData;
-      // athleteData index 15 is hasStats, 17 isDeleted (src/ingest/sources/maxpreps/roster.ts ROSTER_KEYS).
+      // athleteData index 15 is hasStats, 17 isDeleted (src/ingest/sources/maxpreps/roster-columns.ts ROSTER_KEYS).
       const flagged = rows.some((r) => r[15] === true && r[17] !== true);
       expect(parse(team.slug) !== null, team.slug).toBe(flagged);
     }

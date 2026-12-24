@@ -237,7 +237,7 @@ team}`, `gameTypeLabel`, `statusId`/`shortStatusText` (`3`/`"F"` = final, `1` = 
    Southern California teams a busy day passes 24, so `parseScoresPage` warns ("si.com scoreboard
    lists 24 of 29 games; the rest load in the browser and are not read") and the day is never taken
    for the whole day: a truncated scoreboard only lowers coverage (a game it does not list is planned
-   for a team page or waits for a later run; `src/ingest/crosscheck/backfill.ts` `scoreboardCoverage` is positive-only),
+   for a team page or waits for a later run; `src/ingest/crosscheck/backfill/sblive-rows.ts` `scoreboardCoverage` is positive-only),
    never a conclusion. **[V]** 2026-10-06.
 
    A winter day statewide runs far past 24 (girls soccer 65-108, boys basketball ~280, 2026-11-17..20), so for a

@@ -306,7 +306,7 @@ with its season already played, so the postseason code ran on real results the d
 - **The brackets, one per division (2026-11-14).** MaxPreps' tournament pages are server HTML that carries a
   whole bracket (every matchup, seed, result, and the ids that join one game to the next), so a build that names
   no CCS division of its own (`CCS.ccsDivisions` empty) reads them whole: `src/ingest/sources/maxpreps/tournament.ts`
-  parses a page, step 09 (`src/ingest/pipeline/steps/school-calendars-step.ts` `stepBrackets`) stores every CCS division from the
+  parses a page, step 09 (`src/ingest/pipeline/steps/brackets-step.ts` `stepBrackets`) stores every CCS division from the
   tournament page the bracket poll already reads, and one page per CIF State division a team of ours plays in
   (the `bracket.url` of its games; resource `tournament-bracket`, corpus path `maxpreps/tournament/<bracket id>`),
   as `playoffs.brackets`, each bracket carried from the previous snapshot when its page was not read. /playoffs
@@ -375,7 +375,7 @@ now". What made that possible:
 - Stale grades: a grade conflict in the roster overlay may be marked `rosterBehind` (`other` exactly `kept` + 1),
   and may cite a recruiting profile or a scouting site (`CONFLICT_KINDS`, `src/domain/players/roster-overlay-schema.ts`). Profiles,
   club ties and commitments check a stated class year through one function, `classYearAgrees`
-  (`src/store/players/rosters.ts`, called by `src/domain/players/roster-join.ts`), which accepts the corrected class on a marked
+  (`src/domain/players/class-years.ts`, called by `src/domain/players/roster-join.ts`), which accepts the corrected class on a marked
   row. Until 2026-12-05 the roster kept MaxPreps' grade and said MaxPreps shows last season's; since then every
   page shows the corrected grade, marked as from the cited page, and the roster prints MaxPreps' own as the
   disagreement ([The rosters the pages read](../people/rosters.md#rosters)). 109 basketball rows and 2 soccer rows carry the marker.

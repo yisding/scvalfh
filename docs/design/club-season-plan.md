@@ -17,7 +17,7 @@ DESIGN §35 (`/festival`), §17 (clubs) and §39 (live indicators: none on the s
 tournament pages).
 
 **What it is.** A club-season section in the volleyball build only, behind a new `clubLeague` flag in
-`SPORT_FEATURES` (`src/catalog/sports/current.ts`; not `clubSeason`, which `club-rosters.json`'s `leagues[]` already uses
+`SPORT_FEATURES` (`src/catalog/sports/features.ts`; not `clubSeason`, which `club-rosters.json`'s `leagues[]` already uses
 for a league's school year), starting with the NCVA Girls Power League (TM2Sign event 2585, Jan 9 –
 May 23, 2027, 28 days of play). It is built like `/festival`: an event registry, one committed JSON file per event,
 thin route files round shared page bodies, a refresh workflow that runs twice a day, and every 10 to 15 minutes
@@ -205,7 +205,7 @@ read from its site, and the league's) and two lists of its players. Instead, one
 **The home page and the high school season (owner, 2026-12-06).** `/` is the score day view today (DESIGN, "Home
 is Scores"). In the volleyball build it becomes the club season's home in the first pull request:
 
-- *One switch.* A per-build `SPORT_HOME` in `src/catalog/sports/current.ts`: `'scores'` in every build but volleyball's,
+- *One switch.* A per-build `SPORT_HOME` in `src/catalog/sports/home-switch.ts`: `'scores'` in every build but volleyball's,
   `'club-season'` there until the season rollover in August sets it back ([Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season), gains the step). Every rule below reads it, so the switch and its undoing are one line each.
 - *The club home.* `/` renders the club season's hub, whose own address is `/club-season`, as `/` and `/schedule`
   share the score view today. The hub keeps that address after August, so no link to it breaks. Before the

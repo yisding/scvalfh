@@ -122,7 +122,7 @@ export function ccsGames2025(): Game[] {
     });
 }
 
-/** The 2025 field's seeds as the owner file would give them (src/domain/postseason/ccs-seeds.ts getCcsSeeds over seedsFromHistory). */
+/** The 2025 field's seeds as the owner file would give them (src/store/postseason/ccs-bracket.ts getCcsSeeds over seedsFromHistory). */
 export function ccsSeeds2025(): CcsSeeds {
   const seeds = getCcsSeeds(seedsFromHistory(ccsHistory(), '2025-26'));
   if (!seeds) throw new Error('the 2025 history bracket gave no seeds');

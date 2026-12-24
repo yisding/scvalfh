@@ -361,7 +361,7 @@ its aliases never collide with San Jose's Lincoln.
 - **The playoff field by division**: the AAA's field draws from both divisions in fixed numbers. So the unbracketed
   postseason kind (`src/catalog/leagues/config/shape.ts`) gained three optional fields:
   - `qualifiersByDivision`: each division's berths. They sum to `qualifiers`, and the ladder rungs are checked per
-    division (`unbracketedQualifiersOf` in `src/catalog/leagues/leagues.ts`, `assertLeagues` 2b).
+    division (`unbracketedQualifiersOf` in `src/catalog/leagues/stages.ts`, `assertLeagues` 2b).
   - `published`: the field and format as the AAA states them. The team page's postseason line and the /playoffs
     sentence use it in place of "the top N schools".
   - `sourceLabel`: the source link's label, which had been field hockey's "Guidelines (PDF)".
@@ -465,7 +465,7 @@ soccer registry held 60 teams with them, 82 with the PAL and the SCCAL.
   play (`classification: 'membership'`, as for the San Diego field hockey leagues), and each division's /about card
   says so.
   `official.scheduleUrl` on a mode-'none' division marks a league whose schedule exists but is not copied, so no
-  page says it "publishes no schedule" (`publishesNoSchedule` in `src/catalog/leagues/leagues.ts`).
+  page says it "publishes no schedule" (`publishesNoSchedule` in `src/catalog/leagues/official-documents.ts`).
 - **Castilleja has no JV team** (the WBAL's JV Foothill table lists six schools), and MaxPreps answers its JV
   roster address with another season's page, so `pnpm fetch-rosters --level jv` records an error for it and exits 1;
   the refresh job's roster step is not fatal.

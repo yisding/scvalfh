@@ -25,7 +25,7 @@ export interface RatedGame {
   /** Its event's role, or its division's kind where that is 7v7 or co-ed (§70). */
   role: GameRole;
   season: string;
-  /** Its age group, or `open` (src/domain/club-rating/rated-events.ts GAME_AGES, §68.2). */
+  /** Its age group, or `open` (src/domain/club-rating/rated-event.ts GAME_AGES, §68.2). */
   age: GameAge;
   /** YYYY-MM-DD. */
   date: string;

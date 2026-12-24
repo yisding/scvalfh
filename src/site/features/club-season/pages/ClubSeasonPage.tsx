@@ -17,7 +17,7 @@ import { hubLeagues } from '../league/hub-view';
 /**
  * /club-season — the club season's hub (DESIGN §40).
  * app/club-season/page.tsx renders it at its own address, and app/page.tsx renders it at `/`
- * while the build's home is the club season (src/catalog/sports/current.ts SPORT_HOME); the page `/` renders is canonically
+ * while the build's home is the club season (src/catalog/sports/home-switch.ts SPORT_HOME); the page `/` renders is canonically
  * `/` at both its addresses (src/catalog/sports/home.ts canonicalPath). Volleyball's alone (HAS_CLUB_HUB): another build renders a
  * 404.
  *

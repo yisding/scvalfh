@@ -27,7 +27,7 @@ The cost is that a page showing one school across several sports needs links bet
 sport's site, and a team page links the same school's page on each site that covers it ([Links between the sport sites](#links-between-the-sport-sites)
 below).
 
-Not every sport has every page. `SPORT_FEATURES` in `src/catalog/sports/current.ts` says which: the recruiting pages in
+Not every sport has every page. `SPORT_FEATURES` in `src/catalog/sports/features.ts` says which: the recruiting pages in
 every high school build and not the VAL's, the club calendar in field hockey and volleyball, the club season's hub and
 the NCVA league's pages in volleyball, the tournaments and the national clubs in field hockey. A page a sport does not
 have is a 404 there, and nothing links to it.
