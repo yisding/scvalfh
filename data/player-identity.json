@@ -2187,6 +2187,41 @@
       "name": "Aneesh Vasudevan",
       "careerId": "rvpc1u0feulee",
       "basis": "One player. \"Aneesh Vasudevan\": basketball 25-26 jv grade 9 (all-league list). \"Aneesh Vasuvaden\": basketball 26-27 varsity #23 grade 10 (MaxPreps roster), whose MaxPreps career is on the 25-26 JV roster as \"Vasudevan\". Same school, both class of 2029. Decided 2026-12-24."
+    },
+    {
+      "sport": "field-hockey",
+      "team": "harvard-westlake",
+      "name": "Alexandra Leibzon",
+      "careerId": "gmtk2ul2nmpl5",
+      "basis": "One player whom MaxPreps' 2026-27 roster lists twice. \"Alexandra Leibzon\": varsity #10 grade 11, no position and no stats. \"Sasha Leibzon\": varsity #10 grade 11, forward, with the stats; her own Hudl profile (https://www.hudl.com/profile/23774075) has her as #10 on the varsity, class of 2028. Sasha is short for Alexandra. Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "macdonald",
+      "name": "Annika Evangelne",
+      "careerId": "nm7t28progjcc",
+      "basis": "One player whom MaxPreps' 2026-27 JV roster lists twice, #16 and grade 11 in both rows. The first spelling is on six JV box scores to Oct 3, the second, \"Annika Evangelista\", on three from Oct 8, none has both, and the second row was made on Oct 8 or 9. Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "lynbrook",
+      "name": "Guan-Sheng Wu",
+      "careerId": "fs6v0p7i8p255",
+      "basis": "One player whom MaxPreps' 2026-27 varsity roster lists twice, both as #24. \"Johanson Wu\" has the grade (10), the height and the box scores; \"Guan-Sheng Wu\" was added on Dec 18, 2026 with none of them. The school's own varsity roster has one Wu, Guan-Sheng, #24 and grade 10 (https://www.lynbrookvikings.com/player/guan-sheng-wu, read 2026-12-24), and its other names match the rest of MaxPreps' list one for one. Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "lynbrook",
+      "name": "Liuen Yu",
+      "careerId": "94ct05a6p3n33",
+      "basis": "One player whom MaxPreps' 2026-27 varsity roster lists twice, both as #32. \"Daniel Yu\" has the grade (12), the height and the box scores; \"Liuen Yu\" was added on Dec 18, 2026 with none of them. The school's own page is headed Liuen Yu at an address that reads liuen-daniel-yu, #32, grade 12, 5'11 (https://www.lynbrookvikings.com/player/liuen-daniel-yu, read 2026-12-24). Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "aptos",
+      "name": "Sienna Fozzati",
+      "careerId": "1rsf2cn3uircc",
+      "basis": "One player who moved from Aptos to Stevenson. \"Sienna Fozzati\": volleyball 25-26 varsity #9 (Aptos). \"Sienna Fozzati\": volleyball 26-27 varsity #10 grade 11 (Stevenson, MaxPreps roster). Her own Hudl profile (https://www.hudl.com/profile/27588543, read 2026-12-24) gives the class of 2028, as Stevenson does, with Aptos' 2025 varsity #9 and Sand City's 17 Gold of 2025 #9, and that team's league roster has one player of the name, #9. No 2026-27 list of Aptos has her. MaxPreps' grade 9 at Aptos (class of 2029) does not fit its own stats for her in Oct 2024. Decided 2026-12-24."
     }
   ],
   "rowSplits": [
@@ -2574,6 +2609,17 @@
       "name": "Heng",
       "official": "Skyla Heng",
       "basis": "MaxPreps' 2026-27 JV roster has the last name alone (#1, grade 11). Her own Hudl profile (https://www.hudl.com/profile/27615797) gives Skyla Heng, Silver Creek High School's JV, #1 and the class of 2028. Decided 2026-12-24."
+    },
+    {
+      "sport": "field-hockey",
+      "team": "harvard-westlake",
+      "name": "Alexandra Leibzon",
+      "parts": {
+        "first": "Alexandra",
+        "last": "Leibzon",
+        "nickname": "Sasha"
+      },
+      "basis": "MaxPreps' 2026-27 roster has both Alexandra and Sasha Leibzon, #10 and grade 11, one player; her own Hudl profile (https://www.hudl.com/profile/23774075) and the row with her stats say Sasha. Decided 2026-12-24."
     }
   ]
 }

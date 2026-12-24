@@ -836,7 +836,8 @@ question on the registry's review list was read. Every page and source kept was 
   2025-26 rosters agree with the list, so both are marked `preferred` too (2026-12-24).
   Five rows are marked `rosterBehind` on the player's own Hudl page: Gemma Del Ben (Woodside) and
   Brennecke Daley (Stevenson) in soccer, Johanson Wu (Lynbrook), Rex Labatt (Menlo) and Lorenzo Gueco (San Mateo) in
-  basketball. 13 claimed MaxPreps pages recorded with last season's class year now carry the one the page shows.
+  basketball. The Lynbrook mark was taken off on 2026-12-24: the school's own player page gives grade 10, as MaxPreps
+  does, against the Hudl page alone. 13 claimed MaxPreps pages recorded with last season's class year now carry the one the page shows.
 - **Recruiting pages: 341 for 334 players** (283 Hudl, 33 NCSA, 23 claimed MaxPreps career pages, 2 SportsRecruits);
   259 of the players had none. By roster: basketball 115 varsity, 60 JV and 101 freshman-list players, soccer 30
   varsity and 2 JV, volleyball 17 and 4, field hockey 5 varsity. Hudl's public rosters for the schools' teams in the

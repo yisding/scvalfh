@@ -37701,8 +37701,7 @@
           "quote": "Monterey Girls 17 Gold, Sand City Volleyball Club (2025); Varsity Womens VB, Aptos High School (2025); 14 Katie 23-24, Sand City Volleyball Club (2023); class of 2028",
           "statedSchool": "Aptos High School",
           "statedClassYear": 2028,
-          "sourceDate": null,
-          "classYearDiffers": true
+          "sourceDate": null
         },
         {
           "url": "https://tm2sign.com/api/public/scheduler-teams/246351/roster",
@@ -37713,7 +37712,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "Her own Hudl profile names the club and Aptos High School, and the club's league roster lists her (2025-26 SAND 17-Gold). She is on its list under that name.  The page gives the class of 2028, a year off the class of 2029 her school's roster grade gives; linked on the owner's word of 2026-12-14 that a class year one off is still the same player when the page names her school and club (its source is marked classYearDiffers). Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
+      "basis": "Her own Hudl profile names the club and Aptos High School, and the club's league roster lists her (2025-26 SAND 17-Gold). She is on its list under that name. The page's class of 2028 is Stevenson's, where she plays in 2026-27 (data/player-identity.json sameAs). Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
     },
     {
       "playerId": "p0fd6ffb5cc",
@@ -39449,26 +39448,6 @@
         }
       ],
       "basis": "Found 2026-12-14 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2027 NCVA Girls Power League (the 2026-27 club season): IMUA 16 National Veronica (16s) lists a player of this name; its age group's own classes (2028 and 2029) are older than hers: her class of 2030 is one class younger, a player who played up on it, which the age group admits (up to two classes younger; the owner's decision of 2026-12-14, after Washington's Samira Zamora Espinoza, the class of 2028 on SF Tremors' 2025-26 17s). No other tracked school has a player of the name and no other club's roster that season lists one (rules 3 and 4). Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Added on the owner's decision of 2026-12-14. Status current, 2026-27: the 2026-27 league roster is this season's. Her row of the club's 2025-26 roster (IMUA 15 National Veronica, 15s) is hers too: the comparison set it aside as an older season of the same club, which left it a club person of its own (added 2026-12-14, after San Mateo's Luella Larochelle-Tran)."
-    },
-    {
-      "playerId": "p7921413b67",
-      "name": "Sienna Fozzati",
-      "club": "sand-city-volleyball-club",
-      "clubTeam": "SAND 17-Gold",
-      "status": "current",
-      "asOf": "2025-26",
-      "confidence": "medium",
-      "sources": [
-        {
-          "url": "https://tm2sign.com/api/public/scheduler-teams/246351/roster",
-          "kind": "league-roster",
-          "quote": "SAND 17-Gold (17s) | Fozzati, Sienna",
-          "statedSchool": null,
-          "statedClassYear": null,
-          "sourceDate": "2025-26"
-        }
-      ],
-      "basis": "Found 2026-12-14 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): SAND 17-Gold (17s) lists a player of this name; its age group's own class (2027) is older than hers: her class of 2028 is one class younger, a player who played up on it, which the age group admits (up to two classes younger; the owner's decision of 2026-12-14, after Washington's Samira Zamora Espinoza, the class of 2028 on SF Tremors' 2025-26 17s). No other tracked school has a player of the name and no other club's roster that season lists one (rules 3 and 4). Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Added on the owner's decision of 2026-12-14. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
     },
     {
       "playerId": "p9d040e7fdd",
