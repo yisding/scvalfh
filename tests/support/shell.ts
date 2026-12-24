@@ -3,7 +3,7 @@
  * GITHUB_STEP_SUMMARY to write to, and stand-in commands first on PATH. A stand-in that is to be checked logs each
  * call as a line of "$CALLS".
  */
-import { spawnSync } from 'node:child_process';
+import { spawnSync, type SpawnSyncOptionsWithStringEncoding, type SpawnSyncReturns } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -97,12 +97,13 @@ interface ShellOptions {
   env?: Record<string, string>;
 }
 
-function spawnShell(args: string[], { cwd, bin, env }: ShellOptions): ShellRun {
+/** Starts a shell with the runner's files and the stand-ins in its environment, and reads what it left in them. */
+function asRunner({ cwd, bin, env }: ShellOptions, start: (options: SpawnSyncOptionsWithStringEncoding) => SpawnSyncReturns<string>): ShellRun {
   const dir = scratchDir();
   const files = { GITHUB_OUTPUT: path.join(dir, 'output'), GITHUB_STEP_SUMMARY: path.join(dir, 'summary'), CALLS: path.join(dir, 'calls') };
   for (const file of Object.values(files)) writeFileSync(file, '');
   const PATH = bin === undefined ? process.env.PATH : `${bin}:${process.env.PATH}`;
-  const r = spawnSync('bash', args, { cwd, encoding: 'utf8', env: { ...process.env, PATH, ...files, ...env } });
+  const r = start({ cwd, encoding: 'utf8', env: { ...process.env, PATH, ...files, ...env } });
   const output = readFileSync(files.GITHUB_OUTPUT, 'utf8').trim();
   const lines = (text: string) => text.split('\n').filter(Boolean);
   return {
@@ -118,10 +119,10 @@ function spawnShell(args: string[], { cwd, bin, env }: ShellOptions): ShellRun {
 
 /** Runs a step's shell (`runBlock`) as the runner does when a workflow names no shell: `bash -e`, with no pipefail. */
 export function runShell(script: string, options: ShellOptions = {}): ShellRun {
-  return spawnShell(['-e', '-c', script], options);
+  return asRunner(options, (spawn) => spawnSync('bash', ['-e', '-c', script], spawn));
 }
 
 /** Runs one of the repo's scripts, by its repo path, as a step that names it does. */
 export function runScriptFile(file: string, args: string[] = [], options: ShellOptions = {}): ShellRun {
-  return spawnShell([path.join(REPO, file), ...args], options);
+  return asRunner(options, (spawn) => spawnSync('bash', [path.join(REPO, file), ...args], spawn));
 }
