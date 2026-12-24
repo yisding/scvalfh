@@ -2011,8 +2011,7 @@
               "other": "11",
               "kind": "recruiting-profile",
               "source": "https://www.ncsasports.org/womens-soccer-recruiting/california/morgan-hill/ann-sobrato-high-school1/avery-schwalen",
-              "note": "Her NCSA women's soccer profile names Ann Sobrato High School (Morgan Hill, CA) and class of 2028: she is a junior, one grade above the 10 MaxPreps' 2026-27 roster still shows.",
-              "rosterBehind": true
+              "note": "NCSA says class of 2028; the player's Hudl profile says 2029 and MaxPreps had grade 9 in 2025-26, so 10 stands."
             }
           ],
           "fullName": "Avery Schwalen",
@@ -4552,10 +4551,10 @@
               "field": "grade",
               "kept": "12",
               "other": "11",
-              "kind": "maxpreps-career",
-              "preferred": true,
-              "source": "https://www.maxpreps.com/ca/woodside/woodside-wildcats/soccer/girls/jv/winter/25-26/roster/",
-              "note": "MaxPreps' own Woodside JV rosters have her in grade 9 in 2024-25 and 10 in 2025-26, so grade 11 now; the 2026-27 row's 12 skips a year, where 18 of the 19 other returning players' rows go up by one."
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/25552644",
+              "note": "The player's Hudl profiles on the school's varsity and JV teams say class of 2028, and MaxPreps' own JV rosters have the player in grade 9 in 2024-25 and 10 in 2025-26 (https://www.maxpreps.com/ca/woodside/woodside-wildcats/soccer/girls/jv/winter/25-26/roster/); the 2026-27 row's 12 skips a year, where 18 of the 19 other returning players' rows go up by one.",
+              "preferred": true
             }
           ],
           "fullName": "Danika Nelson",
@@ -6181,10 +6180,10 @@
               "field": "grade",
               "kept": "10",
               "other": "12",
-              "kind": "maxpreps-career",
-              "preferred": true,
-              "source": "https://www.maxpreps.com/ca/seaside/seaside-spartans/soccer/girls/winter/25-26/roster/",
-              "note": "MaxPreps' own Seaside varsity rosters have her, #7 each time, in grade 9 in 2023-24, 10 in 2024-25 (this career) and 11 in 2025-26, so grade 12 now; the 2026-27 row repeats the 10 of 2024-25."
+              "kind": "hudl",
+              "source": "https://fan.hudl.com/usa/ca/seaside/organization/10745/seaside-high-school/team/629019/girls-varsity-soccer/roster",
+              "note": "The team's own Hudl roster has the class of 2027 in 2025 and 2026, #7 both times, and MaxPreps' own varsity rosters have the player, #7 each time, in grade 9 in 2023-24, 10 in 2024-25 and 11 in 2025-26 (https://www.maxpreps.com/ca/seaside/seaside-spartans/soccer/girls/winter/25-26/roster/); the 2026-27 row repeats the 10 of 2024-25.",
+              "preferred": true
             }
           ],
           "fullName": "Kimberly Lopez",

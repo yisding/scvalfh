@@ -278,7 +278,8 @@ recruiting page search for all four sports; DATA-SOURCES §1.15, last entry), ov
   field hockey 63 grades, 8 positions and 1 number. Each is a `school-site` fill in `rosters-enrichment.json`; a
   school value that disagrees with MaxPreps' is a conflict, never a fill.
 - **Registry.** Christopher's Soren Kazemi and Naol Benti, whose rows MaxPreps had swapped, are joined to their own
-  careers, and BVAL's box scores were read again so the #12 line is Naol Benti's; Hollister's Rudy Lopez Jr. and
+  careers, and BVAL's box scores were read again so the #12 line is Naol Benti's (MaxPreps' football and 2025-26
+  basketball rosters show the two careers the other way round, so neither career page is linked since 2026-12-24); Hollister's Rudy Lopez Jr. and
   Santa Cruz's Zachary Kelly are each one person across two MaxPreps rows (`player-identity.json`).
 
 **2026-12-13 (owner's requests): claimed Prep Hoops pages, and the Silicon Valley Soldiers' rosters.** The owner
@@ -750,7 +751,8 @@ MaxPreps career pages, 19 claimed PrepSoccer pages; 349 of the players had no re
   one is a graduated class (Owen Kinder's 2026 on a row with no grade), linked with no class year. Page names written another
   way are the row's own career (Caylee Chinn for Chin, Naya Hales-Tzoutzova for "Naya H", Meeru S, Allison B, Mikael
   Brunshteyn, Amarissa Zevada). Nayelli Sanchez's new career (soccer and volleyball, her own claim) is `primary` beside
-  her linked volleyball one; Autumn Cleland's career, which MaxPreps also puts on Emi Yu-Yang's row, is hers alone.
+  her linked volleyball one. The career MaxPreps has on two Palo Alto volleyball rows (`q6d0irhkaq155`) is `pa3def23eb3`'s, as
+  MaxPreps' 2025-26 rosters show, so `pacf809f09b` has no page on it (corrected 2026-12-24).
 - **MaxPreps, not linked**: four pages that show another person's name than the row's (Piedmont Hills' Cash Martinez
   as "Ryan C.", Summit Shasta's Hannah Fung as "Hailey Yu", and, as on 2026-11-13, Abby Bedolla's and Ameryse
   Thatcher's); Hillsdale's Kayla Tam (badged on the roster, the page unclaimed); Greenfield's Danny Nava and Travis
@@ -842,14 +844,17 @@ question on the registry's review list was read. Every page and source kept was 
   school and are linked as likely the player's, each note saying why (Makena Reeves, Lizete Quintero, Solcamila
   Rangel, Ciara Daly, Bronson Gulley, Barbara Armenta). Not linked: private Hudl pages, pages whose class year
   disagrees, and four claimed MaxPreps pages that show another name. Three more such pages, linked on 2026-12-19 (two at
-  Priory, one at Cristo Rey San Jose), were taken out on 2026-12-24: each names an earlier player of the school.
+  Priory, one at Cristo Rey San Jose), were taken out on 2026-12-24: each names an earlier player of the school. Seven more
+  went the same day (Priory 2, Carmel 2, Alisal, Palo Alto and BASIS Independent Silicon Valley), because MaxPreps' own past
+  rosters have the career under another player (`data/player-accounts.json` `notes`).
 - **Club ties: 20 new for 17 players, 2 raised to high, 1 lowered to medium** (each sport's `clubs.json`, last note).
 - **One commitment:** Lila Latta (Carlmont) to Bryn Mawr, soccer, from the player's own SportsRecruits page. Every
   linked SportsRecruits page of the classes of 2027 and 2028 was read again, with twelve public commitment lists;
   nothing else was new.
-- **Left open:** St. Ignatius' Ethan Tam and Ethan Tom (basketball; one player or two), and spellings that differ
-  between Hudl and MaxPreps with no third source (Kaminmura and Kamimura, Seaborn and Seabron, Cattlemore and Cattermole
-  among them). Vasudevan and Meighen were settled on 2026-12-24 by MaxPreps' own earlier rosters, which write them as Hudl
+- **Left open:** spellings that differ between Hudl and MaxPreps with no third source (Kaminmura and Kamimura, Cattlemore
+  and Cattermole among them). St. Ignatius' two basketball players a letter apart are two people, each with a bio on the
+  school's site and a Hudl page (`notSame`, 2026-12-24), and Seabron is right: the school's own page writes it so.
+  Vasudevan and Meighen were settled on 2026-12-24 by MaxPreps' own earlier rosters, which write them as Hudl
   does (`data/player-identity.json` `names`).
 
 **2026-12-22 (owner's ask): five soccer teams with no roster.** Of the 52 highest-rated girls soccer teams, Palo Alto,
@@ -903,6 +908,24 @@ twice.
   club tie: nothing joins her to the rosters' Chandra Morales.
 - **NCSA's lists are not whole.** Trenh's and both of Loera's pages are on none of the three school lists NCSA keeps for
   Saint Francis. An NCSA address answers under any school's name, so a name probe needs only the player's name and a number.
+
+**2026-12-24: what an audit of the player records corrected, all four sports.** The club ties are in
+[the club rosters' log](club-rosters.md). Every page was read that day.
+
+- **Classes.** Five rows show another grade than before. Westmont field hockey `p5dfed01aaf` is a junior (BVAL's own lists and
+  the school paper), Homestead volleyball `p8ed3da77e0` a junior (MaxPreps' 2025-26 roster and a Hudl page) and Santa Cruz
+  volleyball `p939e745cb3` a junior (MaxPreps' 2025-26 roster). Hollister `p11dd1f5672` and Sobrato `p1b2c4b1d1e` lose their
+  `rosterBehind` mark, as earlier rosters agree with MaxPreps' grade and the one recruiting page is a year off; the page
+  keeps its link with no class. Seaside `p7cacbb606d` and Woodside `pe7e56ea806` stay corrected, on Hudl as well as MaxPreps'
+  earlier rosters. Open, for the owner: Piedmont Hills `p1c8fe64fb2`, whose MaxPreps career page, SportsRecruits page and
+  league roster say class of 2028 and Hudl 2027.
+- **Commitments.** Three soccer commitments are signed now, on the college's own release or newspapers' reports:
+  `p3610d15281` (Crystal Springs) with UC Santa Barbara, `p5fb9ab4853` (Rancho San Juan) with Stanislaus State and
+  `pff847840e1` (Carmel) with Minot State; the last two rested on the club's post, medium, and are high. `p4af3977e29` (Saint
+  Francis) gains the school's own list as a source, and `pa3def23eb3` (Palo Alto volleyball) is high, its page naming the
+  school.
+- **Spellings.** Three basketball names (Santa Clara, Salinas JV, MacDonald) are respelled at the read
+  (`src/domain/names/confirmed-spellings.ts`), as the schools' own pages write them.
 
 What the research did not reach, so that an absence here says little:
 

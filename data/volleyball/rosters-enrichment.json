@@ -49,7 +49,32 @@
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 6 linked for 5 of the 13 players (1 NCSA, 1 SportsRecruits, 4 claimed MaxPreps).",
         "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "7ff8dc56-a3f9-4639-903c-5cd7f22e03db",
+          "playerId": "p8ed3da77e0",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "other": "11",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/29434118",
+              "note": "Class of 2028 on the player's own Hudl profile, which lists the club team the player is tied to; MaxPreps shows grade 10 again, as on its 2025-26 varsity roster.",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Lauren Ou",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "homestead",
       "sources": [],
       "schoolRoster": {
@@ -2163,6 +2188,30 @@
             }
           ],
           "fullName": "Colette Huynh",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "74707a91-af8d-4b10-87fb-3252a66f097f",
+          "playerId": "p939e745cb3",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "12",
+              "other": "11",
+              "kind": "maxpreps-career",
+              "source": "https://www.maxpreps.com/ca/santa-cruz/santa-cruz-cardinals/volleyball/25-26/roster/",
+              "note": "Grade 10 on MaxPreps' own 2025-26 varsity roster, so 11 now; this season's roster gives grade 12 to 13 of its 16 players.",
+              "preferred": true
+            }
+          ],
+          "fullName": "Shasta Butler",
           "grade": null,
           "height": null,
           "jersey": null,

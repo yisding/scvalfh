@@ -872,7 +872,9 @@ one, and the 2026-11-14 build's HTML and RSC payloads contain none.)
   left on both and the one-name rule had joined them. Seven `names` entries go with these, four of them for basketball
   names MaxPreps mistypes. **A name with two letters turned round is settled here, not in
   `src/domain/names/confirmed-spellings.ts`**: a row respelled at the read could not be the player the registry had under
-  the old spelling (`couldBe`, `src/ingest/player-registry/build/assign-ids.ts`), and would be given a new id.
+  the old spelling (`couldBe`, `src/ingest/player-registry/build/assign-ids.ts`), and would be given a new id. A player whose
+  id was made from the career the row is still under gets the same id back, so a respelling at the read is safe there: three
+  basketball names have one since 2026-12-24 (Santa Clara, Salinas JV and MacDonald), with the committed copies respelled too.
 - **2026-11-16 build**: 5,475 players (4,955 with a MaxPreps career, 520 known by name alone), 6,766 stints,
   11,153 observations, 984 in more than one season, 36 in more than one sport, 59 conflicts inside a stint
   and 60 class-year conflicts. The review list holds only what a rule decided: 44 joined careers and 9

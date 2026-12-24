@@ -417,4 +417,22 @@ export const NAME_SPELLINGS: readonly {
     wholeName: true,
     basis: "Amelia Leha’uli (SF Elite Volleyball Club, TM2Sign's roster, not MaxPreps'): a stray opening quote mark before the first name; Archbishop Riordan's 2025-26 lists write it without one. Read on the live roster 2026-12-24; keyed to the whole name, so no one else is respelled.",
   },
+  {
+    maxpreps: "Adrian Seaborn",
+    spelled: "Adrian Seabron",
+    wholeName: true,
+    basis: "p8eb5d8fd03 (Santa Clara basketball): MaxPreps' roster has two letters of the last name the wrong way round; the school's own player page (schsathletics.com) and the Hudl profile (hudl.com/profile/33172298, on the school's team) both write it as here. Read 2026-12-24; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Antione Lewis",
+    spelled: "Antoine Lewis",
+    wholeName: true,
+    basis: "pe78a4c74e6 (Salinas basketball, JV): MaxPreps' JV roster has two letters of the first name the wrong way round; the school's own player page (salinascowboys.com) and the NCSA page both write it as here. Read 2026-12-24; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Jhaylen Richards",
+    spelled: "Jhaylen Richard",
+    wholeName: true,
+    basis: "p3b4c51bc7d (MacDonald basketball): MaxPreps' basketball roster adds an s to the last name; the school's own list (macdonald.homecampus.com), the Hudl profile (hudl.com/profile/22611193) and MaxPreps' own football roster write it without one. Read 2026-12-24; keyed to the whole name, so no one else is respelled.",
+  },
 ];
