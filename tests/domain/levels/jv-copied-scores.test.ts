@@ -1,7 +1,7 @@
 /**
- * JV scores that are the varsity game's score (src/domain/levels/jv-copied-scores.ts): a MaxPreps JV final scored exactly like
- * the same day's varsity final of the pair is withheld, another source fills it where it has the game, and the note
- * says what MaxPreps had and what is shown.
+ * JV scores that are the varsity game's score (src/domain/levels/jv-copied-scores.ts): a MaxPreps JV final scored
+ * exactly like the same day's varsity final of the pair is withheld, another source fills it where it has the game, and
+ * the note says what MaxPreps had and what is shown.
  */
 import { describe, expect, it } from 'vitest';
 

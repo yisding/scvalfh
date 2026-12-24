@@ -1,6 +1,6 @@
 /**
- * The schools of the North Coast Section, one record each, by slug (src/catalog/schools/school.ts says what a record holds and
- * where its values came from).
+ * The schools of the North Coast Section, one record each, by slug (src/catalog/schools/school.ts says what a record
+ * holds and where its values came from).
  */
 
 import type { School } from '../school';

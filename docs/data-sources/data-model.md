@@ -2,16 +2,14 @@
 
 ## 4. Data model
 
-The normalized TypeScript model (`Team`, `Game`, `Standing`, `Snapshot`, `LeagueHealth`,
-`SourceId` etc.) lives in `src/model/ids.ts`; the snapshot is Zod-validated in
-`src/domain/snapshot/snapshot-schema.ts`, with the config cross-checks in `src/domain/snapshot/snapshot-invariants.ts` and the
-load path in `src/domain/snapshot/snapshot-load.ts` (schema version 2; a
-version-2 file written before a configured league existed gains that league on load, DESIGN §22.7, and a
-version-2 file whose games no longer classify under the current rules or registry (a `countsFor`, a
-`leagueDivision` or a `postseason` tag that differs from what the config gives today) is reclassified on load,
-DESIGN §24.11, and a file whose `playoffs.games` differs from what `src/store/postseason/ccs-bracket.ts` derives is rebuilt on load,
-`needsPlayoffGames`, 2026-10-29).
-Load-bearing rules baked into it:
+The normalized TypeScript model (`Team`, `Game`, `Standing`, `Snapshot`, `LeagueHealth`, `SourceId` etc.) lives in
+`src/model/`; the snapshot is Zod-validated in `src/domain/snapshot/snapshot-schema.ts`, with the config cross-checks in
+`src/domain/snapshot/snapshot-invariants.ts` and the load path in `src/domain/snapshot/snapshot-load.ts` (schema version
+2; a version-2 file written before a configured league existed gains that league on load, DESIGN §22.7, and a version-2
+file whose games no longer classify under the current rules or registry (a `countsFor`, a `leagueDivision` or a
+`postseason` tag that differs from what the config gives today) is reclassified on load, DESIGN §24.11, and a file whose
+`playoffs.games` differs from what `src/domain/postseason/ccs-bracket-games.ts` derives is rebuilt on load,
+`needsPlayoffGames`, 2026-10-29). Load-bearing rules baked into it:
 
 - `Game.home`/`.away` carry `teamId: null` + a bare `name` for non-member opponents — every
   fixture is renderable without inventing a Team record.
@@ -78,9 +76,9 @@ ledger every run (§4.2).
 | `result` (cited) | the goals in play, overtime and tally a better source records, or the winner alone | publishes it; MaxPreps' result is kept in `provenance.resultCorrection` (or `reportedWinner`) |
 | `listing` (cited) | the game is on no feed: the source's own account of it | puts it on the schedule (`official:<date>-<away>-at-<home>`) until a feed lists the pair that day |
 
-An edit reaches the site without a refetch: the snapshot loader applies the ledger's days, hosts, results and listings to
-the committed file as it reads it (`recordStoredResults` in `src/domain/snapshot/snapshot-migrate.ts`; the days since
-2026-12-22). A game moved that way keeps the URL it was published at until the next run names it for its day.
+An edit reaches the site without a refetch: the snapshot loader applies the ledger's days, hosts, results and listings
+to the committed file as it reads it (`recordStoredResults` in `src/domain/snapshot/migrations/recorded-results.ts`; the
+days since 2026-12-22). A game moved that way keeps the URL it was published at until the next run names it for its day.
 
 Besides the teams' own accounts, a result may cite a post on X by a reporter named in `src/domain/clubs/reporter-posts.ts` (John
 Devine of the Monterey Herald alone so far; owner decision, 2026-12-22). Santa Catalina's 2026 season has three, all
@@ -97,14 +95,15 @@ and a (day, pair) are each in the ledger once; every fact is cited; a result nam
 `tests/domain/corrections/ledger.test.ts`) holds: a fixture whose linked contest is another pair, another day or another host than
 it states is reported in the run log and not applied.
 
-Who reads the ledger. The pipeline reads it once, as the editor's claims (`src/ingest/claims/editor.ts`, the one module under
-`src/ingest/claims/` that imports `LEDGER`), and hands the slices of those claims (`EditorView`: `ledgerView` of them) to every
-rule it calls: the rejected and duplicate rows to `matchMaxpreps`, the days and hosts to `resolveMaxprepsClaim`, the
-result corrections to `finalizeResult`, the listings and `ledgerProblems` to the results step, the moves to the
-official and si.com steps and to assembly. The rule modules' parameters still default to `LEDGER_VIEW` (and
-`EXCLUSIONS`), which is what the snapshot loader (`src/domain/snapshot/snapshot-migrate.ts`), the site's own reads, the JV
-script and the tests use; the pipeline never leaves one to its default. `tests/ingest/claims/empty-editor.test.ts` runs the
-pipeline over an empty ledger and fails if any fact of the real one shows in the snapshot, and the frozen list in
+Who reads the ledger. The pipeline reads it once, as the editor's claims (`src/ingest/claims/editor.ts`, the one module
+under `src/ingest/claims/` that imports `LEDGER`), and hands the slices of those claims (`EditorView`: `ledgerView` of
+them) to every rule it calls: the rejected and duplicate rows to `matchMaxpreps`, the days and hosts to
+`resolveMaxprepsClaim`, the result corrections to `finalizeResult`, the listings and `ledgerProblems` to the results
+step, the moves to the official and si.com steps and to assembly. The rule modules' parameters still default to
+`LEDGER_VIEW` (and `EXCLUSIONS`), which is what the snapshot loader
+(`src/domain/snapshot/migrations/recorded-results.ts`), the site's own reads, the JV script and the tests use; the
+pipeline never leaves one to its default. `tests/ingest/claims/empty-editor.test.ts` runs the pipeline over an empty
+ledger and fails if any fact of the real one shows in the snapshot, and the frozen list in
 `tests/ingest/claims/boundary.test.ts` keeps any other pipeline module from importing `LEDGER_VIEW`, `EXCLUSIONS` or
 `LEDGER`.
 
@@ -302,18 +301,17 @@ snapshot and claims file; a rule-2 game MaxPreps lists later), through `scripts/
 `HEAD`, a temporary git worktree) and on the working tree. It prints one line per run and file and exits 1 when any
 `snapshot.json` or `snapshot.meta.json` differs; the claims file is not compared.
 
-The tests, in `tests/claims/`. While the claims were being introduced, a shadow test ran every corpus and compared
-each stage with a copy, kept in the tests, of the rule the stage ran before the claims existed. The migration is done
-and that test and its copies are retired. That the pipeline publishes what it should rests on the corpus tests, which
-call the rules through the list forms in `tests/support/list-steps.ts` (used only by tests), and on
+The tests, in `tests/ingest/claims/`. That the pipeline publishes what it should rests on the corpus tests, which call
+the rules through the list forms in `tests/support/list-steps.ts` (used only by tests), and on
 `pnpm claims-diff --rev <commit>`. `official.test.ts` still reads one stage's record with `SCVAL_STAGE_TRACE=1`
-(`StageTrace`, `ctx.trace`; off in every real run). `resolve.test.ts` holds the pure-resolve property; `claims-alone.test.ts` that a
-run given only a claims file publishes the games written with it (caveat 5); `carry-fold.test.ts` that every MaxPreps
-game of a snapshot is its fixture's claims folded; `frozen.test.ts` that a frozen league keeps its MaxPreps claims;
-`supersede.test.ts` that a contest taking over another source's game joins its fixture; `empty-editor.test.ts` the
-ledger boundary of §4.1; `boundary.test.ts` that the site and the snapshot loader do not reach `src/ingest/claims/`; and
-`tests/refresh/claims-committed.test.ts`, which every refresh runs, that each committed claims file parses, is written as the pipeline writes it and is for its sport,
-and, when its `fetchedAt` is its snapshot's, gives every MaxPreps game of the snapshot a claim.
+(`StageTrace`, `ctx.trace`; off in every real run). `resolve.test.ts` holds the pure-resolve property;
+`claims-alone.test.ts` that a run given only a claims file publishes the games written with it (caveat 5);
+`carry-fold.test.ts` that every MaxPreps game of a snapshot is its fixture's claims folded; `frozen.test.ts` that a
+frozen league keeps its MaxPreps claims; `supersede.test.ts` that a contest taking over another source's game joins its
+fixture; `empty-editor.test.ts` the ledger boundary of §4.1; `boundary.test.ts` that the site and the snapshot loader do
+not reach `src/ingest/claims/`; and `tests/refresh/claims-committed.test.ts`, which every refresh runs, that each
+committed claims file parses, is written as the pipeline writes it and is for its sport, and, when its `fetchedAt` is
+its snapshot's, gives every MaxPreps game of the snapshot a claim.
 
 **In the workflows.** The update-data workflows (`update-data.yml` and the soccer, basketball and volleyball ones)
 commit the sport's claims file with its snapshot, and when only the run's timestamp moved they revert it with the

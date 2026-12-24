@@ -1,8 +1,9 @@
 /**
- * The archive's editions, from their files: which address each finished event has, what its series is called, and who runs
- * it (DESIGN §58). A series the registry does not list (the Cal Cup, a Regional Club Championship's region) takes its name
- * and organizer from its own editions. Where a file is the same edition as one of the registry's (this season's NITQ sites,
- * which the rating also captures: 'nitq-brighton-2027'), the registry's edition wins and the file has no page of its own.
+ * The archive's editions, from their files: which address each finished event has, what its series is called, and who
+ * runs it (DESIGN §58). A series the registry does not list (the Cal Cup, a Regional Club Championship's region) takes
+ * its name and organizer from its own editions. Where a file is the same edition as one of the registry's (this
+ * season's NITQ sites, which the rating also captures: 'nitq-brighton-2027'), the registry's edition wins and the file
+ * has no page of its own.
  *
  * src/store/tournaments/archive.ts reads the files.
  */
@@ -36,7 +37,10 @@ export function archiveEditionLabel(file: Pick<PastEdition, 'id' | 'name' | 'sta
   return ages ? `${year} (${ages})` : year;
 }
 
-/** Every archive edition, oldest first, at its address: a registry edition at the same address wins. Throws when two files share one. */
+/**
+ * Every archive edition, oldest first, at its address: a registry edition at the same address wins. Throws when two
+ * files share one.
+ */
 export function archiveEditionsOf(past: readonly PastEdition[], ranking: readonly PastEdition[]): ArchiveEdition[] {
   const out: ArchiveEdition[] = [];
   const taken = new Map<string, string>();
@@ -81,7 +85,10 @@ const SERIES_NAMES: Readonly<Record<string, string>> = {
   nif: 'National Indoor Festival, Virginia Beach',
 };
 
-/** An edition's name without its year or its age groups: '2026 Cal Cup' is 'Cal Cup', 'USA Gold Cup 2026' 'USA Gold Cup'. */
+/**
+ * An edition's name without its year or its age groups: '2026 Cal Cup' is 'Cal Cup', 'USA Gold Cup 2026' 'USA Gold
+ * Cup'.
+ */
 export function seriesNameOf(name: string): string {
   return name
     .replace(/^\d{4}\s+/, '')
@@ -116,7 +123,10 @@ export function isArchiveEdition(e: TournamentEdition): e is ArchiveEdition {
   return e.state === 'archive';
 }
 
-/** An archived edition's address: /tournaments/<series>/<edition>, where src/domain/tournaments/editions.ts puts its file. */
+/**
+ * An archived edition's address: /tournaments/<series>/<edition>, where src/domain/tournaments/editions.ts puts its
+ * file.
+ */
 export function archiveEditionPath(e: Pick<PastEdition, 'id' | 'series'>): string {
   return archiveAddress(e).path;
 }

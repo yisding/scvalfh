@@ -1,4 +1,7 @@
-/** The two scripts ci.yml and scripts/checks/stage-gate-d.sh share around a server: the wait for it, and the Worker's output check. */
+/**
+ * The two scripts ci.yml and scripts/checks/stage-gate-d.sh share around a server: the wait for it, and the Worker's
+ * output check.
+ */
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import path from 'node:path';

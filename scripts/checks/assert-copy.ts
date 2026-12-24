@@ -6,11 +6,11 @@
  *
  * Every page of the `next build`, or with `--vinext` of the vinext prerender (lib/built-pages.ts), is held to
  * lib/copy/check-every-page.ts; then each league's pages, the archive page and the leaderboards to a check of their own
- * beside it. The rules themselves are pure and tested apart (tests/scripts/copy-rules.test.ts). League, division and team
- * ids come from the league configs and the snapshot, never from the build.
+ * beside it. The rules themselves are pure and tested apart (tests/scripts/copy-rules.test.ts). League, division and
+ * team ids come from the league configs and the snapshot, never from the build.
  *
- * Not read here: the San Diego Section's drawn brackets, which tests/site/shared/brackets/sds-bracket.test.ts holds to the
- * same rules.
+ * Not read here: the San Diego Section's drawn brackets, which tests/site/shared/brackets/sds-bracket.test.ts holds to
+ * the same rules.
  */
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -31,7 +31,8 @@ if (!existsSync(PAGES_DIR)) {
 const files = (readdirSync(PAGES_DIR, { recursive: true }) as string[])
   .map((f) => f.split(path.sep).join('/'))
   .filter((f) => f.endsWith('.html'))
-  // A recruiting route is a 404 in a build without them (src/catalog/sports/features.ts HAS_RECRUITING): nothing to check.
+  // A recruiting route is a 404 in a build without them (src/catalog/sports/features.ts HAS_RECRUITING): nothing to
+  // check.
   .filter((f) => HAS_RECRUITING || !/^(clubs|commits|recruiting)(\.html$|\/)/.test(f));
 
 const report = new CopyReport();

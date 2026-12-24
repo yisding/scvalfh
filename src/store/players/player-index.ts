@@ -32,11 +32,6 @@ export function goneFrom(playerId: string): string | null {
   return GONE.get(playerId) ?? null;
 }
 
-/** The season the index's rows are of; null for a sport that lists no players. */
-export function getPlayerIndexSeason(): string | null {
-  return file.season;
-}
-
 /**
  * Throws unless the index is of `season` (the rosters'): a new season's rows with last season's index would
  * be nobody, which a rebuild fixes. A sport that lists no players has no index to check.

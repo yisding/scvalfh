@@ -1,10 +1,5 @@
 /**
- * The site's own name for each player, part by part (the owner's words, 2026-12-14): "we are supposed to have our own
- * authoritative name for each player independent from any source. Ideally we break it down into each part of the name
- * including any nicknames"; "Use the format First MiddleIfAny (Nickname) Last", then "use quotes not parentheses
- * across the board for nicknames"; "If there are multiple nicknames for someone display the one that is used by the
- * most sources"; "unify the logic across the board so that names show up consistently everywhere"; "don't show
- * misspellings in the roster but make sure they're tracked".
+ * The site's own name for each player, part by part and independent of any one source (DESIGN §48):
  *
  *   - src/domain/names/name-parts.ts reads first, middle, last and nickname off the official spelling: the last name a
  *     source gives apart, a nickname in parentheses or quotes taken out, the nickname the most sources use, never a
@@ -149,7 +144,8 @@ describe('the committed registry and rosters', () => {
     expect(shownNameOf('Nobody Atall', 'valley-christian')).toBe('Nobody Atall');
     // An award's spelling is one a source listed her row under (listedAs): her shown name, on her team.
     expect(shownNameOf('Gigi Colant', 'st-ignatius')).toBe('Gabriella "Gigi" Colant');
-    // A spelling two players' rows answer to names neither, even where both rows show one name; one player's two rows are one.
+    // A spelling two players' rows answer to names neither, even where both rows show one name; one player's two rows
+    // are one.
     const S = 'Samantha "Sam" Lee';
     expect([...shownByName([{ name: 'Sam Lee', row: 'p1', shown: S }, { name: 'Sam Lee', row: 'p2', shown: S }])]).toEqual([]);
     expect([...shownByName([{ name: 'Sam Lee', row: 'p1', shown: S }, { name: 'Sam Lee', row: 'p1', shown: S }])]).toEqual([['Sam Lee', S]]);

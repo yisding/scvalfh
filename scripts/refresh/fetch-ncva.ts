@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * Read the NCVA events of src/domain/club-season/ncva-events.ts from TM2Sign into data/volleyball/ncva-<key>-<season>.json
- * (src/domain/club-season/ncva-event-schema.ts; DATA-SOURCES §1.18). Volleyball's build only.
+ * (DATA-SOURCES §1.18). Volleyball's build only: the requests name the build's site.
  *
  *   pnpm fetch-ncva                                       every `current` event (still being played), whole
  *   pnpm fetch-ncva --event power-league --season archive one event; an archived one is read only when named
@@ -11,76 +11,22 @@
  *     --withdrawals <dir>       for a file written with a flag turned off, also write its withdrawal alone to <dir>
  *     --out <path>              write one event's file somewhere else (with --event)
  *     --fetched-at <iso>        stamp the file with this time (tests)
- *     --capture <file>          also save every answer read, in order (JSON)
+ *     --capture <file>          also save every answer read, in order (JSON), on a dry run and a failure too
  *     --replay <file>           read the answers from a capture: no request is made, and --out is required
  *     --allow-dropped-scores    write even when the read drops a scored match the committed file holds (a person has looked)
  *     --allow-losses            the same for standings lines, matches and team rows
  *
- * The read is the whole event, every time (src/ingest/ncva/ncva-read.ts): the event and its public flag, its age groups,
- * each kept age group's rounds, standings, pools and brackets and matches, and the event's groups, courts and team
- * rows, every list read page by page to its last page and held to the count the source gives. A day's read
- * (`filter[date]`) comes with the first tournament. Requests go through src/ingest/sources/http.ts's HttpClient with
- * POLITE_USER_AGENT, which names the volleyball site (so the entry refuses any other build), one at a time, each
- * start, a retry's too, a second after the one before (src/ingest/sources/tm2sign/requests.ts `pacedFetch`), as the roster fetch's.
+ * Every read is of the whole event (src/ingest/ncva/ncva-read.ts). What its file holds, and whether it may replace the
+ * committed one, src/ingest/ncva/ncva-event.ts decides (`assembleEventFile`, `decideWrite`).
  *
- * Which events: with no --event, the registry's `current` entries, the events still being played (the 2027 league).
- * An `archive` entry is a finished event, read once before it was archived; it is read again only when named, since a
- * re-read can only find the source's later edits (decided in building item 8: the refresh workflow,
- * .github/workflows/update-data-ncva.yml, runs `pnpm fetch-ncva` twice a day and must not re-read a finished season).
- *
- * What is written, and when (src/ingest/ncva/ncva-event.ts):
- *   - nothing for an event whose public flag has never been on: with no committed file and the flag off the run
- *     stops after one request and writes nothing; with the flag on and no age group the registry keeps listed yet,
- *     it stops after two and writes nothing either (src/ingest/ncva/ncva-read.ts);
- *   - a flag off (the event's or a round's) leaves the results it covers out of the file; the schedule and the
- *     teams stay. A flag that was on in the committed file and is off now ends the run with exit 3, the file
- *     written, so the refresh workflow can open an issue; with --withdrawals, the withdrawal alone is written too
- *     (`withdrawalOnly`: the committed file with just those results and standings taken out, nothing else of the
- *     read), which the workflow commits when the gate fails on the whole read (item 8's second review). A flag is
- *     read as a strict boolean (src/ingest/sources/tm2sign/), so a failed, empty, cut or malformed answer fails the read
- *     and is never taken for a flag turned off;
- *   - a read that would drop a scored match the committed file holds is refused (exit 1, nothing written), unless a
- *     flag turned off explains it (a result hidden, the match still listed) or --allow-dropped-scores is given;
- *   - a read that loses a standings line of an age group whose results are still public, or more matches or team rows
- *     than a live season loses (`lossAllowance`: 1 %, at least 5), is refused the same way unless --allow-losses is
- *     given; fewer lost matches or rows are written and listed in the log;
- *   - --replay builds from a capture only into --out, never a registered event's committed file (refused before
- *     anything is read); --capture saves the read's answers, on a dry run and a failure too, never over an event
- *     file (a committed one or this run's --out; refused the same way); neither --capture nor --status is taken inside
- *     the --withdrawals folder (refused the same way); a dry run writes no event file and never exits 3;
- *   - the file is written only when its content key (everything but `fetchedAt`) differs from the committed file's,
- *     whole or not at all (a temporary file beside it, renamed over it).
- * Each team's club slug comes from `clubSlugs` in data/volleyball/club-rosters.json (`tm2-<club name>` → a record of
- * data/volleyball/clubs.json): the fetch is build-only, so the pages never read that file. The run log reports the
- * shapes of team rows that are not one row a team (src/ingest/ncva/ncva-event.ts), clubs with no slug, each flag off, and
- * the sets with a side over 99 (`setPointsLegible`: a typing error at the source, kept as stated; a note, not a refusal).
- *
- * Exit: 0 done (written, unchanged, or nothing to write yet); 1 failed or refused (the committed file stays as it
- * was); 3 written, and a public flag that was on is now off.
- *
- * --status <file>: written at the end of every run that got past its flags, a failed one too, so the refresh workflow
- * never reads the log (whose names are the source's): `{ completed, events: [{ key, slot, season, eventId, file,
- * outcome, flagsTurnedOff, hidden, matches, scored, withdrawal }] }`. `outcome` is `private` (flag never on, nothing written),
- * `no-age-groups` (flag on, nothing kept yet, nothing written), `unchanged`, `written`, `refused` or `dry-run`;
- * `flagsTurnedOff` counts the flags that were on in the committed file and are off now; `hidden` names, by id only
- * (`event 2585`, `round 12345`), every flag off in the file as read (empty for `private` and `no-age-groups`, which have
- * no file); `matches` and `scored` count the file's matches; `withdrawal` is `{ matches, scored }` of the withdrawal
- * alone when --withdrawals wrote one, else null. `completed` is false when the run stopped on an error,
- * and `events` then holds the events finished before it. Nothing in it is the source's text but ids and counts.
+ * Exit: 0 done (written, unchanged, or nothing to write yet); 1 failed or refused (the committed file stays as it was);
+ * 3 written, and a public flag that was on is now off. The scheduled refresh reads the --status file, not the log:
+ * docs/operations/runbook.md, "The NCVA league refresh".
  *
  * Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
  */
 
-import {
-  existsSync,
-  lstatSync,
-  mkdirSync,
-  readFileSync,
-  readlinkSync,
-  renameSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { parseFetchedAtFlag } from '../../src/ingest/pipeline/cli-flags';
@@ -104,6 +50,7 @@ import { assembleEventFile, decideWrite, rejoinClubs, withdrawalOnly } from '../
 import type { NcvaReport } from '../../src/ingest/ncva/ncva-event';
 import { readEventWhole } from '../../src/ingest/ncva/ncva-read';
 import type { Tm2Get } from '../../src/ingest/ncva/ncva-read';
+import { isInside, samePath } from '../../src/ingest/ncva/paths';
 import { TM2_SPACING_MS, pacedFetch, tm2signJson } from '../../src/ingest/sources/tm2sign/requests';
 
 const REPO = path.resolve(import.meta.dirname, '..', '..');
@@ -123,7 +70,7 @@ export const EXIT_FLAG_TURNED_OFF = 3;
  * A line of the log as one line: every control character (a line break, a carriage return, an escape, C1 controls,
  * the Unicode line and paragraph separators) is a space. The log carries the source's names (teams, clubs, rounds), and
  * on a GitHub runner a line that starts with `::` is a workflow command: a name with a line break in it must never
- * start a line of its own (item 8's review, S3).
+ * start a line of its own.
  */
 export function oneLine(text: string): string {
   return text.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ');
@@ -196,7 +143,8 @@ function parseArgs(argv: readonly string[]): Args {
     if (season !== 'current' && season !== 'archive') throw new Error(`--season is current or archive, not ${season}\n${USAGE}`);
     args.events = [ncvaEvent(event, season as NcvaSeasonSlot)];
   } else if (!args.rejoin) {
-    // A read with no --event: the events still played. A finished (archive) event is read only when named.
+    // With no --event, the events still played. A finished (archive) event is read only when named: a re-read could
+    // only find the source's later edits, and the scheduled refresh runs twice a day.
     args.events = NCVA_EVENTS.filter((e) => e.season === 'current');
   }
   if (args.out !== null && args.events.length !== 1) throw new Error(`--out needs one event (--event and --season)\n${USAGE}`);
@@ -208,9 +156,7 @@ function parseArgs(argv: readonly string[]): Args {
   return args;
 }
 
-/**
- * What became of one event in a run: `private` (its flag never on) and `no-age-groups` (none the registry keeps) wrote nothing.
- */
+/** What became of one event: `private` (its flag never on) and `no-age-groups` (none it has is kept) wrote nothing. */
 export type NcvaOutcome = 'private' | 'no-age-groups' | 'unchanged' | 'written' | 'refused' | 'dry-run';
 export interface NcvaEventStatus {
   key: string;
@@ -222,14 +168,16 @@ export interface NcvaEventStatus {
   outcome: NcvaOutcome;
   /** Flags on in the committed file and off now. */
   flagsTurnedOff: number;
-  /** Every flag off in the file as read, by id only (`event 2585`, `round 12345`). */
+  /** Every flag off in the file as read, by id only (`event 2585`, `round 12345`); none for an outcome with no file. */
   hidden: string[];
   matches: number;
   scored: number;
   /** The withdrawal alone's counts, when --withdrawals wrote it (a file written with a flag turned off); else null. */
   withdrawal: { matches: number; scored: number } | null;
 }
+/** The --status file. The refresh workflow decides from it, so it holds ids and counts and nothing the source wrote. */
 export interface NcvaRunStatus {
+  /** False when the run stopped on an error; `events` then holds the ones finished before it. */
   completed: boolean;
   events: NcvaEventStatus[];
 }
@@ -266,7 +214,7 @@ function readPrevious(out: string): NcvaEventFile | null {
   return parsed.data;
 }
 
-/** club-rosters.json's `clubSlugs`: the one thing read from it. */
+/** club-rosters.json's `clubSlugs`, a TM2Sign club name to its record in clubs.json: the one thing read from it. */
 function readClubSlugs(): Record<string, string> {
   const raw = JSON.parse(readFileSync(path.join(REPO, 'data', 'volleyball', 'club-rosters.json'), 'utf8')) as { clubSlugs?: Record<string, string> };
   return raw.clubSlugs ?? {};
@@ -300,61 +248,6 @@ function printReport(label: string, r: NcvaReport): void {
   if (r.resultsLeftOut > 0) log(`  ${r.resultsLeftOut} matches' results left out (their flag is off)`);
 }
 
-/** The most links one path may pass through: past it the path is a loop, or a chain too long to say where it lands. */
-const MAX_LINKS = 40;
-
-/**
- * Where a write to `p` would land: the path walked a name at a time from the root, every link followed whether or not
- * its target exists yet (a folder this run makes later turns a dangling link, or a link to a folder not yet there, into
- * a live one), a name that is not there kept as it is. Throws when it passes through more than `MAX_LINKS` links, so a
- * path that cannot be placed is refused, never taken as written.
- */
-function realPath(p: string): string {
-  const parts = (abs: string) => abs.slice(path.parse(abs).root.length).split(path.sep);
-  const from = path.isAbsolute(p) ? p : `${process.cwd()}${path.sep}${p}`;
-  let at = path.parse(from).root;
-  const rest = parts(from);
-  let links = 0;
-  while (rest.length > 0) {
-    const name = rest.shift()!;
-    if (name === '' || name === '.') continue;
-    if (name === '..') {
-      at = path.dirname(at);
-      continue;
-    }
-    const next = path.join(at, name);
-    let link: string | null = null;
-    try {
-      if (lstatSync(next).isSymbolicLink()) link = readlinkSync(next);
-    } catch {
-      // Not there (yet): a plain name.
-    }
-    if (link === null) {
-      at = next;
-      continue;
-    }
-    links += 1;
-    if (links > MAX_LINKS) throw new Error(`${p} passes through more than ${MAX_LINKS} links: where it lands cannot be told`);
-    if (path.isAbsolute(link)) at = path.parse(link).root;
-    rest.unshift(...parts(path.isAbsolute(link) ? link : `${path.sep}${link}`));
-  }
-  return at;
-}
-
-/** Whether two paths name one file (resolved, and as realpaths). */
-function samePath(a: string, b: string): boolean {
-  return path.resolve(a) === path.resolve(b) || realPath(a) === realPath(b);
-}
-
-/** Whether `p` is the folder `dir` or inside it (resolved, and as realpaths). */
-function isInside(p: string, dir: string): boolean {
-  const within = (a: string, d: string) => {
-    const rel = path.relative(d, a);
-    return rel === '' || (rel !== '..' && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel));
-  };
-  return within(path.resolve(p), path.resolve(dir)) || within(realPath(p), realPath(dir));
-}
-
 /**
  * Write an event file whole or not at all: the text goes to a temporary file beside `out`, then is renamed over it,
  * so a failed write leaves the file as it was (and no temporary file). `write` is the test seam.
@@ -378,6 +271,33 @@ function writeFile(out: string, file: NcvaEventFile): void {
 }
 
 /**
+ * Refuse a path that would land on another file of the run, before anything is read: a capture is a past read (or a cut
+ * fixture), and what is saved beside the event files is written on a dry run and a failure too. `committed` are the
+ * registered events' files, `outputs` the ones this run writes.
+ */
+function refusePaths(args: Args, committed: readonly string[], outputs: readonly string[]): void {
+  const eventFiles = [...committed, ...outputs];
+  if (args.replay !== null && args.out !== null && committed.some((c) => samePath(args.out!, c))) {
+    throw new Error(`--replay --out ${args.out} is a committed event file: a capture never replaces one\n${USAGE}`);
+  }
+  if (args.capture !== null && eventFiles.some((c) => samePath(args.capture!, c))) {
+    throw new Error(`--capture ${args.capture} is an event file's path: a capture is saved beside the event files, never over one\n${USAGE}`);
+  }
+  if (args.status !== null && [...eventFiles, ...(args.capture ? [args.capture] : [])].some((c) => samePath(args.status!, c))) {
+    throw new Error(`--status ${args.status} is an event file's or the capture's path: the status is written beside them, never over one\n${USAGE}`);
+  }
+  if (args.withdrawals !== null && eventFiles.some((c) => samePath(args.withdrawals!, path.dirname(c)))) {
+    throw new Error(`--withdrawals ${args.withdrawals} is the event files' folder: a withdrawal alone is written beside them, never over one\n${USAGE}`);
+  }
+  // Nor is the status or the capture written inside the withdrawals' folder, where it could land on a withdrawal alone.
+  for (const [flag, file] of [['--status', args.status], ['--capture', args.capture]] as const) {
+    if (args.withdrawals !== null && file !== null && isInside(file, args.withdrawals)) {
+      throw new Error(`${flag} ${file} is inside the --withdrawals folder ${args.withdrawals}: it is written beside the withdrawals, never among them\n${USAGE}`);
+    }
+  }
+}
+
+/**
  * The run (see the header). `fetchImpl` is the test seam (HttpClient's); `sleep` and `now` pace it in a test.
  * Returns the exit code.
  */
@@ -393,27 +313,7 @@ export async function main(
   }
   const repo = seams.repo ?? REPO;
   const outOf = (info: NcvaEventInfo) => args.out ?? path.join(repo, ncvaFilePath(info));
-  // Before anything is read: a replay never writes a committed event file, and a capture never lands on an event
-  // file (a committed one, or this run's output), since it is saved on a dry run and a failure too.
-  const committed = NCVA_EVENTS.map((info) => path.join(repo, ncvaFilePath(info)));
-  if (args.replay !== null && args.out !== null && committed.some((c) => samePath(args.out!, c))) {
-    throw new Error(`--replay --out ${args.out} is a committed event file: a capture never replaces one\n${USAGE}`);
-  }
-  if (args.capture !== null && [...committed, ...args.events.map(outOf)].some((c) => samePath(args.capture!, c))) {
-    throw new Error(`--capture ${args.capture} is an event file's path: a capture is saved beside the event files, never over one\n${USAGE}`);
-  }
-  if (args.status !== null && [...committed, ...args.events.map(outOf), ...(args.capture ? [args.capture] : [])].some((c) => samePath(args.status!, c))) {
-    throw new Error(`--status ${args.status} is an event file's or the capture's path: the status is written beside them, never over one\n${USAGE}`);
-  }
-  if (args.withdrawals !== null && [...committed, ...args.events.map(outOf)].some((c) => samePath(args.withdrawals!, path.dirname(c)))) {
-    throw new Error(`--withdrawals ${args.withdrawals} is the event files' folder: a withdrawal alone is written beside them, never over one\n${USAGE}`);
-  }
-  // Nor is the status or the capture written inside the withdrawals' folder, where it could land on a withdrawal alone.
-  for (const [flag, file] of [['--status', args.status], ['--capture', args.capture]] as const) {
-    if (args.withdrawals !== null && file !== null && isInside(file, args.withdrawals)) {
-      throw new Error(`${flag} ${file} is inside the --withdrawals folder ${args.withdrawals}: it is written beside the withdrawals, never among them\n${USAGE}`);
-    }
-  }
+  refusePaths(args, NCVA_EVENTS.map((info) => path.join(repo, ncvaFilePath(info))), args.events.map(outOf));
   const clubSlugs = seams.clubSlugs ?? readClubSlugs();
 
   if (args.rejoin) {
@@ -509,7 +409,7 @@ export async function main(
         continue;
       }
       // Ids only on this line. No workflow command is printed here: the refresh workflow prints this log with commands
-      // stopped, and its own ::warning, built from the status (ids and counts), follows the log (item 8's second review).
+      // stopped, and its own ::warning, built from the status (ids and counts), follows the log.
       if (decision.flagsTurnedOff.length > 0) {
         log(`${label}: ${decision.flagsTurnedOff.length} public flag(s) turned off (${decision.flagsTurnedOff.map(flagId).join(', ')}); their results are left out`);
       }

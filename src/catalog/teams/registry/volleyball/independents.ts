@@ -1,13 +1,13 @@
 /**
  * The nine CCS independents' girls volleyball seeds, 2026 (the volleyball build's registry: src/catalog/teams/teams.ts,
- * `SCVAL_SPORT=volleyball`). Added at the owner's request (2026-12-13), as the basketball build's are.
+ * `SCVAL_SPORT=volleyball`).
  *
  * The CCS's "League Placement and Classification by Sport 2026-27" lists thirteen associate members in no league
- * (src/catalog/leagues/config/volleyball/independents.ts). These nine have a girls varsity volleyball team with 2026 matches on
- * MaxPreps (each team's schedule, read 2026-12-13). Of the other four, Chesterton Academy of St. James has no girls
- * volleyball team on MaxPreps, Stratford Prep plays in the PSAL's Coastal division, and German International School
- * of Silicon Valley and Oxford Day Academy appear on none of the nine's schedules. St. Abraham's Classical Christian
- * Academy and the Waldorf School of the Peninsula, in no winter build, are in src/catalog/schools/table/ccs.ts since this change.
+ * (src/catalog/leagues/config/volleyball/independents.ts). These nine have a girls varsity volleyball team with 2026
+ * matches on MaxPreps (each team's schedule, read 2026-12-13). Of the other four, Chesterton Academy of St. James has
+ * no girls volleyball team on MaxPreps, Stratford Prep plays in the PSAL's Coastal division, and German International
+ * School of Silicon Valley and Oxford Day Academy appear on none of the nine's schedules. St. Abraham's Classical
+ * Christian Academy and the Waldorf School of the Peninsula are in no winter build.
  */
 
 import { teamSeeds, type Seed } from '../seed';

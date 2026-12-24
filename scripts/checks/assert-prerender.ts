@@ -3,14 +3,15 @@
  *
  *   pnpm build && pnpm assert:prerender
  *
- * The expected pages come from the build's input (lib/prerender/), never from its output, so a family that came back short
- * or long, or a page that lost its generateStaticParams, fails here by name. Each family with an image has a card per page
- * BY NAME, never by count, so one missing card and one extra cannot cancel out. Every team page has its Roster and Player
- * stats sections, every NCVA page its data, and no path has a ':' (a raw contest id leaking into a URL).
+ * The expected pages come from the build's input (lib/prerender/), never from its output, so a family that came back
+ * short or long, or a page that lost its generateStaticParams, fails here by name. Each family with an image has a card
+ * per page BY NAME, never by count, so one missing card and one extra cannot cancel out. Every team page has its Roster
+ * and Player stats sections, every NCVA page its data, and no path has a ':' (a raw contest id leaking into a URL).
  *
- * `next build` writes a page as `<path>.html` and a metadata route as `<path>.body` under .next/server/app. `next start`
- * writes there too: an unknown param's card is rendered on demand, answers 404 and is kept (0 bytes, `"status":404`).
- * Those are no part of the build and are left out (`notBuilt`), so this holds on a build that has served traffic.
+ * `next build` writes a page as `<path>.html` and a metadata route as `<path>.body` under .next/server/app.
+ * `next start` writes there too: an unknown param's card is rendered on demand, answers 404 and is kept (0 bytes,
+ * `"status":404`). Those are no part of the build and are left out (`notBuilt`), so this holds on a build that has
+ * served traffic.
  */
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';

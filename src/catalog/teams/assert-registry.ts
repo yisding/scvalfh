@@ -3,8 +3,8 @@
  * src/catalog/teams/teams.ts loads and throws on the first rule broken; the alias index this module imports has by then
  * refused any spelling two teams share (src/catalog/teams/alias-index.ts).
  *
- * The rules of the league config that name teams by slug are checked here too, since the config never reads the registry
- * (src/catalog/leagues/assert-leagues.ts).
+ * The rules of the league config that name teams by slug are checked here too, since the config never reads the
+ * registry (src/catalog/leagues/assert-leagues.ts).
  */
 
 import { ConfigError } from '../../core/config-error';
@@ -72,12 +72,14 @@ function assertPlaces(): void {
 }
 
 /**
- * The registry's size, written out beside the config's own counts on purpose: a team dropped from its seed file and from
- * its division's `expectedTeams` in one edit still changes this number.
+ * The registry's size, written out beside the config's own counts on purpose: a team dropped from its seed file and
+ * from its division's `expectedTeams` in one edit still changes this number.
  */
 const EXPECTED_TEAMS = bySport({ 'field-hockey': 102, soccer: 138, basketball: 158, volleyball: 160, 'val-soccer': 11 });
 
-/** 3. Each division has the teams its config expects, and the build its known total, every one with a schedule to fetch. */
+/**
+ * 3. Each division has the teams its config expects, and the build its known total, every one with a schedule to fetch.
+ */
 function assertCounts(): void {
   for (const l of LEAGUES) {
     for (const d of l.divisions) {
@@ -126,7 +128,9 @@ function assertConfigSlugs(): void {
   }
 }
 
-/** 4b. A section's outside tournament names its entrants by slug: teams of that section, in a league with no postseason. */
+/**
+ * 4b. A section's outside tournament names its entrants by slug: teams of that section, in a league with no postseason.
+ */
 function assertOutsideEntrants(): void {
   for (const s of SECTIONS) {
     const event = s.outsideTournament;
@@ -142,13 +146,13 @@ function assertOutsideEntrants(): void {
 }
 
 /**
- * Acronyms (MaxPreps `schoolNameAcronym`, copied verbatim) that two or more of a build's teams share, so none of them is a
- * key. That is acceptable: no league document, schedule or feed this site reads keys a team on its acronym (the codes of
- * an official grid are league-scoped, LeagueConfig.officialCodes), and every school keeps its name, aliases, slug and
- * GUID. To recompute a list, run the assertion over the seeds and read its message.
+ * Acronyms (MaxPreps `schoolNameAcronym`, copied verbatim) that two or more of a build's teams share, so none of them
+ * is a key. That is acceptable: no league document, schedule or feed this site reads keys a team on its acronym (the
+ * codes of an official grid are league-scoped, LeagueConfig.officialCodes), and every school keeps its name, aliases,
+ * slug and GUID. To recompute a list, run the assertion over the seeds and read its message.
  *
- * The three builds that cover the whole CCS share one list: MVHS is Mountain View and Monta Vista, NDHS the two Notre Dames, SFHS the
- * two Saint Francises, STHS Santa Teresa and Summit Tahoma, and the rest are common initials.
+ * The three builds that cover the whole CCS share one list: MVHS is Mountain View and Monta Vista, NDHS the two Notre
+ * Dames, SFHS the two Saint Francises, STHS Santa Teresa and Summit Tahoma, and the rest are common initials.
  */
 const CCS_COLLISIONS = ['AHS', 'BHS', 'CHS', 'GHS', 'HHS', 'LHS', 'MHS', 'MVHS', 'NDHS', 'OHS', 'PHS', 'SCHS', 'SFHS', 'SHS', 'STHS', 'WHS'];
 const EXPECTED_ACRONYM_COLLISIONS = bySport<readonly string[]>({

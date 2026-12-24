@@ -1,9 +1,9 @@
 /**
  * Basketball, and the boys varsity 2026-27 season (src/catalog/sports/shape.ts): the third sport
- * (docs/MULTI-SPORT.md), chosen by `SCVAL_SPORT=basketball` (src/catalog/sports/current.ts). Values marked [V] were
- * read from a live response on 2026-11-10; each other value says where it comes from.
+ * (docs/sports/basketball.md), chosen by `SCVAL_SPORT=basketball` (src/catalog/sports/current.ts). Values marked [V]
+ * were read from a live response on 2026-11-10; each other value says where it comes from.
  *
- * An import-free leaf apart from types, so client modules may reach it through src/catalog/sports/current.
+ * It imports types alone.
  */
 
 import type { Sport, MaxprepsSportSeason } from './shape';
@@ -133,10 +133,16 @@ export const BASKETBALL_BOYS_SEASON = {
   sportSeasonId: 'a5dadf08-21fb-4889-bd84-1d0c6816e29a',
   /** [V] the same season-list entry and team-context agree */
   allSeasonId: 'a42c7ea4-0907-491e-b56f-a2d31a45bf19',
-  /** [V] maxpreps.com/ca/basketball/ is the boys' hub: `__NEXT_DATA__.query` has gendersport 'boys,basketball', this ssid and allSeasonId. */
+  /**
+   * [V] maxpreps.com/ca/basketball/ is the boys' hub: `__NEXT_DATA__.query` has gendersport 'boys,basketball', this
+   * ssid and allSeasonId.
+   */
   hubPath: '/ca/basketball/',
   hubSportSeasonId: null,
-  /** [V] Gunn's and Los Altos' season lists ("Boys Basketball JV Winter 26-27") and maxpreps.com/ca/basketball/jv/ agree. */
+  /**
+   * [V] Gunn's and Los Altos' season lists ("Boys Basketball JV Winter 26-27") and maxpreps.com/ca/basketball/jv/
+   * agree.
+   */
   jvSportSeasonId: 'd0f0932b-e598-4b10-ba5a-f790f3fff4c3',
   /** [V] Saint Francis' season list (team-context, "Boys Basketball Freshman Winter 26-27"), read 2026-11-25. */
   freshmanSportSeasonId: 'fcf13999-aa10-47ab-a353-c5d0f888eb63',

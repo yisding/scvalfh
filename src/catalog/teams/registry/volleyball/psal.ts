@@ -1,16 +1,17 @@
 /**
  * The twenty-four PSAL girls volleyball seeds, 2026 (the volleyball build's registry: src/catalog/teams/teams.ts,
- * `SCVAL_SPORT=volleyball`). Added at the owner's request (2026-12-13).
+ * `SCVAL_SPORT=volleyball`).
  *
  * Division membership is the CCS's "League Placement and Classification by Sport 2026-27" ("Updated: 9/29/2026"; its
- * girls volleyball page, read 2026-12-13; src/catalog/leagues/config/volleyball/psal.ts names it and the league's own sources):
+ * girls volleyball page, read 2026-12-13; src/catalog/leagues/config/volleyball/psal.ts names it and the league's own
+ * sources):
  *   Bay    : BASIS, Design Tech, Nueva, Summit Shasta, Thomas More, University Prep
  *   Coastal: Kehillah, KIPP Navigate, KIPP San Jose, Pacific Bay Christian, Pescadero, Stratford
- *   North  : East Palo Alto Academy, KIPP Esperanza, Mid-Peninsula, Mountain View Academy, San Francisco Christian, Summit Prep
+ *   North  : East Palo Alto Academy, KIPP Esperanza, Mid-Peninsula, Mountain View Academy, San Francisco Christian,
+ *            Summit Prep
  *   South  : ACE Charter, Cristo Rey, Latino College Prep, Luis Valdez, North Valley Baptist, Summit Tahoma
  * MaxPreps' four "Private School" girls volleyball tables (standings read 2026-12-13) hold the same. Division ids are
- * `psal-<division>`, since the PAL has a Bay. Luis Valdez Leadership Academy, in no winter build, is in
- * src/catalog/schools/table/ccs.ts since this change.
+ * `psal-<division>`, since the PAL has a Bay.
  */
 
 import { teamSeeds, type Seed } from '../seed';

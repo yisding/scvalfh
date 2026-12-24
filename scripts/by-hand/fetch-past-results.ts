@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
- * Capture finished TourneyMachine tournaments. Results of a finished event do not change: run it when an edition is added to
- * one of two lists, each written to its own folder.
+ * Capture finished TourneyMachine tournaments. Results of a finished event do not change: run it when an edition is
+ * added to one of two lists, each written to its own folder.
  *   past      src/ingest/tournament-captures/past-results-editions.ts → data/field-hockey/past-results/, the archive
  *             /club-results prints (DESIGN §44, DATA-SOURCES §1.16c)
  *   ranking   the *-editions.ts lists beside it and src/domain/club-rating/club-event-editions.ts →
@@ -15,9 +15,10 @@
  *   pnpm fetch-past-results --captured-on YYYY-MM-DD stamp the files with this day (default: today, UTC)
  *   pnpm fetch-past-results --dry-run                read and report, write nothing
  *
- * A finished event's JSON feed is gone, so this reads its two public pages: the tournament's, then each division's. A page the
- * parser cannot read, a champion who is not one of the division's teams, or a map naming a team the pages do not print fails the
- * run and writes nothing for that edition. Node's fetch ignores HTTPS_PROXY; behind a proxy set NODE_USE_ENV_PROXY=1.
+ * A finished event's JSON feed is gone, so this reads its two public pages: the tournament's, then each division's. A
+ * page the parser cannot read, a champion who is not one of the division's teams, or a map naming a team the pages do
+ * not print fails the run and writes nothing for that edition. Node's fetch ignores HTTPS_PROXY; behind a proxy set
+ * NODE_USE_ENV_PROXY=1.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

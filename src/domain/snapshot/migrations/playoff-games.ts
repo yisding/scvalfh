@@ -12,9 +12,9 @@ import { ccsBracketGames, playoffGamesStale } from '../../postseason/ccs-bracket
 import { isObject } from './shape';
 
 /**
- * A v2 object whose `playoffs.games` (by contestId, in order) is not what src/domain/postseason/ccs-bracket-games.ts `ccsBracketGames`
- * derives from its `games` under the current config: a file written before the derivation existed, or whose
- * tags have just been reclassified. False for anything else, including a file `parseSnapshot` would reject for
+ * A v2 object whose `playoffs.games` (by contestId, in order) is not what src/domain/postseason/ccs-bracket-games.ts
+ * `ccsBracketGames` derives from its `games` under the current config: a file written before the derivation existed, or
+ * whose tags have just been reclassified. False for anything else, including a file `parseSnapshot` would reject for
  * another reason. Runs AFTER `reclassify`, so it reads the current tags.
  */
 export function needsPlayoffGames(raw: unknown): boolean {

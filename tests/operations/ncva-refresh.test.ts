@@ -1,6 +1,6 @@
 /**
- * scripts/refresh/ncva-refresh.sh, the NCVA league refresh's fetch, verdict and gate, in a scratch repository holding the
- * archive's file (and the current one's where a case says). The stand-in pnpm: `fetch-ncva --status <file>` runs
+ * scripts/refresh/ncva-refresh.sh, the NCVA league refresh's fetch, verdict and gate, in a scratch repository holding
+ * the archive's file (and the current one's where a case says). The stand-in pnpm: `fetch-ncva --status <file>` runs
  * $FETCH_DO (the files it writes), writes $FETCH_STATUS to the status file, prints $FETCH_LOG and exits $FETCH_EXIT;
  * `test` records the tree it ran on, prints $SUITE_LOG and exits $SUITE_STATUS; the Worker's build and its checks
  * record theirs.
@@ -23,7 +23,10 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       key: 'power-league', slot: 'current', season: '2026-27', eventId: 2585, file: CURRENT, outcome, flagsTurnedOff: 0, hidden: [], matches: outcome === 'written' ? 400 : 0, scored: outcome === 'written' ? 12 : 0, withdrawal: null, ...extra,
     });
     const other = (outcome: Outcome, extra: Record<string, unknown> = {}) => ev(outcome, { key: 'premier-league', eventId: 2600, file: OTHER, ...extra });
-    /** A withdrawal as the fetch makes it: the read written, exit 3, and its withdrawal alone in the --withdrawals folder. */
+    /**
+     * A withdrawal as the fetch makes it: the read written, exit 3, and its withdrawal alone in the --withdrawals
+     * folder.
+     */
     const withdrawing = (file: string, read: string, alone: string) => `echo "${read}" > ${file}; mkdir -p "$6"; echo "${alone}" > "$6/${path.basename(file)}"`;
     const off = (extra: Record<string, unknown> = {}) => ev('written', { flagsTurnedOff: 1, hidden: ['event 2585'], scored: 0, withdrawal: { matches: 390, scored: 300 }, ...extra });
     const status = (completed: boolean, ...events: unknown[]) => JSON.stringify({ completed, events });
@@ -37,7 +40,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
         pnpm: [
           'printf "%s\\n" "pnpm $*" >> "$CALLS"',
           'if [ "$1" = test ]; then for f in data/volleyball/ncva-*.json; do echo "suite saw $f: $(cat "$f")" >> "$CALLS"; done; printf "%s" "$SUITE_LOG"; [ "$SUITE_SLEEP" = 0 ] || sleep "$SUITE_SLEEP";',
-          // SUITE_FAIL_ON: the suite fails on a tree whose event files hold that text (one read, not its withdrawal alone).
+          // SUITE_FAIL_ON: the suite fails on a tree whose event files hold that text (one read, not its withdrawal
+          // alone).
           '  if [ -n "$SUITE_FAIL_ON" ] && cat data/volleyball/ncva-*.json | grep -qF "$SUITE_FAIL_ON"; then printf " FAIL  tests/domain/clubs/club-teams.test.ts > the join\\n"; exit 1; fi',
           '  exit "$SUITE_STATUS"; fi',
           // The gate's second part: the volleyball Worker and its checks, under ci's env.
@@ -141,7 +145,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(r.current).toBe('flag off\n');
     });
 
-    it('only the withdrawal is exempt from the gate: a read the gate fails is held, and the withdrawal alone is gated and committed in its place (second review, 1)', () => {
+    it('only the withdrawal is exempt from the gate: a read the gate fails is held, and the withdrawal alone is gated and committed in its place', () => {
       // The suite fails on the whole read and passes on the withdrawal alone.
       const r = refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off and a new score', 'alone'), exit: 3, status: status(true, off()), suiteFailOn: 'new score' });
       expect(r.outputs).toMatchObject({ state: 'withdrawn', commit: 'true', files: CURRENT, gate: 'failed', wgate: 'passed', change: 'power-league 2026-27: 300 of 390 matches scored', restored: 'true' });
@@ -167,7 +171,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(held.outputs).toMatchObject({ state: 'held', commit: 'false', gate: 'failed', wgate: 'not run' });
     });
 
-    it('decides per event file from the status: another event\'s new read waits, a refusal of one never drops another\'s withdrawal (second review, 1 and 8)', () => {
+    it('decides per event file from the status: another event\'s new read waits, a refusal of one never drops another\'s withdrawal', () => {
       // Two events written, one withdrawing; the gate fails on the whole read: the other is put back.
       const two = refresh({
         committedCurrent: 'committed\n',
@@ -187,14 +191,16 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(refused.current).toBe('alone\n');
       expect(refused.other).toBe('other committed\n');
       expect(refused.reason).toContain('--allow-dropped-scores or --allow-losses');
-      // With two events, the exit code alone exempts nothing: the event that withdrew nothing is held when the gate fails.
+      // With two events, the exit code alone exempts nothing: the event that withdrew nothing is held when the gate
+      // fails.
       const plain = refresh({ committedCurrent: 'committed\n', committedOther: 'other committed\n', fetchDo: `${withdrawing(CURRENT, 'flag off', 'alone')}; echo "other new score" > ${OTHER}`, exit: 3, status: status(true, off(), other('written')), suite: 1 });
       expect(plain.outputs).toMatchObject({ state: 'withdrawn', files: CURRENT });
       expect(plain.other).toBe('other committed\n');
     });
 
     it('never commits a withdrawal alone only partly made: a put-back or a copy that fails fails the run, and the work tree is put back (the pull request\'s review)', () => {
-      // The withdrawal alone's copy fails: before, the whole read (flag off and a new score) was committed as `withdrawn`.
+      // The withdrawal alone's copy fails: before, the whole read (flag off and a new score) was committed as
+      // `withdrawn`.
       const copy = refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off and a new score', 'alone'), exit: 3, status: status(true, off()), suiteFailOn: 'new score', cpFail: 'ncva-withdrawal/' });
       expect(copy.outputs).toMatchObject({ state: 'failed', commit: 'false', files: '', withdrawals: '', wchange: '', restored: 'true' });
       expect(copy.current).toBe('committed\n');
@@ -237,7 +243,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off', 'alone'), exit: 1, status: status(false, off()) }).outputs).toMatchObject({ state: 'failed', commit: 'false' });
     });
 
-    it('prints one ::warning for a flag turned off, after the fetch\'s stopped log, ids and counts only, checked as digits (second review, 7)', () => {
+    it('prints one ::warning for a flag turned off, after the fetch\'s stopped log, ids and counts only, checked as digits', () => {
       const r = refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off', 'alone'), exit: 3, status: status(true, off()) });
       const warnings = r.stdout.split('\n').filter((l) => l.startsWith('::warning'));
       expect(warnings).toEqual([expect.stringMatching(/^::warning title=NCVA public flag turned off::event 2585 \(1 flag\(s\)\): a public flag that was on is off now/)]);

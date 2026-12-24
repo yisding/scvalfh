@@ -14,7 +14,9 @@ export function postseasonHref(league: LeagueConfig): string {
   return league.postseason.kind === 'league-tournament' ? `/playoffs/${league.id}` : `/playoffs#${league.id}`;
 }
 
-/** A CCS-ladder league's pairing cards on /playoffs (`#<league>-pairings`), where the team pages' postseason link lands. */
+/**
+ * A CCS-ladder league's pairing cards on /playoffs (`#<league>-pairings`), where the team pages' postseason link lands.
+ */
 export function pairingsHref(leagueId: string): string {
   return `/playoffs#${leagueId}-pairings`;
 }

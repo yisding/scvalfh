@@ -1,6 +1,6 @@
 /**
- * The West Catholic Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`). Its
- * teams are src/catalog/teams/registry/soccer/wcal.ts. Added with the WBAL at the owner's request (2026-11-14).
+ * The West Catholic Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`).
+ * Its teams are src/catalog/teams/registry/soccer/wcal.ts.
  *
  * Sources, all read 2026-11-14:
  *  - WCAL By-Laws Article VII – Soccer ("Updated 2024-2025"), linked from wcalsports.org/governance/ as "Soccer"
@@ -32,8 +32,8 @@ export const WCAL_SOCCER_LEAGUE: LeagueConfig = {
     { label: 'WCAL by-laws (Article VII – Soccer)', href: WCAL_GOVERNANCE },
     { label: 'WCAL standings', href: WCAL_STANDINGS },
   ],
-  // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership. si.com files Presentation here; it plays in the WBAL.
-  // Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership. si.com files
+  // Presentation here; it plays in the WBAL. Its scores cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['3950-wcal'], backfill: true },
   officialCodes: {},
   officialNames: {},

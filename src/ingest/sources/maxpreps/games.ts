@@ -63,7 +63,7 @@ export interface NormalizeResult {
    * contest that no other row published. Deleted and malformed rows are counted in `stats`.
    */
   dropped: DroppedContest[];
-  /** Non-fatal oddities worth a log line (DATA-SOURCES §5.1 "log, don't pick silently"). */
+  /** Oddities that stop nothing and are worth a log line: a choice made here is said, never made silently. */
   warnings: string[];
   stats: {
     rows: number;
@@ -144,8 +144,8 @@ export function normalizeGames(
     league: 0,
   };
 
-  // --- §7.6 step 1: rows with an unnamed (TBA) side never become games. A no-op when the caller
-  // already split them off per feed.
+  // --- First: rows with an unnamed (TBA) side never become games. A no-op when the caller already split them
+  // off feed by feed.
   const split = splitTbaRows(rows);
   stats.dropped.tba = split.dropped.length;
 
@@ -264,7 +264,7 @@ function toGame(
   const keepScores = status === 'final';
 
   const location = splitLocation(c.location);
-  // The only postponement signal we have is a /reschedul/i note on `location` — [U] (DATA-SOURCES §4).
+  // MaxPreps has no postponed state: the one sign is a note on `location` ("Too be rescheduled", DATA-SOURCES §4).
   if (status !== 'final' && location.text && /reschedul/i.test(location.text)) {
     status = 'postponed';
   }

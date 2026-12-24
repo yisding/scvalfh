@@ -1,15 +1,17 @@
-/** The LA independents (Southern Section): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/**
+ * The LA independents (Southern Section): its LeagueConfig. docs/LEAGUE-RULES.md, "LA independents", has its rules in
+ * words.
+ */
 
 import { SS_BLUE_BOOK_FH_URL, SS_FIELD_HOCKEY_URL } from '../sections';
 import type { LeagueConfig } from '../shape';
 
 /**
- * The LA independents (owner decisions, 2026-10-06: every California team with a 2026 varsity game
- * is covered, and Bonita and Chaminade are independents, not Sunset teams; DESIGN §24.9, §24.10). Five Southern
- * Section schools in no field hockey league:
+ * The LA independents (every California team with a 2026 varsity game is covered, and Bonita and Chaminade are
+ * independents, not Sunset teams; DESIGN §24.9, §24.10). Five Southern Section schools in no field hockey league:
  *  - Glendora, Harvard-Westlake and Thousand Oaks are each the only field hockey team in their all-sports
  *    MaxPreps league for 2026-27: Palomares (37e34960-…), League B (3b29b902-…) and Marmonte (05c0b9ef-…) each
- *    list one team (research-cifss.md §2a). The same was true in 2025-26 (25-26 Palomares 5d795f4f-…, League B
+ *    list one team. The same was true in 2025-26 (25-26 Palomares 5d795f4f-…, League B
  *    c2922327-…, Marmonte 392fb703-…; fetched 2026-10-06).
  *  - Bonita and Chaminade sit in MaxPreps' and si.com's 2026-27 Sunset tables (as in MaxPreps' 2024-25 and
  *    2025-26 tables), but MaxPreps marks none of their nine 2026 games against the five Orange County Sunset
@@ -18,20 +20,18 @@ import type { LeagueConfig } from '../shape';
  *    and each plays every other independent, home and away. The one game MaxPreps flags between an independent
  *    and a Sunset team, Bonita at Great Oak on Aug 27, counts for neither table (the Sunset's knownCause says so).
  *
- * So this is a group, not a league (`independents: true`): it sits last in LEAGUES, every count of "leagues"
- * leaves it out (LEAGUES_PROPER), and copy names it separately ("and the Southern Section’s five independents").
- * It HAS a table (owner decision, 2026-10-06): classification 'membership', as the San Diego divisions, counts
- * every game between two of the five (tournament and postseason rows left out, inside leaguePlay) whether or not
- * MaxPreps marks it a league game (it marks only Bonita's two games with Chaminade), ordered by this site's 3-1-0
- * points. The pairs meet twice, Chaminade–Thousand Oaks three times, so there is no fixed schedule (gamesPerTeam
- * null, as the Sunset). No MaxPreps table to compare, no postseason. The citations below claim no rule: there is
- * no league to have written one.
+ * So this is a group, not a league (`independents: true`): it sits last in LEAGUES, every count of "leagues" leaves it
+ * out (LEAGUES_PROPER), and copy names it separately ("and the Southern Section’s five independents"). It HAS a table:
+ * classification 'membership', as the San Diego divisions, counts every game between two of the five (tournament and
+ * postseason rows left out, inside leaguePlay) whether or not MaxPreps marks it a league game (it marks only Bonita's
+ * two games with Chaminade), ordered by this site's 3-1-0 points. The pairs meet twice, Chaminade–Thousand Oaks three
+ * times, so there is no fixed schedule (gamesPerTeam null, as the Sunset). No MaxPreps table to compare, no postseason.
+ * The citations below claim no rule: there is no league to have written one.
  */
 export const INDEPENDENTS: LeagueConfig = {
   id: 'independents', sectionId: 'ss',
-  // "LA" (owner decision, 2026-10-06; DESIGN §24.11): the five are Los Angeles-area schools (La Verne, West Hills,
-  // Glendora and Studio City in Los Angeles County; Thousand Oaks in Ventura County). The id and the URL stay
-  // 'independents'.
+  // "LA" (DESIGN §24.11): the five are Los Angeles-area schools (La Verne, West Hills, Glendora and Studio City in Los
+  // Angeles County; Thousand Oaks in Ventura County). The id and the URL stay 'independents'.
   name: 'LA independents', shortName: 'LA',
   independents: true,
   // 'Show LA here' names a place: alone as a control's target the group is 'the LA independents'.
@@ -77,8 +77,8 @@ export const INDEPENDENTS: LeagueConfig = {
   ],
   rules: {
     points: { win: 3, tie: 1, loss: 0 }, orderBy: 'points', orderScope: 'site', gamesWord: 'league',
-    // Every game between two of the five counts (src/domain/games/classify.ts 'membership'); tournament (2) and postseason (4)
-    // rows never do.
+    // Every game between two of the five counts (src/domain/games/classify.ts 'membership'); tournament (2) and
+    // postseason (4) rows never do.
     classification: 'membership', excludeContestTypes: [2, 4],
     postseasonFrom: null, leagueGameOverrides: [],
     matcher: 'two-phase',

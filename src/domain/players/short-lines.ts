@@ -5,7 +5,10 @@
 import { fold, nameKey } from '../names/name-compare';
 import type { MergedPlayer } from './roster-row';
 
-/** "M. Meza": a stats sheet's first initial and last name, which a box-score line keeps when the stats run's join missed. */
+/**
+ * "M. Meza": a stats sheet's first initial and last name, which a box-score line keeps when the stats run's join
+ * missed.
+ */
 const SHORT_LINE = /^(\p{L})\.\s*(\S.*)$/u;
 
 /**

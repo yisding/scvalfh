@@ -17,11 +17,10 @@
  * stints marked `gone`.
  */
 
-import { createHash } from 'node:crypto';
-
 import { nameKey } from '../../domain/names/name-compare';
 import { chooseNames } from '../../domain/names/official-name';
 import { namesWithParts, settleNameParts } from '../../domain/names/name-parts';
+import { byText, hashId } from './build/keys';
 import {
   identifierKey,
   type ClassOfConflict,
@@ -111,8 +110,6 @@ interface Row {
   classes: { first: number; last: number } | null;
 }
 
-const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
-const hashId = (key: string, n: number): string => `p${createHash('sha256').update(n === 0 ? key : `${key}#${n}`).digest('hex').slice(0, 10)}`;
 const rowKey = (url: string, key: string) => `${url}\n${key}`;
 
 /** Every row of a club with a record, in the copy's order. */

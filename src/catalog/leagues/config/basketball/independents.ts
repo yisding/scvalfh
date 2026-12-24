@@ -1,7 +1,8 @@
 /**
- * The CCS independents, boys basketball 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`): its LeagueConfig, a group
- * of schools in no league, as the field hockey build's LA independents (src/catalog/leagues/config/field-hockey/independents.ts). Its teams
- * are src/catalog/teams/registry/basketball/independents.ts. Added at the owner's request (2026-12-07), with the AAA.
+ * The CCS independents, boys basketball 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`): its
+ * LeagueConfig, a group of schools in no league, as the field hockey build's LA independents
+ * (src/catalog/leagues/config/field-hockey/independents.ts). Its teams are
+ * src/catalog/teams/registry/basketball/independents.ts.
  *
  * Sources, read 2026-12-07:
  *  - The CCS's "League Placement and Classification by Sport 2026-27" ("Updated: 9/29/2026"; sha256 f8e7c635…;
@@ -39,7 +40,8 @@ export const CCS_INDEPENDENTS_BASKETBALL: LeagueConfig = {
   links: [
     { label: 'CCS League Placement and Classification by Sport 2026-27 (PDF)', href: CCS_ALIGNMENT },
   ],
-  // si.com files none of the eight in a league; their team ids are harvested from si.com's team search, not a league page.
+  // si.com files none of the eight in a league; their team ids are harvested from si.com's team search, not a league
+  // page.
   sblive: { leagueSlugs: [], backfill: true },
   officialCodes: {},
   officialNames: {},
@@ -74,8 +76,8 @@ export const CCS_INDEPENDENTS_BASKETBALL: LeagueConfig = {
   ],
   rules: {
     points: { win: 1, tie: 0, loss: 0 }, orderBy: 'win-pct', orderScope: 'site', gamesWord: 'league',
-    // Every game between two of the eight counts (src/domain/games/classify.ts 'membership'); tournament (2) and postseason (4)
-    // rows never do.
+    // Every game between two of the eight counts (src/domain/games/classify.ts 'membership'); tournament (2) and
+    // postseason (4) rows never do.
     classification: 'membership', excludeContestTypes: [2, 4],
     postseasonFrom: null, leagueGameOverrides: [],
     matcher: 'two-phase',

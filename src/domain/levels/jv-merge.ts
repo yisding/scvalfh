@@ -1,34 +1,11 @@
 /**
- * What the site shows for JV: MaxPreps' JV games, supplemented by si.com's scored JV finals.
+ * What the site shows for JV: MaxPreps' JV games, supplemented by si.com's scored JV finals. MaxPreps is primary, as it
+ * is for varsity (DATA-SOURCES §5.2), and si.com only ever adds to it (`mergeJv`).
  *
- * MaxPreps is primary, as it is for varsity (owner decision D2), and si.com only ever adds to it:
+ * Nothing here decides a table: the merged games are unclassified (countsFor and postseason stay null).
+ * ./jv-standings.ts classifies them for the JV tables, and no varsity table or postseason ever reads them.
  *
- *   1. disagreement — a MaxPreps final whose si.com copy has a different score keeps MaxPreps'
- *                     score; si.com's is recorded as `provenance.scoreConflict` and the page says
- *                     so beside the row.
- *   2. fill         — a MaxPreps game dated today or earlier with no score (scheduled or score not
- *                     reported, never postponed) whose si.com copy is a scored final takes si.com's
- *                     score, marked `provenance.scores: 'sblive'` (the † on the page).
- *   3. si.com only  — a si.com final between two registry schools with no MaxPreps JV contest of
- *                     that pair within ±14 days becomes a `sblive:<id>` game.
- *
- * In a sport that cannot end level (`allowsTies` false: basketball, volleyball), a si.com row whose two scores are
- * equal is used by none of the three rules (reason 'level-score'): si.com, like MaxPreps (src/domain/levels/tied-scores.ts),
- * carries 0-0 for a JV game nobody scored (read 2026-12-08: Burton at Lowell, Dec 7, JV basketball, 0-0 on both).
- * The one level score kept is a sport scored in sets' 1-1: a volleyball tournament's two-set split, a real result
- * (src/catalog/sports/volleyball.ts: "a split a source records is printed as it stands, never hidden").
- *
- * A si.com row is matched to a MaxPreps game by the unordered pair of registry schools and a date
- * within ±1 day (a posted reschedule), and is used at most once. Both sides must be registry
- * schools identified by their si.com JV team id (JV_SBLIVE_PATHS), never by name, and a row two JV
- * pages list with different scores is never used. One side may instead be a JV team outside the
- * registry that src/domain/levels/jv-teams.ts JV_OUTSIDE_TEAMS ties to a MaxPreps team id (York): it is matched by
- * those two ids. Any other row against a school outside the registry is not matched: there is no id
- * to match it by.
- *
- * Nothing here decides a table: the merged games are unclassified (countsFor and postseason stay
- * null); src/domain/levels/jv-standings.ts classifies them for the JV tables, and no varsity table or postseason
- * ever reads them. Pure: no I/O, no clock — `today` is an input.
+ * Pure: no I/O, no clock — `today` is an input.
  */
 
 import { byDateThenId } from '../games/game-order';
@@ -233,6 +210,26 @@ export function isPossibleLevelScore(score: number, scoring: LevelScoring): bool
   return scoring.allowsTies || (scoring.unit === 'set' && score === 1);
 }
 
+/**
+ * The si.com rows merged into the MaxPreps games:
+ *   1. disagreement: a MaxPreps final whose si.com copy has a different score keeps MaxPreps' score; si.com's is
+ *      recorded as `provenance.scoreConflict` and the page says so beside the row;
+ *   2. fill: a MaxPreps game dated today or earlier with no score (scheduled or score not reported, never postponed)
+ *      whose si.com copy is a scored final takes si.com's score, marked `provenance.scores: 'sblive'` (the † on the
+ *      page);
+ *   3. si.com only: a si.com final between two registry schools with no MaxPreps JV contest of that pair within ±14
+ *      days becomes a `sblive:<id>` game.
+ *
+ * A si.com row is matched to a MaxPreps game by the unordered pair of registry schools and a date within ±1 day (a
+ * posted reschedule), and is used at most once. Both sides must be registry schools identified by their si.com JV team
+ * id (JV_SBLIVE_PATHS), never by name, and a row two JV pages list with different scores is never used. One side may
+ * instead be a JV team outside the registry that ./jv-teams.ts JV_OUTSIDE_TEAMS ties to a MaxPreps team id (York). Any
+ * other row against a school outside the registry is not matched: there is no id to match it by.
+ *
+ * A level score that cannot be a real result (`isPossibleLevelScore`) is used by none of the rules (reason
+ * 'level-score'). si.com, like MaxPreps (./tied-scores.ts), carries 0-0 for a JV game nobody scored: Burton at Lowell,
+ * JV basketball, Dec 7, 2026, was 0-0 on both.
+ */
 export function mergeJv(input: {
   games: readonly Game[];
   sblive: readonly JvSbliveRow[];
@@ -240,7 +237,10 @@ export function mergeJv(input: {
   today: string;
   /** Stamped on a si.com-only game's provenance. */
   fetchedAt: string;
-  /** The sport's scoring (`Sport.scoring`): where it allows no ties, a level si.com row is unused. Default: ties allowed. */
+  /**
+   * The sport's scoring (`Sport.scoring`): where it allows no ties, a level si.com row is unused. Default: ties
+   * allowed.
+   */
   scoring?: LevelScoring;
 }): JvMergeResult {
   const scoring = input.scoring ?? { allowsTies: true, unit: '' };

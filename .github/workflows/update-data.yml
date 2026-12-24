@@ -1,11 +1,11 @@
-# Field hockey's data refresh: the MaxPreps sweep and the secondary sources (all nine leagues and the independents), then
-# the player stats and the JV games. It commits data/field-hockey/snapshot.json, its meta and claims files,
-# player-stats.json and jv.json, each only where its content changed. Weekly now that the season is over; in season, twice
-# a day (docs/operations/refreshes.md, "The sport refreshes").
+# Field hockey's data refresh: the MaxPreps sweep and the secondary sources (all nine leagues and the independents),
+# then the player stats and the JV games. It commits data/field-hockey/snapshot.json, its meta and claims files,
+# player-stats.json and jv.json, each only where its content changed. Weekly now that the season is over; in season,
+# twice a day (docs/operations/refreshes.md, "The sport refreshes").
 #
-# The `window` job's dates repeat src/catalog/leagues/config/sections.ts, because it runs before anything is checked out;
-# tests/operations/workflows/update-data.test.ts holds them to it. The stats and the JV games never cost the day's scores.
-# The push carries no [skip ci] on purpose: the commit is what starts the host's rebuild.
+# The `window` job's dates repeat src/catalog/leagues/config/sections.ts, because it runs before anything is checked
+# out; tests/operations/workflows/update-data.test.ts holds them to it. The stats and the JV games never cost the day's
+# scores. The push carries no [skip ci] on purpose: the commit is what starts the host's rebuild.
 
 name: update-data
 
@@ -37,8 +37,8 @@ permissions:
   issues: write
 
 # One sport refresh at a time on main: a queued run would only rewrite what the one in flight is about to commit. A
-# tournament's refresh is in a group of its own, so its push can still beat this one, which is not retried: run it by hand
-# after the season's last scheduled run.
+# tournament's refresh is in a group of its own, so its push can still beat this one, which is not retried: run it by
+# hand after the season's last scheduled run.
 concurrency:
   group: update-data
   cancel-in-progress: false
@@ -330,8 +330,9 @@ jobs:
             const c = require("./data/field-hockey/jv.json").counts;
             process.stdout.write(`${c.games} games, ${c.finals} final`);
           ')
-          # Nothing but data/field-hockey/snapshot.json, data/field-hockey/snapshot.meta.json, data/field-hockey/claims.json
-          # (which rides with the snapshot), data/field-hockey/player-stats.json and data/field-hockey/jv.json.
+          # Nothing but data/field-hockey/snapshot.json, data/field-hockey/snapshot.meta.json,
+          # data/field-hockey/claims.json (which rides with the snapshot), data/field-hockey/player-stats.json and
+          # data/field-hockey/jv.json.
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$JV" = "true" ]; then
@@ -388,8 +389,8 @@ jobs:
 
       # Never fatal, and never failing the run (a failed run pushes nothing, so nothing deploys). A file group this
       # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
-      # accept it unchanged, closes it (scripts/refresh/held-back-issues.sh). A refresh that keeps serving an old copy is never
-      # silent.
+      # accept it unchanged, closes it (scripts/refresh/held-back-issues.sh). A refresh that keeps serving an old copy
+      # is never silent.
       - name: Held-back issues
         if: always() && steps.commit.outcome == 'success'
         continue-on-error: true

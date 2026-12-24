@@ -6,8 +6,8 @@
  *   /game/2026-09-12-pinewood-vs-san-francisco-waldorf-2 the second game of that pair on that day
  *
  * A registry team is its registry slug; a school outside the registry is its name, slugged. The slug a game HAS is
- * stored (`Game.slug`, assigned by src/domain/games/game-urls.ts with the previous snapshot beside it, so a rematch's `-2` stays
- * with the game it was given to); `baseGameSlug` is only what a game with no slug yet would be called.
+ * stored (`Game.slug`, assigned by src/domain/games/game-urls.ts with the previous snapshot beside it, so a rematch's
+ * `-2` stays with the game it was given to); `baseGameSlug` is only what a game with no slug yet would be called.
  *
  * Pure and client-safe: no imports, so src/domain/games/game-id.ts (gameHref) and proxy.ts can reach it.
  */
@@ -46,9 +46,9 @@ export function baseGameSlug(game: GameSlugFacts): string {
 
 /**
  * The slug of a game: the stored one, else what it would be called. Every game the site reads has a stored one
- * (src/domain/snapshot/snapshot-load.ts gives a file written before slugs existed its slugs; src/domain/results/fixture-games.ts
- * gives a schedule-only game its own), so the fallback is for a game built outside the snapshot (a test, a
- * pipeline step before assemble).
+ * (src/domain/snapshot/snapshot-load.ts gives a file written before slugs existed its slugs;
+ * src/domain/results/fixture-games.ts gives a schedule-only game its own), so the fallback is for a game built outside
+ * the snapshot (a test, a pipeline step before assemble).
  */
 export function gameSlug(game: GameSlugFacts & { slug?: string }): string {
   return game.slug ?? baseGameSlug(game);

@@ -1,7 +1,7 @@
 /**
  * The first-load JS budgets: at most ALLOWANCE over the baseline page nearest in size. A config, the registry or zod
- * reaching the browser through a 'use client' import is tens of KB, which is what these catch; the allowance is what the
- * framework's own runtime has grown by since the baselines. Measurements: docs/operations/budgets.md.
+ * reaching the browser through a 'use client' import is tens of KB, which is what these catch; the allowance is what
+ * the framework's own runtime has grown by since the baselines. Measurements: docs/operations/budgets.md.
  *
  * On a `next build` the number is Next's (firstLoadUncompressedJsBytes). vinext writes none, so with `--vinext` it is
  * measured from the page (lib/vinext-first-load.ts), on the largest page of each route.

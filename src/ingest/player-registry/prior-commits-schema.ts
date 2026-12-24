@@ -1,8 +1,8 @@
 /**
- * The Zod contract for data/soccer/prior-commits.json and data/basketball/prior-commits.json: which of LAST season's varsity
- * sophomores and juniors a public page says have committed to, signed with or joined a college team, and those colleges. A
- * research record, written by hand under the rules of data/commitments.json (docs/people/commitments.md); the pages read that
- * file, not these.
+ * The Zod contract for data/soccer/prior-commits.json and data/basketball/prior-commits.json: which of LAST season's
+ * varsity sophomores and juniors a public page says have committed to, signed with or joined a college team, and those
+ * colleges. A research record, written by hand under the rules of data/commitments.json (docs/people/commitments.md);
+ * the pages read that file, not these.
  *
  * A commitment names its player by the player registry's id (`playerId`), the one key that follows a player from last season's
  * rows into this season's; one the registry has never seen is named by `careerId` and the season's MaxPreps roster page.

@@ -53,12 +53,15 @@ export type HostCorrections = Readonly<Record<ContestId, HostCorrection>>;
 export type ResultCorrections = Readonly<Record<ContestId, ResultCorrection>>;
 export type FixtureMoves = Readonly<Record<string, FixtureMove>>;
 
-/** The ledger as the steps read it. Each slice names its reader in the pipeline, then who reads it by default (LEDGER_VIEW). */
+/**
+ * The ledger as the steps read it. Each slice names its reader in the pipeline, then who reads it by default
+ * (LEDGER_VIEW).
+ */
 export interface LedgerView {
   /**
    * The fixture a MaxPreps contest is, by contest id.
-   * Pipeline: results-step.ts (`ledgerProblems`); src/ingest/claims/from-snapshot.ts maxprepsBaseId, which names a linked
-   * contest's claims fixture after this one.
+   * Pipeline: results-step.ts (`ledgerProblems`); src/ingest/claims/from-snapshot.ts maxprepsBaseId, which names a
+   * linked contest's claims fixture after this one.
    */
   byContest: ReadonlyMap<ContestId, CanonicalFixture>;
   /**
@@ -259,14 +262,18 @@ assertLedger(LEDGER);
 /** This build's sport's ledger, as each step reads it. */
 export const LEDGER_VIEW: LedgerView = ledgerView(LEDGER);
 
-/** Every contest the pipeline drops on sight: a ghost team's (DATA_QUALITY) and the ledger's rejected and duplicate rows. */
+/**
+ * Every contest the pipeline drops on sight: a ghost team's (DATA_QUALITY) and the ledger's rejected and duplicate
+ * rows.
+ */
 export const EXCLUSIONS = { ghostTeamIds: DATA_QUALITY.ghostTeamIds, rejected: LEDGER_VIEW.rejected };
 
 /**
  * The fixtures whose linked MaxPreps contest, among `games` as published (after the ledger's date and host are
  * applied), is not the game the fixture states: other teams, another day, or the other school at home. One line
- * each, for the run log and a test over a finished season's snapshot (tests/domain/corrections/ledger.test.ts). A fixture whose contest is not among `games` says
- * nothing here (another league's run, or a contest MaxPreps has since removed).
+ * each, for the run log and a test over a finished season's snapshot (tests/domain/corrections/ledger.test.ts). A
+ * fixture whose contest is not among `games` says nothing here (another league's run, or a contest MaxPreps has since
+ * removed).
  */
 export function ledgerProblems(games: readonly Game[], view: Pick<LedgerView, 'byContest'> = LEDGER_VIEW): string[] {
   const out: string[] = [];

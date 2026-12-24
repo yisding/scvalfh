@@ -1,7 +1,7 @@
 /**
- * What a league's configuration has to satisfy, one function per numbered rule. `assertLeagues()` runs when
- * src/catalog/leagues/assert-leagues.ts loads and throws on the first rule broken, so a config that contradicts itself stops
- * the build, the refresh and the tests.
+ * What a league's configuration has to satisfy, one function per numbered rule. src/catalog/leagues/leagues.ts calls
+ * `assertLeagues()` as it loads, and the first rule broken throws, so a config that contradicts itself stops the
+ * build, the refresh and the tests.
  *
  * Nothing here reads the registry of teams. The rules that compare the two (7, and the slugs of 5) are in
  * src/catalog/teams/assert-registry.ts.
@@ -27,7 +27,9 @@ import { LEAGUE_TABLE } from './table';
 /** One kind of postseason, with the fields only it has. */
 type Postseason<K extends PostseasonConfig['kind']> = Extract<PostseasonConfig, { kind: K }>;
 
-/** Runs at import. Throws `src/catalog/leagues/leagues.ts: <message>` on the first violated invariant. */
+/**
+ * Called once, as leagues.ts loads. Throws `src/catalog/leagues/leagues.ts: <message>` on the first violated invariant.
+ */
 export function assertLeagues(): void {
   assertIds();
   for (const s of SECTIONS as readonly SectionConfig[]) assertSection(s);
@@ -80,7 +82,10 @@ export const RESERVED_SEGMENTS: readonly string[] = [
   'opengraph-image', 'twitter-image', 'icon', 'apple-icon', 'sitemap', 'robots', 'manifest', 'norcal', 'socal',
 ];
 
-/** Lowercase only, on purpose: config GUIDs must be written lowercase (src/domain/games/game-id.ts GUID_RE takes either case). */
+/**
+ * Lowercase only, on purpose: config GUIDs must be written lowercase (src/domain/games/game-id.ts GUID_RE takes either
+ * case).
+ */
 const LOWERCASE_GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 // ---------- 1. the regions, sections, leagues and divisions ----------
@@ -112,7 +117,8 @@ function assertSection(s: SectionConfig): void {
   assertShootoutRule(s);
   if (s.outsideTournament !== null) assertOutsideTournament(s, s.outsideTournament);
   // The level-W/L → 'SO' rule is the section's: every league in it must decide level games the same way,
-  // and a league that does must sit in a section that says how (src/ingest/sources/maxpreps/games.ts keys on the section).
+  // and a league that does must sit in a section that says how (src/ingest/sources/maxpreps/games.ts keys on the
+  // section).
   for (const l of LEAGUE_TABLE) {
     if (l.sectionId !== s.id) continue;
     if ((s.shootout !== null) !== (l.rules.leagueOvertime === 'shootout')) {
@@ -126,8 +132,8 @@ function assertShootoutRule(s: SectionConfig): void {
   if (!(s.shootout.words.trim() && s.shootout.citation.trim())) {
     fail(`${s.id}: shootout needs words and a citation (use null for none)`);
   }
-  // What copy may say about a level W/L final turns on the inference (src/catalog/leagues/shootout-phrases.ts), so every
-  // rule names one: a typo or a missing value would silently print the 'verified' wording.
+  // What copy may say about a level W/L final turns on the inference (src/catalog/leagues/shootout-phrases.ts), so
+  // every rule names one: a typo or a missing value would silently print the 'verified' wording.
   if (!(SHOOTOUT_INFERENCES as readonly string[]).includes(s.shootout.inference)) {
     fail(`${s.id}: shootout.inference must be one of ${SHOOTOUT_INFERENCES.join(', ')}`);
   }
@@ -140,8 +146,8 @@ function assertShootoutRule(s: SectionConfig): void {
 }
 
 /**
- * An outside tournament sits inside the section’s season, its rounds inside its window, and it belongs to a section whose
- * leagues have no postseason of their own: its games are tagged ahead of MaxPreps' flag.
+ * An outside tournament sits inside the section’s season, its rounds inside its window, and it belongs to a section
+ * whose leagues have no postseason of their own: its games are tagged ahead of MaxPreps' flag.
  */
 function assertOutsideTournament(s: SectionConfig, event: OutsideTournamentConfig): void {
   const inSeason = (d: string) => d >= s.seasonWindow.start && d <= s.seasonWindow.end;
@@ -229,7 +235,9 @@ function assertLadderCoverage(l: LeagueConfig): void {
   }
 }
 
-/** 2b. An unbracketed tournament: places 1..qualifiers are 'tournament', the rest 'below-line', and no rung straddles. */
+/**
+ * 2b. An unbracketed tournament: places 1..qualifiers are 'tournament', the rest 'below-line', and no rung straddles.
+ */
 function assertUnbracketedTournament(l: LeagueConfig, ps: Postseason<'unbracketed-tournament'>): void {
   const ownDivisions = l.divisions.map((d) => d.id);
   if (!(Number.isInteger(ps.qualifiers) && ps.qualifiers >= 1)) fail(`${l.id}: qualifiers ${ps.qualifiers} is not a positive integer`);
@@ -320,7 +328,8 @@ function assertSectionPlayoffs(l: LeagueConfig, ps: Postseason<'section-playoffs
   if (l.rules.postseasonFrom === null || !(l.rules.postseasonFrom <= ps.dates.first)) {
     fail(`${l.id}: section playoffs need postseasonFrom on or before dates.first`);
   }
-  // Shape only, since this module never reads the registry: tests/catalog/teams/teams.test.ts holds the keys to the league's slugs.
+  // Shape only, since this module never reads the registry: tests/catalog/teams/teams.test.ts holds the keys to the
+  // league's slugs.
   const entries = Object.entries(ps.playoffDivisionOf);
   const total = l.divisions.reduce((n, d) => n + d.expectedTeams, 0);
   if (entries.length !== total) fail(`${l.id}: ${entries.length} playoff divisions for ${total} teams`);
@@ -580,8 +589,8 @@ function assertPostseasonDates(l: LeagueConfig): void {
       }
       if (!ps.citations.pennant.trim()) fail(`${l.id}: citations.pennant names the title rule's source`);
       const site = ps.finalSite;
-      // The address is the site school's (src/catalog/schools/table); src/catalog/teams/assert-registry.ts checks the slug is a member.
-      // null: the league has published no site yet (the VAL's "TBD Field").
+      // The address is the site school's (src/catalog/schools/table); src/catalog/teams/assert-registry.ts checks the
+      // slug is a member. null: the league has published no site yet (the VAL's "TBD Field").
       if (site !== null) {
         if (!site.venue.trim()) fail(`${l.id}: finalSite needs a venue`);
         if ((site.admission === null) !== (site.admissionSource === null)) fail(`${l.id}: finalSite admission and admissionSource are set together or not at all`);
@@ -627,7 +636,9 @@ function assertPostseasonDates(l: LeagueConfig): void {
 
 // ---------- 3. the CCS field; 8. the ignored leagues ----------
 
-/** 3. The leagues' automatic berths add up to the CCS's own field. A build with no CCS block has no league that goes. */
+/**
+ * 3. The leagues' automatic berths add up to the CCS's own field. A build with no CCS block has no league that goes.
+ */
 function assertCcsField(): void {
   if (CCS === null) {
     for (const l of LEAGUE_TABLE) if (l.postseason.kind === 'ccs-ladder' || l.sectionId === 'ccs') fail(`${l.id}: a CCS league in a build with no CCS block`);

@@ -1,7 +1,7 @@
 /**
  * The NCVA league's pages as data (src/domain/club-season; DESIGN §41), held over every committed event file. Each
  * assertion is an invariant that must hold for ANY valid file, this archived 2026 league's and the 2027 league's when it
- * is registered: no count of teams, matches or pages is pinned (docs/MULTI-SPORT.md has the numbers, dated).
+ * is registered: no count of teams, matches or pages is pinned (DATA-SOURCES §1.18 has the numbers, dated).
  *
  *   - addresses: every age group and every round within its age group has its own address word, none of them a word the
  *     routes reserve; a team page's address is unique;
@@ -94,7 +94,7 @@ const seededDirectly = reshaped('seeded directly', (f) => {
 /**
  * Results hidden as the fetch hides them (scripts/refresh/fetch-ncva.ts, the schema's resultsPublic): with the event's flag off,
  * every match's result and every standing goes; with a round's flag off, that round's results and its age group's
- * standings. A file the NCVA withdraws must pass here, or the refresh would hold back the withdrawal (review B1).
+ * standings. A file the NCVA withdraws must pass here, or the refresh would hold back the withdrawal.
  */
 function hideAsFetched(f: Raw, rounds: Set<number>, eventOff: boolean): void {
   if (eventOff) f.event.resultsPublic = false;
@@ -109,7 +109,7 @@ function hideAsFetched(f: Raw, rounds: Set<number>, eventOff: boolean): void {
   f.standings = f.standings.filter((x: Raw) => !hiddenAgeGroups.has(x.ageGroupId));
 }
 const eventOff = reshaped('event flag off', (f) => hideAsFetched(f, new Set(), true));
-/** The shape of the withdrawal the review found held back (B1): an early file, its event's flag then turned off. */
+/** A withdrawal early in a season: the first snapshot's shape, with its event's flag then turned off. */
 const earlyEventOff = reshaped('first snapshot, event flag off', (f) => {
   toFirstSnapshot(f);
   hideAsFetched(f, new Set(), true);

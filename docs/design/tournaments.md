@@ -166,7 +166,7 @@ club except the adult teams "Stars" and "Stripes".
 ### 35.3 Routes
 
 All prerendered from the file (`dynamicParams = false`), all on the root OG card, all in the sitemap, all gated
-on `HAS_FESTIVAL` (`SPORT_FEATURES.festival` in src/catalog/sports/current.ts; every other build renders them as 404s,
+on `HAS_FESTIVAL` (`SPORT_FEATURES.festival` in src/catalog/sports/features.ts; every other build renders them as 404s,
 has no params for them and lists none):
 
 | Route | What |
@@ -368,12 +368,13 @@ Star club names would link both ways ("At Shooting Star Thanksgiving"); none doe
 ### 37.4 Following and freshness
 
 Shooting Star keeps its own follow list: storage key `scvalfh.shootingStarTeams`, `<html data-star-follow>`, restamp
-global `__sxStar` (src/site/features/tournaments/event/event-follow-script.ts `FOLLOW_CONFIG`), stamped by the same root head script after
-the festival's. Separate because both events have `u16-…` slugs and each event's stale-slug cleanup would otherwise
-drop the other's follows. The head script is one ES5 loop over both events' configs (`festivalHeadScript`), 779 B on
-2026-11-28 against 1,190 B for two copies; tests/site/features/tournaments/event-follow.test.ts runs it as the layout ships it, with a
-cap of 896 B. It is the sixth stored thing (§10.12), field hockey's alone. The freshness poll asks
-`/shootingstar/clubs` for Shooting Star pages.
+global `__sxStar` (src/site/features/tournaments/event/event-follow-script.ts `FOLLOW_CONFIG`), stamped by the same root
+head script after the festival's. Separate because both events have `u16-…` slugs and each event's stale-slug cleanup
+would otherwise drop the other's follows. The head script is one ES5 loop over both events' configs
+(`eventFollowHeadScript`), 779 B on 2026-11-28 against 1,190 B for two copies;
+tests/site/features/tournaments/event-follow.test.ts runs it as the layout ships it, with a cap of 896 B. It is the
+sixth stored thing (§10.12), field hockey's alone. The freshness poll asks `/shootingstar/clubs` for Shooting Star
+pages.
 
 ### 37.5 Refresh
 
@@ -386,8 +387,8 @@ the slots as first published (frozen: `tests/fixtures/shootingstar/slots-2026.js
 ### 37.6 The copy gate
 
 The event has a club called "SOMD Eliminators". Its team and club names and slugs are proper nouns, so
-`scripts/checks/assert-copy.ts` cuts exactly those strings (`EVENT_NAMES`, every event team or club name or slug holding
-"eliminat") before its /eliminat/i check; this site's own words are still held to it.
+`pnpm assert:copy` cuts exactly those strings (`ELIMINATORS` in `scripts/checks/lib/copy/printed-names.ts`: every event
+team or club name or slug holding "eliminat") before its /eliminat/i check; this site's own words are still held to it.
 
 ### 37.7 Gates and budgets
 
@@ -508,7 +509,7 @@ Sunshine Showcase's schedule was not posted on 2026-12-20; its page is unchanged
 
 "For the club tournaments, get last year's results, rosters, etc., and make them easy to navigate", including the
 small Northern California events (UC Davis 11v11 and the like), not only the ones with pages of their own. Field
-hockey only (`src/catalog/sports/current.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SOURCES §1.16c has every source.
+hockey only (`src/catalog/sports/features.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SOURCES §1.16c has every source.
 
 ### 44.1 What "last year's results" holds
 
@@ -709,12 +710,13 @@ gone on to the NIT so far", across sites. So:
   California teams under the site they played; all fourteen sites in date order, those with no posted schedule
   unlinked; About. What has started and finished is the files' game statuses, never the clock (§35).
 - **Each site is a festival-family tournament** at `/nitq/<site>` (`app/nitq/[site]/` (gone): hub, schedule, divisions,
-  clubs, club, team), keyed `nitq/<slug>` (`FestivalKey` in `src/store/tournaments/live-event-files.ts`). Its facts are the NITQ's with
-  its own base, title ("Indoor Qualifier: Ithaca"), tournament and venue (`nitqSiteEvent`, `src/domain/tournaments/live-events.ts`),
-  so §49.1 to §49.7 hold per site. Its chrome adds an "All sites" tab to `/nitq`. Only sites with a file get pages
-  (`dynamicParams = false`), so a site appears when its schedule is posted, with no code change.
+  clubs, club, team), keyed `nitq/<slug>` (`FestivalKey` in `src/domain/tournaments/event-keys.ts`). Its facts are the
+  NITQ's with its own base, title ("Indoor Qualifier: Ithaca"), tournament and venue (`nitqSiteEvent`,
+  `src/domain/tournaments/live-events.ts`), so §49.1 to §49.7 hold per site. Its chrome adds an "All sites" tab to
+  `/nitq`. Only sites with a file get pages (`dynamicParams = false`), so a site appears when its schedule is posted,
+  with no code change.
 - **Old URLs** (`/nitq/schedule`, `/nitq/clubs/…`, `/nitq/teams/…`, `/nitq/u16`, `/nitq/u19`), which were Brighton's,
-  redirect permanently to Brighton's (`nitqLegacyRedirects`, next.config.ts).
+  redirect permanently to Brighton's (`nitqLegacyRedirects`, src/domain/tournaments/redirects.ts).
 
 **Data.** `data/field-hockey/nitq.json` is now `{ sites: { <slug>: FestivalFile } }` (`NitqSeasonFileSchema`,
 `src/domain/tournaments/nitq-schema.ts`: each key a registry site, its first day the registry's, no tournament twice).
@@ -746,13 +748,13 @@ cost more than the stamp it would correct).
 moved, and daily at 11:17 UTC through December and January to find newly posted sites and read USA Field Hockey's
 lists. It runs the file tests before committing, and the page and qualify tests as a non-blocking copy check.
 
-**Budgets.** By §49.6's rule, each site line now holds the largest page of its kind across the posted sites,
-re-measured 2026-12-20 with four sites (Ithaca's, 88 of 96 games final, the largest but for the club page): site hub
-32.8 KB (0.4 ×), schedule 27.7 (0.3 ×), clubs 22.5 (0.3 ×, up from 0.2), division 31.9 (0.4 ×, up from 0.3), club
-28.8 (0.3 ×), team 18.8 (0.2 ×). The season hub grows with every team qualified: 25.9 KB with 68 of 324 places
-decided, and about 31.7 KB projected for a full season (Brighton's results copied to all fourteen sites add 5.8 KB of
-gzip to the page's markup), so 0.4 × (`NITQ_SEASON_HUB`). First-load JS of the six routes stays at `standings` + 24 KB
-(475.6–478.8 KB).
+**Budgets.** By §49.6's rule, each site line now holds the largest page of its kind across the posted sites, re-measured
+2026-12-20 with four sites (Ithaca's, 88 of 96 games final, the largest but for the club page): site hub 32.8 KB (0.4
+×), schedule 27.7 (0.3 ×), clubs 22.5 (0.3 ×, up from 0.2), division 31.9 (0.4 ×, up from 0.3), club 28.8 (0.3 ×), team
+18.8 (0.2 ×). The season hub grows with every team qualified: 25.9 KB with 68 of 324 places decided, and about 31.7 KB
+projected for a full season (Brighton's results copied to all fourteen sites add 5.8 KB of gzip to the page's markup),
+so 0.4 × (`NITQ.season` in `scripts/checks/lib/budgets/tournament-pages.ts`). First-load JS of the six routes stays at
+`standings` + 24 KB (475.6–478.8 KB).
 
 **Surfacing.** The home notice spans the season ("National Indoor Tournament Qualifiers", "14 sites · Dec 12–Jan 18")
 and links `/nitq`; the More sheet row reads "Indoor qualifiers". A club page links each site its teams played.
@@ -1021,11 +1023,12 @@ archive's series `national-hockey-festival` is the URL series `festival`
 Brighton, Collegeville and Ithaca are live editions, so their ranking files have no page of their own. That leaves 92
 archived editions (16 past, 76 ranking-only) with 213 division pages.
 
-`src/domain/tournaments/editions.ts` stays pure. `src/store/tournaments/archive.ts`, beside `tournaments.ts`, is the archive's side:
-it reads both folders with node:fs at build time (`getPastEditions`, and `getRankingEditions` in
-`src/store/tournaments/ranking-results.ts`, moved from `scripts/lib/`), never imports a file, and gives nothing on the Worker
-or outside field hockey (`HAS_CLUB_RESULTS`). An archived edition has state `archive`, kind `event`, its set (`past` or
-`ranking`), a label (`2026`, `2026 (U-14)`) and its file. Two files at one address fail the build.
+`src/domain/tournaments/editions.ts` stays pure. `src/store/tournaments/archive.ts`, beside `tournaments.ts`, is the
+archive's side: it reads both folders with node:fs at build time (`getPastEditions` in
+`src/store/tournaments/past-results.ts`, and `getRankingEditions` in `src/store/tournaments/ranking-results.ts`), never
+imports a file, and gives nothing on the Worker or outside field hockey (`HAS_CLUB_RESULTS`). An archived edition has
+state `archive`, kind `event`, its set (`past` or `ranking`), a label (`2026`, `2026 (U-14)`) and its file. Two files at
+one address fail the build.
 
 A series with no live edition takes its name from its newest edition's, less the year and the age groups ("2026
 Regional Club Championship, Region 8S (U-14 and U-19)" is "Regional Club Championship, Region 8S"), and its organizer

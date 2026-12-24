@@ -8,13 +8,11 @@
  * that could not be the same person (a retyped roster slot).
  */
 
-import { createHash } from 'node:crypto';
-
 import { nameKey } from '../../../domain/names/name-compare';
 import { identifierKey, type Player } from '../registry-schema';
 import type { SameAs } from './decisions';
 import type { Draft } from './draft-players';
-import { byIdentifier, byText, statementKey } from './keys';
+import { byIdentifier, byText, hashId, statementKey } from './keys';
 import { namesCompatible, sameWords } from './name-rules';
 
 /** Who each draft is, and what became of each previous player. */
@@ -45,8 +43,6 @@ export function assignIds(drafts: readonly Draft[], previous: readonly Player[],
   }
   return ids;
 }
-
-const hashId = (key: string, n: number): string => `p${createHash('sha256').update(n === 0 ? key : `${key}#${n}`).digest('hex').slice(0, 10)}`;
 
 /** The id a player is founded under by her first identifier. */
 const foundingId = (d: Draft) => hashId(d.primary[0], 0);

@@ -1,8 +1,8 @@
 /**
- * Every team page of the build this run checks (./sport.ts: the refresh's own sport, field hockey in a full run),
- * over the committed rosters, stats and curated files: the route renders for every registry team
- * (app/teams/[slug]/page.tsx), and its roster section (src/site/features/teams/roster-view.ts, TeamRoster) says exactly
- * what the merged roster holds, whatever the sources posted. Each page is rendered once.
+ * Every team page of the build this run checks (./sport.ts: the refresh's own sport, field hockey in a full run), over
+ * the committed rosters, stats and curated files: the route renders for every registry team
+ * (app/teams/[slug]/page.tsx), and its roster section (src/site/features/teams/roster-view.ts and TeamRoster.tsx) says
+ * exactly what the merged roster holds, whatever the sources posted. Each page is rendered once.
  *
  * What the section's lines read like, on built views, is tests/site/features/teams/roster-view.test.ts; a curated row that no longer
  * matches a roster is `pnpm roster-drift`'s to report, not this file's.

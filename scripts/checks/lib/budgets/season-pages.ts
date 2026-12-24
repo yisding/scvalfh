@@ -29,8 +29,9 @@ export function checkSeasonPages(report: BudgetReport): void {
   checkSnapshot(report);
   const pages = new PageWeights(report);
 
-  // Both regions render in the page (the toggle hides one), so it holds every league's panel and card: 99,016 / 61,010 B.
-  // Where home is the club season (src/catalog/sports/home.ts) these weigh its hub, and /schedule holds the score view.
+  // Both regions render in the page (the toggle hides one), so it holds every league's panel and card: 99,016 / 61,010
+  // B. Where home is the club season (src/catalog/sports/home.ts) these weigh its hub, and /schedule holds the score
+  // view.
   pages.html('/', 'index.html', 4.4, 'index');
   pages.rsc('/', 'index.rsc', 4.4, 'index');
 

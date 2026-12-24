@@ -39,8 +39,10 @@ describe('the committed repository', () => {
   const root = process.cwd();
   const committed = readPlayersFile(root)!;
 
+  // Built as a refresh builds, without the stamps: when a coach re-enters a player's row, a refresh leaves the
+  // overlay's record naming the old one until a person builds. What an overlay must hold is overlay-stamps.test.ts's.
   it('is as a build would leave it', () => {
-    expect([...planRegistryWrites(root, committed, { builtBy: BUILT_BY.players, stamp: true, ...listen }).keys()]).toEqual([]);
+    expect([...planRegistryWrites(root, committed, { builtBy: BUILT_BY.players, stamp: false, ...listen }).keys()]).toEqual([]);
   });
 
   it('follows a corrected name: the registry, the file her pages are filed in, then the rosters and indexes built from them', () => {

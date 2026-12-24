@@ -62,8 +62,9 @@ export default defineConfig(({ mode }) => {
       'process.env.SCVAL_BUILD_AT': JSON.stringify(buildAt),
       // The build's sport (src/catalog/sports/current.ts), inlined like next.config.ts's `env` does for `next build`.
       'process.env.SCVAL_SPORT': JSON.stringify(sport),
-      // What `/` is (src/catalog/sports/home-switch.ts SPORT_HOME), inlined like next.config.ts's `env`, so app/page.tsx's branch on
-      // it folds and the score view's script stays out of `/` where `/` is the club season's hub.
+      // What `/` is (src/catalog/sports/home-switch.ts SPORT_HOME), inlined like next.config.ts's `env`, so
+      // app/page.tsx's branch on it folds and the score view's script stays out of `/` where `/` is the club season's
+      // hub.
       'process.env.SCVAL_HOME': JSON.stringify(SPORT_HOMES[sport]),
       'process.env.SITE_URL':
         env.SITE_URL === undefined ? 'undefined' : JSON.stringify(env.SITE_URL),

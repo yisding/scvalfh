@@ -1,4 +1,4 @@
-/** A league's postseason pairings (docs/LEAGUE-RULES.md, "What the site does with each league's rules"), seated from the computed standings. */
+/** A league's postseason pairings, seated from the computed standings. */
 
 import { getLeague } from '../../catalog/leagues/leagues';
 import { inPairingWindow } from '../../catalog/leagues/league-rules';
@@ -8,16 +8,15 @@ import type { Game } from '../../model/game';
 import type { Standing } from '../../model/standings';
 
 /**
- * Generalized crossoverPairings(): the league's config pairings (SCVAL crossover ×4, BVAL play-in),
- * each seat filled by the team whose cluster COVERS that slot, not by an exact `place ===` match:
- * with two teams level on 3rd nobody carries place 4, and an exact match would quietly render the
- * play-in pairing as empty. Such a seat returns every contender for it, and the UI says in words
- * that the tie has not been decided. `game` is the matched contest once MaxPreps has it: a game
- * carrying the pairing's tag, dated inside the pairing's window (`PairingConfig.window`, else its
- * date), with one seat's contender on each side. A matched game SETTLES its seats: the league has
- * paired the teams, so a seat two level teams spanned narrows to the one that played (El Camino
- * co-leaders Mitty and Los Gatos: Mitty v St. Ignatius is #1 v #1, Los Gatos v Saint Francis #2 v
- * #2), and `date` becomes the day the game is actually played (two 2026 crossovers moved to Oct 29).
+ * The league's config pairings (SCVAL's four crossovers, BVAL's play-in), each seat filled by the team whose cluster
+ * COVERS that slot, not by an exact `place ===` match: with two teams level on 3rd nobody carries place 4, and an exact
+ * match would quietly render the play-in pairing as empty. Such a seat returns every contender for it, and the UI says
+ * in words that the tie has not been decided. `game` is the matched contest once MaxPreps has it: a game carrying the
+ * pairing's tag, dated inside the pairing's window (`PairingConfig.window`, else its date), with one seat's contender
+ * on each side. A matched game SETTLES its seats: the league has paired the teams, so a seat two level teams spanned
+ * narrows to the one that played (El Camino co-leaders Mitty and Los Gatos: Mitty v St. Ignatius is #1 v #1, Los Gatos
+ * v Saint Francis is #2 v #2), and `date` becomes the day the game is actually played (two 2026 crossovers moved to
+ * Oct 29).
  */
 export function leaguePairings(
   standings: readonly Standing[],

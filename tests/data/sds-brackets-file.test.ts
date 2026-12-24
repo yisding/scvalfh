@@ -1,7 +1,7 @@
 /**
  * data/field-hockey/sds-brackets-2026.json — the San Diego Section's brackets, transcribed by hand from the
  * Section's published sheet once it is linked after the seeding meeting — and its contract,
- * src/domain/postseason/sds-brackets-schema.ts (plan final-07, 2026-10-29).
+ * src/domain/postseason/sds-brackets-schema.ts.
  *
  * The committed file is held to the contract and nothing else: what it says is the Section's. The contract is
  * exercised on last season's brackets in the same shape (tests/fixtures/sds/brackets-2025.ts seedsFromHistory), and

@@ -1,7 +1,7 @@
 /**
- * The Blossom Valley Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`). Its
- * teams are src/catalog/teams/registry/soccer/bval.ts. Added so the ratings count SCVAL's non-league games against BVAL schools
- * (owner decision, 2026-11-13).
+ * The Blossom Valley Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=soccer`). Its teams are src/catalog/teams/registry/soccer/bval.ts. It is here so the ratings count
+ * SCVAL's non-league games against BVAL schools.
  *
  * Sources, all read 2026-11-13:
  *  - The BVAL Girls Soccer By-Laws, "Revised 3/10/25", linked from bval.org/constitution-bylaws/ (BYLAWS below).
@@ -37,8 +37,9 @@ export const BVAL_SOCCER_LEAGUE: LeagueConfig = {
     { label: 'BVAL girls soccer', href: BVAL_SOCCER },
     { label: 'BVAL Girls Soccer By-Laws (rev. 3/10/25)', href: BVAL_SOCCER_BYLAWS },
   ],
-  // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership. si.com's BVAL girls soccer buckets are not this season's divisions.
-  // Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership. si.com's BVAL
+  // girls soccer buckets are not this season's divisions. Its scores cross-check MaxPreps' and fill its gaps
+  // (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['3758-bval-hamilton', '3759-bval-santa-teresa', '3760-bval-west-valley'], backfill: true },
   officialCodes: {},
   officialNames: {},

@@ -1,12 +1,12 @@
 #!/usr/bin/env tsx
 /**
  * Read who was on each registry team's MaxPreps stat sheet LAST season into data/<sport>/prior-players.json
- * (src/ingest/player-registry/prior-players-schema.ts), by which the player registry follows a player from one season into the
- * next. Run once a season, after fetch-prior-season: the season id comes from its file.
+ * (src/ingest/player-registry/prior-players-schema.ts), by which the player registry follows a player from one season
+ * into the next. Run once a season, after fetch-prior-season: the season id comes from its file.
  *
  *   pnpm fetch-prior-players                     the season before the build's
  *   pnpm fetch-prior-players --year 24-25        another MaxPreps season year (with --ssid)
- *   pnpm fetch-prior-players --ssid <id>         that season's varsity sportSeasonId, taken on trust: nothing checks it is --year's
+ *   pnpm fetch-prior-players --ssid <id>         that season's varsity sportSeasonId; nothing checks it is --year's
  *   pnpm fetch-prior-players --fixtures <dir>    offline: read stats-<slug>.json captures
  *   pnpm fetch-prior-players --capture <dir>     live, and save each body as <dir>/stats-<slug>.json
  *   pnpm fetch-prior-players --refresh           ask again for teams already read
@@ -14,10 +14,10 @@
  *   pnpm fetch-prior-players --dry-run           read and report, write nothing
  *   pnpm fetch-prior-players --fetched-at <iso>  pin the stamp
  *
- * Last season is over, so a later run asks only for the teams not yet read, and a team whose read fails keeps what an earlier
- * run read. MaxPreps answers some of these calls with an empty 403 when they come quickly, which is not retried: run it again
- * later. It exits 1 while any team is unread, and still writes what it read. A sheet lists only the players a coach entered a
- * line for; no roster page of a past season can be read.
+ * Last season is over, so a later run asks only for the teams not yet read, and a team whose read fails keeps what an
+ * earlier run read. MaxPreps answers some of these calls with an empty 403 when they come quickly, which is not
+ * retried: run it again later. It exits 1 while any team is unread, and still writes what it read. A sheet lists only
+ * the players a coach entered a line for; no roster page of a past season can be read.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

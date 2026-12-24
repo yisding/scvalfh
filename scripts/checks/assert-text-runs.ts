@@ -5,9 +5,9 @@
  *   pnpm build:cloudflare && pnpm assert:text-runs --vinext
  *
  * Over every `.next/server/app/**\/*.html`, or with `--vinext` every page of the vinext prerender
- * (scripts/checks/lib/built-pages.ts). A failure is listed once per markup pattern (the inline tags between the two runs),
- * with how many times it occurs and up to three pages and joins, so one missing space in a shared component reads as
- * one line, not a thousand.
+ * (scripts/checks/lib/built-pages.ts). A failure is listed once per markup pattern (the inline tags between the two
+ * runs), with how many times it occurs and up to three pages and joins, so one missing space in a shared component
+ * reads as one line, not a thousand.
  */
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';

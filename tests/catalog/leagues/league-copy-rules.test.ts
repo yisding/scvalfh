@@ -1,8 +1,8 @@
 /**
- * What a league's configured strings may say (src/catalog/leagues/leagues.ts, src/catalog/leagues/config/): every string a league could render,
- * held to the site's honesty rules. No school is called withdrawn or cancelled, no SoCal page borrows the CCS's
- * vocabulary or a seed word, "Gabilan" stays data, and a group in no league cites no league rule. The rules are held
- * for whatever the config says today; none of them pins a sentence.
+ * What a league's configured strings may say (src/catalog/leagues/leagues.ts, src/catalog/leagues/config/): every
+ * string a league could render, held to the site's honesty rules. No school is called withdrawn or cancelled, no SoCal
+ * page borrows the CCS's vocabulary or a seed word, "Gabilan" stays data, and a group in no league cites no league
+ * rule. The rules are held for whatever the config says today; none of them pins a sentence.
  *
  * The shape rules of the config (assertLeagues) are tests/catalog/leagues/league-config-invariants.test.ts.
  */
@@ -118,7 +118,7 @@ describe('league copy: never configured, never rendered', () => {
   });
 });
 
-describe('league copy: SoCal copy is honest (DESIGN §24.3 copy rules)', () => {
+describe('league copy: SoCal copy is honest (DESIGN §24.5)', () => {
   const strings = socal().flatMap((l) => renderedStrings(l).map((text) => [l.id, text] as const)).filter(([, t]) => t);
 
   it('never says "at-large" or "automatic qualifier" (non-CCS pages), nor "eliminated"', () => {

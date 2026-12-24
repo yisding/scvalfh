@@ -49,7 +49,7 @@ describe('SourceLedger', () => {
     row('ccs-bracket', { section: 'ccs' }, 'ccs bracket'),
   );
 
-  it('orders rows per §7.11 whatever order the steps appended them in', () => {
+  it('gives the rows in one order whatever order the steps appended them in', () => {
     for (const seed of [1, 7, 42, 2026]) {
       const ledger = new SourceLedger();
       for (const r of shuffled(expected, seed)) ledger.add(r);

@@ -1,60 +1,20 @@
 /**
- * Team ratings on the Elo scale (DESIGN §20): one number per team that says how strong its results
- * have been, opponents and margins included, comparable across every league, the independents and both regions.
+ * Team ratings on the Elo scale (DESIGN §20): one number per team that says how strong its results have been, opponents
+ * and margins included. One fit covers every registry team, so all leagues and both regions are on one scale.
  *
- * One fit over every registry team, NorCal and SoCal together (docs/ratings.md): nothing here knows
- * a region. What makes the two regions one scale is the finals between them, which are few (on
- * 2026-10-06, 7 NorCal–San Diego finals with 8 more scheduled Oct 16–17, and 11 last season through
- * Leigh, Gilroy and Mitty), while the Sunset and the San Diego Section are linked by 38 finals; so
- * /leaders prints how many link the regions (src/site/features/leaders/elo-board.ts crossRegionFinals,
- * counted at build time) and calls a NorCal–SoCal comparison rough. The model's constants below were
- * set on NorCal seasons only; they are not refitted for SoCal, whose teams' games look the same to
- * the model (a goal margin, a host or not).
- *
- * Not game-by-game Elo. Classic Elo nudges two ratings after each game, so one season of about ten
- * games a team leaves it mostly where it started. Instead every counted final is fitted at once:
- * the strengths for which
+ * It is not game-by-game Elo, which nudges two ratings after each game and so leaves a season of about ten games a team
+ * mostly where it started. Every counted final is fitted at once: the strengths for which
  *
  *     strength(home) − strength(away) + home edge ≈ goal margin
  *
- * holds best over the whole season, by least squares with each margin capped at MARGIN_CAP (so a
- * score run up past five goals earns nothing more). The home edge applies only where a game has a
- * host (`site: 'home'`), never at a neutral site, and it is never less than MIN_HOME_EDGE_ELO: a
- * handful of early road wins can fit a negative edge (VAL girls soccer, 2026-12-16: −75 Elo over its
- * first four finals, two of them road wins), which reads a tie at home as the host's better result,
- * while every sport here with a season behind it fits a positive one (+30 to +70 Elo). When the
- * free fit falls below the floor, the strengths are solved again with the edge held at it. One or
- * two linear solves, in a fixed order, so a given snapshot always builds the same numbers. Elo fits goals, so a shootout win MaxPreps records as a
- * level score (an EAL 1 v 1 game, a San Diego Section shootout: decider 'SO') is level there, though
- * the standings count it as a win.
+ * holds best, by least squares, with each margin capped at MARGIN_CAP so that running up a score earns nothing.
  *
- * Seeded from last season. Each team starts from the strength the same fit gives it over last
- * season's finals (data/field-hockey/prior-season.json, src/store/history/prior-season.ts), carried over in full (CARRYOVER),
- * and the fit pulls it toward that start with the weight of START_WEIGHT games: the start decides
- * the first weeks and fades as the season's own results come in. A team with no result yet this
- * season is rated at its start (preseason); without a prior season every start is average.
+ * Each team starts from the strength the same fit gives it over last season's finals (the sport's prior-season.json),
+ * and that start weighs START_WEIGHT games: it decides the first weeks and fades as results come in. A team with no
+ * result yet is rated at its start; without a prior season every start is average.
  *
- * A strength in goals becomes Elo points as ELO_BASE + ELO_PER_GOAL × (strength − the mean
- * strength of the rated teams): 1500 is the average rated team.
- *
- * How the numbers were chosen. Two seasons were replayed day by day over the 43 teams of the four
- * leagues covered on 2026-10-02, each day predicted from only the games before it: 2025-26 (368
- * finals, seeded from 2024-25) and 2026 through Oct 2 (196 finals, seeded from 2025-26). Seeding cut the root-mean-square miss on the capped margin from
- * 1.97 to 1.61 goals and from 2.37 to 1.76, and raised the share of winners picked from 84% to 88%
- * and from 79% to 89%. Carrying 85-115% of last season over at a weight of 0.5-3 games all scored
- * within a few thousandths (Brier); full carryover at one game was best or level in both seasons,
- * the first two weeks included (a team's strength from one full season to the next correlates at
- * 0.89). Over those 564 predictions, ELO_PER_GOAL = 175 fits Elo's own expected-score curve,
- * 1 / (1 + 10^(−Δ/400)), best: favorites by 100-200 points scored 69% (Elo expects 70%), by
- * 200-300 points 80% (81%), by 400-600 points 97% (95%).
- *
- * Counted: every final between two registry teams, league or not, postseason included, with its
- * published score (a si.com backfill too). Left out: forfeits (no goals, as in the standings),
- * finals without a score, and games against schools outside the nine leagues and the five independents: a one-game opponent
- * nothing else connects to says nothing about the strength of the team it played.
- *
- * Pure: `computeRatings` reads only its arguments; `getRatings` is it over the bundled snapshot
- * and prior season.
+ * docs/ratings.md has the seasons the constants were chosen on, how well the ratings predict, and how few games join
+ * the regions.
  */
 
 import type { PriorSeason } from '../history/prior-season-schema';
@@ -66,10 +26,8 @@ import type { TeamId, TeamSlug } from '../../model/ids';
 /** The average rated team. */
 export const ELO_BASE = 1500;
 /**
- * Elo points per unit of expected margin: per goal in field hockey and soccer (see above for how it was set),
- * per point in basketball and per set in volleyball, each fitted on its own seasons (src/catalog/sports/basketball.ts,
- * src/catalog/sports/volleyball.ts).
- * The name is from when every sport here scored goals.
+ * Elo points per unit of expected margin: a goal in field hockey and soccer, a point in basketball, a set in
+ * volleyball. Each sport's file under src/catalog/sports/ says which seasons its value was fitted on.
  */
 export const ELO_PER_GOAL = SPORT.ratings.eloPerUnit;
 /** A margin counts up to this many goals (points, in basketball) either way. */
@@ -78,7 +36,13 @@ export const MARGIN_CAP = SPORT.ratings.marginCap;
 export const START_WEIGHT = SPORT.ratings.startWeight;
 /** The share of last season's strength a team starts this season with. */
 export const CARRYOVER = SPORT.ratings.carryover;
-/** The least home edge the fit allows, in Elo points (owner decision, 2026-12-16; see the header). */
+/**
+ * The least home edge the fit allows, in Elo points. The edge applies only where a game has a host, never at a neutral
+ * site. A handful of early road wins can fit a negative one (VAL girls soccer, 2026-12-16: −75 over its first four
+ * finals, two of them road wins), which reads a tie at home as the host's better result, while every sport with a
+ * season behind it fits a positive one (+30 to +70). Below the floor the strengths are solved again with the edge held
+ * at it.
+ */
 export const MIN_HOME_EDGE_ELO = 2;
 
 export interface TeamRating {
@@ -110,7 +74,12 @@ export interface RatingTable {
   priorGames: number;
 }
 
-/** The finals the fit counts, in a fixed order (kickoff, then contest id). */
+/**
+ * The finals the fit counts, in a fixed order (kickoff, then contest id): every one between two registry teams, league
+ * or not, with its published score. A forfeit has no goals to read, and a school outside the registry that nothing else
+ * connects to says nothing about the strength of the team it played. The fit reads goals, so a shootout win recorded as
+ * a level score (decider 'SO') is level here, though the standings count it as a win.
+ */
 export function ratingGames(teams: readonly Team[], games: readonly Game[]): Game[] {
   const ids = new Set(teams.map((t) => t.id));
   return games
@@ -231,7 +200,7 @@ function startsFrom(teams: readonly Team[], prior: PriorSeason): Map<TeamId, num
 /**
  * Every rated team's Elo rating from this season's `games`, each team started from its rating
  * over `prior` (last season) when given, else from average. Pure and deterministic: the same
- * inputs in any order give the same table. See the header for the model and how it was chosen.
+ * inputs in any order give the same table.
  */
 export function computeRatings(
   teams: readonly Team[],

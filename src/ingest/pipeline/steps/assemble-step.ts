@@ -40,14 +40,11 @@ import type { RequestCounts } from '../transport';
 import type { StandingsStepResult } from './standings-step';
 
 /**
- * The size budgets, raised deliberately when Southern California was added (DESIGN §24.6):
- * 49 teams in five leagues measured 980 KB with 101 source rows against 1.6 MB / 140. The 50 SoCal
- * teams roughly double the games, teams and standings rows (~1,700 B per game, ~1,140 B per team,
- * ~2,430 B per standings row, ~430 B per source row, measured on the 49-team file), so the snapshot
- * lands near 2.2-2.4 MB and the sources near 200 (1 bootstrap + 2 × 14 MaxPreps tables + 102 schedules
- * + the official, si.com, VNN and CCS rows). The caps below leave room for the rest of the season's
- * games; the measured numbers are recorded in DESIGN §24. Labels print from these constants
- * (budgetLabel), never from a literal.
+ * The size budgets of a snapshot, set for field hockey's 102 teams (DESIGN §24.6 has the measurements): at about 1,700
+ * B a game, 1,140 B a team, 2,430 B a standings row and 430 B a source row they come to 2.2-2.4 MB, with near 200
+ * sources (1 bootstrap + 2 × 14 MaxPreps tables + 102 schedules + the official, si.com, VNN and CCS rows), and the caps
+ * leave room for the rest of a season. A larger build that passes them says so in its log and publishes. Labels print
+ * from these constants (budgetLabel), never from a literal.
  */
 export const SNAPSHOT_MAX_BYTES = 3_200_000;
 export const SNAPSHOT_WARN_BYTES = 2_400_000;

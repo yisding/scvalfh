@@ -37,7 +37,8 @@ prerendered page has the same text and markup as before (compared page by page, 
 aside), and the field hockey tests, golden files and asserts pass as they were.
 
 - **The switch.** `SCVAL_SPORT` (unset or `field-hockey`, or `soccer`), read once in
-  `src/catalog/sports/current.ts` (`SPORT_ID`, `IS_FIELD_HOCKEY`, `DATA_DIR`, `HAS_HISTORY`, `HAS_RECRUITING`, `HAS_CLUB_CALENDAR`).
+  `src/catalog/sports/current.ts` (`SPORT_ID`, `IS_FIELD_HOCKEY`, `DATA_DIR`); which pages it turns on is
+  `src/catalog/sports/features.ts` (`HAS_RECRUITING`, `HAS_CLUB_CALENDAR`).
   `next.config.ts` (`env`) and `vite.config.ts` (`define`) inline it, so the browser, the prerender and a
   Worker agree.
 - **The sport.** `src/catalog/sports/soccer.ts` (`SOCCER`, `SOCCER_GIRLS_SEASON`), its MaxPreps ids read live.

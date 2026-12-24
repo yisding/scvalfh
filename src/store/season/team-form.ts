@@ -18,12 +18,10 @@ export interface FormGame {
   /** goals for − goals against; null unless the game is a counted final. */
   margin: number | null;
   outcome: Outcome | null;
-  /** Forfeits have no goal margin and are excluded from MarginStrip (DESIGN §5.7). */
-  excludedFromMargin: boolean;
 }
 
 export interface TeamForm {
-  /** Every counted-division contest in date order, played or not, for the MarginStrip axis. */
+  /** Every counted-division contest in date order, played or not. */
   leagueGames: FormGame[];
 }
 
@@ -50,7 +48,6 @@ export function getTeamForm(ref: string): TeamForm | undefined {
       status: g.status,
       margin: counted ? (mine.score as number) - (theirs.score as number) : null,
       outcome,
-      excludedFromMargin: g.isForfeit,
     };
   });
   const leagueGames = allGames.filter((_, i) => all[i].countsFor !== null);

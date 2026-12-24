@@ -2,15 +2,17 @@
  * A postseason round the Section plays at one named site is at a neutral site, whichever school a feed lists as host.
  * The San Diego Section's three finals are at La Jolla High School (the rounds of `postseason` in
  * src/catalog/leagues/config/field-hockey/sds.ts); MaxPreps first listed the Open final, Canyon Hills v Bishop's (Nov
- * 14), at Bishop's and later at Canyon Hills (owner, 2026-11-14: "the final for Bishop's is at La Jolla High School").
- * Pure.
+ * 14), at Bishop's and later at Canyon Hills. Pure.
  */
 
 import { LEAGUES } from '../../catalog/leagues/leagues';
 import { getTeamBySlug } from '../../catalog/teams/teams';
 import type { Game } from '../../model/game';
 
-/** The one site every round of the game's date is played at, per its Section's round calendar; null when none or several. */
+/**
+ * The one site every round of the game's date is played at, per its Section's round calendar; null when none or
+ * several.
+ */
 export function roundSiteOf(game: Pick<Game, 'postseason' | 'dateKey' | 'home' | 'away'>): string | null {
   if (game.postseason?.kind !== 'section-playoffs') return null;
   for (const side of [game.home, game.away]) {

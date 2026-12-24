@@ -16,7 +16,7 @@ import { bindings, defineConfig, defineWorker } from 'cf/config';
  *   ASSETS. runWorkerFirst keeps those raw cache files from being fetched directly (they 404).
  * - No vars: SITE_URL and SCVAL_BUILD_AT are inlined at build time (vite.config.ts). Never set
  *   SCVAL_SNAPSHOT or SCVAL_HISTORY here: a Worker has no filesystem to read them from.
- * - No accountId: a deploy takes it from CLOUDFLARE_ACCOUNT_ID (README "Cloudflare Workers").
+ * - No accountId: a deploy takes it from CLOUDFLARE_ACCOUNT_ID (docs/deployment.md, "Cloudflare Workers").
  * - name: one Worker per sport, as each sport is its own build (src/catalog/sports/current.ts). Field hockey
  *   keeps the original name, so its Worker and workers.dev URL are unchanged; SCVAL_SPORT picks the
  *   others, and an unknown sport throws here as src/catalog/sports/current.ts does.

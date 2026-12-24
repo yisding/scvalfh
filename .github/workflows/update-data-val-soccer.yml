@@ -1,10 +1,10 @@
 # The Valley Athletic League's middle school girls soccer site's data refresh (SCVAL_SPORT=val-soccer): the league's own
-# TeamSideline site, one page for the 7th/8th grade snapshot and one for the 6th/7th grade JV file. No other source carries
-# these schools and the build lists no players, so the job is its own: no stats, roster or registry step. It commits
-# data/val-soccer/snapshot.json, its meta and claims files and jv.json only where the content changed.
+# TeamSideline site, one page for the 7th/8th grade snapshot and one for the 6th/7th grade JV file. No other source
+# carries these schools and the build lists no players, so the job is its own: no stats, roster or registry step. It
+# commits data/val-soccer/snapshot.json, its meta and claims files and jv.json only where the content changed.
 #
-# Twice a day, an hour after soccer, in the months of the window (src/catalog/leagues/config/val-soccer/sections.ts: Nov 21
-# to Feb 11, Pacific), which the scripts themselves hold. The reasoning, and what a red run leaves:
+# Twice a day, an hour after soccer, in the months of the window (src/catalog/leagues/config/val-soccer/sections.ts: Nov
+# 21 to Feb 11, Pacific), which the scripts themselves hold. The reasoning, and what a red run leaves:
 # docs/operations/refreshes.md, "The sport refreshes".
 
 name: update-data-val-soccer
@@ -165,8 +165,8 @@ jobs:
 
       # Never fatal, and never failing the run (a failed run pushes nothing, so nothing deploys). A file group this
       # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
-      # accept it unchanged, closes it (scripts/refresh/held-back-issues.sh). A refresh that keeps serving an old copy is never
-      # silent.
+      # accept it unchanged, closes it (scripts/refresh/held-back-issues.sh). A refresh that keeps serving an old copy
+      # is never silent.
       - name: Held-back issues
         if: always() && steps.commit.outcome == 'success'
         continue-on-error: true

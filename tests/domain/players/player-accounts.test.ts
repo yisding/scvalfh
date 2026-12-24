@@ -1,6 +1,6 @@
 /**
- * data/player-accounts.json (src/domain/players/accounts-schema.ts): each person's own recruiting pages, filed under her
- * registry id, and what a build shows of them through its player index (src/store/players/player-index.ts).
+ * data/player-accounts.json (src/domain/players/accounts-schema.ts): each person's own recruiting pages, filed under
+ * her registry id, and what a build shows of them through its player index (src/store/players/player-index.ts).
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -79,7 +79,7 @@ describe('data/player-accounts.json', () => {
     const sr = (url: string, sports: string[], over: object = {}) => page({ platform: 'sportsrecruits', url, sports, ...over });
     const ok = (accounts: object[]) => AccountsFileSchema.safeParse(withPeople([person('p0000000001', accounts)])).success;
     expect(ok([sr('https://nfhca.sportsrecruits.com/athlete/a', ['field-hockey']), sr('https://iwlca.sportsrecruits.com/athlete/a', ['lacrosse'])])).toBe(true);
-    // Two lacrosse pages (owner decision 2026-12-15): exactly one of them is primary.
+    // Two lacrosse pages: exactly one of them is primary.
     const a = 'https://iwlca.sportsrecruits.com/athlete/a';
     const b = 'https://iwlca.sportsrecruits.com/athlete/b';
     expect(ok([sr(a, ['lacrosse']), sr(b, ['lacrosse', 'soccer'])])).toBe(false); // none marked
@@ -88,7 +88,7 @@ describe('data/player-accounts.json', () => {
     expect(ok([sr(a, ['lacrosse'], { primary: true }), sr(b, ['lacrosse', 'soccer'], { primary: true })])).toBe(false); // two marked
     expect(ok([sr(a, ['lacrosse'], { primary: true })])).toBe(false); // a page alone is marked nothing
     expect(ok([sr(a, ['lacrosse'], { primary: false })])).toBe(false); // the mark is `true` or absent
-    // Two claimed MaxPreps career pages (owner decision 2026-12-15, later), as on any other site: one is primary.
+    // Two claimed MaxPreps career pages, as on any other site: one is primary.
     const career = (id: string) => page({ platform: 'maxpreps', url: `https://www.maxpreps.com/ca/x/y/athletes/a-b/?careerid=${id}`, sports: undefined });
     expect(ok([career('abc1'), career('abc2')])).toBe(false); // none marked
     expect(ok([career('abc1'), { ...career('abc2'), primary: true }])).toBe(true);
@@ -152,7 +152,8 @@ describe('data/player-accounts.json', () => {
 
   it('links a TopDrawerSoccer page only where the player or family has put something on it, and says what', () => {
     // TopDrawerSoccer writes a page for any player it covers and marks none claimed, so the note must name what the
-    // page carries of the player's own (a Follow link, the contact-sharing line or a profile photo) and when it was read.
+    // page carries of the player's own (a Follow link, the contact-sharing line or a profile photo) and when it was
+    // read.
     const pages = file.players.flatMap((p) => p.accounts.filter((a) => a.platform === 'topdrawersoccer').map((a) => ({ p, a })));
     expect(pages.length).toBeGreaterThan(0);
     for (const { p, a } of pages) {
@@ -195,7 +196,8 @@ describe('what this build shows of them', () => {
       ),
       'field-hockey',
     );
-    // The people a list of this build names this season: its squads' rows, and those a list that is not the list of record names.
+    // The people a list of this build names this season: its squads' rows, and those a list that is not the list of
+    // record names.
     const here = new Set([...getAllEnrichedRosters(), ...getAllJvSquads()].flatMap((t) => t.players.map((x) => x.playerId)));
     expect(here.size).toBeGreaterThan(0);
     for (const p of file.players) {
@@ -212,7 +214,7 @@ describe('what this build shows of them', () => {
   });
 });
 
-describe('several pages on one platform (owner decision 2026-12-15)', () => {
+describe('several pages on one platform', () => {
   const hudl = (n: number, over: Partial<Account> = {}): Account =>
     ({ platform: 'hudl', url: `https://www.hudl.com/profile/${n}`, sports: ['volleyball'], linkedBy: [{ build: 'volleyball', list: 'club' }], classOf: null, note: null, ...over }) as Account;
   const ncsa = page({ sports: ['volleyball'] }) as Account;
@@ -249,7 +251,8 @@ describe('several pages on one platform (owner decision 2026-12-15)', () => {
     // A page in a sport of its own on the site still shows ("Hudl lacrosse profile").
     expect(oneEachSite([page(1, ['field-hockey']), page(2, ['field-hockey']), page(3, ['lacrosse'])])).toEqual([page(1, ['field-hockey']), page(3, ['lacrosse'])]);
     expect(oneEachSite([['ncsa', ncsa.url, ['field-hockey'], null], page(1, ['field-hockey'])])).toHaveLength(2);
-    // Each MaxPreps career page stays: a row shows the one of its own career (src/domain/players/row-profiles.ts pagesForRow).
+    // Each MaxPreps career page stays: a row shows the one of its own career (src/domain/players/row-profiles.ts
+    // pagesForRow).
     const mp = (id: string): [string, string, null, null] => ['maxpreps', `https://www.maxpreps.com/ca/x/y/athletes/a-b/?careerid=${id}`, null, null];
     expect(oneEachSite([mp('c1'), mp('c2'), page(1, null), page(2, ['soccer'])])).toEqual([mp('c1'), mp('c2'), page(1, null)]);
   });

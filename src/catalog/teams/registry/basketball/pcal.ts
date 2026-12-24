@@ -1,20 +1,23 @@
 /**
  * The thirty-one PCAL boys basketball seeds, 2026-27 (the basketball build's registry: src/catalog/teams/teams.ts,
- * `SCVAL_SPORT=basketball`). Added with the PSAL at the owner's request (2026-11-25).
+ * `SCVAL_SPORT=basketball`).
  *
  * Division membership is the PCAL's own: the four "2026-2027 PCAL <division> Boys Basketball Schedule" PDFs linked
  * from pcalathletics.org/boys-basketball/ (read 2026-11-25; src/catalog/leagues/config/basketball/pcal.ts names them):
  *   Gabilan    : Carmel, Hollister, Monterey, Oakwood, Pacific Grove, Palma, Salinas
- *   Mission    : Alisal, Marina, Monte Vista Christian, North Salinas, Rancho San Juan, Soledad, St. Francis, Watsonville
- *   Cypress    : Everett Alvarez, Gonzales, Greenfield, King City, North Monterey County, Pajaro Valley, Seaside, Stevenson
+ *   Mission    : Alisal, Marina, Monte Vista Christian, North Salinas, Rancho San Juan, Soledad, St. Francis,
+ *                Watsonville
+ *   Cypress    : Everett Alvarez, Gonzales, Greenfield, King City, North Monterey County, Pajaro Valley, Seaside,
+ *                Stevenson
  *   Santa Lucia: Anzar, Ceiba, Chartwell, Kirby, Monterey Bay Academy, Pacific Collegiate, Trinity Christian, York
  * A school's division can differ from its girls soccer one. MaxPreps' Mission and Cypress tables do not follow the
  * league's alignment; the league config records each difference.
  *
- * A school the soccer registry holds (src/catalog/teams/registry/soccer/pcal.ts) is the same record of src/catalog/schools/table on its
- * basketball page. The other five (Oakwood, Ceiba, Chartwell, Kirby and Trinity Christian, which field no PCAL girls
- * soccer team) were added for basketball: id, name, mascot, city, acronym and colors from each team's own row of
- * MaxPreps' boys basketball schedule payloads, the MaxPreps path that row's `teamCanonicalUrl`, read 2026-11-25.
+ * A school the soccer registry holds (src/catalog/teams/registry/soccer/pcal.ts) is the same record of
+ * src/catalog/schools/table on its basketball page. The other five (Oakwood, Ceiba, Chartwell, Kirby and Trinity
+ * Christian, which field no PCAL girls soccer team) were added for basketball: id, name, mascot, city, acronym and
+ * colors from each team's own row of MaxPreps' boys basketball schedule payloads, the MaxPreps path that row's
+ * `teamCanonicalUrl`, read 2026-11-25.
  *
  * si.com: each school's boys basketball team (team id, the `<id>-<slug>` of its games page and the school id in
  * `team.school`), read 2026-11-25 from each team's own games page, found through si.com's team search by name and

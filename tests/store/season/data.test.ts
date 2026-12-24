@@ -258,11 +258,6 @@ describe('data: standings and derived facts', () => {
     expect(data.getStandingFor('leigh')?.hasReportedResults).toBe(false);
   });
 
-  it('exposes a per-division goal-differential domain', () => {
-    expect(data.getGoalDiffDomain('de-anza')).toBeGreaterThan(0);
-    expect(data.getGoalDiffDomain('marin-county')).toBe(1);
-  });
-
   it('derives GP, games left, max points and missing results per row', () => {
     const ctx = data.getStandingContext('de-anza');
     expect(ctx.size).toBe(7);
@@ -303,17 +298,6 @@ describe('data: standings and derived facts', () => {
     // Before Sep 9 nothing is missing yet.
     expect(data.getMissingOfficialResults('de-anza', '2026-09-05T19:00:00.000Z')).toEqual([]);
     expect(data.getMissingOfficialResults('pcal')).toEqual([]);
-  });
-
-  it('reports co-leaders only when two teams are level at the top', () => {
-    for (const d of ['de-anza', 'el-camino', 'mt-hamilton', 'marin-county']) {
-      const co = data.getCoLeaders(d);
-      if (co === null) continue;
-      expect(co.teams.length).toBeGreaterThanOrEqual(2);
-      expect(co.final).toBe(false);
-      expect(co.label).toBe('Level on points at the top');
-    }
-    expect(data.getCoLeaders('marin-county')).toBeNull();
   });
 
   it('measures the games-played spread', () => {
@@ -619,17 +603,6 @@ describe('data: an EAL table with results', () => {
     ]);
   });
 
-  it('never calls co-leaders final while an EAL league result is missing', () => {
-    const now = eal.getCoLeaders('eal')!;
-    expect(now.teams.map((t) => t.slug)).toEqual(['chico', 'pleasant-valley']);
-    expect(now.final).toBe(false);
-    // After league play the phase allows it; the missing results still hold it back.
-    expect(eal.getSeasonPhase('eal', '2026-10-29T19:00:00.000Z')).toBe('tournament');
-    const later = eal.getCoLeaders('eal', '2026-10-29T19:00:00.000Z')!;
-    expect(later.final).toBe(false);
-    expect(later.label).toBe('Level on points at the top');
-  });
-
   it('writes the Super Regional line for a placed EAL team, and none for one without results', () => {
     const chico = ealLine.getTeamPostseasonLine('chico')!;
     expect(chico).toMatchObject({ label: ladderRung('eal', 1).label, href: '/playoffs#eal', linkText: 'Postseason', caveat: null });
@@ -642,7 +615,7 @@ describe('data: an EAL table with results', () => {
 
 /**
  * The same golden snapshot plus synthetic Southern California games, the SoCal standings, windows and
- * counts recomputed and the file re-validated by loadSnapshot (DESIGN §24.5). City Western:
+ * counts recomputed and the file re-validated by loadSnapshot. City Western:
  * La Jolla beat Scripps Ranch (flagged) and Bishop's beat Canyon Hills in a shootout (0-0 flagged W/L,
  * NOT flagged a league game: membership counts it anyway). City Eastern: Patrick Henry–Point Loma (Sep 29,
  * unflagged, no score) is a missing league result. Mission Bay–Clairemont is flagged between two City

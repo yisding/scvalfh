@@ -2,7 +2,8 @@
  * What no built page may say, whatever it is about. On the raw markup, the inline RSC payload included:
  *  - no "Gabilan" (field hockey: MaxPreps' name for the PCAL's one table, allowed only as the slug of a MaxPreps URL);
  *  - no "eliminat…", outside a tournament's own team and club names;
- *  - no division label on a league with one division ("MCAL Division"), and no claim that rosters or stats are SCVAL's only;
+ *  - no division label on a league with one division ("MCAL Division"), and no claim that rosters or stats are SCVAL's
+ *    only;
  *  - nothing the clubs and commitments files keep but never render (private-quotes.ts).
  * On what a reader sees or is read out: the league claims (league-claims.ts), and another sport's words where the sport
  * cannot end level (other-sport-words.ts).
@@ -31,8 +32,9 @@ import { affiliationLeaks, commitmentLeaks } from './private-quotes';
 import { readPage, type CopyReport } from './report';
 
 /**
- * A page and, in the vinext prerender, its whole RSC payload after it. vinext writes the payload into the page in pieces
- * cut wherever its stream was flushed, so a word can be split between two scripts; the `.rsc` file beside it is whole.
+ * A page and, in the vinext prerender, its whole RSC payload after it. vinext writes the payload into the page in
+ * pieces cut wherever its stream was flushed, so a word can be split between two scripts; the `.rsc` file beside it is
+ * whole.
  */
 function withPayload(file: string, html: string): string {
   const rsc = VINEXT ? readPage(file.replace(/\.html$/, '.rsc')) : null;
@@ -87,8 +89,8 @@ function quotedUrls(html: string): Set<string> {
 }
 
 /**
- * The source URLs of `urls` a page links (an href is HTML-escaped: `&` is `&amp;`). One quotedUrls can read is looked up
- * in its set; any other ("HTTPS://…") is searched for in the page as written, so every URL is matched exactly.
+ * The source URLs of `urls` a page links (an href is HTML-escaped: `&` is `&amp;`). One quotedUrls can read is looked
+ * up in its set; any other ("HTTPS://…") is searched for in the page as written, so every URL is matched exactly.
  */
 function linked(urls: readonly string[], html: string, quoted: ReadonlySet<string>): Set<string> {
   const isLinked = (form: string) => (/^http[^"]*$/.test(form) ? quoted.has(form) : html.includes(`"${form}"`));
@@ -96,10 +98,10 @@ function linked(urls: readonly string[], html: string, quoted: ReadonlySet<strin
 }
 
 /**
- * The private records, on every page. A page not built from the file can print the same document from a source of its own
- * and link it (/history/2025-26 prints the SCVAL all-league PDF, which four quotes copy a line of): a quote from a
- * document it links is not a leak there. Nor, on the archive page, is a quote that only restates an award line it prints
- * (ARCHIVE_LINES). A page built from the file is excused nothing.
+ * The private records, on every page. A page not built from the file can print the same document from a source of its
+ * own and link it (/history/2025-26 prints the SCVAL all-league PDF, which four quotes copy a line of): a quote from a
+ * document it links is not a leak there. Nor, on the archive page, is a quote that only restates an award line it
+ * prints (ARCHIVE_LINES). A page built from the file is excused nothing.
  */
 function checkPrivateQuotes(report: CopyReport, file: string, html: string): void {
   const quoted = builtFromClubs(file) && builtFromCommits(file) ? new Set<string>() : quotedUrls(html);
@@ -131,8 +133,8 @@ function checkLeagueClaims(report: CopyReport, file: string, page: string): void
 }
 
 /**
- * The links to the other sport sites, by id and tag: the footer's row (src/site/shell/Attribution.tsx) and a team page's
- * block (src/site/features/teams/TeamOtherSports.tsx). They name the other programs on purpose.
+ * The links to the other sport sites, by id and tag: the footer's row (src/site/shell/Attribution.tsx) and a team
+ * page's block (src/site/features/teams/TeamOtherSports.tsx). They name the other programs on purpose.
  */
 const OTHER_SPORTS_BLOCKS = [
   ['site-sports', 'nav'],

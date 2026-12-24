@@ -1,7 +1,7 @@
 /**
- * What the three San Diego Section leagues share (city.ts, north-county.ts, metro.ts; docs/LEAGUE-RULES.md, "The San Diego Section"):
- * one official note and set of links, one rules block, the Section playoffs as each league's postseason,
- * and the same phases, key dates and last league date.
+ * What the three San Diego Section leagues share (city.ts, north-county.ts, metro.ts; docs/LEAGUE-RULES.md, "The San
+ * Diego Section"): one official note and set of links, one rules block, the Section playoffs as each league's
+ * postseason, and the same phases, key dates and last league date.
  */
 
 import type { TeamSlug } from '../../../../model/ids';
@@ -11,7 +11,7 @@ import {
 } from '../sections';
 import type { DivisionConfig, LeagueConfig, LeagueRules, PhaseStep, PostseasonConfig } from '../shape';
 
-/** Every San Diego division's official note (verbatim). */
+/** Every San Diego division's official note, printed as it is. */
 const SDS_OFFICIAL_NOTE =
   'We found no schedule or standings published by a San Diego Section league. Members come from the Section’s 2026-27 League Alignment, and this site counts every game between two members of the division as a league game whether or not MaxPreps marks it as one.';
 
@@ -81,7 +81,7 @@ export function sdsPostseason(playoffDivisionOf: Readonly<Record<TeamSlug, 'I' |
       { divisions: '*', places: [1, 1], status: 'tournament', label: '1st: at least a play-in if named league champion',
         phrase: 'at least a play-in if named league champion', badge: '1st',
         legend: '1st — the league’s designated champion (not co-champions) is guaranteed at least a play-in game (Green Book 2000.1). The league names its champion; this table does not' },
-      // "No league route" / "Selection only" until 2026-10-29: read on a team page as "out", which a team the Section
+      // Never "No league route" or "Selection only" here: on a team page that reads as "out", which a team the Section
       // places from its power rankings is not. The legend keeps the rule's words.
       { divisions: '*', places: [2, 99], status: 'selection', label: 'Placed by the Section',
         phrase: 'placed by the Section from its power rankings', badge: 'By selection',
@@ -94,17 +94,11 @@ export function sdsPostseason(playoffDivisionOf: Readonly<Record<TeamSlug, 'I' |
       format: 'CIF-SDS Green Book 2026-27, Bylaw 2000.1 (Open 8, Division I 12, Division II 12) and the CIF-SDS 2026-27 Master Calendar (playoffs Nov 2–12, finals Nov 14)',
       roundDates: 'Round dates and the finals site (La Jolla HS) are from the Section’s bracket sheet; the SDFHOA calendar lists Divisions I and II the other way round for the rounds before the finals.',
     },
-    // Since 2026-11-03 the rounds are the Section's own "2026 CIFSDS Field Hockey Championship Bracket" sheet
-    // (bracketSheetUrl): one play-in (Division II, Mon Nov 2); Division I's first round Tue Nov 3 and Division II's
-    // Wed Nov 4; quarterfinals Thu Nov 5 (Open), Fri Nov 6 (I), Sat Nov 7 (II); semifinals Tue Nov 10 (Open and I),
-    // Wed Nov 11 (II). The SDFHOA calendar below had Divisions I and II the other way round on every round but the
-    // final; the sheet, MaxPreps' listed games and 2025's brackets agree on this order. The finals are unchanged.
-    // Before (superseded):
-    // The SDFHOA calendar (https://sdfhoa.weebly.com/calendar.html, read 2026-10-29, unchanged since the preseason):
-    // play-ins Mon Nov 2; first round Tue Nov 3 (Division II) and Wed Nov 4 (Division I); quarterfinals Thu Nov 5
-    // (Open), Fri Nov 6 (II), Sat Nov 7 (I); semifinals Tue Nov 10 (Open and II), Wed Nov 11 (I); finals Sat Nov 14 at
-    // La Jolla High School, 1:00 PM (II), 3:30 PM (I), 6:00 PM (Open). The Section's bulletin says where earlier
-    // rounds are played; it is unreadable, so no row names a host (and "higher seed" would trip SEED_CLAIM).
+    // The rounds are the Section's own "2026 CIFSDS Field Hockey Championship Bracket" sheet (bracketSheetUrl, read
+    // 2026-11-03). The SDFHOA calendar (calendarUrl, read 2026-10-29) has the same days and the same finals, but
+    // Divisions I and II the other way round on every round before them; the sheet, MaxPreps' listed games and 2025's
+    // brackets agree on this order. The Section's bulletin says where the earlier rounds are played; it is unreadable,
+    // so no row names a host (and "higher seed" would trip SEED_CLAIM).
     rounds: [
       { id: 'play-in', date: '2026-11-02', label: 'Play-in, Division II', time: null, site: null },
       { id: 'r1-i', date: '2026-11-03', label: 'First round, Division I', time: null, site: null },

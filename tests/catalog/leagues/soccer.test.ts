@@ -1,5 +1,5 @@
 /**
- * The soccer build (SCVAL_SPORT=soccer; docs/MULTI-SPORT.md): its sport, its leagues and registry, its CCS block and
+ * The soccer build (SCVAL_SPORT=soccer; docs/sports/soccer.md): its sport, its leagues and registry, its CCS block and
  * its official schedule, read through the same modules a soccer build loads. This file sets the switch before
  * importing anything that reads it, and vitest runs each test file in its own module graph, so field hockey's tests
  * never see it. Nothing here reads a file a refresh writes: what the committed data must hold is
@@ -171,7 +171,8 @@ describe('SCVAL girls soccer', () => {
     const pcal = m.leagues.getLeague('pcal');
     expect(pcal.rules.points).toEqual({ win: 3, tie: 1, loss: 0 });
     expect(pcal.rules.leagueOvertime).toBe('none');
-    // League games are the fixtures of the PCAL's four schedules (data/soccer/official/pcal-2026.json, since 2026-12-13).
+    // League games are the fixtures of the PCAL's four schedules (data/soccer/official/pcal-2026.json, since
+    // 2026-12-13).
     expect(pcal.rules.classification).toBe('official-fixtures');
     expect(pcal.divisions.map((d) => d.official.mode)).toEqual(['bundled', 'bundled', 'bundled', 'bundled']);
     expect(pcal.rules.postseasonFrom).toBe('2027-02-16');
@@ -223,7 +224,8 @@ describe('SCVAL girls soccer', () => {
       ['ccs-independents', 2, null, { first: '2026-11-23', last: '2027-02-17' }],
     ]);
     expect(ind.postseason.kind).toBe('no-postseason');
-    // Oakwood is the PCAL's in other sports, and MaxPreps still lists it in the Santa Lucia table: not a PCAL team here.
+    // Oakwood is the PCAL's in other sports, and MaxPreps still lists it in the Santa Lucia table: not a PCAL team
+    // here.
     expect(m.teams.teamsInLeague('pcal').map((t) => t.slug)).not.toContain('oakwood');
     expect(m.teams.getTeamBySlug('oakwood')?.external.sbliveTeamId).toBe('360109');
     expect(m.teams.getTeamBySlug('luis-valdez')?.external.sbliveTeamId).toBe('487615');

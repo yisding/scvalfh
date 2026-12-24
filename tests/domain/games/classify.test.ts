@@ -67,7 +67,8 @@ describe('classify: official-fixtures leagues (BVAL, PCAL, MCAL)', () => {
   it('tags a contestType 4 game: MCAL tournament inside MCAL, CCS elsewhere', () => {
     const mcal = game({ home: 'tamalpais', away: 'redwood', hs: 1, as: 0, contestTypes: { home: 4, away: 4 } });
     expect(mcal.postseason).toEqual({ kind: 'mcal-tournament', leagueId: 'mcal', via: 'contest-type-4' });
-    // CCS from the quarterfinal date (Nov 7): before it, MaxPreps' flag on a CCS pair is no CCS game (see the CCS bracket cases).
+    // CCS from the quarterfinal date (Nov 7): before it, MaxPreps' flag on a CCS pair is no CCS game (see the CCS
+    // bracket cases).
     const bval = game({ home: 'leigh', away: 'leland', hs: 1, as: 0, date: '2026-11-07', contestTypes: { home: 4, away: 0 } });
     expect(bval.postseason).toEqual({ kind: 'ccs', leagueId: 'bval', via: 'contest-type-4' });
     const cross = game({ home: 'leigh', away: 'cupertino', hs: 1, as: 0, date: '2026-11-07', contestTypes: { home: 4, away: 4 } });
@@ -248,8 +249,8 @@ describe('classify: EAL (contest-type evidence, no official schedule)', () => {
     const ct4 = game({ home: 'saint-francis', away: 'st-ignatius', hs: 1, as: 0, date: '2026-11-07', contestTypes: { home: 4, away: 0 } });
     expect(ct4.postseason).toEqual({ kind: 'ccs', leagueId: 'scval', via: 'contest-type-4' });
     expect(ct4.countsFor).toBeNull();
-    // A tournament row never counts toward a league record, in SCVAL as everywhere (owner decision, 2026-11-13):
-    // a game one row flags league (0) and the other tournament (2) is not a league game.
+    // A tournament row never counts toward a league record, in SCVAL as everywhere: a game one row flags league (0) and
+    // the other tournament (2) is not a league game.
     const ct2 = game({ home: 'saint-francis', away: 'st-ignatius', hs: 1, as: 0, contestTypes: { home: 0, away: 2 } });
     expect(ct2.countsFor).toBeNull();
   });
@@ -287,7 +288,7 @@ describe('classify: the LA independents (membership, DESIGN §24.10)', () => {
   });
 });
 
-describe('classify: San Diego (membership, DESIGN §24.5)', () => {
+describe('classify: San Diego (membership, DATA-SOURCES §3.1)', () => {
   // City Western's leaguePlay is Sep 1 – Oct 30; every pair of division-mates meets twice on MaxPreps'
   // schedules, flagged by MaxPreps or not.
   it('counts a game between two City Western teams whether or not MaxPreps flags it a league game', () => {
@@ -400,8 +401,8 @@ describe('classify: Sunset (membership, no postseason; DESIGN §24.11)', () => {
   });
 
   it('counts one league game a pair: the earlier meeting of a pair that met twice is a non-league game, with its note', () => {
-    // Fountain Valley at Edison, Sep 16 (inside league play; cifsshome.org: League in one entry, Non-League in the other)
-    // and the pair's league game, Oct 9 (League in both).
+    // Fountain Valley at Edison, Sep 16 (inside league play; cifsshome.org: League in one entry, Non-League in the
+    // other) and the pair's league game, Oct 9 (League in both).
     const first = game({ home: 'edison', away: 'fountain-valley', hs: 7, as: 0, date: '2026-09-16', league: false, contestId: 'ee4807e9-e585-4d86-b92d-0f4fe84a5a56' });
     const second = game({ home: 'fountain-valley', away: 'edison', hs: 0, as: 11, date: '2026-10-09' });
     expect(first.countsFor).toBeNull();
@@ -491,7 +492,8 @@ describe('classify: the CCS bracket (rule 1c, the rule-2 gate and the widened 2b
     // Saint Francis (SCVAL) at Leigh (BVAL) on the quarterfinal date, typed non-league by MaxPreps.
     const g: Game = { ...game({ home: 'leigh', away: 'saint-francis', date: '2026-11-07', league: false }), bracket: BRACKET };
     expect(postseasonTag(g)).toEqual({ kind: 'ccs', leagueId: null, via: 'maxpreps-bracket' });
-    // The name is the fallback for a re-created tournament under a new id; another tournament's row is not requireCcs().
+    // The name is the fallback for a re-created tournament under a new id; another tournament's row is not
+    // requireCcs().
     const renamed: Game = { ...g, bracket: { ...BRACKET, tournamentId: '11111111-2222-4333-8444-555555555555' } };
     expect(postseasonTag(renamed)).toEqual({ kind: 'ccs', leagueId: null, via: 'maxpreps-bracket' });
     const other: Game = { ...renamed, bracket: { ...renamed.bracket!, tournament: 'Some Invitational' } };
@@ -543,7 +545,7 @@ describe('classify: the CCS bracket (rule 1c, the rule-2 gate and the widened 2b
   });
 });
 
-describe('a tournament game never counts toward a league record (owner decision, 2026-11-13)', () => {
+describe('a tournament game never counts toward a league record', () => {
   it('holds in every league’s config', () => {
     for (const league of LEAGUES) expect(league.rules.excludeContestTypes, league.id).toContain(2);
   });

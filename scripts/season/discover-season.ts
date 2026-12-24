@@ -1,20 +1,22 @@
 #!/usr/bin/env tsx
 /**
- * The next season's MaxPreps ids (DATA-SOURCES §1.1h; docs/season-rollover.md). Run once, by hand, when the season rolls over.
+ * The next season's MaxPreps ids (DATA-SOURCES §1.1h; docs/season-rollover.md). Run once, by hand, when the season
+ * rolls over.
  *
  *   pnpm discover-season
  *   pnpm discover-season --ssid <sportSeasonId>   pin the season explicitly
  *   pnpm discover-season --teams los-altos,mitty  probe these teams instead of one per division
  *   pnpm discover-season --help                   print usage, no request
  *
- * Reads the season ids from the state hub, resolves one team per division to its league, checks the league is that season's,
- * and prints a DIFF against the season constants (src/catalog/sports/) and the league files (src/catalog/leagues/config/) with a
- * ready-to-paste block. It NEVER writes a file: a wrong season id would silently publish last year's table, so a person edits
- * those files after reading the diff.
+ * Reads the season ids from the state hub, resolves one team per division to its league, checks the league is that
+ * season's, and prints a DIFF against the season constants (src/catalog/sports/) and the league files
+ * (src/catalog/leagues/config/) with a ready-to-paste block. It NEVER writes a file: a wrong season id would silently
+ * publish last year's table, so a person edits those files after reading the diff.
  *
- * A team's context is ~738 KB (its school's whole history), so the default pass moves ~13 MB and no scheduled job runs this. A
- * group with no league (the LA independents, DESIGN §24.9) is probed member by member: MaxPreps lists a league for each, which is
- * expected and never counted as a change, and a person checks that the school is still its only field hockey team.
+ * A team's context is ~738 KB (its school's whole history), so the default pass moves ~13 MB and no scheduled job runs
+ * this. A group with no league (the LA independents, DESIGN §24.9) is probed member by member: MaxPreps lists a league
+ * for each, which is expected and never counted as a change, and a person checks that the school is still its only
+ * field hockey team.
  */
 
 import { MaxPrepsClient } from '../../src/ingest/sources/maxpreps/requests';
@@ -206,14 +208,15 @@ export async function main(argv: readonly string[]): Promise<number> {
   const failed = rows.filter((r) => r.error);
   if (failed.length) console.log(`  (failed: ${failed.map((r) => r.slug).join(', ')})`);
 
-  // ---- 4. the diff against lib/league-config/ (match by maxprepsLeagueId, guess by maxprepsName)
-  console.log('\ndiff against the lib/league-config/ divisions:');
+  // ---- 4. the diff against src/catalog/leagues/config/ (match by maxprepsLeagueId, guess by maxprepsName)
+  console.log('\ndiff against the src/catalog/leagues/config/ divisions:');
   const guesses = new Map<string, { leagueId: string; name: string } | null>();
   for (const division of ALL_DIVISIONS) {
     const probed = wanted.some((t) => t.division === division.id);
     if (isIndependentDivision(division.id)) {
       // Each independent has a MaxPreps league upstream (Bonita and Chaminade the Sunset; the other three each
-      // the only field hockey team in their all-sports league, src/catalog/leagues/config/field-hockey/independents.ts INDEPENDENTS), so one is expected.
+      // the only field hockey team in their all-sports league: src/catalog/leagues/config/field-hockey/independents.ts
+      // INDEPENDENTS), so one is expected.
       // Whether the grouping still holds is a question for a human: a league's MaxPreps standings page lists
       // every field hockey team it has.
       const members = rows.filter((r) => wanted.some((t) => t.slug === r.slug && t.division === division.id));
@@ -278,7 +281,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   console.log(`  level: '${boot.data.teamLevel ?? TEAM_LEVEL}',`);
   console.log('--- end paste block ---');
 
-  console.log('\n--- divisions block for lib/league-config/<league>.ts (only the two MaxPreps fields per division) ---');
+  console.log('\n--- divisions block for src/catalog/leagues/config/field-hockey/<league>.ts (only the two MaxPreps fields per division) ---');
   for (const division of ALL_DIVISIONS) {
     const g = guesses.get(division.id) ?? null;
     console.log(`  // ${division.id}`);
@@ -296,7 +299,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   );
   for (const d of diffs) console.log(`  - ${d}`);
   console.log(
-    '\nAlso check by hand: the registry in lib/registry/* (membership comes from each league\'s alignment ' +
+    '\nAlso check by hand: the registry in src/catalog/teams/registry/field-hockey/ (membership comes from each league\'s alignment ' +
       'source, LeagueConfig.alignmentSource, not from these leagueIds), CCS.keyDates, each league\'s keyDates and the ' +
       'postseason dates. Provenance by league: SCVAL from the two scval.com PDFs, BVAL/PCAL/MCAL from their bundled ' +
       'official documents, EAL from MaxPreps\' table and league flag, the Sunset from MaxPreps\' 2024-25 and 2025-26 ' +

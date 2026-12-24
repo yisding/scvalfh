@@ -1,8 +1,8 @@
 /**
  * The weekly club roster check (update-club-rosters-volleyball.yml): what it must keep, read from the YAML; its "Decide
- * what to commit" step's own shell, in a scratch repository on copies of the kept roster file (the fetch's fixture) with
- * the real comparison script and a stand-in for the whole suite; and its "Push" step's, against a scratch origin that
- * moves under it.
+ * what to commit" step's own shell, in a scratch repository on copies of the kept roster file (the fetch's fixture)
+ * with the real comparison script and a stand-in for the whole suite; and its "Push" step's, against a scratch origin
+ * that moves under it.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -112,15 +112,16 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
       expect(block).not.toMatch(/vitest run|pnpm test [^>]/);
     }
     expect(push).toContain('pnpm --silent moved-club-ties:volleyball --write');
-    // The suite takes 3 to 5 minutes: the steps that run it have room, and the job has room for the fetch and three of them.
-    // Each suite's own bound sits under its step's, so a hung suite is a held copy with a reason, not a step cut off.
+    // The suite takes 3 to 5 minutes: the steps that run it have room, and the job has room for the fetch and three of
+    // them. Each suite's own bound sits under its step's, so a hung suite is a held copy with a reason, not a step cut
+    // off.
     const minutes = (s: string) => Number(/timeout-minutes: (\d+)/.exec(stepBody(yml, s))![1]);
     const bound = (s: string) => Number(/SUITE_TIMEOUT: (\d+)m/.exec(stepBody(yml, s))![1]);
     expect(minutes('Decide what to commit')).toBeGreaterThan(bound('Decide what to commit'));
     expect(minutes('Push')).toBeGreaterThan(3 * bound('Push'));
     expect(Number(/^ {4}timeout-minutes: (\d+)$/m.exec(yml)![1])).toBeGreaterThan(minutes('Fetch the rosters') + minutes('Decide what to commit') + minutes('Push'));
-    // The issue is written whenever Decide ran, cut off or not (never only on the job's success), and only from the default
-    // branch: a manual run on another branch leaves the shared issue alone, and its summary says so.
+    // The issue is written whenever Decide ran, cut off or not (never only on the job's success), and only from the
+    // default branch: a manual run on another branch leaves the shared issue alone, and its summary says so.
     expect(stepBody(yml, 'Club roster check issue')).toContain("if: always() && steps.keep.outcome != 'skipped' && github.ref_name == github.event.repository.default_branch");
     expect(stepBody(yml, 'Fail the run if the check did not finish')).toContain("if: always() && steps.keep.outcome != 'skipped'");
     expect(stepBody(yml, 'Summary')).toContain('not the default branch: the issue was not written, and this summary is the run\'s only report');
@@ -157,7 +158,7 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     const text = summarise({ SUITE: 'passed', HELD: 'false', CHANGE: 'x', PUSH: 'pushed', COMPARE_ROWS: '' });
     expect(text).toContain('`````\nTeam ```` Name\n`````');
     expect(text).toContain('(the report did not run');
-    expect(text).toContain('No tie was written: a person moves or adds each one (README, "Club rosters in the other sports").');
+    expect(text).toContain('No tie was written: a person moves or adds each one (docs/people/club-rosters.md, "Club rosters in the other sports").');
     // A held copy: put back, or said not to be when the restore failed (never both).
     put(dir, 'held-reason.txt', 'the suite failed\n');
     const held = (restored: string) => summarise({ SUITE: 'failed', HELD: 'true', RESTORED: restored, ON_DEFAULT: 'true', CHANGE: '', PUSH: '', COMPARE_ROWS: '0' });
@@ -192,14 +193,16 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     expect(step).toContain('run: scripts/refresh/roster-check-issue.sh volleyball');
     expect(step).toContain('GH_TOKEN: ${{ github.token }}');
     for (const v of ['HELD', 'HELD_REASON', 'MOVED_ROWS', 'PAST_ROWS', 'CARRIED_ROWS', 'COMPARE_ROWS', 'MOVED_REPORT', 'COMPARE_REPORT', 'PUSH', 'CHANGE', 'RUN_URL']) expect(step, v).toMatch(new RegExp(`^\\s+${v}: `, 'm'));
-    // The push's outcome, so a refresh committed but not pushed is never told as "had not changed", and never closes the issue.
+    // The push's outcome, so a refresh committed but not pushed is never told as "had not changed", and never closes
+    // the issue.
     expect(step).toContain("PUSH: ${{ steps.push.outputs.state || (steps.push.outcome == 'failure' && 'failed') || '' }}");
     expect(existsSync(path.join(REPO, 'scripts', 'refresh', 'roster-check-issue.sh'))).toBe(true);
   });
 
   /**
-   * The "Decide what to commit" step, in a scratch git repo that has the committed copy, with the real comparison script
-   * and a stand-in for the whole suite (`pnpm test`: exits $SUITE_STATUS after printing $SUITE_LOG, and logs that it ran).
+   * The "Decide what to commit" step, in a scratch git repo that has the committed copy, with the real comparison
+   * script and a stand-in for the whole suite (`pnpm test`: exits $SUITE_STATUS after printing $SUITE_LOG, and logs
+   * that it ran).
    */
   describe('Decide what to commit', () => {
     const step = stepBody(yml, 'Decide what to commit');
@@ -398,8 +401,9 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
 
   /**
    * The "Push" step, in a clone of a scratch origin, after the run's own commit: the origin can move under it (another
-   * commit pushed during the run), refuse every push, or stay as it was. Stand-ins for pnpm: `--write` rewrites the copy when
-   * $REWRITE is set (the ties changed under it), and `test` is the whole suite (exits $SUITE_STATUS, logs the tree it ran on).
+   * commit pushed during the run), refuse every push, or stay as it was. Stand-ins for pnpm: `--write` rewrites the
+   * copy when $REWRITE is set (the ties changed under it), and `test` is the whole suite (exits $SUITE_STATUS, logs the
+   * tree it ran on).
    */
   describe('Push', () => {
     const step = stepBody(yml, 'Push');

@@ -1,6 +1,6 @@
 /**
- * One made-up team's rosters, built the whole way a real build does: from the source files' shapes through the registry to
- * the squads, so a rule held on them is a rule of `pnpm build-players`.
+ * One made-up team's rosters, built the whole way a real build does: from the source files' shapes through the registry
+ * to the squads, so a rule held on them is a rule of `pnpm build-players`.
  */
 
 import { expect } from 'vitest';

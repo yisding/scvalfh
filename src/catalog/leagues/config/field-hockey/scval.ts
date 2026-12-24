@@ -1,4 +1,7 @@
-/** The Santa Clara Valley Athletic League (CCS): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/**
+ * The Santa Clara Valley Athletic League (CCS): its LeagueConfig. docs/LEAGUE-RULES.md, "SCVAL", has its rules in
+ * words.
+ */
 
 import type { LeagueConfig } from '../shape';
 
@@ -53,7 +56,7 @@ export const SCVAL: LeagueConfig = {
     matcher: 'legacy',
     tiebreaks: { default: ['head-to-head', 'division-wins', 'h2h-goals-against', 'h2h-goal-diff', 'coin-flip'] },
     multiTeam: 'partition-restart', h2hUnmet: 'zero', drawNumbers: null, leagueOvertime: 'sudden-victory',
-    // ↓ VERBATIM from the original src/catalog/sports/current-season.ts BYLAW_CITATIONS (golden-gated)
+    // VERBATIM: the site's original by-law citations (golden-gated)
     citations: {
       points: 'SCVAL Field Hockey By-Laws 2026-27, Article VI §2 (3 points for a win, 1 for a tie)',
       pointsShort: 'Art. VI §2',
@@ -75,7 +78,7 @@ export const SCVAL: LeagueConfig = {
   postseason: {
     kind: 'ccs-ladder', autoBerths: 7,
     citation: 'Article VII §2 (first three in each division are automatic qualifiers; fourth place plays in for the SCVAL 7th AQ; the play-in loser and both fifth-place teams go to CCS for at-large consideration)',
-    // ↓ VERBATIM from the original PLAYOFF_STATUS_LABELS / OUTCOME_PHRASES / STATUS_BADGE / statusLabel()
+    // VERBATIM: the site's original labels, phrases, badges and legends
     ladder: [
       { divisions: '*', places: [1, 3], status: 'aq', label: 'Automatic qualifier',
         phrase: 'automatic qualifier', badge: 'AQ', legend: 'Places 1-3 — automatic CCS qualifier' },
@@ -96,16 +99,15 @@ export const SCVAL: LeagueConfig = {
       seats: [{ division: 'de-anza', place: seed }, { division: 'el-camino', place: seed }] as const,
       seatLabels: [`De Anza #${seed}`, `El Camino #${seed}`] as const, host: null,
       isPlayIn: seed === 4,
-      // ↓ The play-in label is VERBATIM from the original crossoverPairings(). The crossover tail was "helps CCS
-      // ordering" until 2026-10-29 (plan final-04): it now says what the game is for and what it is not, so a parent
-      // does not read a crossover as a qualifying game. CCS surfaces may say "seeding"; SEED_CLAIM covers EAL/SoCal pages.
+      // The play-in label is golden-gated. A crossover's says what the game is for and what it is not, so a parent does
+      // not read it as a qualifying game. CCS surfaces may say "seeding"; SEED_CLAIM covers EAL/SoCal pages.
       label: seed === 4
         ? 'De Anza #4 vs El Camino #4 — play-in for the SCVAL 7th automatic qualifier'
         : `De Anza #${seed} vs El Camino #${seed} — crossover (for CCS seeding, not qualification)`,
     })),
   },
   phases: [
-    { phase: 'regular', through: 'data' },        // the original formula (§5.9)
+    { phase: 'regular', through: 'data' },
     { phase: 'crossover', through: '2026-10-30' },
     { phase: 'playoffs', through: '2026-11-14' },
   ],

@@ -4,9 +4,9 @@
  * committed data files; it never fetches, parses or assembles them, so a page that loads a scraper only means a build
  * that bundles, and type-checks, code the site never calls.
  *
- * tests/architecture/layers.test.ts bans the direct import; this one walks. The usual way back across is one value a site
- * module needs from a scraper (a URL root, a date helper, a note): give that value a home in src/catalog or src/domain,
- * as src/domain/results/cifss-notes.ts is, not an exception here.
+ * tests/architecture/layers.test.ts bans the direct import; this one walks. The usual way back across is one value a
+ * site module needs from a scraper (a URL root, a date helper, a note): give that value a home in src/catalog or
+ * src/domain, as src/domain/results/cifss-notes.ts is, not an exception here.
  *
  * One walk over every site module, on the import graph tests/architecture/client-boundary.test.ts walks too
  * (tests/support/import-graph.ts); a failure lists each offending module with its chain.
@@ -38,7 +38,7 @@ const SITE_MODULES = [...modulesUnder(SITE_ROOTS), WORKER_ENTRY];
 
 describe('build-only boundary: no module of the site, nor proxy.ts, reaches src/ingest', () => {
   it('finds the site modules', () => {
-    expect(SITE_MODULES.length).toBeGreaterThan(300);
+    expect(SITE_MODULES.length).toBeGreaterThan(540);
     expect(existsSync(WORKER_ENTRY)).toBe(true);
     expect(SITE_MODULES).toContain(WORKER_ENTRY);
   });

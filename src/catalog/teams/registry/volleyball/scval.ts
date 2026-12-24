@@ -12,9 +12,9 @@
  * same seven and the same eight (standings read 2026-11-14).
  *
  * A school's id, slug, name, short name, abbr, acronym, mascot, city, colors and aliases are the school's, the
- * same as in the basketball registry (src/catalog/teams/registry/basketball/scval.ts), which holds the same 15 schools; the
- * divisions are volleyball's own. `maxprepsPath` is each team's `canonicalUrl` on its MaxPreps volleyball page
- * (a girls volleyball team page is `/volleyball/`, with no gender segment).
+ * same as in the basketball registry (src/catalog/teams/registry/basketball/scval.ts), which holds the same 15 schools;
+ * the divisions are volleyball's own. `maxprepsPath` is each team's `canonicalUrl` on its MaxPreps volleyball page (a
+ * girls volleyball team page is `/volleyball/`, with no gender segment).
  *
  * No si.com ids (the volleyball build reads no si.com page) and no VNN site ids (the school calendars are
  * read for field hockey only).

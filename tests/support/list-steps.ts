@@ -1,8 +1,8 @@
 /**
- * The stages and rules as functions over a whole game list, for the tests that call them that way. The pipeline
- * decides over its view and applies each decision to one game (src/ingest/claims/resolve.ts); each function here composes
- * the same decide and apply functions over a list, in the order the step takes them, so a test of a rule calls it with
- * a game list and reads the games it returns.
+ * The stages and rules as functions over a whole game list, for the tests that call them that way. The pipeline decides
+ * over its view and applies each decision to one game (src/ingest/claims/resolve.ts); each function here composes the
+ * same decide and apply functions over a list, in the order the step takes them, so a test of a rule calls it with a
+ * game list and reads the games it returns.
  */
 
 import { classifyGames } from '../../src/domain/games/classify';
@@ -71,7 +71,10 @@ export interface FinalizeOptions {
   /** The cifss cross-check's conflict rows of the run (or of the stored file). */
   cifssConflicts?: readonly Pick<CifssConflictRow, 'contestId' | 'cifss' | 'cifssUrl'>[];
   corrections?: ResultCorrections;
-  /** The box scores of the season (src/domain/results/box-evidence.ts); undefined leaves each game's box evidence as stored. */
+  /**
+   * The box scores of the season (src/domain/results/box-evidence.ts); undefined leaves each game's box evidence as
+   * stored.
+   */
   box?: BoxEvidence;
 }
 
@@ -159,17 +162,13 @@ export function applyVnnEvents(
 }
 
 /**
- * DATA-SOURCES §5.1, PER SITE: put back the venue names and confirmed start times a school calendar
- * published before, for the schools whose feed produced nothing this run.
+ * Put back the venue names and confirmed start times a school calendar published before, for the schools whose feed
+ * produced nothing this run.
  *
- * There are only two verified feeds and the failure that happens is ONE of them, so a pooled
- * "did any calendar answer" flag is the wrong question: while Los Gatos answered, a failed Palo
- * Alto feed silently dropped nine venue names and five confirmed start times off published game
- * pages. Keyed on the school instead, a feed that DID answer is never second-guessed and a feed
- * that did not never takes its school's data down with it.
- *
- * Only ever FILLS A HOLE — a value this run produced always wins. `publishedOf` is what each game showed the last
- * time it was published (src/ingest/claims/sources/vnn-claims.ts reads it from the stored claims).
+ * It goes school by school: a pooled "did any calendar answer" would drop the venues and times of the school whose feed
+ * failed whenever the other's answered. A feed that did answer is never second-guessed, and a value this run produced
+ * always wins. `publishedOf` is what each game showed the last time it was published
+ * (src/ingest/claims/sources/vnn-claims.ts reads it from the stored claims).
  */
 export function carryVnnPublished(
   missing: readonly TeamSlug[],
@@ -212,8 +211,8 @@ export async function stepSecondary(ctx: PipelineContext, games: readonly Game[]
 }
 
 /**
- * The game list through the si.com stage: the stage's input with each game's decisions, then the rule-2 games. The
- * run resolves the same per fixture over its view (src/ingest/claims/resolve.ts), the rule-2 games entering it at the end;
+ * The game list through the si.com stage: the stage's input with each game's decisions, then the rule-2 games. The run
+ * resolves the same per fixture over its view (src/ingest/claims/resolve.ts), the rule-2 games entering it at the end;
  * this is the stage over a plain list.
  */
 export function resolveSbliveStage(games: readonly Game[], d: SbliveStageDecisions): Game[] {

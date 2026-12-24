@@ -1,7 +1,8 @@
 /**
  * The Zod contract for data/<sport>/team-rosters.json: each team's rosters as the site shows them, one varsity
- * and one JV squad per registry team, and one freshman squad in a build that covers the freshman level. Written by `pnpm build-players` (src/ingest/player-registry/team-rosters/build-team-rosters.ts) from
- * the player registry and the lists it was built from; never edited by hand.
+ * and one JV squad per registry team, and one freshman squad in a build that covers the freshman level. Written by
+ * `pnpm build-players` (src/ingest/player-registry/team-rosters/build-team-rosters.ts) from the player registry and the
+ * lists it was built from; never edited by hand.
  *
  * Why it exists. No source is the record of who is on a team: MaxPreps' roster page is the fullest list for
  * most teams, empty for many, a season behind for some, and a school's own page is sometimes the better
@@ -108,7 +109,8 @@ export const RosterLineSchema = z
     name: text,
     /**
      * The name the roster shows: the official name with the player's nickname in quotes before her last name,
-     * 'Ann "Annie" Smith' (src/domain/names/name-parts.ts). Null when she has no nickname, and on a line that shows another name than the official one.
+     * 'Ann "Annie" Smith' (src/domain/names/name-parts.ts). Null when she has no nickname, and on a line that shows
+     * another name than the official one.
      */
     shownName: text.nullable(),
     firstName: text.nullable(),
@@ -180,7 +182,10 @@ export const RosterLineSchema = z
   );
 export type RosterLine = z.infer<typeof RosterLineSchema>;
 
-/** MaxPreps' page states, as data/<sport>/rosters.json records them (src/domain/players/roster-capture-schema.ts TeamRosterStatus). */
+/**
+ * MaxPreps' page states, as data/<sport>/rosters.json records them (src/domain/players/roster-capture-schema.ts
+ * TeamRosterStatus).
+ */
 export const LIST_STATUSES = ['ok', 'empty', 'carried-forward', 'error', 'pending'] as const;
 
 /** One source's list for a squad, as far as a page needs it. */
@@ -256,7 +261,10 @@ export const TeamRostersFileSchema = z
     season: z.string().regex(/^\d{2}-\d{2}$/, 'expected a season year like 26-27'),
     /** When MaxPreps' varsity pages were last read as a run (data/<sport>/rosters.json `fetchedAt`). */
     maxprepsReadAt: z.string().min(1),
-    /** The day the overlay was last reconciled with the rosters (rosters-enrichment.json `capturedAt`); null without one. */
+    /**
+     * The day the overlay was last reconciled with the rosters (rosters-enrichment.json `capturedAt`); null without
+     * one.
+     */
     curatedOn: dateKey.nullable(),
     notes: z.array(text),
     teams: z.array(PublishedTeamSchema),

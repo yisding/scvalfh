@@ -1,6 +1,6 @@
 /**
- * The 13 WBAL girls soccer seeds, 2026-27 (the soccer build's registry: src/catalog/teams/teams.ts, `SCVAL_SPORT=soccer`).
- * Added with the WCAL at the owner's request (2026-11-14); the basketball build does not have them.
+ * The 13 WBAL girls soccer seeds, 2026-27 (the soccer build's registry: src/catalog/teams/teams.ts,
+ * `SCVAL_SPORT=soccer`).
  *
  * Division membership is the WBAL's own: the varsity tables of "2026-27 WBAL Girls Soccer Standings"
  * (hs.wbalsports.org/socstg.html, read 2026-11-14) and the two division schedules beside it:
@@ -17,10 +17,10 @@
  * the colors its `schoolColor1` / `schoolColor2` on its division's girls soccer standings (Presentation's, in no
  * table, its team-context colors), and `maxprepsPath` the team's girls soccer page (all read 2026-11-14).
  *
- * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com girls soccer games page
- * (si.com/high-school/stats/california/girls-soccer/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city, Varsity, the school
- * id in `team.school`), found through si.com's WBAL standings pages or its team search; never guessed.
- * No VNN site ids (the school calendars are read for field hockey only).
+ * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com girls soccer games
+ * page (si.com/high-school/stats/california/girls-soccer/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city,
+ * Varsity, the school id in `team.school`), found through si.com's WBAL standings pages or its team search; never
+ * guessed. No VNN site ids (the school calendars are read for field hockey only).
  */
 
 import { teamSeeds, type Seed } from '../seed';

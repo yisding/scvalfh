@@ -1,9 +1,9 @@
 /**
  * Shooting Star Thanksgiving through the normalizer and the fetch script (DESIGN §37, DATA-SOURCES §1.16a), on a
  * trimmed real capture (tests/fixtures/tourneymachine/shootingstar-results-2026-11-28T1523Z.json): the options
- * src/domain/tournaments/live-events.ts gives it (skipDivisions, crossoverGames, defaultFormat, siteNames), the two-complex venue
- * and field shape, the "Pool A" names, and `pnpm fetch-festival --event shootingstar` end to end through its
- * fetchImpl seam, written to a temporary file.
+ * src/domain/tournaments/live-events.ts gives it (skipDivisions, crossoverGames, defaultFormat, siteNames), the
+ * two-complex venue and field shape, the "Pool A" names, and `pnpm fetch-festival --event shootingstar` end to end
+ * through its fetchImpl seam, written to a temporary file.
  */
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

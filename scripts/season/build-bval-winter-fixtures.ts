@@ -1,7 +1,7 @@
 /**
- * Writes data/<sport>/official/bval-2026.json, the BVAL official fixtures of the build's sport (boys basketball, girls soccer
- * or girls volleyball: the command's name is from when it knew the winter sports alone), from the text of the league's
- * division schedules (src/ingest/official/transcribe/bval-winter.ts).
+ * Writes data/<sport>/official/bval-2026.json, the BVAL official fixtures of the build's sport (boys basketball, girls
+ * soccer or girls volleyball: the command's name is from when it knew the winter sports alone), from the text of the
+ * league's division schedules (src/ingest/official/transcribe/bval-winter.ts).
  *
  *   SCVAL_SPORT=basketball pnpm build-bval-winter-fixtures            write the file
  *   SCVAL_SPORT=soccer pnpm build-bval-winter-fixtures --check        exit 1 if the file differs

@@ -1,14 +1,16 @@
 /**
  * The thirty-one PCAL girls volleyball seeds, 2026 (the volleyball build's registry: src/catalog/teams/teams.ts,
- * `SCVAL_SPORT=volleyball`). Added at the owner's request (2026-12-13).
+ * `SCVAL_SPORT=volleyball`).
  *
- * Division membership is the league's own: the four 2026 division schedules on pcalathletics.org/girls-volleyball/ (read
- * 2026-12-13; src/catalog/leagues/config/volleyball/pcal.ts names them). The CCS's "League Placement and Classification by Sport
- * 2026-27" ("Updated: 9/29/2026") also lists Chartwell in Santa Lucia, but the league's revised Santa Lucia schedule
- * ("Revised. Chartwell Drop", Aug 14, 2026) leaves it out and gives it no match, so it is not here:
+ * Division membership is the league's own: the four 2026 division schedules on pcalathletics.org/girls-volleyball/
+ * (read 2026-12-13; src/catalog/leagues/config/volleyball/pcal.ts names them). The CCS's "League Placement and
+ * Classification by Sport 2026-27" ("Updated: 9/29/2026") also lists Chartwell in Santa Lucia, but the league's revised
+ * Santa Lucia schedule ("Revised. Chartwell Drop", Aug 14, 2026) leaves it out and gives it no match, so it is not
+ * here:
  *   Gabilan    : Carmel, Hollister, Monterey, Monte Vista Christian, Pacific Grove, Palma, Salinas, Santa Catalina
  *   Mission    : Alisal, Gonzales, King City, North Monterey County, Rancho San Juan, Soledad, Stevenson, Watsonville
- *   Cypress    : Everett Alvarez, Greenfield, Marina, North Salinas, Pacific Collegiate, Pajaro Valley, Seaside, St. Francis
+ *   Cypress    : Everett Alvarez, Greenfield, Marina, North Salinas, Pacific Collegiate, Pajaro Valley, Seaside,
+ *                St. Francis
  *   Santa Lucia: Anzar, Ceiba, Kirby, Monterey Bay Academy, Oakwood, Trinity Christian, York
  * MaxPreps' four PCAL girls volleyball tables (standings read 2026-12-13) leave out Everett Alvarez and Greenfield
  * (Cypress), whose MaxPreps teams are in no league; the league config records it.

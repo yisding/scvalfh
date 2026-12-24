@@ -1,9 +1,9 @@
 /**
- * The basketball build (SCVAL_SPORT=basketball; docs/MULTI-SPORT.md): its sport, its leagues and registry, its CCS
- * block and its official schedules, read through the same modules a basketball build loads. Like
- * tests/catalog/leagues/soccer.test.ts, this file sets the switch before importing anything that reads it; vitest runs each test
- * file in its own module graph, so field hockey's tests never see it. Nothing here reads a file a refresh writes:
- * what the committed data must hold is tests/refresh/live-data.test.ts's, and the pages the build has are
+ * The basketball build (SCVAL_SPORT=basketball; docs/sports/basketball.md): its sport, its leagues and registry, its
+ * CCS block and its official schedules, read through the same modules a basketball build loads. Like
+ * tests/catalog/leagues/soccer.test.ts, this file sets the switch before importing anything that reads it; vitest runs
+ * each test file in its own module graph, so field hockey's tests never see it. Nothing here reads a file a refresh
+ * writes: what the committed data must hold is tests/refresh/live-data.test.ts's, and the pages the build has are
  * tests/store/clubs/sport-pages.test.ts's.
  */
 import { readFileSync } from 'node:fs';

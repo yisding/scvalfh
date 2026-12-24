@@ -1,8 +1,9 @@
 /**
  * The shapes of a captured edition's configuration (DESIGN §44, §53, §59.3): a TourneyMachine tournament's
- * (src/ingest/tournament-captures/past-results-tm.ts assembles it) and a set of USA Field Hockey result sheets' (src/ingest/tournament-captures/nitq-sheets.ts).
- * They live here, beside the rated editions that are written in them (src/domain/club-rating/nitq-editions.ts and its
- * neighbours), so the site can read which editions the national club rating reads without importing scripts/.
+ * (src/ingest/tournament-captures/past-results-tm.ts assembles it) and a set of USA Field Hockey result sheets'
+ * (src/ingest/tournament-captures/nitq-sheets.ts). They live here, beside the rated editions that are written in them
+ * (src/domain/club-rating/nitq-editions.ts and its neighbours), so the site can read which editions the national club
+ * rating reads without importing scripts/.
  *
  * Types only.
  */
@@ -46,7 +47,9 @@ export interface TmEditionConfig {
    * champion when it names one.
    */
   placements?: Readonly<Record<string, ReadonlyArray<string | null>>>;
-  /** TourneyMachine "divisions" that are not a competition (a skills station, a showcase), by name: not read or kept. */
+  /**
+   * TourneyMachine "divisions" that are not a competition (a skills station, a showcase), by name: not read or kept.
+   */
   skipDivisions?: readonly string[];
 }
 

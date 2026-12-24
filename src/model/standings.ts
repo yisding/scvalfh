@@ -5,7 +5,10 @@
 import type { Outcome, Record3 } from './game';
 import type { DivisionId, TeamId, TeamSlug } from './ids';
 
-/** Each member is code in src/domain/standings/engine.ts. The ORDER of a chain is config (src/catalog/leagues/config/). */
+/**
+ * Each member is code in src/domain/standings/tiebreak.ts. The ORDER of a chain is config
+ * (src/catalog/leagues/config/).
+ */
 export type TiebreakStage =
   | 'points'                   // placed on points alone
   | 'head-to-head'             // SCVAL §3, BVAL §6b, PCAL §23.3 — SCVAL's original stage
@@ -27,9 +30,7 @@ export type TiebreakStage =
   | 'ccs-points'               // PCAL — uncomputable terminal; teams stay level
   | 'coin-flip'                // SCVAL §7, BVAL §6f — uncomputable terminal; teams stay level
   | 'no-rule'                  // PCAL ties whose points bucket starts at 3rd or lower — no tiebreak; teams stay level
-  | 'play-in';
-
-                 // MCAL last tournament place — a play-in decides it unless one team swept 2-0; teams stay level
+  | 'play-in';                 // MCAL last tournament place — a play-in decides it unless one team swept 2-0; teams stay level
 
 /** Union over every league's ladder. Labels are per league (config), never global. */
 export type PlayoffStatus =
@@ -43,18 +44,16 @@ export type PlayoffStatus =
                    //   champion is guaranteed at least a play-in, Green Book 2000.1)
   | 'below-line'   // MCAL 7th+
   | 'selection'    // San Diego 2nd+: no league route; the Section places teams from its power rankings
-  | 'no-postseason';
-
- // the Sunset, every place: the CIF Southern Section holds no field hockey playoffs
+  | 'no-postseason'; // the Sunset, every place: the CIF Southern Section holds no field hockey playoffs
 
 export interface ComputedRecord {
   gp: number;
   w: number;
   l: number;
   t: number;
-  /** (w + t/2) / gp — CIF convention, asserted against MaxPreps. 0 when gp === 0. */
+  /** (w + t/2) / gp: the CIF convention, a tie is half a win. 0 when gp === 0. */
   winPct: number;
-  /** 3*w + 1*t — By-Laws Article VI §2. THE ordering key. */
+  /** The league's points (LeagueRules.points): 3*w + 1*t, or the wins where the table is ordered by percentage. */
   pts: number;
   gf: number;
   ga: number;
@@ -101,11 +100,14 @@ export interface TiebreakInfo {
   note: string;
   /** Other teams that share this exact place (empty unless `shared`). */
   tiedWith: TeamId[];
-  /** true ⇒ Article VI §7 coin flip; render as tied, footnote it (ADDENDUM §7). */
+  /** true ⇒ Article VI §7 coin flip; render as tied, footnote it (docs/BYLAWS-2026-27.md). */
   shared: boolean;
 }
 
-/** SHAPE UNCHANGED — only field types widen. Derived per-row facts live in src/store/season/standings.ts StandingContext. */
+/**
+ * SHAPE UNCHANGED — only field types widen. Derived per-row facts live in src/store/season/standings.ts
+ * StandingContext.
+ */
 export interface Standing {
   teamId: TeamId;
   slug: TeamSlug;

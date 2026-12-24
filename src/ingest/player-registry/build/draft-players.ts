@@ -4,10 +4,9 @@
  * player-records.ts turns it into the record the file holds.
  */
 
-import type { ObservationSource } from '../../../domain/names/observation-sources';
 import { PLAYER_LEVELS, identifierKey, type Observation, type PlayerIdentifier, type PlayerLevel, type Stint } from '../registry-schema';
 import type { Clusters } from './clusters';
-import { byIdentifier, pairKey } from './keys';
+import { SQUAD_LIST_SOURCES, byIdentifier, pairKey } from './keys';
 import { fullNames, spellingOf } from './name-rules';
 import type { Row } from './rows';
 import { resolveStint, type StintPlace } from './stints';
@@ -65,16 +64,6 @@ function identifiersOf(rows: readonly Row[]): { identifiers: PlayerIdentifier[];
   return { identifiers, everyName: new Set(names.keys()) };
 }
 
-const ROSTER_SOURCES: ReadonlySet<ObservationSource> = new Set([
-  'maxpreps-roster',
-  'maxpreps-jv-roster',
-  'maxpreps-freshman-roster',
-  'school-roster',
-  'school-jv-roster',
-  'school-freshman-roster',
-  'assembled-roster',
-]);
-
 /** Her rows, filed by season, sport, team and level, one stint each. */
 function stintsOf(rows: readonly Row[]): Stint[] {
   const levelOf = squadLevel(rows);
@@ -100,7 +89,7 @@ function stintsOf(rows: readonly Row[]): Stint[] {
  */
 function squadLevel(rows: readonly Row[]): (s: Row) => PlayerLevel {
   const key = (s: Row, level: PlayerLevel) => `${pairKey(s.sport, s.season)} ${s.team} ${level}`;
-  const listed = new Set(rows.filter((s) => !s.softLevel && s.observations.some((o) => ROSTER_SOURCES.has(o.src))).map((s) => key(s, s.level)));
+  const listed = new Set(rows.filter((s) => !s.softLevel && s.observations.some((o) => SQUAD_LIST_SOURCES.has(o.src))).map((s) => key(s, s.level)));
   return (s) => {
     if (!s.softLevel || listed.has(key(s, s.level))) return s.level;
     return PLAYER_LEVELS.find((level) => listed.has(key(s, level))) ?? s.level;

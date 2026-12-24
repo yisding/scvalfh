@@ -1,7 +1,8 @@
 /**
  * The shape of src/ (architecture.config.mjs, docs/ARCHITECTURE.md): every import in the repo points down the list of
  * layers, no two folders import each other, and inside src/site no two modules do. Type imports count, because a type
- * names a dependency as much as a value does. Every rule reads the real import graph; a failure prints the edges to cut.
+ * names a dependency as much as a value does. Every rule reads the real import graph; a failure prints the edges to
+ * cut.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -57,8 +58,8 @@ function cycles(graph: ReadonlyMap<string, ReadonlySet<string>>): string[][] {
 
 describe('the layers of src/', () => {
   it('reads the whole repo', () => {
-    expect(files.length).toBeGreaterThan(1000);
-    expect(edges.length).toBeGreaterThan(5000);
+    expect(files.length).toBeGreaterThan(1700);
+    expect(edges.length).toBeGreaterThan(10_000);
   });
 
   it('every path the table names exists, and every folder of src/ is a layer', () => {
@@ -86,7 +87,7 @@ describe('the layers of src/', () => {
       graph.get(a)!.add(b);
       between.set(`${a} → ${b}`, `${from} → ${to}`);
     }
-    expect(graph.size).toBeGreaterThan(40);
+    expect(graph.size).toBeGreaterThan(70);
     const rings = cycles(graph).map((ring) => ring.flatMap((a) => ring.flatMap((b) => between.get(`${a} → ${b}`) ?? [])));
     expect(rings).toEqual([]);
   });
@@ -98,7 +99,7 @@ describe('the layers of src/', () => {
       if (!graph.has(from)) graph.set(from, new Set());
       graph.get(from)!.add(to);
     }
-    expect(graph.size).toBeGreaterThan(600);
+    expect(graph.size).toBeGreaterThan(1000);
     expect(cycles(graph)).toEqual([]);
   });
 

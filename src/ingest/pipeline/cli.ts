@@ -44,7 +44,7 @@ export interface ParseOptions {
 }
 
 /**
- * Parses the §7.12 flags. `fetchedAt` is left as '' when not given and the run is offline, so the
+ * Parses the flags of USAGE. `fetchedAt` is left as '' when not given and the run is offline, so the
  * caller can default it to the corpus's stamp. Throws on an unknown flag or a bad value.
  */
 export function parseRunArgs(argv: readonly string[], opts: ParseOptions): RunArgs & { help: boolean } {

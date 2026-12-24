@@ -182,8 +182,8 @@ function sectionSchema(sectionId: BracketSectionId) {
 
 /**
  * The Tournament of Champions: one unseeded bracket of the 2025 entrants, every one a registry team of the
- * Southern Section's no-postseason leagues (the Sunset and the LA independents), as src/catalog/teams/teams.ts asserts of
- * the 2026 entrants in `TOC`. The organizer is printed; the event has no section.
+ * Southern Section's no-postseason leagues (the Sunset and the LA independents), as src/catalog/teams/teams.ts asserts
+ * of the 2026 entrants in `TOC`. The organizer is printed; the event has no section.
  */
 function tournamentSchema() {
   const slugs: ReadonlySet<string> = new Set(
@@ -276,8 +276,8 @@ const roundRobinSide = z.object({ teamId: guid, name: z.string().min(1), score: 
 
 /**
  * A CCS division played as a round robin, not a bracket (2026-11-29: boys basketball's Open Division, 'Open
- * Division - Pool Play' on MaxPreps): its pool games, drawn by src/site/shared/brackets/round-robin-view.ts as /playoffs
- * draws the current season's. Every game was played and decided (no level score), and no pair met twice.
+ * Division - Pool Play' on MaxPreps): its pool games, drawn by src/site/shared/brackets/round-robin-view.ts as
+ * /playoffs draws the current season's. Every game was played and decided (no level score), and no pair met twice.
  */
 const publishedRoundRobin = z
   .object({
@@ -309,7 +309,9 @@ export const PublishedBracketsSchema = z.object({
   roundRobins: z.array(publishedRoundRobin).optional(),
 });
 
-/** The other builds' file: no section or tournament the field hockey archive transcribes, and the brackets read whole. */
+/**
+ * The other builds' file: no section or tournament the field hockey archive transcribes, and the brackets read whole.
+ */
 export const OtherHistoryBracketsSchema = z.object({
   season: z.string(),
   sport: z.string(),

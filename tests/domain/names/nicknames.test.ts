@@ -1,4 +1,7 @@
-/** src/domain/names/nicknames.ts `sameGivenForm`: a short form matches its full forms, and two short forms of one name match each other, but two different full names do not match only because they share a short form. */
+/**
+ * src/domain/names/nicknames.ts `sameGivenForm`: a short form matches its full forms, and two short forms of one name
+ * match each other, but two different full names do not match only because they share a short form.
+ */
 
 import { describe, expect, it } from 'vitest';
 

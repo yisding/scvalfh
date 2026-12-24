@@ -1,10 +1,10 @@
 /**
  * The read rules of the national club registry (data/field-hockey/national-clubs.json, DESIGN §56; the contract is
- * src/domain/tournaments/national-clubs-schema.ts): a file's validation against this site's own clubs, one event's view of its clubs,
- * and the one function that ties a team name to a club, for an event or for the rating.
+ * src/domain/tournaments/national-clubs-schema.ts): a file's validation against this site's own clubs, one event's view
+ * of its clubs, and the one function that ties a team name to a club, for an event or for the rating.
  *
- * Pure: every function takes the file as a parameter (src/store/tournaments/national-clubs.ts holds the bundled one), and
- * nothing here reads the filesystem, so the site bundle, the scripts and the tests share it.
+ * Pure: every function takes the file as a parameter (src/store/tournaments/national-clubs.ts holds the bundled one),
+ * and nothing here reads the filesystem, so the site bundle, the scripts and the tests share it.
  */
 
 import { failValidation } from '../../core/schema-primitives';

@@ -12,7 +12,10 @@ import { getClub } from '../../../../src/store/clubs/clubs';
 import type { ExpectedFamilies } from './expected-families';
 import { sample } from './name-lists';
 
-/** The club check every team address passes (src/site/features/club-season/league/entries.ts `clubHasRecord`): a record in the clubs file. */
+/**
+ * The club check every team address passes (src/site/features/club-season/league/entries.ts `clubHasRecord`): a record
+ * in the clubs file.
+ */
 const clubHasRecord = (slug: string): boolean => getClub(slug) !== undefined;
 
 /**
@@ -45,7 +48,9 @@ export function leagueFamilies(entries: readonly NcvaEventEntry[]): Pick<Expecte
 const STAMP = 'Scores as of ';
 const matchCount = (n: number): string => `${n} ${n === 1 ? 'match' : 'matches'}`;
 
-/** One page's check: its HTML, or null when it is missing (the family check reports that); `short` takes what it lacks. */
+/**
+ * One page's check: its HTML, or null when it is missing (the family check reports that); `short` takes what it lacks.
+ */
 interface PageCheck {
   read: (page: string) => string | null;
   short: string[];
@@ -59,7 +64,10 @@ function shownMatches(file: NcvaEventEntry['file']): (m: NcvaEventEntry['file'][
   return (m) => shown.has(roundOfPool.get(m.poolId)!);
 }
 
-/** Every age group page the stamp line and its standings rows; every round page the set points of its first scored match. */
+/**
+ * Every age group page the stamp line and its standings rows; every round page the set points of its first scored
+ * match.
+ */
 function checkAgeGroupPages({ season, info, file }: NcvaEventEntry, { read, short }: PageCheck): number {
   let checked = 0;
   for (const ag of leagueOf(file).ageGroups) {
@@ -85,10 +93,10 @@ function checkAgeGroupPages({ season, info, file }: NcvaEventEntry, { read, shor
 }
 
 /**
- * Every team page, for each event the team is in: its match count, and the set points of its first scored match from its
- * side. Where no match is shown because the results are held back (the event's flag off, or every match of the team in a
- * hidden round), the page prints a "Not shown:" note in place of the count. `pages` takes the pages read: a team in two
- * events of a season has one.
+ * Every team page, for each event the team is in: its match count, and the set points of its first scored match from
+ * its side. Where no match is shown because the results are held back (the event's flag off, or every match of the team
+ * in a hidden round), the page prints a "Not shown:" note in place of the count. `pages` takes the pages read: a team
+ * in two events of a season has one.
  */
 function checkTeamPages({ season, info, file }: NcvaEventEntry, { read, short }: PageCheck, pages: Set<string>): void {
   const isShown = shownMatches(file);
@@ -119,7 +127,7 @@ function checkTeamPages({ season, info, file }: NcvaEventEntry, { read, short }:
 }
 
 /**
- * A club's page is its one home in the league (DESIGN §17.7, item 6): the stamp, and a link to the
+ * A club's page is its one home in the league (DESIGN §17.7): the stamp, and a link to the
  * season page of each of its teams in any file.
  */
 function checkClubPages(entries: readonly NcvaEventEntry[], { read, short }: PageCheck): number {
@@ -140,9 +148,9 @@ function checkClubPages(entries: readonly NcvaEventEntry[], { read, short }: Pag
 }
 
 /**
- * A day's page (DESIGN §41.7): the stamp, the count of the local teams' matches of the day and the set points of its first
- * scored one, worked out here from the matches themselves. A local team is one with a page (`teamPath` with the club
- * check), so a `clubSlug` with no record is not one.
+ * A day's page (DESIGN §41.7): the stamp, the count of the local teams' matches of the day and the set points of its
+ * first scored one, worked out here from the matches themselves. A local team is one with a page (`teamPath` with the
+ * club check), so a `clubSlug` with no record is not one.
  */
 function checkDayPages(season: string, entries: readonly NcvaEventEntry[], { read, short }: PageCheck): number {
   let checked = 0;

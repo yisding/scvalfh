@@ -1,8 +1,8 @@
 /**
  * The MCAL tournament: seeds, the 6th-place play-in rule, the bracket and its results. Pure.
  *
- * `sixthPlaceRule` takes the play-in pair (or the 2-0 sweep) from the standings engine itself
- * (src/domain/standings/engine.ts `lastSpotOutcome`), so its contenders are exactly the teams the table shows sharing
+ * `sixthPlaceRule` takes the play-in pair (or the 2-0 sweep) from the standings engine
+ * (src/domain/standings/seed-one.ts `lastSpotOutcome`), so its contenders are exactly the teams the table shows sharing
  * 6th with `resolvedBy: 'play-in'`. The block below the imports has the calendar, the seats and why no other league
  * reaches this module. Held by tests/domain/postseason/mcal-bracket.test.ts, against a reference implementation
  * (tests/fixtures/mcal/reference/).
@@ -68,7 +68,7 @@ export interface SixthPlaceDecision {
 type Seeds = ReadonlyArray<{ seed: number; seat: CrossoverSeat }>;
 
 /**
- * Rendered on a one-goal tournament result MaxPreps does not mark as overtime (docs/LEAGUE-RULES.md, "MCAL"; `mayHideShootout`): a
+ * Rendered on a one-goal tournament result MaxPreps does not mark as overtime (`mayHideShootout`): a
  * shootout after two overtimes is recorded by MaxPreps as a regulation score with the tally as the goals (Tamalpais
  * 3-1 Marin Catholic, Oct 28, 2026, was 0-0; the 2025 final likewise), while a real overtime goal carries the OT
  * decider. A game the league config names in `resultNotes` prints that sourced sentence instead.
@@ -86,7 +86,7 @@ export function mayHideShootout(game: Pick<Game, 'status' | 'home' | 'away' | 'd
   if (game.decider === 'OT' || game.decider === '2OT' || game.decider === 'SO' || game.decider === 'FORFEIT') return false;
   return Math.abs(game.home.score - game.away.score) === 1;
 }
-/** Three-way tie for 5th whose two play-in teams' earlier meeting produced no winner (docs/LEAGUE-RULES.md, "MCAL", verbatim). */
+/** Three-way tie for 5th whose two play-in teams' earlier meeting produced no winner. */
 export const EARLIER_MEETING_NOTE =
   'The higher draw number hosts because their earlier meeting did not produce a winner (MCAL Tie-Breaking Criteria: "or # if needed").';
 
@@ -140,10 +140,10 @@ const nameOfSlug = (slug: TeamSlug): string => getTeamBySlug(slug)?.name ?? slug
 const NO_PLAY_IN: SixthPlaceDecision = { playInNeeded: 'no', contenders: [], host: null, seats: [], note: null };
 
 /**
- * The last tournament place (docs/LEAGUE-RULES.md, "MCAL"). The engine (src/domain/standings/engine.ts `lastSpotOutcome`) decides
- * whether a play-in is needed and between whom, or that a 2-0 sweep settled it; this adds what only the
- * bracket needs: 'possible' while a league meeting the case depends on is unplayed, the host (the higher
- * draw number, or in the three-way 5-7 case the winner of the pair's earlier meeting) and the notes.
+ * The last tournament place. The engine (`lastSpotOutcome`) decides whether a play-in is needed and between whom, or
+ * that a 2-0 sweep settled it; this adds what only the bracket needs: 'possible' while a league meeting the case
+ * depends on is unplayed, the host (the higher draw number, or in the three-way 5-7 case the winner of the pair's
+ * earlier meeting) and the notes.
  */
 export function sixthPlaceRule(rows: readonly Standing[], games: readonly Game[], league: LeagueConfig): SixthPlaceDecision {
   const lastSpot = tournamentOf(league).lastSpot;
@@ -337,11 +337,11 @@ export function matchTournamentGames(
 
 /**
  * The winner of a matched tournament game: the higher score, else the side MaxPreps marks 'W'. Exported for the
- * bracket's winner mark (src/site/features/playoffs/league-tournament-view.ts tournamentGameView), so the page and the engine
- * never disagree on who advanced.
+ * bracket's winner mark (src/site/features/playoffs/league-tournament-view.ts tournamentGameView), so the page and the
+ * engine never disagree on who advanced.
  *
- * Not src/domain/postseason/game-winner.ts winnerOf: on a level final where MaxPreps marks both sides 'W' this one names
- * the home side, where that one decides nothing. The MCAL tournament has always read it this way, so it keeps its
+ * Not src/domain/postseason/game-winner.ts winnerOf: on a level final where MaxPreps marks both sides 'W' this one
+ * names the home side, where that one decides nothing. The MCAL tournament has always read it this way, so it keeps its
  * own rule under its own name.
  */
 export function tournamentGameWinner(tg: TournamentGame): TeamSlug | null {
@@ -378,7 +378,7 @@ function fixedOrBoth(
   return qfWinners.every((w) => w !== null) ? (qfWinners as Array<{ seed: number; slug: TeamSlug }>) : null;
 }
 
-/** The whole league tournament picture (docs/LEAGUE-RULES.md, "MCAL"), resolved round by round from the matched results. */
+/** The whole league tournament picture, resolved round by round from the matched results. */
 export function buildLeagueTournament(
   league: LeagueConfig, rows: readonly Standing[], games: readonly Game[], phase: SeasonPhase, asOf: string,
 ): LeagueTournamentProjection {
@@ -450,7 +450,7 @@ export function buildLeagueTournament(
   };
 }
 
-// ---------------------------------------------------------------- a team's outcome (docs/LEAGUE-RULES.md, "MCAL"; DESIGN §24.13)
+// ---------------------------------------------------------------- a team's outcome
 
 /**
  * Where one team stands in the tournament, read from the matched results: the champion or the runner-up once
@@ -527,7 +527,7 @@ function whenWhere(tg: TournamentGame, slug: TeamSlug): string {
 }
 
 /**
- * The outcome in words for a team's postseason line and pinned card (DESIGN §24.13): a written label (never
+ * The outcome in words for a team's postseason line and pinned card: a written label (never
  * "eliminat…") and one sentence that reads the results. `ladderLabel` and `ladderSentence` are the table-based
  * words for the two cases that are not about results ('projected', 'below-line').
  */
@@ -613,10 +613,11 @@ export function tournamentGameLine(tg: TournamentGame, siteSlug: TeamSlug | null
 }
 
 /**
- * What the home lead, the home card, the page header and the OG card lead with (DESIGN §24.13): the champion's
+ * What the home lead, the home card, the page header and the OG card lead with: the champion's
  * sentence once the final has a winner, else the next round with an unplayed game ('Final Fri Oct 30, 4 PM PT at
- * Tamalpais: 3 Redwood at 1 Tamalpais', `tournamentGameLine` with the site team's slug), else null (every game played but the final undecided, or no round left).
- * Null too while the picture is only projected: the static round list serves then.
+ * Tamalpais: 3 Redwood at 1 Tamalpais', `tournamentGameLine` with the site team's slug), else null (every game played
+ * but the final undecided, or no round left). Null too while the picture is only projected: the static round list
+ * serves then.
  */
 export function tournamentHeadline(p: LeagueTournamentProjection, league: LeagueConfig): { champion: string | null; next: string | null } {
   const ps = tournamentOf(league);

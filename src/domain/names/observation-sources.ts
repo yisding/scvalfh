@@ -1,8 +1,8 @@
 /**
  * Where a statement about a player was read. Its own module because two files name these sources: the player
- * registry (data/players.json, internal: src/ingest/player-registry/registry-schema.ts) and the rosters built from it that the
- * pages read (data/<sport>/team-rosters.json, src/domain/players/team-rosters-schema.ts), and nothing a page loads may
- * reach the registry's modules (tests/architecture/registry-internal.test.ts).
+ * registry (data/players.json, internal: src/ingest/player-registry/registry-schema.ts) and the rosters built from it
+ * that the pages read (data/<sport>/team-rosters.json, src/domain/players/team-rosters-schema.ts), and nothing a page
+ * loads may reach the registry's modules (tests/architecture/registry-internal.test.ts).
  */
 
 /** Where an observation was read. The order is the precedence a stint's fields are resolved by. */
@@ -31,14 +31,16 @@ export const OBSERVATION_SOURCES = [
    * the player, and it states the player's name and nothing else
    */
   'assembled-roster',
-  /** the team's MaxPreps season stat sheet (data/field-hockey/player-stats.json, data/field-hockey/prior-players.json) */
+  /**
+   * the team's MaxPreps season stat sheet (data/field-hockey/player-stats.json, data/field-hockey/prior-players.json)
+   */
   'maxpreps-stats',
   /** a league's all-league list (data/history-<season>.json) */
   'all-league',
   /**
    * a club's league roster in the kept copy (data/volleyball/club-rosters.json): a name and a jersey number on one
-   * club team, for a person on no school's list (src/ingest/player-registry/club-people.ts). It lists no school squad, so it decides
-   * nothing on a school stint and is never one of the roster sources a school's lists are read from.
+   * club team, for a person on no school's list (src/ingest/player-registry/club-people.ts). It lists no school squad,
+   * so it decides nothing on a school stint and is never one of the roster sources a school's lists are read from.
    */
   'club-roster',
   /** the player's own recruiting page: states a class year, nothing else */

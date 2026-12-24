@@ -1,8 +1,8 @@
 /**
- * The Valley Athletic League, girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=val-soccer`): the after-school
- * league of eleven middle schools in the Cupertino Union, Los Altos, Mountain View Whisman and Sunnyvale school
- * districts. Its teams are src/catalog/teams/registry/val-soccer/val.ts. The VAL belongs to no CIF section and sends no team on to
- * a section's playoffs: its own playoffs end its season.
+ * The Valley Athletic League, girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=val-soccer`): the
+ * after-school league of eleven middle schools in the Cupertino Union, Los Altos, Mountain View Whisman and Sunnyvale
+ * school districts. Its teams are src/catalog/teams/registry/val-soccer/val.ts. The VAL belongs to no CIF section and
+ * sends no team on to a section's playoffs: its own playoffs end its season.
  *
  * Sources, all read 2026-11-21 on valleyal.org (TeamSideline):
  *  - The home page: the four districts and eleven campuses; "Season #3 (12/7 - 2/4) … 7th/8th Girls' Soccer, 6th/7th
@@ -11,11 +11,11 @@
  *  - RULES, the league's Girls Soccer rules page (content/8308, "VAL Soccer Rules"): NFHS rules with the league's
  *    modifications, cited below by their own numbers (18 the points, 19 the overtime, 7 the halves, 20 the
  *    five-goal rule, T1-T3 the playoff seeding tiebreakers).
- *  - The 7th/8th grade schedule page (src/catalog/sports/val-soccer.ts `pages.main`): eleven teams, one game against each
- *    other team (ten a team, 55 in all) from Mon Dec 14, 2026 to Thu Jan 28, 2027, at 4:00 PM on the home school's
+ *  - The 7th/8th grade schedule page (src/catalog/sports/val-soccer.ts `pages.main`): eleven teams, one game against
+ *    each other team (ten a team, 55 in all) from Mon Dec 14, 2026 to Thu Jan 28, 2027, at 4:00 PM on the home school's
  *    field; then its playoff schedule: Playoff Round 1 Mon Feb 1 (G1 4th v 5th, G2 3rd v 6th), Round 2 Tue Feb 2 (G3
- *    1st v the G1 winner, G4 2nd v the G2 winner), and Round 3, the Championship Round, Thu Feb 4 (G5, the G3 and
- *    G4 winners), every playoff game at a field still "TBD".
+ *    1st v the G1 winner, G4 2nd v the G2 winner), and Round 3, the Championship Round, Thu Feb 4 (G5, the G3 and G4
+ *    winners), every playoff game at a field still "TBD".
  *  - The League Champions pages (content/36953, 2025-2026), which list each level's "Division Champion".
  *
  * Every game between two of the eleven is a league game: the schedule page is the league's whole season
@@ -106,8 +106,8 @@ export const VAL_SOCCER_LEAGUE: LeagueConfig = {
     kind: 'league-tournament', name: 'VAL playoffs', qualifiers: 6, byes: [1, 2],
     semifinals: 'fixed',
     ladder: [
-      // The league's page names the rounds Playoff Round 1, Round 2 and the Championship Round; the site's bracket names
-      // them as it names every six-team bracket's: quarterfinals, semifinals, final.
+      // The league's page names the rounds Playoff Round 1, Round 2 and the Championship Round; the site's bracket
+      // names them as it names every six-team bracket's: quarterfinals, semifinals, final.
       { divisions: '*', places: [1, 2], status: 'bye', label: 'Semifinal bye',
         phrase: 'a semifinal bye', badge: 'Bye', legend: 'Places 1-2 — bye to the semifinals, Tue Feb 2' },
       { divisions: '*', places: [3, 6], status: 'tournament', label: 'VAL playoffs',

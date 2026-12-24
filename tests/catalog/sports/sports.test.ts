@@ -1,8 +1,9 @@
 /**
- * The sport seam (src/catalog/sports/, docs/MULTI-SPORT.md): the season ids, source addresses and stat lines that moved out
- * of a literal into the field hockey definition, pinned to the literal each replaced, so a change to the definition
- * (a new season's ids, scripts/season/discover-season.ts) is one a person confirms here. The other sports' pins are in
- * tests/<sport>.test.ts. A tuning constant or a site name is not pinned: the code is its one statement.
+ * The sport seam (src/catalog/sports/, docs/sports/one-build-per-sport.md): the field hockey definition's season ids,
+ * source addresses and stat lines, each pinned to its literal value, so a change to the definition (a new season's ids,
+ * scripts/season/discover-season.ts) is one a person confirms here. The other sports' pins are in each sport's own
+ * tests, such as ./volleyball.test.ts and ../leagues/soccer.test.ts. A tuning constant or a site name is not pinned:
+ * the code is its one statement.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -48,7 +49,7 @@ describe('how the sport ends a game (Sport.scoring), mirrored in src/catalog/spo
 });
 
 describe('src/catalog/sports/current-season.ts, derived from the sport', () => {
-  it('reads exactly the literals it used to spell', () => {
+  it('gives field hockey’s season exactly', () => {
     expect(season.SBLIVE_WEB).toBe('https://www.si.com/high-school/stats/california/field-hockey');
     expect(season.MAXPREPS_SPORT_WEB).toBe('https://www.maxpreps.com/ca/field-hockey');
     expect(season.BOOTSTRAP_URL).toBe('https://www.maxpreps.com/ca/field-hockey/');
@@ -76,7 +77,7 @@ describe('src/catalog/sports/current-season.ts, derived from the sport', () => {
 });
 
 describe('the sources, derived from the sport', () => {
-  it('build the URLs, ids and patterns they used to spell', () => {
+  it('build field hockey’s URLs, ids and patterns exactly', () => {
     expect(SBLIVE_GAME_PATH_PREFIX).toBe('/california/field-hockey/games/');
     expect(CIFSS_SPORT_ID).toBe(30);
     expect(CIFSS_SEASON_FROM).toBe('2026-08-01');

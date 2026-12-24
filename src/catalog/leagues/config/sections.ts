@@ -1,8 +1,8 @@
 /**
- * The regions and sections (DESIGN §24): REGIONS, the sections' official documents, the
- * Tournament of Champions, SECTIONS, the citations every 'site' league shares and the CCS section block.
- * Each league has a file of its own beside this one (named as its seeds in src/catalog/teams/registry/);
- * src/catalog/leagues/table.ts assembles them, and src/catalog/leagues/leagues.ts asserts the whole config at import.
+ * The regions and sections: REGIONS (DESIGN §24.3), the sections' official documents, the Tournament of Champions,
+ * SECTIONS, the citations every 'site' league shares and the CCS block. Here are field hockey's sections, and the
+ * choice of the build's; each other sport's are in config/<sport>/sections.ts. Each league has a file of its own beside
+ * those.
  */
 
 import { CCS_BRACKET_URL } from '../../sports/current-season';
@@ -21,7 +21,10 @@ const ALL_REGIONS = [
   { id: 'socal', name: 'Southern California', shortName: 'SoCal' },
 ] as const satisfies readonly RegionConfig[];
 
-/** The regions this build covers: both for field hockey, Northern California alone for soccer, basketball and volleyball (all CCS leagues). */
+/**
+ * The regions this build covers: both for field hockey, Northern California alone for soccer, basketball and volleyball
+ * (all CCS leagues).
+ */
 export const REGIONS: readonly RegionConfig[] = bySport<readonly RegionConfig[]>({
   'field-hockey': ALL_REGIONS,
   soccer: ALL_REGIONS.slice(0, 1),
@@ -51,9 +54,10 @@ export const SDS_GREEN_BOOK_URL = 'https://docs.google.com/document/d/1JE9fAJPGJ
 /** [V] the Section's 2026 bracket sheet, "2026 CIFSDS Field Hockey Championship Bracket" (read 2026-11-03). */
 export const SDS_BRACKET_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1A8tsHqwGiRLD5EBSnCFoAAK5Qg13v6wQlen3HEGspeU/edit';
 /**
- * [V] the bracket sheet's tabs, by division id of data/field-hockey/sds-brackets-2026.json (the sheet's own `gid`s, read
- * 2026-11-06; the 2025 sheet used the same three). The pipeline reads each as CSV (sdsBracketSheetCsvUrl) for the
- * results MaxPreps lacks (src/ingest/sources/sds-bracket-sheet.ts); a tab whose title is not its division's is not read.
+ * [V] the bracket sheet's tabs, by division id of data/field-hockey/sds-brackets-2026.json (the sheet's own `gid`s,
+ * read 2026-11-06; the 2025 sheet used the same three). The pipeline reads each as CSV (sdsBracketSheetCsvUrl) for the
+ * results MaxPreps lacks (src/ingest/sources/sds-bracket-sheet.ts); a tab whose title is not its division's is not
+ * read.
  */
 export const SDS_BRACKET_SHEET_TABS: Readonly<Record<string, string>> = {
   open: '53658003',
@@ -132,10 +136,10 @@ const FIELD_HOCKEY_SECTIONS = [
     officialUrl: 'https://cifccs.org/sports/fh/index',
     rulesSource: { name: 'CCS Field Hockey Bylaws 2026-27', url: CCS_BYLAWS_URL, format: 'PDF' },
     shootout: null,
-    // The end is OUR choice, as for the San Diego Section: two weeks after the Nov 14 final, so a late score
-    // or box score still lands on the one weekly refresh after the daily ones stopped (owner decision,
-    // 2026-11-21: the Nov 28 run). It is also the latest end, so it is where the data refresh stops
-    // (seasonWindowBounds; .github/workflows/update-data.yml's SEASON_END is held to it).
+    // The end is OUR choice, as for the San Diego Section: two weeks after the Nov 14 final, so a late score or box
+    // score still lands on the one weekly refresh after the daily ones stopped (the Nov 28 run). It is also the latest
+    // end, so it is where the data refresh stops (seasonWindowBounds; .github/workflows/update-data.yml's SEASON_END is
+    // held to it).
     seasonWindow: { start: '2026-08-01', end: '2026-11-28' },
     noChampionshipNote: null,
     outsideTournament: null,
@@ -181,7 +185,7 @@ const FIELD_HOCKEY_SECTIONS = [
     outsideTournament: null,
   },
   {
-    // research-cifss.md §0-§1 [V]: Blue Book 2026-27 Bylaw 2011.1 "GIRL'S TEAM FIELD HOCKEY CHAMPIONSHIPS (No
+    // [V] Blue Book 2026-27 Bylaw 2011.1 "GIRL'S TEAM FIELD HOCKEY CHAMPIONSHIPS (No
     // playoffs - See Bylaw 3500.2)"; 3500.2 "No playoffs will be conducted by the CIF Southern Section Office
     // when less than 20% of the membership field teams in that sport"; the 2026-27 Sports Calendar lists CIF-SS
     // Preliminaries and Finals "N/A" and the last allowable contest Sat Oct 31; cifstate.org: no CIF regional or
@@ -203,7 +207,7 @@ const FIELD_HOCKEY_SECTIONS = [
     outsideTournament: TOC,
   },
   {
-    // research-cifsds.md §0-§5 [V]: Green Book 2026-27 Bylaw 2000.1 (Open 8, Division I 12, Division II 12);
+    // [V] Green Book 2026-27 Bylaw 2000.1 (Open 8, Division I 12, Division II 12);
     // Master Calendar 2026-27 (last contest Oct 30, playoffs Nov 2–12, finals Nov 14); MaxPreps sectionId
     // from the San Diego Section field hockey hub.
     id: 'sds', name: 'San Diego Section', shortName: 'SDS', briefLabel: 'San Diego Section', region: 'socal',
@@ -237,7 +241,10 @@ const FIELD_HOCKEY_SECTIONS = [
   },
 ] as const satisfies readonly SectionConfig[];
 
-/** The sections this build covers (src/catalog/sports/current.ts): field hockey's five, or soccer's, basketball's or volleyball's one. */
+/**
+ * The sections this build covers (src/catalog/sports/current.ts): field hockey's five, or soccer's, basketball's or
+ * volleyball's one.
+ */
 export const SECTIONS: readonly SectionConfig[] = bySport<readonly SectionConfig[]>({
   'field-hockey': FIELD_HOCKEY_SECTIONS,
   soccer: SOCCER_SECTIONS,
@@ -246,7 +253,7 @@ export const SECTIONS: readonly SectionConfig[] = bySport<readonly SectionConfig
   'val-soccer': VAL_SOCCER_SECTIONS,
 });
 
-// ---------- Southern California (DESIGN §24; research-cifss.md, research-cifsds.md) ----------
+// ---------- Southern California (DESIGN §24) ----------
 //
 // No SoCal league publishes a schedule, standings or a points rule, so all four are 'site' leagues: the
 // table is this site's 3-1-0 points, and every string in their configs says so instead of citing a league rule.
@@ -271,14 +278,16 @@ const FIELD_HOCKEY_CCS: CcsConfig = {
     evaluationMeeting: '2026-11-19T16:00:00', endOfLeagueSeason: '2026-10-31',
   },
   highSeedHostsThrough: 'quarterfinals',
-  // CCS_BRACKET_URL is imported from src/catalog/sports/current-season.ts, which builds it from FIELD_HOCKEY_GIRLS_SEASON.ccsBracketPath (src/catalog/sports/field-hockey.ts).
   bracketUrl: CCS_BRACKET_URL,
   tournament: {
     id: 'b97830de-ad65-4dc2-b4be-b76080093330',
     division1BracketId: '30408977-466b-441e-ac1a-18a5cf483aa6',
     division2BracketId: 'b9c27987-34de-415a-b599-3dbec8f1e23d',
   },
-  /** CCS iCal/bracket polling opens here: before the last league games (BVAL Oct 30), the BVAL play-in (Oct 31) and entries (Nov 2). */
+  /**
+   * CCS iCal/bracket polling opens here: before the last league games (BVAL Oct 30), the BVAL play-in (Oct 31) and
+   * entries (Nov 2).
+   */
   pollFrom: '2026-10-25',
   citations: {
     allocation: 'CCS Field Hockey Bylaws 2026-27 §4a (BVAL 4, PCAL 2, SCVAL 7, 3 at-large)',

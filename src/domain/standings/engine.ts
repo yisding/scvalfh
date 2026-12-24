@@ -1,8 +1,9 @@
 /**
- * Every league's table, computed from game rows. One body serves them all, driven by src/catalog/leagues/leagues.ts: points,
- * the chain of tiebreaks (keyed by where the tied points bucket starts) and what to do with three or more level teams are
- * configuration, with the by-law beside each rule. SCVAL's by-laws are the reference (the block below the imports has their
- * articles), and its tables are golden-gated byte for byte. docs/LEAGUE-RULES.md, "How the engine reads a tie".
+ * Every league's table, computed from game rows. One body serves them all, driven by src/catalog/leagues/leagues.ts:
+ * points, the chain of tiebreaks (keyed by where the tied points bucket starts) and what to do with three or more level
+ * teams are configuration, with the by-law beside each rule. SCVAL's by-laws are the reference (the block below the
+ * imports has their articles), and its tables are golden-gated byte for byte. docs/LEAGUE-RULES.md, "How the engine
+ * reads a tie".
  *
  *   records.ts    a team's record and points over a set of games
  *   tiebreak.ts   teams level on points, put in order by the league's chain (`partition-restart`: SCVAL, PCAL, EAL)
@@ -60,14 +61,14 @@ export interface ComputeOptions {
   reported?: ReadonlyMap<TeamId, ReportedRecord>;
 }
 
-/** Loops LEAGUES → divisions → teamsInDivision; per division: the SCVAL procedure, with rules from config. */
+/** Every division's table, in the config's order of leagues and divisions. */
 export function computeStandings(
   games: readonly Game[],
   opts: ComputeOptions = {},
 ): Standing[] {
   const out: Standing[] = [];
-  // Sorted like divisionGames: the overall record's last5 and streak read the order (si.com-only games
-  // src/ingest/crosscheck/backfill.ts builds are appended to the array, not placed by date).
+  // Sorted like divisionGames: the overall record's last5 and streak read the order, and the games only si.com has
+  // (src/ingest/crosscheck/backfill.ts) are appended to the array, not placed by date.
   const allFinals = games.filter((g) => g.status === 'final').sort(byDateThenId);
   for (const league of LEAGUES) {
     for (const div of league.divisions) {
@@ -153,7 +154,7 @@ function computeDivision(
     }
     const above = resolved.slice(0, i).flatMap((r) => (r ?? []).flat());
     // 'record-vs-placed' reads every lower bucket, a bucket not settled yet as one level cluster; the other
-    // place-relative stages read only the lower places already settled (docs/LEAGUE-RULES.md, "How the engine reads a tie").
+    // place-relative stages read only the lower places already settled.
     const below = chain.includes('record-vs-placed')
       ? buckets.slice(i + 1).flatMap((b, k) => resolved[i + 1 + k] ?? settledBeforeWalk(b.group, b.chain, ctx))
       : ctx.placedBelowOf(i);
@@ -164,8 +165,8 @@ function computeDivision(
     }
   };
 
-  // Two passes (docs/LEAGUE-RULES.md, "How the engine reads a tie"): buckets whose chain reads other places go last, so the places they
-  // read are settled. For SCVAL every bucket is pass 1, and its order is unchanged from the goldens.
+  // Two passes: buckets whose chain reads other places go last, so the places they read are settled. SCVAL's chain
+  // reads none, so every bucket of it is in the first.
   const pass2 = (i: number): boolean =>
     buckets[i].group.length > 1 && buckets[i].chain.some((s) => PLACE_VS_STAGES.has(s));
   buckets.forEach((_, i) => {

@@ -1,5 +1,5 @@
 /**
- * Id-first si.com side resolution (DATA-SOURCES §5.2, owner decision D2 rule 7).
+ * Id-first si.com side resolution (DATA-SOURCES §5.3).
  *
  * The statewide namesakes — University (Irvine 458756 / San Francisco 456869), Los Altos
  * (Hacienda Heights 458731 / Los Altos 458850), Santa Clara (Oxnard 456804 / Santa Clara 496839) and
@@ -181,7 +181,7 @@ describe('sblive identity: the resolver, step by step', () => {
     expect(resolveSbliveSide({ name: 'Woodbridge' })).toEqual({ slug: null, via: null, refused: 'unknown' });
   });
 
-  it('never resolves a JV-only or withdrawn si.com team, whatever its name says (step 0)', () => {
+  it('never resolves a JV-only or withdrawn si.com team, whatever its name says', () => {
     for (const id of Object.keys(DATA_QUALITY.sbliveIgnoredTeamIds)) {
       expect(resolveSbliveSide({ name: 'Tamalpais', rawId: id })).toEqual({ slug: null, via: null, refused: 'ignored-team' });
     }

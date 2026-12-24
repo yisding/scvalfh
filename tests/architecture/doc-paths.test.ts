@@ -1,7 +1,9 @@
 /**
- * The documents name real things. A link in README.md or docs/ opens a file and a heading that are there; the four pages
- * a newcomer reads name only paths and commands that exist; a `DESIGN §n` or `DATA-SOURCES §n` in a comment is one section;
- * and a heading of the old README that a record in data/ cites has a row in docs/README.md saying where it went.
+ * The documents and the comments name real things. A link in README.md or docs/ opens a file and a heading that are
+ * there; the four pages a newcomer reads name only paths and commands that exist; a comment names only files that
+ * exist; a symbol cited with its file, in a comment or a document, is in that file; a `DESIGN §n` or `DATA-SOURCES §n`
+ * in a comment is one section; and a heading of the old README that a record in data/ cites has a row in docs/README.md
+ * saying where it went.
  *
  * When one fails, the document or the comment is what to fix. A path that is history is written `old/path` (gone).
  */
@@ -15,12 +17,15 @@ import {
   brokenLinks,
   filesUnder,
   headingsOf,
+  missingInComments,
   missingPaths,
   oldCitations,
   readRepo,
   scriptsNamed,
   sectionCitations,
   sectionsOf,
+  symbolCitations,
+  wrongSymbols,
   type NumberedDoc,
 } from '../support/docs';
 import { REPO } from '../support/helpers';
@@ -30,6 +35,11 @@ const DOCS = ['README.md', ...filesUnder('docs', ['.md'])];
 /** What a newcomer reads first. Every path and command in them has to work today. */
 const FRONT = mustExist(['README.md', 'docs/ARCHITECTURE.md', 'docs/development.md', 'docs/deployment.md']);
 const SCRIPTS = Object.keys((JSON.parse(readRepo('package.json')) as { scripts: Record<string, string> }).scripts);
+
+/** Where comments are read, by root folder. A recorded page of tests/fixtures/ is not this repository's prose. */
+const COMMENTED = ['src', 'app', 'scripts', 'tests', '.github'];
+const commented = (root: string): string[] =>
+  filesUnder(root, ['.ts', '.tsx', '.mjs', '.sh', '.css', '.yml']).filter((f) => !f.startsWith('tests/fixtures/'));
 
 const SECTIONS: Record<NumberedDoc, Map<string, number>> = {
   DESIGN: sectionsOf('docs/DESIGN.md'),
@@ -42,7 +52,7 @@ const wrongSections = (file: string, text: string): string[] =>
 
 describe('links', () => {
   it('every relative link in README.md and docs/ opens a file, and a heading of it', () => {
-    expect(DOCS.length).toBeGreaterThan(40);
+    expect(DOCS.length).toBeGreaterThan(60);
     expect(DOCS.flatMap((f) => brokenLinks(f, readRepo(f)))).toEqual([]);
   });
 
@@ -81,6 +91,50 @@ describe('the pages a newcomer reads', () => {
   });
 });
 
+describe('the files and symbols a comment names', () => {
+  it.each(COMMENTED)('every file a comment in %s/ names is there', (root) => {
+    expect(commented(root).flatMap((f) => missingInComments(f, readRepo(f)))).toEqual([]);
+  });
+
+  it('fails on a file or a folder that is not there', () => {
+    const missing = (comment: string): string[] => missingInComments('src/core/x.ts', `const a = 1;\n// ${comment}\n`);
+    expect(missing('src/core/dates.ts, src/core/dates, src/core/, tests/core/format, app/layout.tsx')).toEqual([]);
+    expect(missing('src/core/calendar.ts (gone), app/github-actions, data/soccer/no-such.json')).toEqual([]);
+    expect(missing('src/ingest/sources/maxpreps.ts, now a folder')).toEqual([]);
+    expect(missing('src/core/calendar.ts')).toEqual(['src/core/x.ts:2 src/core/calendar.ts']);
+    expect(missing('app/no-such/page.tsx')).toHaveLength(1);
+    expect(missing('no module under components/ may')).toEqual(['src/core/x.ts:2 components/']);
+    // Only a comment is read, and a URL or a glob in a string opens none.
+    expect(missingInComments('src/core/x.ts', "const u = 'https://x.org/a'; const p = 'src/**/calendar.ts';\n")).toEqual([]);
+    expect(missingInComments('scripts/x.sh', 'a=1\n# see scripts/no-such.sh\necho "scripts/no-such.sh"\n')).toEqual(['scripts/x.sh:2 scripts/no-such.sh']);
+  });
+
+  const PAGES = [...DOCS.filter((f) => !f.startsWith('docs/research/')), ...COMMENTED.flatMap(commented)];
+
+  it('every symbol cited with its file is in that file', () => {
+    expect(PAGES.flatMap((f) => symbolCitations(f, readRepo(f))).length).toBeGreaterThan(850);
+    expect(PAGES.flatMap((f) => wrongSymbols(f, readRepo(f)))).toEqual([]);
+  });
+
+  it('reads a citation however it is written, and fails on a symbol another file holds', () => {
+    const wrong = (prose: string): string[] => wrongSymbols('docs/x.md', prose).map((w) => w.replace(/^docs\/x\.md:/, ''));
+    const elsewhere = 'src/core/words.ts has no shiftDateKey: see src/core/dates.ts';
+    expect(wrong('src/core/dates.ts shiftDateKey, `shiftDateKey` (`src/core/dates.ts`), shiftDateKey in dates.ts')).toEqual([]);
+    expect(wrong('a\nsrc/core/words.ts shiftDateKey')).toEqual([`2 ${elsewhere}`]);
+    expect(wrong('`src/core/words.ts`, `shiftDateKey()`')).toEqual([`1 ${elsewhere}`]);
+    expect(wrong('`src/core/words.ts` `plural`, `ordinalWord` and `shiftDateKey`')).toEqual([`1 ${elsewhere}`]);
+    expect(wrong('`shiftDateKey` (`src/core/words.ts`)')).toEqual([`1 ${elsewhere}`]);
+    expect(wrong('(shiftDateKey, src/core/words.ts)')).toEqual([`1 ${elsewhere}`]);
+    expect(wrong('shiftDateKey in core/words.ts')).toEqual(['1 core/words.ts has no shiftDateKey: see src/core/dates.ts']);
+    expect(wrong('src/core/words.ts noSuchName')).toEqual(['1 src/core/words.ts has no noSuchName']);
+    expect(wrongSymbols('src/core/x.ts', '/**\n * As src/core/words.ts\n * shiftDateKey says.\n */\n')).toEqual([`src/core/x.ts:2 ${elsewhere}`]);
+    expect(wrongSymbols('src/core/x.ts', '// ./words.ts shiftDateKey\n')).toHaveLength(1);
+    // Each name goes with the file it stands next to, and an environment variable is held by whoever reads it.
+    expect(wrong('`lastWeek` (src/core/dates.ts shiftDateKey, src/core/words.ts)')).toEqual([]);
+    expect(wrong('src/catalog/sports/current.ts SCVAL_SPORT, or SCVAL_SPORT=soccer in front')).toEqual([]);
+  });
+});
+
 describe('numbered sections', () => {
   it('DESIGN and DATA-SOURCES are whole: a number is one section', () => {
     for (let n = 1; n <= 73; n++) expect([n, SECTIONS.DESIGN.get(String(n))]).toEqual([n, 1]);
@@ -90,8 +144,9 @@ describe('numbered sections', () => {
     }
   });
 
-  it.each(['src', 'app', 'scripts', 'tests', '.github'])('every section cited in %s/ exists', (root) => {
-    const files = filesUnder(root, ['.ts', '.tsx', '.mjs', '.sh', '.css', '.yml', '.md']).filter((f) => f !== 'tests/architecture/doc-paths.test.ts');
+  it.each(COMMENTED)('every section cited in %s/ exists', (root) => {
+    // The planted citations of this file are the one place that names a section which is not there.
+    const files = commented(root).filter((f) => f !== 'tests/architecture/doc-paths.test.ts');
     expect(files.flatMap((f) => wrongSections(f, readRepo(f)))).toEqual([]);
   });
 
@@ -142,7 +197,7 @@ describe('old folders', () => {
   it('every folder the table sends a reader to exists', () => {
     const table = readRepo('docs/README.md').split('### Folders of the old tree')[1]!;
     const now = [...table.matchAll(/`((?:src|scripts|tests)\/[\w/-]+)\/`/g)].map((m) => m[1]!);
-    expect(now.length).toBeGreaterThan(40);
+    expect(now.length).toBeGreaterThan(50);
     expect(now.filter((d) => !existsSync(path.join(REPO, d)) || !statSync(path.join(REPO, d)).isDirectory())).toEqual([]);
   });
 });

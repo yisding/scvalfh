@@ -1,13 +1,13 @@
 /**
- * The NCVA league's pages that scripts/checks/smoke-server.sh and scripts/checks/a11y-axe.mjs sample (DESIGN §41.5), chosen from the
- * build's input (the event files as src/store/club-season/ncva.ts reads them, the clubs file through src/store/clubs/clubs.ts), never
- * from a server: an age group page (the one with the most standings lines), a round page (that age group's first
- * public round), a team page with players from the tracked rosters (the one with the most), a team page with none (the
- * empty state), a team entered under three rows (an 18s team in 18 Championship twice and in 18/17 League), or two
- * when no team has three; two club pages (item 6), the club with the most teams in the file and a club with teams
- * and no tracked player; and a day of play's page (the day with the most local matches, the page that weighs most: it
- * must hold its "teams you follow" list and the sentence that says it lists the local clubs' teams). Plus the counts of
- * each family and every former slug's redirect.
+ * The NCVA league's pages that scripts/checks/smoke-server.sh and scripts/checks/a11y-axe.mjs sample (DESIGN §41.5),
+ * chosen from the build's input (the event files as src/store/club-season/ncva.ts reads them, the clubs file through
+ * src/store/clubs/clubs.ts), never from a server: an age group page (the one with the most standings lines), a round
+ * page (that age group's first public round), a team page with players from the tracked rosters (the one with the
+ * most), a team page with none (the empty state), a team entered under three rows (an 18s team in 18 Championship twice
+ * and in 18/17 League), or two when no team has three; two club pages, the club with the most teams in the file and a
+ * club with teams and no tracked player; and a day of play's page (the day with the most local matches, the page that
+ * weighs most: it must hold its "teams you follow" list and the sentence that says it lists the local clubs' teams).
+ * Plus the counts of each family and every former slug's redirect.
  *
  *   SCVAL_SPORT=volleyball node_modules/.bin/tsx scripts/checks/lib/club-season-samples.ts          # lines, for bash
  *   SCVAL_SPORT=volleyball node_modules/.bin/tsx scripts/checks/lib/club-season-samples.ts --json   # for a11y-axe.mjs
@@ -71,8 +71,9 @@ export function leagueSamples(): { counts: [number, number, number, number]; sam
     if (none) samples.push({ kind: 'team-empty', path: teamPath(season, none.t, clubHasRecord)!, holds: 'is linked to this team' });
     const rows = withPlayers.map((x) => x.t).sort((a, b) => b.rows.length - a.rows.length)[0];
     if (rows && rows.rows.length > 1) samples.push({ kind: 'team-rows', path: teamPath(season, rows, clubHasRecord)!, holds: escapeHtml(rows.rows.at(-1)!.name) });
-    // The club pages, the league's one home of a club (item 6): the club with the most teams in the file (its page the
-    // longest team list) and the first club with teams and no tracked player (its teams beside the players' empty state).
+    // The club pages, the league's one home of a club: the club with the most teams in the file (its page the
+    // longest team list) and the first club with teams and no tracked player (its teams beside the players' empty
+    // state).
     const teamsOf = new Map<string, NcvaTeam[]>();
     for (const t of entry.file.teams) if (t.clubSlug !== null && clubHasRecord(t.clubSlug)) teamsOf.set(t.clubSlug, [...(teamsOf.get(t.clubSlug) ?? []), t]);
     const clubs = [...teamsOf].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1));

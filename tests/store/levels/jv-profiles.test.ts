@@ -1,8 +1,8 @@
 /**
- * The JV players' recruiting pages: filed by person in data/player-accounts.json, shown on the team page's JV list
- * on the JV squad's rows, each of which names its person (src/store/players/rosters.ts; src/store/levels/jv-profiles.ts gathers them), the
- * profile links on the team page's JV roster (src/site/features/levels/level-roster-view.ts, TeamLevelRoster) and the JV rows on
- * /recruiting.
+ * The JV players' recruiting pages: filed by person in data/player-accounts.json, shown on the team page's JV list on
+ * the JV squad's rows, each of which names its person (src/store/players/rosters.ts; src/store/levels/jv-profiles.ts
+ * gathers them), the profile links on the team page's JV roster (src/site/features/levels/level-roster-view.ts and
+ * TeamLevelRoster.tsx) and the JV rows on /recruiting.
  */
 
 import { createElement } from 'react';

@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
- * Fetch every registry team's MaxPreps season player stats into data/<sport>/player-stats.json (DATA-SOURCES §1.1k), joined to
- * data/<sport>/rosters.json on the career id: run `pnpm fetch-rosters` first when the rosters have changed.
+ * Fetch every registry team's MaxPreps season player stats into data/<sport>/player-stats.json (DATA-SOURCES §1.1k),
+ * joined to data/<sport>/rosters.json on the career id: run `pnpm fetch-rosters` first when the rosters have changed.
  *
  *   pnpm fetch-player-stats                       live
  *   pnpm fetch-player-stats --leagues scval,bval  only these leagues; the others keep their previous rows
@@ -174,6 +174,8 @@ function readPrevious(text: string): PreviousFile<TeamPlayerStats, PlayerStatsFi
   });
 }
 
+// Written into the file word for word: a path in a note is the path when the file's format was set, and stays, since a
+// changed note is a changed file.
 const NOTES = [
   `One entry per registry team, all ${LEAGUES_PROPER.length} leagues (${LEAGUES_PROPER.map((l) => l.shortName).join(', ')}) and the ${INDEPENDENT_LEAGUES.map((l) => l.name).join(', ')}, read the same way. A team with status pending has not been covered by any run yet: nothing was fetched and nothing is claimed for it.`,
   "Rows come from MaxPreps' team-season-player-stats rollup (the JSON behind each team's /stats/ page) and are joined to data/field-hockey/rosters.json on the career id in each row's player link.",

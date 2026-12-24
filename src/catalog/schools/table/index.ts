@@ -15,7 +15,10 @@ import { SFS_SCHOOLS } from './sfs';
 import { SS_SCHOOLS } from './ss';
 import { VAL_SCHOOLS } from './val';
 
-/** Every school, in table order: the CCS, the San Francisco Section, the NCS, the Northern, Southern and San Diego Sections, then the VAL's. */
+/**
+ * Every school, in table order: the CCS, the San Francisco Section, the NCS, the Northern, Southern and San Diego
+ * Sections, then the VAL's.
+ */
 export const SCHOOLS: readonly School[] = [...CCS_SCHOOLS, ...SFS_SCHOOLS, ...NCS_SCHOOLS, ...NS_SCHOOLS, ...SS_SCHOOLS, ...SDS_SCHOOLS, ...VAL_SCHOOLS];
 
 /**

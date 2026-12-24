@@ -502,10 +502,10 @@ requests under "Ready to build".
 - *Privacy and copy.*
   - No player is named from a club roster alone: only one already tied on a tracked roster ("Players between school
     and club"). No coach, official or staff member is named at all (DESIGN §17.2).
-  - The volleyball copy rules ban "boys", the other sports' names and tie words (`NO_TIES_SPORT_CLAIMS`). Team and
-    club names need the exemption festival's get (`EVENT_NAMES` in `scripts/checks/assert-copy.ts`). No match read ended
-    one set each (§1.18, "Sets"); the schema still keeps `is_split`, and if one appears the page prints the sets
-    ("1-1") with no word for it.
+  - The volleyball copy rules ban "boys", the other sports' names and tie words (`NO_TIES_SPORT_CLAIMS`). Team and club
+    names need the exemption festival's get (`printedNames` in `scripts/checks/lib/copy/printed-names.ts`). No match
+    read ended one set each (§1.18, "Sets"); the schema still keeps `is_split`, and if one appears the page prints the
+    sets ("1-1") with no word for it.
   - The NCVA, USA Volleyball and TM2Sign join the "Unofficial, not affiliated" text; the scope note
     (`SITE_SCOPE_NOTE`), the site description and /about say the site also follows the club season.
   - Every page says "Scores as of …, from the NCVA's results on TM2Sign". A "Live" mark only on a tournament's

@@ -1,7 +1,8 @@
 /**
  * eslint reports a wrong import where it is written (eslint.config.mjs, `architecture/layers`). This lints one-line
  * snippets as if they lived at a given path (nothing is written), because a rule that matches no file, or that reads a
- * path wrongly, is silent. tests/architecture/layers.test.ts judges every import the repo really has, by the same table.
+ * path wrongly, is silent. tests/architecture/layers.test.ts judges every import the repo really has, by the same
+ * table.
  */
 import { ESLint } from 'eslint';
 import { describe, expect, it } from 'vitest';

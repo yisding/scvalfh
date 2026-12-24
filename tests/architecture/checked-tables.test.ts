@@ -3,7 +3,8 @@
  * own; the public module beside it runs the assertion as it loads and only then hands the table out. So no module may
  * import a table except the ones that check it: anything else would read a config nobody has checked.
  *
- * What the assertions hold is tests/catalog/leagues/league-config-invariants.test.ts and tests/catalog/teams/teams.test.ts.
+ * What the assertions hold is tests/catalog/leagues/league-config-invariants.test.ts and
+ * tests/catalog/teams/teams.test.ts.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

@@ -70,8 +70,8 @@ are the evidence behind records in `data/`, not a guide to anything.
 
 ## Where an old citation points
 
-The data files, and some comments, cite documents that have since been split. The files in `data/` record what was read
-on a day, so their citations are not edited. Look them up here.
+The files in `data/` cite documents that have since been split. They record what was read on a day, so their citations
+are not edited. Look them up here.
 
 ### Headings of the old README
 
@@ -91,13 +91,14 @@ on a day, so their citations are not edited. Look them up here.
 | "Other forms of a name" | [research/club-rosters.md](research/club-rosters.md), three entries of that name |
 | "Recruiting profiles" | [people/rosters.md](people/rosters.md); the rule is DATA-SOURCES §1.1 (j), in [data-sources/players.md](data-sources/players.md) |
 | "Sequoia's roster from the coach's sheet" | [research/soccer-and-basketball.md](research/soccer-and-basketball.md), the entry of 2026-12-19 |
+| "Typecheck memory" | [development.md](development.md#data-files) |
 
-Only comments in the code cite these:
+No file in `data/` cites these. Earlier commits do, in comments and printed messages:
 
 | Cited as | Now |
 |---|---|
 | "Cloudflare Workers", "Start-up", "What the Worker ships", "How the sites deploy", "The vinext patch", "Deploy notes" | [deployment.md](deployment.md) |
-| "Local development", "Typecheck memory", "Tests" | [development.md](development.md) |
+| "Local development", "Tests" | [development.md](development.md) |
 | "Rolling a build to a new season", "Next-season bootstrap" | [season-rollover.md](season-rollover.md) |
 | "The NCVA league refresh", "The weekly volleyball roster check", "Turning the season over" | [operations/runbook.md](operations/runbook.md) |
 | "Known limitations" | [known-limitations.md](known-limitations.md) |

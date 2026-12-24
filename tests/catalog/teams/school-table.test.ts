@@ -2,9 +2,9 @@
  * One school, one record (src/catalog/schools/table/), whatever sports it plays.
  *
  * Every sport's registry (src/catalog/teams/registry/**) lists a team as a short entry that names its school, and
- * src/catalog/teams/registry/seed.ts `teamSeeds` joins the two. So a school's name, mascot, colors, MaxPreps root, si.com school id
- * and address cannot differ between two sports' builds: there is one copy. These tests hold the table and the join
- * to that, and to the three values the join takes from the sport.
+ * src/catalog/teams/registry/seed.ts `teamSeeds` joins the two. So a school's name, mascot, colors, MaxPreps root,
+ * si.com school id and address cannot differ between two sports' builds: there is one copy. These tests hold the table
+ * and the join to that, and to the three values the join takes from the sport.
  *
  *   The school's: id, slug, name, short name, acronym, mascot, city, section, colors and their source, its MaxPreps
  *                 root (`/ca/<city>/<school>/`), its si.com school id, its VNN site id, its address, and its usual

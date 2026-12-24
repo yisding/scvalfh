@@ -366,7 +366,7 @@ describe('frozen-league re-classification', () => {
     expect(divisionClassification(getLeague('bval'), 'mt-hamilton', degraded)).toBe('fallback-contest-type');
     expect(divisionClassification(getLeague('bval'), 'santa-teresa', degraded)).toBe('official-fixtures');
     expect(divisionClassification(getLeague('eal'), 'eal', degraded)).toBe('contest-type');
-    // The San Diego divisions count every game between two members (DESIGN §24.5): 'membership',
+    // The San Diego divisions count every game between two members (DATA-SOURCES §3.1): 'membership',
     // never 'official-fixtures' (they have no document) and never a fallback.
     expect(divisionClassification(getLeague('north-county'), 'valley', new Set(['valley']))).toBe('membership');
     expect(divisionClassification(getLeague('sunset'), 'sunset', degraded)).toBe('membership');

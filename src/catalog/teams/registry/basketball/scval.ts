@@ -6,20 +6,21 @@
  *   De Anza  : https://scval.com/winterSports/26-27%20SCVAL%20BB%20Schedule%20DA%20Boys%20Final%20Revised%205_4_26_1.pdf
  *              "Teams: Gunn, Homestead, Los Gatos, Lynbrook, Milpitas, Mtn. View, Palo Alto" (revised 5/4/2026)
  *   El Camino: https://scval.com/winterSports/26-27%20SCVAL%20BB%20Schedule%20EC%20Boys%20Final_revSep25.pdf
- *              "Teams: Cupertino, Fremont, Los Altos, MacDonald, Monta Vista, Santa Clara, Saratoga, Wilcox" (3/17/2026)
+ *              "Teams: Cupertino, Fremont, Los Altos, MacDonald, Monta Vista, Santa Clara, Saratoga, Wilcox"
+ *              (3/17/2026)
  * MaxPreps' Santa Clara Valley - De Anza and Santa Clara Valley - El Camino boys basketball tables list the
  * same seven and the same eight (standings read 2026-11-10), so no team is missing from either.
  *
  * A school's id, slug, name, short name, abbr, acronym, mascot, city and aliases are the school's, the same
- * as in the soccer registry (src/catalog/teams/registry/soccer/scval.ts), which holds the same 15 schools; the divisions are
- * basketball's own (Los Altos and Santa Clara play El Camino here, Lynbrook and Milpitas De Anza). Colors are
- * each team's `schoolColor1` / `schoolColor2` on MaxPreps' boys basketball standings, and `maxprepsPath` is
- * that row's `teamCanonicalUrl` (a boys basketball team page is `/basketball/`, with no gender segment).
+ * as in the soccer registry (src/catalog/teams/registry/soccer/scval.ts), which holds the same 15 schools; the
+ * divisions are basketball's own (Los Altos and Santa Clara play El Camino here, Lynbrook and Milpitas De Anza). Colors
+ * are each team's `schoolColor1` / `schoolColor2` on MaxPreps' boys basketball standings, and `maxprepsPath` is that
+ * row's `teamCanonicalUrl` (a boys basketball team page is `/basketball/`, with no gender segment).
  *
- * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com boys basketball games page
- * (si.com/high-school/stats/california/basketball/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city, Varsity, the school
- * id in `team.school`), found through si.com's SCVAL standings pages or its team search; never guessed.
- * No VNN site ids (the school calendars are read for field hockey only).
+ * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com boys basketball
+ * games page (si.com/high-school/stats/california/basketball/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city,
+ * Varsity, the school id in `team.school`), found through si.com's SCVAL standings pages or its team search; never
+ * guessed. No VNN site ids (the school calendars are read for field hockey only).
  */
 
 import { teamSeeds, type Seed } from '../seed';

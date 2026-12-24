@@ -1,7 +1,6 @@
 /**
- * The Peninsula Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`). Its teams
- * are src/catalog/teams/registry/basketball/pal.ts. Added with the SCCAL, and the WCAL and the WBAL in this build, at the owner's
- * request (2026-11-21).
+ * The Peninsula Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=basketball`). Its teams are src/catalog/teams/registry/basketball/pal.ts.
  *
  * Sources, all read 2026-11-21:
  *  - The PAL Basketball Bylaws, a PDF linked from pal.smcoe.org/about as "Basketball Bylaws" (BYLAWS below; the
@@ -41,9 +40,10 @@ export const PAL_BASKETBALL_LEAGUE: LeagueConfig = {
     { label: 'PAL Basketball Bylaws (PDF)', href: PAL_BASKETBALL_BYLAWS },
     { label: 'PAL standings', href: PAL_STANDINGS },
   ],
-  // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership. si.com's PAL tables are
-  // last season's (Jefferson and Terra Nova in its Bay, Aragon, Hillsdale and Woodside in its Ocean, and Oceana, which the CCS now places in the PSAL).
-  // Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership. si.com's PAL
+  // tables are last season's (Jefferson and Terra Nova in its Bay, Aragon, Hillsdale and Woodside in its Ocean, and
+  // Oceana, which the CCS now places in the PSAL). Its scores cross-check MaxPreps' and fill its gaps
+  // (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['2263-pal-bay', '2264-pal-ocean'], backfill: true },
   officialCodes: {},
   officialNames: {},

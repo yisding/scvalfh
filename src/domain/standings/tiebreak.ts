@@ -1,6 +1,6 @@
 /**
- * Teams level on points, put in order by their league's own chain of tiebreaks (src/catalog/leagues/config/; docs/LEAGUE-RULES.md,
- * "How the engine reads a tie"). A group no stage separates stays together, and shares its place.
+ * Teams level on points, put in order by their league's own chain of tiebreaks (src/catalog/leagues/config/;
+ * docs/LEAGUE-RULES.md, "How the engine reads a tie"). A group no stage separates stays together, and shares its place.
  */
 
 import type { LeagueConfig, LeagueRules } from '../../catalog/leagues/config/shape';
@@ -90,7 +90,7 @@ export const allEqual = (values: readonly number[]): boolean => values.every((v)
  * Points each team of `group` earned against `target` (PCAL §23.3.1(b)/§23.3.3(c): "compare one team
  * at a time"), or `null` when the tied teams have not all met `target` the same number of times (at
  * least once): an unplayed meeting is not a 0-point meeting, so it can neither separate nor be
- * passed over (docs/LEAGUE-RULES.md, "How the engine reads a tie").
+ * passed over.
  */
 function pointsVsEach(ctx: DivisionCtx, group: readonly TeamId[], target: TeamId): number[] | null {
   const r = group.map((id) => pointsVs(ctx, id, target));
@@ -101,14 +101,14 @@ function pointsVsEach(ctx: DivisionCtx, group: readonly TeamId[], target: TeamId
 /**
  * A stage that cannot be applied YET: the tied teams have not all met the placed team it must compare
  * them on. Skipping to the next stage would decide the tie on the steps the by-laws put after it, so
- * the chain stops and the teams stay level on its terminal uncomputable stage (docs/LEAGUE-RULES.md, "How the engine reads a tie").
+ * the chain stops and the teams stay level on its terminal uncomputable stage.
  */
 export const HALT = 'halt' as const;
 
 /**
- * Stage keys, higher is better; `null` = the stage is skipped for this group; `HALT` = the chain stops
- * here, unresolved (docs/LEAGUE-RULES.md, "How the engine reads a tie"). `head-to-head`, `division-wins`, `h2h-goals-against` and
- * `h2h-goal-diff` are SCVAL's original stages (golden-gated).
+ * Stage keys, higher is better; `null` = the stage is skipped for this group; `HALT` = the chain stops here,
+ * unresolved. `head-to-head`, `division-wins`, `h2h-goals-against` and `h2h-goal-diff` are SCVAL's original stages
+ * (golden-gated).
  */
 export function stageKeys(
   stage: TiebreakStage,
@@ -260,7 +260,8 @@ export function stageKeys(
       return out;
     }
     default:
-      // 'points', 'ccs-points', 'coin-flip', 'coaches-vote', 'set-points', 'second-meeting', 'no-rule', 'play-in': never keyed.
+      // 'points', 'ccs-points', 'coin-flip', 'coaches-vote', 'set-points', 'second-meeting', 'no-rule', 'play-in':
+      // never keyed.
       return null;
   }
 }
@@ -278,9 +279,9 @@ function splitChain(chain: readonly TiebreakStage[]): {
 }
 
 /**
- * The original SCVAL `resolveGroup`, parameterized (docs/LEAGUE-RULES.md, "How the engine reads a tie"): `chain` is the chain of the ORIGINAL points
- * bucket; a stage key of `null` skips the stage; the terminal uncomputable stage replaces the
- * literal 'coin-flip'.
+ * partition-restart: a stage that separates anyone splits the group, best first, and each part starts the chain again
+ * among its own members. `chain` is the chain of the ORIGINAL points bucket. A group no stage separates is left level
+ * on the chain's uncomputable last stage.
  */
 export function resolveGroup(
   group: readonly TeamId[],

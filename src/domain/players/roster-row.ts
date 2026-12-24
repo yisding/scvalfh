@@ -60,9 +60,13 @@ export interface RowConflict {
 
 /** One player on a squad, as the pages read the row. */
 export interface MergedPlayer {
-  /** The row's key within its squad: the person's registry id, or `row:…` for a row that is nobody the registry knows. */
+  /**
+   * The row's key within its squad: the person's registry id, or `row:…` for a row that is nobody the registry knows.
+   */
   key: string;
-  /** The person (data/players.json `id`); null for MaxPreps' unnamed stand-in and a name two players of a list share. */
+  /**
+   * The person (data/players.json `id`); null for MaxPreps' unnamed stand-in and a name two players of a list share.
+   */
   playerId: string | null;
   /** The MaxPreps roster rows that are this player: what a stat line joins by. [] for a row no MaxPreps row backs. */
   athleteIds: readonly string[];
@@ -75,9 +79,9 @@ export interface MergedPlayer {
   lastName: string | null;
   fullName: string;
   /**
-   * The name the site shows: `fullName` with her nickname in quotes before her last name (src/domain/names/name-parts.ts),
-   * else `fullName` with any nickname it carries in quotes (src/domain/names/nickname-quotes.ts). For display only:
-   * every join goes by `fullName`.
+   * The name the site shows: `fullName` with her nickname in quotes before her last name
+   * (src/domain/names/name-parts.ts), else `fullName` with any nickname it carries in quotes
+   * (src/domain/names/nickname-quotes.ts). For display only: every join goes by `fullName`.
    */
   shownName: string;
   /** A string on purpose: "00" and "21/88" occur. */
@@ -103,7 +107,9 @@ export interface MergedPlayer {
   listedAs: string | null;
   /** The squad the row is on. */
   level: SquadLevel;
-  /** A freshman row only: the school's name for the freshman team the player is on, where it fields two ("Freshman A"). */
+  /**
+   * A freshman row only: the school's name for the freshman team the player is on, where it fields two ("Freshman A").
+   */
   squadName: string | null;
   provenance: {
     /**
@@ -152,9 +158,11 @@ function inches(height: string | null): number | null {
 export function rowOf(slug: string, level: SquadLevel, record: RosterListSource, l: RosterLine): MergedPlayer {
   const where = `${slug} / ${l.name}`;
   const own = LIST_SRC[record][level];
-  // A list put together here is a school list's stand-in (src/ingest/player-registry/school-lists.ts `assembled`): its rows are the list's.
+  // A list put together here is a school list's stand-in (src/ingest/player-registry/school-lists.ts `assembled`): its
+  // rows are the list's.
   const isOwn = (src: Cite['src']) => src === own || (record === 'school' && src === 'assembled-roster');
-  // Such a list's row is read from its own page, which the row names and links (the Sources line), like a value read elsewhere.
+  // Such a list's row is read from its own page, which the row names and links (the Sources line), like a value read
+  // elsewhere.
   const placed = (c: Cite) => c.src === 'assembled-roster' && c.url !== undefined;
   const tag = (c: Cite | null): FieldProvenance =>
     c === null

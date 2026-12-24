@@ -11,8 +11,8 @@
  * the college her own profile says she has committed to, when it says one. Nothing else of a list or a profile is
  * kept: no photo, position, height, school, town or contact.
  *
- * The file itself is held to more by tests/store/clubs/club-recruiting.test.ts: a kept name is on one team of the club a
- * season, so a page cannot land on two girls of one name.
+ * The file itself is held to more by tests/store/clubs/club-recruiting.test.ts: a kept name is on one team of the club
+ * a season, so a page cannot land on two girls of one name.
  */
 
 import { z } from 'zod';

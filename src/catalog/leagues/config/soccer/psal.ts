@@ -1,7 +1,6 @@
 /**
- * The Private School Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`). Its teams are
- * src/catalog/teams/registry/soccer/psal.ts. Added with the PCAL at the owner's request (2026-11-25), so the build covers every
- * league of the CCS.
+ * The Private School Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=soccer`). Its teams are src/catalog/teams/registry/soccer/psal.ts.
  *
  * Sources, all read 2026-11-25:
  *  - The PSAL Constitution ("Adopted 8-18-2016", a Google Doc linked from the league's site,
@@ -39,10 +38,10 @@ export const PSAL_SOCCER_LEAGUE: LeagueConfig = {
     { label: 'PSAL Constitution (Google Doc)', href: PSAL_CONSTITUTION },
     { label: 'PSAL governance and schedules', href: PSAL_GOVERNANCE },
   ],
-  // si.com's standings slugs (read 2026-11-25 from the teams' own si.com standings pages): used only to harvest team ids
-  // and for the daily league scoreboards, never for membership. si.com files the PSAL's girls teams in a North and a
-  // South table, not the league's Bay and Central. Its scores cross-check MaxPreps' and backfill under D2's rules
-  // (src/ingest/crosscheck/backfill.ts).
+  // si.com's standings slugs (read 2026-11-25 from the teams' own si.com standings pages): used only to harvest team
+  // ids and for the daily league scoreboards, never for membership. si.com files the PSAL's girls teams in a North and
+  // a South table, not the league's Bay and Central. Its scores cross-check MaxPreps' and fill its gaps
+  // (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['3900-psal-north', '3901-psal-south'], backfill: true },
   officialCodes: {},
   officialNames: {},

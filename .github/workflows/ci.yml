@@ -1,18 +1,19 @@
-# The build gate: every check a change has to pass. Nothing here refreshes data (docs/operations/refreshes.md); a refresh
-# gates its own files, and this fails on anything a person changed. `pnpm gate:d` (scripts/checks/stage-gate-d.sh) runs the
-# same list on one machine.
+# The build gate: every check a change has to pass. Nothing here refreshes data (docs/operations/refreshes.md); a
+# refresh gates its own files, and this fails on anything a person changed. `pnpm gate:d`
+# (scripts/checks/stage-gate-d.sh) runs the same list on one machine.
 #
 #   gates       typecheck, lint, roster drift, stale citations; no build
 #   test        the whole suite, in two halves
-#   a11y        field hockey's `next build`: every route static, the weight budgets, copy honesty, words not run together
+#   a11y        field hockey's `next build`: static routes, the weight budgets, copy honesty, words not run together
 #   vinext      the same app built with vinext and served by `vinext start`
 #   cloudflare  the same app as the Worker that ships, served in workerd
 #   sport       each other sport's Worker, by SCVAL_SPORT, held to the same assertions on its prerender
 #
-# The three servers answer one contract, scripts/checks/smoke-server.sh, which names the few checks that differ by deploy.
-# axe runs once on a pull request, against vinext, whose prerender is the one the Worker serves, and there checks a sample
-# (SCVAL_A11Y_SAMPLE); a push to main and a manual run check everything on all three, so a failure of `next start` or
-# workerd alone is still reported. No build repeats Next's type check (SCVAL_SKIP_BUILD_TYPECHECK): gates runs it once.
+# The three servers answer one contract, scripts/checks/smoke-server.sh, which names the few checks that differ by
+# deploy. axe runs once on a pull request, against vinext, whose prerender is the one the Worker serves, and there
+# checks a sample (SCVAL_A11Y_SAMPLE); a push to main and a manual run check everything on all three, so a failure of
+# `next start` or workerd alone is still reported. No build repeats Next's type check (SCVAL_SKIP_BUILD_TYPECHECK):
+# gates runs it once.
 #
 # Not covered: soccer's, basketball's and the VAL's Workers are not smoked, nor are the first two put through axe.
 
@@ -69,13 +70,13 @@ jobs:
             pnpm -s roster-drift --all --github
           fi
 
-      # A pull request that stores a stale citation (data/volleyball/club-rosters.json `staleCitations`) for a tie it adds
-      # or edits in data/volleyball/clubs.json fails here: `pnpm moved-club-ties:volleyball --write` stores whatever the
-      # copy does not back, so run after a hand edit it would excuse a wrong tie from the suite. The base is the first
-      # parent of the merge commit checked out (refs/pull/N/merge), read from the commit object since the clone is shallow,
-      # so a tie edited on the base branch after that merge commit was made is never put on the pull request; the base
-      # branch's tip only when HEAD is not such a merge. (Roster drift compares with the base branch's tip.) The weekly
-      # roster check's commits are pushes to main, so they are not subject to it.
+      # A pull request that stores a stale citation (data/volleyball/club-rosters.json `staleCitations`) for a tie it
+      # adds or edits in data/volleyball/clubs.json fails here: `pnpm moved-club-ties:volleyball --write` stores
+      # whatever the copy does not back, so run after a hand edit it would excuse a wrong tie from the suite. The base
+      # is the first parent of the merge commit checked out (refs/pull/N/merge), read from the commit object since the
+      # clone is shallow, so a tie edited on the base branch after that merge commit was made is never put on the pull
+      # request; the base branch's tip only when HEAD is not such a merge. (Roster drift compares with the base branch's
+      # tip.) The weekly roster check's commits are pushes to main, so they are not subject to it.
       - name: Stale citations
         if: github.base_ref != ''
         env:
@@ -140,11 +141,11 @@ jobs:
 
       # Every route is prerendered from the snapshot, so a dynamic route here means something
       # lost its generateStaticParams — the site would start rendering on demand. The counts are
-      # EXACT and derived from data/field-hockey/snapshot.json, src/catalog/leagues/leagues.ts and data/field-hockey/clubs.json (fixed pages;
-      # standings and schedule per league; playoffs per league-tournament league; every game at its slug, and no
-      # page for an alias (an old slug or id URL), which next.config.ts and proxy.ts redirect; every game date; the registry’s 99 teams; the clubs of data/field-hockey/clubs.json), no
-      # prerendered path may contain ':' (a raw `sblive:` id), and each family with an OG image has
-      # page/image parity BY NAME.
+      # EXACT and derived from data/field-hockey/snapshot.json, src/catalog/leagues/leagues.ts and
+      # data/field-hockey/clubs.json (fixed pages; standings and schedule per league; playoffs per league-tournament
+      # league; every game at its slug, and no page for an alias (an old slug or id URL), which next.config.ts and
+      # proxy.ts redirect; every game date; every team of the registry; every club), no prerendered path may contain ':'
+      # (a raw `sblive:` id), and each family with an OG image has page/image parity BY NAME.
       - name: Assert every route is static
         run: pnpm assert:prerender
 
@@ -171,9 +172,8 @@ jobs:
       - name: Assert no run-together words in the built pages
         run: pnpm assert:text-runs
 
-      # Not repo dependencies: axe and a browser are needed by CI, not by the site, and the
-      # BUILD-BRIEF's no-new-dependency rule is about what ships. The action installs them in a
-      # directory of their own and points NODE_PATH at it (see .github/actions/install-axe).
+      # Not repo dependencies: axe and a browser are needed by CI, not by the site. The action installs
+      # them in a directory of their own and points NODE_PATH at it (see .github/actions/install-axe).
       # Not on a pull request, which runs the axe pass on the vinext server alone (see the top).
       - name: Install axe-core and Chromium
         if: github.event_name != 'pull_request'
@@ -201,8 +201,8 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # This also applies patches/vinext@1.4.5.patch (patchedDependencies in pnpm-workspace.yaml,
-      # which lists the gaps it closes). Without it the build below is refused outright: stock
+      # This also applies patches/vinext@1.4.5.patch (patchedDependencies in pnpm-workspace.yaml;
+      # docs/operations/vinext-patch.md lists the gaps it closes). Without it the build below is refused outright: stock
       # vinext stops any build that lacks the cloudflare() plugin while cloudflare.config.ts
       # exists. A patch that applies only in part is caught after the build: the assertions fail
       # on pages that revalidate after five minutes, and the smoke on icons, OG images and Route
@@ -235,7 +235,7 @@ jobs:
 
       # vite.config.ts inlines SCVAL_BUILD_AT into the build (define), so the 404s this server renders
       # on request measure the snapshot's age against the same instant as every prerendered page
-      # whatever the server's environment says (docs/deployment.md); the smoke checks that they
+      # whatever the server's environment says; the smoke checks that they
       # agree on the stale-snapshot notice. The pin is passed anyway so the step matches the build
       # step, as a server that read it at run time would need.
       - name: Start the vinext server
@@ -254,9 +254,9 @@ jobs:
       - name: Smoke the vinext server
         run: bash scripts/checks/smoke-server.sh http://127.0.0.1:3118 node
 
-      # On a pull request a sample (SCVAL_A11Y_SAMPLE, scripts/checks/a11y-axe.mjs): every route in both themes and at both
-      # widths, but not in all four pairs, and each league's score view in one, about half the page loads. A push to
-      # main and a manual run check every pair, here and on the other two servers.
+      # On a pull request a sample (SCVAL_A11Y_SAMPLE, scripts/checks/a11y-axe.mjs): every route in both themes and at
+      # both widths, but not in all four pairs, and each league's score view in one, about half the page loads. A push
+      # to main and a manual run check every pair, here and on the other two servers.
       - name: axe (serious and critical only)
         run: node scripts/checks/a11y-axe.mjs
         env:
@@ -351,11 +351,11 @@ jobs:
   # it was as a job of its own (soccer, basketball, val-soccer, volleyball), and fail-fast is off so one sport's failure
   # is reported without cancelling the others.
   #
-  # These sports ship only as Cloudflare Workers (one per sport, docs/deployment.md, "Cloudflare Workers"), so each is built as its
-  # Worker alone, and the build assertions run on the Worker's prerender: every route prerendered, the weight budgets,
-  # copy honesty and run-together words (`--vinext`, scripts/checks/lib/built-pages.ts). There is no `next build` of them: it
-  # was a whole second build of each sport, checked for pages no site serves. Field hockey's `next build` is the a11y
-  # job's, as before.
+  # These sports ship only as Cloudflare Workers (one per sport, docs/deployment.md, "Cloudflare Workers"), so each is
+  # built as its Worker alone, and the build assertions run on the Worker's prerender: every route prerendered, the
+  # weight budgets, copy honesty and run-together words (`--vinext`, scripts/checks/lib/built-pages.ts). There is no
+  # `next build` of them: it was a whole second build of each sport, checked for pages no site serves. Field hockey's
+  # `next build` is the a11y job's, as before.
   #
   # Volleyball's is the one build big enough to set the length of the whole workflow, so it is two entries side by side,
   # each building the Worker: the one with `checks` runs the assertions and the smoke, `serve: axe` the axe pass. The
@@ -396,10 +396,10 @@ jobs:
       - name: Install dependencies
         uses: ./.github/actions/setup
 
-      # This sport's Cloudflare Worker (Workers Builds deploys one per sport), from data/<sport>/snapshot.json, pinned as
-      # the field hockey builds are. The VAL's snapshot is the one committed too: its pipeline reads the league's own site
-      # (src/ingest/pipeline/primary.ts), and nothing is fetched here. The Worker build prerenders every route in Node first;
-      # its type check is gates'.
+      # This sport's Cloudflare Worker (Workers Builds deploys one per sport), from data/<sport>/snapshot.json, pinned
+      # as the field hockey builds are. The VAL's snapshot is the one committed too: its pipeline reads the league's own
+      # site (src/ingest/pipeline/primary.ts), and nothing is fetched here. The Worker build prerenders every route in
+      # Node first; its type check is gates'.
       - name: Build the Worker
         run: pnpm build:cloudflare
         env:
@@ -422,8 +422,9 @@ jobs:
           [ "$name" = "scvalfh-$SCVAL_SPORT" ] || { echo "Worker name '$name', expected scvalfh-$SCVAL_SPORT"; exit 1; }
 
       # The a11y job's three assertions, on the pages this Worker serves. The budgets' first-load JS lines are measured
-      # from the pages (scripts/checks/lib/vinext-first-load.ts), and the Worker is weighed against its line (volleyball's is
-      # its own: its NCVA event files are read while the pages are prerendered and never bundled, src/store/club-season/ncva.ts).
+      # from the pages (scripts/checks/lib/vinext-first-load.ts), and the Worker is weighed against its line
+      # (volleyball's is its own: its NCVA event files are read while the pages are prerendered and never bundled,
+      # src/store/club-season/ncva.ts).
       - name: Assert the weight budgets
         if: matrix.checks
         run: pnpm assert:budgets --vinext
@@ -442,7 +443,8 @@ jobs:
       # response contract (the `serve: smoke` entry) and put through axe (the `serve: axe` entries; DESIGN §41.5): the
       # NCVA league's age group, round and team pages are only prerendered, so a Worker that rendered one on request, or
       # lost one, fails here. axe runs on every event here: these builds have no other server it runs on. Today's score
-      # view is `/` where home is Scores (the VAL's) and /schedule while volleyball's home is the club season (DESIGN §40).
+      # view is `/` where home is Scores (the VAL's) and /schedule while volleyball's home is the club season (DESIGN
+      # §40).
       - name: Install axe-core and Chromium
         if: matrix.serve == 'axe'
         uses: ./.github/actions/install-axe

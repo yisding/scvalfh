@@ -6,8 +6,8 @@
  * scripts/refresh/fetch-player-stats.ts can validate what it is about to write without importing what it
  * is about to overwrite.
  *
- * Player stats cover every registry team, the independents included, like the rosters they join to: slugs and team ids are
- * checked against the registry, and the file holds exactly one entry per team.
+ * Player stats cover every registry team, the independents included, like the rosters they join to: slugs and team ids
+ * are checked against the registry, and the file holds exactly one entry per team.
  *
  * Invariants:
  *   1. exactly one team per registry team, unique slugs, each with its registry id

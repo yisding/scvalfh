@@ -98,9 +98,9 @@ function playInWords(
 }
 
 /**
- * The team's outcome from its league's matched, final postseason pairings (src/store/season/postseason getLeaguePairings), or null:
- * no pairing of its league names it, its game is not final yet, or a level final carries no W flag. A play-in
- * outcome wins over a crossover one (a team plays only one of them).
+ * The team's outcome from its league's matched, final postseason pairings (src/store/season/postseason
+ * getLeaguePairings), or null: no pairing of its league names it, its game is not final yet, or a level final carries
+ * no W flag. A play-in outcome wins over a crossover one (a team plays only one of them).
  */
 export function ccsOutcomeFor(slug: TeamSlug, { pairings }: { pairings: readonly LeaguePairing[] }): CcsOutcome | null {
   let crossover: CcsOutcome | null = null;

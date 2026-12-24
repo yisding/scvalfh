@@ -1,7 +1,6 @@
 /**
- * The West Catholic Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`). Its
- * teams are src/catalog/teams/registry/basketball/wcal.ts. Added with the WBAL, the PAL and the SCCAL at the owner's request
- * (2026-11-21).
+ * The West Catholic Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=basketball`). Its teams are src/catalog/teams/registry/basketball/wcal.ts.
  *
  * Sources, all read 2026-11-21:
  *  - WCAL By-Laws Article II – Basketball ("Updated 2024-2025"), linked from wcalsports.org/governance/ as
@@ -35,7 +34,7 @@ export const WCAL_BASKETBALL_LEAGUE: LeagueConfig = {
     { label: 'WCAL standings', href: WCAL_STANDINGS },
   ],
   // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership.
-  // Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // Its scores cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['2327-wcal'], backfill: true },
   officialCodes: {},
   officialNames: {},

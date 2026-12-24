@@ -497,7 +497,7 @@ describe('leagues: assertLeagues invariants', () => {
   });
 });
 
-describe('leagues: SoCal invariants (DESIGN §24.5)', () => {
+describe('leagues: SoCal invariants', () => {
   it('reserves the region ids: no section, league or division may take one', () => {
     expectViolation(() => {
       const d = getDivision('valley') as { id: string };

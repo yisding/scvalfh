@@ -86,7 +86,9 @@ export function editionRoutes(edition: TournamentEdition): EditionRoutes {
   };
 }
 
-/** The routes of a live-family event's edition, by its key: 'festival', 'shootingstar', 'winterescape', 'nitq/brighton'. */
+/**
+ * The routes of a live-family event's edition, by its key: 'festival', 'shootingstar', 'winterescape', 'nitq/brighton'.
+ */
 export const festivalRoutes = (key: string): EditionRoutes => editionRoutes(editionOfFestivalKey(key));
 
 /** The routes of an announced event's edition, by its id: 'sunshine'. */

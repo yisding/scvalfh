@@ -1,6 +1,6 @@
 /**
- * The West Bay Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`). Its
- * teams are src/catalog/teams/registry/volleyball/wbal.ts. Added with the WCAL at the owner's request (2026-11-14).
+ * The West Bay Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`).
+ * Its teams are src/catalog/teams/registry/volleyball/wbal.ts.
  *
  * Sources, all read 2026-11-14:
  *  - WBAL By-Laws Article X – Volleyball, a Google Doc linked from hs.wbalsports.org/bylaws.html (BYLAWS below;

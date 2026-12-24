@@ -20,8 +20,9 @@
  * of theirs is another rule's). No moved route has an OG image of
  * its own (each takes the root card), so there is no image to redirect.
  *
- * Pure: it reads src/domain/tournaments/editions.ts alone (the archive's editions are passed in). Vercel allows 1,024 redirects in a config;
- * tests/domain/tournaments/tournaments-redirects.test.ts counts next.config.ts' total and fails well before that.
+ * Pure: it reads src/domain/tournaments/editions.ts alone (the archive's editions are passed in). Vercel allows 1,024
+ * redirects in a config; tests/domain/tournaments/tournaments-redirects.test.ts counts next.config.ts' total and fails
+ * well before that.
  */
 
 import { TOURNAMENTS_PATH, TOURNAMENT_EDITIONS, archiveAddress, editionOfFestivalKey, type TournamentEdition } from './editions';

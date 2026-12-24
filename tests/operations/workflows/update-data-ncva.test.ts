@@ -1,7 +1,8 @@
 /**
  * The NCVA league refresh (update-data-ncva.yml): two fixed lines a day, its own concurrency group, the default branch
  * only, a date guard after the league's last night, and the steps' own shell. The scripts it runs have tests of their
- * own beside this folder: ncva-refresh, ncva-push and ncva-refresh-issue; the fetch itself is tests/scripts/fetch-ncva.test.ts.
+ * own beside this folder: ncva-refresh, ncva-push and ncva-refresh-issue; the fetch itself is
+ * tests/scripts/fetch-ncva.test.ts.
  */
 import { readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
@@ -67,7 +68,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect(event.event_dates.at(-1)).toBe('2027-05-23');
     const runs = working('2027-05-22T00:00:00Z', '2027-05-26T00:00:00Z');
     expect(runs).toEqual(['2027-05-22T07:20', '2027-05-22T13:20', '2027-05-23T07:20', '2027-05-23T13:20', '2027-05-24T07:20']);
-    // 07:20 UTC on May 24 is 00:20 PDT: the night read of May 23, Pacific. GitHub starts a run late: still read hours late.
+    // 07:20 UTC on May 24 is 00:20 PDT: the night read of May 23, Pacific. GitHub starts a run late: still read hours
+    // late.
     expect(window('2027-05-24T07:20:00Z')).toMatchObject({ status: 0, inWindow: 'true' });
     expect(window('2027-05-24T11:59:59Z')).toMatchObject({ status: 0, inWindow: 'true' });
     expect(window('2027-05-24T12:00:00Z')).toMatchObject({ status: 0, inWindow: 'false' });
@@ -83,7 +85,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect(all).toHaveLength(2 * 163 + 1);
   });
 
-  it('says on every run past the window that it read nothing and that the registry and the date must be turned over (review M2)', () => {
+  it('says on every run past the window that it read nothing and that the registry and the date must be turned over', () => {
     const past = window('2027-12-01T07:20:00Z');
     expect(past.stdout.split('\n').filter((l) => l.startsWith('::'))).toEqual([
       expect.stringMatching(/^::warning title=NCVA league window passed::2027-12-01T07:20:00Z is not before 2027-05-24T12:00:00Z: nothing is read\. .*src\/domain\/club-season\/ncva-events\.ts.*NCVA_READ_BEFORE/),
@@ -106,8 +108,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect(stepBody(yml, 'Summary')).toContain(PUSH);
     expect(stepBody(yml, 'NCVA refresh issue')).toContain('GATE: ${{ steps.refresh.outputs.gate }}');
     expect(stepBody(yml, 'Push')).toContain('STATE: ${{ steps.refresh.outputs.state }}');
-    // The issue hears the gate on the withdrawal alone and the push's gate after a rebase too (second review, 5), and
-    // the push the withdrawal alone's files and counts (second review, 1).
+    // The issue hears the gate on the withdrawal alone and the push's gate after a rebase too, and
+    // the push the withdrawal alone's files and counts.
     for (const step of ['NCVA refresh issue', 'Summary']) {
       expect(stepBody(yml, step), step).toContain('WGATE: ${{ steps.refresh.outputs.wgate }}');
       expect(stepBody(yml, step), step).toContain('REGATE: ${{ steps.push.outputs.gate }}');
@@ -116,7 +118,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect(stepBody(yml, 'Push')).toContain('WCHANGE: ${{ steps.refresh.outputs.wchange }}');
   });
 
-  it('names the repository in every step that runs gh (second review, 10)', () => {
+  it('names the repository in every step that runs gh', () => {
     // What a step runs: its block, or its one-line `run:`, without comments.
     const command = (name: string) => uncommented(runBlock(stepBody(yml, name)) || (/^\s*run: (.+)$/m.exec(stepBody(yml, name))?.[1] ?? ''));
     const ghSteps = steps.filter((name) => /(^|[\s;(|&])gh /m.test(command(name)) || /ncva-refresh-issue\.sh/.test(command(name)));
@@ -144,7 +146,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
 
   it('holds the least permissions it needs, and needs no secret but the default token', () => {
     expect(yml).toMatch(/^permissions:\n {2}contents: write\n {2}issues: write\n\n/m);
-    // The window job reads the clock and needs no token (review M4); no other job or step widens the workflow's.
+    // The window job reads the clock and needs no token; no other job or step widens the workflow's.
     expect([...yml.matchAll(/^\s*permissions:.*$/gm)].map((m) => m[0].trim())).toEqual(['permissions:', 'permissions: {}']);
     expect(yml.slice(yml.indexOf('\n  window:\n'), yml.indexOf('\n  refresh:\n'))).toMatch(/^ {4}permissions: \{\}$/m);
     expect(code).not.toMatch(/\bsecrets\./);
@@ -192,8 +194,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect(final({ STATE: 'written', COMMIT: 'failure' })).toMatchObject({ status: 1, out: expect.stringContaining('the commit failed') });
     expect(final({ ISSUE: 'failure' })).toMatchObject({ status: 1, out: expect.stringContaining('the issue could not be written') });
     // The timeouts: ONE bound for each part of the gate, set once on the job, so the gate before the commit and
-    // the gate after a rebase run under the same bounds; the scripts' own defaults are the same numbers; each step holds
-    // what it runs, and the job holds every step.
+    // the gate after a rebase run under the same bounds; the scripts' own defaults are the same numbers; each step
+    // holds what it runs, and the job holds every step.
     const minutes = (s: string) => Number(/timeout-minutes: (\d+)/.exec(stepBody(yml, s))![1]);
     const job = yml.slice(yml.indexOf('\n  refresh:\n'), yml.indexOf('\n    steps:\n', yml.indexOf('\n  refresh:\n')));
     const jobBound = (v: string) => Number(new RegExp(`^ {6}${v}: (\\d+)m$`, 'm').exec(job)?.[1]);
@@ -208,14 +210,14 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect(gateScript).toContain(`build_timeout="\${BUILD_TIMEOUT:-${build}m}"`);
     for (const other of ['ncva-refresh.sh', 'ncva-push.sh']) expect(readFileSync(path.join(REPO, 'scripts', 'refresh', other), 'utf8'), other).not.toMatch(/SUITE_TIMEOUT:-|BUILD_TIMEOUT:-/);
     const fetchBound = Number(/FETCH_TIMEOUT: (\d+)m/.exec(stepBody(yml, 'Refresh the league'))![1]);
-    // Every bound is `timeout -k 30s`: half a minute more each. The refresh's worst case is the fetch and two gates (the
-    // whole read, then the withdrawal alone: second review, 1).
+    // Every bound is `timeout -k 30s`: half a minute more each. The refresh's worst case is the fetch and two gates
+    // (the whole read, then the withdrawal alone).
     const kill = 0.5;
     const gateWorst = suite + kill + build + kill;
     expect(minutes('Refresh the league')).toBeGreaterThan(fetchBound + kill + 2 * gateWorst);
     const refreshScript = uncommented(readFileSync(path.join(REPO, 'scripts', 'refresh', 'ncva-refresh.sh'), 'utf8'));
     expect([...refreshScript.matchAll(/^\s*run_gate /gm)]).toHaveLength(2);
-    // The push gates ONCE a run (second review, 6): one install, when the rebase changed the dependencies, and one gate.
+    // The push gates ONCE a run: one install, when the rebase changed the dependencies, and one gate.
     const pushScript = uncommented(readFileSync(path.join(REPO, 'scripts', 'refresh', 'ncva-push.sh'), 'utf8'));
     expect([...pushScript.matchAll(/ncva-gate\.sh/g)]).toHaveLength(1);
     expect(pushScript).toMatch(/if \[ "\$gated" = true \]; then/);
@@ -262,7 +264,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     );
   });
 
-  it('dates the commit by the league day: the night read after daylight time starts is still the day it follows (second review, 8)', () => {
+  it('dates the commit by the league day: the night read after daylight time starts is still the day it follows', () => {
     const step = stepBody(yml, 'Commit the data that changed');
     // The day comes from the instant the window job judged (its output `now`), through env, never this step's clock.
     expect(yml).toMatch(/^ {6}now: \$\{\{ steps\.check\.outputs\.now \}\}$/m);

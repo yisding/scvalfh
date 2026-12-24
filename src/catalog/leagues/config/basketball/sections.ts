@@ -2,7 +2,7 @@
  * The basketball build's sections and CCS block (src/catalog/leagues/config/sections.ts picks these when
  * `SCVAL_SPORT=basketball`). Two sections in one region: the CCS, whose every league the build covers (SCVAL, BVAL, the
  * WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL) with its independents, and the San Francisco Section,
- * whose one league is the AAA (added 2026-12-07).
+ * whose one league is the AAA.
  *
  * Sources (read 2026-11-10):
  *  - CCS_PLAYOFF_CALENDAR, the CCS 2026-27 Playoff Calendar ("Updated 5/28/26"): boys and girls basketball entry
@@ -14,7 +14,8 @@
  *    with each round's site ("D1-D5 1st Round & Open Game #1 at Home Sites", "D1-D5 Semifinals at Home Sites",
  *    "Open Finals at Neutral Sites", "D1-D5 Finals at Neutral Sites").
  *  - SCVAL Basketball By-Laws Article VI §2: SCVAL's automatic berths (De Anza 1-3, El Camino 1).
- *  - BVAL Basketball By-Laws §10.2: BVAL's (Mt. Hamilton 1-3, the Santa Teresa, Almaden Valley and West Valley champions).
+ *  - BVAL Basketball By-Laws §10.2: BVAL's (Mt. Hamilton 1-3, the Santa Teresa, Almaden Valley and West Valley
+ *    champions).
  *  - Read 2026-11-21: WCAL By-Laws Article II §12.A (the round robin's winner is the league's #1 seed; no WCAL
  *    document gives a count, so one is marked), WBAL By-Laws Article I §108.2 (first and second), PAL Basketball
  *    Bylaws §10.3 (Bay 1-3, Ocean 1) and SCCAL Article XXXII §E.2-3 (the champion, and the SCCAL tournament's winner).
@@ -48,9 +49,10 @@ export const BASKETBALL_SECTIONS = [
     outsideTournament: null,
   },
   {
-    // The San Francisco Section (the AAA/CIF San Francisco City Section), added with its one league, the AAA (owner
-    // request, 2026-12-07). It holds its own championship, the AAA's playoffs (src/catalog/leagues/config/sfs-sources.ts), and
-    // sends its teams on to CIF NorCal, not to the CCS. Its season ends with the boys final, Thu Feb 25 at Kezar Pavilion; CIF NorCal is not covered.
+    // The San Francisco Section (the AAA/CIF San Francisco City Section): its one league is the AAA. It holds its own
+    // championship, the AAA's playoffs (src/catalog/leagues/config/sfs-sources.ts), and sends its teams on to CIF
+    // NorCal, not to the CCS. Its season ends with the boys final, Thu Feb 25 at Kezar Pavilion; CIF NorCal is not
+    // covered.
     id: 'sfs', name: 'San Francisco Section', shortName: 'SFS', briefLabel: 'San Francisco Section', region: 'norcal',
     maxprepsSectionId: SFS_MAXPREPS_SECTION_ID,
     holdsChampionship: true,

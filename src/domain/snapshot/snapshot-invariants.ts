@@ -1,7 +1,7 @@
 /**
- * The snapshot-level invariants (checkAgainstConfig): every id, count and cross-reference in a
- * snapshot checked against the config and the team registry, each failure a named issue with a path.
- * SnapshotSchema is the shapes (src/domain/snapshot/snapshot-schema.ts) refined by these checks.
+ * What a snapshot must hold beyond its shape (`checkAgainstConfig`): every id, count and cross-reference checked
+ * against the config and the team registry, each failure an issue with a path. ./snapshot-schema.ts refines its shapes
+ * by it.
  */
 
 import { z } from 'zod';
@@ -38,7 +38,7 @@ function allowedStages(leagueId: string): ReadonlySet<TiebreakStage> {
   return out;
 }
 
-/** The snapshot against the configuration: the ten numbered checks below. */
+/** The snapshot against the configuration: the numbered checks below. */
 function checkAgainstConfig(s: z.infer<typeof SnapshotObject>, ctx: Ctx): void {
   // 1. teams = the registry, as sets AND in order; slug and abbr unique.
   const ids = s.teams.map((t) => t.id);
@@ -150,7 +150,8 @@ function checkAgainstConfig(s: z.infer<typeof SnapshotObject>, ctx: Ctx): void {
     // 'SO' only between two teams of a section that decides a level varsity game by shootout (SectionConfig.
     // shootout: the Northern Section's 1 v 1s, the San Diego Section's shootout, which covers games between its
     // conferences too), or in a game that must have a winner (a postseason game; a sport with no ties:
-    // src/domain/postseason/tied-final.ts); without a tally, a level score flagged W/L. Keyed on the section, as src/ingest/sources/maxpreps/games.ts is.
+    // src/domain/postseason/tied-final.ts); without a tally, a level score flagged W/L. Keyed on the section, as
+    // src/ingest/sources/maxpreps/games.ts is.
     if (g.decider === 'SO') {
       const home = g.home.slug ? getTeamBySlug(g.home.slug) : undefined;
       const away = g.away.slug ? getTeamBySlug(g.away.slug) : undefined;
@@ -190,8 +191,8 @@ function checkAgainstConfig(s: z.infer<typeof SnapshotObject>, ctx: Ctx): void {
     if (g.provenance.backfill && g.provenance.scores !== 'sblive') {
       issue(ctx, ['games', i, 'provenance', 'scores'], 'a backfilled game must carry sblive scores');
     }
-    // The San Diego Section's bracket sheet (src/ingest/crosscheck/sds-sheet-results.ts): a sheet score always says how it
-    // got there and links the sheet, and a `cifsds:` game is a sheet game MaxPreps has no contest for.
+    // The San Diego Section's bracket sheet (src/ingest/crosscheck/sds-sheet-results.ts): a sheet score always says how
+    // it got there and links the sheet, and a `cifsds:` game is a sheet game MaxPreps has no contest for.
     if ((g.provenance.scores === 'cifsds-sheet') !== (g.provenance.sectionSheet !== undefined)) {
       issue(ctx, ['games', i, 'provenance', 'sectionSheet'], 'a cifsds-sheet score needs its sectionSheet record, and only it has one');
     }
@@ -303,7 +304,8 @@ function checkAgainstConfig(s: z.infer<typeof SnapshotObject>, ctx: Ctx): void {
     if (!getTeamBySlug(r.slug)) issue(ctx, ['crossCheck', i, 'slug'], `unknown slug ${r.slug}`);
   });
 
-  // 10. superseded si.com games, San Diego bracket sheet games and added games (the fixture ledger’s listings, src/domain/corrections/, `official:`).
+  // 10. superseded si.com games, San Diego bracket sheet games and added games (the fixture ledger’s listings,
+  //     src/domain/corrections/, `official:`).
   for (const [from, to] of Object.entries(s.supersededGames)) {
     if (!SBLIVE_ID_RE.test(from) && !CIFSDS_ID_RE.test(from) && !OFFICIAL_ID_RE.test(from)) {
       issue(ctx, ['supersededGames', from], 'a superseded key must be sblive:<digits>, cifsds:<away>-at-<home> or official:<date>-<away>-at-<home>');
@@ -312,11 +314,11 @@ function checkAgainstConfig(s: z.infer<typeof SnapshotObject>, ctx: Ctx): void {
     if (!contestIds.has(to)) issue(ctx, ['supersededGames', from], `superseding contest ${to} is not in games`);
   }
 
-  // 11. game URLs (src/domain/games/game-urls.ts): each slug one game's, and an alias neither a slug in use (the redirect would
-  // hide that game's page) nor two games'. A game with no slug is not refused here: src/domain/snapshot/snapshot-load.ts
-  // names it (a file from before slugs, or a game a load step added), and the pipeline names every game it
-  // assembles (src/ingest/pipeline/steps/assemble-step.ts gameUrlsOf); scripts/checks/lib/prerender/expected-families.ts fails a build
-  // whose site has one.
+  // 11. game URLs (src/domain/games/game-urls.ts): each slug one game's, and an alias neither a slug in use (the
+  //     redirect would hide that game's page) nor two games'. A game with no slug is not refused here:
+  //     src/domain/snapshot/snapshot-load.ts names it (a file from before slugs, or a game a load step added), and the
+  //     pipeline names every game it assembles (src/ingest/pipeline/steps/assemble-step.ts gameUrlsOf);
+  //     scripts/checks/lib/prerender/expected-families.ts fails a build whose site has one.
   const slugs = new Map<string, number>();
   s.games.forEach((g, i) => {
     if (g.slug === undefined) return;

@@ -13,11 +13,12 @@ import type { BudgetReport } from './report';
 
 /** Which pages of the build each kind is, and its line. */
 const LEAGUE_PAGES = [
-  // A page per age group holding every round would be 3.7 × schedule for the 14s: the reason a round has its own (§41.2).
+  // A page per age group holding every round would be 3.7 × schedule for the 14s: the reason a round has its own
+  // (§41.2).
   { what: '/club-season/<season>/<key>/<age group>', pattern: /^club-season\/[^/]+\/(?!day\/)[^/]+\/[^/]+\.html$/, times: 0.4 },
   { what: '/club-season/<season>/<key>/<age group>/<round>', pattern: /^club-season\/[^/]+\/[^/]+\/[^/]+\/[^/]+\.html$/, times: 0.7 },
-  // 95,594 B, 88 % of the line: thin. A heavier day (more local teams, a second event) needs the line looked at, and the
-  // page cannot be cut without dropping matches a family looks for (§41.7).
+  // 95,594 B, 88 % of the line: thin. A heavier day (more local teams, a second event) needs the line looked at, and
+  // the page cannot be cut without dropping matches a family looks for (§41.7).
   { what: '/club-season/<season>/day/<date>', pattern: /^club-season\/[^/]+\/day\/[^/]+\.html$/, times: 0.9 },
   // A hidden card for each of the 422 teams.
   { what: '/club-season/your-teams', pattern: /^club-season\/your-teams\.html$/, times: 0.5 },

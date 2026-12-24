@@ -1,8 +1,8 @@
-# The boys basketball site's data refresh (SCVAL_SPORT=basketball): twice a day, after soccer's (a quad day's varsity game
-# tips at 7:45 PM), in the months of the basketball window (src/catalog/leagues/config/basketball/sections.ts: Nov 1 to
-# Mar 11, Pacific), which the scripts themselves hold. The job is update-data-sport.yml's; this file holds what is this
-# sport's own: its crons, its manual input, the group and what it tells the job. The reasoning, and what a red run leaves:
-# docs/operations/refreshes.md, "The sport refreshes".
+# The boys basketball site's data refresh (SCVAL_SPORT=basketball): twice a day, after soccer's (a quad day's varsity
+# game tips at 7:45 PM), in the months of the basketball window (src/catalog/leagues/config/basketball/sections.ts: Nov
+# 1 to Mar 11, Pacific), which the scripts themselves hold. The job is update-data-sport.yml's; this file holds what is
+# this sport's own: its crons, its manual input, the group and what it tells the job. The reasoning, and what a red run
+# leaves: docs/operations/refreshes.md, "The sport refreshes".
 
 name: update-data-basketball
 

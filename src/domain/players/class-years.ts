@@ -1,7 +1,7 @@
 /**
- * Grades and graduating classes: the class a grade means in a season, and whether a class year a page states agrees with
- * a roster row. One rule for a player's recruiting pages (src/domain/players/row-profiles.ts), her club ties and her
- * commitment (src/domain/players/roster-join.ts).
+ * Grades and graduating classes: the class a grade means in a season, and whether a class year a page states agrees
+ * with a roster row. One rule for a player's recruiting pages (src/domain/players/row-profiles.ts), her club ties and
+ * her commitment (src/domain/players/roster-join.ts).
  */
 
 /** Grades 9 to 12 as MaxPreps prints them. */

@@ -1,4 +1,7 @@
-/** The Metro Conference (San Diego Section): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/**
+ * The Metro Conference (San Diego Section): its LeagueConfig. docs/LEAGUE-RULES.md, "The San Diego Section", has its
+ * rules in words.
+ */
 
 import { SDS_LEAGUE_PLAY_LAST, SDS_LINKS, sdsKeyDates, sdsOfficial, sdsPhases, sdsPostseason, sdsRules } from './sds';
 import { SDS_FIELD_HOCKEY_URL } from '../sections';

@@ -1,8 +1,8 @@
 /**
- * Writes data/volleyball/club-player-index.json (src/store/clubs/club-player-index.ts is its contract and its reader) from
- * the registry `pnpm build-players` has just built: each club person (a player of a club's league roster on no school's
- * list, src/ingest/player-registry/club-people.ts) with something to show, by the rows of hers a roster lists today. Internal: run by
- * the build script only, so the registry's modules never reach a page.
+ * Writes data/volleyball/club-player-index.json (src/store/clubs/club-player-index.ts is its contract and its reader)
+ * from the registry `pnpm build-players` has just built: each club person (a player of a club's league roster on no
+ * school's list, src/ingest/player-registry/club-people.ts) with something to show, by the rows of hers a roster lists
+ * today. Internal: run by the build script only, so the registry's modules never reach a page.
  */
 
 import { primaryFirst, type AccountsFile } from '../../domain/players/accounts-schema';
@@ -15,6 +15,8 @@ import { nameKey } from '../../domain/names/name-compare';
 import type { PlayersFile } from './registry-schema';
 import type { SportId } from '../../catalog/sports/current';
 
+// Written into the file word for word: a path in a note is the path when the file's format was set, and stays, since a
+// changed note is a changed file.
 export const CLUB_PLAYER_INDEX_NOTES = [
   'What a club team\'s season page shows of a club person (a player of a club\'s league roster on no school\'s list of this site; lib/players/club-people.ts): her high school as her own pages give it (data/volleyball/club-people.json), the college her own page says she has committed to, her class as her pages give it (data/players.json `classOf`), and her own recruiting pages (data/player-accounts.json). Written by pnpm build-players from the registry; never edited by hand.',
   '`rows` finds her by a league roster\'s address and her name\'s nameKey on it. A person with nothing to show is not listed.',

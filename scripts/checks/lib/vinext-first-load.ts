@@ -1,8 +1,8 @@
 /**
  * First-load JS of a vinext page, the counterpart of `firstLoadUncompressedJsBytes` in Next's
- * .next/diagnostics/route-bundle-stats.json (scripts/checks/assert-budgets.ts `--vinext`): the uncompressed bytes of every
- * script the prerendered page loads before it is interactive. That is each `/_next/static/….js` the page names in a
- * `<script src>` or a `<link rel="modulepreload">`, and every chunk those import statically (`import "./x.js"`,
+ * .next/diagnostics/route-bundle-stats.json (scripts/checks/assert-budgets.ts `--vinext`): the uncompressed bytes of
+ * every script the prerendered page loads before it is interactive. That is each `/_next/static/….js` the page names in
+ * a `<script src>` or a `<link rel="modulepreload">`, and every chunk those import statically (`import "./x.js"`,
  * `from "./x.js"`), each counted once. A dynamic `import("./x.js")` is loaded on demand, so it is not followed, as
  * Next does not count one either.
  */
@@ -11,9 +11,9 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 /**
- * The Node target's client output (`pnpm build:vinext`), then the Worker's Static Assets (`pnpm build:cloudflare`). Both
- * builds empty `dist/` first and the Worker build moves its client output out of it, so `dist/client` exists only when
- * the last build was the Node target's, the build that wrote the prerendered pages; `.cloudflare/output` is then a
+ * The Node target's client output (`pnpm build:vinext`), then the Worker's Static Assets (`pnpm build:cloudflare`).
+ * Both builds empty `dist/` first and the Worker build moves its client output out of it, so `dist/client` exists only
+ * when the last build was the Node target's, the build that wrote the prerendered pages; `.cloudflare/output` is then a
  * leftover of an earlier Worker build, whose chunk names may differ, and is read only when `dist/client` is absent.
  */
 const CANDIDATES = ['dist/client', '.cloudflare/output/v0/workers/default/assets'];

@@ -1,5 +1,6 @@
 /**
- * src/ingest/crosscheck/sblive-crosscheck.ts — MaxPreps ↔ si.com score reconciliation (DATA-SOURCES §5.2, owner decision D2).
+ * src/ingest/crosscheck/sblive-crosscheck.ts — MaxPreps ↔ si.com score reconciliation (DATA-SOURCES §5.2, owner
+ * decision D2).
  *
  * The rules under test, in the order they matter:
  *   1. reconcile never writes a si.com score onto a game: publishing one is src/ingest/crosscheck/backfill.ts's job

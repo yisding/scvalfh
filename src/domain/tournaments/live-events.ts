@@ -6,9 +6,10 @@
  * - `shootingstar`: Performance Sport Events' Shooting Star Thanksgiving 2026 (Glen Allen and Midlothian, Va.,
  *   Nov 27-29), short address /shootingstar.
  * - `nitq`: USA Field Hockey's National Indoor Tournament Qualifiers, 2026-27: fourteen regional sites, Dec 12 to Jan
- *   18, each its own tournament (src/domain/tournaments/nitq-season.ts). The season hub's short address is /nitq; each site's
- *   pages are the family's, at its own edition's address, with this entry's facts and the site's own base, place and tournament (nitqSiteEvent).
- *   DESIGN §49. Read from TourneyMachine's HTML pages: its JSON feed is closed (`source`).
+ *   18, each its own tournament (src/domain/tournaments/nitq-season.ts). The season hub's short address is /nitq; each
+ *   site's pages are the family's, at its own edition's address, with this entry's facts and the site's own base, place
+ *   and tournament (nitqSiteEvent). DESIGN §49. Read from TourneyMachine's HTML pages: its JSON feed is closed
+ *   (`source`).
  * - `winterescape`: the NFHCA Winter Escape Showcase at the Boombah Sports Complex, Sanford, Fla. (Jan 15-17, 2027),
  *   run by the NFHCA with Performance Sport Events, short address /winterescape (DESIGN §54). Read from the
  *   HTML pages, as the NITQ is.
@@ -19,8 +20,8 @@
  * the rest) redirect there.
  *
  * Pure and import-free apart from that registry (itself pure), so the normalizer (src/ingest/sources/), the loader
- * (src/store/tournaments/), the scripts and the pages all read the same facts. Everything here is a fact about the event, not about one fetch: the data lives in
- * data/field-hockey/<dataName>.json.
+ * (src/store/tournaments/), the scripts and the pages all read the same facts. Everything here is a fact about the
+ * event, not about one fetch: the data lives in data/field-hockey/<dataName>.json.
  */
 
 import { NITQ_SITE_EDITION, editionOfFestivalKey, editionPath, nitqSeasonEdition } from './editions';
@@ -31,7 +32,10 @@ export type FestivalEventId = (typeof FESTIVAL_EVENT_IDS)[number];
 
 export interface FestivalEventInfo {
   id: FestivalEventId;
-  /** An NITQ site's slug (src/domain/tournaments/nitq-season.ts) when these are a site's facts; absent for an event's own. */
+  /**
+   * An NITQ site's slug (src/domain/tournaments/nitq-season.ts) when these are a site's facts; absent for an event's
+   * own.
+   */
   site?: string;
   /** The pages' URL base, the edition's address in src/domain/tournaments/editions.ts: '/tournaments/festival/2026'. */
   base: string;
@@ -63,8 +67,9 @@ export interface FestivalEventInfo {
    */
   statedGameMinutes: number | null;
   /**
-   * How long after its start a slot's games are taken to be over, for the refresh schedule (src/domain/tournaments/event-crons.ts)
-   * and the "Up next" cut: the stated length, or, with none, the hour between the event's slots less five minutes.
+   * How long after its start a slot's games are taken to be over, for the refresh schedule
+   * (src/domain/tournaments/event-crons.ts) and the "Up next" cut: the stated length, or, with none, the hour between
+   * the event's slots less five minutes.
    */
   scheduleGameMinutes: number;
   /**
@@ -99,13 +104,14 @@ export interface FestivalEventInfo {
    */
   siteNames: Readonly<Record<string, string>>;
   /**
-   * How a pool table's level teams are told apart where the pages decide what is still tied (src/site/features/tournaments/event/model/pools.ts
-   * tieAt): 'usafh', USA Field Hockey's regulations D.2 (points, wins, goal difference, goals for,
-   * then head-to-head and a shoot-out the feed lacks); 'shootingstar', the club packet's "Tie breaker criteria"
-   * (points, head-to-head, goal difference counting at most 8 goals a game, goals allowed, then the goal difference
-   * against the next team, repeated down the pool, then co-champions); 'points', points alone, for an event whose
-   * organizer states no tiebreak order (the Winter Escape's club packet has none): teams level on points share a rank,
-   * so a placement side their place feeds is open until TourneyMachine names the team.
+   * How a pool table's level teams are told apart where the pages decide what is still tied
+   * (src/site/features/tournaments/event/model/pools.ts tieAt): 'usafh', USA Field Hockey's regulations D.2 (points,
+   * wins, goal difference, goals for, then head-to-head and a shoot-out the feed lacks); 'shootingstar', the club
+   * packet's "Tie breaker criteria" (points, head-to-head, goal difference counting at most 8 goals a game, goals
+   * allowed, then the goal difference against the next team, repeated down the pool, then co-champions); 'points',
+   * points alone, for an event whose organizer states no tiebreak order (the Winter Escape's club packet has none):
+   * teams level on points share a rank, so a placement side their place feeds is open until TourneyMachine names the
+   * team.
    */
   tiebreak: 'usafh' | 'shootingstar' | 'points';
   /** The organizer's rules document, when it has one the pages cite. */
@@ -113,10 +119,10 @@ export interface FestivalEventInfo {
   /** The home page notice's kicker meta: 'Naples, Fla. · Nov 26–28'. */
   noticeMeta: string;
   /**
-   * Where scripts/refresh/fetch-festival.ts reads the event: 'feed', TourneyMachine's JSON (`TournamentResults.aspx`); 'pages',
-   * its public HTML pages (the tournament page and each division's), for an event whose JSON answers a 302 to an error
-   * page from the start (the NITQ's, 2026-12-18; DATA-SOURCES §1.16d). The pages carry no venue coordinates and no live
-   * state: a game is final once it has a score.
+   * Where scripts/refresh/fetch-festival.ts reads the event: 'feed', TourneyMachine's JSON (`TournamentResults.aspx`);
+   * 'pages', its public HTML pages (the tournament page and each division's), for an event whose JSON answers a 302 to
+   * an error page from the start (the NITQ's, 2026-12-18; DATA-SOURCES §1.16d). The pages carry no venue coordinates
+   * and no live state: a game is final once it has a score.
    */
   source: 'feed' | 'pages';
   /** The venue as the organizer's pages give it, for a 'pages' event (the feed's ComplexDictionary otherwise). */
@@ -136,19 +142,23 @@ export interface FestivalEventInfo {
    * nothing of it (the Winter Escape's club packet), so the row shows the level score and names no way it is settled.
    */
   placementTie: 'shoot-out' | 'unstated';
-  /** A game's length in words where the organizer states it otherwise than as whole minutes; overrides statedGameMinutes. */
+  /**
+   * A game's length in words where the organizer states it otherwise than as whole minutes; overrides
+   * statedGameMinutes.
+   */
   statedGameWords: string | null;
   /**
    * UTC hours the refresh's cron lines leave out (src/domain/tournaments/event-crons.ts festivalCrons): hours another
    * workflow keeps to itself. The NITQ's 8 AM ET games end at 8:27, so its first runs would fall in 13 UTC, the NCVA
-   * refresh's morning hour (update-data-ncva.yml: "clear … of every other workflow's cron hours"); its 9:09 run reads them.
+   * refresh's morning hour (update-data-ncva.yml: "clear … of every other workflow's cron hours"); its 9:09 run reads
+   * them.
    */
   cronClearHoursUtc: readonly number[];
   /**
    * How a team goes on from this event, for an event that is a qualifier (the NITQ's; null elsewhere): `perDivision`
    * teams of each age group go to the NIT, each pool's winner and the winner of each 2nd v 3rd crossover, the rule
-   * USA Field Hockey's own lists bear out (src/site/features/tournaments/event/qualify-view.ts, DESIGN §49.7). `listUrl` is its page of
-   * the teams qualified so far.
+   * USA Field Hockey's own lists bear out (src/site/features/tournaments/event/qualify-view.ts, DESIGN §49.7).
+   * `listUrl` is its page of the teams qualified so far.
    */
   qualifying: { perDivision: number; listUrl: string } | null;
 }

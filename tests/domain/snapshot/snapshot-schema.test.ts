@@ -43,7 +43,7 @@ function oneVOneGame(over: Partial<Game> = {}): Game {
   return { ...g, home: { ...g.home, result: 'W' }, away: { ...g.away, result: 'L' }, decider: 'SO', ...over };
 }
 
-/** A si.com-only game as D2 rule 2 publishes it. */
+/** A si.com-only game as rule 2 of DATA-SOURCES §5.2 publishes it. */
 function sbliveGame(over: Partial<Game> = {}): Game {
   const g = game({ home: 'carmel', away: 'salinas', hs: 2, as: 1, date: '2026-09-23' });
   return {
@@ -587,8 +587,8 @@ describe('snapshotContentHash', () => {
   });
 });
 
-// The budgets were raised deliberately for the Southern California amendment (DESIGN §24.7): a
-// change to them is a decision, so it is pinned here, with the labels printed from the constants.
+// A change to the budgets is a decision (DESIGN §24.6), so they are pinned here, with the labels printed from the
+// constants.
 // tests/refresh/snapshot-file.test.ts holds the committed field hockey file to them.
 describe('the snapshot budgets', () => {
   it('are 3.2 MB (warn 2.4 MB) and 280 source rows', () => {

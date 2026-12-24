@@ -1,7 +1,7 @@
 /**
  * Two groups of tiebreak stages, and how many places an unbracketed tournament takes: what both the check of the config
- * (src/catalog/leagues/assert-leagues.ts) and the rules that read it need. Takes no league table, so the check can use it
- * before the table is let out.
+ * (src/catalog/leagues/assert-leagues.ts) and the rules that read it need. Takes no league table, so the check can use
+ * it before the table is let out.
  */
 
 import type { DivisionId } from '../../model/ids';

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Print a text file as a Markdown code block that the text itself cannot close, for a GitHub issue's body or a run's
-# summary (scripts/refresh/roster-check-issue.sh, .github/workflows/update-club-rosters-volleyball.yml). The weekly roster check's
-# reports carry team and player names from a public site, and a name holding a run of backticks would end a fixed ``` fence
-# and turn the rest of the report into Markdown:
+# summary (scripts/refresh/roster-check-issue.sh, .github/workflows/update-club-rosters-volleyball.yml). The weekly
+# roster check's reports carry team and player names from a public site, and a name holding a run of backticks would end
+# a fixed ``` fence and turn the rest of the report into Markdown:
 #
 #   scripts/refresh/fenced-block.sh <file> [max bytes] [what to say when the file is missing or empty]
 #
-#   - the fence is one backtick longer than the longest run of backticks in the text (three at least: CommonMark closes a
-#     fence only with a run at least as long as the opening one);
+#   - the fence is one backtick longer than the longest run of backticks in the text (three at least: CommonMark closes
+#     a fence only with a run at least as long as the opening one);
 #   - control characters are stripped, all but newline and tab (C0, DEL, and C1 as UTF-8 encodes them);
 #   - with a max, the whole block (both fences and the cut notice included) is at or under that many bytes: the text is
 #     cut on a line boundary (never inside a character), and the cut is said inside the block: "(cut: N more lines; see
@@ -46,7 +46,8 @@ cat "$text" > "$body"
 [ -z "$(tail -c 1 "$body")" ] || echo >> "$body"
 upper="$(fence_for "$body")"
 if [ "$max" -gt 0 ] && [ $(( $(wc -c < "$body") + 2 * (${#upper} + 1) )) -gt "$max" ]; then
-  # The fence of the whole text is the longest the kept part can need (a cut only drops lines); 64 bytes hold the notice.
+  # The fence of the whole text is the longest the kept part can need (a cut only drops lines); 64 bytes hold the
+  # notice.
   budget=$(( max - 2 * (${#upper} + 1) - 64 ))
   [ "$budget" -ge 0 ] || budget=0
   LC_ALL=C awk -v max="$budget" '

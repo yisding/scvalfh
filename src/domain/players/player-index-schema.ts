@@ -9,10 +9,10 @@
  * (`accounts`: platform, URL, sports and class year), and this sport's JV round of looking for them
  * (`jvResearch`).
  *
- * Which row a person is on is not here: data/<sport>/team-rosters.json (src/domain/players/team-rosters-schema.ts) names
- * every roster line by the person's id, so a page finds her row there. This file once carried that bridge (a
- * row of MaxPreps' by its per-season athlete id, a school's list by a name → the person), before the rosters
- * themselves were built from the registry.
+ * Which row a person is on is not here: data/<sport>/team-rosters.json (src/domain/players/team-rosters-schema.ts)
+ * names every roster line by the person's id, so a page finds her row there. This file once carried that bridge (a row
+ * of MaxPreps' by its per-season athlete id, a school's list by a name → the person), before the rosters themselves
+ * were built from the registry.
  *
  * It also names the people something is filed under whose every row of this season no source lists any more
  * (`gone`), so their club ties and commitment are reported as roster drift and not silently dropped.
@@ -33,13 +33,13 @@ export const IndexAccountSchema = z.tuple([z.string().min(1), httpsUrl, z.array(
 export type IndexAccountTuple = z.infer<typeof IndexAccountSchema>;
 
 /**
- * A person's index pages without the ones a row does not show (owner decision 2026-12-15: "we only want to display
- * one recruiting page per site. But keep the other ones in our data"): a page is left out when an earlier page on its
- * platform shows her in a sport it shows her in too. The index lists her primary page first of its platform
- * (accounts-schema.ts primaryFirst), so of several pages on a platform in a sport the primary is the one kept, and a
- * page that shares any of its sports with the primary goes with the others. A page whose sports are not given covers
- * every sport. A MaxPreps career page is the exception: each is kept, since a row shows only the page of its own
- * career (src/domain/players/row-profiles.ts pagesForRow), so a person with two careers shows each on its own rows.
+ * A person's index pages without the ones a row does not show: a row shows one page per platform and sport, and the
+ * data keeps the others. A page is left out when an earlier page on its platform shows her in a sport it shows her in
+ * too. The index lists her primary page first of its platform (accounts-schema.ts primaryFirst), so of several pages on
+ * a platform in a sport the primary is the one kept, and a page that shares any of its sports with the primary goes
+ * with the others. A page whose sports are not given covers every sport. A MaxPreps career page is the exception: each
+ * is kept, since a row shows only the page of its own career (src/domain/players/row-profiles.ts pagesForRow), so a
+ * person with two careers shows each on its own rows.
  */
 export function oneEachSite<T extends Pick<IndexAccountTuple, 0 | 2>>(pages: readonly T[]): T[] {
   const kept: T[] = [];

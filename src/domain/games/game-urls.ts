@@ -103,8 +103,8 @@ export interface GameUrlHistory {
   superseded?: Readonly<Record<string, string>>;
   /**
    * Slugs no game may newly take, though one that has such a slug keeps it: what this run's schedule-only games
-   * (src/domain/results/fixture-games.ts, not among `games`) are called. Such a game takes the first free slug after the
-   * stored games, so a feed game of the same day and pair that turns up beside one gets the `-2`, and the page
+   * (src/domain/results/fixture-games.ts, not among `games`) are called. Such a game takes the first free slug after
+   * the stored games, so a feed game of the same day and pair that turns up beside one gets the `-2`, and the page
    * already at the plain slug stays where it is.
    */
   leaveFree?: Iterable<string>;
@@ -126,8 +126,8 @@ export interface GameUrlHistory {
 /**
  * The segments a contest id was published at before slugs: its legacy param, and for an `official:` id that param
  * without its prefix as well. proxy.ts sends an `official-…` it has no table entry for to exactly that segment
- * (src/store/redirects/games.ts), which is the slug of a game at the home side's school; where the game's slug differs (a
- * neutral site says `vs`), this makes it an alias, so the old URL still arrives.
+ * (src/store/redirects/games.ts), which is the slug of a game at the home side's school; where the game's slug differs
+ * (a neutral site says `vs`), this makes it an alias, so the old URL still arrives.
  */
 function legacySegments(contestId: string): string[] {
   const param = gameIdToParam(contestId);
@@ -232,7 +232,8 @@ export function withLegacyGameUrls<T extends UrlGame>(games: readonly T[], super
   const named = games.filter((g) => g.slug !== undefined);
   const taken = new Set<string>();
   for (const g of named) for (const segment of [g.slug!, ...(g.aliases ?? [])]) taken.add(segment);
-  // Clear of the named games' slugs AND aliases: an alias of theirs cannot be taken back here (they are left as they are).
+  // Clear of the named games' slugs AND aliases: an alias of theirs cannot be taken back here (they are left as they
+  // are).
   const slugs = assignGameSlugs(unnamed, () => undefined, taken);
   const located = withGameAliases(
     unnamed.map((g) => ({ ...g, slug: slugs.get(g.contestId)! })),
@@ -252,8 +253,8 @@ export function needsGameUrls(raw: unknown): boolean {
 /**
  * That file with its game URLs (withLegacyGameUrls, over its `games` and `supersededGames`). `playoffs.games` holds
  * some of the same games again (src/store/postseason/ccs-bracket.ts), so each of those is replaced by the game as it is
- * now. src/domain/snapshot/snapshot-load.ts applies this to every file it reads, and src/store/redirects/games.ts to the file
- * proxy.ts bundles; the next pipeline run stores the result.
+ * now. src/domain/snapshot/snapshot-load.ts applies this to every file it reads, and src/store/redirects/games.ts to
+ * the file proxy.ts bundles; the next pipeline run stores the result.
  */
 export function addGameUrls(raw: unknown): unknown {
   const file = raw as { games: UrlGame[]; supersededGames?: Record<string, string>; playoffs?: { games?: UrlGame[] } };

@@ -1,10 +1,11 @@
 /**
  * Every page load axe checks, in both themes and at both widths, as jobs for pool.mjs:
  *  - each route (routes.mjs), and /teams with "mar" typed into its finder: the filtered list and the live region;
- *  - the followed teams' pages, with a team in storage: its card or block must be rendered, so axe sees it as well as the
- *    empty state;
- *  - today's scores once per remembered league. axe skips `display:none` subtrees, so each league's blocks and each region
- *    are checked only in their own run, and each run asserts the stamp the head script puts on `<html>` before paint.
+ *  - the followed teams' pages, with a team in storage: its card or block must be rendered, so axe sees it as well as
+ *    the empty state;
+ *  - today's scores once per remembered league. axe skips `display:none` subtrees, so each league's blocks and each
+ *    region are checked only in their own run, and each run asserts the stamp the head script puts on `<html>` before
+ *    paint.
  */
 import { CLUB_FOLLOW, FEST_PATH, STAR_PATH } from './routes.mjs';
 import { FIELD_HOCKEY, LEAGUES, PIN, PIN_LEAGUE, SCORE_VIEW, regionStampOf } from './build.mjs';
@@ -14,7 +15,9 @@ import { inSample } from './pool.mjs';
 /** A San Diego Section team the /teams lift probe searches for under the default region. */
 const SOCAL_QUERY = 'la jolla';
 
-/** `route` opened in `context`, or in a context of its own when `context` holds the settings of one; closed after `run`. */
+/**
+ * `route` opened in `context`, or in a context of its own when `context` holds the settings of one; closed after `run`.
+ */
 async function onPage(context, route, log, run) {
   const page = await open(context, route, log);
   if (!page) return;
@@ -39,9 +42,9 @@ function finderJob(context, tag) {
 }
 
 /**
- * /teams with a SoCal team typed under the default (NorCal) region: while the finder searches, app/globals.css lifts the
- * region (`[data-teams-page]:has(search[data-searching]) #team-list [data-region-scope]`), so the tile its live region
- * announces is rendered, not display:none.
+ * /teams with a SoCal team typed under the default (NorCal) region: while the finder searches, app/globals.css lifts
+ * the region (`[data-teams-page]:has(search[data-searching]) #team-list [data-region-scope]`), so the tile its live
+ * region announces is rendered, not display:none.
  */
 function liftedFinderJob(context, tag) {
   const label = `/teams (typed "${SOCAL_QUERY}") ${tag}`;
@@ -91,9 +94,9 @@ function tournamentFollowJob({ path, team, key, attribute }, theme, width, tag) 
 const firstTeam = (dynamic, path) => dynamic.find((p) => p.startsWith(`${path}/teams/`))?.slice(`${path}/teams/`.length) ?? null;
 
 /**
- * The volleyball build's pages with one followed club team (DESIGN §41.8), each by the block its generated CSS reveals: the
- * hub's link, the card on the followed teams' page and on the day page, and the day page's "Teams you follow", where the
- * team's name is starred in the day's rows too.
+ * The volleyball build's pages with one followed club team (DESIGN §41.8), each by the block its generated CSS reveals:
+ * the hub's link, the card on the followed teams' page and on the day page, and the day page's "Teams you follow",
+ * where the team's name is starred in the day's rows too.
  */
 const CLUB_FOLLOW_VIEWS = CLUB_FOLLOW
   ? [['/club-season', 'data-club-yours'], ['/club-season/your-teams', 'data-club-card'], [CLUB_FOLLOW.day, 'data-club-card'], [CLUB_FOLLOW.day, 'data-club-yours']]
@@ -125,10 +128,10 @@ function clubFollowJob([path, hook], theme, width, tag) {
 }
 
 /**
- * What a reader may have stored, and the stamp each must produce. 'city' is always among field hockey's leagues, so a SoCal
- * league runs whatever snapshot the tree holds. The pin and region runs (DESIGN §24.3) are field hockey's: a pin alone,
- * whose league the head script derives; the SoCal first visit; and a stored region against a pin of the other region, where
- * the pin is kept and no league comes from it. No league at all is the plain page, one of the routes.
+ * What a reader may have stored, and the stamp each must produce. 'city' is always among field hockey's leagues, so a
+ * SoCal league runs whatever snapshot the tree holds. The pin and region runs (DESIGN §24.3) are field hockey's: a pin
+ * alone, whose league the head script derives; the SoCal first visit; and a stored region against a pin of the other
+ * region, where the pin is kept and no league comes from it. No league at all is the plain page, one of the routes.
  */
 const STORED = [
   ...[...new Set([...LEAGUES, ...(FIELD_HOCKEY ? ['city'] : [])])].map((id) => ({
@@ -172,8 +175,8 @@ function storedJob(run, theme, width, tag) {
 }
 
 /**
- * The jobs, in the order they print, and the contexts to close once they have run. The routes of one theme and width share
- * a context: none of them writes storage, and the shared HTTP cache saves fetching the CSS and JS again.
+ * The jobs, in the order they print, and the contexts to close once they have run. The routes of one theme and width
+ * share a context: none of them writes storage, and the shared HTTP cache saves fetching the CSS and JS again.
  */
 export async function pageLoads({ fixed, dynamic }) {
   const routes = [...fixed, ...dynamic];

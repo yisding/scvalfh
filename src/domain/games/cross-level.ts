@@ -18,16 +18,16 @@
  * is not a school, and it is not the same team from one game to the next. This module is how the site says so:
  *
  *   - its name is words, not a school's ("Non-varsity team", "Non-JV team"), wherever the game is read
- *     (`withCrossLevelNames`, applied as src/store/season/snapshot.ts and src/store/levels/jv.ts load the games), so no list, title or card
- *     prints MaxPreps' placeholder as if it were a school;
+ *     (`withCrossLevelNames`, applied as src/store/season/snapshot.ts and src/store/levels/jv.ts load the games), so no
+ *     list, title or card prints MaxPreps' placeholder as if it were a school;
  *   - the line under its name on a scoreboard says MaxPreps does not name it (CROSS_LEVEL_SUB), and the game page
  *     says what the game is and what it counts for (`crossLevelNote`);
  *   - two such games are never one "season series": the placeholder is a different team each time.
  *
- * What it counts for needs no rule here: it is outside the registry, so it is never a league game (src/domain/games/classify.ts)
- * or a JV league game (src/domain/levels/jv-standings.ts, `outside-registry`), and the ratings count only games between two
- * registry teams (src/domain/ratings/ratings.ts). It stays in the school's overall record (varsity) or JV record (JV), as on
- * MaxPreps.
+ * What it counts for needs no rule here: it is outside the registry, so it is never a league game
+ * (src/domain/games/classify.ts) or a JV league game (src/domain/levels/jv-standings.ts, `outside-registry`), and the
+ * ratings count only games between two registry teams (src/domain/ratings/ratings.ts). It stays in the school's overall
+ * record (varsity) or JV record (JV), as on MaxPreps.
  *
  * "Tournament Opponent" (b6e1f3f8-…) is a different placeholder, a tournament slot whose opponent is not set, and is
  * not a game yet: src/catalog/leagues/config/data-quality.ts drops it as a ghost.

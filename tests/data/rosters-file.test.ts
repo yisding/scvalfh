@@ -1,9 +1,9 @@
 /**
- * data/field-hockey/rosters.json: the committed file validates (one entry per registry team, all nine leagues and the independents),
- * the read API serves it, and the script rebuilds every league that has captures from them. A
- * team no run has covered is status 'pending'; failures and `--leagues` scoping are per team.
- * What the script builds is held to the captures (tests/fixtures/maxpreps) and the file built from them
- * (tests/fixtures/rosters-from-captures.json), never to what the committed file holds today.
+ * data/field-hockey/rosters.json: the committed file validates (one entry per registry team, all nine leagues and the
+ * independents), the read API serves it, and the script rebuilds every league that has captures from them. A team no
+ * run has covered is status 'pending'; failures and `--leagues` scoping are per team. What the script builds is held to
+ * the captures (tests/fixtures/maxpreps) and the file built from them
+ * (tests/fixtures/maxpreps/rosters-from-captures.json), never to what the committed file holds today.
  */
 
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';

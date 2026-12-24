@@ -1,31 +1,21 @@
 /**
  * Every `<Link>` this site renders ONCE PER DATA ROW carries `prefetch={false}`.
  *
- * The reason is written out in src/site/shell/NavLink.tsx and src/site/ui/PinNote.tsx:
- * every route here is STATIC, and Next 16's default `auto` downloads a static route IN FULL — data
- * included — the moment the link enters the viewport
- * (node_modules/next/dist/docs/01-app/03-api-reference/02-components/link.md, "`prefetch`"). The
- * framework answer, `partialPrefetching`, needs `cacheComponents`, which this project keeps off
- * (BUILD-BRIEF), so the per-link prop is the only lever. A link that repeats per row multiplies the
- * whole thing: /standings carries sixteen team links, /schedule forty-nine day links, /history up to
- * thirty-two.
+ * Every route here is static, and Next's default downloads a static route in full, data included, the moment the link
+ * enters the viewport (node_modules/next/dist/docs/01-app/03-api-reference/02-components/link.md, "`prefetch`"). The
+ * framework's answer, `partialPrefetching`, needs `cacheComponents`, which this project keeps off, so the prop on each
+ * link is the only lever. A link in a row multiplies the cost: /schedule has one for every day of the season.
  *
- * It was fixed once for the row links and came straight back through the in-content lists — the
- * CCS-qualifying band under each standings table still pulled all sixteen team pages — so the rule
- * is asserted structurally rather than site by site: ANY `<Link>` inside a `.map()` callback must
- * carry the prop. That is the shape "one link per row" takes in this codebase, and it is what makes
- * a NEW list component fail here instead of on someone's phone bill.
+ * So any `<Link>` inside a `.map()` callback must carry the prop. That is the shape "one link per row" takes here, and
+ * asserting the shape makes a new list fail in this test instead of on someone's phone bill.
  *
- * A singleton link is deliberately NOT covered. One speculative payload for the one page a reader
- * is being pointed at is prefetching doing its job; the cost only appears when the link is a row.
+ * Two kinds of link are a row's without being in a `.map()`, so every link of their folders opts out too: those of the
+ * chrome (src/site/shell and src/site/layout are on every page) and those of the parts pages share (src/site/ui,
+ * src/site/shared and src/site/prefs), which a list renders once per row or per section. src/site/shell/NavLink.tsx has
+ * the measurement.
  *
- * Layout chrome is the other shape that opts out. The header, nav and footer (src/site/shell/RootShell.tsx) are
- * on every page, so a default link there is a speculative download on every page load: the
- * wordmark, the header's search link, every NavLink, the More sheet's rows, the stale notice and
- * the footer's index (Attribution and the LastUpdated it renders) all carry the prop (src/site/shell/NavLink.tsx has the measurement).
- * So do the shared primitives of components/ui, which a list renders once per row or per section.
- * The singleton exemption above covers in-page content only, where the call is the author's, and
- * most here opt out.
+ * A single link in a page's own content is left to its author: prefetching the one page a reader is pointed at is
+ * prefetching doing its job.
  */
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -128,14 +118,14 @@ const FILES = SITE_ROOTS.flatMap((r) => sources(path.join(ROOT, r)));
 
 describe('prefetch policy: a link that repeats per row never prefetches', () => {
   it('finds the Links to check at all', () => {
-    expect(FILES.length).toBeGreaterThan(40);
+    expect(FILES.length).toBeGreaterThan(290);
     const total = FILES.reduce((n, f) => {
       const src = readFileSync(f, 'utf8');
       return n + linkTags(src, blanked(src)).length;
     }, 0);
     // Guards the scanner itself: a regex that silently stopped matching would make every
     // assertion below vacuous.
-    expect(total).toBeGreaterThan(40);
+    expect(total).toBeGreaterThan(250);
   });
 
   it('puts prefetch={false} on every <Link> rendered inside a .map() callback', () => {
@@ -155,15 +145,12 @@ describe('prefetch policy: a link that repeats per row never prefetches', () => 
       }
     }
     // A scanner guard, not a target.
-    expect(checked).toBeGreaterThan(0);
+    expect(checked).toBeGreaterThan(100);
     expect(offenders).toEqual([]);
   });
 
-  // The `.map()` shape only catches a link written INLINE in a list. A per-row link that lives in its own component
-  // (`StretchedRowLink`, `SectionHeader`, `EmptyState`) is a row link all the same: the shared primitives of
-  // src/site/ui and shared/games are rendered once per row, per section or per group by whoever uses them, so every link
-  // there opts out, as every link of the chrome (shell, layout) does.
-  for (const dir of ['shell', 'layout', 'ui', 'shared/games']) {
+  // A per-row link in a component of its own (`GameRow`, `SectionHeader`) is out of the `.map()` check's sight.
+  for (const dir of ['shell', 'layout', 'ui', 'shared', 'prefs']) {
     it(`every <Link> in src/site/${dir} opts out, whatever its href`, () => {
       const offenders: string[] = [];
       let checked = 0;

@@ -1,18 +1,20 @@
 /**
- * Whatever is named after a season follows the sport's season object (src/catalog/sports/all-seasons.ts; README, "Rolling a
- * build to a new season"). A season's years are written once per sport, as the object's `year` and `archive`, and:
+ * Whatever is named after a season follows the sport's season object (src/catalog/sports/all-seasons.ts;
+ * docs/season-rollover.md). A season's years are written once per sport, as the object's `year` and `archive`, and:
  *
  * - a season-named file a page imports is a static import, whose name a bundler needs spelled out. Each one must be
- *   the name `seasonFileNames` computes, in one of the three modules that hold them, and data/<sport>/ must hold no
- *   other season's copy beside it;
+ *   the name `seasonFileNames` computes, in one of the modules that hold them (IMPORTERS below), and data/<sport>/ must
+ *   hold no other season's copy beside it;
  * - an NCVA event file (`ncva-<key>-<season>.json`, the volleyball build's) is the one season-named kind that is read,
- *   not imported (src/store/club-season/ncva.ts reads it at build time, by the name `seasonFileNames` computes from the registry):
- *   no module imports one or writes its name out, and data/<sport>/ holds the computed names and no other (a current
- *   event's file may not be written yet: the fetch writes none before its public flag first turns on);
+ *   not imported (src/store/club-season/ncva.ts reads it at build time, by the name
+ *   src/domain/club-season/ncva-event-files.ts computes): no module imports one or writes its name out, and
+ *   data/<sport>/ holds the computed names and no other (a current event's file may be absent: the fetch writes none
+ *   before its public flag first turns on);
  * - a league's transcribed schedule is `officialSchedulePath`'s, in the league's config and in the script that writes
  *   it, never a path with the year written out;
- * - the archive's address is src/catalog/sports/current-season.ts ARCHIVE_PATH, never written out in a page or a component. The gate scripts
- *   that cannot import it (a shell script, an .mjs) may write it, and must then write the archived season's.
+ * - the archive's address is src/catalog/sports/current-season.ts ARCHIVE_PATH, never written out in a page or a
+ *   component. The gate scripts that cannot import it (a shell script, an .mjs) may write it, and must then write the
+ *   archived season's.
  *
  * So after a season object changes, this file fails at each place that still names the old season.
  */
@@ -40,7 +42,7 @@ const SOURCES: ReadonlyArray<{ file: string; text: string }> = ALL_ROOTS.flatMap
 /** The source without comments, so a file named in a comment is not read as code. */
 const code = (text: string): string => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
 
-/** The modules that import the season-named files, each a leaf of src/store/bundled/ holding one of the four. */
+/** The modules that import the season-named files, each a leaf of src/store/bundled/ that holds one kind. */
 const IMPORTERS = [
   'src/store/bundled/ccs-bracket.ts', 'src/store/bundled/history-brackets.ts',
   'src/store/bundled/history.ts', 'src/store/bundled/sds-brackets.ts',
@@ -79,7 +81,7 @@ describe('season-named files the pages import', () => {
     const ncvaEvents = sport === 'volleyball' ? ncvaEventFileNames() : [];
     const kinds = /^(ccs-bracket|sds-brackets|history|history-brackets|ncva-[a-z]+(?:-[a-z]+)*)-\d{4}(?:-\d{2})?\.json$/;
     const present = readdirSync(path.join(REPO, 'data', sport)).filter((f) => kinds.test(f)).sort();
-    // A current NCVA event's file may wait for its flag (src/domain/club-season/ncva-events.ts ncvaFileMayBeAbsent); every other is there.
+    // A current NCVA event's file may wait for its flag (src/domain/club-season/ncva-events.ts ncvaFileMayBeAbsent).
     const mayWait = new Set(
       sport === 'volleyball' ? NCVA_EVENTS.filter(ncvaFileMayBeAbsent).map((e) => ncvaFileName(e.key, seasonSpan(sport))) : [],
     );

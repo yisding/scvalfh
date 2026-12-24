@@ -21,7 +21,9 @@ import { settleLevelFinals, stepClassify } from '../../support/list-steps';
 const CCS_TAG: PostseasonTag = { kind: 'ccs', leagueId: 'scval', via: 'maxpreps-bracket' };
 const MARKED = { home: 'W', away: 'L' } as const;
 
-/** The semifinal as src/ingest/sources/maxpreps/games.ts leaves it: REG, with the flags written up as a contradiction. */
+/**
+ * The semifinal as src/ingest/sources/maxpreps/games.ts leaves it: REG, with the flags written up as a contradiction.
+ */
 function semifinal(over: Partial<Game> = {}): Game {
   const g = game({
     home: 'saint-francis', away: 'mitty', hs: 1, as: 1, date: '2026-11-11', league: false,

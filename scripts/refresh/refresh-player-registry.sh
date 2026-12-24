@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
 # The refresh workflows' player-registry step (update-data-sport.yml, the job the soccer, basketball and volleyball
 # refreshes call): after this run's fetches changed a file the registry is built from, rebuild data/players.json (and
-# the files it writes with it, below) and hold it to tests/ingest/player-registry/players-registry.test.ts, as README asks after
-# `pnpm fetch-rosters`.
+# the files it writes with it, below) and hold it to tests/ingest/player-registry/players-registry.test.ts, as a person
+# does after `pnpm fetch-rosters` (docs/people/registry.md).
 #
 #   scripts/refresh/refresh-player-registry.sh <sport>
 #
 # The registry's inputs a refresh writes are the rosters (data/<sport>/rosters.json, jv-rosters.json and
 # freshman-rosters.json) and the player stats (data/<sport>/player-stats.json: a stat line names a player no roster
-# lists, and the build makes that player a registry record). It used to be rebuilt only when a roster changed, so a
-# stats refresh that added a player left the committed registry behind the committed stats until the next roster
-# change, and every check of main that builds the registry and compares was red meanwhile (basketball, 2026-12-20:
-# three players, tests/ingest/player-registry/club-people.test.ts). Now a change to either rebuilds it: the committed registry is the one
-# the committed rosters and stats build.
+# lists, and the build makes that player a registry record). A change to either rebuilds it, so the committed registry
+# is always the one the committed rosters and stats build. Rebuilt on a roster change alone, it falls behind the stats,
+# and every check of main that builds the registry and compares is red until the next roster change (basketball,
+# 2026-12-20, tests/ingest/player-registry/club-people.test.ts).
 #
 # A roster that moved on upstream can leave the hand-curated data/player-identity.json pointing at a MaxPreps career
 # no source lists any more (a coach re-entering a roster, 2026-11-21; Leland's duplicate rows, 2026-11-24). That is
@@ -37,23 +36,24 @@
 #
 #   scripts/refresh/refresh-player-registry.sh --files
 #
-# `--sync` is for scripts/refresh/restore-refused-files.sh, after the refresh gate put a group of this run's files back: it makes the
-# registry the one the rosters and stats now in the working tree build. With both as committed that is the committed
-# registry (restored, nothing built); otherwise it is rebuilt and held to tests/ingest/player-registry/players-registry.test.ts, which the
-# gate (tests/refresh) does not run: the registry step tested the one built over all of this run's files, not this
-# one. It exits 1 when the build or the test fails and reports nothing: the caller decides what that means.
+# `--sync` is for scripts/refresh/restore-refused-files.sh, after the refresh gate put a group of this run's files back:
+# it makes the registry the one the rosters and stats now in the working tree build. With both as committed that is the
+# committed registry (restored, nothing built); otherwise it is rebuilt and held to
+# tests/ingest/player-registry/players-registry.test.ts, which the gate (tests/refresh) does not run: the registry step
+# tested the one built over all of this run's files, not this one. It exits 1 when the build or the test fails and
+# reports nothing: the caller decides what that means.
 #
 #   scripts/refresh/refresh-player-registry.sh --sync <sport>
 #
 # The files filed by person (data/player-accounts.json, data/commitments.json, each sport's clubs.json and
 # data/volleyball/club-people.json) are hand-curated
 # research, but a rebuild rewrites them mechanically: an id the registry retired (two records found to be one person)
-# becomes the id that stayed, and a record's `name` follows the person's official spelling (src/ingest/player-registry/registry-rekey.ts
-# rekeyRecords, rekeyAccounts); a record whose id stayed with a teammate when a wrong join was undone follows its name
-# to the player it was found for (`playerOfRecord`). That used to fail this step and hold back every roster of the sport until a person committed it by
-# hand (soccer 2026-12-01: one name's corrected spelling, "Viviana" -> "Vivianna" Pena, held back all 123 teams'
-# rosters). The owner wants refreshes never blocked (2026-12-01), so the re-keyed files are now committed with the
-# rosters and the registry, and a warning annotation names them for a person to look over.
+# becomes the id that stayed, and a record's `name` follows the person's official spelling (registry-rekey.ts and
+# rekey-accounts.ts in src/ingest/player-registry/); a record whose id stayed with a teammate when a wrong join was
+# undone follows its name to the player it was found for (`playerOfRecord`). The re-keyed files are committed with the
+# rosters and the registry, and a warning annotation names them for a person to look over: waiting for a person instead
+# once held back all 123 teams' rosters over one corrected spelling (soccer, 2026-12-01), and the owner wants no refresh
+# blocked.
 #
 # Writes to $GITHUB_OUTPUT: rosters_held=true / stats_held=true for a group put back, and settled=true as its last
 # word on every exit of its own (0 or 1). A step that never wrote it was killed (its timeout) with the registry in
@@ -147,7 +147,8 @@ reset_registry() {
 }
 
 # Build the registry over the working tree and hold it to its tests. On failure, $reason says why in the words the
-# annotation gives: "pnpm build-players failed … : <the build's line>" or "tests/ingest/player-registry/players-registry.test.ts failed …".
+# annotation gives: "pnpm build-players failed … : <the build's line>" or
+# "tests/ingest/player-registry/players-registry.test.ts failed …".
 log="$(mktemp)"
 reason=""
 rebuild() {
@@ -200,9 +201,9 @@ if [ "$both" != true ]; then
   exit 1
 fi
 
-# Both changed: find the one group the registry is refused over, as scripts/refresh/restore-refused-files.sh does for the gate. First
-# without this run's rosters (the stats alone), then without its stats (the rosters alone); the first that rebuilds
-# is kept, with the registry built over it.
+# Both changed: find the one group the registry is refused over, as scripts/refresh/restore-refused-files.sh does for
+# the gate. First without this run's rosters (the stats alone), then without its stats (the rosters alone); the first
+# that rebuilds is kept, with the registry built over it.
 keep="$(mktemp -d)"
 for f in "${rosters[@]}" "$stats"; do
   mkdir -p "$keep/$(dirname "$f")"

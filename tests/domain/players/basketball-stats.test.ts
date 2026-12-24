@@ -1,5 +1,5 @@
 /**
- * Basketball's player stats, roster words and leader boards (SCVAL_SPORT=basketball; docs/MULTI-SPORT.md):
+ * Basketball's player stats, roster words and leader boards (SCVAL_SPORT=basketball; docs/sports/basketball.md):
  * the stat model in the sport definition, MaxPreps' basketball stat sheets through the same parsers and the
  * same fetch script field hockey uses, and the tables and boards built from them.
  *
@@ -25,7 +25,9 @@ import { perGameRate, shootingPercent } from '../../../src/domain/players/stat-r
 import { oneDecimal } from '../../../src/site/shared/players/stat-table';
 
 const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'basketball');
-/** The contest id of the box score capture and of the fixture snapshot's one game (tests/fixtures/basketball/README.md). */
+/**
+ * The contest id of the box score capture and of the fixture snapshot's one game (tests/fixtures/basketball/README.md).
+ */
 const PLACEHOLDER = '00000000-0000-4000-8000-00000000b0c5';
 const PALO_ALTO_ID = 'a38a628c-c65f-487f-a65e-7264b6804ce0';
 const capture = (name: string) => JSON.parse(readFileSync(path.join(FIXTURES, name), 'utf8')) as unknown;

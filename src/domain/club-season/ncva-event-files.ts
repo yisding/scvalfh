@@ -1,7 +1,7 @@
 /**
- * Where each registered NCVA event's file is: `data/volleyball/ncva-<key>-<season>.json`, its season worked out from the
- * build's own (src/catalog/sports/all-seasons.ts), so rolling the build to a new season rolls the names. The files are read
- * at build time by these names and never imported; src/store/build-file.ts says why.
+ * Where each registered NCVA event's file is: `data/volleyball/ncva-<key>-<season>.json`, its season worked out from
+ * the build's own (src/catalog/sports/all-seasons.ts), so rolling the build to a new season rolls the names. The files
+ * are read at build time by these names and never imported; src/store/build-file.ts says why.
  */
 
 import { archiveSeason, seasonSpan } from '../../catalog/sports/all-seasons';

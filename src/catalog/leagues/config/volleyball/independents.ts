@@ -1,8 +1,8 @@
 /**
- * The CCS independents, girls volleyball 2026 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`): its LeagueConfig, a group of
- * schools in no league, as the basketball build's (src/catalog/leagues/config/basketball/independents.ts). Its teams are
- * src/catalog/teams/registry/volleyball/independents.ts. Added at the owner's request (2026-12-13), with the PAL, the SCCAL, the
- * PCAL, the PSAL and the AAA.
+ * The CCS independents, girls volleyball 2026 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`): its
+ * LeagueConfig, a group of schools in no league, as the basketball build's
+ * (src/catalog/leagues/config/basketball/independents.ts). Its teams are
+ * src/catalog/teams/registry/volleyball/independents.ts.
  *
  * Sources, read 2026-12-13:
  *  - The CCS's "League Placement and Classification by Sport 2026-27" ("Updated: 9/29/2026"; sha256 f8e7c635…;
@@ -75,8 +75,8 @@ export const CCS_INDEPENDENTS_VOLLEYBALL: LeagueConfig = {
   ],
   rules: {
     points: { win: 1, tie: 0, loss: 0 }, orderBy: 'win-pct', orderScope: 'site', gamesWord: 'league',
-    // Every match between two of the nine counts (src/domain/games/classify.ts 'membership'); tournament (2) and postseason (4)
-    // rows never do.
+    // Every match between two of the nine counts (src/domain/games/classify.ts 'membership'); tournament (2) and
+    // postseason (4) rows never do.
     classification: 'membership', excludeContestTypes: [2, 4],
     postseasonFrom: null, leagueGameOverrides: [],
     matcher: 'two-phase',

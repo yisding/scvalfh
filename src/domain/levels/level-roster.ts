@@ -1,7 +1,7 @@
 /**
  * A squad below varsity as a team page lists it: whose list it is, the page a reader opens to see the same list, its
- * players, and what the other source's list has. The JV (src/store/levels/jv-rosters.ts, which says which list is shown)
- * and the freshman level (src/store/levels/freshman-rosters.ts) read theirs through it.
+ * players, and what the other source's list has. The JV (src/store/levels/jv-rosters.ts, which says which list is
+ * shown) and the freshman level (src/store/levels/freshman-rosters.ts) read theirs through it.
  */
 
 import type { TeamSlug } from '../../model/ids';
@@ -28,7 +28,9 @@ export interface JvRoster {
    * those on the varsity or JV roster).
    */
   onVarsity: number;
-  /** 'curated' when a person chose the list shown (rosters-enrichment.json `listOfRecord`), not the fuller-list rule. */
+  /**
+   * 'curated' when a person chose the list shown (rosters-enrichment.json `listOfRecord`), not the fuller-list rule.
+   */
   chosenBy: 'rule' | 'curated';
   /** The other source's list, when it names a JV player: how many it lists, less the varsity ones. */
   other: { source: JvRosterSource; sourceLabel: string | null; url: string | null; count: number } | null;
@@ -42,7 +44,9 @@ const sourceOf = (l: RosterList): JvRosterSource => (l.source === 'maxpreps' ? '
 
 const labelOf = (l: RosterList): string | null => (l.source === 'maxpreps' ? 'MaxPreps' : l.url === null ? null : hostOf(l.url));
 
-/** A school's squad as its page lists it, less the players on the squads above; null when no source lists its players. */
+/**
+ * A school's squad as its page lists it, less the players on the squads above; null when no source lists its players.
+ */
 export function squadRoster(slug: TeamSlug, squad: TeamSquad | undefined, level: 'JV' | 'freshman'): JvRoster | null {
   if (!squad || squad.record === null) return null;
   const [shown, ...rest] = squad.lists;

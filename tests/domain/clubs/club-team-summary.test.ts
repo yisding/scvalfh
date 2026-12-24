@@ -1,6 +1,6 @@
 /**
- * The summary above a school's roster footnote (src/domain/clubs/club-team-summary.ts; docs/design/club-season-plan.md,
- * item 7): pure, on made-up rows, so the rule holds for any build that feeds it its own teams.
+ * The summary above a school's roster footnote (src/domain/clubs/club-team-summary.ts): pure, on made-up rows, so the
+ * rule holds for any build that feeds it its own teams.
  */
 import { describe, expect, it } from 'vitest';
 

@@ -1,7 +1,7 @@
 /**
- * The links between the sport sites (src/catalog/sports/sites.ts, src/catalog/schools/other-sports.ts): the footer names every
- * other sport's site, and a team page links the same school's page on exactly the other sites whose registry holds
- * it, by that registry's slug.
+ * The links between the sport sites (src/catalog/sports/sites.ts, src/catalog/schools/other-sports.ts): the footer
+ * names every other sport's site, and a team page links the same school's page on exactly the other sites whose
+ * registry holds it, by that registry's slug.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

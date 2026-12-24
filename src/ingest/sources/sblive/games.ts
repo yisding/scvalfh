@@ -152,7 +152,7 @@ export function parseTeamGamesPage(html: string, url = sbliveTeamGamesUrl(''), w
 /**
  * Parse the statewide `?date=` scoreboard. Its `gameTeams[]` carry a name, a score and a logo URL
  * but no webPath and no isHome, which is exactly why the cross-check joins on an UNORDERED pair and
- * why identity comes from the logo URL's si.com team or school id (DATA-SOURCES §5.2).
+ * why identity comes from the logo URL's si.com team or school id (DATA-SOURCES §5.3).
  */
 export function parseScoresPage(html: string, url = sbliveScoresUrl(''), warn?: SbliveParseWarn): SbliveGame[] {
   return parseScoresDay(html, url, warn).games;

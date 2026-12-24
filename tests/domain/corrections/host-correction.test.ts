@@ -1,6 +1,6 @@
 /**
- * The fixture ledger’s hosts (src/domain/corrections/host-correction.ts): a contest played at the school MaxPreps lists as
- * the visitor has its sides swapped, in the pipeline and in the snapshot loader, with MaxPreps' host kept.
+ * The fixture ledger’s hosts (src/domain/corrections/host-correction.ts): a contest played at the school MaxPreps lists
+ * as the visitor has its sides swapped, in the pipeline and in the snapshot loader, with MaxPreps' host kept.
  */
 
 import { describe, expect, it } from 'vitest';

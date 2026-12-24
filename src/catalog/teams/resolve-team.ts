@@ -1,6 +1,6 @@
 /**
- * From a source's spelling to the team: any name, alias, slug or GUID across all leagues (`resolveTeam`), a token of one
- * league's own schedule document (`resolveOfficialName`), and the schools such a document lists that field no team.
+ * From a source's spelling to the team: any name, alias, slug or GUID across all leagues (`resolveTeam`), a token of
+ * one league's own schedule document (`resolveOfficialName`), and the schools such a document lists that field no team.
  */
 
 import type { LeagueId } from '../../model/ids';

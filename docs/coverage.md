@@ -80,65 +80,61 @@ Association, MaxPreps or Sports Illustrated. See "Attribution and legal posture"
 | Metro — Metro Conference | SoCal | SDS | Metro Mesa (5), Metro South Bay (4) | 9 |
 | LA — LA independents | SoCal | SS | one table (5): Bonita, Chaminade, Glendora, Harvard-Westlake, Thousand Oaks | 5 |
 
-102 teams in all, 49 in Northern California and 53 in Southern California, in nine leagues and one
-group of independents. The North County Conference's short name is "North" (owner decision,
-2026-10-06: "North County" made its chip too wide); where the short name would stand alone as a
-control's target or a sentence's subject it reads "North County" (`standaloneName`), so it never reads
-as a direction ("Jump to North County ↓"). The LA independents are not a league: five
-Los Angeles-area Southern Section schools in no field hockey league, grouped by this site (short name "LA",
-`independents: true` in `src/catalog/leagues/config/field-hockey/independents.ts`; the id and URL stay `independents`). Glendora, Harvard-Westlake and Thousand Oaks are each the
-only field hockey team in their all-sports league on MaxPreps (the Palomares League, League B and the
-Marmonte League); Bonita and Chaminade sit in MaxPreps' and si.com's Sunset tables, but MaxPreps marks
-none of their games against the five Orange County Sunset teams as a league game and both play every
-other independent home and away, so they are independents here (owner decision, 2026-10-06). The group
-has a table of its members' games against each other (`classification: 'membership'`, ordered by this
-site's 3-1-0 points; no ladder or postseason), and every count of leagues names it apart ("nine
-leagues and five independents", never "ten leagues"). PCAL, MCAL, EAL and the
-Sunset are single-division leagues, so the site shows no division picker and no division label for
-them. A San Diego conference is a league here and the Section's leagues are its divisions (the
-Section's 2026-27 League Alignment; the division names are ours). Every league fact (ids, MaxPreps
-ids, rules, tiebreak chains with their citations, postseason ladders, official sources,
-data-quality lists) lives in `src/catalog/leagues/config/`: one file per league, named as its registry file, beside
-`sections.ts` (the regions, the sections and the CCS block), `sds.ts` (what the San Diego leagues share),
-`data-quality.ts` and `shape.ts` (the types). What this site records of a single game (a row that is no game,
-another day or host than MaxPreps has, a result from a better source, a game no feed lists) is one fixture in
-`src/domain/corrections/`, the fixture ledger, with the sources' rows that are that game (docs/DATA-SOURCES.md §4.1). `src/catalog/leagues/leagues.ts` assembles them into `LEAGUES` and holds the
-lookups (`getLeague`, `regionOf`, …) and `assertLeagues()`; the
-teams live in `src/catalog/teams/registry/field-hockey/{scval,bval,pcal,mcal,eal,sunset,city,north-county,metro,independents}.ts`, assembled
-by `src/catalog/teams/teams.ts`. A registry file lists a league's teams as short entries (the school's slug, the division, and what
-is the team's own in that sport: its si.com team, an abbreviation or aliases that differ); what is the school's
-(MaxPreps id, names, mascot, city, colors, MaxPreps path, si.com school id, VNN site, campus address) is written once,
-in `src/catalog/schools/table/` (one file per section; `src/catalog/teams/registry/seed.ts` `teamSeeds` joins the two, and
-`tests/catalog/teams/school-table.test.ts` holds them together). To add a team for a school the table has, add one entry to the
-sport's registry file; for a new school, add its record to its section's table file first. The CCS holds a 16-team championship fed by SCVAL (7 berths), BVAL (4), PCAL (2)
-and three at-large berths; the NCS holds no field hockey championship, so MCAL's own six-team
-tournament is its postseason; the Northern Section's EAL postseason is the Super Regional (Oct
-30-31, the top six qualify, no format published; the NFHS Network lists its games at Pleasant Valley,
-Chico on Sat Oct 31), which the site draws as a bracket from the day's game schedule (`#eal-bracket` on
-/playoffs: the first round, semifinals and final, then the third- and fifth-place games; no seed is printed). The
-Sunset and the LA independents share one postseason, the Tournament of Champions (Oct 22-29), which the
-Los Angeles Field Hockey Association runs because the Southern Section holds no field hockey championship;
-the San Diego Section playoffs (Nov 2-14, Open 8,
-Division I 12, Division II 12) are placed by the Section from its power rankings, a designated league
-champion is guaranteed at least a play-in, and the site states that rule and never projects a seed; the
-owner transcribed the Section's published brackets into `data/field-hockey/sds-brackets-2026.json` on 2026-11-03, and the
-site draws them (see [Postseason bracket files](operations/curated-files.md#postseason-bracket-files)).
-The 2025-26 history covers SCVAL (official PDFs) and BVAL (official
-Google Sheet and all-league documents); PCAL, MCAL, EAL, the Sunset, City, North County and Metro are
-marked unavailable on the page, with the reason (we found no official 2025-26 final standings: PCAL's
-site stops at 2024-25, MCAL posts none of its own, the EAL posts none, no Sunset document exists that we
-could find, and the San Diego Section's power rankings are not league standings), and nothing
-third-party is shown in their place; the independents' card says they played as independents in
-2025-26 too (MaxPreps' 2025-26 Palomares, League B and Marmonte tables each list one field hockey
-team), so there was no table to publish. MCAL's card links the league's
-official 2025 all-league team without reproducing it. The page opens, before any league, on the 2025 section
-playoff brackets with every result: the CCS's two divisions (from the CCS's own bracket pages and its field hockey
-history) in NorCal, and the San Diego Section's Open, Division I and Division II (from the Section's bracket
-sheet and Record Book) and the 2025 Tournament of Champions in SoCal (`#toc`: Harvard-Westlake 4-0 Newport Harbor
-in the final; no bracket or seeds were published, so the bracket is assembled from the Harvard-Westlake Chronicle
-and MaxPreps' 2025-26 schedules, prints no seed, and is laid out as `/playoffs` lays out the 2026 event, the
-third-place game a card under the final), so the SoCal half has last season's results even though no SoCal league
-published standings. Rosters and player stats cover all 102 teams.
+102 teams in all, 49 in Northern California and 53 in Southern California, in nine leagues and one group of
+independents. The North County Conference's short name is "North" (owner decision, 2026-10-06: "North County" made its
+chip too wide); where the short name would stand alone as a control's target or a sentence's subject it reads "North
+County" (`standaloneName`), so it never reads as a direction ("Jump to North County ↓"). The LA independents are not a
+league: five Los Angeles-area Southern Section schools in no field hockey league, grouped by this site (short name "LA",
+`independents: true` in `src/catalog/leagues/config/field-hockey/independents.ts`; the id and URL stay `independents`).
+Glendora, Harvard-Westlake and Thousand Oaks are each the only field hockey team in their all-sports league on MaxPreps
+(the Palomares League, League B and the Marmonte League); Bonita and Chaminade sit in MaxPreps' and si.com's Sunset
+tables, but MaxPreps marks none of their games against the five Orange County Sunset teams as a league game and both
+play every other independent home and away, so they are independents here (owner decision, 2026-10-06). The group has a
+table of its members' games against each other (`classification: 'membership'`, ordered by this site's 3-1-0 points; no
+ladder or postseason), and every count of leagues names it apart ("nine leagues and five independents", never "ten
+leagues"). PCAL, MCAL, EAL and the Sunset are single-division leagues, so the site shows no division picker and no
+division label for them. A San Diego conference is a league here and the Section's leagues are its divisions (the
+Section's 2026-27 League Alignment; the division names are ours). Every league fact (ids, MaxPreps ids, rules, tiebreak
+chains with their citations, postseason ladders, official sources, data-quality lists) lives in
+`src/catalog/leagues/config/`: one file per league, named as its registry file, beside `sections.ts` (the regions, the
+sections and the CCS block), `sds.ts` (what the San Diego leagues share), `data-quality.ts` and `shape.ts` (the types).
+What this site records of a single game (a row that is no game, another day or host than MaxPreps has, a result from a
+better source, a game no feed lists) is one fixture in `src/domain/corrections/`, the fixture ledger, with the sources'
+rows that are that game (docs/DATA-SOURCES.md §4.1). `src/catalog/leagues/leagues.ts` holds `LEAGUES`, this build's
+leagues, and the lookups (`getLeague`, `regionOf`, …), and `assertLeagues()` (`src/catalog/leagues/assert-leagues.ts`)
+checks the config as it loads; the teams live in
+`src/catalog/teams/registry/field-hockey/{scval,bval,pcal,mcal,eal,sunset,city,north-county,metro,independents}.ts`,
+assembled by `src/catalog/teams/teams.ts`. A registry file lists a league's teams as short entries (the school's slug,
+the division, and what is the team's own in that sport: its si.com team, an abbreviation or aliases that differ); what
+is the school's (MaxPreps id, names, mascot, city, colors, MaxPreps path, si.com school id, VNN site, campus address) is
+written once, in `src/catalog/schools/table/` (one file per section; `src/catalog/teams/registry/seed.ts` `teamSeeds`
+joins the two, and `tests/catalog/teams/school-table.test.ts` holds them together). To add a team for a school the table
+has, add one entry to the sport's registry file; for a new school, add its record to its section's table file first. The
+CCS holds a 16-team championship fed by SCVAL (7 berths), BVAL (4), PCAL (2) and three at-large berths; the NCS holds no
+field hockey championship, so MCAL's own six-team tournament is its postseason; the Northern Section's EAL postseason is
+the Super Regional (Oct 30-31, the top six qualify, no format published; the NFHS Network lists its games at Pleasant
+Valley, Chico on Sat Oct 31), which the site draws as a bracket from the day's game schedule (`#eal-bracket` on
+/playoffs: the first round, semifinals and final, then the third- and fifth-place games; no seed is printed). The Sunset
+and the LA independents share one postseason, the Tournament of Champions (Oct 22-29), which the Los Angeles Field
+Hockey Association runs because the Southern Section holds no field hockey championship; the San Diego Section playoffs
+(Nov 2-14, Open 8, Division I 12, Division II 12) are placed by the Section from its power rankings, a designated league
+champion is guaranteed at least a play-in, and the site states that rule and never projects a seed; the owner
+transcribed the Section's published brackets into `data/field-hockey/sds-brackets-2026.json` on 2026-11-03, and the site
+draws them (see [Postseason bracket files](operations/curated-files.md#postseason-bracket-files)). The 2025-26 history
+covers SCVAL (official PDFs) and BVAL (official Google Sheet and all-league documents); PCAL, MCAL, EAL, the Sunset,
+City, North County and Metro are marked unavailable on the page, with the reason (we found no official 2025-26 final
+standings: PCAL's site stops at 2024-25, MCAL posts none of its own, the EAL posts none, no Sunset document exists that
+we could find, and the San Diego Section's power rankings are not league standings), and nothing third-party is shown in
+their place; the independents' card says they played as independents in 2025-26 too (MaxPreps' 2025-26 Palomares, League
+B and Marmonte tables each list one field hockey team), so there was no table to publish. MCAL's card links the league's
+official 2025 all-league team without reproducing it. The page opens, before any league, on the 2025 section playoff
+brackets with every result: the CCS's two divisions (from the CCS's own bracket pages and its field hockey history) in
+NorCal, and the San Diego Section's Open, Division I and Division II (from the Section's bracket sheet and Record Book)
+and the 2025 Tournament of Champions in SoCal (`#toc`: Harvard-Westlake 4-0 Newport Harbor in the final; no bracket or
+seeds were published, so the bracket is assembled from the Harvard-Westlake Chronicle and MaxPreps' 2025-26 schedules,
+prints no seed, and is laid out as `/playoffs` lays out the 2026 event, the third-place game a card under the final), so
+the SoCal half has last season's results even though no SoCal league published standings. Rosters and player stats cover
+all 102 teams.
 
 The EAL has no schedule or standings document of its own: its rules come from the CIF Northern
 Section's Field Hockey Guidelines 2026-28, its league games are the games MaxPreps marks as league
@@ -255,10 +251,12 @@ between two members of one division inside its league play (`classification: 'me
   harvest only. si.com's team search adds El Camino and Jefferson (both sports) and Serra (basketball) to the
   statewide namesakes (`STATEWIDE_AMBIGUOUS` in `src/ingest/sources/sblive/identity.ts`), which resolve by id alone.
 - **Last season**: /history/2025-26 has the PAL's 2025-26 standings (both sports) and the WCAL's and the WBAL's boys
-  basketball standings, varsity and JV, from each league's own documents (see [PAL, WCAL and WBAL last season in the winter builds](history.md#pal-wcal-and-wbal-last-season-in-the-winter-builds)). The SCCAL's card says it publishes no standings (`sccalNoStandings` in `scripts/season/build-history.ts`).
+  basketball standings, varsity and JV, from each league's own documents (see
+  [PAL, WCAL and WBAL last season in the winter builds](history.md#pal-wcal-and-wbal-last-season-in-the-winter-builds)).
+  The SCCAL's card says it publishes no standings (`sccalNoStandings` in `src/ingest/history/other-sports.ts`).
 - **Snapshots written before a league was added** load through `addConfiguredLeagues`
-  (`src/domain/snapshot/snapshot-migrate.ts`), which now also takes the CCS berth table afresh from config, so the first
-  refresh after this change carries the previous snapshot instead of starting from nothing.
+  (`src/domain/snapshot/migrations/configured-leagues.ts`), which now also takes the CCS berth table afresh from config,
+  so the first refresh after this change carries the previous snapshot instead of starting from nothing.
 
 ### PCAL and PSAL in the winter builds
 
@@ -313,7 +311,7 @@ league's own schedule, which is not copied.
   Oakwood and Trinity Christian (basketball) to the statewide namesakes (`STATEWIDE_AMBIGUOUS` in `src/ingest/sources/sblive/identity.ts`).
 - **Last season**: neither league publishes standings (pcalathletics.org lists division champions, through 2024-25;
   the PSAL's site lists champions and all-league teams), so /history/2025-26 marks both unavailable, with what was
-  checked (`pcalNoStandings`, `psalNoStandings` in `scripts/season/build-history.ts`).
+  checked (`pcalNoStandings`, `psalNoStandings` in `src/ingest/history/other-sports.ts`).
 - **Other sports**: `src/catalog/schools/other-sports.ts` now reads every winter league, so a team page links the same school
   on the other sites wherever it plays (a field hockey PCAL school links its soccer and basketball pages).
 
@@ -361,7 +359,7 @@ its aliases never collide with San Jose's Lincoln.
 - **The playoff field by division**: the AAA's field draws from both divisions in fixed numbers. So the unbracketed
   postseason kind (`src/catalog/leagues/config/shape.ts`) gained three optional fields:
   - `qualifiersByDivision`: each division's berths. They sum to `qualifiers`, and the ladder rungs are checked per
-    division (`unbracketedQualifiersOf` in `src/catalog/leagues/assert-leagues.ts`, `assertLeagues` 2b).
+    division (`unbracketedQualifiersOf` in `src/catalog/leagues/stages.ts`; `assertLeagues`, rule 2b).
   - `published`: the field and format as the AAA states them. The team page's postseason line and the /playoffs
     sentence use it in place of "the top N schools".
   - `sourceLabel`: the source link's label, which had been field hockey's "Guidelines (PDF)".
@@ -393,7 +391,7 @@ its aliases never collide with San Jose's Lincoln.
   - The page prints no rank, so rows with the same league record share a place.
   - Its one boys basketball "JV" table repeats varsity records row for row, so no JV table is kept.
   - The CCS independents' 2025-26 card is unavailable: MaxPreps listed seven of them as "Freelance" and Chesterton
-    in no league (`ccsIndependentsNoTable` in `scripts/season/build-history.ts`).
+    in no league (`ccsIndependentsNoTable` in `src/ingest/history/other-sports.ts`).
 
 ### CCS independents in the soccer build
 
@@ -437,7 +435,7 @@ registry, and they meet each other twice (Nov 30, Dec 2).
   - No commitment was found: no kept page states one, and web searches for the two seniors (Goulart, Kate
     Praserthdam) turned up nothing.
 - **Last season**: the card is unavailable. MaxPreps listed Luis Valdez in no league in 2025-26, and Oakwood in its
-  PCAL Santa Lucia table with one game (`ccsIndependentsNoTable` in `scripts/season/build-history.ts`).
+  PCAL Santa Lucia table with one game (`ccsIndependentsNoTable` in `src/ingest/history/other-sports.ts`).
 
 ### WCAL and WBAL in the soccer build
 

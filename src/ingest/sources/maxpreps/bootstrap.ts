@@ -53,7 +53,7 @@ export interface Bootstrap {
 
 /**
  * ⚠️ The tag carries `crossorigin="anonymous"` BETWEEN `id` and `type`, so a regex that assumes
- * `type=` follows `id=` immediately fails (DATA-SOURCES §1.1h, verdicts 5/9/11).
+ * `type=` follows `id=` immediately fails (DATA-SOURCES §1.1h).
  */
 export const NEXT_DATA_RE = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/;
 

@@ -1,11 +1,11 @@
-# The volleyball build's club rosters, read again each week while the league's rosters fill: `pnpm
-# fetch-club-rosters:volleyball` writes data/volleyball/club-rosters.json, and two reports say what a person should look at
-# (players with no tie to a club that lists them, and ties whose roster no longer backs them). It writes no tie.
+# The volleyball build's club rosters, read again each week while the league's rosters fill:
+# `pnpm fetch-club-rosters:volleyball` writes data/volleyball/club-rosters.json, and two reports say what a person should
+# look at (players with no tie to a club that lists them, and ties whose roster no longer backs them). It writes no tie.
 #
-# The copy is committed only when its content changed and the whole suite passes on exactly the tree to be committed: ci does
-# not run on this workflow's push. A failed fetch or a held copy ends the run GREEN: the issue "Club roster check:
-# volleyball" is the signal. What each step does and what its failure leaves: docs/operations/refreshes.md, "The volleyball
-# club rosters".
+# The copy is committed only when its content changed and the whole suite passes on exactly the tree to be committed: ci
+# does not run on this workflow's push. A failed fetch or a held copy ends the run GREEN: the issue "Club roster check:
+# volleyball" is the signal. What each step does and what its failure leaves: docs/operations/refreshes.md, "The
+# volleyball club rosters".
 
 name: update-club-rosters-volleyball
 
@@ -26,9 +26,10 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    # The fetch is 20 to 25 minutes (a retried request waits at most about 36 s more, the step's bound 40); the whole suite
-    # 3 to 5, once at the gate (bounded at 15 minutes, the step at 20) and again after a rebase that moved the base (at most
-    # three times, each bounded at 10 minutes, the step at 40); the install, the reports and the push a few more.
+    # The fetch is 20 to 25 minutes (a retried request waits at most about 36 s more, the step's bound 40); the whole
+    # suite 3 to 5, once at the gate (bounded at 15 minutes, the step at 20) and again after a rebase that moved the
+    # base (at most three times, each bounded at 10 minutes, the step at 40); the install, the reports and the push a
+    # few more.
     timeout-minutes: 120
 
     steps:
@@ -51,7 +52,7 @@ jobs:
           set -euo pipefail
           pnpm fetch-club-rosters:volleyball 2>&1 | tee "$RUNNER_TEMP/fetch.log"
 
-      # The problems of every citation, stored in the copy (src/ingest/club-rosters/moved-ties.ts); see the header, step 2.
+      # The problems of every citation, stored in the copy (src/ingest/club-rosters/moved-ties.ts).
       - name: Record the stale citations
         id: stale
         if: steps.fetch.outcome == 'success'
@@ -60,8 +61,8 @@ jobs:
           set -euo pipefail
           pnpm --silent moved-club-ties:volleyball --write
 
-      # What to commit, the gate on it (the whole suite, on exactly the tree to be committed), and the committed copy put
-      # back for everything else. Always exits 0: it records, in outputs; see the header, step 3.
+      # What to commit, the gate on it (the whole suite, on exactly the tree to be committed), and the committed copy
+      # put back for everything else. Always exits 0: the verdict is in its outputs.
       - name: Decide what to commit
         id: keep
         timeout-minutes: 20
@@ -87,7 +88,7 @@ jobs:
             {
               echo "the fetch did not finish (pnpm fetch-club-rosters:volleyball: ${FETCH}); its last lines:"
               tail -n 20 "$RUNNER_TEMP/fetch.log" 2>/dev/null || true
-              echo "If this repeats week after week with a 404 on a league's team list, the event is gone: remove it from the fetch's LEAGUES (README, \"The weekly volleyball roster check\", when a refresh is refused or fails every week)."
+              echo "If this repeats week after week with a 404 on a league's team list, the event is gone: remove it from the fetch's LEAGUES (docs/operations/runbook.md, \"The weekly volleyball roster check\", when a refresh is refused or fails every week)."
             } > "$reason"
           elif [ "$STALE" != success ]; then
             held=true
@@ -104,9 +105,9 @@ jobs:
             case "$verdict" in
               changed:*)
                 change="${verdict#changed: }"
-                # The gate: the whole suite on the tree to be committed, the branch's tip and this copy. Into a file, not a
-                # pipe: a process the suite left behind cannot hold a pipe open past the bound. 124: the bound was reached
-                # (137: and the suite had to be killed after it).
+                # The gate: the whole suite on the tree to be committed, the branch's tip and this copy. Into a file,
+                # not a pipe: a process the suite left behind cannot hold a pipe open past the bound. 124: the bound was
+                # reached (137: and the suite had to be killed after it).
                 status=0
                 timeout -k 30s "$SUITE_TIMEOUT" pnpm test > "$RUNNER_TEMP/test.log" 2>&1 || status=$?
                 cat "$RUNNER_TEMP/test.log"
@@ -166,7 +167,8 @@ jobs:
           if [ "$held" = true ]; then echo "::warning::the club roster copy was not refreshed: $(head -n 1 "$reason")"; fi
           exit 0
 
-      # Never fatal: a failed report is an unknown, and the issue is left as it is (scripts/refresh/roster-check-issue.sh).
+      # Never fatal: a failed report is an unknown, and the issue is left as it is
+      # (scripts/refresh/roster-check-issue.sh).
       - name: Moved ties
         id: moved
         continue-on-error: true
@@ -199,10 +201,10 @@ jobs:
           git add data/volleyball/club-rosters.json
           git commit -m "data: refresh volleyball club rosters ${DAY} · ${CHANGE}"
 
-      # Rebase-then-push, three tries, as the festival's: another refresh can push between the pull and the push (its own
-      # group does not wait for this one). A failed rebase is undone before the next try. After a rebase that moved the
-      # base, the stored list is written again and the whole suite runs again, so what is pushed has passed on exactly the
-      # tree pushed; a red suite there holds the copy (state=held: nothing pushed, the run stays green). See the header, step 6.
+      # Rebase-then-push, three tries, as the festival's: another refresh can push between the pull and the push (its
+      # own group does not wait for this one). A failed rebase is undone before the next try. After a rebase that moved
+      # the base, the stored list is written again and the whole suite runs again, so what is pushed has passed on
+      # exactly the tree pushed; a red suite there holds the copy (state=held: nothing pushed, the run stays green).
       - name: Push
         id: push
         if: steps.keep.outputs.changed == 'true'
@@ -245,7 +247,8 @@ jobs:
                 { echo "state=pushed"; echo "already=true"; } >> "$GITHUB_OUTPUT"
                 exit 0
               else
-                # Never an amend here: HEAD is upstream's commit. The stored list changed against the new ties: a commit of its own.
+                # Never an amend here: HEAD is upstream's commit. The stored list changed against the new ties: a commit
+                # of its own.
                 echo "upstream already held this run's refresh; the stale citations changed against its ties, so they are committed on their own"
                 git add "$file"
                 git commit -q -m "data: volleyball club rosters' stale citations after the refresh"
@@ -320,13 +323,15 @@ jobs:
           PAST_ROWS: ${{ steps.moved.outputs.past }}
           CARRIED_ROWS: ${{ steps.moved.outputs.carried }}
           COMPARE_ROWS: ${{ steps.compare.outputs.rows }}
-          # The reports' counts again, of the tree pushed, when the push step ran them after a rebase (they win when set).
+          # The reports' counts again, of the tree pushed, when the push step ran them after a rebase (they win when
+          # set).
           MOVED_ROWS_REBASED: ${{ steps.push.outputs.moved_rows }}
           PAST_ROWS_REBASED: ${{ steps.push.outputs.past_rows }}
           CARRIED_ROWS_REBASED: ${{ steps.push.outputs.carried_rows }}
           COMPARE_ROWS_REBASED: ${{ steps.push.outputs.compare_rows }}
         run: |
-          # A report that is missing is said so, never skipped. Its text is a public site's: scripts/refresh/fenced-block.sh fences it.
+          # A report that is missing is said so, never skipped. Its text is a public site's:
+          # scripts/refresh/fenced-block.sh fences it.
           fenced() { bash scripts/refresh/fenced-block.sh "$1"; }
           MOVED_ROWS="${MOVED_ROWS_REBASED:-$MOVED_ROWS}"; PAST_ROWS="${PAST_ROWS_REBASED:-$PAST_ROWS}"
           CARRIED_ROWS="${CARRIED_ROWS_REBASED:-$CARRIED_ROWS}"; COMPARE_ROWS="${COMPARE_ROWS_REBASED:-$COMPARE_ROWS}"
@@ -360,12 +365,12 @@ jobs:
             echo ""
             fenced "$RUNNER_TEMP/compare.txt"
             echo ""
-            echo 'No tie was written: a person moves or adds each one (README, "Club rosters in the other sports").'
+            echo 'No tie was written: a person moves or adds each one (docs/people/club-rosters.md, "Club rosters in the other sports").'
           } >> "$GITHUB_STEP_SUMMARY"
 
       # The one issue: opened, reopened or edited in place while either report has rows (or the copy was not refreshed,
-      # committed or pushed), closed when both are empty. Bookkeeping only: never fatal. Only a run on the default branch
-      # writes it: a manual run on another branch leaves the shared issue alone, and its summary is its report.
+      # committed or pushed), closed when both are empty. Bookkeeping only: never fatal. Only a run on the default
+      # branch writes it: a manual run on another branch leaves the shared issue alone, and its summary is its report.
       - name: Club roster check issue
         id: issue
         if: always() && steps.keep.outcome != 'skipped' && github.ref_name == github.event.repository.default_branch
@@ -386,7 +391,8 @@ jobs:
           PAST_ROWS: ${{ steps.moved.outputs.past }}
           CARRIED_ROWS: ${{ steps.moved.outputs.carried }}
           COMPARE_ROWS: ${{ steps.compare.outputs.rows }}
-          # The reports' counts again, of the tree pushed, when the push step ran them after a rebase (they win when set).
+          # The reports' counts again, of the tree pushed, when the push step ran them after a rebase (they win when
+          # set).
           MOVED_ROWS_REBASED: ${{ steps.push.outputs.moved_rows }}
           PAST_ROWS_REBASED: ${{ steps.push.outputs.past_rows }}
           CARRIED_ROWS_REBASED: ${{ steps.push.outputs.carried_rows }}
@@ -395,9 +401,9 @@ jobs:
           COMPARE_REPORT: ${{ runner.temp }}/compare.txt
         run: scripts/refresh/roster-check-issue.sh volleyball
 
-      # Last, so the issue is written first. Red only for a real failure: a held copy is the issue's to say (the run stays green, as
-      # the held-back refreshes do), a report that did not run or an issue that could not be written leaves nobody told. A push
-      # that failed three times has already made the run red.
+      # Last, so the issue is written first. Red only for a real failure: a held copy is the issue's to say (the run
+      # stays green, as the held-back refreshes do), a report that did not run or an issue that could not be written
+      # leaves nobody told. A push that failed three times has already made the run red.
       - name: Fail the run if the check did not finish
         if: always() && steps.keep.outcome != 'skipped'
         env:

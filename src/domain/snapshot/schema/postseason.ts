@@ -105,7 +105,8 @@ export const PlayoffsSchema = z.object({
     highSeedHostsThrough: z.enum(['quarterfinals', 'semifinals']).nullable(),
   }),
   bracketPublished: z.boolean(),
-  // Per CCS division, when the run read a recognised tournament page or carried one (src/ingest/sources/ccs.ts readTournamentPage).
+  // Per CCS division, when the run read a recognised tournament page or carried one (src/ingest/sources/ccs.ts
+  // readTournamentPage).
   divisionsPublished: z.object({ 'Division 1': z.boolean(), 'Division 2': z.boolean() }).optional(),
   bracketUrl: httpUrl.nullable(),
   // The published brackets read whole from MaxPreps' tournament pages (src/model/postseason.ts TournamentBracket).

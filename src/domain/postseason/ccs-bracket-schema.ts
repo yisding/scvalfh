@@ -19,13 +19,13 @@ import { teamsInLeague } from '../../catalog/teams/teams';
 import type { CcsDivisionName } from '../../model/ids';
 
 /*
- * What this contract guards, on the src/domain/history/history-brackets-schema.ts pattern: a slip cannot reach the page.
- * `divisions` is empty or exactly the two CCS divisions in config order (CCS.ccsDivisions: 'Division 1',
- * 'Division 2'); each has exactly eight seeds numbered 1..8 — MaxPreps and the CCS bracket sheets number
- * each division 1-8, and the committee's 9-16 for Division 2 is a grouping, never a printed number
+ * What this contract guards, on the src/domain/history/history-brackets-schema.ts pattern: a slip cannot reach the
+ * page. `divisions` is empty or exactly the two CCS divisions in config order (CCS.ccsDivisions: 'Division 1',
+ * 'Division 2'); each has exactly eight seeds numbered 1..8 — MaxPreps and the CCS bracket sheets number each division
+ * 1-8, and the committee's 9-16 for Division 2 is a grouping, never a printed number
  * (data/field-hockey/history-brackets-2025-26.json shows both divisions seeded 1-8); every slug is a registry team of a
- * league with `sectionId === 'ccs'` (SCVAL, BVAL, PCAL) and appears once in the whole file; `retrievedOn`
- * and `source` are required as soon as a division is filled.
+ * league with `sectionId === 'ccs'` (SCVAL, BVAL, PCAL) and appears once in the whole file; `retrievedOn` and `source`
+ * are required as soon as a division is filled.
  */
 
 /** Seeds per CCS division: MaxPreps and the CCS bracket sheets number each division 1-8. */

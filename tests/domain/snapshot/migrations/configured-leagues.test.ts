@@ -1,6 +1,7 @@
 /**
  * Upgrade "league added" (src/domain/snapshot/migrations/configured-leagues.ts): a file written before the EAL existed
- * keeps loading, and so does a NorCal file written before the Sunset and the three San Diego leagues and their sections.
+ * keeps loading, and so does a NorCal file written before the Sunset and the three San Diego leagues and their
+ * sections.
  */
 
 import { readFileSync } from 'node:fs';

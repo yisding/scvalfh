@@ -13,7 +13,7 @@ function teams(sport: string): Array<{ slug: string; schoolRoster?: unknown }> {
   return (JSON.parse(readFileSync(file, 'utf8')) as { teams: Array<{ slug: string; schoolRoster?: unknown }> }).teams;
 }
 
-describe('schoolRoster (the school’s own varsity roster page, owner decision 2026-11-28)', () => {
+describe('schoolRoster (the school’s own varsity roster page)', () => {
   for (const sport of SPORTS) {
     it(`${sport}: every entry validates, and a found page is the school's own`, () => {
       for (const t of teams(sport)) {
@@ -22,7 +22,8 @@ describe('schoolRoster (the school’s own varsity roster page, owner decision 2
         expect(parsed.success, `${t.slug}: ${parsed.error?.issues[0]?.message ?? ''}`).toBe(true);
         if (!parsed.success || parsed.data.status !== 'found') continue;
         const host = new URL(parsed.data.url).hostname.toLowerCase();
-        // Never MaxPreps (the roster it stands beside), social media, or a third party's roster: the domain or one under it.
+        // Never MaxPreps (the roster it stands beside), social media, or a third party's roster: the domain or one
+        // under it.
         const onDomain = (domain: string) => host === domain || host.endsWith(`.${domain}`);
         expect(isBannedHost(parsed.data.url), `${t.slug}: ${host}`).toBe(false);
         for (const other of ['maxpreps.com', 'hudl.com', 'gamechanger.io', 'teamsnap.com']) expect(onDomain(other), `${t.slug}: ${host}`).toBe(false);

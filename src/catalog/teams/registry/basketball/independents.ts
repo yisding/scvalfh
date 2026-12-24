@@ -1,11 +1,11 @@
 /**
- * The eight CCS independents' boys basketball seeds, 2026-27 (the basketball build's registry: src/catalog/teams/teams.ts,
- * `SCVAL_SPORT=basketball`). Added at the owner's request (2026-12-07).
+ * The eight CCS independents' boys basketball seeds, 2026-27 (the basketball build's registry:
+ * src/catalog/teams/teams.ts, `SCVAL_SPORT=basketball`).
  *
  * The CCS's "League Placement and Classification by Sport 2026-27" lists thirteen associate members in no league
- * (src/catalog/leagues/config/basketball/independents.ts); these are the eight with a boys varsity basketball team on MaxPreps
- * (Stratford Prep, a ninth, plays in the PSAL). Schools are src/catalog/schools/table/ccs.ts: names, mascots, cities, colours
- * and addresses from MaxPreps' team-context payload, read 2026-12-07.
+ * (src/catalog/leagues/config/basketball/independents.ts); these are the eight with a boys varsity basketball team on
+ * MaxPreps (Stratford Prep, a ninth, plays in the PSAL). Schools are src/catalog/schools/table/ccs.ts: names, mascots,
+ * cities, colours and addresses from MaxPreps' team-context payload, read 2026-12-07.
  *
  * si.com: each school's boys basketball team (the `<id>-<slug>` of its games page), read 2026-12-07 through si.com's
  * team search by name and city; never guessed. si.com has no team for Calvary Christian Academy or Chesterton Academy

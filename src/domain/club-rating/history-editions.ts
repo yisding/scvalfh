@@ -1,15 +1,16 @@
 /**
  * USA Field Hockey's 2024-25 events on TourneyMachine (DESIGN §53.8, DATA-SOURCES §1.16h): the season before the
  * rating's first published one, captured by `pnpm fetch-past-results --set ranking` into
- * data/field-hockey/ranking-results/<id>.json so that 2025-26 is rated with a prior, as 2026-27 is. Kept as inputs to the
- * national club rating; since DESIGN §58 the site prints them as tournament editions, with no club ties.
+ * data/field-hockey/ranking-results/<id>.json so that 2025-26 is rated with a prior, as 2026-27 is. Kept as inputs to
+ * the national club rating; since DESIGN §58 the site prints them as tournament editions, with no club ties.
  *
  * Each tournament id is the one USA Field Hockey's event page links: the 2024 National Hockey Festival
  * (…/events/2024/november/29/festival), the 2025 Sunshine Showcase (…/events/2025/january/24/sunshine-showcase), the
  * 2025 National Club Championships (…/events/2025/June/24/ncc), the 2025 National Indoor Tournament
- * (…/events/2025/February/14/nit) and the 2025 Regional Club Championships (…/events/2025/april/26/rcc/results/r<region>).
- * The dates are TourneyMachine's, which the capture checks against its pages. Only TourneyMachine's page is quoted:
- * the rating reads the games alone, so no placement or qualifier from another page is kept.
+ * (…/events/2025/February/14/nit) and the 2025 Regional Club Championships
+ * (…/events/2025/april/26/rcc/results/r<region>). The dates are TourneyMachine's, which the capture checks against its
+ * pages. Only TourneyMachine's page is quoted: the rating reads the games alone, so no placement or qualifier from
+ * another page is kept.
  *
  * Not captured, for want of a source: the 2024 Shooting Star Thanksgiving Showcase and the 2025 Winter Escape (no
  * TourneyMachine page found; the Winter Escape since: club-event-editions.ts), and the 2025 Region 7 U-16 and Region 8N
@@ -36,7 +37,10 @@ interface HistoryEvent {
   start: string;
   end: string;
   place: string;
-  /** TourneyMachine divisions not captured: a showcase that is no competition, and adult and boys' divisions the rating never reads. */
+  /**
+   * TourneyMachine divisions not captured: a showcase that is no competition, and adult and boys' divisions the rating
+   * never reads.
+   */
   skipDivisions?: readonly string[];
 }
 
@@ -129,7 +133,8 @@ const EVENTS: readonly HistoryEvent[] = [
     id: 'nit-u14-2025',
     role: 'indoor',
     divisions: { 'Wave 1': 'u14', 'Wave 2': 'u14' },
-    // "Krossfire U14" and "U14 Hammers Gold" are each in both waves, in two pools with five games in each (DESIGN §69.1).
+    // "Krossfire U14" and "U14 Hammers Gold" are each in both waves, in two pools with five games in each
+    // (DESIGN §69.1).
     separateDivisions: true,
     series: 'nit-u14',
     tournamentId: 'h202501311241283346b0278776eab4e',

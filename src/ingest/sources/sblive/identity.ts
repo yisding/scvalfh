@@ -143,14 +143,14 @@ function isIgnoredSbliveTeamId(id: string): boolean {
 }
 
 /**
- * Resolve one si.com side to a registry team, id first (DATA-SOURCES §5.2, steps 0-6):
- *   0. teamId ∈ DATA_QUALITY.sbliveIgnoredTeamIds                 → null, 'ignored-team'
- *   1. teamId === some Team.external.sbliveTeamId                 → that team, via 'team-id'
- *   2. schoolId === some Team.external.sbliveSchoolId             → that team, via 'school-id'
- *   3. normalizeTeamKey(name) ∈ STATEWIDE_AMBIGUOUS               → null, 'ambiguous-name'
- *   4. resolveTeam(name) hit whose recorded si.com id contradicts a PRESENT id → null, 'id-contradicts-name'
- *   5. resolveTeam(name) hit                                      → that team, via 'name'
- *   6. null, 'unknown'
+ * Resolve one si.com side to a registry team, id first. The steps are DATA-SOURCES §5.3's, by their numbers there:
+ *   1. teamId ∈ DATA_QUALITY.sbliveIgnoredTeamIds                 → null, 'ignored-team'
+ *   2. teamId === some Team.external.sbliveTeamId                 → that team, via 'team-id'
+ *   3. schoolId === some Team.external.sbliveSchoolId             → that team, via 'school-id'
+ *   4. normalizeTeamKey(name) ∈ STATEWIDE_AMBIGUOUS               → null, 'ambiguous-name'
+ *   5. resolveTeam(name) hit whose recorded si.com id contradicts a PRESENT id → null, 'id-contradicts-name'
+ *   6. resolveTeam(name) hit                                      → that team, via 'name'
+ *   7. null, 'unknown'
  */
 export function resolveSbliveSide(ref: SbliveSideRef): SbliveResolution {
   const { teamId, schoolId } = sbliveIdsFrom(ref);

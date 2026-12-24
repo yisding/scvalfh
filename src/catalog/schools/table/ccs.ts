@@ -1,6 +1,6 @@
 /**
- * The schools of the Central Coast Section, one record each, by slug (src/catalog/schools/school.ts says what a record holds and
- * where its values came from).
+ * The schools of the Central Coast Section, one record each, by slug (src/catalog/schools/school.ts says what a record
+ * holds and where its values came from).
  */
 
 import type { School } from '../school';
@@ -1807,7 +1807,7 @@ export const CCS_SCHOOLS: readonly School[] = [
     section: 'ccs',
     colors: ['034CB2', 'C8880A'],
     colorSource: 'maxpreps-standings',
-    // NB: the HTML schedule page under this path serves LOS GATOS data (verdict 30).
+    // NB: the HTML schedule page under this path serves LOS GATOS data.
     // We only ever read this team through the API, keyed on the GUID.
     maxprepsPath: '/ca/san-jose/presentation-panthers/',
     sbliveSchoolId: '2823',
@@ -1957,7 +1957,8 @@ export const CCS_SCHOOLS: readonly School[] = [
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/mountain-view/saint-francis-lancers/',
     sbliveSchoolId: '2822',
-    // No "St. Francis" spelling (2026-11-25): it is the PCAL's St. Francis of Watsonville (src/catalog/teams/registry/soccer/pcal.ts).
+    // No "St. Francis" spelling (2026-11-25): it is the PCAL's St. Francis of Watsonville
+    // (src/catalog/teams/registry/soccer/pcal.ts).
     aliases: [
       'Saint Francis', 'SAINT FRANCIS', 'Saint Francis Lancers', 'Saint Francis High School',
       'Saint Francis (Mountain View)', 'St. Francis (Mountain View)',

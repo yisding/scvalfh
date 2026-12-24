@@ -15,7 +15,8 @@
  * data/basketball/clubs.json has a record for. A team plays several events with one team number: it is read once,
  * at the latest event it played. Not read: girls events (Hype Her Hoops, the 3SSB Girls), high school
  * (JV/Varsity) divisions, 13U and younger, Puma and the Exposure Events tournaments (their rosters are not
- * public), and EYBL (not on The Passport: scripts/by-hand/fetch-club-rosters-circuitstats.mjs reads it from Circuit Stats).
+ * public), and EYBL (not on The Passport: scripts/by-hand/fetch-club-rosters-circuitstats.mjs reads it from Circuit
+ * Stats).
  *
  * Kept per team: the event it was read at (`league`), division, name, program and the roster's API address; per
  * player: name, positions and class year. Not kept: jerseys, heights, photos, player ids, coaches, and players
@@ -155,9 +156,9 @@ async function main() {
   teams.splice(0, teams.length, ...carried.teams);
   leagues.splice(0, leagues.length, ...carried.leagues);
   if (carried.emptied + carried.gone > 0) console.log(`carried forward: ${carried.emptied} emptied, ${carried.gone} gone`);
-  // The Circuit Stats part of the file (scripts/by-hand/fetch-club-rosters-circuitstats.mjs) is its own fetch's: carried over,
-  // with clubSlugs, from the file as it is now (re-read after the network reads, written with nothing awaited in
-  // between), so a Circuit Stats fetch or a clubSlugs edit made during this half-hour run is kept.
+  // The Circuit Stats part of the file (scripts/by-hand/fetch-club-rosters-circuitstats.mjs) is its own fetch's:
+  // carried over, with clubSlugs, from the file as it is now (re-read after the network reads, written with nothing
+  // awaited in between), so a Circuit Stats fetch or a clubSlugs edit made during this half-hour run is kept.
   const current = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : previous;
   const circuit = (current?.teams ?? []).filter((t) => t.url.startsWith('https://www.circuitstats.com/'));
   teams.push(...circuit);

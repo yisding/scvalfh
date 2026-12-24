@@ -1,6 +1,7 @@
 /**
- * scripts/refresh/held-back-issues.sh: the refreshes' issue per file group held back, opened or updated while the group is held
- * back and closed when a run commits it again (or fetches it and the tests accept it). Run against a stand-in `gh`.
+ * scripts/refresh/held-back-issues.sh: the refreshes' issue per file group held back, opened or updated while the group
+ * is held back and closed when a run commits it again (or fetches it and the tests accept it). Run against a stand-in
+ * `gh`.
  */
 import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -19,7 +20,9 @@ afterAll(() => {
   for (const dir of scratch) rmSync(dir, { recursive: true, force: true });
 });
 
-/** A stand-in gh: logs each call; `issue list` finds $OPEN_NUMBER for a search naming $OPEN_TITLE; a body file is kept. */
+/**
+ * A stand-in gh: logs each call; `issue list` finds $OPEN_NUMBER for a search naming $OPEN_TITLE; a body file is kept.
+ */
 const FAKE_GH = `#!/usr/bin/env bash
 printf '%s\\n' "gh $*" >> "$CALLS"
 if [ "$1 $2" = "issue list" ] && [ -n "\${OPEN_TITLE:-}" ]; then

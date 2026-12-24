@@ -4,10 +4,10 @@
 # .github/workflows/ci.yml in one script, against all three deploys of the site.
 #
 #   pnpm typecheck && pnpm lint && pnpm test   # first (the gate assumes them)
-#   bash scripts/checks/stage-gate-d.sh               # = pnpm gate:d
+#   bash scripts/checks/stage-gate-d.sh        # = pnpm gate:d
 #
 #  1. `pnpm build`, then the build assertions: assert:prerender (exact route counts, ':' check,
-#     OG/page parity by name), assert:budgets (§12.4), assert:copy (§10.9 over the built HTML).
+#     OG/page parity by name), assert:budgets (DESIGN §15.10), assert:copy (DESIGN §15.8 over the built HTML).
 #  2. `next start -p 3117` → wait for 200 → smoke `next` → axe → stop.
 #  3. `pnpm build:vinext` → assert-vinext-prerender.ts → `vinext start --port 3118` → smoke `node`
 #     → axe → stop.

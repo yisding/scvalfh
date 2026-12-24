@@ -1,19 +1,19 @@
 /**
  * The seventeen AAA boys basketball seeds, 2026-27 (the basketball build's registry: src/catalog/teams/teams.ts,
- * `SCVAL_SPORT=basketball`). Added with the San Francisco Section at the owner's request (2026-12-07).
+ * `SCVAL_SPORT=basketball`).
  *
  * Division membership is the AAA's own: "AAA/CIFSF Boys Basketball (Varsity) Schedule (Winter 26/27)", the Google
- * Sheet linked from www.cifsf.org's Schedule & Dates page (read 2026-12-07; src/catalog/leagues/config/basketball/aaa.ts
- * names it):
+ * Sheet linked from www.cifsf.org's Schedule & Dates page (read 2026-12-07;
+ * src/catalog/leagues/config/basketball/aaa.ts names it):
  *   Division 1: Balboa, KIPP SF, Lowell, Marshall, Wallenberg (Blue); Galileo, Lincoln, Mission, O'Connell,
  *               Washington (Gold)
  *   Division 2: Burton, CAL, Jordan, Lycee, RASOTA (Ruth Asawa SOTA, whose team MaxPreps and si.com still list as
  *               The Academy - San Francisco: src/catalog/schools/table/sfs.ts), SFI, Sterne
  * MaxPreps' "Academic 1" and "Academic 2" tables list Ruth Asawa SOTA in Division 1; the league config records it.
  *
- * Schools are src/catalog/schools/table/sfs.ts. si.com: each school's boys basketball team (the `<id>-<slug>` of its games
- * page), read 2026-12-07 from each team's own si.com page, found through si.com's team search by name and city; never
- * guessed. si.com lists City Arts and Leadership Academy as "CAL Academy", and San Francisco International twice
+ * Schools are src/catalog/schools/table/sfs.ts. si.com: each school's boys basketball team (the `<id>-<slug>` of its
+ * games page), read 2026-12-07 from each team's own si.com page, found through si.com's team search by name and city;
+ * never guessed. si.com lists City Arts and Leadership Academy as "CAL Academy", and San Francisco International twice
  * (ours is the San Francisco entry, 207878; 147295 is another school's). No VNN site ids.
  */
 

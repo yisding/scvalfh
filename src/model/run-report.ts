@@ -15,16 +15,18 @@ export type SourceKind =
 
 export interface SourceStatus {
   id: SourceId;
-  /** Always set by the pipeline. Absent only on rows the SCVAL-only (v1) site wrote, which one test fixture still holds. */
+  /**
+   * Always set by the pipeline. Absent only on rows the SCVAL-only (v1) site wrote, which one test fixture still holds.
+   */
   kind?: SourceKind;
-  /** NEW. Which section/league/division/team the row is about. Absent = global. */
+  /** Which section/league/division/team the row is about. Absent = global. */
   scope?: { section?: SectionId; league?: LeagueId; division?: DivisionId; team?: TeamSlug };
   label: string;
   url: string;
   status: 'ok' | 'stale' | 'error' | 'skipped';
   httpStatus?: number;
   fetchedAt: string;
-  /** NEW. When a stale row's data was last fresh (copied from the previous snapshot). */
+  /** When a stale row's data was last fresh (copied from the previous snapshot). */
   carriedFrom?: string;
   upstreamModifiedOn?: string;
   error?: string;
@@ -91,11 +93,11 @@ export interface CrossCheckRow {
   ours: string;
   theirs: string;
   url: string;
-  /** NEW. The division's known reason this table differs (DivisionConfig.knownCause). */
+  /** The division's known reason this table differs (DivisionConfig.knownCause). */
   knownCause?: string;
 }
 
-/** Plain disagreement (D2 rule 5): MaxPreps stays. */
+/** Plain disagreement (DATA-SOURCES §5.2, rule 5): MaxPreps stays. */
 export interface ScoreConflictRow {
   contestId: ContestId;
   dateKey: string;
@@ -111,7 +113,7 @@ export interface ScoreConflictRow {
   note: string;
 }
 
-/** A si.com-only score that D2 did NOT publish, and why. */
+/** A si.com-only score that was NOT published, and why. */
 export interface SbliveOnlyRow {
   contestId: ContestId;
   dateKey: string;
@@ -124,7 +126,7 @@ export interface SbliveOnlyRow {
   note: string;
 }
 
-/** NEW. One si.com value D2 published or used to override MaxPreps. */
+/** One si.com value published in place of a MaxPreps one, or where MaxPreps has none (DATA-SOURCES §5.2). */
 export interface BackfillRow {
   contestId: ContestId;
   dateKey: string;
@@ -144,7 +146,7 @@ export interface SbliveCrossCheck {
   agreements: number;
   conflicts: ScoreConflictRow[];
   sbliveOnlyScored: SbliveOnlyRow[];
-  /** NEW. Every si.com value D2 published (rules 2-4), with both values and the rule. */
+  /** Every si.com value published (DATA-SOURCES §5.2, rules 2-4), with both values and the rule. */
   backfilled: BackfillRow[];
 }
 
@@ -176,7 +178,10 @@ export interface CifssOnlyRow {
   label: string;
   /** Aligned to MaxPreps' home and away when MaxPreps lists the game; the widget's own otherwise. */
   cifss: { home: number; away: number };
-  /** The two sides' src/catalog/teams/team-keys.ts sideJoinKey, `a~b` sorted: how a later run tells whether MaxPreps has the game yet. */
+  /**
+   * The two sides' src/catalog/teams/team-keys.ts sideJoinKey, `a~b` sorted: how a later run tells whether MaxPreps has
+   * the game yet.
+   */
   pairKey: string;
   /** The widget's date for the game. */
   cifssDateKey: string;
@@ -213,8 +218,8 @@ export interface ContentRemoval {
   removedAt: string;
   /**
    * Where its page was, when the contest left the snapshot altogether (not when it only changed its date): its slug
-   * and aliases then (src/domain/games/game-urls.ts). If the contest comes back, every one of them is an alias of it again
-   * (src/ingest/pipeline/steps/assemble-step.ts gameUrlsOf), so a link to the page it had still arrives.
+   * and aliases then (src/domain/games/game-urls.ts). If the contest comes back, every one of them is an alias of it
+   * again (src/ingest/pipeline/steps/assemble-step.ts gameUrlsOf), so a link to the page it had still arrives.
    */
   slug?: string;
   aliases?: string[];

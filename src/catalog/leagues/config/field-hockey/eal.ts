@@ -1,4 +1,4 @@
-/** The EAL (Northern Section): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/** The EAL (Northern Section): its LeagueConfig. docs/LEAGUE-RULES.md, "EAL", has its rules in words. */
 
 import { NS_GUIDELINES_URL } from '../sections';
 import type { LeagueConfig } from '../shape';
@@ -19,7 +19,8 @@ export const EAL: LeagueConfig = {
   sblive: { leagueSlugs: ['4190-eastern-athletic'], backfill: true },
   officialCodes: {},
   officialNames: {},
-  // Red Bluff is still a 0-0-0 row in MaxPreps' table but is not fielding a varsity team in 2026 (Wilcox/York precedent).
+  // Red Bluff is still a 0-0-0 row in MaxPreps' table but is not fielding a varsity team in 2026 (Wilcox/York
+  // precedent).
   withdrawnNames: ['Red Bluff', 'RED BLUFF', 'Red Bluff High School', 'Red Bluff Spartans', 'Red Bluff Union High School'],
   membershipNote: 'Chico, Corning, Lassen and Pleasant Valley are Northern Section schools; Davis and Bella Vista are Sac-Joaquin Section schools that play field hockey in the EAL.',
   divisions: [
@@ -91,7 +92,8 @@ export const EAL: LeagueConfig = {
     // "2026 CIFNS Field Hockey Postseason Tournament - Part 1" (8:30 AM PDT) and "- Part 2" (1:30 PM PDT) at Pleasant
     // Valley High School, Chico, on Sat Oct 31, both created 2026-10-27; nothing lists a game on Fri Oct 30, so the
     // official Oct 30-31 window stays and the site is attributed to the listing. The umpires' grid (not official) says
-    // "Oct 31 Sat Super Regional". 2025's was at Pleasant Valley on Sat Nov 1 (NFHS "2025 CIFNS Field Hockey Regional").
+    // "Oct 31 Sat Super Regional". 2025's was at Pleasant Valley on Sat Nov 1 (NFHS "2025 CIFNS Field Hockey
+    // Regional").
     site: {
       label: 'Pleasant Valley High School, Chico',
       day: '2026-10-31',

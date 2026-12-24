@@ -19,7 +19,7 @@
  *     (src/domain/players/roster-drift.ts): left off the row and reported
  *   - the team's curated facts from data/<sport>/rosters-enrichment.json, which are about the team and not a row:
  *     its coaches, the pages consulted, the notes, and what other public sources showed for its roster
- *     (`otherRosters`, `schoolRoster`, `listOfRecord`)
+ *     (`otherRosters`, `schoolRoster`)
  *   - the overlay's records no roster row answers to any more (the file's `unplaced`), reported as drift
  *
  * Both files are imported so the build bundles them (a Worker has no project filesystem) and validated once at
@@ -35,7 +35,6 @@ import { NOT_CHECKED, RosterEnrichmentSchema, TeamFactsFileSchema } from '../../
 import type {
   EnrichedTeam,
   EnrichmentSource,
-  ListOfRecord,
   OtherRosters,
   RosterCoach,
   RosterEnrichment,
@@ -90,8 +89,6 @@ const OTHER_ROSTERS = new Map(teamFacts.teams.map((t) => [t.slug, t.otherRosters
 
 const SCHOOL_ROSTERS = new Map(teamFacts.teams.flatMap((t) => (t.schoolRoster ? [[t.slug, t.schoolRoster] as const] : [])));
 
-const LIST_OF_RECORD = new Map(teamFacts.teams.flatMap((t) => (t.listOfRecord ? [[t.slug, t.listOfRecord] as const] : [])));
-
 const ENRICHMENT_BY_SLUG = new Map<string, EnrichedTeam>(enrichment.teams.map((t) => [t.slug, t]));
 
 // What the overlay says that no squad shows (a record no roster row answers to any more, a statement the list rules out): said.
@@ -102,11 +99,6 @@ for (const u of file.unplaced) {
 /** The school's own varsity roster page for the team (SchoolRosterSchema), or null when the team has not been checked. */
 export function getSchoolRoster(slug: string): SchoolRoster | null {
   return SCHOOL_ROSTERS.get(slug) ?? null;
-}
-
-/** A person's choice of list of record for the team (ListOfRecordSchema), or null: the rule decides. */
-export function getListOfRecord(slug: string): ListOfRecord | null {
-  return LIST_OF_RECORD.get(slug) ?? null;
 }
 
 export interface MergedTeamRoster {

@@ -1,4 +1,7 @@
-/** src/domain/postseason/league-tournament.ts — the MCAL tournament (docs/LEAGUE-RULES.md, "MCAL"): every sixthPlaceRule branch, the builders and status. */
+/**
+ * src/domain/postseason/league-tournament.ts — the MCAL tournament (docs/LEAGUE-RULES.md, "MCAL"): every sixthPlaceRule
+ * branch, the builders and status.
+ */
 
 import { describe, expect, it } from 'vitest';
 
@@ -478,7 +481,8 @@ describe('buildLeagueTournament', () => {
     // A one-goal regulation result may be a shootout MaxPreps entered as goals: the caveat.
     const reg = game(TM, AW, 2, 1, '2026-10-30', { postseason: true });
     expect(mayHideShootout(reg)).toBe(true);
-    // A one-goal result MaxPreps marks as overtime is an overtime goal (Redwood 1-0 at University, Oct 28, 2026): no caveat.
+    // A one-goal result MaxPreps marks as overtime is an overtime goal (Redwood 1-0 at University, Oct 28, 2026): no
+    // caveat.
     const ot: Game = { ...game(TM, AW, 1, 0, '2026-10-30', { postseason: true }), otPeriods: 1, isOt: true, decider: 'OT' };
     expect(mayHideShootout(ot)).toBe(false);
     // A two-goal result never carries the generic caveat, which is why config can source one.

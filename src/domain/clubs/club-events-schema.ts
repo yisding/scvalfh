@@ -37,7 +37,7 @@ import { sourceUrl } from './clubs-schema';
  *   pickup             informal sessions anyone registered may join, self-umpired, no standings
  *   showcase           a recruiting showcase or camp-style event with games
  *   pathway            USA Field Hockey's player pathway (Nexus): players register one by one, not as club teams
- *   national-event     a national governing body's event (USA Field Hockey's club championship, festival, national indoor)
+ *   national-event     a governing body's national event (USA Field Hockey's club championship, festival, indoor)
  */
 export const CLUB_EVENT_KINDS = [
   'tournament',

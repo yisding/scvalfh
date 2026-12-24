@@ -12,7 +12,10 @@ function cronField(spec: string, lo: number, hi: number): Set<number> | null {
   return out;
 }
 
-/** The hours a line fires in. A wildcard is every hour, never none: read as none, a schedule of every hour would clash with nothing. */
+/**
+ * The hours a line fires in. A wildcard is every hour, never none: read as none, a schedule of every hour would clash
+ * with nothing.
+ */
 export function hoursOf(cron: string): Set<number> {
   return cronField(cron.split(' ')[1], 0, 23) ?? new Set(Array.from({ length: 24 }, (_, h) => h));
 }

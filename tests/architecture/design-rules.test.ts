@@ -1,10 +1,9 @@
 /**
- * The 2026-11-12 refresh's "do not bring these back" list (DESIGN §33), held structurally.
+ * The "do not bring these back" list of DESIGN §33, held structurally.
  *
- * The owner rejected two looks as AI design tropes (soft ring cards on a grey canvas; yellow
- * highlighter fills on off-white) and asked that tropes be actively avoided. Each rule here is one
- * of those, or one of the things the refresh removed on purpose, stated so that it fails in
- * `pnpm test` instead of drifting back through one utility class at a time:
+ * The site avoids the looks a page gets when nobody chose one: soft ring cards on a grey canvas, yellow highlighter
+ * fills on off-white. Each rule here is one of those, or one thing the design leaves out on purpose, stated so that it
+ * fails in `pnpm test` instead of drifting back through one utility class at a time:
  *
  * - no uppercase styling, no letter-spacing, nothing heavier than 700, no text under 12px;
  * - no yellow;
@@ -17,12 +16,13 @@
  * A source scan, modelled on tests/site/ui/class-join.test.ts.
  */
 
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 import { REPO as ROOT } from '../support/helpers';
+import { SITE_ROOTS, modulesUnder } from '../support/import-graph';
 
 const RAW = readFileSync(path.join(ROOT, 'app', 'globals.css'), 'utf8');
 /** Comments blanked (a comment may quote a retired colour to explain why it is gone). */
@@ -95,16 +95,6 @@ function selectorsOf(list: string): string[] {
   return out;
 }
 
-function sources(dir: string): string[] {
-  const out: string[] = [];
-  for (const entry of readdirSync(dir)) {
-    const full = path.join(dir, entry);
-    if (statSync(full).isDirectory()) out.push(...sources(full));
-    else if (/\.tsx?$/.test(entry)) out.push(full);
-  }
-  return out;
-}
-
 /** Source with comments blanked: a doc comment may name a class it explains the absence of. */
 function code(file: string): string {
   return readFileSync(file, 'utf8')
@@ -115,15 +105,14 @@ function code(file: string): string {
 describe('the parser sees the stylesheet', () => {
   it('finds the rules it is about to judge', () => {
     // A parse that finds a handful of rules has lost the file: every "no offender" below would pass on nothing.
-    expect(RULES.length).toBeGreaterThan(100);
+    expect(RULES.length).toBeGreaterThan(500);
     expect(RULES.some((r) => r.selector === ':root'), ':root').toBe(true);
     expect(RULES.some((r) => r.context.some((c) => c.includes('prefers-reduced-motion: no-preference')))).toBe(true);
   });
 });
 
-describe('utility classes the refresh retired (shared components)', () => {
-  const DIRS = ['shell', 'layout', 'ui', 'shared/games', 'prefs'];
-  const FILES = DIRS.flatMap((d) => sources(path.join(ROOT, 'src/site', d)));
+describe('utility classes the design leaves out', () => {
+  const FILES = modulesUnder(SITE_ROOTS);
   const BANNED: Array<[string, RegExp]> = [
     ['font-extrabold', /(?<![\w-])font-extrabold(?![\w-])/],
     ['font-black', /(?<![\w-])font-black(?![\w-])/],
@@ -131,13 +120,13 @@ describe('utility classes the refresh retired (shared components)', () => {
     ['tracking-*', /(?<![\w-])tracking-[\w[\].-]+/],
   ];
 
-  it('scans the shared folders, the chrome among them', () => {
-    expect(FILES.length).toBeGreaterThan(40);
+  it('scans every route and component, the chrome among them', () => {
+    expect(FILES.length).toBeGreaterThan(540);
     for (const chrome of ['NavLink.tsx', 'SiteHeader.tsx']) expect(FILES.some((f) => path.basename(f) === chrome), chrome).toBe(true);
   });
 
   for (const [name, re] of BANNED) {
-    it(`no \`${name}\` in src/site/{${DIRS.join(',')}}`, () => {
+    it(`no \`${name}\` in app/ or src/site/`, () => {
       const offenders: string[] = [];
       for (const file of FILES) {
         const src = code(file);
@@ -157,7 +146,7 @@ describe('type: no caps, no tracking, nothing over 700, nothing under 12px', () 
 
   it('`letter-spacing` is only ever 0', () => {
     const all = [...CSS.matchAll(/letter-spacing\s*:\s*([^;}]+)/g)].map((m) => m[1].trim());
-    expect(all.length).toBeGreaterThan(0);
+    expect(all.length).toBeGreaterThan(10);
     expect(all.filter((v) => v !== '0')).toEqual([]);
     // The theme's tracking scale is not a way around it.
     expect([...CSS.matchAll(/--tracking-[\w-]+\s*:\s*([^;}]+)/g)].map((m) => m[1].trim()).filter((v) => v !== '0')).toEqual([]);
@@ -239,7 +228,7 @@ describe('fills: navy is the band, the tint is strips and hover', () => {
 
   it('`var(--sx-band…)` is used only by the header and the footer', () => {
     const users = RULES.filter((r) => /var\(--sx-band/.test(r.body) && r.selector !== ':root' && !r.selector.startsWith(':root'));
-    // 19 rules since the live board went (DESIGN §39); the floor only proves the parse still finds them.
+    // The floor only proves the parse still finds them.
     expect(users.length).toBeGreaterThan(15);
     const offenders = users
       .filter((r) => !selectorsOf(r.selector).every((s) => BAND_OWNERS.some((o) => s.startsWith(o))))
@@ -251,7 +240,7 @@ describe('fills: navy is the band, the tint is strips and hover', () => {
     const users = RULES.filter((r) =>
       [...values(r.body, 'background'), ...values(r.body, 'background-color')].some((v) => v.includes('var(--sx-surface-2)')),
     );
-    expect(users.length).toBeGreaterThan(3);
+    expect(users.length).toBeGreaterThan(10);
     const allowed = (r: Rule) =>
       selectorsOf(r.selector).every((s) => {
         if (/^\.sx-(strip|band)\b/.test(s)) return true;

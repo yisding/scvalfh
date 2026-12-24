@@ -2,16 +2,16 @@
  * Which team of which tournament belongs to which club of the national club registry, for the national club pages
  * (/national-clubs, DESIGN §59). The rule that keeps the pages honest (§59.3):
  *
- * - **A live edition**: the event's own resolution (src/domain/tournaments/event-clubs.ts), curated clubs only. A team no
- *   curated club claims takes an automatic club there, and belongs to no national club.
+ * - **A live edition**: the event's own resolution (src/domain/tournaments/event-clubs.ts), curated clubs only. A team
+ *   no curated club claims takes an automatic club there, and belongs to no national club.
  * - **An archived edition**: the registry's one rule with no event (`tieTeam`), only in a division the national club
- *   rating reads (src/domain/club-rating/rated-events.ts `isRatedArchiveDivision`): there every team name has been tied or
- *   listed by hand (§52.1). Every other archived team stays untied.
+ *   rating reads (src/domain/club-rating/rated-events.ts `isRatedArchiveDivision`): there every team name has been tied
+ *   or listed by hand (§52.1). Every other archived team stays untied.
  *
- * A team is tied to the club its name names: a club, a program of one (`programOf`) or a joint squad (`joint`). A page is a
- * ROOT club's: a program's teams show on its parent's page, under the program's name; a joint squad has its own page, and
- * each of its member clubs' pages lists the squad's teams too. Nothing here folds a member's own teams into its squad (the
- * rating does, for its own purposes; the pages do not).
+ * A team is tied to the club its name names: a club, a program of one (`programOf`) or a joint squad (`joint`). A page
+ * is a ROOT club's: a program's teams show on its parent's page, under the program's name; a joint squad has its own
+ * page, and each of its member clubs' pages lists the squad's teams too. Nothing here folds a member's own teams into
+ * its squad (the rating does, for its own purposes; the pages do not).
  */
 
 import type { FestivalClub } from '../tournaments/event-clubs';
@@ -65,7 +65,8 @@ export function archivedTies(file: NationalClubsFile, editions: readonly PastEdi
 
 /**
  * A live edition's teams tied to a registry club: each team whose event resolution names a curated club. The team
- * ids come in the file's order; `clubOfTeam` is the event's (src/domain/tournaments/event-clubs.ts ResolvedFestivalClubs).
+ * ids come in the file's order; `clubOfTeam` is the event's (src/domain/tournaments/event-clubs.ts
+ * ResolvedFestivalClubs).
  */
 export function liveTies(
   edition: LiveEdition,

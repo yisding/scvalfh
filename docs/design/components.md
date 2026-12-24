@@ -60,12 +60,11 @@ every section on every page. This is the entire brand.
 ### 7.3 `StandingsTable`
 
 ```ts
-type StandingsVariant = 'phone' | 'desktop' | 'mini' | 'archive';
+type StandingsVariant = 'full' | 'mini';
 interface StandingsTableProps {
   division: Division;
   rows: StandingsRow[];            // already sorted & ranked by src/domain/standings/engine.ts
-  gdDomain: number;                // max |gd| for THIS division — never global
-  variant: StandingsVariant;       // phone 2-line, desktop 13-col, mini top-4, archive final
+  variant: StandingsVariant;       // full: 2-line rows on a phone, 13 columns on a desktop; mini: the top four
   caption: string;                 // "De Anza Division league standings through Sep 24"
   berthRuleAfter?: number;         // draw a 2px rule after row N (the 7th auto berth)
   footnotes?: string[];            // rendered under the table, 13px --sx-text-3
@@ -86,7 +85,7 @@ interface StandingsRow {
 
 A real `<table>` with `<caption>` (visually hidden on phone, shown on desktop as the
 "through …" line), `<thead>` with `scope="col"`, and the team cell as `<th scope="row">`.
-`variant="phone"` renders the two-line 60px row of §3.2; the values it omits live on the team
+On a phone a row has the two lines of §3.2, 60px; the values it omits live on the team
 page, never behind a tooltip. Header is `position: sticky` under the anchor tabs; its cells
 hold nothing focusable, so they carry no focus ring of their own.
 

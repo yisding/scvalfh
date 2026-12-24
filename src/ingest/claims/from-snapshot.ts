@@ -117,7 +117,8 @@ function projected(g: Game): MaxprepsGame {
     const v = provenance[key];
     if (v !== undefined) (kept as Record<string, unknown>)[key] = v;
   }
-  // The official step's note shares the key; only normalize's own sentence is the contest's (normalize.ts toGame).
+  // The official step's note shares the key and is no part of the contest; the sentence
+  // src/ingest/sources/maxpreps/games.ts toGame writes there is.
   if (officialFlagNoteOf(g) !== undefined) delete kept.leagueFlagConflict;
   return {
     ...rest,

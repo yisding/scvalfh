@@ -1,11 +1,13 @@
-# USA Field Hockey's 2026-27 National Indoor Tournament Qualifiers (/tournaments/nitq/2026-27): fourteen sites, Dec 12 to
-# Jan 18. `pnpm fetch-nitq` reads every site in its window into data/field-hockey/nitq.json and, once a day, USA Field
-# Hockey's list of qualified teams into data/field-hockey/nitq-qualified.json; each is committed only when it changed.
+# USA Field Hockey's 2026-27 National Indoor Tournament Qualifiers (/tournaments/nitq/2026-27): fourteen sites, Dec 12
+# to Jan 18. `pnpm fetch-nitq` reads every site in its window into data/field-hockey/nitq.json and, once a day, USA
+# Field Hockey's list of qualified teams into data/field-hockey/nitq-qualified.json; each is committed only when it
+# changed.
 #
-# Every 10 minutes on the host table's game days, 9:09 AM to 8:59 PM ET, and daily at 6:17 AM ET. The crons, the game days
-# and SEASON_FIRST … SEASON_LAST follow src/domain/tournaments/nitq-season.ts
-# (tests/operations/workflows/update-data-nitq.test.ts). A site that cannot be read keeps its committed entry, the others
-# are committed, and the run ends red. The reasoning: docs/operations/refreshes.md, "The indoor qualifiers (NITQ)".
+# Every 10 minutes on the host table's game days, 9:09 AM to 8:59 PM ET, and daily at 6:17 AM ET. The crons, the game
+# days and SEASON_FIRST … SEASON_LAST follow src/domain/tournaments/nitq-season.ts
+# (tests/operations/workflows/update-data-nitq.test.ts). A site that cannot be read keeps its committed entry, the
+# others are committed, and the run ends red. The reasoning: docs/operations/refreshes.md, "The indoor qualifiers
+# (NITQ)".
 
 name: update-data-nitq
 
@@ -82,8 +84,8 @@ jobs:
           today="$(TZ=America/New_York date +%F)"
           yesterday="$(TZ=America/New_York date -d yesterday +%F)"
           ua="scvalfh/1.0 (NorCal girls field hockey scoreboard; unofficial fan site; +${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}; NITQ change check)"
-          # The branch's tip, as the refresh job checks it out: one "<tournament id> <version>" line per site playing (none:
-          # an empty answer, which is why jq runs without -e).
+          # The branch's tip, as the refresh job checks it out: one "<tournament id> <version>" line per site playing
+          # (none: an empty answer, which is why jq runs without -e).
           playing=$(gh api "repos/${GITHUB_REPOSITORY}/contents/data/field-hockey/nitq.json?ref=${GITHUB_REF_NAME}" \
             -H 'Accept: application/vnd.github.raw' |
             jq -r --arg today "$today" --arg yesterday "$yesterday" \
@@ -151,8 +153,9 @@ jobs:
         run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/ingest/sources/tourneymachine/feed-version.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/nitq-file.test.ts
 
       # Non-blocking: what the pages' copy says of the NITQ (crossovers, points, the qualifying rule against USA Field
-      # Hockey's own lists) still holds for what was just read (tests/site/routes/nitq-pages.test.ts and tests/site/features/tournaments/nitq-qualify.test.ts:
-      # a data commit runs no ci). A warning on the run, never a failure: the scores still commit.
+      # Hockey's own lists) still holds for what was just read (tests/site/routes/nitq-pages.test.ts and
+      # tests/site/features/tournaments/nitq-qualify.test.ts: a data commit runs no ci). A warning on the run, never a
+      # failure: the scores still commit.
       - name: Copy check
         continue-on-error: true
         run: |

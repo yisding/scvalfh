@@ -1,6 +1,6 @@
 /**
- * What a row of the archive (src/domain/history/history-schema.ts, history-brackets-schema.ts) says once printed: a school's
- * and a section's name, a shared place, and who won a bracket game.
+ * What a row of the archive (src/domain/history/history-schema.ts, history-brackets-schema.ts) says once printed: a
+ * school's and a section's name, a shared place, and who won a bracket game.
  */
 
 import { getSection } from '../../catalog/leagues/leagues';
@@ -19,7 +19,10 @@ export function historySchoolName(slug: TeamSlug | null, sourceName: string): st
   return (slug ? getTeamBySlug(slug)?.name : undefined) ?? sourceName;
 }
 
-/** Whether another row of the same table shares this row's place (BVAL's sheets print "2, 2, 4"; the WBAL's tables rank level teams alike). */
+/**
+ * Whether another row of the same table shares this row's place (BVAL's sheets print "2, 2, 4"; the WBAL's tables rank
+ * level teams alike).
+ */
 export function historyPlaceShared(rows: readonly HistoryRow[], row: HistoryRow): boolean {
   return rows.some((r) => r !== row && r.place === row.place);
 }

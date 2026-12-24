@@ -2,12 +2,11 @@
 /**
  * A byte-diff of the published output of two versions of the pipeline (dev only, not in CI). By default it compares
  * the working tree with the last commit (HEAD); to compare with older code, pass `--rev <commit>` (cf443cd is the code
- * before the claims existed). Each run goes through scripts/refresh/fetch-data.ts in a temporary git worktree of the revision
- * and in the working tree: every offline corpus, each variant over all-2026-10-02, each base corpus again with its own
- * output (and claims file) as the previous run, and the si.com cases (not read, down and read whole after a run with
- * fills, from that run and from the committed snapshot and claims file; a rule-2 game MaxPreps lists later). Prints
- * one line per run and file, and exits 1 when any snapshot.json or snapshot.meta.json differs; the claims file is
- * not compared.
+ * before the claims existed). Each run is a `fetch-data` in a temporary git worktree of the revision and one in the
+ * working tree: every offline corpus, each variant over all-2026-10-02, each base corpus again with its own output (and
+ * claims file) as the previous run, and the si.com cases (not read, down and read whole after a run with fills, from
+ * that run and from the committed snapshot and claims file; a rule-2 game MaxPreps lists later). Prints one line per
+ * run and file, and exits 1 when any snapshot.json or snapshot.meta.json differs; the claims file is not compared.
  *
  *   pnpm tsx scripts/by-hand/claims-diff.ts                 the working tree against HEAD
  *   pnpm tsx scripts/by-hand/claims-diff.ts --rev <commit>  the working tree against that commit
@@ -26,7 +25,10 @@ interface Case {
   name: string;
   sport: string;
   args: string[];
-  /** Start from this earlier case's output (snapshot and claims file), or from the tree's committed `data/field-hockey/` ('data'). */
+  /**
+   * Start from this earlier case's output (snapshot and claims file), or from the tree's committed `data/field-hockey/`
+   * ('data').
+   */
   after?: string;
 }
 
@@ -81,16 +83,22 @@ function sbliveCases(): Case[] {
   ];
 }
 
-/**
- * The tree's committed field hockey data folder: data/field-hockey/, or data/ in a revision from before the move of
- * 2026-11-18 (a `--rev` older than that), so a comparison across the move still finds its snapshot.
- */
-function committedDataDir(tree: string): string {
-  const current = path.join(tree, 'data', 'field-hockey');
-  return existsSync(path.join(current, 'snapshot.json')) ? current : path.join(tree, 'data');
+/** The first of `candidates` a tree has: a revision passed to `--rev` may keep the same file at an older path. */
+function pathIn(tree: string, candidates: readonly string[]): string {
+  const found = candidates.find((candidate) => existsSync(path.join(tree, candidate)));
+  if (found === undefined) throw new Error(`${tree} has none of ${candidates.join(', ')}`);
+  return found;
 }
 
+/** The tree's command line that runs the pipeline. */
+const fetchDataOf = (tree: string): string => pathIn(tree, ['scripts/refresh/fetch-data.ts', 'scripts/fetch-data.ts']);
+
+/** The tree's folder of committed field hockey data. */
+const committedDataDir = (tree: string): string =>
+  path.join(tree, path.dirname(pathIn(tree, ['data/field-hockey/snapshot.json', 'data/snapshot.json'])));
+
 function runAll(tree: string, out: string, variants: string): void {
+  const fetchData = fetchDataOf(tree);
   for (const c of CASES) {
     const dir = path.join(out, c.name);
     mkdirSync(dir, { recursive: true });
@@ -102,7 +110,7 @@ function runAll(tree: string, out: string, variants: string): void {
       if (existsSync(claims)) copyFileSync(claims, path.join(dir, 'claims.json'));
     }
     const args = c.args.map((a) => a.replace('$V', variants));
-    const res = spawnSync(path.join(tree, 'node_modules', '.bin', 'tsx'), ['scripts/refresh/fetch-data.ts', ...args, '--out', snapshot], {
+    const res = spawnSync(path.join(tree, 'node_modules', '.bin', 'tsx'), [fetchData, ...args, '--out', snapshot], {
       cwd: tree,
       encoding: 'utf8',
       env: { ...process.env, SCVAL_SPORT: c.sport },

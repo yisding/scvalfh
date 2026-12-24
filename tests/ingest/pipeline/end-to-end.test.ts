@@ -1,10 +1,10 @@
 /**
- * The variant overlays (tests/fixtures/corpus/variants/, DATA-SOURCES §5.5) through the whole step sequence with the real
- * official (steps/official-step.ts) and si.com (steps/sblive-step.ts) steps, in process. Each variant names one defect: the run
- * never aborts, the league the defect is in takes the state named here, and every other league it fetched stays
- * fresh. What each guard publishes for its league (the reasons, the carried games, the source rows) is tested with
- * stand-in steps in guards.test.ts and run.test.ts; the two variants only the real steps can decide are followed
- * further here: mcal-postseason (the league's cut-off, the official match and si.com's fill together) and
+ * The variant overlays (tests/fixtures/corpus/variants/, DATA-SOURCES §5.5) through the whole step sequence with the
+ * real official (steps/official-step.ts) and si.com (steps/sblive-step.ts) steps, in process. Each variant names one
+ * defect: the run never aborts, the league the defect is in takes the state named here, and every other league it
+ * fetched stays fresh. What each guard publishes for its league (the reasons, the carried games, the source rows) is
+ * tested with stand-in steps in guards.test.ts and run.test.ts; the two variants only the real steps can decide are
+ * followed further here: mcal-postseason (the league's cut-off, the official match and si.com's fill together) and
  * bval-revised (the official schedule's revision check).
  *
  * The corpus's manifest names four leagues, so every league added since is frozen "not fetched in this run".
@@ -105,7 +105,7 @@ describe('mcal-postseason: tournament games after Oct 22 and a league game MaxPr
   it('on the corpus date: no si.com MCAL game; the late games are tournament play; the moved game is reported once', async () => {
     const { snapshot } = await run({ variants: ['mcal-postseason'] });
     expect(mcalSbliveGames(snapshot), 'src/ingest/crosscheck/backfill.ts: MCAL sblive: games').toEqual([]);
-    // The only si.com games anywhere are the two accepted PCAL fills (§7.9).
+    // The only si.com games anywhere are the two accepted PCAL fills.
     expect(snapshot.games.filter((g) => g.contestId.startsWith('sblive:')).map((g) => g.contestId).sort(), 'src/ingest/crosscheck/backfill.ts').toEqual([
       'sblive:6541425',
       'sblive:6543072',

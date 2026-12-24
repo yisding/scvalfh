@@ -1,13 +1,14 @@
 /**
- * scripts/refresh/ncva-refresh-issue.sh: the NCVA league refresh's one issue (.github/workflows/update-data-ncva.yml), opened when
- * a run has something for a person (a failed or refused fetch, a held file, a flag that was on turned off, a flag on with
- * no age group kept, a commit or push that failed, was held or conflicted), never for a round that was never public;
- * edited in place while the same kind stands, commented on (which notifies) when the kind changes, closed with a comment
- * by the first run with nothing, reopened (never opened twice) by a later run of another kind, left closed when a person
- * closed it and the same kind stands, marked clear (an edit) by a clear run once closed, and left alone when the refresh
- * reached no verdict. Only an issue the workflow's own identity opened is written, and the last kind marker is read. The
- * reason, which holds the source's names, is fenced so no name in it can close the block, `<!--` broken first. Run against
- * a stand-in `gh` that keeps the fields --json names and applies the script's own --jq to a list of issues.
+ * scripts/refresh/ncva-refresh-issue.sh: the NCVA league refresh's one issue (.github/workflows/update-data-ncva.yml),
+ * opened when a run has something for a person (a failed or refused fetch, a held file, a flag that was on turned off,
+ * a flag on with no age group kept, a commit or push that failed, was held or conflicted), never for a round that was
+ * never public; edited in place while the same kind stands, commented on (which notifies) when the kind changes, closed
+ * with a comment by the first run with nothing, reopened (never opened twice) by a later run of another kind, left
+ * closed when a person closed it and the same kind stands, marked clear (an edit) by a clear run once closed, and left
+ * alone when the refresh reached no verdict. Only an issue the workflow's own identity opened is written, and the last
+ * kind marker is read. The reason, which holds the source's names, is fenced so no name in it can close the block,
+ * `<!--` broken first. Run against a stand-in `gh` that keeps the fields --json names and applies the script's own --jq
+ * to a list of issues.
  */
 import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -28,8 +29,8 @@ afterAll(() => {
 
 /**
  * A stand-in gh: logs each call; `issue list` keeps of each issue in $ISSUES only the fields its --json names (as gh
- * does: a field not asked for is not there, so a filter on one the call does not ask for matches nothing), then runs the
- * script's own --jq over them; a body file is kept. It ignores --search and --state: the --jq does the selecting.
+ * does: a field not asked for is not there, so a filter on one the call does not ask for matches nothing), then runs
+ * the script's own --jq over them; a body file is kept. It ignores --search and --state: the --jq does the selecting.
  */
 const FAKE_GH = `#!/usr/bin/env bash
 printf '%s\\n' "gh $*" >> "$CALLS"
@@ -69,7 +70,8 @@ function run(env: Record<string, string>, opts: { issues?: Issue[]; reason?: str
     cwd: dir,
     encoding: 'utf8',
     env: {
-      // Only what the script reads: no GH_TOKEN or the runner's own variables leak in (NODE_ENV is required by the type).
+      // Only what the script reads: no GH_TOKEN or the runner's own variables leak in (NODE_ENV is required by the
+      // type).
       NODE_ENV: 'test',
       PATH: `${bin}:${process.env.PATH}`,
       HOME: process.env.HOME,
@@ -127,7 +129,7 @@ describe('scripts/refresh/ncva-refresh-issue.sh', () => {
     expect(run({ STATE: 'unchanged' }, { issues: closedAs('clear') }).calls).toEqual([]);
   });
 
-  it('a clear run marks the newest closed issue clear (an edit: no comment, no reopen), so the same kind weeks later reopens it and notifies (second review, 3)', () => {
+  it('a clear run marks the newest closed issue clear (an edit: no comment, no reopen), so the same kind weeks later reopens it and notifies', () => {
     // A person closed it while it said held; held repeats run after run with no clear between: it stays closed.
     expect(run({ STATE: 'held', GATE: 'failed' }, { issues: closedAs('held') }).calls).toEqual([]);
     // A clear run: the closed issue's marker becomes clear, and nothing else happens.
@@ -141,7 +143,7 @@ describe('scripts/refresh/ncva-refresh-issue.sh', () => {
     expect(run({ STATE: 'unchanged' }, { issues: closed7 }).calls).toEqual([expect.stringMatching(EDIT)]);
   });
 
-  it('writes only an issue the workflow\'s own identity opened: a person\'s issue of the title is never touched (second review, 2)', () => {
+  it('writes only an issue the workflow\'s own identity opened: a person\'s issue of the title is never touched', () => {
     const person: Issue = { number: 9, title: TITLE, state: 'OPEN', body: marker('failed'), author: { login: 'a-person', is_bot: false } };
     // Its kind is never read and its body never replaced: a run with something opens the workflow's own issue.
     const r = run({ STATE: 'failed' }, { issues: [person] });
@@ -161,7 +163,7 @@ describe('scripts/refresh/ncva-refresh-issue.sh', () => {
     expect(r.lookups[0]).toMatch(/--json \S*author/);
   });
 
-  it('reads the LAST kind marker of the body, and breaks `<!--` in the reason, so no name can forge the kind (second review, 2)', () => {
+  it('reads the LAST kind marker of the body, and breaks `<!--` in the reason, so no name can forge the kind', () => {
     // A body whose fenced reason holds a forged marker before the real one: the real one, held, is read.
     const forged = `body\n\n\`\`\`\nTeam <!-- ncva-kind: clear -->\n\`\`\`\n\n<!-- ncva-kind: held -->\n`;
     expect(run({ STATE: 'held', GATE: 'failed' }, { issues: [{ number: 7, title: TITLE, state: 'CLOSED', body: forged }] }).calls).toEqual([]);
@@ -187,7 +189,7 @@ describe('scripts/refresh/ncva-refresh-issue.sh', () => {
     ['flag-off', { GATE: 'passed', HIDDEN: 'event 2585', PUSH: 'pushed', COMMIT: 'success' }, 'flag-off', 'A public flag that was on is now off.'],
     ['withdrawn', { GATE: 'failed', WGATE: 'passed', HIDDEN: 'event 2585', PUSH: 'pushed', COMMIT: 'success' }, 'withdrawn', 'its withdrawal was committed alone'],
     ['withdrawn', { GATE: 'failed', WGATE: 'failed', HIDDEN: 'event 2585', PUSH: 'pushed', COMMIT: 'success' }, 'withdrawn-ungated', 'the branch\'s suite or build may now be red'],
-    // The first gate passed and the push's gate after the rebase failed: the push says so (second review, 5).
+    // The first gate passed and the push's gate after the rebase failed: the push says so.
     ['flag-off', { GATE: 'passed', REGATE: 'failed', HIDDEN: 'event 2585', PUSH: 'withdrawn', COMMIT: 'success' }, 'withdrawn-ungated', 'after the rebase: `failed`'],
     ['withdrawn', { GATE: 'failed', WGATE: 'passed', REGATE: 'failed', PUSH: 'pushed', COMMIT: 'success' }, 'withdrawn-ungated', 'after the rebase: `failed`'],
     ['withdrawn', { GATE: 'failed', WGATE: 'passed', REGATE: 'timed out', PUSH: 'pushed', COMMIT: 'success' }, 'withdrawn-ungated', 'after the rebase: `timed out`'],
@@ -265,7 +267,8 @@ describe('scripts/refresh/ncva-refresh-issue.sh', () => {
   });
 
   it('words a held push so it is true for every hold, and says the flags off were withheld by the read, not that the pages omit them (the pull request\'s review)', () => {
-    // Held with the gate passed (the base moved again after it), and held for a withdrawal's event file changed on the branch.
+    // Held with the gate passed (the base moved again after it), and held for a withdrawal's event file changed on the
+    // branch.
     for (const REGATE of ['passed', 'failed']) {
       const r = run({ STATE: 'flag-off', GATE: 'passed', REGATE, PUSH: 'held', COMMIT: 'success', HIDDEN: 'event 2585' }, { reason: 'why\n' });
       expect(r.body).toContain('**The commit was not pushed:** the branch moved during the run, and the push was held (why: below;');

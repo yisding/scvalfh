@@ -13,7 +13,7 @@ this one codebase:
 
 Coaches type scores in by hand, late, and sometimes wrong. Leagues write their own tiebreak rules, and some publish no
 standings. This project collects what the sources say, decides which of them to believe by written rules, computes
-each table by its league's by-laws, and shows its evidence on the page. Unofficial: not affiliated with any league,
+each table by its league's rules, and shows its evidence on the page. Unofficial: not affiliated with any league,
 section or data provider.
 
 There is no database, no server state and no request-time fetch. Scheduled jobs write JSON files and commit them, and
@@ -41,9 +41,9 @@ flowchart LR
 [`src/domain/standings/engine.ts`](src/domain/standings/engine.ts), runs each league's points, tiebreak chain and
 procedure for a tie among three or more teams, all of it configuration in
 [`src/catalog/leagues/config/`](src/catalog/leagues/config) with the citation beside each rule. MaxPreps' own table is
-kept beside ours, and the site says where they differ.
+kept beside ours, and the site says where they differ, and where a league publishes no rule.
 
-**Sources are kept as claims, not merged.** Each row of each source is filed under our own record of the game
+**Sources are kept as claims, not merged.** What a source says of a game is filed under our own record of that game
 ([`src/ingest/claims/`](src/ingest/claims)), and the published game is a fold over the claims, stage by stage. A source
 that fails today is carried from what it said last time, and a correction is one cited entry in a ledger
 ([`src/domain/corrections/shape.ts`](src/domain/corrections/shape.ts) explains it), never an edit to the data.
@@ -54,16 +54,16 @@ systemic failure stops the run, and then nothing is written
 ([`src/ingest/pipeline/`](src/ingest/pipeline), [docs/pipeline.md](docs/pipeline.md)).
 
 **Ratings are one fit, not a running tally.** [`src/domain/ratings/ratings.ts`](src/domain/ratings/ratings.ts) solves
-for every team's strength at once by least squares, starting from last season. Its header says how each constant was
-chosen, by replaying two seasons day by day.
+for every team's strength at once by least squares, starting from last season. [docs/ratings.md](docs/ratings.md) says
+how each constant was chosen, by replaying two seasons day by day.
 
-**The build never asks what day it is.** "Today" is the time the data was fetched. Pin the one build stamp
-(`SCVAL_BUILD_AT`) and two builds of a commit are the same bytes.
+**No page is built from the clock.** "Today" is the time the data was fetched. Only the notice that the data is old is
+measured against the build's own time: pin that (`SCVAL_BUILD_AT`) and two builds of a commit are the same bytes.
 
-**Five sports, and each Worker carries one.** A choice among sports must name all five, or it does not compile. The
-bundler plugin [`scripts/bundler/fold-by-sport.ts`](scripts/bundler/fold-by-sport.ts) then reduces each choice to the
-build's own answer, and a second step replaces the image renderer that only the prerender uses. Together they cut the
-Workers by 27 to 50 percent. Loading the season on first use took one Worker's start-up from 536 ms to 38 ms
+**Five sports, and each Worker carries one.** A `bySport` choice names all five sports or does not compile. The bundler
+plugin [`scripts/bundler/fold-by-sport.ts`](scripts/bundler/fold-by-sport.ts) reduces each one to the build's own answer,
+and a second step replaces the image renderer that only the prerender uses. Together they cut the Workers by 27 to 50
+percent. Loading the season on first use took one Worker's start-up from 536 ms to 38 ms
 ([docs/deployment.md](docs/deployment.md)).
 
 **Two toolchains, one contract.** The same routes build with Next.js and with vinext, a reimplementation of its API on
@@ -102,7 +102,7 @@ Without `--fixtures`, `pnpm fetch-data` reads the live sources. The scheduled jo
 | `src/core`, `src/model` | dates and words; the types of a game, a team, a standing |
 | `src/catalog` | what exists: sports, leagues with their rules, schools, teams |
 | `src/domain` | the rules: results, standings, postseason, ratings, names, corrections |
-| `src/store` | the only code in `src/` that reads `data/`, validated once |
+| `src/store` | the only code in `src/` that imports `data/`, validated once |
 | `src/ingest` | sources, claims, cross-checks, the pipeline, the player registry |
 | `src/site` | components, and the view models that decide what they show |
 | `app` | the routes |
@@ -110,7 +110,7 @@ Without `--fixtures`, `pnpm fetch-data` reads the live sources. The scheduled jo
 | `data` | the committed data, a folder per sport |
 | `tests` | the tests, in the shape of the tree they test |
 
-`src/ingest` writes `data/`, `src/site` renders it, and neither imports the other.
+`src/ingest` reads the last run's files from disk and writes `data/`. `src/site` renders it. Neither imports the other.
 
 ## How it is checked
 
@@ -121,10 +121,12 @@ On every pull request (`.github/workflows/ci.yml`):
 - limits on page weight, first-load JavaScript, Worker size and Worker start-up;
 - the built HTML scanned for claims the data does not support
   ([`scripts/checks/lib/copy/`](scripts/checks/lib/copy/));
-- the response contract over HTTP, and an accessibility pass in both themes at phone and desktop width.
+- the response contract over HTTP (field hockey and volleyball), and an accessibility pass in both themes at phone and
+  desktop width (those two and the VAL). Soccer's and basketball's builds are checked on their prerendered files only.
 
-A data refresh runs the checks in `tests/refresh` on the files it fetched. A file they refuse is put back to its last good
-copy, and the rest is committed.
+A sport's refresh runs the checks in `tests/refresh` on the files it fetched. When they refuse the scores, nothing is
+committed. When they refuse a file the scores can do without, such as the statistics, it is put back to its last good
+copy and the rest is committed.
 
 ## Read next
 

@@ -1,13 +1,12 @@
 /**
  * The tournaments this site has pages for, and their one family of addresses (DESIGN §57): a tournament is a SERIES
  * (the National Hockey Festival, the Winter Escape Showcase, one NITQ site) held in EDITIONS (2026, 2027), and an
- * edition's pages are at /tournaments/<series>/<edition>. Owner ask, 2026-12-20: "I want all of the tournament pages
- * to be better organized and unified".
+ * edition's pages are at /tournaments/<series>/<edition>.
  *
  * This is the one place that maps the keys the rest of the site uses to an address and back:
  *
- * - a live-family event's `FestivalKey` (src/domain/tournaments/event-keys.ts): 'festival', 'shootingstar', 'winterescape', and
- *   each NITQ site's 'nitq/<site>';
+ * - a live-family event's `FestivalKey` (src/domain/tournaments/event-keys.ts): 'festival', 'shootingstar',
+ *   'winterescape', and each NITQ site's 'nitq/<site>';
  * - an upcoming event's id (src/domain/tournaments/upcoming-events.ts): 'sunshine';
  * - the NITQ season hub (src/domain/tournaments/nitq-season.ts);
  * - an archive edition's id (data/field-hockey/past-results and ranking-results: `<series>-<edition>`), whose
@@ -16,14 +15,14 @@
  *   are src/store/tournaments/archive.ts' (DESIGN §58);
  * - a club-calendar entry (data/field-hockey/club-events.json `id`) the edition is.
  *
- * Each edition also carries the addresses it had before /tournaments (`legacyPath`, src/domain/tournaments/redirects.ts makes
- * them permanent redirects) and its series' short address while it is the series' current edition (`shortPath`: a
+ * Each edition also carries the addresses it had before /tournaments (`legacyPath`, src/domain/tournaments/redirects.ts
+ * makes them permanent redirects) and its series' short address while it is the series' current edition (`shortPath`: a
  * temporary redirect, so next year's edition can take the name).
  *
- * Pure and import-free apart from src/domain/tournaments/nitq-season.ts (itself import-free), like src/domain/tournaments/live-events.ts, which
- * takes its `base` from here: next.config.ts, the scripts, the gates and the pages all read the same addresses. Which
- * editions have pages in a build (an NITQ site has none until its schedule is posted) is src/store/tournaments/tournaments.ts'
- * question, which reads the files.
+ * Pure and import-free apart from src/domain/tournaments/nitq-season.ts (itself import-free), like
+ * src/domain/tournaments/live-events.ts, which takes its `base` from here: next.config.ts, the scripts, the gates and
+ * the pages all read the same addresses. Which editions have pages in a build (an NITQ site has none until its schedule
+ * is posted) is src/store/tournaments/tournaments.ts' question, which reads the files.
  */
 
 import { NITQ_SEASON } from './nitq-season';
@@ -48,8 +47,8 @@ export interface TournamentSeries {
  * Where an edition stands: 'announced', before its schedule is posted (a pre-event page, DESIGN §38); 'live', the
  * festival family's pages from its file (DESIGN §35, §37), during the event and after it; 'archive', a finished
  * edition of data/field-hockey/past-results or ranking-results, its results as the source printed them (DESIGN §44,
- * §58). Archive editions are not listed here: they are the files', and src/store/tournaments/archive.ts makes them, at the
- * addresses `archiveAddress` below gives.
+ * §58). Archive editions are not listed here: they are the files', and src/store/tournaments/archive.ts makes them, at
+ * the addresses `archiveAddress` below gives.
  */
 export type EditionState = 'announced' | 'live' | 'archive';
 
@@ -247,6 +246,3 @@ export function archiveAddress(file: { id: string; series: string }): { series: 
   const edition = file.id.slice(file.series.length + 1);
   return { series, edition, path: editionPath(series, edition) };
 }
-
-/** A live-family key's pages' base: '/tournaments/festival/2026'. */
-export const festivalKeyPath = (key: string): string => editionOfFestivalKey(key).path;

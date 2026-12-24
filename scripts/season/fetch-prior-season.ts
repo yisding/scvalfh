@@ -1,8 +1,8 @@
 #!/usr/bin/env tsx
 /**
- * Read last season's results into data/<sport>/prior-season.json (DESIGN §20.1): every final between two registry teams, from
- * each team's MaxPreps schedule for that season. The Elo rating starts each team from the rating these games give it. Run once
- * a season, at the next-season bootstrap (README).
+ * Read last season's results into data/<sport>/prior-season.json (DESIGN §20.1): every final between two registry
+ * teams, from each team's MaxPreps schedule for that season. The Elo rating starts each team from the rating these
+ * games give it. Run once a season, at the rollover (docs/season-rollover.md, step 8).
  *
  *   pnpm fetch-prior-season                    the season before the build's
  *   pnpm fetch-prior-season --year 24-25       another MaxPreps season year
@@ -10,10 +10,11 @@
  *   pnpm fetch-prior-season --out <path>       write somewhere else
  *   pnpm fetch-prior-season --dry-run          fetch and report, write nothing
  *
- * The season id comes from a team's `team-context/v1`, which lists every season it has played: the year in a MaxPreps address is
- * cosmetic (DATA-SOURCES §1.1h). All or nothing: a feed that fails or holds no row of its team, a live row dated outside the
- * season, or a contest whose two feeds disagree stops the run with exit 1 and writes nothing, because a partial season would
- * skew every starting rating. Node's fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
+ * The season id comes from a team's `team-context/v1`, which lists every season it has played: the year in a MaxPreps
+ * address is cosmetic (DATA-SOURCES §1.1h). All or nothing: a feed that fails or holds no row of its team, a live row
+ * dated outside the season, or a contest whose two feeds disagree stops the run with exit 1 and writes nothing, because
+ * a partial season would skew every starting rating. Node's fetch ignores HTTPS_PROXY; behind a proxy run it with
+ * NODE_USE_ENV_PROXY=1 (Node 22.21+).
  */
 
 import { writeFileSync } from 'node:fs';

@@ -1,6 +1,6 @@
 /**
- * Tournaments run by clubs and by the coaches' association that the national club rating reads (DESIGN §68.1, DATA-SOURCES
- * §1.16m), on TourneyMachine, captured by `pnpm fetch-past-results --set ranking` into
+ * Tournaments run by clubs and by the coaches' association that the national club rating reads (DESIGN §68.1,
+ * DATA-SOURCES §1.16m), on TourneyMachine, captured by `pnpm fetch-past-results --set ranking` into
  * data/field-hockey/ranking-results/<id>.json as USA Field Hockey's are. They are rated like any other event of their
  * kind: an indoor one as `indoor`, an outdoor 11v11 one as `showcase`.
  *

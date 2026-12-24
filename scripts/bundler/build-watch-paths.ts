@@ -1,12 +1,12 @@
 #!/usr/bin/env tsx
 /**
  * The build watch paths of each sport's Worker: which pushes to `main` Cloudflare Workers Builds builds it for
- * (docs/deployment.md, "How the sites deploy"). They are a Cloudflare setting, kept in the dashboard (Workers & Pages → the
- * Worker → Settings → Build → Build watch paths) or the Builds API (`path_includes`, `path_excludes`), never in this
- * repository: Cloudflare's docs say neither the Wrangler configuration nor `cloudflare.config.ts` stores them. This
- * file is the record of what they should be, and tests/operations/build-watch-paths.test.ts holds it to the code: no build
- * renders from an excluded path. (Every build still bundles every sport's data files, as static imports; leaving a
- * folder out changes when a site rebuilds, never what it renders.)
+ * (docs/deployment.md, "How the sites deploy"). They are a Cloudflare setting, kept in the dashboard (Workers & Pages →
+ * the Worker → Settings → Build → Build watch paths) or the Builds API (`path_includes`, `path_excludes`), never in
+ * this repository: Cloudflare's docs say neither the Wrangler configuration nor `cloudflare.config.ts` stores them.
+ * This file is the record of what they should be, and tests/operations/build-watch-paths.test.ts holds it to the code:
+ * no build renders from an excluded path. (Every build still bundles every sport's data files, as static imports;
+ * leaving a folder out changes when a site rebuilds, never what it renders.)
  *
  *   pnpm -s watch-paths      print each Worker's include and exclude lines, to paste into the dashboard
  *

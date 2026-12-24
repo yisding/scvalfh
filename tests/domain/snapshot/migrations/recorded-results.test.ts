@@ -18,8 +18,8 @@ import { final2026SnapshotRaw } from '../../../support/helpers';
 // ---------------------------------------------------------------- "rules changed" (DESIGN §24.11)
 
 /**
- * The finished 2026 season as its last refresh wrote it (tests/support/helpers.ts FINAL_2026_SNAPSHOT): a frozen copy, so no
- * refresh of data/field-hockey/snapshot.json can change what these tests read.
+ * The finished 2026 season as its last refresh wrote it (tests/support/helpers.ts FINAL_2026_SNAPSHOT): a frozen copy,
+ * so no refresh of data/field-hockey/snapshot.json can change what these tests read.
  */
 const COMMITTED = final2026SnapshotRaw() as Snapshot;
 

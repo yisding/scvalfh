@@ -116,12 +116,12 @@ export const ClubRosterTeamSchema = z
     birthYears: z.array(z.number().int().min(2000).max(2030)).min(1).optional(),
     /**
      * The classes the team's age group admits, on a roster that gives no class year and whose age group is
-     * not a birth year (a TM2Sign volleyball team: USA Volleyball's July 1 age definition, README "Club
-     * rosters in the other sports"; a Circuit Stats basketball team: its circuit's grade-based age group and the
-     * class below it, docs/people/club-rosters.md, "Club rosters in the other sports"); its rows are compared on these. On a TM2Sign team whose own classes have all
+     * not a birth year (docs/people/club-rosters.md, "Club rosters in the other sports"): a TM2Sign volleyball team, by
+     * USA Volleyball's July 1 age definition; a Circuit Stats basketball team, by its circuit's grade-based age group
+     * and the class below it. The team's rows are compared on these. On a TM2Sign team whose own classes have all
      * graduated (the 2026 league's 18s, kept for its season page's roster, src/store/clubs/league-rosters.ts), the two
      * classes after them: a player still in high school played up on it (2026-12-13). May be empty on a TM2Sign
-     * team, which no row of it ever agrees with.
+     * team, and then no row of it ever agrees.
      */
     classYears: z.array(z.number().int().min(2020).max(2040)).optional(),
     /**

@@ -1,7 +1,7 @@
 /**
- * A bracket, drawn from the matches' tracking labels (DATA-SOURCES §1.18). A match whose seat comes from another match of
- * the same bracket ("…B1M1*W") sits one column to the right of it, so the columns are the bracket's rounds as played. A seat
- * filled from a pool, an earlier round or another bracket is an entry, and says where from.
+ * A bracket, drawn from the matches' tracking labels (DATA-SOURCES §1.18). A match whose seat comes from another match
+ * of the same bracket ("…B1M1*W") sits one column to the right of it, so the columns are the bracket's rounds as
+ * played. A seat filled from a pool, an earlier round or another bracket is an entry, and says where from.
  */
 
 import { byStart } from './league-index';
@@ -9,7 +9,9 @@ import type { LeagueIndex } from './league-index';
 import type { NcvaMatch, NcvaPool, NcvaRound } from './ncva-event-schema';
 import { readSeatSource } from './pool-table';
 
-/** A bracket match's number within its bracket ('…B1M5' → 5), or null for a one-match bracket labelled as the bracket. */
+/**
+ * A bracket match's number within its bracket ('…B1M5' → 5), or null for a one-match bracket labelled as the bracket.
+ */
 export function matchNumber(match: Pick<NcvaMatch, 'label'>, pool: Pick<NcvaPool, 'label'>): number | null {
   if (!match.label.startsWith(pool.label)) return null;
   const m = /^M(\d+)$/.exec(match.label.slice(pool.label.length));
@@ -66,8 +68,8 @@ export function sourceRound(league: LeagueIndex, label: string): NcvaRound | und
 
 /**
  * The shape of every tracking label of a file ('16R1G1P1M1', '13R1G3X1M1', '1817R4G1BA', '1817R4G1F1A'): an age group,
- * a round, a group, then the pool's or bracket's own letters and digits. For a scan of text (the Worker bundle, scripts/
- * assert-vinext-prerender.ts), not preceded by a digit; tests/data/ncva-club-season-data.test.ts holds every label of every
- * committed file to it.
+ * a round, a group, then the pool's or bracket's own letters and digits. For a scan of text
+ * (scripts/checks/assert-vinext-prerender.ts scans the Worker bundle), not preceded by a digit;
+ * tests/data/ncva-club-season-data.test.ts holds every label of every committed file to it.
  */
 export const LABEL_SHAPE = /(?<![0-9])[0-9]{2,4}R[0-9]+G[0-9]+[A-Z][A-Z0-9]*/g;

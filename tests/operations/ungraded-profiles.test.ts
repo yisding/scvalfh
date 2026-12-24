@@ -32,7 +32,8 @@ describe('profiles on rows with no grade', () => {
       for (const t of rosters.teams) {
         for (const level of ['varsity', 'jv'] as const) {
           for (const p of t[level].players) {
-            // A graded row (its list's grade, or one a person recorded from another page): src/store/players/rosters.ts checks it.
+            // A graded row (its list's grade, or one a person recorded from another page): src/store/players/rosters.ts
+            // checks it.
             if (p.playerId === null || p.grade !== null) continue;
             for (const x of accounts.get(p.playerId) ?? []) {
               if (x.classOf !== null && !inSchool(x.classOf)) off.push(`${level} ${t.slug} / ${p.name}: ${x.platform} says ${x.classOf}`);

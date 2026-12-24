@@ -1,16 +1,15 @@
 /**
- * The Valley Athletic League's girls soccer, 2026-27 (src/catalog/sports/shape.ts): a middle school league, so the first
- * season this codebase reads from somewhere other than MaxPreps. Chosen by `SCVAL_SPORT=val-soccer`
- * (src/catalog/sports/current.ts). The sport is soccer itself (src/catalog/sports/soccer.ts): its words, its ties and its penalty
- * kicks are the same at 13 as at 17, and the VAL's rules are NFHS rules with the league's own modifications
+ * The Valley Athletic League's girls soccer, 2026-27 (src/catalog/sports/shape.ts): a middle school league, so the
+ * first season this codebase reads from somewhere other than MaxPreps. Chosen by `SCVAL_SPORT=val-soccer`
+ * (src/catalog/sports/current.ts). The sport is soccer itself (src/catalog/sports/soccer.ts): its words, its ties and
+ * its penalty kicks are the same at 13 as at 17, and the VAL's rules are NFHS rules with the league's own modifications
  * (src/catalog/leagues/config/val-soccer/val.ts).
  *
  * The season is read from the VAL's own site, valleyal.org, which runs on TeamSideline: one schedule page a level,
  * linked from the site's home page and its /schedules list (read 2026-11-21). The site's main level is 7th/8th
  * grade; 6th/7th grade is the second level, shown where a high school site shows its JV games.
  *
- * An import-free leaf apart from the soccer definition and types, so client modules may reach it through
- * src/catalog/sports/current.
+ * It imports the soccer definition and types alone.
  */
 
 import type { TeamsidelineSportSeason } from './shape';

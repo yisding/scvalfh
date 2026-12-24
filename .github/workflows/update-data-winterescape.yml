@@ -43,6 +43,7 @@ jobs:
       first_day: '2027-01-15'
       last_day: '2027-01-17'
       test_files: tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/ingest/sources/tourneymachine/feed-version.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/winterescape-file.test.ts
-      # What the pages say of the event: five games a team in the Open division, the 7v7 placement games, the names they print.
+      # What the pages say of the event: five games a team in the Open division, the 7v7 placement games, the names they
+      # print.
       copy_test: tests/site/features/tournaments/winterescape-pages.test.ts
       force: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}

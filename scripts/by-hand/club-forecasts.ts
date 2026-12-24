@@ -6,14 +6,16 @@
  *   pnpm club-forecasts --event <id>          one event of src/ingest/club-rating/forecast-events.ts
  *   pnpm club-forecasts --days 3              only the games of the next 3 days
  *   pnpm club-forecasts --dry-run             report, write nothing
- *   pnpm club-forecasts --score               how the frozen forecasts did, once their events are rated (writes nothing)
+ *   pnpm club-forecasts --score               how the frozen forecasts did, once their events are rated;
+ *                                             writes nothing
  *
- * Run it a day or two before an event, once its schedule is up and the newest results are captured, and commit the files it
- * writes, data/field-hockey/club-rating/forecasts/<event>.json, before the first game: the commit is what dates them. Run it
- * again during an event for the games whose teams have become known. A frozen game is never frozen again.
+ * Run it a day or two before an event, once its schedule is up and the newest results are captured, and commit the
+ * files it writes, data/field-hockey/club-rating/forecasts/<event>.json, before the first game: the commit is what
+ * dates them. Run it again during an event for the games whose teams have become known. A frozen game is never frozen
+ * again.
  *
- * A TourneyMachine event's schedule is read from its public pages, one request at a time, a second apart. Node's built-in
- * fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
+ * A TourneyMachine event's schedule is read from its public pages, one request at a time, a second apart. Node's
+ * built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs';

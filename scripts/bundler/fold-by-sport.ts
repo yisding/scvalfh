@@ -1,11 +1,12 @@
 /**
- * Each sport's build to its own sport's code (vite.config.ts; docs/deployment.md, "Cloudflare Workers", "What the Worker ships").
+ * Each sport's build to its own sport's code (vite.config.ts; docs/deployment.md, "Cloudflare Workers", "What the
+ * Worker ships").
  *
- * A choice among sports is `bySport({ 'field-hockey': …, soccer: …, … })` (src/catalog/sports/current.ts): it returns the
- * build's own value at run time, so every other sport's value was still evaluated and bundled. src/catalog/teams/table.ts and
- * src/catalog/leagues/table.ts choose every sport's registry and league configs that way, so every sport's Worker carried all five
- * sports' teams and leagues. The data files were already limited to their sport by the folded
- * `process.env.SCVAL_SPORT === …` chains (tests/operations/build-watch-paths.test.ts).
+ * A choice among sports is `bySport({ 'field-hockey': …, soccer: …, … })` (src/catalog/sports/current.ts): it returns
+ * the build's own value at run time, so every other sport's value was still evaluated and bundled.
+ * src/catalog/teams/table.ts and src/catalog/leagues/table.ts choose every sport's registry and league configs that
+ * way, so every sport's Worker carried all five sports' teams and leagues. The data files were already limited to their
+ * sport by the folded `process.env.SCVAL_SPORT === …` chains (tests/operations/build-watch-paths.test.ts).
  *
  * `foldBySportPlugin(sport)` does the same for `bySport`: a call whose one argument is an object literal naming each
  * sport once, by a plain key, becomes the build's own value, which is what the call returns. The other values are
@@ -24,11 +25,14 @@ import { SPORT_IDS, type SportId } from '../../src/catalog/sports/current';
 
 /**
  * Modules that only declare data (seeds, league configs), under the repo root: nothing in them needs to run unless
- * something uses it. tests/architecture/fold-by-sport.test.ts holds them to that (no top-level statement but declarations, no
- * import for its side effects).
+ * something uses it. tests/architecture/fold-by-sport.test.ts holds them to that (no top-level statement but
+ * declarations, no import for its side effects).
  */
 const DECLARATION_ONLY_DIRS = ['src/catalog/teams/registry/', 'src/catalog/leagues/config/'];
-/** Where `bySport` is defined, relative to the repo root; a module elsewhere folds only the `bySport` it imports from it. */
+/**
+ * Where `bySport` is defined, relative to the repo root; a module elsewhere folds only the `bySport` it imports from
+ * it.
+ */
 const DEFINING_MODULE = 'src/catalog/sports/current.ts';
 /** An import source naming src/catalog/sports/current (relative, or through an alias). */
 const CURRENT_SOURCE = /(^|\/)sports\/current(\.[cm]?[jt]sx?)?$/;
@@ -93,9 +97,10 @@ function* walk(node: unknown): Generator<Node> {
 }
 
 /**
- * The names `bySport` goes by in a module: what it imports `bySport` from src/catalog/sports/current as (`import { bySport }`,
- * `import { bySport as pick }`), and `bySport` itself in src/catalog/sports/current.ts, which defines it. A `bySport` from
- * anywhere else is some other function and is not folded, a `./current` outside src/catalog/sports/ among them.
+ * The names `bySport` goes by in a module: what it imports `bySport` from src/catalog/sports/current as
+ * (`import { bySport }`, `import { bySport as pick }`), and `bySport` itself in src/catalog/sports/current.ts, which
+ * defines it. A `bySport` from anywhere else is some other function and is not folded, a `./current` outside
+ * src/catalog/sports/ among them.
  */
 function bySportNames(program: Node, { definesBySport, besideBySport }: Required<Whereabouts>): Set<string> {
   const names = new Set<string>(definesBySport ? ['bySport'] : []);
@@ -176,11 +181,11 @@ export function foldBySportPlugin(sport: SportId): Plugin {
 
 /**
  * The other sports' registry teams a Worker bundle's text names, one line per team: what the fold keeps out
- * (scripts/checks/assert-vinext-prerender.ts --cloudflare). A team is found by its si.com team slug (`364703-homestead-mustangs`),
- * which is one sport's team, written whole as a string literal; the data files name it only inside longer strings (a
- * URL), so it marks the registry itself. A slug the build's own sport also has is the build's own, and one two other
- * sports share is reported once. Only teams with a slug of their own can be found: every field hockey and basketball
- * team, most of soccer's, none of volleyball's or the VAL's (`markedTeams` counts them).
+ * (scripts/checks/assert-vinext-prerender.ts --cloudflare). A team is found by its si.com team slug
+ * (`364703-homestead-mustangs`), which is one sport's team, written whole as a string literal; the data files name it
+ * only inside longer strings (a URL), so it marks the registry itself. A slug the build's own sport also has is the
+ * build's own, and one two other sports share is reported once. Only teams with a slug of their own can be found: every
+ * field hockey and basketball team, most of soccer's, none of volleyball's or the VAL's (`markedTeams` counts them).
  */
 export function otherSportsTeamsIn(
   text: string,

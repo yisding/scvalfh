@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # The gate a refreshed NCVA event file passes before .github/workflows/update-data-ncva.yml commits it, and again after
-# a rebase that moved the branch under the commit (scripts/refresh/ncva-refresh.sh, scripts/refresh/ncva-push.sh). A push made with the
-# workflow's token starts no CI run, and Workers Builds deploys the volleyball Worker from that push, so what CI would
-# have caught must be caught here (item 8's review, S4):
+# a rebase that moved the branch under the commit (scripts/refresh/ncva-refresh.sh, scripts/refresh/ncva-push.sh). A
+# push made with the workflow's token starts no CI run, and Workers Builds deploys the volleyball Worker from that push,
+# so what CI would have caught must be caught here:
 #
 #   1. the whole suite, `pnpm test`, bounded by SUITE_TIMEOUT (ci's test job runs it in two halves, each a 20-minute
 #      job; its gates job runs the typecheck and lint);
@@ -12,7 +12,8 @@
 #      `pnpm assert:text-runs --vinext` on the Worker's prerender, together bounded by BUILD_TIMEOUT. SCVAL_BUILD_AT is
 #      the run's own start when the caller gives none (ci pins the repository's last update; the deploy builds at its
 #      own time).
-#   Not gated: the smoke and axe passes (docs/operations/runbook.md, "The NCVA league refresh", says where a failed deploy shows).
+#   Not gated: the smoke and axe passes (docs/operations/runbook.md, "The NCVA league refresh", says where a failed
+#   deploy shows).
 #
 #   scripts/refresh/ncva-gate.sh <failure-file>
 #

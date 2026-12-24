@@ -1,6 +1,9 @@
 import type { DivisionId, TeamSlug } from '../../model/ids';
 
-/** THE OfficialFixture id rule (src/model/game.ts): `${division}:${dateKey}:${awaySlug ?? awayName}@${homeSlug ?? homeName}`. */
+/**
+ * THE OfficialFixture id rule (src/model/game.ts):
+ * `${division}:${dateKey}:${awaySlug ?? awayName}@${homeSlug ?? homeName}`.
+ */
 export function officialFixtureId(
   division: DivisionId,
   dateKey: string,

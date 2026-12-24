@@ -15,16 +15,16 @@
  * festival is where clubs bring their second and third teams, and at an indoor game's weight its games cost the
  * forward-chain test about a point of championship winners (§55.3).
  *
- * Since §68 the list also holds clubs' own tournaments (src/domain/club-rating/club-event-editions.ts), Junior Premier Hockey's
- * two leagues (jph-editions.ts) and the Winter Escape's open division, whose teams are half U-16 and half U-19 (`open`).
+ * The list also holds clubs' own tournaments (src/domain/club-rating/club-event-editions.ts), Junior Premier
+ * Hockey's two leagues (jph-editions.ts) and the Winter Escape's open division, whose teams are half U-16 and half U-19
+ * (`open`; §68).
  *
- * Since §70 it holds the U-14 to U-19 divisions that are not girls' eleven a side too, each named in `kinds`: 7v7 (and
- * 6v6, once one posts scores) as `small`, girls' or co-ed, and the indoor festivals' co-ed U-14 as `coed`.
+ * It holds the U-14 to U-19 divisions that are not girls' eleven a side too (§70), each named in `kinds`: 7v7 (and 6v6,
+ * once one posts scores) as `small`, girls' or co-ed, and the indoor festivals' co-ed U-14 as `coed`.
  *
  * Left out on purpose: U-12 and younger (tested, §70.4), divisions for adult and boys' teams, and the events §68.4
- * tested and skipped; it also lists the ones still to capture. The 2027 Winter Escape is not listed until it is over: its file is
- * refreshed while it is played, and the rating's own files are not (§68.2 has its line). Cal Cup 2025 (May 2025), left out
- * while 2024-25 had no other event to tie it to, is rated since 2024-25 was captured (DESIGN §53.8).
+ * tested and skipped; it also lists the ones still to capture. The 2027 Winter Escape is not listed until it is over:
+ * its file is refreshed while it is played, and the rating's own files are not (§68.2 has its line).
  *
  * Pure, with no filesystem, so the scripts (src/ingest/club-rating/) and the site read one
  * definition: the national club pages tie an archived team to a club only in a division named here (DESIGN §59.3).
@@ -40,7 +40,10 @@ import type { RatingAge, RatedEvent } from './rated-event';
 
 const RCC_DIVISIONS: Readonly<Record<RatingAge, string>> = { u14: 'U-14 Girls', u16: 'U-16 Girls', u19: 'U-19 Girls' };
 
-/** A regional championship file's divisions, from its id: 'rcc-region-7-u14-u19-2026' holds U-14 and U-19, 'rcc-region-9-2026' all three. */
+/**
+ * A regional championship file's divisions, from its id: 'rcc-region-7-u14-u19-2026' holds U-14 and U-19,
+ * 'rcc-region-9-2026' all three.
+ */
 export function rccDivisions(id: string): Record<string, RatingAge> {
   const named = RATING_AGES.filter((age) => id.includes(`-${age}-`));
   const ages = named.length > 0 ? named : RATING_AGES;
@@ -148,7 +151,8 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
   ...[...NITQ_SHEET_SITES, ...NITQ_TM_EDITIONS].map(
     (e): RatedEvent => ({ id: e.id, source: 'ranking', role: 'indoor', divisions: nitqDivisions(e.id) }),
   ),
-  // Every National Indoor Festival captured (src/domain/club-rating/nif-editions.ts), Virginia Beach's and Ocean City's, as festivals.
+  // Every National Indoor Festival captured (src/domain/club-rating/nif-editions.ts), Virginia Beach's and Ocean
+  // City's, as festivals.
   ...NIF_RATED_EVENTS,
   // Clubs' own tournaments, and Junior Premier Hockey's indoor and outdoor leagues, whatever their season.
   ...CLUB_EVENT_RATED,
@@ -176,7 +180,8 @@ const RATED_ARCHIVE: ReadonlyMap<string, ReadonlySet<string>> = new Map(
 
 /**
  * Whether an archived edition's division is one the rating reads: `id` an archive or ranking edition's id, `division`
- * its name as the file prints it. A live file's entry (`source: 'live'`) is not an archived edition, so it never counts.
+ * its name as the file prints it. A live file's entry (`source: 'live'`) is not an archived edition, so it never
+ * counts.
  */
 export function isRatedArchiveDivision(id: string, division: string): boolean {
   return RATED_ARCHIVE.get(id)?.has(division) ?? false;

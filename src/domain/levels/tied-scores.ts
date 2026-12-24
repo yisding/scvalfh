@@ -5,13 +5,13 @@
  *
  * Coaches leave a game MaxPreps lists as "final" with nothing entered, and the feed then carries 0-0 with both sides
  * marked T (read 2026-11-25 and 2026-11-27: Hollister at St. Francis (Watsonville), Nov 23, and Hollister at
- * Gonzales, Nov 21, both JV basketball). Each was once left out by hand (src/domain/levels/jv-corrections.ts); this rule covers
- * every such row instead. A level score marked W and L is no better: whoever won, the score is wrong. So the rule,
- * like src/domain/levels/jv-copied-scores.ts, withholds the score and never invents one:
+ * Gonzales, Nov 21, both JV basketball). Each was once left out by hand (src/domain/levels/jv-corrections.ts); this
+ * rule covers every such row instead. A level score marked W and L is no better: whoever won, the score is wrong. So
+ * the rule, like src/domain/levels/jv-copied-scores.ts, withholds the score and never invents one:
  *
- *   - the row becomes a played game with no score before the other sources are merged (src/store/levels/jv.ts), so si.com's
- *     JV page or a school's own site fills it where it has the game, and the game reads "score not reported" where
- *     none does, counting in no JV table;
+ *   - the row becomes a played game with no score before the other sources are merged (src/store/levels/jv.ts), so
+ *     si.com's JV page or a school's own site fills it where it has the game, and the game reads "score not reported"
+ *     where none does, counting in no JV table;
  *   - `levelScoreNote` says what MaxPreps had and what is shown.
  *
  * Left alone: a forfeit (its score is not a game's), a final already settled as a tiebreak win (decider 'SO'), and

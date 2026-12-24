@@ -1,9 +1,9 @@
 /**
  * Volleyball, and the girls varsity 2026 season (src/catalog/sports/shape.ts): the fourth sport
- * (docs/MULTI-SPORT.md), chosen by `SCVAL_SPORT=volleyball` (src/catalog/sports/current.ts). Values marked [V] were
- * read from a live MaxPreps page on 2026-11-14; each other value says where it comes from.
+ * (docs/sports/volleyball.md), chosen by `SCVAL_SPORT=volleyball` (src/catalog/sports/current.ts). Values marked [V]
+ * were read from a live MaxPreps page on 2026-11-14; each other value says where it comes from.
  *
- * An import-free leaf apart from types, so client modules may reach it through src/catalog/sports/current.
+ * It imports types alone.
  */
 
 import type { Sport, MaxprepsSportSeason } from './shape';
@@ -37,8 +37,8 @@ export const VOLLEYBALL = {
   /**
    * A match's margin is its margin in sets (3-0 is three, 3-2 is one; a best-of-three tournament match gives two
    * or one), so the cap of 3 counts every margin in full. Fitted 2026-12-03 as field hockey's were
-   * (src/domain/ratings/ratings.ts): the finished 2026 season (594 finals between these 60 teams, Aug 21-Nov 7) replayed
-   * day by day, each day predicted from the games before it only, seeded from 2025 (data/volleyball/
+   * (src/domain/ratings/ratings.ts): the finished 2026 season (594 finals between these 60 teams, Aug 21-Nov 7)
+   * replayed day by day, each day predicted from the games before it only, seeded from 2025 (data/volleyball/
    * prior-season.json, 606 finals), and 2025 replayed unseeded (the 508 games after the first 10%).
    * - Scale. Seeded, the Brier score was 0.1450 at the old rule of thumb of 150 Elo points per set, 0.1400 at
    *   200, 0.1392 at 225 and 0.1391 at 250; unseeded 2025 it was 0.1683 at 200, 0.1690 at 225 and 0.1703 at
@@ -136,10 +136,13 @@ export const VOLLEYBALL_GIRLS_SEASON = {
   /** [V] each school's season picker: the 26-27 season whose page is `<team URL>jv/`. */
   jvSportSeasonId: 'd23401c4-759f-41af-b044-94497d049dd1',
   /**
-   * Not covered yet: the fall sports get the freshman level from their 2027 season (owner decision, 2026-11-25).
+   * Not covered yet: the fall sports get the freshman level from their 2027 season.
    * Saint Francis' season list has "Girls Volleyball Freshman Fall 26-27" as 6d93cc95-77a0-485b-b4af-7f6a6555a86c.
    */
   freshmanSportSeasonId: null,
-  /** [V] the tournament page every CCS playoff team's schedule names (src/catalog/leagues/config/volleyball/sections.ts). */
+  /**
+   * [V] the tournament page every CCS playoff team's schedule names
+   * (src/catalog/leagues/config/volleyball/sections.ts).
+   */
   ccsBracketPath: '/tournament/TPozgxV2DkGkNEbD5cAlqA/volleyball-26/2026-central-coast-section-girls-volleyball-championship.htm',
 } as const satisfies MaxprepsSportSeason;

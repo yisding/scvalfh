@@ -1,8 +1,9 @@
 /**
- * src/domain/games/game-slug.ts and src/domain/games/game-urls.ts — a game's URL segment and the segments it had (DESIGN §15.2): what a slug
- * says, which game keeps a shared one, what becomes an alias and whose it is, and the upgrade of a file written
- * before slugs. proxy.ts's matcher is held to `isLegacyGameParam` here. The table the servers answer from is
- * tests/refresh/game-aliases.test.ts. Last, src/domain/games/game-id.ts: a game id as the URL parameter a game page had before slugs.
+ * src/domain/games/game-slug.ts and src/domain/games/game-urls.ts — a game's URL segment and the segments it had
+ * (DESIGN §15.2): what a slug says, which game keeps a shared one, what becomes an alias and whose it is, and the
+ * upgrade of a file written before slugs. proxy.ts's matcher is held to `isLegacyGameParam` here. The table the servers
+ * answer from is tests/refresh/game-aliases.test.ts. Last, src/domain/games/game-id.ts: a game id as the URL parameter
+ * a game page had before slugs.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -112,7 +113,8 @@ describe('rule 1: slugs are unique, and a number stays with its game', () => {
     // A schedule-only game is called by the plain slug: a feed game of the same day and pair that turns up gets -2…
     const leaveFree = ['2026-09-12-pinewood-at-waldorf'];
     expect(withGameSlugs([first], { leaveFree })[0].slug).toBe('2026-09-12-pinewood-at-waldorf-2');
-    // …unless it had the slug already (the schedule-only game then takes the next one: src/domain/results/fixture-games.ts).
+    // …unless it had the slug already (the schedule-only game then takes the next one:
+    // src/domain/results/fixture-games.ts).
     const previous = withGameSlugs([first]);
     expect(withGameSlugs([first], { previous, leaveFree })[0].slug).toBe('2026-09-12-pinewood-at-waldorf');
     // Another day's games are untouched.
@@ -167,7 +169,8 @@ describe('rules 2-4: aliases', () => {
     const bMoved = [g(GUID_A, '2026-10-13', 'a', 'b'), g(GUID_B, '2026-10-27', 'a', 'b')];
     const fourth = withGameAliases(withGameSlugs(bMoved, { previous: third }), { previous: third });
     expect(urls(fourth)).toEqual({ [GUID_A]: ['2026-10-13-a-at-b'], [GUID_B]: ['2026-10-27-a-at-b', '2026-10-06-a-at-b'] });
-    // A page that is not one of the games (a schedule-only game src/store/season/snapshot.ts adds) is protected the same way.
+    // A page that is not one of the games (a schedule-only game src/store/season/snapshot.ts adds) is protected the
+    // same way.
     const reserved = withGameAliases(withGameSlugs([g(GUID_A, '2026-10-13', 'a', 'b')], { previous: a1 }), {
       previous: a1,
       reserved: ['2026-10-06-a-at-b'],
@@ -241,7 +244,8 @@ describe('the load upgrade: a file written before slugs', () => {
     expect(urls(upgraded.games)).toEqual({
       [GUID_A]: ['2026-10-06-a-at-b', GUID_A, 'cifsds-a-at-b', 'sblive-6543072'],
       'sblive:6575658': ['2026-10-07-c-at-d', 'sblive-6575658'],
-      // A neutral-site official game: proxy.ts sends `official-<x>` to `<x>`, which is not its slug, so `<x>` is an alias too.
+      // A neutral-site official game: proxy.ts sends `official-<x>` to `<x>`, which is not its slug, so `<x>` is an
+      // alias too.
       'official:2026-10-29-e-at-f': ['2026-10-29-e-vs-f', '2026-10-29-e-at-f', 'official-2026-10-29-e-at-f'],
       'official:2026-10-30-e-at-f': ['2026-10-30-e-at-f', 'official-2026-10-30-e-at-f'],
     });

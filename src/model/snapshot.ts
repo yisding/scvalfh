@@ -19,7 +19,10 @@ import type { Standing } from './standings';
 import type { Team } from './team';
 
 export interface Snapshot {
-  /** The one version there is. A file without it (the SCVAL-only site's) is refused: its migration was removed 2026-12-06. */
+  /**
+   * The one version there is. A file without it (the SCVAL-only site's) is refused: its migration was removed
+   * 2026-12-06.
+   */
   schemaVersion: 2;
   /** ISO UTC, when the run started. 'today' everywhere is derived from this. */
   fetchedAt: string;
@@ -30,27 +33,26 @@ export interface Snapshot {
   games: Game[];
   /** One row per registry team, in LEAGUES order then division order then place. */
   standings: Standing[];
-  /** The CCS section block. */
-  /** The CCS block; null in a build none of whose leagues is in the CCS (the VAL: src/catalog/leagues/config/sections.ts CCS). */
+  /** The CCS block; null in a build none of whose leagues is in the CCS (the VAL). */
   playoffs: CcsPlayoffs | null;
-  /** One row per request; deterministic order (§7.12). */
+  /** One row per request; deterministic order. */
   sources: SourceStatus[];
-  /** NEW. One row per configured league, config order. */
+  /** One row per configured league, config order. */
   leagueHealth: LeagueHealth[];
-  /** NEW. Contests removed on purpose this run. */
+  /** Contests removed on purpose this run. */
   dropped: DroppedContest[];
   crossCheck: CrossCheckRow[];
   sbliveCrossCheck?: SbliveCrossCheck;
-  /** NEW. The cifsshome.org score cross-check (never changes a published score). */
+  /** The cifsshome.org score cross-check (never changes a published score). */
   cifssCrossCheck?: CifssCrossCheck;
   /** Official fixtures, ALL leagues, that matched no published game. */
   officialFixtures?: OfficialFixture[];
   /**
-   * NEW. Games an earlier build published that a MaxPreps contest has since superseded (D2 rule 10: an si.com
-   * `sblive:` fill, a San Diego bracket-sheet `cifsds:` game, an added or league-schedule `official:` game), mapped
-   * to that contest. Carried forward for the season. The pipeline reads it when it assigns URLs: the contest
-   * takes over the superseded game's slug and aliases, its old id URL among them (src/domain/games/game-urls.ts), so every
-   * URL it was published at still arrives. Empty object when none.
+   * Games an earlier build published that a MaxPreps contest has since superseded (DATA-SOURCES §5.2, rule 10: an
+   * si.com `sblive:` fill, a San Diego bracket-sheet `cifsds:` game, an added or league-schedule `official:` game),
+   * mapped to that contest. Carried forward for the season. The pipeline reads it when it assigns URLs: the contest
+   * takes over the superseded game's slug and aliases, its old id URL among them (src/domain/games/game-urls.ts), so
+   * every URL it was published at still arrives. Empty object when none.
    */
   supersededGames: Record<ContestId, ContestId>;
   /**

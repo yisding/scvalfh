@@ -1,8 +1,9 @@
 /**
  * What a league's own pages and its card on /playoffs may not say, by the league's section and postseason:
- *  - outside the Central Coast Section, no CCS concept inside `<main>` (the footer is outside it), but for the one link to
- *    the CCS playoffs;
- *  - with no bracket of its own, no seed word: its seeding is quoted or described, never applied, or it has no playoffs;
+ *  - outside the Central Coast Section, no CCS concept inside `<main>` (the footer is outside it), but for the one link
+ *    to the CCS playoffs;
+ *  - with no bracket of its own, no seed word: its seeding is quoted or described, never applied, or it has no
+ *    playoffs;
  *  - where the table's order is this site's own, never "rules require" (DESIGN §24.5): no document says so.
  */
 import {
@@ -60,13 +61,17 @@ function checkNonCcsPages(report: CopyReport): number {
   return files.length;
 }
 
-/** The leagues with no bracket or page of their own, each with a card on /playoffs its chip and jump link resolve to. */
+/**
+ * The leagues with no bracket or page of their own, each with a card on /playoffs its chip and jump link resolve to.
+ */
 const CARD_LEAGUE_IDS: readonly LeagueId[] = [...UNBRACKETED_LEAGUE_IDS, ...SECTION_PLAYOFFS_LEAGUE_IDS, ...NO_POSTSEASON_LEAGUE_IDS];
 
 /** A card is a `<div>`, or its own `<section>` when it has nothing above it to sit inside (the Sunset's). */
 const cardOf = (playoffs: string, id: LeagueId) => elementById(playoffs, id, 'div') || elementById(playoffs, id, 'section');
 
-/** The seed words of the card leagues' cards and pages ("seeding meeting" and "power rankings" pass); the pages read. */
+/**
+ * The seed words of the card leagues' cards and pages ("seeding meeting" and "power rankings" pass); the pages read.
+ */
 function checkCards(report: CopyReport, playoffs: string): number {
   let pages = 0;
   for (const id of CARD_LEAGUE_IDS) {

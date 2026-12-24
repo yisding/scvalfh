@@ -1,8 +1,8 @@
-# The girls volleyball site's data refresh (SCVAL_SPORT=volleyball): Saturdays, 20 minutes after field hockey's, now that
-# the season is over; in season, twice a day. The months are the volleyball window's
-# (src/catalog/leagues/config/volleyball/sections.ts: Aug 1 to Dec 1, Pacific; no Saturday of December is in it), which the
-# scripts themselves hold. The job is update-data-sport.yml's; this file holds what is this sport's own: its cron, its
-# manual input, the group and what it tells the job. The reasoning, and what a red run leaves:
+# The girls volleyball site's data refresh (SCVAL_SPORT=volleyball): Saturdays, 20 minutes after field hockey's, now
+# that the season is over; in season, twice a day. The months are the volleyball window's
+# (src/catalog/leagues/config/volleyball/sections.ts: Aug 1 to Dec 1, Pacific; no Saturday of December is in it), which
+# the scripts themselves hold. The job is update-data-sport.yml's; this file holds what is this sport's own: its cron,
+# its manual input, the group and what it tells the job. The reasoning, and what a red run leaves:
 # docs/operations/refreshes.md, "The sport refreshes".
 
 name: update-data-volleyball

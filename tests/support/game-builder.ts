@@ -104,8 +104,8 @@ export function game(spec: GameSpec): Game {
 
   const homeResult: Outcome | null = final ? (spec.results?.home ?? (hs! > as! ? 'W' : hs! < as! ? 'L' : 'T')) : null;
   const awayResult: Outcome | null = final ? (spec.results?.away ?? (as! > hs! ? 'W' : as! < hs! ? 'L' : 'T')) : null;
-  // As src/ingest/sources/maxpreps/games.ts: a tournament row (contestType 2 on either side) is outside a section rule that does
-  // not cover tournaments (the San Diego Section's, SectionConfig.shootout.coversTournaments false).
+  // As src/ingest/sources/maxpreps/games.ts: a tournament row (contestType 2 on either side) is outside a section rule
+  // that does not cover tournaments (the San Diego Section's, SectionConfig.shootout.coversTournaments false).
   const rule = home.section === away.section ? getSection(home.section).shootout : null;
   const types = spec.contestTypes ?? (league ? { home: 0, away: 0 } : { home: 1, away: 1 });
   const tournamentRow = types.home === 2 || types.away === 2;

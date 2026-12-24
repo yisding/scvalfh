@@ -81,56 +81,62 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
 What it leaves out: si.com (the winter builds read it; this one does not yet), the VNN calendars and the region
 toggle. /club-calendar is on since 2026-12-06 ([Club calendar](../club-calendar.md#the-club-calendar)).
 
-**The club season's home** (owner, 2026-12-06; DESIGN §40; [Club volleyball on the volleyball build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06)). From December 2026 until the build rolls to its next high school season in August, volleyball's `/` is the
-club season's hub, not the score view: `SPORT_HOME` is `'club-season'` in `src/catalog/sports/current.ts`, and
-`src/catalog/sports/home.ts` spells out what follows from it. The hub's own address is `/club-season` (`SPORT_FEATURES.clubHub`),
-which stays a page after August. It holds three blocks: "High school season" first (links to the final scores at
-`/schedule`, Standings, Playoffs and Teams), the season calendar (the coming events of the club calendar) and the
-local clubs by area. `/schedule` is today's score view at its own canonical address, with "Find your team" on a
-first visit, and every link that meant today's scores points there. The header gains "Club season" as a seventh
-link, on a tighter row from 768 to 1279px, and the More sheet a first row for it, above the reader's team. Every
-other address of the build keeps its page: `tests/site/shell/sitemap-club-home.test.ts` holds every address of the sitemap
-from before the switch (`tests/fixtures/volleyball/sitemap-before-club-home.json`) but `/` to a prerendered page
-of the same kind. The test and its fixture last until the build rolls to 2027-28 ([Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season), step 2). The hub's league blocks, the league's pages and the refresh are later pull requests of the plan.
+**The club season's home** (owner, 2026-12-06; DESIGN §40;
+[Club volleyball on the volleyball build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06)).
+From December 2026 until the build rolls to its next high school season in August, volleyball's `/` is the club season's
+hub, not the score view: volleyball's entry of `SPORT_HOMES` in `src/catalog/sports/home-switch.ts` is `'club-season'`,
+and `src/catalog/sports/home.ts` spells out what follows from it. The hub's own address is `/club-season`
+(`SPORT_FEATURES.clubHub`), which stays a page after August. It holds three blocks: "High school season" first (links to
+the final scores at `/schedule`, Standings, Playoffs and Teams), the season calendar (the coming events of the club
+calendar) and the local clubs by area. `/schedule` is today's score view at its own canonical address, with "Find your
+team" on a first visit, and every link that meant today's scores points there. The header gains "Club season" as a
+seventh link, on a tighter row from 768 to 1279px, and the More sheet a first row for it, above the reader's team. Every
+other address of the build keeps its page: `tests/site/shell/sitemap-club-home.test.ts` holds every address of the
+sitemap from before the switch (`tests/fixtures/volleyball/sitemap-before-club-home.json`) but `/` to a prerendered page
+of the same kind. The test and its fixture last until the build rolls to 2027-28
+([Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season), step 2). The hub's league
+blocks, the league's pages and the refresh are later pull requests of the plan.
 
-**The NCVA event file** (2026-12-12; [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 3). `pnpm fetch-ncva` reads one NCVA
-event whole from TM2Sign's public API (DATA-SOURCES §1.18) into `data/volleyball/ncva-<key>-<season>.json`: its age
-groups, rounds, groups, pools and brackets, sites and courts, teams, matches with each set's points, and the league
-standings. Which event a key and a season slot name is `src/domain/club-season/ncva-events.ts`'s registry (`power-league`: the 2026
-Power League, event 2136, as the build's archive season 2025-26, and since item 8 the 2027 league, event 2585, as its
-current season 2026-27, with no file until its results are public: [The NCVA league refresh](../operations/runbook.md#the-ncva-league-refresh)). With no `--event` the
-fetch reads the current entries only, never an archive one (`--event power-league --season archive` re-reads 2136), and
-`--status <file>` writes what became of each event as JSON, ids and counts only, for the workflow. A flag that is on
-with no age group the registry keeps listed yet writes nothing, when no file is committed, and says so (`no-age-groups`). An archive entry keeps the 13s through 18s, a
-current one the 14s through 18s: last season's 13s are this season's freshmen, and ties in `clubs.json` cite a
-13s row of 2136 (the plan's review, 2026-12-12). The file's name follows from the build's season
-(`seasonFileNames(...).ncvaEvents`, `src/catalog/sports/all-seasons.ts`). It reads one request a second as the other TM2Sign
+**The NCVA event file** (2026-12-12;
+[Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 3).
+`pnpm fetch-ncva` reads one NCVA event whole from TM2Sign's public API (DATA-SOURCES §1.18) into
+`data/volleyball/ncva-<key>-<season>.json`: its age groups, rounds, groups, pools and brackets, sites and courts, teams,
+matches with each set's points, and the league standings. Which event a key and a season slot name is
+`src/domain/club-season/ncva-events.ts`'s registry (`power-league`: the 2026 Power League, event 2136, as the build's
+archive season 2025-26, and since item 8 the 2027 league, event 2585, as its current season 2026-27, with no file until
+its results are public: [The NCVA league refresh](../operations/runbook.md#the-ncva-league-refresh)). With no `--event`
+the fetch reads the current entries only, never an archive one (`--event power-league --season archive` re-reads 2136),
+and `--status <file>` writes what became of each event as JSON, ids and counts only, for the workflow. A flag that is on
+with no age group the registry keeps listed yet writes nothing, when no file is committed, and says so
+(`no-age-groups`). An archive entry keeps the 13s through 18s, a current one the 14s through 18s: last season's 13s are
+this season's freshmen, and ties in `clubs.json` cite a 13s row of 2136. The file's name follows from the build's season
+(`ncvaEventFileNames`, `src/domain/club-season/ncva-event-files.ts`). It reads one request a second as the other TM2Sign
 fetch does (`src/ingest/sources/http.ts`): 286 requests and about five minutes for event 2136, a file of 3.5 MB (349 KB
 gzip), one record a line. It writes only when what the file shows changes (`ncvaContentKey`), writes nothing for an
 event whose public results flag has never been on, leaves out the results of a round or event whose flag is off, and
-exits 3 after a write that found a flag turned off. A write is whole or none (a temporary file beside the file,
-renamed over it). It refuses (exit 1, nothing written) a read that would drop a
-scored match (`--allow-dropped-scores` accepts one once a person has looked), and one that loses a standings line no
-flag explains or more matches or team rows than a live season loses, 1 % of the committed file's and at least 5
-(`--allow-losses`); fewer lost matches or rows are written and listed. `--dry-run`, `--out` and `--fetched-at` as
-the other fetches take them; `--capture <file>` keeps every answer of the read (on a dry run and a failure too; a
-`<file>` that is an event file, a registered event's committed file or the run's `--out`, is refused before the read
-as a usage error), `--replay <file> --out <path>` builds from such a file with no request (an `--out` that is a
-registered event's committed file, by path or realpath, is refused the same way), and `--rejoin` applies
-`club-rosters.json`'s `clubSlugs` to the committed file again with no request. The run prints the sets with a side
-over 99, a typing error at the source the file keeps as stated (DATA-SOURCES §1.18). A team is a USA
-Volleyball code within the event (its slug the code, lowercased), or one row (`<key>-<row id>`) when it has no code
-or when one code names two rows of one age group with two different `club_team_id`s; every row id is kept on its team,
-and its club record is the one any of its rows' clubs maps to.
-**The file is read at build time only** (`src/store/club-season/ncva.ts`, with `node:fs`, never imported), so it is never in the
-Cloudflare Worker: a page that shows it is prerendered (`dynamicParams = false`), and on the Worker the loader gives
-no events. `tests/data/ncva-file.test.ts` fails on any import of an `ncva-*.json` file.
-**The league's pages** (2026-12-12; DESIGN §41; [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 5a), behind
-`SPORT_FEATURES.clubLeague` (volleyball only): an age group's page, one page per round of it, and a team's season page
-(routes above), a page for every day of play, and on `/club-season` one block per league (item 5b: where the league stands, its days, its age groups with the top of their standings). Every number on them is the file's:
-the standings as the NCVA gives them, pool tables counted from the matches, brackets drawn from the matches' tracking
-labels (`src/domain/club-season/`, pure; `src/site/features/club-season/league/` builds what the pages print). The pages
-import no data file: they read the loader at build time, so the event file stays out of the Worker
+exits 3 after a write that found a flag turned off. A write is whole or none (a temporary file beside the file, renamed
+over it). It refuses (exit 1, nothing written) a read that would drop a scored match (`--allow-dropped-scores` accepts
+one once a person has looked), and one that loses a standings line no flag explains or more matches or team rows than a
+live season loses, 1 % of the committed file's and at least 5 (`--allow-losses`); fewer lost matches or rows are written
+and listed. `--dry-run`, `--out` and `--fetched-at` as the other fetches take them; `--capture <file>` keeps every
+answer of the read (on a dry run and a failure too; a `<file>` that is an event file, a registered event's committed
+file or the run's `--out`, is refused before the read as a usage error), `--replay <file> --out <path>` builds from such
+a file with no request (an `--out` that is a registered event's committed file, by path or realpath, is refused the same
+way), and `--rejoin` applies `club-rosters.json`'s `clubSlugs` to the committed file again with no request. The run
+prints the sets with a side over 99, a typing error at the source the file keeps as stated (DATA-SOURCES §1.18). A team
+is a USA Volleyball code within the event (its slug the code, lowercased), or one row (`<key>-<row id>`) when it has no
+code or when one code names two rows of one age group with two different `club_team_id`s; every row id is kept on its
+team, and its club record is the one any of its rows' clubs maps to. **The file is read at build time only**
+(`src/store/club-season/ncva.ts`, with `node:fs`, never imported), so it is never in the Cloudflare Worker: a page that
+shows it is prerendered (`dynamicParams = false`), and on the Worker the loader gives no events.
+`tests/data/ncva-file.test.ts` fails on any import of an `ncva-*.json` file. **The league's pages** (2026-12-12; DESIGN
+§41; [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 5a),
+behind `SPORT_FEATURES.clubLeague` (volleyball only): an age group's page, one page per round of it, and a team's season
+page (routes above), a page for every day of play, and on `/club-season` one block per league (item 5b: where the league
+stands, its days, its age groups with the top of their standings). Every number on them is the file's: the standings as
+the NCVA gives them, pool tables counted from the matches, brackets drawn from the matches' tracking labels
+(`src/domain/club-season/`, pure; `src/site/features/club-season/league/` builds what the pages print). The pages import
+no data file: they read the loader at build time, so the event file stays out of the Worker
 (`assert-vinext-prerender.ts --cloudflare` scans the bundle for the file's strings). To build and check them:
 
 ```bash
@@ -175,105 +181,106 @@ NCSA and Hudl publish none, so a page there is known only for a tracked player. 
 with none are recased by the rule a MaxPreps roster's are (`src/domain/names/confirmed-spellings.ts`), at the read.
 
 **Club players as people, with their own pages and schools** (2026-12-14; DESIGN §47; the owner's decision: "For club
-players in volleyball without a high school link see if you can find evidence of a high school link through
-recruiting pages. Link all the recruiting pages you can find for the players. Let's give volleyball club players a
-full player record in our data jsons like high school players. If you find links to schools outside of our covered
-high schools display them also"). Every player of a club's league roster in the kept copy whose row no club tie cites
-is a *club person* of `data/players.json` (`src/ingest/player-registry/club-people.ts`; 5,319 on the committed copy, both club
+players in volleyball without a high school link see if you can find evidence of a high school link through recruiting
+pages. Link all the recruiting pages you can find for the players. Let's give volleyball club players a full player
+record in our data jsons like high school players. If you find links to schools outside of our covered high schools
+display them also"). Every player of a club's league roster in the kept copy whose row no club tie cites is a *club
+person* of `data/players.json` (`src/ingest/player-registry/club-people.ts`; 5,319 on the committed copy, both club
 seasons), with an id that never changes, a stint a club season on her club (level `club`) and the class year her own
 pages give. Her recruiting pages are filed under her in `data/player-accounts.json` (round `club`), and what her pages
 say of her (her high school, her commitment) in `data/volleyball/club-people.json`; `pnpm build-players` rebuilds the
 club people with the registry and writes `data/volleyball/club-player-index.json`, which the team pages read at build
 time (`src/store/clubs/club-player-index.ts`). A club person's row on a club team's page shows "High school:" and the
-school her pages name: a school this site covers links its page, any other is its name and town. Then her commitment
-and her pages, as a school roster's. The pages were found by name on SportsRecruits, Hudl and Prep Dig (a Prep Dig page
-only when the player has claimed it, a new platform), each linked only when it names her club or club team, or, naming
-no club, gives a class her team admits and places her in the area this site covers as the only page of her name; each
-read twice. 2,152 pages are linked for 1,816 club people (1,670 Hudl, 360 SportsRecruits, 122 Prep Dig), with the high schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments. Where a page tied a roster row to a player on a covered school's lists, the row became a
-club tie of that player in `data/volleyball/clubs.json` instead. NCSA answers only a browser challenge
-now and was not read.
-Follow-ups the same day, on the owner's reports of players left unlinked (Pearl Chertock, Evonne Hsieh, Samira
-Zamora Espinoza, Isabel Qiu, Mia Porcella, Ella Biagi, Alessandra Christine Sioco, Luella Larochelle-Tran, Jac
-Greenfield): Prep Dig's school team pages were read for the players they list (a page's address need not be her name:
-`pearl-chertok`, `kennedy-whyte-2`), and Hudl's search was read again keeping a name with a middle name or one letter
-off; 49 more pages and 17 more schools. The covered schools' past MaxPreps volleyball rosters (freshman, JV and varsity,
-2023-24 to 2025-26) were read, since the league-roster comparison reads only this season's lists: a club person the
-past rosters name at one covered school, under one career, with a class her team admits, has that school with her
-career page as its source (`maxpreps` in `club-people.json`, whose class is a class year of hers; 175 schools, and 56
-records gained the class), and where the school player is in the registry (a senior of 2025-26 on a stat sheet) the
-row became her club tie. A tie now also cites her older row at the same club, which the comparison sets
-aside as an older season (23), and `ONE_PLAYER_NAMES` gained three pairs (a hyphenated surname's first half, a
-surname with its particle, a renamed MaxPreps career). A page or roster whose class disagrees with her own page's is
-left out (Naomi Garcia, Tatum Titley), as is a namesake on another club (Half Moon Bay's Sophia Serrano is SF Elite's).
-The top 25 teams of each age group (2026-12-14, the owner's request after Laguna Creek's Peni (Mina) Brown, a school
-this site does not cover; 13s to 18s, from the 2025-26 standings): 1,101 of their 1,842 players had no school. Ten
-clubs of those teams had no record in `data/volleyball/clubs.json` (OMNI, SynergyForce, RAGE, Valley Volleyball
-Academy, Club Solano, Northern Nevada Juniors, Tstreet Sierra Nevada, Golden State, Dynamix, NCVC), so their
-players were no club people; they have records now, mapped in the kept copy's `clubSlugs`. Each player was then
-looked for on MaxPreps (its search by name, and the 2025-26 and 2026-27 rosters of 631 Northern California and
-Reno-area schools, read whole), Hudl, SportsRecruits, Prep Dig and a web search. A MaxPreps career counts when it
-is the only one of her name (or a nickname, middle-name or hyphen form of it) with a class her team's age group
-admits at a school in the area (a girl who moved schools is her newest career); a namesake of that class at a
-second area school, a page naming another school, or a class her own page contradicts leaves her out. 585 more
-club people have a high school (200 high, 385 medium; 17 at schools this site covers, 28 in Nevada), and 299 more
-pages are linked, and Cali Tangaan's tie cites her row (Calliope). Four rows whose name is a covered school's
-player's are left as they were: Ellie Yang's is on two clubs that season, and Victoria Woo, Aline Grinspan and Shyla
-Wang are 2026 graduates whose school rows the pages no longer list, so a tie would hide the row. The 2025-26 event
-archive was rejoined (`pnpm fetch-ncva --rejoin`) so the ten clubs' teams link their club pages. A club person's
-school may now rest on her club's own page or another public page (`club-site`, `other`; the owner's word: "use
-whatever sources make sense"). 511 are still without a school, 255 of them 13s, most in middle school.
-The owner's follow-up the same day: four players with two MaxPreps careers at one school (a JV career and a varsity
-one, never merged by MaxPreps) have that school now (medium; each cites her newer career), and Benicia's two Kiarra
-Vasquez careers are left apart, since their hyphenated surnames differ (-Kingston, -Singson). A second web search over
-the 15s to 18s still without a school added 51 more (17 high: a page names her club and her school, among them
-NCSA profiles, MaxPreps careers whose club line names her club, OMNI's own commitments page with a college's roster,
-and Union Volleyball Academy's podcast page; 34 medium: a school's own roster, her MaxPreps career or a college's
-roster that names her school and no club; 21 at schools this site covers, 4 in Nevada). Same-named schools are
-settled by city (Sacramento's St. Francis, Woodland's Pioneer and the Lincoln of Lincoln, Placer County are none of
-this site's). Two rows became club ties of covered schools' players (Aptos's Hannah Kapadia, whose club roster spells
-her Hanna, and Monterey's Katy Gera, whose club roster says Katelyn, a pair added to `ONE_PLAYER_NAMES`). Left out:
-Milpitas's Natasha Lacuzong, a 2026 graduate, keeps her club-person record rather than a tie; Gia Johnson of Monte
+school her pages name: a school this site covers links its page, any other is its name and town. Then her commitment and
+her pages, as a school roster's. The pages were found by name on SportsRecruits, Hudl and Prep Dig (a Prep Dig page only
+when the player has claimed it, a new platform), each linked only when it names her club or club team, or, naming no
+club, gives a class her team admits and places her in the area this site covers as the only page of her name; each read
+twice. 2,152 pages are linked for 1,816 club people (1,670 Hudl, 360 SportsRecruits, 122 Prep Dig), with the high
+schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments. Where a page tied a roster
+row to a player on a covered school's lists, the row became a club tie of that player in `data/volleyball/clubs.json`
+instead. NCSA answers only a browser challenge now and was not read. Follow-ups the same day, on the owner's reports of
+players left unlinked (Pearl Chertock, Evonne Hsieh, Samira Zamora Espinoza, Isabel Qiu, Mia Porcella, Ella Biagi,
+Alessandra Christine Sioco, Luella Larochelle-Tran, Jac Greenfield): Prep Dig's school team pages were read for the
+players they list (a page's address need not be her name: `pearl-chertok`, `kennedy-whyte-2`), and Hudl's search was
+read again keeping a name with a middle name or one letter off; 49 more pages and 17 more schools. The covered schools'
+past MaxPreps volleyball rosters (freshman, JV and varsity, 2023-24 to 2025-26) were read, since the league-roster
+comparison reads only this season's lists: a club person the past rosters name at one covered school, under one career,
+with a class her team admits, has that school with her career page as its source (`maxpreps` in `club-people.json`,
+whose class is a class year of hers; 175 schools, and 56 records gained the class), and where the school player is in
+the registry (a senior of 2025-26 on a stat sheet) the row became her club tie. A tie now also cites her older row at
+the same club, which the comparison sets aside as an older season (23), and `ONE_PLAYER_NAMES` gained three pairs (a
+hyphenated surname's first half, a surname with its particle, a renamed MaxPreps career). A page or roster whose class
+disagrees with her own page's is left out (Naomi Garcia, Tatum Titley), as is a namesake on another club (Half Moon
+Bay's Sophia Serrano is SF Elite's). The top 25 teams of each age group (2026-12-14, the owner's request after Laguna
+Creek's Peni (Mina) Brown, a school this site does not cover; 13s to 18s, from the 2025-26 standings): 1,101 of their
+1,842 players had no school. Ten clubs of those teams had no record in `data/volleyball/clubs.json` (OMNI, SynergyForce,
+RAGE, Valley Volleyball Academy, Club Solano, Northern Nevada Juniors, Tstreet Sierra Nevada, Golden State, Dynamix,
+NCVC), so their players were no club people; they have records now, mapped in the kept copy's `clubSlugs`. Each player
+was then looked for on MaxPreps (its search by name, and the 2025-26 and 2026-27 rosters of 631 Northern California and
+Reno-area schools, read whole), Hudl, SportsRecruits, Prep Dig and a web search. A MaxPreps career counts when it is the
+only one of her name (or a nickname, middle-name or hyphen form of it) with a class her team's age group admits at a
+school in the area (a girl who moved schools is her newest career); a namesake of that class at a second area school, a
+page naming another school, or a class her own page contradicts leaves her out. 585 more club people have a high school
+(200 high, 385 medium; 17 at schools this site covers, 28 in Nevada), and 299 more pages are linked, and Cali Tangaan's
+tie cites her row (Calliope). Four rows whose name is a covered school's player's are left as they were: Ellie Yang's is
+on two clubs that season, and Victoria Woo, Aline Grinspan and Shyla Wang are 2026 graduates whose school rows the pages
+no longer list, so a tie would hide the row. The 2025-26 event archive was rejoined (`pnpm fetch-ncva --rejoin`) so the
+ten clubs' teams link their club pages. A club person's school may now rest on her club's own page or another public
+page (`club-site`, `other`; the owner's word: "use whatever sources make sense"). 511 are still without a school, 255 of
+them 13s, most in middle school. The owner's follow-up the same day: four players with two MaxPreps careers at one
+school (a JV career and a varsity one, never merged by MaxPreps) have that school now (medium; each cites her newer
+career), and Benicia's two Kiarra Vasquez careers are left apart, since their hyphenated surnames differ (-Kingston,
+-Singson). A second web search over the 15s to 18s still without a school added 51 more (17 high: a page names her club
+and her school, among them NCSA profiles, MaxPreps careers whose club line names her club, OMNI's own commitments page
+with a college's roster, and Union Volleyball Academy's podcast page; 34 medium: a school's own roster, her MaxPreps
+career or a college's roster that names her school and no club; 21 at schools this site covers, 4 in Nevada). Same-named
+schools are settled by city (Sacramento's St. Francis, Woodland's Pioneer and the Lincoln of Lincoln, Placer County are
+none of this site's). Two rows became club ties of covered schools' players (Aptos's Hannah Kapadia, whose club roster
+spells her Hanna, and Monterey's Katy Gera, whose club roster says Katelyn, a pair added to `ONE_PLAYER_NAMES`). Left
+out: Milpitas's Natasha Lacuzong, a 2026 graduate, keeps her club-person record rather than a tie; Gia Johnson of Monte
 Vista Christian stays a club person, since a tie would give the school's player two Hudl pages; Malika McKinney's
 MaxPreps class (2028) disagrees with her Hudl page's (2029); a Riordan roster lists Alexis Sales among its managers;
-four names with several namesakes in the area, and a beach roster with no class, are left as they were.
-**Several pages on one site** (2026-12-15, the owner's decision: "allow people to have more than one Hudl or other
-recruiting page per site. Let's make one the primary (ideally the most up to date one)"): a person in
-`data/player-accounts.json` may have several pages on one platform in one sport, and then exactly one of them carries
-`primary: true`, the one she keeps up (the newest team or season, the latest activity); a page alone on its platform
-carries no mark (`src/domain/players/accounts-schema.ts`, invariant 3). Claimed MaxPreps career pages follow the same rule
-(later that day, the owner: "allow multiple claimed MaxPreps pages in the same way"): a person MaxPreps gave two
-careers keeps both pages, one primary, and a row shows the page of its own career, the other being her other career's
-(`src/store/players/rosters.ts` `pagesForRow`; drift only when none of her career pages is the row's). The player indexes list the primary first of its platform
-(`primaryFirst`), and a row shows only the primary, one link a site and sport (later that day, the owner: "we only
-want to display one recruiting page per site. But keep the other ones in our data"; `src/site/shared/players/profile-links.ts`
-`profileLinks`); the others stay in `data/player-accounts.json` and the indexes, unshown. When `pnpm build-players` finds two records one person and both
-have a page on a platform, it keeps both and chooses every sport's primary together, keeping as many marks as it can and
-then the page of the id that stayed (`settlePrimaries`), so a merge never stops a build; a person may move the mark. Filed the same day, each read
+four names with several namesakes in the area, and a beach roster with no class, are left as they were. **Several pages
+on one site** (2026-12-15, the owner's decision: "allow people to have more than one Hudl or other recruiting page per
+site. Let's make one the primary (ideally the most up to date one)"): a person in `data/player-accounts.json` may have
+several pages on one platform in one sport, and then exactly one of them carries `primary: true`, the one she keeps up
+(the newest team or season, the latest activity); a page alone on its platform carries no mark
+(`src/domain/players/accounts-schema.ts`, invariant 3). Claimed MaxPreps career pages follow the same rule (later that
+day, the owner: "allow multiple claimed MaxPreps pages in the same way"): a person MaxPreps gave two careers keeps both
+pages, one primary, and a row shows the page of its own career, the other being her other career's
+(`src/domain/players/row-profiles.ts` `pagesForRow`; drift only when none of her career pages is the row's). The player
+indexes list the primary first of its platform (`primaryFirst`), and a row shows only the primary, one link a site and
+sport (later that day, the owner: "we only want to display one recruiting page per site. But keep the other ones in our
+data"; `src/site/shared/players/profile-links.ts` `profileLinks`); the others stay in `data/player-accounts.json` and
+the indexes, unshown. When `pnpm build-players` finds two records one person and both have a page on a platform, it
+keeps both and chooses every sport's primary together, keeping as many marks as it can and then the page of the id that
+stayed (`settlePrimaries`), so a merge never stops a build; a person may move the mark. Filed the same day, each read
 again: the second pages earlier rounds had left out, one a platform (the Hudl club-team profiles of Maddie Willoughby,
-Sophie Cartagena, Amani Keller, Klea Kullolli, Addy Garry and Rebecca Li; Betty Kelsey's two Hudl profiles; the
-older field hockey Hudl profiles of Brooke Willoughby, Kate Watkins and Madison MacAloney; the second NCSA pages of
-Roxana Jafarpur, Sophie Sant and Colette von Klemperer), and Gia Johnson's tie to SAND 18-Black, her club person's
-Hudl page now her second (her school's profile, active in November 2026, primary). Two such pages are gone (Camryn
-Anderson's second Hudl profile, Scarlett Gammack's second SportsRecruits page).
-**The club page** (2026-12-12; DESIGN §17.7; [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 6), behind `SPORT_FEATURES.clubTeamGroups`
-(volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links it lists its teams, one
-section a season, newest first ("2025-26 teams", with the read's stamp), each team once however many of the season's
-events it is in, by age group oldest first, each by its page's title linking its season page, with its standing in each
-age group as its page gives it, its next day of play from the days its page lists, and how many tracked players it
-lists; then its players, grouped by team when two thirds of those with a current listing are on one (`groupByTeam`,
-`src/domain/clubs/club-team-groups.ts`, pure and fed any build's teams; volleyball's are each team page's own list,
-`teamSeasonPlayers`): a player under her team by name and school, the rest under "No team page" in the full rows.
-`/clubs` gives each club its count of teams a season and counts the league's clubs with no record in one line. On the
-2025-26 file: 48 clubs with 422 teams, 24 of those clubs with players grouped by team; 494 of the 803 rows the club
-pages list are under a team (147 teams), 309 in full rows. Soccer's and basketball's club pages take the rule in a
-pull request of their own, by turning the switch on and feeding it their teams; the other builds' pages are unchanged.
-**The school's side** (2026-12-12; DESIGN §17.4, §17.8; [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 7), behind the same switch: on a team page's
-roster and JV roster and on `/recruiting`, a club line gains the NCVA team her tie cites, with its season in the link
-("Vision (2025-26: Vision 17 Blue)"), where the join gives a team whose page exists and whose club is the tie's; and a
-school's team page gains "Players by club team" above the roster's footnote (`summarizeClubTeams`,
-`src/domain/clubs/club-team-summary.ts`). On the committed tree: 386 roster rows on 54 of the 60 school pages and 116 JV rows
-on 23 pages carry a team link (502 of the 828 rows on `/recruiting`), and 54 pages carry a summary. The other builds'
-pages are unchanged.
+Sophie Cartagena, Amani Keller, Klea Kullolli, Addy Garry and Rebecca Li; Betty Kelsey's two Hudl profiles; the older
+field hockey Hudl profiles of Brooke Willoughby, Kate Watkins and Madison MacAloney; the second NCSA pages of Roxana
+Jafarpur, Sophie Sant and Colette von Klemperer), and Gia Johnson's tie to SAND 18-Black, her club person's Hudl page
+now her second (her school's profile, active in November 2026, primary). Two such pages are gone (Camryn Anderson's
+second Hudl profile, Scarlett Gammack's second SportsRecruits page). **The club page** (2026-12-12; DESIGN §17.7;
+[Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 6), behind
+`SPORT_FEATURES.clubTeamGroups` (volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links
+it lists its teams, one section a season, newest first ("2025-26 teams", with the read's stamp), each team once however
+many of the season's events it is in, by age group oldest first, each by its page's title linking its season page, with
+its standing in each age group as its page gives it, its next day of play from the days its page lists, and how many
+tracked players it lists; then its players, grouped by team when two thirds of those with a current listing are on one
+(`groupByTeam`, `src/domain/clubs/club-team-groups.ts`, pure and fed any build's teams; volleyball's are each team
+page's own list, `teamSeasonPlayers`): a player under her team by name and school, the rest under "No team page" in the
+full rows. `/clubs` gives each club its count of teams a season and counts the league's clubs with no record in one
+line. On the 2025-26 file: 48 clubs with 422 teams, 24 of those clubs with players grouped by team; 494 of the 803 rows
+the club pages list are under a team (147 teams), 309 in full rows. Soccer's and basketball's club pages take the rule
+in a pull request of their own, by turning the switch on and feeding it their teams; the other builds' pages are
+unchanged. **The school's side** (2026-12-12; DESIGN §17.4, §17.8;
+[Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 7), behind
+the same switch: on a team page's roster and JV roster and on `/recruiting`, a club line gains the NCVA team her tie
+cites, with its season in the link ("Vision (2025-26: Vision 17 Blue)"), where the join gives a team whose page exists
+and whose club is the tie's; and a school's team page gains "Players by club team" above the roster's footnote
+(`summarizeClubTeams`, `src/domain/clubs/club-team-summary.ts`). On the committed tree: 386 roster rows on 54 of the 60
+school pages and 116 JV rows on 23 pages carry a team link (502 of the 828 rows on `/recruiting`), and 54 pages carry a
+summary. The other builds' pages are unchanged.
 
 Not done yet: the hosting project and its domain, and the CCS Volleyball Bylaws' allocation of the field. The smoke
 and axe passes run on this build in ci's sport job (volleyball), against the Worker under `workerd` (2026-12-12, item
@@ -303,18 +310,20 @@ with its season already played, so the postseason code ran on real results the d
   read as published where the championship has an Open Division and Divisions 3-5 as well; a build with no
   named divisions stores no `divisionsPublished`. `src/domain/games/classify.ts` rule 1d keeps CIF State bracket games out
   of the CCS.
-- **The brackets, one per division (2026-11-14).** MaxPreps' tournament pages are server HTML that carries a
-  whole bracket (every matchup, seed, result, and the ids that join one game to the next), so a build that names
-  no CCS division of its own (`CCS.ccsDivisions` empty) reads them whole: `src/ingest/sources/maxpreps/tournament.ts`
-  parses a page, step 09 (`src/ingest/pipeline/steps/brackets-step.ts` `stepBrackets`) stores every CCS division from the
-  tournament page the bracket poll already reads, and one page per CIF State division a team of ours plays in
-  (the `bracket.url` of its games; resource `tournament-bracket`, corpus path `maxpreps/tournament/<bracket id>`),
-  as `playoffs.brackets`, each bracket carried from the previous snapshot when its page was not read. /playoffs
-  draws one bracket per division (`src/site/shared/brackets/published-brackets-view.ts`, `TournamentBrackets.tsx`):
-  the CIF State divisions first, each as the NorCal regional and the state final, then the CCS's Open Division and
-  Divisions 1-5. Since 2026-11-29 every division is drawn, ours in it or not, and step 09 reads every CIF State
-  division from the championship's division list (resource `tournament-divisions`; [Every CCS division and NorCal regional](../history.md#every-ccs-division-and-norcal-regional)). A game's "Bracket" link lands on its own card, a CIF State game's included (`bracket-link.ts`). Basketball
-  and soccer take the same path once MaxPreps publishes their brackets.
+- **The brackets, one per division (2026-11-14).** MaxPreps' tournament pages are server HTML that carries a whole
+  bracket (every matchup, seed, result, and the ids that join one game to the next), so a build that names no CCS
+  division of its own (`CCS.ccsDivisions` empty) reads them whole: `src/ingest/sources/maxpreps/tournament.ts` parses a
+  page, step 09 (`src/ingest/pipeline/steps/brackets-step.ts` `stepBrackets`) stores every CCS division from the
+  tournament page the bracket poll already reads, and one page per CIF State division a team of ours plays in (the
+  `bracket.url` of its games; resource `tournament-bracket`, corpus path `maxpreps/tournament/<bracket id>`), as
+  `playoffs.brackets`, each bracket carried from the previous snapshot when its page was not read. /playoffs draws one
+  bracket per division (`src/site/shared/brackets/published-brackets-view.ts`, `PublishedBrackets.tsx`): the CIF State
+  divisions first, each as the NorCal regional and the state final, then the CCS's Open Division and Divisions 1-5.
+  Since 2026-11-29 every division is drawn, ours in it or not, and step 09 reads every CIF State division from the
+  championship's division list (resource `tournament-divisions`;
+  [Every CCS division and NorCal regional](../history.md#every-ccs-division-and-norcal-regional)). A game's "Bracket"
+  link lands on its own card, a CIF State game's included (`bracket-link.ts`). Basketball and soccer take the same path
+  once MaxPreps publishes their brackets.
 - **Stats.** The parser's column maps, the team tables, the box score and the player boards have a volleyball
   branch each, built on basketball's one-line-per-player model with rates per set played.
 - **Data.** Under `data/volleyball/`, from the usual fetchers, and a corpus of the run

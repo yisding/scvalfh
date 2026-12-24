@@ -12,8 +12,8 @@ import type { Game } from '../../model/game';
 /**
  * The section both sides are teams of when it ends a level varsity game with a shootout
  * (SectionConfig.shootout: the Northern Section's 1 v 1s, the San Diego Section's shootout), else null.
- * The same rule src/ingest/sources/maxpreps/games.ts writes decider 'SO' by. An 'SO' game without one is a level final in a
- * game that had to have a winner (src/domain/postseason/tied-final.ts).
+ * The same rule src/ingest/sources/maxpreps/games.ts writes decider 'SO' by. An 'SO' game without one is a level final
+ * in a game that had to have a winner (src/domain/postseason/tied-final.ts).
  */
 export function shootoutSectionOf(game: Pick<Game, 'home' | 'away'>): SectionConfig | null {
   const home = game.home.slug ? getTeamBySlug(game.home.slug) : undefined;

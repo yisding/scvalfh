@@ -1,12 +1,12 @@
 /**
  * Prerender-only code out of the Cloudflare Worker (docs/deployment.md, "Cloudflare Workers", "What the Worker ships").
  *
- * `pnpm build:cloudflare` prerenders every route by running the Worker bundle in Node, then ships that bundle. next/og and
- * its WebAssembly, about 950 KB of gzip, are needed for the first half alone: every image is a `.route` body in the static
- * cache, and a route asked for an unknown param calls `notFound()` before it builds one. So `stripPrerenderOnly` puts a stub
- * in place of that chunk, an `ImageResponse` that throws, and deletes its `.wasm` modules and their lines in
- * worker.config.json. It fails the build, changing nothing, when the chunk is not what it expects, or anything else still
- * refers to what it takes out. Tests: tests/scripts/worker-prerender-only.test.ts; on a built Worker,
+ * `pnpm build:cloudflare` prerenders every route by running the Worker bundle in Node, then ships that bundle. next/og
+ * and its WebAssembly, about 950 KB of gzip, are needed for the first half alone: every image is a `.route` body in the
+ * static cache, and a route asked for an unknown param calls `notFound()` before it builds one. So `stripPrerenderOnly`
+ * puts a stub in place of that chunk, an `ImageResponse` that throws, and deletes its `.wasm` modules and their lines
+ * in worker.config.json. It fails the build, changing nothing, when the chunk is not what it expects, or anything else
+ * still refers to what it takes out. Tests: tests/scripts/worker-prerender-only.test.ts; on a built Worker,
  * scripts/checks/assert-vinext-prerender.ts --cloudflare and the image checks of scripts/checks/smoke-server.sh.
  */
 
@@ -147,8 +147,8 @@ export function stripPrerenderOnly(bundleDir: string, workerConfigPath: string):
 }
 
 /**
- * What scripts/checks/assert-vinext-prerender.ts --cloudflare checks of a built Worker: the next/og chunk is the stub and no
- * `.wasm` module is left in the bundle or in worker.config.json. One line per problem; none when it holds.
+ * What scripts/checks/assert-vinext-prerender.ts --cloudflare checks of a built Worker: the next/og chunk is the stub
+ * and no `.wasm` module is left in the bundle or in worker.config.json. One line per problem; none when it holds.
  */
 export function strippedProblems(bundleDir: string, workerConfigPath: string): string[] {
   const problems: string[] = [];
@@ -185,8 +185,8 @@ export function stripWorkerAfterPrerender(clientOutDir: string, root = process.c
     throw new Error(`worker-prerender-only: the static cache in ${clientOutDir} lists no prerendered image, so next/og stays in the Worker`);
   }
   // vinext keeps building when one image's prerender fails or comes out dynamic; the Worker drew such an image on
-  // request before, and would answer it 500 now. Workers Builds deploys without scripts/checks/assert-vinext-prerender.ts, so
-  // the strip itself refuses.
+  // request before, and would answer it 500 now. Workers Builds deploys without
+  // scripts/checks/assert-vinext-prerender.ts, so the strip itself refuses.
   const failed = failedImagePrerenders(root);
   if (failed.length > 0) {
     throw new Error(`worker-prerender-only: ${failed.length} image(s) were not prerendered, so next/og stays in the Worker: ${failed.slice(0, 5).join('; ')}`);

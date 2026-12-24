@@ -1,7 +1,8 @@
 /**
- * The CCS independents, girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`): its LeagueConfig, a group of
- * schools in no league, as the basketball and volleyball builds' (src/catalog/leagues/config/basketball/independents.ts). Its
- * teams are src/catalog/teams/registry/soccer/independents.ts. Added at the owner's request (2026-12-15).
+ * The CCS independents, girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`): its LeagueConfig,
+ * a group of schools in no league, as the basketball and volleyball builds'
+ * (src/catalog/leagues/config/basketball/independents.ts). Its teams are
+ * src/catalog/teams/registry/soccer/independents.ts.
  *
  * Unlike the other builds' groups, these two schools are not CCS associate members: each is a league member in other
  * sports (Oakwood the PCAL's, Luis Valdez Leadership Academy the PSAL's), but neither league fields its girls soccer
@@ -9,8 +10,8 @@
  *  - The CCS's "League Placement and Classification by Sport 2026-27" ("Updated: 9/29/2026"; sha256 f8e7c635…;
  *    CCS_ALIGNMENT below): its girls soccer page places neither school in any league (the PCAL's four divisions and
  *    the PSAL's two hold 41 schools, none of them Oakwood or Luis Valdez), and names no independents for the sport.
- *  - The PCAL's and the PSAL's own 2026-27 girls soccer schedules (src/catalog/leagues/config/soccer/pcal.ts, psal.ts, read
- *    2026-11-25): neither school is on them.
+ *  - The PCAL's and the PSAL's own 2026-27 girls soccer schedules (src/catalog/leagues/config/soccer/pcal.ts, psal.ts,
+ *    read 2026-11-25): neither school is on them.
  *  - MaxPreps' schedules: the two meet twice (Nov 30, Dec 2) and play the build's teams 13 more times. MaxPreps still
  *    files Oakwood in its "PCAL - Santa Lucia" table (team-context, read 2026-12-15) and marks Oakwood's games with
  *    Marina (Dec 7) and Anzar (Dec 10) as league games; the PCAL's schedule has neither, so they count for no table
@@ -74,7 +75,8 @@ export const CCS_INDEPENDENTS_SOCCER: LeagueConfig = {
   ],
   rules: {
     points: { win: 3, tie: 1, loss: 0 }, orderBy: 'points', orderScope: 'site', gamesWord: 'league',
-    // Every game between the two counts (src/domain/games/classify.ts 'membership'); tournament (2) and postseason (4) rows never do.
+    // Every game between the two counts (src/domain/games/classify.ts 'membership'); tournament (2) and postseason (4)
+    // rows never do.
     classification: 'membership', excludeContestTypes: [2, 4],
     postseasonFrom: null, leagueGameOverrides: [],
     matcher: 'two-phase',

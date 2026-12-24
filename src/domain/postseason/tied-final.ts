@@ -23,19 +23,18 @@ import type { Game, GameSide } from '../../model/game';
  *  - a postseason game (any `Game.postseason` tag: a CCS or San Diego playoff, a league tournament, a play-in, a
  *    crossover, the Tournament of Champions). Saint Francis 1, Archbishop Mitty 1 (CCS Division 1 semifinal, Nov
  *    11, 2026, contest 7d6e0426) is marked W for Saint Francis, who play the final; the 2025 CCS semifinal Willow
- *    Glen 1, Stevenson 1 has the same shape (data/field-hockey/history-brackets-2025-26.json). Read as its score, such a game
- *    was a tie in both teams' records, form and game logs while the bracket (src/domain/postseason/game-winner.ts)
- *    advanced the marked side.
+ *    Glen 1, Stevenson 1 has the same shape (data/field-hockey/history-brackets-2025-26.json). Read as its score, such
+ *    a game was a tie in both teams' records, form and game logs while the bracket
+ *    (src/domain/postseason/game-winner.ts) advanced the marked side.
  *  - any game of a sport that cannot end level (`Sport.scoring.allowsTies` false: basketball plays overtime
  *    until one team leads). A level basketball score is a score entered wrong; the marked side still won.
- *  - a tournament game (MaxPreps' contestType 2 on either row): Huntington Beach 0, Hockaday 0 (Aug 21) and
- *    University 0, Gilroy 0 (Sep 12) are marked W and L. A tournament game marked that way was played to a
- *    winner (owner decision, 2026-11-13).
+ *  - a tournament game (MaxPreps' contestType 2 on either row): Huntington Beach 0, Hockaday 0 (Aug 21) and University
+ *    0, Gilroy 0 (Sep 12) are marked W and L. A tournament game marked that way was played to a winner.
  *
  * Left alone, on purpose:
- *  - any other regular-season game outside a shootout section: no rule this site has read says the game needed
- *    a winner, so the score is the record, it counts as a tie, and the game page prints MaxPreps' flags as a
- *    contradiction (where si.com has a decisive score, D2 rule 4a publishes that instead);
+ *  - any other regular-season game outside a shootout section: no rule this site has read says the game needed a
+ *    winner, so the score is the record, it counts as a tie, and the game page prints MaxPreps' flags as a
+ *    contradiction (where si.com has a decisive score, rule 4a of DATA-SOURCES §5.2 publishes that instead);
  *  - a level final with no winner marked (T and T, or no flags): nothing says who won;
  *  - a forfeit, and a final already 'SO';
  *  - JV games: the JV pipeline (scripts/refresh/fetch-jv.ts) tags no postseason and never calls this.
@@ -51,8 +50,8 @@ export function isLevelWithWinner(home: Pick<GameSide, 'score' | 'result'>, away
 }
 
 /**
- * The sentence src/ingest/sources/maxpreps/games.ts writes into `provenance.resultConflict` when a side's flag contradicts
- * the score. One definition, so the writer and `settleLevelFinal`, which removes it, cannot drift apart.
+ * The sentence src/ingest/sources/maxpreps/games.ts writes into `provenance.resultConflict` when a side's flag
+ * contradicts the score. One definition, so the writer and `settleLevelFinal`, which removes it, cannot drift apart.
  */
 export function flagConflictSentence(home: Pick<GameSide, 'name' | 'score' | 'result'>, away: Pick<GameSide, 'name' | 'score' | 'result'>): string {
   return (
@@ -67,10 +66,10 @@ export function isTournamentRow(game: Pick<Game, 'contestTypes'>): boolean {
 }
 
 /**
- * Whether a level score with one side marked the winner is a result and not a contradiction: any game of a sport
- * with no ties; any postseason game; and a tournament game (owner decision, 2026-11-13: a tournament game marked
- * W and L was played to a winner). A tournament game MaxPreps marks T and T stays a tie: pool games end level,
- * and 22 of the 24 level tournament finals of 2026 are marked that way.
+ * Whether a level score with one side marked the winner is a result and not a contradiction: any game of a sport with
+ * no ties; any postseason game; and a tournament game (one marked W and L was played to a winner). A tournament game
+ * MaxPreps marks T and T stays a tie: pool games end level, and 22 of the 24 level tournament finals of 2026 are marked
+ * that way.
  */
 export function mustHaveWinner(game: Pick<Game, 'postseason' | 'contestTypes'>): boolean {
   return !SPORT.scoring.allowsTies || (game.postseason !== null && game.postseason !== undefined) || isTournamentRow(game);
@@ -85,7 +84,9 @@ export function isUnsettledLevelFinal(game: Game): boolean {
   return mustHaveWinner(game) && isLevelWithWinner(game.home, game.away);
 }
 
-/** The game with decider 'SO' and the flag sentence gone from its result conflict; the same object when nothing applies. */
+/**
+ * The game with decider 'SO' and the flag sentence gone from its result conflict; the same object when nothing applies.
+ */
 export function settleLevelFinal(game: Game): Game {
   if (!isUnsettledLevelFinal(game)) return game;
   const { resultConflict, ...provenance } = game.provenance;

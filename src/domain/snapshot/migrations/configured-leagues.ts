@@ -50,7 +50,9 @@ export function lacksConfiguredLeagues(raw: unknown): boolean {
   return true;
 }
 
-/** `present` (a subset of `all`, in `all`'s order) with the missing entries of `all` inserted where config puts them. */
+/**
+ * `present` (a subset of `all`, in `all`'s order) with the missing entries of `all` inserted where config puts them.
+ */
 function mergeInConfigOrder<T extends { id: string }>(present: readonly T[], all: readonly T[]): T[] {
   const have = new Map(present.map((x) => [x.id, x]));
   return all.map((x) => have.get(x.id) ?? x);

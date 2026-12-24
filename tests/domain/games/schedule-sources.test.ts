@@ -1,7 +1,7 @@
 /**
- * Games the feeds do not carry (owner decisions of 2026-11-14): a league's official fixture no source lists is on
- * the schedule as a game (src/domain/results/fixture-games.ts), a game an official source has is added from config
- * (the fixture ledger’s listings), a Section final is at the Section's site, and a playoff game is filed under its event.
+ * Games the feeds do not carry: a league's official fixture no source lists is on the schedule as a game
+ * (src/domain/results/fixture-games.ts), a game an official source has is added from config (the fixture ledger’s
+ * listings), a Section final is at the Section's site, and a playoff game is filed under its event.
  *
  * The rules are tested on games built here. Where a test reads what the site serves, it is the finished 2026 season
  * (tests/fixtures/field-hockey-2026-final, through src/store/season/), never the committed snapshot.
@@ -24,7 +24,8 @@ import { game } from '../../support/game-builder';
 import { stubFinal2026Snapshot } from '../../support/helpers';
 import { importSeason, type Season } from '../../support/season';
 
-// src/store/season/, and the three views that import it, are loaded after the stub: no module here reads the committed snapshot.
+// src/store/season/, and the three views that import it, are loaded after the stub: no module here reads the committed
+// snapshot.
 stubFinal2026Snapshot();
 let data: Season;
 let dayGroups: typeof import('../../../src/site/features/schedule/day-groups').dayGroups;

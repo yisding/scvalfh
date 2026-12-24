@@ -1,6 +1,6 @@
 /**
- * The West Catholic Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`). Its
- * teams are src/catalog/teams/registry/volleyball/wcal.ts. Added with the WBAL at the owner's request (2026-11-14).
+ * The West Catholic Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=volleyball`). Its teams are src/catalog/teams/registry/volleyball/wcal.ts.
  *
  * Sources, all read 2026-11-14:
  *  - WCAL By-Laws Article XII – Volleyball and Article III – General Rulings (both "Updated 2024-2025"), linked

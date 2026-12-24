@@ -2,7 +2,7 @@
  * Reading the player registry and everything it is built from, from disk.
  *
  * For scripts and tests only. The registry is internal: it is never imported into a bundle, so
- * nothing here is `import`ed JSON, and no module under app/ or components/ may reach this file
+ * nothing here is `import`ed JSON, and no module under app/ or src/site/ may reach this file
  * (tests/architecture/registry-internal.test.ts holds that). Every sport's files are read in one go, whatever
  * SCVAL_SPORT is, because a person is one person in every sport.
  */

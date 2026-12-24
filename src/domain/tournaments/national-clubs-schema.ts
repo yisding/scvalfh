@@ -6,8 +6,8 @@
  * TourneyMachine and the other result pages name teams, not clubs ('U14 Gateway Red Stars', 'AGH U16 2'), so which
  * club a team plays for is research, written by hand like data/field-hockey/clubs.json. A club lists lower-case
  * `match` prefixes, and a team joins the club whose prefix is the longest one its name starts with, at a word
- * boundary, after a leading age token (src/domain/tournaments/national-club-match.ts). `teams` settles a name no prefix can for the
- * rating: a team tied by a page to a club, or left out (`club: null`) because none ties it.
+ * boundary, after a leading age token (src/domain/tournaments/national-club-match.ts). `teams` settles a name no prefix
+ * can for the rating: a team tied by a page to a club, or left out (`club: null`) because none ties it.
  *
  * **A club.** `name` is the display name the tournament pages print. `state` and `usafh` are as USA Field Hockey's
  * December 2026 rankings list the club, and `ratingName` is the name the rating prints where it is not `name`.
@@ -21,9 +21,10 @@
  *
  * **An event** (`events`, keyed by the event's data name: festival, shootingstar, nitq, winterescape) lists the clubs
  * researched for it (`clubs`); a team at the event matches only those clubs, and a team none matches gets an automatic
- * club of its own name (src/store/tournaments/live-event-files.ts). `overrides` holds what the event says of a club differently from
- * the club's own entry: extra prefixes (which win over another listed club's prefix at that event), and the name,
- * region, website or description its pages print. `teams` ties a team name at the event to a listed club, or to none.
+ * club of its own name (src/store/tournaments/live-event-files.ts). `overrides` holds what the event says of a club
+ * differently from the club's own entry: extra prefixes (which win over another listed club's prefix at that event),
+ * and the name, region, website or description its pages print. `teams` ties a team name at the event to a listed club,
+ * or to none.
  *
  * Invariants (one file-level `superRefine`):
  *   1. club slugs and aliases are unique together;
@@ -36,8 +37,8 @@
  *   7. a Northern California club is a California club; a region, California flag, siteClub, website or description
  *      cites at least one piece of evidence; a description is at most 25 words;
  *   8. an event lists a club once, overrides only a club it lists, and ties a team only to a club it lists.
- * That every siteClub names a club in data/field-hockey/clubs.json is checked by src/domain/tournaments/national-club-registry.ts,
- * which can see the clubs; this file cannot.
+ * That every siteClub names a club in data/field-hockey/clubs.json is checked by
+ * src/domain/tournaments/national-club-registry.ts, which can see the clubs; this file cannot.
  *
  * Pure: no filesystem, so the site bundle imports it.
  */
@@ -48,22 +49,30 @@ import { calendarDateKey, httpUrl, httpsUrl, slugId } from '../../core/schema-pr
 
 const text = z.string().min(1);
 
-/** http is allowed alongside https: a few clubs' own sites serve no https (UPRISE FHC, owner ask, 2026-12-13). */
+/** http is allowed alongside https: a few clubs' own sites serve no https (UPRISE FHC). */
 export const ClubEvidenceSchema = z.object({ url: httpUrl, quote: text });
 
 const prefix = text;
 
 export const NationalClubSchema = z.object({
   slug: slugId,
-  /** The display name, as the tournament pages print it (USA Field Hockey's participating-clubs pages, where they list the club). */
+  /**
+   * The display name, as the tournament pages print it (USA Field Hockey's participating-clubs pages, where they list
+   * the club).
+   */
   name: text,
   /** The name the national club rating prints, where it is not `name` (the rating's own research, §52.1). */
   ratingName: text.optional(),
   /** The slugs this club had before, on the tournament pages (so an old URL can be sent on). */
   aliases: z.array(slugId).optional(),
-  /** The club this one is a team or program of: its pages are its own, and the rating counts its games as the parent's. */
+  /**
+   * The club this one is a team or program of: its pages are its own, and the rating counts its games as the parent's.
+   */
   programOf: slugId.optional(),
-  /** A US state's postal code, or a country ('Canada'): as USA Field Hockey's rankings list the club, else as its `evidence` or a `note` says (DESIGN §63); absent where no page says. */
+  /**
+   * A US state's postal code, or a country ('Canada'): as USA Field Hockey's rankings list the club, else as its
+   * `evidence` or a `note` says (DESIGN §63); absent where no page says.
+   */
   state: text.nullable().optional(),
   /** The club's names in USA Field Hockey's December 2026 rankings (any age group); absent when it is not there. */
   usafh: z.array(text).optional(),
@@ -78,15 +87,18 @@ export const NationalClubSchema = z.object({
       note: text,
     })
     .optional(),
-  /** Where the club is from, only with evidence: a town ('San Francisco, Calif.'), several ('Denver and Boulder, Colo.'), a region ('South Jersey') or a state. */
+  /**
+   * Where the club is from, only with evidence: a town ('San Francisco, Calif.'), several ('Denver and Boulder,
+   * Colo.'), a region ('South Jersey') or a state.
+   */
   region: text.optional(),
   california: z.boolean().optional(),
   norCal: z.boolean().optional(),
   /** The club's slug in data/field-hockey/clubs.json, when this site has a page for it (/clubs/<slug>). */
   siteClub: slugId.optional(),
   /**
-   * The club's own website (owner ask, 2026-11-26: each club page links it), only with evidence. https where the site
-   * serves it; http only for a site that serves no https (owner ask, 2026-12-13).
+   * The club's own website (each club page links it), only with evidence. https where the site serves it; http only for
+   * a site that serves no https.
    */
   website: httpUrl.optional(),
   /**
@@ -103,7 +115,8 @@ export const NationalClubTeamSchema = z.object({
   club: slugId.nullable(),
   /**
    * The rated events the tie was checked at, for a name any club could use ("Thunder"). The tie itself is by name
-   * alone, so tests/data/club-rating-file.test.ts fails when the name plays another event, until that event is checked too.
+   * alone, so tests/data/club-rating-file.test.ts fails when the name plays another event, until that event is checked
+   * too.
    */
   events: z.array(slugId).min(1).optional(),
   note: text.optional(),

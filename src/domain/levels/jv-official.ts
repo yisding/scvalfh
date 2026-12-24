@@ -23,8 +23,8 @@
  *      the day MaxPreps lists the game, which then carries the score.
  *
  * The slots also decide what counts: in a division with JV slots, the JV league games are exactly the games
- * the slots claimed and the games added (`claims`; src/domain/levels/jv-standings.ts), so a third meeting of two schools
- * is never a league game because a varsity game happens to be near it.
+ * the slots claimed and the games added (`claims`; src/domain/levels/jv-standings.ts), so a third meeting of two
+ * schools is never a league game because a varsity game happens to be near it.
  *
  * A slot whose schools are not both registry teams is skipped. Pure: no I/O, no clock.
  */
@@ -38,7 +38,9 @@ import type { Game, GameSide, OfficialFixture } from '../../model/game';
 export const OFFICIAL_JV_PREFIX = 'official-jv:';
 /** A listed JV game this many days either side of a schedule slot is the slot's game. */
 export const JV_OFFICIAL_WINDOW_DAYS = 3;
-/** A slot's game moved to another day is looked for from the division's first JV slot to this many days after its last. */
+/**
+ * A slot's game moved to another day is looked for from the division's first JV slot to this many days after its last.
+ */
 export const JV_OFFICIAL_MOVED_DAYS = 14;
 
 export const isOfficialJvContestId = (id: ContestId): boolean => id.startsWith(OFFICIAL_JV_PREFIX);

@@ -1,11 +1,11 @@
 /**
- * The Santa Cruz Coast Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`). Its teams
- * are src/catalog/teams/registry/soccer/sccal.ts. Added with the PAL at the owner's request (2026-11-21).
+ * The Santa Cruz Coast Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=soccer`). Its teams are src/catalog/teams/registry/soccer/sccal.ts.
  *
  * Sources, all read 2026-11-21:
- *  - SCCAL Article XL – Boys and Girls Soccer (BYLAWS below, cited as "Article XL – Soccer") and the SCCAL Policy Section "SCCAL Automatic Qualifiers
- *    to CCS" (POLICY below), both linked from sccal.org/constitution-and-sport-by-laws/. Sections cited as the
- *    documents number them.
+ *  - SCCAL Article XL – Boys and Girls Soccer (BYLAWS below, cited as "Article XL – Soccer") and the SCCAL Policy
+ *    Section "SCCAL Automatic Qualifiers to CCS" (POLICY below), both linked from
+ *    sccal.org/constitution-and-sport-by-laws/. Sections cited as the documents number them.
  *  - "SCCAL 2026-27 Girls Soccer (6 teams)", linked from sccal.org/sports-schedules/: a double round robin of ten
  *    games a team, Tue Jan 12 to Thu Feb 11, 2027; the regular season ends Wed Feb 17 and CCS entries are due and
  *    seeded Thu Feb 18. A league game is a game between two of the six inside league play
@@ -26,7 +26,8 @@ const SCCAL_SCHEDULES = 'https://sccal.org/sports-schedules/';
 const SCCAL_BYLAWS_PAGE = 'https://sccal.org/constitution-and-sport-by-laws/';
 const SCCAL_SOCCER_SCHEDULE = 'https://sccal.org/wp-content/uploads/pdf/2026-2027-SCCAL-Girls-Soccer.pdf';
 const SCCAL_SOCCER_BYLAWS = 'https://sccal.org/wp-content/uploads/pdf/ARTICLE-XL-BG-Soccer.pdf';
-// The article is titled “Boys and Girls Soccer”; the site names no other program (scripts/checks/lib/copy/other-sport-words.ts).
+// The article is titled “Boys and Girls Soccer”; the site names no other program
+// (scripts/checks/lib/copy/other-sport-words.ts).
 const BYLAWS = 'SCCAL Article XL – Soccer';
 const POLICY = 'SCCAL Policy Section, Automatic Qualifiers to CCS';
 
@@ -43,7 +44,7 @@ export const SCCAL_SOCCER_LEAGUE: LeagueConfig = {
     { label: 'SCCAL constitution, by-laws and policies', href: SCCAL_BYLAWS_PAGE },
   ],
   // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership.
-  // Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // Its scores cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['3911-sccal'], backfill: true },
   officialCodes: {},
   officialNames: {},

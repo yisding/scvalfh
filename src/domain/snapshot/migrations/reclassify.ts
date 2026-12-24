@@ -23,7 +23,10 @@ import { leagueWindowOf } from '../season-build';
 import { standingsWithRecounted } from './changed-divisions';
 import { isObject, upgradeSide } from './shape';
 
-/** The registry's `leagueDivision` of a game: set only when BOTH sides are members of one division (src/ingest/sources/maxpreps/games). */
+/**
+ * The registry's `leagueDivision` of a game: set only when BOTH sides are members of one division
+ * (src/ingest/sources/maxpreps/games).
+ */
 function registryDivision(g: Game): DivisionId | null {
   const home = teamOfSide(g.home);
   const away = teamOfSide(g.away);
@@ -39,7 +42,10 @@ function degradedDivisionsOf(leagueHealth: readonly LeagueHealth[]): Set<Divisio
   return out;
 }
 
-/** A game with its sides re-resolved and `leagueDivision` from the registry; classification runs over the list afterwards. */
+/**
+ * A game with its sides re-resolved and `leagueDivision` from the registry; classification runs over the list
+ * afterwards.
+ */
 function reassign(g: Game): Game {
   const home = upgradeSide(g.home);
   const away = upgradeSide(g.away);

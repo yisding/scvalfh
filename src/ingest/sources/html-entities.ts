@@ -8,8 +8,15 @@
  * check visible copy. Decimal and hex references are always decoded (up to U+10FFFF); a name the
  * table does not hold is left as written.
  *
- * Not used by src/ingest/sources/http.ts htmlUnescape (scoped to SBLive's data-react-props attribute) or
- * src/ingest/official/validate.ts cellText, whose output feeds a stored hash.
+ * Not used by src/ingest/sources/http.ts htmlUnescape (si.com's data-react-props, MaxPreps' roster table and
+ * cifsshome.org's cells), nor by four readers that decode for themselves. What each gives is stored, so a change to one
+ * can change the data:
+ *   - src/ingest/official/validate.ts cellText: `&nbsp;` and `&amp;` alone; its text feeds a stored hash.
+ *   - src/ingest/sources/maxpreps/tournament.ts decode: decimal, hex and named references in three passes, so a `&`
+ *     written as a number is read again (`&#38;lt;` gives `<`); `&nbsp;` is a plain space.
+ *   - src/ingest/sources/sportsrecruits-club.ts unescape: one pass, over a table where `&nbsp;` is a plain space.
+ *   - src/ingest/sources/usafh-nit-qualified.ts decode: the references its page uses, `&#39;` among them as a
+ *     typographic apostrophe, where `decodeEntities` gives a straight one.
  *
  * Pure, with no imports.
  */

@@ -28,8 +28,8 @@ function unversioned(file: object): Record<string, unknown> {
 // ---------------------------------------------------------------- "rules changed" (DESIGN §24.11)
 
 /**
- * The finished 2026 season as its last refresh wrote it (tests/support/helpers.ts FINAL_2026_SNAPSHOT): a frozen copy, so no
- * refresh of data/field-hockey/snapshot.json can change what these tests read.
+ * The finished 2026 season as its last refresh wrote it (tests/support/helpers.ts FINAL_2026_SNAPSHOT): a frozen copy,
+ * so no refresh of data/field-hockey/snapshot.json can change what these tests read.
  */
 const COMMITTED = final2026SnapshotRaw() as Snapshot;
 
@@ -37,7 +37,10 @@ function reportedOf(s: Snapshot): Map<TeamId, ReportedRecord> {
   return new Map(s.standings.flatMap((r) => (r.reported ? [[r.teamId, r.reported] as const] : [])));
 }
 
-/** `full` with `games` and the rows of `divisions` recomputed from them: a file the pipeline would have written over those games. */
+/**
+ * `full` with `games` and the rows of `divisions` recomputed from them: a file the pipeline would have written over
+ * those games.
+ */
 function rewritten(full: Snapshot, games: Game[], divisions: ReadonlySet<string>, classification: 'contest-type' | 'membership'): Snapshot {
   const fresh = computeStandings(games, { reported: reportedOf(full) });
   const standings = full.standings.map((r) => (divisions.has(r.division) ? fresh.find((x) => x.teamId === r.teamId && x.division === r.division)! : r));

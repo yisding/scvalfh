@@ -2,12 +2,11 @@
  * The read API for data/<sport>/history-2025-26.json — the prior-season archive (DESIGN §3.9), validated against
  * src/domain/history/history-schema.ts, and of that season's playoff brackets, history-brackets-2025-26.json.
  *
- * Why this is a separate file and not part of the snapshot: the 2025-26 standings exist ONLY in each
- * league's own end-of-season documents (SCVAL's two PDFs, BVAL's Google Sheet and all-league
- * documents; for PCAL, MCAL and EAL we found no official final standings, so they are marked
- * 'unavailable' with the reason, never filled from a third party). MaxPreps cannot serve a prior season at all — the year segment of
- * a league URL is cosmetic and always returns the CURRENT table (DATA-SOURCES §1.1h) — so the daily cron has
- * nothing to fetch and this file is committed, built once by `scripts/season/build-history.ts`.
+ * Why this is a separate file and not part of the snapshot: a past season's standings exist only in each league's own
+ * end-of-season documents. The year in a MaxPreps league URL is cosmetic and always gives the current table
+ * (DATA-SOURCES §1.1h), so a refresh has nothing to fetch, and the file is committed, built once by
+ * scripts/season/build-history.ts. A league whose final standings were not found is `unavailable` with the reason,
+ * never filled from a third party.
  *
  * Validated once at module scope, so a bad file fails at import time rather than half-way through a render.
  */
@@ -61,12 +60,12 @@ function load(): History {
   );
 }
 
-// Every build has the 2025-26 archive: field hockey's nine leagues and its independents, and SCVAL alone in the
-// soccer and basketball builds (data/<sport>/history-2025-26.json, from SCVAL's own PDFs).
+// Every build has the 2025-26 archive (data/<sport>/history-2025-26.json): an entry for each of its leagues, with the
+// season's tables or the reason there are none.
 const history = load();
 
-// The page's address and every link to it are the season object's `archive` (src/catalog/sports/current-season.ts ARCHIVE_PATH), so a file
-// for another season would be served under the wrong year.
+// The page's address and every link to it are the season object's `archive` (src/catalog/sports/current-season.ts
+// ARCHIVE_PATH), so a file for another season would be served under the wrong year.
 if (history.season !== ARCHIVE_SEASON) {
   throw new Error(`src/store/history/history.ts: the archive file holds ${history.season}, and this build's archived season is ${ARCHIVE_SEASON} (the season object's \`archive\`)`);
 }

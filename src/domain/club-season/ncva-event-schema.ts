@@ -1,51 +1,15 @@
 /**
- * The Zod contract for an NCVA event file, `data/volleyball/ncva-<key>-<season>.json` (src/domain/club-season/ncva-events.ts): one
- * event of one season as TM2Sign publishes it (DATA-SOURCES §1.18), written by scripts/refresh/fetch-ncva.ts and read at
- * build time by src/store/club-season/ncva.ts. The plan is docs/design/club-season-plan.md.
+ * The Zod contract for an NCVA event file, `data/volleyball/ncva-<key>-<season>.json`
+ * (src/domain/club-season/ncva-events.ts): one event of one season as TM2Sign publishes it (DATA-SOURCES §1.18),
+ * written by scripts/refresh/fetch-ncva.ts and read at build time by src/store/club-season/ncva.ts.
  *
- * What it holds. The event (TM2Sign's id, name, days and public flag as read; the read's time is `fetchedAt`), the
- * kept age groups (the registry's `ages`: the 13s to 18s for the archived 2026 Power League, "18 Championship",
- * "17 Championship" and "18/17 League" among them), their rounds (order, each round's own public flag, whether it is a league
- * standings round), groups, pools and brackets, the courts the matches use with their sites, the teams, the matches
- * and each age group's league standings. Never: an official, a staff member, a player, a match's `is_published`, a
- * team's `club_team_id`.
+ * It holds the event, the kept age groups (the registry's `ages`), their rounds, groups, pools and brackets, the courts
+ * the matches use with their sites, the teams, the matches and each age group's league standings. Never: an official, a
+ * staff member, a player, a match's `is_published`, a team's `club_team_id`.
  *
- * The chain. A match names its pool or bracket only; the pool names its group, the group its round, the round its
- * age group, so a match's round and age group are one lookup each (`indexNcvaEvent` in src/domain/club-season/ncva-event-index.ts) and can never
- * disagree with its pool's. A match names its teams by TM2Sign's row id (`teams[].rows[].id`), as the feed does.
- *
- * A team. A team is its USAV code within the event (`code`, its `slug` the code in lower case): every row id the
- * code is entered under is on it, a 17s or 18s team's row in a Championship division and in "18/17 League", and an
- * 18s team entered twice in its own division (an early row with no `club_team_id` beside a later one with it). The
- * one exception: a code whose rows in one age group carry two different `club_team_id`s (TuoCo Elite 13/14 and 14s,
- * `G14TUCVBNC`) is not one team, so each of its rows is a team of its own, by row id, as a row with no code is
- * (`slug` `<key>-<row id>`, `byRow` true, the code still given). One team under two codes (Danville 13 Mikey, one `club_team_id`) is
- * two teams here until a person joins them. scripts/refresh/fetch-ncva.ts reports every such shape. `formerSlugs` are slugs a
- * team had earlier in the season (a code-less row given a code), so a stored follow entry still finds it.
- *
- * Flags. `event.resultsPublic` and each round's `resultsPublic` are the source's flags as read. Where one is off, no
- * result is in the file: a match of that round (every match, for the event) has no sets, sets won, winner or loser,
- * and its age group has no standings; the schedule and the teams stay.
- *
- * Invariants (one file-level `superRefine`, every failure a named issue with a path), so a page needs no defensive
- * code:
- *   1. ids are unique in every table, team slugs and former slugs are unique, a row id is on one team; every table is
- *      in id order (teams in slug order, standings by age group, then place, then row id)
- *   2. every reference resolves: a round's age group, a group's round, a pool's group, a court's site, a team row's
- *      age group, a match's pool and court, a seat's, the winner's and the loser's row (not the work team's, which
- *      may be of an age group the file does not keep), a standing's
- *      age group, row, round and group; a standing's row is of its age group, its rounds of that age group, each
- *      group of its round; every site has a court and every court a match
- *   3. a team by code has a slug that is its code in lower case and no row-team shares its code; a team by row has
- *      one row and the slug `<key>-<row id>`, and its code (if any) is on no team by code
- *   4. a match: its two seats name two different rows (or none); its winner and loser are its two seats' teams, both
- *      or neither; a scored match has its sets, both seats' sets won, and the sets won agree with the set points
- *      (a set is won by the side with more points; no set is level); a match with a winner is not split and its
- *      winner won more sets; a split match has no winner and level sets won
- *   5. a flag off leaves no result (above)
- *   6. a match's start is on one of the event's days (Pacific; not its age group's `dates`, which leave out the days
- *      of 993 of 2136's matches), and the file's key and season have the registry's shape (`key` a slug, never
- *      `day`; `season` YYYY-YY)
+ * The chain: a match names its pool or bracket only, the pool its group, the group its round, the round its age group,
+ * so a match's round and age group are one lookup each and can never disagree with its pool's. A match names its teams
+ * by TM2Sign's row id (`teams[].rows[].id`), as the feed does.
  */
 
 import { z } from 'zod';
@@ -59,7 +23,9 @@ const text = z.string().min(1);
 const id = z.number().int().positive();
 const count = z.number().int().min(0);
 
-/** A UTC instant: '2026-01-31T16:00:00Z' (fetchedAt may carry milliseconds); a real one, which prints back as itself. */
+/**
+ * A UTC instant: '2026-01-31T16:00:00Z' (fetchedAt may carry milliseconds); a real one, which prints back as itself.
+ */
 const utcTime = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/, 'expected an ISO UTC time')
@@ -82,7 +48,11 @@ export const NcvaEventSchema = z.strictObject({
   name: text,
   /** Its days as listed (`event_dates`, Pacific). */
   dates: z.array(calendarDateKey),
-  /** `schedulerEventProfile.is_result_lookup_public_view_enabled` as read: no result is in the file while false. */
+  /**
+   * `schedulerEventProfile.is_result_lookup_public_view_enabled` as read. While it is false no match has sets, sets
+   * won, a winner or a loser, and no age group has standings; the schedule and the teams stay. A round has its own
+   * flag, with the same effect on its matches and its age group's standings.
+   */
   resultsPublic: z.boolean(),
 });
 
@@ -113,7 +83,9 @@ export const NcvaRoundSchema = z.strictObject({
   abbreviation: z.string(),
   /** `round_order`. */
   order: z.number().int(),
-  /** The round's own `is_result_lookup_public_view_enabled` as read: no result of the round is in the file while false. */
+  /**
+   * The round's own `is_result_lookup_public_view_enabled` as read: no result of the round is in the file while false.
+   */
   resultsPublic: z.boolean(),
   /** `is_league_standings_round`: the round's finishes earn league points. */
   standingsRound: z.boolean(),
@@ -172,6 +144,14 @@ export const NcvaTeamRowSchema = z.strictObject({
   club: text.nullable(),
 });
 
+/**
+ * A team is its USAV code within the event: every row id the code is entered under is on it, a 17s or 18s team's row in
+ * a Championship division and in "18/17 League", and an 18s team entered twice in its own division (an early row with
+ * no `club_team_id` beside a later one with it). The exceptions, each reported by scripts/refresh/fetch-ncva.ts:
+ *  - a code whose rows in one age group carry two different `club_team_id`s (TuoCo Elite 13/14 and 14s, `G14TUCVBNC`)
+ *    is not one team, so each of its rows is a team of its own, by row id, as a row with no code is;
+ *  - one team under two codes (Danville 13 Mikey, one `club_team_id`) is two teams until a person joins them.
+ */
 export const NcvaTeamSchema = z.strictObject({
   /** The team's address word for the season: its code in lower case, or `<key>-<row id>` (byRow). Never changes. */
   slug: slugId,
@@ -183,7 +163,10 @@ export const NcvaTeamSchema = z.strictObject({
   name: text,
   /** The club's name as its first row gives it, or null where it gives none. */
   club: text.nullable(),
-  /** The club's record in data/volleyball/clubs.json, through club-rosters.json's `clubSlugs` from any of its rows; null for none. */
+  /**
+   * The club's record in data/volleyball/clubs.json, through club-rosters.json's `clubSlugs` from any of its rows; null
+   * for none.
+   */
   clubSlug: slugId.nullable(),
   /** Every row the team is entered under, by id. */
   rows: z.array(NcvaTeamRowSchema).min(1),
@@ -221,13 +204,16 @@ export const NcvaMatchSchema = z.strictObject({
   /** The winner's and the loser's row, or null. */
   winner: id.nullable(),
   loser: id.nullable(),
-  /** `is_split` and `is_tiebreaker`, as read; written only when true (no match of 2136 is either), read as false when absent. */
+  /**
+   * `is_split` and `is_tiebreaker`, as read; written only when true (no match of 2136 is either), read as false when
+   * absent.
+   */
   split: z.boolean().default(false),
   tiebreaker: z.boolean().default(false),
   /**
-   * The team row that works (officiates) the match, as read: kept, shown by no page (docs/design/club-season-plan.md). The one
-   * id the schema does not hold to a team of the file: a team of an age group the file does not keep can work a
-   * match (2136: a 13s team works one 14s match, outside a file of the 14s to 18s).
+   * The team row that works (officiates) the match, as read: kept, shown by no page. The one id the schema does not
+   * hold to a team of the file: a team of an age group the file does not keep can work a match (2136: a 13s team works
+   * one 14s match, outside a file of the 14s to 18s).
    */
   workTeam: id.nullable(),
 });
@@ -310,6 +296,25 @@ function uniqueSorted<T>(ctx: Ctx, table: string, rows: readonly T[], keyOf: (r:
   return seen;
 }
 
+/**
+ * What the file must hold beyond its shape, so that a page needs no defensive code. Every failure is an issue with a
+ * path:
+ *   1. ids are unique in every table, team slugs and former slugs are unique, a row id is on one team; every table is
+ *      in id order (teams in slug order, standings by age group, then place, then row id)
+ *   2. every reference resolves, except the work team's, which may be of an age group the file does not keep; a
+ *      standing's row is of its age group, its rounds of that age group, each group of its round; every site has a
+ *      court and every court a match
+ *   3. a team by code has a slug that is its code in lower case and no row-team shares its code; a team by row has
+ *      one row and the slug `<key>-<row id>`, and its code (if any) is on no team by code
+ *   4. a match: its two seats name two different rows (or none); its winner and loser are its two seats' teams, both
+ *      or neither; a scored match has its sets, both seats' sets won, and the sets won agree with the set points
+ *      (a set is won by the side with more points; no set is level); a match with a winner is not split and its
+ *      winner won more sets; a split match has no winner and level sets won
+ *   5. a flag that is off leaves no result (NcvaEventSchema)
+ *   6. a match's start is on one of the event's days (Pacific; not its age group's `dates`, which leave out the days
+ *      of 993 of 2136's matches), and the file's key and season have the registry's shape (`key` a slug, never
+ *      `day`; `season` YYYY-YY)
+ */
 export const NcvaEventFileSchema = NcvaEventFileShape.superRefine((f, ctx) => {
   const issue = (path: PropertyKey[], message: string) => ctx.addIssue({ code: 'custom', path, message });
 
@@ -498,10 +503,9 @@ export function ncvaContentKey(file: NcvaEventFile): string {
 const TABLES = ['ageGroups', 'rounds', 'groups', 'pools', 'sites', 'courts', 'teams', 'matches', 'standings'] as const;
 
 /**
- * The file as committed: one deterministic layout, keys sorted at every level (src/core/stable-json.ts normalizeKeys), a
- * match's false `split` and `tiebreaker` left out,
- * the header's keys one a line (sorted), then each table one record a line in the order above, so a refresh's diff reads one match or one team
- * a line. JSON.parse of it is the file.
+ * The file as committed: one deterministic layout, keys sorted at every level (src/core/stable-json.ts normalizeKeys),
+ * a match's false `split` and `tiebreaker` left out, the header's keys one a line (sorted), then each table one record
+ * a line in the order above, so a refresh's diff reads one match or one team a line. JSON.parse of it is the file.
  */
 export function formatNcvaEventFile(file: NcvaEventFile): string {
   // A match's `split` and `tiebreaker` are written only when true (the schema reads an absent one as false).

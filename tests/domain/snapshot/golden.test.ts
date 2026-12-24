@@ -1,11 +1,9 @@
 /**
- * The proof that SCVAL is unchanged (items 1 and 2, plus the §5.9 phase isolation case).
+ * The proof that no other league changes SCVAL's tables, phases or pairings.
  *
- * The expected values (tests/golden/scval-committed.json) were captured from `main` before any lib change
- * (Stage 0), when the site was SCVAL only. The games they were computed from are in the frozen snapshot of
- * that day (tests/support/helpers.ts GOLDEN_SNAPSHOT): the Stage-0 snapshot as the v1 → v2 migration upgraded it,
- * written out when the migration was removed. If a test here fails, the engine changed SCVAL: fix the engine,
- * never the golden.
+ * The expected values (tests/golden/scval-committed.json) were captured when the site was SCVAL only. The games they
+ * were computed from are in the frozen snapshot of that day (tests/support/helpers.ts GOLDEN_SNAPSHOT), in the present
+ * schema. If a test here fails, the engine changed SCVAL: fix the engine, never the golden.
  */
 
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -66,7 +64,10 @@ const golden = readJson('tests/golden/scval-committed.json') as Golden;
 const SCVAL = divisionsOf('scval').map((d) => d.id);
 const isScval = (s: Standing) => SCVAL.includes(s.division);
 
-/** The frozen snapshot as the file holds it, and as the site and the pipeline read it (brought up to the current config). */
+/**
+ * The frozen snapshot as the file holds it, and as the site and the pipeline read it (brought up to the current
+ * config).
+ */
 const stored: Snapshot = parseSnapshot(readGoldenSnapshot());
 const snapshot: Snapshot = loadSnapshot(readGoldenSnapshot());
 
@@ -102,7 +103,7 @@ function goldenDates(): string[] {
   return Object.keys(golden.phases).sort();
 }
 
-describe('golden: the engine on the frozen snapshot’s games (§13.4 step 2)', () => {
+describe('golden: the engine on the frozen snapshot’s games', () => {
   it('SCVAL rows of computeStandings(classifyGames(games)) equal the golden rows', () => {
     // The file's own tags are cleared, so the classifier decides every game again: nothing below is read back
     // from the rows the file stores.
@@ -113,7 +114,7 @@ describe('golden: the engine on the frozen snapshot’s games (§13.4 step 2)', 
   });
 });
 
-describe('golden item 1: the frozen snapshot, stored and loaded', () => {
+describe('golden: the frozen snapshot, stored and loaded', () => {
   it('SCVAL Standing rows are byte-identical, in the file and after every upgrade loadSnapshot applies', () => {
     expect(stored.schemaVersion).toBe(2);
     expect(stableStringify(stored.standings.filter(isScval))).toBe(stableStringify(golden.standings));
@@ -174,8 +175,8 @@ describe('golden item 1: the frozen snapshot, stored and loaded', () => {
       golden.projection.crossover.pairings.forEach((g, i) => {
         expect(pairings[i].seats[0], `seat ${g.seed}`).toEqual(g.deAnza);
         expect(pairings[i].seats[1], `seat ${g.seed}`).toEqual(g.elCamino);
-        // The one deliberate copy change since the golden was captured (2026-10-29, plan final-04): the crossover
-        // tail now says what the game is for. The engine's seats and dates are unchanged; the golden is not edited.
+        // The one deliberate difference from the golden, which is never edited: the crossover's label says what the
+        // game is for. The seats and the dates are the golden's.
         expect(pairings[i].label).toBe(
           g.label.replace('crossover (helps CCS ordering)', 'crossover (for CCS seeding, not qualification)'),
         );
@@ -193,7 +194,7 @@ describe('golden item 1: the frozen snapshot, stored and loaded', () => {
   });
 });
 
-describe('golden §5.9: postseason games never stretch the SCVAL regular phase', () => {
+describe('golden: postseason games never stretch the SCVAL regular phase', () => {
   let data: DataModule;
   beforeAll(async () => {
     const crossover = game({
@@ -232,7 +233,7 @@ describe('golden §5.9: postseason games never stretch the SCVAL regular phase',
   });
 });
 
-describe('golden item 2: isolation from 100+ foreign-league games', () => {
+describe('golden: isolation from 100+ foreign-league games', () => {
   const STATUSES: GameStatus[] = ['final', 'scheduled', 'score-pending', 'postponed', 'live'];
   const CONTEST_TYPES = [0, 1, 2, 4];
   const PAIRS: Array<[string, string]> = [

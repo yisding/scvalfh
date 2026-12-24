@@ -1,11 +1,11 @@
-# The NCVA Girls Power League's results on the volleyball build: twice a day, `pnpm fetch-ncva` reads the registry's current
-# events (src/domain/club-season/ncva-events.ts) from TM2Sign into data/volleyball/ncva-<key>-<season>.json, and
-# scripts/refresh/ncva-refresh.sh decides what may be committed. The gate here is ci's part for the file: a push made with
-# this workflow's token starts no CI run.
+# The NCVA Girls Power League's results on the volleyball build: twice a day, `pnpm fetch-ncva` reads the registry's
+# current events (src/domain/club-season/ncva-events.ts) from TM2Sign into data/volleyball/ncva-<key>-<season>.json, and
+# scripts/refresh/ncva-refresh.sh decides what may be committed. The gate here is ci's part for the file: a push made
+# with this workflow's token starts no CI run.
 #
-# A failed fetch or a held file ends the run GREEN: the issue "NCVA league refresh" is the signal. The run is red only when
-# nobody would otherwise hear of it. A manual run works on the default branch alone, and past NCVA_READ_BEFORE every run does
-# nothing until a person moves that date. The hours, the withdrawal of results, the gate and the issue:
+# A failed fetch or a held file ends the run GREEN: the issue "NCVA league refresh" is the signal. The run is red only
+# when nobody would otherwise hear of it. A manual run works on the default branch alone, and past NCVA_READ_BEFORE
+# every run does nothing until a person moves that date. The hours, the withdrawal of results, the gate and the issue:
 # docs/operations/refreshes.md, "The NCVA league".
 
 name: update-data-ncva
@@ -40,7 +40,8 @@ jobs:
       - name: League window
         id: check
         env:
-          # The night read of the league's last day (May 23, 2027, Pacific) is the 07:20 UTC run of May 24; nothing after.
+          # The night read of the league's last day (May 23, 2027, Pacific) is the 07:20 UTC run of May 24; nothing
+          # after.
           NCVA_READ_BEFORE: '2027-05-24T12:00:00Z'
         run: |
           set -euo pipefail
@@ -53,8 +54,8 @@ jobs:
             echo "in the league's window: ${now} is before ${NCVA_READ_BEFORE}"
             in_window=true
           else
-            # Said on every run past the window, so a season nobody turned over does not pass in silence (review M2).
-            echo "::warning title=NCVA league window passed::${now} is not before ${NCVA_READ_BEFORE}: nothing is read. For a new league, turn the registry (src/domain/club-season/ncva-events.ts) and NCVA_READ_BEFORE over (README, The NCVA league refresh)."
+            # Said on every run past the window, so a season nobody turned over does not pass in silence.
+            echo "::warning title=NCVA league window passed::${now} is not before ${NCVA_READ_BEFORE}: nothing is read. For a new league, turn the registry (src/domain/club-season/ncva-events.ts) and NCVA_READ_BEFORE over (docs/operations/runbook.md, The NCVA league refresh)."
             in_window=false
           fi
           echo "in_window=${in_window}" >> "$GITHUB_OUTPUT"
@@ -62,21 +63,20 @@ jobs:
           echo "### update-data-ncva: ${now}, in the league's window: \`${in_window}\`" >> "$GITHUB_STEP_SUMMARY"
           if [ "$in_window" = false ]; then
             echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "The league's window ended at ${NCVA_READ_BEFORE}: this run read nothing. Turn the registry (src/domain/club-season/ncva-events.ts) and NCVA_READ_BEFORE over for the next league (README, \"The NCVA league refresh\")." >> "$GITHUB_STEP_SUMMARY"
+            echo "The league's window ended at ${NCVA_READ_BEFORE}: this run read nothing. Turn the registry (src/domain/club-season/ncva-events.ts) and NCVA_READ_BEFORE over for the next league (docs/operations/runbook.md, \"The NCVA league refresh\")." >> "$GITHUB_STEP_SUMMARY"
           fi
 
   refresh:
     needs: window
     if: needs.window.outputs.in_window == 'true'
     runs-on: ubuntu-latest
-    # The install; the fetch (20 minutes at most) and the gate (the suite, 25, then the volleyball Worker and its checks,
-    # 25), twice when a withdrawal goes out alone, in "Refresh the league"; one install and one gate after a rebase that
-    # moved the base, in "Push"; the reports.
+    # The install; the fetch (20 minutes at most) and the gate (the suite, 25, then the volleyball Worker and its
+    # checks, 25), twice when a withdrawal goes out alone, in "Refresh the league"; one install and one gate after a
+    # rebase that moved the base, in "Push"; the reports.
     timeout-minutes: 210
     # ONE bound for every run of the gate (scripts/refresh/ncva-gate.sh), before the commit and after a rebase. ci's
-    # gates job gives the suite, the typecheck and the lint 20 minutes together, and the suite took 11 to 13 minutes on a
-    # shared machine (2026-12-12); its sport job gives the Worker build and
-    # the four checks 30.
+    # gates job gives the suite, the typecheck and the lint 20 minutes together, and the suite took 11 to 13 minutes on
+    # a shared machine (2026-12-12); its sport job gives the Worker build and the four checks 30.
     env:
       SUITE_TIMEOUT: 25m
       BUILD_TIMEOUT: 25m
@@ -92,8 +92,9 @@ jobs:
       - name: Install dependencies
         uses: ./.github/actions/setup
 
-      # Fetch, decide, gate, put back. Always exits 0: the verdict is in its outputs (scripts/refresh/ncva-refresh.sh). At worst
-      # the fetch and two gates (the whole read, then the withdrawal alone), each with its 30-second kill window.
+      # Fetch, decide, gate, put back. Always exits 0: the verdict is in its outputs (scripts/refresh/ncva-refresh.sh).
+      # At worst the fetch and two gates (the whole read, then the withdrawal alone), each with its 30-second kill
+      # window.
       - name: Refresh the league
         id: refresh
         timeout-minutes: 130
@@ -109,7 +110,7 @@ jobs:
           FILES: ${{ steps.refresh.outputs.files }}
           CHANGE: ${{ steps.refresh.outputs.change }}
           # The instant the window job judged (its regex checked it), not this step's clock: after a long gate the clock
-          # can be past the date line (the pull request's review).
+          # can be past the date line.
           JUDGED: ${{ needs.window.outputs.now }}
         run: |
           set -euo pipefail
@@ -130,9 +131,10 @@ jobs:
             git commit -m "data: refresh NCVA ${DAY} · a fact of the file changed · ${CHANGE}"
           fi
 
-      # Rebase-then-push, three tries, the gate again (once) after a rebase that moved the base (scripts/refresh/ncva-push.sh); a
-      # commit that withdraws results (state flag-off or withdrawn) goes out as its withdrawal alone whatever that gate
-      # says. At worst one install (10 minutes) and one gate, each with its kill window, and the tries' waits.
+      # Rebase-then-push, three tries, the gate again (once) after a rebase that moved the base
+      # (scripts/refresh/ncva-push.sh); a commit that withdraws results (state flag-off or withdrawn) goes out as its
+      # withdrawal alone whatever that gate says. At worst one install (10 minutes) and one gate, each with its kill
+      # window, and the tries' waits.
       - name: Push
         id: push
         if: steps.refresh.outputs.commit == 'true'
@@ -180,7 +182,8 @@ jobs:
             fenced "$RUNNER_TEMP/ncva-fetch.log" 40000 "(the fetch did not run: see the run's log)"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # The one issue (scripts/refresh/ncva-refresh-issue.sh). Bookkeeping: never fatal here; the last step says if it failed.
+      # The one issue (scripts/refresh/ncva-refresh-issue.sh). Bookkeeping: never fatal here; the last step says if it
+      # failed.
       - name: NCVA refresh issue
         id: issue
         if: always() && steps.refresh.outcome != 'skipped'

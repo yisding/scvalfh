@@ -1,8 +1,12 @@
 /**
- * The keys the registry build files things under and the orders it sorts them in. Every phase takes them from here, so
- * that two phases cannot disagree on what one stint, one statement or one team is.
+ * The keys the registry build files things under, the orders it sorts them in, how an id is made of a key, and which
+ * sources list a squad. Every phase takes them from here, so that two phases cannot disagree on what one stint, one
+ * statement or one team is.
  */
 
+import { createHash } from 'node:crypto';
+
+import type { ObservationSource } from '../../../domain/names/observation-sources';
 import { PLAYER_LEVELS, identifierKey, type Observation, type PlayerIdentifier, type PlayerLevel, type Stint } from '../registry-schema';
 
 /** One season of one sport: what a build reads in full, tops up, or leaves alone (scope.ts). */
@@ -21,6 +25,27 @@ const said = (o: Observation) => JSON.stringify(o, Object.keys(o).filter((k) => 
 
 /** One statement in one stint. */
 export const statementKey = (s: Stint, o: Observation) => `${stintKey(s)} ${said(o)}`;
+
+/**
+ * The player id a key founds: `p` and ten hex digits of the key's SHA-256. `n` above 0 gives the next id to try, for a
+ * key whose own is taken.
+ */
+export const hashId = (key: string, n: number): string =>
+  `p${createHash('sha256').update(n === 0 ? key : `${key}#${n}`).digest('hex').slice(0, 10)}`;
+
+/**
+ * The sources that list a squad: MaxPreps' roster page and the school's own list, each at each level, and a list this
+ * site put together.
+ */
+export const SQUAD_LIST_SOURCES: ReadonlySet<ObservationSource> = new Set([
+  'maxpreps-roster',
+  'maxpreps-jv-roster',
+  'maxpreps-freshman-roster',
+  'school-roster',
+  'school-jv-roster',
+  'school-freshman-roster',
+  'assembled-roster',
+]);
 
 export const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 

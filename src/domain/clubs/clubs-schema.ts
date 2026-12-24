@@ -1,39 +1,20 @@
 /**
- * The Zod contract for data/field-hockey/clubs.json — the youth field hockey clubs around the 43 schools swept on
- * 2026-10-03, plus any club a tracked player is tied to, plus three clubs met near the EAL teams'
- * schools on 2026-10-04 (notes[4]), and which players on the tracked varsity rosters a public page
- * ties to one (DATA-SOURCES §1.1j2, DESIGN §17).
+ * The Zod contract for data/<sport>/clubs.json: the youth clubs around the tracked schools, plus any club a tracked
+ * player is tied to, and which players a public page ties to one (DATA-SOURCES §1.1j2, DESIGN §17).
  *
- * The file is research, not a script's output: it was begun by hand on its `capturedAt` date (the
- * first sweep), every affiliation checked twice (a checker re-opened each source, then an
- * independent refuter tried to break it); a later sweep added ties and three club records
- * (notes[5]), each tie checked twice, and each club record is dated by its own `checkedOn`; nothing
- * rebuilds it. Its facts are fixed; this contract only says what shape they must have.
+ * The file is research, not a script's output: written by hand, every tie checked twice (a checker re-opened each
+ * source, then an independent refuter tried to break it), each club record dated by its own `checkedOn`. Nothing
+ * rebuilds it.
  *
- * Separate from src/store/clubs/clubs.ts (the read API, which imports the file) so tests and scripts can parse
- * a file without loading one.
+ * A tie is a `membership`: a person (her registry id, data/players.json) and a club. It names no roster row;
+ * data/<sport>/player-index.json finds the person on this season's rows, and src/store/clubs/clubs.ts, the read API,
+ * serves each tie as the row's. What needs those rows is checked there: the person has one, and every class year a
+ * source states agrees with its grade. That every id is a registry player's, and `name` one of hers, is
+ * tests/data/clubs-file.test.ts's (the registry is never bundled).
  *
- * A tie is a `membership`: a person (her registry id, data/players.json) and a club. Since 2026-11-26 it names
- * no roster row; data/<sport>/player-index.json finds the person on this season's rows, and src/store/clubs/clubs.ts
- * serves each tie as the row's (a varsity row's, a JV row's, or a listed player's).
- *
- * Invariants:
- *   1. club slugs are unique
- *   2. every membership's `club` names a club in clubs[]
- *   3. (playerId, club) is unique
- *   4. every URL is https and none is on a social-media host (BANNED_HOSTS): a website, a program
- *      or roster page, and every source, save that a tie may cite a YouTube video (isTieSourceVideo)
- *   5. every club and every membership has at least one source
- *   6. a quote is 1-300 characters (it is kept for maintainers and never rendered)
- *   7. `asOf` takes one of five shapes (isAsOf); `sourceDate` is free text ("2025 Fall Season")
- *   8. the join to this season's rows — the person has one, and every class year a source states agrees with
- *      its grade — lives in src/store/clubs/clubs.ts: this file cannot see the rosters; that every id is a registry
- *      player's, and `name` one of hers, is tests/data/clubs-file.test.ts's (the registry is never bundled)
- * 1-3 are one file-level `superRefine(checkClubsFile)`, whose every failure is a named issue with a path (the
- * src/domain/snapshot/snapshot-schema.ts idiom).
- *
- * Club records name no individual (no coaches, no directors) and that is deliberate; nothing here
- * can check it, so it is a rule for whoever edits the file.
+ * Every URL is https, and none is on a social-media host (BANNED_HOSTS), save that a tie may cite a YouTube video
+ * (isTieSourceVideo). Club records name no individual, no coach and no director. Nothing here can check that, so it is
+ * a rule for whoever edits the file.
  */
 
 import { z } from 'zod';
@@ -69,20 +50,20 @@ export const CLUB_REGIONS = [
 export type ClubRegion = (typeof CLUB_REGIONS)[number];
 
 /**
- * Where a club must be based for a league roster's class year to link (src/ingest/club-rosters/compare-club-rosters.ts rule 5), in soccer,
- * basketball and volleyball: deliberately wide (owner decision, 2026-11-27). Club players travel: the East Bay's clubs (City Beach and Union
- * Volleyball Academy in Fremont, Mustang, Lakeshow, Team Lillard) draw South Bay, Peninsula and San Francisco players,
- * and Marin's (Absolute, Marin FC) San Francisco's and the Peninsula's. Until 2026-11-27 the list was San Francisco,
- * the Peninsula, the South Bay and the Central Coast, the soccer schools' own areas, which left those clubs' matches
- * unlinked. Sacramento, the North State and Southern California stay out. Field hockey has its own, wider still: a
- * club in the school's half of the state (scripts/refresh/compare-club-rosters.ts). The club season's hub (/club-season,
+ * Where a club must be based for a league roster's class year to link (src/ingest/club-rosters/compare-club-rosters.ts
+ * rule 5), in soccer, basketball and volleyball: deliberately wide. Club players travel: the East Bay's clubs (City
+ * Beach and Union Volleyball Academy in Fremont, Mustang, Lakeshow, Team Lillard) draw South Bay, Peninsula and San
+ * Francisco players, and Marin's (Absolute, Marin FC) San Francisco's and the Peninsula's, so a list of the soccer
+ * schools' own areas alone would leave those clubs' matches unlinked. Sacramento, the North State and Southern
+ * California stay out. Field hockey has its own, wider still: a club in the school's half of the state
+ * (scripts/refresh/compare-club-rosters.ts). The club season's hub (/club-season,
  * src/site/features/club-season/club-season-view.ts) lists the clubs based in these areas as the local clubs.
  */
 export const LOCAL_REGIONS: readonly ClubRegion[] = ['san-francisco', 'peninsula', 'south-bay', 'central-coast', 'east-bay', 'marin'];
 
 /**
- * The half of the site (the NorCal/SoCal toggle, src/catalog/leagues/config/sections.ts REGIONS) a club region sits in, which
- * /clubs scopes its region sections by. `elsewhere` is in neither, so it shows under both.
+ * The half of the site (the NorCal/SoCal toggle, src/catalog/leagues/config/sections.ts REGIONS) a club region sits in,
+ * which /clubs scopes its region sections by. `elsewhere` is in neither, so it shows under both.
  */
 export const CLUB_REGION_SITE_REGION: Record<ClubRegion, RegionId | null> = {
   'san-francisco': 'norcal',
@@ -108,8 +89,8 @@ export const CLUB_REGION_SITE_REGION: Record<ClubRegion, RegionId | null> = {
  * unknown  listed with no usable date: a source names the club without saying whether the player
  *          is still with it (asOf, when set, is the date or season it gives); never worded as
  *          current
- * One exception, the owner's (2026-12-07): Lightning's ties of that day are past even where a Fall 2025 roster is
- * cited (asOf 2025-26), since the club has posted no 2026 roster (docs/people/club-rosters.md, "Club rosters in the other sports").
+ * One exception: Lightning's ties of 2026-12-07 are past even where a Fall 2025 roster is cited (asOf 2025-26), since
+ * the club has posted no 2026 roster (docs/people/club-rosters.md, "Club rosters in the other sports").
  */
 export const AFFILIATION_STATUSES = ['current', 'past', 'unknown'] as const;
 export type AffiliationStatus = (typeof AFFILIATION_STATUSES)[number];
@@ -117,11 +98,10 @@ export type AffiliationStatus = (typeof AFFILIATION_STATUSES)[number];
 /**
  * high    one first-hand page names player, club and school (or is the player's own profile)
  * medium  the match rests on a club or league roster's class year plus the club's location, on a
- *         team nickname standing for the school, on a player's nickname or given name the page
- *         does not tie to the school, or on a single self-reported line; since the owner's decision of
- *         2026-12-08 (data/soccer/clubs.json's note of that day), also on a roster of a club in the
- *         school's own city that lists a name no other tracked school has, where neither the row nor
- *         the roster gives a class year
+ *         team nickname standing for the school, on a player's nickname or given name the page does not tie to the
+ *         school, or on a single self-reported line; also (data/soccer/clubs.json's note of 2026-12-08) on a roster of
+ *         a club in the school's own city that lists a name no other tracked school has, where neither the row nor the
+ *         roster gives a class year
  */
 export const AFFILIATION_CONFIDENCES = ['high', 'medium'] as const;
 export type AffiliationConfidence = (typeof AFFILIATION_CONFIDENCES)[number];
@@ -145,26 +125,29 @@ export const CLUB_SOURCE_KINDS = [
   /**
    * a team's public roster on its league's own schedule site (ECNL's team pages), on GotSport Rankings
    * (Girls Academy's and NorCal Premier's teams) or on Hudl (a club's GA teams, where it keeps them there),
-   * read from the kept copy in data/soccer/club-rosters.json (src/ingest/club-rosters/club-rosters.ts); since 2026-11-27
-   * also the NCVA Power League's TM2Sign rosters (data/volleyball/club-rosters.json) and The Passport's boys
-   * event rosters (data/basketball/club-rosters.json): it never gives a school; ECNL's and The Passport's
-   * give a class year, Hudl's most often, GotSport's only the team's birth years, TM2Sign's only an age group
+   * read from the kept copy in data/soccer/club-rosters.json (src/ingest/club-rosters/club-rosters.ts); since
+   * 2026-11-27 also the NCVA Power League's TM2Sign rosters (data/volleyball/club-rosters.json) and The Passport's boys
+   * event rosters (data/basketball/club-rosters.json): it never gives a school; ECNL's and The Passport's give a class
+   * year, Hudl's most often, GotSport's only the team's birth years, TM2Sign's only an age group
    */
   'league-roster',
   'other',
 ] as const;
 export type ClubSourceKind = (typeof CLUB_SOURCE_KINDS)[number];
 
-/** The sources whose class year may be marked one off the roster grade's (`classYearDiffers`): a club's league roster, and a player's own recruiting page. */
+/**
+ * The sources whose class year may be marked one off the roster grade's (`classYearDiffers`): a club's league roster,
+ * and a player's own recruiting page.
+ */
 export const ONE_YEAR_OFF_KINDS = ['league-roster', 'sportsrecruits', 'ncsa', 'hudl', 'fieldlevel'] as const satisfies readonly ClubSourceKind[];
 
 /**
- * Social media is never a source, nor a club's website. A host is banned when it IS one of these or
- * a subdomain of one (`www.instagram.com`, `m.facebook.com`) — never by substring, so `notx.com`
- * and `maxpreps.com` pass. The list covers the networks themselves and their short links (`fb.me`,
- * `instagr.am`, `t.co`, `youtu.be`), and is shared with data/commitments.json (src/domain/players/commits-schema.ts),
- * whose commitments are most often announced on one of them. A roster list put together here is held to it too,
- * but for a named reporter's own post (src/domain/clubs/reporter-posts.ts, owner decision 2026-12-22).
+ * Social media is never a source, nor a club's website. A host is banned when it IS one of these or a subdomain of one
+ * (`www.instagram.com`, `m.facebook.com`) — never by substring, so `notx.com` and `maxpreps.com` pass. The list covers
+ * the networks themselves and their short links (`fb.me`, `instagr.am`, `t.co`, `youtu.be`), and is shared with
+ * data/commitments.json (src/domain/players/commits-schema.ts), whose commitments are most often announced on one of
+ * them. A roster list put together here is held to it too, but for a named reporter's own post
+ * (src/domain/clubs/reporter-posts.ts).
  */
 export const BANNED_HOSTS = [
   'instagram.com',
@@ -196,16 +179,19 @@ export function isBannedHost(url: string): boolean {
 
 /**
  * Hosts that serve many unrelated sites, and how many leading path segments name one site there:
- * Google Sites `/view/<site>` or `/<domain>/<site>` (2; 3 for classic `/a/<domain>/<site>`), TeamLinkt `/<league slug>` (1). A club's own
- * site on one of them is the host plus those segments, so Davis High's Google Site is never taken
- * for D-City's. Shared with src/site/features/commits/commit-view.ts.
+ * Google Sites `/view/<site>` or `/<domain>/<site>` (2; 3 for classic `/a/<domain>/<site>`), TeamLinkt `/<league slug>`
+ * (1). A club's own site on one of them is the host plus those segments, so Davis High's Google Site is never taken for
+ * D-City's. Shared with src/site/features/commits/commit-view.ts.
  */
 export const SHARED_SITE_HOSTS: ReadonlyMap<string, number> = new Map([
   ['sites.google.com', 2],
   ['leagues.teamlinkt.com', 1],
 ]);
 
-/** Which site a URL is on: the host without `www.`, or, on a shared host, the host plus its site's path segments, lowercased. */
+/**
+ * Which site a URL is on: the host without `www.`, or, on a shared host, the host plus its site's path segments,
+ * lowercased.
+ */
 export function clubSiteKey(url: string): string {
   const u = new URL(url);
   const host = u.hostname.toLowerCase().replace(/^www\./, '');
@@ -259,10 +245,10 @@ export const sourceUrl = z
   .refine((v) => !isBannedHost(v), 'social media is not a source');
 
 /**
- * The one social host a club tie may cite (owner decision, 2026-11-28): a video on YouTube, such as a school team's
- * own channel posting a player's highlight video that names her club. Only a video's own address (`/watch?v=<id>`,
- * `/shorts/<id>`, `youtu.be/<id>`), never the site's home page or a channel. Never a club's website or a club record's
- * source, and never a commitment's (src/domain/players/commits-schema.ts keeps `sourceUrl`).
+ * The one social host a club tie may cite: a video on YouTube, such as a school team's own channel posting a player's
+ * highlight video that names her club. Only a video's own address (`/watch?v=<id>`, `/shorts/<id>`, `youtu.be/<id>`),
+ * never the site's home page or a channel. Never a club's website or a club record's source, and never a commitment's
+ * (src/domain/players/commits-schema.ts keeps `sourceUrl`).
  */
 export const TIE_SOURCE_HOSTS = ['youtube.com', 'youtu.be'] as const;
 
@@ -343,10 +329,9 @@ export const AffiliationSourceSchema = z.object({
   /** The page's own date, as it gives it: free text ("2025-26", "2025 Fall Season"). */
   sourceDate: text.nullable(),
   /**
-   * Set by hand, on a `league-roster` source or the player's own recruiting page (`ONE_YEAR_OFF_KINDS`): the
-   * source's class year is one off the class year the row's grade gives, and the tie was made anyway on the owner's
-   * decision (2026-11-25: a club's class year is often entered by the family, or the player plays up or down; and
-   * 2026-12-14 for her own page, which the family keeps too: "one year off class year can still be linked").
+   * Set by hand, on a `league-roster` source or the player's own recruiting page (`ONE_YEAR_OFF_KINDS`): the source's
+   * class year is one off the class year the row's grade gives, and a person made the tie anyway: a club's class year,
+   * and the one on her own page, is often entered by the family, or the player plays up or down.
    * src/domain/players/roster-join.ts then accepts that one year's difference for this source and no other.
    */
   classYearDiffers: z.literal(true).optional(),
@@ -354,21 +339,20 @@ export const AffiliationSourceSchema = z.object({
    * Set by hand, on a `league-roster` source only: the team's birth years as its name gives them ("Stanford Strikers
    * ECNL RL G2011/12" is [2011, 2012]), where the roster's class year is more than one off the class year the row's
    * grade gives and the team's own birth years admit the grade's (an 18- or 19-year gap, as the league-roster rule
-   * reads them). The roster's class year is then the club's entry, wrong by its own team's ages, and the tie was made
-   * on the owner's decision (2026-12-14: five Menlo-Atherton JV players, the class of 2030 by their grades, on a
-   * G2011/12 roster that gives each the class of 2028). src/domain/players/roster-join.ts then accepts a row whose class those
-   * birth years admit, for this source; tests/data/club-rosters-file.test.ts holds the years to the kept team's name.
+   * reads them). The roster's class year is then the club's entry, wrong by its own team's ages, and a person made the
+   * tie. (Five Menlo-Atherton JV players, the class of 2030 by their grades, are on a G2011/12 roster that gives each
+   * the class of 2028.) src/domain/players/roster-join.ts then accepts a row whose class those birth years admit, for
+   * this source; tests/data/club-rosters-file.test.ts holds the years to the kept team's name.
    */
   teamBirthYears: z.array(z.number().int().min(2000).max(2030)).min(1).max(2).optional(),
   /**
    * Set by hand, on a `league-roster` source only: the name the roster lists the player under, when it is not the
-   * row's, and the tie was made on the owner's decision that they are one player (2026-11-28): the same last name,
-   * and a first name that is a short form of the other ("Gigi" and "Giuliana", src/domain/names/nicknames.ts; "Ben" and
-   * "Benjamin"), or a spelling one letter or two apart ("Viviana" and "Vivianna"); or the same first name and a last
-   * name respelled ("Palateo" and "Palattao", 2026-12-01); or the middle name she goes by ("Regina Stella Broshear"
-   * and "Stella Broshear", 2026-12-13). `isAnotherFormOf`
-   * (src/ingest/player-registry/name-forms.ts) is the test. The league-roster rule never makes such a match itself (its rule 1
-   * asks for the same name).
+   * row's, and a person decided that they are one player: the same last name, and a first name that is a short form of
+   * the other ("Gigi" and "Giuliana", src/domain/names/nicknames.ts; "Ben" and "Benjamin"), or a spelling one letter or
+   * two apart ("Viviana" and "Vivianna"); or the same first name and a last name respelled ("Palateo" and "Palattao");
+   * or the middle name she goes by ("Regina Stella Broshear" and "Stella Broshear"). `isAnotherFormOf`
+   * (src/ingest/player-registry/name-forms.ts) is the test. The league-roster rule never makes such a match itself (its
+   * rule 1 asks for the same name).
    */
   rosterName: text.optional(),
 }).refine((s) => s.classYearDiffers === undefined || (ONE_YEAR_OFF_KINDS as readonly string[]).includes(s.kind), {
@@ -386,9 +370,9 @@ export const AffiliationSourceSchema = z.object({
 });
 
 /**
- * A person's tie to a club, as the file records it: under her registry id (data/players.json), which follows her
- * from season to season, school to school and squad to squad. Since 2026-11-26; before, a tie named a roster row
- * (team slug and MaxPreps' per-season athleteId, or a listed player's name), so a new season's rows lost them.
+ * A person's tie to a club, as the file records it: under her registry id (data/players.json), which follows her from
+ * season to season, school to school and squad to squad. A roster row's own keys (MaxPreps' athleteId) are made new
+ * each season, so a tie to one would be lost with the season.
  */
 export const MembershipSchema = z
   .object({
@@ -443,11 +427,11 @@ export function pageBeneath(url: string, page: string): boolean {
 }
 
 /**
- * A person's decision that one row of a kept league roster is not this player (added 2026-12-06): the roster row
- * named `rosterName` on the roster page `url` (data/<sport>/club-rosters.json) is somebody else, though her name,
- * or another form of it, and her class year match. `pnpm compare-club-rosters` then leaves that row out for her
- * and stops listing the match (src/ingest/club-rosters/compare-club-rosters.ts). Never rendered: `rosterName` is a person who is on no
- * tracked roster.
+ * A person's decision that one row of a kept league roster is not this player: the roster row named `rosterName` on the
+ * roster page `url` (data/<sport>/club-rosters.json) is somebody else, though her name, or another form of it, and her
+ * class year match. `pnpm compare-club-rosters` then leaves that row out for her and stops listing the match
+ * (src/ingest/club-rosters/compare-club-rosters.ts). Never rendered: `rosterName` is a person who is on no tracked
+ * roster.
  */
 export const RosterNotSameSchema = z
   .object({
@@ -502,7 +486,11 @@ function issue(ctx: Ctx, path: Array<string | number>, message: string): void {
   ctx.addIssue({ code: 'custom', path, message });
 }
 
-/** Invariants 1-3, and 9's one-list rule: what no single record can see. */
+/**
+ * What no single record can see: club slugs are unique, every membership's `club` names a club in clubs[], a person has
+ * one tie to a club, and a roster row ruled out for a player is not also cited as hers. Each failure is an issue with a
+ * path.
+ */
 function checkClubsFile(f: z.infer<typeof ClubsFileObject>, ctx: Ctx): void {
   const slugs = new Set<string>();
   f.clubs.forEach((c, i) => {

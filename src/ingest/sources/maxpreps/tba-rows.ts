@@ -15,8 +15,8 @@ export function isTbaSide(team: Pick<ContestTeam, 'teamId' | 'name'>): boolean {
 }
 
 /**
- * DATA-SOURCES §5.1 step 1: remove every row with a TBA side and record it, one `DroppedContest` per row,
- * with reason 'tba-opponent'. Pure; the order of the kept rows is the input order.
+ * Remove every row with a TBA side and record it, one `DroppedContest` per row, with reason 'tba-opponent', so that one
+ * such row never rejects a whole feed (DATA-SOURCES §5.1). Pure; the order of the kept rows is the input order.
  */
 export function splitTbaRows(rows: readonly ScheduleRow[]): {
   rows: ScheduleRow[];

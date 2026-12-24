@@ -32,10 +32,11 @@ function listedStamp(a: AddedGame): OfficialStamp | null {
 }
 
 /**
- * The game a fixture no feed lists is (src/domain/corrections/ledger.ts LEDGER_VIEW.listed): contest id `official:<date>-<away>-at-<home>`, the
- * source's date, start, host and result, classified like any other game (src/domain/games/classify.ts), with the citation in
- * `provenance.resultCorrection` so the game page prints it. One that is a league fixture carries that fixture's
- * stamp, which is what counts it where the league's schedule decides (the PCAL). null when a school is outside the registry.
+ * The game a fixture no feed lists is (src/domain/corrections/ledger.ts LEDGER_VIEW.listed): contest id
+ * `official:<date>-<away>-at-<home>`, the source's date, start, host and result, classified like any other game
+ * (src/domain/games/classify.ts), with the citation in `provenance.resultCorrection` so the game page prints it. One
+ * that is a league fixture carries that fixture's stamp, which is what counts it where the league's schedule decides
+ * (the PCAL). null when a school is outside the registry.
  */
 export function addedGame(a: AddedGame, fetchedAt: string): Game | null {
   const home = getTeamBySlug(a.home);
@@ -116,7 +117,9 @@ export function decideAddedGames(
   return more;
 }
 
-/** The league fixtures of `unmatched` that no game of `games` is: a listed game that names its fixture is that fixture. */
+/**
+ * The league fixtures of `unmatched` that no game of `games` is: a listed game that names its fixture is that fixture.
+ */
 export function stillUnmatched(games: readonly Game[], unmatched: readonly OfficialFixture[]): OfficialFixture[] {
   const stamped = new Set(games.flatMap((g) => (g.official ? [g.official.fixtureId] : [])));
   return unmatched.filter((f) => !stamped.has(f.id));

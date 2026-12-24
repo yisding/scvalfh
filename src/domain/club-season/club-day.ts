@@ -1,16 +1,16 @@
 /**
- * A day of play as data (DESIGN §41.7; docs/design/club-season-plan.md, item 5b): which days an event file has
+ * A day of play as data (DESIGN §41.7): which days an event file has
  * matches on, the matches of the local clubs' teams on one day grouped as the day page prints them, and where a league
  * stands against the day its file was read (the hub's league block). Pure: every function takes the file or its index
  * as a parameter and reads nothing, so tests/domain/club-season/ncva-club-day.test.ts feeds files built in memory and
  * tests/data/ncva-club-day-data.test.ts the committed one.
  *
  * Days. A match belongs to the Pacific day of its start (`pacificDay`), so a match at 11:30 PM on a Saturday is
- * Saturday's whatever UTC says, and a day's matches are ordered by the instant (`Date.parse`), never by a clock reading:
- * on the day daylight saving starts (Mar 14, 2027, 23 hours long) and the day it ends the order is the order played.
- * A match of a round whose results are not public is not shown anywhere (the age group's page lists the round with a
- * note, a team's page leaves the match out), so it is not on the day page either; a day with no shown match has no
- * page (`playDays`).
+ * Saturday's whatever UTC says, and a day's matches are ordered by the instant (`Date.parse`), never by a clock
+ * reading: on the day daylight saving starts (Mar 14, 2027, 23 hours long) and the day it ends the order is the order
+ * played. A match of a round whose results are not public is not shown anywhere (the age group's page lists the round
+ * with a note, a team's page leaves the match out), so it is not on the day page either; a day with no shown match has
+ * no page (`playDays`).
  *
  * Local teams. "Local" is a team that has a page on this site: a `clubSlug` that names a record of
  * data/volleyball/clubs.json, the check every team address passes (`teamPath`'s `ClubCheck`, given by the caller, as
@@ -192,9 +192,9 @@ export type LeagueStateKind =
   | 'partial';
 
 /**
- * Why no result is shown, for the 'no-results' state: the flag is off; every round is withheld; some rounds are withheld
- * and the public ones have no match posted; no round is withheld and no match is posted. Said from the rounds' flags and
- * the shown matches alone, never from where a withheld round's matches fall.
+ * Why no result is shown, for the 'no-results' state: the flag is off; every round is withheld; some rounds are
+ * withheld and the public ones have no match posted; no round is withheld and no match is posted. Said from the rounds'
+ * flags and the shown matches alone, never from where a withheld round's matches fall.
  */
 export type NoResultsWhy = 'flag' | 'rounds' | 'some-rounds' | 'no-match';
 
@@ -232,8 +232,8 @@ export interface LeagueState {
  * day with a page is a day of play; before the first page it is before the league; after the last page and the last
  * listed day it is finished; anything else is between days. A day listed but with no match posted is `empty` once it is
  * past and `upcoming` while it is not. With `withheld` (a round's results are not public, whatever days its matches are
- * on) a league past its last shown day is 'partial', never 'finished': what the withheld rounds hold is not said, and the
- * state is the same however a withheld round's matches fall over the days.
+ * on) a league past its last shown day is 'partial', never 'finished': what the withheld rounds hold is not said, and
+ * the state is the same however a withheld round's matches fall over the days.
  */
 export function leagueState(input: {
   listed: readonly string[];

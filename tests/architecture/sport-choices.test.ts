@@ -2,12 +2,13 @@
  * Every choice among sports names every sport (docs/sports/one-build-per-sport.md), so adding a sport to SPORT_IDS
  * cannot leave a choice silently falling into another sport's value.
  *
- * - A choice of a value is `bySport({...})` (src/catalog/sports/current.ts): its record must name every SportId, which the
- *   type checker holds. A multi-way chain of the IS_* flags (`IS_A ? a : IS_B ? b : c`) is not allowed, because its
+ * - A choice of a value is `bySport({...})` (src/catalog/sports/current.ts): its record must name every SportId, which
+ *   the type checker holds. A multi-way chain of the IS_* flags (`IS_A ? a : IS_B ? b : c`) is not allowed, because its
  *   last branch is whatever sport no flag named.
- * - A choice of a bundled data file (src/store/bundled/) stays a literal `process.env.SCVAL_SPORT` chain, which the bundler folds so the
- *   other sports' files stay out of a build (scripts/checks/assert-budgets.ts). Each such chain must compare every sport but
- *   field hockey, the default, in that order of branches, and each branch must take its own sport's import.
+ * - A choice of a bundled data file (src/store/bundled/) stays a literal `process.env.SCVAL_SPORT` chain, which the
+ *   bundler folds so the other sports' files stay out of a build (scripts/checks/assert-budgets.ts). Each such chain
+ *   must compare every sport but field hockey, the default, in that order of branches, and each branch must take its
+ *   own sport's import.
  * - Every sport's data is under data/<sport>/; data/ itself holds only those folders and the cross-sport player
  *   registry (src/ingest/player-registry/registry-file.ts).
  */
@@ -38,7 +39,10 @@ const suffix = (sport: SportId): string => sport.split('-').map((w) => w.charAt(
 
 const OTHER_SPORTS = SPORT_IDS.filter((s) => s !== 'field-hockey');
 
-/** The leaves of src/store/bundled/ whose file some sports have not, with the sports that have it; every other leaf has all of them. */
+/**
+ * The leaves of src/store/bundled/ whose file some sports have not, with the sports that have it; every other leaf has
+ * all of them.
+ */
 const PARTIAL: Readonly<Record<string, readonly SportId[]>> = {
   'club-events.ts': ['field-hockey', 'volleyball'],
   'freshman.ts': ['basketball', 'soccer'],

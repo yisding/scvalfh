@@ -1,47 +1,14 @@
 /**
- * JV results published by a school itself: a third JV source after MaxPreps and si.com, applied by src/store/levels/jv.ts
- * after the si.com merge (src/domain/levels/jv-merge.ts) and on the same terms.
+ * JV results published by a school itself: a third JV source after MaxPreps and si.com, applied by
+ * src/store/levels/jv.ts after the si.com merge (./jv-merge.ts) and on the same terms.
  *
- * Few schools publish JV results at all. A sweep of 2026-11-03 for every past JV league game neither
- * MaxPreps nor si.com had a score for found two that do, both Sidearm sites listing each JV game with its
- * result: Saint Francis (sfhsathletics.com, "SCVAL - DeAnza" on each league line) and St. Ignatius
- * (siwildcats.com). Where they and MaxPreps both have a final they agree on all but one score (St.
- * Ignatius at Homestead, Sep 21: 6-0 on St. Ignatius' page, 5-0 on MaxPreps), and the two pages agree on
- * both of their games against each other. Cupertino's and Mitty's schedules, Huntington Beach's program
- * site and the MCAL's schedule page give dates only, and no other school's site was found with JV results.
+ * Few schools publish JV results at all. A sweep on 2026-11-03, for every past JV league game neither MaxPreps nor
+ * si.com had a score for, found two; three more were read in the two weeks after. The other school sites found, and the
+ * MCAL's schedule page, give dates only.
  *
- * Homestead's athletic director's weekly update (a Google Doc, given by the owner on 2026-11-15) is the third: each
- * week's issue lists the varsity and JV results of the week before, a JV game as "Won 1 - 0 vs Cupertino" or, when
- * no score was reported, "Played @ Leigh". Its "vs" and "@" are not reliable for the JV lines (the JV game at Saint
- * Ignatius on Oct 14 reads "vs Saint Ignatius"), so the host and start time of each row are the issue's own
- * schedule of the week ("Field Hockey @ Los Altos ... JV - 5:15 pm"). Its scores agree with MaxPreps' on every game
- * but one (Los Gatos at Homestead, Sep 2: 3-1 there, 3-2 on MaxPreps); its Aug 31 game against "Saint Francis
- * (Freshman)", which MaxPreps files as Saint Francis' JV, is left out.
- *
- * Fremont's athletics site (given by the owner on 2026-11-15) is the fourth: its field hockey page embeds a
- * published Google Sheet of the season with each result as "Varsity / JV" ("W 3-2 / W 4-0", winner's score
- * first). Its varsity scores match MaxPreps' on all 22 games. Its JV scores agree with every JV score we already
- * had but two, and both rows are left out so the committed pages never disagree: Sep 9 v Saint Francis ("L 4-0";
- * 5-0 on Saint Francis' page) and Sep 28 v St. Ignatius ("6-0" with no W/L; 7-0 on St. Ignatius' page). Its JV
- * start is the time after the slash; its "No JV" games (Presentation, Valley Christian twice) have no row.
- *
- * Santa Clara's athletics site (Home Campus, given by the owner on 2026-11-16) is the fifth: its JV schedule & results
- * page scores all 13 of Santa Clara's JV games. MaxPreps agrees on 11; on the other two (at Monta Vista Sep 10, 4-0
- * there and 3-0 on MaxPreps; Los Gatos Sep 15, 12-0 there and 7-2 on MaxPreps) si.com agrees with Santa Clara, so
- * src/domain/levels/jv-corrections.ts rescores those MaxPreps rows before the merge and every row here agrees.
- *
- * The rows below were read from those pages on 2026-11-03 (2026-11-15 for Homestead and Fremont, 2026-11-16 for Santa Clara) and are transcribed,
- * not fetched on each run: the JV league season was over by then, and a re-read would add a scraper for four pages.
- * Each row is one game from the page's school's side.
- *
- * The rules, the si.com merge's (MaxPreps first):
- *   1. a game the two schools' pages both list is used only when they agree;
- *   2. matched to a JV game of the same registry pair within ±1 day, used at most once: a final with
- *      another score keeps its score and the school's is noted beside it; a past game with no score (not
- *      postponed) takes the school's, marked `provenance.scores: 'school-site'` (the †);
- *   3. a game with no JV game of the pair within ±14 days is added (`school:<slug>:<date>:<opponent>`): a final,
- *      or, for a game the page lists as played with no score, a past game with no score (status 'score-pending').
- *      A game with no score never fills or contradicts one (rule 2 leaves the matched game as it is).
+ * The rows are transcribed, not fetched on each run: the JV league season was over by then, and a re-read would add a
+ * scraper for a handful of pages. Each row is one game from the page's school's side, and each school's entry says how
+ * its page compares with MaxPreps.
  *
  * Pure: no I/O, no clock.
  */
@@ -77,6 +44,8 @@ export interface JvSchoolSite {
 }
 
 const FIELD_HOCKEY_JV_SCHOOL_SITES: readonly JvSchoolSite[] = [
+  // "SCVAL - DeAnza" is on each league line. This page and St. Ignatius' agree on both of their games against each
+  // other, and where the two and MaxPreps all have a final they agree on every score but one (at Homestead, Sep 21).
   {
     school: 'saint-francis',
     url: 'https://sfhsathletics.com/sports/jv-field-hockey/schedule',
@@ -99,6 +68,7 @@ const FIELD_HOCKEY_JV_SCHOOL_SITES: readonly JvSchoolSite[] = [
       { dateKey: '2026-10-27', time: '16:45', opponent: 'mitty', home: false, score: [2, 1] },
     ],
   },
+  // At Homestead, Sep 21, this page has 6-0 and MaxPreps 5-0.
   {
     school: 'st-ignatius',
     url: 'https://siwildcats.com/sports/jv-field-hockey/schedule',
@@ -119,6 +89,12 @@ const FIELD_HOCKEY_JV_SCHOOL_SITES: readonly JvSchoolSite[] = [
       { dateKey: '2026-10-26', time: '16:45', opponent: 'cupertino', home: false, score: [8, 0] },
     ],
   },
+  // The athletic director's weekly update: each issue lists the varsity and JV results of the week before, a JV game as
+  // "Won 1 - 0 vs Cupertino" or, when no score was reported, "Played @ Leigh". Its "vs" and "@" are not reliable for
+  // the JV lines (the JV game at Saint Ignatius on Oct 14 reads "vs Saint Ignatius"), so each row's host and start time
+  // are the issue's own schedule of the week ("Field Hockey @ Los Altos ... JV - 5:15 pm"). Its scores agree with
+  // MaxPreps' on every game but one (Los Gatos at Homestead, Sep 2: 3-1 here, 3-2 on MaxPreps). Its Aug 31 game against
+  // "Saint Francis (Freshman)", which MaxPreps files as Saint Francis' JV, is left out.
   {
     school: 'homestead',
     url: 'https://docs.google.com/document/d/1t2Gq_2HQvs8_9pm8yEnIqZzV9UkPv9H9NYCTSIaeKK8/edit',
@@ -139,6 +115,11 @@ const FIELD_HOCKEY_JV_SCHOOL_SITES: readonly JvSchoolSite[] = [
       { dateKey: '2026-10-14', time: '16:45', opponent: 'st-ignatius', home: false, score: [0, 8] },
     ],
   },
+  // The page embeds a published Google Sheet of the season, each result as "Varsity / JV" ("W 3-2 / W 4-0", winner's
+  // score first), and a JV start is the time after the slash. Its varsity scores match MaxPreps' on all 22 games. Its
+  // JV scores agree with every other source but twice, and both rows are left out so the committed pages never
+  // disagree: Sep 9 v Saint Francis ("L 4-0"; 5-0 on Saint Francis' page) and Sep 28 v St. Ignatius ("6-0" with no W/L;
+  // 7-0 on St. Ignatius' page). Its "No JV" games (Presentation, Valley Christian twice) have no row.
   {
     school: 'fremont',
     // The page embeds the schedule as a published Google Sheet, "FHS Field Hockey Schedule 2026-2027".
@@ -167,6 +148,9 @@ const FIELD_HOCKEY_JV_SCHOOL_SITES: readonly JvSchoolSite[] = [
       { dateKey: '2026-10-28', time: '16:45', opponent: 'homestead', home: true, score: [2, 2] },
     ],
   },
+  // Home Campus. The page scores all 13 of the school's JV games, and MaxPreps agrees on 11. On the other two (at Monta
+  // Vista Sep 10, 4-0 here and 3-0 on MaxPreps; Los Gatos Sep 15, 12-0 here and 7-2 on MaxPreps) si.com agrees with the
+  // page, so ./jv-corrections.ts rescores those MaxPreps rows before the merge and every row here agrees.
   {
     school: 'santa-clara',
     // Home Campus: the list loads by script (admin-ajax.php load_schedule_results_full, level_id 10, year 2026-27).
@@ -345,6 +329,16 @@ function addedGame(r: JvSchoolSiteResult, fetchedAt: string): Game {
   };
 }
 
+/**
+ * The schools' results merged into the JV games, by the si.com merge's rules (MaxPreps first):
+ *   1. a game the two schools' pages both list is used only when they agree;
+ *   2. matched to a JV game of the same registry pair within ±1 day, used at most once: a final with another score
+ *      keeps its score and the school's is noted beside it; a past game with no score (not postponed) takes the
+ *      school's, marked `provenance.scores: 'school-site'` (the †);
+ *   3. a game with no JV game of the pair within ±14 days is added (`school:<slug>:<date>:<opponent>`): a final, or,
+ *      for a game the page lists as played with no score, a past game with no score (status 'score-pending'). A game
+ *      with no score never fills or contradicts one: rule 2 leaves the matched game as it is.
+ */
 export function mergeJvSchoolSites(input: {
   games: readonly Game[];
   sites?: readonly JvSchoolSite[];

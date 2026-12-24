@@ -1,16 +1,16 @@
 /**
- * The join of club ties to the teams of the NCVA event files (src/domain/clubs/club-teams.ts; docs/MULTI-SPORT.md, "Club
- * volleyball on the volleyball build", "Players between school and club", "Checks"; "Ready to build", item 4):
+ * The join of club ties to the teams of the NCVA event files (src/domain/clubs/club-teams.ts;
+ * docs/design/club-season-plan.md, "Players between school and club"):
  *
- * - on teams built in memory, the shapes the plan names: any row of a team finds it (a 17s or 18s team's two or three
- *   rows, a row in "18/17 League"), TuoCo's two teams by row id, one link per season, a season with no file finding
- *   nothing (no error), the second level (a club plays an event), a team with no club record, and nothing matched by
- *   the free-text club team;
- * - on the committed data, the check: every league-roster citation of a season whose event has a file resolves to a team of
- *   that file whose club is the tie's, with no exemption (the file keeps the age groups the cited rosters are of); a citation of
- *   a season with no file, in the club-season form, links nothing; and the counts add up. The check reads the ties and the event
- *   files only: the kept roster copy is re-committed weekly by a bot that does not run this test. The numbers themselves are in docs/MULTI-SPORT.md, dated, not asserted here: a person adds ties every
- *   week, so the test holds invariants (every count's kind is accounted for, none is unexplained) and never an exact count.
+ * - on teams built in memory: any row of a team finds it (a 17s or 18s team's two or three rows, a row in "18/17
+ *   League"), TuoCo's two teams by row id, one link per season, a season with no file finding nothing (no error), the
+ *   second level (a club plays an event), a team with no club record, and nothing matched by the free-text club team;
+ * - on the committed data, the check: every league-roster citation of a season whose event has a file resolves to a
+ *   team of that file whose club is the tie's, with no exemption (the file keeps the age groups the cited rosters are
+ *   of); a citation of a season with no file, in the club-season form, links nothing; and the counts add up. The check
+ *   reads the ties and the event files only: the kept roster copy is re-committed weekly by a bot that does not run
+ *   this test. A person adds ties every week, so the test holds invariants (every count's kind is accounted for, none
+ *   is unexplained) and never an exact count.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -238,7 +238,8 @@ describe('the module', () => {
   });
 
   it('is the only reader of a roster address\'s row id: no second parser of the address, in any script or module', () => {
-    // A pattern, a capture or a split that takes the id out of "…/scheduler-teams/<id>/roster". The fetches build the address only.
+    // A pattern, a capture or a split that takes the id out of "…/scheduler-teams/<id>/roster". The fetches build the
+    // address only.
     const PARSER = /scheduler-teams(?:\\?\/)*(?:\(|\[|\\[dw]|\.[*+])|\.split\([^)]*scheduler-teams|(?:match|matchAll|exec|replace)\([^)]*scheduler-teams/;
     const exts = /\.(?:ts|tsx|mjs|js)$/;
     const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : exts.test(d.name) ? [path.join(dir, d.name)] : []));
@@ -258,7 +259,8 @@ describe('the module', () => {
 
 describe('the committed ties and event files: the check', () => {
   const entries = readNcvaEvents(REPO);
-  // Every membership of the file, not the pages' view of it: a tie of a player who is on no roster this season is checked too.
+  // Every membership of the file, not the pages' view of it: a tie of a player who is on no roster this season is
+  // checked too.
   const ties = (JSON.parse(readFileSync(path.join(REPO, 'data/volleyball/clubs.json'), 'utf8')) as { memberships: TieToJoin[] }).memberships;
   const join = joinClubTeams(entries, ties);
   const seasons = new Set(entries.map((e) => e.season));

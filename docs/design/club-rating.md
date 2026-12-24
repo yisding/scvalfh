@@ -587,9 +587,9 @@ starts with at a word boundary, after lower case and a leading age token are tak
 rating's old rule, which also takes off TourneyMachine's '*' and reads "U 16" and "16U" as age tokens; every team of
 the four tournaments resolves as it did under the pages' old rule.
 
-- **At an event** (`src/store/tournaments/live-event-files.ts` `resolveFestivalClubs`) a team is tried against the event's own clubs
-  only: their prefixes, the event's extra prefixes (which win over another listed club's), and the event's `teams`. A
-  team none ties takes an automatic club of its own name, as in §35.2.
+- **At an event** (`src/domain/tournaments/event-clubs.ts` `resolveFestivalClubs`) a team is tried against the event's
+  own clubs only: their prefixes, the event's extra prefixes (which win over another listed club's), and the event's
+  `teams`. A team none ties takes an automatic club of its own name, as in §35.2.
 - **For the rating** (`src/ingest/club-rating/identity.ts`) a team is tried against every club and the registry's
   `teams`; a program's team counts for its parent, and a joint squad ranked together takes its members' teams (§51.3).
 

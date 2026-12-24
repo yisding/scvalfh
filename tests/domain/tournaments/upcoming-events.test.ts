@@ -3,8 +3,8 @@
  * registry's facts hold together and are each quoted from a source, the page says first that the schedule is not
  * posted, renders the organizer's facts, and is surfaced where the other events are (the tournaments index the More
  * sheet's row opens, sitemap, prerender expectations). The NFHCA Winter Escape Showcase
- * had such a page until its schedule was posted; it is an event of src/domain/tournaments/live-events.ts now (DESIGN §54,
- * tests/site/features/tournaments/winterescape-pages.test.ts).
+ * had such a page until its schedule was posted; it is an event of src/domain/tournaments/live-events.ts now
+ * (DESIGN §54, tests/site/features/tournaments/winterescape-pages.test.ts).
  */
 
 import { createElement } from 'react';

@@ -2,8 +2,9 @@
  * data/field-hockey/rosters-enrichment.json: the overlay validates and covers every registry team, a disagreement
  * is recorded and not applied, and the merged view (src/store/players/rosters.ts) says where each value came from. What
  * the build makes of a record (a fill, a disagreement, a stand-in's name, a record whose row is gone) is tested on
- * made-up rows in tests/ingest/player-registry/team-rosters/line.test.ts and tests/ingest/player-registry/overlay-join.test.ts, and which of a person's pages
- * her row shows in tests/domain/players/row-profiles.test.ts.
+ * made-up rows in tests/ingest/player-registry/team-rosters/line.test.ts and
+ * tests/ingest/player-registry/overlay-join.test.ts, and which of a person's pages her row shows in
+ * tests/domain/players/row-profiles.test.ts.
  */
 
 import { readFileSync } from 'node:fs';
@@ -43,7 +44,10 @@ const base = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'ro
 const overlayFile = JSON.parse(
   readFileSync(path.join(REPO, 'data', 'field-hockey', 'rosters-enrichment.json'), 'utf8'),
 ) as RosterEnrichment;
-/** What the file says other sources showed for a team: beside the schema's team record, validated at load (src/store/players/rosters.ts). */
+/**
+ * What the file says other sources showed for a team: beside the schema's team record, validated at load
+ * (src/store/players/rosters.ts).
+ */
 const otherRostersOf = (t: RosterEnrichment['teams'][number]) => (t as { otherRosters?: OtherRosters }).otherRosters;
 
 describe('data/field-hockey/rosters-enrichment.json', () => {
@@ -270,7 +274,8 @@ describe('a rosterBehind grade conflict (MaxPreps\' roster still shows last seas
   });
 
   it('gives the corrected grade and class to the helpers, and lets a stated class year be either grade\'s', () => {
-    // A row shows the corrected grade, and its conflict holds the list's own, a season behind (src/store/players/rosters.ts).
+    // A row shows the corrected grade, and its conflict holds the list's own, a season behind
+    // (src/store/players/rosters.ts).
     const plain = { grade: 11, conflicts: [] };
     const marked = { grade: 12, conflicts: [{ field: 'grade' as const, other: '11', listBehind: true }] };
     const unmarked = { grade: 11, conflicts: [{ field: 'grade' as const, other: '12', listBehind: false }] };

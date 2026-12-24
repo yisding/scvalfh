@@ -20,7 +20,7 @@ export interface TeamExternalIds {
   maxprepsScheduleUrl: string | null;
   /** numeric si.com TEAM id, e.g. "458850". Never guessed. */
   sbliveTeamId?: string;
-  /** NEW. numeric si.com SCHOOL id from a logo URL `/uploads/production/school/{id}/`. Never guessed. */
+  /** Numeric si.com SCHOOL id from a logo URL `/uploads/production/school/{id}/`. Never guessed. */
   sbliveSchoolId?: string;
   sbliveGamesUrl?: string;
   vnnSiteId?: string;

@@ -3,8 +3,8 @@
  * could not be measured.
  *
  * A page's weight and the snapshot's grow with the season's data (more games, more finals, more players), not only with
- * the code, so one over its line is a warning (`checkData`): a busy week of games never turns ci red. What the code alone
- * moves, first-load JS and the Worker's size, fails (`check`), as does anything missing.
+ * the code, so one over its line is a warning (`checkData`): a busy week of games never turns ci red. What the code
+ * alone moves, first-load JS and the Worker's size, fails (`check`), as does anything missing.
  */
 import { gzipSync } from 'node:zlib';
 

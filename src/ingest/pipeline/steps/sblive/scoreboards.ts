@@ -22,9 +22,9 @@ import { read, type Attempt } from './attempts';
 export const SBLIVE_SCOREBOARD_DAYS = 14;
 
 /**
- * The most league scoreboards one run reads (src/ingest/sources/sblive/games.ts sbliveLeagueScoresUrl), newest day first: one
- * per si.com league slug of each of our leagues that played on a day the statewide scoreboard cut short. A girls
- * soccer day statewide runs to ~80-110 games, against the page's 24.
+ * The most league scoreboards one run reads (src/ingest/sources/sblive/requests.ts sbliveLeagueScoresUrl), newest day
+ * first: one per si.com league slug of each of our leagues that played on a day the statewide scoreboard cut short. A
+ * girls soccer day statewide runs to ~80-110 games, against the page's 24.
  */
 export const SBLIVE_LEAGUE_SCOREBOARD_CAP = 30;
 

@@ -1,7 +1,7 @@
 /**
- * Finds the private quotes' text on a page, fast: both squashed to letters and digits, and every quote's chunks looked for
- * in one pass over the page. scripts/checks/assert-copy.ts checks some 2,000 chunks against each of thousands of pages, so
- * what is fixed for a run is kept, and nothing is searched for one chunk at a time.
+ * Finds the private quotes' text on a page, fast: both squashed to letters and digits, and every quote's chunks looked
+ * for in one pass over the page. scripts/checks/assert-copy.ts checks some 2,000 chunks against each of thousands of
+ * pages, so what is fixed for a run is kept, and nothing is searched for one chunk at a time.
  */
 
 /** A quote fragment shorter than this (in letters and digits) is too common to call a leak. */
@@ -72,7 +72,10 @@ function chunkHash(text: string, from: number): number {
 /** The low bits of a hash that the prefilter of chunkOccurrences reads: most page positions stop there. */
 const CHUNK_FILTER_BITS = 16;
 
-/** Every aligned chunk of the records' quote fragments and the first chunk of each basis, by hash, with a bit table of the hashes' low bits. */
+/**
+ * Every aligned chunk of the records' quote fragments and the first chunk of each basis, by hash, with a bit table of
+ * the hashes' low bits.
+ */
 interface ChunkIndex {
   byHash: Map<number, string[]>;
   filter: Uint8Array;

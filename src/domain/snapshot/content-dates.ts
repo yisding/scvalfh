@@ -42,13 +42,12 @@ export function gameContentStamp(game: Game): number {
 }
 
 /**
- * What a reader can see of a game: every field but the stamps that move without the game changing —
- * when it was read (`fetchedAt`), MaxPreps' own edit stamp (a re-save that changes nothing a page
- * prints), and `contentChangedAt` itself. `Game.bracket` (added 2026-10-29) is content: a CCS game
- * whose `bracket.published` flips, or whose `bracket.name` moves it between divisions, restamps the
- * game and so the bracket page's `lastmod`. The game's own `slug` and `aliases` (src/domain/games/game-urls.ts) are where the
- * page is, not what it says, and are set aside too (withoutUrls): a slug only changes with a date, a host or a
- * side's name, which is content already, and a new alias changes nothing.
+ * What a reader can see of a game: every field but the stamps that move without the game changing — when it was read
+ * (`fetchedAt`), MaxPreps' own edit stamp (a re-save that changes nothing a page prints), and `contentChangedAt`
+ * itself. `Game.bracket` is content: a CCS game whose `bracket.published` flips, or whose `bracket.name` moves it
+ * between divisions, restamps the game and so the bracket page's `lastmod`. The game's own `slug` and `aliases`
+ * (src/domain/games/game-urls.ts) are where the page is, not what it says, and are set aside too (withoutUrls): a slug
+ * only changes with a date, a host or a side's name, which is content already, and a new alias changes nothing.
  */
 const UNSEEN = ['fetchedAt', 'maxprepsModifiedOn', 'contentChangedAt'] as const;
 
@@ -61,7 +60,7 @@ function withoutUrls(game: Game): Game {
 }
 
 /**
- * `games` with `provenance.contentChangedAt` set against the previous snapshot (step 13):
+ * `games` with `provenance.contentChangedAt` set against the previous snapshot:
  * a game whose content (UNSEEN aside) equals the previous copy of the same contest keeps that copy's
  * stamp, or none if it had none (the field's first run: nothing says when it last changed, so
  * gameContentStamp falls back to MaxPreps' stamp); a game that differs, or that the previous
@@ -177,9 +176,8 @@ export function gamePageInputs(game: Game, all: readonly Game[]): Game[] {
 
 /**
  * The games a `/scores/[date]` page is built from: that day's games, and for a league game with no
- * score on the board yet, every game of both its sides, because its row prints their CURRENT league
- * records (src/site/shared/games/ `showRecords`, which GameList sets). A final's row prints no
- * record. The day's JV games are the caller's to add.
+ * score on the board yet, every game of both its sides, so the day's date in the sitemap moves with its sides' results.
+ * The day's JV games are the caller's to add.
  */
 export function scoreDayInputs(day: readonly Game[], all: readonly Game[]): Game[] {
   const sides = day.filter((g) => g.countsFor !== null && g.status !== 'final').flatMap(sideSlugs);

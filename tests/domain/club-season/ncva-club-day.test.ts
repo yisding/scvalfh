@@ -1,8 +1,9 @@
 /**
- * A day of play as data (src/domain/club-season/club-day.ts; DESIGN §41.7), on files built in memory and validated against the event
- * file contract: the Pacific day of a match across a daylight-saving change, the order within a day by the instant, the
- * local teams' matches and the count of the others, a hidden round leaving a day with no page, the grouping by age
- * group, site and time, the teams of a day, and where a league stands against the day its file was read.
+ * A day of play as data (src/domain/club-season/club-day.ts; DESIGN §41.7), on files built in memory and validated
+ * against the event file contract: the Pacific day of a match across a daylight-saving change, the order within a day
+ * by the instant, the local teams' matches and the count of the others, a hidden round leaving a day with no page, the
+ * grouping by age group, site and time, the teams of a day, and where a league stands against the day its file was
+ * read.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -16,7 +17,8 @@ const withRecord = (clubSlug: string) => RECORDS.has(clubSlug);
 
 describe('the days of a file', () => {
   it('days a match by its Pacific start, not UTC, and orders a day by the instant across the change to daylight time', () => {
-    // Mar 14, 2027 is 23 hours long in Pacific time: it begins at 08:00Z (midnight PST) and ends at 07:00Z (midnight PDT).
+    // Mar 14, 2027 is 23 hours long in Pacific time: it begins at 08:00Z (midnight PST) and ends at 07:00Z (midnight
+    // PDT).
     const file = buildDayFile({
       matches: [
         { start: '2027-03-14T07:59:00Z', one: 11, two: 12 }, // Mar 13, 11:59 PM PST
@@ -35,7 +37,8 @@ describe('the days of a file', () => {
   });
 
   it('orders the fall-back hour as played: 1:30 AM twice, the PDT one first', () => {
-    // Nov 7, 2027: 1:30 AM PDT is 08:30Z and 1:30 AM PST is 09:30Z; by the clock they tie, by the instant they are in order.
+    // Nov 7, 2027: 1:30 AM PDT is 08:30Z and 1:30 AM PST is 09:30Z; by the clock they tie, by the instant they are in
+    // order.
     const file = buildDayFile({
       matches: [
         { start: '2027-11-07T09:30:00Z', one: 11, two: 12, court: 70 },
@@ -79,7 +82,8 @@ describe('the days of a file', () => {
     const day = dayIndex(leagueOf(file), withRecord).days.get('2027-03-20')!;
     expect(day.shown).toHaveLength(2);
     expect(day.local.map((m) => m.locals.map((t) => t.slug))).toEqual([['g16aaa1nc']]);
-    // The same file under a check that has the club: the index is kept per check, so neither answer leaks into the other.
+    // The same file under a check that has the club: the index is kept per check, so neither answer leaks into the
+    // other.
     expect(dayIndex(leagueOf(file), () => true).days.get('2027-03-20')!.local).toHaveLength(2);
   });
 
@@ -172,7 +176,8 @@ describe('where a league stands', () => {
   it('is "partial", never "finished", past its last shown day when a round is withheld', () => {
     const s = state('2027-02-21T10:00:00Z', { withheld: true });
     expect(s).toMatchObject({ kind: 'partial', next: null, latest: { day: '2027-01-23', page: true }, withheld: true });
-    // A withheld round changes nothing before the last shown day, and says why there is no result only when there is none.
+    // A withheld round changes nothing before the last shown day, and says why there is no result only when there is
+    // none.
     expect(state('2027-01-15T10:00:00Z', { withheld: true }).kind).toBe('between');
     expect(state('2027-01-05T10:00:00Z', { resultsPublic: false, pages: [] }).why).toBe('flag');
     expect(state('2027-01-05T10:00:00Z', { pages: [], withheld: true, allWithheld: true }).why).toBe('rounds');

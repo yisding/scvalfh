@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# After `pnpm build:cloudflare`: the Build Output config is in .cloudflare/output, and no file that can hold a secret is.
-# The Cloudflare plugin reads .dev.vars and .env* for local runs only, and everything under .cloudflare/output is
+# After `pnpm build:cloudflare`: the Build Output config is in .cloudflare/output, and no file that can hold a secret
+# is. The Cloudflare plugin reads .dev.vars and .env* for local runs only, and everything under .cloudflare/output is
 # uploaded with the Worker. Run from the repository's root by ci.yml's cloudflare job and stage-gate-d.sh.
 # Test: tests/operations/server-scripts.test.ts.
 

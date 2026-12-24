@@ -1,15 +1,17 @@
 /**
- * Every expectation the test suite holds of a kept club-roster copy as it is on disk (data/<sport>/club-rosters.json), in
- * one place, so the copy as committed and the copies the weekly roster check could commit
- * (.github/workflows/update-club-rosters-volleyball.yml) are held to the same list: tests/data/club-rosters-file.test.ts runs it
- * on each sport's committed copy, one `it` per group, and tests/scripts/moved-club-ties.test.ts on copies built from volleyball's
- * the way the weekly run builds them (a player leaves, a carried roster refills, a new read date, stale citations of every
- * kind). A test that wants to ask something more of the live copy adds it here, or it is a test the weekly run can turn red.
+ * Every expectation the test suite holds of a kept club-roster copy as it is on disk (data/<sport>/club-rosters.json),
+ * in one place, so the copy as committed and the copies the weekly roster check could commit
+ * (.github/workflows/update-club-rosters-volleyball.yml) are held to the same list:
+ * tests/data/club-rosters-file.test.ts runs it on each sport's committed copy, one `it` per group, and
+ * tests/scripts/moved-club-ties.test.ts on copies built from volleyball's the way the weekly run builds them (a player
+ * leaves, a carried roster refills, a new read date, stale citations of every kind). A test that wants to ask something
+ * more of the live copy adds it here, or it is a test the weekly run can turn red.
  *
- * Only invariants, true of any copy the fetch and `pnpm moved-club-ties:volleyball --write` can write: nothing counts what
- * the copy holds today (its carried teams, its stale citations, its read date). What a copy must back is decided by one rule,
- * src/ingest/club-rosters/moved-ties.ts `checkCitations`; this asks it, and asks every problem it finds to be stored. What does not
- * depend on the copy (the tie's own quote and fields) is asked of every citation always, stored or not.
+ * Only invariants, true of any copy the fetch and `pnpm moved-club-ties:volleyball --write` can write: nothing counts
+ * what the copy holds today (its carried teams, its stale citations, its read date). What a copy must back is decided
+ * by one rule, src/ingest/club-rosters/moved-ties.ts `checkCitations`; this asks it, and asks every problem it finds to
+ * be stored. What does not depend on the copy (the tie's own quote and fields) is asked of every citation always,
+ * stored or not.
  *
  * Returns the failures by group (an empty list is a group that holds), not `expect` calls, so a built copy that SHOULD
  * fail (its stored list removed, a wrong tie added) can be shown to.
@@ -42,8 +44,8 @@ export type ClubsForCopy = Pick<ClubsView, 'season' | 'clubs' | 'affiliations' |
 const shownBySport = new Map<string, Map<string, string>>();
 /**
  * The name the site shows for `name` on `slug`'s rosters in `sport` (data/<sport>/team-rosters.json `shownName`: the
- * nickname in quotes, src/domain/names/name-parts.ts), else `name`. Read from the sport's file, as these checks run over
- * every sport's data whichever sport the build is.
+ * nickname in quotes, src/domain/names/name-parts.ts), else `name`. Read from the sport's file, as these checks run
+ * over every sport's data whichever sport the build is.
  */
 export function shownNameIn(sport: string, slug: string, name: string): string {
   let shown = shownBySport.get(sport);
@@ -81,7 +83,10 @@ export function copyChecksFor(sport: CopySport): CopyCheck[] {
 
 const READ_ON = /read on \d{4}-\d{2}-\d{2}/;
 
-/** The failures of each group that applies to `sport`, for the copy whose text is `text`, against clubs.json as the pages read it. */
+/**
+ * The failures of each group that applies to `sport`, for the copy whose text is `text`, against clubs.json as the
+ * pages read it.
+ */
 export function copyFailures(sport: CopySport, text: string, clubs: ClubsForCopy): Record<CopyCheck, string[]> {
   const out = Object.fromEntries(copyChecksFor(sport).map((c) => [c, [] as string[]])) as Record<CopyCheck, string[]>;
   const fail = (c: CopyCheck, msg: string) => void out[c].push(msg);
@@ -114,7 +119,8 @@ export function copyFailures(sport: CopySport, text: string, clubs: ClubsForCopy
     for (const p of t.players) {
       if (p.gradYear === null) continue;
       if (p.gradYear > first + 3) fail('season', `${t.teamName}: ${rosterName(p)} graduates ${p.gradYear}`);
-      // A soccer league roster keeps a graduate its page still lists; the other sports' copies hold this season's classes only.
+      // A soccer league roster keeps a graduate its page still lists; the other sports' copies hold this season's
+      // classes only.
       if (sport !== 'soccer' && p.gradYear < first) fail('season', `${t.teamName}: ${rosterName(p)} graduated ${p.gradYear}`);
     }
     for (const y of t.classYears ?? []) if (y < first || y > first + 3) fail('season', `${t.teamName}: class ${y}`);
@@ -149,7 +155,8 @@ export function copyFailures(sport: CopySport, text: string, clubs: ClubsForCopy
     const stored = new Set((file.staleCitations ?? []).map((c) => `${c.playerId}\n${c.url}\n${c.kind}`));
     for (const { tie: a, source: s, team, problems } of checkCitations(ties, file)) {
       const label = `${a.teamSlug} / ${a.fullName} (${a.club}, ${a.status}) cites ${team?.teamName ?? s.url}`;
-      // A roster that lists the player under another form of the name (src/domain/clubs/clubs-schema.ts `rosterName`) names it on the source.
+      // A roster that lists the player under another form of the name (src/domain/clubs/clubs-schema.ts `rosterName`)
+      // names it on the source.
       if (s.rosterName !== undefined && !isAnotherFormOf(a.fullName, s.rosterName) && !isAnotherFormOf(shownNameIn(sport, a.teamSlug, a.fullName), s.rosterName)) fail('citations', `${label}: ${s.rosterName} is not another form of ${a.fullName}`);
       if (rosterTeamId(s.url) !== null) {
         // A TM2Sign roster states no class year: the tie's quote names the team and the age group, then the row as
@@ -167,9 +174,9 @@ export function copyFailures(sport: CopySport, text: string, clubs: ClubsForCopy
   }
 
   if (sport === 'volleyball') {
-    // As `pnpm moved-club-ties:volleyball --write` writes it: writing the stored list again changes no byte (its format,
-    // the key's place, the list sorted and without repeats, the key left out when empty). A stored entry that is no longer
-    // a finding (a person moved the tie) is allowed; the next weekly write drops it.
+    // As `pnpm moved-club-ties:volleyball --write` writes it: writing the stored list again changes no byte (its
+    // format, the key's place, the list sorted and without repeats, the key left out when empty). A stored entry that
+    // is no longer a finding (a person moved the tie) is allowed; the next weekly write drops it.
     const stored = file.staleCitations ?? [];
     if (copyText(raw, staleCitationsOf(stored.map((c) => ({ playerId: c.playerId, url: c.url, kinds: [c.kind] })))) !== text) {
       fail('as written', 'the copy is not as pnpm moved-club-ties:volleyball --write writes it (its format, the place of staleCitations, or a stored list unsorted or repeated)');
@@ -182,7 +189,8 @@ export function copyFailures(sport: CopySport, text: string, clubs: ClubsForCopy
     if (carriedTeams.length === 0 && note.length > 0) fail('carried', 'a carry note and no carried team');
     for (const n of note) if (READ_ON.test(n)) fail('carried', `the carry note dates a read: ${n}`);
     const findings = new Set(findMovedTies(ties, file).map((f) => `${f.playerId}\n${f.url}`));
-    // The cited team as checkCitations finds it: by address, else by the row id in it (a citation may spell the id "09201").
+    // The cited team as checkCitations finds it: by address, else by the row id in it (a citation may spell the id
+    // "09201").
     const citedTeam = (url: string) => file.teams.find((t) => t.url === url) ?? file.teams.find((t) => rosterTeamId(url) !== null && rosterTeamId(t.url) === rosterTeamId(url));
     for (const c of findCarriedTies(ties, file)) {
       if (!citedTeam(c.url)?.carriedForward) fail('carried', `${c.fullName}: ${c.url} is not carried`);

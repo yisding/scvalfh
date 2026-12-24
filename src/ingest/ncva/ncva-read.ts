@@ -18,7 +18,7 @@
  * A list that changes while it is read, or whose rows are not its count, fails the read (`readPaged`), so a file
  * is only ever made from a whole read.
  *
- * Build-only: nothing under app/ or components/ may import it (scripts/ is outside the build).
+ * Build-only: nothing under app/ or src/site/ may import it.
  */
 
 import { keepsDivision, type NcvaEventInfo } from '../../domain/club-season/ncva-events';

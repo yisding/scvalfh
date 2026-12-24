@@ -1,6 +1,6 @@
 /**
- * The schools of the Southern Section, one record each, by slug (src/catalog/schools/school.ts says what a record holds and
- * where its values came from).
+ * The schools of the Southern Section, one record each, by slug (src/catalog/schools/school.ts says what a record holds
+ * and where its values came from).
  */
 
 import type { School } from '../school';
@@ -67,7 +67,7 @@ export const SS_SCHOOLS: readonly School[] = [
     mascot: 'Chargers',
     city: 'Huntington Beach',
     section: 'ss',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['00824B', 'C8880A'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/huntington-beach/edison-chargers/',
@@ -85,7 +85,7 @@ export const SS_SCHOOLS: readonly School[] = [
     mascot: 'Barons',
     city: 'Fountain Valley',
     section: 'ss',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['034CB2', 'C8880A'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/fountain-valley/fountain-valley-barons/',
@@ -103,7 +103,7 @@ export const SS_SCHOOLS: readonly School[] = [
     mascot: 'Tartans',
     city: 'Glendora',
     section: 'ss',
-    // No MaxPreps standings row with another field hockey team: colours from team-context (see the header).
+    // No MaxPreps standings row with another field hockey team: colours from team-context.
     colors: ['CC0022', '222222'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/glendora/glendora-tartans/',
@@ -138,7 +138,7 @@ export const SS_SCHOOLS: readonly School[] = [
     mascot: 'Wolverines',
     city: 'Studio City',
     section: 'ss',
-    // No MaxPreps standings row with another field hockey team: colours from team-context (see the header).
+    // No MaxPreps standings row with another field hockey team: colours from team-context.
     colors: ['CC0022', '222222'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/studio-city/harvard-westlake-wolverines/',
@@ -159,7 +159,7 @@ export const SS_SCHOOLS: readonly School[] = [
     mascot: 'Oilers',
     city: 'Huntington Beach',
     section: 'ss',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['CC4E10', '222222'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/huntington-beach/huntington-beach-oilers/',
@@ -178,7 +178,7 @@ export const SS_SCHOOLS: readonly School[] = [
     mascot: 'Vikings',
     city: 'Huntington Beach',
     section: 'ss',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['022C66', '046DFF'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/huntington-beach/marina-vikings/',
@@ -196,7 +196,7 @@ export const SS_SCHOOLS: readonly School[] = [
     mascot: 'Sailors',
     city: 'Newport Beach',
     section: 'ss',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['022C66', '454444'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/newport-beach/newport-harbor-sailors/',
@@ -237,7 +237,7 @@ export const SS_SCHOOLS: readonly School[] = [
     mascot: 'Lancers',
     city: 'Thousand Oaks',
     section: 'ss',
-    // No MaxPreps standings row with another field hockey team: colours from team-context (see the header).
+    // No MaxPreps standings row with another field hockey team: colours from team-context.
     colors: ['00824B', 'FFFFFF'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/thousand-oaks/thousand-oaks-lancers/',

@@ -1,7 +1,7 @@
 /**
  * Last season's San Diego Section brackets in this season's file shape, and last season's MaxPreps rows as
- * games, so tests can run src/domain/postseason/sds-bracket.ts against a bracket that was really played (plan final-07,
- * 2026-10-29). Nothing on the site reads this module.
+ * games, so tests can run src/domain/postseason/sds-bracket.ts against a bracket that was really played. Nothing
+ * on the site reads this module.
  *
  * - `seedsFromHistory('sds')` turns the 2025 brackets in data/field-hockey/history-brackets-2025-26.json (transcribed from
  *   the Section's "2025 Championship Brackets" sheet) into a data/field-hockey/sds-brackets-2026.json-shaped file: each

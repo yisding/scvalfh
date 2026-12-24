@@ -1,18 +1,17 @@
 /**
  * The National Hockey Festival refresh's schedule (.github/workflows/update-data-festival.yml), derived from the game
- * slots of data/field-hockey/festival.json: the cron lines that workflow must carry. tests/operations/workflows/update-data-tournament.test.ts holds the
- * workflow's crons to `festivalCrons` over a frozen copy of the slots as first published
- * (tests/fixtures/festival/slots-2026.json), never the live file, so a moved slot fails no gate; the refresh job's
- * "Schedule drift check" step compares `pnpm festival-crons` with the workflow and warns, and its lines are the ones
- * to paste.
+ * slots of data/field-hockey/festival.json: the cron lines that workflow must carry.
+ * tests/operations/workflows/update-data-tournament.test.ts holds the workflow's crons to `festivalCrons` over a frozen
+ * copy of the slots as first published (tests/fixtures/festival/slots-2026.json), never the live file, so a moved slot
+ * fails no gate; the refresh job's "Schedule drift check" step compares `pnpm festival-crons` with the workflow and
+ * warns, and its lines are the ones to paste.
  *
- * The rule (owner decision, 2026-11-26; spec §5): every game lasts 55 minutes (FESTIVAL_GAME_MINUTES), so a slot
- * starting on the hour ends at :55. Six runs follow each slot's end, FESTIVAL_REFRESH_OFFSETS minutes after it:
- * :07, :17, :27, :37, :47 and :57 past the next hour (six an hour, owner decision 2026-11-27, up from three), an even
- * 10-minute cadence, never on GitHub's busy :00. Scores are entered at the fields 10 to 30 minutes late, unevenly, and GitHub starts a scheduled run 5 to 15
- * minutes late; every run reads the whole feed, so a late score from an earlier slot is caught by the next run. One
- * catch-up per festival day follows its last slot, FESTIVAL_CATCH_UP_MINUTES after it ends, for the scores entered
- * after the fields close.
+ * The rule: every game lasts 55 minutes (FESTIVAL_GAME_MINUTES), so a slot starting on the hour ends at :55. Six runs
+ * follow each slot's end, FESTIVAL_REFRESH_OFFSETS minutes after it: :07, :17, :27, :37, :47 and :57 past the next hour
+ * (six an hour), an even 10-minute cadence, never on GitHub's busy :00. Scores are entered at the fields 10 to 30
+ * minutes late, unevenly, and GitHub starts a scheduled run 5 to 15 minutes late; every run reads the whole feed, so a
+ * late score from an earlier slot is caught by the next run. One catch-up per festival day follows its last slot,
+ * FESTIVAL_CATCH_UP_MINUTES after it ends, for the scores entered after the fields close.
  *
  * Cron fields are UTC and the slots are Eastern, so a run is grouped by its UTC day: Friday's 6 PM ET slot ends at
  * 23:55 UTC and its runs fall on the next UTC day (hour 0), as do the evening catch-ups. Day-of-week stays '*' (with
@@ -88,8 +87,8 @@ export interface ShortRefreshWindow {
  * (the night between two days) end one window and start the next; a day's catch-up run is not a short refresh.
  *
  * The pages mark a game "Live" only while the reader's clock is inside one of these
- * (src/site/features/tournaments/event/live-window.ts): outside them nothing re-reads the feed for hours, and a game it had in progress at the last read
- * would be called live long after it ended.
+ * (src/site/features/tournaments/event/live-window.ts): outside them nothing re-reads the feed for hours, and a game it
+ * had in progress at the last read would be called live long after it ended.
  */
 export function shortRefreshWindows(slots: readonly SlotTimes[]): ShortRefreshWindow[] {
   const grace = SHORT_REFRESH_GRACE_MINUTES * MINUTE;
@@ -133,8 +132,8 @@ export function festivalCrons(slots: readonly SlotTimes[], clearHoursUtc: readon
     for (const run of festivalRuns(slots)) {
       if (run.kind !== kind) continue;
       const d = new Date(run.at);
-      // An hour kept clear for another workflow (src/domain/tournaments/live-events.ts cronClearHoursUtc): its runs are left out, and
-      // the next hour's runs read what they would have.
+      // An hour kept clear for another workflow (src/domain/tournaments/live-events.ts cronClearHoursUtc): its runs are
+      // left out, and the next hour's runs read what they would have.
       if (clearHoursUtc.includes(d.getUTCHours())) continue;
       const day = `${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
       const hours = days.get(day) ?? new Map<number, Set<number>>();

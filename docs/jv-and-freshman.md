@@ -36,7 +36,7 @@ schedule or a school's own site has one too) has a page, `/jv/game/<slug>` (`app
 games, a day page's JV block, the `/jv` hub and `/jv/<league>`. It is the varsity game page cut to what a JV
 game has, and kept apart from varsity the same way:
 
-- **The slug** is the varsity rule's (`src/domain/games/game-urls.ts`, `assignGameSlugs` in `src/domain/games/game-urls.ts`): the date,
+- **The slug** is the varsity rule's (`assignGameSlugs` in `src/domain/games/game-urls.ts`): the date,
   then away `at` home, `-2` on a same-day pair's second game by start time then contest id. The JV file stores
   no slugs, so a JV game has no aliases: one moved to another day is at its new date's URL and the old one 404s.
   A JV page is under `/jv/game/`, so a JV game and the varsity game of the same pair and day never share a URL.
@@ -49,13 +49,13 @@ game has, and kept apart from varsity the same way:
   date within three days, the counterpart rule the JV tables use) is named and linked, and that varsity game's
   page links back to the JV game ("JV game"). Only a one-to-one pair links back: a varsity game two JV games
   sit beside links neither.
-- **Game stats** (added 2026-11-27): on a final, each school's JV box score as its coach entered it on MaxPreps,
-  drawn by the varsity page's own section (`src/site/features/game/GameStats.tsx` over `getJvGameStatsEntry` in
-  `src/site/features/levels/JvGameSections.tsx`, `JvGameStats` in `src/site/features/levels/JvGameSections.tsx`) with the same tables, notes and legend; a
-  side's strip links the school's JV games. Only where at least one side has a table, and never on a game whose
-  MaxPreps score was its varsity game's and is withheld (its entries may be the varsity game's too). JV games
-  have no game-note credits. Few JV coaches enter stats: on 2026-11-27, 12 field hockey schools, 8 volleyball, 5
-  basketball and 4 soccer had a JV per-game table on MaxPreps. See "JV box scores" below.
+- **Game stats** (added 2026-11-27): on a final, each school's JV box score as its coach entered it on MaxPreps, drawn
+  by the varsity page's own section (`src/site/features/game/GameStats.tsx` over `getJvGameStatsEntry` in
+  `src/store/levels/jv.ts`; `JvGameStats` in `src/site/features/levels/JvGameSections.tsx`) with the same tables, notes
+  and legend; a side's strip links the school's JV games. Only where at least one side has a table, and never on a game
+  whose MaxPreps score was its varsity game's and is withheld (its entries may be the varsity game's too). JV games have
+  no game-note credits. Few JV coaches enter stats: on 2026-11-27, 12 field hockey schools, 8 volleyball, 5 basketball
+  and 4 soccer had a JV per-game table on MaxPreps. See "JV box scores" below.
 - **No form strip, no bracket, no rating**: the JV feeds carry none of them.
 
 ### Games between two levels

@@ -1,8 +1,8 @@
 /**
  * Static text metrics for Public Sans at 12 px, weight 500.
- * NOT a test file: tests import `width()` read-only.
- * Measured ONCE in Chromium (Playwright) by DOM width at 120px / 10 with the latin variable woff2 next/font serves;
- * regenerate with scratchpad final/gen-metrics.cjs when the face changes. Checks: Homestead 64.5, Presentation 71.6, Hollister 48.4, Standings 57.0 px.
+ * Measured in Chromium as the DOM width at 120 px, divided by 10, with the latin variable woff2 that next/font serves.
+ * Measure again when the face changes. To check a new table by: Homestead 64.5, Presentation 71.6, Hollister 48.4,
+ * Standings 57.0 px.
  * Characters outside ADVANCE count as 'M'; U+00AD counts as 0.
  */
 
@@ -299,7 +299,9 @@ export function advanceSum(s: string): number {
   return total;
 }
 
-/** Rendered width of `s` on one line, px at 12 px / 500 Public Sans (advances + pair kerning; the calibrated measure). */
+/**
+ * Rendered width of `s` on one line, px at 12 px / 500 Public Sans (advances + pair kerning; the calibrated measure).
+ */
 export function width(s: string): number {
   const chars = [...s].filter((ch) => ch !== SOFT_HYPHEN);
   let total = 0;

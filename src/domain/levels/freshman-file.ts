@@ -1,6 +1,7 @@
 /**
- * What a freshman file (data/<sport>/freshman.json) may hold, and which of its rows the site lists. It has the JV file's
- * shape (src/domain/levels/level-file-schema.ts), read from MaxPreps alone; src/store/levels/freshman.ts reads it.
+ * What a freshman file (data/<sport>/freshman.json) may hold, and which of its rows the site lists. It has the JV
+ * file's shape (src/domain/levels/level-file-schema.ts), read from MaxPreps alone; src/store/levels/freshman.ts reads
+ * it.
  */
 
 import { FRESHMAN_SPORT_SEASON_ID } from '../../catalog/sports/current-season';
@@ -16,10 +17,10 @@ export type FreshmanFile = JvFile;
 
 /**
  * MaxPreps placeholders that stand for an opponent not set yet, never a team: a game against one is not listed (the
- * varsity pipeline drops "Tournament Opponent" the same way, src/catalog/leagues/config/data-quality.ts `ghostTeamIds`). Read
- * 2026-11-25: Westmoor's three basketball freshman rows of Dec 28-30 are against "Freshman Opponent" (city "Intl").
- * "Non Freshman Opponent" is not one of them: that game was played against a side MaxPreps does not name
- * (src/domain/games/cross-level.ts).
+ * varsity pipeline drops "Tournament Opponent" the same way, src/catalog/leagues/config/data-quality.ts
+ * `ghostTeamIds`). Read 2026-11-25: Westmoor's three basketball freshman rows of Dec 28-30 are against "Freshman
+ * Opponent" (city "Intl"). "Non Freshman Opponent" is not one of them: that game was played against a side MaxPreps
+ * does not name (src/domain/games/cross-level.ts).
  */
 export const FRESHMAN_PLACEHOLDER_IDS: Readonly<Record<string, string>> = {
   'b51244ab-a965-47e5-addb-4f44f26c49ed': '“Freshman Opponent”: a MaxPreps placeholder for a freshman game whose opponent is not set, not a school',

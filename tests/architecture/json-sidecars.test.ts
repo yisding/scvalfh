@@ -1,5 +1,6 @@
 /**
- * Every data/ JSON file the code imports has a `<name>.d.json.ts` sidecar beside it (docs/development.md, "Data files").
+ * Every data/ JSON file the code imports has a `<name>.d.json.ts` sidecar beside it (docs/development.md, "Data
+ * files").
  *
  * With `allowArbitraryExtensions` on, tsc resolves `import x from '…/snapshot.json'` to
  * `snapshot.d.json.ts` and never reads the JSON, so the import is typed `unknown` (the loaders
@@ -31,10 +32,10 @@ function* sourceFiles(dir: string): Generator<string> {
   }
 }
 
-/** Absolute path of every data/**.json imported from ALL_ROOTS → the first file that imports it. */
+/** Absolute path of every data/**.json a module of the repo imports → the first file that imports it. */
 function importedDataJson(): Map<string, string> {
   const out = new Map<string, string>();
-  for (const root of ALL_ROOTS) {
+  for (const root of [...ALL_ROOTS, 'tests']) {
     for (const file of sourceFiles(path.join(REPO, root))) {
       const { importedFiles } = ts.preProcessFile(readFileSync(file, 'utf8'), true, true);
       for (const { fileName } of importedFiles) {
@@ -51,7 +52,7 @@ describe('data/ JSON imports have .d.json.ts sidecars', () => {
   const imported = importedDataJson();
 
   it('finds the data imports (the scan is not vacuous)', () => {
-    expect(imported.size).toBeGreaterThan(50);
+    expect(imported.size).toBeGreaterThan(80);
   });
 
   it('every imported data JSON has a sidecar typing it `unknown`', () => {

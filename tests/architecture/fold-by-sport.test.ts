@@ -132,16 +132,16 @@ describe('foldBySportPlugin', () => {
 });
 
 /**
- * The registry and league-config modules are declared free of side effects to the bundler (scripts/bundler/fold-by-sport.ts
- * DECLARATION_ONLY_DIRS), so one whose exports nothing uses is dropped whole. That is safe only while each does
- * nothing at load but declare: no top-level statement but imports, declarations and exports, and no import for its
- * side effects alone.
+ * The registry and league-config modules are declared free of side effects to the bundler
+ * (scripts/bundler/fold-by-sport.ts DECLARATION_ONLY_DIRS), so one whose exports nothing uses is dropped whole. That is
+ * safe only while each does nothing at load but declare: no top-level statement but imports, declarations and exports,
+ * and no import for its side effects alone.
  */
 describe('registry and league-config modules only declare', () => {
   const files = modulesUnder(['src/catalog/teams/registry', 'src/catalog/leagues/config']);
 
   it('finds the modules', () => {
-    expect(files.length).toBeGreaterThan(40);
+    expect(files.length).toBeGreaterThan(85);
   });
 
   it('have no top-level statement but declarations, and no side-effect import', () => {

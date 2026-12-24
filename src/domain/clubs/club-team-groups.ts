@@ -1,25 +1,15 @@
 /**
- * The grouping of a club page's players by club team (docs/design/club-season-plan.md,
- * "One club page, and what the other sports get": "One rule for every build, so a reader can predict it: a club's
- * players are grouped by team when at least two thirds of them have one, and listed as now otherwise; teams run oldest
- * first; a player with no team follows under 'No team named'"). Item 6 of "Ready to build".
+ * The grouping of a club page's players by club team. One rule for every build, so a reader can predict it: grouped
+ * when at least two thirds of the players are on a team, listed under the club otherwise; teams oldest first; a player
+ * on no team follows (docs/design/club-season-plan.md, "One club page, and what the other sports get").
  *
- * A pure function of what the caller hands it, with no data file and no event file: the club's listed ties (one per
- * row the page lists, by the row's key and the tie's status) and the club's teams, each with the keys of the rows its
- * own list holds. So any build can feed it its own teams: volleyball's are the NCVA league's (a team's list is
- * `teamSeasonPlayers`, src/site/features/club-season/league/team-players.ts, the list its season page prints), and soccer and basketball
- * will feed theirs in a pull request of their own. Only a build whose `clubTeamGroups` switch is on calls it
- * (src/catalog/sports/current.ts).
+ *  - A row is on a team when the team's list holds its key. A row on two teams (last season's and this season's) is on
+ *    both, and a listed row that is not the club's counts for nothing here.
+ *  - The share is counted over the rows whose tie is current, or over every row when none is.
  *
- * The rule, exactly:
- *   - a row is on a team when a team's list holds its key; a row on two teams (last season's and this season's) is on
- *     both, and a team may list rows that are not the club's (a row whose listing names another club), which count for
- *     nothing here;
- *   - the share is counted over the rows whose tie is current (a past or unknown tie is not on a team this season), or
- *     over every row when none is current: grouped when the rows on a team are at least two thirds of them;
- *   - grouped, `rest` is the rows on no team, in the order given (the page lists them as it lists every row, under the
- *     club); not grouped, `rest` is every row, in the order given, and the page lists them as before;
- *   - teams run oldest first (a greater `age` first, none last), then in the order given; each keeps its list's order.
+ * It takes keys and lists, not a data file, so any build can feed it its own teams: volleyball's are the NCVA league's
+ * (`teamSeasonPlayers`, src/site/features/club-season/league/team-players.ts). Only a build whose `clubTeamGroups`
+ * switch is on calls it (src/catalog/sports/features.ts).
  */
 
 /** A row the club page lists: its key, and its tie's status. */
@@ -48,7 +38,7 @@ export interface TeamGrouping {
   onTeam: number;
 }
 
-/** Group a club's listed rows by the teams that list them (the header comment's rule). */
+/** Group a club's listed rows by the teams that list them. */
 export function groupByTeam(ties: readonly GroupingTie[], teams: readonly GroupingTeam[]): TeamGrouping {
   const listed = new Set(teams.flatMap((t) => t.members));
   const current = ties.filter((t) => t.status === 'current');

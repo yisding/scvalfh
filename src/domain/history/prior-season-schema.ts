@@ -32,9 +32,9 @@ export const PriorSeasonSchema = z
     /** MaxPreps' id of last season's program; null where no source has last season's games ('none'). */
     sportSeasonId: z.string().min(1).nullable(),
     /**
-     * 'maxpreps-api': last season's games from MaxPreps (scripts/season/fetch-prior-season.ts). 'none': a build no source
-     * gives last season's games for (the VAL's middle schools: MaxPreps does not carry them, and the league keeps no
-     * past season's schedule), so the ratings start from no prior and the file holds no game.
+     * 'maxpreps-api': last season's games from MaxPreps (scripts/season/fetch-prior-season.ts). 'none': a build no
+     * source gives last season's games for (the VAL's middle schools: MaxPreps does not carry them, and the league
+     * keeps no past season's schedule), so the ratings start from no prior and the file holds no game.
      */
     source: z.enum(['maxpreps-api', 'none']),
     fetchedAt: z.string().min(1),

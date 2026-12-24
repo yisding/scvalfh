@@ -1,4 +1,4 @@
-/** The Marin County Athletic League (NCS): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/** The Marin County Athletic League (NCS): its LeagueConfig. docs/LEAGUE-RULES.md, "MCAL", has its rules in words. */
 
 import type { LeagueConfig } from '../shape';
 import { officialSchedulePath } from '../../../sports/all-seasons';
@@ -78,7 +78,8 @@ export const MCAL: LeagueConfig = {
   },
   postseason: {
     kind: 'league-tournament', name: 'MCAL tournament', qualifiers: 6, byes: [1, 2],
-    // The 2026 play-off sheet: "(lowest seed (3-6) left in the tournament) at (1st)" (src/domain/postseason/league-tournament.ts).
+    // The 2026 play-off sheet: "(lowest seed (3-6) left in the tournament) at (1st)"
+    // (src/domain/postseason/league-tournament.ts).
     semifinals: 'reseeded',
     ladder: [
       { divisions: '*', places: [1, 2], status: 'bye', label: 'Semifinal bye',
@@ -119,16 +120,16 @@ export const MCAL: LeagueConfig = {
       pennant: 'MCAL General Rules, Pennants 1–3 (“Pennants for varsity league champions will be presented at the conclusion of the playoffs … If the winner of the playoffs is different than the regular season winner, they will also be awarded a pennant.”)',
     },
     titleNote: 'The regular-season points leader is MCAL Champion. If a different team wins the tournament, it also receives a pennant.',
-    // Marin Independent Journal, Oct 28, 2026 ("The game was scoreless after regulation and two overtimes"; Tam "won 3-1 in
-    // the shootout"): MaxPreps records the shootout tally as the score and the game as a regulation result, which the
-    // one-goal caveat cannot catch. The fixture ledger’s result (src/domain/corrections/) records the game as it was played (0-0, two
-    // overtimes, a 3-1 shootout) wherever the site or the pipeline reads it; the file a run fetched before the correction
-    // existed still holds 3-1 until the next refresh. This sentence says so on the bracket.
-    // The final, Fri Oct 30: a one-goal regulation result, so the generic caveat would say it may hide a shootout. The
-    // Redwood Bark (Nov 1, 2026, "Varsity field hockey defeats Tamalpais 2-1 to claim MCAL championship") times all three
-    // goals in play, the winner "with just four minutes remaining in the fourth quarter", so it was decided in regulation
-    // and MaxPreps' 2-1 stands.
-    // src/domain/postseason/league-tournament.ts SHOOTOUT_NOTE, the same sentence.
+    // Marin Independent Journal, Oct 28, 2026 ("The game was scoreless after regulation and two overtimes"; Tam "won
+    // 3-1 in the shootout"): MaxPreps records the shootout tally as the score and the game as a regulation result,
+    // which the one-goal caveat cannot catch. The fixture ledger’s result (src/domain/corrections/) records the game as
+    // it was played (0-0, two overtimes, a 3-1 shootout) wherever the site or the pipeline reads it; the file a run
+    // fetched before the correction existed still holds 3-1 until the next refresh. This sentence says so on the
+    // bracket. The final, Fri Oct 30: a one-goal regulation result, so the generic caveat would say it may hide a
+    // shootout. The Redwood Bark (Nov 1, 2026, "Varsity field hockey defeats Tamalpais 2-1 to claim MCAL championship")
+    // times all three goals in play, the winner "with just four minutes remaining in the fourth quarter", so it was
+    // decided in regulation and MaxPreps' 2-1 stands. src/domain/postseason/league-tournament.ts SHOOTOUT_NOTE, the
+    // same sentence.
     shootoutNote: 'MCAL tournament games tied after overtime are decided by a shootout, and MaxPreps may record the shootout as goals.',
     resultNotes: {
       '7bb048ba-9e33-4ad1-a743-2348c6637602':
@@ -150,7 +151,9 @@ export const MCAL: LeagueConfig = {
     { id: 'final', date: '2026-10-30', label: 'MCAL final at Tamalpais' },
   ],
   // Approved changes are posted here, not in the schedule PDF (DOSSIER-NCS). Hash of the 2026-10-02 cell text:
-  // "Girls Field Hockey: Oct 12: Marin Catholic vs Lick Wilmerding moved to Oct 15 (Varsity at 4:30pm and JV at 5:15pm) Sept 24: Lick Wilmerding vs Berkeley moved to Sept. 29. (Varsity at 4:30pm and JV at 5:30pm at City College of San Francisco)"
+  // "Girls Field Hockey: Oct 12: Marin Catholic vs Lick Wilmerding moved to Oct 15 (Varsity at 4:30pm and JV at 5:15pm)
+  // Sept 24: Lick Wilmerding vs Berkeley moved to Sept. 29. (Varsity at 4:30pm and JV at 5:30pm at City College of San
+  // Francisco)"
   officialChanges: {
     url: 'https://www.mcalsports.org/Schedir.htm',
     cellMarker: 'Girls Field Hockey:',

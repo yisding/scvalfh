@@ -1,8 +1,8 @@
 /**
  * The 2025-26 CCS and CIF State brackets of the soccer, basketball and volleyball archives
  * (data/<sport>/history-brackets-2025-26.json `published`): MaxPreps' tournament pages read whole once the season
- * was over (src/domain/history/history-brackets-schema.ts PublishedBracketsSchema), drawn on /history/2025-26 by the view
- * /playoffs draws the current season's with (src/site/features/history/PublishedBracketsBlock.tsx).
+ * was over (src/domain/history/history-brackets-schema.ts PublishedBracketsSchema), drawn on /history/2025-26 by the
+ * view /playoffs draws the current season's with (src/site/features/history/PublishedBracketsBlock.tsx).
  *
  * Each file is held to the contract (one tree per division, every game decided, every winner going on), each
  * build's page opens on the CCS block, before any league, with a champion row per CCS division, and a level game

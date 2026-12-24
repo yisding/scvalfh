@@ -28,11 +28,10 @@ import { TransportError, type ResourceKey } from './contract';
 import type { RequestHost } from './contract';
 
 /**
- * The prefix of the misconfiguration errors thrown while resolving a key. It keeps the module name
- * these messages carried before the table moved out of transport.ts, since LiveTransport copies them
- * into a SourceStatus `error` that is committed with the snapshot.
+ * The prefix of the errors thrown for a key the configuration cannot address. LiveTransport copies such a message into
+ * a source row's `error`, which is committed with the snapshot, so the prefix is data: it keeps these words whatever
+ * this file is called.
  */
-/** The prefix of a failed read's message. It is copied into the snapshot's committed source notes, so it keeps the name it was first written with. */
 const ERR = 'lib/pipeline/transport.ts';
 
 export type ResourceKind = ResourceKey['kind'];
@@ -54,7 +53,7 @@ export interface ResourceSpec<Key extends ResourceKey> {
   host: RequestHost;
   /** File extension of a recorded resource. */
   ext: '.json' | '.html' | '.ics' | '.txt' | '.csv';
-  /** The body is a hash by contract (§7.2): served and recorded as one bare hex line. */
+  /** The body is a hash by contract: served and recorded as one bare hex line. */
   hashBody?: true;
   /** The upstream URL. Pure; throws only for a key the configuration cannot address. */
   url(key: Key): string;
@@ -70,10 +69,9 @@ function teamOrThrow(slug: TeamSlug) {
 
 /**
  * A division's MaxPreps league id, or a throw for a division MaxPreps publishes no table for (the
- * San Diego Section's Valley division: src/catalog/leagues/config/field-hockey/north-county.ts sets maxprepsLeagueId null, DESIGN §24.5).
- * Steps 03 and 04 never build a key for such a division (league-meta-step.ts and reported-step.ts skip it with
- * no request), so reaching this throw is a pipeline bug, and it surfaces before any request instead
- * of as a GET of `/leagues/null/v1`.
+ * San Diego Section's Valley division: its `maxprepsLeagueId` is null, DATA-SOURCES §2). Steps 03 and 04 skip such a
+ * division, so reaching this throw is a pipeline bug, and it surfaces before any request instead of as a GET of
+ * `/leagues/null/v1`.
  */
 function maxprepsLeagueIdOrThrow(division: DivisionId): string {
   const id = getDivision(division).maxprepsLeagueId;

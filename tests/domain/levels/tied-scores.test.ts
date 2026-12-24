@@ -1,8 +1,8 @@
 /**
- * Level finals in a sport that cannot end level (src/domain/levels/tied-scores.ts): a MaxPreps JV or freshman final level on
- * the scoreboard, in a sport with no ties, is withheld; another source fills it where it has the game, and the note
- * says what MaxPreps had and what is shown. Over the committed JV and freshman files of this build, no such final is
- * listed with its score.
+ * Level finals in a sport that cannot end level (src/domain/levels/tied-scores.ts): a MaxPreps JV or freshman final
+ * level on the scoreboard, in a sport with no ties, is withheld; another source fills it where it has the game, and the
+ * note says what MaxPreps had and what is shown. Over the committed JV and freshman files of this build, no such final
+ * is listed with its score.
  */
 import { describe, expect, it } from 'vitest';
 

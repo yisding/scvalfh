@@ -1,8 +1,8 @@
 /**
- * careerOfAnotherSport (src/ingest/player-registry/player-index-build.ts): a MaxPreps career page that is the person's in another
- * sport, and not in this one, is left out of this sport's index, so it is no roster drift on her row here. Gilroy's
- * Hailey Moncada (2026-12-12) is the case: MaxPreps lists her field hockey row under one career and her soccer row
- * under another.
+ * careerOfAnotherSport (src/ingest/player-registry/player-index-build.ts): a MaxPreps career page that is the person's
+ * in another sport, and not in this one, is left out of this sport's index, so it is no roster drift on her row here.
+ * Gilroy's Hailey Moncada (2026-12-12) is the case: MaxPreps lists her field hockey row under one career and her soccer
+ * row under another.
  */
 import { describe, expect, it } from 'vitest';
 

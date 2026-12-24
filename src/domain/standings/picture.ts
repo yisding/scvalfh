@@ -1,8 +1,8 @@
 /**
- * When a league's table may speak for its postseason (owner, 2026-12-15): not before EVERY team in the league has
- * played a league game, or the median team has played two, whichever comes first. Until then a table of one or two
- * results per team (or of a few teams' results over a column of zeros) would put a qualification line, a projected
- * status, a seed or a crossover opponent on a handful of games, which reads as a prediction it is not.
+ * When a league's table may speak for its postseason: not before EVERY team in the league has played a league game, or
+ * the median team has played two, whichever comes first. Until then a table of one or two results per team (or of a few
+ * teams' results over a column of zeros) would put a qualification line, a projected status, a seed or a crossover
+ * opponent on a handful of games, which reads as a prediction it is not.
  *
  * The rule is the LEAGUE's, not a division's: a CCS ladder and a league tournament both read every division of the
  * league together (the crossover pairs De Anza with El Camino), so one division's head start does not open the
@@ -37,7 +37,10 @@ export function pictureNotYetSentence(leagueShort: string): string {
   );
 }
 
-/** The team card's sentence while the picture is closed: 'No projection until every SCVAL team has played a league game, or most have played two.' */
+/**
+ * The team card's sentence while the picture is closed: 'No projection until every SCVAL team has played a league game,
+ * or most have played two.'
+ */
 export function pictureNotYetRule(leagueShort: string): string {
   return `No projection until every ${leagueShort} team has played a league game, or most have played two.`;
 }

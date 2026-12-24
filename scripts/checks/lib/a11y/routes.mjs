@@ -1,16 +1,20 @@
 /**
- * The pages the accessibility check loads: one page of every route family. The families differ, not the hundreds of pages
- * of one. The fixed addresses are listed here; a route with a parameter comes from the server's sitemap, so no id is.
+ * The pages the accessibility check loads: one page of every route family. The families differ, not the hundreds of
+ * pages of one. The fixed addresses are listed here; a route with a parameter comes from the server's sitemap, so no id
+ * is.
  *
- * In another sport's build (DESIGN §41.5) they are that build's: the fixed pages its sitemap lists, the first page of each
- * family it has, and in volleyball the NCVA league's samples. SCVAL_A11Y_ROUTES replaces the fixed list in any build.
+ * In another sport's build (DESIGN §41.5) they are that build's: the fixed pages its sitemap lists, the first page of
+ * each family it has, and in volleyball the NCVA league's samples. SCVAL_A11Y_ROUTES replaces the fixed list in any
+ * build.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 
 import { BASE, FIELD_HOCKEY, SPORT } from './build.mjs';
 
-/** The festival's pages (DESIGN §35, §57) and Shooting Star Thanksgiving's (DESIGN §37), which the follow runs load too. */
+/**
+ * The festival's pages (DESIGN §35, §57) and Shooting Star Thanksgiving's (DESIGN §37), which the follow runs load too.
+ */
 export const FEST_PATH = '/tournaments/festival/2026';
 export const STAR_PATH = '/tournaments/shootingstar/2026';
 /** Every live tournament edition: its first division, club and team page are loaded. */
@@ -85,8 +89,9 @@ const OTHER_BUILD_ROUTES = ['/', '/standings', '/schedule', '/teams', '/playoffs
   '/clubs', '/club-calendar', '/club-season', '/commits', '/recruiting'];
 
 /**
- * The clubs of data/field-hockey/clubs.json whose pages show the empty state: no membership names a person on one of this
- * season's squads (data/field-hockey/team-rosters.json, the rosters src/store/clubs/clubs.ts serves the ties through).
+ * The clubs of data/field-hockey/clubs.json whose pages show the empty state: no membership names a person on one of
+ * this season's squads (data/field-hockey/team-rosters.json, the rosters src/store/clubs/clubs.ts serves the ties
+ * through).
  */
 function readEmptyClubs() {
   if (!FIELD_HOCKEY) return new Set();
@@ -102,7 +107,10 @@ function readEmptyClubs() {
 }
 const EMPTY_CLUBS = readEmptyClubs();
 
-/** The NCVA league's sample pages (DESIGN §41.5), from the build's own input through scripts/checks/lib/club-season-samples.ts. */
+/**
+ * The NCVA league's sample pages (DESIGN §41.5), from the build's own input through
+ * scripts/checks/lib/club-season-samples.ts.
+ */
 function readLeagueSamplesFile() {
   if (SPORT !== 'volleyball' || !existsSync('scripts/checks/lib/club-season-samples.ts')) return { samples: [], follow: null };
   const out = execFileSync('node_modules/.bin/tsx', ['scripts/checks/lib/club-season-samples.ts', '--json'], { encoding: 'utf8', env: process.env });

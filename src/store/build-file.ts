@@ -4,7 +4,7 @@
  * which puts it in the Cloudflare Worker, since a Worker has no project filesystem. These are megabytes, or people the
  * site shows on prerendered pages alone, so node:fs reads them from the project folder while the pages are prerendered:
  * `next build` and vinext's prerender both render in Node with the project root as the working directory. The Worker
- * then holds the reader's code and no byte of the file (docs/MULTI-SPORT.md, item 3, has the build that showed it).
+ * then holds the reader's code and no byte of the file (docs/design/club-season-plan.md, "Ready to build", item 3).
  *
  * The rules, for a module with such a file and for the pages that call it:
  *

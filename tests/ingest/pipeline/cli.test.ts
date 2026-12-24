@@ -27,7 +27,7 @@ const opts = { cwd: REPO, now: '2026-10-02T15:00:00.000Z' };
 const SOCAL_FROZEN: Array<[string, string]> = ['sunset', 'city', 'north-county', 'metro', 'independents'].map((id) => [id, 'frozen']);
 const tmpOut = () => path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-out-')), 'snapshot.json');
 
-describe('parseRunArgs (§7.12 flags)', () => {
+describe('parseRunArgs', () => {
   it('parses every flag', () => {
     const a = parseRunArgs(
       [

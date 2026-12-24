@@ -1,7 +1,6 @@
 /**
- * The Pacific Coast Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`). Its teams are
- * src/catalog/teams/registry/soccer/pcal.ts. Added with the PSAL at the owner's request (2026-11-25), so the build covers every
- * league of the CCS.
+ * The Pacific Coast Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`).
+ * Its teams are src/catalog/teams/registry/soccer/pcal.ts.
  *
  * Sources, all read 2026-11-25:
  *  - PCAL Sport Rules – Soccer (Boys and Girls), "As Amended by PCAL Board of Managers – September 2022" (RULES below),
@@ -17,12 +16,12 @@
  *    4:00 JV/5:45 V for all", except Watsonville's home games (JV 5:00; V 6:45) and Pajaro Valley's (3:00 V; JV to
  *    follow). Santa Catalina (CAT) and York (YOR) are both Santa Lucia members, each with its own
  *    varsity and JV games: York plays Santa Catalina's JV games in field hockey only (src/domain/levels/jv-teams.ts).
- *  - Since 2026-12-13 the four PDFs are bundled (data/soccer/official/pcal-2026.json, written by
- *    scripts/season/build-pcal-soccer-fixtures.ts from their text, all four read that day): a league game is a fixture of
- *    those schedules (`classification: 'official-fixtures'`), and a fixture MaxPreps has no game for is listed from
- *    the schedule. Read against MaxPreps that day, 26 of the 156 fixtures had no game (most of them Santa Lucia's:
- *    Anzar, Marina, Monterey Bay Academy, St. Francis and York were each missing six to eight), eight were on another
- *    date, and York and Pacific Grove's two had home and away swapped.
+ *  - The four PDFs are bundled (data/soccer/official/pcal-2026.json, written by
+ *    scripts/season/build-pcal-soccer-fixtures.ts from their text, read 2026-12-13): a league game is a fixture of
+ *    those schedules (`classification: 'official-fixtures'`), and a fixture MaxPreps has no game for is listed from the
+ *    schedule. Read against MaxPreps that day, 26 of the 156 fixtures had no game (most of them Santa Lucia's: Anzar,
+ *    Marina, Monterey Bay Academy, St. Francis and York were each missing six to eight), eight were on another date,
+ *    and York and Pacific Grove's two had home and away swapped.
  *  - MaxPreps' four "PCAL - <division>" girls soccer leagues (team-context and standings, read 2026-11-25): Cypress
  *    matches the league; the other three follow an older alignment (each division's knownCause says how).
  */
@@ -42,7 +41,9 @@ const PCAL_BYLAWS = `${PDF}PCAL-By-Laws.Final_.Rev-May-2025-2.pdf`;
 const RULES = 'PCAL Sport Rules – Soccer (Sep 2022)';
 const BYLAWS = 'PCAL By-Laws (rev. May 2025)';
 const BUNDLE = officialSchedulePath('soccer', 'pcal');
-/** A division's PDF, bundled; its sha256 is the document's (src/ingest/official/transcribe/pcal-soccer.ts DOCUMENTS). */
+/**
+ * A division's PDF, bundled; its sha256 is the document's (src/ingest/official/transcribe/pcal-soccer.ts DOCUMENTS).
+ */
 const bundled = (url: string, sha256: string) =>
   ({ source: 'pcal-pdf', mode: 'bundled', bundledFile: BUNDLE, scheduleUrl: url, revisionCheckUrl: url, bundledSha256: sha256, revisedOn: null }) as const;
 const OLDER = 'MaxPreps’ PCAL girls soccer tables follow an older alignment, so its league records here can differ from ours. This table is computed from the PCAL’s own 2026-27 schedule.';
@@ -58,10 +59,9 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
     { label: 'PCAL Sport Rules – Soccer (PDF)', href: PCAL_SOCCER_RULES },
     { label: 'PCAL By-Laws (PDF)', href: PCAL_BYLAWS },
   ],
-  // si.com's standings slugs (read 2026-11-25 from the teams' own si.com standings pages): used only to harvest team ids
-  // and for the daily league scoreboards, never for membership. si.com's PCAL tables are an older alignment, with a fifth
-  // division (Arroyo: Anzar, York). Its scores cross-check MaxPreps' and backfill under D2's rules
-  // (src/ingest/crosscheck/backfill.ts).
+  // si.com's standings slugs (read 2026-11-25 from the teams' own si.com standings pages): used only to harvest team
+  // ids and for the daily league scoreboards, never for membership. si.com's PCAL tables are an older alignment, with a
+  // fifth division (Arroyo: Anzar, York). Its scores cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: {
     leagueSlugs: ['3894-pcal-gabilan', '3895-pcal-mission', '3893-pcal-cypress', '3896-pcal-santa-lucia', '3892-pcal-arroyo'],
     backfill: true,

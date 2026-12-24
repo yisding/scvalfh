@@ -1,5 +1,6 @@
 /**
- * The 15 SCVAL girls soccer seeds, 2026-27 (the soccer build's registry: src/catalog/teams/teams.ts, `SCVAL_SPORT=soccer`).
+ * The 15 SCVAL girls soccer seeds, 2026-27 (the soccer build's registry: src/catalog/teams/teams.ts,
+ * `SCVAL_SPORT=soccer`).
  *
  * Division membership comes from the two official SCVAL girls soccer schedules (scval.com, dated 4/20/2026):
  *   De Anza  : https://scval.com/winterSports/26-27%20SCVAL%20Soccer%20Girls%20DA%20Schedule%20Final_sept17.pdf
@@ -11,15 +12,15 @@
  * 2026-11-06): see `maxprepsMissing` in src/catalog/leagues/config/soccer/scval.ts.
  *
  * A school's id, slug, name, short name, abbr, acronym, mascot and city are the school's,
- * shared with the field hockey registry (src/catalog/teams/registry/field-hockey/scval.ts) where the school is in both. Gunn, Mountain
- * View, MacDonald, Milpitas and Wilcox are new here; their mascots, cities and acronyms are MaxPreps'
- * team-context fields. Colors are each team's `schoolColor1` / `schoolColor2` on MaxPreps' girls soccer
- * standings. Abbrs are OURS: MN for Mountain View, because Monta Vista keeps its MV.
+ * shared with the field hockey registry (src/catalog/teams/registry/field-hockey/scval.ts) where the school is in both.
+ * Gunn, Mountain View, MacDonald, Milpitas and Wilcox are new here; their mascots, cities and acronyms are MaxPreps'
+ * team-context fields. Colors are each team's `schoolColor1` / `schoolColor2` on MaxPreps' girls soccer standings.
+ * Abbrs are OURS: MN for Mountain View, because Monta Vista keeps its MV.
  *
- * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com girls soccer games page
- * (si.com/high-school/stats/california/girls-soccer/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city, Varsity, the school
- * id in `team.school`), found through si.com's SCVAL standings pages or its team search; never guessed.
- * No VNN site ids (the school calendars are read for field hockey only).
+ * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com girls soccer games
+ * page (si.com/high-school/stats/california/girls-soccer/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city,
+ * Varsity, the school id in `team.school`), found through si.com's SCVAL standings pages or its team search; never
+ * guessed. No VNN site ids (the school calendars are read for field hockey only).
  */
 
 import { teamSeeds, type Seed } from '../seed';

@@ -5,8 +5,8 @@
  * takes it from src/core/time-zone.ts. League, division and CCS facts live in src/catalog/leagues/config/; the Season
  * record is built by src/domain/snapshot/season-build.ts.
  *
- * The bootstrap step in scripts/refresh/fetch-data.ts re-reads the season ids on every run and ABORTS rather than
- * publishing a half-migrated season if they ever change (DATA-SOURCES §1.1h, §5.1).
+ * The bootstrap step (src/ingest/pipeline/steps/bootstrap-step.ts) re-reads the season ids on every run and ABORTS
+ * rather than publishing a half-migrated season if they ever change (DATA-SOURCES §1.1h, §5.1).
  */
 
 import { MAXPREPS_SPORT_SEASON, SPORT, SPORT_SEASON } from './current';
@@ -26,7 +26,7 @@ export const MAXPREPS_SPORT_WEB = `${MAXPREPS_WEB}/ca/${SPORT.maxpreps.slug}`;
 /** si.com's California root for the sport (ex-SBLive): team, scoreboard and league pages sit under it. */
 export const SBLIVE_WEB = `https://www.si.com/high-school/stats/california/${SPORT.sblive.slug}`;
 
-/** The bootstrap page whose __NEXT_DATA__ carries ssid + allSeasonId (DATA-SOURCES §1.1h, verdict 5). */
+/** The bootstrap page whose __NEXT_DATA__ carries ssid + allSeasonId (DATA-SOURCES §1.1h). */
 export const BOOTSTRAP_URL = MAXPREPS_SEASON ? `${MAXPREPS_WEB}${MAXPREPS_SEASON.hubPath}` : '';
 /** The ssid the bootstrap page serves for this season (SportSeason.hubSportSeasonId, else the season's own). */
 export const HUB_SPORT_SEASON_ID: string = MAXPREPS_SEASON ? (MAXPREPS_SEASON.hubSportSeasonId ?? MAXPREPS_SEASON.sportSeasonId) : '';
@@ -45,15 +45,18 @@ export const SEASON_YEARS_DISPLAY =
   SPORT_SEASON.term === 'Fall' ? SEASON_CALENDAR_YEAR : `${SEASON_CALENDAR_YEAR}-${SEASON_YEAR.slice(3, 5)}`;
 /** 'Fall 2026', 'Winter 2026-27': the season as the site's own copy names it. Derived from SEASON_YEAR, not read. */
 export const SEASON_DISPLAY = `${SPORT_SEASON.term} ${SEASON_YEARS_DISPLAY}`;
-/** '2025-26': the finished season the archive holds (the season object's `archive`; src/store/history/history.ts checks its file is that season's). */
+/**
+ * '2025-26': the finished season the archive holds (the season object's `archive`; src/store/history/history.ts checks
+ * its file is that season's).
+ */
 export const ARCHIVE_SEASON: string = SPORT_SEASON.archive;
 /** '/history/2025-26': the archive page's address, which every link to it reads from here. */
 export const ARCHIVE_PATH = `/history/${ARCHIVE_SEASON}`;
-/** [V] verdicts 25/28/33/36/37/52 */
+/** [V] the bootstrap page's ssid; leagues/{id}/v1 .sportSeasonId */
 export const SPORT_SEASON_ID: string = MAXPREPS_SEASON?.sportSeasonId ?? '';
-/** [V] verdicts 5, 33 */
+/** [V] the bootstrap page's allSeasonId */
 export const ALL_SEASON_ID: string = MAXPREPS_SEASON?.allSeasonId ?? '';
-/** [V] verdict 5. A season read elsewhere names its program the same way: 'girls,soccer'. */
+/** [V] the bootstrap page's gendersport. A season read elsewhere names its program the same way: 'girls,soccer'. */
 export const GENDER_SPORT = SPORT_SEASON.genderSport;
 /** [V] only Varsity is verified end to end */
 export const TEAM_LEVEL = SPORT_SEASON.level;
@@ -70,7 +73,10 @@ export const JV_SPORT_SEASON_ID: string = MAXPREPS_SEASON?.jvSportSeasonId ?? ''
  */
 export const FRESHMAN_SPORT_SEASON_ID: string | null = MAXPREPS_SEASON?.freshmanSportSeasonId ?? null;
 
-/** MaxPreps' CCS tournament page — currently `<div class="not-published">` (DATA-SOURCES §1.4); null before MaxPreps makes one. */
+/**
+ * MaxPreps' CCS tournament page — currently `<div class="not-published">` (DATA-SOURCES §1.4); null before MaxPreps
+ * makes one.
+ */
 export const CCS_BRACKET_URL: string | null =
   MAXPREPS_SEASON?.ccsBracketPath == null ? null : `${MAXPREPS_WEB}${MAXPREPS_SEASON.ccsBracketPath}`;
 

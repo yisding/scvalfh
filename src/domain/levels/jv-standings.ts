@@ -1,49 +1,11 @@
 /**
- * JV league games and JV standings, computed from the JV games (src/domain/levels/jv-merge.ts) and the varsity
- * snapshot's own classification.
+ * JV league games and JV standings, computed from the JV games (./jv-merge.ts) and the varsity snapshot's own
+ * classification.
  *
- * Which JV games are league games. MaxPreps' JV league flag (`contestType`) is not usable: it
- * disagrees with the varsity game of the same day and pairing on 116 of 200 such games
- * (DATA-SOURCES §1.7), and no league publishes a JV schedule or JV standings in season. But every
- * league plays its JV games alongside its varsity fixtures (SCVAL "Varsity 4:00 followed by JV";
- * BVAL and MCAL give a JV time per fixture), so a JV game takes the classification the varsity
- * pipeline already gave its varsity counterpart:
- *
- *   0. a game src/domain/levels/jv-corrections.ts names (leagueGames, each with its evidence) counts for that division.
- *      Where the league's own schedule sets the JV round (src/domain/levels/jv-official.ts), the schedule decides for its
- *      division: the game each fixture's JV slot claimed, or the game listed from the slot, is the league game,
- *      and any other game between two schools of that division is non-league;
- *   1. a varsity game between the same two schools within ±3 days (the nearest; two equally near
- *      decide nothing): the JV game counts for that game's division table when the varsity game
- *      does (`countsFor`), is non-league when the varsity game is, and is left uncounted when the
- *      varsity game is a postseason game;
- *   2. otherwise a fixture on the league's official schedule that no varsity contest matched
- *      (`snapshot.officialFixtures`), same pair, within ±3 days of its date or of the JV date the schedule
- *      gives it (OfficialFixture.jv): it counts for that division;
- *   3. otherwise a game between two schools of different divisions or leagues, or against a school
- *      outside the registry, is non-league, exactly as a varsity game would be;
- *   4. and a game between two schools of one division with no varsity counterpart is left
- *      uncounted and named on the standings page, never guessed into a table.
- *
- * How a JV table is ordered. As the league's varsity table is (LeagueRules.orderBy): on the league record
- * where the league's record orders its tables (SCVAL basketball, By-Laws Article VI §1; its end-of-season
- * meeting compiles the JV standings too, Article V §1.2), else by 3 points a win and 1 a tie in all nine leagues. For the five NorCal
- * leagues that is the league's own points rule (SCVAL also ordered its published 2025-26 JV tables
- * that way); the Sunset and the San Diego Section's City, North County and Metro conferences publish
- * no points rule, varsity or JV, so this site applies its own 3-1-0, as it does to their varsity
- * tables (LeagueRules.orderScope 'site', DESIGN §24.5). No league publishes a JV tiebreak,
- * so teams level on points share a place. A school is in its division's JV table when it has at least
- * one JV league game (played or not); a school with none is named under the table instead.
- *
- * A JV slot team. PCAL pairs Santa Catalina (varsity only) with York (JV only) as one schedule slot
- * (src/domain/levels/jv-teams.ts JV_OUTSIDE_TEAMS), so a York game is classified as Santa Catalina's (its varsity
- * counterpart is Santa Catalina's game of the day) and York holds the table row: no registry page, its
- * MaxPreps team id, its own name. Santa Catalina is then neither a row nor named as absent.
- *
- * When a JV table is shown. Coaches enter JV scores far less often than varsity ones, and a table
- * built on a few of a division's games would rank teams on whichever coaches enter scores. So a
- * table is shown only when at least JV_STANDINGS_MIN_REPORTED_SHARE of the division's JV league
- * games already played have a score; otherwise the page says how many do.
+ * MaxPreps' JV league flag (`contestType`) is not usable (DATA-SOURCES §1.7), and no league publishes JV standings in
+ * season. But every league plays its JV games alongside its varsity fixtures, so a JV game takes the classification the
+ * varsity pipeline gave its varsity counterpart (`classifyJvGames`). `computeJvStandings` makes the tables
+ * (docs/jv-and-freshman.md, "JV standings").
  *
  * Pure: no I/O, no clock — `today` is an input.
  */
@@ -62,7 +24,10 @@ import type { Game, GameSide, OfficialFixture } from '../../model/game';
 
 /** A varsity game or official fixture this many days either side of the JV date can be its counterpart. */
 export const JV_COUNTERPART_WINDOW_DAYS = 3;
-/** A JV table is shown when at least this share of the division's played JV league games have a score. */
+/**
+ * A JV table is shown when at least this share of the division's played JV league games have a score. Coaches enter JV
+ * scores far less often than varsity ones, and a table built on a few games would rank teams on whichever coaches do.
+ */
 export const JV_STANDINGS_MIN_REPORTED_SHARE = 0.6;
 
 export type JvClassification =
@@ -108,17 +73,38 @@ function nearestVarsity(date: string, varsityGames: readonly Game[]): Game | 'am
   return was === null || was === 'ambiguous' ? was : was.game;
 }
 
-/** Every JV game's classification (rules 1-4 above), by contest id. */
+/**
+ * Every JV game's classification, by contest id. The first rule that applies:
+ *   0. a game ./jv-corrections.ts names (`leagueGames`, each with its evidence) counts for that division. In a division
+ *      whose own schedule sets the JV round (./jv-official.ts) that schedule decides: the game each fixture's JV slot
+ *      claimed, or the game listed from the slot, is the league game, and any other game between two schools of the
+ *      division is non-league;
+ *   1. a varsity game between the same two schools within ±3 days (the nearest; two equally near decide nothing): the
+ *      JV game counts for that game's division table when the varsity game does (`countsFor`), is non-league when it
+ *      is, and is left uncounted when it is a postseason game;
+ *   2. a fixture on the league's official schedule that no varsity contest matched (`snapshot.officialFixtures`), same
+ *      pair, within ±3 days of its date or of the JV date the schedule gives it (OfficialFixture.jv): it counts for
+ *      that division;
+ *   3. a game between two schools of different divisions or leagues, or against a school outside the registry, is
+ *      non-league, exactly as a varsity game would be;
+ *   4. a game between two schools of one division with no varsity counterpart is left uncounted and named on the
+ *      standings page, never guessed into a table.
+ *
+ * A JV slot team is classified as the school whose slot it plays: York's games as Santa Catalina's, whose varsity game
+ * of the day is their counterpart (`slotSlug`).
+ */
 export function classifyJvGames(
   jvGames: readonly Game[],
   varsityGames: readonly Game[],
   officialFixtures: readonly OfficialFixture[],
-  /** Rule 0: a JV league game a source shows that no rule below can (src/domain/levels/jv-corrections.ts leagueGames). */
+  /**
+   * Rule 0: a JV league game a source shows that no rule below can (src/domain/levels/jv-corrections.ts leagueGames).
+   */
   leagueGames: Readonly<Record<ContestId, { division: DivisionId; source: string }>> = {},
   /**
-   * The league's own JV schedule (src/domain/levels/jv-official.ts): the listed games its slots claimed, and the divisions
-   * that have slots. In such a division the schedule decides: a claimed game is that fixture's league game, and
-   * any other game between two of its schools is non-league, whatever varsity game is near it.
+   * The league's own JV schedule (src/domain/levels/jv-official.ts): the listed games its slots claimed, and the
+   * divisions that have slots. In such a division the schedule decides: a claimed game is that fixture's league game,
+   * and any other game between two of its schools is non-league, whatever varsity game is near it.
    */
   jvSchedule: {
     claims: ReadonlyMap<ContestId, { division: DivisionId; fixtureId: string }>;
@@ -214,10 +200,11 @@ export function classifyJvGames(
 
 /**
  * Each JV game's varsity game: the varsity game of the same two schools nearest its date within
- * JV_COUNTERPART_WINDOW_DAYS (of the day MaxPreps lists, for a game the ledger moved), by the rule classifyJvGames reads a twin by (a JV slot team plays for its
- * school; two equally near decide nothing). Both lists read it: the JV game page names its varsity game, and
- * the varsity game page its JV game, so the link is kept only where it is one-to-one: a varsity game two JV
- * games point at (a JV doubleheader beside one varsity game) links neither of them back.
+ * JV_COUNTERPART_WINDOW_DAYS (of the day MaxPreps lists, for a game the ledger moved), by the rule classifyJvGames
+ * reads a twin by (a JV slot team plays for its school; two equally near decide nothing). Both lists read it: the JV
+ * game page names its varsity game, and the varsity game page its JV game, so the link is kept only where it is
+ * one-to-one: a varsity game two JV games point at (a JV doubleheader beside one varsity game) links neither of them
+ * back.
  */
 export function jvVarsityTwins(
   jvGames: readonly Game[],
@@ -299,7 +286,15 @@ export interface JvDivisionTable {
   throughDate: string | null;
 }
 
-/** Every division's JV table, in config order. `games` are classified (withJvClassification). */
+/**
+ * Every division's JV table, in config order. `games` are classified (withJvClassification).
+ *
+ * A table is ordered as the league's varsity table is (LeagueRules.orderBy, LeagueRules.points). No league publishes a
+ * JV tiebreak, so teams level on points share a place. A school is in its division's table when it has at least one JV
+ * league game (played or not); a school with none is named under the table instead. A JV slot team (York, which has no
+ * registry page) holds the row itself, and the school whose slot it plays (Santa Catalina) is then neither a row nor
+ * named as absent.
+ */
 export function computeJvStandings(
   games: readonly Game[],
   classes: ReadonlyMap<ContestId, JvClassification>,

@@ -1,12 +1,12 @@
 /**
- * The Santa Cruz Coast Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`). Its
- * teams are src/catalog/teams/registry/basketball/sccal.ts. Added with the PAL, the WCAL and the WBAL at the owner's request
- * (2026-11-21).
+ * The Santa Cruz Coast Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=basketball`). Its teams are src/catalog/teams/registry/basketball/sccal.ts.
  *
  * Sources, all read 2026-11-21:
- *  - SCCAL Article XXXII – Boys & Girls Basketball (BYLAWS below, cited as "Article XXXII – Basketball"), the SCCAL Policy Section "SCCAL Automatic
- *    Qualifiers to CCS" (POLICY below) and "End-of-Season SCCAL Tournaments Format" (TOURNAMENT below), all linked
- *    from sccal.org/constitution-and-sport-by-laws/. Sections cited as the documents number them.
+ *  - SCCAL Article XXXII – Boys & Girls Basketball (BYLAWS below, cited as "Article XXXII – Basketball"), the SCCAL
+ *    Policy Section "SCCAL Automatic Qualifiers to CCS" (POLICY below) and "End-of-Season SCCAL Tournaments Format"
+ *    (TOURNAMENT below), all linked from sccal.org/constitution-and-sport-by-laws/. Sections cited as the documents
+ *    number them.
  *  - "SCCAL 2026-27 B & G Basketball (6 teams)", linked from sccal.org/sports-schedules/: a double round robin of
  *    ten games a team, Fri Jan 8 to Fri Feb 5, 2027, then the SCCAL tournament in the week of Feb 8; the regular
  *    season ends Tue Feb 16 and the CCS seeding meeting is Wed Feb 17. A league game is a game between two of the
@@ -22,7 +22,8 @@ const SCCAL_SCHEDULES = 'https://sccal.org/sports-schedules/';
 const SCCAL_BYLAWS_PAGE = 'https://sccal.org/constitution-and-sport-by-laws/';
 const SCCAL_BASKETBALL_SCHEDULE = 'https://sccal.org/wp-content/uploads/pdf/2026-2027-SCCAL-Boys-Girls-Basketball.pdf';
 const SCCAL_BASKETBALL_BYLAWS = 'https://sccal.org/wp-content/uploads/pdf/ARTICLE-XXXII-BG-Basketball.pdf';
-// The article is titled “Boys & Girls Basketball”; the site names no other program (scripts/checks/lib/copy/other-sport-words.ts).
+// The article is titled “Boys & Girls Basketball”; the site names no other program
+// (scripts/checks/lib/copy/other-sport-words.ts).
 const BYLAWS = 'SCCAL Article XXXII – Basketball';
 const POLICY = 'SCCAL Policy Section, Automatic Qualifiers to CCS';
 const TOURNAMENT = 'SCCAL Policy Section, End-of-Season SCCAL Tournaments Format';
@@ -40,7 +41,7 @@ export const SCCAL_BASKETBALL_LEAGUE: LeagueConfig = {
     { label: 'SCCAL constitution, by-laws and policies', href: SCCAL_BYLAWS_PAGE },
   ],
   // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership.
-  // Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // Its scores cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['2284-sccal'], backfill: true },
   officialCodes: {},
   officialNames: {},

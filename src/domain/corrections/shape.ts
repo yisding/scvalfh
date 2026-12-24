@@ -42,7 +42,9 @@ export interface CanonicalFixture {
      * published and MaxPreps' version is kept in the game's provenance, which the game page prints.
      */
     maxpreps?: ContestId;
-    /** Other MaxPreps contests that are this same game (a second row, a stale earlier date): each is dropped, with why. */
+    /**
+     * Other MaxPreps contests that are this same game (a second row, a stale earlier date): each is dropped, with why.
+     */
     maxprepsDuplicates?: Readonly<Record<ContestId, string>>;
     /**
      * The league fixture (`division:date:away@home`) that is this game, where it was played on another day, and
@@ -61,7 +63,8 @@ export interface CanonicalFixture {
   host?: FixtureCitation;
   /**
    * Cited where the game was played at neither school though MaxPreps lists a host (a tournament game at a third
-   * school's field): the game is published at a neutral site, `home` the side MaxPreps lists as host. Never with `host`.
+   * school's field): the game is published at a neutral site, `home` the side MaxPreps lists as host. Never with
+   * `host`.
    */
   neutral?: FixtureCitation;
   /**
@@ -79,6 +82,9 @@ export interface CanonicalFixture {
 export interface FixtureLedger {
   /** In the order they were recorded; a contest, a league fixture and a (day, pair) each appear in at most one. */
   fixtures: readonly CanonicalFixture[];
-  /** MaxPreps contests that are no game at all (a scrimmage, a row for a game never played), with why: dropped, and never a fixture. */
+  /**
+   * MaxPreps contests that are no game at all (a scrimmage, a row for a game never played), with why: dropped, and
+   * never a fixture.
+   */
   rejected: Readonly<Record<ContestId, string>>;
 }

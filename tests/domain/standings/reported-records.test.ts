@@ -37,7 +37,7 @@ for (const which of ['da', 'ec'] as const) {
 }
 
 // Standings read the persisted classification (`countsFor`), so the normalized games are
-// classified first, exactly as the pipeline's step 10 does (DATA-SOURCES §5.1).
+// classified first, exactly as the pipeline does.
 const games = classifyGames(
   normalizeGames(allScheduleRows(), { fetchedAt: '2026-09-29T15:00:00.000Z' }).games,
 );

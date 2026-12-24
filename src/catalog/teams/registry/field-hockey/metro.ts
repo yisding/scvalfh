@@ -39,8 +39,8 @@ export const METRO_SEEDS: readonly Seed[] = teamSeeds('field-hockey', 'metro', [
     school: 'granite-hills',
     division: 'metro-south-bay',
     // si.com also lists Granite Hills of Porterville (554634) and of Apple Valley (458466), so 'Granite
-    // Hills' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive/identity.ts) and si.com sides resolve to this team by these
-    // ids only.
+    // Hills' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive/identity.ts) and si.com sides resolve to this team by
+    // these ids only.
     sblive: '458713-granite-hills-eagles',
   },
   { school: 'hilltop', division: 'metro-south-bay', sblive: '459131-hilltop-lancers' },

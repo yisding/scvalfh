@@ -47,7 +47,7 @@ export function resourceUrlOrNull(key: ResourceKey): string | null {
   }
 }
 
-/** Bodies that are hashes by contract (§7.2): served and recorded as one bare hex line. */
+/** Whether the body is a hash by contract: served and recorded as one bare hex line. */
 function isHashResource(key: ResourceKey): boolean {
   return specOf(key).hashBody === true;
 }

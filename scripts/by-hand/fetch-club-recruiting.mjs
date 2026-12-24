@@ -1,7 +1,8 @@
 /**
  * Writes data/volleyball/club-recruiting.json: the recruiting pages and college commitments a club team's season
  * page shows for a player of no tracked roster (DESIGN §43.6; owner decision, 2026-12-13). The file's contract and the
- * rule its pages read it by are src/domain/clubs/club-recruiting.ts; what is read of a page is src/ingest/sources/sportsrecruits-club.ts.
+ * rule its pages read it by are src/domain/clubs/club-recruiting.ts; what is read of a page is
+ * src/ingest/sources/sportsrecruits-club.ts.
  *
  *   pnpm fetch-club-recruiting:volleyball            read the lists and the profiles, write the file
  *   pnpm fetch-club-recruiting:volleyball --dry-run  the same, written nowhere
@@ -18,8 +19,8 @@
  *      does not answer or disagrees leaves her out, and the run says so.
  *
  * It keeps a name, a class, a profile's address and a college. No photo, position, height, school, town or contact
- * is copied. The requests carry a plain browser's client name, as scripts/by-hand/fetch-club-rosters-field-hockey.mjs's do
- * for the same site.
+ * is copied. The requests carry a plain browser's client name, as scripts/by-hand/fetch-club-rosters-field-hockey.mjs's
+ * do for the same site.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -42,9 +43,12 @@ const USAGE = 'usage: pnpm fetch-club-recruiting:volleyball [--dry-run]';
 /**
  * The teams of each club with a record on the kept league rosters, by the club's slug: what `selectListed` compares a
  * list with. A team's classes are its kept division's ("18s"), which can be narrower than the page's, read from every
- * age group the team entered (an 18s team also in an 18/17 league: src/site/features/club-season/league/team-season-roster.ts
- * `seasonRoster`); the fetch is the stricter of the two, so the page never shows a player the fetch would not keep.
- * @param {{ leagues: { id: string, clubSeason?: string }[], clubSlugs: Record<string, string>, teams: { league: string, division: string, clubId: string | number, url: string, players: { firstName: string, lastName: string }[] }[] }} copy
+ * age group the team entered (an 18s team also in an 18/17 league:
+ * src/site/features/club-season/league/team-season-roster.ts `seasonRoster`); the fetch is the stricter of the two, so
+ * the page never shows a player the fetch would not keep.
+ * @param {{ leagues: { id: string, clubSeason?: string }[], clubSlugs: Record<string, string>, teams: { league: string,
+ * division: string, clubId: string | number, url: string, players: { firstName: string, lastName: string }[] }[] }}
+ * copy
  * @returns {Map<string, import('../../src/ingest/sources/sportsrecruits-club').RosterTeam[]>}
  */
 export function rosterTeams(copy) {
@@ -65,7 +69,8 @@ export function rosterTeams(copy) {
 
 /**
  * @param {readonly string[]} argv
- * @param {(url: string) => Promise<string | null>} [getText] the test seam: a page's text, or null when it does not answer
+ * @param {(url: string) => Promise<string | null>} [getText] the test seam: a page's text, or null when it does not
+ * answer
  * @param {() => string} [now]
  * @returns {Promise<number>}
  */
@@ -132,7 +137,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  */
 async function fetchText(url) {
   for (let attempt = 1; ; attempt += 1) {
-    /** The status of a response that was refused; null when the request or the reading of its body failed. @type {number | null} */
+    /**
+     * The status of a response that was refused; null when the request or the reading of its body failed.
+     * @type {number | null}
+     */
     let status = null;
     try {
       const res = await fetch(url, { headers: { 'user-agent': UA } });

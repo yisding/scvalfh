@@ -129,11 +129,6 @@ export function getFestivalClubsFile(key: FestivalKey = 'festival'): FestivalClu
   return known(CLUBS_FILES, key);
 }
 
-/** The NITQ season's clubs. */
-export function getNitqClubsFile(): FestivalClubsFile {
-  return NITQ_CLUBS;
-}
-
 /** A tournament's facts (src/domain/tournaments/live-events.ts): an NITQ site's are the NITQ's, with its own base, place and tournament. */
 export function festivalInfo(key: FestivalKey): FestivalEventInfo {
   if (!key.startsWith('nitq/')) return FESTIVAL_EVENTS[key as FestivalEventId];
@@ -154,12 +149,6 @@ export function festivalClubs(key: FestivalKey = 'festival'): readonly FestivalC
 /** team id → club slug, for every team of the tournament. */
 export function festivalClubOfTeam(key: FestivalKey = 'festival'): ReadonlyMap<string, string> {
   return known(RESOLVED, key).clubOfTeam;
-}
-
-/** Curated NITQ clubs no team at any site matches. */
-export function nitqUnmatchedClubs(): string[] {
-  const matched = new Set(NITQ_SITES.flatMap((s) => known(RESOLVED, s.key).clubs.filter((c) => c.curated).map((c) => c.slug)));
-  return NITQ_CLUBS.clubs.map((c) => c.slug).filter((slug) => !matched.has(slug));
 }
 
 /** <base>/[division] params, in display order. */

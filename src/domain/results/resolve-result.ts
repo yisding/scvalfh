@@ -30,7 +30,9 @@ export function resolveResult(game: Game): GameResult | null {
   const p = game.provenance;
   const others = otherScores(game);
   const winnerName = winner ? game[winner].name : null;
-  /** Another source that gives the win to the other side, or a win where this is a tie, or a tie where this is a win. */
+  /**
+   * Another source that gives the win to the other side, or a win where this is a tie, or a tie where this is a win.
+   */
   const dissent = others.find((o) => {
     const theirs = o.score.home > o.score.away ? 'home' : o.score.home < o.score.away ? 'away' : null;
     // A level second score says nothing against a win settled after a level score.

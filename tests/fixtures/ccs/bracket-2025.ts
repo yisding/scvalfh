@@ -1,6 +1,6 @@
 /**
  * Last season's CCS championship as this season's data, so tests can run src/site/shared/brackets/bracket-model.ts
- * and PlayoffBracket.tsx against a bracket that was really played (plan final-06, 2026-10-30). Nothing on the
+ * and PlayoffBracket.tsx against a bracket that was really played. Nothing on the
  * site reads this module.
  *
  * - `ccsGames2025()` rebuilds the fourteen CCS 2025 rows of data/field-hockey/prior-season.json (Nov 5: eight quarterfinals,

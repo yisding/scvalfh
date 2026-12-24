@@ -1,7 +1,7 @@
 /**
  * The Academic Athletic Association (the AAA), the San Francisco Section's one league, boys basketball 2026-27
- * (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`). Its teams are src/catalog/teams/registry/basketball/aaa.ts. Added at the owner's
- * request (2026-12-07), with the CCS independents.
+ * (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`). Its teams are
+ * src/catalog/teams/registry/basketball/aaa.ts.
  *
  * Sources, all read 2026-12-07 (src/catalog/leagues/config/sfs-sources.ts names the Section's own):
  *  - "AAA/CIFSF Boys Basketball (Varsity) Schedule (Winter 26/27)" (a Google Sheet linked from www.cifsf.org's
@@ -39,9 +39,9 @@ export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
     { label: 'AAA/CIF San Francisco City Section playoff dates (Google Sheet)', href: SFS_PLAYOFF_DATES },
     { label: `${BYLAWS} (Google Doc)`, href: SFS_CONSTITUTION },
   ],
-  // si.com's standings slugs (read 2026-12-07 from the teams' own si.com standings pages): used only to harvest team ids
-  // and for the daily league scoreboards, never for membership; si.com's tables are an older alignment (its D2 holds
-  // Marshall and O'Connell). Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // si.com's standings slugs (read 2026-12-07 from the teams' own si.com standings pages): used only to harvest team
+  // ids and for the daily league scoreboards, never for membership; si.com's tables are an older alignment (its D2
+  // holds Marshall and O'Connell). Its scores cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: {
     leagueSlugs: ['2106-academic-athletic-association-aaa-d1', '2107-academic-athletic-association-aaa-d2'],
     backfill: true,

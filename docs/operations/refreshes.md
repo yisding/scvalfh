@@ -73,9 +73,10 @@ the last day of a month needs the next month in an evening run's cron.
 
 **In season** field hockey ran at 5:00 and 14:00 UTC (10 PM, the evening's results, and 7 AM Pacific, what was entered
 overnight) and volleyball at 6:20 and 14:20 (a match can run five sets, so an hour later). Since 2026-11-21, with their
-seasons over, both have the Saturday run alone; a new season restores the two daily crons ([season rollover](../season-rollover.md)).
-One or two runs a day are allowed, never more (DATA-SOURCES §5.0). Soccer runs half an hour after field hockey's hours,
-basketball after soccer (a quad day's varsity game tips at 7:45 PM), the VAL an hour after soccer.
+seasons over, both have the Saturday run alone; a new season restores the two daily crons
+([season rollover](../season-rollover.md)). One or two runs a day are allowed, never more
+([few requests](../legal.md#what-we-do)). Soccer runs half an hour after field hockey's hours, basketball after soccer
+(a quad day's varsity game tips at 7:45 PM), the VAL an hour after soccer.
 
 **What differs.** Field hockey has the VNN school calendars and the issue per official schedule revised upstream, and
 reads PDFs (poppler). Soccer and basketball skip the VNN calendars. Volleyball also skips si.com, which it has no pages

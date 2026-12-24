@@ -1,6 +1,6 @@
 /**
- * The 26 BVAL girls soccer seeds, 2026-27 (the soccer build's registry: src/catalog/teams/teams.ts, `SCVAL_SPORT=soccer`).
- * Added so the ratings count SCVAL's non-league games against BVAL schools (owner decision, 2026-11-13).
+ * The 26 BVAL girls soccer seeds, 2026-27 (the soccer build's registry: src/catalog/teams/teams.ts,
+ * `SCVAL_SPORT=soccer`). They are here so the ratings count SCVAL's non-league games against BVAL schools.
  *
  * Division membership is BVAL's own: bval.org/girls-soccer/ and the three 2026-27 division schedules it links
  * (read 2026-11-13; src/catalog/leagues/config/soccer/bval.ts names them):
@@ -13,14 +13,14 @@
  * and Willow Glen's girls soccer teams in no league (team-context leagueId all zeros): see `maxprepsMissing`.
  *
  * A school's id, slug, name, short name, abbr, acronym, mascot and city are the school's, the same as in the
- * basketball registry (src/catalog/teams/registry/basketball/bval.ts), which says where they come from. Colors are each team's
- * `schoolColor1` / `schoolColor2` on MaxPreps' girls soccer standings; Gilroy's and Willow Glen's, in no table,
+ * basketball registry (src/catalog/teams/registry/basketball/bval.ts), which says where they come from. Colors are each
+ * team's `schoolColor1` / `schoolColor2` on MaxPreps' girls soccer standings; Gilroy's and Willow Glen's, in no table,
  * are their team-context colors (the same values). `maxprepsPath` is the team's girls soccer page.
  *
- * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com girls soccer games page
- * (si.com/high-school/stats/california/girls-soccer/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city, Varsity, the school
- * id in `team.school`), found through si.com's BVAL standings pages or its team search; never guessed.
- * No VNN site ids (the school calendars are read for field hockey only).
+ * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com girls soccer games
+ * page (si.com/high-school/stats/california/girls-soccer/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city,
+ * Varsity, the school id in `team.school`), found through si.com's BVAL standings pages or its team search; never
+ * guessed. No VNN site ids (the school calendars are read for field hockey only).
  */
 
 import { teamSeeds, type Seed } from '../seed';

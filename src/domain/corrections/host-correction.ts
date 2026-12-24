@@ -97,7 +97,8 @@ export function applyHostCorrection(game: Game, overrides: HostCorrections = LED
 /**
  * A host-corrected game as MaxPreps lists it: the sides swapped back (or a neutral site back at MaxPreps' host) and
  * `provenance.hostCorrection` gone; the same
- * object when no host correction was applied. Used to seed the claims of a stored game (src/ingest/claims/from-snapshot.ts).
+ * object when no host correction was applied. Used to seed the claims of a stored game
+ * (src/ingest/claims/from-snapshot.ts).
  */
 export function unswapHost(game: Game): Game {
   if (!game.provenance.hostCorrection) return game;

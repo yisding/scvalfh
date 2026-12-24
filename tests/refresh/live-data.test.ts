@@ -6,7 +6,7 @@
  *
  * Nothing here names a team, a player, a count or a day of one season, and every check holds for a file with no
  * finals, no playoff games and no stats yet. The fixed logic these files are read by is tested on fixtures elsewhere
- * (tests/pipeline, tests/jv*.test.ts, tests/<sport>.test.ts).
+ * (tests/ingest, tests/domain, tests/store).
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 

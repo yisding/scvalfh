@@ -363,7 +363,7 @@ pnpm fetch-data   # refresh data/field-hockey/snapshot.json, data/field-hockey/s
 pnpm build        # rebuild the static site from the new snapshot
 pnpm start         # or redeploy the .next output to your host
                    # (vinext: pnpm build:vinext && pnpm start:vinext, or pnpm deploy:cloudflare
-                   # for the Worker; see "Deploy notes")
+                   # for the Worker; see docs/deployment.md)
 ```
 
 Flags on `fetch-data` (`pnpm fetch-data --help` prints them, as does the header of

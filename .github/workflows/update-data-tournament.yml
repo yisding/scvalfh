@@ -163,8 +163,8 @@ jobs:
           pnpm exec vitest run $TEST_FILES
 
       # Non-blocking: what the pages' copy says of the event still holds for the file just fetched. The two describes
-      # named here are the ones ci alone would otherwise check, and a data commit runs no ci. A warning on the run, never
-      # a failure: the scores still commit, and the fix is to the copy.
+      # named here are the ones ci alone would otherwise check, and a data commit runs no ci. A warning on the run,
+      # never a failure: the scores still commit, and the fix is to the copy.
       - name: Copy check
         if: inputs.copy_test != ''
         continue-on-error: true

@@ -7,7 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { filesUnder } from './files-under';
 
-/** How many `image/png` Route Handler bodies the static cache index under `clientOutDir` lists (0 when there is none). */
+/**
+ * How many `image/png` Route Handler bodies the static cache index under `clientOutDir` lists (0 when there is none).
+ */
 export function cachedImageCount(clientOutDir: string): number {
   const indexPath = path.join(clientOutDir, '_vinext', 'static-cache', 'index.json');
   if (!fs.existsSync(indexPath)) return 0;
@@ -31,7 +33,9 @@ export function failedImagePrerenders(root: string): string[] {
     .map((r) => `${r.path ?? r.route} (${r.status}${r.reason ? `: ${r.reason}` : ''})`);
 }
 
-/** An image the app draws with next/og: its route as vinext's prerender records it, and the page route it belongs to. */
+/**
+ * An image the app draws with next/og: its route as vinext's prerender records it, and the page route it belongs to.
+ */
 export interface ImageRoute {
   /** The source file, relative to the app directory. */
   file: string;

@@ -1,6 +1,6 @@
 /**
- * Writes data/soccer/official/pcal-2026.json, the PCAL's girls soccer official fixtures, from the text of the league's four
- * division schedules (src/ingest/official/transcribe/pcal-soccer.ts).
+ * Writes data/soccer/official/pcal-2026.json, the PCAL's girls soccer official fixtures, from the text of the league's
+ * four division schedules (src/ingest/official/transcribe/pcal-soccer.ts).
  *
  *   SCVAL_SPORT=soccer pnpm build-pcal-soccer-fixtures            write the file
  *   SCVAL_SPORT=soccer pnpm build-pcal-soccer-fixtures --check    exit 1 if the file differs

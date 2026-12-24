@@ -1,9 +1,7 @@
 /**
- * The BVAL entry of data/<sport>/history-2025-26.json for the soccer, basketball and volleyball builds, from the
- * league's own 2025-26 standings sheet for the sport (src/ingest/sources/bval-sheet.ts BVAL_SEASON_SHEETS, linked from
- * bval.org/standings; the owner gave the three sheets on 2026-11-16). scripts/season/build-history.ts calls it; the
- * sheet's CSV is downloaded, or read offline from `<bvalFrom>/standings-2025-26.csv`
- * (tests/fixtures/<sport>/bval-history/).
+ * The BVAL entry of data/<sport>/history-2025-26.json in the soccer, basketball and volleyball builds, from the CSV of
+ * the league's own 2025-26 standings sheet for the sport (src/ingest/sources/bval-sheet.ts BVAL_SEASON_SHEETS, linked
+ * from bval.org/standings). ./other-sports.ts reads the CSV and calls it.
  *
  * Records only, as field hockey's BVAL entry: Place, School, Overall and League Record per school, no points or
  * goals. Two things differ from field hockey's sheet:
@@ -134,6 +132,7 @@ export function buildBvalSheetHistory({
     ties.length
       ? `Places are the sheet's, ties included: ${ties.join('; ')}. A tied place is stored as printed, and the next place skips.`
       : 'The sheet prints no tied place.',
+    // `lib/registry/…` is text in the committed files, from the day the note was written: it does not follow the code.
     `The 2025-26 divisions are the sheet's (${sheet.divisions.map((d) => (d.sheetLabel === d.label ? d.label : `${d.label}, "${d.sheetLabel}" in the sheet`)).join('; ')}), not 2026-27's in lib/registry/${sport}/bval.ts.` +
       (past.length ? ` ${listWords(past.map((d) => d.label))} ${past.length === 1 ? 'is a division' : 'are divisions'} BVAL no longer has (seasonAlignment.pastDivisions).` : '') +
       (absent.length ? ` ${listWords(absent.map((d) => d.label))} did not exist in 2025-26.` : '') +

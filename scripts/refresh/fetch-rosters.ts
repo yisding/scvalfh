@@ -1,7 +1,8 @@
 #!/usr/bin/env tsx
 /**
- * Fetch every registry team's MaxPreps roster page into data/<sport>/rosters.json (DATA-SOURCES §1.1j), or the pages one or two
- * levels down into jv-rosters.json and freshman-rosters.json. A build with no freshman season writes nothing for that level.
+ * Fetch every registry team's MaxPreps roster page into data/<sport>/rosters.json (DATA-SOURCES §1.1j), or the pages
+ * one or two levels down into jv-rosters.json and freshman-rosters.json. A build with no freshman season writes nothing
+ * for that level.
  *
  *   pnpm fetch-rosters                       live
  *   pnpm fetch-rosters --leagues scval,bval  only these leagues; the others keep their previous rows
@@ -104,6 +105,8 @@ function readPrevious(text: string): PreviousFile<TeamRoster, Rosters> {
   });
 }
 
+// The notes of the three files are written into them word for word: a path in one is the path when the file's format
+// was set, and stays, since a changed note is a changed file.
 const VARSITY_NOTES = [
   `One entry per registry team, all ${LEAGUES_PROPER.length} leagues (${LEAGUES_PROPER.map((l) => l.shortName).join(', ')}) and the ${INDEPENDENT_LEAGUES.map((l) => l.name).join(', ')}, read the same way. A team with status pending has not been covered by any run yet: nothing was fetched and nothing is claimed for it.`,
   "Rows come from each team's MaxPreps roster page (__NEXT_DATA__ athleteData), decoded with MaxPreps' own GSSP_ROSTER_SERIALIZE_KEYS column list and cross-checked row by row against the page's rendered table; a disagreement fails the team rather than publishing a wrong value.",
@@ -112,7 +115,7 @@ const VARSITY_NOTES = [
   "A team with status carried-forward keeps the previous file's rows after a failed fetch; its own fetchedAt says when those rows were read.",
 ];
 
-/** data/field-hockey/jv-rosters.json: the same pages one level down, read the same way. */
+/** data/<sport>/jv-rosters.json: the same pages one level down, read the same way. */
 const JV_NOTES = [
   `One entry per registry school, all ${LEAGUES_PROPER.length} leagues and the ${INDEPENDENT_LEAGUES.map((l) => l.name).join(', ')}: the school's JV roster page on MaxPreps (<team URL>jv/roster/, the JV sport season). A school whose JV page lists nobody has status empty: MaxPreps publishes no JV roster for it, which is not a claim that the school fields no JV team.`,
   'Rows are decoded exactly as the varsity roster rows are (GSSP_ROSTER_SERIALIZE_KEYS, cross-checked against the rendered table), and the page must be for the JV sport season.',

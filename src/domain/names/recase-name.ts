@@ -1,16 +1,17 @@
 /**
- * A player's name as a page prints it: MaxPreps' spelling, recased where the school typed it with no case at all, then the
- * confirmed spellings (src/domain/names/confirmed-spellings.ts).
+ * A player's name as a page prints it: MaxPreps' spelling, recased where the school typed it with no case at all, then
+ * the confirmed spellings (src/domain/names/confirmed-spellings.ts).
  *
  * All capitals ("ANN SMITH"): a word is recased when it has at least three letters and every one is a capital, not
  * counting a leading "Mc", which a school that typed "McKAYLA" has already cased. Shorter capitals are left alone: "AJ"
- * and "TJ" are names people write that way, as is a suffix like "III". A two-letter word is recased all the same when it
- * is not the name's first word and another word of the name was recased ("ANN VU", "Ann DE SMITH"): whoever typed one
- * word in capitals typed the short one so too. Alone ("Ann LE") it is left: nothing in the name says it was shouted.
+ * and "TJ" are names people write that way, as is a suffix like "III". A two-letter word is recased all the same when
+ * it is not the name's first word and another word of the name was recased ("ANN VU", "Ann DE SMITH"): whoever typed
+ * one word in capitals typed the short one so too. Alone ("Ann LE") it is left: nothing in the name says it was
+ * shouted.
  *
- * All lowercase ("ann smith") is judged on the whole name, not word by word: a lowercase word inside a cased name is the
- * school's choice ("Ann van der Smith"), but a name with no capital anywhere was never cased. An initial does not count:
- * the stats sheet abbreviates "ann smith" as "A. smith", capitalizing the initial itself.
+ * All lowercase ("ann smith") is judged on the whole name, not word by word: a lowercase word inside a cased name is
+ * the school's choice ("Ann van der Smith"), but a name with no capital anywhere was never cased. An initial does not
+ * count: the stats sheet abbreviates "ann smith" as "A. smith", capitalizing the initial itself.
  *
  * A cased name keeps its case, except for a lowercase letter where a capital was almost certainly lost: after a hyphen
  * ("Smith-lee"), after a leading "O'" or "D'" ("D'angelo") and after a leading "Mc" ("Mcdonald"), each the school
@@ -158,8 +159,8 @@ export function recaseNameParts<P extends { firstName: string | null; lastName: 
   const uncased = isUncased(p.fullName);
   const shout = hasShout(p.fullName);
   // A first or last name of one word with no capital, on a row whose other name has one ("abigail Johnson", "Addie
-  // sanford": NCVA club rosters, 2026-12), was never cased: one word alone is no particle before a name, which is what a
-  // lowercase word in a cased name is otherwise taken for ("de la cruz" is kept).
+  // sanford": NCVA club rosters, 2026-12), was never cased: one word alone is no particle before a name, which is what
+  // a lowercase word in a cased name is otherwise taken for ("de la cruz" is kept).
   const lone = (name: string | null) => !uncased && name !== null && /^\p{Ll}[\p{L}'’-]*$/u.test(name) && !/\p{Lu}/u.test(name);
   const [first, last] = [lone(p.firstName) ? capitalize(p.firstName!) : p.firstName, lone(p.lastName) ? capitalize(p.lastName!) : p.lastName];
   // The full name's own copy of the word: its first word for a first name, its last for a last name.

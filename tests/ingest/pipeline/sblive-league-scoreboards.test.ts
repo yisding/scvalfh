@@ -1,7 +1,8 @@
 /**
- * si.com's league scoreboards (src/ingest/sources/sblive/games.ts sbliveLeagueScoresUrl): read for a day the statewide scoreboard cut
- * short (its page holds a day's first 24 games), for the leagues of ours that played that day. The plan, the parser
- * over a real page, and the field hockey corpus run with one statewide day cut short, with and without the league page.
+ * si.com's league scoreboards (src/ingest/sources/sblive/requests.ts sbliveLeagueScoresUrl): read for a day the
+ * statewide scoreboard cut short (its page holds a day's first 24 games), for the leagues of ours that played that day.
+ * The plan, the parser over a real page, and the field hockey corpus run with one statewide day cut short, with and
+ * without the league page.
  */
 
 import { readFileSync } from 'node:fs';

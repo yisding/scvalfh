@@ -1,30 +1,14 @@
 /**
- * Corrections to MaxPreps' JV rows, applied at load (src/store/levels/jv.ts) before the si.com merge, the JV
- * counterpart of the fixture ledger for varsity (src/domain/corrections/).
+ * Corrections to MaxPreps' JV rows, applied at load (src/store/levels/jv.ts) before the si.com merge: the JV
+ * counterpart of the varsity fixture ledger (src/domain/corrections/).
  *
- * data/field-hockey/jv.json keeps what each source said; this list says which of MaxPreps' JV rows the site does
- * not take as said, and why. Every entry is a contest id, read and checked by hand (2026-11-03), never
- * a rule over names:
+ * data/field-hockey/jv.json keeps what each source said; this list says which of MaxPreps' JV rows the site does not
+ * take as said, and why. Every entry is a contest id, read and checked by hand, never a rule over names. The one rule
+ * is the JV slot: a row filed under a school that fields no JV team (Santa Catalina) is the game of the team that plays
+ * its slot (York), by the league's own schedule.
  *
- *   - excluded: a row that is not a game of its own. Most are a second copy of a JV game, entered by
- *     the other school's coach against the wrong MaxPreps team (the boys' Stuart Hall for Convent &
- *     Stuart Hall, another school called Stevenson, St. Francis or Santa Clara): the registry copy of
- *     the same pair on the same day is in the file too, so the stray row only added a phantom unscored
- *     non-league game to a team's JV list. The others are left over from a reschedule.
- *   - dateMoves: a row a school's own schedule shows was played on another day (a reschedule MaxPreps
- *     never took), moved there with MaxPreps' own date kept in `provenance.dateCorrection`.
- *   - JV slot: a row filed under a school that fields no JV team (Santa Catalina) is the game of the team
- *     that plays its JV slot (York), by the league's own schedule; applied to every such row.
- *   - scoreFixes: a final whose score the school's own athletics site gives otherwise, with si.com agreeing with
- *     the school against MaxPreps. The row takes the school's score (`provenance.scores: 'school-site'`, the †),
- *     only while MaxPreps still has the score the entry names, so a row MaxPreps fixes is left alone.
- *   - timeFixes: a row whose start time the host school's own schedule gives otherwise, moved to that time while
- *     MaxPreps still has the time the entry names. Once MaxPreps has the school's time itself, the two agree: the row
- *     keeps its time, still confirmed, and the entry counts as used (Piedmont Hills-Leland, 2026-12-01), so a fix
- *     MaxPreps took never fails the tests a refresh runs.
- *   - opponent: a row that is a real game but names the wrong MaxPreps team for one side. The side
- *     becomes the registry school only while MaxPreps still names the wrong team id (`wrongTeamId`), so
- *     a row MaxPreps fixes is left alone and the entry is reported unused.
+ * A fix applies only while MaxPreps still has the value the entry names, so a row MaxPreps corrects is left alone and
+ * the entry is reported unused.
  *
  * Pure: no I/O.
  */
@@ -37,6 +21,7 @@ import type { ContestId, DivisionId, TeamId, TeamSlug } from '../../model/ids';
 import type { Game } from '../../model/game';
 import { bySport } from '../../catalog/sports/current';
 
+/** A real game whose row names the wrong MaxPreps team for one side: that side becomes the registry school. */
 export interface JvOpponentFix {
   side: 'home' | 'away';
   /** The MaxPreps team id the row names now; the fix applies only while it does. */
@@ -46,6 +31,7 @@ export interface JvOpponentFix {
   source: string;
 }
 
+/** A game a school's own schedule shows was played on another day: a reschedule MaxPreps never took. */
 export interface JvDateMove {
   /** MaxPreps' date the move applies to (YYYY-MM-DD): a row MaxPreps has since moved is left alone. */
   fromDateKey: string;
@@ -54,6 +40,11 @@ export interface JvDateMove {
   source: string;
 }
 
+/**
+ * A start time the host school's own schedule gives otherwise. Once MaxPreps has the school's time itself the two
+ * agree: the row keeps its time, still confirmed, and the entry counts as used (Piedmont Hills-Leland, 2026-12-01), so
+ * a fix MaxPreps took never fails the tests a refresh runs.
+ */
 export interface JvTimeFix {
   /** MaxPreps' start time the fix applies to (HH:MM, Pacific): a row MaxPreps has since retimed is left alone. */
   fromTime: string;
@@ -63,6 +54,7 @@ export interface JvTimeFix {
   source: string;
 }
 
+/** A final the school's own athletics site scores otherwise, with si.com agreeing with the school (the †). */
 export interface JvScoreFix {
   /** MaxPreps' score the fix applies to, [home, away]: a row MaxPreps has since rescored is left alone. */
   maxpreps: readonly [number, number];
@@ -75,6 +67,11 @@ export interface JvScoreFix {
 }
 
 export interface JvCorrections {
+  /**
+   * Rows that are not a game of their own. Most are a second copy of a JV game, entered by the other school's coach
+   * against the wrong MaxPreps team: the registry copy of the same pair on the same day is in the file too, so the
+   * stray row only adds a phantom unscored non-league game. The others are cancelled, or left over from a reschedule.
+   */
   excludedContestIds: Readonly<Record<ContestId, string>>;
   opponentFixes: Readonly<Record<ContestId, JvOpponentFix>>;
   /** A game played on another day than MaxPreps' row says; the time of day is kept. */
@@ -84,8 +81,8 @@ export interface JvCorrections {
   /** A game the host school's own schedule starts at another time. */
   timeFixes?: Readonly<Record<ContestId, JvTimeFix>>;
   /**
-   * A JV league game the varsity-counterpart rule cannot see (src/domain/levels/jv-standings.ts rule 0): the division and
-   * one sentence of evidence. For a JV slot team whose varsity partner's game moved and its own did not.
+   * A JV league game the varsity-counterpart rule cannot see (src/domain/levels/jv-standings.ts rule 0): the division
+   * and one sentence of evidence. For a JV slot team whose varsity partner's game moved and its own did not.
    */
   leagueGames?: Readonly<Record<ContestId, { division: DivisionId; source: string }>>;
 }
@@ -143,7 +140,8 @@ const FIELD_HOCKEY_JV_CORRECTIONS: JvCorrections = {
       source: 'St. Ignatius’ JV schedule has this game on Oct 8, “Rescheduled from 9/9/26”; MaxPreps still dates it Sep 9.',
     },
     // Homestead's athletic director's weekly update (owner, 2026-11-15): JV "Lost 2 - 1 vs Cupertino (Friday 9/11)",
-    // the day of the pair's 5-5 varsity tie (its fixture in the ledger, src/domain/corrections/field-hockey.ts, dates that game Sep 11 too).
+    // the day of the pair's 5-5 varsity tie (its fixture in the ledger, src/domain/corrections/field-hockey.ts, dates
+    // that game Sep 11 too).
     'e8207b3a-c887-40c6-94ec-0976eb224c33': {
       fromDateKey: '2026-09-09',
       dateKey: '2026-09-11',
@@ -168,13 +166,15 @@ const FIELD_HOCKEY_JV_CORRECTIONS: JvCorrections = {
   },
 };
 
-/** Girls soccer's: Piedmont Hills' own 2026-27 schedule (its team's Instagram post, given by the owner on 2026-11-21). */
+/**
+ * Girls soccer's: Piedmont Hills' own 2026-27 schedule (its team's Instagram post, given by the owner on 2026-11-21).
+ */
 const PIEDMONT_HILLS_SCHEDULE = 'Piedmont Hills’ 2026-2027 girls’ soccer schedule (posted by its team, given by the owner on 2026-11-21)';
 const SOCCER_JV_CORRECTIONS: JvCorrections = {
   excludedContestIds: {
     // MaxPreps' Piedmont Hills JV row of Nov 17 is a 0-0 "final" against its "Non JV Opponent" placeholder
-    // (src/domain/games/cross-level.ts); Piedmont Hills' schedule has that day as "Milpitas (Scrimmage) 5pm/7pm", and neither
-    // school lists a varsity game that day. A scrimmage is not a game.
+    // (src/domain/games/cross-level.ts); Piedmont Hills' schedule has that day as "Milpitas (Scrimmage) 5pm/7pm", and
+    // neither school lists a varsity game that day. A scrimmage is not a game.
     '25928dc0-6d17-4dc5-a075-ad3f7a0d9ad0': `Piedmont Hills v “Non JV Opponent”, Nov 17, 0-0: the JV half of Piedmont Hills’ scrimmage with Milpitas (${PIEDMONT_HILLS_SCHEDULE}: “Milpitas (Scrimmage) 5pm/7pm”), not a game`,
   },
   opponentFixes: {},
@@ -207,7 +207,8 @@ export const JV_CORRECTIONS: JvCorrections = bySport<JvCorrections>({
 /**
  * A row filed under a school that fields no JV team (Santa Catalina) is its slot team's (York's): the side
  * becomes that team, by its MaxPreps id, wherever MaxPreps names the school. Applied to every row, with no
- * contest-id list, because the league's schedule says so of every fixture (src/domain/levels/jv-teams.ts JV_OUTSIDE_TEAMS).
+ * contest-id list, because the league's schedule says so of every fixture (src/domain/levels/jv-teams.ts
+ * JV_OUTSIDE_TEAMS).
  */
 function slotSide(side: Game['home']): { side: Game['home']; team: JvSlotTeam } | null {
   const team = jvSlotTeamFor(side.slug);

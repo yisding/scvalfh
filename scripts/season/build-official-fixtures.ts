@@ -1,9 +1,11 @@
 /**
  * Writes the bundled official fixture files (DATA-SOURCES §1.3a):
  *
- *   data/field-hockey/official/bval-2026.json   60 fixtures (Mt. Hamilton 30, Santa Teresa 30) + the 10/31 play-in event
+ *   data/field-hockey/official/bval-2026.json   60 fixtures (Mt. Hamilton 30, Santa Teresa 30) + the 10/31 play-in
+ *                                               event
  *   data/field-hockey/official/pcal-2026.json   42 fixtures
- *   data/field-hockey/official/mcal-2026.json   72 fixtures (post-change dates, originalDate kept for the 2 approved changes)
+ *   data/field-hockey/official/mcal-2026.json   72 fixtures (post-change dates, originalDate kept for the 2 approved
+ *                                               changes)
  *
  * from the research transcriptions Stage 0 copied to tests/fixtures/official/source/. There is no EAL
  * bundle: the EAL publishes no schedule document (its division's official mode is 'none'). Deterministic:

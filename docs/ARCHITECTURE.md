@@ -67,20 +67,25 @@ A value that differs by sport is written
 bySport({ 'field-hockey': …, soccer: …, basketball: …, volleyball: …, 'val-soccer': … })
 ```
 
-(`src/catalog/sports/`). The record must name every sport, so adding a sixth is a type error at each choice that has no
-answer for it. The vinext builds, which are the ones deployed, replace such a call with the build's own value
-([`scripts/bundler/fold-by-sport.ts`](../scripts/bundler/fold-by-sport.ts)), and the modules only the other values
+(`src/catalog/sports/current.ts`). The record must name every sport, so adding a sixth is a type error at each choice
+that has no answer for it. The vinext builds, which are the ones deployed, replace such a call with the build's own
+value ([`scripts/bundler/fold-by-sport.ts`](../scripts/bundler/fold-by-sport.ts)), and the modules only the other values
 import drop out of the bundle.
 
 **A data file is chosen by a literal** `process.env.SCVAL_SPORT === 'soccer' ? … : …` instead. The build inlines the
 variable, the bundler folds the comparison and leaves the other sports' JSON out. A constant such as
 `IS_FIELD_HOCKEY`, imported from another module, is not folded, so every sport's file would ship.
-`tests/architecture/sport-choices.test.ts` holds both forms.
+`tests/architecture/sport-choices.test.ts` holds each such chain to every sport.
+
+**A yes-or-no fact the browser needs** is a plain comparison with the same variable: how a sport breaks a tie
+(`src/catalog/sports/deciders.ts`), whether it has one region (`src/site/prefs/single-region.ts`), whether its levels
+are grades (`src/site/words/level-words.ts`). The compiler does not make a new sport answer these: read them when you
+add one.
 
 ## From a source to a page
 
-1. **Fetch.** A scheduled workflow (`.github/workflows/`) runs a command line in `scripts/refresh/`. Each outside site
-   has its reader in `src/ingest/sources/`, which fetches and parses and knows nothing of what is done with the rows.
+1. **Fetch.** A scheduled workflow (`.github/workflows/`) runs a command line in `scripts/refresh/`. Each site it reads
+   has a reader in `src/ingest/sources/`, which fetches and parses and knows nothing of what is done with the rows.
 2. **Claim.** What a source says about a game is kept as a claim, filed under that game's fixture
    (`src/ingest/claims/`). Sources disagree, and are wrong now and then, so no source overwrites another.
 3. **Resolve.** The pipeline's steps (`src/ingest/pipeline/steps/`) decide which claim holds, stage by stage, by
@@ -144,12 +149,12 @@ take out what only the prerender needs. [deployment.md](deployment.md) has the m
 | `eslint.config.mjs` | the layer order and the bans, while you type |
 | `tests/architecture/layers.test.ts` | every import in the repo against the layers; no two folders import each other |
 | `tests/architecture/client-boundary.test.ts`, `tests/architecture/build-only-boundary.test.ts`, `tests/architecture/data-boundary.test.ts` | what may reach the browser, a page and the snapshot, through any chain of imports |
-| `tests/architecture/sport-choices.test.ts`, `tests/architecture/season-names.test.ts` | every choice names every sport; no file names a finished season |
+| `tests/architecture/sport-choices.test.ts`, `tests/architecture/season-names.test.ts` | every choice of a data file names every sport; no file names a finished season |
 | `tests/golden/` | the standings and the pipeline's output, byte for byte, on recorded sources |
 | `scripts/checks/assert-prerender.ts` | every route prerendered, in exactly the number the data gives |
 | `scripts/checks/assert-budgets.ts` | page weight, first-load JavaScript, Worker size and start-up |
 | `scripts/checks/assert-copy.ts` | the built HTML makes no claim the data does not support |
-| `scripts/checks/a11y-axe.mjs` | no serious accessibility violation, both themes, phone and desktop |
+| `scripts/checks/smoke-server.sh`, `scripts/checks/a11y-axe.mjs` | the response contract; no serious accessibility violation, both themes, phone and desktop. CI does not run them for every sport ([development.md](development.md#ci)) |
 | `tests/architecture/doc-paths.test.ts` | the paths, links and section numbers in these documents |
 
 ## To change X, open Y
@@ -157,16 +162,17 @@ take out what only the prerender needs. [deployment.md](deployment.md) has the m
 | To change | Open |
 |---|---|
 | a league's points, tiebreaks, dates or postseason | its file in `src/catalog/leagues/config/`, with the by-law it cites; for a field hockey league, also [LEAGUE-RULES.md](LEAGUE-RULES.md) |
-| how a tie in the table is broken | `src/domain/standings/tiebreak.ts` |
+| how a tie in the table is broken | `src/domain/standings/tiebreak.ts`; `src/domain/standings/seed-one.ts` for the by-laws that seed one team at a time (BVAL, MCAL) |
 | a team's name, colors or source ids | its league's file in `src/catalog/teams/registry/`; the school's address and mascot in `src/catalog/schools/` |
 | a wrong score, date or host | the sport's ledger in `src/domain/corrections/`, with a citation. Never a file in `data/` |
 | who won, or how a game ended | `src/domain/results/` |
 | when si.com may fill a score | `src/ingest/crosscheck/`; the rules are DATA-SOURCES §5.2 |
-| how a source is read | its module in `src/ingest/sources/` |
+| how a source is read | its module in `src/ingest/sources/`; for a club roster site read by hand, `scripts/by-hand/fetch-club-rosters*.mjs` |
 | what a step of the refresh does | `src/ingest/pipeline/steps/` |
 | what a page shows | the view model (`*-view.ts`) in `src/site/features/<feature>/`; for how it looks, the component beside it |
 | a game's row wherever games are listed | `src/site/shared/games/` |
-| a page's address, title or params | its route in `app/`; [routes.md](routes.md) |
+| a page's address or params | its route in `app/`; [routes.md](routes.md) |
+| a page's title and description | the metadata function or constant its route calls, in `src/site/` |
 | the header, the footer or the navigation | `src/site/shell/` |
 | colors, type and spacing | `app/globals.css`; [design/visual-system.md](design/visual-system.md) |
 | who is one person across rosters | `data/player-identity.json`; [people/registry.md](people/registry.md) |

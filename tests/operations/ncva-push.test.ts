@@ -1,6 +1,7 @@
 /**
- * scripts/refresh/ncva-push.sh, the NCVA league refresh's push, against a scratch origin: the run's commit on the tip it
- * tested, and what was pushed meanwhile. The stand-in pnpm records the tree its suite, install and Worker build ran on.
+ * scripts/refresh/ncva-push.sh, the NCVA league refresh's push, against a scratch origin: the run's commit on the tip
+ * it tested, and what was pushed meanwhile. The stand-in pnpm records the tree its suite, install and Worker build ran
+ * on.
  */
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -122,8 +123,9 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(built.reason).toContain('failed: pnpm assert:copy');
     });
 
-    it('a commit that withdraws results goes out as its withdrawal ALONE when the gate fails after the rebase (review B1; second review, 1)', () => {
-      // The whole read (flag-off: it passed the gate before the rebase) fails it now: rewritten to the withdrawal alone.
+    it('a commit that withdraws results goes out as its withdrawal ALONE when the gate fails after the rebase', () => {
+      // The whole read (flag-off: it passed the gate before the rebase) fails it now: rewritten to the withdrawal
+      // alone.
       const r = push({ moved: true, suite: 1, state: 'flag-off', withdrawal: true, other: true });
       expect(r).toMatchObject({ status: 0, output: 'state=withdrawn\ngate=failed', pushed: 'read 1, withdrawn' });
       expect(r.log).toEqual(['data: withdraw NCVA results · a public flag turned off · the withdrawal alone · power-league 2026-27: 300 of 390 matches scored', 'a tie added', 'base']);
@@ -137,9 +139,9 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     });
 
     it('never lays a withdrawal alone over a change made to its event file on the branch during the run: held (the pull request\'s review)', () => {
-      // The run changed the first line; a person's commit during the run changed the last (it hid another round), so the
-      // rebase applied cleanly. The withdrawal alone was built from the file as checked out: laid over the branch's,
-      // it would undo the person's change.
+      // The run changed the first line; a person's commit during the run changed the last (it hid another round), so
+      // the rebase applied cleanly. The withdrawal alone was built from the file as checked out: laid over the
+      // branch's, it would undo the person's change.
       const lines = { base: 'a\nb\nc\nd\ne\n', read: 'A\nb\nc\nd\ne\n', alone: 'a\nb\nc\nd\ne\nwithdrawn\n', branchEdit: 'a\nb\nc\nd\nE\n' };
       const r = push({ ...lines, suite: 1, state: 'flag-off', withdrawal: true });
       expect(r).toMatchObject({ status: 0, output: 'state=held\ngate=failed', pushed: 'a\nb\nc\nd\nE' });
@@ -166,7 +168,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(push({ moved: true, suite: 1, state: 'flag-off', withdrawal: true, two: true })).toMatchObject({ output: 'state=withdrawn\ngate=failed', pushed: 'read 1, withdrawn', pushedOther: 'other 1, withdrawn' });
     });
 
-    it('gates once a run: a base that moves again after the gate holds the push, but for a withdrawal, which goes out alone (second review, 6)', () => {
+    it('gates once a run: a base that moves again after the gate holds the push, but for a withdrawal, which goes out alone', () => {
       const held = push({ moved: true, movedAgain: true });
       expect(held).toMatchObject({ status: 0, output: 'state=held\ngate=passed', pushed: 'read 1' });
       expect(held.calls.filter((c) => c.startsWith('suite on'))).toEqual(['suite on ties 2 / read 2']);
@@ -179,7 +181,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(out.reason).toContain('its withdrawal alone was pushed with no gate on that base');
     });
 
-    it('installs the dependencies before the gate when the rebase changed package.json or pnpm-lock.yaml; a failed install holds the push (second review, 4)', () => {
+    it('installs the dependencies before the gate when the rebase changed package.json or pnpm-lock.yaml; a failed install holds the push', () => {
       const r = push({ deps: true });
       expect(r).toMatchObject({ status: 0, output: 'state=pushed\ngate=passed', pushed: 'read 2' });
       expect(r.calls[0]).toBe('install --frozen-lockfile on {"v":2}');
@@ -210,7 +212,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(refused).toMatchObject({ status: 1, output: 'state=failed\ngate=not run', pushed: 'read 1', attempts: 3 });
     });
 
-    it('does not retry a rebase conflict (a person committed the event file by hand): one try, nothing pushed, a reason, the step green (review M1)', () => {
+    it('does not retry a rebase conflict (a person committed the event file by hand): one try, nothing pushed, a reason, the step green', () => {
       const conflict = push({ conflict: true });
       expect(conflict).toMatchObject({ status: 0, output: 'state=conflict\ngate=not run', pushed: 'read by a person', calls: [] });
       expect(conflict.printed.match(/CONFLICT \(content\)/g)).toHaveLength(1);

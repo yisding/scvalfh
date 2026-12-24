@@ -6,15 +6,16 @@
 #   scripts/refresh/ncva-refresh-issue.sh
 #
 # From the workflow's step outputs, through env:
-#   STATE     scripts/refresh/ncva-refresh.sh's verdict: failed, refused, private, no-age-groups, unchanged, written, flag-off,
-#             withdrawn, held; empty when that step did not run to its end
+#   STATE     scripts/refresh/ncva-refresh.sh's verdict: failed, refused, private, no-age-groups, unchanged, written,
+#             flag-off, withdrawn, held; empty when that step did not run to its end
 #   GATE      the gate's result on the whole read: passed, failed, timed out, not run
 #   WGATE     the gate's result on the withdrawal alone (STATE withdrawn): the same words
 #   REGATE    the push step's gate after a rebase that moved the base: the same words; empty when the push did not run
 #   COMMIT    the commit step's outcome (`failure`: the run is red, nothing was pushed)
-#   PUSH      scripts/refresh/ncva-push.sh's state: pushed, withdrawn, already, held, conflict, failed; empty when nothing was
-#             committed
-#   HIDDEN    every public flag off in the files as read, by id; empty when none (shown in the body, never a reason alone)
+#   PUSH      scripts/refresh/ncva-push.sh's state: pushed, withdrawn, already, held, conflict, failed; empty when
+#             nothing was committed
+#   HIDDEN    every public flag off in the files as read, by id; empty when none (shown in the body, never a reason
+#             alone)
 #   CHANGE    what the refresh changed, one line (ids and counts)
 #   REASON    a file saying why the run held or failed (its text holds the source's names: fenced)
 #   RUN_URL   the run
@@ -23,8 +24,8 @@
 #   commit-failed, push-failed, push-conflict, push-held     the commit or the push did not reach the branch
 #   withdrawn-ungated    a withdrawal reached the branch past a gate that failed or did not finish (WGATE on the
 #                        withdrawal alone, unless a re-gate after the rebase passed on the tree pushed; or REGATE after
-#                        the rebase), or on a base no gate ran on (PUSH withdrawn): the withdrawn results leave the site;
-#                        the branch's suite or build may be red
+#                        the rebase), or on a base no gate ran on (PUSH withdrawn): the withdrawn results leave the
+#                        site; the branch's suite or build may be red
 #   withdrawn            a withdrawal was committed alone and its gate passed: the rest of the read waits (why: below)
 #   failed, refused, held, no-age-groups, flag-off           the refresh's own verdict (flag-off: the whole read, gated)
 #   clear                private, unchanged, or written and pushed (a round that was never public is not a reason:
@@ -41,22 +42,21 @@
 #   open, another kind            a comment says what changed (a comment notifies), then the body is edited
 #   open, clear                   the marker becomes `clear`, then the issue is closed with a comment
 #   closed, clear, marker not clear   the body is rewritten with the marker `clear` (no comment, not reopened), so the
-#                                 next finding of any kind reopens it and notifies (item 8's second review)
+#                                 next finding of any kind reopens it and notifies
 #   closed, marker == the kind    left closed: a person closed it while this kind stood, and the same state is no news
 #                                 (run after run, with no clear run between)
 #   closed, another kind          reopened, a comment added, its body rewritten
 #
-# The body, which carries the new kind's marker, is written LAST, after the reopen and the comment (the pull request's
-# review): a reopen or a comment that fails leaves the old marker, so the next run sees the kind as new again and
-# retries the reopen and the comment. Written first, a failed reopen would leave a closed issue marked with the new kind
-# (read next time as a person's close of that kind: silence), and a failed comment would leave a marker that makes
-# every later run edit only (no notification ever sent). The cost: a comment can be posted twice, when the comment
-# succeeded and the body edit after it failed.
+# The body, which carries the new kind's marker, is written LAST, after the reopen and the comment: a reopen or a
+# comment that fails leaves the old marker, so the next run sees the kind as new again and retries both. Written first,
+# a failed reopen would leave a closed issue marked with the new kind (read next time as a person's close of that kind:
+# silence), and a failed comment would leave a marker that makes every later run edit only (no notification ever sent).
+# The cost: a comment can be posted twice, when the comment succeeded and the body edit after it failed.
 #
 # The reason's text comes from the fetch's log, which holds team and club names from a public site: it is fenced by
-# scripts/refresh/fenced-block.sh (a fence no name in it can close, control characters stripped), cut at 20,000 bytes; no comment
-# carries it. Bookkeeping only: the workflow runs it with continue-on-error, from the default branch only. Exit 1 only on a
-# failed gh call.
+# scripts/refresh/fenced-block.sh (a fence no name in it can close, control characters stripped), cut at 20,000 bytes;
+# no comment carries it. Bookkeeping only: the workflow runs it with continue-on-error, from the default branch only.
+# Exit 1 only on a failed gh call.
 set -euo pipefail
 
 title="NCVA league refresh"
@@ -85,8 +85,8 @@ elif [ "$push" = conflict ]; then kind='push-conflict'
 elif [ "$push" = held ]; then kind='push-held'
 elif [ "$push" = withdrawn ]; then kind='withdrawn-ungated'
 elif { [ "$regate" = failed ] || [ "$regate" = 'timed out' ]; } && [ "$push" = pushed ]; then kind='withdrawn-ungated'
-# A withdrawal alone whose own gate failed, then rebased, gated again and passed: the tree pushed passed (the pull
-# request's review). Without a re-gate after it, a failed first gate stands.
+# A withdrawal alone whose own gate failed, then rebased, gated again and passed: the tree pushed passed.
+# Without a re-gate after it, a failed first gate stands.
 elif [ "$state" = withdrawn ] && [ "$wgate" != passed ] && ! { [ "$push" = pushed ] && [ "$regate" = passed ]; }; then kind='withdrawn-ungated'
 else
   case "$state" in
@@ -152,7 +152,7 @@ comment="$(mktemp)"
 safe="$(mktemp)"
 trap 'rm -f "$body" "$comment" "$safe"' EXIT
 {
-  echo "The twice-daily refresh of the NCVA league's event file (data/volleyball/ncva-*.json; README, \"The NCVA league refresh\") has something for a person."
+  echo "The twice-daily refresh of the NCVA league's event file (data/volleyball/ncva-*.json; docs/operations/runbook.md, \"The NCVA league refresh\") has something for a person."
   echo
   echo "**Latest run:** $run ($now)"
   echo

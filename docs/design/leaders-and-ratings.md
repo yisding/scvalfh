@@ -248,7 +248,7 @@ component (every change below is zero-JavaScript HTML).
 - **A board index per section.** Under each section heading, one canvas pill per board, in board
   order, linking to its anchor ("Record", "League record", "Goals", "Adjusted goals", "Goals
   allowed", "Clean sheets", "Elo rating"; "Points", "Adjusted points", "Assists", "Saves", "Keeper
-  clean sheets"). The labels are `LeaderBoard.navLabel`, unique within a section. Screen-only
+  clean sheets"). Screen-only
   (`sx-print-hide`), a `<nav>` named for its section.
 - **Note, then method.** A board's `note` is what it counts and what it leaves out, always shown.
   A board that derives a number (the Elo rating, Elo-adjusted goals, Elo-adjusted points) also

@@ -20,7 +20,10 @@ import { officialFixtureId } from '../../../domain/games/official-fixture-id';
 import type { OfficialFixture } from '../../../model/game';
 import type { DivisionId, TeamSlug } from '../../../model/ids';
 
-/** The year of the grids' dates, which print none: field hockey's season is September and October of the year it starts in (DATA-SOURCES §1.3). */
+/**
+ * The year of the grids' dates, which print none: the league plays in September and October of the year the season
+ * starts in (DATA-SOURCES §1.3).
+ */
 export const SCVAL_GRID_YEAR = seasonStartYear('field-hockey');
 
 const MONTHS: Record<string, number> = {
@@ -113,7 +116,7 @@ export function parseSchedulePdfText(text: string, division: DivisionId): Offici
     if (headers.length > 0) {
       headerDates = headers;
       for (const h of headers) {
-        // The crossover / play-in block is the one Friday column (ADDENDUM, Article VII §2).
+        // The crossover / play-in block is the one Friday column (docs/BYLAWS-2026-27.md, Article VII §2).
         if (h.weekday === 'FRIDAY' && h.dateKey) crossoverDate = h.dateKey;
       }
       continue;

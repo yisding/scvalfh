@@ -1,37 +1,27 @@
 /**
- * The NCVA events the volleyball build follows (docs/design/club-season-plan.md;
- * DATA-SOURCES §1.18): one entry per event and season, each read by `pnpm fetch-ncva` into one committed file,
- * `data/volleyball/ncva-<key>-<season>.json`.
+ * The NCVA events the volleyball build follows (DATA-SOURCES §1.18): one entry per event and season, each read by
+ * `pnpm fetch-ncva` into one committed file, `data/volleyball/ncva-<key>-<season>.json`.
  *
- * - `key` is one word for the event, the same in its file's name and in every address the pages give it
- *   (`/club-season/<season>/<key>/<age group>`): the Power League's is `power-league`, and the Premier League's will
- *   be `premier-league`. `day` is not a key: `/club-season/<season>/day/<date>` is the day of play's page.
- * - `season` says which of the build's two seasons the entry is, never the years: `current` is the school season
- *   (`seasonSpan`, 2026-27 for the volleyball build) and `archive` the finished one before it (`archiveSeason`,
- *   2025-26). The file's name is computed from it (./ncva-event-files.ts), so rolling the build to
- *   a new season rolls the names: the archived entry leaves and the current one becomes the archive.
- * - The same key may appear once per season: the 2027 league (event 2585) is `power-league` and `current` beside the
- *   2026 league's `archive` entry (docs/design/club-season-plan.md, item 8).
- * - A `current` entry may have no file yet: `pnpm fetch-ncva` writes nothing for an event whose public flag has never
- *   been on, so the 2027 league is registered before the NCVA makes its results public, and its first file is the
- *   first refresh after that (.github/workflows/update-data-ncva.yml). The loader skips a current entry with no file
- *   (src/store/club-season/ncva.ts `readNcvaEvents`), and no page names its season until the file exists. An `archive` entry is a
- *   finished event read before it was archived: its file is always committed, and a missing one fails the build.
- * - `ages` is the entry's choice of age groups: an age group is kept when every age its name gives is in the range
- *   ("16" is 16; "18 Championship" is 18; "18/17 League" is 18 and 17). A `current` entry keeps the 14s to the
- *   18s, the groups that can hold a high school player (docs/design/club-season-plan.md, age groups); an `archive` entry the
- *   13s to the 18s, since last season's 13s are this season's freshmen (`NCVA_SLOT_AGES`; the plan's review, 2026-12-12: 20 ties
- *   in data/volleyball/clubs.json cite a 13s row of event 2136).
+ * An entry names its season as `current` or `archive`, never by its years, and the file's name is computed from it
+ * (./ncva-event-files.ts). So rolling the build to a new season rolls the names: the archived entry leaves and the
+ * current one becomes the archive.
  *
- * Pure and import-free, so the loader (src/store/club-season/ncva.ts), src/catalog/sports/all-seasons.ts, the fetch and the pages all read
- * the same facts. tests/data/ncva-file.test.ts ("the registry") holds every entry to these rules.
+ * A `current` entry may have no file yet: `pnpm fetch-ncva` writes nothing for an event whose public flag has never
+ * been on, the loader skips it (src/store/club-season/ncva.ts `readNcvaEvents`), and no page names its season until the
+ * file exists. An `archive` entry is a finished event read before it was archived: a missing file fails the build.
+ *
+ * Pure and import-free, so the loader, src/catalog/sports/all-seasons.ts, the fetch and the pages all read the same
+ * facts. tests/data/ncva-file.test.ts ("the registry") holds every entry to these rules.
  */
 
-/** The words an event can be named by: one per event, in its file's name and its addresses. */
+/**
+ * The words an event can be named by: one per event, the same in its file's name and in every address the pages give it
+ * (`/club-season/<season>/<key>/<age group>`). The same key may appear once per season.
+ */
 export const NCVA_EVENT_KEYS = ['power-league'] as const;
 export type NcvaEventKey = (typeof NCVA_EVENT_KEYS)[number];
 
-/** Path segments beside `<key>` under `/club-season/<season>/` that no event may take. */
+/** Path segments beside `<key>` that no event may take: `/club-season/<season>/day/<date>` is a day of play's page. */
 export const NCVA_RESERVED_KEYS = ['day'] as const;
 
 /** Which of the build's seasons an entry is: `current` (seasonSpan) or `archive` (archiveSeason). */
@@ -50,21 +40,24 @@ export interface NcvaEventInfo {
   ages: { readonly min: number; readonly max: number };
 }
 
-/** The ages each season slot keeps (above): the archive one more, its 13s being the current season's freshmen. */
+/**
+ * The ages each season slot keeps: the 14s to the 18s can hold a high school player, and the archive keeps its 13s too,
+ * who are this season's freshmen (20 ties in data/volleyball/clubs.json cite a 13s row of event 2136).
+ */
 export const NCVA_SLOT_AGES: Readonly<Record<NcvaSeasonSlot, { readonly min: number; readonly max: number }>> = {
   current: { min: 14, max: 18 },
   archive: { min: 13, max: 18 },
 };
 
 export const NCVA_EVENTS: readonly NcvaEventInfo[] = [
-  // The finished 2026 league (Jan 10 – May 10, 2026), published as the 2025-26 season's record (docs/design/club-season-plan.md: last season's league is published as a record), with its 13s (the plan's review, 2026-12-12).
+  // The finished 2026 league (Jan 10 – May 10, 2026), published as the 2025-26 season's record.
   { key: 'power-league', season: 'archive', eventId: 2136, title: 'Girls Power League', ages: NCVA_SLOT_AGES.archive },
   // The 2027 league (Jan 9 – May 23, 2027), read twice a day by .github/workflows/update-data-ncva.yml: no file until
   // the NCVA turns its results on (DATA-SOURCES §1.18, "The switch that says results are public").
   { key: 'power-league', season: 'current', eventId: 2585, title: 'Girls Power League', ages: NCVA_SLOT_AGES.current },
 ];
 
-/** Whether an entry may have no committed file yet: a `current` one, before its public flag first turns on (above). */
+/** Whether an entry may have no committed file yet: a `current` one, before its public flag first turns on. */
 export function ncvaFileMayBeAbsent(info: Pick<NcvaEventInfo, 'season'>): boolean {
   return info.season === 'current';
 }

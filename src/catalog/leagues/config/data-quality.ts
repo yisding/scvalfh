@@ -1,7 +1,7 @@
 /**
  * The data-quality lists (DATA-SOURCES §5.4) that are about a team, a league or a school, not about one game: MaxPreps
  * ghost teams to drop, si.com ids and MaxPreps leagues to ignore, and the schools search reports as not covered.
- * src/catalog/leagues/assert-leagues.ts assertLeagues() checks them against the config. What this site records of a single game (a row
+ * src/catalog/leagues/assert-leagues.ts checks them against the config. What this site records of a single game (a row
  * that is no game, another day, another host, a result a better source has, a game no feed lists) is the fixture
  * ledger's (src/domain/corrections/).
  */
@@ -9,7 +9,7 @@
 import { bySport } from '../../sports/current';
 import type { DataQualityConfig } from './shape';
 
-/** The captures behind the ghost and si.com entries are named in docs/DATA-SOURCES.md §5.5 (fixture provenance). */
+/** The captures behind the ghost and si.com entries are named in DATA-SOURCES §5.5. */
 const FIELD_HOCKEY_DATA_QUALITY: DataQualityConfig = {
   ghostTeamIds: {
     '8396a0d3-8021-458d-b592-a5cb2c4a366d': 'Del Norte (Crescent City): a MaxPreps ghost (no league, team size 0); its contest duplicates Tamalpais vs Del Norte (San Diego)',
@@ -32,7 +32,7 @@ const FIELD_HOCKEY_DATA_QUALITY: DataQualityConfig = {
     // San Diego Section schools with a 2026-27 MaxPreps team and no game: Madison and Santana are 0-0-0 rows of
     // MaxPreps tables (LEAGUES city and metro withdrawnNames); the other four carry MaxPreps' zero-GUID league.
     // None has a game in the Section's power rankings (Castle Park is listed there with 0 points). Mascots
-    // from si.com team slugs where si.com has one (research-cifsds.md §8).
+    // from si.com team slugs where si.com has one.
     {
       name: 'Madison', keys: ['Madison High School', 'Madison Warhawks'],
       reason: 'Madison has no 2026 varsity game on MaxPreps or in the San Diego Section’s power rankings, so it has no page here.',
@@ -58,8 +58,8 @@ const FIELD_HOCKEY_DATA_QUALITY: DataQualityConfig = {
       reason: 'Sweetwater has no 2026 varsity game on MaxPreps or in the San Diego Section’s power rankings, so it has no page here.',
     },
     // Three more California schools with a 2026-27 MaxPreps varsity team and no game (schedule-calculated/v1 returned
-    // no rows for each, read 2026-10-06; scratchpad inventory norcalSchoolsNotInRegistry and the Sac-Joaquin
-    // Section's one team): not fielding a varsity team in 2026 is the rule that keeps Wilcox and Red Bluff out too.
+    // no rows for each, read 2026-10-06): not fielding a varsity team in 2026 is the rule that keeps Wilcox and Red
+    // Bluff out too.
     {
       name: 'River Valley', keys: ['River Valley', 'River Valley High School', 'River Valley Falcons'],
       reason: 'River Valley (Yuba City, Sac-Joaquin Section) has no 2026 varsity game on MaxPreps, so it has no page here.',
@@ -86,7 +86,6 @@ const SOCCER_DATA_QUALITY: DataQualityConfig = {
   notCovered: [],
 };
 
-/** This build's sport's corrections (src/catalog/sports/current.ts). */
 /** Basketball's: the preseason schedule audit of 2026-11-13 (MaxPreps rows that cannot be games). */
 const BASKETBALL_DATA_QUALITY: DataQualityConfig = {
   ghostTeamIds: {
@@ -111,8 +110,9 @@ const VOLLEYBALL_DATA_QUALITY: DataQualityConfig = {
   },
   sbliveIgnoredTeamIds: {},
   ignoredMaxprepsLeagueIds: {},
-  // AAA Division 2 teams with no league match on MaxPreps (src/catalog/leagues/config/volleyball/aaa.ts), Ruth Asawa SOTA, with
-  // only a JV team, and the school the PCAL's revised schedule drops (src/catalog/teams/registry/volleyball/pcal.ts).
+  // AAA Division 2 teams with no league match on MaxPreps (src/catalog/leagues/config/volleyball/aaa.ts), Ruth Asawa
+  // SOTA, with only a JV team, and the school the PCAL's revised schedule drops
+  // (src/catalog/teams/registry/volleyball/pcal.ts).
   notCovered: [
     {
       name: 'City Arts and Leadership Academy', keys: ['CAL Academy', 'City Arts & Leadership Academy', 'CAL Academy Hawks'],
@@ -133,6 +133,7 @@ const VOLLEYBALL_DATA_QUALITY: DataQualityConfig = {
   ],
 };
 
+/** The lists of this build's sport. */
 export const DATA_QUALITY: DataQualityConfig = bySport<DataQualityConfig>({
   'field-hockey': FIELD_HOCKEY_DATA_QUALITY,
   soccer: SOCCER_DATA_QUALITY,

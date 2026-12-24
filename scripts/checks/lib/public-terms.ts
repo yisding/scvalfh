@@ -1,7 +1,7 @@
 /**
  * The names and places the site prints in its own right, for the leak rules' excerpt check
- * (scripts/checks/lib/copy/private-quotes.ts LeakOptions.publicTerms): every registry school's name, short name, aliases,
- * mascot and city; every club's and college's names, aliases, city and conference (a college's for
+ * (scripts/checks/lib/copy/private-quotes.ts LeakOptions.publicTerms): every registry school's name, short name,
+ * aliases, mascot and city; every club's and college's names, aliases, city and conference (a college's for
  * each of its programs); every rostered player's name; every player the 2025-26 archive names and
  * every award title it prints (/history/2025-26: the all-league documents are official); and the
  * names of the sports a commitment can be in, field hockey first. A run of a quote made of these alone ("St. Ignatius

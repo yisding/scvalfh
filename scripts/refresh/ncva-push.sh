@@ -8,19 +8,19 @@
 # this workflow's own group does not wait for theirs); a push refused, or a pull that failed for any reason but a
 # conflict, is undone and tried again 5 and then 10 seconds later (PUSH_WAIT seconds × the try). Never `--force`.
 #
-# A rebase CONFLICT is not tried again: it is the same on every try (item 8's review, M1). Only this workflow writes the
+# A rebase CONFLICT is not tried again: it is the same on every try. Only this workflow writes the
 # NCVA event files, so it means a commit to the same event file reached the branch during the run (a person's hand-run
 # fetch, most likely): the rebase is undone, nothing is pushed, the branch's file stands, and the next run reads the
 # source again on top of it. state=conflict, the reason in $RUNNER_TEMP/ncva-reason.txt, exit 0 (the issue says so).
 #
-# After a rebase that moved the base (commits pushed during the run), the gate runs again (scripts/refresh/ncva-gate.sh: the
-# whole suite, then the volleyball Worker and its four checks) on the tree to be pushed: a pull request merged meanwhile
-# can add a tie that the new event file does not back (tests/domain/clubs/club-teams.test.ts). If the rebase brought in a change to
-# package.json or pnpm-lock.yaml, `pnpm install --frozen-lockfile` runs first (bounded by INSTALL_TIMEOUT, default 10m),
-# so the gate runs on the dependencies of the tree it tests; an install that fails holds the push like a failed gate.
-# The gate runs at most ONCE a run (item 8's second review), so the step's worst case is one install and one gate: if
-# the base moves again after it, the tree to push was never gated, and nothing is pushed (state=held; the next run reads
-# again).
+# After a rebase that moved the base (commits pushed during the run), the gate runs again (scripts/refresh/ncva-gate.sh:
+# the whole suite, then the volleyball Worker and its four checks) on the tree to be pushed: a pull request merged
+# meanwhile can add a tie that the new event file does not back (tests/domain/clubs/club-teams.test.ts). If the rebase
+# brought in a change to package.json or pnpm-lock.yaml, `pnpm install --frozen-lockfile` runs first (bounded by
+# INSTALL_TIMEOUT, default 10m), so the gate runs on the dependencies of the tree it tests; an install that fails holds
+# the push like a failed gate. The gate runs at most ONCE a run, so the step's worst case is one install and one gate:
+# if the base moves again after it, the tree to push was never gated, and nothing is pushed (state=held; the next run
+# reads again).
 #
 # A withdrawal is the one exception (a public flag that was on turned off: the refresh's STATE flag-off or withdrawn,
 # its files in WITHDRAWALS). What the NCVA withdraws must leave the site, but only the withdrawal itself is exempt from
@@ -32,9 +32,9 @@
 # event file as the run checked it out, so when a withdrawal's event file changed on the branch during the run (a
 # rebase that applied cleanly: a person's commit that hid another round, say), it is not laid over that change: nothing
 # is pushed (state=held; the next run reads again on top of the branch's file). A step of the rewrite that fails (a
-# checkout, a removal, a copy, a staging) holds the push the same way; nothing is amended unless every step succeeded
-# (the pull request's review). If the rebase dropped the run's commit because the branch already held the same
-# change, nothing is left to push: state=already.
+# checkout, a removal, a copy, a staging) holds the push the same way; nothing is amended unless every step succeeded.
+# If the rebase dropped the run's commit because the branch already held the same change, nothing is left to push:
+# state=already.
 #
 # Every log the gate prints is between `::stop-commands::<token>` and `::<token>::` (scripts/refresh/ncva-gate.sh).
 #
@@ -68,7 +68,8 @@ finish() { # <state> [exit code]
 # failed, and 2 when a withdrawal's event file differs between the base the run started on and the base it is now on:
 # the withdrawal alone was built from the event file as checked out, so laying it over a change made on the branch
 # during the run (a person's commit that hid another round, say) would undo that change. Every step is checked, each
-# withdrawal file is put in place whole (a copy beside it, renamed over it), and nothing is amended unless all succeeded.
+# withdrawal file is put in place whole (a copy beside it, renamed over it), and nothing is amended unless all
+# succeeded.
 withdraw_alone() {
   local f new
   for f in "${withdrawals[@]}"; do [ -s "$tmp/ncva-withdrawal/$(basename -- "$f")" ] || return 1; done

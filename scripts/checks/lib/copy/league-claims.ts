@@ -1,5 +1,5 @@
 /**
- * Claims no page and no view model may make about a league (DESIGN §22.5, §24.3). Each is a sourced fact the
+ * Claims no page and no view model may make about a league (DESIGN §22.5, §24.5). Each is a sourced fact the
  * copy must not contradict, not a style rule. Pure patterns and the sentence reading some of them need;
  * scripts/checks/assert-copy.ts applies them to the built pages, and says which page gets which.
  */
@@ -240,8 +240,8 @@ export const SEED_CLAIM =
 // schools, NOT the all-sports Sunset League (an Orange County league with other members:
 // research-cifss.md §2a; si.com's Sunset table even carries a Los Alamitos 0-0 phantom), and no SoCal
 // league publishes the rules this site orders its tables by (orderScope 'site'). The non-CCS ban on
-// "at-large" / "automatic qualifier" (scripts/checks/lib/copy/check-league-pages.ts forbidCcs) and SEED_CLAIM also cover
-// the SoCal pages: assert-copy applies them by postseason kind.
+// "at-large" / "automatic qualifier" (scripts/checks/lib/copy/check-league-pages.ts forbidCcs) and SEED_CLAIM also
+// cover the SoCal pages: assert-copy applies them by postseason kind.
 
 /**
  * "Sunset League", which names the all-sports league, said where it is not set apart from it: the

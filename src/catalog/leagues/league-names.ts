@@ -1,6 +1,6 @@
 /**
- * What a league and a division are called, by where the name stands: a heading, a control's target, a sentence about the
- * sport. A division of a single-division league is never named: `divisionHeading` is the one place that decides so.
+ * What a league and a division are called, by where the name stands: a heading, a control's target, a sentence about
+ * the sport. A division of a single-division league is never named: `divisionHeading` is the one place that decides so.
  */
 
 import type { DivisionId, LeagueId } from '../../model/ids';

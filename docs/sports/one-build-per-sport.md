@@ -37,12 +37,16 @@ have is a 404 there, and nothing links to it.
 | File | What it holds |
 |---|---|
 | `shape.ts` | Types only. `Sport` holds what all programs of a sport share: words, source identifiers, rating constants, stat lines. `SportSeason` holds one program's season and the MaxPreps ids it is read by. |
-| `field-hockey.ts` | `FIELD_HOCKEY` and `FIELD_HOCKEY_GIRLS_SEASON`. Every value moved here unchanged from the literal it replaced, keeping its citation. |
+| `field-hockey.ts` | `FIELD_HOCKEY` and `FIELD_HOCKEY_GIRLS_SEASON`. Every value has its citation beside it. |
 | `soccer.ts`, `basketball.ts`, `volleyball.ts` | Each later sport's `Sport` and its SCVAL season (`SOCCER` and `SOCCER_GIRLS_SEASON`, and so on), in the same shape as field hockey's. |
 | `val-soccer.ts` | The VAL's middle school season. It reuses `SOCCER`; what differs is the season, which is read from the league's own site. |
 | `league-site.ts` | The URL of a level's schedule page on a league's own TeamSideline site, shared by the pipeline and the About page. |
 | `sites.ts` | The five sport sites and their production origins, for the links from one site to the others. |
-| `current.ts` | `SPORT_ID`, `SPORT` and `SPORT_SEASON`, the build's one switch point; `bySport`, the way every per-sport choice is made; `SPORT_FEATURES`, the pages a sport has beyond every build's (`HAS_RECRUITING`, `HAS_CLUB_CALENDAR`, `HAS_FESTIVAL`, `HAS_CLUB_HUB`); `SPORT_HOME`, what `/` is (`'scores'`, or volleyball's `'club-season'` from December 2026 to its August rollover), which `src/catalog/sports/home.ts` spells out for every server module (DESIGN §40); `DATA_DIR` (`data/<sport>`); and the derived words `GENDER_NAME` ('Girls'), `PROGRAM_WORDS` ('girls varsity') and `SPORT_AUDIENCE` ('girls varsity field hockey'). |
+| `current.ts` | `SPORT_ID`, `SPORT` and `SPORT_SEASON`, the build's one switch point; `bySport`, the way every per-sport choice is made; `DATA_DIR` (`data/<sport>`); and the derived words `GENDER_NAME` ('Girls'), `PROGRAM_WORDS` ('girls varsity') and `SPORT_AUDIENCE` ('girls varsity field hockey'). |
+| `features.ts` | `SPORT_FEATURES`, the pages a sport has beyond every build's (`HAS_RECRUITING`, `HAS_CLUB_CALENDAR`, `HAS_FESTIVAL`, `HAS_CLUB_HUB`). |
+| `home-switch.ts`, `home.ts` | `SPORT_HOME`, what `/` is (`'scores'`, or volleyball's `'club-season'` from December 2026 to its August rollover), and what follows from it for every server module (DESIGN §40). |
+| `current-season.ts`, `all-seasons.ts` | What is computed from a season object: the build's own labels, ids and addresses, and the file names of any sport's season. |
+| `deciders.ts` | How the build's sport settles a level game, for client modules, which may not load a sport's definition. |
 
 **Choosing among sports.** A value that differs by sport is `bySport({ 'field-hockey': …, soccer: …, basketball: …,
 volleyball: … })`. The record must name every `SportId`, so adding a sport to `SPORT_IDS` is a type error at each
@@ -63,15 +67,13 @@ file, and every module that imports a field hockey data file chooses on the lite
 holds only those folders and the files kept by person across sports (`data/players.json`,
 `data/player-identity.json`, `data/player-accounts.json`, `data/commitments.json`).
 
-`shape.ts`, `field-hockey.ts` and `current.ts` are leaves, importing nothing but each other and the other sports'
-definitions. They are on the client-safe allowlist in
-`tests/architecture/client-boundary.test.ts`, but `current.ts` cannot be reached from a client module in practice: it imports
-the other sports' definitions, which are not on the list, so a client module gets a per-build fact as a prop (NavLink's
-and MoreMenu's `exact`, 2026-12-06). `src/catalog/sports/current-season.ts` derives its constants from the switch, keeping
+The definitions import nothing but each other, and `current.ts` imports all of them. So no client module may import
+`current.ts` (`tests/architecture/client-boundary.test.ts` allows only `shape.ts`, which is types): it gets a fact of the
+build as a prop, as NavLink's and MoreMenu's `exact` is. `src/catalog/sports/current-season.ts` derives its constants from the switch, keeping
 their names and values. So do:
 
-- the fetchers: `src/catalog/teams/teams.ts`, `src/catalog/leagues/leagues.ts`, and in `src/ingest/sources/` the files `sblive.ts`,
-  `cifss.ts`, `ccs.ts`, `vnn-ics.ts` and `http.ts`
+- the fetchers: `src/catalog/teams/teams.ts`, `src/catalog/leagues/leagues.ts`, and in `src/ingest/sources/` the readers
+  of SBLive, the two sections' sites and the VNN calendars, and the HTTP client
 - `scripts/season/fetch-prior-season.ts`
 - the rating constants: `src/domain/ratings/ratings.ts` and `adjusted-scoring.ts`
 - the player-stat lines: `src/domain/players/player-stats-schema.ts` and `note-stats.ts`
@@ -93,8 +95,8 @@ byte-identical to the build before the seam.
 - **The domain types.** These are in `src/model/`: ids, `Team`, `Game` and its sides, status,
   provenance and venue, `Standing`, `TiebreakInfo`, the health and cross-check rows.
 - **The engines.**
-  - The standings accumulation and stage interpreter in `src/domain/standings/engine.ts`. A league's points rule is
-    already config (`LeagueRules.points`).
+  - The standings in `src/domain/standings/`: records, stages and tiebreaks. A league's points rule is already config
+    (`LeagueRules.points`).
   - The season-phase and window logic.
   - The least-squares rating fit in `src/domain/ratings/ratings.ts`. Its model is generic; only its constants
     are tuned to field hockey.
@@ -182,8 +184,8 @@ that plays several sports is still one seed per sport (2).
      instances under `src/catalog/sports/field-hockey/`.
    - Split `SectionConfig` into a generic section and a per-sport overlay.
    - Rename `holdsFieldHockeyChampionship`. Done as `holdsChampionship`, without a `schemaVersion` bump: a file
-     under the old name is renamed on load (`renameChampionshipFlag`, `src/domain/snapshot/snapshot-migrate.ts`), and
-     each sport's next refresh writes the new one.
+     under the old name is renamed on load (`renameChampionshipFlag`,
+     `src/domain/snapshot/migrations/championship-flag.ts`), and each sport's next refresh writes the new one.
 4. **Per-sport data.**
    - Put each new sport's files under `data/<sport>/` behind a static import map
      (planned as `bundled.ts` in a folder of the sport), because a Worker has no filesystem.
@@ -223,7 +225,8 @@ volleyball page to its own sport's words.
   copy and the pipeline output: fix the engine, never the golden.
 - `tests/architecture/client-boundary.test.ts` and `tests/architecture/build-only-boundary.test.ts`. A sport module a client
   can reach must stay a leaf.
-- `tests/architecture/legacy-imports.test.ts`. No deleted `src/catalog/sports/current-season` name may come back.
+- `tests/architecture/id-literals.test.ts`. The pages take league and division ids from the config, and link a game
+  through `gameHref`.
 - `tests/architecture/sport-choices.test.ts`. Every choice among sports names every sport ("Choosing among sports" above).
 - `tests/ingest/sources/maxpreps/requests.test.ts` and the si.com corpus fixtures, which hold exact URLs.
 - `pnpm assert:prerender`, `assert:budgets` and `assert:copy` on the built site.

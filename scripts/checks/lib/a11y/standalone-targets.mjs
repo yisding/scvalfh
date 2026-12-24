@@ -1,8 +1,8 @@
 /**
  * The half of WCAG 2.5.8 axe does not report: a STANDALONE action link that is less than 24px tall. axe exempts a small
  * target whenever a 24px circle on it clears its neighbours, which a lone link in its own paragraph always does. The
- * standard exempts a target "in a sentence or ... constrained by the line-height of non-target text", which a link that is
- * the only thing in its block is not. app/globals.css states the rule; `.sx-action` is how a link meets it.
+ * standard exempts a target "in a sentence or ... constrained by the line-height of non-target text", which a link that
+ * is the only thing in its block is not. app/globals.css states the rule; `.sx-action` is how a link meets it.
  *
  * "Standalone" is read off the rendered page: the nearest block ancestor is cloned, the interactive elements and the
  * visually hidden text removed, and nothing readable is left. Decorative text stays, so names joined by `aria-hidden`

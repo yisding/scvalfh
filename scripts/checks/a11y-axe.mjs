@@ -1,13 +1,14 @@
 /**
  * DESIGN §10.9(a): axe-core over one page of every route family, in both themes and at both widths, against
- * the real production build. Exits 1 on a serious or critical violation, an undersized standalone target or a failed probe.
+ * the real production build. Exits 1 on a serious or critical violation, an undersized standalone target or a failed
+ * probe.
  *
  *   pnpm build && pnpm exec next start -p 3117 &
  *   NODE_PATH=/tmp/axe/node_modules node scripts/checks/a11y-axe.mjs   # SCVAL_BASE_URL names another server
  *
- * axe-core and playwright are installed apart from this repository (without them it exits 2 and prints how). .env.example
- * lists the variables that shorten or point the run. Another sport's build (SCVAL_SPORT, as the build was made) skips
- * the pin, region and SoCal runs, which are field hockey's.
+ * axe-core and playwright are installed apart from this repository (without them it exits 2 and prints how).
+ * .env.example lists the variables that shorten or point the run. Another sport's build (SCVAL_SPORT, as the build was
+ * made) skips the pin, region and SoCal runs, which are field hockey's.
  *
  * Not covered: §10.9(b) grayscale and (c) forced colors, which a machine cannot judge. Token contrast is held by
  * tests/site/ui/contrast.test.ts, and "never 0-0" by tests/site/shared/games/rendered-never-00.test.ts.

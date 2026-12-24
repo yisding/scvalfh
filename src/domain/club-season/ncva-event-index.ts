@@ -1,5 +1,6 @@
 /**
- * The lookups a page needs of one NCVA event file, by id: one pass over the file.
+ * An NCVA event file's rows by id, for the tests that walk one (tests/data/ncva-file.test.ts). The pages read the file
+ * through ./league-index.ts, which also gives each row its address and holds back what is not public.
  */
 
 import type {
@@ -15,7 +16,7 @@ import type {
   NcvaTeamRow,
 } from './ncva-event-schema';
 
-/** The lookups a page needs, by id (team rows by row id): one pass over a file. */
+/** Each table by id, team rows by row id. */
 export interface NcvaEventIndex {
   ageGroup: ReadonlyMap<number, NcvaAgeGroup>;
   round: ReadonlyMap<number, NcvaRound>;

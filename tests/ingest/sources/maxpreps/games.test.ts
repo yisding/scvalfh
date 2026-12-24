@@ -21,7 +21,7 @@ const result = normalizeGames(rows, { fetchedAt: '2026-09-29T15:00:00.000Z' });
 const { games } = result;
 const byId = new Map(games.map((g) => [g.contestId, g]));
 
-describe('normalize: dedupe and drops (DATA-SOURCES §5.1-2)', () => {
+describe('normalize: dedupe and drops (DATA-SOURCES §5.1)', () => {
   it('reads all 293 team rows from the 15 captured feeds', () => {
     expect(rows.length).toBe(293);
   });
@@ -222,7 +222,7 @@ describe('normalize: details', () => {
   });
 });
 
-// ---------------------------------------------------------------- DATA-SOURCES §5.1 (multi-league corpus)
+// ---------------------------------------------------------------- the multi-league corpus
 
 const CORPUS_SCHEDULES = path.join(corpusDir('all-2026-10-02'), 'maxpreps', 'schedule');
 const FETCHED_AT = '2026-10-02T15:00:00.000Z';
@@ -472,7 +472,9 @@ describe('normalize: a level final in a 1 v 1 league (EAL)', () => {
     expect(g.provenance.resultConflict).toMatch(/^MaxPreps marks Chico W and Tamalpais L on a 1-1 score\.$/);
   });
 
-  // The 'SO' rule is keyed on the SECTION (SectionConfig.shootout), not one shared league (docs/LEAGUE-RULES.md, "How a game's result is read"): the San Diego Section's shootout covers its three conferences, the Southern Section has no rule.
+  // The 'SO' rule is keyed on the SECTION (SectionConfig.shootout), not one shared league (docs/LEAGUE-RULES.md, "How a
+  // game's result is read"): the San Diego Section's shootout covers its three conferences, the Southern Section has no
+  // rule.
   it('reads a San Diego cross-conference 0-0 flagged W/L as a shootout win (Clairemont–Eastlake, Sep 1)', () => {
     // City Eastern v Metro Mesa: two conferences, one section whose rule ends a level game with a shootout.
     const id = 'eeeeeeee-0000-4000-8000-0000000000a1';

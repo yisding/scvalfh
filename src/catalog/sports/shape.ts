@@ -1,5 +1,5 @@
 /**
- * The sport seam (docs/MULTI-SPORT.md): what a sport is to this site, apart from its leagues.
+ * The sport seam (docs/sports/one-build-per-sport.md): what a sport is to this site, apart from its leagues.
  *
  * Two records, because a sport's rules are shared by its programs while MaxPreps keys every fact it
  * serves by one gender's season:
@@ -10,10 +10,11 @@
  *    read from first and that source's ids for it (MaxPreps' season ids, or a league site's pages).
  *
  * Everything league-shaped (divisions, tiebreak chains, berths, postseason ladders, official sources,
- * data-quality lists) stays in src/catalog/leagues/config/ and the team registries in src/catalog/teams/registry/: those are a
- * sport's facts too, but they are many per sport and keep their own files.
+ * data-quality lists) stays in src/catalog/leagues/config/ and the team registries in src/catalog/teams/registry/:
+ * those are a sport's facts too, but they are many per sport and keep their own files.
  *
- * Types only: no runtime import, so every client module may reach this file (tests/ui/client-boundary).
+ * Types only: no runtime import, so every client module may reach this file
+ * (tests/architecture/client-boundary.test.ts).
  */
 
 /** A sport's program: the girls' or the boys'. */
@@ -53,7 +54,7 @@ export interface SportRatings {
 /**
  * How the sport scores, and the words for it: what a team scores (a goal, a point), whether a game may end
  * level, and the labels of the for / against / difference columns. The stored keys stay `gf`, `ga` and `gd`
- * in every sport (docs/sports/one-build-per-sport.md); only what a reader sees changes.
+ * in every sport; only what a reader sees changes.
  */
 export interface SportScoring {
   /** Whether a game may end level. false (basketball): overtime is played until one team leads, so a record is W-L. */
@@ -68,9 +69,9 @@ export interface SportScoring {
   readonly overtime: 'sudden-victory' | 'two-halves' | 'until-decided' | 'none';
   /**
    * What breaks a level score in a game that must have a winner (a playoff game), where no section rule names
-   * it: its words, in one of the two shapes src/catalog/leagues/shootout-phrases.ts `shootoutPhrases` reads ('a shootout', 'penalty
-   * kicks'), and the chip tag of a win by it ('SO', 'PK'). null where nothing does (basketball). src/catalog/sports/deciders.ts
-   * mirrors these as SPORT_TIEBREAK_WORDS and SPORT_TIEBREAK_TAG.
+   * it: its words, in one of the two shapes src/catalog/leagues/shootout-phrases.ts `shootoutPhrases` reads ('a
+   * shootout', 'penalty kicks'), and the chip tag of a win by it ('SO', 'PK'). null where nothing does (basketball).
+   * src/catalog/sports/deciders.ts mirrors these as SPORT_TIEBREAK_WORDS and SPORT_TIEBREAK_TAG.
    */
   readonly tiebreak: { readonly words: string; readonly tag: string } | null;
   /** What a team scores, singular and plural: 'goal' / 'goals', 'point' / 'points', 'set' / 'sets'. */
@@ -160,8 +161,9 @@ export interface Sport {
  * Where a season's games, scores and the league's own table are read first: the source the pipeline's first stage
  * builds its game list from (src/ingest/pipeline/primary.ts). Every other source is read against what this one lists.
  *  - 'maxpreps': MaxPreps' team schedules and league tables (every high school build).
- *  - 'teamsideline': the league's own TeamSideline site, one schedule page a level (src/ingest/sources/teamsideline/page.ts), for
- *    a league MaxPreps does not carry (the Valley Athletic League's middle schools).
+ *  - 'teamsideline': the league's own TeamSideline site, one schedule page a level
+ *    (src/ingest/sources/teamsideline/page.ts), for a league MaxPreps does not carry (the Valley Athletic League's
+ *    middle schools).
  */
 export type PrimarySourceId = 'maxpreps' | 'teamsideline';
 
@@ -181,15 +183,16 @@ interface SportSeasonBase {
   readonly term: SportTerm;
   /**
    * The finished season the site's archive holds, as a school year ('2025-26'): the last part of the archive's
-   * address (/history/2025-26) and of its two files' names (src/catalog/sports/all-seasons.ts `seasonFileNames`). Written here
-   * rather than computed from `year`, so a season can roll before its archive is rebuilt for the one just ended.
+   * address (/history/2025-26) and of its two files' names (src/catalog/sports/all-seasons.ts `seasonFileNames`).
+   * Written here rather than computed from `year`, so a season can roll before its archive is rebuilt for the one just
+   * ended.
    */
   readonly archive: string;
 }
 
 /**
- * One program's season, read from MaxPreps. Every id here is read from a live MaxPreps response (DATA-SOURCES §1.1h, §5.1)
- * and re-checked by scripts/season/discover-season.ts: the stored values are what MaxPreps serves, not derived.
+ * One program's season, read from MaxPreps. Every id here is read from a live MaxPreps response (DATA-SOURCES §1.1h,
+ * §5.1) and re-checked by scripts/season/discover-season.ts: the stored values are what MaxPreps serves, not derived.
  */
 export interface MaxprepsSportSeason extends SportSeasonBase {
   readonly primary: 'maxpreps';
@@ -209,8 +212,8 @@ export interface MaxprepsSportSeason extends SportSeasonBase {
   /** The JV season of the same sport and gender (scripts/refresh/fetch-jv.ts). */
   readonly jvSportSeasonId: string;
   /**
-   * The freshman season of the same sport and gender (`scripts/refresh/fetch-jv.ts --level freshman`), or null where the site
-   * does not cover the freshman level (the fall sports, until their 2027 season: owner decision, 2026-11-25).
+   * The freshman season of the same sport and gender (`scripts/refresh/fetch-jv.ts --level freshman`), or null where
+   * the site does not cover the freshman level (the fall sports, until their 2027 season).
    */
   readonly freshmanSportSeasonId: string | null;
   /** MaxPreps' CCS tournament page, its path under maxpreps.com; null until MaxPreps creates it. */
@@ -226,8 +229,8 @@ export interface TeamsidelineLevelPage {
 }
 
 /**
- * One program's season, read from the league's own TeamSideline site (src/ingest/sources/teamsideline/page.ts). The pages'
- * ids are read from the league site's own links; the run checks each page's heading and level against these, as
+ * One program's season, read from the league's own TeamSideline site (src/ingest/sources/teamsideline/page.ts). The
+ * pages' ids are read from the league site's own links; the run checks each page's heading and level against these, as
  * the MaxPreps bootstrap checks the season ids, and reads nothing from a page that does not match.
  */
 export interface TeamsidelineSportSeason extends SportSeasonBase {

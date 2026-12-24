@@ -39,7 +39,8 @@ export function makeFamilyChecker(
 
   /**
    * The family's members among the pages directly inside `<family>/`: every one but a fixed page living in the same
-   * folder (another sport's build writes a fixed page as a 404 page there too), unless the family expects that name itself (history/2025-26).
+   * folder (another sport's build writes a fixed page as a 404 page there too), unless the family expects that name
+   * itself (history/2025-26).
    */
   function membersOf(family: string, expected: readonly string[]): string[] {
     return pagesIn(family).filter((x) => expected.includes(x) || !(ALL_FIXED_PAGES as readonly string[]).includes(`${family}/${x}`));
@@ -83,9 +84,9 @@ export function makeFamilyChecker(
     // clubs pages take the root one), so no parity check either.
     family('clubs', expected.clubSlugs, { og: false });
     // The tournaments (DESIGN §57, §58), all on the root OG card: nested families, checked by full path. An edition's
-    // `schedule` and `clubs` are no division's slug (FESTIVAL_RESERVED_SLUGS; tests/store/tournaments/tournaments-archive.test.ts for an
-    // archived edition's), so `…/<edition>/<page>` holds them and the divisions alone, live and archived, and
-    // `clubs/<club>` and `teams/<team>` are one level deeper.
+    // `schedule` and `clubs` are no division's slug (FESTIVAL_RESERVED_SLUGS;
+    // tests/store/tournaments/tournaments-archive.test.ts for an archived edition's), so `…/<edition>/<page>` holds
+    // them and the divisions alone, live and archived, and `clubs/<club>` and `teams/<team>` are one level deeper.
     nested('tournament series', /^tournaments\/[^/]+$/, expected.tournamentSeries);
     nested('tournament editions', /^tournaments\/[^/]+\/[^/]+$/, expected.tournamentEditions);
     nested('tournament pages', /^tournaments\/[^/]+\/[^/]+\/[^/]+$/, expected.tournamentPages);
@@ -94,7 +95,8 @@ export function makeFamilyChecker(
     // National clubs (DESIGN §59), on the root OG card: one page per club.
     family('national-clubs', expected.nationalClubs, { og: false });
     // The NCVA league's pages (DESIGN §41), all on the root OG card: nested families, checked by full path.
-    // `day` is no event's key (src/domain/club-season/ncva-events.ts), so `club-season/<season>/day/<date>` is the day pages' alone.
+    // `day` is no event's key (src/domain/club-season/ncva-events.ts), so `club-season/<season>/day/<date>` is the day
+    // pages' alone.
     nested('club-season age groups', /^club-season\/[^/]+\/(?!day\/)[^/]+\/[^/]+$/, expected.leagueAgeGroups);
     nested('club-season days', /^club-season\/[^/]+\/day\/[^/]+$/, expected.leagueDays);
     nested('club-season rounds', /^club-season\/[^/]+\/[^/]+\/[^/]+\/[^/]+$/, expected.leagueRounds);

@@ -6,8 +6,8 @@
  *
  * The block below the imports has the template, the games and how a game joins its card. The only words this module
  * writes are a not-yet-known place ("Winner of 8 v 9", "Winner of the play-in"). Places print as bare numerals; the
- * word "seed" is banned on San Diego surfaces (scripts/checks/lib/copy/league-claims.ts SEED_CLAIM), and no champion is named
- * here (DESIGN §24.5). Rendering is src/site/shared/brackets/'s.
+ * word "seed" is banned on San Diego surfaces (scripts/checks/lib/copy/league-claims.ts SEED_CLAIM), and no champion is
+ * named here (DESIGN §24.5). Rendering is src/site/shared/brackets/'s.
  */
 
 import { getTeamBySlug } from '../../catalog/teams/teams';
@@ -27,9 +27,8 @@ import type { SdsBracketsDivision, SdsBracketsFile, SdsDivisionId } from './sds-
  *   - Then the top two quarterfinals' winners meet in one semifinal and the bottom two in the other.
  * A team that skips a round reaches its next card from the template, never from a MaxPreps row.
  *
- * The games: MaxPreps' rows, and since 2026-11-06 the games MaxPreps lacks or has no score for, from the Section's
- * own bracket sheet (src/ingest/crosscheck/sds-sheet-results.ts, in the pipeline), which are ordinary snapshot games
- * here.
+ * The games: MaxPreps' rows, and the games MaxPreps lacks or has no score for, from the Section's own bracket sheet
+ * (src/ingest/crosscheck/sds-sheet-results.ts, in the pipeline), which are ordinary snapshot games here.
  *
  * The join: a card takes the `section-playoffs`-tagged game between the two teams that can stand in its
  * places, dated from the day before its round to the day before the next round (the Section moves single

@@ -2,7 +2,7 @@
  * The Zod contract for data/players.json: the player registry, one record per person across every
  * sport and season this repository holds.
  *
- * Internal data. No page reads it and no module under app/ or components/ may import it
+ * Internal data. No page reads it and no module under app/ or src/site/ may import it
  * (tests/architecture/registry-internal.test.ts holds that): it is read by scripts and tests through
  * src/ingest/player-registry/registry-file.ts, from disk.
  *
@@ -181,8 +181,8 @@ export const StintSchema = z
  *   maxpreps-career  MaxPreps' career id (the `?careerid=` key; `careerProfileId` is the same
  *                    record's GUID, known once a roster page has listed the player)
  *   name             a name on one team's lists in one sport, for a player no MaxPreps career has
- *                    been tied to. `name` is the comparison key (build/name-rules.ts
- *                    nameKey), not a spelling.
+ *                    been tied to. `name` is the comparison key
+ *                    (src/domain/names/name-compare.ts nameKey), not a spelling.
  *   club-roster      a name on one club's league rosters in one sport, for a person on no school's
  *                    list (src/ingest/player-registry/club-people.ts): `club` is the club's record, `name` the
  *                    comparison key. `roster` is the one league roster the name is on, given only
@@ -418,6 +418,12 @@ export function countPlayers(players: readonly Player[], review: number): Player
 }
 
 /**
+ * Why a person decided what they did. `pnpm build-players --drafts` writes answers whose basis
+ * starts "DRAFT": one is refused here until a person has checked it and rewritten it.
+ */
+const basis = text.refine((b) => !/^\s*DRAFT\b/.test(b), 'a draft basis: check the evidence, then rewrite it without "DRAFT"');
+
+/**
  * data/player-identity.json: what a person has decided about who is who. Curated, never guessed:
  * every entry says why.
  *
@@ -442,12 +448,6 @@ export function countPlayers(players: readonly Player[], review: number): Player
  *              no one new and joins nothing: a row spelled with a previous name is tied to her by
  *              `sameAs`.
  */
-/**
- * Why a person decided what they did. `pnpm build-players --drafts` writes answers whose basis
- * starts "DRAFT": one is refused here until a person has checked it and rewritten it.
- */
-const basis = text.refine((b) => !/^\s*DRAFT\b/.test(b), 'a draft basis: check the evidence, then rewrite it without "DRAFT"');
-
 export const PlayerIdentitySchema = z
   .object({
     notes: z.array(text),

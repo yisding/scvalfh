@@ -1,12 +1,16 @@
 /**
- * The past-results editions checked as a set: the joins one file's schema (src/domain/tournaments/past-results-schema.ts)
- * cannot see. Every team's `club` and each of a joint squad's `joint` clubs is a club of the site, every `calendarId` and
- * `next.calendarId` an event of the club calendar, and every id is unique.
+ * The past-results editions checked as a set: the joins one file's schema
+ * (src/domain/tournaments/past-results-schema.ts) cannot see. Every team's `club` and each of a joint squad's `joint`
+ * clubs is a club of the site, every `calendarId` and `next.calendarId` an event of the club calendar, and every id is
+ * unique.
  */
 
 import type { PastEdition } from './past-results-schema';
 
-/** What an edition's joins are checked against: the clubs of data/field-hockey/clubs.json and the events of club-events.json. */
+/**
+ * What an edition's joins are checked against: the clubs of data/field-hockey/clubs.json and the events of
+ * club-events.json.
+ */
 export interface PastJoins {
   hasClub: (slug: string) => boolean;
   hasCalendarEvent: (id: string) => boolean;

@@ -214,7 +214,7 @@ post of the game, `reported`). The Open final, Bishop's v Canyon Hills, carries 
 (2026-11-15) was withdrawn on 2026-11-16 as wrong, and the game is MaxPreps' alone.
 
 **Overtime.** An overtime record the rule cannot give is shown without its overtime tag and explained on the
-game page (`overtimeDoubtOf`, `src/site/shared/games/describe-game.ts`). That applies to a regular-season game between
+game page (`overtimeDoubtOf`, `src/site/shared/games/how-decided.ts`). That applies to a regular-season game between
 two teams of a section that plays one sudden-victory period and then a shootout: more than one period recorded
 (Pleasant Valley 1, Chico 0, Sep 2: three), or one period and more than a goal between the sides (Corning 2,
 Bella Vista 0, Oct 5). Either may be a shootout win stored as goals. Everywhere else MaxPreps' count stands. A
@@ -936,7 +936,8 @@ it was published.
 ### SCVAL
 
 Per the **SCVAL Field Hockey By-Laws 2026-27, Article VI** (verified copy in
-`docs/BYLAWS-2026-27.md`; implementation in `src/domain/standings/engine.ts`):
+`docs/BYLAWS-2026-27.md`; the table is built in `src/domain/standings/engine.ts` and its ties broken in `tiebreak.ts`
+beside it):
 
 - **§1** — double round robin; only games between two members of the *same* division count
   toward the division record.

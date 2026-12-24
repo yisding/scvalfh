@@ -1,4 +1,4 @@
-/** The Pacific Coast Athletic League (CCS): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/** The Pacific Coast Athletic League (CCS): its LeagueConfig. docs/LEAGUE-RULES.md, "PCAL", has its rules in words. */
 
 import type { LeagueConfig } from '../shape';
 import { officialSchedulePath } from '../../../sports/all-seasons';
@@ -52,12 +52,15 @@ export const PCAL: LeagueConfig = {
     classification: 'official-fixtures', excludeContestTypes: [2, 4], postseasonFrom: null, leagueGameOverrides: [],
     matcher: 'two-phase',
     tiebreaks: {
-      // §23.3 applies only "for an Automatic Qualifier berth": a tie whose points bucket starts at 3rd or lower is left level.
+      // §23.3 applies only "for an Automatic Qualifier berth": a tie whose points bucket starts at 3rd or lower is left
+      // level.
       default: ['no-rule'],
       byBucketStart: {
-        // co-/tri-champions (§23.3.1, §23.3.2): three-way H2H, then two-way H2H (partition-restart), then vs lower-placed
+        // co-/tri-champions (§23.3.1, §23.3.2): three-way H2H, then two-way H2H (partition-restart), then vs
+        // lower-placed
         1: ['head-to-head', 'record-vs-lower-placed', 'ccs-points'],
-        // tie for 2nd (§23.3.3): H2H (multi-team per §23.3.2 a-b), vs higher-placed from the champion down, vs lower-placed
+        // tie for 2nd (§23.3.3): H2H (multi-team per §23.3.2 a-b), vs higher-placed from the champion down, vs
+        // lower-placed
         2: ['head-to-head', 'record-vs-higher-placed', 'record-vs-lower-placed', 'ccs-points'],
       },
     },

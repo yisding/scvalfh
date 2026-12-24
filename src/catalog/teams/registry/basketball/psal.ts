@@ -1,6 +1,6 @@
 /**
  * The twenty-three PSAL boys basketball seeds, 2026-27 (the basketball build's registry: src/catalog/teams/teams.ts,
- * `SCVAL_SPORT=basketball`). Added with the PCAL at the owner's request (2026-11-25).
+ * `SCVAL_SPORT=basketball`).
  *
  * Division membership is the PSAL's own: "PSAL Boys Basketball 2026-27", the Google Sheet linked from the league's
  * Governance page (read 2026-11-25; src/catalog/leagues/config/basketball/psal.ts names it):
@@ -11,10 +11,10 @@
  * MaxPreps' "Private School" boys basketball tables do not all follow the league's alignment; the league config
  * records each difference.
  *
- * A school the soccer registry holds (src/catalog/teams/registry/soccer/psal.ts) is the same record of src/catalog/schools/table on its
- * basketball page. The others were added for basketball: id, name, mascot, city, acronym and colors from each team's
- * own row of MaxPreps' boys basketball schedule payloads, the MaxPreps path that row's `teamCanonicalUrl`, read
- * 2026-11-25.
+ * A school the soccer registry holds (src/catalog/teams/registry/soccer/psal.ts) is the same record of
+ * src/catalog/schools/table on its basketball page. The others were added for basketball: id, name, mascot, city,
+ * acronym and colors from each team's own row of MaxPreps' boys basketball schedule payloads, the MaxPreps path that
+ * row's `teamCanonicalUrl`, read 2026-11-25.
  *
  * si.com: each school's boys basketball team (team id, the `<id>-<slug>` of its games page and the school id in
  * `team.school`), read 2026-11-25 from each team's own games page, found through si.com's team search by name and

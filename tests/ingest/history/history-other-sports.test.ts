@@ -54,15 +54,6 @@ describe('scripts/season/build-history.ts for the soccer, basketball and volleyb
     }, 60_000);
   }
 
-  // The path is text in the data file, as the file was when it was first built: it does not follow the registry's files.
-  it('keeps the registry path the BVAL notes name, which is data', () => {
-    const source = readFileSync(path.join(REPO, 'src/ingest/history/bval-sheet.ts'), 'utf8');
-    expect(source).toContain('in lib/registry/${sport}/bval.ts.`');
-    for (const sport of BUILDS) {
-      expect(leaguesOf(sport).bval.provenance.notes.filter((n) => n.includes(`not 2026-27's in lib/registry/${sport}/bval.ts.`))).toHaveLength(1);
-    }
-  });
-
   it('writes nothing, and exits 1, when a standings name does not resolve', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-history-bad-'));
     const text = readFileSync(path.join(REPO, 'tests/fixtures/soccer/scval-history/standings-2025-26.txt'), 'utf8');

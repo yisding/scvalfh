@@ -6,23 +6,6 @@
  * The feed's own words are kept verbatim (team names, division names, the placement slots' "Pool T 3rd Place"
  * labels); nothing here calls a game a final or a championship. Times: `start` is the venue's wall clock (the feed's
  * naive `S`, Eastern), `startUtc` the same instant in UTC, and `utcOffset` ties the two together.
- *
- * Invariants (one file-level `superRefine`, every failure a named issue with a path):
- *   1. field ids and numbers, division keys and slugs, pool ids, team ids and slugs and game keys are unique; a game
- *      number is unique within its division
- *   2. no division slug is one of the static routes beside /festival/[division] (FESTIVAL_RESERVED_SLUGS)
- *   3. every divisionKey, poolId, teamId and fieldId a record names resolves, within the right division
- *   4. a pool's teamIds are exactly the teams whose poolId is that pool
- *   5. a game's startUtc is its start at utcOffset, and its day is inside the tournament's dates
- *   6. a pool game names its pool and two teams of it, and has no source; a placement game has no pool, a layout, and
- *      on each side exactly one of: a source (a pool of its division and a place that pool has); a `from` (another
- *      placement game of its division, by number: the Winter Escape's "Bracket Winner B1"); or `labelOnly`, a side its
- *      `label` alone describes (the Winter Escape U10's "U12 5th Place", a place in another division); a crossover
- *      game (Shooting
- *      Star's: two teams of different pools of one division, played in the pool stage and counted in neither table)
- *      has no pool, no source and no layout, and names two teams of different pools
- *   7. score is null exactly when the status is 'scheduled'
- *   8. games are in (startUtc, field number, key) order
  */
 
 import { z } from 'zod';
@@ -50,7 +33,10 @@ const utcTime = z
 
 export const FestivalVenueSchema = z.object({
   name: text,
-  /** Absent for an NITQ site whose venue no source gives beyond its name and town (src/domain/tournaments/nitq-season.ts). */
+  /**
+   * Absent for an NITQ site whose venue no source gives beyond its name and town
+   * (src/domain/tournaments/nitq-season.ts).
+   */
   address: text.optional(),
   city: text,
   state: text,
@@ -98,7 +84,7 @@ export const FestivalPoolSchema = z.object({ id: text, name: text, teamIds: z.ar
 export const FestivalDivisionSchema = z.object({
   /** TourneyMachine's integer division id (1, 3, 5, 9, 14, 16, 22, 29). */
   key: int,
-  /** 'u14-11v11' (src/ingest/sources/tourneymachine/feed-event.ts divisionLabels). */
+  /** 'u14-11v11' (src/ingest/sources/tourneymachine/divisions.ts divisionLabels). */
   slug: slugId,
   /** The feed's name: 'U-19 Girls 11v11'. */
   name: text,
@@ -180,7 +166,9 @@ export const FestivalGameSchema = z.object({
   score: z.tuple([count, count]).nullable(),
   status: z.enum(['scheduled', 'live', 'final']),
   exhibition: z.boolean(),
-  /** A placement game's place in TourneyMachine's bracket drawing: column left to right, row top to bottom (0-based). */
+  /**
+   * A placement game's place in TourneyMachine's bracket drawing: column left to right, row top to bottom (0-based).
+   */
   layout: z.object({ column: int.min(0), row: int.min(0) }).nullable(),
 });
 
@@ -218,7 +206,23 @@ export function localToUtc(start: string, offset: string): string {
   return new Date(`${start}${offset}`).toISOString().replace('.000Z', 'Z');
 }
 
-/** Invariants 1-8: what one field cannot see. */
+/**
+ * What the file must hold beyond its shape. Every failure is an issue with a path:
+ *   1. field ids and numbers, division keys and slugs, pool ids, team ids and slugs and game keys are unique; a game
+ *      number is unique within its division
+ *   2. no division slug is one of the static routes beside /festival/[division] (FESTIVAL_RESERVED_SLUGS)
+ *   3. every divisionKey, poolId, teamId and fieldId a record names resolves, within the right division
+ *   4. a pool's teamIds are exactly the teams whose poolId is that pool
+ *   5. a game's startUtc is its start at utcOffset, and its day is inside the tournament's dates
+ *   6. a pool game names its pool and two teams of it, and has no source; a placement game has no pool, a layout, and
+ *      on each side exactly one of: a source (a pool of its division and a place that pool has); a `from` (another
+ *      placement game of its division, by number: the Winter Escape's "Bracket Winner B1"); or `labelOnly`, a side its
+ *      `label` alone describes (the Winter Escape U10's "U12 5th Place", a place in another division); a crossover game
+ *      (Shooting Star's: two teams of different pools of one division, played in the pool stage and counted in neither
+ *      table) has no pool, no source and no layout, and names two teams of different pools
+ *   7. score is null exactly when the status is 'scheduled'
+ *   8. games are in (startUtc, field number, key) order
+ */
 function checkFestivalFile(f: z.infer<typeof FestivalFileObject>, ctx: Ctx): void {
   const t = f.tournament;
   if (t.endDate < t.startDate) issue(ctx, ['tournament', 'endDate'], `endDate ${t.endDate} is before startDate ${t.startDate}`);
@@ -344,8 +348,8 @@ export const FestivalFileSchema = FestivalFileObject.superRefine(checkFestivalFi
 
 /**
  * The file's content without `fetchedAt`, keys sorted: two reads with the same key differ only in when they were
- * made, so scripts/refresh/fetch-festival.ts leaves the committed file in place and the refresh job has nothing to commit.
- * `sourceVersion` is content: a version bump that comes with new content commits with it.
+ * made, so scripts/refresh/fetch-festival.ts leaves the committed file in place and the refresh job has nothing to
+ * commit. `sourceVersion` is content: a version bump that comes with new content commits with it.
  */
 export function festivalContentKey(file: FestivalFile): string {
   return contentKey(file, ['fetchedAt']);
@@ -366,7 +370,7 @@ export type FestivalGame = z.infer<typeof FestivalGameSchema>;
 export type FestivalGameStatus = FestivalGame['status'];
 export type FestivalFile = z.infer<typeof FestivalFileSchema>;
 
-/** Parse `raw` against the festival contract (src/domain/tournaments/event-file-schema.ts). Tests call it on files built in memory. */
+/** Parse `raw` against the contract. Tests call it on files built in memory. */
 export function loadFestival(raw: unknown): FestivalFile {
   return validateData('festival', FestivalFileSchema, raw);
 }

@@ -59,7 +59,7 @@ export function leagueWindowOf(games: readonly Game[], leagueId: LeagueId): Seas
   };
 }
 
-/** Global window (the original single-league semantics, unchanged, via seasonWindowOf) + per-league windows over non-postseason games + postseasonKind (§5.9). */
+/** The season's window over every game (seasonWindowOf), and each league's over its non-postseason games. */
 export function buildSeason(games: readonly Game[]): Season {
   const leagues: SeasonLeague[] = LEAGUES.map((l) => ({
     id: l.id,

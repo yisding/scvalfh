@@ -7,7 +7,7 @@ import type { LeagueConfig } from '../../../../catalog/leagues/config/shape';
 import { divisionHeading } from '../../../../catalog/leagues/league-names';
 import type { DocumentDivision } from '../../../../catalog/leagues/official-documents';
 
-/** `The official BVAL schedule file failed validation; …` (DATA-SOURCES §3.1, verbatim). */
+/** `The official BVAL schedule file failed validation; …`: a degraded league's (DATA-SOURCES §3.1, "Degraded mode"). */
 export function validationReason(league: LeagueConfig): string {
   return `The official ${league.shortName} schedule file failed validation; league games are identified by MaxPreps' league flag this run.`;
 }

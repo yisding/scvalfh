@@ -12,9 +12,9 @@
  * - **U-14 is a girls' division only where TourneyMachine names it so.** Every festival offered a U-14 Co-Ed division
  *   beside U-14 Girls (the event pages' "Divisions & Pricing"). The 2025 NIF kept them apart ("Co-Ed U-14", "Girls
  *   U-14") and the 2026 Ocean City festival printed "U-14 Girls" alone; the 2026 NIF and the 2025 Ocean City festival
- *   print one "U14", and the 2026 NIF's holds teams that played the 2025 NIF's co-ed U-14 (Marojoka Fuchsia, Ambush Gray,
- *   Peninsula). Those two and the 2025 NIF's "Co-Ed U-14" are rated as `coed` (§70): a club's level counts them, its
- *   depth and its number of games do not.
+ *   print one "U14", and the 2026 NIF's holds teams that played the 2025 NIF's co-ed U-14 (Marojoka Fuchsia, Ambush
+ *   Gray, Peninsula). Those two and the 2025 NIF's "Co-Ed U-14" are rated as `coed` (§70): a club's level counts them,
+ *   its depth and its number of games do not.
  * - **U-16 and U-19** are rated whatever TourneyMachine calls them: no co-ed U-16 or U-19 division was offered, and the
  *   U-19 Boys division the event pages list has no division of its own on TourneyMachine, nor a team named as boys.
  *

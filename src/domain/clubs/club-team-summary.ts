@@ -1,32 +1,18 @@
 /**
- * The summary above a school's roster footnote: its players by club and team (docs/MULTI-SPORT.md, "Club volleyball on
- * the volleyball build", "The same grouping from the school's side", "Ready to build", item 7; DESIGN §17.8).
+ * The summary above a school's roster footnote: its players by club and team (DESIGN §17.8). It counts the rows' own
+ * club lines and team links, as the page draws them, not the join again, so its counts equal the links by construction.
  *
- * A pure function of the roster's rows as the page draws them: each row's club line (`RosterClubGroup`,
- * src/site/features/clubs/) with the team links the join gave it. Counting the rows' own links, not the join again, is what makes
- * "the summary's counts equal the rows' links" true by construction; tests/domain/clubs/club-team-summary.test.ts holds the rule and
- * tests/site/shared/players/school-club-teams.test.ts holds the pages to the join.
+ *  - A player is counted once on every line she is on: a player on two teams is on both lines, and one with two ties to
+ *    one team is one player on it.
+ *  - A tie with a team link counts whatever its status. The season heads the group ("2025-26 teams"), so a player of
+ *    last season's team is never put on this season's.
+ *  - A tie with no team link is counted under "Clubs with no team page", and only while it is current: an earlier club
+ *    says nothing about where she plays now. The heading says what is true of every player under it. "No team named"
+ *    would not be: such a tie may name a team in words, or cite a roster of a season with no file.
+ *  - Groups run newest season first, clubs last; lines by count, most first, then by name.
+ *  - It prints nothing when no row has a team link: a summary of clubs alone repeats the club lines.
  *
- * The rule, exactly:
- *   - a player is counted once on every line she is on: a row with two links to one team (two ties of one club, say) is one
- *     player on that line, and a player on two teams is on both lines;
- *   - a team line is a team of a season the build holds a file for, linked to its page. Any tie that has the link counts,
- *     whatever its status (current, listed or earlier), as the club page lists the player under that team whatever the
- *     tie's status: the season heads the line's group ("2025-26 teams"), so a player of last season's team is never put on
- *     this season's;
- *   - a tie with no team link (no cited roster, a roster of a season with no file, a team whose club is another) is
- *     counted under "Clubs with no team page" by its club, linking the club's page, but only when the tie is current: a listed
- *     or earlier club says nothing about where she plays now, so no line is made of it. The words say what is true of every
- *     player under them, a club and no team page on this site: such a tie may well name a team (its free-text team, which is
- *     never matched by name) or cite a roster of a season with no file, so "no team named" would be untrue of most. A player
- *     with a current tie that has a linked team is not also on its club's line; a player with ties to two clubs is on a
- *     line of each;
- *   - the groups run newest season first, "Clubs with no team page" last; the lines by count, most first, then by name.
- *     a team's name is its page's title, which tells two club-mates of one name apart by their codes;
- *   - nothing is printed (null) when no row has a team link: a summary of clubs alone is the club lines it repeats.
- *
- * A team's name and count only: no place, score, standing or schedule, so nothing of a round whose results are not public
- * can be read from it.
+ * It gives a team's name and count only, so nothing of a round whose results are not public can be read from it.
  */
 
 /** A club team a roster row links, as the join and the event file give it. */
@@ -53,7 +39,9 @@ export interface SummaryRow {
 export interface SummaryLine {
   /** The team's page, or the club's for a "Clubs with no team page" line. */
   href: string;
-  /** The team's name as its page titles it (`ClubTeamRef.name`), or the club's name on a "Clubs with no team page" line. */
+  /**
+   * The team's name as its page titles it (`ClubTeamRef.name`), or the club's name on a "Clubs with no team page" line.
+   */
   label: string;
   /** How many of the roster's players are on it. */
   count: number;

@@ -1,6 +1,6 @@
 /**
- * Made-up rows for the player registry's tests, and the builds made of them. A row is field hockey, 26-27, team "alpha",
- * varsity unless a test says otherwise, so what a test spells out is what it is about.
+ * Made-up rows for the player registry's tests, and the builds made of them. A row is field hockey, 26-27, team
+ * "alpha", varsity unless a test says otherwise, so what a test spells out is what it is about.
  */
 
 import { nameKey } from '../../src/domain/names/name-compare';

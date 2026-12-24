@@ -1,6 +1,6 @@
 /**
- * The grouping of a club page's players by club team (src/domain/clubs/club-team-groups.ts; docs/MULTI-SPORT.md, "One club
- * page", item 6): pure, on made-up rows and teams, so the rule holds for any build that feeds it its own teams.
+ * The grouping of a club page's players by club team (src/domain/clubs/club-team-groups.ts): pure, on made-up rows and
+ * teams, so the rule holds for any build that feeds it its own teams.
  */
 import { describe, expect, it } from 'vitest';
 

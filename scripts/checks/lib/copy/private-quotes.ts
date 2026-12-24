@@ -1,7 +1,8 @@
 /**
- * Whether a page shows what data/<sport>/clubs.json and data/commitments.json keep but never render (DATA-SOURCES §1.1j2, §1.1j3;
- * DESIGN §17.2, §21.2): a record's `basis`, or a run of a source's verbatim `quote`. Both can name people who are not on
- * the tracked rosters (a club's director, a teammate, a coach), so a hit is a privacy failure, not a style one.
+ * Whether a page shows what data/<sport>/clubs.json and data/commitments.json keep but never render (DATA-SOURCES
+ * §1.1j2, §1.1j3; DESIGN §17.2, §21.2): a record's `basis`, or a run of a source's verbatim `quote`. Both can name
+ * people who are not on the tracked rosters (a club's director, a teammate, a coach), so a hit is a privacy failure,
+ * not a style one.
  */
 
 import { LEAK_CHUNK, LEAK_MIN_FRAGMENT, chunkIndex, chunkOccurrences, squashPage, squashed } from './quote-search';
@@ -76,7 +77,8 @@ export function affiliationLeaks(
 ): string[] {
   return leaks(
     squashPage(text),
-    // A listed player's ties (the memberships src/store/clubs/clubs.ts serves as listedAffiliations) are held to the same rule.
+    // A listed player's ties (the memberships src/store/clubs/clubs.ts serves as listedAffiliations) are held to the
+    // same rule.
     [...file.affiliations, ...(file.listedAffiliations ?? [])].map((a) => ({ who: `${a.teamSlug} / ${a.fullName} (${a.club})`, basis: a.basis, sources: a.sources })),
     printsItself,
     publicTerms,

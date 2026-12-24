@@ -11,7 +11,7 @@ import { applyExclusions, type Exclusions } from '../../../src/ingest/claims/exc
 import { ScheduleResponseSchema, type ScheduleRow } from '../../../src/ingest/sources/maxpreps/payload';
 import { corpusDir } from '../../support/helpers';
 
-// ---------------------------------------------------------------- DATA-SOURCES §5.1 (multi-league corpus)
+// ---------------------------------------------------------------- the multi-league corpus
 
 const CORPUS_SCHEDULES = path.join(corpusDir('all-2026-10-02'), 'maxpreps', 'schedule');
 const FETCHED_AT = '2026-10-02T15:00:00.000Z';
@@ -43,7 +43,7 @@ const CORPUS_EXCLUSIONS: Exclusions = {
   rejected: { [REJECTED_CONTEST]: 'a scrimmage MaxPreps lists as a game', [GHOST_CONTEST]: 'a duplicate row' },
 };
 
-describe('applyExclusions (DATA-SOURCES §5.1 step 3)', () => {
+describe('applyExclusions (DATA-SOURCES §5.4)', () => {
   const res = applyExclusions(corpus.games, CORPUS_EXCLUSIONS);
 
   it('drops a contest with a ghost team as ghost-team, with the config’s note', () => {

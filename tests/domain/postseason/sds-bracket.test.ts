@@ -1,6 +1,6 @@
 /**
  * src/domain/postseason/sds-bracket.ts — the San Diego Section's brackets from its published sheet, joined to MaxPreps'
- * results (plan final-07, 2026-10-29). Run against last season: the 2025 brackets in this season's file
+ * results. Run against last season: the 2025 brackets in this season's file
  * shape and the 26 San Diego playoff rows MaxPreps posted (tests/fixtures/sds/brackets-2025.ts). Every joined
  * card's winner must be the one the Section's sheet records (data/field-hockey/history-brackets-2025-26.json).
  *
@@ -250,7 +250,10 @@ describe('withSdsFinalLinks: a final’s stream and tickets from the bracket fil
   const side = (slug: string) => ({ teamId: slug, slug, name: slug, score: null, result: null });
   const outsider = linked.divisions.find((d) => d.id !== 'division-1')!.seeds[0].slug;
 
-  /** A game of two Division I teams on the Final's date, as the Section's sheet lists it (no MaxPreps contest, no links). */
+  /**
+   * A game of two Division I teams on the Final's date, as the Section's sheet lists it (no MaxPreps contest, no
+   * links).
+   */
   function finalGame(over: Partial<Game> = {}): Game {
     return {
       contestId: 'cifsds:a-at-b',
@@ -294,8 +297,8 @@ describe('withSdsFinalLinks: a final’s stream and tickets from the bracket fil
   });
 
   it('the site’s games carry the links on each final of the finished 2026 season', async () => {
-    // src/store/season/ applies the committed bracket file to the snapshot it serves (here the frozen 2026 one). A season
-    // whose bracket file no longer matches that snapshot lists no final, and this holds nothing.
+    // src/store/season/ applies the committed bracket file to the snapshot it serves (here the frozen 2026 one). A
+    // season whose bracket file no longer matches that snapshot lists no final, and this holds nothing.
     const { getGames } = await import('../../../src/store/season/games');
     for (const d of SDS_BRACKETS_FILE.divisions) {
       const r = d.rounds.at(-1)!;

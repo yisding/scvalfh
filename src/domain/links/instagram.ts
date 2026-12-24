@@ -1,6 +1,7 @@
 /**
- * The contract of data/<sport>/instagram.json: the official Instagram account of each registry team's program and of each
- * club, where one was found, keyed by slug. Links, never a source (BANNED_HOSTS, src/domain/clubs/clubs-schema.ts).
+ * The contract of data/<sport>/instagram.json: the official Instagram account of each registry team's program and of
+ * each club, where one was found, keyed by slug. Links, never a source (BANNED_HOSTS,
+ * src/domain/clubs/clubs-schema.ts).
  *
  * Invariants:
  *   1. a team slug is a registry team; a club slug is a club in data/<sport>/clubs.json
@@ -8,10 +9,10 @@
  *      account), and no handle is two records', but a national club's and its same-slug club's
  *   3. a handle is an Instagram username: lower case, letters, digits, `.` and `_`, at most 30
  *   4. `foundAt`, when set, is https and not social media
- *   5. a `rejected` profile names a registry team or club it was checked for, is listed once, and is no record's handle (it
- *      is never linked: the list only saves a later round from checking it again)
- *   6. a `national` slug is a club in data/field-hockey/national-clubs.json with no `siteClub`: a club with a page at /clubs
- *      has its record in `clubs`, and its national and tournament pages read that one
+ *   5. a `rejected` profile names a registry team or club it was checked for, is listed once, and is no record's handle
+ *      (it is never linked: the list only saves a later round from checking it again)
+ *   6. a `national` slug is a club in data/field-hockey/national-clubs.json with no `siteClub`: a club with a page at
+ *      /clubs has its record in `clubs`, and its national and tournament pages read that one
  */
 
 import { z } from 'zod';
@@ -31,7 +32,10 @@ export const InstagramAccountSchema = z.strictObject({
   /** A team slug (src/catalog/teams/teams.ts) or a club slug (data/field-hockey/clubs.json), by the list it is in. */
   slug: slugId,
   handle: instagramHandle,
-  /** Where the handle was found: a page that is not social media, or null when only a search or the site's owner turned it up. */
+  /**
+   * Where the handle was found: a page that is not social media, or null when only a search or the site's owner turned
+   * it up.
+   */
   foundAt: sourceUrl.nullable(),
   /** How it was found and what it rests on, for maintainers ("Club website, footer links"). Never rendered. */
   note: text,
@@ -74,7 +78,10 @@ export const InstagramFileSchema = z.strictObject({
   notes: z.array(text),
   teams: z.array(TeamInstagramSchema),
   clubs: z.array(InstagramAccountSchema),
-  /** The national clubs' accounts (data/field-hockey/national-clubs.json slugs, invariant 6); field hockey's file alone has them. */
+  /**
+   * The national clubs' accounts (data/field-hockey/national-clubs.json slugs, invariant 6); field hockey's file alone
+   * has them.
+   */
   national: z.array(InstagramAccountSchema).default([]),
   /** Profiles checked and turned down (invariant 5); absent in a file that keeps none. */
   rejected: z.array(RejectedInstagramSchema).default([]),

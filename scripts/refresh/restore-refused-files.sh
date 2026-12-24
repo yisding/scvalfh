@@ -8,8 +8,8 @@
 # The workflows pass tests/refresh, the one directory a refresh runs (tests/refresh/sport.ts): with the job's
 # SCVAL_SPORT it checks that sport's data files and nothing else of the suite.
 #
-# The stats, the JV and freshman games and the rosters are each allowed to fail upstream, so one of them the tests refuse must not
-# cost the snapshot, nor the others. The groups, each restored to the committed files as one:
+# The stats, the JV and freshman games and the rosters are each allowed to fail upstream, so one of them the tests
+# refuse must not cost the snapshot, nor the others. The groups, each restored to the committed files as one:
 #   jv       data/<sport>/jv.json
 #   freshman data/<sport>/freshman.json (soccer and basketball; a sport without the file never changes it)
 #   stats    data/<sport>/player-stats.json
@@ -20,19 +20,20 @@
 # enough do all of them go back for a last run, whose verdict decides. A group this run did not change is never
 # tried, and with none changed the first verdict decides: a bad snapshot is never committed.
 #
-# The player registry (scripts/refresh/refresh-player-registry.sh --files: data/players.json and the files it writes with it)
-# is built from the stats and the rosters both, so it belongs to neither group: whenever one of the two is put back,
-# the registry is made the one the files then in the working tree build (scripts/refresh/refresh-player-registry.sh --sync:
-# rebuilt and held to its own tests, or the committed one when both are back). The committed registry is always the one the committed rosters
-# and stats build; a registry left built over stats this step put back would list players the committed stats do not.
+# The player registry (scripts/refresh/refresh-player-registry.sh --files: data/players.json and the files it writes
+# with it) is built from the stats and the rosters both, so it belongs to neither group: whenever one of the two is put
+# back, the registry is made the one the files then in the working tree build
+# (scripts/refresh/refresh-player-registry.sh --sync: rebuilt and held to its own tests, or the committed one when both
+# are back). The committed registry is always the one the committed rosters and stats build; a registry left built over
+# stats this step put back would list players the committed stats do not.
 #
 # This used to put every group back at once, so a roster a curated file no longer agreed with also cost the day's
 # stats and JV games (2026-11-23); the loaders now report that roster drift instead of failing
 # (src/domain/players/roster-drift.ts), and this keeps whatever a remaining failure does not need.
 #
 # Writes restored=true and restored_<group>=true to $GITHUB_OUTPUT for each group put back, and, when $HELD_BACK_DIR
-# is set, the first run's failures to $HELD_BACK_DIR/<group>.txt: the reason scripts/refresh/held-back-issues.sh files an
-# issue with. Exit: the tests' verdict.
+# is set, the first run's failures to $HELD_BACK_DIR/<group>.txt: the reason scripts/refresh/held-back-issues.sh files
+# an issue with. Exit: the tests' verdict.
 set -uo pipefail
 
 sport="${1:?usage: scripts/refresh/restore-refused-files.sh <sport> <test file>...}"
@@ -122,8 +123,8 @@ for g in "${changed[@]}"; do
   # shellcheck disable=SC2046
   git checkout -- $(files_of "$g")
   # Without this group the registry is another one: the one the files left build. A registry that does not build
-  # over them, or fails its own tests (tests/ingest/player-registry/players-registry.test.ts, which the gate does not run), is no answer
-  # either.
+  # over them, or fails its own tests (tests/ingest/player-registry/players-registry.test.ts, which the gate does not
+  # run), is no answer either.
   synced=true
   if feeds_registry "$g" && ! "$registry_script" --sync "$sport"; then
     synced=false

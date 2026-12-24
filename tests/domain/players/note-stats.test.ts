@@ -5,8 +5,8 @@
  *
  * The rules are asserted on synthetic games, Homestead's real notes among them (Sep 28 – Oct 5),
  * so they hold whatever the next refresh brings. Two tests read committed files on purpose: every curated
- * alias must name a player of the committed roster (src/domain/names/name-aliases.ts says why), and the fixture build of
- * scripts/refresh/fetch-player-stats.ts reads the committed snapshot's notes. What a refresh must keep true of the
+ * alias must name a player of the committed roster (src/domain/names/name-aliases.ts says why), and the fixture build
+ * of scripts/refresh/fetch-player-stats.ts reads the committed snapshot's notes. What a refresh must keep true of the
  * committed files is in tests/refresh/note-stats.test.ts.
  */
 

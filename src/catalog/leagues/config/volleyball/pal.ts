@@ -1,7 +1,6 @@
 /**
- * The Peninsula Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`). Its teams are
- * src/catalog/teams/registry/volleyball/pal.ts. Added with the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents at the
- * owner's request (2026-12-13).
+ * The Peninsula Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=volleyball`). Its teams are src/catalog/teams/registry/volleyball/pal.ts.
  *
  * Sources, read 2026-12-13 unless noted:
  *  - The CCS's League Placement and Classification by Sport 2026-27 ("Updated: 9/29/2026", CCS_ALIGNMENT), girls

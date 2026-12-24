@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# The refreshes' last word on what they held back (update-data.yml, update-data-val-soccer.yml and update-data-sport.yml, the other sports' job): one open
-# GitHub issue per file group a run held back, so a refresh that keeps serving an old copy is never silent.
+# The refreshes' last word on what they held back (update-data.yml, update-data-val-soccer.yml and
+# update-data-sport.yml, the other sports' job): one open GitHub issue per file group a run held back, so a refresh that
+# keeps serving an old copy is never silent.
 #
 #   scripts/refresh/held-back-issues.sh <sport> <group>...
 #
 # A refresh never fails over a group it holds back: a failed run pushes nothing, so nothing deploys (Workers Builds
-# builds only what reaches main), and failing it would hold back the snapshot it did commit as well. The tests refusing a
-# group put back the committed copy of it (scripts/refresh/restore-refused-files.sh, scripts/refresh/refresh-player-registry.sh, the Push
-# step), and that committed copy is the known-good one the site keeps serving; git history holds every older one. What
-# used to be missing was anyone hearing of it: the run went green with a warning annotation, and the rosters waited
-# for a week (2026-11-24 to 12-01) before anyone looked. Now:
+# builds only what reaches main), and failing it would hold back the snapshot it did commit as well. The tests refusing
+# a group put back the committed copy of it (scripts/refresh/restore-refused-files.sh,
+# scripts/refresh/refresh-player-registry.sh, the Push step), and that committed copy is the known-good one the site
+# keeps serving; git history holds every older one. What used to be missing was anyone hearing of it: the run went green
+# with a warning annotation, and the rosters waited for a week (2026-11-24 to 12-01) before anyone looked. Now:
 #
 #   held back      opens "Data refresh held back: <sport> <group words>", or edits the open one's body (an edit
 #                  sends no notification, so a group held back twice a day mails once), with this run's reason

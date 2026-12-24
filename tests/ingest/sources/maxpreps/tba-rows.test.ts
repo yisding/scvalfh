@@ -35,7 +35,7 @@ function client(fetchImpl: typeof fetch) {
   return new MaxPrepsClient({ fetchImpl, sleep: noSleep, spacingMs: 0 });
 }
 
-describe('maxpreps: TBA opponents (DATA-SOURCES §5.1 step 1)', () => {
+describe('maxpreps: TBA opponents (DATA-SOURCES §5.1)', () => {
   // [feed, contestId, the named side]
   const cases = [
     ['sobrato', '64c8188b-db94-44ff-8477-d60b4e3db218', 'Ann Sobrato'],

@@ -1,7 +1,7 @@
 /**
- * The Blossom Valley Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`).
- * Its teams are src/catalog/teams/registry/basketball/bval.ts. Added so the ratings count SCVAL's non-league games against BVAL
- * schools (owner decision, 2026-11-13).
+ * The Blossom Valley Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=basketball`). Its teams are src/catalog/teams/registry/basketball/bval.ts. It is here so the ratings
+ * count SCVAL's non-league games against BVAL schools.
  *
  * Sources, all read 2026-11-13:
  *  - The BVAL Basketball By-Laws, "Revised 5/29/26", linked from bval.org/constitution-bylaws/ (BYLAWS below).
@@ -41,9 +41,9 @@ export const BVAL_BASKETBALL_LEAGUE: LeagueConfig = {
     { label: 'BVAL boys basketball', href: BVAL_BASKETBALL },
     { label: 'BVAL Basketball By-Laws (rev. 5/29/26)', href: BVAL_BASKETBALL_BYLAWS },
   ],
-  // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership. si.com's BVAL boys basketball buckets (Mt. Hamilton, Santa Teresa North/South, West
-  // Valley; its Santa Teresa East and West are empty) are not this season's divisions.
-  // Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership. si.com's BVAL boys
+  // basketball buckets (Mt. Hamilton, Santa Teresa North/South, West Valley; its Santa Teresa East and West are empty)
+  // are not this season's divisions. Its scores cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['2125-bval-mt-hamilton', '31322-bval-santa-teresa-north', '31323-bval-santa-teresa-south', '2128-bval-west-valley'], backfill: true },
   officialCodes: {},
   officialNames: {},

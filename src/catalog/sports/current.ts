@@ -1,10 +1,11 @@
 /**
- * The sport this build covers: the one switch point (docs/MULTI-SPORT.md). Every module that needs a sport fact reads
- * it from SPORT or SPORT_SEASON here, or from the constants src/catalog/sports/current-season.ts derives from them,
- * never from a literal. One sport per build: `SCVAL_SPORT` picks it (SPORT_IDS; 'val-soccer' is the Valley Athletic
- * League's middle school girls soccer, a second soccer build read from the league's own site rather than MaxPreps), and
- * next.config.ts and vite.config.ts inline the variable so the browser bundles, the prerender and a Worker all read the
- * same value. Any other value fails the build here. Which pages a sport has is src/catalog/sports/features.ts.
+ * The sport this build covers: the one switch point (docs/sports/one-build-per-sport.md). Every module that needs a
+ * sport fact reads it from SPORT or SPORT_SEASON here, or from the constants src/catalog/sports/current-season.ts
+ * derives from them, never from a literal. One sport per build: `SCVAL_SPORT` picks it (SPORT_IDS; 'val-soccer' is the
+ * Valley Athletic League's middle school girls soccer, a second soccer build read from the league's own site rather
+ * than MaxPreps), and next.config.ts and vite.config.ts inline the variable so the browser bundles, the prerender and a
+ * Worker all read the same value. Any other value fails the build here. Which pages a sport has is
+ * src/catalog/sports/features.ts.
  *
  * Server modules only: it imports every sport's definition, which a client bundle must not carry
  * (tests/architecture/client-boundary.test.ts); a client module gets a per-build fact as a prop.
@@ -32,23 +33,27 @@ export const SPORT_ID: SportId = (() => {
 /** Whether this build is field hockey's: the pages and files only field hockey has branch on this. */
 export const IS_FIELD_HOCKEY = SPORT_ID === 'field-hockey';
 
-/** Whether this build is boys basketball's: for a check that is about basketball alone (a choice among sports is `bySport`). */
+/**
+ * Whether this build is boys basketball's: for a check that is about basketball alone (a choice among sports is
+ * `bySport`).
+ */
 export const IS_BASKETBALL = SPORT_ID === 'basketball';
 
-/** Whether this build is girls volleyball's: for a check that is about volleyball alone (a choice among sports is `bySport`). */
+/**
+ * Whether this build is girls volleyball's: for a check that is about volleyball alone (a choice among sports is
+ * `bySport`).
+ */
 export const IS_VOLLEYBALL = SPORT_ID === 'volleyball';
 
-/** Whether this build is the VAL's middle school girls soccer: for a check that is about it alone (a choice among sports is `bySport`). */
-export const IS_VAL_SOCCER = SPORT_ID === 'val-soccer';
-
 /**
- * This build's value out of one value per sport: the way every per-sport choice is made (docs/MULTI-SPORT.md, "The
- * seam"). The record must name every SportId, so a sport added to SPORT_IDS is a type error at each choice that has
- * no value for it, never a silent fall into another sport's (tests/architecture/sport-choices.test.ts holds the code to this).
- * Under tsx and the tests every value is evaluated, so pass ones that are cheap and safe in any build. The site's
- * builds fold a call written with an object literal naming each sport to the build's own value
- * (scripts/bundler/fold-by-sport.ts), so the other values, and the modules only they import, stay out of the bundle; a
- * data file is still a literal `process.env.SCVAL_SPORT` chain, which the bundler folds too.
+ * This build's value out of one value per sport: the way every per-sport choice is made
+ * (docs/sports/one-build-per-sport.md, "The seam"). The record must name every SportId, so a sport added to SPORT_IDS
+ * is a type error at each choice that has no value for it, never a silent fall into another sport's
+ * (tests/architecture/sport-choices.test.ts holds the code to this). Under tsx and the tests every value is evaluated,
+ * so pass ones that are cheap and safe in any build. The site's builds fold a call written with an object literal
+ * naming each sport to the build's own value (scripts/bundler/fold-by-sport.ts), so the other values, and the modules
+ * only they import, stay out of the bundle; a data file is still a literal `process.env.SCVAL_SPORT` chain, which the
+ * bundler folds too.
  */
 export function bySport<T>(values: Readonly<Record<SportId, T>>): T {
   return values[SPORT_ID];
@@ -77,15 +82,20 @@ export const SPORT = SPORT_SEASON.sport;
  */
 export const PRIMARY_SOURCE = SPORT_SEASON.primary;
 
-/** Whether MaxPreps carries this build's season at all: false for the VAL, whose middle schools MaxPreps does not list. */
+/**
+ * Whether MaxPreps carries this build's season at all: false for the VAL, whose middle schools MaxPreps does not list.
+ */
 export const HAS_MAXPREPS = PRIMARY_SOURCE === 'maxpreps';
 
-/** The season with its MaxPreps ids (src/catalog/sports/shape.ts MaxprepsSportSeason), or null in a build MaxPreps does not carry. */
+/**
+ * The season with its MaxPreps ids (src/catalog/sports/shape.ts MaxprepsSportSeason), or null in a build MaxPreps does
+ * not carry.
+ */
 export const MAXPREPS_SPORT_SEASON = SPORT_SEASON.primary === 'maxpreps' ? SPORT_SEASON : null;
 
 /**
- * The repo-relative folder of this sport's data files. The fetchers write here; the bundled imports (src/store/bundled/)
- * pick the same folder's file.
+ * The repo-relative folder of this sport's data files. The fetchers write here; the bundled imports
+ * (src/store/bundled/) pick the same folder's file.
  */
 export const DATA_DIR = `data/${SPORT_ID}`;
 

@@ -2,7 +2,7 @@
  * si.com JV team pages → the scored JV finals data/field-hockey/jv.json keeps (src/domain/levels/level-file-schema.ts
  * JvSbliveRow).
  *
- * The page is the same `teams/Games` payload as a varsity team's (src/ingest/sources/sblive/games.ts
+ * The page is the same `teams/Games` payload as a varsity team's (src/ingest/sources/sblive/payload.ts
  * TeamGamesPropsSchema); what differs is identity. A JV side is ours only when its si.com team id
  * is one of the registry schools' JV ids (JV_SLUG_BY_SBLIVE_ID), never by name and never by the
  * varsity ids resolveSbliveSide knows: si.com names a JV team exactly as it names the varsity one.

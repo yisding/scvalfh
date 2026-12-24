@@ -142,8 +142,8 @@ out would need vinext to read a route's settings without importing the route.
 ## The vinext patch
 
 `patches/vinext@1.4.5.patch` and `patches/@vinext__cloudflare@1.3.4.patch` are applied when pnpm installs, so
-`node_modules/vinext` is never the stock package. Each fix has a comment in the patch and a line in
-`pnpm-workspace.yaml`, and [operations/vinext-patch.md](operations/vinext-patch.md) goes through them. Without them:
+`node_modules/vinext` is never the stock package. Each fix has a comment in the patch, and
+[operations/vinext-patch.md](operations/vinext-patch.md) goes through them. Without them:
 
 | Gap | What broke |
 |---|---|

@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 /**
  * Keep a copy of the California field hockey clubs' own public roster pages, so the high school field hockey
- * rosters can be compared with them (`pnpm compare-club-rosters:field-hockey`; README, "Field hockey: club
- * rosters"). No league or event publishes California club rosters (TourneyMachine's festival feed carries no
- * athletes, Cal Cup's Playbook pages give results only, SportsRecruits' event rosters need a college coach's
- * login, the SoCal Field Hockey Federation's roster data answers 401), so the copy is the clubs' own pages:
+ * rosters can be compared with them (`pnpm compare-club-rosters:field-hockey`; docs/people/club-rosters.md). No league
+ * or event publishes California club rosters (TourneyMachine's festival feed carries no athletes, Cal Cup's Playbook
+ * pages give results only, SportsRecruits' event rosters need a college coach's login, the SoCal Field Hockey
+ * Federation's roster data answers 401), so the copy is the clubs' own pages:
  *
  *   SportsRecruits (NFHCA Recruits) club players lists, one team per heading, each row "Name, class year":
  *     SF Hawks (San_Francisco_Youth_FHC), Myto (mytofieldhockey), HTC (htcfieldhockey; its California team only)
  *   SF Hawks' Current Players page (sfyouthfieldhockey.com), by class year
  *   NorCal Impact's Player Directory (norcalimpactfh.weebly.com), each player's graduation year
  *   RUSH's Elite Performance Group directory (rushfieldhockey.org), each profile's graduation year
- *   Lightning's SportsEngine rosters (lightningfieldhockey.org: 2025 Fall's and 2025 Spring's two girls rosters each), names only
+ *   Lightning's SportsEngine rosters (lightningfieldhockey.org: 2025 Fall's and 2025 Spring's two girls rosters each),
+ *   names only
  *
  *   pnpm fetch-club-rosters:field-hockey             rewrite data/field-hockey/club-rosters.json
  *   pnpm fetch-club-rosters:field-hockey --dry-run   fetch and count, write nothing
@@ -21,7 +22,7 @@
  * one), position. Not kept: jerseys, photos, commitments, the HTC teams outside California and anyone too young
  * to be in high school in 2026-27 (a class year after 2030, counted in `tooYoung`) or past it (before 2027,
  * left out with them). A page that gives no class year (Lightning's) is kept and never links on a name alone (the
- * comparison's rule; the owner linked Lightning's names by hand on 2026-12-07, as past ties: README).
+ * comparison's rule; the owner linked Lightning's names by hand on 2026-12-07, as past ties).
  * `clubSlugs` is hand-kept and carried over. The file is never rendered: it names players who are on no tracked
  * roster.
  */
@@ -59,7 +60,9 @@ async function getText(url) {
   }
 }
 
-/** A page's text: tags dropped, the few entities these pages use decoded in one pass (so "&amp;quot;" stays "&quot;"). */
+/**
+ * A page's text: tags dropped, the few entities these pages use decoded in one pass (so "&amp;quot;" stays "&quot;").
+ */
 const ENTITIES = { '&nbsp;': ' ', '&#160;': ' ', '&#39;': "'", '&#039;': "'", '&#8217;': "'", '&rsquo;': "'", '&quot;': '"', '&#8203;': '', '&amp;': '&' };
 const decode = (s) =>
   s
@@ -69,7 +72,10 @@ const decode = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-/** "Genevieve (Evie) Ferrini" → { firstName: 'Genevieve', lastName: 'Ferrini' }; the last word is the surname but for a lower-case particle ("van de Braak"). */
+/**
+ * "Genevieve (Evie) Ferrini" → { firstName: 'Genevieve', lastName: 'Ferrini' }; the last word is the surname but for a
+ * lower-case particle ("van de Braak").
+ */
 function splitName(raw) {
   const words = decode(raw).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim().split(' ');
   if (words.length < 2) return null;
@@ -98,6 +104,10 @@ const SR_ORGS = [
   { slug: 'htcfieldhockey', club: 'HTC', only: /California/ },
 ];
 
+/**
+ * The clubs' embedded players lists. src/ingest/sources/sportsrecruits-club.ts reads the same page for the volleyball
+ * clubs' recruiting pages: a change to the page's markup breaks both.
+ */
 async function sportsRecruits() {
   const teams = [];
   for (const org of SR_ORGS) {

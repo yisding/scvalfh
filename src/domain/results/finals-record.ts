@@ -9,7 +9,8 @@ import type { Game, Record3 } from '../../model/game';
 /**
  * A team's wins, losses and ties over the finals among `games`: the record the JV and freshman pages print, which
  * have no standings table to read it from. A game the team is not in, or one that is not final, counts nothing.
- * Every outcome is `sideOutcome`'s (src/domain/games/score.ts), so a shootout win counts as the varsity tables count it.
+ * Every outcome is `sideOutcome`'s (src/domain/games/score.ts), so a shootout win counts as the varsity tables count
+ * it.
  */
 export function finalsRecord(games: readonly Game[], teamId: string): Record3 {
   const record = { w: 0, l: 0, t: 0 };

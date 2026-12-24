@@ -1,10 +1,10 @@
 /**
- * The build's teams, and the lookups by id, by slug, by side of a game and by league. A MaxPreps GUID identifies a team;
- * its slug and its 2-letter abbr are ours, chosen by hand and never derived from the name.
+ * The build's teams, and the lookups by id, by slug, by side of a game and by league. A MaxPreps GUID identifies a
+ * team; its slug and its 2-letter abbr are ours, chosen by hand and never derived from the name.
  *
  * Importing this module checks the registry first (assertRegistry), so a registry that contradicts the leagues, or a
- * spelling two teams share, fails the build, the refresh and the tests alike. Turning a source's spelling into a team is
- * resolve-team.ts.
+ * spelling two teams share, fails the build, the refresh and the tests alike. Turning a source's spelling into a team
+ * is resolve-team.ts.
  */
 
 import type { GameSide } from '../../model/game';

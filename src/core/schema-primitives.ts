@@ -6,11 +6,13 @@
  *
  * One declaration each, so a dataset's validation messages and strictness never depend on which
  * file declared it: src/domain/snapshot/snapshot-schema.ts, src/domain/players/roster-capture-schema.ts,
- * src/domain/players/player-stats-schema.ts, src/domain/clubs/clubs-schema.ts, src/domain/players/commits-schema.ts, src/domain/history/history-schema.ts, src/domain/history/prior-season-schema.ts and
+ * src/domain/players/player-stats-schema.ts, src/domain/clubs/clubs-schema.ts, src/domain/players/commits-schema.ts,
+ * src/domain/history/history-schema.ts, src/domain/history/prior-season-schema.ts and
  * src/ingest/official/official-schema.ts all import from here. A schema that deliberately differs keeps its own
- * declaration (commits' and clubs' calendar-strict `asOf` shapes, and their https-without-social-media
- * `sourceUrl`, which src/domain/clubs/clubs-schema.ts declares beside its banned hosts). SLUG_PATTERN and DATE_PATTERN are plain RegExps for the config and registry asserts
- * (src/catalog/leagues/leagues.ts, src/catalog/teams/teams.ts), which use no zod schema.
+ * declaration (commits' and clubs' calendar-strict `asOf` shapes, and their https-without-social-media `sourceUrl`,
+ * which src/domain/clubs/clubs-schema.ts declares beside its banned hosts). SLUG_PATTERN and DATE_PATTERN are plain
+ * RegExps for the config and registry asserts (src/catalog/leagues/leagues.ts, src/catalog/teams/teams.ts), which use
+ * no zod schema.
  *
  * zod is the only runtime import, so any contract can take these without a dependency cycle.
  */
@@ -40,8 +42,8 @@ export const calendarDateKey = z.string().refine(isCalendarDate, 'expected YYYY-
  * scraped out of scval.com's HTML — and React does NOT filter a URL scheme, so a `javascript:` or
  * `data:` value from upstream would be emitted verbatim into a clickable link on a prerendered page.
  * The scheme check belongs at the same chokepoint that refuses a 0-0 non-final: it is the one place
- * the whole snapshot has to pass through. `src/ingest/sources/maxpreps/games.ts` drops a non-conforming URL to null with
- * a warning rather than failing the whole run over one bad row.
+ * the whole snapshot has to pass through. `src/ingest/sources/maxpreps/games.ts` drops a non-conforming URL to null
+ * with a warning rather than failing the whole run over one bad row.
  */
 export const httpUrl = z
   .string()

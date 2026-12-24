@@ -1,8 +1,8 @@
 /**
  * si.com for a winter build (girls soccer, boys basketball): the registry's si.com ids, the JV team pages, the
- * statewide namesakes, rule 4c's switch, and a real team games page read through the same parser and side
- * resolver the pipeline uses. tests/ingest/sources/sblive/soccer.test.ts and tests/ingest/sources/sblive/basketball.test.ts call this with
- * their sport; each sets SCVAL_SPORT before importing anything that reads it, so field hockey's tests never
+ * statewide namesakes, rule 4c's switch, and a real team games page read through the same parser and side resolver the
+ * pipeline uses. tests/ingest/sources/sblive/soccer.test.ts and tests/ingest/sources/sblive/basketball.test.ts call
+ * this with their sport; each sets SCVAL_SPORT before importing anything that reads it, so field hockey's tests never
  * see it (vitest runs each test file in its own module graph).
  */
 import { readFileSync } from 'node:fs';
@@ -122,7 +122,8 @@ export function describeWinterSblive(c: WinterSbliveCase): void {
     it('keeps the leagues’ si.com standings slugs for the id harvest, with the si.com wording on game pages', () => {
       for (const l of m.leagues.LEAGUES) {
         expect(l.sblive.backfill, l.id).toBe(true);
-        // A group of independents has no si.com league page (the CCS independents: their ids come from the team search).
+        // A group of independents has no si.com league page (the CCS independents: their ids come from the team
+        // search).
         if (l.independents) {
           expect(l.sblive.leagueSlugs, l.id).toEqual([]);
           continue;

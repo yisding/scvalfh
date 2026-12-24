@@ -104,7 +104,10 @@ describe('the NITQ season refresh (update-data-nitq.yml)', () => {
     },
   });
 
-  /** The change check on `today`, against a contents API giving `committed` and TourneyMachine giving `stamps` (id → body). */
+  /**
+   * The change check on `today`, against a contents API giving `committed` and TourneyMachine giving `stamps` (id →
+   * body).
+   */
   function runCheck(today: string, committed: string | null, stamps: Record<string, string | null>) {
     const cases = Object.entries(stamps)
       .map(([id, body]) => `*IDTournament=${id}) ${body === null ? 'exit 22' : `printf '%s' '${body}'`};;`)

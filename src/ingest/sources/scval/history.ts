@@ -1,7 +1,7 @@
 /**
  * Last season's SCVAL standings and all-league teams, from the league's two end-of-season PDFs: the only source of
- * them, since a MaxPreps league page shows the current table whatever year its address names. Read once a year by
- * scripts/season/build-history.ts. Held by tests/store/history/history.test.ts.
+ * them, since a MaxPreps league page shows the current table whatever year its address names. Read once a year, for
+ * src/ingest/history/field-hockey.ts. Held by tests/store/history/history.test.ts.
  */
 
 import { resolveTeam } from '../../../catalog/teams/resolve-team';
@@ -206,8 +206,8 @@ export class ScvalClient {
   }
 
   /**
-   * The prior-season PDFs, for scripts/season/build-history.ts, which is why this class exists. The live
-   * grid and standings-index reads go through LiveTransport ('scval-pdf-text', 'scval-standings-index').
+   * The prior-season PDFs, for src/ingest/history/field-hockey.ts. The season's own grid and standings index are read
+   * through LiveTransport ('scval-pdf-text', 'scval-standings-index').
    */
   async getHistory(): Promise<{
     standings: HistoryStandingsBlock[];

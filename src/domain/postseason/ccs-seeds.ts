@@ -1,5 +1,6 @@
 /**
- * Reading a CCS seed list: one team's seed, and a finished bracket turned into the same shape.
+ * Two readings of a CCS seed list that only the tests need: one team's seed, and a finished bracket turned into a seed
+ * file, which proves the schema (./ccs-bracket-schema.ts) against a real field.
  */
 
 import type { CcsDivisionName } from '../../model/ids';
@@ -15,8 +16,7 @@ export function ccsSeedOf(seeds: CcsSeeds | null, division: CcsDivisionName, slu
 /**
  * A section bracket of data/field-hockey/history-brackets-2025-26.json (the CCS's: two divisions, a first round of four
  * seeded games each) as a seed file: the sixteen seeded sides of the first round, one division at a time, each
- * division's label as its name. Used by tests/store/postseason/ccs-bracket.test.ts to prove the schema against a real
- * field; a maintainer can use the same shape to check a hand-entered 2026 file.
+ * division's label as its name.
  */
 export function seedsFromHistory(bracket: SectionBracket, season: string): CcsSeedFile {
   return {

@@ -10,9 +10,9 @@
  *
  * - **Teams** are per division, keyed by `key` (a slug of the name as printed, unique in the division; the page's
  *   anchor). `club` is a club of data/field-hockey/clubs.json, set only when a source ties the team to it
- *   (src/store/tournaments/past-results.ts checks the slug; the edition's `clubNote` says how teams were placed). A joint
- *   squad of two or more clubs on this site (Rush Devils: RUSH and VCRD, DESIGN §51.3) has `club` null and the clubs
- *   in `joint`; the pages list it with each of them. It ties a team's results, never a player, to those clubs.
+ *   (src/store/tournaments/past-results.ts checks the slug; the edition's `clubNote` says how teams were placed). A
+ *   joint squad of two or more clubs on this site (Rush Devils: RUSH and VCRD, DESIGN §51.3) has `club` null and the
+ *   clubs in `joint`; the pages list it with each of them. It ties a team's results, never a player, to those clubs.
  * - **Pools** keep the source's order, which is its ranking, and its columns: a column the source does not print
  *   is null, never computed.
  * - **Games** carry the source's number, day, time and field when printed; `stage` is what the source makes the
@@ -175,7 +175,9 @@ export const PastDivisionSchema = z.object({
 
 export const PastEditionSchema = z
   .object({
-    /** The edition: "sunshine-showcase-2026". Its pages are /tournaments/<series>/<id without "<series>-"> (DESIGN §58). */
+    /**
+     * The edition: "sunshine-showcase-2026". Its pages are /tournaments/<series>/<id without "<series>-"> (DESIGN §58).
+     */
     id: slugId,
     /** The event across years: "sunshine-showcase". */
     series: slugId,
@@ -192,8 +194,8 @@ export const PastEditionSchema = z
     calendarId: slugId.nullable(),
     /**
      * Where the next edition is on this site: the club calendar's entry, or the event's own page by its series' short
-     * address ('/festival', src/domain/tournaments/editions.ts `shortPath`), which always stands for the series' current
-     * edition (DESIGN §57.4).
+     * address ('/festival', src/domain/tournaments/editions.ts `shortPath`), which always stands for the series'
+     * current edition (DESIGN §57.4).
      */
     next: z.object({
       calendarId: slugId.nullable(),

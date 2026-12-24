@@ -1,46 +1,19 @@
 /**
- * The Zod contract for data/commitments.json — which players a public page says have committed to play a sport in
- * college (their high school sport or any other), and the colleges they committed to (DATA-SOURCES §1.1j3, DESIGN §21).
+ * The Zod contract for data/commitments.json: which players a public page says have committed to play a sport in
+ * college (their high school sport or any other), and the colleges (DATA-SOURCES §1.1j3, DESIGN §21).
  *
- * One file for every build since 2026-11-26: a commitment is a fact about a person, filed under her registry id
- * (data/players.json), and each build shows the commitments of the people on its own varsity rosters this season
- * (data/<sport>/player-index.json finds them). Before, each build kept its own data/<sport>/commits.json naming a
- * roster row by MaxPreps' per-season athleteId, so a two-sport player's commitment was kept twice and a new
- * season's rows lost them all. Each build's research round is kept as it recorded itself (`rounds`), and the
- * pages print its date and notes.
+ * One file serves every build. A commitment is a fact about a person, filed under her registry id (data/players.json),
+ * and each build shows those of the people on its own varsity rosters this season (data/<sport>/player-index.json finds
+ * them). So a two-sport player's commitment is kept once, and a new season's rows lose none.
  *
- * The file is research, not a script's output, like data/<sport>/clubs.json: written by hand, every commitment
- * checked twice (a checker re-opened each source, then an independent refuter tried to break it), and nothing
- * rebuilds it. `pnpm build-players` keeps it keyed: an id the registry retires is rewritten to the one that
- * stays, and `name` to the person's official name. This contract only says what shape its facts must have.
+ * The file is research, not a script's output, like data/<sport>/clubs.json: written by hand, every commitment checked
+ * twice (a checker re-opened each source, then an independent refuter tried to break it). `pnpm build-players` only
+ * keeps it keyed: an id the registry retires is rewritten to the one that stays, and `name` to the person's official
+ * name.
  *
- * Separate from src/store/players/commits.ts (the read API, which imports the file) so tests and scripts can
- * parse a file without loading one — the split src/domain/clubs/clubs-schema.ts / src/store/clubs/clubs.ts uses.
- *
- * Invariants:
- *   1. college slugs are unique, and a college has at most one program per sport
- *   2. every commitment's `college` names a college in colleges[], and that college has a program
- *      in the commitment's `sport` (its division and conference are the sport's, not the college's)
- *   3. `playerId` is unique: a player has at most one commitment
- *   4. every college, and every program of it, has at least one commitment: the file holds no
- *      college or program nobody committed to, and no `asOf` is after `capturedAt` (it is the
- *      earliest date a source gave by then)
- *   5. every URL is https, and none is on a social-media host (src/domain/clubs/clubs-schema.ts BANNED_HOSTS, a
- *      backstop rather than a complete list) except an official account's post: a college page, a
- *      program page and an account's proof are never social media, and a commitment's source is
- *      social media only as an `official-social` source, a post by the `account` it names (a college,
- *      a high school or a club, never a person; revised 2026-10-12). A player's own post, or any
- *      other personal account's, is never a source, so a commitment announced only there is not in
- *      the file
- *   6. every college and every commitment has at least one source
- *   7. a quote is 1-300 characters (kept for maintainers, never rendered)
- *   8. `asOf` is a day, a month or a year (isCommitDate): a commitment happens on a date, never
- *      over a season or a range
- *   9. the join to a build's rows — the person has a varsity row this season, and every stated class year
- *      agrees with its grade — lives in src/store/players/commits.ts: this file cannot see the rosters; that every
- *      id is a registry player's, and `name` one of hers, is tests/data/commits-file.test.ts's
- * 1-4 are one file-level `superRefine(checkCommitsFile)`, each failure a named issue with a path
- * (the src/domain/snapshot/snapshot-schema.ts idiom).
+ * What needs the rosters is checked in src/store/players/commits.ts, the read API: the person has a varsity row this
+ * season, and every class year a source states agrees with its grade. That every id is a registry player's, and `name`
+ * one of hers, is tests/data/commits-file.test.ts's.
  */
 
 import { z } from 'zod';
@@ -118,7 +91,7 @@ export type CommitSport = (typeof COMMIT_SPORTS)[number];
 
 /**
  * The level a college's team in one sport plays at. Also the order /commits counts them in. The last two are the
- * two-year colleges (since 2026-11-21, for the winter builds, whose players often go on to one):
+ * two-year colleges (basketball's and soccer's players often go on to one):
  *   njcaa  a junior college in the National Junior College Athletic Association
  *   cccaa  a California community college (California Community College Athletic Association)
  */
@@ -267,9 +240,10 @@ export const OfficialAccountSchema = z.object({
 });
 
 /**
- * A source's URL may be on a social-media host only as an official account's post (invariant 5):
- * kind `official-social`, an `account`, and a URL that is a post by that account. Every other
- * source has no `account` and is never on a social-media host.
+ * A source's URL may be on a social-media host only as an official account's post: kind `official-social`, an
+ * `account`, and a URL that is a post by that account. Every other source has no `account` and is never on a
+ * social-media host. A player's own post, or any other personal account's, is never a source, so a commitment announced
+ * only there is not in the file.
  */
 function checkSource(s: { url: string; kind: CommitSourceKind; account?: z.infer<typeof OfficialAccountSchema> }, ctx: Ctx): void {
   if (!isHttpsUrl(s.url)) return issue(ctx, ['url'], 'expected an https URL');
@@ -320,8 +294,8 @@ export const PersonCommitmentSchema = z
   .strict();
 
 /**
- * A commitment as a build's pages read it (src/store/players/commits.ts): the person's, found on her varsity row of this
- * season and named by the row's team and the name the row shows. The row is the person's (`playerId`). Never
+ * A commitment as a build's pages read it (src/store/players/commits.ts): the person's, found on her varsity row of
+ * this season and named by the row's team and the name the row shows. The row is the person's (`playerId`). Never
  * written to a file.
  */
 export const CommitmentSchema = z.object({
@@ -385,7 +359,15 @@ function issue(ctx: Ctx, path: Array<string | number>, message: string): void {
   ctx.addIssue({ code: 'custom', path, message });
 }
 
-/** Invariants 1-4: what no single record can see. */
+/**
+ * What no single record can see. Each failure is an issue with a path:
+ *   1. college slugs are unique, and a college has at most one program per sport
+ *   2. every commitment's `college` names a college in colleges[], and that college has a program in the commitment's
+ *      `sport` (its division and conference are the sport's, not the college's)
+ *   3. a player has at most one commitment
+ *   4. every college, and every program of it, has at least one commitment, and no `asOf` is after `capturedAt` (it is
+ *      the earliest date a source gave by then)
+ */
 function checkCommitsFile(f: z.infer<typeof CommitsFileObject>, ctx: Ctx): void {
   const slugs = new Set<string>();
   const programs = new Set<string>();

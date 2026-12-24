@@ -30,6 +30,7 @@
 
 import { nameKey } from '../../domain/names/name-compare';
 import { chooseNames, type DecidedBy } from '../../domain/names/official-name';
+import { byText } from './build/keys';
 import type { Player, PlayerIdentity, PlayersFile, ReviewItem, Stint } from './registry-schema';
 import type { ObservationSource } from '../../domain/names/observation-sources';
 
@@ -122,7 +123,6 @@ export interface ReviewReport {
 }
 
 const QUESTION_KINDS: ReadonlyArray<ReviewItem['kind']> = ['possible-match', 'same-name-other-sport', 'possible-transfer', 'name-ambiguous', 'name-class-mismatch'];
-const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 function stintsOn(p: Player, sport: string, team: string): Stint[] {
   return p.stints.filter((s) => s.sport === sport && s.team === team).sort((a, b) => byText(a.season, b.season) || byText(a.level, b.level));

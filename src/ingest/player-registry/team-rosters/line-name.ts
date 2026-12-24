@@ -7,10 +7,11 @@
 import { nameKey } from '../../../domain/names/name-compare';
 import { isPlaceholderName } from '../../../domain/names/placeholder-name';
 import type { Cite } from '../../../domain/players/team-rosters-schema';
+import { SQUAD_LIST_SOURCES } from '../build/keys';
 import type { Observation } from '../registry-schema';
 import { citeOf, citeWithList, srcOf, type LineSources } from './line-sources';
 import { lastWord, type ListRow } from './list-rows';
-import { ROSTER_PAGES, type Placed } from './people';
+import type { Placed } from './people';
 
 export interface LineName {
   name: string;
@@ -60,7 +61,7 @@ function pageThatSpells(official: string, { player, stint }: Placed, sources: Li
   // A list put together here is no page of its own: its spelling is copied from the page that places the player, a page of
   // no kind the pages can name, so where it is not the list of record it cites nothing.
   const isPage = (o: Observation) =>
-    o.src === 'enrichment' ? o.kind !== undefined : ROSTER_PAGES.has(o.src) && o.src !== recordSrc && o.src !== 'assembled-roster';
+    o.src === 'enrichment' ? o.kind !== undefined : SQUAD_LIST_SOURCES.has(o.src) && o.src !== recordSrc && o.src !== 'assembled-roster';
   const sameSeason = player.stints.filter((s) => s !== stint && s.sport === stint.sport && s.team === stint.team && s.season === stint.season);
   const page = [stint, ...sameSeason].flatMap((s) => s.observations).find((o) => o.name === official && o.rejected !== true && isPage(o));
   return page === undefined ? null : citeWithList(page, sources);

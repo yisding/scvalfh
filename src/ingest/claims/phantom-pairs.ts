@@ -17,7 +17,7 @@ function phantomStatusRank(g: Game): number {
   return 0;
 }
 
-/** Negative when `a` is the better row to keep (DATA-SOURCES §5.1 step 4 preference order). */
+/** Negative when `a` is the better row to keep (the order is dedupePhantomPairs'). */
 function comparePhantom(a: Game, b: Game): number {
   const status = phantomStatusRank(b) - phantomStatusRank(a);
   if (status !== 0) return status;
@@ -31,11 +31,11 @@ function comparePhantom(a: Game, b: Game): number {
 }
 
 /**
- * DATA-SOURCES §5.1 step 4: ONLY contests whose two sides are registry members of the SAME division are
- * grouped, by (dateKey, unordered teamId pair); each group keeps one contest (final with a score >
- * score-pending > scheduled, then a contestType 0 row, then the later `maxprepsModifiedOn`, then the
- * smaller contestId) and records the others as 'phantom-duplicate'. Any other pair — a non-league
- * double-header, a cross-division or non-member game — is never touched. Order is kept.
+ * Of the contests one pair of teams has on one day, keep one (DATA-SOURCES §5.4, "Phantom duplicates"). ONLY contests
+ * whose two sides are registry members of the SAME division are grouped, by (dateKey, unordered teamId pair); each
+ * group keeps one contest (final with a score > score-pending > scheduled, then a contestType 0 row, then the later
+ * `maxprepsModifiedOn`, then the smaller contestId) and records the others as 'phantom-duplicate'. Any other pair (a
+ * non-league double-header, a cross-division or non-member game) is never touched. Order is kept.
  *
  * `preferred` (optional) ranks above everything else: a group keeps a preferred contest over any other
  * (the pipeline prefers this run's rows over games carried from the previous snapshot).

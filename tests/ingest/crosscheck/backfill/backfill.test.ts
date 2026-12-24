@@ -13,7 +13,7 @@ import { game } from '../../../support/game-builder';
 import { applyBackfill } from '../../../support/checked-decisions';
 import { input, sb } from './rows';
 
-describe('backfill: the Southern California leagues (docs/LEAGUE-RULES.md)', () => {
+describe('backfill: the Southern California leagues (DATA-SOURCES §5.2)', () => {
   const SDS_LEVEL_NOTE =
     'si.com has a level score, but a varsity San Diego Section game outside a tournament is decided by a shootout and si.com does not say who won it, so it is not used.';
 

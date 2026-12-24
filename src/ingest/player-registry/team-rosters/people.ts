@@ -8,6 +8,7 @@ import type { SportId } from '../../../catalog/sports/current';
 import { nameKey } from '../../../domain/names/name-compare';
 import type { ObservationSource } from '../../../domain/names/observation-sources';
 import type { SquadLevel } from '../../../domain/players/team-rosters-schema';
+import { SQUAD_LIST_SOURCES } from '../build/keys';
 import type { Player, PlayersFile, Stint } from '../registry-schema';
 
 /** The registry's player and stint a row belongs to. */
@@ -24,18 +25,7 @@ export interface TeamPeople {
   byName(level: SquadLevel, name: string): Placed | null;
 }
 
-/** The pages that list a squad: MaxPreps' roster page and the school's own list, at each level. */
-export const ROSTER_PAGES: ReadonlySet<ObservationSource> = new Set([
-  'maxpreps-roster',
-  'maxpreps-jv-roster',
-  'maxpreps-freshman-roster',
-  'school-roster',
-  'school-jv-roster',
-  'school-freshman-roster',
-  'assembled-roster',
-]);
-
-const NAMES_A_PLAYER: ReadonlySet<ObservationSource> = new Set([...ROSTER_PAGES, 'enrichment']);
+const NAMES_A_PLAYER: ReadonlySet<ObservationSource> = new Set([...SQUAD_LIST_SOURCES, 'enrichment']);
 
 /** Every team's people in one sport and season. */
 export function peopleOf(registry: PlayersFile | null, sport: SportId, season: string): (team: string) => TeamPeople {

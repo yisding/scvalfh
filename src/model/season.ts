@@ -9,7 +9,7 @@ export interface SeasonWindow {
   /** min dateLocal over the games in scope. */
   firstGame: string | null;
   /**
-   * Global window: max dateLocal where `isLeague` (the original single-league semantics, unchanged).
+   * Global window: max dateLocal where `isLeague` (golden-gated for SCVAL).
    * League window: max dateLocal where `countsFor` is one of the league's divisions (any status).
    */
   lastLeagueGame: string | null;
@@ -39,10 +39,10 @@ export interface SeasonDivision {
 }
 
 /**
- * Every LeagueConfig['postseason']['kind'] (src/catalog/leagues/config/shape.ts), as the snapshot stores it. 'no-postseason' is
- * the Sunset (the CIF Southern Section holds no field hockey playoffs: Blue Book 2026-27 Bylaws 2011.1 and
- * 3500.2); 'section-playoffs' is the three San Diego Section leagues (the Section's own Open/I/II
- * playoffs, placed from its power rankings: Green Book 2026-27 Bylaw 2000.1).
+ * Every LeagueConfig['postseason']['kind'] (src/catalog/leagues/config/shape.ts), as the snapshot stores it.
+ * 'no-postseason' is the Sunset (the CIF Southern Section holds no field hockey playoffs: Blue Book 2026-27 Bylaws
+ * 2011.1 and 3500.2); 'section-playoffs' is the three San Diego Section leagues (the Section's own Open/I/II playoffs,
+ * placed from its power rankings: Green Book 2026-27 Bylaw 2000.1).
  */
 export type PostseasonKind =
   | 'ccs-ladder' | 'league-tournament' | 'unbracketed-tournament' | 'no-postseason' | 'section-playoffs';
@@ -53,7 +53,10 @@ export interface SeasonLeague {
   name: string;                       // 'Blossom Valley Athletic League'
   shortName: string;                  // 'BVAL'
   divisions: SeasonDivision[];
-  /** NEW. Copied from config (LEAGUES[].postseason.kind) and validated against it (checkAgainstConfig #6). Lets scripts read the tournament leagues from the snapshot. */
+  /**
+   * Copied from config (LEAGUES[].postseason.kind) and validated against it (checkAgainstConfig #6). Lets scripts read
+   * the tournament leagues from the snapshot.
+   */
   postseasonKind: PostseasonKind;
   /**
    * Over games with at least one registry side in this league AND `postseason === null` (crossover, play-in,
@@ -75,7 +78,7 @@ export interface Season {
   sections: SeasonSection[];
   /** Config order: scval, bval, pcal, mcal, eal, sunset, city, north-county, metro. */
   leagues: SeasonLeague[];
-  /** Global window over every kept contest — the original single-league semantics, unchanged. */
+  /** The window over every kept contest. */
   window: SeasonWindow;
 }
 

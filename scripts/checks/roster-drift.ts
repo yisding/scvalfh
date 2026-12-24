@@ -9,7 +9,8 @@
  *   pnpm roster-drift --all                           every sport that lists players, one after another, then
  *                                                     data/player-identity.json
  *   pnpm roster-drift --identity                      data/player-identity.json alone: the curation the registry
- *                                                     build no longer finds in any source (scripts/refresh/build-players.ts)
+ *                                                     build no longer finds in any source
+ *                                                     (scripts/refresh/build-players.ts)
  *   pnpm roster-drift --github                        also a `::warning` annotation per drift (the refreshes)
  *   pnpm roster-drift --json                          the drift as a JSON array, nothing else (the tests)
  *   pnpm roster-drift --base origin/main              exit 1 on drift the change itself made (CI on a pull request)
@@ -143,7 +144,8 @@ function readAt(ref: string | null, rel: string): Raw | null {
 function inherited(d: RosterDrift, dataDir: string, base: string): boolean {
   const rel = driftFilePath(d.file, dataDir);
   const key = isPersonKeyed(d.file) ? d.key : `${d.teamSlug} ${d.key}`;
-  // The overlay the loader read: src/store/players/rosters.ts honours SCVAL_ROSTERS_ENRICHMENT (the tests swap a file in).
+  // The overlay the loader read: src/store/players/rosters.ts honours SCVAL_ROSTERS_ENRICHMENT (the tests swap a file
+  // in).
   const current = d.file === 'rosters-enrichment' && process.env.SCVAL_ROSTERS_ENRICHMENT ? process.env.SCVAL_ROSTERS_ENRICHMENT : rel;
   const now = recordsByPlayer(d.file, readAt(null, current)).get(key) ?? [];
   const baseRaw = readAt(base, rel);
@@ -187,8 +189,8 @@ function report(o: Options, label: string, drift: readonly RosterDrift[], mine: 
 const IDENTITY_FILE = 'data/player-identity.json';
 
 /**
- * data/player-identity.json's drift: what the registry build (src/ingest/player-registry/build/build-registry.ts) finds no source for.
- * An entry is the change's own unless the base has it exactly as it is.
+ * data/player-identity.json's drift: what the registry build (src/ingest/player-registry/build/build-registry.ts) finds
+ * no source for. An entry is the change's own unless the base has it exactly as it is.
  */
 async function identity(o: Options): Promise<number> {
   const { readBuildInput } = await import('../../src/ingest/player-registry/registry-file');

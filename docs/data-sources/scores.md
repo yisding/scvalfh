@@ -416,9 +416,9 @@ redirects.
     EAL table exists (7 teams, league `7ed47346-7496-472a-b778-74f097b4d629`, and it ordered
     6-4 Pleasant Valley above 7-5 Bella Vista, i.e. by win percentage) but is not a league document, and the
     site does not show standings from newspapers or third-party sites. No `alsoPublished`.
-  - To change an `unavailable` entry to `available`: add a source reader like `src/ingest/sources/bval-sheet.ts`,
-    extend `scripts/season/build-history.ts`, and the schema (`src/domain/history/history-schema.ts`) already validates it against
-    the league's own registry slugs and divisions (PCAL, MCAL and EAL are single-division).
+  - To change an `unavailable` entry to `available`: add a source reader like `src/ingest/sources/bval-sheet.ts`, extend
+    `src/ingest/history/field-hockey.ts`, and the schema (`src/domain/history/history-schema.ts`) already validates it
+    against the league's own registry slugs and divisions (PCAL, MCAL and EAL are single-division).
 - **2025 section playoff brackets** (`data/field-hockey/history-brackets-2025-26.json`, validated by
   `src/domain/history/history-brackets-schema.ts`, read by `src/store/history/history.ts`, shown at the top of /history/2025-26, before any
   league: `#ccs` in NorCal, `#sds` and `#toc` in SoCal; 2026-11-16). Transcribed by hand on 2026-10-07 (the

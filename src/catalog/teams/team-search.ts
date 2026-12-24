@@ -1,8 +1,8 @@
 /**
  * Team search (DESIGN §15.1): a pure, zero-network matcher over a pre-serialized index of every registry
  * team (both regions, whatever the region switcher shows, so a NorCal visitor can still find a San Diego
- * school). Its "not covered" entries come from DATA_QUALITY.notCovered (src/catalog/leagues/config/data-quality.ts), whole sentences
- * printed verbatim.
+ * school). Its "not covered" entries come from DATA_QUALITY.notCovered (src/catalog/leagues/config/data-quality.ts),
+ * whole sentences printed verbatim.
  *
  * Client-safe: its one runtime import is src/core/words's `plural`, itself client-safe. Result order is
  * the index order (`LEAGUES` order, then registry order, as `getTeamSearchIndex()` builds it) within
@@ -53,7 +53,7 @@ export interface SearchResult {
 
 const DROPPABLE = new Set(['high', 'school', 'hs', 'the']);
 
-/** Tokens of `s` (§9.2): NFKD, diacritics stripped, lowercase, & → and, punctuation → space, st/st. → saint. */
+/** Tokens of `s`: NFKD, diacritics stripped, lowercase, & → and, punctuation → space, st/st. → saint. */
 function tokensOf(s: string): string[] {
   const words = s
     .normalize('NFKD')

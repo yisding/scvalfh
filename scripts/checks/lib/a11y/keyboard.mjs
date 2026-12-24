@@ -1,13 +1,14 @@
 /**
- * The two choices a keyboard must be able to make on today's scores, with nothing stored: a league (WCAG 2.4.3, DESIGN §15.3)
- * and a region. Each probe tabs to the button, presses Enter, and reads what the page then shows and where focus is.
+ * The two choices a keyboard must be able to make on today's scores, with nothing stored: a league (WCAG 2.4.3, DESIGN
+ * §15.3) and a region. Each probe tabs to the button, presses Enter, and reads what the page then shows and where focus
+ * is.
  */
 import { SCORE_VIEW } from './build.mjs';
 import { failRun, newContext, open } from './checker.mjs';
 
 /**
- * Tabs to `button` once it is enabled, presses Enter and waits for `attribute` of `<html>` to be `value`. False when 300
- * tabs do not reach it.
+ * Tabs to `button` once it is enabled, presses Enter and waits for `attribute` of `<html>` to be `value`. False when
+ * 300 tabs do not reach it.
  */
 async function pressByKeyboard(page, button, attribute, value) {
   await page.waitForFunction((sel) => document.querySelector(sel)?.disabled === false, button, { timeout: 5000 }).catch(() => undefined);
@@ -34,7 +35,10 @@ async function onScoreView(run) {
   await ctx.close();
 }
 
-/** The BVAL tab of the league row: pressed and stamped, the first-visit block hidden, the league's blocks shown, focus kept. */
+/**
+ * The BVAL tab of the league row: pressed and stamped, the first-visit block hidden, the league's blocks shown, focus
+ * kept.
+ */
 export const probeLeagueRow = () => onScoreView(async (page) => {
   const label = `keyboard: ${SCORE_VIEW} (no stored league) Tab to the BVAL tab, Enter`;
   const button = '[role="group"][aria-label="Your league"] button[data-league-option="bval"]';
@@ -71,7 +75,10 @@ export const probeLeagueRow = () => onScoreView(async (page) => {
   );
 });
 
-/** The "SoCal" button of the region switch: pressed and stamped, the SoCal blocks shown and the NorCal ones hidden, focus kept. */
+/**
+ * The "SoCal" button of the region switch: pressed and stamped, the SoCal blocks shown and the NorCal ones hidden,
+ * focus kept.
+ */
 export const probeRegionSwitch = () => onScoreView(async (page) => {
   const label = `keyboard: ${SCORE_VIEW} (no stored region) Tab to "SoCal", Enter`;
   const button = '[role="group"][aria-label="Region"] button[data-region-option="socal"]';

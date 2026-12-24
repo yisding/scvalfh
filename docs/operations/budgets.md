@@ -299,8 +299,8 @@ page cannot be cut without dropping matches a family looks for (DESIGN §41.7).
 
 The followed teams' page: a hidden card for each of the 422 teams, 46,052 B at level 9 (626,454 B raw) → 0.5 × (46,052
 × 1.12 / 120,444 = 0.43, rounded up to a tenth), 58.8 KB; the hub that carried the cards weighed 56.8 KB (DESIGN
-§41.9). The second review put the season in every follow value and added the stale line's rules (DESIGN §41.8): about
-49,300 B expected, not yet built.
+§41.9). The season in every follow value and the stale line's rules (DESIGN §41.8) came after: about 49,300 B expected,
+not yet built.
 
 A team's season page: 0.3 × since 2026-12-14 (it was 0.2 ×), by the rule: the largest, academy-volleyball's 2025-26
 g17acdvp1nc, 28,432 B on the Worker (26.0 KB on Next), over the old 24,089 B line.
@@ -351,25 +351,25 @@ moved the Next lines' allowance.
 
 Newest first. The older notes that say a cut "is not done yet" mean the one of 2026-12-15.
 
-Every line moved down on 2026-12-15 ([deployment](../deployment.md#what-the-worker-ships)): the build now puts a stub in place of next/og
-once the prerender has drawn every image (scripts/bundler/worker-prerender-only.ts, about 950 KB of gzip in every
-Worker), and folds `bySport` so each Worker holds its own sport's registry and league configs, not all five
-(scripts/bundler/fold-by-sport.ts; the "not done yet" notes below are that). `pnpm build:cloudflare` at
+Every line moved down on 2026-12-15 ([deployment](../deployment.md#what-the-worker-ships)): the build now puts a stub in
+place of next/og once the prerender has drawn every image (scripts/bundler/worker-prerender-only.ts, about 950 KB of
+gzip in every Worker), and folds `bySport` so each Worker holds its own sport's registry and league configs, not all
+five (scripts/bundler/fold-by-sport.ts; the "not done yet" notes below are that). `pnpm build:cloudflare` at
 SCVAL_BUILD_AT=2026-12-15T12:00:00Z measured, before (origin/main) → after: field hockey 3,073.4 → 2,102.3 KB, soccer
 2,972.6 → 1,991.4 KB, basketball 3,295.6 → 2,310.2 KB, volleyball 3,700.2 → 2,707.6 KB, the VAL's 1,966.7 → 984.3 KB.
 Each new line is the measured bytes plus about 10 %, rounded up to 100 KB over the baseline, the rule of every move
-below: field hockey + 1000 KB (87.9 % used), soccer + 800 KB (90.8 %), basketball + 1200 KB (89.1 %), volleyball +
-1600 KB (90.5 %), and the VAL's - 300 KB (90.1 %), under the baseline, which predates both the data the other Workers
-carry and this cut. The older lines follow.
+below: field hockey + 1000 KB (87.9 % used), soccer + 800 KB (90.8 %), basketball + 1200 KB (89.1 %), volleyball + 1600
+KB (90.5 %), and the VAL's - 300 KB (90.1 %), under the baseline, which predates both the data the other Workers carry
+and this cut. The older lines follow.
 
-baseline + 2500 KB for volleyball since 2026-12-13 (it was + 1700 KB). The build took in the rest of the CCS and the
-AAA (160 teams, from 60; [coverage](../coverage.md)), and every bundled data
-file grew with the registry, none out of proportion. gzip -9, before (origin/main) and after: snapshot.json 249,166 →
-474,441, player-stats.json 264,060 → 469,641, claims.json 203,346 → 394,457, team-rosters.json 155,711 → 324,074,
-rosters.json 123,365 → 267,026, jv.json 118,996 → 233,403, jv-rosters.json 60,799 → 135,096, prior-season.json 22,970
-→ 78,605, prior-players.json 25,504 → 50,005. `pnpm build:cloudflare` at SCVAL_BUILD_AT=2026-12-13T00:00:00Z measured
-3,669,357 B over 371 files, 502,906 B over the old line. The new allowance is the measured bytes plus about 10 %,
-rounded to 100 KB, the rule of every move below: baseline + 2500 KB = 3,985,651 B (92 % used). Keeping each sport's
+baseline + 2500 KB for volleyball since 2026-12-13 (it was + 1700 KB). The build took in the rest of the CCS and the AAA
+(160 teams, from 60; [coverage](../coverage.md#the-rest-of-the-ccs-and-the-aaa-in-the-volleyball-build)), and every
+bundled data file grew with the registry, none out of proportion. gzip -9, before (origin/main) and after: snapshot.json
+249,166 → 474,441, player-stats.json 264,060 → 469,641, claims.json 203,346 → 394,457, team-rosters.json 155,711 →
+324,074, rosters.json 123,365 → 267,026, jv.json 118,996 → 233,403, jv-rosters.json 60,799 → 135,096, prior-season.json
+22,970 → 78,605, prior-players.json 25,504 → 50,005. `pnpm build:cloudflare` at SCVAL_BUILD_AT=2026-12-13T00:00:00Z
+measured 3,669,357 B over 371 files, 502,906 B over the old line. The new allowance is the measured bytes plus about 10
+%, rounded to 100 KB, the rule of every move below: baseline + 2500 KB = 3,985,651 B (92 % used). Keeping each sport's
 Worker to its own data and configs would take growth like this back out; it is not done yet.
 
 The volleyball build's own line (2026-12-12): baseline + 1700 KB,

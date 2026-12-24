@@ -1,6 +1,6 @@
 /**
- * The schools of the San Diego Section, one record each, by slug (src/catalog/schools/school.ts says what a record holds and
- * where its values came from).
+ * The schools of the San Diego Section, one record each, by slug (src/catalog/schools/school.ts says what a record
+ * holds and where its values came from).
  */
 
 import type { School } from '../school';
@@ -200,7 +200,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     mascot: 'Cougars',
     city: 'Escondido',
     section: 'sds',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['CC4E10', '222222'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/escondido/escondido-cougars/',
@@ -274,7 +274,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     mascot: 'Lancers',
     city: 'Chula Vista',
     section: 'sds',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['00824B', 'FFFFFF'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/chula-vista/hilltop-lancers/',
@@ -388,7 +388,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     mascot: 'Grizzlies',
     city: 'San Marcos',
     section: 'sds',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['CC0022', 'C8880A'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/san-marcos/mission-hills-grizzlies/',
@@ -435,7 +435,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     mascot: 'Sundevils',
     city: 'San Diego',
     section: 'sds',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['CC0022', 'C8880A'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/san-diego/mt-carmel-sundevils/',
@@ -491,7 +491,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     mascot: 'Patriots',
     city: 'San Diego',
     section: 'sds',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['00824B', 'C8880A'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/san-diego/patrick-henry-patriots/',
@@ -550,7 +550,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     mascot: 'Broncos',
     city: 'San Diego',
     section: 'sds',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['022C66', '737272'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/san-diego/rancho-bernardo-broncos/',
@@ -594,7 +594,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     mascot: 'Bobcats',
     city: 'Carlsbad',
     section: 'sds',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['00824B', 'C8880A'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/carlsbad/sage-creek-bobcats/',
@@ -653,7 +653,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     mascot: 'Golden Eagles',
     city: 'Escondido',
     section: 'sds',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['034CB2', 'C8880A'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/escondido/san-pasqual-golden-eagles/',
@@ -689,8 +689,8 @@ export const SDS_SCHOOLS: readonly School[] = [
     slug: 'southwest',
     // MaxPreps' and si.com's schoolName is 'Southwest SD' (kept in the aliases and in maxprepsPath).
     // Southwest of El Centro has no field hockey team on MaxPreps, but si.com lists one (583246, no games),
-    // so bare 'Southwest' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive/identity.ts): si.com sides resolve to this
-    // team by its ids or by 'Southwest SD', never by 'Southwest'.
+    // so bare 'Southwest' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive/identity.ts): si.com sides resolve to
+    // this team by its ids or by 'Southwest SD', never by 'Southwest'.
     name: 'Southwest',
     shortName: 'Southwest',
     abbr: 'SW',
@@ -698,7 +698,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     mascot: 'Raiders',
     city: 'San Diego',
     section: 'sds',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['CC0022', 'C8880A'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/san-diego/southwest-sd-raiders/',
@@ -778,7 +778,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     mascot: 'Panthers',
     city: 'Vista',
     section: 'sds',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['CC0022', '222222'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/vista/vista-panthers/',
@@ -796,7 +796,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     mascot: 'Wolverines',
     city: 'San Diego',
     section: 'sds',
-    // No 2026-27 MaxPreps standings row: colours from team-context (see the header).
+    // No 2026-27 MaxPreps standings row: colours from team-context.
     colors: ['C8880A', '222222'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/san-diego/westview-wolverines/',

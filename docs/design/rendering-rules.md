@@ -255,7 +255,7 @@ container never gets a nested scrollbar. Desktop: 24px columns, 4px gaps, 200px 
 The recap is auto-generated, not editorial, so it gets no prominence: 13px `--sx-text-2`,
 clamped to 2 lines, below the hairline, and suppressed entirely in dense team-page tables.
 
-It is the site's own sentence (`resultSentence`, src/site/shared/games/describe-game.ts), written from
+It is the site's own sentence (`resultSentence`, src/site/shared/games/result-sentence.ts), written from
 the score, the venue and the site's own classification, never MaxPreps' recap, which the
 pipeline no longer stores. MaxPreps wrote from the away side, so half its sentences opened on
 the loser, and its "conference" / "non-conference" was its own league flag, which the

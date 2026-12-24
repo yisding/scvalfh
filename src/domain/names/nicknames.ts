@@ -35,16 +35,16 @@ export const NICKNAMES: Record<string, readonly string[]> = {
   gigi: ['gabriella', 'giuliana', 'gisella', 'giselle', 'georgina', 'virginia'],
   nate: ['nathaniel', 'nathan'],
   brie: ['gabrielle', 'brianna', 'brielle'],
-  // The owner's word, 2026-12-13, on club roster names: "Genevieve" for a school's "Eve" (and "Issabella", a
-  // spelling of Isabella, is listed with Bella's full forms).
+  // From club roster names: "Genevieve" for a school's "Eve" (and "Issabella", a spelling of Isabella, is listed with
+  // Bella's full forms).
   eve: ['genevieve'],
 };
 
 /**
- * One given name in two spellings that are not a short form of each other, and that no respelling rule reaches: a
- * club roster's "Iuliia" is a school roster's "Julia" (two alphabets' spellings), its "Devynn" a school's "Devin"
- * (the owner's word, 2026-12-13). Read by `givenForms` only: src/domain/names/official-name.ts `isNicknameOf` reads
- * NICKNAMES alone, so a spelling here is never called a nickname when a player's name is chosen.
+ * One given name in two spellings that are not a short form of each other, and that no respelling rule reaches: a club
+ * roster's "Iuliia" is a school roster's "Julia" (two alphabets' spellings), its "Devynn" a school's "Devin". Read by
+ * `givenForms` only: src/domain/names/official-name.ts `isNicknameOf` reads NICKNAMES alone, so a spelling here is
+ * never called a nickname when a player's name is chosen.
  */
 export const SPELLINGS: Record<string, readonly string[]> = {
   iuliia: ['julia', 'yulia'],

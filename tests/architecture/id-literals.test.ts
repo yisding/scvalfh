@@ -1,18 +1,11 @@
 /**
- * The literal guard of the pages: app/ and components/ read league and division ids from config instead
- * of spelling them, and link a game through gameHref.
+ * The literal guard of the pages: app/ and src/site/ read league and division ids from config instead of spelling them,
+ * and link a game through gameHref.
  *
- * Over every .ts/.tsx/.mts/.mjs file under app/ and components/, parsed with the TypeScript compiler (so comments and
- * strings in comments never count):
- *  1. no league or division id as a string literal ('scval', 'bval', 'pcal', 'mcal', 'de-anza',
- *     'el-camino', 'mt-hamilton', 'santa-teresa', 'marin-county'): ids come from src/catalog/leagues/leagues.ts or
- *     src/store/season/snapshot.ts (src/store/history/history.ts for which leagues have a 2025-26 archive);
+ * Over every source file of the two, parsed with the TypeScript compiler (so a comment never counts):
+ *  1. no league or division id of any sport as a string literal: ids come from src/catalog/leagues/leagues.ts or
+ *     src/store/season/snapshot.ts (src/store/history/history.ts for which leagues have an archived season);
  *  2. no `/game/${…}` template literal: game links go through gameHref (a `sblive:` id would 404).
- *
- * Each failure names the file and line, so it routes to that file's owner.
- *
- * (The file's name is from its first rule, since removed: no import of a name deleted from src/catalog/sports/current-season,
- * src/domain/standings, src/catalog/teams/teams or src/model/. None of those names is exported any more, so `pnpm typecheck` holds it.)
  */
 
 import { readFileSync, readdirSync } from 'node:fs';
@@ -22,32 +15,14 @@ import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
 import { REPO } from '../support/helpers';
-import { SITE_ROOTS } from '../support/import-graph';
+import { SITE_ROOTS, modulesUnder } from '../support/import-graph';
 
-const ID_LITERALS = new Set([
-  'scval',
-  'bval',
-  'pcal',
-  'mcal',
-  'eal',
-  'de-anza',
-  'el-camino',
-  'mt-hamilton',
-  'santa-teresa',
-  'marin-county',
-  // The Southern California amendment: four leagues, eight divisions ('sunset' is both).
-  'sunset',
-  'city',
-  'north-county',
-  'metro',
-  'city-western',
-  'city-eastern',
-  'avocado',
-  'palomar',
-  'valley',
-  'metro-mesa',
-  'metro-south-bay',
-]);
+/** The ids of every sport's leagues and divisions, read out of their configs: importing LEAGUES gives one sport's. */
+const ID_LITERALS = new Set(
+  modulesUnder(['src/catalog/leagues/config']).flatMap((file) =>
+    [...readFileSync(file, 'utf8').matchAll(/\bid: '([a-z0-9-]+)', (?:sectionId|leagueId):/g)].map((m) => m[1]!),
+  ),
+);
 
 const EXT = /\.(ts|tsx|mts|mjs|js)$/;
 
@@ -99,9 +74,15 @@ function scanSource(file: string, text: string): Finding[] {
 const FILES = SITE_ROOTS.flatMap(listFiles);
 
 describe('id literals and hand-built game URLs in the pages', () => {
+  it('knows the ids of every sport', () => {
+    // Field hockey's, the winter builds' and the VAL's.
+    for (const id of ['scval', 'de-anza', 'north-county', 'psal-bay', 'ccs-independents', 'val']) expect(ID_LITERALS).toContain(id);
+    expect(ID_LITERALS.size).toBeGreaterThan(45);
+  });
+
   it('scans a non-trivial tree', () => {
-    expect(FILES.filter((f) => f.startsWith('app/')).length).toBeGreaterThan(10);
-    expect(FILES.filter((f) => f.startsWith('src/site/')).length).toBeGreaterThan(300);
+    expect(FILES.filter((f) => f.startsWith('app/')).length).toBeGreaterThan(55);
+    expect(FILES.filter((f) => f.startsWith('src/site/')).length).toBeGreaterThan(480);
   });
 
   it('the scanner itself catches each banned form (synthetic sources)', () => {
@@ -116,9 +97,9 @@ describe('id literals and hand-built game URLs in the pages', () => {
     expect(found).toEqual([1, 2, 3, 4, 5]);
     // Allowed: ids in comments, a literal type, the helper itself, a module specifier.
     const good = [
-      "import { LEAGUE_IDS, leagueStandingsUrl } from '../lib/leagues';",
+      "import { LEAGUE_IDS } from '../catalog/leagues/leagues';",
       "// 'scval' in a comment, and `/game/${id}` too",
-      "import { gameHref } from '../lib/game-id';",
+      "import { gameHref } from '../domain/games/game-id';",
       "type Where = Pick<Team, 'city' | 'division'>;",
       'const h = gameHref(game);',
     ].join('\n');

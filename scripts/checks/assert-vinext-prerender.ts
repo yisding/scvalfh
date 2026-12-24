@@ -8,9 +8,9 @@
  * Both targets record each route in dist/server/vinext-prerender.json and write its files under
  * dist/server/prerendered-routes. A route skipped, errored or with a revalidate lifetime would render on demand.
  *
- * `--cloudflare` also checks what the Worker ships, as a Worker has no filesystem to seed a cache from: every prerendered
- * file is packaged in Workers Static Assets and listed, and nothing else is there. Prints each problem as a `FAIL …` line
- * and exits 1, or prints `assert-vinext-prerender: ok`.
+ * `--cloudflare` also checks what the Worker ships, as a Worker has no filesystem to seed a cache from: every
+ * prerendered file is packaged in Workers Static Assets and listed, and nothing else is there. Prints each problem as a
+ * `FAIL …` line and exits 1, or prints `assert-vinext-prerender: ok`.
  */
 
 import fs from 'node:fs';
@@ -92,8 +92,9 @@ const leagueChecked = checkLeaguePages(
   fail,
 );
 if (HAS_CLUB_LEAGUE) console.log(`league pages holding their data: ${leagueChecked}`);
-// Roster and Player stats on every team page, as scripts/checks/assert-prerender.ts holds the `next build` to (the sport
-// builds other than field hockey are checked only here, on their Worker): or neither, in a build that lists no players.
+// Roster and Player stats on every team page, as scripts/checks/assert-prerender.ts holds the `next build` to (the
+// sport builds other than field hockey are checked only here, on their Worker): or neither, in a build that lists no
+// players.
 const noSections: string[] = [];
 for (const slug of expected.slugs) {
   if (!fileSet.has(`teams/${slug}.html`)) continue; // already reported by the teams family
@@ -219,8 +220,8 @@ function checkCloudflare(): void {
 }
 
 /**
- * next/og is prerender-only (scripts/bundler/worker-prerender-only.ts): every image is a `.route` body above, listed in the
- * static cache and present, and the Worker ships a stub in place of the renderer and none of its WebAssembly.
+ * next/og is prerender-only (scripts/bundler/worker-prerender-only.ts): every image is a `.route` body above, listed in
+ * the static cache and present, and the Worker ships a stub in place of the renderer and none of its WebAssembly.
  */
 function checkWorkerHoldsNoImageRenderer(): void {
   const bundle = '.cloudflare/output/v0/workers/default/bundle';
@@ -236,8 +237,8 @@ function checkWorkerHoldsNoImageRenderer(): void {
 /**
  * Each sport's Worker carries its own sport's registry and league configs, not the other four sports'
  * (scripts/bundler/fold-by-sport.ts): no other sport's team is named in the bundle, as far as its si.com slug tells
- * (volleyball's and the VAL's teams have none of their own; the size budgets, scripts/checks/assert-budgets.ts, are the other
- * guard).
+ * (volleyball's and the VAL's teams have none of their own; the size budgets, scripts/checks/assert-budgets.ts, are the
+ * other guard).
  */
 function checkWorkerHoldsOwnRegistryOnly(): void {
   const bundle = '.cloudflare/output/v0/workers/default/bundle';
@@ -252,10 +253,10 @@ function checkWorkerHoldsOwnRegistryOnly(): void {
 }
 
 /**
- * The NCVA event files stay out of the Worker (src/store/club-season/ncva.ts; DESIGN §41.5): its pages are prerendered from them and
- * the Worker serves those pages, so no byte of a file may be in its code. Every match label, the read's time and the
- * source address of every file are looked for in every file of the Worker bundle; a static or dynamic import of a file
- * would put all of them there.
+ * The NCVA event files stay out of the Worker (src/store/club-season/ncva.ts; DESIGN §41.5): its pages are prerendered
+ * from them and the Worker serves those pages, so no byte of a file may be in its code. Every match label, the read's
+ * time and the source address of every file are looked for in every file of the Worker bundle; a static or dynamic
+ * import of a file would put all of them there.
  */
 function checkWorkerHoldsNoEventFile(): void {
   const bundle = '.cloudflare/output/v0/workers/default/bundle';

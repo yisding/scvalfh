@@ -1,7 +1,6 @@
 /**
- * The static import graph the boundary tests walk (tests/architecture/client-boundary.test.ts,
- * tests/architecture/build-only-boundary.test.ts): a module's RUNTIME import specifiers, how a relative or `@/`
- * specifier resolves to a file, and the first chain from an entry module to a module a boundary bans.
+ * The static import graph the boundary tests of tests/architecture/ walk: a module's RUNTIME import specifiers, how a
+ * relative or `@/` specifier resolves to a file, and the first chain from an entry module to a module a boundary bans.
  *
  * Runtime means what survives compilation: static imports and re-exports, side-effect imports, and
  * dynamic `import()` / `require()`. `import type` / `export type` and all-type specifier lists are

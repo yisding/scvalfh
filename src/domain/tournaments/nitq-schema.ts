@@ -1,9 +1,10 @@
 /**
  * The National Indoor Tournament Qualifier season's two data files (DESIGN §49.8):
  *
- * - data/field-hockey/nitq.json: every qualifier site read so far, by its slug in src/domain/tournaments/nitq-season.ts, each a
- *   whole festival file (src/domain/tournaments/event-file-schema.ts) as the TourneyMachine pages give it. scripts/refresh/fetch-nitq.ts
- *   writes it; a site joins once its schedule is posted.
+ * - data/field-hockey/nitq.json: every qualifier site read so far, by its slug in
+ *   src/domain/tournaments/nitq-season.ts, each a whole festival file (src/domain/tournaments/event-file-schema.ts) as
+ *   the TourneyMachine pages give it. scripts/refresh/fetch-nitq.ts writes it; a site joins once its schedule is
+ *   posted.
  * - data/field-hockey/nitq-qualified.json: USA Field Hockey's own lists of the teams qualified so far (its "NIT
  *   Qualified Teams" page), one per site and age group, the names as printed. The pages hold their own reading of the
  *   results to these once a list is up (src/site/features/tournaments/event/qualify-view.ts).

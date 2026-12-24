@@ -50,8 +50,8 @@ export const NORTH_COUNTY_SEEDS: readonly Seed[] = teamSeeds('field-hockey', 'no
     school: 'mission-vista',
     division: 'palomar',
     // si.com lists a second Mission Vista (480754, located 'Vista, CA', whose games page serves si.com's
-    // index); this one carries the games. 'Mission Vista' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive/identity.ts),
-    // so si.com sides resolve to this team by these ids only.
+    // index); this one carries the games. 'Mission Vista' is in STATEWIDE_AMBIGUOUS
+    // (src/ingest/sources/sblive/identity.ts), so si.com sides resolve to this team by these ids only.
     sblive: '464852-mission-vista',
   },
   { school: 'poway', division: 'palomar', sblive: '458942-poway-titans' },

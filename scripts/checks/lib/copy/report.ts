@@ -1,4 +1,7 @@
-/** What a run of scripts/checks/assert-copy.ts found, and the built pages it reads (lib/built-pages.ts says which build). */
+/**
+ * What a run of scripts/checks/assert-copy.ts found, and the built pages it reads (lib/built-pages.ts says which
+ * build).
+ */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 

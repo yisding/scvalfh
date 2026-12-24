@@ -1,6 +1,6 @@
 /**
- * scripts/refresh/refresh-player-registry.sh, the refresh workflows' player-registry step: run in a scratch git repository
- * with a stand-in `pnpm` on PATH, so the build and the registry tests can be made to pass or fail at will.
+ * scripts/refresh/refresh-player-registry.sh, the refresh workflows' player-registry step: run in a scratch git
+ * repository with a stand-in `pnpm` on PATH, so the build and the registry tests can be made to pass or fail at will.
  */
 import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -337,7 +337,8 @@ describe("the refresh's Push step: a registry rebuilt before the rebase", () => 
     mkdirSync(path.join(seed, 'data', 'soccer'), { recursive: true });
     git(seed, 'init', '-q', '-b', 'main');
     for (const f of ['data/players.json', 'data/player-identity.json', ROSTERS, STATS]) writeFileSync(path.join(seed, f), '{"v":1}\n');
-    // The Push step names the registry's files through the script (--files), as the workflow runs it from the repository.
+    // The Push step names the registry's files through the script (--files), as the workflow runs it from the
+    // repository.
     mkdirSync(path.join(seed, 'scripts', 'refresh'), { recursive: true });
     writeFileSync(path.join(seed, 'scripts', 'refresh', 'refresh-player-registry.sh'), readFileSync(SCRIPT, 'utf8'));
     chmodSync(path.join(seed, 'scripts', 'refresh', 'refresh-player-registry.sh'), 0o755);

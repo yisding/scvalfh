@@ -112,9 +112,9 @@ export function withOf(text: string): Record<string, string> {
 }
 
 /**
- * A caller as the job it runs: its own text, then the called workflow's jobs with the caller's inputs written in: as the
- * caller wrote one where it is a whole value, and unquoted inside a string. An input the caller leaves out is the called
- * workflow's default; inside a longer expression (`inputs.force && '1'`) it is the caller's expression.
+ * A caller as the job it runs: its own text, then the called workflow's jobs with the caller's inputs written in: as
+ * the caller wrote one where it is a whole value, and unquoted inside a string. An input the caller leaves out is the
+ * called workflow's default; inside a longer expression (`inputs.force && '1'`) it is the caller's expression.
  */
 export function expandCalledJob(own: string, called: string): string {
   const at = called.indexOf('\njobs:\n');

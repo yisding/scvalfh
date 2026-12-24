@@ -15,10 +15,10 @@ export function overtimeDecider(otPeriods: number): Decider {
 }
 
 /**
- * The result this contest's fixture records, applied to a final, or to a game listed with no score, between the two teams it
- * names; the same object otherwise (no correction, another status, already applied, or the slugs are not this game's sides, which
- * `correctionProblems` reports). The published score becomes the goals in play, the flags follow the winner
- * (the tally's, else the goals'), and `provenance.resultCorrection` keeps what MaxPreps had.
+ * The result this contest's fixture records, applied to a final, or to a game listed with no score, between the two
+ * teams it names; the same object otherwise (no correction, another status, already applied, or the slugs are not this
+ * game's sides, which `correctionProblems` reports). The published score becomes the goals in play, the flags follow
+ * the winner (the tally's, else the goals'), and `provenance.resultCorrection` keeps what MaxPreps had.
  */
 export function applyResultCorrection(
   game: Game,

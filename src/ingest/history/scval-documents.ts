@@ -1,7 +1,6 @@
 /**
- * The SCVAL entry of data/<sport>/history-2025-26.json for a sport whose 2025-26 documents are not field
- * hockey's (scripts/season/build-history.ts calls this for the soccer and basketball builds, where SCVAL is the only
- * league). Two inputs:
+ * The SCVAL entry of data/<sport>/history-2025-26.json in the soccer, basketball and volleyball builds
+ * (./other-sports.ts). Two inputs:
  *
  *   standings  scval.com's end-of-season standings PDF, the same layout as field hockey's, read by the same
  *              parser (src/ingest/sources/scval/history.ts parseStandingsPdfText): downloaded, or `<from>/standings-2025-26.txt`

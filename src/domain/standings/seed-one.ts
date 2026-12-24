@@ -1,6 +1,7 @@
 /**
- * The by-laws that seed one team at a time (`seed-one-restart`: BVAL and MCAL): bring the best team out of a tie, then start
- * again with the rest. MCAL's last tournament place is settled here too, by a head-to-head sweep or a play-in.
+ * The by-laws that seed one team at a time (`seed-one-restart`: BVAL and MCAL): bring the best team out of a tie, then
+ * start again with the rest. MCAL's last tournament place is settled here too, by a head-to-head sweep or a play-in
+ * (docs/LEAGUE-RULES.md, "MCAL").
  */
 
 import type { LeagueConfig } from '../../catalog/leagues/config/shape';
@@ -14,10 +15,10 @@ import type { DivisionCtx } from './tiebreak';
 import { HALT, allEqual, nameOf, slugOfId, stageKeys } from './tiebreak';
 
 /**
- * How MCAL's last tournament place was settled (docs/LEAGUE-RULES.md, "MCAL"), as `lastSpotSeed` decided it: one team swept
- * the other 2-0, or a play-in between `pair`. `group` is every team the case depends on (the pair, plus
- * the 5th seed in the three-way 5-7 case, or the whole bucket when three or more are level at the last
- * place); `fifth` is the 5th seed draw numbers placed in the three-way 5-7 case.
+ * How MCAL's last tournament place was settled, as `lastSpotSeed` decided it: one team swept the other 2-0, or a
+ * play-in between `pair`. `group` is every team the case depends on (the pair, plus the 5th seed in the three-way 5-7
+ * case, or the whole bucket when three or more are level at the last place); `fifth` is the 5th seed draw numbers
+ * placed in the three-way 5-7 case.
  */
 export type LastSpotOutcome =
   | { kind: 'sweep'; winner: TeamId; loser: TeamId }
@@ -36,8 +37,8 @@ const byName = (ids: readonly TeamId[]): TeamId[] =>
   [...ids].sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
 
 /**
- * Bring the first team (or a shared first cluster) out of `group` with `chain` (docs/LEAGUE-RULES.md, "How the engine reads a tie").
- * `narrow` decides among several teams level on the deciding stage's best key.
+ * Bring the first team (or a shared first cluster) out of `group` with `chain`. `narrow` decides among several teams
+ * level on the deciding stage's best key.
  */
 function pickFirst(
   group: readonly TeamId[],
@@ -74,10 +75,10 @@ function pickFirst(
 /**
  * seed-one-restart: place one team, then restart the whole chain among the rest.
  *
- * `narrowing` is set when `group` is the subgroup a stage left level at its best key while seeding
- * one team out of a larger tie: the chain then runs among the subgroup only ("The above criteria will
- * be used to break the tie, seeding one team"). MCAL's last-place rules (the three-way 5-7 draw and the
- * play-in, docs/LEAGUE-RULES.md, "MCAL") apply to teams tied ON POINTS for those places, never to such a remainder.
+ * `narrowing` is set when `group` is the subgroup a stage left level at its best key while seeding one team out of a
+ * larger tie: the chain then runs among the subgroup only ("The above criteria will be used to break the tie, seeding
+ * one team"). MCAL's last-place rules (the three-way 5-7 draw and the play-in) apply to teams tied ON POINTS for those
+ * places, never to such a remainder.
  */
 export function seedOne(
   group: readonly TeamId[],
@@ -103,7 +104,7 @@ export function seedOne(
 /** MCAL Tie-Breaking Criteria for the play-in pair: criteria 1-2, then draw numbers. */
 const PLAY_IN_CHAIN: readonly TiebreakStage[] = ['h2h-win-pct', 'record-above-tie', 'draw-number'];
 
-/** MCAL's last tournament place (docs/LEAGUE-RULES.md, "MCAL"): a play-in decides it unless one team swept 2-0. */
+/** MCAL's last tournament place: a play-in decides it unless one team swept 2-0. */
 function lastSpotSeed(group: readonly TeamId[], place: number, above: readonly TeamId[], ctx: SeedCtx): TeamId[][] {
   const ps = ctx.league.postseason;
   if (ps.kind !== 'league-tournament' || ps.lastSpot === null) return seedOne(group, place, above, ctx);
@@ -166,11 +167,11 @@ function lastSpotSeed(group: readonly TeamId[], place: number, above: readonly T
 }
 
 /**
- * How the league's last tournament place is settled over `rows` (docs/LEAGUE-RULES.md, "MCAL"), or null when no tie on
- * points reaches past it (or the league has no league tournament). It runs this engine's own
- * seed-one-restart over the points bucket holding the last place, with the division's counted finals
- * (`divisionGames`) and the same chain lookup, so a play-in pair is exactly the pair the table shows
- * sharing the place with `resolvedBy: 'play-in'`. src/domain/postseason/league-tournament.ts builds the bracket's play-in on it.
+ * How the league's last tournament place is settled over `rows`, or null when no tie on points reaches past it (or the
+ * league has no league tournament). It runs `seedOne` over the points bucket holding the last place, with the
+ * division's counted finals (`divisionGames`) and the same chain lookup, so a play-in pair is exactly the pair the
+ * table shows sharing the place with `resolvedBy: 'play-in'`. src/domain/postseason/league-tournament.ts builds the
+ * bracket's play-in on it.
  */
 export function lastSpotOutcome(
   rows: readonly Standing[],

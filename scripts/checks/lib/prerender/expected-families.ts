@@ -1,10 +1,12 @@
 /**
- * The params each dynamic route must prerender, exactly. The two prerender gates share them, so they agree page for page:
- * scripts/checks/assert-prerender.ts (`next build`) and assert-vinext-prerender.ts (the vinext builds, Node and Worker).
+ * The params each dynamic route must prerender, exactly. The two prerender gates share them, so they agree page for
+ * page: scripts/checks/assert-prerender.ts (`next build`) and assert-vinext-prerender.ts (the vinext builds, Node and
+ * Worker).
  *
- * They come from the build's INPUT, never from its output: the snapshot as the build loads it, the league and team configs,
- * the clubs file and the events' files. Three other lists of routes are apart on purpose: app/sitemap.ts is what a gate
- * checks, never its oracle; a11y-axe.mjs loads one page a family; smoke-server.sh is a contract plain bash reads.
+ * They come from the build's INPUT, never from its output: the snapshot as the build loads it, the league and team
+ * configs, the clubs file and the events' files. Three other lists of routes are apart on purpose: app/sitemap.ts is
+ * what a gate checks, never its oracle; a11y-axe.mjs loads one page a family; smoke-server.sh is a contract plain bash
+ * reads.
  */
 
 import path from 'node:path';
@@ -40,7 +42,10 @@ import { builtEditions, builtSeries, liveEditions } from '../../../../src/store/
 import { leagueFamilies } from './club-season-pages';
 import { diff, sample } from './name-lists';
 
-/** The repository, not the working directory: tests/scripts/assert-prerender.test.ts runs the gate from a scratch folder. */
+/**
+ * The repository, not the working directory: tests/scripts/assert-prerender.test.ts runs the gate from a scratch
+ * folder.
+ */
 const REPOSITORY = path.resolve(import.meta.dirname, '..', '..', '..', '..');
 
 /** The params each dynamic family must prerender, exactly. */
@@ -66,10 +71,11 @@ export interface ExpectedFamilies {
   /** Every listed freshman game's slug (src/store/levels/freshman.ts): the /freshman/game/[id] family. */
   freshmanGameParams: readonly string[];
   /**
-   * The tournaments (DESIGN §57, §58), as paths without `.html`, from src/domain/tournaments/editions.ts, the events' files
-   * (through src/store/tournaments/tournaments.ts) and the archive's: each series with pages (`tournaments/<series>`), each
-   * edition (`tournaments/<series>/<edition>`), each live-family edition's schedule, club index and divisions and each
-   * archived edition's divisions (`…/<edition>/<page>`), the live editions' clubs and teams; none outside field hockey.
+   * The tournaments (DESIGN §57, §58), as paths without `.html`, from src/domain/tournaments/editions.ts, the events'
+   * files (through src/store/tournaments/tournaments.ts) and the archive's: each series with pages
+   * (`tournaments/<series>`), each edition (`tournaments/<series>/<edition>`), each live-family edition's schedule,
+   * club index and divisions and each archived edition's divisions (`…/<edition>/<page>`), the live editions' clubs and
+   * teams; none outside field hockey.
    */
   tournamentSeries: readonly string[];
   tournamentEditions: readonly string[];
@@ -86,7 +92,10 @@ export interface ExpectedFamilies {
   leagueAgeGroups: readonly string[];
   leagueRounds: readonly string[];
   leagueTeams: readonly string[];
-  /** Each season's days of play (`club-season/<season>/day/<date>`): any event's day with a match whose round shows its results. */
+  /**
+   * Each season's days of play (`club-season/<season>/day/<date>`): any event's day with a match whose round shows its
+   * results.
+   */
   leagueDays: readonly string[];
 }
 
@@ -105,8 +114,8 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
   if (new Set(gameParams).size !== gameParams.length) fail('two games share a slug');
   const unnamed = snapshot.games.filter((g) => g.slug === undefined).map((g) => g.contestId);
   if (unnamed.length) fail(`games with no stored slug: ${sample(unnamed)}`);
-  // The table drops an alias that is a slug (src/domain/games/game-urls.ts rule 3), so a listed one that is missing from it
-  // is exactly an alias that would hide a page.
+  // The table drops an alias that is a slug (src/domain/games/game-urls.ts rule 3), so a listed one that is missing
+  // from it is exactly an alias that would hide a page.
   const redirectParams = [...gameAliasTable(snapshot.games).keys()];
   const listed = snapshot.games.flatMap((g) => g.aliases ?? []);
   const overlap = listed.filter((p) => gameParams.includes(p));

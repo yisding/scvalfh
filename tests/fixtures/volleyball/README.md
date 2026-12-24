@@ -22,7 +22,7 @@ follows those redirects.
 
 It is one season's: its 68 `/scores/<date>`, 1,097 `/game/<slug>` and 644 `/jv/game/<slug>` addresses and
 `/history/2025-26` are the 2026-27 build's, and leave it when the build rolls to 2027-28. This file and
-`tests/site/shell/sitemap-club-home.test.ts` are deleted then (README, "Rolling a build to a new season", the home page step).
+`tests/site/shell/sitemap-club-home.test.ts` are deleted then (docs/season-rollover.md, "Rolling a build to a new season", the home page step).
 
 ## `bval-history/`, `scval-history/`
 

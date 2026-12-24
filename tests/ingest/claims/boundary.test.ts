@@ -1,8 +1,8 @@
 /**
  * The claims boundary (docs/DATA-SOURCES.md §4.2): the claims are the pipeline's own working state, written beside
- * the snapshot, and the site never reads them. No module of the rendered site (app/, components/, src/store/season/snapshot.ts) nor
- * the snapshot loader (src/domain/snapshot/snapshot-load.ts, snapshot-migrate.ts) reaches src/ingest/claims/ through its runtime
- * imports, no site module names the claims file, and src/ingest/claims/ never loads the site's data loader.
+ * the snapshot, and the site never reads them. No module of the rendered site (app/, src/site/, src/store/) nor the
+ * snapshot loader (src/domain/snapshot/snapshot-load.ts, snapshot-migrate.ts) reaches src/ingest/claims/ through its
+ * runtime imports, no site module names the claims file, and src/ingest/claims/ never loads the site's data loader.
  *
  * Walks the same import graph as tests/architecture/build-only-boundary.test.ts (tests/support/import-graph.ts); each rule is one test
  * that lists every module breaking it, with the chain. A type-only import vanishes at compile time and is allowed.
@@ -66,7 +66,7 @@ describe('the site and the snapshot loader never reach src/ingest/claims/', () =
     expect(toClaims('react', from)).toEqual({ kind: 'external' });
   });
 
-  it('the walk follows lib/ modules into src/ingest/claims/ (the pipeline does reach it)', () => {
+  it('the walk follows the pipeline’s modules into src/ingest/claims/, which it does reach', () => {
     const chain = bannedChain(path.join(ROOT, 'src', 'ingest', 'pipeline', 'run.ts'), ROOT, toClaims);
     expect(chain?.[0]).toBe('src/ingest/pipeline/run.ts');
     expect(chain?.at(-1)).toMatch(/^src\/ingest\/claims\//);

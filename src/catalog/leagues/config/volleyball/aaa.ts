@@ -1,16 +1,16 @@
 /**
  * The Academic Athletic Association (the AAA), the San Francisco Section's one league, girls volleyball 2026
- * (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`). Its teams are src/catalog/teams/registry/volleyball/aaa.ts. Added with the PAL, the
- * SCCAL, the PCAL, the PSAL and the CCS independents at the owner's request (2026-12-13).
+ * (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`). Its teams are
+ * src/catalog/teams/registry/volleyball/aaa.ts.
  *
  * Sources, all read 2026-12-13 (src/catalog/leagues/config/sfs-sources.ts names the Section's own):
- *  - "2026-2027 AAA/CIF SF City Section Girls Volleyball (Varsity) Schedule" (a Google Sheet linked from www.cifsf.org's
- *    Schedule & Dates page; AAA_SCHEDULE below): "Double Round Robin (Regular Season) + 6 Playoff Games (2 Byes) +
- *    Championship". Division 1 (Balboa, Galileo, ICA, Lincoln, Lowell, Mission, Washington): 12 matches a team, Tue
- *    Sep 1 to Fri Oct 23, 2026. Division 2 (Burton, CAL Academy, KIPP SF, Marshall, O'Connell, SFI, Sterne,
+ *  - "2026-2027 AAA/CIF SF City Section Girls Volleyball (Varsity) Schedule" (a Google Sheet linked from
+ *    www.cifsf.org's Schedule & Dates page; AAA_SCHEDULE below): "Double Round Robin (Regular Season) + 6 Playoff Games
+ *    (2 Byes) + Championship". Division 1 (Balboa, Galileo, ICA, Lincoln, Lowell, Mission, Washington): 12 matches a
+ *    team, Tue Sep 1 to Fri Oct 23, 2026. Division 2 (Burton, CAL Academy, KIPP SF, Marshall, O'Connell, SFI, Sterne,
  *    Wallenberg): 14 matches a team, Wed Sep 2 to Wed Oct 21. No match between the divisions. RASOTA (Ruth Asawa SOTA)
- *    fields only a JV team this season. The sheet is not bundled: a league match is a match between two members of
- *    one division inside its league play (`classification: 'membership'`).
+ *    fields only a JV team this season. The sheet is not bundled: a league match is a match between two members of one
+ *    division inside its league play (`classification: 'membership'`).
  *  - The Section's Bylaws (SFS_CONSTITUTION): Part XII §19 ("VOLLEYBALL (Revised, August 2025)": two divisions, a
  *    double round robin within each, §19(B)(1)(e); the girls' playoffs, §19(C): Division 1's top four seeded 1 to 4
  *    and Division 2's top two seeded 5 and 6, a first round, semifinals and a championship; the State CIF

@@ -1,9 +1,9 @@
 #!/usr/bin/env tsx
 /**
  * Writes the claims file beside this sport's committed snapshot (`<DATA_DIR>/claims.json`), seeded from the
- * snapshot (src/ingest/claims/from-snapshot.ts) and stamped with its fetchedAt, so the next scheduled run reads a claims
- * file that matches its previous snapshot. The editor's claims of the current ledger are included, as a run writes
- * them. Reads only the committed snapshot: no network.
+ * snapshot (src/ingest/claims/from-snapshot.ts) and stamped with its fetchedAt, so the next scheduled run reads a
+ * claims file that matches its previous snapshot. The editor's claims of the current ledger are included, as a run
+ * writes them. Reads only the committed snapshot: no network.
  *
  *   pnpm tsx scripts/by-hand/claims-seed.ts                          field hockey (data/field-hockey/claims.json)
  *   SCVAL_SPORT=basketball pnpm tsx scripts/by-hand/claims-seed.ts   basketball (data/basketball/claims.json)

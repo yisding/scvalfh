@@ -1,7 +1,6 @@
 /**
  * The schools of the San Francisco Section (the AAA/CIF San Francisco City Section), one record each, by slug
- * (src/catalog/schools/school.ts says what a record holds and where its values came from). Added with the AAA, the Section's
- * one league, to the boys basketball and girls soccer builds (owner request, 2026-12-07).
+ * (src/catalog/schools/school.ts says what a record holds and where its values came from).
  *
  * Every value is MaxPreps' (team-context and the "Academic 1", "Academic 2" and "Academic Athletic Association"
  * standings, read 2026-12-07), except the si.com school ids, read from each team's si.com games page, and the
@@ -15,9 +14,10 @@
  * https://www.sfusd.edu/school/ruth-asawa-san-francisco-school-arts/announcements/2025-10-01-update-about-academy-program-2026-27
  * So the 2026-27 team is Ruth Asawa SOTA's, the Dragons. MaxPreps and si.com have not renamed it: their team is still
  * "The Academy - San Francisco" (the Wolves, MaxPreps school 74050c39…, si.com school 12943), and its 2026-27 games are
- * the AAA's RASOTA games (Burton at TASF on Dec 8, 2026, the day the AAA's schedule has Burton at RASOTA). So its record
- * keeps MaxPreps' and si.com's ids, address and colours, and names the school as the Section does. "The Academy - San
- * Francisco" stays an alias, the name those feeds print; the bare "The Academy" does not, the 2025-26 school that left.
+ * the AAA's RASOTA games (Burton at TASF on Dec 8, 2026, the day the AAA's schedule has Burton at RASOTA). So its
+ * record keeps MaxPreps' and si.com's ids, address and colours, and names the school as the Section does. "The
+ * Academy - San Francisco" stays an alias, the name those feeds print; the bare "The Academy" does not, the 2025-26
+ * school that left.
  */
 
 import type { School } from '../school';

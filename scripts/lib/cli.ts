@@ -15,7 +15,7 @@
  * writes names it.
  *
  * Every such script ends with `runCliIfMain(import.meta.url, main)` and exports `main`: it runs
- * only when the file is the process's entry point (`tsx scripts/<name>.ts`), so a test or another
+ * only when the file is the process's entry point (the one `tsx` is given), so a test or another
  * script can import it without starting a run.
  */
 

@@ -33,18 +33,17 @@ fetched, nothing claimed). `pending` is the honest placeholder the file was seed
 PCAL and MCAL (and what `--leagues` leaves for a team the file has no row for) until a run read
 them; the team page says "has not been collected yet" for it.
 
-`pnpm fetch-rosters --leagues bval,mcal` was run again on 2026-10-07 (21 teams, 0 failed): Marin
-Academy, empty on 2026-10-03, now lists 18 players with grades (they agree with the school's own
-first-name-and-initial list; the overlay note says how); Westmont added Kaylee True, Lexi True and
-Savannah Murdoch; Tamalpais dropped Layla Goldstein, renamed Margaret "maggie" Maher to Maggie Maher
-and swapped Tashi Perkins' and Lauren Townsend's numbers (11 and 20). Nothing else changed in either
-league. The 21 added rows were swept the same day for school sources, recruiting profiles, clubs and
-commitments (see the overlay's, `data/field-hockey/clubs.json`'s and `data/field-hockey/commits.json`'s (gone) notes): two NCSA profiles
-(Kaylee and Lexi True), one club tie (Kaylee True to Fly FHC), no commitment, and a grade conflict for
-Julia Foulke, whom MaxPreps' 2026-27 roster calls a senior while the school's list and MaxPreps' own
-earlier rosters put her in the class of 2028 (MaxPreps kept, as the overlay rule says). A read of the
-other leagues the same day (not written) found no player added, removed or changed. The file holds 1,702 players on
-88 of the 102 teams.
+`pnpm fetch-rosters --leagues bval,mcal` was run again on 2026-10-07 (21 teams, 0 failed): Marin Academy, empty on
+2026-10-03, now lists 18 players with grades (they agree with the school's own first-name-and-initial list; the overlay
+note says how); Westmont added Kaylee True, Lexi True and Savannah Murdoch; Tamalpais dropped Layla Goldstein, renamed
+Margaret "maggie" Maher to Maggie Maher and swapped Tashi Perkins' and Lauren Townsend's numbers (11 and 20). Nothing
+else changed in either league. The 21 added rows were swept the same day for school sources, recruiting profiles, clubs
+and commitments (see the overlay's, `data/field-hockey/clubs.json`'s and `data/field-hockey/commits.json`'s (gone; now
+`data/commitments.json`) notes): two NCSA profiles (Kaylee and Lexi True), one club tie (Kaylee True to Fly FHC), no
+commitment, and a grade conflict for Julia Foulke, whom MaxPreps' 2026-27 roster calls a senior while the school's list
+and MaxPreps' own earlier rosters put her in the class of 2028 (MaxPreps kept, as the overlay rule says). A read of the
+other leagues the same day (not written) found no player added, removed or changed. The file holds 1,702 players on 88
+of the 102 teams.
 
 The previous file is salvaged row by row (`readPreviousFile` in `src/ingest/team-files/team-scope.ts`): each row is
 held to the team schema on its own, and a row that no longer validates (a slug gone from the

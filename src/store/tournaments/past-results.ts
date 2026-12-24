@@ -90,12 +90,6 @@ export function getPastEdition(id: string): PastEdition | undefined {
   return getPastEditions().find((e) => e.id === id);
 }
 
-export function getPastDivision(editionId: string, slug: string): { edition: PastEdition; division: PastDivision } | undefined {
-  const edition = getPastEdition(editionId);
-  const division = edition?.divisions.find((d) => d.slug === slug);
-  return edition && division ? { edition, division } : undefined;
-}
-
 /** The events whose last edition published no results we found. */
 export function getPastMissing(): PastMissingFile {
   return MISSING;
@@ -129,9 +123,4 @@ export function pastTeamsForClub(club: string): PastClubTeam[] {
     }
   }
   return out;
-}
-
-/** Every club with an archived team (a joint squad's included), by slug. */
-export function pastClubSlugs(): string[] {
-  return [...new Set(getPastEditions().flatMap((e) => e.divisions.flatMap((d) => d.teams.flatMap(teamClubSlugs))))].sort();
 }

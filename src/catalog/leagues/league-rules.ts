@@ -1,7 +1,7 @@
 /**
- * What a league's rules and calendar say: the ladder from a place to a postseason status, the tiebreak chain of a points
- * bucket, the draw numbers, the pairings' dates, and when league play and the season start and end. Lookups over the
- * config, no standings: src/domain/standings applies them.
+ * What a league's rules and calendar say: the ladder from a place to a postseason status, the tiebreak chain of a
+ * points bucket, the draw numbers, the pairings' dates, and when league play and the season start and end. Lookups over
+ * the config, no standings: src/domain/standings applies them.
  */
 
 import { ConfigError } from '../../core/config-error';
@@ -35,8 +35,8 @@ export function tiebreakChainFor(id: DivisionId, bucketStartPlace: number): read
 
 /**
  * A team's draw number (MCAL's spring draw: lower wins a `draw-number` stage). Takes a slug, so this module never reads
- * the registry; src/catalog/teams/assert-registry.ts refuses a league whose `drawNumbers` keys are not exactly its slugs,
- * so a miss here is a caller's bug and throws instead of falling back.
+ * the registry; src/catalog/teams/assert-registry.ts refuses a league whose `drawNumbers` keys are not exactly its
+ * slugs, so a miss here is a caller's bug and throws instead of falling back.
  */
 export function drawNumberOf(rules: LeagueRules, slug: TeamSlug): number {
   const n = rules.drawNumbers?.[slug];
@@ -61,8 +61,8 @@ export function statusesOf(leagueId: LeagueId): readonly PlayoffStatus[] {
 }
 
 /**
- * The first official league date of the league (min over its divisions): the date the home
- * PhaseLead and the /standings preseason notice both say league play starts.
+ * The first official league date of the league (min over its divisions): the date the /standings preseason notice says
+ * league play starts.
  */
 export function leaguePlayStarts(leagueId: LeagueId): string {
   return getLeague(leagueId)

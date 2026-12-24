@@ -11,13 +11,14 @@
  * never invents one:
  *
  *   - the JV row loses its score before the other sources are merged (src/store/levels/jv.ts), so si.com's JV page
- *     (src/domain/levels/jv-merge.ts, rule 2) or a school's own site (src/domain/levels/jv-school-sites.ts) fills it where it has the game:
- *     the score shown is that source's, marked †, whether it agrees with MaxPreps or not;
+ *     (src/domain/levels/jv-merge.ts, rule 2) or a school's own site (src/domain/levels/jv-school-sites.ts) fills it
+ *     where it has the game: the score shown is that source's, marked †, whether it agrees with MaxPreps or not;
  *   - where no other source has the game, it reads "score not reported" and counts in no JV table;
  *   - either way `jvCopiedScoreNote` says what MaxPreps had and what is shown.
  *
  * Only MaxPreps' own JV scores are tested (`provenance.scores` 'maxpreps-api'): a score already from si.com, a
- * school's site or a hand correction (src/domain/levels/jv-corrections.ts scoreFixes) is another source's. Pure: no I/O.
+ * school's site or a hand correction (src/domain/levels/jv-corrections.ts scoreFixes) is another source's. Pure: no
+ * I/O.
  */
 
 import { getTeamBySlug } from '../../catalog/teams/teams';

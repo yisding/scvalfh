@@ -1,9 +1,9 @@
 /**
- * scripts/refresh/roster-check-issue.sh: the weekly club roster check's one issue (.github/workflows/update-club-rosters-volleyball.yml),
- * opened while either report has rows or the copy was not refreshed or not pushed, edited in place after that, closed with a
- * comment when a run finds both reports empty, reopened (never opened twice) by the next run with something, and left alone
- * when a report did not run. Its reports are fenced so no name in them can close the block (scripts/refresh/fenced-block.sh). Run
- * against a stand-in `gh`.
+ * scripts/refresh/roster-check-issue.sh: the weekly club roster check's one issue
+ * (.github/workflows/update-club-rosters-volleyball.yml), opened while either report has rows or the copy was not
+ * refreshed or not pushed, edited in place after that, closed with a comment when a run finds both reports empty,
+ * reopened (never opened twice) by the next run with something, and left alone when a report did not run. Its reports
+ * are fenced so no name in them can close the block (scripts/refresh/fenced-block.sh). Run against a stand-in `gh`.
  */
 import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -25,10 +25,10 @@ afterAll(() => {
 });
 
 /**
- * A stand-in gh: logs each call; `issue list` answers $EXISTING ("7 OPEN", "7 CLOSED": what the script's --jq makes of the
- * most recent issue of the title) when the search names the title and asks for every state, or, with $ISSUES (a JSON
- * list of {number, title, state, author}), keeps of each issue only the fields the call's --json names (as gh does) and
- * runs the script's own --jq over that list; a body file is kept.
+ * A stand-in gh: logs each call; `issue list` answers $EXISTING ("7 OPEN", "7 CLOSED": what the script's --jq makes of
+ * the most recent issue of the title) when the search names the title and asks for every state, or, with $ISSUES (a
+ * JSON list of {number, title, state, author}), keeps of each issue only the fields the call's --json names (as gh
+ * does) and runs the script's own --jq over that list; a body file is kept.
  */
 const FAKE_GH = `#!/usr/bin/env bash
 printf '%s\\n' "gh $*" >> "$CALLS"

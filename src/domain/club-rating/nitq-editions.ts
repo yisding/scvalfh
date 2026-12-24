@@ -5,15 +5,17 @@
  * club rating only. No page of the site prints them.
  *
  * To add a qualifier once it has finished: find its TourneyMachine id (TourneyMachine's search,
- * https://api.tourneymachine.com/v2/Tournaments/Search?query=NITQ, lists the season's qualifiers while they are current),
- * add a line below with the dates USA Field Hockey's season page states, then run
- * `pnpm fetch-past-results --set ranking --edition nitq-<site>-<NIT year>` and `pnpm build-club-rating`. The rating reads
- * every edition here (src/domain/club-rating/rated-events.ts), so nothing else needs editing; a team name the club identity
- * file does not know fails the rating's tests until it is tied to a club or listed (data/field-hockey/national-clubs.json).
+ * https://api.tourneymachine.com/v2/Tournaments/Search?query=NITQ, lists the season's qualifiers while they are
+ * current), add a line below with the dates USA Field Hockey's season page states, then run
+ * `pnpm fetch-past-results --set ranking --edition nitq-<site>-<NIT year>` and `pnpm build-club-rating`. The rating
+ * reads every edition here (src/domain/club-rating/rated-events.ts), so nothing else needs editing; a team name the
+ * club identity file does not know fails the rating's tests until it is tied to a club or listed
+ * (data/field-hockey/national-clubs.json).
  *
  * Some sites were not run on TourneyMachine: USA Field Hockey posted their results as PDF sheets, listed in
- * NITQ_SHEET_SITES below and captured by `pnpm fetch-nitq-sheets` (src/ingest/tournament-captures/nitq-sheets.ts). The TourneyMachine ids
- * of past seasons are the ones USA Field Hockey's season pages link, or TourneyMachine's own search found while current.
+ * NITQ_SHEET_SITES below and captured by `pnpm fetch-nitq-sheets` (src/ingest/tournament-captures/nitq-sheets.ts). The
+ * TourneyMachine ids of past seasons are the ones USA Field Hockey's season pages link, or TourneyMachine's own search
+ * found while current.
  *
  * USA Field Hockey's season pages give each site's dates and age groups; TourneyMachine gives the venue in its title.
  * USA Field Hockey publishes no final places for a qualifier, only the teams that qualify for the NIT, so no edition

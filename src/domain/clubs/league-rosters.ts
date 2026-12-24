@@ -1,7 +1,7 @@
 /**
  * The NCVA league rosters a club team's season page lists (DESIGN §43): what the pages take of the kept copy of the
- * league's public team rosters, data/volleyball/club-rosters.json (src/ingest/club-rosters/club-rosters.ts is the copy's
- * whole contract and the comparison built on it; tests/data/club-rosters-file.test.ts holds the file to it).
+ * league's public team rosters, data/volleyball/club-rosters.json (src/ingest/club-rosters/club-rosters.ts is the
+ * copy's whole contract and the comparison built on it; tests/data/club-rosters-file.test.ts holds the file to it).
  *
  * WHAT THE PAGES TAKE. A player's two names, as the roster spells them, and her jersey number (DESIGN §43.5), under her
  * team; when the copy was read; and whether a team's players are carried from an earlier read (`carriedForward`).
@@ -117,7 +117,9 @@ export interface RowsRoster {
    * person's rows are filed by (src/store/clubs/club-player-index.ts).
    */
   players: RowsRosterPlayer[];
-  /** The latest day the source last listed carried players, when every kept roster with players is carried; else null. */
+  /**
+   * The latest day the source last listed carried players, when every kept roster with players is carried; else null.
+   */
   lastListed: string | null;
 }
 

@@ -1,7 +1,8 @@
 /**
  * The league config's shape: the types every region, section, league and division entry in
  * src/catalog/leagues/config/ satisfies. Types only, but for SHOOTOUT_INFERENCES, the one value a type here is read
- * from (ShootoutInference); assertLeagues() in src/catalog/leagues/assert-leagues.ts checks every section's shootout against it.
+ * from (ShootoutInference); assertLeagues() in src/catalog/leagues/assert-leagues.ts checks every section's shootout
+ * against it.
  */
 
 import type { CcsAutoQualifiers, CcsKeyDates, TournamentGame } from '../../../model/postseason';
@@ -88,12 +89,12 @@ export interface SectionConfig {
   /**
    * How the section ends a level varsity game when it is not settled in overtime, or null when no section
    * rule does (the game may end level). Set where a level final that MaxPreps marks W and L is a shootout
-   * win, decider 'SO' (src/ingest/sources/maxpreps/games.ts): the Northern Section (one 10-minute sudden-victory period, then
-   * 1 v 1s: NS Guidelines §VII.E.4) and the San Diego Section (a 10-minute 7 v 7 sudden-victory period,
-   * then 1 v 1 shootouts, the winner credited one goal: SDFHOA 2026 Mercy & Overtime Procedures; MaxPreps
-   * nonetheless records many such wins as a level score marked W and L, e.g. Mt. Carmel 0-0 Poway, Sep 11).
-   * Keyed on the section, not the league, because the San Diego rule covers games between its three
-   * conferences too. `words` is the noun phrase copy prints ('won on {words}'), `citation` the source.
+   * win, decider 'SO' (src/ingest/sources/maxpreps/games.ts): the Northern Section (one 10-minute sudden-victory
+   * period, then 1 v 1s: NS Guidelines §VII.E.4) and the San Diego Section (a 10-minute 7 v 7 sudden-victory period,
+   * then 1 v 1 shootouts, the winner credited one goal: SDFHOA 2026 Mercy & Overtime Procedures; MaxPreps nonetheless
+   * records many such wins as a level score marked W and L, e.g. Mt. Carmel 0-0 Poway, Sep 11). Keyed on the section,
+   * not the league, because the San Diego rule covers games between its three conferences too. `words` is the noun
+   * phrase copy prints ('won on {words}'), `citation` the source.
    *
    * `inference` says whether a source shows that such a level final WAS a shootout, which decides what copy
    * may print about it. 'verified' (the Northern Section): the 2026-09-28 Chico 1, Davis 1 box score carries an
@@ -101,19 +102,18 @@ export interface SectionConfig {
    * 'unverified' (the San Diego Section): no box score or tally confirms one, and the other sources disagree
    * with MaxPreps' level score: si.com and the Section's power rankings both record Mt. Carmel–Poway (Sep 11)
    * as 2-0, where MaxPreps has 0-0 marked W and L. The site keeps MaxPreps' score and counts the flagged win,
-   * but copy says only that the team was credited with the win on a level score (src/catalog/leagues/shootout-phrases.ts
-   * shootoutPhrases), never that a shootout decided it, and the chip carries no decider tag.
-   * `disagreement` is the sentence the game page adds to an 'unverified' section's level-score note: what
-   * the other sources record instead (null for a 'verified' section; assertLeagues checks both ways).
+   * but copy says only that the team was credited with the win on a level score
+   * (src/catalog/leagues/shootout-phrases.ts shootoutPhrases), never that a shootout decided it, and the chip carries
+   * no decider tag. `disagreement` is the sentence the game page adds to an 'unverified' section's level-score note:
+   * what the other sources record instead (null for a 'verified' section; assertLeagues checks both ways).
    *
    * `coversTournaments` says whether the rule reaches a tournament row (MaxPreps contestType 2 on either side).
    * true (the Northern Section): §VII.E.4 governs a varsity game, with no exception for tournaments. false
    * (the San Diego Section): the SDFHOA procedures have a "Varsity Overtime (regular season)" and a
    * "(Playoffs)" heading and do not cover invitational tournaments, where seven games between two San Diego
-   * teams (Aug 21, Aug 22, Sep 12) are recorded 0-0, T and T. src/ingest/sources/maxpreps/games.ts then reads no 'SO' from a
-   * tournament row and raises no level-final warning for one, and copy that states the rule says "outside a
-   * tournament".
-   * assertLeagues: set exactly when every league of the section has `leagueOvertime` 'shootout', and every
+   * teams (Aug 21, Aug 22, Sep 12) are recorded 0-0, T and T. src/ingest/sources/maxpreps/games.ts then reads no 'SO'
+   * from a tournament row and raises no level-final warning for one, and copy that states the rule says "outside a
+   * tournament". assertLeagues: set exactly when every league of the section has `leagueOvertime` 'shootout', and every
    * shootout rule names an inference.
    */
   shootout: {
@@ -125,7 +125,10 @@ export interface SectionConfig {
   } | null;
   /** Inclusive local dates the cron expects data in (the fetch season-window guard is their union). */
   seasonWindow: { start: string; end: string };
-  /** An NCS-style reader note, shown wherever a reader would otherwise look for a section bracket; null where the section holds the postseason. */
+  /**
+   * An NCS-style reader note, shown wherever a reader would otherwise look for a section bracket; null where the
+   * section holds the postseason.
+   */
   noChampionshipNote: string | null;
   /**
    * A postseason tournament the section does not run but its teams play (the Southern Section's Tournament of
@@ -153,7 +156,9 @@ export interface OutsideTournamentConfig {
    * window is a tournament game, whatever MaxPreps' type (contestType 4 on two of the 2026 rows, 1 on the rest).
    */
   window: { first: string; last: string };
-  /** The rounds, by date, as the schools' schedules name them ('Round 1', 'Semifinals', 'Final and third-place game'). */
+  /**
+   * The rounds, by date, as the schools' schedules name them ('Round 1', 'Semifinals', 'Final and third-place game').
+   */
   rounds: readonly { date: string; label: string }[];
   /** The entrants, registry slugs (src/catalog/teams/teams.ts asserts each is a team of this section). */
   entrants: readonly TeamSlug[];
@@ -190,7 +195,10 @@ export interface DivisionConfig {
    * not follow the San Diego Section's alignment; each division's knownCause says so).
    */
   maxprepsName: string | null;
-  /** For leagueStandingsUrl(): `${MAXPREPS_WEB}/ca/field-hockey/${SEASON_YEAR}/league/${maxprepsSlug}/?leagueid=${maxprepsLeagueId}` */
+  /**
+   * For leagueStandingsUrl():
+   * `${MAXPREPS_WEB}/ca/field-hockey/${SEASON_YEAR}/league/${maxprepsSlug}/?leagueid=${maxprepsLeagueId}`
+   */
   maxprepsSlug: string | null;
   /** Registry count, asserted. */
   expectedTeams: number;
@@ -204,7 +212,8 @@ export interface DivisionConfig {
   gamesPerTeam: number | null;
   /**
    * How many times each pair of the division meets in league play: 2, a double round robin (every high school league
-   * here; the default when left out), or 1 (the VAL's single round robin). `gamesPerTeam` is (expectedTeams - 1) times it.
+   * here; the default when left out), or 1 (the VAL's single round robin). `gamesPerTeam` is (expectedTeams - 1) times
+   * it.
    */
   meetings?: 1 | 2;
   /**
@@ -240,8 +249,8 @@ export interface DivisionConfig {
          * Set where the league DOES publish a schedule that this site does not transcribe (soccer's WCAL, whose
          * composite PDF is replaced through the season, and WBAL, whose schedule pages are edited in place): the
          * page a reader can open. Copy then never says the league "publishes no schedule" or has no documents of
-         * its own (src/catalog/leagues/official-documents.ts `publishesNoSchedule`); everything else about mode 'none' holds (no fixtures,
-         * league games read from MaxPreps' schedules).
+         * its own (src/catalog/leagues/official-documents.ts `publishesNoSchedule`); everything else about mode 'none'
+         * holds (no fixtures, league games read from MaxPreps' schedules).
          */
         scheduleUrl?: string;
       };
@@ -255,7 +264,10 @@ export interface DivisionConfig {
    * === expectedTeams.
    */
   maxprepsExtraRows: Readonly<Record<TeamId, string>>;
-  /** 'full' = compare records, goals, place, pct (SCVAL's original comparison); 'records-only' = W-L-T and goals; 'informational' = W-L-T only, labelled. */
+  /**
+   * 'full' = compare records, goals, place, pct (SCVAL's original comparison); 'records-only' = W-L-T and goals;
+   * 'informational' = W-L-T only, labelled.
+   */
   reportedTrust: 'full' | 'records-only' | 'informational';
   /** Shown above the MaxPreps comparison for this table; null = none. */
   knownCause: string | null;
@@ -303,10 +315,9 @@ export interface LeagueRules {
   classification: 'contest-type' | 'official-fixtures' | 'membership';
   /**
    * contestTypes that never count (either row); applies to every classification. Always includes 2 (asserted): a
-   * tournament game never counts toward a league record, in any league or sport (owner decision, 2026-11-13; no
-   * 2026 game was counted that way). SCVAL: [2] (no 2026 SCVAL game has a league row and a tournament row, so its
-   * tables are unchanged). BVAL, PCAL, MCAL, Sunset, San Diego: [2, 4]. EAL: [2, 4, 5] (5 = MaxPreps' code for the
-   * 2025 EAL tournament).
+   * tournament game never counts toward a league record, in any league or sport (no 2026 game was counted that way).
+   * SCVAL: [2] (no 2026 SCVAL game has a league row and a tournament row, so its tables are unchanged). BVAL, PCAL,
+   * MCAL, Sunset, San Diego: [2, 4]. EAL: [2, 4, 5] (5 = MaxPreps' code for the 2025 EAL tournament).
    */
   excludeContestTypes: readonly number[];
   /** Games between two members on/after this local date are postseason (MCAL '2026-10-23', EAL '2026-10-30'). */
@@ -316,7 +327,8 @@ export interface LeagueRules {
   /**
    * 'membership' only: games between two members, inside leaguePlay, that are NOT league games, each with the
    * sentence the game page prints (`provenance.classificationNote`). The Sunset: its eight teams play a single
-   * round robin, and seven pairs also met in an earlier non-league game (src/catalog/leagues/config/field-hockey/sunset.ts).
+   * round robin, and seven pairs also met in an earlier non-league game
+   * (src/catalog/leagues/config/field-hockey/sunset.ts).
    */
   nonLeagueGames?: Readonly<Record<ContestId, string>>;
   /**
@@ -326,7 +338,10 @@ export interface LeagueRules {
    * the Jan 22 fixture). Such a contest is a non-league game; the fixture it would have taken stays listed.
    */
   notFixtures?: Readonly<Record<ContestId, string>>;
-  /** 'legacy' = the original SCVAL matcher, byte-for-byte; 'two-phase' = §7.8. */
+  /**
+   * How official fixtures are paired with games (src/ingest/official/match.ts): 'legacy' = SCVAL field hockey's, whose
+   * result is golden-gated; 'two-phase' = every other league's (DATA-SOURCES §3.1).
+   */
   matcher: 'legacy' | 'two-phase';
   tiebreaks: {
     /** Chain after 'points' for every points bucket without a byBucketStart entry. Last stage may be uncomputable. */
@@ -338,19 +353,21 @@ export interface LeagueRules {
     byBucketStart?: Readonly<Partial<Record<number, readonly TiebreakStage[]>>>;
   };
   multiTeam: 'partition-restart' | 'seed-one-restart';
-  /** 'zero' = the original SCVAL head-to-head (a team with no H2H game scores 0); 'skip' = the stage is skipped when any tied team has not met the others. */
+  /**
+   * 'zero' = the original SCVAL head-to-head (a team with no H2H game scores 0); 'skip' = the stage is skipped when any
+   * tied team has not met the others.
+   */
   h2hUnmet: 'zero' | 'skip';
   drawNumbers: Readonly<Record<TeamSlug, number>> | null;
   /**
-   * How a tied league game ends. 'sudden-victory' (SCVAL Art. IV, BVAL §1a): a 7-minute golden-goal period may
-   * decide it. 'none' (PCAL [U] §1.6.4 for double round robin, MCAL: no regular-season overtime; the Sunset:
-   * no league or Southern Section rule is published; games between Sunset teams have ended level, and a Sunset
-   * league game has been decided in overtime, so each is recorded as reported): ties stand. 'shootout' (EAL, NS
-   * Guidelines §VII.E.4; the San Diego leagues, SDFHOA 2026 procedures, which do not cover invitational
-   * tournaments): overtime, then a shootout to a winner, so a league game does not end level, and the section's
-   * SectionConfig.shootout says how (asserted both ways). D2 rule 4c (phantom tie) applies only
-   * when 'none'.
-   * 'until-decided' (basketball, NFHS rules: extra periods are played until one team leads): no game ends level.
+   * How a tied league game ends. 'sudden-victory' (SCVAL Art. IV, BVAL §1a): a 7-minute golden-goal period may decide
+   * it. 'none' (PCAL [U] §1.6.4 for double round robin, MCAL: no regular-season overtime; the Sunset: no league or
+   * Southern Section rule is published; games between Sunset teams have ended level, and a Sunset league game has been
+   * decided in overtime, so each is recorded as reported): ties stand. 'shootout' (EAL, NS Guidelines §VII.E.4; the San
+   * Diego leagues, SDFHOA 2026 procedures, which do not cover invitational tournaments): overtime, then a shootout to a
+   * winner, so a league game does not end level, and the section's SectionConfig.shootout says how (asserted both
+   * ways). Rule 4c of DATA-SOURCES §5.2 (phantom tie) applies only when 'none'. 'until-decided' (basketball, NFHS
+   * rules: extra periods are played until one team leads): no game ends level.
    */
   leagueOvertime: 'none' | 'sudden-victory' | 'shootout' | 'until-decided';
   /** Every string the engine prints. SCVAL's are the original BYLAW_CITATIONS, verbatim (golden-gated). */
@@ -395,9 +412,9 @@ export interface PairingConfig {
    * The dates, inclusive, a contest for this pairing may actually be played on when schools move it off
    * `date` (SCVAL 2026: MaxPreps lists #1 Mitty v St. Ignatius and #3 Valley Christian v Palo Alto on Thu Oct 29
    * and #2 and #4 on Fri Oct 30). A De Anza–El Camino game dated inside the window is this pairing's kind
-   * (src/domain/games/classify.ts rule 1) and seats the pairing (src/domain/standings/pairings.ts leaguePairings). Omitted ⇒ `date` alone.
-   * The copy that names the pairings' day ("The SCVAL crossover and the 4th-place play-in are …") reads the
-   * whole window (`pairingDatesLabel`); `date` stays the written schedule's day for the key-dates row.
+   * (src/domain/games/classify.ts rule 1) and seats the pairing (src/domain/standings/pairings.ts leaguePairings).
+   * Omitted ⇒ `date` alone. The copy that names the pairings' day ("The SCVAL crossover and the 4th-place play-in are
+   * …") reads the whole window (`pairingDatesLabel`); `date` stays the written schedule's day for the key-dates row.
    */
   window?: { readonly first: string; readonly last: string };
   time: string | null;
@@ -445,8 +462,8 @@ export type PostseasonConfig =
        * The final's fixed site: the host school's slug and short label (the bracket's "at Tamalpais"), the venue's
        * name, and the league's admission sentence with its source, or null when the league publishes none. The
        * street address (the Directions link on the bracket and on a finalist's Next card) is the site school's own
-       * record in src/catalog/schools/table, read through `slug`. MCAL: the play-off sheet and the General Rules admission
-       * table.
+       * record in src/catalog/schools/table, read through `slug`. MCAL: the play-off sheet and the General Rules
+       * admission table.
        */
       finalSite: {
         slug: TeamSlug;
@@ -460,7 +477,10 @@ export type PostseasonConfig =
        * seeding rules settle every place (the VAL), so no play-in is ever drawn.
        */
       lastSpot: { place: number; rule: 'play-in-unless-h2h-sweep'; host: 'highest-draw-number' } | null;
-      /** `lastSpot` is null exactly when the league has no last-place rule; `qualifiersConflict` only where documents disagree. */
+      /**
+       * `lastSpot` is null exactly when the league has no last-place rule; `qualifiersConflict` only where documents
+       * disagree.
+       */
       citations: { format: string; seeding: string; semifinal: string; lastSpot: string | null; qualifiersConflict: string | null; pennant: string };
       titleNote: string;
       /**
@@ -520,7 +540,8 @@ export type PostseasonConfig =
        * The event's bracket once its game schedule is known, or null (the kind's name is from the years the event
        * published none): every game in playing order, its round, start, field and two sides, the home side first
        * as the schedule lists it. A side is a team, or the winner or loser of an earlier game by id.
-       * src/site/shared/brackets/outside-tournament-bracket-view.ts joins the games to it and draws it; no seed is printed.
+       * src/site/shared/brackets/outside-tournament-bracket-view.ts joins the games to it and draws it; no seed is
+       * printed.
        */
       bracket: {
         source: { label: string; url: string; retrievedOn: string };
@@ -562,8 +583,8 @@ export type PostseasonConfig =
       /**
        * Each member's 2026 playoff division, 'I' or 'II' (the Section's 2026 Divisions sheet, dated
        * 2025-12-23). Open Division teams are drawn from Division I at the end of the regular season, so no
-       * team is 'Open' here. Keys are exactly the league's slugs: src/catalog/teams/teams.ts cannot be imported here, so
-       * assertLeagues checks the count and the values and tests/catalog/teams/teams.test.ts checks the keys.
+       * team is 'Open' here. Keys are exactly the league's slugs: src/catalog/teams/teams.ts cannot be imported here,
+       * so assertLeagues checks the count and the values and tests/catalog/teams/teams.test.ts checks the keys.
        */
       playoffDivisionOf: Readonly<Record<TeamSlug, 'I' | 'II'>>;
       ladder: readonly LadderRung[];
@@ -599,7 +620,10 @@ export type TournamentConfig = Extract<PostseasonConfig, { kind: 'league-tournam
 /** A section-playoffs league's postseason config (the San Diego leagues'). */
 export type SectionPlayoffsConfig = Extract<PostseasonConfig, { kind: 'section-playoffs' }>;
 
-/** Ordered phase steps. 'data' = SCVAL's legacy formula; 'league-play' = max(last division leaguePlay.last, last league game of the league). */
+/**
+ * Ordered phase steps. 'data' = SCVAL's legacy formula; 'league-play' = max(last division leaguePlay.last, last league
+ * game of the league).
+ */
 export interface PhaseStep { phase: SeasonPhase; through: string | 'data' | 'league-play' }
 
 export interface LeagueConfig {
@@ -610,9 +634,9 @@ export interface LeagueConfig {
   /**
    * The words for the league where its short name would stand alone: as the thing a control goes to or
    * shows ('Jump to … ↓', 'Show … here') or as a sentence's subject ('… publishes no schedule'). Set only
-   * where the short name would read as something else there; read through `standaloneName`. 'Jump to North ↓' reads as a compass direction, so the North
-   * County Conference's is 'North County'; 'LA' alone names a place, so the LA independents' is 'the LA
-   * independents'. Every other league's is its short name.
+   * where the short name would read as something else there; read through `standaloneName`. 'Jump to North ↓' reads as
+   * a compass direction, so the North County Conference's is 'North County'; 'LA' alone names a place, so the LA
+   * independents' is 'the LA independents'. Every other league's is its short name.
    */
   standaloneName?: string;
   /**
@@ -624,9 +648,8 @@ export interface LeagueConfig {
    */
   independents?: true;
   /**
-   * Plain words for the league card: where its schools are ('Chico, Corning, Susanville, Davis and Fair
-   * Oaks'). Was `region`, renamed when RegionId (NorCal/SoCal) arrived, so the word means one thing in
-   * league config.
+   * Plain words for the league card: where its schools are ('Chico, Corning, Susanville, Davis and Fair Oaks'). Not
+   * called `region`: in league config that word means RegionId (NorCal/SoCal).
    */
   cities: string;
   /**
@@ -655,7 +678,7 @@ export interface LeagueConfig {
   rules: LeagueRules;
   postseason: PostseasonConfig;
   phases: readonly PhaseStep[];
-  /** Dated league events for PhaseLead / KeyDates. CCS dates stay section-wide (CCS below). */
+  /** Dated league events for KeyDates. CCS dates stay section-wide (CCS below). */
   keyDates: readonly { id: string; date: string; label: string }[];
   /**
    * A league page that posts approved schedule changes outside the bundled document (MCAL: Schedir.htm). Each run
@@ -665,7 +688,10 @@ export interface LeagueConfig {
   officialChanges: { url: string; cellMarker: string; sha256: string } | null;
 }
 
-/** The lists about a team, a league or a school. What is recorded of one game is the fixture ledger's (src/domain/corrections/shape.ts). */
+/**
+ * The lists about a team, a league or a school. What is recorded of one game is the fixture ledger's
+ * (src/domain/corrections/shape.ts).
+ */
 export interface DataQualityConfig {
   /** Drop every contest with this side. */
   ghostTeamIds: Readonly<Record<TeamId, string>>;

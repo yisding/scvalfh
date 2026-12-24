@@ -1,7 +1,7 @@
 /**
- * What a Worker loads when it starts (docs/deployment.md, "Cloudflare Workers", "Start-up"): its entry module and every module that
- * one imports statically, however many steps away. Cloudflare refuses an upload whose start-up takes more than a second
- * of CPU, so the season's data must be reached only through an `import()`.
+ * What a Worker loads when it starts (docs/deployment.md, "Cloudflare Workers", "Start-up"): its entry module and every
+ * module that one imports statically, however many steps away. Cloudflare refuses an upload whose start-up takes more
+ * than a second of CPU, so the season's data must be reached only through an `import()`.
  */
 
 import fs from 'node:fs';
@@ -20,7 +20,9 @@ export function staticImports(code: string): string[] {
   return [...code.matchAll(/(?:^|[;}\n])\s*(?:import|export)\s*(?:[\w$*{}\s,]+?\bfrom\s*|[\w$*{}\s,]+?\}\s*from\s*)?"(\.{1,2}\/[^"\n]+)"/g)].map((m) => m[1]);
 }
 
-/** Every module the Worker bundle in `bundleDir` loads at start, the entry first. Throws on an import that is not there. */
+/**
+ * Every module the Worker bundle in `bundleDir` loads at start, the entry first. Throws on an import that is not there.
+ */
 export function startupModules(bundleDir: string, entry = 'index.js'): StartupModule[] {
   const found = new Map<string, StartupModule>();
   const queue: Array<{ file: string; importedBy: string | null }> = [{ file: entry, importedBy: null }];

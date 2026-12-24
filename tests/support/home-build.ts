@@ -1,16 +1,16 @@
 /**
- * Loading another sport's build in a test, with the home page's switch forced (src/catalog/sports/home-switch.ts SPORT_HOME;
- * src/catalog/sports/home.ts; DESIGN §40). Vitest runs once, as field hockey: a test that needs another build stubs SCVAL_SPORT,
- * resets the module registry and then `await import(...)`s every module that reads the build (the pattern of
- * tests/store/clubs/sport-pages.test.ts). A test of what the switch does forces it here and runs for both values, so it holds
- * whichever way the switch stands: setting volleyball's back to 'scores' at the August rollover turns no test red but
- * the one line that names the committed value (tests/site/prefs/home-switch.test.ts COMMITTED_HOME; README, "Rolling a build to
- * a new season").
+ * Loading another sport's build in a test, with the home page's switch forced (src/catalog/sports/home-switch.ts
+ * SPORT_HOME; src/catalog/sports/home.ts; DESIGN §40). Vitest runs once, as field hockey: a test that needs another
+ * build stubs SCVAL_SPORT, resets the module registry and then `await import(...)`s every module that reads the build
+ * (the pattern of tests/store/clubs/sport-pages.test.ts). A test of what the switch does forces it here and runs for
+ * both values, so it holds whichever way the switch stands: setting volleyball's back to 'scores' at the August
+ * rollover turns no test red but the one line that names the committed value (tests/site/prefs/home-switch.test.ts
+ * COMMITTED_HOME; docs/season-rollover.md, "Rolling a build to a new season").
  *
  * Forcing an export with `vi.doMock` and the original module is the repository's own pattern
- * (tests/site/features/playoffs/playoffs-page.test.ts). The mock's path is relative to this file, and every module that imports
- * src/catalog/sports/current by its own relative path gets the forced value. Only a build with the club season's hub may be
- * forced to 'club-season': src/catalog/sports/home.ts throws in any other.
+ * (tests/site/features/playoffs/playoffs-page.test.ts). The mock's path is relative to this file, and every module that
+ * imports src/catalog/sports/current by its own relative path gets the forced value. Only a build with the club
+ * season's hub may be forced to 'club-season': src/catalog/sports/home.ts throws in any other.
  */
 import { vi } from 'vitest';
 

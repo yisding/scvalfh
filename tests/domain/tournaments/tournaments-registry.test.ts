@@ -1,6 +1,6 @@
 /**
- * The tournament registry (src/domain/tournaments/editions.ts, DESIGN §57.1): every event key, announced id, calendar id and
- * archive id names exactly one edition, and back; no two editions share an address; an edition's own static
+ * The tournament registry (src/domain/tournaments/editions.ts, DESIGN §57.1): every event key, announced id, calendar
+ * id and archive id names exactly one edition, and back; no two editions share an address; an edition's own static
  * segments, its division slugs and the NITQ sites' slugs never collide; and the event registries' bases are the
  * registry's addresses.
  */

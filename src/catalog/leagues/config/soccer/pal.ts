@@ -1,6 +1,6 @@
 /**
- * The Peninsula Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`). Its teams are
- * src/catalog/teams/registry/soccer/pal.ts. Added with the SCCAL at the owner's request (2026-11-21).
+ * The Peninsula Athletic League (CCS), girls soccer 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`). Its
+ * teams are src/catalog/teams/registry/soccer/pal.ts.
  *
  * Sources, all read 2026-11-21:
  *  - The PAL Soccer Bylaws, a PDF linked from pal.smcoe.org/about as "Soccer Bylaws" (BYLAWS below; the document
@@ -40,9 +40,9 @@ export const PAL_SOCCER_LEAGUE: LeagueConfig = {
     { label: 'PAL Soccer Bylaws (PDF)', href: PAL_SOCCER_BYLAWS },
     { label: 'PAL standings', href: PAL_STANDINGS },
   ],
-  // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership. si.com's PAL tables are
-  // last season's (it files Aragon in the Ocean, and Half Moon Bay, Jefferson and Westmoor in neither).
-  // Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership. si.com's PAL
+  // tables are last season's (it files Aragon in the Ocean, and Half Moon Bay, Jefferson and Westmoor in neither). Its
+  // scores cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['3887-pal-bay', '3888-pal-ocean'], backfill: true },
   officialCodes: {},
   officialNames: {},

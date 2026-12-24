@@ -2,16 +2,13 @@
  * Where each registry school's JV team lives on the two sources scripts/refresh/fetch-jv.ts reads.
  *
  * MaxPreps needs nothing new: a school's JV games come from the same schedule-calculated call as
- * its varsity games, with JV_SPORT_SEASON_ID (src/catalog/sports/current-season.ts) and the school's own id, which is the
- * registry id. Its human-facing JV pages sit under the varsity team URL, at `jv/schedule/`.
+ * its varsity games, with JV_SPORT_SEASON_ID (src/catalog/sports/current-season.ts) and the school's own id, which is
+ * the registry id. Its human-facing JV pages sit under the varsity team URL, at `jv/schedule/`.
  *
- * si.com gives each JV team its own team id and web path, distinct from the varsity one in the
- * registry. Each path below was read on 2026-10-05 from the level switcher (`level.name` "Junior
- * Varsity", `webPath`) on that school's varsity si.com games page, never guessed (DATA-SOURCES
- * §1.2 caveat 5); the 53 Southern California paths were read the same way on 2026-10-06. Marin
- * Academy, which had no si.com page then, has one since: its JV path was read on 2026-11-03 from the
- * JV page's own header and `otherTeams` link. A JV side is identified only by these
- * ids, never by name: si.com names a JV team as it names the varsity one.
+ * si.com gives each JV team its own team id and web path, distinct from the varsity one in the registry. Each path
+ * below was read from the level switcher (`level.name` "Junior Varsity", `webPath`) on that school's varsity si.com
+ * games page, never guessed (DATA-SOURCES §1.2 caveat 5). A JV side is identified only by these ids, never by name:
+ * si.com names a JV team as it names the varsity one.
  *
  * Pure config: no I/O.
  */
@@ -138,8 +135,8 @@ const FIELD_HOCKEY_JV_SBLIVE_PATHS: Readonly<Record<TeamSlug, string | null>> = 
 
 /**
  * Girls soccer: each team's si.com JV team, the Junior Varsity entry of `otherTeams` on its varsity games page
- * (src/catalog/teams/registry/soccer/*.ts `sbliveSlug`), read 2026-11-21 (the PAL's and the SCCAL's later the same day). Eastside has
- * no JV team on si.com.
+ * (src/catalog/teams/registry/soccer/*.ts `sbliveSlug`), read 2026-11-21 (the PAL's and the SCCAL's later the same
+ * day). Eastside has no JV team on si.com.
  */
 const SOCCER_JV_SBLIVE_PATHS: Readonly<Record<TeamSlug, string | null>> = {
   gunn: '367041-gunn-titans-jv',
@@ -226,8 +223,8 @@ const SOCCER_JV_SBLIVE_PATHS: Readonly<Record<TeamSlug, string | null>> = {
   'santa-cruz': '368150-santa-cruz-cardinals-jv',
   'scotts-valley': '368265-scotts-valley-falcons-jv',
   soquel: '368153-soquel-knights-jv',
-  // The PCAL and the PSAL (2026-11-25); Monterey Bay Academy, Summit Tahoma, Summit Prep and KIPP Navigate have no JV team on
-  // si.com.
+  // The PCAL and the PSAL (2026-11-25); Monterey Bay Academy, Summit Tahoma, Summit Prep and KIPP Navigate have no JV
+  // team on si.com.
   'everett-alvarez': '367750-everett-alvarez-eagles-jv',
   hollister: '367763-hollister-haybalers-jv',
   monterey: '366547-monterey-toreadores-jv',
@@ -374,8 +371,8 @@ const BASKETBALL_JV_SBLIVE_PATHS: Readonly<Record<TeamSlug, string | null>> = {
   'santa-cruz': '160371-santa-cruz-cardinals-jv',
   'scotts-valley': '160557-scotts-valley-falcons-jv',
   soquel: '160376-soquel-knights-jv',
-  // The PCAL and the PSAL (2026-11-25); Monterey Bay Academy, Summit Tahoma, KIPP Navigate and Stratford have no JV team on
-  // si.com.
+  // The PCAL and the PSAL (2026-11-25); Monterey Bay Academy, Summit Tahoma, KIPP Navigate and Stratford have no JV
+  // team on si.com.
   carmel: '154017-carmel-padres-jv',
   hollister: '159920-hollister-haybalers-jv',
   monterey: '158279-monterey-toreadores-jv',
@@ -460,7 +457,10 @@ const BASKETBALL_JV_SBLIVE_PATHS: Readonly<Record<TeamSlug, string | null>> = {
   'silicon-valley-international': null,
 };
 
-/** This build's paths: the sport's own JV pages (si.com team ids are per sport); none for volleyball, whose build reads no si.com page. */
+/**
+ * This build's paths: the sport's own JV pages (si.com team ids are per sport); none for volleyball, whose build reads
+ * no si.com page.
+ */
 export const JV_SBLIVE_PATHS: Readonly<Record<TeamSlug, string | null>> = bySport<Readonly<Record<TeamSlug, string | null>>>({
   'field-hockey': FIELD_HOCKEY_JV_SBLIVE_PATHS,
   soccer: SOCCER_JV_SBLIVE_PATHS,
@@ -540,12 +540,12 @@ const YORK_FOR_SANTA_CATALINA: Readonly<Record<string, JvSlotTeam>> = {
 };
 
 /**
- * The pairing is the PCAL's 2026 field hockey schedule note, so it is field hockey's alone: York fields no varsity field
- * hockey team. In girls soccer and girls volleyball York has a varsity team of its own, a member of the PCAL's Santa
- * Lucia division, and the PCAL's schedules list Santa Catalina (CAT) and York (YOR) apart (soccer's "Back to Back: 4:00
- * JV/5:45 V for all"; read 2026-12-13). Santa Catalina's JV games in those sports are its own, on its own MaxPreps JV
- * schedule. Until 2026-12-13 soccer applied the pairing too, filing Santa Catalina's eight JV games as York's; their old
- * addresses redirect (src/store/redirects/jv-games.ts). Basketball (boys) and the VAL have no Santa Catalina.
+ * The pairing is the PCAL's 2026 field hockey schedule note, so it is field hockey's alone: York fields no varsity
+ * field hockey team. In girls soccer and girls volleyball York has a varsity team of its own, a member of the PCAL's
+ * Santa Lucia division, and the PCAL's schedules list Santa Catalina (CAT) and York (YOR) apart (soccer's "Back to
+ * Back: 4:00 JV/5:45 V for all"; read 2026-12-13). Santa Catalina's JV games in those sports are its own, on its own
+ * MaxPreps JV schedule. Eight of the soccer ones once had York's address, which still redirects
+ * (src/store/redirects/jv-games.ts). Basketball (boys) and the VAL have no Santa Catalina.
  */
 export const JV_OUTSIDE_TEAMS: Readonly<Record<string, JvSlotTeam>> = bySport<Readonly<Record<string, JvSlotTeam>>>({
   'field-hockey': YORK_FOR_SANTA_CATALINA,

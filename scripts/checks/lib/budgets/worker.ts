@@ -1,8 +1,8 @@
 /**
- * The budgets of the Worker `pnpm build:cloudflare` leaves in .cloudflare/output: its gzip size, and what it loads before
- * it can answer. Cloudflare's own limit is 64 MiB uncompressed with no compressed limit, so the first line is this site's
- * own guard on what a build ships. Measurements: docs/operations/budgets.md, "The Worker"; what is in it: README, "What
- * the Worker ships" and "Start-up".
+ * The budgets of the Worker `pnpm build:cloudflare` leaves in .cloudflare/output: its gzip size, and what it loads
+ * before it can answer. Cloudflare's own limit is 64 MiB uncompressed with no compressed limit, so the first line is
+ * this site's own guard on what a build ships. Measurements: docs/operations/budgets.md, "The Worker"; what is in it:
+ * docs/deployment.md, "What the Worker ships" and "Start-up".
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';

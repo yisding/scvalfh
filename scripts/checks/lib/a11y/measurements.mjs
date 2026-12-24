@@ -1,8 +1,8 @@
 /**
  * Today's scores as a phone shows them, measured and PRINTED, never failed: where the first score and game row start
- * against the fold (`fold:` lines; DESIGN §33 asks for the first within 300px of the top), and where the region switch, the
- * league tabs and "Find your team" sit on a first visit (`layout:` lines). Positions are page coordinates (scroll 0). The
- * fold is the top of the fixed bottom tab bar, or the viewport's bottom where there is none.
+ * against the fold (`fold:` lines; DESIGN §33 asks for the first within 300px of the top), and where the region switch,
+ * the league tabs and "Find your team" sit on a first visit (`layout:` lines). Positions are page coordinates (scroll
+ * 0). The fold is the top of the fixed bottom tab bar, or the viewport's bottom where there is none.
  */
 import { FIELD_HOCKEY, HAS_BVAL, PIN, SCORE_VIEW } from './build.mjs';
 import { newContext, open } from './checker.mjs';

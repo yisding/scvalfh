@@ -1,11 +1,11 @@
 /**
  * Every spelling a team is found by, across all sources: its id, slug, name and aliases, and its acronym while no other
- * team has the same one. Two teams that share any other spelling stop this module from loading, so a source's name never
- * resolves to the wrong school. Internal to this folder: ask src/catalog/teams/resolve-team.ts.
+ * team has the same one. Two teams that share any other spelling stop this module from loading, so a source's name
+ * never resolves to the wrong school. Internal to this folder: ask src/catalog/teams/resolve-team.ts.
  *
  * `shortName` is display only and never a key. It is whole words of `name` or already an alias, and a bare word of a
- * name can be a statewide namesake left out of the aliases on purpose ('University' is San Francisco's here and Irvine's
- * on si.com), so choosing a short name never adds a matching spelling.
+ * name can be a statewide namesake left out of the aliases on purpose ('University' is San Francisco's here and
+ * Irvine's on si.com), so choosing a short name never adds a matching spelling.
  */
 
 import { ConfigError } from '../../core/config-error';

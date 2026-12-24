@@ -128,7 +128,7 @@ describe('chooseNames', () => {
   });
 
   it('a name a person says she no longer goes by is never official, even when it is the fuller one', () => {
-    // PR #167 review: a curated `previous` alone used to compete, and win, on the fullest-name rule.
+    // Only the curated `previous` list knows it: on the fullest-name rule alone the longer name would win.
     const seen = [at('Maddie Smith', 'maxpreps-roster'), at('Madeleine Smith', 'all-league', '25-26')];
     expect(choose(seen).name).toBe('Madeleine Smith');
     expect(choose(seen, { previous: ['Madeleine Smith'] })).toEqual({

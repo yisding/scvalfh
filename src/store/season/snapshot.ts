@@ -24,18 +24,16 @@ import { getHudlStreamsFile } from './hudl-streams';
 import { withHudlStreams } from '../../domain/links/hudl-streams';
 
 /**
- * data/field-hockey/snapshot.json is IMPORTED, so every toolchain bundles it into the server code at build time:
- * Turbopack for `next build`, Vite/Rolldown for vinext's Node server and its Cloudflare Worker.
- * Nothing reads data/ from disk at run time. That is what lets the Worker serve at all: workerd's
- * node:fs sees only /bundle, /tmp and /dev, and this module runs in the Worker, on an instance's first page (never
- * as it starts, which has a second at most: docs/deployment.md, "Cloudflare Workers", "Start-up"), so the old
- * `readFileSync(path.join(process.cwd(), 'data', 'field-hockey', 'snapshot.json'))` threw before any request was
- * served. A missing file is now a build error (the import does not resolve): run `pnpm fetch-data`
- * first.
+ * data/<sport>/snapshot.json is IMPORTED, so every toolchain bundles it into the server code at build time: Turbopack
+ * for `next build`, Vite/Rolldown for vinext's Node server and its Cloudflare Worker. Nothing reads data/ from disk at
+ * run time, because the Worker has none: workerd's node:fs sees only /bundle, /tmp and /dev, and this module runs in
+ * the Worker, on an instance's first page (never as it starts, which has a second at most: docs/deployment.md,
+ * "Cloudflare Workers", "Start-up"). A missing file is a build error (the import does not resolve): run
+ * `pnpm fetch-data` first.
  *
- * SCVAL_SNAPSHOT still swaps in another file (tests, a --out build), read with node:fs when this
- * module loads. It needs a real filesystem: next start, vinext start, vitest and tsx, never a
- * Worker. Both paths go through `loadSnapshot`, so an older file is brought up to the current config in memory.
+ * SCVAL_SNAPSHOT swaps in another file (tests, a --out build), read with node:fs when this module loads. It needs a
+ * real filesystem: next start, vinext start, vitest and tsx, never a Worker. Both paths go through `loadSnapshot`, so
+ * an older file is brought up to the current config in memory.
  */
 function load(): Snapshot {
   // The box scores of the same commit weigh on each result (src/domain/results/box-evidence.ts): read as plain JSON here,

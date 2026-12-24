@@ -1,7 +1,6 @@
 /**
  * The 26 BVAL boys basketball seeds, 2026-27 (the basketball build's registry: src/catalog/teams/teams.ts,
- * `SCVAL_SPORT=basketball`). Added so the ratings count SCVAL's many non-league games against BVAL schools
- * (owner decision, 2026-11-13).
+ * `SCVAL_SPORT=basketball`). They are here so the ratings count SCVAL's many non-league games against BVAL schools.
  *
  * Division membership is BVAL's own: bval.org/boys-basketball/ and the four 2026-27 division schedules it links
  * (read 2026-11-13; src/catalog/leagues/config/basketball/bval.ts names them):
@@ -15,16 +14,16 @@
  * league. The league config records each difference.
  *
  * A school's id, slug, name, short name, abbr, acronym, mascot and city are the school's, the same in the soccer
- * registry (src/catalog/teams/registry/soccer/bval.ts) and, for the twelve field hockey schools, src/catalog/teams/registry/field-hockey/bval.ts. The
- * fourteen schools new to the site take MaxPreps' names, acronyms, mascots and cities; Hill is "Andrew Hill", as
- * BVAL names it, with MaxPreps' "Hill" an alias. Colors are each team's `schoolColor1` / `schoolColor2` on
- * MaxPreps' boys basketball standings (Mt. Pleasant's, in no table, from its girls soccer row), and `maxprepsPath`
- * is that row's `teamCanonicalUrl`. Abbrs are OURS.
+ * registry (src/catalog/teams/registry/soccer/bval.ts) and, for the twelve field hockey schools,
+ * src/catalog/teams/registry/field-hockey/bval.ts. The fourteen schools new to the site take MaxPreps' names, acronyms,
+ * mascots and cities; Hill is "Andrew Hill", as BVAL names it, with MaxPreps' "Hill" an alias. Colors are each team's
+ * `schoolColor1` / `schoolColor2` on MaxPreps' boys basketball standings (Mt. Pleasant's, in no table, from its girls
+ * soccer row), and `maxprepsPath` is that row's `teamCanonicalUrl`. Abbrs are OURS.
  *
- * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com boys basketball games page
- * (si.com/high-school/stats/california/basketball/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city, Varsity, the school
- * id in `team.school`), found through si.com's BVAL standings pages or its team search; never guessed.
- * No VNN site ids (the school calendars are read for field hockey only).
+ * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com boys basketball
+ * games page (si.com/high-school/stats/california/basketball/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city,
+ * Varsity, the school id in `team.school`), found through si.com's BVAL standings pages or its team search; never
+ * guessed. No VNN site ids (the school calendars are read for field hockey only).
  */
 
 import { teamSeeds, type Seed } from '../seed';

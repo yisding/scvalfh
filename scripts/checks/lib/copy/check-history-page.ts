@@ -1,6 +1,7 @@
 /**
- * The archive page, /history/<season>: what history-page.ts holds each league to; never that the archive is SCVAL's alone;
- * and every section bracket and the Tournament of Champions', each in a section of its own with every game in words.
+ * The archive page, /history/<season>: what history-page.ts holds each league to; never that the archive is SCVAL's
+ * alone; and every section bracket and the Tournament of Champions', each in a section of its own with every game in
+ * words.
  */
 import { ARCHIVE_SEASON } from '../../../../src/catalog/sports/current-season';
 import type { HistoryBracketDivision } from '../../../../src/domain/history/history-brackets-schema';

@@ -1,18 +1,21 @@
 /**
- * Builds a season's national club rating (DESIGN §52): reads the rated events' games (src/domain/club-rating/rated-events.ts)
- * and the national club registry (data/field-hockey/national-clubs.json, DESIGN §56), and writes
- * data/field-hockey/club-rating/<season>.json, every club of each age group with its rank range (DESIGN §73).
+ * Builds a season's national club rating (DESIGN §52): reads the rated events' games
+ * (src/domain/club-rating/rated-events.ts) and the national club registry (data/field-hockey/national-clubs.json,
+ * DESIGN §56), and writes data/field-hockey/club-rating/<season>.json, every club of each age group with its rank range
+ * (DESIGN §73).
  *
  *   pnpm build-club-rating                   the latest season held
  *   pnpm build-club-rating --season 2025-26  another season
  *   pnpm build-club-rating --check           the forward-chain test instead (§53.1: prints, writes nothing): winners,
- *                                            margins, win odds (§64.4) and the rank ranges (§64.3); --season for one season
+ *                                            margins, win odds (§64.4), rank ranges (§64.3); --season for one season
  *   pnpm build-club-rating --odds u19 "WC Eagles" "Windy City"
- *                                            a championship game's win chances as of the season's games (writes nothing)
+ *                                            a championship game's win chances as of the season's games (writes
+ *                                            nothing)
  *   pnpm build-club-rating --draws 100       fewer draws for the rank ranges, for a quick look
  *
- * It names every team no club ties (add a prefix or a `teams` entry to national-clubs.json; tests/data/club-rating-file.test.ts fails
- * until each is tied or listed), and it fails, writing nothing, when such a team rates into the top ten (unattachedAbove).
+ * It names every team no club ties (add a prefix or a `teams` entry to national-clubs.json;
+ * tests/data/club-rating-file.test.ts fails until each is tied or listed), and it fails, writing nothing, when such a
+ * team rates into the top ten (unattachedAbove).
  */
 
 import { writeFileSync } from 'node:fs';

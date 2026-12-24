@@ -180,22 +180,22 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
   outside the San Diego registry or in two places, a play-in on an 8-team field, rounds out of order or outside
   Nov 2–14, and an Open Division school that the Divisions sheet does not put in Division I. **Run `pnpm test`
   before committing a bracket file.** The "seed" in the file's keys is never printed.
-- **The builder** (`src/store/season/sds-brackets.ts buildSdsBrackets`, `getSdsBrackets()` null on the placeholder): the
-  Section's fixed template (12 teams: 8v9, 5v12, 6v11, 7v10, then 1, 4, 3 and 2 against those winners; 8 teams:
-  1v8, 4v5, 3v6, 2v7), each card joined to the `section-playoffs` game between the teams that can stand in its two
-  places, dated from the day before its round to the day before the next (the Section moves single games by a
-  day), winners flowing on; a later round's game proves who came through an unposted earlier card. Not-yet-known
-  places read "Winner of 8 v 9", "Winner of the play-in".
+- **The builder** (`buildSdsBrackets`, `src/domain/postseason/sds-bracket.ts`; `getSdsBrackets()` null on the
+  placeholder): the Section's fixed template (12 teams: 8v9, 5v12, 6v11, 7v10, then 1, 4, 3 and 2 against those winners;
+  8 teams: 1v8, 4v5, 3v6, 2v7), each card joined to the `section-playoffs` game between the teams that can stand in its
+  two places, dated from the day before its round to the day before the next (the Section moves single games by a day),
+  winners flowing on; a later round's game proves who came through an unposted earlier card. Not-yet-known places read
+  "Winner of 8 v 9", "Winner of the play-in".
 - **The drawing** (`#sds-bracket`, between the round dates and the cards, outside every conference card): one
   sentence, "The Section’s published brackets, from its 2026 Championship Brackets sheet (retrieved <date>);
   results as MaxPreps posts them.", and the sheet link; then Open Division, Division I and Division II under `h3`s
   ("8 teams", "12 teams"). Cards print bare numerals ("Bishop’s (2) beat Mission Bay (7) 4–1.", "Torrey Pines (1)
   plays Canyon Crest Academy (8), Thu Nov 5."), "no score was posted" for an inferred winner, never "seed", never
   "eliminat…", never a champion's name. A joined card is one link to its game page.
-- **One drawer for both brackets.** `src/site/features/history/HistoryBracket.tsx` now exports `BracketView` over a
-  shared `BracketDivisionView` (`src/site/features/history/bracket-view.ts`: TBD sides, winner or none, score or none,
-  status, time, site, href); `/history/2025-26` maps its archive into it and renders byte-identically, and the
-  live San Diego bracket maps `LiveBracketDivision` into it (`src/site/shared/brackets/sds-bracket-view.ts`).
+- **One drawer for both brackets.** `BracketView` (`src/site/shared/brackets/BracketView.tsx`) draws a shared
+  `BracketDivisionView` (`src/site/shared/brackets/bracket-division-view.ts`: TBD sides, winner or none, score or none,
+  status, time, site, href); `/history/2025-26` maps its archive into it and renders byte-identically, and the live San
+  Diego bracket maps `LiveBracketDivision` into it (`src/site/shared/brackets/sds-bracket-view.ts`).
 - **The projection caveat** prints only where something is projected (`TeamPostseasonLine.caveat`): a CCS ladder,
   an MCAL picture still read from the table; none for the EAL, a San Diego league or the Sunset.
 

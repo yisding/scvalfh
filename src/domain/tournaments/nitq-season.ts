@@ -1,14 +1,13 @@
 /**
  * The 2026-27 National Indoor Tournament Qualifier season (DESIGN §49.8): USA Field Hockey's fourteen regional
  * qualifiers, Dec 12, 2026 to Jan 18, 2027, each its own TourneyMachine tournament, each sending 12 U-16 and 12 U-19
- * girls' teams to the NIT in February. Owner ask, 2026-12-20: "I want the NITQ page to continue to track the
- * qualifiers through each weekend."
+ * girls' teams to the NIT in February.
  *
  * The hosts are USA Field Hockey's "2026-27 NITQ Host Locations" table on the season page (`NITQ_SEASON.infoUrl`,
  * read 2026-12-20), verbatim in dates, towns and age groups. A site's TourneyMachine tournament is not listed here:
- * scripts/refresh/fetch-nitq.ts finds it in TourneyMachine's search (customer "USA Field Hockey", the site's town and first
- * day) once USA Field Hockey posts it, and the committed data file (data/field-hockey/nitq.json) keeps it from then
- * on. So a site needs no code change to appear: its pages follow its schedule.
+ * scripts/refresh/fetch-nitq.ts finds it in TourneyMachine's search (customer "USA Field Hockey", the site's town and
+ * first day) once USA Field Hockey posts it, and the committed data file (data/field-hockey/nitq.json) keeps it from
+ * then on. So a site needs no code change to appear: its pages follow its schedule.
  *
  * Pure and import-free, like src/domain/tournaments/live-events.ts.
  */
@@ -16,7 +15,10 @@
 export type NitqAge = 'U16' | 'U19';
 
 export interface NitqSite {
-  /** Its series' segment: /tournaments/nitq-<slug>/2027 (src/domain/tournaments/editions.ts); its old pages were /nitq/<slug>. */
+  /**
+   * Its series' segment: /tournaments/nitq-<slug>/2027 (src/domain/tournaments/editions.ts); its old pages were
+   * /nitq/<slug>.
+   */
   slug: string;
   /** The town as USA Field Hockey's table gives it. */
   city: string;
@@ -152,8 +154,8 @@ export function nitqPlaces(age: NitqAge, sites: readonly NitqSite[] = NITQ_SEASO
 
 /**
  * Whether a site's refresh window holds `date` (an Eastern YYYY-MM-DD): from 14 days before its first day, when a
- * schedule is likely posted, through the day after its last, when late scores still come in. scripts/refresh/fetch-nitq.ts
- * reads the sites in it.
+ * schedule is likely posted, through the day after its last, when late scores still come in.
+ * scripts/refresh/fetch-nitq.ts reads the sites in it.
  */
 export function nitqSiteActive(s: Pick<NitqSite, 'startDate' | 'endDate'>, date: string): boolean {
   const d = dayNumber(date);
@@ -169,7 +171,9 @@ export function nitqVenueFromTitle(title: string): string | null {
   return m ? m[1]!.trim() : null;
 }
 
-/** The season's span as the home page's notice takes it: the first site's first day to the last site's last, Eastern. */
+/**
+ * The season's span as the home page's notice takes it: the first site's first day to the last site's last, Eastern.
+ */
 export function nitqSeasonSpan(): { startDate: string; endDate: string; utcOffset: string } {
   const sites = NITQ_SEASON.sites;
   return {

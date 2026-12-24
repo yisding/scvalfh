@@ -26,7 +26,7 @@ import { resourceUrl } from '../transport';
 
 const MetaEnvelope = z.looseObject({ data: LeagueMetaSchema });
 
-/** The reason sentence for a league frozen by a mismatched division meta (§7.5 trigger a). */
+/** The reason sentence for a league frozen by a mismatched division meta (freeze trigger (a)). */
 export function metaMismatchReason(
   previous: PipelineContext['previous'],
   division: DivisionId,

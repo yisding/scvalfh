@@ -4,8 +4,8 @@
  *
  * Reads   the games through the guards, the corrections ledger (as the editor's claims), and the cifsshome.org and
  *         box-score evidence the claims hold.
- * Decides here: which of the ledger's listings to add, as no feed lists them. Per game, in
- *         src/ingest/claims/resolve.ts: `finalizeResult` (src/domain/results/result.ts) with the ledger's results.
+ * Decides here: which of the ledger's listings to add, as no feed lists them. Per game, src/ingest/claims/resolve.ts
+ *         calls `finalizeResult` (src/domain/results/result.ts) with the ledger's results.
  * Writes  the added games, a warning for each ledger fixture whose linked contest is not the game it states (reported,
  *         never applied), and a log line per game whose score, winner or tally moved.
  *

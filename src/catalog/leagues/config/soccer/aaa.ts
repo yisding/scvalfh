@@ -1,7 +1,6 @@
 /**
  * The Academic Athletic Association (the AAA), the San Francisco Section's one league, girls soccer 2026-27
- * (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`). Its teams are src/catalog/teams/registry/soccer/aaa.ts. Added at the owner's request
- * (2026-12-07), with the AAA's boys basketball.
+ * (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=soccer`). Its teams are src/catalog/teams/registry/soccer/aaa.ts.
  *
  * Sources, all read 2026-12-07 (src/catalog/leagues/config/sfs-sources.ts names the Section's own):
  *  - "AAA/CIF SF City Section Girls Soccer (Varsity) Schedule - (Winter 2026-2027)" (a Google Sheet linked from
@@ -44,9 +43,9 @@ export const AAA_SOCCER_LEAGUE: LeagueConfig = {
     { label: 'AAA/CIF San Francisco City Section playoff dates (Google Sheet)', href: SFS_PLAYOFF_DATES },
     { label: `${BYLAWS} (Google Doc)`, href: SFS_CONSTITUTION },
   ],
-  // si.com's standings slugs (read 2026-12-07 from the teams' own si.com standings pages): used only to harvest team ids
-  // and for the daily league scoreboards, never for membership; si.com's tables are an older alignment. Its scores
-  // cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // si.com's standings slugs (read 2026-12-07 from the teams' own si.com standings pages): used only to harvest team
+  // ids and for the daily league scoreboards, never for membership; si.com's tables are an older alignment. Its scores
+  // cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: {
     leagueSlugs: ['3739-academic-athletic-association-aaa-d1', '29555-academic-athletic-association-aaa-d2'],
     backfill: true,

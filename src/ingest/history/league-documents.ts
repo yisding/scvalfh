@@ -1,15 +1,15 @@
 /**
  * A league's entry of data/<sport>/history-2025-26.json built from that league's own end-of-season documents, as
- * it publishes them, transcribed into data/<sport>/official/<league>-2025-26.json (scripts/season/build-history.ts calls
- * this for the WCAL and the WBAL in the soccer and volleyball builds, added 2026-11-16, and for the PAL in the soccer
- * and basketball builds and the WCAL and the WBAL in basketball, added 2026-11-21):
+ * it publishes them, transcribed into data/<sport>/official/<league>-2025-26.json. ./other-sports.ts calls it for the
+ * WCAL, the WBAL and the AAA in the soccer, basketball and volleyball builds, and for the PAL in soccer and basketball:
  *
  *   WCAL  wcalsports.org: the 2025-2026 standings archive PDF (wcalsports.org/standings/) and the 2025-26
  *         all-league PDF (wcalsports.org/awardsrecords/)
  *   WBAL  hs.wbalsports.org: last season's standings page and all-league page, linked from its history page
  *   PAL   pal.smcoe.org/standings: one PDF a sport and level (on Google Drive), standings only
+ *   AAA   cifsf.org/standings: the page's tables, standings only
  *
- * Neither league's documents follow a layout another league's parser reads, and both are published once a year, so
+ * No league's documents follow a layout another league's parser reads, and they are published once a year, so
  * the file keeps each row as printed and this module only reads the record, turns the year into a grade and the
  * school into its slug, and fails on anything it cannot read. It returns the entry and the problems found;
  * build-history validates the whole file and writes nothing on any problem.

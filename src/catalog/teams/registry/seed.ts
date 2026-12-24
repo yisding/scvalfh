@@ -2,8 +2,8 @@
  * One registry seed: the source of a Team (src/catalog/teams/table.ts `toTeam`), and how a registry file writes one.
  *
  * A registry file (beside this one) lists its league's teams as `TeamEntry`s: the school, by its slug in the school
- * table (src/catalog/schools/table/), and what is this sport's team's alone. `teamSeeds` joins each entry to its school and
- * returns the full `Seed`, which is what everything downstream reads.
+ * table (src/catalog/schools/table/), and what is this sport's team's alone. `teamSeeds` joins each entry to its school
+ * and returns the full `Seed`, which is what everything downstream reads.
  *
  * The values were transcribed from the verified registry seeds (tests/fixtures/seeds/*.json:
  * registry-seed.json, registry-seed-ncs.json, registry-seed-ns.json, and for Southern California
@@ -70,7 +70,8 @@ export interface TeamEntry {
 /**
  * The sport part of a team's MaxPreps path, after the school's root: `/ca/palo-alto/gunn-titans/` +
  * `soccer/girls/winter/`. Each is the `teamCanonicalUrl` / `canonicalUrl` MaxPreps gives that sport's teams
- * (tests/ingest/official/basketball.test.ts and tests/catalog/sports/volleyball.test.ts pin paths). Null in a build MaxPreps does not carry.
+ * (tests/ingest/official/basketball.test.ts and tests/catalog/sports/volleyball.test.ts pin paths). Null in a build
+ * MaxPreps does not carry.
  */
 export const MAXPREPS_TEAM_PATH: Readonly<Record<SportId, string | null>> = {
   'field-hockey': 'field-hockey/',
@@ -81,8 +82,9 @@ export const MAXPREPS_TEAM_PATH: Readonly<Record<SportId, string | null>> = {
 };
 
 /**
- * The seeds of one league in one sport, in the entries' order: each entry's school (src/catalog/schools/table/) with the
- * team's own facts. Throws on a slug the school table lacks, and on a si.com slug that does not start with a team id.
+ * The seeds of one league in one sport, in the entries' order: each entry's school (src/catalog/schools/table/) with
+ * the team's own facts. Throws on a slug the school table lacks, and on a si.com slug that does not start with a team
+ * id.
  *
  * Three values follow from the sport, not from the entry:
  * - `maxprepsPath` is the school's root with the sport's part (MAXPREPS_TEAM_PATH), or null where either is.

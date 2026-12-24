@@ -1,18 +1,16 @@
 /**
  * Tournaments the /festival family will cover once their schedules are out (DESIGN §38): USA Field Hockey's Sunshine
- * Showcase (/sunshine), January 2027. Owner ask, 2026-11-29: "Add pages for the Winter Escape and the Sunshine
- * Showcase tournaments like the other two."
+ * Showcase (/sunshine), January 2027.
  *
- * The NFHCA Winter Escape Showcase (/winterescape) was here until its schedule went up on TourneyMachine
- * (2026-12-17): it is now an event of src/domain/tournaments/live-events.ts (DESIGN §54), as §38.3 planned. The Sunshine Showcase has
- * not posted its schedule yet (checked 2026-11-29, 2026-12-12 and 2026-12-20; DATA-SOURCES §1.16b), so there are no
- * teams, pools or games to read, and it gets one pre-event page built from its organizer's own words: dates, place,
- * divisions, games guaranteed, game hours, where the schedule will appear. Every fact here has a quoted source in
- * `sources`. When its schedule is posted, it moves into src/domain/tournaments/live-events.ts the same way (DESIGN §37.1, §38.3):
- * its TourneyMachine id, data files, refresh workflow and the five other routes, and this entry goes.
+ * It has not posted its schedule yet (checked 2026-12-20; DATA-SOURCES §1.16b), so there are no teams, pools or games
+ * to read, and it gets one pre-event page built from its organizer's own words: dates, place, divisions, games
+ * guaranteed, game hours, where the schedule will appear. Every fact here has a quoted source in `sources`. When its
+ * schedule is posted, it moves into src/domain/tournaments/live-events.ts (DESIGN §37.1, §38.3): its TourneyMachine id,
+ * data files, refresh workflow and the five other routes, and this entry goes.
  *
- * Its `base` is its edition's address in src/domain/tournaments/editions.ts (/tournaments/sunshine-showcase/2027; DESIGN
- * §57); /sunshine redirects there. Pure and import-free apart from that registry, like src/domain/tournaments/live-events.ts.
+ * Its `base` is its edition's address in src/domain/tournaments/editions.ts (/tournaments/sunshine-showcase/2027;
+ * DESIGN §57); /sunshine redirects there. Pure and import-free apart from that registry, like
+ * src/domain/tournaments/live-events.ts.
  */
 
 import { editionOfUpcoming } from './editions';
@@ -56,7 +54,9 @@ export interface UpcomingEventInfo {
   format: readonly string[];
   /** Game hours by day, as the organizer posts them; empty when it posts none. */
   hours: ReadonlyArray<{ day: string; hours: string }>;
-  /** What the organizer says about those hours beyond the day's span (a break, end times by division), a sentence each. */
+  /**
+   * What the organizer says about those hours beyond the day's span (a break, end times by division), a sentence each.
+   */
   hoursNotes: readonly string[];
   /** The organizer's list of the college coaches signed up to attend, when it posts one. */
   coachList: { label: string; url: string } | null;

@@ -1,7 +1,6 @@
 /**
- * The Private School Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`). Its
- * teams are src/catalog/teams/registry/basketball/psal.ts. Added with the PCAL at the owner's request (2026-11-25), so the build
- * covers every league of the CCS.
+ * The Private School Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=basketball`). Its teams are src/catalog/teams/registry/basketball/psal.ts.
  *
  * Sources, all read 2026-11-25:
  *  - The PSAL Constitution ("Adopted 8-18-2016", a Google Doc linked from the league's site,
@@ -40,9 +39,9 @@ export const PSAL_BASKETBALL_LEAGUE: LeagueConfig = {
     { label: 'PSAL Constitution (Google Doc)', href: PSAL_CONSTITUTION },
     { label: 'PSAL governance and schedules', href: PSAL_GOVERNANCE },
   ],
-  // si.com's standings slugs (read 2026-11-25 from the teams' own si.com standings pages): used only to harvest team ids
-  // and for the daily league scoreboards, never for membership; si.com's tables are an older alignment and it has no
-  // Coast table. Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // si.com's standings slugs (read 2026-11-25 from the teams' own si.com standings pages): used only to harvest team
+  // ids and for the daily league scoreboards, never for membership; si.com's tables are an older alignment and it has
+  // no Coast table. Its scores cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['30792-psal-bay', '2272-psal-north', '2273-psal-south'], backfill: true },
   officialCodes: {},
   officialNames: {},

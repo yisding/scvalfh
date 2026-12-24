@@ -1,23 +1,25 @@
 #!/usr/bin/env node
 /**
- * Keep a copy of the public team rosters of the three Northern California girls leagues ECNL runs (ECNL Girls Northern Cal, ECNL
- * Regional League NorCal and Golden State), so the high school rosters can be compared with them (`pnpm compare-club-rosters`).
+ * Keep a copy of the public team rosters of the three Northern California girls leagues ECNL runs (ECNL Girls Northern
+ * Cal, ECNL Regional League NorCal and Golden State), so the high school rosters can be compared with them
+ * (`pnpm compare-club-rosters`).
  *
  *   pnpm fetch-club-rosters             rewrite data/soccer/club-rosters.json
  *   pnpm fetch-club-rosters --dry-run   fetch and count, write nothing
  *
- * The leagues' schedule site is a script-drawn page whose data answers only the page itself, so this drives a local headless
- * Chromium ($CHROME_BIN, default /usr/bin/chromium) over the DevTools protocol: it opens each league's public Schedules &
- * Standings page and reads, through it, what the page itself loads. One request at a time, a pause after each. Chromium will not
- * start as root without its sandbox turned off: CHROME_NO_SANDBOX=1, in an isolated container only.
+ * The leagues' schedule site is a script-drawn page whose data answers only the page itself, so this drives a local
+ * headless Chromium ($CHROME_BIN, default /usr/bin/chromium) over the DevTools protocol: it opens each league's public
+ * Schedules & Standings page and reads, through it, what the page itself loads. One request at a time, a pause after
+ * each. Chromium will not start as root without its sandbox turned off: CHROME_NO_SANDBOX=1, in an isolated container
+ * only.
  *
- * Kept: a team's league, age group, name, club and page; a player's name, position, class year and the roster's label for her.
- * Not kept: staff (the data carries their phones and emails), jersey numbers, account ids, a player the team hides from its
- * public roster, and anyone too young to be in high school this season; each team counts how many were left out. The file is
- * never rendered: it names players who are on no tracked roster.
+ * Kept: a team's league, age group, name, club and page; a player's name, position, class year and the roster's label
+ * for her. Not kept: staff (the data carries their phones and emails), jersey numbers, account ids, a player the team
+ * hides from its public roster, and anyone too young to be in high school this season; each team counts how many were
+ * left out. The file is never rendered: it names players who are on no tracked roster.
  *
- * Hand-kept in the file and carried over: `clubSlugs` (a club with no entry is compared but never linked), and the leagues this
- * script does not read, with their teams (docs/people/club-rosters.md).
+ * Hand-kept in the file and carried over: `clubSlugs` (a club with no entry is compared but never linked), and the
+ * leagues this script does not read, with their teams (docs/people/club-rosters.md).
  */
 
 import { spawn } from 'node:child_process';

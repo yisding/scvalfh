@@ -98,9 +98,9 @@ function mismatch(
   if (r.fullName !== row.fullName) return `the roster spells this player "${row.fullName}"`;
   for (const s of r.sources) {
     if (s.statedClassYear === null) continue;
-    // A source marked by hand as one year off the grade's class year (owner decision, 2026-11-25).
+    // A source marked by hand as one year off the grade's class year.
     if (s.classYearDiffers && (classYearAgrees(season, row, s.statedClassYear + 1) || classYearAgrees(season, row, s.statedClassYear - 1))) continue;
-    // A roster whose class year its own team's birth years overrule (owner decision, 2026-12-14): born y, the class of y + 18 or y + 19.
+    // A roster whose class year its own team's birth years overrule: born y, the class of y + 18 or y + 19.
     if (s.teamBirthYears?.some((y) => classYearAgrees(season, row, y + 18) || classYearAgrees(season, row, y + 19))) continue;
     if (!classYearAgrees(season, row, s.statedClassYear)) {
       return `${s.kind} source says class of ${s.statedClassYear}, the roster shows grade ${row.grade}`;

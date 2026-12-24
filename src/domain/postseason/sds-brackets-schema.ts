@@ -18,20 +18,21 @@ import { teamsInLeague } from '../../catalog/teams/teams';
 import type { LeagueId, TeamSlug } from '../../model/ids';
 
 /*
- * What this contract guards is the same as src/domain/history/history-brackets-schema.ts's: a slip cannot reach the page.
- * Every school is a registry team of a San Diego league, appears once in the whole file, and fills one
- * numbered place in a field of the size src/catalog/leagues/config/field-hockey/sds.ts gives (Open 8, Division I 12, Division II 12; Green
- * Book 2026-27 Bylaw 2000.1); a play-in fills exactly one place of a 12-team field; the rounds are the
- * template's count and fall in date order inside the playoffs' published dates (the league config's `dates`);
- * and every Open Division team is a Division I team on the Section's 2026 Divisions sheet (the Green Book's
- * division-placement bylaw draws the Open Division from Division I).
+ * What this contract guards is the same as src/domain/history/history-brackets-schema.ts's: a slip cannot reach the
+ * page. Every school is a registry team of a San Diego league, appears once in the whole file, and fills one numbered
+ * place in a field of the size src/catalog/leagues/config/field-hockey/sds.ts gives (Open 8, Division I 12, Division II
+ * 12; Green Book 2026-27 Bylaw 2000.1); a play-in fills exactly one place of a 12-team field; the rounds are the
+ * template's count and fall in date order inside the playoffs' published dates (the league config's `dates`); and every
+ * Open Division team is a Division I team on the Section's 2026 Divisions sheet (the Green Book's division-placement
+ * bylaw draws the Open Division from Division I).
  *
  * The round dates live here, not in code: they default to the San Diego Field Hockey Officials
  * Association's calendar, and the owner edits them when the Section's sheet differs (in 2025 the Division II
  * play-in was Mon Nov 3 and its first round Thu Nov 5, a day later than the calendar pattern).
  *
  * Copy: nothing in this file is printed as a "seed". The numbers are the Section's places, printed bare
- * ("Torrey Pines (1)"); the word itself stays banned on San Diego surfaces (scripts/checks/lib/copy/league-claims.ts SEED_CLAIM).
+ * ("Torrey Pines (1)"); the word itself stays banned on San Diego surfaces (scripts/checks/lib/copy/league-claims.ts
+ * SEED_CLAIM).
  */
 
 /** The three division ids, in the order the file lists them (the config's `divisions` order). */
@@ -46,7 +47,10 @@ function sdsLeagueIds(): LeagueId[] {
   return LEAGUE_IDS.filter((l) => getLeague(l).postseason.kind === 'section-playoffs');
 }
 
-/** The section-playoffs config every San Diego league shares (src/catalog/leagues/config/field-hockey/sds.ts sdsPostseason builds one per league). */
+/**
+ * The section-playoffs config every San Diego league shares (src/catalog/leagues/config/field-hockey/sds.ts
+ * sdsPostseason builds one per league).
+ */
 function sdsPostseasonConfig() {
   const ps = getLeague(sdsLeagueIds()[0]).postseason;
   if (ps.kind !== 'section-playoffs') throw new Error('no section-playoffs league');

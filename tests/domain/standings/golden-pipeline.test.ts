@@ -1,10 +1,8 @@
 /**
- * The SCVAL corpus through the whole new pipeline (the real cron script with the
- * real official and si.com steps) reproduces the goldens captured on `main` before any change.
- * `tests/golden/scval-corpus.json` holds the 2026-09-29 offline run's SCVAL rows, cross-check,
- * counted division games and the official-fixture stamps. The only SCVAL difference the spec allows
- * is a D2-backfilled score (a new input); the SCVAL corpus has no si.com pages, so there is none and
- * equality must be exact.
+ * The SCVAL corpus through the whole pipeline (the real cron script with the real official and si.com steps) reproduces
+ * the goldens captured when the site was SCVAL only. `tests/golden/scval-corpus.json` holds the 2026-09-29 offline
+ * run's SCVAL rows, cross-check, counted division games and official-fixture stamps. The corpus has no si.com pages, so
+ * no score is filled from there and equality must be exact.
  *
  * Every assertion message names the module that produces the value, so a failure is routed to its
  * owner.
@@ -46,7 +44,7 @@ beforeAll(() => {
   snapshot = loadSnapshot(JSON.parse(readFileSync(corpusSnapshotPath('scval'), 'utf8')) as unknown);
 });
 
-describe('golden item 3: the SCVAL corpus through the pipeline', () => {
+describe('golden: the SCVAL corpus through the pipeline', () => {
   it('runs at the golden stamp with the SCVAL feeds only', () => {
     expect(snapshot.fetchedAt, 'src/ingest/pipeline/run.ts: fetchedAt defaults to the corpus stamp').toBe(golden._meta.fetchedAt);
     expect(

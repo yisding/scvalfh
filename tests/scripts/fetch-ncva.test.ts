@@ -320,7 +320,7 @@ describe('the decision to write', () => {
   });
 });
 
-/** Item 8's second review: only the withdrawal itself is exempt from the refresh's gate. */
+/** Only the withdrawal itself is exempt from the refresh's gate. */
 describe('the withdrawal alone', () => {
   /** The fixture read with one round's flag off: that round's id, and the file the fetch makes of it. */
   async function roundOff(edit: (capture: NcvaCapture) => void = () => {}) {
@@ -464,7 +464,7 @@ describe('scripts/refresh/fetch-ncva.ts', () => {
     expect(written.matches.filter(isScored)).toEqual([]);
   });
 
-  it('prints no text from the source as a workflow command: names on one line, the flag warning by ids (review S3)', async () => {
+  it('prints no text from the source as a workflow command: names on one line, the flag warning by ids', async () => {
     writeFileSync(out, formatNcvaEventFile(base));
     const capture = fixtureCapture();
     const inject = '\n::error title=injected::a name ran a workflow command\r\n::stop-commands::x';
@@ -482,7 +482,7 @@ describe('scripts/refresh/fetch-ncva.ts', () => {
     // The names were printed (so the test reads the lines that carry them), each inside a line of its own.
     expect(lines.filter((l) => l.includes('::error title=injected::')).length).toBeGreaterThanOrEqual(2);
     // No workflow command at all: the refresh workflow prints this log with commands stopped, and its own ::warning,
-    // from the status, follows the log (item 8's second review). The ids-only line is still in the log.
+    // from the status, follows the log. The ids-only line is still in the log.
     expect(lines.filter((l) => l.startsWith('::'))).toEqual([]);
     expect(lines).toContain(`fetch-ncva: power-league 2025-26 (event 2136): 1 public flag(s) turned off (round ${roundId}); their results are left out`);
     expect(oneLine('a\nb\rc\u0085d\u2028e\u001bf')).toBe('a b c d e f');
@@ -509,7 +509,7 @@ describe('scripts/refresh/fetch-ncva.ts', () => {
     await expect(run(upstream().fetchImpl, ['--withdrawals', dir])).rejects.toThrow(/--withdrawals .* is the event files' folder/);
   });
 
-  it('refuses a --status or --capture inside the --withdrawals folder, before anything is read (the pull request\'s review)', async () => {
+  it('refuses a --status or --capture inside the --withdrawals folder, before anything is read', async () => {
     writeFileSync(out, formatNcvaEventFile(base));
     const w = path.join(dir, 'w');
     mkdirSync(w);
@@ -737,7 +737,7 @@ describe('scripts/refresh/fetch-ncva.ts', () => {
 });
 
 /**
- * The refresh's half of the fetch (item 8; .github/workflows/update-data-ncva.yml): which events a read with no --event
+ * The refresh's half of the fetch (.github/workflows/update-data-ncva.yml): which events a read with no --event
  * reads, the 2027 league before its flag turns on, the status the workflow reads instead of the log, and what a read
  * leaves when it changes nothing or fails. `repo` is a temporary folder, so the committed paths are its own.
  */

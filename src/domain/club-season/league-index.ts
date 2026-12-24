@@ -1,11 +1,11 @@
 /**
  * One NCVA event file, indexed for its pages (DESIGN §41): age groups, rounds, groups, pools and matches, each with its
- * slug and its own. src/store/club-season/ncva.ts reads the file at build time. The index is built once per file per process
- * (a WeakMap on the parsed file), so a build of some 470 pages walks the 7,695 matches a few times in all, never once per
- * page per match.
+ * slug and its own. src/store/club-season/ncva.ts reads the file at build time. The index is built once per file per
+ * process (a WeakMap on the parsed file), so a build of some 470 pages walks the 7,695 matches a few times in all,
+ * never once per page per match.
  *
- * A round whose results are not public (the event's flag or the round's own) shows nothing: no match, no table, no bracket
- * (`resultsShown`). The file holds no result for it anyway (ncva-event-schema.ts, invariant 5).
+ * A round whose results are not public (the event's flag or the round's own) shows nothing: no match, no table, no
+ * bracket (`resultsShown`). The file holds no result for it anyway (ncva-event-schema.ts, invariant 5).
  */
 
 import { ageGroupSlugs, roundSlugs } from './addresses';

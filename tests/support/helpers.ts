@@ -28,7 +28,9 @@ export const VARIANTS_DIR = path.join(CORPUS_ROOT, 'variants');
 
 export type CorpusName = 'scval' | 'all-2026-10-02' | 'eal-2026-10-04' | 'socal-2026-10-06' | 'volleyball-2026-11-14' | 'val-soccer-2026-11-21';
 
-/** The EAL-only live capture (2026-10-04): the Eastern Athletic League's schedules, standings and si.com scoreboards. */
+/**
+ * The EAL-only live capture (2026-10-04): the Eastern Athletic League's schedules, standings and si.com scoreboards.
+ */
 export const EAL_CORPUS: CorpusName = 'eal-2026-10-04';
 
 /**
@@ -110,7 +112,7 @@ export interface CliRun {
   output: string;
 }
 
-/** The repo's tsx binary, which runs every scripts/*.ts CLI. */
+/** The repo's tsx binary, which runs every TypeScript CLI of scripts/. */
 export const TSX = path.join(REPO, 'node_modules', '.bin', 'tsx');
 
 /**
@@ -174,7 +176,8 @@ export function buildFixtureSnapshot(opts: BuildOptions | string = {}): string {
 
 /** Every file under `dir` (recursively) as `path:mtimeMs:size`, sorted. */
 function treeStamp(dir: string): string[] {
-  // A folder that moved must fail here: an empty stamp would let a changed pipeline reuse a snapshot built by the old one.
+  // A folder that moved must fail here: an empty stamp would let a changed pipeline reuse a snapshot built by the old
+  // one.
   if (!existsSync(dir)) throw new Error(`tests/support/helpers.ts: ${dir} is part of the corpus cache key and does not exist`);
   const out: string[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true, recursive: true })) {
@@ -258,15 +261,14 @@ function corpusSnapshotKey(corpus: CorpusName, extraArgs: readonly string[]): st
 const corpusSnapshotMemo = new Map<string, string>();
 
 /**
- * The snapshot of a whole corpus run (the real cron script, the corpus's own `fetchedAt`), built
- * once into os.tmpdir() and reused afterwards — by later calls in this process and by later test
- * files and runs. The cache key (corpusSnapshotKey) hashes the manifest, the run's extra flags, the
- * mtimes of src/**, scripts/refresh/fetch-data.ts, scripts/lib/cli.ts and data/field-hockey/official/**, the contents of
- * every JSON file the cron script imports (the bracket files, the official fixtures, …), pnpm-lock.yaml
- * and the corpus variants, and SCVAL_SPORT, so any change to the pipeline, its data or the corpus
- * rebuilds it. A test file that renders against a corpus points src/store/season/ at it with
- * `stubCorpusSnapshot(corpus)` below (which stubs SCVAL_SNAPSHOT to this path and resets the module
- * cache) and then dynamically imports src/store/season. The meta file is beside it (`*.meta.json`).
+ * The snapshot of a whole corpus run (the real cron script, the corpus's own `fetchedAt`), built once into os.tmpdir()
+ * and reused afterwards — by later calls in this process and by later test files and runs. The cache key
+ * (corpusSnapshotKey) hashes the manifest, the run's extra flags, the mtimes of src/**, scripts/refresh/fetch-data.ts,
+ * scripts/lib/cli.ts and data/field-hockey/official/**, the contents of every JSON file the cron script imports (the
+ * bracket files, the official fixtures, …), pnpm-lock.yaml and the corpus variants, and SCVAL_SPORT, so any change to
+ * the pipeline, its data or the corpus rebuilds it. A test file that renders against a corpus points src/store/season/
+ * at it with `stubCorpusSnapshot(corpus)` below (which stubs SCVAL_SNAPSHOT to this path and resets the module cache)
+ * and then dynamically imports src/store/season. The meta file is beside it (`*.meta.json`).
  */
 export function corpusSnapshotPath(corpus: CorpusName, opts: { extraArgs?: readonly string[] } = {}): string {
   const extraArgs = [...(opts.extraArgs ?? [])];
@@ -364,7 +366,10 @@ export function final2026SnapshotRaw(): unknown {
   return JSON.parse(readFileSync(FINAL_2026_SNAPSHOT, 'utf8')) as unknown;
 }
 
-/** stubCorpusSnapshot for FINAL_2026_SNAPSHOT: src/store/season/ serves the finished 2026 season for the whole test file. */
+/**
+ * stubCorpusSnapshot for FINAL_2026_SNAPSHOT: src/store/season/ serves the finished 2026 season for the whole test
+ * file.
+ */
 export function stubFinal2026Snapshot(): void {
   stubSnapshotFile(() => FINAL_2026_SNAPSHOT);
 }
@@ -382,8 +387,8 @@ function stubSnapshotFile(file: () => string): void {
 
 /**
  * What a call to an overlay loader found wrong: the error it threw, else the roster drift it reported
- * (src/domain/players/roster-drift.ts), one `describeDrift` line each; '' when it loaded clean. A loader leaves a record the
- * roster no longer supports out instead of throwing, so this is how a test sees either kind of refusal.
+ * (src/domain/players/roster-drift.ts), one `describeDrift` line each; '' when it loaded clean. A loader leaves a
+ * record the roster no longer supports out instead of throwing, so this is how a test sees either kind of refusal.
  */
 export function loadProblems(fn: () => unknown): string {
   const before = getRosterDrift().length;
@@ -397,14 +402,17 @@ export function loadProblems(fn: () => unknown): string {
 
 // ---------------------------------------------------------------- another sport's rosters and ties
 
-/** A sport's published squads (data/<sport>/team-rosters.json), read off disk: a run is one sport's build, a test may need another's. */
+/**
+ * A sport's published squads (data/<sport>/team-rosters.json), read off disk: a run is one sport's build, a test may
+ * need another's.
+ */
 export function publishedRosters(sport: string): TeamRostersFile {
   return JSON.parse(readFileSync(path.join(REPO, 'data', sport, 'team-rosters.json'), 'utf8')) as TeamRostersFile;
 }
 
 /**
- * A sport's clubs.json as its pages read it (src/store/clubs/clubs.ts): each membership on its person's varsity row this
- * season, else her JV row, named as that row is; a person on neither, nowhere.
+ * A sport's clubs.json as its pages read it (src/store/clubs/clubs.ts): each membership on its person's varsity row
+ * this season, else her JV row, named as that row is; a person on neither, nowhere.
  */
 export function clubsViewOf(sport: string): Pick<ClubsView, 'season' | 'clubs' | 'affiliations' | 'jvAffiliations'> {
   const disk = JSON.parse(readFileSync(path.join(REPO, 'data', sport, 'clubs.json'), 'utf8')) as ClubsFile;

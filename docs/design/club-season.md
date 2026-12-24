@@ -2,20 +2,22 @@
 
 ## 40. The club season's home on the volleyball build (2026-12-06)
 
-The volleyball build's high school season ended with its last scheduled refresh on Nov 28; the area's club season
-runs January to May. The owner asked for club volleyball on the volleyball site and decided, on 2026-12-06, that `/`
-there becomes the club season's home from the first pull request until the build rolls to its next high school
-season in August, with every high school address keeping its page ([Club volleyball on the volleyball build](club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), "The home page and the high school season"). This section is that first pull request. It wins over
-§33's "Home is Scores" and its Chrome line in the volleyball build; the other four builds keep both as they were.
+The volleyball build's high school season ended with its last scheduled refresh on Nov 28; the area's club season runs
+January to May. The owner asked for club volleyball on the volleyball site and decided, on 2026-12-06, that `/` there
+becomes the club season's home from the first pull request until the build rolls to its next high school season in
+August, with every high school address keeping its page
+([Club volleyball on the volleyball build](club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06),
+"The home page and the high school season"). This section is that first pull request. It wins over §33's "Home is
+Scores" and its Chrome line in the volleyball build; the other four builds keep both as they were.
 
 ### 40.1 The switch
 
-- **`SPORT_HOME`** (src/catalog/sports/current.ts): `'scores'` in every build, `'club-season'` in volleyball's. It decides what
-  `/` renders and everything that follows from that, and nothing else. src/catalog/sports/home.ts spells it out once for every
-  server module (`HOME_IS_SCORES`, `HOME_IS_CLUB_SEASON`, `HOME_PAGE_PATH`, `canonicalPath`, `TODAY_SCORES_PATH`,
-  `scoresDayHref`, `homeExact`); a client module (NavLink, MoreMenu) gets what it needs as a prop, because it may not
-  import src/catalog/sports/current.ts (tests/architecture/client-boundary.test.ts). src/catalog/sports/home.ts throws in a build whose home is the club
-  season and which has no hub.
+- **`SPORT_HOME`** (src/catalog/sports/home-switch.ts): `'scores'` in every build, `'club-season'` in volleyball's. It
+  decides what `/` renders and everything that follows from that, and nothing else. src/catalog/sports/home.ts spells it
+  out once for every server module (`HOME_IS_SCORES`, `HOME_IS_CLUB_SEASON`, `HOME_PAGE_PATH`, `canonicalPath`,
+  `TODAY_SCORES_PATH`, `scoresDayHref`, `homeExact`); a client module (NavLink, MoreMenu) gets what it needs as a prop,
+  because it may not import src/catalog/sports/current.ts (tests/architecture/client-boundary.test.ts).
+  src/catalog/sports/home.ts throws in a build whose home is the club season and which has no hub.
 - **`clubHub`** (`SPORT_FEATURES`, `HAS_CLUB_HUB`; volleyball's alone) says the page `/club-season` exists. It is a flag
   of its own because the hub keeps its address after August, when `SPORT_HOME` goes back to `'scores'`; it is not
   pull request 5a's `clubLeague`. Every other build renders `/club-season` as a 404, and the sitemap and both prerender
@@ -24,11 +26,12 @@ season in August, with every high school address keeping its page ([Club volleyb
   `SPORT_HOME`: in August the header is six links again and the row goes. `/club-season` stays a page, listed in the
   sitemap and linked from `/club-calendar`'s link row ("Club season", wherever `HAS_CLUB_HUB`), so no link to it
   breaks.
-- **The August undo** is the word in current.ts and one test line, volleyball's entry of `COMMITTED_HOME` in
-  tests/site/prefs/home-switch.test.ts ([Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season), step 2). Every other test of the switch forces
-  it (tests/support/home-build.ts `stubBuild(sport, home)`, a `vi.doMock` of src/catalog/sports/current.ts) and runs for both values,
-  so both states stay tested whichever is committed. tests/site/shell/sitemap-club-home.test.ts and its fixture are the 2026-27
-  season's and are deleted at the rollover (40.5).
+- **The August undo** is volleyball's entry of `SPORT_HOMES` in home-switch.ts and one test line, volleyball's entry of
+  `COMMITTED_HOME` in tests/site/prefs/home-switch.test.ts
+  ([Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season), step 2). Every other test
+  of the switch forces it (tests/support/home-build.ts `stubBuild(sport, home)`, a `vi.doMock` of home-switch.ts) and
+  runs for both values, so both states stay tested whichever is committed. tests/site/shell/sitemap-club-home.test.ts
+  and its fixture are the 2026-27 season's and are deleted at the rollover (40.5).
 
 ### 40.2 The hub
 
@@ -132,11 +135,11 @@ season in August, with every high school address keeping its page ([Club volleyb
 - `assert:budgets` gains first-load JS rows for `/schedule` (every build: `standings` + 24 KB where home is Scores,
   `index` + 24 KB where it is the club season) and `/club-season` (`standings` + 24 KB, volleyball); the `/` lines
   weigh the hub in volleyball. No multiplier moved.
-- The smoke run reads which page is canonically `/` from src/catalog/sports/home.ts (`HOME_PAGE_PATH`) and whether the hub exists
-  from src/catalog/sports/current.ts (`HAS_CLUB_HUB`); the axe run aims its
-  score-view probes at `SCVAL_A11Y_SCORE_VIEW` (default `/`; `/schedule` for volleyball). Field hockey's runs were
-  unchanged by this section. (Corrected 2026-12-12: this said field hockey's runs were the only ones CI makes; CI
-  has run both on the volleyball build too since item 5a, §41.5.)
+- The smoke run reads which page is canonically `/` from src/catalog/sports/home.ts (`HOME_PAGE_PATH`) and whether the
+  hub exists from src/catalog/sports/features.ts (`HAS_CLUB_HUB`); the axe run aims its score-view probes at
+  `SCVAL_A11Y_SCORE_VIEW` (default `/`; `/schedule` for volleyball). Field hockey's runs were unchanged by this section.
+  (Corrected 2026-12-12: this said field hockey's runs were the only ones CI makes; CI has run both on the volleyball
+  build too since item 5a, §41.5.)
 
 ### 40.6 Not built
 
@@ -186,8 +189,8 @@ blocks (§41.9); §41.10 has its measurements.
   4's check fails the suite when a tied team's club has no record, and tests/data/ncva-club-season-data.test.ts fails it
   for any team of any event file whose `clubSlug` has none (all 48 of the 2026 file have one). When two teams of one
   club and season share a name, in any event of the season, the title and h1 add the code (or the row id of a team
-  without one). A team's `formerSlugs` are permanent redirects to its page (next.config.ts `redirects()`,
-  `formerSlugRedirects`); the 2026 file has none.
+  without one). A team's `formerSlugs` are permanent redirects to its page
+  (`formerSlugRedirects`, src/domain/club-season/addresses.ts); the 2026 file has none.
 - **A day of play**: `/club-season/<season>/day/<date>` (`/club-season/2025-26/day/2026-05-09`), one page for every
   Pacific day on which any event file of the season has a match in a round with public results (§41.7).
 - **The hub** (item 5a) gained one section per league after "Local clubs": its name, "Standings, pools and brackets
@@ -301,8 +304,8 @@ status nor its sources to an older team's page.
   lists them (age groups 0.5, rounds 0.4, teams 0.3).
 - **`assert:copy`** exempts the names the file prints verbatim (event, teams, clubs, sites, courts, age groups,
   rounds, groups, pools) as proper nouns, only those the volleyball rule would hit (none in the 2026 file), and holds
-  the league's team names, clubs and slugs on the festival's footing in the elimination-word rule (`EVENT_NAMES`;
-  none holds the word today).
+  the league's team names, clubs and slugs on the festival's footing in the elimination-word rule (`ELIMINATORS` in
+  scripts/checks/lib/copy/printed-names.ts; none holds the word today).
 - **Smoke and axe** (`scripts/checks/smoke-server.sh`, `scripts/checks/a11y-axe.mjs`) learned the other builds: the sitemap's named
   paths, anchors and club counts come from the build's own data, and the field hockey probes (the regions, la jolla,
   the festival) run in field hockey's build only. `scripts/checks/lib/club-season-samples.ts` names the league pages both
@@ -668,10 +671,10 @@ operator's page.
 
 ### 42.1 A registered event with no file
 
-- `src/domain/club-season/ncva-events.ts` holds `power-league` `current` (event 2585, `NCVA_SLOT_AGES.current`: 14s to 18s) beside the
-  archive entry (2136). Its file, `ncva-power-league-2026-27.json`, is named by `seasonFileNames` as every event file is,
-  and is **not committed**: a file written before the results are public would be empty or, worse, hold results the NCVA
-  has not published.
+- `src/domain/club-season/ncva-events.ts` holds `power-league` `current` (event 2585, `NCVA_SLOT_AGES.current`: 14s to
+  18s) beside the archive entry (2136). Its file, `ncva-power-league-2026-27.json`, is named by `ncvaEventFileNames` as
+  every event file is, and is **not committed**: a file written before the results are public would be empty or, worse,
+  hold results the NCVA has not published.
 - **A current entry may have no file; an archive one may not** (`ncvaFileMayBeAbsent`). The loader skips a missing
   current file, so the hub, the league pages, the sitemap and the join show the archive alone, exactly as before the
   entry; a missing archive file, or a missing `data/volleyball/`, still throws at build time. The tests that walk the
@@ -1017,7 +1020,7 @@ to see recruiting pages and commits."
 ### 43.7 Names typed in capitals or with none (2026-12-13)
 
 The owner: "I also see a number of players' names with all caps or all lower case. Use the same rules we use for
-normalizing names on club players' names." The rule is `src/domain/names/confirmed-spellings.ts` (`recaseNameParts`, by which a
+normalizing names on club players' names." The rule is `src/domain/names/recase-name.ts` (`recaseNameParts`, by which a
 MaxPreps roster's names are read): the roster read (`normalizeRoster`) now applies it, so the kept copy holds the
 recased names, and the copy was rewritten by the same function without a new read (235 of 8,490 players: "MURIEL
 HARRIS" is "Muriel Harris", "hannah wu" is "Hannah Wu", "Adalynn Mckinney" is "Adalynn McKinney"). A compare reads

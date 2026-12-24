@@ -1,20 +1,20 @@
 #!/usr/bin/env tsx
 /**
- * Download every registry school's MaxPreps mascot and write it to public/mascots/ as the square WebP tiles `TeamMonogram`
- * draws (DESIGN §12.4): `<slug>-<px>.webp` for every size of src/catalog/schools/mascots.ts MASCOT_FILE_SIZES. The files are
- * committed and serve every sport's build. Run it when a team joins the registry
+ * Download every registry school's MaxPreps mascot and write it to public/mascots/ as the square WebP tiles
+ * `TeamMonogram` draws (DESIGN §12.4): `<slug>-<px>.webp` for every size of src/catalog/schools/mascots.ts
+ * MASCOT_FILE_SIZES. The files are committed and serve every sport's build. Run it when a team joins the registry
  * (tests/catalog/schools/mascots.test.ts fails until its tiles exist) or a school changes its logo.
  *
  *   pnpm fetch-mascots                 every team of this build's registry
- *   pnpm fetch-mascots --only <slug>   one team (repeatable); a school only another sport has needs that sport's SCVAL_SPORT
+ *   pnpm fetch-mascots --only <slug>   one team (repeatable); with SCVAL_SPORT, a school only that sport has
  *   pnpm fetch-mascots --dry-run       fetch and process, write nothing
  *
- * A logo is flattened onto white, trimmed and re-centred with an even inset, so the tile's rounded corners never clip it; one on
- * a solid colour block or a full-bleed square is drawn to the edge (`framing`). The white stays: a logo drawn for a white page
- * loses its outline on a dark one. A school MaxPreps has no mascot for fails the run rather than getting a placeholder; one
- * whose mascot is too small or blurred takes the same mark from SOURCE_OVERRIDES, or from a file in
- * scripts/season/mascot-sources/ where the logo has no lasting address. A JV slot team with no registry row (src/domain/levels/
- * jv-teams.ts JV_OUTSIDE_TEAMS) is drawn from the logo it names.
+ * A logo is flattened onto white, trimmed and re-centred with an even inset, so the tile's rounded corners never clip
+ * it; one on a solid colour block or a full-bleed square is drawn to the edge (`framing`). The white stays: a logo
+ * drawn for a white page loses its outline on a dark one. A school MaxPreps has no mascot for fails the run rather than
+ * getting a placeholder; one whose mascot is too small or blurred takes the same mark from SOURCE_OVERRIDES, or from a
+ * file in scripts/season/mascot-sources/ where the logo has no lasting address. A JV slot team with no registry row
+ * (src/domain/levels/jv-teams.ts JV_OUTSIDE_TEAMS) is drawn from the logo it names.
  *
  * Node's fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
  */
@@ -154,7 +154,8 @@ const SOURCE_OVERRIDES: Readonly<Record<string, MascotSource & { why: string }>>
     url: `${SBLIVE}/school/12140/image/acorn.png`,
     why: "MaxPreps' is 150×122; SBLive's is the same acorn at 245×208",
   },
-  // ----- The winter registries' schools (src/catalog/teams/registry/soccer/scval.ts, src/catalog/teams/registry/basketball/scval.ts) -----
+  // ----- The winter registries' schools (src/catalog/teams/registry/soccer/scval.ts,
+  // src/catalog/teams/registry/basketball/scval.ts) -----
   'mountain-view': {
     // The school site's header logo (163×160 PNG, transparent).
     url: 'https://files.smartsites.parentsquare.com/10943/header_logo_img_fer16dvi67m09lapopp.png',
@@ -187,7 +188,8 @@ const SOURCE_OVERRIDES: Readonly<Record<string, MascotSource & { why: string }>>
   },
   'monterey-bay-academy': {
     // The school site's footer seal (an SVG drawn all in white), on the navy the site sets it on: its header and
-    // footer background, the theme's --color-1 rgb(0, 51, 73) (montereybayacademy.org/shared/main.css, read 2026-11-28).
+    // footer background, the theme's --color-1 rgb(0, 51, 73) (montereybayacademy.org/shared/main.css, read
+    // 2026-11-28).
     url: 'https://www.montereybayacademy.org/pics/footer_logo.svg',
     background: '#003349',
     why: "MaxPreps has no mascot for Monterey Bay Academy and si.com no logo (its tile was the initials MBA); the owner's choice, 2026-11-28",
@@ -425,7 +427,8 @@ async function mascotTiles(source: Uint8Array, { background = '#ffffff', crop }:
   // A logo on an override's colour is inset on that colour, as one on white is: drawn to the edge, a round seal
   // runs into the tile's border.
   const frame: Framing = background === '#ffffff' ? await framing(sharp(flat)) : { pad: true, background };
-  // A colour block: centred in its own margin, so the art sits in the middle of the tile rather than where the block had it.
+  // A colour block: centred in its own margin, so the art sits in the middle of the tile rather than where the block
+  // had it.
   if (frame.block) flat = await centredBlock(flat, frame.block);
   return Promise.all(
     MASCOT_FILE_SIZES.map((size) => {

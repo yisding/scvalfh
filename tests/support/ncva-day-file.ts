@@ -1,10 +1,12 @@
 /**
- * An event file built in memory for the day-of-play and hub tests (src/domain/club-season/club-day.ts, src/site/features/club-season/league/day-view.ts,
- * src/site/features/club-season/league/hub-view.ts), validated against the event file contract so every case is one a real file can
- * hold. One age group (the 16s) with two rounds (the second can be hidden), two sites, two local teams (clubs with a record in
- * data/volleyball/clubs.json, since a team page needs one: Mountain View and Vision; the second team with a former slug), two with no club record, and the matches the test gives: each a day, a seat pair
- * and whether it is scored. Matches sit on the event's days, so `days` is every Pacific day any start falls on. With
- * `second`, a second age group (the 17s) of one round, public or withheld, with two teams of no club record.
+ * An event file built in memory for the day-of-play and hub tests (src/domain/club-season/club-day.ts,
+ * src/site/features/club-season/league/day-view.ts, src/site/features/club-season/league/hub-view.ts), validated
+ * against the event file contract so every case is one a real file can hold. One age group (the 16s) with two rounds
+ * (the second can be hidden), two sites, two local teams (clubs with a record in data/volleyball/clubs.json, since a
+ * team page needs one: Mountain View and Vision; the second team with a former slug), two with no club record, and the
+ * matches the test gives: each a day, a seat pair and whether it is scored. Matches sit on the event's days, so `days`
+ * is every Pacific day any start falls on. With `second`, a second age group (the 17s) of one round, public or
+ * withheld, with two teams of no club record.
  */
 import type { NcvaEventFile, NcvaMatch } from '../../src/domain/club-season/ncva-event-schema';
 import type { NcvaEventEntry } from '../../src/domain/club-season/ncva-event-files';
@@ -14,10 +16,16 @@ import type { NcvaEventInfo } from '../../src/domain/club-season/ncva-events';
 export interface MatchSpec {
   /** An instant: '2027-03-14T17:00:00Z'. */
   start: string;
-  /** Seat rows: 11 Alpha 16 (local), 12 Beta 16 (local), 13 Gamma 16, 14 Delta 16 (no club record); with `second`, 15 Epsilon 17 and 16 Zeta 17 (no club record). */
+  /**
+   * Seat rows: 11 Alpha 16 (local), 12 Beta 16 (local), 13 Gamma 16, 14 Delta 16 (no club record); with `second`, 15
+   * Epsilon 17 and 16 Zeta 17 (no club record).
+   */
   one: number;
   two: number;
-  /** The pool: 301 (round 10, public), 302 (round 11, public unless `hideRound2`) or, with `second`, 303 (the 17s' round 12). */
+  /**
+   * The pool: 301 (round 10, public), 302 (round 11, public unless `hideRound2`) or, with `second`, 303 (the 17s' round
+   * 12).
+   */
   pool?: 301 | 302 | 303;
   /** Court 70 (Alpha Gym) or 71 (Beta Hall). */
   court?: 70 | 71;

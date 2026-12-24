@@ -27,7 +27,7 @@ export const SCVAL_STANDINGS_INDEX = 'https://www.scval.com/standings/';
 
 /**
  * The 2025-26 end-of-season PDFs — the only source of prior-season data, because MaxPreps' league
- * URL year segment is cosmetic and always serves the CURRENT table (DATA-SOURCES §1.1h gotcha).
+ * URL year segment is cosmetic and always serves the CURRENT table (DATA-SOURCES §1.1h).
  * Published once a year; `scripts/season/build-history.ts` turns them into data/field-hockey/history-2025-26.json.
  */
 export const SCVAL_HISTORY_PDFS = {

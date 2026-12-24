@@ -1,9 +1,9 @@
 /**
  * `src/domain/postseason/round-from-venue.ts` roundFromLocation, and the EAL card's results block that reads it
- * (`src/site/features/playoffs/unbracketed-view.ts` buildUnbracketedResults; plan final-04, 2026-10-29). The location
- * strings are MaxPreps' own: the 2025 Super Regional rows said "Semi Final" and "Championship Final" (both on
- * Sat Nov 1, entered the day after; docs/DATA-SOURCES.md §1.4), and the field is a note field, so "Senior Night"
- * and "SCVAL Crossover Game" name no round.
+ * (`src/site/features/playoffs/unbracketed-view.ts` buildUnbracketedResults). The location strings are MaxPreps' own:
+ * the 2025 Super Regional rows said "Semi Final" and "Championship Final" (both on Sat Nov 1, entered the day after;
+ * docs/DATA-SOURCES.md §1.4), and the field is a note field, so "Senior Night" and "SCVAL Crossover Game" name no
+ * round.
  */
 
 import { renderToStaticMarkup } from 'react-dom/server';

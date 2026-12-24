@@ -38,18 +38,18 @@ import { RunAbort } from '../contract';
 import { hasPreviousData, lastFreshStamp, previousDivisionHealth } from '../previous';
 import type { RunState } from '../state';
 
-/** §7.5 (c): a division whose counted finals dropped by this many freezes its league. */
+/** Freeze trigger (c): a division whose counted finals dropped by this many freezes its league. */
 export const FINALS_REGRESSION_FREEZE = 3;
-/** §7.5 (4): published games below this share of the previous snapshot's abort the run. */
+/** Published games below this share of the previous snapshot's abort the run. */
 export const SYSTEMIC_MIN_GAMES_SHARE = 0.8;
-/** §7.5 (4): this share (or more) of the feeds attempted this run failing aborts the run. */
+/** This share (or more) of the feeds attempted this run failing aborts the run. */
 export const SYSTEMIC_FAILED_FEEDS_SHARE = 0.6;
 
-/** §7.5 trigger d. */
+/** The reason sentence for freeze trigger (d). */
 export function notInRunReason(previous: PipelineContext['previous'], leagueId: LeagueId): string {
   const league = getLeague(leagueId);
   // A group of independents is not a league, and its short name ('LA') alone names a place: the
-  // sentence names the group and takes a plural verb (DESIGN §24.9). Every league's sentence is unchanged.
+  // sentence names the group and takes a plural verb (DESIGN §24.9).
   const [subject, verb] = league.independents ? [`The ${league.name}`, 'were'] : [league.shortName, 'was'];
   const stamp = lastFreshStamp(previous, leagueId);
   return stamp
@@ -57,7 +57,7 @@ export function notInRunReason(previous: PipelineContext['previous'], leagueId: 
     : `${subject} ${verb} not fetched in this run.`;
 }
 
-/** Freeze every configured league that is not in this run (§7.5 trigger d). */
+/** Freeze trigger (d): every configured league that is not in this run. */
 export function markLeaguesNotInRun(ctx: PipelineContext): void {
   const inRun = new Set(ctx.leaguesInRun());
   for (const league of LEAGUES) {
@@ -71,7 +71,7 @@ function finalsHead(short: string, n: number): string {
   return `${n} ${short} ${n === 1 ? 'result that was' : 'results that were'} final in the last update ${n === 1 ? 'is' : 'are'} missing from MaxPreps now`;
 }
 
-/** §7.5 trigger c reason (n ≥ 3). */
+/** The reason sentence for freeze trigger (c), n ≥ 3. */
 export function finalsRegressionReason(previous: PipelineContext['previous'], leagueId: LeagueId, n: number): string {
   const short = getLeague(leagueId).shortName;
   const head = finalsHead(short, n);
@@ -98,7 +98,7 @@ function describe(g: Game): string {
   return `${g.contestId} (${g.dateKey} ${g.away.name} at ${g.home.name})`;
 }
 
-/** §7.5 trigger c, per league in the run that is not already frozen. */
+/** Freeze trigger (c), for each league in the run that is not already frozen. */
 export function checkFinalsRegression(ctx: PipelineContext, state: RunState): void {
   // The last update's count was taken after step 11c scored the games a configured correction scores and added
   // the games no feed lists (src/catalog/leagues/config/data-quality.ts), so this run's count is taken the same way: a

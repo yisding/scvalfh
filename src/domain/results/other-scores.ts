@@ -25,7 +25,7 @@ export interface OtherScore {
   score: Pair;
 }
 
-/** si.com's differing score (D2 rule 5 keeps it on the game) and cifsshome.org's, in that order. */
+/** si.com's differing score (DATA-SOURCES §5.2, rule 5, keeps it on the game) and cifsshome.org's, in that order. */
 export function otherScores(game: Pick<Game, 'provenance'>): OtherScore[] {
   const out: OtherScore[] = [];
   const p = game.provenance;

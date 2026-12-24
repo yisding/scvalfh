@@ -4,8 +4,8 @@
  *   - the SCVAL corpus (2026-09-29): every registry team in the snapshot, every other league frozen
  *     "not fetched in this run" — never an abort;
  *   - the all-2026-10-02 corpus: per-league counts, LeagueHealth, the 56 MaxPreps resources in live-shaped
- *     order (and never the Mission league), the summary line. The tables that run publishes (the §7.9 PCAL and
- *     MCAL tables, with si.com and without) are held once, in tests/ingest/pipeline/data-multileague.test.ts.
+ *     order (and never the Mission league), the summary line. The PCAL and MCAL tables that run
+ *     publishes, with si.com and without, are held once, in tests/ingest/pipeline/data-multileague.test.ts.
  *     Its manifest names four leagues: the leagues added to the registry later are frozen "not fetched in
  *     this run" there, so the run asks for its own leagues' metas, tables and schedules only.
  *   The registry's size and its list of leagues are read from the config, so a school or a league added to it
@@ -261,7 +261,7 @@ describe('fetch-data --fixtures <all-2026-10-02>', () => {
       }
     }
     const div = (id: string) => snapshot.leagueHealth.flatMap((h) => h.divisions).find((d) => d.divisionId === id)!;
-    // Official fixtures (§7.8): BVAL 60/60, PCAL 34/42 + 2 si.com fills, MCAL 72/72; SCVAL 96/98.
+    // Official fixtures: BVAL 60/60, PCAL 34/42 + 2 si.com fills, MCAL 72/72; SCVAL 96/98.
     expect(div('mt-hamilton').official).toMatchObject({ total: 30, matched: 30, missingPast: 0 });
     expect(div('santa-teresa').official).toMatchObject({ total: 30, matched: 30, missingPast: 2 });
     expect(div('pcal').official).toMatchObject({ total: 42, matched: 36, missingPast: 0 });

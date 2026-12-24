@@ -1,6 +1,6 @@
 /**
- * The addresses and titles of the NCVA league's pages (DESIGN §41): an age group, a round, a day, a club team's season, and
- * where a team's old address leads.
+ * The addresses and titles of the NCVA league's pages (DESIGN §41): an age group, a round, a day, a club team's season,
+ * and where a team's old address leads.
  */
 
 import { slugifyName } from '../games/game-slug';
@@ -63,7 +63,10 @@ export function ageGroupPath(season: string, key: string, ageGroup: { slug: stri
   return `/club-season/${season}/${key}/${ageGroup.slug}`;
 }
 
-/** A day of play's page: `/club-season/<season>/day/<date>` (`<date>` a Pacific day, 'YYYY-MM-DD'; one page for every event of the season played that day). */
+/**
+ * A day of play's page: `/club-season/<season>/day/<date>` (`<date>` a Pacific day, 'YYYY-MM-DD'; one page for every
+ * event of the season played that day).
+ */
 export function dayPath(season: string, day: string): string {
   return `/club-season/${season}/day/${day}`;
 }
@@ -85,9 +88,10 @@ export function teamTitleAmong(
 }
 
 /**
- * Whether a club slug names a record of the clubs file (src/store/clubs/clubs.ts `getClub`). The one check every producer
- * of a team address passes (the params, the links, the sitemap through the params, the redirects and the prerender
- * gate), so a slug with no record is plain text everywhere rather than a link to a page that 404s (DESIGN §41.1).
+ * Whether a club slug names a record of the clubs file (src/store/clubs/clubs.ts `getClub`). The one check every
+ * producer of a team address passes (the params, the links, the sitemap through the params, the redirects and the
+ * prerender gate), so a slug with no record is plain text everywhere rather than a link to a page that 404s
+ * (DESIGN §41.1).
  */
 export type ClubCheck = (clubSlug: string) => boolean;
 
@@ -98,7 +102,7 @@ export function teamPath(season: string, team: Pick<NcvaTeam, 'slug' | 'clubSlug
 
 /**
  * The 308s for a team's earlier slugs, for next.config.ts `redirects()`: a code-less row given a code mid-season is the
- * code's team from then on, so the code's page takes over and the old address forwards to it (docs/MULTI-SPORT.md).
+ * code's team from then on, so the code's page takes over and the old address forwards to it.
  * Only a team with a page has any. `entries` is `ncvaEvents()`: [] outside the volleyball build.
  */
 export function formerSlugRedirects(

@@ -1,11 +1,10 @@
 /**
- * End to end: the site read API (src/store/season/snapshot.ts) over the all-2026-10-02 corpus snapshot
- * built by the real pipeline — once with si.com (the cron default) and once with --no-sblive. §7.9
- * fixes the expected PCAL tables; the D2 corpus fills (6541425, 6543072 absent-fixture; 6499423
- * score-pending) are asserted here because they need the official step's unmatched fixtures and
- * the si.com step's backfill together. Every other si.com-sourced score would be a new,
- * uninvestigated input: the lists below are exact. This file is the one owner of the corpus run's PCAL and MCAL
- * tables (tests/data/fetch-data.test.ts runs the same corpus through the CLI and holds what is the CLI's).
+ * End to end: the site read API (src/store/season/snapshot.ts) over the all-2026-10-02 corpus snapshot built by the
+ * real pipeline, once with si.com (the cron default) and once with --no-sblive. The D2 corpus fills (6541425, 6543072
+ * absent-fixture; 6499423 score-pending) are asserted here because they need the official step's unmatched fixtures and
+ * the si.com step's backfill together. Every other si.com-sourced score would be a new, uninvestigated input: the lists
+ * below are exact. This file is the one owner of the corpus run's PCAL and MCAL tables
+ * (tests/data/fetch-data.test.ts runs the same corpus through the CLI and holds what is the CLI's).
  *
  * Every assertion message names the module that produces the value, so a failure is routed to its
  * owner. The corpus's manifest names four leagues: the EAL (added later) is frozen "not fetched in this

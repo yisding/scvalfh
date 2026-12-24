@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { pictureNotYetRule, pictureNotYetSentence, playoffPictureReady } from '../../../src/domain/standings/picture';
 
 /**
- * src/domain/standings/picture.ts: a league's table speaks for its postseason once every team has played a league game, or
- * the median team has played two, whichever comes first (owner, 2026-12-15).
+ * src/domain/standings/picture.ts: a league's table speaks for its postseason once every team has played a league game,
+ * or the median team has played two, whichever comes first.
  */
 describe('playoffPictureReady', () => {
   it('is closed with no teams and before any league game', () => {

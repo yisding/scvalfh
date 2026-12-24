@@ -1,6 +1,7 @@
 /**
- * src/domain/names/confirmed-spellings.ts: an all-caps or all-lowercase name is recased, a cased name is kept apart from a lowercase letter
- * after a hyphen, "O'", "D'" or "Mc", and no committed roster or stats sheet still carries a name to recase.
+ * src/domain/names/confirmed-spellings.ts: an all-caps or all-lowercase name is recased, a cased name is kept apart
+ * from a lowercase letter after a hyphen, "O'", "D'" or "Mc", and no committed roster or stats sheet still carries a
+ * name to recase.
  */
 
 import { existsSync, readFileSync } from 'node:fs';

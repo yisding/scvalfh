@@ -110,7 +110,7 @@ file.
 | `a11y` | field hockey's `next build`: routes, sizes and copy; then `next start` under the response contract and axe |
 | `vinext` | the same app on vinext's Node server, under the same contract, and axe |
 | `cloudflare` | field hockey's Worker: a dry-run deploy, the packaged pages, and the contract in workerd |
-| `sport` | each other sport's Worker, with the same checks on its prerender |
+| `sport` | each other sport's Worker, with the same checks on its prerender. Volleyball's is then served in workerd for the contract and axe, the VAL's for axe alone; soccer's and basketball's are not served |
 
 On a pull request the accessibility pass runs once, against vinext's Node server and on a sample of the theme and width
 pairs; a push to `main` runs it on all three servers and every pair. A site's deploy is not CI's job
@@ -130,7 +130,7 @@ A comment is for someone changing the code who was not there when it was written
 7. A module's header is at most about 20 lines. Longer reasoning goes to a document, and the header links to it.
 8. Tables of measurements live in documents.
 9. No real player's name as an example.
-10. Cite only documents that are in this repository. `DESIGN §n` and `DATA-SOURCES §n` are checked by
-    `tests/architecture/doc-paths.test.ts`.
+10. Cite only documents that are in this repository, and the file that holds a name, not one that uses it. `DESIGN §n`
+    and `DATA-SOURCES §n` are checked by `tests/architecture/doc-paths.test.ts`.
 
 Good models: `src/domain/standings/engine.ts`, `src/domain/ratings/ratings.ts`, `src/site/shell/NavLink.tsx`.

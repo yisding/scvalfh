@@ -1,5 +1,6 @@
 /**
- * How the live tournaments' files and pages are named: one key per tournament that has a file, whichever event it is of.
+ * How the live tournaments' files and pages are named: one key per tournament that has a file, whichever event it is
+ * of.
  */
 
 import type { FestivalEventId } from './live-events';

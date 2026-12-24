@@ -1,7 +1,6 @@
 /**
- * The Pacific Coast Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`). Its
- * teams are src/catalog/teams/registry/basketball/pcal.ts. Added with the PSAL at the owner's request (2026-11-25), so the build
- * covers every league of the CCS.
+ * The Pacific Coast Athletic League (CCS), boys basketball 2026-27 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=basketball`). Its teams are src/catalog/teams/registry/basketball/pcal.ts.
  *
  * Sources, all read 2026-11-25:
  *  - PCAL Sports Rules – Basketball (Boys and Girls), "Approved by PCAL Board of Managers – March 2024" (RULES below),
@@ -48,9 +47,9 @@ export const PCAL_BASKETBALL_LEAGUE: LeagueConfig = {
     { label: 'PCAL Sports Rules – Basketball (PDF)', href: PCAL_BASKETBALL_RULES },
     { label: 'PCAL By-Laws (PDF)', href: PCAL_BYLAWS },
   ],
-  // si.com's standings slugs (read 2026-11-25 from the teams' own si.com standings pages): used only to harvest team ids
-  // and for the daily league scoreboards, never for membership; si.com's tables are an older alignment. Its scores
-  // cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // si.com's standings slugs (read 2026-11-25 from the teams' own si.com standings pages): used only to harvest team
+  // ids and for the daily league scoreboards, never for membership; si.com's tables are an older alignment. Its scores
+  // cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: {
     leagueSlugs: ['2260-pcal-gabilan', '2261-pcal-mission', '2259-pcal-cypress', '2262-pcal-santa-lucia'],
     backfill: true,

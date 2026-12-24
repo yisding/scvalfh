@@ -1,4 +1,6 @@
-/** What ci.yml's own steps must do: the one with shell of its own, run in a scratch repository with a stand-in for pnpm. */
+/**
+ * What ci.yml's own steps must do: the one with shell of its own, run in a scratch repository with a stand-in for pnpm.
+ */
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -13,7 +15,8 @@ describe('ci.yml', () => {
     const step = stepBody(ci, 'Stale citations');
     expect(step).toContain("if: github.base_ref != ''");
     expect(runBlock(step)).toContain('pnpm -s stale-citations-check --base "$base" --github');
-    // The base: the merge commit's first parent when HEAD is one, else the base branch's tip. Run on a shallow merge commit.
+    // The base: the merge commit's first parent when HEAD is one, else the base branch's tip. Run on a shallow merge
+    // commit.
     const dir = scratchDir();
     const origin = path.join(dir, 'origin');
     gitInit(origin);

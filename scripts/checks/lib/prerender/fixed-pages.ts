@@ -1,6 +1,6 @@
 /**
- * The pages with no params, and the routes, that this sport's build prerenders. A route another sport has alone is a 404
- * here, which `next build` writes as a not-found page and vinext skips, so it is not expected
+ * The pages with no params, and the routes, that this sport's build prerenders. A route another sport has alone is a
+ * 404 here, which `next build` writes as a not-found page and vinext skips, so it is not expected
  * (src/catalog/sports/current.ts says which sport has what).
  */
 

@@ -1,9 +1,9 @@
 /**
- * scripts/bundler/build-watch-paths.ts, the record of each Worker's Cloudflare build watch paths, held to the code: a path a
- * Worker leaves out must be one its site never renders from, or a push that changes only that path would leave the
- * site built from stale files.
+ * scripts/bundler/build-watch-paths.ts, the record of each Worker's Cloudflare build watch paths, held to the code: a
+ * path a Worker leaves out must be one its site never renders from, or a push that changes only that path would leave
+ * the site built from stale files.
  *
- * The build is walked from what it starts from (app/, components/, proxy.ts, cloudflare.config.ts, next.config.ts
+ * The build is walked from what it starts from (app/, proxy.ts, cloudflare.config.ts, next.config.ts
  * and vite.config.ts) on the import graph the boundary tests walk (tests/support/import-graph.ts). Two things are held:
  * - no module it reaches imports a file under a path every Worker leaves out (docs/, tests/, .github/, the root's
  *   Markdown), whether the specifier names the file or a folder whose index it resolves to;
@@ -13,8 +13,8 @@
  *   pass; an unconditional use of another sport's file fails.
  *
  * What this does not say: every build still bundles every sport's data files, because they are static imports (the
- * Worker gzip line in scripts/checks/assert-budgets.ts counts them), so an unreadable file in another sport's folder would
- * fail any build. Leaving a folder out changes only when a site rebuilds, never what it renders.
+ * Worker gzip line in scripts/checks/assert-budgets.ts counts them), so an unreadable file in another sport's folder
+ * would fail any build. Leaving a folder out changes only when a site rebuilds, never what it renders.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -115,7 +115,10 @@ function sportTest(cond: ts.Expression): { sport: string; equal: boolean } | nul
   return null;
 }
 
-/** The builds in which `node` is evaluated, from the sport conditions around it (a condition of another kind narrows nothing). */
+/**
+ * The builds in which `node` is evaluated, from the sport conditions around it (a condition of another kind narrows
+ * nothing).
+ */
 function buildsEvaluating(node: ts.Node): Set<WatchSport> {
   let builds = new Set<WatchSport>(WATCH_SPORTS);
   const narrow = (cond: ts.Expression, taken: boolean) => {

@@ -1,6 +1,6 @@
 /**
- * JV games that come with a varsity game no feed lists (the fixture ledger’s listings, src/domain/corrections/, `AddedGame.jv`): the fifth
- * JV layer, after the league's own schedule (src/domain/levels/jv-official.ts).
+ * JV games that come with a varsity game no feed lists (the fixture ledger’s listings, src/domain/corrections/,
+ * `AddedGame.jv`): the fifth JV layer, after the league's own schedule (src/domain/levels/jv-official.ts).
  *
  * A game the owner reports before its day often names the JV game too (Cupertino hosts Santa Teresa on Tue Nov 24,
  * 2026: JV 5:30, varsity 7:00). Each such JV game is listed under the same terms as the varsity game it comes with:

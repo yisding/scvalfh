@@ -104,10 +104,9 @@ export class MaxPrepsClient {
   }
 
   /**
-   * The raw body and HTTP status of one MaxPreps resource, through the same gate (<= 3 concurrent,
-   * >= 500 ms between request starts), retries/backoff and User-Agent as every other read
-   * (docs/ARCHITECTURE.md, "The pipeline's steps"; DATA-SOURCES §5.5: LiveTransport's MaxPreps rows). Nothing is parsed or validated here: the
-   * pipeline step that owns the resource does that. A non-2xx answer still throws `MaxPrepsError`
+   * The raw body and HTTP status of one MaxPreps resource, for LiveTransport: through the same gate (<= 3 concurrent,
+   * >= 500 ms between request starts), retries/backoff and User-Agent as every other read. Nothing is parsed or
+   * validated here: the pipeline step that owns the resource does that. A non-2xx answer still throws `MaxPrepsError`
    * (with `httpStatus`) after the retry policy, so a 4xx/5xx is never returned silently.
    */
   async raw(url: string): Promise<RawResponse> {
@@ -135,7 +134,7 @@ export class MaxPrepsClient {
     }
     const parsed = schema.safeParse(raw);
     if (!parsed.success) {
-      // Schema drift must fail loudly rather than silently writing garbage (DATA-SOURCES §5.2).
+      // Schema drift must fail loudly rather than silently write garbage.
       const issues = parsed.error.issues
         .slice(0, 5)
         .map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`)
@@ -149,9 +148,9 @@ export class MaxPrepsClient {
   }
 
   /**
-   * The body is read INSIDE the timer's scope: DATA-SOURCES §5.1's 15s per-request timeout has to cover
-   * the whole exchange, and clearing the abort timer as soon as the headers arrived left a
-   * connection that then stalled mid-body with no timeout at all.
+   * The body is read INSIDE the timer's scope: the 15 s timeout (DATA-SOURCES §5.1) has to cover the whole exchange,
+   * and a timer cleared as soon as the headers arrive leaves a connection that then stalls mid-body with no timeout at
+   * all.
    */
   private async attempt(url: string, accept: string): Promise<Fetched<string>> {
     let lastError: MaxPrepsError | null = null;
@@ -259,7 +258,7 @@ export class MaxPrepsClient {
     return maxprepsTeamContextUrl(teamId, sportSeasonId);
   }
 
-  /** ~738 KB. Season bootstrap only — never in the daily sweep (DATA-SOURCES §5.0). */
+  /** ~738 KB, so for the season's bootstrap only, never the daily sweep (DATA-SOURCES §1.1e). */
   async getTeamContext(
     teamId: string,
     sportSeasonId = SPORT_SEASON_ID,

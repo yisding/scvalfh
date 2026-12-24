@@ -1,10 +1,11 @@
 #!/usr/bin/env tsx
 /**
- * Capture USA Field Hockey's National Indoor Tournament Qualifier result sheets (PDFs, src/ingest/tournament-captures/nitq-sheets.ts) into
- * data/field-hockey/ranking-results/<id>.json, as inputs to the national club rating (DESIGN §53, DATA-SOURCES §1.16g).
- * The sites are listed in src/domain/club-rating/nitq-editions.ts (NITQ_SHEET_SITES), with the one Regional Club Championship posted
- * the same way (HISTORY_SHEET_EDITIONS, src/domain/club-rating/history-editions.ts, DESIGN §71); qualifiers run on TourneyMachine are
- * captured by `pnpm fetch-past-results --set ranking` instead.
+ * Capture USA Field Hockey's National Indoor Tournament Qualifier result sheets (PDFs,
+ * src/ingest/tournament-captures/nitq-sheets.ts) into data/field-hockey/ranking-results/<id>.json, as inputs to the
+ * national club rating (DESIGN §53, DATA-SOURCES §1.16g). The sites are listed in
+ * src/domain/club-rating/nitq-editions.ts (NITQ_SHEET_SITES), with the one Regional Club Championship posted the same
+ * way (HISTORY_SHEET_EDITIONS, src/domain/club-rating/history-editions.ts, DESIGN §71); qualifiers run on
+ * TourneyMachine are captured by `pnpm fetch-past-results --set ranking` instead.
  *
  *   pnpm fetch-nitq-sheets                          every site in the list
  *   pnpm fetch-nitq-sheets --edition <id>           one
@@ -13,9 +14,9 @@
  *   pnpm fetch-nitq-sheets --captured-on YYYY-MM-DD stamp the files with this day (default: today, UTC)
  *   pnpm fetch-nitq-sheets --dry-run                read and report, write nothing
  *
- * Needs `pdftotext` (Poppler) on the PATH. A sheet whose rows it cannot read, or whose crossover names no alias settles,
- * fails the run and writes nothing for that site. Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with
- * NODE_USE_ENV_PROXY=1.
+ * Needs `pdftotext` (Poppler) on the PATH. A sheet whose rows it cannot read, or whose crossover names no alias
+ * settles, fails the run and writes nothing for that site. Node's built-in fetch ignores HTTPS_PROXY; behind a proxy
+ * run it with NODE_USE_ENV_PROXY=1.
  */
 
 import { execFileSync } from 'node:child_process';

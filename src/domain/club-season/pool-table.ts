@@ -1,8 +1,8 @@
 /**
  * A pool's table: each team's matches and sets won and lost, counted from the pool's matches (a split match counts for
- * neither side's matches). Teams are in pool seed order, the source's. An order of finish is printed only where the source
- * states it: a later seat's `from` ("16R1G1P1-2nd") with its team filled, and only once the pool is complete. A place no
- * seat states stays blank.
+ * neither side's matches). Teams are in pool seed order, the source's. An order of finish is printed only where the
+ * source states it: a later seat's `from` ("16R1G1P1-2nd") with its team filled, and only once the pool is complete. A
+ * place no seat states stays blank.
  */
 
 import type { NcvaMatch, NcvaPool, NcvaSeat } from './ncva-event-schema';

@@ -30,9 +30,10 @@ export interface Exclusions {
 }
 
 /**
- * DATA-SOURCES §5.1 step 3: drop every contest with a side in `ex.ghostTeamIds` ('ghost-team') and every contest in
- * `ex.rejected` ('excluded-by-config': the ledger's rows that are no game, and its fixtures' duplicate rows,
+ * Drop every contest with a side in `ex.ghostTeamIds` ('ghost-team') and every contest in `ex.rejected`
+ * ('excluded-by-config': the ledger's rows that are no game, and its fixtures' duplicate rows,
  * src/domain/corrections/ledger.ts LEDGER_VIEW.rejected); a contest that is both is recorded once, as 'ghost-team'.
+ * DATA-SOURCES §5.4 names them and says why.
  * `unused` lists the rejected ids that no longer appear among `games`, in the ledger's order; the caller logs
  * each once as `exclusion no longer needed: <id>`. Order is kept.
  */

@@ -3,11 +3,13 @@
  * (src/domain/names/recase-name.ts) so a refetch keeps them. Curated, never guessed: an entry says who confirmed it.
  *
  * An entry is a run of whole words as MaxPreps writes them and as the family does, matched in any case (a school that
- * types the roster in capitals sends "ANN VAN DE SMITH", and the recasing leaves a short word it cannot judge as it is).
- *   - Where the two sides have the same number of words, a roster row's first and last names are respelled word for word
- *     along with its full name.
+ * types the roster in capitals sends "ANN VAN DE SMITH", and the recasing leaves a short word it cannot judge as it
+ * is).
+ *   - Where the two sides have the same number of words, a roster row's first and last names are respelled word for
+ *     word along with its full name.
  *   - Where they do not (two words joined by a hyphen: "Ann Lee" → "Ann-Lee"), a first or last name is respelled only
- *     when it is the whole run, unless `parts` says which part becomes what, since the words cannot be paired by position.
+ *     when it is the whole run, unless `parts` says which part becomes what, since the words cannot be paired by
+ *     position.
  *   - `wholeName`: only for a name that is exactly the run, never inside a longer name that holds it.
  */
 

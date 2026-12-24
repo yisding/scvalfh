@@ -1,7 +1,7 @@
 /**
- * src/domain/club-season/ncva-event-schema.ts, the NCVA event file's contract: each invariant a page relies on, on a file assembled from the
- * trimmed whole read of event 2136 (tests/fixtures/tm2sign/whole-read-2136-2026-12-12T0615Z.json) and then broken
- * one fact at a time. No network.
+ * src/domain/club-season/ncva-event-schema.ts, the NCVA event file's contract: each invariant a page relies on, on a
+ * file assembled from the trimmed whole read of event 2136
+ * (tests/fixtures/tm2sign/whole-read-2136-2026-12-12T0615Z.json) and then broken one fact at a time. No network.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 

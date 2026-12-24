@@ -1,6 +1,6 @@
 /**
- * The budgets of the tournaments' pages (DESIGN §57, §58) and the national clubs' (§59), field hockey's build only. None
- * has a baseline page, so each line is a multiple of `schedule`, the long list of games most of them are.
+ * The budgets of the tournaments' pages (DESIGN §57, §58) and the national clubs' (§59), field hockey's build only.
+ * None has a baseline page, so each line is a multiple of `schedule`, the long list of games most of them are.
  *
  * A live event's lines are set on the larger of two builds: its file as committed, and the same file with every game
  * final and every placement side named. A schedule page grows with its scores; a hub shrinks as its "Up next" empties.
@@ -18,8 +18,8 @@ import { PageWeights, htmlIn, isBuilt } from './page-weight';
 import type { BudgetReport } from './report';
 
 /**
- * One event's pages, each kind's multiple of `schedule`. The rows call them by the event's short name (`/festival/clubs`),
- * wherever they are under /tournaments.
+ * One event's pages, each kind's multiple of `schedule`. The rows call them by the event's short name
+ * (`/festival/clubs`), wherever they are under /tournaments.
  */
 const EVENT_PAGES = {
   // 295 games.
@@ -32,8 +32,8 @@ const EVENT_PAGES = {
 type Event = keyof typeof EVENT_PAGES;
 
 /**
- * The NITQ season (DESIGN §49.8): its hub grows with every team qualified, 31.7 KB over a full season; a site's lines hold
- * the largest page of the kind across every posted site.
+ * The NITQ season (DESIGN §49.8): its hub grows with every team qualified, 31.7 KB over a full season; a site's lines
+ * hold the largest page of the kind across every posted site.
  */
 const NITQ = { season: 0.4, hub: 0.4, schedule: 0.3, clubs: 0.3, division: 0.4, club: 0.3, team: 0.2 } as const;
 

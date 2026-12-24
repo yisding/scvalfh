@@ -93,7 +93,7 @@ describe('a full corpus run', () => {
     );
   });
 
-  it('writes one SourceStatus row per resource in the §7.11 order', async () => {
+  it('writes one SourceStatus row per resource in the ledger’s order', async () => {
     const { snapshot, run } = await snapshotOf();
     const inRun = run.ctx.leaguesInRun();
     const labels = snapshot.sources.map((s) => s.label);

@@ -32,7 +32,7 @@ export type ResourceKey =
   | { kind: 'official-revision'; division: DivisionId }   // body = lowercase hex sha256 of the upstream document bytes
   /** A bundled BVAL division's live schedule document as plain text (read only when its revision check sees a new document). */
   | { kind: 'official-text'; division: DivisionId }
-  | { kind: 'official-changes'; league: LeagueId }        // body = lowercase hex sha256 of the officialChanges cell text (§2.1)
+  | { kind: 'official-changes'; league: LeagueId }        // body = lowercase hex sha256 of the officialChanges cell text
   | { kind: 'sblive-scores'; date: string }               // YYYY-MM-DD
   | { kind: 'sblive-team-games'; team: TeamSlug }
   /** One si.com league's scoreboard (`LEAGUES[].sblive.leagueSlugs`), read for a day the statewide page cut short. */
@@ -123,7 +123,7 @@ export class TransportError extends Error {
   constructor(message: string, public readonly url: string, public readonly httpStatus: number | null) { super(message); }
 }
 
-/** Nothing is written; the previous snapshot stays. Only §7.5 run-abort triggers throw this. */
+/** The run is rejected: nothing is written and the previous snapshot stays. DATA-SOURCES §5.1 lists what does it. */
 export class RunAbort extends Error {}
 
 export interface RunArgs {
@@ -137,11 +137,14 @@ export interface RunArgs {
   dryRun: boolean;
   fetchedAt: string;
   force: boolean;
-  /** Restrict the sweep; other leagues are carried forward with state 'frozen' (§7.5 trigger d). Defaults to the corpus manifest's leagues in fixture mode, all leagues live. */
+  /**
+   * Restrict the sweep; the other leagues are carried forward with state 'frozen'. Null: the corpus manifest's leagues
+   * in fixture mode, all leagues live.
+   */
   leagues: LeagueId[] | null;
   /** Skip the finals-regression guard for these leagues for this run only. */
   acceptRegression: LeagueId[];
-  /** Start from nothing when the previous snapshot cannot be loaded, where a run otherwise stops (run.ts readPrevious). */
+  /** Start from nothing when the previous snapshot cannot be loaded, where a run stops (run-files.ts readPrevious). */
   discardPrevious: boolean;
   sblive: boolean;
   sbliveFull: boolean;
@@ -179,7 +182,7 @@ export interface RunContext extends RunLog {
   /** The previous snapshot (through loadSnapshot, so an older file is brought up to the current config), or null. */
   previous: Snapshot | null;
   transport: Transport;
-  /** Append a SourceStatus row; the ledger orders rows deterministically at assembly (§7.11). */
+  /** Append a SourceStatus row; the ledger puts the rows in one order at assembly (./run-ledger.ts). */
   source(row: SourceStatus): void;
   /**
    * Move a league's state only towards worse (fresh → partial → degraded | frozen) and record a
@@ -251,7 +254,7 @@ export interface SecondaryStepResult {
 export interface PipelineSteps { official: OfficialStep; sblive: SbliveStep }
 
 /**
- * The data/field-hockey/snapshot.meta.json object (§7.11), written by src/ingest/pipeline/steps/assemble-step.ts. Besides the
+ * The data/field-hockey/snapshot.meta.json object, written by src/ingest/pipeline/steps/assemble-step.ts. Besides the
  * tests, .github/workflows/update-data.yml reads it: `contentHash` (commit only when it changes),
  * `today`, `counts` and `commitSummary` (the commit message), so a field renamed here must be renamed
  * there too; scripts/refresh/data-issues.ts reads `fetchedAt` and the previous run's `leagues` (the issues)
@@ -302,7 +305,7 @@ export interface SnapshotMeta {
 
 export interface PipelineResult {
   snapshot: Snapshot;
-  /** The data/field-hockey/snapshot.meta.json object (§7.11). */
+  /** The data/field-hockey/snapshot.meta.json object. */
   meta: SnapshotMeta;
   /** The claims file written beside the snapshot (src/ingest/claims/file.ts claimsPathOf), stamped with the run's fetchedAt. */
   claims: ClaimsFile;

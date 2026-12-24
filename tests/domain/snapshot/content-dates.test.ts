@@ -85,7 +85,8 @@ describe('stampContentChanges (src/ingest/pipeline/steps/assemble-step.ts)', () 
   });
 
   it('a game’s own slug and aliases are where the page is, not content; a side’s slug is content', () => {
-    // src/domain/games/game-urls.ts: a new alias, or the slug itself, restamps nothing (what changed the slug already did).
+    // src/domain/games/game-urls.ts: a new alias, or the slug itself, restamps nothing (what changed the slug already
+    // did).
     const located = { ...a, slug: '2026-09-09-fremont-at-cupertino', aliases: [a.contestId] };
     expect(stampContentChanges([located], [a], RUN)[0].provenance.contentChangedAt, 'slug and aliases added').toBeUndefined();
     const renamed = { ...located, slug: '2026-09-09-fremont-at-cupertino-2', aliases: [a.contestId, '2026-09-09-fremont-at-cupertino'] };

@@ -1,7 +1,6 @@
 # axe-core and a Chromium for scripts/checks/a11y-axe.mjs, shared by the a11y, vinext and cloudflare jobs in ci.yml.
 #
-# Not repo dependencies: they are needed by CI, not by the site, and the BUILD-BRIEF's
-# no-new-dependency rule is about what ships. They go in a directory of their own, not the
+# Not repo dependencies: they are needed by CI, not by the site. They go in a directory of their own, not the
 # checkout: npm cannot install into the symlinked tree pnpm wrote (npm 10 and 11 both abort with
 # "Cannot read properties of null (reading 'matches')"), and a reshaped node_modules could change
 # what the server runs — under the vinext job it could swap the patched vinext for a stock one.

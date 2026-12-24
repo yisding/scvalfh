@@ -1,7 +1,7 @@
 /**
  * The San Francisco Section's documents, which its one league, the AAA (Academic Athletic Association), shares
- * with it: src/catalog/leagues/config/basketball/aaa.ts and src/catalog/leagues/config/soccer/aaa.ts cite them, and each winter
- * build's sections.ts names the Section. All read 2026-12-07 from www.cifsf.org.
+ * with it: src/catalog/leagues/config/basketball/aaa.ts and src/catalog/leagues/config/soccer/aaa.ts cite them, and
+ * each winter build's sections.ts names the Section. All read 2026-12-07 from www.cifsf.org.
  *
  *  - SFS_CONSTITUTION: "Constitution, Bylaws, & Rules Governing the California Interscholastic Federation San
  *    Francisco City Section & Academic Athletic Association" (a Word document in Google Docs, linked from the
@@ -15,7 +15,6 @@
  *    each league file.
  */
 
-export const SFS_SITE = 'https://www.cifsf.org/';
 export const SFS_SCHEDULE_PAGE = 'https://www.cifsf.org/schedule-and-dates/';
 export const SFS_CONSTITUTION = 'https://docs.google.com/document/d/1u4xSGsIvWh9TqtzJysbhBkml4DJ54Fp2/edit';
 export const SFS_PLAYOFF_DATES = 'https://docs.google.com/spreadsheets/d/1251JiTmfQmnCdls09g30uzeMpoM49zyc6PJfKpnKbYQ/edit';

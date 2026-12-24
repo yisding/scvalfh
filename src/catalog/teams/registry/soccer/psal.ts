@@ -1,6 +1,6 @@
 /**
- * The fourteen PSAL girls soccer seeds, 2026-27 (the soccer build's registry: src/catalog/teams/teams.ts, `SCVAL_SPORT=soccer`).
- * Added with the PCAL at the owner's request (2026-11-25).
+ * The fourteen PSAL girls soccer seeds, 2026-27 (the soccer build's registry: src/catalog/teams/teams.ts,
+ * `SCVAL_SPORT=soccer`).
  *
  * Division membership is the PSAL's own: "PSAL Girls Winter Soccer 2026-27", the Google Sheet linked from the league's
  * Governance page (read 2026-11-25; src/catalog/leagues/config/soccer/psal.ts names it):

@@ -1,7 +1,6 @@
 /**
- * The Private School Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`). Its
- * teams are src/catalog/teams/registry/volleyball/psal.ts. Added with the PAL, the SCCAL, the PCAL, the AAA and the CCS independents
- * at the owner's request (2026-12-13).
+ * The Private School Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=volleyball`). Its teams are src/catalog/teams/registry/volleyball/psal.ts.
  *
  * Sources, all read 2026-12-13:
  *  - The PSAL Constitution ("Adopted 8-18-2016", footer "9/2025"; a Google Doc linked from the league's site,

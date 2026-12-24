@@ -1,7 +1,7 @@
 /**
- * The stage interpreter beyond SCVAL (docs/LEAGUE-RULES.md, "How the engine reads a tie"): every new stage, both multi-team
- * procedures, MCAL's last tournament place, uncomputable stages, ladders, pairings, the
- * cross-check trust levels and missingOfficialResults. Synthetic tables only.
+ * The stage interpreter beyond SCVAL (docs/LEAGUE-RULES.md, "How the engine reads a tie"): every new stage, both
+ * multi-team procedures, MCAL's last tournament place, uncomputable stages, ladders, pairings, the cross-check trust
+ * levels and missingOfficialResults. Synthetic tables only.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -57,7 +57,7 @@ const places = (rows: readonly Standing[], slugs: readonly string[]) =>
 
 describe('PCAL: partition-restart by the bucket-start chain', () => {
   /**
-   * §5.3 regression case: X, Y, Z level for 1st. Y–X W,T; Y–Z L,T; X–Z X won both. Three-way
+   * The case a seed-one restart gets wrong: X, Y, Z level for 1st. Y–X W,T; Y–Z L,T; X–Z X won both. Three-way
    * head-to-head points: X 7, Y 5, Z 4 → X, Y, Z. (A seed-one restart re-runs Y–Z and gives X, Z, Y.)
    */
   const tri = (x: string, y: string, z: string, a: string, b: string, c: string): Game[] =>
@@ -407,7 +407,7 @@ describe('MCAL: the chain (h2h win pct, record above the tie, draw number)', () 
   });
 });
 
-describe('MCAL: the last tournament place (§5.4b)', () => {
+describe('MCAL: the last tournament place', () => {
   it('a pair at 6/7 that split 1W-1T shares 6th, resolvedBy play-in', () => {
     const rows = table(
       finals([
@@ -609,7 +609,7 @@ describe('MCAL: the last tournament place (§5.4b)', () => {
   });
 });
 
-describe('MCAL: src/domain/postseason/league-tournament sixthPlaceRule agrees with the engine (§5.4b ⇄ §6.2)', () => {
+describe('MCAL: src/domain/postseason/league-tournament sixthPlaceRule agrees with the engine', () => {
   // sixthPlaceRule takes its play-in pair from the engine's lastSpotOutcome; this keeps the bracket's
   // play-in pair and the table's shared 6th (resolvedBy 'play-in') in lockstep over many random seasons.
   const MCAL_SLUGS = Object.keys(getLeague('mcal').rules.drawNumbers ?? {});
@@ -806,7 +806,7 @@ describe('ladders and pairings by league', () => {
   });
 });
 
-describe('cross-check trust levels (§5.8)', () => {
+describe('cross-check trust levels', () => {
   const reported = (over: Partial<ReportedRecord>): ReportedRecord => ({
     conferenceWins: 9, conferenceLosses: 9, conferenceTies: 9,
     overallWins: 9, overallLosses: 9, overallTies: 9,
@@ -853,7 +853,7 @@ describe('cross-check trust levels (§5.8)', () => {
   });
 });
 
-describe('Southern California: ladders, the cross-check skip, uneven games (DESIGN §24.5)', () => {
+describe('Southern California: ladders, the cross-check skip, uneven games', () => {
   it('maps every Sunset place to no-postseason, and San Diego 1st to tournament, 2nd and below to selection', () => {
     for (const place of [1, 5, 10, 99]) expect(playoffStatusFor('sunset', place)).toBe('no-postseason');
     for (const d of ['city-western', 'city-eastern', 'avocado', 'palomar', 'valley', 'metro-mesa', 'metro-south-bay']) {
@@ -921,7 +921,7 @@ describe('Southern California: ladders, the cross-check skip, uneven games (DESI
   });
 });
 
-describe('missingOfficialResults (§5.2)', () => {
+describe('missingOfficialResults', () => {
   const fixture = (over: Partial<OfficialFixture>): OfficialFixture => ({
     id: 'santa-teresa:2026-09-24:prospect@del-mar',
     league: 'bval',

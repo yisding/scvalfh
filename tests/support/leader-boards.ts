@@ -1,7 +1,7 @@
 /**
- * What tests/site/features/leaders/leaders-view.test.ts (synthetic seasons) and tests/site/features/leaders/leaders-view-live.test.ts (the committed
- * data) both need of a /leaders view: the boards' ids, a region's half, and the ranking invariants every board
- * keeps whatever its data.
+ * What tests/site/features/leaders/leaders-view.test.ts (synthetic seasons) and
+ * tests/site/features/leaders/leaders-view-live.test.ts (the committed data) both need of a /leaders view: the boards'
+ * ids, a region's half, and the ranking invariants every board keeps whatever its data.
  */
 
 import { expect } from 'vitest';

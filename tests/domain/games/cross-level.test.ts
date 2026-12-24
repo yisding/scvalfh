@@ -1,7 +1,7 @@
 /**
- * Games between two levels (src/domain/games/cross-level.ts): MaxPreps' "Non Varsity Opponent" in a varsity schedule and
- * "Non JV Opponent" in a JV schedule (and "Non Freshman Opponent" in a freshman one) are named in words, explained on the game page, never a series, and count in no
- * table or rating.
+ * Games between two levels (src/domain/games/cross-level.ts): MaxPreps' "Non Varsity Opponent" in a varsity schedule
+ * and "Non JV Opponent" in a JV schedule (and "Non Freshman Opponent" in a freshman one) are named in words, explained
+ * on the game page, never a series, and count in no table or rating.
  */
 import { describe, expect, it } from 'vitest';
 

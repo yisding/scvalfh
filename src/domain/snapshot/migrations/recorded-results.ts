@@ -34,11 +34,11 @@ import { standingsWithRecounted } from './changed-divisions';
 import { isObject, type Json } from './shape';
 
 /**
- * A stored game D2 rule 4a filled with si.com's score because MaxPreps' level score was marked W and L, where the
- * game must have a winner and si.com's score is that level score with goals added (src/ingest/crosscheck/backfill/level-scores.ts
- * `readsAsSettledLevelScore`, which now keeps the pipeline from making the fill): back to MaxPreps' level score with
- * the winner marked and si.com's score kept as the differing one, as the cross-check would have left it. The
- * same object for every other game.
+ * A stored game that rule 4a of DATA-SOURCES §5.2 filled with si.com's score because MaxPreps' level score was marked W
+ * and L, where the game must have a winner and si.com's score is that level score with goals added
+ * (src/ingest/crosscheck/backfill/level-scores.ts `readsAsSettledLevelScore`, which now keeps the pipeline from making
+ * the fill): back to MaxPreps' level score with the winner marked and si.com's score kept as the differing one, as the
+ * cross-check would have left it. The same object for every other game.
  */
 function unfillSettledLevelScore(g: Game): Game {
   const b = g.provenance.backfill;
@@ -83,7 +83,9 @@ function exclusionOf(g: Game): { reason: 'ghost-team' | 'excluded-by-config'; no
   return why === undefined ? null : { reason: 'excluded-by-config', note: why };
 }
 
-/** One stored game as the current rules record it (src/domain/results/result.ts), given the file's cifss conflict rows. */
+/**
+ * One stored game as the current rules record it (src/domain/results/result.ts), given the file's cifss conflict rows.
+ */
 function recorded(g: Game, cifss: ReadonlyMap<string, CifssConflictRow>, box: BoxEvidence | undefined): Game {
   // The day and host its fixture in the ledger names first, as the pipeline's normalize step does.
   return finalizeResult(unfillSettledLevelScore(applyHostCorrection(applyDateCorrection(g, LEDGER_VIEW.dates[g.contestId]))), { cifss: cifss.get(g.contestId), box });
@@ -98,8 +100,9 @@ function cifssRowsOf(raw: Json): Map<string, CifssConflictRow> {
  * A v2 object with at least one game the current rules record differently (src/domain/results/result.ts
  * `finalizeResult`): a file written before `Game.result` existed, or before a rule or a correction was added.
  * False for anything else, including a file `parseSnapshot` would reject for another reason. `box` is the season's
- * box-score evidence (src/domain/results/box-evidence.ts) when the caller has the player-stats file to hand: src/store/season/snapshot.ts
- * does, so the site weighs it; without it each game's stored box evidence is left as it is.
+ * box-score evidence (src/domain/results/box-evidence.ts) when the caller has the player-stats file to hand:
+ * src/store/season/snapshot.ts does, so the site weighs it; without it each game's stored box evidence is left as it
+ * is.
  */
 export function needsRecordedResults(raw: unknown, box?: BoxEvidence): boolean {
   if (!isObject(raw) || raw.schemaVersion !== 2 || !Array.isArray(raw.games) || !Array.isArray(raw.standings)) return false;
@@ -116,10 +119,10 @@ export function needsRecordedResults(raw: unknown, box?: BoxEvidence): boolean {
 /**
  * The same file with every game recorded by the current rules. In order: (0) rows the config now excludes are
  * dropped and listed in `dropped`; (1) the games; (2) the standings rows of
- * every division with a team in a game whose score, winner, tally or site moved, recomputed by the engine with MaxPreps'
- * reported rows carried over (the other divisions' rows stay byte-identical; a game that only gained its `result`
- * moves none); (3) the cross-check from the merged rows; (4) the si.com cross-check, where a fill was undone: its
- * `backfilled` row becomes a `conflicts` row; (5) `counts`; (6) `playoffs.games`, rebuilt so it holds the new
+ * every division with a team in a game whose score, winner, tally or site moved, recomputed by the engine with
+ * MaxPreps' reported rows carried over (the other divisions' rows stay byte-identical; a game that only gained its
+ * `result` moves none); (3) the cross-check from the merged rows; (4) the si.com cross-check, where a fill was undone:
+ * its `backfilled` row becomes a `conflicts` row; (5) `counts`; (6) `playoffs.games`, rebuilt so it holds the new
  * objects. Throws on input `needsRecordedResults` rejects.
  */
 export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
@@ -127,8 +130,9 @@ export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
   const v2 = raw as unknown as Snapshot;
   const cifss = cifssRowsOf(raw as Json);
   const changed = new Set<DivisionId>();
-  // (0) rows since excluded (the ledger's rejected and duplicate rows, DATA_QUALITY.ghostTeamIds: a duplicate found after
-  //     the file was written) leave the games, as the pipeline's normalize step would drop them, and are recorded.
+  // (0) rows since excluded (the ledger's rejected and duplicate rows, DATA_QUALITY.ghostTeamIds: a duplicate found
+  //     after the file was written) leave the games, as the pipeline's normalize step would drop them, and are
+  //     recorded.
   const excluded = v2.games.filter((g) => exclusionOf(g) !== null);
   for (const g of excluded) {
     for (const side of [g.home, g.away]) {

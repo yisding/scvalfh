@@ -3,8 +3,8 @@
  * joins two other files to it, so a module that imports any of src/store/season/ carries all of that with it.
  *
  * src/domain cannot (architecture.config.mjs): its functions take the games, standings or pairings they work on as
- * parameters, so they run on any input. This holds the store's other datasets to the same: each reads its own file,
- * and the ones that must know the season's games as well are the list below. A module may leave the list, never join it.
+ * parameters, so they run on any input. This holds the store's other datasets to the same: each reads its own file, and
+ * the ones that must know the season's games as well are the list below. A module may leave the list, never join it.
  *
  * Runtime imports only: a type-only import vanishes at compile time.
  */
@@ -36,7 +36,7 @@ describe('the datasets that load the snapshot', () => {
   const others = modulesUnder(['src/store']).filter((f) => !inSeason(repoPath(f, ROOT)));
 
   it('finds the other datasets', () => {
-    expect(others.length).toBeGreaterThan(20);
+    expect(others.length).toBeGreaterThan(45);
   });
 
   it('are exactly the frozen list', () => {

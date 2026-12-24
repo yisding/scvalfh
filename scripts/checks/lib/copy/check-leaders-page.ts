@@ -1,7 +1,7 @@
 /**
- * The leaderboards, /leaders: a half per region, Teams before Players, an anchor for every board; and no board that reads
- * as if it covered every team. The boards carry no notes: who has no player stats is said once, in /about#ratings, which
- * the page links.
+ * The leaderboards, /leaders: a half per region, Teams before Players, an anchor for every board; and no board that
+ * reads as if it covered every team. The boards carry no notes: who has no player stats is said once, in
+ * /about#ratings, which the page links.
  */
 import { regionOf } from '../../../../src/catalog/leagues/leagues';
 import { LISTS_PLAYERS } from '../../../../src/catalog/sports/features';
@@ -15,7 +15,9 @@ const FILE = 'leaders.html';
 
 type RegionView = ReturnType<typeof buildLeadersView>['regions'][number];
 
-/** The view model says a half's ids: NorCal's are `players`, `schools` and the boards', SoCal's the same with `-socal`. */
+/**
+ * The view model says a half's ids: NorCal's are `players`, `schools` and the boards', SoCal's the same with `-socal`.
+ */
 function checkRegion(report: CopyReport, main: string, region: RegionView): void {
   const playersIds = LISTS_PLAYERS ? [region.playersId] : [];
   if (!LISTS_PLAYERS && main.includes(`id="${region.playersId}"`)) report.fail(FILE, `a Players section in a build that lists no players`);

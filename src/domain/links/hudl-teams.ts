@@ -1,6 +1,6 @@
 /**
- * The contract of data/<sport>/hudl-teams.json: each registry team's own page on Hudl's fan site (fan.hudl.com), where one
- * was found, keyed by team slug. It is a link, not a source: nothing on the site is read from it.
+ * The contract of data/<sport>/hudl-teams.json: each registry team's own page on Hudl's fan site (fan.hudl.com), where
+ * one was found, keyed by team slug. It is a link, not a source: nothing on the site is read from it.
  *
  * Invariants:
  *   1. a slug is a registry team, and appears once across `teams` and `unmatched`
@@ -30,10 +30,16 @@ export const HudlTeamSchema = z.strictObject({
   /** Hudl's organization (school) id and team id, as in `url`. */
   hudlOrganizationId: hudlId,
   hudlTeamId: hudlId,
-  /** The school's and the team's names on Hudl ("Lynbrook High School", "Girls Varsity Soccer"), for maintainers. Never rendered. */
+  /**
+   * The school's and the team's names on Hudl ("Lynbrook High School", "Girls Varsity Soccer"), for maintainers. Never
+   * rendered.
+   */
   hudlOrganization: text,
   hudlTeam: text,
-  /** What the match rests on when it is not plain (a city Hudl files the school under, one of two teams), for maintainers. Never rendered. */
+  /**
+   * What the match rests on when it is not plain (a city Hudl files the school under, one of two teams), for
+   * maintainers. Never rendered.
+   */
   note: text.optional(),
   checkedOn: calendarDateKey,
 });
@@ -63,7 +69,8 @@ export type HudlTeamsFile = z.infer<typeof HudlTeamsFileSchema>;
 
 /**
  * Parse `raw` and check what the schema cannot see: invariants 1 to 3. Throws
- * `data/<sport>/hudl-teams.json: <list> <slug>: <what>` on the first failure. The tests call it on files built in memory.
+ * `data/<sport>/hudl-teams.json: <list> <slug>: <what>` on the first failure. The tests call it on files built in
+ * memory.
  */
 export function loadHudlTeams(raw: unknown): HudlTeamsFile {
   const file = validateData(`${DATA_DIR}/hudl-teams.json`, HudlTeamsFileSchema, raw);

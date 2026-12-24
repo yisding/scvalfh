@@ -23,8 +23,8 @@ export type RatedEventRole = 'championship' | 'showcase' | 'indoor' | 'festival'
  * What a division that is not girls' eleven a side, nor a girls' indoor one, is (§70):
  *
  * - `small`: seven or six a side outdoors, girls' or co-ed. A game counts as an 11v11 showcase game does.
- * - `coed`: an indoor division co-ed teams play in, some of them beside girls' teams. A game weighs what a National Indoor
- *   Festival's does.
+ * - `coed`: an indoor division co-ed teams play in, some of them beside girls' teams. A game weighs what a National
+ *   Indoor Festival's does.
  *
  * Both tell about a club's level at the age group, and neither about its depth or its place in the ranking's minimum of
  * games: a 7v7 or co-ed team is no squad the club could send to a championship.

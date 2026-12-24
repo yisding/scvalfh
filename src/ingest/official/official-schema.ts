@@ -1,7 +1,7 @@
 /**
- * The bundled official-fixture files `data/field-hockey/official/{bval,pcal,mcal}-2026.json` (DATA-SOURCES §1.3a): their
- * Zod schema, the deterministic serializer the build script writes them with, and the loader the
- * cron and the tests read them through.
+ * The bundled official-fixture files `data/field-hockey/official/{bval,pcal,mcal}-2026.json` (DATA-SOURCES §1.3a):
+ * their Zod schema, the deterministic serializer the build script writes them with, and the loader the cron and the
+ * tests read them through.
  *
  * A bundle is a faithful transcription of the league's own document: `away`/`home` hold the
  * source's tokens (BVAL: registry slugs; PCAL: grid codes such as `STE`; MCAL: legend codes such

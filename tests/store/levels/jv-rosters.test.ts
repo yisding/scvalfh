@@ -2,7 +2,7 @@
  * The JV rosters: data/field-hockey/jv-rosters.json (MaxPreps' JV roster pages, `pnpm fetch-rosters --level jv`),
  * data/field-hockey/jv-rosters-school-sites.json (the schools' own JV lists, transcribed), src/store/levels/jv-rosters.ts
  * (which list a school gets, less its varsity players) and the team page's JV roster section
- * (src/site/features/levels/level-roster-view.ts, TeamLevelRoster).
+ * (src/site/features/levels/level-roster-view.ts and TeamLevelRoster.tsx).
  */
 
 import { readFileSync } from 'node:fs';

@@ -8,12 +8,12 @@
 import { SPORT_ID, bySport, type SportId } from './current';
 
 /**
- * - `recruiting`: the hand-researched recruiting pages (/clubs, /clubs/[slug], /commits, /recruiting). Every high school
- *   build has them; the VAL's middle school build, which lists no players (SPORT_LISTS_PLAYERS), does not. A recruiting
- *   build's data files may hold nothing yet (a file with no `notes` is a placeholder no research has filled), and the
- *   pages say so rather than report a search that was not made.
+ * - `recruiting`: the hand-researched recruiting pages (/clubs, /clubs/[slug], /commits, /recruiting). Every high
+ *   school build has them; the VAL's middle school build, which lists no players (SPORT_LISTS_PLAYERS), does not. A
+ *   recruiting build's data files may hold nothing yet (a file with no `notes` is a placeholder no research has
+ *   filled), and the pages say so rather than report a search that was not made.
  * - `clubCalendar`: /club-calendar and the club pages' "Tournaments and leagues" section, from the build's own
- *   data/<sport>/club-events.json: field hockey's, and volleyball's (the NCVA's girls' events, docs/DATA-SOURCES.md
+ *   data/<sport>/club-events.json: field hockey's, and volleyball's (the NCVA's girls' events, DATA-SOURCES
  *   §1.18).
  * - `festival`: the live events' pages under /tournaments, the National Hockey Festival's results from TourneyMachine
  *   among them (DESIGN §35, §57). USA Field Hockey's event is field hockey's alone.
@@ -31,10 +31,9 @@ import { SPORT_ID, bySport, type SportId } from './current';
  *   /club-season/<season>/<key>/, and a club team's season page under /clubs/<slug>/<season>/<team>, read from the
  *   NCVA event files at build time (src/store/club-season/ncva.ts): volleyball's.
  * - `clubTeamGroups`: a club page's players grouped by club team (src/domain/clubs/club-team-groups.ts;
- *   DESIGN §17.7, item 6), and the school's side of the same grouping (item 7; DESIGN §17.4,
- *   §17.8): the team links on a school's club lines and its summary of players by club team, which need the event
- *   files besides (`clubLeague`). Volleyball's, by the NCVA league's teams; soccer and basketball need a source of
- *   club teams of their own first.
+ *   DESIGN §17.7), and the school's side of the same grouping (DESIGN §17.4, §17.8): the team links on a school's club
+ *   lines and its summary of players by club team, which need the event files besides (`clubLeague`). Volleyball's, by
+ *   the NCVA league's teams; soccer and basketball need a source of club teams of their own first.
  */
 export const SPORT_FEATURES = bySport<{
   readonly recruiting: boolean;
@@ -55,8 +54,8 @@ export const SPORT_FEATURES = bySport<{
 
 /**
  * Whether a build lists players at all, by build: its rosters, player stats, leader boards of players, and its place
- * in the cross-sport player registry (data/players.json, src/ingest/player-registry/registry-file.ts). Every high school build does;
- * the VAL's middle school build never does, whatever a source publishes: its players are children.
+ * in the cross-sport player registry (data/players.json, src/ingest/player-registry/registry-file.ts). Every high
+ * school build does; the VAL's middle school build never does, whatever a source publishes: its players are children.
  */
 export const SPORT_LISTS_PLAYERS: Readonly<Record<SportId, boolean>> = {
   'field-hockey': true,

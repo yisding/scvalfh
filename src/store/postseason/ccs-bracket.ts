@@ -1,5 +1,5 @@
 /**
- * The CCS bracket's data: which games are the bracket, and the seeds beside them (plan final-05, 2026-10-29).
+ * The CCS bracket's data: which games are the bracket, and the seeds beside them.
  *
  * `ccsBracketGames` is the one derivation of `playoffs.games` (src/model/postseason.ts CcsPlayoffs): every game tagged
  * 'ccs' (src/domain/games/classify.ts rules 1c, 2 and 2b) that is dated on or after the quarterfinals (CCS.keyDates), or

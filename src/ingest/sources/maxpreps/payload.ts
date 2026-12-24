@@ -81,8 +81,8 @@ export const StandingsResponseSchema = envelope(z.array(StandingsRowSchema));
  *
  * `teamId` and `name` are nullable: an opponent MaxPreps has not named yet ("TBA") arrives as
  * `teamId: null, name: null, isTeamTBA: true` (Ann Sobrato 64c8188b, Stevenson 55207683, University
- * 64e0b2e5 on 2026-10-02), and one such row must never reject a whole feed. `splitTbaRows` removes
- * those rows before anything reads a side (DATA-SOURCES §5.1 step 1).
+ * 64e0b2e5 on 2026-10-02), and one such row must never reject a whole feed (DATA-SOURCES §5.1). `splitTbaRows` removes
+ * those rows before anything reads a side.
  */
 export const ContestTeamSchema = z.looseObject({
   teamId: z.string().nullable(),
@@ -148,7 +148,7 @@ export const CalculatedFieldsSchema = z.looseObject({
   contestState: z.number(),
   canonicalUrl: z.string().nullable(),
   description: z.string().nullable().optional(),
-  /** Trust these, not dateCode (DATA-SOURCES §1.1g / risk 10). */
+  /** Trust these, not dateCode (DATA-SOURCES §1.1g). */
   isDateTba: z.boolean(),
   isTimeTba: z.boolean(),
   isLiveGameInProgress: z.boolean().nullable().optional(),
@@ -231,10 +231,10 @@ export const TeamContextSchema = envelope(
 export type TeamContext = z.infer<typeof TeamContextSchema>['data'];
 
 /**
- * Guard the Presentation/Los Gatos class of routing bug: a team's schedule feed must contain that
- * team (docs/ARCHITECTURE.md, "The pipeline's steps"). An empty feed is legitimate (a school that has published nothing). Throws
- * `${label} for ${teamId} contains no row for that teamId`, as `fail(message)` (default: an Error).
- * Used by MaxPrepsClient.getSchedule, src/ingest/pipeline/steps/schedules-step.ts and scripts/refresh/fetch-jv.ts ('JV feed').
+ * A team's schedule feed must contain that team: MaxPreps' page for one school has served another's games (DATA-SOURCES
+ * §2.1). An empty feed is legitimate (a school that has published nothing). Throws `${label} for ${teamId} contains no
+ * row for that teamId`, as `fail(message)` (default: an Error). Used by MaxPrepsClient.getSchedule,
+ * src/ingest/pipeline/steps/schedules-step.ts and scripts/refresh/fetch-jv.ts ('JV feed').
  */
 export function assertFeedHasTeam(
   rows: readonly ScheduleRow[],

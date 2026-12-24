@@ -1,10 +1,10 @@
 /**
- * How the budgets weigh a built page: gzip of the file as built (lib/built-pages.ts says which build), against a multiple
- * of a baseline page. A family of pages is held by its largest.
+ * How the budgets weigh a built page: gzip of the file as built (lib/built-pages.ts says which build), against a
+ * multiple of a baseline page. A family of pages is held by its largest.
  *
- * A multiple is set by one rule: measured × 1.12 / baseline, rounded up to one decimal, which leaves about 12 % for what
- * a season adds. A line over, or within 5 % of, its limit is measured again and moved by the same rule, on the heavier of
- * the sport's `next build` and Worker prerender. Each measurement: docs/operations/budgets.md.
+ * A multiple is set by one rule: measured × 1.12 / baseline, rounded up to one decimal, which leaves about 12 % for
+ * what a season adds. A line over, or within 5 % of, its limit is measured again and moved by the same rule, on the
+ * heavier of the sport's `next build` and Worker prerender. Each measurement: docs/operations/budgets.md.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';

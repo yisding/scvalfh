@@ -1,8 +1,8 @@
 #!/usr/bin/env tsx
 /**
- * Writes src/catalog/schools/other-sport-slugs.ts: each sport's registry as team id → slug, all a team page needs to link
- * the same school's page on the other sport sites (src/catalog/schools/other-sports.ts). Generated from every sport's
- * registry (src/catalog/teams/all-sports-seeds.ts) so that no build bundles the other sports' seeds themselves.
+ * Writes src/catalog/schools/other-sport-slugs.ts: each sport's registry as team id → slug, all a team page needs to
+ * link the same school's page on the other sport sites (src/catalog/schools/other-sports.ts). Generated from every
+ * sport's registry (src/catalog/teams/all-sports-seeds.ts) so that no build bundles the other sports' seeds themselves.
  * tests/scripts/other-sport-slugs.test.ts fails when the file is not what this writes; run it after a registry change:
  *
  *   pnpm exec tsx scripts/season/build-other-sport-slugs.ts

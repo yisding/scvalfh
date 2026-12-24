@@ -1,7 +1,6 @@
 /**
- * The site's own name for a player, part by part (the owner's word, 2026-12-14: "we are supposed to have our own
- * authoritative name for each player independent from any source. Ideally we break it down into each part of the name
- * including any nicknames"). Every player of data/players.json has `nameParts`:
+ * The site's own name for a player, part by part, independent of any one source (DESIGN §48). Every player of
+ * data/players.json has `nameParts`:
  *
  *   first     her first name                                   "Ranvijay"
  *   middle    any names between it and the last name, or null  "Abhimanyu"
@@ -10,29 +9,29 @@
  *
  * Her `name` is the parts without the nickname ("Ranvijay Abhimanyu Sinha"), what every join of the site goes by;
  * the name every page shows is the parts with the nickname in quotes before the last name ('Ranvijay Abhimanyu
- * "Ranvi" Sinha', the owner's format of 2026-12-14: "First MiddleIfAny (Nickname) Last", then "use quotes not
- * parentheses across the board for nicknames").
+ * "Ranvi" Sinha').
  *
  * HOW THE PARTS ARE SETTLED, in order:
  *
  *   1. What a person has decided (data/player-identity.json `names` parts) is the name, part for part.
- *   2. Otherwise they are read off the official spelling (src/domain/names/official-name.ts: the fullest spelling of the
- *      most sources). A nickname that spelling carries in parentheses or quotes ("Elizabeth (Ellie) Suarez") is taken
- *      out into `nickname`; any other aside ("(ah-Va)", a pronunciation; "(GK)", a note) is no part of her name. The
- *      spelling as the source typed it stays one of her `names`.
+ *   2. Otherwise they are read off the official spelling (src/domain/names/official-name.ts: the fullest spelling of
+ *      the most sources). A nickname that spelling carries in parentheses or quotes ("Elizabeth (Ellie) Suarez") is
+ *      taken out into `nickname`; any other aside ("(ah-Va)", a pronunciation; "(GK)", a note) is no part of her name.
+ *      The spelling as the source typed it stays one of her `names`.
  *   3. The last name is the one a source gives as a last name ("Mejia Palacios" on MaxPreps' roster: observations'
  *      `lastName`), the one most observations give where two do; else a last word with the particles before it ("De
  *      La Cruz", "van Dijk"); else the last word. The first name is the first word, and the words between are the
  *      middle name.
- *   4. The nickname is the one the most sources use (the owner's word, 2026-12-14): the official spelling's own, and
- *      what each spelling the registry files as a nickname adds to her first and middle names ("Sam" in "Sam
- *      Alvarado-Castillo" beside "Samantha Alvarado-Castillo"; "Gigi" in "Giuliana Gigi Borello"). A source counts
- *      once a season, as the official name's rule 4 counts them; on a tie, the official spelling's, then the first
- *      in the registry's order of the spellings. A spelling of any other kind (a misspelling, a short form) is never
- *      a nickname: the registry keeps it as an alias and no page shows it.
+ *   4. The nickname is the one the most sources use: the official spelling's own, and what each spelling the registry
+ *      files as a nickname adds to her first and middle names ("Sam" in "Sam Alvarado-Castillo" beside "Samantha
+ *      Alvarado-Castillo"; "Gigi" in "Giuliana Gigi Borello"). A source counts once a season, as the official name's
+ *      rule 4 counts them; on a tie, the official spelling's, then the first in the registry's order of the spellings.
+ *      A spelling of any other kind (a misspelling, a short form) is never a nickname: the registry keeps it as an
+ *      alias and no page shows it.
  *
- * Pure: the build calls it (src/ingest/player-registry/build/player-records.ts, src/ingest/player-registry/club-people.ts), and the pages read the parts
- * through the rosters it writes (data/<sport>/team-rosters.json `shownName`).
+ * Pure: the build calls it (src/ingest/player-registry/build/player-records.ts,
+ * src/ingest/player-registry/club-people.ts), and the pages read the parts through the rosters it writes
+ * (data/<sport>/team-rosters.json `shownName`).
  */
 
 import { nameKey } from './name-compare';
@@ -66,7 +65,10 @@ export function shownName(p: NameParts): string {
   return [p.first, p.middle, p.nickname === null ? null : `"${p.nickname}"`, p.last].filter((w): w is string => w !== null && w !== '').join(' ');
 }
 
-/** A nickname as a name is written: letters, an apostrophe or a hyphen, a word or two ("CJ", "Mai Lam"); never a source's note ("slug isabelle_adams3"). */
+/**
+ * A nickname as a name is written: letters, an apostrophe or a hyphen, a word or two ("CJ", "Mai Lam"); never a
+ * source's note ("slug isabelle_adams3").
+ */
 const NICKNAME = /^[\p{L}'’-]+(?: [\p{L}'’-]+)?$/u;
 /** A nickname is a name: it starts with a capital ("(ah-Va)" is a pronunciation, "(GK)" is caught by its place). */
 const NICKNAME_ASIDE = /^\p{Lu}[\p{L}'’-]*(?: [\p{L}'’-]+)?$/u;

@@ -1,8 +1,9 @@
 /**
- * The `val-soccer` build's one "section" (src/catalog/leagues/config/sections.ts picks it when `SCVAL_SPORT=val-soccer`). The
- * Valley Athletic League is an after-school league of middle schools: it belongs to no CIF section, and no section
- * holds a playoff its teams go on to. So the build has no CCS block (src/catalog/leagues/config/sections.ts `CCS` is null) and
- * one section entry, `none`, that only places the league in a region and gives the season's window.
+ * The `val-soccer` build's one "section" (src/catalog/leagues/config/sections.ts picks it when
+ * `SCVAL_SPORT=val-soccer`). The Valley Athletic League is an after-school league of middle schools: it belongs to no
+ * CIF section, and no section holds a playoff its teams go on to. So the build has no CCS block
+ * (src/catalog/leagues/config/sections.ts `CCS` is null) and one section entry, `none`, that only places the league in
+ * a region and gives the season's window.
  *
  * The window: valleyal.org's home page dates Season #3 "12/7 - 2/4" (tryouts Dec 7-10, then the games; the
  * championship games Thu Feb 4). The site went up on 2026-11-21 with the schedule already published, so the window

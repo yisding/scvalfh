@@ -36,7 +36,7 @@ export const SCVAL_SOCCER: LeagueConfig = {
     { label: 'SCVAL girls soccer El Camino schedule 2026-27 (PDF)', href: EC_SCHEDULE },
   ],
   // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership.
-  // Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // Its scores cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['3912-scval-de-anza', '3913-scval-el-camino'], backfill: true },
   // The grids name each school in capitals; "MTN. VIEW" is Mountain View (also a registry alias).
   officialCodes: {

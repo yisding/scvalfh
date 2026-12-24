@@ -20,7 +20,9 @@ export function parseSnapshot(raw: unknown): Snapshot {
   return parsed.data;
 }
 
-/** A file from disk, upgraded and parsed: the site's (src/store/season/snapshot.ts) and the pipeline's `readPrevious`. */
+/**
+ * A file from disk, upgraded and parsed: the site's (src/store/season/snapshot.ts) and the pipeline's `readPrevious`.
+ */
 export function loadSnapshot(raw: unknown, evidence: MigrationEvidence = {}): Snapshot {
   return parseSnapshot(migrateSnapshot(raw, evidence));
 }

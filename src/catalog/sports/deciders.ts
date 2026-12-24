@@ -1,13 +1,14 @@
 /**
  * How this build's sport settles a level game, for the client's use: the same facts as `Sport.scoring`, read from the
- * inlined SCVAL_SPORT so that a client bundle never loads a sport definition for one of them (docs/sports/one-build-per-sport.md, "Guards that must keep passing"). tests/catalog/sports/sports.test.ts holds each to the sport's own.
+ * inlined SCVAL_SPORT so that a client bundle never loads a sport definition for one of them
+ * (docs/sports/one-build-per-sport.md, "Guards that must keep passing"). tests/catalog/sports/sports.test.ts holds each
+ * to the sport's own.
  */
 
 /**
  * Whether a game of this build's sport cannot end level (basketball: overtime is played until one team leads;
- * volleyball: a match is the best of five sets; `Sport.scoring.allowsTies` false). Read from the inlined SCVAL_SPORT (next.config.ts `env`, vite.config.ts
- * `define`), not from src/catalog/sports/current, so this leaf never loads a sport definition into a client bundle
- * (docs/sports/one-build-per-sport.md, "Guards that must keep passing"); tests/catalog/sports/sports.test.ts holds it to the sport's own `allowsTies`.
+ * volleyball: a match is the best of five sets; `Sport.scoring.allowsTies` false). SCVAL_SPORT is inlined by
+ * next.config.ts (`env`) and vite.config.ts (`define`).
  */
 export const SPORT_HAS_NO_TIES = process.env.SCVAL_SPORT === 'basketball' || process.env.SCVAL_SPORT === 'volleyball';
 
@@ -17,9 +18,9 @@ export const SPORT_HAS_NO_TIES = process.env.SCVAL_SPORT === 'basketball' || pro
  * kicks from the penalty mark. The same two grammatical shapes `shootoutPhrases` knows ('a shootout' is one event,
  * 'penalty kicks' a plural series: 'won on penalty kicks'). Basketball has none (its overtime runs until one team
  * leads); the field hockey words stand in and are never printed for it (a level basketball final is a score
- * MaxPreps has wrong, and the copy says that instead: src/site/features/game/score-note.ts). Read from the inlined
- * SCVAL_SPORT, as SPORT_HAS_NO_TIES is, so this leaf loads no sport definition; tests/catalog/sports/sports.test.ts,
- * tests/site/shared/games/soccer-deciders.test.ts and tests/site/shared/games/basketball-deciders.test.ts hold these to `Sport.scoring`.
+ * MaxPreps has wrong, and the copy says that instead: src/site/features/game/score-note.ts).
+ * tests/site/shared/games/soccer-deciders.test.ts and tests/site/shared/games/basketball-deciders.test.ts hold what the
+ * games print by it.
  */
 // The VAL's middle school soccer (`val-soccer`) is soccer too.
 const IS_SOCCER_BUILD = process.env.SCVAL_SPORT === 'soccer' || process.env.SCVAL_SPORT === 'val-soccer';

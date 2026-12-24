@@ -3,7 +3,8 @@
  * "a component suspended while responding to synchronous input"). The tree is streamed to its end and the comment
  * markers React puts between adjacent text nodes are taken out, so what comes back reads like `renderToStaticMarkup`'s.
  * A team season page is async since the Follow control is imported inside a branch the bundler folds on the build
- * (src/site/features/club-season/pages/TeamSeasonPage.tsx). `stripTags` is beside it for the tests that read a page's text.
+ * (src/site/features/club-season/pages/TeamSeasonPage.tsx). `stripTags` is beside it for the tests that read a page's
+ * text.
  */
 import type { ReactElement } from 'react';
 import { renderToReadableStream } from 'react-dom/server';

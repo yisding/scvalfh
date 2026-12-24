@@ -1,4 +1,7 @@
-/** The North County Conference (San Diego Section): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/**
+ * The North County Conference (San Diego Section): its LeagueConfig. docs/LEAGUE-RULES.md, "The San Diego Section", has
+ * its rules in words.
+ */
 
 import { SDS_LEAGUE_PLAY_LAST, SDS_LINKS, sdsKeyDates, sdsOfficial, sdsPhases, sdsPostseason, sdsRules } from './sds';
 import { SDS_FIELD_HOCKEY_URL } from '../sections';
@@ -9,9 +12,9 @@ export const NORTH_COUNTY: LeagueConfig = {
   // NORTH COUNTY tab ("UPDATED 9/20/26") [V]. Rancho Buena Vista is listed under both Palomar and Valley; its
   // league games are Palomar's and MaxPreps' Palomar table lists it, so it is Palomar's here.
   id: 'north-county', sectionId: 'sds',
-  // shortName 'North' (owner decision, 2026-10-06: 'North County' made the chip too wide); copy that prints it
-  // alone sits beside City and Metro ('City, North and Metro', 'North teams'). 'North County' still finds the
-  // conference in search: the league's search keys are its short name and its name (src/catalog/teams/team-search.ts).
+  // shortName 'North' ('North County' made the chip too wide); copy that prints it alone sits beside City and Metro
+  // ('City, North and Metro', 'North teams'). 'North County' still finds the conference in search: the league's search
+  // keys are its short name and its name (src/catalog/teams/team-search.ts).
   name: 'North County Conference', shortName: 'North',
   // Alone as a control's target, 'North' reads as a direction ('Jump to North ↓'): there it is 'North County'.
   standaloneName: 'North County',

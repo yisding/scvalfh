@@ -1,4 +1,4 @@
-/** The Blossom Valley Athletic League (CCS): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/** The Blossom Valley Athletic League (CCS): its LeagueConfig. docs/LEAGUE-RULES.md, "BVAL", has its rules in words. */
 
 import type { LeagueConfig } from '../shape';
 import { officialSchedulePath } from '../../../sports/all-seasons';

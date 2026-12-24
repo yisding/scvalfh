@@ -1,11 +1,10 @@
 /**
- * The NCVA league's pages as data (src/domain/club-season; DESIGN §41; docs/design/club-season-plan.md, item
- * 5a), on a file built in memory and validated against the event file contract, so every case is one a real file can
- * hold: a pool table counted from its matches, with the finish only where a later seat states it and the pool is
- * complete; a bracket drawn from the tracking labels, with a bye, a match not played, a forfeit recorded as 25-0 sets
- * and a seat from another bracket; a seat's source in words; a team's season across its rows and age groups, ordered by
- * the instant across a DST change and dayed in Pacific time; a hidden round leaving nothing; the addresses and the
- * redirects of a former slug.
+ * The NCVA league's pages as data (src/domain/club-season; DESIGN §41), on a file built in memory and validated against
+ * the event file contract, so every case is one a real file can hold: a pool table counted from its matches, with the
+ * finish only where a later seat states it and the pool is complete; a bracket drawn from the tracking labels, with a
+ * bye, a match not played, a forfeit recorded as 25-0 sets and a seat from another bracket; a seat's source in words; a
+ * team's season across its rows and age groups, ordered by the instant across a DST change and dayed in Pacific time; a
+ * hidden round leaving nothing; the addresses and the redirects of a former slug.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -103,7 +102,8 @@ function buildFile(opts: { hideRound3?: boolean; hideRound1?: boolean } = {}): N
     match(303, '16R2G1B1M2', '2026-03-08T18:00:00Z', seat(11, 1, '16R1G1P1-1st', null), seat(12, 2, '16R2G1B1M1*W', null), []),
     // Bracket 2, one match labelled as the bracket: the loser of Bracket 1's first match against 14, a forfeit (25-0).
     match(304, '16R2G1B2', '2026-03-08T19:00:00Z', seat(13, 1, '16R2G1B1M1*L', null), seat(14, 2, '16R1G1P2-1st', null), [[25, 0], [25, 0]]),
-    // 18/17 League, Pool 1: the 16s' team 13 is not in it; team 15 (the third team's second row) plays 16, late on Saturday.
+    // 18/17 League, Pool 1: the 16s' team 13 is not in it; team 15 (the third team's second row) plays 16, late on
+    // Saturday.
     match(306, '1817R1G1P1M1', '2026-03-08T06:30:00Z', seat(15, 1, null, null), seat(16, 2, null, null), [[25, 10], [25, 11]]),
   ];
   if (hide) {

@@ -1,6 +1,6 @@
 /**
- * The one rule that ties a team name to a club (DESIGN §56), for the tournament pages (src/domain/tournaments/event-clubs.ts) and
- * the national club rating (src/ingest/club-rating/identity.ts) alike.
+ * The one rule that ties a team name to a club (DESIGN §56), for the tournament pages
+ * (src/domain/tournaments/event-clubs.ts) and the national club rating (src/ingest/club-rating/identity.ts) alike.
  *
  * A name is tried in this order: an exact `teams` entry (the name trimmed); else the club whose prefix is the longest
  * one the name starts with at a word boundary, after `clubMatchText` (lower case, TourneyMachine's '*' and a leading
@@ -10,7 +10,10 @@
  * Pure, with no imports.
  */
 
-/** 'U 16 Saints Hockey Rocks' → 'saints hockey rocks'; 'U14 Gateway Red Stars' → 'gateway red stars'; 'Blue Star U14*' → 'blue star u14'. */
+/**
+ * 'U 16 Saints Hockey Rocks' → 'saints hockey rocks'; 'U14 Gateway Red Stars' → 'gateway red stars'; 'Blue Star U14*' →
+ * 'blue star u14'.
+ */
 export function clubMatchText(team: string): string {
   return team
     .replace(/\*/g, '')

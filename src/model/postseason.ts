@@ -65,8 +65,8 @@ export interface CcsCalendarEvent {
 }
 
 /**
- * One side of a matchup on a MaxPreps tournament page (src/ingest/sources/maxpreps/tournament.ts). `teamId` is MaxPreps'
- * school id, which is the registry's team id for a team of ours; null while the side is still to be decided.
+ * One side of a matchup on a MaxPreps tournament page (src/ingest/sources/maxpreps/tournament.ts). `teamId` is
+ * MaxPreps' school id, which is the registry's team id for a team of ours; null while the side is still to be decided.
  */
 export interface TournamentBracketSide {
   teamId: string | null;
@@ -137,23 +137,24 @@ export interface CcsPlayoffs {
    */
   bracketPublished: boolean;
   /**
-   * The per-division answer behind `bracketPublished`, by CCS division name (added 2026-10-29; absent in files
-   * written before and in a run that never read a recognised page with no previous value to carry).
+   * The per-division answer behind `bracketPublished`, by CCS division name: absent in a file written before
+   * 2026-10-29, and in a run that never read a recognised page and had no previous value to carry.
    */
   divisionsPublished?: Record<CcsDivisionName, boolean>;
   /** null until MaxPreps makes a tournament page for the season (soccer, 2026-11-06). */
   bracketUrl: string | null;
   /**
-   * The published brackets read whole from MaxPreps' tournament pages (src/ingest/pipeline/steps/brackets-step.ts), for a
-   * championship whose divisions this site does not name itself (CCS.ccsDivisions empty: volleyball's Open Division
-   * and Divisions 1-5): the CCS divisions in page order, then every CIF State division but a SoCal-only one.
-   * Carried from the previous snapshot, bracket by bracket, when a page was not read. Absent when none was ever read.
+   * The published brackets read whole from MaxPreps' tournament pages (src/ingest/pipeline/steps/brackets-step.ts), for
+   * a championship whose divisions this site does not name itself (CCS.ccsDivisions empty: volleyball's Open Division
+   * and Divisions 1-5): the CCS divisions in page order, then every CIF State division but a SoCal-only one. Carried
+   * from the previous snapshot, bracket by bracket, when a page was not read. Absent when none was ever read.
    */
   brackets?: TournamentBracket[];
   /**
-   * The CCS bracket games: src/domain/postseason/ccs-bracket-games.ts ccsBracketGames over `games` — every game tagged 'ccs' that is
-   * dated on or after the quarterfinals or that MaxPreps' feed marks published (`Game.bracket.published`), the
-   * same objects as in `games`. Empty until the bracket is published (the committed file of 2026-10-29).
+   * The CCS bracket games: src/domain/postseason/ccs-bracket-games.ts ccsBracketGames over `games` — every game tagged
+   * 'ccs' that is dated on or after the quarterfinals or that MaxPreps' feed marks published
+   * (`Game.bracket.published`), the same objects as in `games`. Empty until the bracket is published (the committed
+   * file of 2026-10-29).
    */
   games: Game[];
 }
@@ -194,8 +195,7 @@ export interface LadderRow {
 export interface PlayoffProjection {
   asOf: string;
   leagueId: LeagueId;
-  /** { auto: autoQualifiers[league], total: 16 } */
-  /** `total` is null where the CCS field size is unread (soccer). */
+  /** The league's automatic berths, and the size of the CCS field: null where it is unread (soccer). */
   berths: { auto: number; total: number | null };
   byDivision: Record<DivisionId, LadderRow[]>;
   /** SCVAL: 4 crossover pairings; BVAL: the play-in; PCAL: []. */
@@ -205,9 +205,7 @@ export interface PlayoffProjection {
 export type TournamentSlot =
   | { kind: 'seed'; seed: number; seat: CrossoverSeat }
   | { kind: 'winner-of'; gameId: TournamentGame['id']; label: string }
-  | { kind: 'rule'; text: string };
-
-    // e.g. 'Lowest-ranked remaining seed'
+  | { kind: 'rule'; text: string }; // e.g. 'Lowest-ranked remaining seed'
 
 export interface TournamentGame {
   id: 'play-in' | 'qf-1' | 'qf-2' | 'sf-1' | 'sf-2' | 'final';

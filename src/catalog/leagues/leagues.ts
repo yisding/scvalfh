@@ -4,8 +4,8 @@
  * teams in src/catalog/teams/teams.ts.
  *
  * Importing this module checks the whole table first (assertLeagues), so a config that contradicts itself fails the
- * build, the refresh and the tests alike. Everything that reads the leagues therefore imports them from here, never from
- * table.ts. How a league is named is league-names.ts; what its rules say, league-rules.ts.
+ * build, the refresh and the tests alike. Everything that reads the leagues therefore imports them from here, never
+ * from table.ts. How a league is named is league-names.ts; what its rules say, league-rules.ts.
  */
 
 import { ConfigError } from '../../core/config-error';

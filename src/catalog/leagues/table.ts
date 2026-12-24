@@ -3,7 +3,7 @@
  *
  * Internal to this folder: only src/catalog/leagues/leagues.ts and src/catalog/leagues/assert-leagues.ts import it.
  * Everyone else reads LEAGUES from leagues.ts, which checks the table before it hands it out
- * (tests/catalog/leagues/league-config-invariants.test.ts holds this).
+ * (tests/architecture/checked-tables.test.ts holds this).
  */
 
 import { BVAL } from './config/field-hockey/bval';
@@ -57,9 +57,9 @@ import { bySport } from '../sports/current';
  */
 export const LEAGUE_TABLE = bySport<readonly LeagueConfig[]>({
   'field-hockey': [SCVAL, BVAL, PCAL, MCAL, EAL, SUNSET, CITY, NORTH_COUNTY, METRO, INDEPENDENTS],
-  // The three high school builds below cover every league of the CCS, the San Francisco Section's AAA, and the CCS schools
-  // that play in no league: SCVAL's ratings count its games against all of them. Soccer's CCS independents are Oakwood
-  // and Luis Valdez, whose leagues field no girls soccer team for them.
+  // The three high school builds below cover every league of the CCS, the San Francisco Section's AAA, and the CCS
+  // schools that play in no league: SCVAL's ratings count its games against all of them. Soccer's CCS independents are
+  // Oakwood and Luis Valdez, whose leagues field no girls soccer team for them.
   soccer: [
     SCVAL_SOCCER, BVAL_SOCCER_LEAGUE, WCAL_SOCCER_LEAGUE, WBAL_SOCCER_LEAGUE, PAL_SOCCER_LEAGUE, SCCAL_SOCCER_LEAGUE,
     PCAL_SOCCER_LEAGUE, PSAL_SOCCER_LEAGUE, AAA_SOCCER_LEAGUE, CCS_INDEPENDENTS_SOCCER,

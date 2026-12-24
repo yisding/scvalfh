@@ -10,8 +10,8 @@
  * the name) is the file test's own.
  *
  * A team the source emptied or dropped keeps its last-read players (scripts/lib/club-rosters-carry.mjs), so a tie citing it is
- * backed; `findCarriedTies` names the current ones apart. Pure, and it writes no tie: a person moves it (README, "Club rosters
- * in the other sports"). Never imported by the site's build.
+ * backed; `findCarriedTies` names the current ones apart. Pure, and it writes no tie: a person moves it
+ * (docs/people/club-rosters.md, "Club rosters in the other sports"). Never imported by the site's build.
  */
 
 import {

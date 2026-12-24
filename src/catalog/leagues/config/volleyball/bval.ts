@@ -1,6 +1,6 @@
 /**
- * The Blossom Valley Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`).
- * Its teams are src/catalog/teams/registry/volleyball/bval.ts.
+ * The Blossom Valley Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=volleyball`). Its teams are src/catalog/teams/registry/volleyball/bval.ts.
  *
  * Sources, all read 2026-11-14:
  *  - The BVAL Girls Volleyball By-Laws, "Revised 8/4/26", linked from bval.org/constitution-bylaws/ (BYLAWS

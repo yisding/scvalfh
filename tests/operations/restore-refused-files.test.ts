@@ -1,7 +1,7 @@
 /**
- * scripts/refresh/restore-refused-files.sh, the Test step of the soccer, basketball and volleyball refreshes (which pass it tests/refresh,
- * the refresh gate): run in a scratch git repository with a stand-in `pnpm` on PATH whose tests fail while a named file
- * holds this run's content, so each case can say which file group the tests refuse.
+ * scripts/refresh/restore-refused-files.sh, the Test step of the soccer, basketball and volleyball refreshes (which
+ * pass it tests/refresh, the refresh gate): run in a scratch git repository with a stand-in `pnpm` on PATH whose tests
+ * fail while a named file holds this run's content, so each case can say which file group the tests refuse.
  */
 import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -22,9 +22,10 @@ afterAll(() => {
 
 /**
  * A stand-in pnpm. `exec vitest` of the gate fails while any file named in $BAD (space-separated) still says "new".
- * `build-players` (the registry rebuilt by scripts/refresh/refresh-player-registry.sh --sync) writes a data/players.json that
- * says which rosters and stats it was built over, and fails while a file named in $BAD_BUILD still says "new"; the
- * registry's own tests, which --sync runs on it, fail while a file named in $BAD_REGISTRY still does.
+ * `build-players` (the registry rebuilt by scripts/refresh/refresh-player-registry.sh --sync) writes a
+ * data/players.json that says which rosters and stats it was built over, and fails while a file named in $BAD_BUILD
+ * still says "new"; the registry's own tests, which --sync runs on it, fail while a file named in $BAD_REGISTRY still
+ * does.
  */
 const FAKE_PNPM = `#!/usr/bin/env bash
 echo "pnpm $*" >> "$CALLS"

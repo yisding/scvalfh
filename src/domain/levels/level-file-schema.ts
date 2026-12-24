@@ -1,7 +1,8 @@
 /**
  * The Zod contract for a level's games below varsity: data/<sport>/jv.json, every registry school's JV games (MaxPreps'
  * JV schedule feeds, plus the scored si.com JV finals that src/domain/levels/jv-merge.ts may supplement them with), and
- * data/<sport>/freshman.json, the same shape read from MaxPreps alone (src/domain/levels/freshman-file.ts adds its rules).
+ * data/<sport>/freshman.json, the same shape read from MaxPreps alone (src/domain/levels/freshman-file.ts adds its
+ * rules).
  *
  * Separate from src/store/levels/jv.ts (the read API, which imports the file) so scripts/refresh/fetch-jv.ts can
  * validate what it is about to write without importing what it is about to overwrite — the same
@@ -17,8 +18,8 @@
  *   1. exactly one team per registry team, in registry order, each with its registry id
  *   2. every game is a valid Game (the snapshot's own GameSchema: never 0-0 on a non-final, a final has two numbers), a
  *      MaxPreps contest (never `sblive:`), unique, with a registry side
- *   3. every si.com row is a scored final, unique by si.com game id, with at least one side whose si.com JV team id is a
- *      registry school's, and two different teams
+ *   3. every si.com row is a scored final, unique by si.com game id, with at least one side whose si.com JV team id is
+ *      a registry school's, and two different teams
  *   4. a team's status says what the run did for it, per source; counts are recomputed, never trusted
  *   5. stored games are unclassified (countsFor and postseason null): src/domain/levels/jv-standings.ts decides at load
  *      which JV table a game counts for, from its varsity counterpart
@@ -87,9 +88,9 @@ export const JvTeamSchema = z
      */
     stats: sourceState.optional(),
     /**
-     * The JV team's box scores (src/domain/players/player-stats-schema.ts BoxScoreSchema, the varsity game page's), one per
-     * MaxPreps JV final of the school's whose row in that table has a count above zero, read as the varsity ones are
-     * (src/ingest/team-files/box-scores.ts); absent when there are none.
+     * The JV team's box scores (src/domain/players/player-stats-schema.ts BoxScoreSchema, the varsity game page's), one
+     * per MaxPreps JV final of the school's whose row in that table has a count above zero, read as the varsity ones
+     * are (src/ingest/team-files/box-scores.ts); absent when there are none.
      */
     boxScores: z.array(BoxScoreSchema).optional(),
     /** Finals whose box score the latest read could not get and none is kept: their stats are unknown, not absent. */
@@ -102,7 +103,8 @@ export const JvTeamSchema = z
     (t) => !t.unreadBoxScores || t.unreadBoxScores.every((id) => !t.boxScores?.some((b) => b.contestId === id)),
     'a contest with a box score is not unread',
   )
-  // Every school MaxPreps carries has a JV feed; in a build MaxPreps does not carry (the VAL) it is unavailable for all.
+  // Every school MaxPreps carries has a JV feed; in a build MaxPreps does not carry (the VAL) it is unavailable for
+  // all.
   .refine((t) => (t.maxpreps.status === 'unavailable') === !HAS_MAXPREPS, 'MaxPreps is unavailable exactly in a build MaxPreps does not carry')
   .refine((t) => (t.sblive.status === 'unavailable') === (t.sbliveUrl === null), 'si.com is unavailable exactly when there is no JV page');
 

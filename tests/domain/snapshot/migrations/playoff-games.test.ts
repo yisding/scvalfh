@@ -28,8 +28,8 @@ function unversioned(file: object): Record<string, unknown> {
 // ---------------------------------------------------------------- "rules changed" (DESIGN §24.11)
 
 /**
- * The finished 2026 season as its last refresh wrote it (tests/support/helpers.ts FINAL_2026_SNAPSHOT): a frozen copy, so no
- * refresh of data/field-hockey/snapshot.json can change what these tests read.
+ * The finished 2026 season as its last refresh wrote it (tests/support/helpers.ts FINAL_2026_SNAPSHOT): a frozen copy,
+ * so no refresh of data/field-hockey/snapshot.json can change what these tests read.
  */
 const COMMITTED = final2026SnapshotRaw() as Snapshot;
 
@@ -54,7 +54,10 @@ describe('the "bracket games" upgrade (playoffs.games derived from the tags, 202
     };
   })();
 
-  /** That file with one Saint Francis (SCVAL) v Leigh (BVAL) quarterfinal added to `games` and nothing in `playoffs.games`. */
+  /**
+   * That file with one Saint Francis (SCVAL) v Leigh (BVAL) quarterfinal added to `games` and nothing in
+   * `playoffs.games`.
+   */
   function withQuarterfinal(): { stale: Snapshot; extra: Game } {
     const extra = game({ home: 'leigh', away: 'saint-francis', date: '2026-11-07', league: false, contestTypes: { home: 1, away: 1 } });
     expect(extra.postseason).toEqual({ kind: 'ccs', leagueId: null, via: 'ccs-window' });
@@ -110,7 +113,8 @@ describe('the "bracket games" upgrade (playoffs.games derived from the tags, 202
     const byId = new Map(COMMITTED.games.map((g) => [g.contestId, g]));
     for (const g of loaded.games) {
       const was = byId.get(g.contestId);
-      // A game an official source has and no feed lists (the fixture ledger’s listings, src/domain/corrections/) is not in the stored file.
+      // A game an official source has and no feed lists (the fixture ledger’s listings, src/domain/corrections/) is not
+      // in the stored file.
       if (!was) {
         expect(g.contestId, g.contestId).toMatch(/^official:/);
         continue;

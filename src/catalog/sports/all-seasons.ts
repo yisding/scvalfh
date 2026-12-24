@@ -5,9 +5,9 @@
  * after the season is computed from that here, so that changing the object is what rolls the name: the pipeline's
  * league schedule files (`officialSchedulePath`), the bracket files the pages import (`seasonFileNames`), and the
  * calendar year a parser adds to a date printed without one (`seasonStartYear`). A file a page imports is still a
- * static import with its name spelled out, because a bundler needs the literal: tests/architecture/season-names.test.ts fails
- * when one of those is not the name computed here, and docs/season-rollover.md is the procedure.
- * The NCVA event files are named after the season too, by src/domain/club-season/ncva-event-files.ts.
+ * static import with its name spelled out, because a bundler needs the literal: tests/architecture/season-names.test.ts
+ * fails when one of those is not the name computed here, and docs/season-rollover.md is the procedure. The NCVA event
+ * files are named after the season too, by src/domain/club-season/ncva-event-files.ts.
  *
  * It imports nothing but the sport definitions.
  */
@@ -28,7 +28,10 @@ export const SPORT_SEASONS: Readonly<Record<SportId, SportSeason>> = {
   'val-soccer': VAL_SOCCER_GIRLS_SEASON,
 };
 
-/** 2026 for '26-27': the calendar year the season's school year starts in. A winter season's later games are the year after. */
+/**
+ * 2026 for '26-27': the calendar year the season's school year starts in. A winter season's later games are the year
+ * after.
+ */
 export function seasonStartYear(sport: SportId): number {
   const { year } = SPORT_SEASONS[sport];
   const m = /^(\d{2})-(\d{2})$/.exec(year);
@@ -43,7 +46,10 @@ export function seasonSpan(sport: SportId): string {
   return `${seasonStartYear(sport)}-${SPORT_SEASONS[sport].year.slice(3)}`;
 }
 
-/** '2025-26': the finished season the sport's archive holds (src/store/history/history.ts), a school year before this one. */
+/**
+ * '2025-26': the finished season the sport's archive holds (src/store/history/history.ts), a school year before this
+ * one.
+ */
 export function archiveSeason(sport: SportId): string {
   const { archive } = SPORT_SEASONS[sport];
   const m = /^(\d{4})-(\d{2})$/.exec(archive);
@@ -63,9 +69,8 @@ export function officialSchedulePath(sport: SportId, league: string): string {
 }
 
 /**
- * The season-named files in data/<sport>/ that the pages read: the section bracket files
- * (src/store/postseason/) are the season's own, and the archive's two (src/store/history/history.ts) are the archived
- * season's. All four are imported.
+ * The season-named files in data/<sport>/ that the pages read: the section bracket files are the season's own, and the
+ * archive's two are the archived season's. All four are imported in src/store/bundled/.
  */
 export function seasonFileNames(sport: SportId): {
   readonly ccsBracket: string;

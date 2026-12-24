@@ -1,7 +1,7 @@
 /**
  * The refreshes of the three TourneyMachine events of field hockey's build: the National Hockey Festival, Shooting Star
- * and Winter Escape (update-data-<event>.yml). Each fires on the cron lines src/domain/tournaments/event-crons.ts derives
- * from the event's slots, works only on the event's own dates, and skips a refresh only when the version stamp
+ * and Winter Escape (update-data-<event>.yml). Each fires on the cron lines src/domain/tournaments/event-crons.ts
+ * derives from the event's slots, works only on the event's own dates, and skips a refresh only when the version stamp
  * TourneyMachine gives and the committed one were both read and are equal. The checks run their own shell here, with a
  * `date`, `curl`, `gh` and `pnpm` that print what a case needs (jq is the runner's own).
  *
@@ -271,7 +271,10 @@ describe.each(REFRESH_SUITES)('$label', (suite) => {
     const step = stepBody(yml, 'Schedule drift check');
     const lines = cronLines(CALLERS[suite.event]).map((cron) => `    - cron: '${cron}'`);
 
-    /** What the step prints beside a `pnpm` that prints `printed` (null: it fails). It runs in the repo, whose workflow it reads. */
+    /**
+     * What the step prints beside a `pnpm` that prints `printed` (null: it fails). It runs in the repo, whose workflow
+     * it reads.
+     */
     const runDrift = (printed: string[] | null): string =>
       runStep(step, { pnpm: printed === null ? 'exit 1' : `printf '%s\\n' ${printed.map((l) => `"${l}"`).join(' ')}` }).stdout;
 

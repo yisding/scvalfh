@@ -10,12 +10,13 @@
  *   pnpm moved-club-ties:volleyball --write          store the findings in the copy (`staleCitations`), then print the report
  *
  * Run `--write` after a fetch of the copy (the weekly workflow does, right after its fetch, and again after a rebase;
- * docs/people/club-rosters.md, "Club rosters in the other sports"), and for the pull-request skew (a tie merged after the weekly commit), never to
- * make a hand-edited tie pass: it prints each entry it newly stores, and `ci` fails a pull request that stores an entry for
- * a tie it adds or edits (scripts/checks/stale-citations-check.ts). tests/data/club-rosters-file.test.ts requires every problem `checkCitations` finds
- * to be named in `staleCitations`, so a copy fresh from the fetch, which writes no list, fails it until the list is written.
- * The list is written by this command and never by hand; it is left out when there are no findings. `--write` changes
- * nothing else in the file. Without it the command reads and reports only: a person moves the tie in clubs.json.
+ * docs/people/club-rosters.md, "Club rosters in the other sports"), and for the pull-request skew (a tie merged after
+ * the weekly commit), never to make a hand-edited tie pass: it prints each entry it newly stores, and `ci` fails a pull
+ * request that stores an entry for a tie it adds or edits (scripts/checks/stale-citations-check.ts).
+ * tests/data/club-rosters-file.test.ts requires every problem `checkCitations` (in moved-ties.ts) finds to be named in `staleCitations`,
+ * so a copy fresh from the fetch, which writes no list, fails it until the list is written. The list is written by this
+ * command and never by hand; it is left out when there are no findings. `--write` changes nothing else in the file.
+ * Without it the command reads and reports only: a person moves the tie in clubs.json.
  *
  * It checks the ties of the players on this season's rosters, the ones the pages show (`getClubsFile().affiliations` and
  * `jvAffiliations`), of any status; a tie whose player is on none is roster drift, which src/domain/players/roster-drift.ts

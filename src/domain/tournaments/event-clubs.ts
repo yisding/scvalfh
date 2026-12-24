@@ -1,6 +1,6 @@
 /**
- * The clubs at one tournament, from its teams' names: which club each team plays for, and what the pages say of the club
- * (DESIGN §35, §56). src/store/tournaments/live-event-files.ts resolves every event of the build once.
+ * The clubs at one tournament, from its teams' names: which club each team plays for, and what the pages say of the
+ * club (DESIGN §35, §56). src/store/tournaments/live-event-files.ts resolves every event of the build once.
  */
 
 import type { FestivalFile } from './event-file-schema';
@@ -13,11 +13,17 @@ export type FestivalClubsFile = EventClubs;
 
 export type FestivalCuratedClub = EventClub;
 
-/** A club at the festival: a curated one (the event's clubs in national-clubs.json) or one made from a team name no curated club matches. */
+/**
+ * A club at the festival: a curated one (the event's clubs in national-clubs.json) or one made from a team name no
+ * curated club matches.
+ */
 export interface FestivalClub {
   slug: string;
   name: string;
-  /** Where it is from: a town ('Fremont, Calif.'), several ('Denver and Boulder, Colo.'), a region ('South Jersey') or a state. */
+  /**
+   * Where it is from: a town ('Fremont, Calif.'), several ('Denver and Boulder, Colo.'), a region ('South Jersey') or a
+   * state.
+   */
   region: string | null;
   /** Its own website. */
   website: string | null;
@@ -44,11 +50,11 @@ export interface ResolvedFestivalClubs {
 }
 
 /**
- * Which club each team plays for (src/domain/tournaments/national-club-match.ts, DESIGN §56): the event's own tie of the team's name if
- * it has one (a club, or none), else the curated club with the longest `match` prefix its name starts with
- * (clubMatchText: lower case, leading age token removed), at a word boundary. A team neither ties gets an automatic
- * club named by automaticClubName ('AGH U16 2' → 'AGH'), shared by every such team of that name, whose slug takes
- * '-2' if a curated club already has it. Pure and deterministic.
+ * Which club each team plays for (src/domain/tournaments/national-club-match.ts, DESIGN §56): the event's own tie of
+ * the team's name if it has one (a club, or none), else the curated club with the longest `match` prefix its name
+ * starts with (clubMatchText: lower case, leading age token removed), at a word boundary. A team neither ties gets an
+ * automatic club named by automaticClubName ('AGH U16 2' → 'AGH'), shared by every such team of that name, whose slug
+ * takes '-2' if a curated club already has it. Pure and deterministic.
  */
 export function resolveFestivalClubs(festival: FestivalFile, clubs: FestivalClubsFile): ResolvedFestivalClubs {
   const tie = eventMatcher(clubs);

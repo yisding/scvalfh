@@ -1,7 +1,7 @@
 /**
  * Every sport's registry seeds, whatever the build's sport is: the source of src/catalog/schools/other-sport-slugs.ts
- * (scripts/season/build-other-sport-slugs.ts writes it, tests/scripts/other-sport-slugs.test.ts holds it to this) and of the tests
- * that compare registries across sports.
+ * (scripts/season/build-other-sport-slugs.ts writes it, tests/scripts/other-sport-slugs.test.ts holds it to this) and
+ * of the tests that compare registries across sports.
  *
  * No page imports this module: a build bundles what its pages import, and this would put all five sports'
  * registries in every sport's Worker (scripts/bundler/fold-by-sport.ts keeps each build's own registry to its sport).
@@ -66,10 +66,8 @@ export const SEEDS_BY_SPORT: Readonly<Record<SportId, readonly Seed[]>> = {
     ...METRO_SEEDS,
     ...INDEPENDENTS_SEEDS,
   ],
-  // Every league of each winter build (the PAL, the SCCAL, the PCAL and the PSAL since 2026-11-25 here, and the
-  // WCAL and the WBAL in basketball; the AAA, and in basketball the CCS independents, since 2026-12-07; all of them in
-  // volleyball since 2026-12-13; soccer's CCS independents since 2026-12-15), so a field hockey PCAL school links its
-  // soccer, basketball and volleyball pages.
+  // Every league of the other builds, so a field hockey school of any of them links its soccer, basketball and
+  // volleyball pages.
   soccer: [
     ...SCVAL_SOCCER_SEEDS, ...BVAL_SOCCER_SEEDS, ...WCAL_SOCCER_SEEDS, ...WBAL_SOCCER_SEEDS, ...PAL_SOCCER_SEEDS,
     ...SCCAL_SOCCER_SEEDS, ...PCAL_SOCCER_SEEDS, ...PSAL_SOCCER_SEEDS, ...AAA_SOCCER_SEEDS, ...CCS_INDEPENDENTS_SOCCER_SEEDS,

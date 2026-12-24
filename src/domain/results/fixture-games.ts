@@ -1,7 +1,6 @@
 /**
  * A league's own schedule is a source for a game: a fixture it publishes that no other source lists is still on the
- * site's schedule (owner decision, 2026-11-14: "if you have an official league source for a game, but it's not on
- * MaxPreps, still put it on the schedule"), as a San Diego playoff game only the Section's bracket sheet has is
+ * site's schedule, as a San Diego playoff game only the Section's bracket sheet has is
  * (src/ingest/crosscheck/sds-sheet-results.ts, `cifsds:` games), and as src/domain/levels/jv-official.ts lists a JV
  * game from the league's schedule.
  *
@@ -14,8 +13,8 @@
  * the game, which then matches the fixture. A fixture with a school outside the registry stays a fixture.
  *
  * Applied where the site reads the snapshot (src/store/season/snapshot.ts), not stored: the stored file keeps the
- * fixture in `officialFixtures`, which the pipeline's matcher and the si.com fill (D2 rule 2) read. Pure: no I/O, no
- * clock.
+ * fixture in `officialFixtures`, which the pipeline's matcher and the si.com fill (DATA-SOURCES §5.2, rule 2) read.
+ * Pure: no I/O, no clock.
  */
 
 import { byDateThenId } from '../games/game-order';
@@ -79,12 +78,12 @@ export function fixtureGame(fixture: OfficialFixture, today: string, fetchedAt: 
  * `games` with a game for every unmatched fixture that can be one (in `byDateThenId` order), and the fixtures that
  * cannot (`rest`). A fixture whose id a game already carries, or whose contest id is already taken, adds nothing.
  *
- * Each listed game gets its slug here (src/domain/games/game-slug.ts: its date and sides, which is its contest id without the
- * `official:` prefix), clear of the slugs `games` hold, so the site and the pipeline (src/ingest/pipeline/steps/assemble-step.ts
- * gameUrlsOf) name it alike without storing it. `/game/official-<date>-<away>-at-<home>`, its URL before slugs,
- * is redirected to that slug by proxy.ts. The pipeline keeps new stored games off it; only where a stored game
- * of the same day and pair already had the slug does the listed game take `-2`, and it was never at an
- * `official-` URL then.
+ * Each listed game gets its slug here (src/domain/games/game-slug.ts: its date and sides, which is its contest id
+ * without the `official:` prefix), clear of the slugs `games` hold, so the site and the pipeline
+ * (src/ingest/pipeline/steps/assemble-step.ts gameUrlsOf) name it alike without storing it.
+ * `/game/official-<date>-<away>-at-<home>`, its URL before slugs, is redirected to that slug by proxy.ts. The pipeline
+ * keeps new stored games off it; only where a stored game of the same day and pair already had the slug does the listed
+ * game take `-2`, and it was never at an `official-` URL then.
  */
 export function withFixtureGames(
   games: readonly Game[],

@@ -1,30 +1,13 @@
 /**
- * Classification: which division's table a game belongs to, decided ONCE (in the pipeline, and when
- * `loadSnapshot` reclassifies an older file) and persisted as `Game.countsFor` (DATA-SOURCES §3.1). Pure: no I/O, no clock.
+ * Classification: which division's table a game belongs to (`Game.countsFor`), and which postseason event it is part of
+ * (`Game.postseason`). Decided in one place, by the pipeline and by `loadSnapshot` when it reads an older file, and
+ * stored. Pure: no I/O, no clock.
  *
- * Membership of the same division (`Game.leagueDivision`) is always necessary, never sufficient:
- *  - SCVAL keeps its original contest-type evidence (`isLeague`) and excludes only CCS section games,
- *    so its tables stay byte-identical to the goldens;
- *  - the EAL and the Sunset publish no schedule, so they are classified by contest type too, and also
- *    exclude their own postseason (the EAL's Super Regional) and their `excludeContestTypes` rows;
- *  - BVAL, PCAL and MCAL count a game only when it matched a fixture of that division in the
- *    league's official schedule, and never a postseason game or a contestType 2/4 row;
- *  - the San Diego divisions ('membership', DATA-SOURCES §3.1) count every game between two members
- *    dated inside the division's leaguePlay, whatever MaxPreps' league flag says: division-mates
- *    play each other home and away on MaxPreps' schedules (a double round robin; on Mon Oct 5 Pacific
- *    every pair was listed twice except Bonita Vista and Helix, once), while MaxPreps flags as few as 0
- *    of Patrick Henry's 10 as league games;
- *  - the LA independents (Bonita, Chaminade, Glendora, Harvard-Westlake and Thousand Oaks,
- *    five schools in no field hockey league; DESIGN §24.10) are a 'membership' division too: every game
- *    between two of them inside the group's leaguePlay counts for its table, though MaxPreps flags only
- *    Bonita's two games with Chaminade.
- *
- * Two San Diego additions sit beside the rule (both pure, both in `classifyGames`):
- *  - a game MaxPreps flags as a league game between two DIVISIONS of one league whose divisions publish
- *    no schedule (Mission Bay's five games against City Eastern teams) counts in neither table and says
- *    why in `provenance.classificationNote`;
- *  - the Section's own playoffs (Nov 2-14) get one tag, 'section-playoffs', whether or not the two
- *    sides share a conference.
+ * Two members of one division (`Game.leagueDivision`) is always necessary and never sufficient. The rest of the test is
+ * the league's `rules.classification` (DATA-SOURCES §3.1 says why each league has the one it has):
+ *  - 'contest-type': MaxPreps' league flag decides;
+ *  - 'official-fixtures': a fixture of the league's own published schedule decides;
+ *  - 'membership': the dates decide, because MaxPreps flags only some of the division's league games.
  */
 
 import { CCS, ccsFirstDay } from '../../catalog/leagues/config/sections';
@@ -37,7 +20,10 @@ import type { Game, PostseasonTag } from '../../model/game';
 import type { Team } from '../../model/team';
 
 export interface ClassifyOptions {
-  /** Divisions whose official fixture file is missing/invalid this run: classified by contest-type, never by membership alone. */
+  /**
+   * Divisions whose official fixture file is missing/invalid this run: classified by contest-type, never by membership
+   * alone.
+   */
   degradedDivisions?: ReadonlySet<DivisionId>;
 }
 
@@ -102,61 +88,31 @@ function outsideTournamentPair(home: Team | undefined, away: Team | undefined, d
   return event;
 }
 
-/**
- * In order; first match wins:
- *  1. CONFIG PAIRING: game.dateKey inside the pairing's window (`PairingConfig.window`, else its `date`: SCVAL's
- *     four crossovers Oct 29-30, BVAL's play-in Oct 31), one side in each pairing division (any places), both
- *     sides in the pairing's league → { kind: pairing.tag, leagueId, via: 'config-pairing' }. Ahead of rule 2, so
- *     a crossover MaxPreps marks as a playoff (Valley Christian v Palo Alto, Oct 29) is still the crossover.
- *  1b. OUTSIDE TOURNAMENT: both sides teams of one section whose `outsideTournament` is set and both among its
- *     entrants, both in a 'no-postseason' league, game.dateKey inside its window (the Southern Section's Tournament of Champions, Oct
- *     22-29) → { kind: 'outside-tournament', leagueId: the shared league or null, via: 'outside-tournament-window' }.
- *     Ahead of rule 2 for the same reason: MaxPreps marks two of its rows as playoffs and the rest as non-league.
- *  1c. MAXPREPS BRACKET (added 2026-10-29): `game.bracket` is set (src/ingest/sources/maxpreps/games.ts: the row's tournamentId is a
- *     real GUID) and names the CCS championship — `bracket.tournamentId === CCS.tournament.id`, the exact test,
- *     or a `tournament` name containing "Central Coast Section", the fallback should MaxPreps re-create the
- *     tournament under a new id — and at least one side is a registry team, every registry side in a CCS league
- *     → { kind: 'ccs', leagueId: the shared league or null, via: 'maxpreps-bracket' }. The 2025 Los Gatos rows
- *     (tests/fixtures/maxpreps/postseason-2025/) are the evidence: every CCS round, quarterfinal to final, carried
- *     the championship's id, 'Division 1' and `bracketIsPublished true`, while every crossover row carries the
- *     all-zero id. After rule 1, so a crossover MaxPreps ever filed under the tournament stays the crossover.
- *  1d. MAXPREPS BRACKET, THE STATE CHAMPIONSHIPS: `game.bracket` is set, at least one side is a registry team, and
- *     its `tournament` name contains "CIF State" (the CIF State Girls Volleyball Championships, Nov 10-21, 2026) →
- *     { kind: 'other', leagueId: the shared league or null, via: 'maxpreps-bracket' }. Ahead of rules 2 and 2b,
- *     which would read a game between two CCS teams dated after the section's first round as a CCS game.
- *  2. contestType 4 on either row → { kind, leagueId: the shared league or null, via: 'contest-type-4' }, where kind
- *     is 'mcal-tournament' when both sides are in one league whose postseason.kind is 'league-tournament';
- *     'league-postseason' when it is 'unbracketed-tournament' (the EAL's Super Regional); else 'ccs' when at least
- *     one registry side is in a CCS league and no registry side is in a league of another section (a CCS game is
- *     between CCS teams) AND game.dateKey >= CCS.keyDates.quarterfinals — before Nov 7 MaxPreps' playoff flag on a
- *     CCS pair proves nothing (it typed the 2026 Valley Christian v Palo Alto crossover 4/4 and the other
- *     crossovers 5, 1 and 1; the 2025 SCVAL play-in was typed 1), so such a game falls through to the rules below
- *     (today: null); else 'other' (an MCAL or EAL team against a non-registry team or a team of another section
- *     or league, or no registry side at all).
- *     Before that: both sides teams of ONE section whose leagues' postseason.kind is 'section-playoffs' (the San
- *     Diego Section) → { kind: 'section-playoffs', leagueId: the shared league or null, via: 'contest-type-4' }.
- *  2b. both sides registry teams of leagues with `sectionId === 'ccs'` (any two CCS leagues: 2025's rounds included
- *     Mitty @ Leigh, Monterey @ Los Altos and Willow Glen @ Carmel, each across two leagues) and game.dateKey >=
- *     CCS.keyDates.quarterfinals → { kind: 'ccs', leagueId: the shared league or null, via: 'ccs-window' }.
- *  2c. both sides teams of one section whose leagues' postseason.kind is 'section-playoffs', game.dateKey >= both
- *     leagues' rules.postseasonFrom (Nov 2, the play-ins), and contestId in neither league's leagueGameOverrides →
- *     { kind: 'section-playoffs', leagueId: the shared league or null, via: 'section-postseason-window' }. Ahead of
- *     rule 3, so a San Diego playoff game between two teams of one conference is never 'league-postseason': the
- *     Section's playoffs are one tournament with one label (DATA-SOURCES §3.1).
- *  3. both sides members of one league L with rules.postseasonFrom, game.dateKey >= postseasonFrom, and
- *     contestId NOT in L.rules.leagueGameOverrides → { kind, leagueId: L, via: 'league-postseason-window' }, where
- *     kind is 'mcal-tournament' for a 'league-tournament' league and 'league-postseason' otherwise (the EAL).
- *  4. null.
- */
 /** MaxPreps' name for the state championships' brackets: '2026 CIF State Girls Volleyball Championships'. */
 export const CIF_STATE_RE = /\bCIF State\b/i;
 
+/**
+ * The postseason event a game belongs to, or null. In order, and the first match wins:
+ *
+ *   1.  a pairing the league's config names, inside its window                     its tag
+ *   1b. two entrants of the section's outside tournament, inside its window        'outside-tournament'
+ *   1c. MaxPreps' bracket fields name the CCS championship                         'ccs'
+ *   1d. MaxPreps' bracket fields name the state championships                      'other'
+ *   2.  MaxPreps types either row as a playoff (contestType 4)                     by the sides' leagues
+ *   2b. two CCS teams, from the first day of the CCS bracket                       'ccs'
+ *   2c. two teams of a section with its own playoffs, from their first day         'section-playoffs'
+ *   3.  two teams of one league, from the first day of its own postseason          'mcal-tournament' (MCAL),
+ *                                                                                  'league-postseason' (the EAL)
+ *
+ * The league's config goes ahead of MaxPreps' flag because the flag is unreliable for these games: it typed one 2026
+ * crossover 4 and the other three 5, 1 and 1, and the 2025 play-in 1.
+ */
 export function postseasonTag(game: Game): PostseasonTag | null {
   const home = teamOfSide(game.home);
   const away = teamOfSide(game.away);
   const league = sharedLeague(game);
 
-  // 1. a configured pairing (SCVAL crossover ×4, BVAL play-in)
+  // 1. SCVAL's four crossovers and BVAL's play-in: one side from each of the pairing's divisions, any places.
   if (league && home && away && league.postseason.kind === 'ccs-ladder') {
     for (const pairing of league.postseason.pairings) {
       if (!inPairingWindow(pairing, game.dateKey)) continue;
@@ -168,9 +124,8 @@ export function postseasonTag(game: Game): PostseasonTag | null {
     }
   }
 
-  // 1b. a section's outside tournament (the Southern Section's Tournament of Champions): both sides teams of the
-  //     section's no-postseason leagues, dated inside the event's window. Ahead of MaxPreps' flag, which marks
-  //     only some of the rows (Huntington Beach's) as playoffs and the rest as non-league.
+  // 1b. The Southern Section's Tournament of Champions. MaxPreps marks two of its rows as playoffs and the rest as
+  //     non-league.
   const outside = outsideTournamentPair(home, away, game.dateKey);
   if (outside) return { kind: 'outside-tournament', leagueId: league ? league.id : null, via: 'outside-tournament-window' };
 
@@ -183,8 +138,9 @@ export function postseasonTag(game: Game): PostseasonTag | null {
   // A build with no CCS block (the VAL: no league in a CIF section) has no CCS window and no CCS bracket.
   const inCcsWindow = CCS !== null && game.dateKey >= ccsFirstDay(CCS.keyDates);
 
-  // 1c. MaxPreps' own bracket fields name the CCS championship (the GUID is the exact test; the name is the
-  //     fallback for a re-created tournament). Ahead of the flag: the feed says which bracket, not just "playoff".
+  // 1c. The championship's GUID is the exact test, and its name the fallback should MaxPreps re-create it under a new
+  //     id. The 2025 Los Gatos rows are the evidence (tests/fixtures/maxpreps/postseason-2025/): every CCS round
+  //     carried the championship's id, and every crossover the all-zero one.
   const bracket = game.bracket;
   if (
     bracket &&
@@ -195,37 +151,36 @@ export function postseasonTag(game: Game): PostseasonTag | null {
     return { kind: 'ccs', leagueId: league ? league.id : null, via: 'maxpreps-bracket' };
   }
 
-  // 1d. MaxPreps' bracket fields name the state championships (the CIF State Girls Volleyball Championships, whose
-  //     regional rounds follow the section finals): a postseason game of no bracket this site draws. Ahead of the
-  //     flag and the CCS window, which would call a game between two CCS teams after the section's first round
-  //     a CCS game (Homestead v Milpitas, Nov 10, 2026, a state Division II regional).
+  // 1d. The state's regional rounds follow the section finals, and this site draws no bracket of them. The flag and
+  //     the CCS window below would call one between two CCS teams a CCS game (Homestead v Milpitas, Nov 10, 2026,
+  //     a state Division II regional).
   if (bracket && (home || away) && CIF_STATE_RE.test(bracket.tournament ?? '')) {
     return { kind: 'other', leagueId: league ? league.id : null, via: 'maxpreps-bracket' };
   }
 
   const sectionPlayoffs = sectionPlayoffsPair(home, away);
 
-  // 2. MaxPreps' own postseason flag on either row
+  // 2. MaxPreps' own playoff flag. 'other' is a team against a school outside the registry, or of another section.
   const types = game.contestTypes ?? { home: null, away: null };
   if (types.home === 4 || types.away === 4) {
     if (sectionPlayoffs) return { kind: 'section-playoffs', leagueId: league ? league.id : null, via: 'contest-type-4' };
     let kind: PostseasonTag['kind'] | null;
     if (league?.postseason.kind === 'league-tournament') kind = 'mcal-tournament';
     else if (league?.postseason.kind === 'unbracketed-tournament') kind = 'league-postseason';
-    // A CCS pair's playoff flag counts only from the quarterfinals (Nov 7): before that MaxPreps has typed
-    // crossovers 4 (Valley Christian v Palo Alto, 2026-10-29), so the flag alone is no CCS game. Fall through.
+    // Before the bracket opens the flag alone is no CCS game: MaxPreps typed a crossover 4 (Valley Christian v
+    // Palo Alto, 2026-10-29). Such a game falls through to the rules below.
     else if (ccsPair) kind = inCcsWindow ? 'ccs' : null;
     else kind = 'other';
     if (kind !== null) return { kind, leagueId: league ? league.id : null, via: 'contest-type-4' };
   }
 
-  // 2b. the CCS bracket window: two registry teams of CCS leagues, the same league or not (2025 had cross-league
-  //     rounds), dated on or after the quarterfinals.
+  // 2b. The same league or not: 2025 had Mitty at Leigh, Monterey at Los Altos and Willow Glen at Carmel.
   if (home && away && ccsPair && inCcsWindow) {
     return { kind: 'ccs', leagueId: league ? league.id : null, via: 'ccs-window' };
   }
 
-  // 2c. the section's own playoffs window (the San Diego Section from Nov 2), across conferences
+  // 2c. The San Diego Section's playoffs, across its conferences. Ahead of rule 3, so that a game between two teams
+  //     of one conference carries the same label as the rest of the tournament.
   if (sectionPlayoffs) {
     const from = [sectionPlayoffs.home.rules.postseasonFrom, sectionPlayoffs.away.rules.postseasonFrom];
     const overridden =
@@ -236,7 +191,7 @@ export function postseasonTag(game: Game): PostseasonTag | null {
     }
   }
 
-  // 3. a league's own postseason window (MCAL from Oct 23, EAL from Oct 30)
+  // 3. MCAL's tournament and the EAL's Super Regional.
   if (
     league &&
     league.rules.postseasonFrom !== null &&
@@ -252,19 +207,19 @@ export function postseasonTag(game: Game): PostseasonTag | null {
 
 /**
  * The division whose table this game belongs to, for ANY status. null unless leagueDivision !== null. Then by the
- * division's league rule:
- *  - 'membership' (the San Diego divisions and the LA independents):
+ * league's `rules.classification`:
+ *  - 'membership':
  *        null if game.postseason !== null
  *        null if the contest is in rules.nonLeagueGames (the Sunset pairs' earlier, non-league meetings)
  *        null if contestTypes.home or contestTypes.away ∈ rules.excludeContestTypes ([2, 4]: tournament and
- *          postseason rows)
+ *          postseason rows), unless rules.leagueGameOverrides names the contest
  *        null unless division.leaguePlay.first <= game.dateKey <= division.leaguePlay.last
  *        else leagueDivision — whatever MaxPreps' league flag (`isLeague`) says
- *  - 'contest-type' (SCVAL, EAL): null unless game.isLeague; null for a 'ccs' or 'league-postseason' tag; null if
- *        contestTypes.home or contestTypes.away ∈ rules.excludeContestTypes (SCVAL's is [2]: a game one row
- *        flags league and the other tournament does not count; SCVAL never gets a 'league-postseason' tag);
- *        else leagueDivision.
- *  - 'official-fixtures' (BVAL, PCAL, MCAL):
+ *  - 'contest-type' (SCVAL and the EAL, in field hockey): null unless game.isLeague; null for a 'ccs' or
+ *        'league-postseason' tag; null if contestTypes.home or contestTypes.away ∈ rules.excludeContestTypes (SCVAL's
+ *        is [2]: a game one row flags league and the other tournament does not count; SCVAL never gets a
+ *        'league-postseason' tag); else leagueDivision.
+ *  - 'official-fixtures':
  *        null if game.postseason !== null
  *        null if contestTypes.home or contestTypes.away ∈ rules.excludeContestTypes
  *        if leagueDivision ∈ opts.degradedDivisions: game.isLeague ? leagueDivision : null    (never membership alone)
@@ -333,7 +288,9 @@ export function crossDivisionNote(game: Game): string | null {
   return `MaxPreps marks this as a league game; it is between two divisions of the ${league.name}, so it counts in neither table.`;
 }
 
-/** The config's sentence for a game between two members that it names a non-league game (rules.nonLeagueGames), or null. */
+/**
+ * The config's sentence for a game between two members that it names a non-league game (rules.nonLeagueGames), or null.
+ */
 export function nonLeagueGameNote(game: Pick<Game, 'contestId' | 'leagueDivision'>): string | null {
   if (game.leagueDivision === null) return null;
   return leagueOfDivisionId(game.leagueDivision)?.rules.nonLeagueGames?.[game.contestId] ?? null;

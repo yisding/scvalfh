@@ -1,46 +1,15 @@
 /**
- * Player stats a coach wrote in MaxPreps' game note instead of the stats sheet (DATA-SOURCES §1.1k), for
- * every registry team.
+ * Player stats a coach wrote in MaxPreps' game note instead of the stats sheet (DATA-SOURCES §1.1k), for every registry
+ * team. MaxPreps' `contest.location` is a 50-character free-text note, and some coaches use it as a box score:
+ * Homestead's have read "goals scored A, B", "tied in OT 1:1  goal scored by A" and "A played 3Q had 7 saves".
+ * This module reads those notes on any team's finals and adds what they say to the MaxPreps numbers, so the team page
+ * and /leaders count them.
  *
- * MaxPreps' `contest.location` is a 50-character free-text note (src/ingest/sources/maxpreps/games.ts splitLocation),
- * and some coaches use it as a box score: Homestead's read "goals scored Gabby Molly, Emry Borges"
- * (Sep 30), "tied in OT 1:1  goal scored by Emery Borges" (Oct 5) and "Lacey played 3Q had 7
- * saves. Noa played last…" (Sep 28). This module reads those notes on any team's finals and adds
- * what they say to the MaxPreps numbers, so the team page and /leaders count them.
+ * It credits only what it is sure of, and every note it drops is a warning, never a guess. Three steps: `parseStatNote`
+ * reads the note's words, `resolveName` finds the player, `noteStatsFor` and `withNoteStats` apply the guards.
  *
- * What is read — goals, assists and saves, nothing else:
- *   - a list after a lead-in: "goal(s) scored (by) A, B", "goals by/from …", "goals: A (2), B",
- *     "scorers: …", "assists: …"; a goal may name its assist: "A from B", "A (assist B)";
- *   - a statement per comma-separated piece: "A scored", "A scored twice", "A scored 2 goals",
- *     "A 2 goals", "A had a goal", "A with two assists", "A hat trick", "hat trick for A";
- *   - saves: "<Name> … N saves" (the piece opens with the keeper's name) or "N saves by <Name>".
- * A count is a digit, a word up to five, "twice" or "hat trick" (3). A piece that mentions goals,
- * assists, saves or scoring but fits none of these is reported, never guessed at.
- *
- * Names (resolveName). A name is credited only when it resolves to exactly one player on exactly
- * one of the game's two rosters (data/field-hockey/rosters.json): the full name; a curated alias
- * (src/domain/names/name-aliases.ts); a full name whose first name is a common nickname of the roster's
- * ("Gabby" for Gabrielle), or either half one letter off ("Emery" for Emry, "Molly" for Moll), or
- * whose last name is the last word of a longer one; or a lone first or last name only one roster
- * player has. Anything else is left out and reported.
- *
- * Guards, each reported in `warnings` when it drops something:
- *   - only finals count, and never a forfeit;
- *   - a game's note cannot credit a team with more goals than it scored in that game;
- *   - a noted game whose goals, assists or saves the coach has ALSO entered on MaxPreps (the
- *     team's per-game totals, `gameTotals`, kept by scripts/refresh/fetch-player-stats.ts for every team
- *     a note credits: teamsCreditedByNotes) adds none of that stat: it is on the sheet already;
- *   - a noted game whose entries cannot be checked (the per-game read failed or does not list the
- *     game) adds nothing: unverified is not counted. A team with no MaxPreps stats at all (status
- *     'none') entered nothing, so its notes need no check;
- *   - the MaxPreps goals plus every noted goal cannot exceed the goals the team has scored in all
- *     its finals. If it would, no noted goal is added for that team.
- *
- * Points follow MaxPreps' rule, 2 per goal and 1 per assist (src/domain/players/player-stats-schema.ts), on teams
- * that track them.
- *
- * Pure: everything it reads is passed in, so scripts/refresh/fetch-player-stats.ts can use it without
- * loading the files it is about to write. src/store/players/player-stats.ts wires it to the committed data.
+ * Pure: everything it reads is passed in, so scripts/refresh/fetch-player-stats.ts can use it without loading the files
+ * it is about to write. src/store/players/player-stats.ts wires it to the committed data.
  */
 
 import { NAME_ALIASES, type NameAlias } from '../names/name-aliases';
@@ -105,7 +74,7 @@ const ASSIST_LEAD = /\bassists?\s+(?:by|from)\b\s*:?\s*|\bassists?\s*[:\-–]\s*
 /** Inside a scorer list: "A from B", "A (assist B)", "A, assisted by B". */
 const ASSIST_TAIL = /\s*\(?\s*(?:assisted\s+by|assist(?:\s+by)?|ast\.?|from)\s+([^)]+?)\s*\)?$/i;
 
-/** "Emry Borges (2)", "Emry Borges x2", "Emry Borges 2" → a count; else 1. null when not a name. */
+/** "A (2)", "A x2", "A 2" → a count; else 1. null when not a name. */
 function namedCount(piece: string): NotedName | null {
   const s = piece.trim().replace(/[.;!?…]+$/, '').trim();
   if (!s) return null;
@@ -128,11 +97,11 @@ const STATEMENTS: Array<{ re: RegExp; kind: NoteStatKind; name: number; count?: 
   { re: /^hat[\s-]?trick\s+(?:for|by)\s+(.+)$/i, kind: 'goals', name: 1, fixed: 3 },
   // "A 2 assists", "A had an assist", "A with two assists"
   { re: new RegExp(String.raw`^(.+?)\s+(?:had\s+|with\s+|added\s+|got\s+|[-–:]\s*)?${COUNT}\s+assists?$`, 'i'), kind: 'assists', name: 1, count: 2 },
-  // "7 saves by Lacey"
+  // "7 saves by A"
   { re: /^(\d+)\s+saves?\s+(?:by|for|from)\s+(.+)$/i, kind: 'saves', name: 2, count: 1 },
 ];
 
-/** The capitalized words a piece opens with: "Lacey" in "Lacey played 3Q had 7 saves". */
+/** The capitalized words a piece opens with: "Ann Lee" in "Ann Lee played 3Q had 7 saves". */
 const LEADING_NAME = /^([\p{Lu}][\p{L}'’-]*(?:\s+[\p{Lu}][\p{L}'’-]*){0,2})(?=\s|$)/u;
 const SAVES = /\b(\d+)\s+saves?\b/i;
 
@@ -182,7 +151,16 @@ function readPiece(piece: string, out: ParsedNote): boolean {
   return false;
 }
 
-/** Read the goals, assists and saves a game note states. Pure; knows nothing of rosters. */
+/**
+ * Read the goals, assists and saves a game note states. Pure; knows nothing of rosters. It reads:
+ *   - a list after a lead-in: "goal(s) scored (by) A, B", "goals by/from …", "goals: A (2), B", "scorers: …",
+ *     "assists: …"; a goal may name its assist: "A from B", "A (assist B)";
+ *   - a statement per comma-separated piece: "A scored", "A scored twice", "A scored 2 goals", "A 2 goals", "A had a
+ *     goal", "A with two assists", "A hat trick", "hat trick for A";
+ *   - saves: "A … N saves" (the piece opens with the keeper's name) or "N saves by A".
+ * A count is a digit, a word up to five, "twice" or "hat trick" (3). A piece that mentions goals, assists, saves or
+ * scoring but fits none of these is returned in `unread`.
+ */
 export function parseStatNote(note: string | null | undefined): ParsedNote {
   const out: ParsedNote = { goals: [], assists: [], saves: [], unread: [] };
   if (!note) return out;
@@ -231,8 +209,8 @@ export interface NoteRosterPlayer {
   careerUrl: string | null;
   fullName: string;
   /**
-   * The list of record's own spelling, where the roster shows the player's official name in its place
-   * ("Jing Yi Wang" for Jingyi Wang): a note may write either.
+   * The list of record's own spelling, where the roster shows the player's official name in its place: a note may write
+   * either.
    */
   listedAs?: string | null;
   firstName: string | null;
@@ -252,7 +230,7 @@ function norm(s: string): string {
     .toLowerCase();
 }
 
-/** At most one letter added, dropped or changed: "emery"/"emry", "molly"/"moll". */
+/** At most one letter added, dropped or changed: "sarah"/"sara". */
 function oneEditApart(a: string, b: string): boolean {
   if (a === b) return true;
   if (Math.abs(a.length - b.length) > 1) return false;
@@ -285,8 +263,10 @@ function lastMatch(written: string, roster: string): PartMatch {
 }
 
 /**
- * The one roster player a written name means, or null. See the module comment for the rules; a
- * rule that finds two players finds none.
+ * The one roster player a written name means, or null. In order: the full name; a curated alias
+ * (src/domain/names/name-aliases.ts); a full name whose first name is a common nickname of the roster's, or either half
+ * one letter off, or whose last name is the last word of a longer one; a lone first or last name only one roster player
+ * has. A rule that finds two players finds none.
  */
 export function resolveName(
   written: string,
@@ -388,7 +368,11 @@ export function teamsCreditedByNotes(sources: NoteSources): Set<TeamSlug> {
   return new Set([...sides].filter((slug) => noteStatsFor(slug, sources).credits.length > 0));
 }
 
-/** Every credit the notes on `slug`'s finals give its players. */
+/**
+ * Every credit the notes on `slug`'s finals give its players. A name is credited when it resolves on exactly one of the
+ * game's two rosters. Only finals count, never a forfeit, and a note cannot credit a team with more goals, or more
+ * assists, than the goals it scored in that game.
+ */
 export function noteStatsFor(slug: TeamSlug, sources: NoteSources): TeamNoteStats {
   const aliases = sources.aliases ?? NAME_ALIASES;
   const credits: NoteCredit[] = [];
@@ -526,7 +510,9 @@ function enteredFor(team: TeamPlayerStats, contestId: string): Record<NoteStatKi
 
 /**
  * Add `notes` to `team`'s MaxPreps numbers. Pure: neither argument is changed. A player the stats
- * sheet does not list gets a line of their own, with only the noted stats filled.
+ * sheet does not list gets a line of their own, with only the noted stats filled. Points follow MaxPreps' rule, 2 per
+ * goal and 1 per assist (./player-stats-schema.ts), on teams that track them. If the MaxPreps goals plus every noted
+ * goal would exceed the goals the team has scored in all its finals, no noted goal is added.
  */
 export function withNoteStats(team: TeamPlayerStats, notes: TeamNoteStats): NotedTeamPlayerStats {
   const warnings = [...team.warnings, ...notes.warnings];

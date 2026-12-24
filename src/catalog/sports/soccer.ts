@@ -1,9 +1,9 @@
 /**
  * Soccer, and the girls varsity 2026-27 season (src/catalog/sports/shape.ts): the second sport
- * (docs/MULTI-SPORT.md), chosen by `SCVAL_SPORT=soccer` (src/catalog/sports/current.ts). Values marked [V] were
+ * (docs/sports/soccer.md), chosen by `SCVAL_SPORT=soccer` (src/catalog/sports/current.ts). Values marked [V] were
  * read from a live response on 2026-11-06; each other value says where it comes from.
  *
- * An import-free leaf apart from types, so client modules may reach it through src/catalog/sports/current.
+ * It imports types alone.
  */
 
 import type { Sport, MaxprepsSportSeason } from './shape';

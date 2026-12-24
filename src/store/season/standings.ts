@@ -1,21 +1,17 @@
 /**
- * Each division's table, and what a row needs beside its record: games left, results a league has and the site lacks,
- * and who shares the top.
+ * Each division's table, and what a row needs beside its record: games left, and results a league has and the site
+ * lacks.
  */
 
 import { ALL_DIVISIONS, getDivision, leagueOfDivision } from '../../catalog/leagues/leagues';
-import { getTeamById, getTeamBySlug, resolveTeamRef } from '../../catalog/teams/teams';
+import { getTeamBySlug, resolveTeamRef } from '../../catalog/teams/teams';
 import { localDateKey } from '../../core/dates';
 import { sortStandings } from '../../domain/standings/engine';
 import { divisionGames } from '../../domain/standings/records';
 import type { MissingOfficialRow } from '../../domain/standings/missing';
 import { missingOfficialResults } from '../../domain/standings/missing';
-import { compareInOrder, levelInOrder, ordersByRecord } from '../../domain/standings/order';
 import type { DivisionId, TeamId, TeamSlug } from '../../model/ids';
-import type { SeasonPhase } from '../../model/season';
 import type { Standing } from '../../model/standings';
-import type { Team } from '../../model/team';
-import { getSeasonPhase } from './phase';
 import { snapshot, stored } from './snapshot';
 
 export function getStandings(division: DivisionId): Standing[] {
@@ -33,18 +29,11 @@ export function getStandingFor(ref: string): Standing | undefined {
   return team ? snapshot.standings.find((s) => s.teamId === team.id) : undefined;
 }
 
-/** max |gd| in a division — the GoalDiffBar domain, per division (DESIGN §5.6). */
-export function getGoalDiffDomain(division: DivisionId): number {
-  const values = getStandings(division).map((s) => Math.abs(s.computed.gd));
-  return Math.max(1, ...values);
-}
-
 export interface StandingContext {
   teamId: TeamId;
   /**
-   * division.gamesPerTeam. null where the league has no fixed schedule (the Sunset: its ten teams meet 0, 1
-   * or 2 times, and a Sunset game is one MaxPreps marks as a league game), so no reader may print "of N",
-   * LEFT or MAX for it (DESIGN §24.5).
+   * division.gamesPerTeam. null where the league publishes no schedule that fixes the number (the Sunset,
+   * DATA-SOURCES §2), so no reader may print "of N", LEFT or MAX for it.
    */
   scheduled: number | null;
   /** computed.gp */
@@ -93,40 +82,7 @@ export function getStandingContext(division: DivisionId, asOf?: string): Readonl
   return out;
 }
 
-export interface CoLeaders {
-  /** ≥2 teams with gp > 0 level on the top points. */
-  teams: Team[];
-  /** league regular phase is over AND no missingPast in the division ⇒ use rules.coChampionsLabel */
-  final: boolean;
-  /** final ? rules.coChampionsLabel : 'Level on points at the top' */
-  label: string;
-}
-
-const PRE_FINAL_PHASES: ReadonlySet<SeasonPhase> = new Set<SeasonPhase>(['preseason', 'regular']);
-
-export function getCoLeaders(division: DivisionId, asOf?: string): CoLeaders | null {
-  const rows = getStandings(division).filter((s) => s.hasReportedResults);
-  if (rows.length < 2) return null;
-  const league = leagueOfDivision(division);
-  // Level in the table's own order: points, or the league record where that orders it (src/domain/standings/order.ts).
-  const best = [...rows].sort((a, b) => compareInOrder(league.rules, a.computed, b.computed))[0];
-  const level = rows.filter((s) => levelInOrder(league.rules, s.computed, best.computed));
-  if (level.length < 2) return null;
-  const final =
-    !PRE_FINAL_PHASES.has(getSeasonPhase(league.id, asOf)) &&
-    missingRows(division, asOf).every((r) => r.kind !== 'missing');
-  return {
-    teams: level.map((s) => getTeamById(s.teamId)).filter((t): t is Team => t !== undefined),
-    final,
-    label: final
-      ? league.rules.coChampionsLabel
-      : ordersByRecord(league.rules)
-        ? 'Level at the top'
-        : 'Level on points at the top',
-  };
-}
-
-/** missingOfficialResults() rows (§5.2), enriched for the UI. */
+/** missingOfficialResults() rows (src/domain/standings/missing.ts), enriched for the pages. */
 export interface MissingOfficialResult extends MissingOfficialRow {
   /** si.com's score from the cross-check when D2 did NOT publish it, with the SbliveOnlyRow note saying why. */
   sblive: { home: number; away: number; note: string } | null;
@@ -156,14 +112,12 @@ export function getMissingOfficialResults(division: DivisionId, asOf?: string): 
 
 /**
  * Spread of games played across EVERY member of a division (uneven-GP footnote when max − min ≥ 2;
- * src/site/features/standings/page-footnotes.ts unevenGamesSentence words it). `scheduled` is null for a league with no fixed schedule
- * (the Sunset), whose sentence then has no "of N".
+ * src/site/features/standings/page-footnotes.ts unevenGamesSentence words it). `scheduled` is null for a league with no
+ * fixed schedule (the Sunset), whose sentence then has no "of N".
  *
- * A member with no counted game is in the spread at 0. The sentence says "Teams have played between {min}
- * and {max}", and the table it sits under lists that member with GP 0: leaving it out printed "between 1 and
- * 5" over a Sunset table whose Newport Harbor row reads 0 (its four finals against Sunset teams, Aug 26 –
- * Sep 30, are none of them marked league games). hasReportedResults is exactly gp > 0 (src/domain/standings/engine.ts),
- * so the old filter only ever dropped zeros.
+ * A member with no counted game is in the spread at 0: the sentence says "Teams have played between {min} and {max}",
+ * and the table it sits under lists that member with GP 0 (Newport Harbor in the 2026 Sunset table, whose finals
+ * against Sunset teams are none of them marked league games).
  */
 export function getGamesPlayedSpread(division: DivisionId): { min: number; max: number; scheduled: number | null } {
   const gps = getStandings(division).map((s) => s.computed.gp);

@@ -159,7 +159,8 @@ function leagueSchema(leagueId: LeagueId) {
           extraction: z.string(),
           /**
            * What the page says of JV, one sentence a reader is given: the sheets differ (field hockey's and girls
-           * soccer's rank too few JV teams to publish a table; boys basketball's and girls volleyball's rank every one).
+           * soccer's rank too few JV teams to publish a table; boys basketball's and girls volleyball's rank every
+           * one).
            */
           jvNote: z.string().min(20),
           notes: z.array(z.string()),

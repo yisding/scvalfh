@@ -1,10 +1,10 @@
 /**
  * The contract of data/<sport>/jv-rosters-school-sites.json and freshman-rosters-school-sites.json: the JV and freshman
- * lists the schools' own athletics sites (or the page a school links as its roster) publish for this season, transcribed
- * by hand with the date each was read and the evidence for its season. `pnpm build-players` reads the file into the registry and the published rosters
- * (data/<sport>/team-rosters.json); the site reads those, never this file (src/store/levels/jv-rosters.ts). The build reads
- * each entry as a school list, the same shape and rules as a school's varsity list in rosters-enrichment.json
- * (src/ingest/player-registry/school-lists.ts).
+ * lists the schools' own athletics sites (or the page a school links as its roster) publish for this season,
+ * transcribed by hand with the date each was read and the evidence for its season. `pnpm build-players` reads the file
+ * into the registry and the published rosters (data/<sport>/team-rosters.json); the site reads those, never this file
+ * (src/store/levels/jv-rosters.ts). The build reads each entry as a school list, the same shape and rules as a school's
+ * varsity list in rosters-enrichment.json (src/ingest/player-registry/school-lists.ts).
  */
 
 import { z } from 'zod';
@@ -16,7 +16,10 @@ import { getTeamBySlug } from '../../catalog/teams/teams';
 
 export const JvSiteRosterPlayerSchema = z
   .object({
-    /** As the school's page prints it, re-cased as MaxPreps rows are ("zoe ruelas" → "Zoe Ruelas") when the file is built. */
+    /**
+     * As the school's page prints it, re-cased as MaxPreps rows are ("zoe ruelas" → "Zoe Ruelas") when the file is
+     * built.
+     */
     name: z.string().min(1),
     /** A string on purpose, as on the varsity roster. null when the page gives none. */
     jersey: z.string().min(1).nullable(),

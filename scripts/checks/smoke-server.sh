@@ -69,7 +69,8 @@ from_build() {
 # page PATH — a prerendered page, with real content of its own: a <main>, exactly one <h1>, and the
 # canonical URL of PATH (so a 200 carrying an empty shell or another route's HTML fails).
 # One page is canonically another: the page / renders has an address of its own, and its canonical URL there is
-# the bare origin (src/catalog/sports/home.ts HOME_PAGE_PATH, read into $home_page with the facts below, before any page() call):
+# the bare origin (src/catalog/sports/home.ts HOME_PAGE_PATH, read into $home_page with the facts below, before any
+# page() call):
 # /schedule, the same score day as / since the 2026-11-12 refresh (src/site/features/schedule/ScoreDay.tsx), or
 # /club-season in a build whose home is the club season (DESIGN §40), where /schedule is canonically itself.
 page() {
@@ -150,7 +151,8 @@ league_ids=$(sed -n 3p <<< "$facts")
 aliases=$(sed -n '4,$p' <<< "$facts")
 sport=${SCVAL_SPORT:-field-hockey}
 # The NCVA league's pages (DESIGN §41), from the event files as the build read them: counts, samples, former slugs
-# and the addresses that must 404 (scripts/checks/lib/club-season-samples.ts; counts 0 0 0 outside the volleyball build).
+# and the addresses that must 404 (scripts/checks/lib/club-season-samples.ts; counts 0 0 0 outside the volleyball
+# build).
 league=$(node_modules/.bin/tsx scripts/checks/lib/club-season-samples.ts)
 read -r _ n_league_ages n_league_rounds n_league_teams n_league_days <<< "$(grep '^counts ' <<< "$league")"
 
@@ -177,9 +179,9 @@ fi
 for path in $named; do
   grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
 done
-# The tournaments' pages (DESIGN §57, §58), in the build that has them: the index, the first live edition's hub, schedule
-# and club index, an NITQ site's hub once one is posted, and archived editions and divisions of both folders (a past
-# edition, the festival's under its URL series, and a ranking-only one); none in any other build.
+# The tournaments' pages (DESIGN §57, §58), in the build that has them: the index, the first live edition's hub,
+# schedule and club index, an NITQ site's hub once one is posted, and archived editions and divisions of both folders (a
+# past edition, the festival's under its URL series, and a ranking-only one); none in any other build.
 if [ "$n_tournament_pages" != 0 ]; then
   for path in /tournaments "$live_edition" "$live_edition/schedule" "$live_edition/clubs" /tournaments/nitq/2026-27 \
     /tournaments/sunshine-showcase/2027 /tournaments/cal-cup /tournaments/cal-cup/2026 /tournaments/cal-cup/2026/u14-girls \
@@ -209,14 +211,15 @@ for family in "game:$n_games" "scores:$n_dates" "teams:$n_teams" "standings:$n_l
 done
 # The tournaments' pages (DESIGN §57, §58), all under /tournaments: exactly the registry's and the files' count.
 n=$(grep -cE '^/tournaments(/|$)' <<< "$paths" || true)
-[ "$n" = "$n_tournament_pages" ] || fail /sitemap.xml "lists $n /tournaments pages, expected $n_tournament_pages (from lib/tournaments, the events' files and the archive's)"
+[ "$n" = "$n_tournament_pages" ] || fail /sitemap.xml "lists $n /tournaments pages, expected $n_tournament_pages (scripts/checks/lib/smoke-facts.ts)"
 families+=" $n /tournaments/"
 # ---- national clubs (DESIGN §59): the index and one page per registry club with a tied team, exactly the count
-# src/store/tournaments/national-club-directory.ts gives from the events' files and the archive; none in a build without them.
+# src/store/tournaments/national-club-directory.ts gives from the events' files and the archive; none in a build without
+# them.
 if [ "$n_national" != 0 ]; then
   grep -qxF /national-clubs <<< "$paths" || fail /sitemap.xml "does not list /national-clubs"
   n=$(grep -cE '^/national-clubs/[^/]+$' <<< "$paths" || true)
-  [ "$n" = "$n_national" ] || fail /sitemap.xml "lists $n /national-clubs/ pages, expected $n_national (from lib/national-clubs)"
+  [ "$n" = "$n_national" ] || fail /sitemap.xml "lists $n /national-clubs/ pages, expected $n_national (scripts/checks/lib/smoke-facts.ts)"
   families+=" $n /national-clubs/"
   national_404='/national-clubs/nope'
 elif grep -qE '^/national-clubs(/|$)' <<< "$paths"; then
@@ -226,7 +229,8 @@ else
 fi
 # ---- end national clubs
 # The NCVA league's families (DESIGN §41), nested below /club-season and /clubs/<club>: exact counts, none elsewhere.
-# `day` is no event's key (src/domain/club-season/ncva-events.ts), so the days' pages are counted apart and left out of the age groups'.
+# `day` is no event's key (src/domain/club-season/ncva-events.ts), so the days' pages are counted apart and left out of
+# the age groups'.
 for family in "club-season/[^/]+/[^/]+/[^/]+:$n_league_ages:age group" "club-season/[^/]+/[^/]+/[^/]+/[^/]+:$n_league_rounds:round" \
   "club-season/[^/]+/day/[^/]+:$n_league_days:day page" "clubs/[^/]+/[^/]+/[^/]+:$n_league_teams:club team season"; do
   IFS=: read -r pattern want what <<< "$family"
@@ -244,10 +248,10 @@ echo "200 every page in /sitemap.xml ($(grep -c . <<< "$paths"):$families)"
 # Old game URLs (DESIGN §15.2): every segment a game was published at before (a slug it had; its contest id, the
 # URL before slugs: /game/<MaxPreps GUID>, /game/sblive-<n>, /game/cifsds-<a>-at-<b>, /game/official-<date>-<a>-at-<b>)
 # is a permanent redirect to the game's slug, and its OG image to that page's (next.config.ts redirects() for a
-# slug, proxy.ts for an id; src/store/redirects/games.ts). The slug is a page the sitemap lists, so it was fetched above.
-# One hop, or two in the one case src/store/redirects/games.ts legacyGameTarget describes: an `official-` id whose first
-# answer is that segment without its prefix, itself an alias of the same game (a game at a neutral site). That
-# alias has its own row here, which must go straight to the slug, so no chain is longer and none can loop.
+# slug, proxy.ts for an id; src/store/redirects/games.ts). The slug is a page the sitemap lists, so it was fetched
+# above. One hop, or two in the one case src/store/redirects/games.ts legacyGameTarget describes: an `official-` id
+# whose first answer is that segment without its prefix, itself an alias of the same game (a game at a neutral site).
+# That alias has its own row here, which must go straight to the slug, so no chain is longer and none can loop.
 # redirect FROM TO — /game/FROM and its OG image answer a 308 to the game's slug TO (or its one allowed second hop).
 redirect() {
   local from=$1 to=$2 suffix hop ok
@@ -279,8 +283,8 @@ else
   expect /draft/awards 404 '' ''
 fi
 
-# The tournaments' short and old addresses (src/domain/tournaments/redirects.ts, DESIGN §57.3, §58.5), in field hockey's build
-# alone: a series' short address is a 307 to its current edition, an old deep link a 308 to the same page under
+# The tournaments' short and old addresses (src/domain/tournaments/redirects.ts, DESIGN §57.3, §58.5), in field hockey's
+# build alone: a series' short address is a 307 to its current edition, an old deep link a 308 to the same page under
 # /tournaments, Brighton's single-site address of Dec 18-20 a 308 straight to Brighton's page now, and the archive's
 # /club-results addresses 308s to the index and the edition's pages (the festival's under its URL series). In the
 # others, the 404 any unknown path is.
@@ -335,7 +339,7 @@ expect /standings/bval 200 text/html "$public"
 from_build /standings/bval
 for id in mt-hamilton santa-teresa; do grep -qF "id=\"$id\"" "$tmp/b" || fail /standings/bval "no id=\"$id\""; done
 expect /playoffs 200 text/html "$public"
-# The SoCal cards (DESIGN §24.3): the Sunset's 'no-postseason' card, the three San Diego
+# The SoCal cards (DESIGN §24.4): the Sunset's 'no-postseason' card, the three San Diego
 # leagues' 'section-playoffs' cards and the Southern Section independents' 'no-postseason' card
 # (DESIGN §24.9), which the nav's /playoffs#<id> targets resolve to.
 for id in scval bval pcal eal key-dates sunset city north-county metro independents; do
@@ -378,8 +382,8 @@ png /standings/opengraph-image 1200 630
 # The same images for a request vinext answers past its shared cache: an RSC request with an interception context it
 # cannot verify (server/app-rsc-handler.js reads the header only with `RSC: 1`), which anyone can send. vinext first
 # redirects it to the URL with its `_rsc` hash, then answers that privately. The Worker cannot draw an image
-# (scripts/bundler/worker-prerender-only.ts), so each must still be the build's: /icon-192 and /icon-512, Route Handlers,
-# rely on patches/vinext@1.4.5.patch (server/app-route-handler-dispatch.js) for that. vinext's routing only.
+# (scripts/bundler/worker-prerender-only.ts), so each must still be the build's: /icon-192 and /icon-512, Route
+# Handlers, rely on patches/vinext@1.4.5.patch (server/app-route-handler-dispatch.js) for that. vinext's routing only.
 if [ "$target" != next ]; then
   for spec in '/icon 32 32' '/icon-192 192 192' '/icon-512 512 512' '/opengraph-image 1200 630'; do
     read -r img w h <<< "$spec"
@@ -413,8 +417,8 @@ grep -qxF 'User-Agent: *' "$tmp/b" || grep -qxF 'User-agent: *' "$tmp/b" || fail
 grep -qxF 'Allow: /' "$tmp/b" || fail /robots.txt "no 'Allow: /' line"
 
 # A page's RSC payload, what vinext's client router fetches on navigation, comes from the build with the page's cache
-# rule. vinext asks for it as Next does, at the page's URL with `RSC: 1` and a `_rsc` hash of the router-state headers; a
-# request without the hash is a 307 to the URL that has it, which is how the script learns that URL. Next's own flight
+# rule. vinext asks for it as Next does, at the page's URL with `RSC: 1` and a `_rsc` hash of the router-state headers;
+# a request without the hash is a 307 to the URL that has it, which is how the script learns that URL. Next's own flight
 # requests are not made here.
 if [ "$target" != next ]; then
   expect /standings 307 '' '' -H 'RSC: 1'
@@ -474,7 +478,7 @@ done
 # An OG card for an unknown param is notFound() in the metadata route: an empty 404 that keeps the
 # headers() cache rule, as `next start` sends it (Next gives only page 404s the no-store header).
 # The 404 is as stable as any 200 here, both changing only with a new snapshot and deploy.
-# The three new families validate their param before any accessor (DESIGN §15.2): /playoffs/scval,
+# The standings, schedule and playoffs cards check their param before any accessor (DESIGN §15.2): /playoffs/scval,
 # /playoffs/eal, /playoffs/sunset and /playoffs/city are real leagues but not tournament leagues
 # (the EAL's Super Regional has no bracket, the Southern Section holds no playoffs, the San Diego
 # Section publishes its own), so their cards must 404 too.

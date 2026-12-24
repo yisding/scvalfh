@@ -1,7 +1,8 @@
 /**
- * One school, written down once (src/catalog/schools/table/): what is the school's whatever sport it plays. Every sport's
- * registry (src/catalog/teams/registry/) lists its teams as short entries that name a school here by slug, and
- * src/catalog/teams/registry/seed.ts `teamSeeds` puts the two together, so a school in four sports is one record and four lines.
+ * One school, written down once (src/catalog/schools/table/): what is the school's whatever sport it plays. Every
+ * sport's registry (src/catalog/teams/registry/) lists its teams as short entries that name a school here by slug, and
+ * src/catalog/teams/registry/seed.ts `teamSeeds` puts the two together, so a school in four sports is one record and
+ * four lines.
  *
  * A registry file's header says where its league's values were read (MaxPreps' standings and team-context payloads,
  * si.com's pages), field by field.
@@ -46,7 +47,10 @@ export interface School {
   /** hex without '#', from the standings payload's schoolColor1 / schoolColor2. */
   colors: [string, string];
   colorSource: Team['colors']['source'];
-  /** The school's root on MaxPreps, `/ca/<city>/<school>/`; each sport's page is under it. Null where MaxPreps has no such school. */
+  /**
+   * The school's root on MaxPreps, `/ca/<city>/<school>/`; each sport's page is under it. Null where MaxPreps has no
+   * such school.
+   */
   maxprepsPath: string | null;
   /**
    * numeric si.com SCHOOL id from a logo URL `/uploads/production/school/{id}/`, or the page props' school.id where

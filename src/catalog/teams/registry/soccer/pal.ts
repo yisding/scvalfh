@@ -1,6 +1,6 @@
 /**
- * The sixteen PAL girls soccer seeds, 2026-27 (the soccer build's registry: src/catalog/teams/teams.ts, `SCVAL_SPORT=soccer`).
- * Added with the SCCAL at the owner's request (2026-11-21).
+ * The sixteen PAL girls soccer seeds, 2026-27 (the soccer build's registry: src/catalog/teams/teams.ts,
+ * `SCVAL_SPORT=soccer`).
  *
  * Division membership is the PAL's own: "Peninsula Athletic League Girls Soccer 2027", the Bay and Ocean schedules
  * linked from pal.smcoe.org/current/schedules (read 2026-11-21; src/catalog/leagues/config/soccer/pal.ts names them):
@@ -16,10 +16,10 @@
  * the PAL girls soccer standings, and `maxprepsPath` that row's `teamCanonicalUrl` (all read 2026-11-21).
  * src/catalog/teams/registry/basketball/pal.ts takes each school's seed from here.
  *
- * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com girls soccer games page
- * (si.com/high-school/stats/california/girls-soccer/teams/<id>-<slug>/games, 2026-11-21: name, mascot, Varsity, the school id
- * in `team.school`), found through si.com's league standings pages or the league's other teams' games pages; never guessed.
- * No VNN site ids (the school calendars are read for field hockey only).
+ * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com girls soccer games
+ * page (si.com/high-school/stats/california/girls-soccer/teams/<id>-<slug>/games, 2026-11-21: name, mascot, Varsity,
+ * the school id in `team.school`), found through si.com's league standings pages or the league's other teams' games
+ * pages; never guessed. No VNN site ids (the school calendars are read for field hockey only).
  */
 
 import { teamSeeds, type Seed } from '../seed';

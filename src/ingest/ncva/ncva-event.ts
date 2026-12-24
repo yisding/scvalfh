@@ -1,10 +1,11 @@
 /**
- * From a whole read of one NCVA event to its file (src/domain/club-season/ncva-event-schema.ts), and the decision whether to write it: the
- * pure half of scripts/refresh/fetch-ncva.ts, exercised offline by tests/scripts/fetch-ncva.test.ts on canned answers.
+ * From a whole read of one NCVA event to its file (src/domain/club-season/ncva-event-schema.ts), and the decision
+ * whether to write it: the pure half of scripts/refresh/fetch-ncva.ts, exercised offline by
+ * tests/scripts/fetch-ncva.test.ts on canned answers.
  *
- * - `assembleEventFile`: the read normalized (src/ingest/sources/tm2sign/normalize.ts `normalize`), cut to the kept age groups, the
- *   team rows joined into teams (below), each team's club joined to its record through `clubSlugs`, the results of
- *   a round or an event whose public flag is off left out, and a report of what a person should look at.
+ * - `assembleEventFile`: the read normalized (src/ingest/sources/tm2sign/normalize.ts `normalize`), cut to the kept age
+ *   groups, the team rows joined into teams (below), each team's club joined to its record through `clubSlugs`, the
+ *   results of a round or an event whose public flag is off left out, and a report of what a person should look at.
  * - `rejoinClubs`: a committed file's club slugs rewritten from the current `clubSlugs`, nothing read.
  * - `decideWrite`: whether a file replaces the committed one: never before the event's flag has first been on, never
  *   when it would drop a scored match the committed file holds (unless a flag turned off explains it, or a person
@@ -12,7 +13,7 @@
  *   live season loses (`lossAllowance`), and only when a shown fact changed (the content key, everything but the
  *   read's time).
  *
- * Teams (DATA-SOURCES §1.18, "What identifies a team"; the coordinator's count of 2026-12-12 on event 2136): a
+ * Teams (DATA-SOURCES §1.18, "What identifies a team"; counted on event 2136, 2026-12-12): a
  * team is its USAV code within the event, every row of the code on it, with one exception. Two rows of one code in
  * one age group are two teams only when both carry a `club_team_id` and the two differ (TuoCo Elite 13/14 and 14s,
  * `G14TUCVBNC`); then every row of the code is a team of its own, by row id, as a row with no code is. Otherwise
@@ -23,7 +24,7 @@
  * matches name. `club_team_id` is read here (`teamClubSlots`) and never written. A code that splits into teams by
  * row after the committed file had it as one team gives its old slug to neither (`contestedFormerSlugs`).
  *
- * Build-only (scripts/ is outside the build).
+ * Build-only: nothing under app/ or src/site/ may import it.
  */
 
 import {
@@ -377,7 +378,7 @@ export function withholdResults(file: NcvaEventFile): { file: NcvaEventFile; lef
 }
 
 /**
- * The withdrawal alone (item 8's second review): the committed file with only the flags that turned off in `next`
+ * The withdrawal alone: the committed file with only the flags that turned off in `next`
  * turned off, and `withholdResults` applied, so the results and standings those flags now withhold leave it and nothing
  * else changes: no new score, team, row or club of `next` rides along. A flag that turned ON in `next` stays off here
  * (publishing what it covers waits for the gate, with the rest of the read), and a round `next` no longer lists keeps

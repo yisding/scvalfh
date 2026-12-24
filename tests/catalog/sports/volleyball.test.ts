@@ -1,10 +1,10 @@
 /**
- * The volleyball build (SCVAL_SPORT=volleyball; docs/MULTI-SPORT.md): its sport, its leagues and registry, its CCS
- * block, its official schedules, last season's archive, its tiebreak stages and its stat line, read through the same
- * modules a volleyball build loads. Like tests/ingest/official/basketball.test.ts, this file sets the switch before importing
- * anything that reads it; vitest runs each test file in its own module graph, so field hockey's tests never see it.
- * Nothing here reads a file a refresh writes: what the committed data must hold is tests/refresh/live-data.test.ts's,
- * and the pages the build has are tests/store/clubs/sport-pages.test.ts's.
+ * The volleyball build (SCVAL_SPORT=volleyball; docs/sports/volleyball.md): its sport, its leagues and registry, its
+ * CCS block, its official schedules, last season's archive, its tiebreak stages and its stat line, read through the
+ * same modules a volleyball build loads. Like tests/ingest/official/basketball.test.ts, this file sets the switch
+ * before importing anything that reads it; vitest runs each test file in its own module graph, so field hockey's tests
+ * never see it. Nothing here reads a file a refresh writes: what the committed data must hold is
+ * tests/refresh/live-data.test.ts's, and the pages the build has are tests/store/clubs/sport-pages.test.ts's.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -291,7 +291,8 @@ describe('the official schedules', () => {
 describe('last season’s archive (data/volleyball/history-2025-26.json)', () => {
   it('holds every league, co-champions where a division had two, and no grade a document does not print', () => {
     expect(m.history.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(['scval', 'bval', 'wcal', 'wbal', 'aaa']);
-    // The PAL's site refused our requests; the SCCAL, the PCAL and the PSAL publish no standings; the independents had no table.
+    // The PAL's site refused our requests; the SCCAL, the PCAL and the PSAL publish no standings; the independents had
+    // no table.
     expect(m.history.getUnavailableHistoryLeagues().map((l) => l.id)).toEqual(['pal', 'sccal', 'pcal', 'psal', 'independents']);
     // The AAA's 2025-26 Division 1 champion, from cifsf.org; CAL Academy and Sterne keep no slug.
     expect(m.history.getHistoryChampions('aaa').map((c) => c.row.slug)).toEqual(['lincoln-sf', 'mission-sf']);

@@ -27,7 +27,8 @@ describe.each(REFRESHES)('the $sport refresh gate ($file)', ({ sport, yml }) => 
     expect(named.length).toBeGreaterThan(0);
     expect([...new Set(named)]).toEqual(['tests/refresh']);
     for (const m of test.matchAll(/vitest run[^\n;}]*/g)) expect(m[0].trim()).toBe('vitest run tests/refresh');
-    // Through scripts/refresh/restore-refused-files.sh (which puts back the file group the gate refuses), or the step's own shell.
+    // Through scripts/refresh/restore-refused-files.sh (which puts back the file group the gate refuses), or the step's
+    // own shell.
     const viaScript = /^\s*run: scripts\/refresh\/restore-refused-files\.sh (\S+) (.+)$/m.exec(test);
     if (viaScript) expect(viaScript.slice(1)).toEqual([sport, 'tests/refresh']);
     else expect(test).toContain('pnpm exec vitest run tests/refresh');
@@ -52,7 +53,10 @@ describe.each(REFRESHES)('the $sport refresh gate ($file)', ({ sport, yml }) => 
 describe.each(REFRESHES)('what the $sport refresh must keep ($file)', ({ sport, yml }) => {
   const steps = stepNames(yml);
   const at = (name: string) => steps.indexOf(name);
-  /** The fetches after the snapshot's, the registry rebuild and the drift report: each may fail without costing the snapshot. */
+  /**
+   * The fetches after the snapshot's, the registry rebuild and the drift report: each may fail without costing the
+   * snapshot.
+   */
   const optional = steps.filter((s) => (s.startsWith('Fetch ') && s !== 'Fetch data') || s === 'Rebuild the player registry' || s === 'Report roster drift');
 
   it('fetches, then tests, then commits, then pushes', () => {
@@ -81,7 +85,8 @@ describe.each(REFRESHES)('what the $sport refresh must keep ($file)', ({ sport, 
   it('stages and restores only its own sport’s files, and the player registry its rosters rebuild', () => {
     const paths = [...yml.matchAll(/\bdata\/[\w./*-]+\.json/g)].map((m) => m[0]);
     expect(paths.length).toBeGreaterThan(0);
-    // The files filed by person are staged only through `$registry` (scripts/refresh/refresh-player-registry.sh --files), when a rebuild re-keys them.
+    // The files filed by person are staged only through `$registry` (scripts/refresh/refresh-player-registry.sh
+    // --files), when a rebuild re-keys them.
     const registry = WITH_REGISTRY.some((r) => r.sport === sport)
       ? ['data/players.json', 'data/player-identity.json', 'data/player-accounts.json', 'data/commitments.json', 'data/*/clubs.json']
       : [];

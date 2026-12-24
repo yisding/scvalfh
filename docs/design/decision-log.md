@@ -343,7 +343,7 @@ chips · `MarginStrip`'s outline/`?`-tick/`H-A-N` treatment · slug map and abbr
 *Later (2026-10):* the server-side pin channel (`highlightSlug` on `StandingsTable`,
 `DivisionStandings` and `PlayoffBracket`, drawing `.sx-pinned`) was removed: no static page can
 know the pin, so no caller ever passed it. A pinned row is marked only by `[data-pinned]` on its
-`data-team-slug` (§15), and `.sx-pinned` survives as the home pinned card's static class.
+`data-team-slug` (§15).
 
 ---
 

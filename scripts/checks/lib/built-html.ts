@@ -1,7 +1,7 @@
 /**
- * Reads a built page's HTML as the checks over it need it: the text a reader sees, the text a preview prints or a screen
- * reader says, and one element by its id. Pure, and by pattern, not by a parser: the pages are React's own output.
- * Tests: tests/scripts/copy-rules.test.ts.
+ * Reads a built page's HTML as the checks over it need it: the text a reader sees, the text a preview prints or a
+ * screen reader says, and one element by its id. Pure, and by pattern, not by a parser: the pages are React's own
+ * output. Tests: tests/scripts/copy-rules.test.ts.
  */
 
 import { decodeEntities as decodeWith } from '../../../src/ingest/sources/html-entities';
@@ -138,7 +138,7 @@ export function around(text: string, index: number): string {
  * `html` without each `<a>…</a>` whose text reads exactly `text` (tags, including React's `<!-- -->`
  * text separators, dropped and whitespace collapsed): the one link a page may say a word in that the
  * rest of it may not. It matches the words a reader sees, not the markup, so a link's arrow can be
- * components/ui/Arrow's aria-hidden `<span>→</span>` or bare text alike.
+ * an aria-hidden `<span>→</span>` or bare text alike.
  */
 export function withoutLink(html: string, text: string): string {
   return html.replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, (link, inner: string) =>

@@ -1,7 +1,8 @@
 /**
  * The research reference cases (tests/fixtures/mcal/reference/mcal-bracket.test.ts.txt, 7 cases) ported onto
  * the 2025 MCAL bracket fixture (tests/fixtures/mcal/bracket-2025.json, MaxPreps season 25-26) and
- * src/domain/postseason/league-tournament.ts. The 2025 bracket is the regression test for the semifinal re-seeding rule:
+ * src/domain/postseason/league-tournament.ts. The 2025 bracket is the regression test for the semifinal re-seeding
+ * rule:
  *  - QF 2025-10-28: University 1, Lick-Wilmerding 0; Marin Catholic 4, Convent of the Sacred Heart 1.
  *  - SF 2025-10-29: University 1 at Redwood 4; Marin Catholic 0 at Tamalpais 1.
  *  - F  2025-10-31: Redwood v Tamalpais at Tamalpais (MaxPreps 2-1; actually 0-0, Tam won the shootout).
@@ -126,7 +127,9 @@ describe('MCAL 2025 field hockey tournament', () => {
 });
 
 describe('MCAL 2025 bracket, end to end with the 2025 results', () => {
-  /** The 2026 config with the 2025 round dates (QF Tue Oct 28, SF Wed Oct 29, final Fri Oct 31) and site (Tamalpais). */
+  /**
+   * The 2026 config with the 2025 round dates (QF Tue Oct 28, SF Wed Oct 29, final Fri Oct 31) and site (Tamalpais).
+   */
   const ps = MCAL.postseason;
   if (ps.kind !== 'league-tournament') throw new Error('MCAL has no league tournament');
   const dates: Record<string, string> = { 'play-in': '2025-10-24', 'qf-1': '2025-10-28', 'qf-2': '2025-10-28', 'sf-1': '2025-10-29', 'sf-2': '2025-10-29', final: '2025-10-31' };

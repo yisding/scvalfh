@@ -1,7 +1,6 @@
 /**
- * The Santa Cruz Coast Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`). Its
- * teams are src/catalog/teams/registry/volleyball/sccal.ts. Added with the PAL, the PCAL, the PSAL, the AAA and the CCS independents
- * at the owner's request (2026-12-13).
+ * The Santa Cruz Coast Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=volleyball`). Its teams are src/catalog/teams/registry/volleyball/sccal.ts.
  *
  * Sources, all read 2026-12-13 (none prints a revision date; the dates given are the server's Last-Modified):
  *  - SCCAL Article XLV – Boys and Girls Volleyball (BYLAWS below; 31 Jul 2024), the Policy Section "SCCAL Automatic
@@ -26,7 +25,8 @@ const SCCAL_BYLAWS_PAGE = 'https://sccal.org/constitution-and-sport-by-laws/';
 const SCCAL_TOURNAMENTS = 'https://sccal.org/sccal-tournaments/';
 const SCCAL_VOLLEYBALL_SCHEDULE = 'https://sccal.org/wp-content/uploads/pdf/2026-2027-SCCAL-Girls-Volleyball.pdf';
 const SCCAL_VOLLEYBALL_BYLAWS = 'https://sccal.org/wp-content/uploads/pdf/ARTICLE-XLV-BG-Volleyball.pdf';
-// The article is titled “Boys and Girls Volleyball”; the site names no other program (scripts/checks/lib/copy/other-sport-words.ts).
+// The article is titled “Boys and Girls Volleyball”; the site names no other program
+// (scripts/checks/lib/copy/other-sport-words.ts).
 const BYLAWS = 'SCCAL Article XLV – Volleyball';
 const POLICY = 'SCCAL Policy Section, Automatic Qualifiers to CCS';
 const TOURNAMENT = 'SCCAL Policy Section, Tournaments Format';
@@ -74,7 +74,8 @@ export const SCCAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
     // types 2 (tournament). The postseason opens with the SCCAL tournament on Mon Oct 26.
     classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2026-10-26', leagueGameOverrides: [],
     matcher: 'two-phase',
-    // BYLAWS §K.2.b.i steps 1-4, the article's own list; the coin toss is not computed, so a tie that reaches it stays level.
+    // BYLAWS §K.2.b.i steps 1-4, the article's own list; the coin toss is not computed, so a tie that reaches it stays
+    // level.
     tiebreaks: { default: ['head-to-head', 'record-vs-placed', 'coin-flip'] },
     multiTeam: 'partition-restart', h2hUnmet: 'skip', drawNumbers: null, leagueOvertime: 'none',
     citations: {

@@ -1,14 +1,15 @@
 /**
  * The contract of data/volleyball/club-player-index.json: what a club team's season page shows of a club person
- * (src/ingest/player-registry/club-people.ts, a player of a club's league roster on no school's list of this site), found
- * by her roster row. Written by `pnpm build-players` from the registry it has just built
+ * (src/ingest/player-registry/club-people.ts, a player of a club's league roster on no school's list of this site),
+ * found by her roster row. Written by `pnpm build-players` from the registry it has just built
  * (src/ingest/player-registry/club-player-index-build.ts), never by hand; read by src/store/clubs/club-player-index.ts.
  *
  * Per person with something to show: her high school as her own pages give it (data/volleyball/club-people.json) — a
  * school this site covers names its registry team, so the page links it; any other is its name, city and state — the
  * college her own page says she has committed to, her class as her pages give it, and her own recruiting pages
  * (data/player-accounts.json), each a platform and an address. `rows` finds her: a league roster's address, then her
- * name's `nameKey` on it. A person with nothing to show is not in the file, and her row shows her number and name alone.
+ * name's `nameKey` on it. A person with nothing to show is not in the file, and her row shows her number and name
+ * alone.
  */
 
 import { z } from 'zod';
@@ -20,7 +21,9 @@ export const CLUB_PLAYER_INDEX_PATH = 'data/volleyball/club-player-index.json';
 
 const text = z.string().min(1);
 
-/** [name, city, state, team]: the school as her pages name it; `team` is the registry school when this site covers it. */
+/**
+ * [name, city, state, team]: the school as her pages name it; `team` is the registry school when this site covers it.
+ */
 export const IndexSchoolSchema = z.tuple([text, text.nullable(), z.string().regex(/^[A-Z]{2}$/).nullable(), slugId.nullable()]);
 
 export const ClubPlayerIndexFileSchema = z.strictObject({
@@ -34,7 +37,10 @@ export const ClubPlayerIndexFileSchema = z.strictObject({
       school: IndexSchoolSchema.nullable(),
       /** The college her own page names, in its words; null for none. */
       commitment: text.nullable(),
-      /** The class (graduation year) her own pages give (data/players.json `classOf`); null where they give none or disagree. */
+      /**
+       * The class (graduation year) her own pages give (data/players.json `classOf`); null where they give none or
+       * disagree.
+       */
       classOf: z.number().int().min(2020).max(2040).nullable(),
       /** [platform, url], in data/player-accounts.json's order but for a primary page, first of its platform. */
       accounts: z.array(z.tuple([text, httpsUrl])),

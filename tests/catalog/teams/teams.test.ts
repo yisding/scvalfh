@@ -38,8 +38,8 @@ const SCVAL_FROZEN: ReadonlyArray<[slug: string, abbr: string, id: string, name:
 
 describe('teams: the registry is the leagues of the config', () => {
   it('lists its teams league by league, in the order of LEAGUES', () => {
-    // src/catalog/teams/teams.ts refuses at load (assertRegistry) a registry whose counts, ids, slugs, abbrs, short names or
-    // league, division and section disagree with the config; the order is not one of its checks.
+    // src/catalog/teams/teams.ts refuses at load (assertRegistry) a registry whose counts, ids, slugs, abbrs, short
+    // names or league, division and section disagree with the config; the order is not one of its checks.
     expect(TEAMS.length).toBe(ALL_DIVISIONS.reduce((n, d) => n + d.expectedTeams, 0));
     const order = LEAGUES.map((l) => l.id);
     const leagueIndex = TEAMS.map((t) => order.indexOf(t.league));

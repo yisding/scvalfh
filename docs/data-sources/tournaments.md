@@ -32,12 +32,12 @@ game at Chaparral (hbfieldhockey.com) may surface as team rows inside the Southe
 
 Kept in `data/field-hockey/festival.json`, `data/field-hockey/national-clubs.json`.
 
-USA Field Hockey's 2026 National Hockey Festival (Thu Nov 26 to Sat Nov 28, Paradise Coast Sports Complex, Naples,
-Fla.; `/festival`, DESIGN §35) publishes its schedule, pool tables and results on TourneyMachine, tournament
-`h20260601141424398b290c0851f3e4c`. The field hockey build only (`HAS_FESTIVAL`, `src/catalog/sports/current.ts`); another
-sport's build reads neither file. Decoded on 2026-11-26 from the JSON TourneyMachine's own public web app loads (its
-`global.js`), with no login and no key. Two endpoints, both under
-`https://tourneymachine.com/Public/Service/JSON/` (`src/ingest/sources/tourneymachine/`):
+USA Field Hockey's 2026 National Hockey Festival (Thu Nov 26 to Sat Nov 28, Paradise Coast Sports Complex, Naples, Fla.;
+`/festival`, DESIGN §35) publishes its schedule, pool tables and results on TourneyMachine, tournament
+`h20260601141424398b290c0851f3e4c`. The field hockey build only (`HAS_FESTIVAL`, `src/catalog/sports/features.ts`);
+another sport's build reads neither file. Decoded on 2026-11-26 from the JSON TourneyMachine's own public web app loads
+(its `global.js`), with no login and no key. Two endpoints, both under `https://tourneymachine.com/Public/Service/JSON/`
+(`src/ingest/sources/tourneymachine/`):
 
 - **`TournamentResultsLastUpdated.aspx?IDTournament=…`** (~30 bytes, `cache-control: public, max-age=10`): a JSON
   string such as `"v6_11\/26\/2026 3:26:47 PM"` that changes whenever the tournament does; the web app polls it and
@@ -98,13 +98,15 @@ retries on 429/5xx only), and only a change in content commits. The browser neve
 the read with `tests/ingest/sources/tourneymachine/` (three trimmed captures of 2026-11-26 in `tests/fixtures/tourneymachine/`),
 `tests/data/festival-file.test.ts` and `tests/store/tournaments/festival-clubs.test.ts` before it commits.
 
-**Clubs (the `festival` event of `data/field-hockey/national-clubs.json`, DESIGN §56; `festival-clubs.json` until 2026-12-20), by hand on 2026-11-26.** TourneyMachine names teams, not clubs
-("U14 Gateway Red Stars", "AGH U16 2"). A club's display name is the one USA Field Hockey's participating-clubs page
-prints (its festival event page's clubs list), and a team joins the club whose `match` prefix is the longest its name
-starts with, at a word boundary, after a leading age token (`src/store/tournaments/live-event-files.ts` `resolveFestivalClubs`, through `src/domain/tournaments/national-club-match.ts`). On
-2026-11-26 all 118 teams resolved to the 43 curated clubs except the adult teams Stars and Stripes, which take
-automatic clubs of their own names; a team added mid-event does the same and never stops the refresh. Every region,
-California flag and link to a club on this site cites a page and its words (`evidence`):
+**Clubs (the `festival` event of `data/field-hockey/national-clubs.json`, DESIGN §56; `festival-clubs.json` until
+2026-12-20), by hand on 2026-11-26.** TourneyMachine names teams, not clubs ("U14 Gateway Red Stars", "AGH U16 2"). A
+club's display name is the one USA Field Hockey's participating-clubs page prints (its festival event page's clubs
+list), and a team joins the club whose `match` prefix is the longest its name starts with, at a word boundary, after a
+leading age token (`src/domain/tournaments/event-clubs.ts` `resolveFestivalClubs`, through
+`src/domain/tournaments/national-club-match.ts`). On 2026-11-26 all 118 teams resolved to the 43 curated clubs except
+the adult teams Stars and Stripes, which take automatic clubs of their own names; a team added mid-event does the same
+and never stops the refresh. Every region, California flag and link to a club on this site cites a page and its words
+(`evidence`):
 
 - **California**: San Francisco Hawks U16 and U19 (SF Hawks' tournaments page lists the festival, U16 and U19), Hayward
   Hawks (U12; matched to the Fremont club by its name and its U12 program), NorCal Wolves U16

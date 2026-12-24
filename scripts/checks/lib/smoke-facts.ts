@@ -4,9 +4,9 @@
  *
  *   node_modules/.bin/tsx scripts/checks/lib/smoke-facts.ts
  *
- * Line 1: COUNT_FIELDS, space-separated, in that order. Line 2: the ids of the leagues with a league tournament. Line 3:
- * every league's id. Then `<old segment> <slug>` for each old address of a game. The script reads the lines by number and
- * line 1 by position, so tests/scripts/smoke-facts.test.ts holds its `read` to COUNT_FIELDS.
+ * Line 1: COUNT_FIELDS, space-separated, in that order. Line 2: the ids of the leagues with a league tournament. Line
+ * 3: every league's id. Then `<old segment> <slug>` for each old address of a game. The script reads the lines by
+ * number and line 1 by position, so tests/scripts/smoke-facts.test.ts holds its `read` to COUNT_FIELDS.
  */
 import { readFileSync } from 'node:fs';
 
@@ -41,8 +41,9 @@ export const COUNT_FIELDS = [
 type Counts = Record<(typeof COUNT_FIELDS)[number], number | string>;
 
 /**
- * The pages under /tournaments (DESIGN §57, §58): the index, each series and edition; for each live edition its schedule,
- * club index, divisions, clubs and teams; and the divisions of each archived edition. None in a build without them.
+ * The pages under /tournaments (DESIGN §57, §58): the index, each series and edition; for each live edition its
+ * schedule, club index, divisions, clubs and teams; and the divisions of each archived edition. None in a build without
+ * them.
  */
 function tournamentPages(): number {
   if (builtEditions().length === 0) return 0;

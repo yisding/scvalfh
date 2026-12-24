@@ -1,11 +1,11 @@
 /**
- * Field hockey, and the girls varsity 2026 season (src/catalog/sports/shape.ts). Every value moved here from the
- * module that used to spell it, unchanged: src/catalog/sports/current-season.ts (the season ids, slugs and source links),
- * src/domain/ratings/ratings.ts and src/domain/ratings/adjusted-scoring.ts (the rating constants and how they were
- * set), src/domain/players/player-stats-schema.ts (the stat lines), src/domain/players/note-stats.ts (points per goal),
- * src/ingest/sources/cifss.ts, src/ingest/sources/ccs.ts and scripts/season/fetch-prior-season.ts.
+ * Field hockey, and the girls varsity 2026 season (src/catalog/sports/shape.ts has the shape of both). FIELD_HOCKEY is
+ * what every program of the sport shares: its words, the ids its sources know it by, its rating constants and its stat
+ * lines. FIELD_HOCKEY_GIRLS_SEASON is one program's season, and the object to change when the build rolls over
+ * (docs/season-rollover.md). Values marked [V] were read from a live response.
  *
- * An import-free leaf apart from types, so client modules reach it through src/catalog/sports/current-season and src/core/dates.
+ * A leaf: it imports types only, and is read through src/catalog/sports/current.ts and
+ * src/catalog/sports/all-seasons.ts.
  */
 
 import type { Sport, MaxprepsSportSeason } from './shape';
@@ -74,14 +74,17 @@ export const FIELD_HOCKEY = {
   },
 } as const satisfies Sport;
 
-/** Girls varsity field hockey, fall 2026. [V] marks a value read from a live response (src/catalog/sports/current-season.ts). */
+/**
+ * Girls varsity field hockey, fall 2026. [V] marks a value read from a live response
+ * (src/catalog/sports/current-season.ts).
+ */
 export const FIELD_HOCKEY_GIRLS_SEASON = {
   sport: FIELD_HOCKEY,
   gender: 'girls',
-  /** [V] only Varsity is verified end to end */
   primary: 'maxpreps',
+  /** [V] only Varsity is verified end to end */
   level: 'Varsity',
-  /** [V] verdict 5 */
+  /** [V] the bootstrap page's gendersport */
   genderSport: 'girls,fieldhockey',
   /** [V] leagues/{id}/v1 .year; team-context .year */
   year: '26-27',
@@ -89,17 +92,17 @@ export const FIELD_HOCKEY_GIRLS_SEASON = {
   /** [V] leagues/{id}/v1 .sportSeasonName */
   label: 'Girls Varsity Field Hockey Fall 26-27',
   term: 'Fall',
-  /** [V] verdicts 25/28/33/36/37/52 */
+  /** [V] the bootstrap page's ssid; leagues/{id}/v1 .sportSeasonId */
   sportSeasonId: 'e302eb3e-1a32-4f2d-934b-6f9d454f721e',
-  /** [V] verdicts 5, 33 */
+  /** [V] the bootstrap page's allSeasonId */
   allSeasonId: 'bfacc9ec-145e-4659-ba7e-0824d163d5fc',
-  /** [V] verdict 5: the bootstrap page, whose ssid is `sportSeasonId` */
+  /** [V] the bootstrap page, whose ssid is `sportSeasonId` */
   hubPath: '/ca/field-hockey/',
   hubSportSeasonId: null,
   /** [V] `__NEXT_DATA__.query.ssid` of maxpreps.com/ca/field-hockey/jv/ (teamLevel 'JV', read 2026-10-05). */
   jvSportSeasonId: 'fae4fc22-6de6-47ae-972d-e290b0ec31ef',
   /**
-   * Not covered yet: the fall sports get the freshman level from their 2027 season (owner decision, 2026-11-25).
+   * Not covered yet: the fall sports get the freshman level from their 2027 season.
    * Saint Francis' season list has "Girls Field Hockey Freshman Fall 26-27" as 4150d924-08c4-47d0-a177-e5287a6fd7ff.
    */
   freshmanSportSeasonId: null,

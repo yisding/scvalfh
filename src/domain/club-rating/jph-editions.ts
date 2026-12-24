@@ -1,20 +1,22 @@
 /**
  * Junior Premier Hockey's two leagues (DESIGN §68.3, DATA-SOURCES §1.16m): the Junior Premier Indoor League (JPIL, U-16
  * and U-19, December to February, Pottstown, Pa.) and the Junior Premier Outdoor League (JPOL, 11v11, April to June, by
- * region, "Combined" and "Elite"). A season of a league is one edition, `jpil-<year it ends>` or `jpol-<year>`, captured
- * by `pnpm fetch-jph-results` into data/field-hockey/ranking-results/<id>.json, each AltiusLive competition one division.
+ * region, "Combined" and "Elite"). A season of a league is one edition, `jpil-<year it ends>` or `jpol-<year>`,
+ * captured by `pnpm fetch-jph-results` into data/field-hockey/ranking-results/<id>.json, each AltiusLive competition
+ * one division.
  *
  * Rated as `indoor` and `showcase` events: a club may enter several teams in one age group (JPOL's Elite and its
  * region's), so a league side is no championship side. Reading JPOL as a championship made the forecasts much worse.
  *
- * **One name, two squads.** In 2025 South Jersey Edge, Warhawks and Alley Cats each entered one squad in Elite and another in
- * their region's league under one name, on some days at two fields at once: they are rated as two (`separateDivisions`).
+ * **One name, two squads.** In 2025 South Jersey Edge, Warhawks and Alley Cats each entered one squad in Elite and
+ * another in their region's league under one name, on some days at two fields at once: they are rated as two
+ * (`separateDivisions`).
  *
  * **"Coed" in AltiusLive's settings is not a co-ed division.** Some competitions are marked "Coed" and others "Womens",
- * in the same league and season. Junior Premier Hockey's Boys' Participation Policy (rev. April 1, 2025) lets a boy play for
- * a girls' club team if its opponents agree, at most one on the field indoors and two outdoors, and none in JPOL Elite. The
- * teams are the same girls' club teams that play the regionals, so all are rated as girls'
- * divisions, not as co-ed ones (§70).
+ * in the same league and season. Junior Premier Hockey's Boys' Participation Policy (rev. April 1, 2025) lets a boy
+ * play for a girls' club team if its opponents agree, at most one on the field indoors and two outdoors, and none in
+ * JPOL Elite. The teams are the same girls' club teams that play the regionals, so all are rated as girls' divisions,
+ * not as co-ed ones (§70).
  *
  * **A season under way** is captured with its scheduled games unscored; run the capture again after each playing day
  * (`pnpm fetch-jph-results --edition jpil-2027`), then `pnpm build-club-rating`.

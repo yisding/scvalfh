@@ -1,7 +1,8 @@
 /**
- * src/domain/players/row-profiles.ts pagesForRow: which of a person's recruiting pages her row shows, and what it reports of the
- * ones it leaves out. A page the roster no longer supports is roster drift (src/domain/players/roster-drift.ts): the row
- * loses that link and the build goes on, so one player leaving a MaxPreps roster never holds back a refresh.
+ * src/domain/players/row-profiles.ts pagesForRow: which of a person's recruiting pages her row shows, and what it
+ * reports of the ones it leaves out. A page the roster no longer supports is roster drift
+ * (src/domain/players/roster-drift.ts): the row loses that link and the build goes on, so one player leaving a MaxPreps
+ * roster never holds back a refresh.
  */
 import { describe, expect, it } from 'vitest';
 

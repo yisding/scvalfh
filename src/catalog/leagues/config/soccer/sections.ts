@@ -2,7 +2,7 @@
  * The soccer build's sections and CCS block (src/catalog/leagues/config/sections.ts picks these when
  * `SCVAL_SPORT=soccer`). Two sections in one region: the CCS, whose every league the build covers (SCVAL, BVAL, the
  * WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL), and the San Francisco Section, whose one league is the
- * AAA (added 2026-12-07).
+ * AAA.
  *
  * Sources (the three CCS documents read 2026-11-06 from the links on cifccs.org's soccer page):
  *  - The CCS 2026-27 Playoff Calendar ("Updated 5/28/26"; sha256 28557c36…;
@@ -14,8 +14,8 @@
  *    and evaluation Wed Mar 10, 2027; the tournaments Feb 20-27, 2027; five girls divisions (the 2026 champions
  *    are listed for Divisions 1-5).
  *  - League Placement and Classification by Sport 2026-27 ("Updated: 9/29/2026"; sha256 f8e7c635…;
- *    https://d2o2figo6ddd0g.cloudfront.net/x/6/oveyqe9ewyzm4m/League_Alignments_2026-27.pdf): SCVAL girls soccer is De Anza (A) and
- *    El Camino (B), the same 15 schools as src/catalog/teams/registry/soccer/scval.ts.
+ *    https://d2o2figo6ddd0g.cloudfront.net/x/6/oveyqe9ewyzm4m/League_Alignments_2026-27.pdf): SCVAL girls soccer is De
+ *    Anza (A) and El Camino (B), the same 15 schools as src/catalog/teams/registry/soccer/scval.ts.
  *  - SCVAL Soccer By-Laws Article V §2: SCVAL's automatic berths (De Anza 1-3, El Camino 1).
  *  - PAL Soccer Bylaws §8.1 (Bay 1-3, Ocean 1) and SCCAL Article XL §E.2 (the champion is the league's #1 seed; no
  *    SCCAL document gives the girls soccer count, so one is marked), read 2026-11-21.
@@ -49,9 +49,10 @@ export const SOCCER_SECTIONS = [
     outsideTournament: null,
   },
   {
-    // The San Francisco Section (the AAA/CIF San Francisco City Section), added with its one league, the AAA (owner
-    // request, 2026-12-07). It holds its own championship, the AAA's playoffs (src/catalog/leagues/config/sfs-sources.ts), and
-    // sends its teams on to CIF NorCal, not to the CCS. Its season ends with the girls final, Sat Feb 27 at the University of San Francisco; CIF NorCal is not covered.
+    // The San Francisco Section (the AAA/CIF San Francisco City Section): its one league is the AAA. It holds its own
+    // championship, the AAA's playoffs (src/catalog/leagues/config/sfs-sources.ts), and sends its teams on to CIF
+    // NorCal, not to the CCS. Its season ends with the girls final, Sat Feb 27 at the University of San Francisco; CIF
+    // NorCal is not covered.
     id: 'sfs', name: 'San Francisco Section', shortName: 'SFS', briefLabel: 'San Francisco Section', region: 'norcal',
     maxprepsSectionId: SFS_MAXPREPS_SECTION_ID,
     holdsChampionship: true,

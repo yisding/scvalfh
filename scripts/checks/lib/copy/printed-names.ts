@@ -1,6 +1,6 @@
 /**
- * Names the data prints verbatim that hold a word the copy rules ban: a tournament, a club, a venue, a team. They are the
- * source's, not this site's copy, so check-every-page.ts takes them out of a page before it reads it for that word.
+ * Names the data prints verbatim that hold a word the copy rules ban: a tournament, a club, a venue, a team. They are
+ * the source's, not this site's copy, so check-every-page.ts takes them out of a page before it reads it for that word.
  */
 import path from 'node:path';
 
@@ -24,8 +24,8 @@ import { noTiesSportClaims } from './other-sport-words';
 const isName = (s: string | null | undefined): s is string => typeof s === 'string' && s.length > 0;
 
 /**
- * Every name an NCVA event file prints (DESIGN §41; no file outside the volleyball build) that the other-sport rule would
- * read as copy. Only those are cut, so the thousands that hold no such word cost the check nothing.
+ * Every name an NCVA event file prints (DESIGN §41; no file outside the volleyball build) that the other-sport rule
+ * would read as copy. Only those are cut, so the thousands that hold no such word cost the check nothing.
  */
 function ncvaNames(): string[] {
   const names = ncvaEvents().flatMap(({ file }) => [
@@ -36,14 +36,18 @@ function ncvaNames(): string[] {
   return [...new Set(names)].filter((n): n is string => isName(n) && noTiesSportClaims(n).length > 0);
 }
 
-/** For the other-sport words (other-sport-words.ts): what may say "girls", "soccer" or "tie" and is not this site's copy. */
+/**
+ * For the other-sport words (other-sport-words.ts): what may say "girls", "soccer" or "tie" and is not this site's
+ * copy.
+ */
 export function printedNames(): string[] {
   const { clubs } = getClubsFile();
   return [
     ...getSnapshot().games.flatMap((g) => [g.venue.text, g.bracket?.tournament, g.home.name, g.away.name].filter(isName)),
     // What a club's own site says of itself: a club that also runs a boys' program is a fact about the club.
     ...clubs.flatMap((c) => [c.description, ...c.programs.flatMap((p) => [p.name, p.detail]), ...c.sources.map((s) => s.what)]).filter(isName),
-    // A player's own profile in another sport ("NCSA basketball profile"), and a commitment in one: facts about the player.
+    // A player's own profile in another sport ("NCSA basketball profile"), and a commitment in one: facts about the
+    // player.
     ...everyAccount().filter((x) => x.sport !== undefined).map((x) => profileLabel(x)),
     ...new Set(getCommitsFile().commitments.filter((c) => c.sport !== SPORT.id).map((c) => SPORT_WORDS[c.sport])),
     ...ncvaNames(),
@@ -67,7 +71,9 @@ function eventNames(): string[] {
   ];
 }
 
-/** Those that hold "eliminat" ("SOMD Eliminators"), longest first, so a team's name goes before its club's shorter one. */
+/**
+ * Those that hold "eliminat" ("SOMD Eliminators"), longest first, so a team's name goes before its club's shorter one.
+ */
 const ELIMINATORS = eventNames()
   .filter((n) => /eliminat/i.test(n))
   .sort((a, b) => b.length - a.length);

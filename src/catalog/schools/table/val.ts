@@ -1,6 +1,6 @@
 /**
- * The Valley Athletic League's middle schools (no CIF section), one record each, by slug (src/catalog/schools/school.ts says
- * what a record holds and where its values came from).
+ * The Valley Athletic League's middle schools (no CIF section), one record each, by slug (src/catalog/schools/school.ts
+ * says what a record holds and where its values came from).
  */
 
 import type { School } from '../school';

@@ -1,7 +1,7 @@
 /**
  * Field hockey's entries in the corrections ledger (./shape.ts): the games this site has had to say something about,
- * each once, with the sources' rows that are that game. The captures behind the entries are named in
- * docs/DATA-SOURCES.md §5.5 (fixture provenance). ./ledger.ts checks every entry.
+ * each once, with the sources' rows that are that game. The captures behind the entries are named in DATA-SOURCES §5.5.
+ * ./ledger.ts checks every entry.
  */
 
 import type { FixtureLedger } from './shape';
@@ -67,7 +67,8 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
       sources: { maxpreps: 'ca27178a-9f11-46c0-9397-8289585bdb76' },
       result: {
         goals: { 'pleasant-valley': 0, chico: 0 },
-        // Double overtime: Chico's own account (owner, 2026-11-14), "our girls pushed PV into double overtime and shootouts".
+        // Double overtime: Chico's own account (owner, 2026-11-14), "our girls pushed PV into double overtime and
+        // shootouts".
         otPeriods: 2,
         shootout: { 'pleasant-valley': 3, chico: 2 },
         source: 'MaxPreps’ page for the game, read Nov 13, 2026: level 0-0 at the final, and its shootout column has Pleasant Valley 3, Chico 2; Chico High field hockey’s own account says the final went to “double overtime and shootouts”',
@@ -436,7 +437,8 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
 
 
     // ------------------------------------------------------------ a game MaxPreps lists more than once
-    // The ghost's one contest. Del Norte (Crescent City) is also in DATA_QUALITY.ghostTeamIds, which drops the row first.
+    // The ghost's one contest. Del Norte (Crescent City) is also in DATA_QUALITY.ghostTeamIds, which drops the row
+    // first.
     {
       dateKey: '2026-10-16',
       home: 'tamalpais',
@@ -535,9 +537,9 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
     //  - Oct 6 at Greenfield, 2-1: on the league's schedule and on si.com's (6783666, no score), and not on MaxPreps.
     //    The league, si.com and Santa Catalina's own calendar all have 4:00 PM. The calendar marks it a home game and
     //    gives a 2:00 departure; the league and si.com have Greenfield as host, which is followed.
-    //  - Salinas again, 1-0: MaxPreps, si.com and the league have it on Oct 29 with no score. Santa Catalina's athletics
-    //    calendar (read Dec 22, 2026) has it on Thu Oct 22 at 4:45 PM at York School, where the team plays its home
-    //    games, and Devine posted the result at 8:58 PM that day.
+    //  - Salinas again, 1-0: MaxPreps, si.com and the league have it on Oct 29 with no score. Santa Catalina's
+    //    athletics calendar (read Dec 22, 2026) has it on Thu Oct 22 at 4:45 PM at York School, where the team plays
+    //    its home games, and Devine posted the result at 8:58 PM that day.
     {
       dateKey: '2026-09-30',
       home: 'salinas',

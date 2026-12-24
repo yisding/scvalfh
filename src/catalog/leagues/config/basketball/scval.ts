@@ -1,6 +1,7 @@
 /**
  * The Santa Clara Valley Athletic League (CCS), boys basketball 2026-27: the basketball build's one league
- * (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`). Its teams are src/catalog/teams/registry/basketball/scval.ts.
+ * (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`). Its teams are
+ * src/catalog/teams/registry/basketball/scval.ts.
  *
  * Sources, all read 2026-11-10:
  *  - The SCVAL Basketball By-Laws, "approved 3.23.23", the current copy linked from scval.com's winter page
@@ -43,7 +44,7 @@ export const SCVAL_BASKETBALL: LeagueConfig = {
     { label: 'SCVAL boys basketball El Camino schedule 2026-27 (PDF)', href: EC_SCHEDULE },
   ],
   // si.com's standings slugs (read 2026-11-21): used only to harvest team ids, never for membership.
-  // Its scores cross-check MaxPreps' and backfill under D2's rules (src/ingest/crosscheck/backfill.ts).
+  // Its scores cross-check MaxPreps' and fill its gaps (DATA-SOURCES §5.2).
   sblive: { leagueSlugs: ['2282-scval-de-anza', '2283-scval-el-camino'], backfill: true },
   // The grids name each school in capitals; "MTN. VIEW" is Mountain View (also a registry alias).
   officialCodes: {

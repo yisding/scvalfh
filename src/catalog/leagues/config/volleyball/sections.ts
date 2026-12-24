@@ -1,8 +1,8 @@
 /**
  * The volleyball build's sections and CCS block (src/catalog/leagues/config/sections.ts picks these when
  * `SCVAL_SPORT=volleyball`). Two sections in one region: the CCS, whose every league the build covers (SCVAL, BVAL,
- * the WCAL and the WBAL; the PAL, the SCCAL, the PCAL and the PSAL since 2026-12-13) with its independents, and the
- * San Francisco Section, whose one league is the AAA (added 2026-12-13).
+ * the WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL) with its independents, and the San Francisco Section,
+ * whose one league is the AAA.
  *
  * Sources (read 2026-11-14):
  *  - CCS_PLAYOFF_CALENDAR, the CCS 2026-27 Playoff Calendar ("Updated 5/28/26"): girls volleyball entry forms
@@ -20,8 +20,8 @@
  *  - BVAL Girls Volleyball By-Laws §3.5: BVAL's (Mt. Hamilton 1-3, the Santa Teresa and Almaden Valley
  *    champions, and the winner of Santa Teresa's second-place team at the West Valley champion).
  *  - Read 2026-12-13: the PAL's basketball and soccer bylaws (Bay 1-3, Ocean 1; its volleyball bylaws were not
- *    read, src/catalog/leagues/config/volleyball/pal.ts), SCCAL Article XLV §E.2-3 and §K.2.a (the champion, and the SCCAL
- *    tournament's winner), PCAL Sports Rules – Girls Volleyball §1.9 (Gabilan 1-3, Mission 1-2, the Cypress and
+ *    read, src/catalog/leagues/config/volleyball/pal.ts), SCCAL Article XLV §E.2-3 and §K.2.a (the champion, and the
+ *    SCCAL tournament's winner), PCAL Sports Rules – Girls Volleyball §1.9 (Gabilan 1-3, Mission 1-2, the Cypress and
  *    Santa Lucia champions) and the PSAL's playoffs guide (Bay 1-2, and the PSAL tournament's two winners).
  *
  * Still null, because none of these says it: the field's size and at-large count (the CCS Volleyball Bylaws'
@@ -53,10 +53,10 @@ export const VOLLEYBALL_SECTIONS = [
     outsideTournament: null,
   },
   {
-    // The San Francisco Section (the AAA/CIF San Francisco City Section), added with its one league, the AAA (owner
-    // request, 2026-12-13). It holds its own championship, the AAA's City playoffs (src/catalog/leagues/config/sfs-sources.ts),
-    // and sends its teams on to CIF NorCal, not to the CCS. Its season ends with the City Championship, Tue Nov 3 at
-    // City College of San Francisco; the AAA's first contests were Aug 21.
+    // The San Francisco Section (the AAA/CIF San Francisco City Section): its one league is the AAA. It holds its own
+    // championship, the AAA's City playoffs (src/catalog/leagues/config/sfs-sources.ts), and sends its teams on to CIF
+    // NorCal, not to the CCS. Its season ends with the City Championship, Tue Nov 3 at City College of San Francisco;
+    // the AAA's first contests were Aug 21.
     id: 'sfs', name: 'San Francisco Section', shortName: 'SFS', briefLabel: 'San Francisco Section', region: 'norcal',
     maxprepsSectionId: SFS_MAXPREPS_SECTION_ID,
     holdsChampionship: true,
@@ -73,7 +73,8 @@ export const VOLLEYBALL_CCS: CcsConfig = {
   autoQualifiers: { scval: 4, bval: 6, wcal: 1, wbal: 4, pal: 4, sccal: 2, pcal: 7, psal: 4, atLarge: null, total: null },
   // An Open Division and Divisions 1-5, each seeded on its own: CcsDivisionName names field hockey's two, so
   // none is named here. The brackets are read whole from MaxPreps' tournament pages instead (`playoffs.brackets`,
-  // src/ingest/pipeline/steps/brackets-step.ts) and drawn one per division (src/site/shared/brackets/PublishedBrackets.tsx).
+  // src/ingest/pipeline/steps/brackets-step.ts) and drawn one per division
+  // (src/site/shared/brackets/PublishedBrackets.tsx).
   ccsDivisions: [],
   keyDates: {
     entriesDue: '2026-10-29T00:01:00', seedingMeeting: '2026-10-29T11:00:00',

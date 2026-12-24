@@ -4,8 +4,9 @@
  * (src/store/players/rosters.ts):
  *
  *   - RosterEnrichmentSchema: per player, a value another page gives, or a disagreement with MaxPreps; per team, its
- *     coaches, the pages consulted and the notes. A record is joined to its row on team slug + MaxPreps athleteId (DATA-SOURCES §1.1j), or, once MaxPreps has reissued or respelled that row, to the row its person (`playerId`) is on
- *     (src/ingest/player-registry/overlay-join.ts). It ignores the keys below.
+ *     coaches, the pages consulted and the notes. A record is joined to its row on team slug + MaxPreps athleteId
+ *     (DATA-SOURCES §1.1j), or, once MaxPreps has reissued or respelled that row, to the row its person (`playerId`) is
+ *     on (src/ingest/player-registry/overlay-join.ts). It ignores the keys below.
  *   - TeamFactsFileSchema: per team, what a person found of its roster elsewhere: `otherRosters`, `schoolRoster`,
  *     `listOfRecord`, `listedFills`.
  *
@@ -49,7 +50,10 @@ const enrichmentKind = z.enum(ENRICHMENT_KINDS);
  */
 export const CONFLICT_KINDS = [
   ...ENRICHMENT_KINDS,
-  /** a player's own recruiting profile: NCSA, SportsRecruits, FieldLevel, Captain U or the like (a Hudl profile is `hudl`) */
+  /**
+   * a player's own recruiting profile: NCSA, SportsRecruits, FieldLevel, Captain U or the like (a Hudl profile is
+   * `hudl`)
+   */
   'recruiting-profile',
   /** a scouting or recruiting-news service's page for the player: Prep Hoops, On3 and the like */
   'scouting-site',
@@ -119,11 +123,11 @@ export const EnrichedHeightSchema = z
 const GRADE_TEXT = /^(9|1[0-2])$/;
 
 /**
- * A source that disagrees with MaxPreps. `kept` is what MaxPreps' list says, and what the row shows unless one of the two
- * marks says otherwise.
+ * A source that disagrees with MaxPreps. `kept` is what MaxPreps' list says, and what the row shows unless one of the
+ * two marks says otherwise.
  *
- * `rosterBehind` (grade conflicts only): the cited page shows that MaxPreps' roster still carries LAST season's grade for
- * this row — the player is one grade above `kept`, so `other` is exactly kept + 1. The row then shows the corrected
+ * `rosterBehind` (grade conflicts only): the cited page shows that MaxPreps' roster still carries LAST season's grade
+ * for this row — the player is one grade above `kept`, so `other` is exactly kept + 1. The row then shows the corrected
  * grade, and a class year a profile, club-tie or commitment source states may be either grade's
  * (src/domain/players/class-years.ts classYearAgrees).
  *
@@ -180,7 +184,10 @@ export const EnrichedPlayerSchema = z
     fullName: z.string().min(1),
     /** As the source spells it, when that differs (a nickname, say). */
     sourceName: z.string().min(1).nullable(),
-    /** The name of a row MaxPreps names nobody on ("Player #11"); only on such a row (src/ingest/player-registry/team-rosters/ checks). */
+    /**
+     * The name of a row MaxPreps names nobody on ("Player #11"); only on such a row
+     * (src/ingest/player-registry/team-rosters/ checks).
+     */
     name: EnrichedNameSchema.nullable().optional(),
     /** Only where a school source says which squad a row belongs to (Los Gatos). */
     level: z.enum(['varsity', 'jv']).nullable(),
@@ -385,11 +392,11 @@ export type SchoolRoster = z.infer<typeof SchoolRosterSchema>;
 
 /**
  * A person's choice of the list that says who is on a team's squad, where the rule
- * (src/ingest/player-registry/team-rosters/: MaxPreps for varsity where it lists anyone; the fuller list for JV) picks the
- * worse one: MaxPreps still carries last season's team, a coach entered half of it, the school's page is the one
- * kept up. Per level, with the reason and the day it was decided in `basis`. The other list still fills blanks and
- * its disagreements are still shown. A choice of a list that names nobody is not honoured (`pnpm build-players`
- * warns), so a school page taken down never empties a roster.
+ * (src/ingest/player-registry/team-rosters/: MaxPreps for varsity where it lists anyone; the fuller list for JV) picks
+ * the worse one: MaxPreps still carries last season's team, a coach entered half of it, the school's page is the one
+ * kept up. Per level, with the reason and the day it was decided in `basis`. The other list still fills blanks and its
+ * disagreements are still shown. A choice of a list that names nobody is not honoured (`pnpm build-players` warns), so
+ * a school page taken down never empties a roster.
  */
 export const ListOfRecordSchema = z
   .object({
@@ -409,8 +416,8 @@ export type ListOfRecord = z.infer<typeof ListOfRecordSchema>;
  * too, which is how a list put together here (`assembledHere`) gives anything beyond a name: each value with the page,
  * kind and confidence it was read with.
  * Named as the list writes her. `pnpm build-players` reads it as the overlay's values for her row
- * (src/ingest/player-registry/registry-sources.ts): it fills only a blank, and a list that states a value keeps it, as the overlay's
- * per-row records do.
+ * (src/ingest/player-registry/registry-sources.ts): it fills only a blank, and a list that states a value keeps it, as
+ * the overlay's per-row records do.
  */
 const ListedFillSchema = z
   .object({

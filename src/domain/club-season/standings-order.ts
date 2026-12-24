@@ -1,16 +1,17 @@
 /**
- * The order of an age group's standings (DESIGN §41.12): the NCVA's own lines, each finish and league score as given (441.75
- * stays 441.75). Where any line carries a league point, the lines keep the file's order and each its place, because that
- * order is by points. Where none does (the 17 and 18 Championship), the NCVA's list follows the first round's pools, so the
- * lines are ordered by each team's finish in the last round it played. No points total and no other tiebreak is recomputed.
+ * The order of an age group's standings (DESIGN §41.12): the NCVA's own lines, each finish and league score as given
+ * (441.75 stays 441.75). Where any line carries a league point, the lines keep the file's order and each its place,
+ * because that order is by points. Where none does (the 17 and 18 Championship), the NCVA's list follows the first
+ * round's pools, so the lines are ordered by each team's finish in the last round it played. No points total and no
+ * other tiebreak is recomputed.
  */
 
 import type { NcvaRound, NcvaStanding } from './ncva-event-schema';
 
 /**
  * How an age group's standings are ordered. `points`: the NCVA's order and places, by league points, as given.
- * `last-finish`: no line carries a league point, so by each team's finish in the last round it played, `round` being the
- * latest round any team finished in (null when no line has a finish).
+ * `last-finish`: no line carries a league point, so by each team's finish in the last round it played, `round` being
+ * the latest round any team finished in (null when no line has a finish).
  */
 export type StandingsOrder = { kind: 'points' } | { kind: 'last-finish'; round: NcvaRound | null };
 

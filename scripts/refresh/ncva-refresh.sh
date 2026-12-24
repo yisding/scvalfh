@@ -1,25 +1,26 @@
 #!/usr/bin/env bash
-# The NCVA league refresh's one decision (.github/workflows/update-data-ncva.yml; docs/MULTI-SPORT.md, "Club volleyball
-# on the volleyball build", item 8): read the registry's current events (`pnpm fetch-ncva`, scripts/refresh/fetch-ncva.ts),
-# decide what the run commits, gate it, and put back whatever it does not commit. It commits nothing itself: it says
-# what to commit in the step's outputs, and the workflow's next steps commit, push and report.
+# The NCVA league refresh's one decision (.github/workflows/update-data-ncva.yml; docs/operations/refreshes.md, "The
+# NCVA league"): read the registry's current events (`pnpm fetch-ncva`, scripts/refresh/fetch-ncva.ts), decide what the
+# run commits, gate it, and put back whatever it does not commit. It commits nothing itself: it says what to commit in
+# the step's outputs, and the workflow's next steps commit, push and report.
 #
 #   scripts/refresh/ncva-refresh.sh            (from the repository's root, in a checkout of the branch's tip)
 #
 # What it does:
-#   1. `pnpm --silent fetch-ncva --status <file> --withdrawals <dir>`, bounded by FETCH_TIMEOUT. With no --event the fetch
-#      reads the registry's `current` entries only (the 2027 league), never the archive. It writes an event file only
-#      when a shown fact changed (its content key: everything but the read's time, `fetchedAt`), whole or not at all, and
-#      nothing while an event's public flag has never been on. A file written with a flag that was on now off also has
-#      its withdrawal alone in <dir> (src/ingest/ncva/ncva-event.ts `withdrawalOnly`: the committed file with only the newly
-#      withheld results and standings taken out). Its log holds the source's names: it goes to a file, and only ever
-#      into a summary or an issue through scripts/refresh/fenced-block.sh. The status file holds ids and counts.
+#   1. `pnpm --silent fetch-ncva --status <file> --withdrawals <dir>`, bounded by FETCH_TIMEOUT. With no --event the
+#      fetch reads the registry's `current` entries only (the 2027 league), never the archive. It writes an event file
+#      only when a shown fact changed (its content key: everything but the read's time, `fetchedAt`), whole or not at
+#      all, and nothing while an event's public flag has never been on. A file written with a flag that was on now off
+#      also has its withdrawal alone in <dir> (src/ingest/ncva/ncva-event.ts `withdrawalOnly`: the committed file with
+#      only the newly withheld results and standings taken out). Its log holds the source's names: it goes to a file,
+#      and only ever into a summary or an issue through scripts/refresh/fenced-block.sh. The status file holds ids and
+#      counts.
 #   2. The verdict, from the fetch's status, its exit code and git. Each event file is decided from the status: a
 #      WITHDRAWAL is an event `written` with `flagsTurnedOff` > 0, never read from the exit code alone.
 #        failed          the fetch did not finish (exit 124/137 at the bound, an exit but 0, 1 or 3, no status,
-#                        `completed` false); its status names no event, or an outcome this script does not know; its exit
-#                        is not the one the status calls for (1 with a refusal, else 3 with a withdrawal, else 0); what
-#                        changed in the work tree is not what the status says was written; or a withdrawal alone is
+#                        `completed` false); its status names no event, or an outcome this script does not know; its
+#                        exit is not the one the status calls for (1 with a refusal, else 3 with a withdrawal, else 0);
+#                        what changed in the work tree is not what the status says was written; or a withdrawal alone is
 #                        missing, or could not be put in place (an event file not put back, a copy that failed: never
 #                        a withdrawal committed half made)
 #        refused         the fetch refused an event's read (exit 1, the status names it `refused`) and no other event
@@ -32,14 +33,15 @@
 #        withdrawn       a withdrawal, and the gate failed or did not finish on the whole read (or another event's read
 #                        was refused): each withdrawal is committed ALONE, whatever the gate says on it; the rest waits
 #        held            a file changed, no withdrawal, and the gate failed or did not finish on it
-#   3. The gate, for a file that changed: scripts/refresh/ncva-gate.sh, the WHOLE suite (`pnpm test`) and then the volleyball
-#      Worker with its four checks, on exactly the tree to be committed, so a commit of this run never turns the branch
-#      red but for a withdrawal: the schema test, the registry's, the join check of item 4 (tests/domain/clubs/club-teams.test.ts:
-#      every tie citing a row of the new file must find a team of the tie's club), every page test that reads the file,
-#      and the built pages. A failed gate holds the file (a person settles a join the new data breaks: README, "The NCVA
-#      league refresh"). Only the withdrawal itself is exempt (item 8's review, B1, narrowed by its second review): the
-#      other event files are put back, each withdrawal is replaced by its withdrawal alone, the gate runs on that tree
-#      and is reported (`wgate`), and it is committed whatever that says; the issue says the branch is red when it failed.
+#   3. The gate, for a file that changed: scripts/refresh/ncva-gate.sh, the WHOLE suite (`pnpm test`) and then the
+#      volleyball Worker with its four checks, on exactly the tree to be committed, so a commit of this run never turns
+#      the branch red but for a withdrawal: the schema test, the registry's, the join check
+#      (tests/domain/clubs/club-teams.test.ts: every tie citing a row of the new file must find a team of the tie's
+#      club), every page test that reads the file, and the built pages. A failed gate holds the file (a person settles a
+#      join the new data breaks: docs/operations/runbook.md, "The NCVA league refresh"). Only the withdrawal itself is
+#      exempt: the other event files are put back, each withdrawal is replaced by its withdrawal alone, the gate runs on
+#      that tree and is reported (`wgate`), and it is committed whatever that says; the issue says the branch is red
+#      when it failed.
 #   4. Anything not to be committed is put back: a tracked event file by `git checkout`, a new one removed, so the
 #      work tree holds no event file the run did not decide to commit.
 #
@@ -58,8 +60,9 @@
 #   fetch        the fetch's exit code
 #   gate         the gate on the whole read: `passed`, `failed`, `timed out` or `not run`
 #   wgate        the gate on the withdrawal alone, the same words (`not run` but for `withdrawn`)
-#   withdrawals  the committed event files that withdraw results (flag-off, withdrawn): scripts/refresh/ncva-push.sh falls back
-#                to their withdrawal alone, $RUNNER_TEMP/ncva-withdrawal/<name>, when the gate fails after a rebase
+#   withdrawals  the committed event files that withdraw results (flag-off, withdrawn): scripts/refresh/ncva-push.sh
+#                falls back to their withdrawal alone, $RUNNER_TEMP/ncva-withdrawal/<name>, when the gate fails after a
+#                rebase
 #   wchange      the withdrawal alone's counts, as `change`; empty with no withdrawal
 #   restored     false when a file could not be put back (the work tree then holds what the fetch wrote)
 # and $RUNNER_TEMP/ncva-reason.txt (why the run held, withdrew alone or failed, with the fetch log's last lines) and
@@ -145,8 +148,8 @@ while IFS= read -r f; do
   [ -z "$f" ] || [ -s "$wdir/$(basename -- "$f")" ] || missing+="$f "
 done <<< "$withdrawals"
 
-# One ::warning for the run's annotations, outside the fetch's stopped log: ids and counts only, each checked as digits
-# (item 8's second review). The names are in the fetch's log.
+# One ::warning for the run's annotations, outside the fetch's stopped log: ids and counts only, each checked as digits.
+# The names are in the fetch's log.
 if [ "$completed" = true ]; then
   flags="$(jq -r '.events[] | select(.outcome == "written" and .flagsTurnedOff > 0) | "\(.eventId) \(.flagsTurnedOff)"' "$status" 2> /dev/null || true)"
   said=''
@@ -160,7 +163,7 @@ refused_reason() {
   echo "pnpm fetch-ncva refused the read (exit ${fetch}): the committed file stays as it was. It refuses a read that drops a"
   echo "scored match, or loses standings lines, matches or team rows past its allowance (scripts/refresh/fetch-ncva.ts). A person"
   echo "looks at the source; if the loss is real, runs it by hand with --allow-dropped-scores or --allow-losses and commits"
-  echo "(README, \"The NCVA league refresh\")."
+  echo "(docs/operations/runbook.md, \"The NCVA league refresh\")."
 }
 
 # Put back one event file: a tracked one from HEAD, a new one removed. Fails when it could not.
@@ -181,8 +184,8 @@ install_alone() {
   return 1
 }
 
-# The gate (scripts/refresh/ncva-gate.sh) on the work tree, its logs to the step's log: sets $result to passed, failed or timed
-# out (a variable, not a command substitution, so the logs are never captured).
+# The gate (scripts/refresh/ncva-gate.sh) on the work tree, its logs to the step's log: sets $result to passed, failed
+# or timed out (a variable, not a command substitution, so the logs are never captured).
 run_gate() { # <failure-file>
   local code=0
   bash "$(dirname "$0")/ncva-gate.sh" "$1" || code=$?
@@ -190,7 +193,7 @@ run_gate() { # <failure-file>
 }
 words() { case "$1" in passed) echo 'passed on it' ;; 'timed out') echo 'did not finish on it' ;; *) echo 'failed on it' ;; esac; }
 
-# The withdrawal alone (item 8's second review): every other event file put back, each withdrawal replaced by its
+# The withdrawal alone: every other event file put back, each withdrawal replaced by its
 # withdrawal alone (the committed file with only the newly withheld results and standings taken out), the gate run on
 # that tree and reported, and the withdrawal committed whatever it says: what the NCVA withdraws must leave the site.
 # The rest of the read waits for the next run's gate.
@@ -198,8 +201,8 @@ withdraw_alone() { # <why: the first lines of the reason>
   local f failed=''
   while IFS= read -r f; do [ -z "$f" ] || put_back "$f" || failed+="${f} (put back) "; done <<< "$others"
   while IFS= read -r f; do [ -z "$f" ] || install_alone "$f" || failed+="${f} (its withdrawal alone) "; done <<< "$withdrawals"
-  # A withdrawal alone only partly made is never committed (the pull request's review): the run fails, and the work
-  # tree is put back below.
+  # A withdrawal alone only partly made is never committed: the run fails, and the work tree is put back
+  # below.
   if [ -n "$failed" ]; then
     state=failed
     commit=false
@@ -244,7 +247,7 @@ if { [ "$fetch" != 0 ] && [ "$fetch" != 1 ] && [ "$fetch" != 3 ]; } || [ "$compl
   esac
   {
     echo "pnpm fetch-ncva ${what}: nothing was committed, and the committed file stays as it was. The next scheduled run"
-    echo "reads the source again; a failure that repeats needs a person (README, \"The NCVA league refresh\")."
+    echo "reads the source again; a failure that repeats needs a person (docs/operations/runbook.md, \"The NCVA league refresh\")."
     log_tail
   } > "$reason"
 elif [ -z "$outcomes" ] || [ -n "$unknown" ]; then
@@ -252,7 +255,7 @@ elif [ -z "$outcomes" ] || [ -n "$unknown" ]; then
   {
     if [ -z "$outcomes" ]; then
       echo "pnpm fetch-ncva read no event: the registry (src/domain/club-season/ncva-events.ts) has no current entry, so there was nothing to refresh."
-      echo "Each season's league needs its entry (README, \"The NCVA league refresh\", \"Turning the season over\")."
+      echo "Each season's league needs its entry (docs/operations/runbook.md, \"The NCVA league refresh\", \"Turning the season over\")."
     else
       echo "pnpm fetch-ncva gave an outcome this script does not know (${unknown% }): nothing was committed."
     fi
@@ -280,8 +283,8 @@ elif [ -n "$missing" ]; then
     log_tail
   } > "$reason"
 elif [ "$refused" = true ]; then
-  # Another event's read was refused: nothing of this read is committed but a withdrawal, alone (item 8's second review:
-  # a refusal of one event never holds back another's withdrawal).
+  # Another event's read was refused: nothing of this read is committed but a withdrawal, alone (a
+  # refusal of one event never holds back another's withdrawal).
   if [ -n "$withdrawals" ]; then
     withdraw_alone "$(refused_reason; log_tail)"
   else
@@ -304,8 +307,9 @@ elif [ -z "$files" ]; then
     log_tail >> "$reason"
   fi
 else
-  # The gate (scripts/refresh/ncva-gate.sh): the whole suite, then the volleyball Worker and its four checks, on the tree to be
-  # committed. A pass commits the whole read. A failure holds it, but for a withdrawal: that goes out alone (above).
+  # The gate (scripts/refresh/ncva-gate.sh): the whole suite, then the volleyball Worker and its four checks, on the
+  # tree to be committed. A pass commits the whole read. A failure holds it, but for a withdrawal: that goes out alone
+  # (above).
   run_gate "$tmp/ncva-gate.txt"
   gate="$result"
   if [ "$gate" = passed ]; then
@@ -322,7 +326,7 @@ else
     {
       echo "The gate $(words "$gate") (the refreshed event file), so it was not committed (${change:-no count})."
       echo "A failure in tests/domain/clubs/club-teams.test.ts is a tie in data/volleyball/clubs.json whose cited row the new file places at"
-      echo "another club or none: a person settles it (README, \"The NCVA league refresh\")."
+      echo "another club or none: a person settles it (docs/operations/runbook.md, \"The NCVA league refresh\")."
       cat "$tmp/ncva-gate.txt"
     } > "$reason"
   fi
@@ -335,7 +339,8 @@ if [ "$commit" != true ]; then
 fi
 committed=''
 [ "$commit" != true ] || committed="$(changed_files)"
-# The files whose withdrawal alone the push falls back to (scripts/refresh/ncva-push.sh): those of a commit that withdraws.
+# The files whose withdrawal alone the push falls back to (scripts/refresh/ncva-push.sh): those of a commit that
+# withdraws.
 pushable=''
 [ "$commit" != true ] || pushable="$withdrawals"
 

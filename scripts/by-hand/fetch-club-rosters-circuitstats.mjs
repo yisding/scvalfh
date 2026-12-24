@@ -1,18 +1,19 @@
 #!/usr/bin/env node
 /**
- * Add the Nike EYBL and Under Armour Association (UAA) team rosters of the programs data/basketball/clubs.json has a record for
- * to data/basketball/club-rosters.json, from Circuit Stats, so the high school rosters can be compared with them as with The
- * Passport's (docs/people/club-rosters.md, "Club rosters in the other sports").
+ * Add the Nike EYBL and Under Armour Association (UAA) team rosters of the programs data/basketball/clubs.json has a
+ * record for to data/basketball/club-rosters.json, from Circuit Stats, so the high school rosters can be compared with
+ * them as with The Passport's (docs/people/club-rosters.md, "Club rosters in the other sports").
  *
  *   pnpm fetch-club-rosters:basketball-circuitstats             update data/basketball/club-rosters.json
  *   pnpm fetch-club-rosters:basketball-circuitstats --dry-run   fetch and count, write nothing
  *
- * `/<circuit>/<age>/teams` lists a circuit's teams in an age group, `/<circuit>/<age>/team/<slug>` the players who recorded a box
- * score, by name only. The site's robots.txt allows every crawler. One request at a time, a second apart. 3SSB is not read here:
- * The Passport has its rosters with each player's class year.
+ * `/<circuit>/<age>/teams` lists a circuit's teams in an age group, `/<circuit>/<age>/team/<slug>` the players who
+ * recorded a box score, by name only. The site's robots.txt allows every crawler. One request at a time, a second
+ * apart. 3SSB is not read here: The Passport has its rosters with each player's class year.
  *
- * A team is compared on the classes its age group admits (`classYears`): its own grade's and the one below it, playing up. A
- * player held back to a younger team is never matched. A row the site names with a placeholder is counted in `hidden`.
+ * A team is compared on the classes its age group admits (`classYears`): its own grade's and the one below it, playing
+ * up. A player held back to a younger team is never matched. A row the site names with a placeholder is counted in
+ * `hidden`.
  *
  * The Circuit Stats teams and leagues of the file are replaced, and everything else in it is left as it is;
  * `pnpm fetch-club-rosters:basketball` carries these over in turn.
@@ -155,7 +156,8 @@ async function main() {
   }
 
   // Read the file only now, after the network reads, and write it straight after with nothing awaited in between: a
-  // Passport fetch that wrote while this one was reading is kept (scripts/by-hand/fetch-club-rosters-passport.mjs does the same).
+  // Passport fetch that wrote while this one was reading is kept (scripts/by-hand/fetch-club-rosters-passport.mjs does
+  // the same).
   const file = JSON.parse(readFileSync(OUT, 'utf8'));
   const isOurs = (t) => PAGE.test(t.url);
   const used = new Set(teams.map((t) => t.league));

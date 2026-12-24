@@ -26,9 +26,10 @@ export type ScoreView =
  * a stored shootout tally decides when present; a decider 'SO' with complementary result flags
  * {W, L} (an EAL 1 v 1 win, a San Diego Section shootout win MaxPreps records as a level score, or a
  * level playoff final with the winner marked: no tally stored) takes that side's flag, and so does a forfeit
- * entered level with the winner marked; anything else is read off the score. Config-free on purpose: `decider` 'SO' is only ever written where a level score has a
- * winner (src/ingest/sources/maxpreps/games.ts for two teams of a section whose `shootout` rule is set,
- * src/domain/postseason/tied-final.ts for a game that must have one), so nothing here needs to know why.
+ * entered level with the winner marked; anything else is read off the score. Config-free on purpose: `decider` 'SO' is
+ * only ever written where a level score has a winner (src/ingest/sources/maxpreps/games.ts for two teams of a section
+ * whose `shootout` rule is set, src/domain/postseason/tied-final.ts for a game that must have one), so nothing here
+ * needs to know why.
  */
 export function sideOutcome(
   game: Pick<Game, 'status' | 'home' | 'away' | 'decider' | 'shootout'>,

@@ -1,4 +1,4 @@
-/** The Sunset (Southern Section): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/** The Sunset (Southern Section): its LeagueConfig. docs/LEAGUE-RULES.md, "Sunset", has its rules in words. */
 
 import { SITE_POINTS_CITATIONS, SS_BLUE_BOOK_FH_URL, SS_FIELD_HOCKEY_URL } from '../sections';
 import type { LeagueConfig } from '../shape';
@@ -9,28 +9,27 @@ function nonLeague(a: string, b: string, leagueDate: string): string {
 }
 
 export const SUNSET: LeagueConfig = {
-  // A field-hockey-only grouping, NOT the all-sports Sunset League (Orange County: Huntington Beach, Edison,
-  // Fountain Valley, Marina, Los Alamitos, Newport Harbor, Corona del Mar [U]): hence the name, which the copy
-  // rules keep apart from "Sunset League" (DESIGN §24.3). Membership [V]: eight of the ten schools of
-  // MaxPreps' 2024-25 (c538c7d2-…) and 2025-26 (1ab67ce6-…) Sunset tables; no Sunset site, bylaws, schedule or
-  // standings document was found [U: not found] (research-cifss.md §2). The other two, Bonita and Chaminade,
-  // are listed with the LA independents (owner decision, 2026-10-06; DESIGN §24.10): MaxPreps and si.com file
-  // them under "Sunset", but MaxPreps marks none of their nine 2026 games against the five Orange County schools
-  // as a league game, and both play every one of the other independents home and away.
+  // A field-hockey-only grouping, NOT the all-sports Sunset League (Orange County: Huntington Beach, Edison, Fountain
+  // Valley, Marina, Los Alamitos, Newport Harbor, Corona del Mar [U]): hence the name, which the copy rules keep apart
+  // from "Sunset League" (DESIGN §24.5). Membership [V]: eight of the ten schools of MaxPreps' 2024-25 (c538c7d2-…) and
+  // 2025-26 (1ab67ce6-…) Sunset tables; no Sunset site, bylaws, schedule or standings document was found [U: not
+  // found]. The other two, Bonita and Chaminade, are listed with the LA independents (DESIGN §24.10): MaxPreps and
+  // si.com file them under "Sunset", but MaxPreps marks none of their nine 2026 games against the five Orange County
+  // schools as a league game, and both play every one of the other independents home and away.
   //
-  // A single round robin (owner decision, 2026-11-14): each pair's ONE league game counts, seven a team. All 28
-  // pairs met outside a tournament before the Tournament of Champions; seven met twice, and for each of those
-  // cifsshome.org (the Section's schedule site, where each school enters its own games; read 2026-11-14) has the
-  // later meeting as "League" in both schools' entries and the earlier one as "Non-League" in at least one, while
-  // every one of the 21 single meetings is "League" in both. So the earlier meeting of each of the seven pairs is
-  // a non-league game (rules.nonLeagueGames, with MaxPreps' and cifsshome.org's tags beside each).
+  // A single round robin: each pair's ONE league game counts, seven a team. All 28 pairs met outside a tournament
+  // before the Tournament of Champions; seven met twice, and for each of those cifsshome.org (the Section's schedule
+  // site, where each school enters its own games; read 2026-11-14) has the later meeting as "League" in both schools'
+  // entries and the earlier one as "Non-League" in at least one, while every one of the 21 single meetings is "League"
+  // in both. So the earlier meeting of each of the seven pairs is a non-league game (rules.nonLeagueGames, with
+  // MaxPreps' and cifsshome.org's tags beside each).
   //
-  // 'membership' (owner decision, 2026-10-06; DESIGN §24.11): MaxPreps' league flag does not decide what counts.
-  // The flag follows whichever scorekeeper entered the game: Great Oak's two games
-  // with Temecula Valley are flagged non-league (Sep 4) and league (Oct 2); Temecula Valley's games against the
-  // five Orange County schools are all flagged, Great Oak's and Chaparral's mostly not; the Orange County schools'
-  // games against each other are flagged only when Edison enters them. So MaxPreps' Sunset table (Great Oak
-  // 3-1), si.com's (2-2) and the flag-based table this site drew until then (2-1) disagreed on one team's record.
+  // 'membership' (DESIGN §24.11): MaxPreps' league flag does not decide what counts. The flag follows whichever
+  // scorekeeper entered the game: Great Oak's two games with Temecula Valley are flagged non-league (Sep 4) and league
+  // (Oct 2); Temecula Valley's games against the five Orange County schools are all flagged, Great Oak's and
+  // Chaparral's mostly not; the Orange County schools' games against each other are flagged only when Edison enters
+  // them. So MaxPreps' Sunset table (Great Oak 3-1), si.com's (2-2) and a flag-based table of this site's own (2-1)
+  // disagree on one team's record.
   id: 'sunset', sectionId: 'ss',
   name: 'Sunset field hockey league', shortName: 'Sunset',
   cities: 'Huntington Beach, Newport Beach, Fountain Valley and Temecula',
@@ -86,8 +85,8 @@ export const SUNSET: LeagueConfig = {
   ],
   rules: {
     points: { win: 3, tie: 1, loss: 0 }, orderBy: 'points', orderScope: 'site', gamesWord: 'league',
-    // A game between two of the eight inside leaguePlay counts (src/domain/games/classify.ts 'membership', as the San Diego
-    // divisions and the LA independents) unless it is a pair's earlier, non-league meeting (nonLeagueGames);
+    // A game between two of the eight inside leaguePlay counts (src/domain/games/classify.ts 'membership', as the San
+    // Diego divisions and the LA independents) unless it is a pair's earlier, non-league meeting (nonLeagueGames);
     // tournament (2) and postseason (4) rows never do.
     classification: 'membership', excludeContestTypes: [2, 4],
     postseasonFrom: null, leagueGameOverrides: [],
@@ -112,7 +111,8 @@ export const SUNSET: LeagueConfig = {
     },
     matcher: 'two-phase',
     tiebreaks: { default: ['no-rule'] },
-    // 'none' keeps D2 rule 4c (a phantom si.com 0-0 tie) and records a level game as a tie: no rule says otherwise.
+    // 'none' keeps rule 4c of DATA-SOURCES §5.2 (a phantom si.com 0-0 tie) and records a level game as a tie: no rule
+    // says otherwise.
     multiTeam: 'partition-restart', h2hUnmet: 'skip', drawNumbers: null, leagueOvertime: 'none',
     citations: {
       ...SITE_POINTS_CITATIONS,

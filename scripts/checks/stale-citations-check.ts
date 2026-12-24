@@ -2,15 +2,16 @@
 /**
  * On a pull request (`ci`'s "Stale citations" step): fail when the change stores a stale citation
  * (data/volleyball/club-rosters.json `staleCitations`) for a tie source that the same change adds or edits in
- * data/volleyball/clubs.json. `pnpm moved-club-ties:volleyball --write` stores whatever the copy does not back, so run after
- * a hand edit it would excuse a wrong tie from the suite; this is what stops that (src/ingest/club-rosters/moved-ties.ts
- * `staleEntriesForEditedTies`, the rule, tested in tests/scripts/moved-club-ties.test.ts).
+ * data/volleyball/clubs.json. `pnpm moved-club-ties:volleyball --write` stores whatever the copy does not back, so run
+ * after a hand edit it would excuse a wrong tie from the suite; this is what stops that
+ * (src/ingest/club-rosters/moved-ties.ts `staleEntriesForEditedTies`, the rule, tested in
+ * tests/scripts/moved-club-ties.test.ts).
  *
  *   pnpm stale-citations-check --base origin/main [--github]
  *
  * Reads both files in the working tree and as <ref> has them (`git show`; a file <ref> does not have counts as empty).
- * Exit 1 when an entry is the change's own, 0 otherwise, 2 for a usage error or a base that is not a commit here. The weekly roster check's commits are pushes to main, never a
- * pull request, so they are not subject to it.
+ * Exit 1 when an entry is the change's own, 0 otherwise, 2 for a usage error or a base that is not a commit here. The
+ * weekly roster check's commits are pushes to main, never a pull request, so they are not subject to it.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -53,8 +54,8 @@ export function main(argv: readonly string[] = process.argv.slice(2)): number {
     console.error(`stale-citations-check: ${base} is not a commit here (fetch it first)`);
     return 2;
   }
-  // The entries the working tree's copy needs now, for its memberships (by the name each membership keeps): a base entry for
-  // an edited tie fails only while it still excuses one of them.
+  // The entries the working tree's copy needs now, for its memberships (by the name each membership keeps): a base
+  // entry for an edited tie fails only while it still excuses one of them.
   const copy = ClubRostersFileSchema.safeParse(readAt(null, COPY));
   const after = side(null);
   const stillFound = copy.success

@@ -45,7 +45,7 @@ import { tmDivisionPageUrl, tmTournamentPageUrl } from './requests';
  * in four things the reader allows for:
  *   - Divisions that are no team competition ("UCS", "READY2PLAY", "GK/Shooter Showcase": Saturday's showcase sessions
  *     between entries named "TEAM A*" and "GROUP 1") are left out whole (`skipDivisions`); their pages are not asked for.
- *   - A division named "OPEN Division", with no age (src/ingest/sources/tourneymachine/feed-event.ts divisionLabels: 'open', 'Open').
+ *   - A division named "OPEN Division", with no age (src/ingest/sources/tourneymachine/divisions.ts divisionLabels: 'open', 'Open').
  *   - Fields named by a letter and a number, "Boombah Sports Complex - A1" (A1-A4, B1-B5, C1-C4): printed 'Field A1',
  *     id 'field-a1', and ordered by letter then number (number 101 for A1, 304 for C4), since "1" names three fields.
  *   - Pools named by a bare letter, so a slot reads "A 1st Place"; and a placement side fed by another placement game,

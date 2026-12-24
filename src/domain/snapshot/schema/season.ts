@@ -33,7 +33,8 @@ export const SeasonSchema = z.object({
       name: z.string().min(1),
       shortName: z.string().min(1),
       divisions: z.array(
-        // null where MaxPreps has no table for the division (the San Diego Section's Valley); checked against config (#6).
+        // null where MaxPreps has no table for the division (the San Diego Section's Valley); checked against config
+        // (#6).
         z.object({ id, label: z.string().min(1), maxprepsLeagueId: z.string().min(1).nullable() }),
       ),
       postseasonKind: z.enum(['ccs-ladder', 'league-tournament', 'unbracketed-tournament', 'no-postseason', 'section-playoffs']),

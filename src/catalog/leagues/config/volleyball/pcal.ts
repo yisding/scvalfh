@@ -1,7 +1,6 @@
 /**
- * The Pacific Coast Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=volleyball`). Its teams
- * are src/catalog/teams/registry/volleyball/pcal.ts. Added with the PAL, the SCCAL, the PSAL, the AAA and the CCS independents at the
- * owner's request (2026-12-13).
+ * The Pacific Coast Athletic League (CCS), girls volleyball 2026 (src/catalog/leagues/leagues.ts,
+ * `SCVAL_SPORT=volleyball`). Its teams are src/catalog/teams/registry/volleyball/pcal.ts.
  *
  * Sources, all read 2026-12-13:
  *  - PCAL Sports Rules – Girls Volleyball, "As Amended by PCAL Board of Managers Sept 2026" (RULES below), linked from
@@ -16,9 +15,9 @@
  *    between two members of one division inside its league play (`classification: 'membership'`).
  *  - The CCS's League Placement and Classification by Sport 2026-27 ("Updated: 9/29/2026"): the same alignment, with
  *    Chartwell still in Santa Lucia; the league's revised schedule drops it, so it is not a member here.
- *  - MaxPreps' four "Pacific Coast - <division>" girls volleyball leagues (team-context and standings, read 2026-12-13):
- *    the league's alignment, less Everett Alvarez and Greenfield (Cypress), which MaxPreps puts in no league. Its
- *    records are short of the schedules in every division.
+ *  - MaxPreps' four "Pacific Coast - <division>" girls volleyball leagues (team-context and standings, read
+ *    2026-12-13): the league's alignment, less Everett Alvarez and Greenfield (Cypress), which MaxPreps puts in no
+ *    league. Its records are short of the schedules in every division.
  *
  * The league published no 2026 standings or champions (pcalathletics.org's newest champions page is 2024-25's).
  */

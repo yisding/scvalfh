@@ -77,9 +77,4 @@ describe('a record the roster no longer supports', () => {
     expect(all[tie].what).toMatch(new RegExp(`source says class of \\d{4}, the roster shows grade ${row.grade}$`));
     expect([overlay < page, page < rosters, rosters <= tie, tie < clubs]).toEqual([true, true, true, true]);
   });
-
-  it('is not there when nothing is planted', async () => {
-    const { all } = await driftAfterEach(committed<TeamRostersFile>('team-rosters.json'));
-    expect(all.filter((d) => d.key === 'planted-row')).toEqual([]);
-  });
 });

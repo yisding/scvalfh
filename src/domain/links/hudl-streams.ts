@@ -1,6 +1,6 @@
 /**
- * The contract of data/<sport>/hudl-streams.json, the Hudl TV broadcast of a game, and how a list of games takes its links.
- * src/store/season/hudl-streams.ts holds the build's file and says where the broadcasts come from.
+ * The contract of data/<sport>/hudl-streams.json, the Hudl TV broadcast of a game, and how a list of games takes its
+ * links. src/store/season/hudl-streams.ts holds the build's file and says where the broadcasts come from.
  *
  * Invariants: no contest id appears twice, and `url` is an https watch page on fan.hudl.com.
  */

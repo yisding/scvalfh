@@ -1,6 +1,6 @@
 /**
- * A team's record over a set of games: the tally, the points a league's rules give it, and MaxPreps' own row kept verbatim
- * beside ours.
+ * A team's record over a set of games: the tally, the points a league's rules give it, and MaxPreps' own row kept
+ * verbatim beside ours.
  */
 
 import type { LeagueRules } from '../../catalog/leagues/config/shape';
@@ -45,7 +45,10 @@ export function bump(rec: { w: number; l: number; t: number }, outcome: Outcome)
   else rec.t += 1;
 }
 
-/** CIF convention: a tie is half a win. Asserted against MaxPreps' own pct. */
+/**
+ * CIF convention: a tie is half a win. tests/domain/standings/reported-records.test.ts holds it to MaxPreps' own
+ * percentage.
+ */
 export const winPct = (r: { w: number; t: number; gp: number }): number => (r.gp > 0 ? (r.w + r.t / 2) / r.gp : 0);
 
 /**

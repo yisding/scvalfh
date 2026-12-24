@@ -28,7 +28,7 @@ import { classifyFetchError, parseJsonBody } from '../read';
 import type { RunState } from '../state';
 import { resourceUrl } from '../transport';
 
-/** §7.5 trigger b: this share (or more) of a league's attempted feeds failed. */
+/** Freeze trigger (b): this share (or more) of a league's attempted feeds failed. */
 export const LEAGUE_FEED_FREEZE_SHARE = 0.5;
 
 function previousGameCount(ctx: PipelineContext, team: Team): number {
@@ -103,7 +103,7 @@ function teamFailedReason(team: Team, carriedFrom: string | undefined): string {
     : `MaxPreps did not answer for ${team.name}'s schedule this run, so its games may be incomplete.`;
 }
 
-/** §7.5 trigger b reason. */
+/** The reason sentence for freeze trigger (b). */
 export function feedsFailedReason(
   previous: PipelineContext['previous'],
   leagueId: LeagueId,
@@ -160,7 +160,7 @@ export async function stepSchedules(ctx: PipelineContext, state: RunState): Prom
     });
   }
 
-  // §7.5 trigger b, per league: ≥50% of the feeds attempted this run failed.
+  // Freeze trigger (b), league by league.
   for (const leagueId of inRun) {
     const attempted = teams.filter((t, i) => t.league === leagueId && outcomes[i].status !== 'skipped');
     const failed = attempted.filter((t) => state.feeds.get(t.slug)?.status === 'failed').length;
