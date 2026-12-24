@@ -64,6 +64,7 @@ function team(over: Partial<TeamPlayerStats> = {}): TeamPlayerStats {
       line('Bea', '2', { gamesPlayed: 2, goals: 2, assists: 0 }),
       line('Cai', '3', null, { gamesPlayed: 2, saves: 10 }),
       line('Dee', '4', { gamesPlayed: 3, goals: 0, assists: 0 }),
+      line('Eve', '5', { gamesPlayed: 2, goals: 0, assists: 0 }),
     ],
     games: [box('first', THE_GAME), OTHER, box('second', THE_GAME)],
     warnings: [],
@@ -84,11 +85,13 @@ describe('withoutDuplicateGames', () => {
       line('Ana', '1', { gamesPlayed: 2, goals: 3, assists: 1 }),
       line('Bea', '2', { gamesPlayed: 1, goals: 1, assists: 0 }),
       line('Cai', '3', null, { gamesPlayed: 1, saves: 5 }),
-      // Not in the box score: her line is as it was.
-      line('Dee', '4', { gamesPlayed: 3, goals: 0, assists: 0 }),
+      // Not in the box score, but in all three contests the team has, so in this one.
+      line('Dee', '4', { gamesPlayed: 2, goals: 0, assists: 0 }),
+      // In two of the three, and nothing says which: as MaxPreps has it.
+      line('Eve', '5', { gamesPlayed: 2, goals: 0, assists: 0 }),
     ]);
     // Games played is the team's own count, not the sum of the lines.
-    expect(after.totals).toEqual({ field: { gamesPlayed: 3, goals: 4, assists: 1 }, goalkeeping: { gamesPlayed: 3, saves: 5 } });
+    expect(after.totals).toEqual({ field: { gamesPlayed: 2, goals: 4, assists: 1 }, goalkeeping: { gamesPlayed: 2, saves: 5 } });
     expect(after.games!.map((g) => g.contestId)).toEqual(['first', 'other']);
     expect(TeamPlayerStatsSchema.safeParse(after).success).toBe(true);
     expect(before, 'the argument is not changed').toEqual(stored);
@@ -132,7 +135,7 @@ describe('withoutDuplicateGames', () => {
     const t = team();
     const after = withoutDuplicateGames({ ...t, players: [...t.players, line('Ana', '9', { gamesPlayed: 1, goals: 0, assists: 0 })] }, DUPLICATES);
     expect(after.players[0].field!.goals).toBe(3);
-    expect(after.players[4].field!.gamesPlayed).toBe(1);
+    expect(after.players[5].field!.gamesPlayed).toBe(1);
   });
 });
 

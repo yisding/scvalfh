@@ -16,7 +16,10 @@ type Counts = Record<string, number | null>;
 
 const KINDS = ['field', 'goalkeeping'] as const;
 
-/** Team totals that are the team's own count, not the sum of its players' lines: left as MaxPreps has them. */
+/**
+ * Team totals that are the team's own count, not the sum of its players' lines: one game fewer, and the sets as MaxPreps
+ * has them (a box score holds the sets each player was in, not the match's).
+ */
 const TEAM_COUNTS: ReadonlySet<string> = new Set(['gamesPlayed', 'setsPlayed']);
 
 /** `from` less every count in `off`; null when `from` does not hold them all. */
@@ -41,6 +44,10 @@ function lineOf(players: readonly PlayerStatLine[], { name, jersey }: BoxScore['
 /**
  * `team`'s season lines and totals less one game's box score, or null when they do not hold it: a player with no
  * season line, or a count smaller than the game's. All or nothing, so a total is never half corrected.
+ *
+ * A box score lists only the players with a stat, and a coach can enter who played beside it. So a player it does not
+ * list loses a game only when their count is the team's own, which says they were in every contest; nothing MaxPreps
+ * publishes says which of the others were in this one, and their games stay as it has them.
  */
 function withoutBox(team: TeamPlayerStats, box: BoxScore): Pick<TeamPlayerStats, 'players' | 'totals'> | null {
   const players = [...team.players];
@@ -64,8 +71,17 @@ function withoutBox(team: TeamPlayerStats, box: BoxScore): Pick<TeamPlayerStats,
   }
   const totals = { ...team.totals };
   for (const kind of KINDS) {
-    const off = Object.fromEntries(Object.entries(sums[kind]).filter(([stat]) => !TEAM_COUNTS.has(stat)));
-    const left = less(team.totals[kind] as Counts, off);
+    const was = team.totals[kind] as Counts;
+    const off: Record<string, number> = Object.fromEntries(Object.entries(sums[kind]).filter(([stat]) => !TEAM_COUNTS.has(stat)));
+    const contests = was.gamesPlayed;
+    if (typeof contests === 'number') {
+      off.gamesPlayed = 1;
+      players.forEach((p, i) => {
+        const line = p[kind] as Counts | null;
+        if (p === team.players[i] && line?.gamesPlayed === contests) players[i] = { ...p, [kind]: { ...line, gamesPlayed: contests - 1 } };
+      });
+    }
+    const left = less(was, off);
     if (!left) return null;
     Object.assign(totals, { [kind]: left });
   }

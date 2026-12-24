@@ -56,8 +56,10 @@ counts twice in them. Where the corrections ledger names the second contest (`ma
 reads and keeps its box score too, and `src/domain/players/duplicate-games.ts` takes it back off the season lines and
 team totals as the site loads the file: The King's Academy's volleyball match with American on 2026-10-10 is the first.
 If either box score cannot be read, the team keeps its last read whole (`carried-forward`) until the next run.
-It needs the second box score, so a season last read before 2026-12-24 is not corrected until its stats are read again:
-Torrey Pines (Oct 6, 2026) and Harvard-Westlake (Oct 22, 2026) still have one field hockey game counted twice.
+Torrey Pines' field hockey game of Oct 6, 2026 and Harvard-Westlake's of Oct 22 are the others. It needs the second box
+score, so it corrects a season once the stats have been read with the entry in the ledger. Games played is exact only for
+the players the box score lists and those in every game: it lists only players with a stat, and MaxPreps does not say who
+else it counted in it, so a Harvard-Westlake player with no stat that day may show one game too many.
 
 The same file feeds the player boards on `/leaders` (`src/site/features/leaders/player-boards.ts`): most
 points, Elo-adjusted points (see [Elo-adjusted goals and points](../ratings.md#elo-adjusted-goals-and-points)), assists, saves and clean sheets
