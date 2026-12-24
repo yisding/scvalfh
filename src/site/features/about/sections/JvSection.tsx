@@ -20,7 +20,7 @@ const SCHOOL_SITES_WORD = numberWord(JV_SCHOOL_SITES.length).replace(/^./, (c) =
  * the JV rosters on the team pages.
  */
 export function JvSection({ jv }: { jv: AboutJv }) {
-  const { school, file, uncounted, shown, merge, corrections, rosters } = jv;
+  const { school, file, uncounted, shown, merge, corrections, notJv, rosters } = jv;
   // The league's own JV schedule, where its document sets the JV round (src/domain/levels/jv-official.ts): SCVAL
   // basketball.
   const official = getJvOfficialMerge();
@@ -108,7 +108,10 @@ export function JvSection({ jv }: { jv: AboutJv }) {
           left out, most of them a second copy of a game entered against the wrong school of the same name
           (the boys&rsquo; Stuart Hall for Convent &amp; Stuart Hall, another Stevenson or St. Francis) or a
           game si.com shows was cancelled, and {plural(corrections.moved.length, 'game is', 'games are')} moved
-          to the day a school&rsquo;s schedule says it was played.
+          to the day a school&rsquo;s schedule says it was played.{' '}
+          {notJv.length > 0
+            ? `${plural(notJv.length, 'game', 'games')} filed under a school’s JV that its freshman team played ${notJv.length === 1 ? 'is' : 'are'} listed against a “Non-JV team”.`
+            : null}
         </p>
         <p>
           PCAL pairs two schools in one schedule slot: Santa Catalina fields varsity only and York fields JV

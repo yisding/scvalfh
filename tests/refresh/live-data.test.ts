@@ -175,6 +175,24 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     }
   });
 
+  it('lists every JV row of the file, or leaves it out with a reason and no page', () => {
+    const { unset, copies } = m.jv.getJvUnlisted();
+    const left = [...m.jv.getJvCorrections().excluded, ...unset, ...copies];
+    for (const d of left) {
+      expect(d.reason, d.game.contestId).not.toBe('');
+      expect(m.jv.getJvGameSlug(d.game.contestId), d.game.contestId).toBeUndefined();
+    }
+    for (const d of copies) expect(m.jv.getJvGameSlug(d.copyOf), d.game.contestId).toBeDefined();
+    const rows = new Set(m.jv.getJvFile().games.map((g) => g.contestId));
+    const listed = m.jv.getJvGames().filter((g) => rows.has(g.contestId));
+    expect(listed.length + left.filter((d) => rows.has(d.game.contestId)).length).toBe(rows.size);
+    // A start no school game has is not shown; a league's schedule may give the game its own.
+    for (const [id, start] of m.jv.getJvWithheldStarts()) {
+      const g = listed.find((x) => x.contestId === id);
+      if (g) expect(g.isTimeTba || g.dateLocal.slice(11, 16) !== start, id).toBe(true);
+    }
+  });
+
   it('gives every JV slot of a bundled schedule exactly one JV game, and adds none the schedule does not list', () => {
     const fixtures = bundledFixtures();
     const merge = m.jv.getJvOfficialMerge();

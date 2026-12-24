@@ -17,22 +17,35 @@ beforeAll(async () => {
   m = { aliases: await import('../../../src/store/redirects/jv-games'), jv: await import('../../../src/store/levels/jv') };
 });
 
+/** The addresses of rows no longer listed: each leads to another day's match of the same two schools. */
+const LEFT_OUT = [
+  '2026-09-15-gunderson-at-live-oak',
+  '2026-09-23-lynbrook-at-saratoga',
+  '2026-10-22-kings-academy-at-notre-dame-belmont',
+  '2026-10-22-willow-glen-at-live-oak',
+];
+
 describe('src/store/redirects/jv-games.ts, the volleyball build', () => {
   it('leads each old address to a JV page, never from one', () => {
     const entries = Object.entries(m.aliases.RENAMED_JV_GAMES);
-    expect(entries).toHaveLength(45);
+    expect(entries).toHaveLength(45 + LEFT_OUT.length);
     for (const [old, slug] of entries) {
       expect(m.jv.getJvGameBySlug(slug), `${slug} is no JV page`).toBeDefined();
       expect(m.jv.getJvGameBySlug(old), `${old} is a JV page again`).toBeUndefined();
       // A rename keeps the date: the same contest, under the registry's names.
-      expect(slug.slice(0, 10)).toBe(old.slice(0, 10));
+      if (!LEFT_OUT.includes(old)) expect(slug.slice(0, 10)).toBe(old.slice(0, 10));
     }
+  });
+
+  it('leads the address of a row no longer listed to a JV match of the same two schools', () => {
+    const pair = (slug: string) => slug.slice(11).split('-at-').sort();
+    for (const old of LEFT_OUT) expect(pair(m.aliases.RENAMED_JV_GAMES[old]), old).toEqual(pair(old));
   });
 
   it('redirects a renamed JV game and its card, only where the new page exists', () => {
     const isJvGame = (slug: string) => m.jv.getJvGameBySlug(slug) !== undefined;
     const redirects = m.aliases.renamedJvGameRedirects(isJvGame);
-    expect(redirects).toHaveLength(90);
+    expect(redirects).toHaveLength(2 * (45 + LEFT_OUT.length));
     expect(redirects).toContainEqual({
       source: '/jv/game/2026-08-27-mt-pleasant-at-kipp-san-jose-collegiate',
       destination: '/jv/game/2026-08-27-mt-pleasant-at-kipp-san-jose',

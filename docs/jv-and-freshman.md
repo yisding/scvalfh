@@ -38,7 +38,8 @@ game has, and kept apart from varsity the same way:
 
 - **The slug** is the varsity rule's (`assignGameSlugs` in `src/domain/games/game-urls.ts`): the date,
   then away `at` home, `-2` on a same-day pair's second game by start time then contest id. The JV file stores
-  no slugs, so a JV game has no aliases: one moved to another day is at its new date's URL and the old one 404s.
+  no slugs, so a JV game has no aliases: one moved to another day is at its new date's URL and the old one 404s
+  unless `src/store/redirects/jv-games.ts` says where it leads.
   A JV page is under `/jv/game/`, so a JV game and the varsity game of the same pair and day never share a URL.
 - **The records under the names** are each JV team's record over its listed JV finals, after this game on a
   final and going in otherwise (the team page's JV header counts the same rows). York, in Santa Catalina's
@@ -47,8 +48,9 @@ game has, and kept apart from varsity the same way:
   table it counts in, linked; non-league and why; or not counted and why).
 - **The varsity game played beside it** (`jvVarsityTwins`: the same two schools' varsity game nearest the JV
   date within three days, the counterpart rule the JV tables use) is named and linked, and that varsity game's
-  page links back to the JV game ("JV game"). Only a one-to-one pair links back: a varsity game two JV games
-  sit beside links neither.
+  page links back to the JV game ("JV game"). A varsity game goes with its nearest JV game only, so a second meeting
+  days later names none, and only a one-to-one pair links back: a varsity game with two JV games equally near links
+  neither.
 - **Game stats** (added 2026-11-27): on a final, each school's JV box score as its coach entered it on MaxPreps, drawn
   by the varsity page's own section (`src/site/features/game/GameStats.tsx` over `getJvGameStatsEntry` in
   `src/store/levels/jv.ts`; `JvGameStats` in `src/site/features/levels/JvGameSections.tsx`) with the same tables, notes
@@ -74,7 +76,18 @@ Nov 17 against "Non JV Opponent" was its Milpitas scrimmage and is left out, see
   the registry, so it is never a league game or a JV league game, and the ratings count only games between two
   registry teams;
 - two such games are never one season series, and the placeholder has no "Last 5 games" row: it is a different team
-  each time.
+  each time;
+- a JV row against the placeholder that repeats a JV game with a named opponent is not listed: the same team has both at
+  the same minute, and the placeholder row has no score or the same one (`withoutPlaceholderCopies` in
+  `src/domain/levels/level-rows.ts`). On 2026-12-24 that is 23 basketball rows and 8 soccer rows. Both stay when the
+  scores differ or only the placeholder row has one.
+
+A school's freshman team is filed as its JV on some rows. Where the school's own schedule or MaxPreps' own venue note
+shows it, that side of the game becomes the placeholder (`opponentFixes` with no slug in
+`src/domain/levels/jv-corrections.ts`): the opponent keeps the game and its score, the school's JV has neither, the line
+under the name says "From Saint Francis" and the game page says why. Seven games on 2026-12-24: five against Saint
+Francis' field hockey freshmen (its own JV schedule reads 14-0 without them) and two against Woodside's girls soccer
+freshmen. Their old addresses redirect (`src/store/redirects/jv-games.ts`).
 
 "Varsity Opponent" (`23bae8a4-…`) is a varsity team the coach did not pick from MaxPreps' list, so both sides are varsity.
 It is shown the same way, as "Opponent not named", and the game counts in the school's overall record. Boys basketball
@@ -83,7 +96,8 @@ opponent and are printed as notes, and Silicon Valley International's of Jan 8. 
 slot and is excluded.
 
 "Tournament Opponent" (`b6e1f3f8-…`) is a different placeholder, an unset tournament slot, and stays a ghost
-(`src/catalog/leagues/config/data-quality.ts`).
+(`src/catalog/leagues/config/data-quality.ts` on varsity, `UNSET_OPPONENT_IDS` in `src/domain/levels/level-rows.ts` on the
+levels below).
 
 ### JV games from the league's own schedule
 
@@ -96,10 +110,14 @@ a JV game: MaxPreps' own row where one exists for the two schools within three d
 with the same host, on any other day: the game moved), and otherwise a scheduled game with the schedule's
 date, time and host and no score, contest id `official-jv:<fixture id>`, tagged **SCHED** in every list and
 classified a league game without a varsity counterpart. It is gone the day MaxPreps lists the game. A
-MaxPreps JV game on the slot's date with its time still TBA takes the schedule's time.
+MaxPreps JV game on the slot's date with its time still TBA takes the schedule's time. A JV game on the day the
+fixture's varsity game is played (`JvSlot.playedOn`) is as near as one on the slot's own date, whatever that day is:
+Lynbrook at Saratoga, volleyball, was played at both levels on Aug 31, before El Camino's first JV slot, so it is the
+JV game of the pair's Sep 23 fixture.
 
-Only SCVAL boys basketball has JV slots today (98 fixtures; on 2026-11-10, 83 matched a MaxPreps JV game, 1
-was found moved and 14 are listed from the schedule, 12 of them El Camino's). Its two schedule PDFs give the
+Three sports have JV slots. On 2026-12-24 boys basketball has 230 (SCVAL and BVAL: 213 matched a listed JV game, 1 was
+found moved and 16 are listed from the schedule), volleyball 244 (SCVAL and BVAL: 231 matched, 13 listed) and girls
+soccer 340 (BVAL and PCAL: 203 matched, 137 listed, 42 of them Santa Lucia's). SCVAL basketball's two schedule PDFs give the
 starting times (JV 5:30 before a 7:00 varsity game; on a quad day the boys JV at 3:00 or 4:30, by the `B` or
 `G` beside the day's games) and move the last JV round to Monday Feb 15, and its By-Laws make the JV round a
 double round robin (Article V §2). The SCVAL soccer schedules give starting times by site format only, and
@@ -124,13 +142,16 @@ budget and the JV tables are a different kind of claim, stated once at the top o
   takes the classification of its varsity counterpart, the varsity game between the same two schools
   within ±3 days (the nearest; two equally near decide nothing; with none, a varsity game the fixture ledger moved is
   read on the day MaxPreps lists it, since a school that entered the wrong day entered it for both levels): it counts for that division's JV table
-  when the varsity game counts for its varsity table, and is non-league when the varsity game is. With
+  when the varsity game counts for its varsity table, and is non-league when the varsity game is. One varsity game
+  decides only its nearest JV game (two on the same day, a doubleheader, both keep it): a tournament meeting two days
+  after the league date does not count because the league game is near it. With
   no varsity game, a fixture on the league's official schedule that no varsity contest matched counts
   the same way. A game between two schools of different divisions, or against a school outside the
   registry, is non-league; one between two schools of one division with no counterpart at all is not
   counted and is named under the table. JV rows carry the matching league or NL chip; an uncounted
   game carries none. On 2026-10-05: 197 league games (195 by varsity game, 2 by official fixture), 70
-  non-league, 5 uncounted.
+  non-league, 5 uncounted. On 2026-12-24: 347 league games (340 by varsity game, 7 named in
+  `JV_CORRECTIONS.leagueGames`), 196 non-league, 13 uncounted.
 - **How a table is ordered.** As the league's varsity table is (`LeagueRules.orderBy`,
   `src/domain/standings/order.ts`): on the league record where the league's record orders its tables (SCVAL
   basketball: the column is PCT), and otherwise on 3 points a win and 1 a tie (the league's own points in the five
@@ -177,17 +198,26 @@ between two registry schools matched by pair and date (±1 day): it fills a past
 score for, and adds a game MaxPreps does not list when MaxPreps has no JV game of that pair within
 ±14 days (both marked †, as a varsity backfill is); where the two disagree on a final, MaxPreps'
 score stays and si.com's is noted under the row. A game si.com lists twice with different scores,
-or two si.com games equally near one MaxPreps game, is never used. On 2026-10-05 si.com filled 7
+or two si.com games equally near one MaxPreps game, is never used; nor is a si.com row the corrections name
+(`excludedSbliveGameIds`: five on 2026-12-24, a freshman game or another school's game entered as this one's), nor a
+basketball score where neither side has more than two points: si.com carries 2-0 for games MaxPreps scores 31-25 and
+43-33, so it says only who won. On 2026-10-05 si.com filled 7
 scores, added 12 games (mostly PCAL, where MaxPreps had one JV score) and disagreed on 3.
 Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SOURCES.md` §1.7):
 
-- **Corrections** (`src/domain/levels/jv-corrections.ts`, before the merge, by contest id): 12 MaxPreps JV rows are left
-  out, 10 of them a second copy of a game entered against the wrong school of the same name (the boys'
-  Stuart Hall for Convent & Stuart Hall, another Stevenson, St. Francis or Santa Clara), which showed as
-  phantom unscored non-league games; 6 Salinas league games si.com shows as cancelled (Stevenson Sep 11
-  and Oct 12, Greenfield Sep 18 and Oct 16, Carmel Oct 21, Hollister Oct 27) are left out, as MaxPreps'
-  deleted rows are, instead of reading as played games with no score; and St. Ignatius at Los Altos,
-  which MaxPreps still dates Sep 9, is moved to Oct 8, when St. Ignatius' schedule says it was played.
+- **Corrections** (`src/domain/levels/jv-corrections.ts`, before the merge, by contest id): field hockey names 24 MaxPreps JV
+  rows to leave out (23 on 2026-12-24, since MaxPreps has deleted one). 11 are a second copy of a game, 10 of them entered
+  against the wrong school of the same name (the boys'
+  Stuart Hall for Convent & Stuart Hall, another Stevenson, St. Francis or Santa Clara), which would show as
+  phantom unscored non-league games; 7 are league games si.com shows as cancelled (Salinas' with Stevenson Sep 11
+  and Oct 12, Greenfield Sep 18 and Oct 16, Carmel Oct 21 and Hollister Oct 27, and Carmel at Monterey Oct 19), left out, as MaxPreps'
+  deleted rows are, instead of reading as played games with no score; 3 are left over from a reschedule; 2 are
+  Saratoga's, which has no JV team; and 1 is a freshman game. Two games are moved: St. Ignatius at Los Altos,
+  which MaxPreps still dates Sep 9, to Oct 8, when St. Ignatius' schedule says it was played, and Homestead's game with
+  Cupertino of Sep 9 to Sep 11 (Homestead's weekly update).
+  Basketball leaves out 9 rows, girls soccer 8 and volleyball 3: second copies, a game entered against a school of a
+  like name, and rows left over from a schedule since redrawn. Harbor's girls soccer game with "Fremont" of Dec 19,
+  entered against another school of the name, is Fremont's.
   Girls soccer's (`SOCCER_JV_CORRECTIONS`, from Piedmont Hills' own 2026-27 schedule, given by the owner on
   2026-11-21): Piedmont Hills' Nov 17 JV row, a 0-0 "final" against MaxPreps' "Non JV Opponent", is its scrimmage with
   Milpitas ("Milpitas (Scrimmage) 5pm/7pm") and is left out; and its Jan 30 JV game with Leland, which MaxPreps had at
@@ -196,6 +226,13 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   Var combined @ 6pm") needs nothing: Piedmont Hills deleted both MaxPreps rows. Every other game on that schedule
   (dates, hosts, the neutral Menlo game at Monta Vista, the JV-only and varsity-only days, the 5/7, 4/6 and 4/6:15
   start times) already matched.
+- **Rows that are not a game as they stand** (`src/domain/levels/level-rows.ts`, by rule, after the corrections; the first
+  two also on the freshman level). A row whose opponent is MaxPreps' "Tournament Opponent" or "Freshman Opponent", or
+  that has no date (MaxPreps stores 1900 or 1901), is not listed until MaxPreps sets it: three basketball rows on
+  2026-12-24. A start before 7:00 in the morning or after 9:30 at night is an AM/PM slip, so the game keeps its day and
+  its time reads "Time TBA": three basketball games and two soccer games. No source gives the right hour, so none is
+  guessed. The third rule, a second copy against "Non JV Opponent", is under
+  [Games between two levels](#games-between-two-levels).
 - **JV scores that are the varsity score** (`src/domain/levels/jv-copied-scores.ts`, after the corrections and before the
   merge): a MaxPreps JV final scored exactly like the same day's varsity final of the same two schools may be the
   varsity result entered on the JV row. It loses its score before the merge, so si.com's JV page or a school's own site
@@ -232,14 +269,14 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   of the day, and Santa Catalina's team page says it fields no JV team. York is matched by its si.com JV
   id and MaxPreps id (5 si.com finals added). Its two Stevenson games, played on the schedule's dates
   after the varsity games moved, are named league games in `JV_CORRECTIONS.leagueGames`. York's 4-0-1 is
-  its si.com league record; with the cancellations left out the PCAL JV table is shown (18 of 28).
+  its si.com league record; with the cancellations left out the PCAL JV table is shown (18 of 27).
   York's row carries York's own athletics logo (york.org), drawn into `public/mascots/york-<px>.webp` by
   `pnpm fetch-mascots --only york`.
 - **School athletics sites** (`src/domain/levels/jv-school-sites.ts`, after the si.com merge, same rules): Saint
   Francis' and St. Ignatius' JV schedule pages list results, transcribed on 2026-11-03 once JV league
-  play had ended. They fill 12 scores and add 3 games (marked †, "Score via the school's athletics
+  play had ended. They fill 11 scores and add 3 games (marked †, "Score via the school's athletics
   site"), and disagree with MaxPreps once (St. Ignatius at Homestead, Sep 21: 6-0 against MaxPreps'
-  5-0; MaxPreps' score is shown and the other noted). With them the De Anza JV table is shown (26 of 30).
+  5-0; MaxPreps' score is shown and the other noted). With them the De Anza JV table is shown (29 of 30).
   Homestead's athletic director's weekly update (read 2026-11-15) is a third: it adds Homestead's JV games at
   Leigh (Sep 15) and at Los Altos (Oct 7), played with no score reported (rows with `score: null`, never used
   to fill or contradict a score), and disagrees with MaxPreps once (Los Gatos at Homestead, Sep 2: 3-1 against
@@ -399,8 +436,8 @@ its own games and its own row builder:
   club side it does not name, as "Non JV Opponent" is in a JV one (see [Games between two levels](#games-between-two-levels)); it is named
   "Non-freshman team".
 - **"Freshman Opponent"** (`b51244ab-…`, city "Intl") stands for an opponent not set yet, as "Tournament Opponent"
-  does on varsity: a game against it is not listed (`FRESHMAN_PLACEHOLDER_IDS`; Westmoor's three basketball rows of
-  Dec 28-30 on 2026-11-25).
+  does: a game against either is not listed on the JV or the freshman level (`UNSET_OPPONENT_IDS` in
+  `src/domain/levels/level-rows.ts`; Westmoor's three basketball rows of Dec 28-30 on 2026-11-25).
 - **Field hockey and girls volleyball** have no freshman level yet: their 2026 seasons were over when it was added,
   and they get it from the 2027 season. Their freshman season ids are noted beside `freshmanSportSeasonId: null`, and
   `--level freshman` refuses to run in those builds (and in the VAL's).

@@ -149,6 +149,21 @@ describe('mergeJvOfficial: cases an adversarial review found (2026-11-10)', () =
     expect(out.claims.get('g2')?.fixtureId).toBe(both[0].fixtureId);
   });
 
+  it('takes a game on the day the fixture’s varsity game was brought forward to, before the JV league window opens', () => {
+    const early = listed('g1', '2026-12-05', { final: [40, 30] });
+    const other = slot('2027-02-10', '17:30', true);
+    const at = (s: JvSlot) => mergeJvOfficial({ games: [early], slots: [s, other], fetchedAt: FETCHED_AT });
+    const out = at({ ...slot('2027-01-06'), playedOn: '2026-12-05' });
+    expect(out).toMatchObject({ matched: 1, moved: 0, added: [`${OFFICIAL_JV_PREFIX}${other.fixtureId}`] });
+    expect(out.claims.get('g1')?.fixtureId).toBe(slot('2027-01-06').fixtureId);
+    // Another day outside the window is no slot's game.
+    expect(at({ ...slot('2027-01-06'), playedOn: '2026-12-08' }).added).toHaveLength(2);
+    // The schedule's time is for the schedule's day.
+    const tba = listed('g2', '2027-01-20', { timeTba: true });
+    const moved = mergeJvOfficial({ games: [tba], slots: [{ ...slot('2027-01-06'), playedOn: '2027-01-20' }], fetchedAt: FETCHED_AT });
+    expect([moved.matched, moved.timed, moved.games]).toEqual([1, [], [tba]]);
+  });
+
   it('prefers the slot’s own host when two games are equally near', () => {
     const swapped = listed('a-swapped', '2027-01-06', { swap: true });
     const own = listed('b-own', '2027-01-06');
@@ -192,7 +207,7 @@ describe('jvSlotsOf', () => {
       official: { scheduledDate: f.dateKey, division: f.division, source: f.source, fixtureId: f.id, pass: 'same-date-swapped', jv: f.jv },
     };
     expect(jvSlotsOf([varsity], [])).toEqual([
-      { fixtureId: f.id, division: f.division, source: 'scval-pdf', homeSlug: HOME.slug, awaySlug: AWAY.slug, dateKey: '2027-02-15', time: '19:00' },
+      { fixtureId: f.id, division: f.division, source: 'scval-pdf', homeSlug: HOME.slug, awaySlug: AWAY.slug, dateKey: '2027-02-15', time: '19:00', playedOn: '2027-02-16' },
     ]);
   });
 

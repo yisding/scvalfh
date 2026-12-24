@@ -60,11 +60,32 @@ describe('classifyJvGames: a JV game takes its varsity counterpart’s classific
     const same = jv({ home: 'saint-francis', away: 'fremont', date: '2026-09-14' });
     const near = jv({ home: 'fremont', away: 'saint-francis', date: '2026-09-17' });
     const far = jv({ home: 'fremont', away: 'saint-francis', date: '2026-09-19' });
-    const c = classifyJvGames([same, near, far], [varsityLeague], []);
-    expect(c.get(same.contestId)).toEqual({ kind: 'league', division: 'de-anza', via: 'varsity-game', ref: varsityLeague.contestId });
-    expect(c.get(near.contestId)?.kind).toBe('league');
+    const classOf = (g: Game) => classifyJvGames([g], [varsityLeague], []).get(g.contestId);
+    expect(classOf(same)).toEqual({ kind: 'league', division: 'de-anza', via: 'varsity-game', ref: varsityLeague.contestId });
+    expect(classOf(near)?.kind).toBe('league');
     expect(JV_COUNTERPART_WINDOW_DAYS).toBe(3);
-    expect(c.get(far.contestId)).toEqual({ kind: 'uncounted', reason: 'no-varsity-counterpart', division: 'de-anza' });
+    expect(classOf(far)).toEqual({ kind: 'uncounted', reason: 'no-varsity-counterpart', division: 'de-anza' });
+  });
+
+  it('gives one varsity game to its nearest JV game only, and to both games of a JV doubleheader', () => {
+    const league = { kind: 'league', division: 'de-anza', via: 'varsity-game', ref: varsityLeague.contestId };
+    const uncounted = { kind: 'uncounted', reason: 'no-varsity-counterpart', division: 'de-anza' };
+    const beside = jv({ home: 'saint-francis', away: 'fremont', date: '2026-09-14' });
+    const again = jv({ home: 'fremont', away: 'saint-francis', date: '2026-09-14' });
+    // The two schools meet again at a tournament two days on.
+    const tournament = jv({ home: 'fremont', away: 'saint-francis', date: '2026-09-16' });
+    const c = classifyJvGames([tournament, beside], [varsityLeague], []);
+    expect([c.get(beside.contestId), c.get(tournament.contestId)]).toEqual([league, uncounted]);
+    const both = classifyJvGames([beside, again, tournament], [varsityLeague], []);
+    expect([beside, again, tournament].map((g) => both.get(g.contestId))).toEqual([league, league, uncounted]);
+    // A game rule 0 decides takes no varsity game from another.
+    const named = classifyJvGames([tournament, beside], [varsityLeague], [], { [beside.contestId]: { division: 'de-anza', source: 'the league’s schedule' } });
+    expect(named.get(tournament.contestId)).toEqual(league);
+    // The pages link the varsity game to the same JV game.
+    const twins = jvVarsityTwins([tournament, beside], [varsityLeague]);
+    expect([...twins.varsityOf.keys()]).toEqual([beside.contestId]);
+    expect(twins.jvOf.get(varsityLeague.contestId)).toBe(beside.contestId);
+    expect(jvVarsityTwins([beside, again], [varsityLeague]).jvOf.size).toBe(0);
   });
 
   it('reads a varsity game the ledger moved on the day MaxPreps lists it, where no game is near on its own day', () => {
