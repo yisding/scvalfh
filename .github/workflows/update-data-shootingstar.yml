@@ -17,7 +17,7 @@
 # 2 h 15 min. Cron fields are UTC and Virginia is on EST (UTC-5) all three days, so the Friday and Saturday evening
 # runs (00:07-01:57 UTC) and the 10:10 PM ET catch-ups fall on the next UTC day. The lines below are exactly what
 # `pnpm festival-crons --event shootingstar` derived from shootingstar.json as first published (2026-11-28); the
-# frozen copy of those slots is tests/fixtures/shootingstar/slots-2026.json, and tests/operations/workflows.test.ts holds the
+# frozen copy of those slots is tests/fixtures/shootingstar/slots-2026.json, and tests/operations/workflows/update-data-tournament.test.ts holds the
 # lines to it, never to the live file. The "Schedule drift check" step warns (never fails) when TourneyMachine moves
 # a slot; paste its lines here.
 #

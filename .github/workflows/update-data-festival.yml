@@ -17,7 +17,7 @@
 # catch-up a day follows its last slot by 2 h 15 min, for the scores entered after the fields close. Cron fields
 # are UTC and Naples is on EST (UTC-5) all three days, so Friday's 6 PM slot's runs (00:07-00:47 UTC Nov 28) and
 # the Thursday and Friday catch-ups (7:10 PM and 9:10 PM ET) fall on the next UTC day. The lines below are exactly
-# what `pnpm festival-crons` derived from festival.json as first published; tests/operations/workflows.test.ts holds them to the
+# what `pnpm festival-crons` derived from festival.json as first published; tests/operations/workflows/update-data-tournament.test.ts holds them to the
 # derivation over a frozen copy of those slots (tests/fixtures/festival/slots-2026.json), never the live file: the
 # whole suite also gates field hockey's Saturday refresh (update-data.yml) and ci, and a slot
 # TourneyMachine moves must fail none of them. Drift is reported instead: the "Schedule drift check" step below

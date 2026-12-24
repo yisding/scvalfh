@@ -1,0 +1,85 @@
+/**
+ * A GitHub Actions workflow as text: the file, its steps, and the shell inside a step. The tests of
+ * tests/operations/workflows/ read a workflow as it is written, without a YAML parser, because what they hold is the
+ * text: a literal `if:`, the order of the steps, a value that reaches a script through `env`. What a step does is
+ * tested by running its shell (tests/support/shell.ts).
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+
+import { REPO } from './helpers';
+
+const WORKFLOWS = path.join(REPO, '.github', 'workflows');
+
+/** A workflow's text, by file name (`update-data.yml`). */
+export const readWorkflow = (file: string): string => readFileSync(path.join(WORKFLOWS, file), 'utf8');
+
+/** Every workflow but the ones named: what a rule about "every other workflow" loops over. */
+export const otherWorkflows = (...except: string[]): string[] => readdirSync(WORKFLOWS).filter((f) => f.endsWith('.yml') && !except.includes(f));
+
+/** The body of one named step: from its `- name:` line to the next step (or the file's end). */
+export function stepBody(text: string, name: string): string {
+  const start = text.indexOf(`- name: ${name}\n`);
+  if (start < 0) return '';
+  const rest = text.slice(start + 1);
+  const next = rest.search(/\n\s*- (name|uses): /);
+  return next < 0 ? rest : rest.slice(0, next);
+}
+
+/** The names of a workflow's steps, in order. */
+export function stepNames(text: string): string[] {
+  return [...text.matchAll(/^ {6}- name: (.+)$/gm)].map((m) => m[1]);
+}
+
+/** The `run: |` block of a step, dedented: the shell GitHub runs. */
+export function runBlock(step: string): string {
+  const lines = step.split('\n');
+  const at = lines.findIndex((l) => /^\s*run: \|\s*$/.test(l));
+  if (at < 0) return '';
+  const body: string[] = [];
+  let indent = -1;
+  for (const line of lines.slice(at + 1)) {
+    if (line.trim() === '') {
+      body.push('');
+      continue;
+    }
+    const n = line.length - line.trimStart().length;
+    if (indent < 0) indent = n;
+    if (n < indent) break;
+    body.push(line.slice(indent));
+  }
+  return `${body.join('\n').trimEnd()}\n`;
+}
+
+/** Every script a workflow runs: each `run: |` block and each one-line `run:`. */
+export function runScripts(text: string): string[] {
+  const lines = text.split('\n');
+  const out: string[] = [];
+  lines.forEach((line, i) => {
+    const one = /^\s*run: (?!\|\s*$)(.+)$/.exec(line);
+    if (one) out.push(one[1]);
+    else if (/^\s*run: \|\s*$/.test(line)) out.push(runBlock(lines.slice(i).join('\n')));
+  });
+  return out;
+}
+
+/** YAML or shell with its comment lines dropped: what runs, not what explains it. */
+export function uncommented(text: string): string {
+  return text
+    .split('\n')
+    .filter((l) => !l.trimStart().startsWith('#'))
+    .join('\n');
+}
+
+/** The cron lines of a workflow's schedule, in order. */
+export function cronLines(text: string): string[] {
+  return [...text.matchAll(/^ +- cron: '([^']+)'/gm)].map((m) => m[1]);
+}
+
+/** What a caller passes the job it calls: the `with:` block of its one job, as written (a quoted value unquoted). */
+export function withOf(text: string): Record<string, string> {
+  const block = /^ {4}with:\n((?: {6}.*\n?|\n)+)/m.exec(text);
+  const out: Record<string, string> = {};
+  for (const m of (block?.[1] ?? '').matchAll(/^ {6}(\w+): (.*)$/gm)) out[m[1]] = m[2].replace(/^'(.*)'$/, '$1');
+  return out;
+}

@@ -18,7 +18,7 @@
 # do a checkout, an apt install, `pnpm install --frozen-lockfile` and the whole test suite before
 # correctly writing nothing. The two dates repeat the sections' season windows
 # (src/catalog/leagues/config/sections.ts, read by seasonWindowBounds), because this job runs without the
-# repo's code; tests/operations/workflows.test.ts holds them to it. The scripts' own guard
+# repo's code; tests/operations/workflows/update-data.test.ts holds them to it. The scripts' own guard
 # (src/ingest/pipeline/steps/window-step.ts; fetch-player-stats and fetch-jv import the same `inSeasonWindow`)
 # stays, for a run by hand and as the second check: out of season, they exit 0 and write nothing.
 #

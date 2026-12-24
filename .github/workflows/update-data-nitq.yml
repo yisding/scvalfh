@@ -23,7 +23,7 @@
 # UTC day. Scheduled workflows run only from the default branch.
 #
 # The window: SEASON_FIRST … SEASON_LAST, the first site's refresh window opening to the last's closing (Eastern), so a
-# later December or January fires nothing but the window job. tests/operations/workflows.test.ts holds them, and the game days, to
+# later December or January fires nothing but the window job. tests/operations/workflows/update-data-nitq.test.ts holds them, and the game days, to
 # src/domain/tournaments/nitq-season.ts. A manual run with `force` skips the window and the change check.
 #
 # The change check (game-day runs only): the committed file's sites playing today or yesterday, each one's ~30-byte
