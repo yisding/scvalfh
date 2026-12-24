@@ -229,7 +229,8 @@ export function shownByName(rows: Iterable<{ name: string; row: string; shown: s
 
 /**
  * Display order: by jersey number when at least half the roster has one (numeric part first, so
- * "00" < "1" < "21/88"; blanks last), otherwise by last name. The file keeps the list of record's own order.
+ * "00" < "1" < "21/88", and "#4" is 4; blanks last), otherwise by last name. The file keeps the list of record's own
+ * order.
  */
 export function sortedPlayers<P extends Pick<MergedPlayer, 'jersey' | 'lastName' | 'fullName'>>(team: { players: readonly P[] }): P[] {
   const players = [...team.players];
@@ -239,8 +240,8 @@ export function sortedPlayers<P extends Pick<MergedPlayer, 'jersey' | 'lastName'
     a.fullName.localeCompare(b.fullName);
   if (numbered * 2 < players.length) return players.sort(byName);
   const num = (j: string | null) => {
-    const m = j === null ? null : /^\d+/.exec(j);
-    return m ? Number(m[0]) : Number.POSITIVE_INFINITY;
+    const m = j === null ? null : /^#?\s*(\d+)/.exec(j);
+    return m ? Number(m[1]) : Number.POSITIVE_INFINITY;
   };
   return players.sort(
     (a, b) => num(a.jersey) - num(b.jersey) || (a.jersey ?? '').localeCompare(b.jersey ?? '') || byName(a, b),

@@ -572,6 +572,9 @@ describe('src/store/players/rosters.ts', () => {
     const player = (fullName: string, jersey: string | null) => ({ fullName, lastName: fullName.split(' ').at(-1)!, jersey });
     const numbered = sortedPlayers({ players: [player('Ana Zed', '21/88'), player('Bea Yan', null), player('Cy Xu', '1'), player('Di Wu', '00')] });
     expect(numbered.map((p) => p.jersey)).toEqual(['00', '1', '21/88', null]);
+    // A number typed with its sign counts as the number.
+    const hashed = sortedPlayers({ players: [player('Ana Zed', '#10'), player('Bea Yan', '#4'), player('Cy Xu', '# 1'), player('Di Wu', 'GK')] });
+    expect(hashed.map((p) => p.jersey)).toEqual(['# 1', '#4', '#10', 'GK']);
     // Fewer than half with a number: by last name, whatever numbers there are.
     const named = sortedPlayers({ players: [player('Ana Zed', null), player('Bea Yan', null), player('Cy Xu', '4')] });
     expect(named.map((p) => p.lastName)).toEqual(['Xu', 'Yan', 'Zed']);
