@@ -5,7 +5,8 @@
  *   2. team identity is Section-scoped: a bare name resolves only within the listing's Section, a
  *      "(<Section>)" suffix within that Section, a "(No Section)" one only through the curated list;
  *   3. the comparison never changes a game, and reports only what a scored widget row says;
- *   4. a contest MaxPreps marks Deleted (or the pipeline dropped) is not "missing from MaxPreps".
+ *   4. a contest MaxPreps marks Deleted (or the pipeline dropped) is not "missing from MaxPreps";
+ *   5. a sport reads the listing of every Section its teams play in.
  */
 
 import { readFileSync } from 'node:fs';
@@ -22,9 +23,16 @@ import {
   cifssListingUrl,
   parseCifssPage,
   resolveCifssName,
+  cifssSectionOf,
+  CIFSS_SECTIONS,
   type CifssRow,
-  type CifssSectionKey,
 } from '../../../src/ingest/sources/cifss';
+import { BASKETBALL } from '../../../src/catalog/sports/basketball';
+import { FIELD_HOCKEY } from '../../../src/catalog/sports/field-hockey';
+import type { CifssSectionKey } from '../../../src/catalog/sports/shape';
+import { SOCCER } from '../../../src/catalog/sports/soccer';
+import { VOLLEYBALL } from '../../../src/catalog/sports/volleyball';
+import { SEEDS_BY_SPORT } from '../../../src/catalog/teams/all-sports-seeds';
 import { getTeamBySlug } from '../../../src/catalog/teams/teams';
 import type { Game } from '../../../src/model/game';
 import { REPO, game } from '../../support/helpers';
@@ -53,6 +61,17 @@ function row(
 }
 
 const opts = { cifssFetchedAt: '2026-10-07T15:00:00.000Z' };
+
+describe('Sport.cifss.sections', () => {
+  // A Section left out would stop checking its teams' scores without a word: the report would still be whole. The
+  // widget's list has no San Francisco Section, so the AAA's games are read from their opponents' listings.
+  it.each([FIELD_HOCKEY, SOCCER, BASKETBALL, VOLLEYBALL])('reads the listing of every Section the $id teams play in', ({ id, cifss }) => {
+    const listed = CIFSS_SECTIONS.map((s): string => s.key);
+    const played = new Set(SEEDS_BY_SPORT[id].map((seed): string => cifssSectionOf(seed)).filter((key) => listed.includes(key)));
+    expect(played.size).toBeGreaterThan(0);
+    expect(cifss.sections).toEqual(expect.arrayContaining([...played]));
+  });
+});
 
 describe('parseCifssPage', () => {
   it('reads every row but the TBA one, with scores, dates, notes and the last page', () => {

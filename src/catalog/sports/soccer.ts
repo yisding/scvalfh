@@ -29,7 +29,7 @@ export const SOCCER = {
    * numbers each program, so this is the girls' value. The SCVAL girls schedule allows no contest before
    * Nov 23 (first scrimmage Nov 16), so the window opens Nov 1.
    */
-  cifss: { sportId: 25, seasonFrom: '11-01' },
+  cifss: { sportId: 25, seasonFrom: '11-01', sections: ['ccs', 'ncs'] },
   /** cifccs.org/sports/soccer/index (one page for both programs); its calendar is cifccs.org/calendar/Soccer. */
   ccs: { code: 'soccer', calendar: 'Soccer' },
   /**

@@ -27,7 +27,7 @@ export const VOLLEYBALL = {
    * Volleyball, Girls" = 232), read 2026-11-14. The SCVAL schedules allow no contest before Aug 27 (first
    * scrimmage Aug 21, sportsmanship game Aug 24), so the window opens Aug 1.
    */
-  cifss: { sportId: 13, seasonFrom: '08-01' },
+  cifss: { sportId: 13, seasonFrom: '08-01', sections: ['ccs', 'ncs'] },
   /**
    * [V] The CCS calendar is cifccs.org/calendar/Girls_Volleyball (seven events read 2026-11-14). cifccs.org's
    * sport pages answer scripts with 403, so the volleyball page's code was never read: `code` is null and the

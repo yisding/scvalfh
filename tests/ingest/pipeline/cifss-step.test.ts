@@ -1,13 +1,14 @@
 /**
  * Step 11b, src/ingest/pipeline/steps/cifss-step.ts: every Section read in full → a fresh report; anything less
  * → the previous report carried (rows still true only) and a failed Section's row marked stale; a
- * contest MaxPreps reported Deleted this run is never listed as missing from MaxPreps.
+ * contest MaxPreps reported Deleted this run is never listed as missing from MaxPreps. A winter sport reads its own
+ * Section's listing and the North Coast's, and no other.
  */
 
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { TransportError } from '../../../src/ingest/pipeline/contract';
 import type { ResourceKey, Transport } from '../../../src/ingest/pipeline/contract';
@@ -140,5 +141,31 @@ describe('stepCifss', () => {
     });
     expect(await stepCifss(ctx, emptyRunState())).toBeUndefined();
     expect(transport.requested).toEqual([]);
+  });
+});
+
+describe.each(['soccer', 'basketball'])('stepCifss in the %s build', (sport) => {
+  beforeAll(() => {
+    vi.stubEnv('SCVAL_SPORT', sport);
+    vi.resetModules();
+  });
+  afterAll(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it('reads every page of the Central Coast and North Coast listings, no other, and that is a whole report', async () => {
+    const { stepCifss: step } = await import('../../../src/ingest/pipeline/steps/cifss-step');
+    const { SILENT_SINK: sink, createPipelineContext: createContext } = await import('../../../src/ingest/pipeline/context');
+    const { emptyRunState: emptyState } = await import('../../../src/ingest/pipeline/state');
+    const { parseRunArgs: parseArgs } = await import('../../../src/ingest/pipeline/cli');
+    const now = '2026-12-24T15:00:00.000Z';
+    const transport = new FakeTransport();
+    const ctx = createContext({ args: { ...parseArgs([], { cwd: REPO, now }), fetchedAt: now }, transport, previous: null, sink });
+    const report = await step(ctx, emptyState());
+
+    expect(transport.requested).toEqual(['ccs/1', 'ccs/2', 'ccs/3', 'ccs/4', 'ccs/5', 'ccs/6', 'ncs/1']);
+    expect(report).toMatchObject({ cifssFetchedAt: now });
+    expect(ctx.sources.ordered().filter((r) => r.id === 'cifss').map((r) => r.status)).toEqual(['ok', 'ok']);
   });
 });

@@ -20,6 +20,9 @@
 /** A sport's program: the girls' or the boys'. */
 export type SportGender = 'girls' | 'boys';
 
+/** A CIF Section's listing on cifsshome.org: src/ingest/sources/cifss.ts has each one's number and name there. */
+export type CifssSectionKey = 'ccs' | 'ncs' | 'ns' | 'sjs' | 'ss' | 'sds';
+
 /** The part of the school year a season is played in, as the site's own copy names it ('Fall 2026'). */
 export type SportTerm = 'Fall' | 'Winter' | 'Spring';
 
@@ -142,6 +145,13 @@ export interface Sport {
     readonly sportId: number;
     /** The month and day (MM-DD) of the fall calendar year before which no game of the sport is played. */
     readonly seasonFrom: string;
+    /**
+     * The Sections whose listings a refresh reads: each one a team of ours plays in, and a neighbor whose schools enter
+     * games against ours that ours do not. Every page costs a refresh 4 to 5 seconds and a winter season runs to the
+     * page cap, so a Section that adds no game of ours can cost the run its time limit, and with it the day's scores
+     * (docs/data-sources/scores.md §1.2a has the counts).
+     */
+    readonly sections: readonly CifssSectionKey[];
   };
   readonly ccs: {
     /**
