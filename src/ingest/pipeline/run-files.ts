@@ -1,7 +1,8 @@
 /**
- * The files beside a run: the previous snapshot and its claims file, read before it; snapshot.json, snapshot.meta.json and
- * claims.json, written after it, in that order; and the player-stats file whose box scores the results stage reads. The
- * steps themselves touch no file. Held by tests/ingest/claims/run-files.test.ts and tests/ingest/pipeline/run.test.ts.
+ * The files beside a run: the previous snapshot and its claims file, read before it; snapshot.json, snapshot.meta.json
+ * and claims.json, written after it, in that order; and the player-stats file whose box scores the results stage reads.
+ * The steps themselves touch no file. Held by tests/ingest/claims/run-files.test.ts and
+ * tests/ingest/pipeline/run.test.ts.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

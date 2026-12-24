@@ -11,16 +11,15 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { BACKFILL_TEAM_PAGE_CAP, planBackfill } from '../../../src/ingest/crosscheck/backfill/page-plan';
 import {
-  BACKFILL_TEAM_PAGE_CAP,
   cleanSbliveRows,
-  eligibleItems,
   isIdResolved,
-  planBackfill,
   scoreboardCoverage,
-  type BackfillInput,
-  unknownFixtureMoves,
-} from '../../../src/ingest/crosscheck/backfill';
+} from '../../../src/ingest/crosscheck/backfill/sblive-rows';
+import { eligibleItems } from '../../../src/ingest/crosscheck/backfill/eligible';
+import { type BackfillInput } from '../../../src/ingest/crosscheck/backfill/types';
+import { unknownFixtureMoves } from '../../../src/ingest/crosscheck/backfill/fixture-moves';
 import { scoreSentence } from '../../../src/site/words/score-sentence';
 import { getDivision } from '../../../src/catalog/leagues/leagues';
 import { FixtureMissing, TransportError, resourcePath, type ResourceKey, type RunContext } from '../../../src/ingest/pipeline/contract';

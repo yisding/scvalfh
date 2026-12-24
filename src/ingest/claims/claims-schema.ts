@@ -73,7 +73,7 @@ const OfficialClaimSchema = z
 
 const publishedSide = z.object({ score: z.number().int().nullable(), result: z.enum(['W', 'L', 'T']).nullable() }).strict();
 const scoreConflict = z.object({ sblive: scorePair, note: z.string() }).strict();
-/** What a rule-3 or rule-4 fill published (src/ingest/crosscheck/backfill.ts BackfillPublished). */
+/** What a rule-3 or rule-4 fill published (src/ingest/crosscheck/backfill/types.ts BackfillPublished). */
 const backfillPublished = z
   .object({
     home: publishedSide,

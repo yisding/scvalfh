@@ -30,18 +30,17 @@ import {
   storedFillsOf,
   type SbliveStageDecisions,
 } from '../../claims/sources/sblive-claims';
+import { decideBackfill } from '../../crosscheck/backfill';
+import { applyBackfillDecision } from '../../crosscheck/backfill/apply';
+import { cleanSbliveRows, scoreboardCoverage } from '../../crosscheck/backfill/sblive-rows';
+import { earlierFillsOf } from '../../crosscheck/backfill/rule10-carry';
+import { planBackfill } from '../../crosscheck/backfill/page-plan';
+import { playedFixture } from '../../crosscheck/backfill/fixture-moves';
 import {
-  applyBackfillDecision,
-  cleanSbliveRows,
-  decideBackfill,
-  earlierFillsOf,
-  planBackfill,
-  playedFixture,
-  scoreboardCoverage,
   type BackfillDecisions,
   type BackfillInput,
   type BackfillResult,
-} from '../../crosscheck/backfill';
+} from '../../crosscheck/backfill/types';
 import { applyReconcile, carryCrossCheck, decideReconcile, emptyCrossCheck, withBackfill } from '../../crosscheck/sblive-crosscheck';
 import { shiftDateKey } from '../../../core/dates';
 import {

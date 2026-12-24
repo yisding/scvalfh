@@ -20,7 +20,7 @@
 import type { BoxSide, Game, OfficialFixture, OfficialStamp, StreetAddress } from '../../model/game';
 import type { CifssConflictRow } from '../../model/run-report';
 import type { ContestId, DivisionId, TeamId, TeamSlug } from '../../model/ids';
-import type { BackfillDecision, BackfillPublished } from '../crosscheck/backfill';
+import type { BackfillDecision, BackfillPublished } from '../crosscheck/backfill/types';
 import type { ReconcileDecision } from '../crosscheck/sblive-crosscheck';
 import type { OfficialDecision } from '../official/match';
 import type { SdsSheetDecision } from '../crosscheck/sds-sheet-results';
@@ -309,7 +309,7 @@ export interface FixtureDecisions {
   carried?: true;
   /** The official step's decisions, in the order it took them (src/ingest/official/match.ts applyOfficialDecision). */
   official?: readonly OfficialDecision[];
-  /** si.com's fill (src/ingest/crosscheck/backfill.ts applyBackfillDecision) and disagreement (src/ingest/crosscheck/sblive-crosscheck.ts applyReconcile). */
+  /** si.com's fill (src/ingest/crosscheck/backfill/apply.ts) and disagreement (src/ingest/crosscheck/sblive-crosscheck.ts applyReconcile). */
   backfill?: BackfillDecision;
   reconcile?: ReconcileDecision;
   /** The school calendars' venue and start time, this run's or carried (src/ingest/sources/vnn-ics.ts applyVnnStageDecision). */

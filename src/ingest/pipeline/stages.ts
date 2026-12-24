@@ -1,7 +1,7 @@
 /**
- * What each stage of a run does with its step's answer. Every source's rows are claims, kept per game in the claim store
- * (src/ingest/claims/store.ts), and the run publishes a view of them (src/ingest/claims/view.ts): the games in order, and
- * the decisions each stage took about them. A stage that touches games goes through the same three moves:
+ * What each stage of a run does with its step's answer. Every source's rows are claims, kept per game in the claim
+ * store (src/ingest/claims/store.ts), and the run publishes a view of them (src/ingest/claims/view.ts): the games in
+ * order, and the decisions each stage took about them. A stage that touches games goes through the same three moves:
  *
  *   COLLECT  its step reads the source, or carries a source not read this run from its stored claims;
  *   MATCH    the step decides over `state.games`, the view as the stage before left it: decisions about existing games by

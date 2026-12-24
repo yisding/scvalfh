@@ -1,7 +1,7 @@
 /**
- * The working state the built-in steps share within one run: what the feeds and tables gave, the games as the view stands,
- * and the flags the later steps read. The injected official and si.com steps (contract.ts PipelineSteps) never see it: they
- * get the context and their step's input. ./stages.ts creates it and is the only writer of `games`.
+ * The working state the built-in steps share within one run: what the feeds and tables gave, the games as the view
+ * stands, and the flags the later steps read. The injected official and si.com steps (contract.ts PipelineSteps) never
+ * see it: they get the context and their step's input. ./stages.ts creates it and is the only writer of `games`.
  */
 
 import type { Game, OfficialFixture } from '../../model/game';

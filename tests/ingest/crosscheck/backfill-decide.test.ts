@@ -7,7 +7,9 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { applyBackfillDecision, decideBackfill, type BackfillInput } from '../../../src/ingest/crosscheck/backfill';
+import { decideBackfill } from '../../../src/ingest/crosscheck/backfill';
+import { applyBackfillDecision } from '../../../src/ingest/crosscheck/backfill/apply';
+import { type BackfillInput } from '../../../src/ingest/crosscheck/backfill/types';
 import { applyReconcile, decideReconcile } from '../../../src/ingest/crosscheck/sblive-crosscheck';
 import { getDivision } from '../../../src/catalog/leagues/leagues';
 import type { SbliveGame } from '../../../src/ingest/sources/sblive';

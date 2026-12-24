@@ -38,7 +38,7 @@ import {
   type StoredOfficial,
 } from '../../claims/sources/official-claims';
 import { postseasonTag } from '../../../domain/games/classify';
-import { unknownFixtureMoves } from '../../crosscheck/backfill';
+import { unknownFixtureMoves } from '../../crosscheck/backfill/fixture-moves';
 import type { DivisionConfig, LeagueConfig } from '../../../catalog/leagues/config/shape';
 import { LEAGUES, divisionDisplay, divisionHeading } from '../../../catalog/leagues/leagues';
 import { googleDocTextUrl, readLiveBvalSchedule } from '../../official/bval-live';
@@ -67,7 +67,7 @@ import {
 import { carriedFromOf } from '../previous';
 import { classifyFetchError, type FetchFailure } from '../read';
 
-/** The ledger check of the moves this step's fixtures cannot hold (src/ingest/crosscheck/backfill.ts, beside playedFixture). */
+/** The ledger check of the moves this step's fixtures cannot hold (src/ingest/crosscheck/backfill/fixture-moves.ts unknownFixtureMoves). */
 const RESCHEDULE_WINDOW_DAYS = 14;
 
 /** classifyFetchError, plus this step's own skip: a machine with no pdftotext cannot read a grid. */

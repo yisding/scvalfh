@@ -20,14 +20,13 @@
 
 import { isDeepStrictEqual } from 'node:util';
 
+import { applyBackfillDecision } from '../../crosscheck/backfill/apply';
+import { backfillPublishedOf, isCarriableRule2Game } from '../../crosscheck/backfill/rule10-carry';
 import {
-  applyBackfillDecision,
-  backfillPublishedOf,
-  isCarriableRule2Game,
   type BackfillDecision,
   type BackfillPublished,
   type EarlierFills,
-} from '../../crosscheck/backfill';
+} from '../../crosscheck/backfill/types';
 import { applyReconcile, type ReconcileDecision } from '../../crosscheck/sblive-crosscheck';
 import { byDateThenId } from '../../../domain/games/game-order';
 import { isSbliveContestId } from '../../../domain/games/game-id';

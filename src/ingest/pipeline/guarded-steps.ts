@@ -1,12 +1,12 @@
 /**
  * The two steps a run is handed rather than built with (07 official, 08 si.com; contract.ts PipelineSteps), run so that
- * neither can fail it. A step records an upstream failure itself; one that THROWS has a bug, and the run logs it and goes
- * on without its contribution: every division classified by official fixtures falls back to contest types (never
+ * neither can fail it. A step records an upstream failure itself; one that THROWS has a bug, and the run logs it and
+ * goes on without its contribution: every division classified by official fixtures falls back to contest types (never
  * membership alone) and its league is degraded with a reason, and si.com contributes nothing. A RunAbort still aborts.
  *
- * A step's decisions come with its result: the ones it recorded, else the ones read off the games it returned (a stand-in
- * step keeps the older game-list contract). A step whose games cannot be read as decisions broke that contract, and is
- * treated as one that threw.
+ * A step's decisions come with its result: the ones it recorded, else the ones read off the games it returned (a
+ * stand-in step keeps the older game-list contract). A step whose games cannot be read as decisions broke that
+ * contract, and is treated as one that threw.
  */
 
 import { LEAGUES } from '../../catalog/leagues/leagues';

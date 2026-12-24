@@ -20,7 +20,7 @@
  */
 
 import { classifyGames } from '../../domain/games/classify';
-import { applyBackfillDecision } from '../crosscheck/backfill';
+import { applyBackfillDecision } from '../crosscheck/backfill/apply';
 import { applyReconcile } from '../crosscheck/sblive-crosscheck';
 import { applyOfficialDecision } from '../official/match';
 import { applyDateCorrection } from '../../domain/corrections/date-correction';

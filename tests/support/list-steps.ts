@@ -6,7 +6,9 @@
  */
 
 import { classifyGames } from '../../src/domain/games/classify';
-import { applyBackfillDecision, decideBackfill, type BackfillInput, type BackfillResult } from '../../src/ingest/crosscheck/backfill';
+import { decideBackfill } from '../../src/ingest/crosscheck/backfill';
+import { applyBackfillDecision } from '../../src/ingest/crosscheck/backfill/apply';
+import { type BackfillInput, type BackfillResult } from '../../src/ingest/crosscheck/backfill/types';
 import { applyReconcile, decideReconcile, type ReconcileOptions, type ReconcileResult } from '../../src/ingest/crosscheck/sblive-crosscheck';
 import { applyOfficialDecision, type OfficialDecision } from '../../src/ingest/official/match';
 import type { PipelineContext } from '../../src/ingest/pipeline/context';

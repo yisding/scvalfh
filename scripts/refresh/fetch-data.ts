@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
- * The refresh every sport's schedule runs: arguments → context → runPipeline → the snapshot, its meta file and its claims
- * file. src/ingest/pipeline/run.ts lists what happens in between. A run abort exits 1 and writes nothing, so the
+ * The refresh every sport's schedule runs: arguments → context → runPipeline → the snapshot, its meta file and its
+ * claims file. src/ingest/pipeline/run.ts lists what happens in between. A run abort exits 1 and writes nothing, so the
  * previous snapshot stays.
  *
  *   pnpm fetch-data                          live: every source of this build's sport

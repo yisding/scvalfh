@@ -1,6 +1,7 @@
 /**
- * Questions a step asks of the previous snapshot about its run, not its games: a league's or a division's health, whether
- * there is anything to carry for a league, when a source was last fresh, and the "shown as of" stamps the reasons print.
+ * Questions a step asks of the previous snapshot about its run, not its games: a league's or a division's health,
+ * whether there is anything to carry for a league, when a source was last fresh, and the "shown as of" stamps the
+ * reasons print.
  */
 
 import { shortDate, timeOfDay, toLocalTimestamp } from '../../core/dates';

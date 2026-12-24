@@ -117,7 +117,7 @@ const LEDGER_READERS = [
   'src/domain/results/fixture-games.ts',
   'src/domain/results/result.ts',
   'src/ingest/claims/editor.ts',
-  'src/ingest/crosscheck/backfill.ts',
+  'src/ingest/crosscheck/backfill/fixture-moves.ts',
   'src/ingest/sources/maxpreps-games.ts',
 ];
 const LEDGER_FILE = path.join(ROOT, 'src', 'domain', 'corrections', 'ledger.ts');

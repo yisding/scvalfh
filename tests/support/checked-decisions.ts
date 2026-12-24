@@ -9,7 +9,8 @@
 
 import { expect } from 'vitest';
 
-import { decideBackfill, type BackfillInput, type BackfillResult } from '../../src/ingest/crosscheck/backfill';
+import { decideBackfill } from '../../src/ingest/crosscheck/backfill';
+import { type BackfillInput, type BackfillResult } from '../../src/ingest/crosscheck/backfill/types';
 import { decideReconcile, type ReconcileOptions, type ReconcileResult } from '../../src/ingest/crosscheck/sblive-crosscheck';
 import type { SbliveGame } from '../../src/ingest/sources/sblive';
 import type { Game } from '../../src/model/game';

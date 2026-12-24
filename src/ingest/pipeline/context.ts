@@ -1,7 +1,7 @@
 /**
- * What a step may read and record while a run is in progress: the RunContext of contract.ts, implemented. It holds the run's
- * arguments, transport and previous snapshot, the three run ledgers (./run-ledger.ts), the log, and the claim store with the
- * view over it, each built on first use.
+ * What a step may read and record while a run is in progress: the RunContext of contract.ts, implemented. It holds the
+ * run's arguments, transport and previous snapshot, the three run ledgers (./run-ledger.ts), the log, and the claim
+ * store with the view over it, each built on first use.
  *
  * No clock: `today` is localDateKey(fetchedAt), never Date.now(), so a corpus run gives the same bytes on any day.
  */

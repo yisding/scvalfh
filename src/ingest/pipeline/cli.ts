@@ -1,7 +1,7 @@
 /**
  * The command line of `pnpm fetch-data` (scripts/refresh/fetch-data.ts): the flags, and what they resolve to, a context
- * ready for `runPipeline`. A corpus sets the defaults a live run takes from the clock and the config: the stamp, the leagues
- * and the previous snapshot. Held by tests/ingest/pipeline/run.test.ts.
+ * ready for `runPipeline`. A corpus sets the defaults a live run takes from the clock and the config: the stamp, the
+ * leagues and the previous snapshot. Held by tests/ingest/pipeline/run.test.ts.
  */
 
 import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
