@@ -3,7 +3,7 @@
  * team's box score for one game (src/ingest/sources/maxpreps/box-score.ts), their place in
  * data/field-hockey/player-stats.json (src/domain/players/player-stats-schema.ts BoxScoreSchema) and how
  * scripts/refresh/fetch-player-stats.ts reads them: only for the team's finals, and again only when the
- * game's row changes.
+ * game's row or the reader changes.
  *
  * Numbers are asserted on the captures in tests/fixtures/maxpreps (player-captures.json says what
  * each is). The committed file, which every refresh rewrites, is held to its contract in
@@ -21,15 +21,18 @@ import {
   BoxScoreSchema,
   PlayerStatsFileSchema,
   TeamPlayerStatsSchema,
+  type BoxScore,
   type PlayerStatsFile,
 } from '../../../../src/domain/players/player-stats-schema';
 import { readRosterCapture } from '../../../../src/ingest/player-registry/roster-captures';
-import { toBoxScore } from '../../../../src/ingest/sources/maxpreps/box-score';
+import { BOX_SCORE_READER, toBoxScore } from '../../../../src/ingest/sources/maxpreps/box-score';
 import { boxScoreUrl } from '../../../../src/ingest/sources/maxpreps/requests';
 import { parseGameRows } from '../../../../src/ingest/sources/maxpreps/game-stats';
 import { parsePlayerStats } from '../../../../src/ingest/sources/maxpreps/player-stats';
+import { isOutdated, readBoxScores, type BoxScoreSource } from '../../../../src/ingest/team-files/box-scores';
 import { getTeamBySlug } from '../../../../src/catalog/teams/teams';
 import { LEDGER_VIEW } from '../../../../src/domain/corrections/ledger';
+import { UNCOUNTED_CONTESTS } from '../../../../src/domain/players/duplicate-games';
 import { main } from '../../../../scripts/refresh/fetch-player-stats';
 import { FIXTURE_DIR } from '../../../support/helpers';
 import { runMain } from '../../../support/run-main';
@@ -198,6 +201,50 @@ describe('scripts/refresh/fetch-player-stats.ts and box scores', () => {
     expect(emptied.games).toEqual(failed.games);
     expect(emptied.warnings).toContain('box scores: per-game table not read (the per-game table lists no game); the previous box scores are kept');
     rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('reads a box score an older reader read again though its row has not moved, so many a run', async () => {
+    const roster = readRosterCapture().teams.find((t) => t.slug === 'palo-alto')!.players;
+    const rows = parseGameRows(readCapture('game-stats-palo-alto.json'));
+    const src = (left: number): BoxScoreSource => ({ client: null as never, fixtures: FIXTURE_DIR, capture: null, all: false, outdated: { left }, prefix: '' });
+    const read = (from: BoxScoreSource, stored: BoxScore[]) => readBoxScores(from, 'palo-alto', PALO_ALTO, rows, new Set(PALO_ALTO_BOXES), roster, stored, []);
+    const { games } = await read(src(0), []);
+    expect(games.map((g) => g.reader)).toEqual([BOX_SCORE_READER, BOX_SCORE_READER, BOX_SCORE_READER]);
+    expect((await read(src(9), games)).read, 'read by this reader').toBe(0);
+
+    // Stored by the first reader, which wrote no version and here read no player's stats.
+    const older = games.map((g): BoxScore => ({ ...g, reader: undefined, tracked: { field: [], goalkeeping: [] }, players: g.players.map((p) => ({ ...p, field: null, goalkeeping: null })) }));
+    expect(older.every(isOutdated)).toBe(true);
+    const two = src(2);
+    const first = await read(two, older);
+    expect([first.read, two.outdated.left]).toEqual([2, 0]);
+    expect(first.games.filter(isOutdated)).toHaveLength(1);
+    const next = await read(src(2), first.games);
+    expect(next.read).toBe(1);
+    expect(next.games).toEqual(games);
+  });
+
+  it('reads the box score of a contest that is no game, which no snapshot lists, and keeps the team’s last read without it', async () => {
+    const dir = tmp();
+    const fixtures = path.join(dir, 'fixtures');
+    cpSync(FIXTURE_DIR, fixtures, { recursive: true });
+    const out = path.join(dir, 'player-stats.json');
+    const args = ['--fixtures', fixtures, '--leagues', 'scval', '--out', out, '--snapshot', path.join(dir, 'none.json'), '--fetched-at', '2026-10-24T21:00:00.000Z'];
+    const [scrimmage] = PALO_ALTO_BOXES;
+    const uncounted = UNCOUNTED_CONTESTS as Set<string>;
+    const read = () => paloAlto(PlayerStatsFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')) as unknown));
+    uncounted.add(scrimmage);
+    try {
+      await runMain(main, args);
+      expect(read().games!.map((g) => g.contestId)).toEqual([scrimmage]);
+      writeFileSync(path.join(fixtures, `box-palo-alto-${scrimmage}.json`), '{"status":500}');
+      const res = await runMain(main, [...args, '--all-box-scores']);
+      expect(res.output).toContain(`box score ${scrimmage} not read: its contest is no game`);
+      expect(read()).toMatchObject({ status: 'carried-forward', games: [{ contestId: scrimmage }] });
+    } finally {
+      uncounted.delete(scrimmage);
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('keeps the last read of a team whole when a box score of a game MaxPreps lists twice cannot be read', async () => {

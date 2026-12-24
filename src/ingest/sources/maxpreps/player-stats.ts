@@ -5,7 +5,8 @@
  *
  * What a number means: MaxPreps sends "0" for a stat the coach never tracks. So a stat counts as tracked only when the
  * team's own total for it is above zero and some player holds it: a tracked 0 is a real zero, and an untracked column
- * is null for everyone.
+ * is null for everyone. MaxPreps also leaves the total blank above columns that hold numbers, on one read of a game and
+ * not on the next: the players' own cells then give the total (`rowsTotal`).
  *
  * A missing Name column, a row whose cells do not line up with its columns, a count that is no number, and two tables
  * that disagree about one record all throw; the fetch script turns that into one team's failure. Held by
@@ -84,6 +85,21 @@ function toNumber(raw: string | null, key: string, where: string, url: string): 
   return n;
 }
 
+/** The stats a line of this build's sport holds, by kind. */
+const LINE_KEYS: Readonly<Record<'field' | 'goalkeeping', readonly string[]>> = { field: FIELD_STAT_KEYS, goalkeeping: GOALIE_STAT_KEYS };
+
+/** The team's own count of these is of its games or sets, not of its players' appearances. */
+const APPEARANCES: ReadonlySet<string> = new Set(['gamesPlayed', 'setsPlayed']);
+
+/**
+ * A column's team total from its players' cells, for one MaxPreps gives no total for: their sum, or for appearances the
+ * largest. A cell that is no count adds nothing here; reading its row decides what becomes of it.
+ */
+function rowsTotal(key: string, cells: ReadonlyArray<string | null | undefined>): number {
+  const counts = cells.map((c) => Number(c?.trim() || 0)).filter((n) => Number.isFinite(n) && n > 0);
+  return APPEARANCES.has(key) ? Math.max(0, ...counts) : counts.reduce((a, b) => a + b, 0);
+}
+
 const emptyField = (): FieldStats =>
   Object.fromEntries(FIELD_STAT_KEYS.map((k) => [k, null])) as FieldStats;
 
@@ -132,6 +148,8 @@ export function parsePlayerStats(
   const warnings: string[] = [];
   const tracked = { field: new Set<FieldStatKey>(), goalkeeping: new Set<GoalieStatKey>() };
   const totals: PlayerStatsPage['totals'] = { field: {}, goalkeeping: {} };
+  /** The totals of columns MaxPreps gives none for; another table's own total for the stat is kept before them. */
+  const fromRows: Record<'field' | 'goalkeeping', Record<string, number>> = { field: {}, goalkeeping: {} };
   // One entry per RECORD, so a player MaxPreps lists twice (two athlete records under one career)
   // stays two records until mergeDuplicateRecords below. A career's rows in a later subgroup are
   // matched to its records by value (recordFor), since the subgroups need not list them in the same
@@ -171,14 +189,21 @@ export function parsePlayerStats(
           warnings.push(`${where}: ignored unknown column ${c.name}`);
           return;
         }
-        const total = toNumber(c.overallValue ?? null, key, `${where} total`, url);
-        if (total === null || total <= 0) return;
-        (tracked[spec.kind] as Set<string>).add(key);
-        const sums = totals[spec.kind] as Record<string, number>;
-        if (key in sums && sums[key] !== total) {
-          fail(`${where}: team total for ${key} is ${total} here, ${sums[key]} elsewhere`, url);
+        // Read for nothing where this sport's line has no place for it: soccer's coaches can enter steals.
+        if (!LINE_KEYS[spec.kind].includes(key)) return;
+        const total = toNumber(c.overallValue ?? null, key, `${where} total`, url) ?? 0;
+        if (total > 0) {
+          const sums = totals[spec.kind] as Record<string, number>;
+          if (key in sums && sums[key] !== total) {
+            fail(`${where}: team total for ${key} is ${total} here, ${sums[key]} elsewhere`, url);
+          }
+          sums[key] = total;
+        } else {
+          const added = rowsTotal(key, sub.stats.rows.map((row) => row.columns[at]?.value));
+          if (added === 0) return;
+          fromRows[spec.kind][key] = Math.max(added, fromRows[spec.kind][key] ?? 0);
         }
-        sums[key] = total;
+        (tracked[spec.kind] as Set<string>).add(key);
         kept.push({ at, key });
       });
 
@@ -247,6 +272,9 @@ export function parsePlayerStats(
       }
     }
   }
+
+  totals.field = { ...fromRows.field, ...totals.field };
+  totals.goalkeeping = { ...fromRows.goalkeeping, ...totals.goalkeeping };
 
   // A line left out is left out whole, whichever of its tables came first.
   for (const k of order) {

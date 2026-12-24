@@ -248,6 +248,50 @@ describe('reconcileTotals: the tracked stats hold up against the rows', () => {
   });
 });
 
+describe('a column MaxPreps gives no total for', () => {
+  const teamId = rosterOf('palo-alto').maxprepsTeamId!;
+  /** Palo Alto's sheet with `total` above the named columns, in every table that has them. */
+  const withTotal = (total: string | null, names: readonly string[]) => {
+    const body = mutable('palo-alto');
+    for (const sub of body.data.groups.flatMap((g) => g.subgroups)) for (const c of sub.stats.columns) if (names.includes(c.name)) c.overallValue = total;
+    return body;
+  };
+  const read = (body: unknown) => parsePlayerStats(body, { expectedTeamId: teamId })!;
+  const stated = parse('palo-alto')!;
+  const all = [...new Set(mutable('palo-alto').data.groups.flatMap((g) => g.subgroups.flatMap((s) => s.stats.columns.map((c) => c.name))))];
+
+  it.each([null, '', '0'])('reads the same lines and the same tracked stats with every total %j', (total) => {
+    const page = read(withTotal(total, all));
+    expect(page.players).toEqual(stated.players);
+    expect(page.tracked).toEqual(stated.tracked);
+  });
+
+  it('takes the players’ sum for the total, and for games played the most any one has', () => {
+    const page = read(withTotal(null, ['Goals', 'GamesPlayed']));
+    expect(page.totals.field.goals).toBe(stated.players.reduce((n, p) => n + (p.field?.goals ?? 0), 0));
+    expect(page.totals.field.gamesPlayed).toBe(Math.max(...stated.players.map((p) => p.field?.gamesPlayed ?? 0)));
+  });
+
+  it('keeps the total one table states where another leaves it blank', () => {
+    const body = mutable('palo-alto');
+    const [first, second] = body.data.groups[0].subgroups;
+    for (const [sub, total] of [[first, null], [second, '99']] as const) sub.stats.columns.find((c) => c.name === 'Goals')!.overallValue = total;
+    expect(read(body).totals.field.goals).toBe(99);
+  });
+
+  it('leaves a column of zeros untracked', () => {
+    const body = withTotal(null, ['Goals', 'Points', 'Assists']);
+    for (const sub of body.data.groups[0].subgroups) {
+      const at = sub.stats.columns.findIndex((c) => c.name === 'Assists');
+      if (at >= 0) for (const row of sub.stats.rows) row.columns[at].value = '0';
+    }
+    const page = read(body);
+    expect(page.tracked.field).not.toContain('assists');
+    expect(page.totals.field).not.toHaveProperty('assists');
+    expect(page.players.every((p) => p.field === null || p.field.assists === null)).toBe(true);
+  });
+});
+
 describe('joinToRoster', () => {
   it('publishes a player the roster lacks under the stats sheet name, with a warning', () => {
     const page = parse('fremont')!;

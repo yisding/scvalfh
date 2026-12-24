@@ -545,10 +545,11 @@ entered answers the same 400 "No data was found" envelope. `src/ingest/sources/m
 it with `parsePlayerStats`, unchanged. `scripts/refresh/fetch-player-stats.ts` reads it for each final of
 the team's in the snapshot whose row in the per-game table has a count above zero, and stores a
 digest of that row (`rowKey`) with it, so the next run reads the box score again only when the row
-changes (846 box scores on 2026-10-24, read in about seven minutes; a later run reads the changed
-ones). The game page's Game stats section shows them (`src/site/features/game/game-stats-view.ts`).
+changes, or when the reader has (`reader`; [Player stats](../people/player-stats.md)). There were 846 box scores on
+2026-10-24, read in about seven minutes; a later run reads the changed
+ones. The game page's Game stats section shows them (`src/site/features/game/game-stats-view.ts`).
 
-Shape **[V]**: `data.groups[]` = "Field Stats" and "Goaltending Stats", each with `subgroups[]` (a
+Shape **[V]**: `data.groups[]` = "Field Stats" and "Goaltending Stats" (soccer's is "Goaltending"), each with `subgroups[]` (a
 second "… (2)" subgroup carries the overflow columns), each a table: `stats.columns[]`
 `{name, header, displayName, overallValue, columnType}` and `stats.rows[].columns[i]`
 `{value, href, caption}` lined up with `stats.columns[i]`. The `Name` cell's `href` is the athlete's
@@ -558,6 +559,8 @@ FieldMinutesPlayed, Goals, GoalsPerGame, Assists, AssistsPerGame, Points, Points
 `Shots, ShotsPerGame, ShotsOnGoal, ShotsOnGoalPerGame, ShotsOnGoalPercentage, GameWinningGoal`;
 goalkeeping `GamesPlayed, MinutesPlayed, OvertimeMinutesPlayed, OpponentShotsOnGoal, GoalsAgainst,
 Saves, SavesPerGame, SavePercentage, GoalsAgainstAverage` and `ShutOuts, Win, Loss, Tie`.
+Soccer's field group adds `CornerKicks, PenaltyKicksMade, PenaltyKicksAttempted, YellowCards, RedCards` and its goalkeeping
+group `OpponentPenaltyKickSaves, OpponentPenaltyKickAttempts`, none of which the site keeps, nor soccer's `Steals`.
 `data.lastUpdated.timeStamp` is when the coach last entered stats (naive local time).
 
 Gotchas, all **[V]**:
@@ -568,6 +571,9 @@ Gotchas, all **[V]**:
 - Every cell is a string, `"0"` included, whether or not the coach tracks that stat (`Min` is `"0"`
   for every player on most teams). So a stat is **tracked** when the team's `overallValue` is above
   zero, and only then are its cells read: a tracked 0 is a real zero, an untracked stat is null.
+  A total can be blank, or `"0"`, above a column whose cells hold numbers, on one read of a game and not on the
+  next (seen 2026-12-24 in all four sports, on box scores and season sheets): the rows then give it, their sum, or for games
+  and sets played the largest.
   A team that tracks a stat but has a team total of 0 (no assists all season) reads as untracked.
   So does a stat whose team total is above 0 while **no player** holds any of it (Hollister's
   minutes: team 60, every player 0; Marin Catholic's shots faced: team 40, the goalkeeper 0; Fremont's

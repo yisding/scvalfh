@@ -2,7 +2,8 @@
  * A team's MaxPreps box scores, read the way scripts/refresh/fetch-player-stats.ts reads a varsity team's and
  * scripts/refresh/fetch-jv.ts a JV team's: the team's per-game table (src/ingest/sources/maxpreps/game-stats.ts) says which
  * games the coach entered stats for, and each such final gets the team's box score for that game
- * (src/ingest/sources/maxpreps/box-score.ts), read again only when its row's digest (`rowKey`) changed.
+ * (src/ingest/sources/maxpreps/box-score.ts), read again only when its row's digest (`rowKey`) changed, or when an
+ * older version of the reader read it.
  *
  * Offline (`fixtures`), the per-game table is `<prefix>game-stats-<slug>.json` and a box score
  * `<prefix>box-<slug>-<contest id>.json`; live, `capture` saves each body under the same names. The varsity
@@ -14,12 +15,21 @@ import path from 'node:path';
 
 import { SPORT_SEASON_ID } from '../../catalog/sports/current-season';
 import type { BoxScore } from '../../domain/players/player-stats-schema';
-import { fetchBoxScore, toBoxScore } from '../sources/maxpreps/box-score';
+import { BOX_SCORE_READER, fetchBoxScore, toBoxScore } from '../sources/maxpreps/box-score';
 import { fetchGameRows, parseGameRows, type GameRow } from '../sources/maxpreps/game-stats';
 import { parsePlayerStats, type PlayerStatsPage } from '../sources/maxpreps/player-stats';
 import type { RosterJoinPlayer } from '../sources/maxpreps/player-stats-roster';
 import { boxScoreUrl, gameStatsUrl, type MaxPrepsClient } from '../sources/maxpreps/requests';
 import { saveCapture } from './team-file';
+
+/**
+ * How many stored box scores of an older reader a run reads again: about two and a half minutes at the client's pace, so
+ * a refresh with every other call to make still ends within its step's ten minutes. The rest wait for the next runs.
+ */
+export const OUTDATED_PER_RUN = 300;
+
+/** Whether a stored box score was read by an older version of the reader. */
+export const isOutdated = (box: BoxScore): boolean => (box.reader ?? 1) < BOX_SCORE_READER;
 
 export interface BoxScoreSource {
   client: MaxPrepsClient;
@@ -29,6 +39,8 @@ export interface BoxScoreSource {
   capture: string | null;
   /** Read every box score again, whatever its row says (`--all-box-scores`). */
   all: boolean;
+  /** The outdated box scores still to be read again this run, counted down over every team. */
+  outdated: { left: number };
   /** The capture and fixture names' prefix: '' (varsity) or 'jv-'. */
   prefix: string;
   /** The season the table and box scores are for: this season's varsity unless given. */
@@ -69,7 +81,8 @@ export async function readGameRows(
 
 /**
  * The team's box scores for its finals (`finals`, contest ids) whose per-game row has a count above zero. A
- * stored box score whose row has not changed is kept without a call; any other is read. A box score that
+ * stored box score whose row has not changed is kept without a call, unless an older reader read it and `src.outdated`
+ * has some left; any other is read. A box score that
  * cannot be read keeps the stored one, if any, with a warning (its old `rowKey` no longer matches the row, so
  * the next run reads it again), and its contest id is in `failed`.
  */
@@ -95,7 +108,10 @@ export async function readBoxScores(
       .map(async (row): Promise<{ contestId: string; box: BoxScore | null; warning?: string; failed?: true }> => {
         const { contestId } = row.total;
         const prior = stored.get(contestId) ?? null;
-        if (prior && prior.rowKey === row.rowKey && !src.all) return { contestId, box: prior };
+        if (prior && prior.rowKey === row.rowKey && !src.all) {
+          if (!isOutdated(prior) || src.outdated.left <= 0) return { contestId, box: prior };
+          src.outdated.left -= 1;
+        }
         const name = `${src.prefix}box-${slug}-${contestId}.json`;
         try {
           let page: PlayerStatsPage | null;

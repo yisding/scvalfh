@@ -65,6 +65,11 @@ snapshot's own stops the commit. The player registry (data/players.json) is buil
 rebuilt whenever one of them changes or is put back (scripts/refresh/refresh-player-registry.sh). scripts/refresh/held-back-issues.sh keeps one issue open per group held back, and
 closes it on the first run that accepts the group. Every gate runs exactly `vitest run tests/refresh`.
 
+**A better reader reads the old box scores again.** When the code that reads a box score changes, its version does, and
+each run then reads up to 300 stored ones of an older version again, varsity and JV each
+([Player stats](../people/player-stats.md)). That adds about two and a half minutes to each of the two steps, inside their
+own time limits, and nothing once they are all read.
+
 **The window.** Each script reads its season's window (src/ingest/pipeline/steps/window-step.ts, from the league configs)
 and writes nothing outside it. Field hockey's workflow also has a `window` job that decides before anything is checked
 out; its dates repeat the config's, and tests/operations/workflows/update-data.test.ts holds them to it. The window is
