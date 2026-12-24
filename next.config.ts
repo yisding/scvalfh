@@ -133,7 +133,8 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     const print = ['--import', 'tsx', 'scripts/print-redirects.ts'];
-    const { stdout } = await promisify(execFile)(process.execPath, print, { maxBuffer: 16 * 1024 * 1024 });
+    const here = { cwd: import.meta.dirname, maxBuffer: 16 * 1024 * 1024 };
+    const { stdout } = await promisify(execFile)(process.execPath, print, here);
     return JSON.parse(stdout) as Awaited<ReturnType<NonNullable<NextConfig['redirects']>>>;
   },
 
