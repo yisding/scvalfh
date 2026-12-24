@@ -4992,7 +4992,32 @@
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 22 linked for 16 of the 18 players (1 NCSA, 1 SportsRecruits, 13 Hudl, 7 claimed MaxPreps).",
         "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "a40914a7-636e-4a8d-b6a5-df6949e131bc",
+          "playerId": "pfc2c589667",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "12",
+              "other": "11",
+              "kind": "maxpreps-career",
+              "preferred": true,
+              "source": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/dylan-klassen/?careerid=n6af0jv7fk0ue",
+              "note": "His claimed career page gives the class of 2028, and MaxPreps had him in grade 9 on the freshman team in 2024-25 and grade 10 on JV in 2025-26, so grade 11 now; the 2026-27 row's Senior skips a year."
+            }
+          ],
+          "fullName": "Dylan Klassen",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "menlo-atherton",
       "sources": [],
       "schoolRoster": {
@@ -6056,7 +6081,7 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): 8 linked for 8 of the 10 players (8 Hudl); 3 rows carry a rosterBehind grade conflict.",
-        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s 2026-27 roster (Sidearm, read twice) lists MaxPreps’ 10 players with number and class. Jacob Diaz’s and Patrick Driscoll’s blank grades take the school’s (12). Four grades are one above MaxPreps’ and are recorded, MaxPreps kept: Tai Suich, Chase Amaral and Santiago Vides (12; MaxPreps 11) and Ashton Marshall (11; MaxPreps 10). Every number agrees; the page gives no positions or heights."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s 2026-27 roster (Sidearm, read twice) lists MaxPreps’ 10 players with number and class. Jacob Diaz’s and Patrick Driscoll’s blank grades take the school’s (12). Four grades are one above MaxPreps’ and are recorded, MaxPreps kept: Tai Suich, Chase Amaral and Santiago Vides (12; MaxPreps 11) and Ashton Marshall (11; MaxPreps 10). Every number agrees; the page gives no positions or heights. Since 2026-12-24 Tai Suich’s row shows the 12, as MaxPreps’ own earlier rosters agree with it."
       ],
       "players": [
         {
@@ -6163,9 +6188,10 @@
               "field": "grade",
               "kept": "11",
               "kind": "school-site",
-              "note": "The school’s 2026-27 varsity roster gives grade 12; MaxPreps’ 11 may be last season’s. MaxPreps is kept and the school value recorded.",
+              "note": "The school’s 2026-27 varsity roster gives grade 12. MaxPreps’ own rosters had him in grade 10 in 2024-25 and 11 in 2025-26, and his claimed career page gives the class of 2027: its 11 is last season’s, and 12 is shown.",
               "other": "12",
-              "source": "https://palmaathletics.org/sports/mens-basketball/roster"
+              "source": "https://palmaathletics.org/sports/mens-basketball/roster",
+              "rosterBehind": true
             }
           ],
           "fullName": "Tai Suich",

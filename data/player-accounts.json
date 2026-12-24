@@ -84266,6 +84266,21 @@
       "name": "Maya Onalfo",
       "accounts": [
         {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/maya_onalfo",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits soccer profile (goalkeeper), class of 2029, hometown Milpitas, the school's own city. Linked under the profile rule (b): the class year agrees with the grade the row shows and the hometown is the school's. Left out on 2026-11-25, when the row showed MaxPreps' grade 11; read again twice, 2026-12-24."
+        },
+        {
           "platform": "maxpreps",
           "url": "https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/maya-onalfo/?careerid=b68op5c41um88",
           "linkedBy": [
@@ -153284,7 +153299,7 @@
               "list": "varsity"
             }
           ],
-          "classOf": 2028,
+          "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
         }
       ]

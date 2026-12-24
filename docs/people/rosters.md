@@ -90,7 +90,8 @@ last season's grade, so `other` is exactly `kept` + 1 (one such conflict a playe
 disagreement; a class year a profile, club-tie or commitment source states may be either grade's ([Girls soccer and boys basketball: recruiting](../research/soccer-and-basketball.md#girls-soccer-and-boys-basketball-recruiting)). Since 2026-12-05 a conflict on any field may be marked `preferred`, with a `note`
 saying why the cited page is the right one: the roster shows the page's value and prints the list's own as the
 disagreement, for as long as MaxPreps shows the value it was marked against (`kept`); once MaxPreps changes it the
-mark lapses, the list's value shows again and `pnpm roster-drift` says a person should re-read it. And a team may
+mark lapses, the list's value shows again and `pnpm roster-drift` says a person should re-read it. For a grade, MaxPreps'
+own rosters of two or more earlier seasons are such a page (since 2026-12-24). And a team may
 name which list its roster is read from (`listOfRecord`, below). A conflict may also cite, for a grade only, a
 player's recruiting profile (`recruiting-profile`) or a scouting site's page for the player (`scouting-site`), two
 kinds that never fill a value. Every value carries its source URL, kind and a confidence.

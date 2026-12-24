@@ -35,15 +35,15 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 244,
+    "classOfConflicts": 249,
     "clubOnly": 5352,
     "multiSeason": 1884,
     "multiSport": 240,
     "nameOnly": 1834,
-    "observations": 37456,
+    "observations": 37462,
     "players": 18279,
     "review": 110,
-    "stintConflicts": 248,
+    "stintConflicts": 253,
     "stints": 21503,
     "withCareer": 11093
   },
@@ -313426,6 +313426,7 @@
             {
               "grade": 11,
               "kind": "news",
+              "preferred": true,
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.santacruzsentinel.com/2026/12/18/harbor-outside-hitter-cecile-novembre-named-mvp-2026-all-sccal-girls-volleyball/"
@@ -482640,7 +482641,18 @@
     {
       "aliases": [],
       "classOf": 2029,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2028,
+          "kind": "maxpreps-career",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "volleyball",
+          "src": "enrichment",
+          "team": "san-jose",
+          "url": "https://www.maxpreps.com/ca/san-jose/san-jose-bulldogs/volleyball/jv/25-26/roster/"
+        }
+      ],
       "formerIds": [],
       "id": "p6dc0c1b2db",
       "identifiers": [
@@ -482663,7 +482675,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "kind": "maxpreps-career",
+              "other": "11",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/san-jose/san-jose-bulldogs/volleyball/jv/25-26/roster/"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "5",
@@ -482680,6 +482701,14 @@
                 "OH"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "behind": true,
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/san-jose/san-jose-bulldogs/volleyball/jv/25-26/roster/"
             }
           ],
           "positions": [
@@ -513463,14 +513492,14 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
+      "classOf": 2029,
       "classOfConflicts": [
         {
-          "classOf": 2029,
-          "level": "jv",
-          "season": "25-26",
+          "classOf": 2028,
+          "level": "varsity",
+          "season": "26-27",
           "sport": "soccer",
-          "src": "all-league",
+          "src": "maxpreps-roster",
           "team": "milpitas"
         }
       ],
@@ -513522,7 +513551,16 @@
         },
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "maxpreps-career",
+              "other": "10",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/maya-onalfo/?careerid=b68op5c41um88"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "22",
@@ -513538,9 +513576,23 @@
               "src": "maxpreps-roster"
             },
             {
+              "grade": 10,
+              "kind": "maxpreps-career",
+              "preferred": true,
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/maya-onalfo/?careerid=b68op5c41um88"
+            },
+            {
               "jersey": "22",
               "name": "M. Onalfo",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/maya_onalfo"
             },
             {
               "kind": "maxpreps",
@@ -546172,7 +546224,18 @@
     {
       "aliases": [],
       "classOf": 2029,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2027,
+          "kind": "maxpreps-career",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "enrichment",
+          "team": "seaside",
+          "url": "https://www.maxpreps.com/ca/seaside/seaside-spartans/soccer/girls/winter/25-26/roster/"
+        }
+      ],
       "formerIds": [],
       "id": "p7cacbb606d",
       "identifiers": [
@@ -546195,7 +546258,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "kind": "maxpreps-career",
+              "other": "12",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/seaside/seaside-spartans/soccer/girls/winter/25-26/roster/"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "7",
@@ -546212,6 +546284,14 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "grade": 12,
+              "kind": "maxpreps-career",
+              "preferred": true,
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/seaside/seaside-spartans/soccer/girls/winter/25-26/roster/"
             }
           ],
           "positions": [
@@ -616003,6 +616083,7 @@
             {
               "grade": 10,
               "kind": "news",
+              "preferred": true,
               "rejected": true,
               "src": "enrichment",
               "url": "https://benitolink.com/baler-alumna-takes-reins-of-field-hockey-program/"
@@ -629340,6 +629421,7 @@
               "url": "https://www.schsathletics.com/varsity/soccer-girls/roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "school-site",
               "rejected": true,
@@ -675512,6 +675594,7 @@
             {
               "grade": 12,
               "kind": "news",
+              "preferred": true,
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.santacruzsentinel.com/2026/12/18/harbor-outside-hitter-cecile-novembre-named-mvp-2026-all-sccal-girls-volleyball/"
@@ -788427,6 +788510,7 @@
             {
               "grade": 11,
               "kind": "school-site",
+              "preferred": true,
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.ma.org/athletics/athletic-teams/team-details/~athletics-team-id/175"
@@ -915956,6 +916040,7 @@
               "url": "https://www.schsathletics.com/varsity/soccer-girls/roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "school-site",
               "rejected": true,
@@ -930928,6 +931013,16 @@
           "src": "enrichment",
           "team": "palma",
           "url": "https://palmaathletics.org/sports/mens-basketball/roster"
+        },
+        {
+          "classOf": 2027,
+          "kind": "maxpreps",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "profile",
+          "team": "palma",
+          "url": "https://www.maxpreps.com/ca/salinas/palma-chieftains/athletes/tai-suich/?careerid=ghr5pclap41o8"
         }
       ],
       "formerIds": [],
@@ -930977,6 +931072,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "school-site",
               "rejected": true,
@@ -930989,7 +931085,7 @@
               "url": "https://www.hudl.com/profile/21130049"
             },
             {
-              "classOf": 2028,
+              "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/salinas/palma-chieftains/athletes/tai-suich/?careerid=ghr5pclap41o8"
@@ -996001,7 +996097,18 @@
     {
       "aliases": [],
       "classOf": 2027,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2028,
+          "kind": "maxpreps-career",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "enrichment",
+          "team": "woodside",
+          "url": "https://www.maxpreps.com/ca/woodside/woodside-wildcats/soccer/girls/jv/winter/25-26/roster/"
+        }
+      ],
       "formerIds": [],
       "id": "pe7e56ea806",
       "identifiers": [
@@ -996024,7 +996131,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "12",
+              "kind": "maxpreps-career",
+              "other": "11",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/woodside/woodside-wildcats/soccer/girls/jv/winter/25-26/roster/"
+            }
+          ],
           "grade": 12,
           "height": null,
           "jersey": "1",
@@ -996041,6 +996157,14 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "preferred": true,
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/woodside/woodside-wildcats/soccer/girls/jv/winter/25-26/roster/"
             },
             {
               "jersey": "1",
@@ -1069997,6 +1070121,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "school-site",
               "rejected": true,
@@ -1075383,6 +1075508,7 @@
               "url": "https://www.schsathletics.com/varsity/soccer-girls/roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "school-site",
               "rejected": true,
@@ -1083194,7 +1083320,18 @@
     {
       "aliases": [],
       "classOf": 2027,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2028,
+          "kind": "maxpreps-career",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "enrichment",
+          "team": "menlo-atherton",
+          "url": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/dylan-klassen/?careerid=n6af0jv7fk0ue"
+        }
+      ],
       "formerIds": [],
       "id": "pfc2c589667",
       "identifiers": [
@@ -1083217,7 +1083354,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "12",
+              "kind": "maxpreps-career",
+              "other": "11",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/dylan-klassen/?careerid=n6af0jv7fk0ue"
+            }
+          ],
           "grade": 12,
           "height": null,
           "jersey": "13",
@@ -1083231,6 +1083377,14 @@
               "lastName": "Klassen",
               "name": "Dylan Klassen",
               "src": "maxpreps-roster"
+            },
+            {
+              "grade": 11,
+              "kind": "maxpreps-career",
+              "preferred": true,
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/dylan-klassen/?careerid=n6af0jv7fk0ue"
             },
             {
               "kind": "maxpreps",

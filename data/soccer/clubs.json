@@ -10994,8 +10994,7 @@
           "quote": "Force (CA) ECNL RL G2010/11 | Onalfo, Maya | Goal Keeper | First Team Player",
           "statedSchool": null,
           "statedClassYear": 2029,
-          "sourceDate": "2026-27",
-          "classYearDiffers": true
+          "sourceDate": "2026-27"
         },
         {
           "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/103326/40777",
@@ -11003,11 +11002,10 @@
           "quote": "Force (CA) ECNL RL G2009/10 | Onalfo, Maya | Goal Keeper | Club Player Pool",
           "statedSchool": null,
           "statedClassYear": 2029,
-          "sourceDate": "2026-27",
-          "classYearDiffers": true
+          "sourceDate": "2026-27"
         }
       ],
-      "basis": "League roster, outside the league-roster rule (lib/players/club-rosters.ts), which reports the row as 'class-year-differs'. The league's own 2026-27 rosters (ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2010/11, Force (CA) ECNL RL G2009/10) list a player of this name with class year 2029, one year off the class of 2028 the roster grade gives; linked on the owner's decision (2026-11-25: a club's class year is often entered by the family, or the player plays up or down), the source marked classYearDiffers. The name is on one tracked school's rosters, every roster row of the name is at this club, and the club is based in the South Bay. Read from the kept copy (data/soccer/club-rosters.json) and again from the team page's own data in a fresh read of every ECNL team, 2026-11-25; the tie is current on that roster. No other page states her class year. No page names the school. Medium."
+      "basis": "League roster, outside the league-roster rule (lib/players/club-rosters.ts), which reports the row as 'class-year-differs'. The league's own 2026-27 rosters (ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2010/11, Force (CA) ECNL RL G2009/10) list a player of this name with class year 2029, one year off the class of 2028 the roster grade gives; linked on the owner's decision (2026-11-25: a club's class year is often entered by the family, or the player plays up or down), the source marked classYearDiffers. The name is on one tracked school's rosters, every roster row of the name is at this club, and the club is based in the South Bay. Read from the kept copy (data/soccer/club-rosters.json) and again from the team page's own data in a fresh read of every ECNL team, 2026-11-25; the tie is current on that roster. No other page states her class year. No page names the school. Medium. 2026-12-24: her grade is 10 (class of 2029: her MaxPreps career page and the 2025-26 all-league list), so the league's 2029 agrees and the sources are no longer marked classYearDiffers."
     },
     {
       "playerId": "p1f0f9ec844",

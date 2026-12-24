@@ -41,7 +41,8 @@ else changed in either league. The 21 added rows were swept the same day for sch
 and commitments (see the overlay's, `data/field-hockey/clubs.json`'s and `data/field-hockey/commits.json`'s (gone; now
 `data/commitments.json`) notes): two NCSA profiles (Kaylee and Lexi True), one club tie (Kaylee True to Fly FHC), no
 commitment, and a grade conflict for Julia Foulke, whom MaxPreps' 2026-27 roster calls a senior while the school's list
-and MaxPreps' own earlier rosters put her in the class of 2028 (MaxPreps kept, as the overlay rule says). A read of the
+and MaxPreps' own earlier rosters put her in the class of 2028 (MaxPreps kept at first, as the overlay rule says; the
+school's class is shown since 2026-12-24, marked `preferred`). A read of the
 other leagues the same day (not written) found no player added, removed or changed. The file holds 1,702 players on 88
 of the 102 teams.
 

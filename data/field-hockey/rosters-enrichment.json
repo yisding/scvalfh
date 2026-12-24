@@ -5885,9 +5885,10 @@
               "field": "grade",
               "kept": "11",
               "kind": "news",
-              "note": "BenitoLink 2026-09-25 names \"sophomore Bella Guzman\" as a player to watch (Isabella is the only Guzman on the 2026-27 roster). MaxPreps' own career page for the same career id lists Soccer 25-26 as a Freshman, which also gives grade 10 in 2026-27. MaxPreps' roster says 11 (class of 2028); MaxPreps is kept and the other value recorded.",
+              "note": "BenitoLink 2026-09-25 names \"sophomore Bella Guzman\" as a player to watch (Isabella is the only Guzman on the 2026-27 roster). MaxPreps' career page for the same career id lists Soccer 25-26 as a Freshman, and its second varsity row and its JV row of 2026-27 both say 10, so 10 is shown over the first varsity row's 11.",
               "other": "10",
-              "source": "https://benitolink.com/baler-alumna-takes-reins-of-field-hockey-program/"
+              "source": "https://benitolink.com/baler-alumna-takes-reins-of-field-hockey-program/",
+              "preferred": true
             }
           ],
           "fullName": "Isabella Guzman",
@@ -8349,10 +8350,10 @@
         }
       ],
       "notes": [
-        "MaxPreps listed no 2026-27 roster for Marin Academy when the team was swept (2026-10-03, 0 rows). On 2026-10-07 MaxPreps lists 18 players, all with a grade, none with a number or position. They agree with the school page's 18 entries (first name, last initial and class year): 15 exactly, Josie Marvel as 'Jocelyn M.' (2029) and Val Saeltzer as 'Valentina S.' (2028) by nickname, and Julia Foulke, grade 12 on MaxPreps, as 'Julia F.' with class of 2028; MaxPreps' grade stands. The school page adds nothing MaxPreps lacks, so nothing is filled.",
+        "MaxPreps listed no 2026-27 roster for Marin Academy when the team was swept (2026-10-03, 0 rows). On 2026-10-07 MaxPreps lists 18 players, all with a grade, none with a number or position. They agree with the school page's 18 entries (first name, last initial and class year): 15 exactly, Josie Marvel as 'Jocelyn M.' (2029) and Val Saeltzer as 'Valentina S.' (2028) by nickname, and Julia Foulke, grade 12 on MaxPreps, as 'Julia F.' with class of 2028 (her grade: the last note). The school page adds nothing MaxPreps lacks, so nothing is filled.",
         "Swept 2026-10-07 for recruiting profiles and school sources: none linked. Marin Academy has no Hudl field hockey team and NCSA's school page lists no field hockey athletes; about 720 SportsRecruits and 150 NCSA addresses and guessed FieldLevel addresses found no field hockey page for any of the 18. Not linked (other sports): SportsRecruits lacrosse pages for Tessa Urban (her bio calls her a starter on Marin Academy's varsity field hockey team), Camilla Olbres, Josie Marvel (as Jocelyn), Hailey Rabb, Paige Fredrickson and Heidi Strack; Hudl basketball pages for Grace Kawaja, Penelope Lee, Val Saeltzer and Kaia Cestar, whose class years agree with the roster.",
         "No 2026-27 source gives a number, position or height for these players. MaxPreps' 2026-27 JV page lists all 37 of the program (these 18 and the school's 19 JV players), and every career page names the JV team, so the JV page is the whole program; the school's varsity page lists exactly these 18, so none is marked JV. Prior-season numbers (2025-26 varsity) are not used.",
-        "Julia Foulke's grade: MaxPreps' 2026-27 roster says Sr.; the school's list and MaxPreps' own 2024-25 and 2025-26 rosters put her in the class of 2028. MaxPreps is kept and both disagreements are under her conflicts. An independent refuter re-read every source on 2026-10-07 and kept the finding."
+        "Julia Foulke's grade: MaxPreps' 2026-27 roster says Sr.; the school's list and MaxPreps' own 2024-25 and 2025-26 rosters put her in the class of 2028. An independent refuter re-read every source on 2026-10-07 and kept the finding. MaxPreps was kept, with both disagreements under her conflicts, until 2026-12-24; the school's 11 is shown now."
       ],
       "otherRosters": {
         "checkedOn": "2026-10-03",
@@ -8369,15 +8370,16 @@
               "field": "grade",
               "kept": "12",
               "kind": "school-site",
-              "note": "The school's 2026 varsity page lists 'Julia F.', class of 2028 (grade 11), the only Julia F. on its varsity or JV lists; MaxPreps' 2026-27 roster says Sr. (12). MaxPreps is kept and the other value recorded.",
+              "note": "The school's 2026 varsity page lists 'Julia F.', class of 2028 (grade 11), the only Julia F. on its varsity or JV lists. MaxPreps had her in grade 9 on JV in 2024-25 and grade 10 on varsity in 2025-26 (the other conflict), so its 2026-27 Sr. skips a year and 11 is shown.",
               "other": "11",
-              "source": "https://www.ma.org/athletics/athletic-teams/team-details/~athletics-team-id/175"
+              "source": "https://www.ma.org/athletics/athletic-teams/team-details/~athletics-team-id/175",
+              "preferred": true
             },
             {
               "field": "grade",
               "kept": "12",
               "kind": "maxpreps-career",
-              "note": "MaxPreps' 2025-26 varsity roster lists '26 | Julia Foulke | So.' under the same career id (j4onffc1utvg0), and its 2024-25 JV roster '26 | Julia Foulke | Fr.', so grade 11 in 2026-27; her career history runs Freshman 2024, Sophomore 2025, Senior 2026, with no junior year, and a duplicate career record (4hti3mer8s788) says Junior, class of 2028. MaxPreps' current Sr. is kept and the other value recorded.",
+              "note": "MaxPreps' 2025-26 varsity roster lists '26 | Julia Foulke | So.' under the same career id (j4onffc1utvg0), and its 2024-25 JV roster '26 | Julia Foulke | Fr.', so grade 11 in 2026-27; her career history runs Freshman 2024, Sophomore 2025, Senior 2026, with no junior year, and a duplicate career record (4hti3mer8s788) says Junior, class of 2028. The school's page says the same, and its value is the one shown.",
               "other": "11",
               "source": "https://www.maxpreps.com/ca/san-rafael/marin-academy-wildcats/field-hockey/25-26/roster/"
             }
