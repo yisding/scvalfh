@@ -1,13 +1,13 @@
 /**
- * What tests/ui/leaders-view.test.ts (synthetic seasons) and tests/ui/leaders-view-live.test.ts (the committed
- * data) both need of a /leaders view: the boards' ids, a region's half, and the ranking invariants every board
- * keeps whatever its data.
+ * What tests/site/features/leaders/leaders-view.test.ts (synthetic seasons) and
+ * tests/site/features/leaders/leaders-view-live.test.ts (the committed data) both need of a /leaders view: the boards'
+ * ids, a region's half, and the ranking invariants every board keeps whatever its data.
  */
 
 import { expect } from 'vitest';
 
-import { BOARD_PLACES, EXPANDED_PLACES } from '../../components/leaders/ranking';
-import type { LeaderBoard, LeadersView, RegionLeadersView } from '../../components/leaders/types';
+import { BOARD_PLACES, EXPANDED_PLACES } from '../../src/site/features/leaders/ranking';
+import type { LeaderBoard, LeadersView, RegionLeadersView } from '../../src/site/features/leaders/types';
 
 /** The Elo board's minimum as its meta prints it: 0 while it ranks every rated team, starts included. */
 export const eloMinOf = (meta: string) => (meta === 'Preseason ratings included' ? 0 : Number(/At least (\d+)/.exec(meta)![1]));

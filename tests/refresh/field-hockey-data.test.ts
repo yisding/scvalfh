@@ -3,17 +3,17 @@
  * holds for every sport: the pipeline drops every row the fixture ledger rejects (a scrimmage, a second MaxPreps row
  * of a game the ledger already states), whatever MaxPreps posts, so none is among the stored games.
  *
- * Only that. Whether each fixture's contest is still the game the ledger states (lib/fixtures/ledger.ts
+ * Only that. Whether each fixture's contest is still the game the ledger states (src/domain/corrections/ledger.ts
  * `ledgerProblems`) depends on what MaxPreps posts next: the pipeline reports it in its run log, and
- * tests/fixture-ledger.test.ts holds it for the snapshot as the 2026 season ended.
+ * tests/domain/corrections/ledger.test.ts holds it for the snapshot as the 2026 season ended.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { EXCLUSIONS } from '../../lib/fixtures/ledger';
-import type { Game } from '../../lib/types';
+import { EXCLUSIONS } from '../../src/domain/corrections/ledger';
+import type { Game } from '../../src/model/game';
 import { checks } from './sport';
 
 // The ledger imported here is the build's (field hockey when SCVAL_SPORT is unset), and the file is field hockey's.

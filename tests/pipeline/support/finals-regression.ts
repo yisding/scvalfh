@@ -1,13 +1,13 @@
 /**
- * Builds `tests/fixtures/corpus/variants/finals-regression/previous-snapshot.json` (SPEC §7.3): a
+ * Builds `tests/fixtures/corpus/variants/finals-regression/previous-snapshot.json` (DATA-SOURCES §5.5): a
  * previous snapshot of the all-2026-10-02 corpus in which three Santa Teresa league games the
  * corpus does NOT have as finals were final — the two 10/01 contests MaxPreps now lists as
  * score-pending (Del Mar–Prospect 3c691d2c, Live Oak–Ann Sobrato be7bd768) and Westmont–Del Mar
  * (1cc606d9). Run against the corpus, BVAL's Santa Teresa counted finals drop by 3: §7.5 trigger c.
  *
  * Built by running the real pipeline over the corpus plus a temporary overlay that turns those
- * three contests into finals, with the real official (steps/official.ts) and si.com
- * (steps/sblive.ts) steps. Rebuild with `B1_REBUILD_VARIANTS=1 pnpm exec vitest run tests/pipeline/guards.test.ts`
+ * three contests into finals, with the real official (steps/official-step.ts) and si.com
+ * (steps/sblive-step.ts) steps. Rebuild with `B1_REBUILD_VARIANTS=1 pnpm exec vitest run tests/ingest/pipeline/guards.test.ts`
  * (the committed file is kept as first written, a four-league snapshot, for the loader's league-added upgrade).
  */
 
@@ -15,11 +15,12 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import type { OfficialStep, SbliveStep } from '../../../lib/pipeline/contract';
-import { SILENT_SINK } from '../../../lib/pipeline/ledger';
-import { parseRunArgs, prepareRun, runPipeline } from '../../../lib/pipeline/run';
-import { stableStringify } from '../../../lib/stable-json';
-import { REPO, VARIANTS_DIR, corpusDir } from '../../helpers';
+import type { OfficialStep, SbliveStep } from '../../../src/ingest/pipeline/contract';
+import { SILENT_SINK } from '../../../src/ingest/pipeline/context';
+import { runPipeline } from '../../../src/ingest/pipeline/run';
+import { parseRunArgs, prepareRun } from '../../../src/ingest/pipeline/cli';
+import { stableStringify } from '../../../src/core/stable-json';
+import { REPO, VARIANTS_DIR, corpusDir } from '../../support/helpers';
 
 const CORPUS_ALL = corpusDir('all-2026-10-02');
 const FINALS_REGRESSION_DIR = path.join(VARIANTS_DIR, 'finals-regression');

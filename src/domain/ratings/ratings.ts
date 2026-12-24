@@ -1,0 +1,248 @@
+/**
+ * Team ratings on the Elo scale (DESIGN §20): one number per team that says how strong its results have been, opponents
+ * and margins included. One fit covers every registry team, so all leagues and both regions are on one scale.
+ *
+ * It is not game-by-game Elo, which nudges two ratings after each game and so leaves a season of about ten games a team
+ * mostly where it started. Every counted final is fitted at once: the strengths for which
+ *
+ *     strength(home) − strength(away) + home edge ≈ goal margin
+ *
+ * holds best, by least squares, with each margin capped at MARGIN_CAP so that running up a score earns nothing.
+ *
+ * Each team starts from the strength the same fit gives it over last season's finals (the sport's prior-season.json),
+ * and that start weighs START_WEIGHT games: it decides the first weeks and fades as results come in. A team with no
+ * result yet is rated at its start; without a prior season every start is average.
+ *
+ * docs/ratings.md has the seasons the constants were chosen on, how well the ratings predict, and how few games join
+ * the regions.
+ */
+
+import type { PriorSeason } from '../history/prior-season-schema';
+import { SPORT } from '../../catalog/sports/current';
+import type { Game } from '../../model/game';
+import type { Team } from '../../model/team';
+import type { TeamId, TeamSlug } from '../../model/ids';
+
+/** The average rated team. */
+export const ELO_BASE = 1500;
+/**
+ * Elo points per unit of expected margin: a goal in field hockey and soccer, a point in basketball, a set in
+ * volleyball. Each sport's file under src/catalog/sports/ says which seasons its value was fitted on.
+ */
+export const ELO_PER_GOAL = SPORT.ratings.eloPerUnit;
+/** A margin counts up to this many goals (points, in basketball) either way. */
+export const MARGIN_CAP = SPORT.ratings.marginCap;
+/** How hard the fit pulls a team toward its start, in games' worth. */
+export const START_WEIGHT = SPORT.ratings.startWeight;
+/** The share of last season's strength a team starts this season with. */
+export const CARRYOVER = SPORT.ratings.carryover;
+/**
+ * The least home edge the fit allows, in Elo points. The edge applies only where a game has a host, never at a neutral
+ * site. A handful of early road wins can fit a negative one (VAL girls soccer, 2026-12-16: −75 over its first four
+ * finals, two of them road wins), which reads a tie at home as the host's better result, while every sport with a
+ * season behind it fits a positive one (+30 to +70). Below the floor the strengths are solved again with the edge held
+ * at it.
+ */
+export const MIN_HOME_EDGE_ELO = 2;
+
+export interface TeamRating {
+  teamId: TeamId;
+  slug: TeamSlug;
+  /** Whole Elo points. */
+  elo: number;
+  /** This season's finals the fit counted for this team (0: rated at its start, preseason). */
+  games: number;
+  /** Whether it started from last season's rating rather than from average. */
+  seeded: boolean;
+}
+
+export interface RatingTable {
+  /**
+   * One per team with a counted final this season or a start from last season, highest first
+   * (equal ratings by slug).
+   */
+  ratings: TeamRating[];
+  /** The fitted home edge, in whole Elo points: at least MIN_HOME_EDGE_ELO when a counted final had a host, else 0. */
+  homeEdge: number;
+  /** This season's finals counted. */
+  games: number;
+  /** The last date with a counted final, YYYY-MM-DD; null before the first. */
+  through: string | null;
+  /** The season the starts come from ("2025-26"); null when unseeded. */
+  seededFrom: string | null;
+  /** Last season's finals the starts were fitted to. */
+  priorGames: number;
+}
+
+/**
+ * The finals the fit counts, in a fixed order (kickoff, then contest id): every one between two registry teams, league
+ * or not, with its published score. A forfeit has no goals to read, and a school outside the registry that nothing else
+ * connects to says nothing about the strength of the team it played. The fit reads goals, so a shootout win recorded as
+ * a level score (decider 'SO') is level here, though the standings count it as a win.
+ */
+export function ratingGames(teams: readonly Team[], games: readonly Game[]): Game[] {
+  const ids = new Set(teams.map((t) => t.id));
+  return games
+    .filter(
+      (g) =>
+        g.status === 'final' &&
+        !g.isForfeit &&
+        g.home.score !== null &&
+        g.away.score !== null &&
+        g.home.teamId !== null &&
+        g.away.teamId !== null &&
+        ids.has(g.home.teamId) &&
+        ids.has(g.away.teamId),
+    )
+    .sort((a, b) => a.dateUtc.localeCompare(b.dateUtc) || a.contestId.localeCompare(b.contestId));
+}
+
+/**
+ * Solves A x = b for the symmetric positive-definite normal equations by Gaussian elimination;
+ * the START_WEIGHT on the diagonal keeps every pivot positive, so no pivoting is needed.
+ */
+function solve(a: Float64Array[], b: Float64Array): Float64Array {
+  const n = b.length;
+  for (let p = 0; p < n; p++) {
+    for (let r = p + 1; r < n; r++) {
+      const f = a[r][p] / a[p][p];
+      if (f === 0) continue;
+      for (let c = p; c < n; c++) a[r][c] -= f * a[p][c];
+      b[r] -= f * b[p];
+    }
+  }
+  const x = new Float64Array(n);
+  for (let p = n - 1; p >= 0; p--) {
+    let s = b[p];
+    for (let c = p + 1; c < n; c++) s -= a[p][c] * x[c];
+    x[p] = s / a[p][p];
+  }
+  return x;
+}
+
+/** One game as the fit sees it. */
+interface FitRow {
+  home: TeamId;
+  away: TeamId;
+  /** Capped at MARGIN_CAP either way. */
+  margin: number;
+  hosted: boolean;
+}
+
+/** A goal margin limited to MARGIN_CAP either way. */
+const capped = (margin: number) => Math.max(-MARGIN_CAP, Math.min(MARGIN_CAP, margin));
+
+/**
+ * The least-squares strengths (goals) of `ids` over `rows`, each pulled toward `start` (0 when
+ * absent) with START_WEIGHT, and the home edge, pulled toward 0 the same way but never below
+ * MIN_HOME_EDGE_ELO while any row has a host. `ids` must be in a fixed order (slug order), so every
+ * caller's solve runs the same arithmetic.
+ */
+function fit(
+  ids: readonly TeamId[],
+  rows: readonly FitRow[],
+  start: ReadonlyMap<TeamId, number>,
+): { strength: Map<TeamId, number>; homeEdge: number } {
+  const free = solveFit(ids, rows, start, null);
+  const floor = MIN_HOME_EDGE_ELO / ELO_PER_GOAL;
+  if (free.homeEdge >= floor || !rows.some((r) => r.hosted)) return free;
+  return solveFit(ids, rows, start, floor);
+}
+
+/**
+ * One least-squares solve for `fit`: with `fixedEdge` null the home edge is a fitted unknown;
+ * otherwise it is held at `fixedEdge` (goals), taken off each hosted margin, and only the strengths
+ * are fitted.
+ */
+function solveFit(
+  ids: readonly TeamId[],
+  rows: readonly FitRow[],
+  start: ReadonlyMap<TeamId, number>,
+  fixedEdge: number | null,
+): { strength: Map<TeamId, number>; homeEdge: number } {
+  const index = new Map(ids.map((id, i) => [id, i]));
+  const n = fixedEdge === null ? ids.length + 1 : ids.length;
+  const edge = ids.length;
+  const a = Array.from({ length: n }, () => new Float64Array(n));
+  const b = new Float64Array(n);
+  for (const r of rows) {
+    // The row of this game: +1 for the home side, −1 for the away side, +1 for the edge if hosted
+    // and fitted; a held edge comes off the margin instead.
+    const row: Array<[number, number]> = [[index.get(r.home)!, 1], [index.get(r.away)!, -1]];
+    if (r.hosted && fixedEdge === null) row.push([edge, 1]);
+    const margin = r.hosted && fixedEdge !== null ? r.margin - fixedEdge : r.margin;
+    for (const [i, xi] of row) {
+      b[i] += xi * margin;
+      for (const [j, xj] of row) a[i][j] += xi * xj;
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    a[i][i] += START_WEIGHT;
+    if (i < ids.length) b[i] += START_WEIGHT * (start.get(ids[i]) ?? 0);
+  }
+  const x = ids.length > 0 ? solve(a, b) : new Float64Array(n);
+  return { strength: new Map(ids.map((id, i) => [id, x[i]])), homeEdge: fixedEdge ?? x[edge] };
+}
+
+/** Last season's fit, centred on its average team and scaled by CARRYOVER: each team's start. */
+function startsFrom(teams: readonly Team[], prior: PriorSeason): Map<TeamId, number> {
+  const known = new Set(teams.map((t) => t.id));
+  const rows: FitRow[] = prior.games
+    .filter((g) => known.has(g.homeId) && known.has(g.awayId))
+    .map((g) => ({ home: g.homeId, away: g.awayId, margin: capped(g.homeScore - g.awayScore), hosted: g.site === 'home' }));
+  const played = new Set(rows.flatMap((r) => [r.home, r.away]));
+  const ids = [...teams].sort((p, q) => p.slug.localeCompare(q.slug)).filter((t) => played.has(t.id)).map((t) => t.id);
+  const { strength } = fit(ids, rows, new Map());
+  const mean = ids.length > 0 ? ids.reduce((s, id) => s + strength.get(id)!, 0) / ids.length : 0;
+  return new Map(ids.map((id) => [id, CARRYOVER * (strength.get(id)! - mean)]));
+}
+
+/**
+ * Every rated team's Elo rating from this season's `games`, each team started from its rating
+ * over `prior` (last season) when given, else from average. Pure and deterministic: the same
+ * inputs in any order give the same table.
+ */
+export function computeRatings(
+  teams: readonly Team[],
+  games: readonly Game[],
+  prior: PriorSeason | null = null,
+): RatingTable {
+  const counted = ratingGames(teams, games);
+  const start = prior ? startsFrom(teams, prior) : new Map<TeamId, number>();
+  const rows: FitRow[] = counted.map((g) => ({
+    home: g.home.teamId!,
+    away: g.away.teamId!,
+    margin: capped(g.home.score! - g.away.score!),
+    hosted: g.site === 'home',
+  }));
+  const gamesOf = new Map<TeamId, number>();
+  for (const r of rows) {
+    gamesOf.set(r.home, (gamesOf.get(r.home) ?? 0) + 1);
+    gamesOf.set(r.away, (gamesOf.get(r.away) ?? 0) + 1);
+  }
+  // Rated: every team that has played this season or has a start, in slug order whatever order
+  // `teams` is in.
+  const rated = [...teams]
+    .sort((p, q) => p.slug.localeCompare(q.slug))
+    .filter((t) => gamesOf.has(t.id) || start.has(t.id));
+  const { strength, homeEdge } = fit(rated.map((t) => t.id), rows, start);
+  const mean = rated.length > 0 ? rated.reduce((s, t) => s + strength.get(t.id)!, 0) / rated.length : 0;
+  const ratings = rated
+    .map((t) => ({
+      teamId: t.id,
+      slug: t.slug,
+      elo: Math.round(ELO_BASE + ELO_PER_GOAL * (strength.get(t.id)! - mean)),
+      games: gamesOf.get(t.id) ?? 0,
+      seeded: start.has(t.id),
+    }))
+    .sort((p, q) => q.elo - p.elo || p.slug.localeCompare(q.slug));
+
+  return {
+    ratings,
+    homeEdge: Math.round(ELO_PER_GOAL * homeEdge),
+    games: counted.length,
+    through: counted.length > 0 ? counted.map((g) => g.dateKey).sort()[counted.length - 1] : null,
+    seededFrom: start.size > 0 ? prior!.season : null,
+    priorGames: prior ? prior.games.length : 0,
+  };
+}

@@ -1,0 +1,85 @@
+# Player stats
+
+All nine leagues and the five independents, like the rosters it joins to: `fetch-player-stats` iterates the 102-team registry,
+and every team page has a Player stats section.
+
+`data/field-hockey/player-stats.json` holds each team's season player stats as the coach entered them on
+MaxPreps — games, goals, assists, points, and where the coach tracks them shots, shots on goal,
+game-winning goals, steals, minutes and goalkeeping — built by `pnpm fetch-player-stats` from the
+JSON behind each team's MaxPreps `/stats/` page and joined to `data/field-hockey/rosters.json` on the career id
+in each row's player link. A stat is kept only where the team tracks it (its team total is above
+zero and at least one player holds some of it), so a 0 is a real zero and an untracked stat is null; per-game and percentage columns are
+dropped. On 2026-10-03, 28 of the 43 teams had published stats (312 players, 41 goalkeepers: SCVAL 10 of
+15 teams, BVAL 8 of 12, PCAL 3 of 7, MCAL 7 of 9); on 2026-10-04, with the six EAL teams, 33 of the 49
+(404 players, 63 goalkeepers; five EAL teams, Corning none); on 2026-10-06, with the 50 Southern
+California teams, 62 of the 99 (758 players); on 2026-10-06, with the three independents,
+63 of the 102 (776 players; Harvard-Westlake's 18, Glendora and Thousand Oaks none); where MaxPreps answers "No data was found" the file says `status: "none"`, and a team no
+run has covered yet is `status: "pending"`. `src/store/players/player-stats.ts` is the read API; each team page
+renders it in a Player stats section (`src/site/features/teams/TeamPlayerStats.tsx`, built by
+`src/site/features/teams/player-stats-view.ts`), which says when MaxPreps last updated and how many games
+the team has played since. See `docs/DATA-SOURCES.md` §1.1k.
+
+The same file holds each team's **box scores**, one per final its coach entered stats for, which the
+game page shows in its Game stats section (`src/site/features/game/GameStats.tsx`, built by
+`src/site/features/game/game-stats-view.ts`): per followed side, the players with a goal, assist, shot,
+shot on goal or steal in the game, most goals first, and the goalkeepers' saves, goals against,
+shots on goal against and minutes, only the columns that game's entries track, a dash where a
+tracked stat has no entry. Points and game-winning goals are left out (in one game they repeat the
+goals beside them), and where the goals a coach credits to players do not add up to the side's score
+the section says so; the score stays the site's (a game whose score may leave out or include a
+tiebreak gets one sentence saying the two need not agree instead). A followed side with nothing to
+show says whether its coach entered nothing or its stats could not be read, and a game with no table
+on either side (a box score can list a lineup alone) gets no section. Goals, assists and saves a
+coach wrote in the game's note instead (see "Stats in the game note" in `docs/DATA-SOURCES.md`) are
+added on the game page exactly as on the team page: the credits `src/domain/players/note-stats.ts` keeps after its
+guards go into the player's line (or a line of their own, so a side with no box score can have a
+table from its note alone), each such row is marked, and the note is quoted under the tables. For each team with stats, `fetch-player-stats` also
+reads MaxPreps' per-game team table (`team-season-game-stats/rollup/v1`, one call) and, for each
+final of the team's in the snapshot whose row there has a count above zero, the team's box score
+for that game (`team-contest-player-stats/v1?teamId=&contestId=`, `src/ingest/sources/maxpreps/box-score.ts`),
+read with the season rollup's rules (a stat is tracked when the game's team total is above zero and
+a player holds some of it). Each stored box score keeps a digest of the row it was read against
+(`rowKey`), and is read again only when the row changes, so a run reads the games coaches entered or
+edited since the last one: about 170 calls and 30 seconds on 2026-10-24, against about 850 calls and
+seven minutes to read all 846 box scores (`--all-box-scores`). A failed table or box score call never
+fails the team: the stored box scores are kept (a table that lists no game counts as failed), and one
+kept after its own read failed is read again on the next run. A kept box score keeps the names it
+was read with, so after a `pnpm fetch-rosters` that renamed or added players, run
+`pnpm fetch-player-stats --all-box-scores`.
+A coach's edit that moves a goal from one player to another without changing any of the game's
+team totals is not noticed until something else in the row changes. On 2026-10-24: 846 box scores,
+4,811 player lines on 69 teams, about 58 KB of gzip JSON in the Worker bundle (which moved the Worker budget, DESIGN §24.6).
+
+The same file feeds the player boards on `/leaders` (`src/site/features/leaders/player-boards.ts`): most
+points, Elo-adjusted points (see [Elo-adjusted goals and points](../ratings.md#elo-adjusted-goals-and-points)), assists, saves and clean sheets
+(MaxPreps' goalkeeper "shutouts"), one set of boards per region.
+A player can only appear where the coach tracks that stat, so each board says how many teams it
+covers and names the ones it leaves out, a 0 never makes a board, and the page names every team
+with no stats and every team whose totals are behind its finals (the team page's "games since"
+rule, shared through `gamesSinceUpdate`). The school boards on the same page come from the snapshot
+instead and cover all 102 teams, again per region (the independents are on every SoCal school board, the league record included: their table is their league): overall and league records are the `Standing` rows the standings
+print, clean sheets and goals per game are counted from the finals with forfeits left out, and a
+record or a rate needs at least half the median team's number of results (the teams below that
+are named). Boards rank 1, 2, 2, 4 and list up to 10th place with every row tied for it; a player
+board opens to 25th the same way.
+
+Stats change after every game, so `update-data.yml` runs this twice a day in season, right after
+`fetch-data`, and commits the file with the snapshot when it changed. A failed stats fetch never
+stops the score refresh: the step may fail, and a team whose call failed keeps its previous rows
+(`carried-forward`). When nothing but the run's stamp would change, the script leaves the file
+exactly as it was, so there is nothing to commit. Like `fetch-data`, it writes nothing outside the
+Aug 1 - Nov 28 Pacific window unless given `--force`, and takes `--leagues` (a league outside the run
+keeps its previous rows; the workflow's manual `leagues` input reaches it too). Failures are scoped
+to the team: one league's outage never blocks another league's stats, and the previous file is
+salvaged row by row exactly as for rosters. The run exits 1, still writing the file, when a team it
+covered failed or a team outside it lost its previous row. The call volume is the MaxPreps client's own
+(≤3 concurrent, ≥500 ms between starts): 102 small calls (about 25 seconds when it was 43).
+
+```bash
+pnpm fetch-player-stats                                      # live: 102 rollups → data/field-hockey/player-stats.json
+pnpm fetch-player-stats --leagues bval,pcal                  # only these leagues; the others keep their rows
+pnpm fetch-player-stats --fixtures tests/fixtures/maxpreps   # offline, from the captured JSON (SCVAL's: add --leagues scval)
+pnpm fetch-player-stats --capture <dir>                      # live, and save each response body, as received, as <dir>/stats-<slug>.json
+pnpm fetch-player-stats --all-box-scores                     # live, reading every box score again (about 850 calls)
+pnpm fetch-player-stats --dry-run                            # parse and report, write nothing
+```

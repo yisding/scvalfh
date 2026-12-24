@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 
-import { ClubPage, clubMetadata, clubStaticParams } from '../../../../../../components/festival/pages/ClubPage';
-import { festivalKeyOfParams, liveEditionParams } from '../../../../../../lib/tournaments/tournaments';
+import { ClubPage, clubMetadata, clubStaticParams } from '../../../../../../src/site/features/tournaments/event/pages/ClubPage';
+import { festivalKeyOfParams, liveEditionParams } from '../../../../../../src/store/tournaments/tournaments';
 
 /**
  * /tournaments/[series]/[edition]/clubs/[club] — one club at a live-family edition: its teams, one merged club
  * schedule, then each team's games, pool table and placement paths (DESIGN §35, §57.2). The page is
- * components/festival/pages/ClubPage.tsx. Takes the root OG card.
+ * src/site/features/tournaments/event/pages/ClubPage.tsx. Takes the root OG card.
  */
 export const dynamicParams = false;
 

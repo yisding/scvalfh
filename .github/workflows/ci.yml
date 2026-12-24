@@ -1,72 +1,21 @@
-# The build gate: the checks every change has to pass, plus the accessibility pass that
-# DESIGN §10.9 asks for and that a headless browser is needed to run. The gates job runs the
-# source checks (typecheck, lint, roster drift, stale citations), the test job the test suite in two halves side
-# by side; the a11y job makes the field hockey
-# `next build` and runs the build assertions on it (every route static, the weight budgets, copy
-# honesty) before it serves it.
+# The build gate: every check a change has to pass. Nothing here refreshes data (docs/operations/refreshes.md); a
+# refresh gates its own files, and this fails on anything a person changed. `pnpm gate:d`
+# (scripts/checks/stage-gate-d.sh) runs the same list on one machine.
 #
-# This is deliberately separate from update-data.yml, which refreshes data/field-hockey/snapshot.json on a
-# schedule and runs only tests/refresh on the snapshot it just wrote. That job must stay narrow — it
-# commits to the default branch — while this one must fail loudly on anything a human changed.
+#   gates       typecheck, lint, roster drift, stale citations; no build
+#   test        the whole suite, in two halves
+#   a11y        field hockey's `next build`: static routes, the weight budgets, copy honesty, words not run together
+#   vinext      the same app built with vinext and served by `vinext start`
+#   cloudflare  the same app as the Worker that ships, served in workerd
+#   sport       each other sport's Worker, by SCVAL_SPORT, held to the same assertions on its prerender
 #
-# The a11y job runs axe-core against the real production build over one page of every route
-# family (and the per-league pages), in both themes, and fails on a serious or critical violation. It is the automatable
-# part of §10.9; the grayscale and forced-colors comparisons in (b) and (c) are still done by eye.
-# The build is made once, there: gates and test never build, so they all run side by side. Every `next build` here
-# skips Next's own type check (SCVAL_SKIP_BUILD_TYPECHECK, next.config.ts), which gates' Typecheck runs
-# once over the whole tree.
+# The three servers answer one contract, scripts/checks/smoke-server.sh, which names the few checks that differ by
+# deploy. axe runs once on a pull request, against vinext, whose prerender is the one the Worker serves, and there
+# checks a sample (SCVAL_A11Y_SAMPLE); a push to main and a manual run check everything on all three, so a failure of
+# `next start` or workerd alone is still reported. No build repeats Next's type check (SCVAL_SKIP_BUILD_TYPECHECK):
+# gates runs it once.
 #
-# On a pull request the axe pass runs once, against the vinext server (the vinext job). That is the
-# same vinext prerender the Worker serves (`pnpm build:cloudflare` prerenders in Node first and ships
-# those pages), and the axe pass is the longest step of the workflow, so running it three times on
-# every push to a pull request mostly re-checked the same markup. A push to main and a manual run still put
-# all three servers through it, so an accessibility failure specific to `next start` or workerd is still
-# reported on main. That pull request run, and the volleyball Worker's (the build's only axe pass), check a sample
-# (SCVAL_A11Y_SAMPLE): every route in both themes and at both widths but not in all four pairs, about half the loads.
-# Everything else runs on every event.
-#
-# The vinext job builds the same app with vinext (Vite) instead of Next and serves it with
-# `vinext start`, the second toolchain package.json carries alongside Next. It proves what the
-# Next build proves — every route prerendered at build time — and then that the server answers
-# like `next start` does: status codes, content types, the next.config headers() cache rule,
-# immutable precompressed assets, the root not-found, ETags. Then it runs the same axe pass (the
-# only one on a pull request). It runs beside the others, not after them, so a vinext regression is
-# reported even when Next is red too.
-#
-# The cloudflare job does the same for the third deploy, vinext's Cloudflare Workers target: it
-# validates the deploy setup with a dry run (no credentials needed), builds the Worker, checks
-# that every prerendered route was packaged into its Static Assets upload, and runs the Worker
-# locally in workerd (`vite preview`) for the smoke and (outside a pull request) axe passes. The upload
-# itself is Cloudflare Workers Builds' job, on every push to main (README "Cloudflare Workers"). The other sports' jobs also
-# build their sport's Worker and check it is packaged under its own name (one Worker per sport); volleyball's also
-# weighs it against a line of its own.
-#
-# All three servers — `next start` in a11y, `vinext start` in vinext, workerd in cloudflare — are
-# held to one response contract by the same script, scripts/smoke-server.sh, which names the few
-# checks that differ by deploy and why (route families with exact counts from the snapshot, the
-# unknown-param 404s of every dynamic family and their OG images, the old anchors).
-# scripts/assert-vinext-prerender.ts is the prerender check both vinext builds share;
-# scripts/assert-prerender.ts is the `next build` one. scripts/a11y-axe.mjs also runs `/` once per
-# remembered league and with a pin, /teams with a query typed, a keyboard focus probe, and prints
-# the home-page fold measurements. The smoke fetches its thousands of URLs one shard per core and the
-# axe pass its pages one per core, so both scale with the runner rather than the page count.
-#
-# scripts/stage-gate-d.sh (`pnpm gate:d`) runs this whole job list on one machine, against all three
-# servers in turn.
-#
-# The sport job builds each other sport's site (docs/MULTI-SPORT.md), one matrix entry per SCVAL_SPORT, each reported
-# under the sport's own name: soccer (girls soccer), basketball (boys basketball), volleyball (girls volleyball) and
-# val-soccer (the Valley Athletic League's middle school girls soccer, the first build read from a league's own site
-# rather than MaxPreps). Each is built as its Cloudflare Worker, the only way these sites ship, and runs the same build
-# assertions on the Worker's prerender, which is vinext's (`--vinext`; there is no `next build` and no separate vinext
-# Node build of a sport but field hockey): every route prerendered, the weight budgets, copy honesty. The typecheck, lint and test suite are sport-independent
-# (tests/soccer.test.ts, tests/basketball*.test.ts, tests/volleyball.test.ts and tests/val-soccer.test.ts load each
-# sport's configuration, tests/refresh loads every sport's data, and the VAL's pipeline runs offline in
-# tests/pipeline), so gates and test run them once. Volleyball also serves its Worker in workerd and runs the smoke
-# and axe passes on it (DESIGN §41.5): scripts/smoke-server.sh and scripts/a11y-axe.mjs read SCVAL_SPORT, check that
-# build's own leagues and pages, and sample the NCVA league's pages. The VAL's Worker gets the axe pass too (since
-# 2026-12-14). Soccer's and basketball's are not smoked or put through axe yet, nor the VAL's smoked. Volleyball's work is split
-# over two entries that run side by side (see the sport job), since one after another it was the longest job.
+# Not covered: soccer's, basketball's and the VAL's Workers are not smoked, nor are the first two put through axe.
 
 name: ci
 
@@ -94,21 +43,8 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node: `cache: pnpm` resolves the store path by running pnpm, and the
-      # corepack shims installed for the runner's default Node are not guaranteed to still be on
-      # PATH once setup-node switches to the .nvmrc Node. action-setup reads packageManager from
-      # package.json, so the pnpm version is still pinned by the repo.
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       - name: Typecheck
         run: pnpm typecheck
@@ -116,7 +52,7 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      # The curated overlays' records the rosters no longer support (lib/players/roster-drift.ts), in every sport
+      # The curated overlays' records the rosters no longer support (src/domain/players/roster-drift.ts), in every sport
       # that lists players. The loaders leave such a record out instead of failing the build, so a roster refresh
       # that drops a player never blocks the rest of its rosters; that same leniency would let a mistyped athleteId
       # in a pull request vanish without a word. So on a pull request, drift on a player whose records the pull
@@ -134,13 +70,13 @@ jobs:
             pnpm -s roster-drift --all --github
           fi
 
-      # A pull request that stores a stale citation (data/volleyball/club-rosters.json `staleCitations`) for a tie it adds
-      # or edits in data/volleyball/clubs.json fails here: `pnpm moved-club-ties:volleyball --write` stores whatever the
-      # copy does not back, so run after a hand edit it would excuse a wrong tie from the suite. The base is the first
-      # parent of the merge commit checked out (refs/pull/N/merge), read from the commit object since the clone is shallow,
-      # so a tie edited on the base branch after that merge commit was made is never put on the pull request; the base
-      # branch's tip only when HEAD is not such a merge. (Roster drift compares with the base branch's tip.) The weekly
-      # roster check's commits are pushes to main, so they are not subject to it.
+      # A pull request that stores a stale citation (data/volleyball/club-rosters.json `staleCitations`) for a tie it
+      # adds or edits in data/volleyball/clubs.json fails here: `pnpm moved-club-ties:volleyball --write` stores
+      # whatever the copy does not back, so run after a hand edit it would excuse a wrong tie from the suite. The base
+      # is the first parent of the merge commit checked out (refs/pull/N/merge), read from the commit object since the
+      # clone is shallow, so a tie edited on the base branch after that merge commit was made is never put on the pull
+      # request; the base branch's tip only when HEAD is not such a merge. (Roster drift compares with the base branch's
+      # tip.) The weekly roster check's commits are pushes to main, so they are not subject to it.
       - name: Stale citations
         if: github.base_ref != ''
         env:
@@ -175,18 +111,8 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node (see the gates job).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       - name: Test
         run: pnpm test --shard=${{ matrix.shard }}/2
@@ -201,21 +127,11 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node (see the gates job).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       # SCVAL_BUILD_AT pins the instant the "stale snapshot" warning is measured against
-      # (components/layout/build-instant.ts), so two builds of one commit are byte-identical.
+      # (src/site/layout/build-instant.ts), so two builds of one commit are byte-identical.
       # SCVAL_SKIP_BUILD_TYPECHECK skips next build's own type check (next.config.ts): gates' Typecheck covers it.
       - name: Build
         run: pnpm build
@@ -225,22 +141,22 @@ jobs:
 
       # Every route is prerendered from the snapshot, so a dynamic route here means something
       # lost its generateStaticParams — the site would start rendering on demand. The counts are
-      # EXACT and derived from data/field-hockey/snapshot.json, lib/leagues.ts and data/field-hockey/clubs.json (fixed pages;
-      # standings and schedule per league; playoffs per league-tournament league; every game at its slug, and no
-      # page for an alias (an old slug or id URL), which next.config.ts and proxy.ts redirect; every game date; the registry’s 99 teams; the clubs of data/field-hockey/clubs.json), no
-      # prerendered path may contain ':' (a raw `sblive:` id), and each family with an OG image has
-      # page/image parity BY NAME.
+      # EXACT and derived from data/field-hockey/snapshot.json, src/catalog/leagues/leagues.ts and
+      # data/field-hockey/clubs.json (fixed pages; standings and schedule per league; playoffs per league-tournament
+      # league; every game at its slug, and no page for an alias (an old slug or id URL), which next.config.ts and
+      # proxy.ts redirect; every game date; every team of the registry; every club), no prerendered path may contain ':'
+      # (a raw `sblive:` id), and each family with an OG image has page/image parity BY NAME.
       - name: Assert every route is static
         run: pnpm assert:prerender
 
-      # SPEC §12.4 against the Stage-0 baselines in tests/golden/page-weights-main.json: the snapshot
+      # DESIGN §15.10 against the Stage-0 baselines in tests/golden/page-weights-main.json: the snapshot
       # size, gzip weight of /, /standings, /standings/<league>, /schedule, /schedule/<league>, /teams
       # and /playoffs, and first-load client JS (which catches config, the registry or zod leaking
       # into the browser through a 'use client' import).
       - name: Assert the weight budgets
         run: pnpm assert:budgets
 
-      # SPEC §10.9 over the built HTML: no "Gabilan" (except the lowercase MaxPreps URL slug), no
+      # DESIGN §15.8 over the built HTML: no "Gabilan" (except the lowercase MaxPreps URL slug), no
       # "eliminated", no division label on a single-division league, no CCS concept inside <main>
       # of an MCAL or EAL page (or in the /playoffs EAL card), none of the five EAL claims (DESIGN
       # §22.5: the umpires' grid called official, Davis or Bella Vista called Northern Section
@@ -252,13 +168,12 @@ jobs:
         run: pnpm assert:copy
 
       # No built page runs two words together in its plain text, the text a search snippet and a
-      # copied selection get (scripts/text-runs.ts).
+      # copied selection get (scripts/checks/lib/text-runs.ts).
       - name: Assert no run-together words in the built pages
         run: pnpm assert:text-runs
 
-      # Not repo dependencies: axe and a browser are needed by CI, not by the site, and the
-      # BUILD-BRIEF's no-new-dependency rule is about what ships. The action installs them in a
-      # directory of their own and points NODE_PATH at it (see .github/actions/install-axe).
+      # Not repo dependencies: axe and a browser are needed by CI, not by the site. The action installs
+      # them in a directory of their own and points NODE_PATH at it (see .github/actions/install-axe).
       # Not on a pull request, which runs the axe pass on the vinext server alone (see the top).
       - name: Install axe-core and Chromium
         if: github.event_name != 'pull_request'
@@ -266,22 +181,17 @@ jobs:
 
       - name: Start the production server
         run: |
-          set -euo pipefail
-          pnpm exec next start -p 3117 &
-          for i in $(seq 1 60); do
-            if curl -fsS -o /dev/null http://127.0.0.1:3117/; then echo "up"; exit 0; fi
-            sleep 1
-          done
-          echo "server did not come up"; exit 1
+          pnpm exec next start -p 3117 > "$RUNNER_TEMP/next.log" 2>&1 &
+          bash scripts/checks/wait-for-server.sh next 3117 $! "$RUNNER_TEMP/next.log"
 
       # The response contract the two vinext servers below are held to, checked against Next
       # itself: the reference they are compared with must pass it too.
       - name: Smoke the production server
-        run: bash scripts/smoke-server.sh http://127.0.0.1:3117 next
+        run: bash scripts/checks/smoke-server.sh http://127.0.0.1:3117 next
 
       - name: axe (serious and critical only)
         if: github.event_name != 'pull_request'
-        run: node scripts/a11y-axe.mjs
+        run: node scripts/checks/a11y-axe.mjs
 
   vinext:
     runs-on: ubuntu-latest
@@ -291,29 +201,16 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node: `cache: pnpm` resolves the store path by running pnpm, and the
-      # corepack shims installed for the runner's default Node are not guaranteed to still be on
-      # PATH once setup-node switches to the .nvmrc Node. action-setup reads packageManager from
-      # package.json, so the pnpm version is still pinned by the repo.
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
-      # This also applies patches/vinext@1.4.5.patch (patchedDependencies in pnpm-workspace.yaml,
-      # which lists the gaps it closes). Without it the build below is refused outright: stock
+      # This also applies patches/vinext@1.4.5.patch (patchedDependencies in pnpm-workspace.yaml;
+      # docs/operations/vinext-patch.md lists the gaps it closes). Without it the build below is refused outright: stock
       # vinext stops any build that lacks the cloudflare() plugin while cloudflare.config.ts
       # exists. A patch that applies only in part is caught after the build: the assertions fail
       # on pages that revalidate after five minutes, and the smoke on icons, OG images and Route
       # Handlers rendered on every request.
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
-      # Same pin as the Next build (components/layout/build-instant.ts): the instant the "stale
+      # Same pin as the Next build (src/site/layout/build-instant.ts): the instant the "stale
       # snapshot" warning is measured against comes from the event payload, not the runner's
       # clock, so a rerun is byte-identical and both builds stamp the same instant. cloudflare.config.ts
       # is present, so this also fails if the patch stops letting a Node build run beside it.
@@ -329,7 +226,7 @@ jobs:
       # revalidate lifetime, would be rendered on demand by the server instead; and the prerendered
       # sitemap must list exactly the prerendered pages.
       - name: Assert every route is prerendered
-        run: pnpm exec tsx scripts/assert-vinext-prerender.ts
+        run: pnpm exec tsx scripts/checks/assert-vinext-prerender.ts
 
       # Installed outside the checkout, as in the a11y job: here a reshaped node_modules could
       # swap the patched vinext for a stock one under the server (see .github/actions/install-axe).
@@ -338,18 +235,13 @@ jobs:
 
       # vite.config.ts inlines SCVAL_BUILD_AT into the build (define), so the 404s this server renders
       # on request measure the snapshot's age against the same instant as every prerendered page
-      # whatever the server's environment says (README, "Deploy notes"); the smoke checks that they
+      # whatever the server's environment says; the smoke checks that they
       # agree on the stale-snapshot notice. The pin is passed anyway so the step matches the build
       # step, as a server that read it at run time would need.
       - name: Start the vinext server
         run: |
-          set -euo pipefail
-          pnpm exec vinext start --port 3118 &
-          for i in $(seq 1 60); do
-            if curl -fsS -o /dev/null http://127.0.0.1:3118/; then echo "up"; exit 0; fi
-            sleep 1
-          done
-          echo "server did not come up"; exit 1
+          pnpm exec vinext start --port 3118 > "$RUNNER_TEMP/vinext.log" 2>&1 &
+          bash scripts/checks/wait-for-server.sh vinext 3118 $! "$RUNNER_TEMP/vinext.log"
         env:
           SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
 
@@ -360,13 +252,13 @@ jobs:
       # 304; poweredByHeader stays off, and vinext's internal cache marker never leaks. Every
       # mismatch, and every request that fails or times out, is listed before the step fails.
       - name: Smoke the vinext server
-        run: bash scripts/smoke-server.sh http://127.0.0.1:3118 node
+        run: bash scripts/checks/smoke-server.sh http://127.0.0.1:3118 node
 
-      # On a pull request a sample (SCVAL_A11Y_SAMPLE, scripts/a11y-axe.mjs): every route in both themes and at both
-      # widths, but not in all four pairs, and each league's score view in one, about half the page loads. A push to
-      # main and a manual run check every pair, here and on the other two servers.
+      # On a pull request a sample (SCVAL_A11Y_SAMPLE, scripts/checks/a11y-axe.mjs): every route in both themes and at
+      # both widths, but not in all four pairs, and each league's score view in one, about half the page loads. A push
+      # to main and a manual run check every pair, here and on the other two servers.
       - name: axe (serious and critical only)
-        run: node scripts/a11y-axe.mjs
+        run: node scripts/checks/a11y-axe.mjs
         env:
           SCVAL_BASE_URL: http://127.0.0.1:3118
           SCVAL_A11Y_SAMPLE: ${{ github.event_name == 'pull_request' && '1' || '' }}
@@ -379,25 +271,12 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node: `cache: pnpm` resolves the store path by running pnpm, and the
-      # corepack shims installed for the runner's default Node are not guaranteed to still be on
-      # PATH once setup-node switches to the .nvmrc Node. action-setup reads packageManager from
-      # package.json, so the pnpm version is still pinned by the repo.
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       # This applies both patches (patchedDependencies in pnpm-workspace.yaml): vinext's, as in
       # the vinext job, and @vinext/cloudflare's, without which the Worker renders /icon-192 and
       # /icon-512 on every request. It also runs workerd's postinstall (allowBuilds), which checks
       # the platform binary `vite preview` runs the Worker in below.
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       # What `pnpm deploy:cloudflare` checks before it builds or uploads anything, all of it by
       # existence or text scan: cloudflare.config.ts is there, the deploy dependencies (cf,
@@ -433,11 +312,9 @@ jobs:
       - name: Assert every route is prerendered and packaged
         run: |
           set -euo pipefail
-          pnpm exec tsx scripts/assert-vinext-prerender.ts --cloudflare
-          pnpm exec tsx scripts/assert-budgets.ts --worker-only
-          test -f .cloudflare/output/v0/config.json || { echo "no Build Output config in .cloudflare/output"; exit 1; }
-          leaked=$(find .cloudflare/output \( -name '.dev.vars*' -o -name '.env*' \) -print)
-          if [ -n "$leaked" ]; then echo "env files in the Worker output:"; echo "$leaked"; exit 1; fi
+          pnpm exec tsx scripts/checks/assert-vinext-prerender.ts --cloudflare
+          pnpm exec tsx scripts/checks/assert-budgets.ts --worker-only
+          bash scripts/checks/assert-worker-output.sh
 
       # Installed outside the checkout, as in the a11y job: here a reshaped node_modules could swap
       # the patched vinext or @vinext/cloudflare for a stock one (see .github/actions/install-axe).
@@ -451,15 +328,10 @@ jobs:
       # bindings cloudflare.config.ts declares. Its log is printed if it never answers.
       - name: Start the Worker (workerd)
         run: |
-          set -euo pipefail
           pnpm exec vite preview --mode cloudflare --port 3119 --strictPort --host 127.0.0.1 > "$RUNNER_TEMP/preview.log" 2>&1 &
-          for i in $(seq 1 60); do
-            if curl -fsS -o /dev/null http://127.0.0.1:3119/; then echo "up"; exit 0; fi
-            sleep 1
-          done
-          echo "Worker did not come up"; cat "$RUNNER_TEMP/preview.log"; exit 1
+          bash scripts/checks/wait-for-server.sh workers 3119 $! "$RUNNER_TEMP/preview.log"
 
-      # The contract the other two servers pass, held to the Worker. scripts/smoke-server.sh names
+      # The contract the other two servers pass, held to the Worker. scripts/checks/smoke-server.sh names
       # the checks that differ on `workers` and why: no gzip on the CSS (workerd preview compresses
       # nothing; in production Cloudflare's edge does, after the Worker), and the bare
       # If-None-Match 304 (`vite preview` forwards a conditional request with Cache-Control:
@@ -467,11 +339,11 @@ jobs:
       # the static cache's raw files are not public and that the emitted Worker config is the one
       # cloudflare.config.ts declares.
       - name: Smoke the Worker
-        run: bash scripts/smoke-server.sh http://127.0.0.1:3119 workers
+        run: bash scripts/checks/smoke-server.sh http://127.0.0.1:3119 workers
 
       - name: axe (serious and critical only)
         if: github.event_name != 'pull_request'
-        run: node scripts/a11y-axe.mjs
+        run: node scripts/checks/a11y-axe.mjs
         env:
           SCVAL_BASE_URL: http://127.0.0.1:3119
 
@@ -479,11 +351,11 @@ jobs:
   # it was as a job of its own (soccer, basketball, val-soccer, volleyball), and fail-fast is off so one sport's failure
   # is reported without cancelling the others.
   #
-  # These sports ship only as Cloudflare Workers (one per sport, README "Cloudflare Workers"), so each is built as its
-  # Worker alone, and the build assertions run on the Worker's prerender: every route prerendered, the weight budgets,
-  # copy honesty and run-together words (`--vinext`, scripts/lib/built-pages.ts). There is no `next build` of them: it
-  # was a whole second build of each sport, checked for pages no site serves. Field hockey's `next build` is the a11y
-  # job's, as before.
+  # These sports ship only as Cloudflare Workers (one per sport, docs/deployment.md, "Cloudflare Workers"), so each is
+  # built as its Worker alone, and the build assertions run on the Worker's prerender: every route prerendered, the
+  # weight budgets, copy honesty and run-together words (`--vinext`, scripts/checks/lib/built-pages.ts). There is no
+  # `next build` of them: it was a whole second build of each sport, checked for pages no site serves. Field hockey's
+  # `next build` is the a11y job's, as before.
   #
   # Volleyball's is the one build big enough to set the length of the whole workflow, so it is two entries side by side,
   # each building the Worker: the one with `checks` runs the assertions and the smoke, `serve: axe` the axe pass. The
@@ -521,23 +393,13 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node (see the gates job).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
-      # This sport's Cloudflare Worker (Workers Builds deploys one per sport), from data/<sport>/snapshot.json, pinned as
-      # the field hockey builds are. The VAL's snapshot is the one committed too: its pipeline reads the league's own site
-      # (lib/pipeline/primary.ts), and nothing is fetched here. The Worker build prerenders every route in Node first;
-      # its type check is gates'.
+      # This sport's Cloudflare Worker (Workers Builds deploys one per sport), from data/<sport>/snapshot.json, pinned
+      # as the field hockey builds are. The VAL's snapshot is the one committed too: its pipeline reads the league's own
+      # site (src/ingest/pipeline/primary.ts), and nothing is fetched here. The Worker build prerenders every route in
+      # Node first; its type check is gates'.
       - name: Build the Worker
         run: pnpm build:cloudflare
         env:
@@ -548,20 +410,21 @@ jobs:
       # then the packaging checks of the cloudflare job), every team page with its Roster and Player stats sections (or
       # neither where the build lists no players), and the Worker under this sport's own name (cloudflare.config.ts
       # WORKER_NAMES), since a second sport uploaded under field hockey's name would replace that site. Each assertion
-      # reads data/<sport>/ through lib/sports/current.ts DATA_DIR. A high school build has the recruiting pages
+      # reads data/<sport>/ through src/catalog/sports/current.ts DATA_DIR. A high school build has the recruiting pages
       # (HAS_RECRUITING: /clubs, /clubs/<slug>, /commits, /recruiting; read sensibly with an empty clubs.json too); the
       # routes a build does not have are expected to be absent: the draft (field hockey's), /club-calendar
       # (HAS_CLUB_CALENDAR: field hockey's and volleyball's), /club-season (HAS_CLUB_HUB: volleyball's).
       - name: Assert every route is prerendered and packaged, under this sport's Worker name
         run: |
           set -euo pipefail
-          pnpm exec tsx scripts/assert-vinext-prerender.ts --cloudflare
+          pnpm exec tsx scripts/checks/assert-vinext-prerender.ts --cloudflare
           name=$(node -p 'require("./.cloudflare/output/v0/workers/default/worker.config.json").name')
           [ "$name" = "scvalfh-$SCVAL_SPORT" ] || { echo "Worker name '$name', expected scvalfh-$SCVAL_SPORT"; exit 1; }
 
       # The a11y job's three assertions, on the pages this Worker serves. The budgets' first-load JS lines are measured
-      # from the pages (scripts/lib/vinext-first-load.ts), and the Worker is weighed against its line (volleyball's is
-      # its own: its NCVA event files are read while the pages are prerendered and never bundled, lib/ncva/ncva.ts).
+      # from the pages (scripts/checks/lib/vinext-first-load.ts), and the Worker is weighed against its line
+      # (volleyball's is its own: its NCVA event files are read while the pages are prerendered and never bundled,
+      # src/store/club-season/ncva.ts).
       - name: Assert the weight budgets
         if: matrix.checks
         run: pnpm assert:budgets --vinext
@@ -571,7 +434,7 @@ jobs:
         run: pnpm assert:copy --vinext
 
       # No built page runs two words together in its plain text, the text a search snippet and a
-      # copied selection get (scripts/text-runs.ts).
+      # copied selection get (scripts/checks/lib/text-runs.ts).
       - name: Assert no run-together words in the built pages
         if: matrix.checks
         run: pnpm assert:text-runs --vinext
@@ -580,7 +443,8 @@ jobs:
       # response contract (the `serve: smoke` entry) and put through axe (the `serve: axe` entries; DESIGN §41.5): the
       # NCVA league's age group, round and team pages are only prerendered, so a Worker that rendered one on request, or
       # lost one, fails here. axe runs on every event here: these builds have no other server it runs on. Today's score
-      # view is `/` where home is Scores (the VAL's) and /schedule while volleyball's home is the club season (DESIGN §40).
+      # view is `/` where home is Scores (the VAL's) and /schedule while volleyball's home is the club season (DESIGN
+      # §40).
       - name: Install axe-core and Chromium
         if: matrix.serve == 'axe'
         uses: ./.github/actions/install-axe
@@ -588,21 +452,16 @@ jobs:
       - name: Start the Worker (workerd)
         if: matrix.serve
         run: |
-          set -euo pipefail
           pnpm exec vite preview --mode cloudflare --port 3119 --strictPort --host 127.0.0.1 > "$RUNNER_TEMP/preview.log" 2>&1 &
-          for i in $(seq 1 60); do
-            if curl -fsS -o /dev/null http://127.0.0.1:3119/; then echo "up"; exit 0; fi
-            sleep 1
-          done
-          echo "Worker did not come up"; cat "$RUNNER_TEMP/preview.log"; exit 1
+          bash scripts/checks/wait-for-server.sh workers 3119 $! "$RUNNER_TEMP/preview.log"
 
       - name: Smoke the Worker
         if: matrix.serve == 'smoke'
-        run: bash scripts/smoke-server.sh http://127.0.0.1:3119 workers
+        run: bash scripts/checks/smoke-server.sh http://127.0.0.1:3119 workers
 
       - name: axe (serious and critical only)
         if: matrix.serve == 'axe'
-        run: node scripts/a11y-axe.mjs
+        run: node scripts/checks/a11y-axe.mjs
         env:
           SCVAL_BASE_URL: http://127.0.0.1:3119
           SCVAL_A11Y_SCORE_VIEW: ${{ matrix.score_view || '/' }}

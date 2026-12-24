@@ -1,0 +1,136 @@
+# Development
+
+Node 26 (`.nvmrc`) and pnpm. Nothing here needs a key, an account or a live source: every build reads the data in `data/`.
+
+## Commands
+
+```bash
+pnpm install
+pnpm dev              # next dev, port 3000
+pnpm typecheck        # next typegen, then tsc over the whole tree
+pnpm lint
+pnpm test             # vitest run; one folder: pnpm exec vitest run tests/domain/standings
+pnpm build            # next build: prerenders every route from data/<sport>/
+pnpm start            # serves that build on port 3000
+```
+
+`SCVAL_SPORT=soccer` (or `basketball`, `volleyball`, `val-soccer`) in front of any of them picks the site; unset is field
+hockey.
+
+| Also | |
+|---|---|
+| `pnpm dev:vinext`, `pnpm build:vinext`, `pnpm start:vinext` | the same app on vinext's Node server (dev on port 3001) |
+| `pnpm build:cloudflare`, `pnpm preview:cloudflare` | the Worker, and that Worker run locally in workerd (port 4173). It empties `dist/`, so run `pnpm build:vinext` again before `pnpm start:vinext` |
+| `pnpm assert:prerender`, `pnpm assert:budgets`, `pnpm assert:copy`, `pnpm assert:text-runs` | after `pnpm build`: every route prerendered in the right number, the size limits, the copy rules |
+| `pnpm assert:vinext` | the prerender check of a vinext build (`--cloudflare` for a Worker's) |
+| `pnpm gate:d` | all three builds with every check, on one machine |
+| `pnpm typecheck:scope 'src/domain/**'` | the same typecheck, failing only on errors inside the globs. Not a CI gate |
+
+A refresh can be run on recorded responses, offline. What it writes goes beside `--out`:
+
+```bash
+pnpm fetch-data --fixtures tests/fixtures/corpus/all-2026-10-02 --out /tmp/snap.json
+SCVAL_SNAPSHOT=/tmp/snap.json pnpm dev      # look at what it wrote
+pnpm claims-diff                            # does your change to the pipeline alter its output on the recorded sources?
+```
+
+Without `--fixtures`, `pnpm fetch-data` and the other `fetch-*` commands read live sources. The scheduled jobs do that
+([operations/runbook.md](operations/runbook.md)).
+
+## Environment variables
+
+None is a secret and none is needed to develop.
+
+| Variable | Read when | What it does |
+|---|---|---|
+| `SCVAL_SPORT` | build and scripts | which sport: `field-hockey` (default), `soccer`, `basketball`, `volleyball`, `val-soccer`. Any other value fails |
+| `SITE_URL` | build | the site's own origin, for canonical links, the sitemap and link previews. Unset, `http://localhost:3000`: set it before a production build |
+| `SCVAL_BUILD_AT` | build | the instant the "data is old" notice is measured against. Pin it and two builds of a commit are the same bytes |
+| `SCVAL_SNAPSHOT`, `SCVAL_HISTORY`, `SCVAL_PLAYER_STATS`, `SCVAL_JV`, `SCVAL_FRESHMAN`, `SCVAL_TEAM_ROSTERS`, `SCVAL_ROSTERS_ENRICHMENT`, `SCVAL_PLAYER_INDEX` | module load | a path to read in place of the committed file of that name. Never on a Worker, which has no filesystem |
+| `SCVAL_SKIP_BUILD_TYPECHECK` | `next build` | `1` skips Next's own typecheck. CI sets it because its `gates` job runs one over the whole tree |
+| `SCVAL_BASE_URL`, `SCVAL_A11Y_SAMPLE`, `SCVAL_A11Y_ROUTES`, `SCVAL_A11Y_SCORE_VIEW`, `SCVAL_A11Y_CONCURRENCY` | `scripts/checks/a11y-axe.mjs` | which server, how many pages, which ones, and how many at once |
+| `SCVAL_STAGE_TRACE` | the pipeline | records each stage's games; the tests use it |
+| `SCVAL_CONTACT` | the live readers | the contact address a reader sends with its requests |
+| `CHROME_BIN`, `CHROME_NO_SANDBOX` | `scripts/by-hand/` | the browser one club-roster reader drives |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | a deploy by hand | see [deployment.md](deployment.md) |
+
+`SCVAL_HOME` is not one to set: the build computes it from the sport. The Cloudflare scripts read `.env`, `.env.local`,
+`.env.cloudflare` and `.env.cloudflare.local`, never `.env.production`.
+
+## Data files
+
+Every file a page is built from is imported by one module of `src/store/`, validated there against its schema, and
+bundled. Nothing reads `data/` when a page is served.
+
+**A new file under `data/` needs a sidecar** beside it, `<name>.d.json.ts`, typing the import `unknown`: copy any
+existing one. Without sidecars TypeScript infers a literal type for each file, and the typecheck needs twice the memory
+and three times the time (measured 2026-11-14: 2.13 GB and 54 s without, 1.07 GB and 18 s with).
+`tests/architecture/json-sidecars.test.ts` fails when one is missing; the typecheck itself would only get slower.
+
+`data/<sport>/claims.json` is the exception: the pipeline's own memory, which no build imports. The NCVA's event files
+(`data/volleyball/ncva-<key>-<season>.json`) are read from disk while pages are prerendered, so that no Worker carries
+them.
+
+## Imports
+
+Relative everywhere, never the `@/` alias that `tsconfig.json` declares: Vitest has no alias, and tests import pages and
+view models directly. What may import what is in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+`pnpm typecheck` runs `next typegen` first because the global `PageProps` and `LayoutProps` types are generated, a clean
+checkout has none, and vinext's plugin overwrites them with its own.
+
+## Tests
+
+A test file is one of three kinds. Decide which before you write it.
+
+- **Logic over fixtures.** Rules, parsers, the pipeline over recorded sources, view models and rendered pages. They read
+  `tests/fixtures/`, `tests/golden/` or objects built in the test, never the live files of `data/`, so no refresh can
+  fail them. A test that needs a finished season reads `tests/fixtures/field-hockey-2026-final/`.
+- **The refresh gate, `tests/refresh/`.** What must be true of a committed file whatever the sources posted: it loads,
+  its joins hold, its pages render. It names no player, count or date. This is all a refresh runs before it commits.
+- **Checks of hand-kept files.** The curated files are held to rules their schemas cannot state. They run in CI, on the
+  pull request that edits the file. A record that a roster refresh made stale is not a failure: `pnpm roster-drift`
+  reports it.
+
+If a test would have to change because a team won a game, a coach edited a roster or a player committed, it is pinned to
+live data: build the input in the test, or read a fixture.
+
+Beside those, `tests/architecture/` holds the repository itself: the layers, the client boundary, the choice of sport,
+and the paths and links in these documents. `tests/golden/` is byte equality: if it fails, fix the code, not the golden
+file.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every pull request and every push to `main`. Its jobs run side by side:
+
+| Job | What it proves |
+|---|---|
+| `gates` | types, lint, roster drift, stale citations |
+| `test` | the whole suite, in two halves |
+| `a11y` | field hockey's `next build`: routes, sizes and copy; then `next start` under the response contract and axe |
+| `vinext` | the same app on vinext's Node server, under the same contract, and axe |
+| `cloudflare` | field hockey's Worker: a dry-run deploy, the packaged pages, and the contract in workerd |
+| `sport` | each other sport's Worker, with the same checks on its prerender. Volleyball's is then served in workerd for the contract and axe, the VAL's for axe alone; soccer's and basketball's are not served |
+
+On a pull request the accessibility pass runs once, against vinext's Node server and on a sample of the theme and width
+pairs; a push to `main` runs it on all three servers and every pair. A site's deploy is not CI's job
+([deployment.md](deployment.md)).
+
+## Comments
+
+A comment is for someone changing the code who was not there when it was written.
+
+1. Start with the rule, in the present tense: what must stay true, and what breaks otherwise.
+2. Then the reason, in one sentence.
+3. Then the check that holds it, if there is one.
+4. No change history: no "since", "until" or "was", no pull request numbers, no who asked. Git holds that, and
+   [design/decision-log.md](design/decision-log.md).
+5. A date is allowed only where it qualifies a fact about the outside world ("read 2026-12-22"), and only the latest.
+6. A by-law or a source's citation stays beside the code that applies it.
+7. A module's header is at most about 20 lines. Longer reasoning goes to a document, and the header links to it.
+8. Tables of measurements live in documents.
+9. No real player's name as an example.
+10. Cite only documents that are in this repository, and the file that holds a name, not one that uses it. `DESIGN §n`
+    and `DATA-SOURCES §n` are checked by `tests/architecture/doc-paths.test.ts`.
+
+Good models: `src/domain/standings/engine.ts`, `src/domain/ratings/ratings.ts`, `src/site/shell/NavLink.tsx`.

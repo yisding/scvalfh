@@ -41,8 +41,8 @@ export default function Error({
           <button type="button" onClick={() => retry()} className="sx-btn sx-btn-primary">
             Try again
           </button>
-          {/* A client module with no props cannot read the home switch (lib/home.ts); /schedule is today's score view
-              in every build, and where the header's Scores link points (DESIGN §40). */}
+          {/* A client module with no props cannot read the home switch (src/catalog/sports/home.ts); /schedule is
+              today's score view in every build, and where the header's Scores link points (DESIGN §40). */}
           <Link href="/schedule" prefetch={false} className="sx-btn">
             Scores
           </Link>

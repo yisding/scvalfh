@@ -1,26 +1,30 @@
-@import "tailwindcss";
+/* Only the code that draws pages is read for class names. Tailwind's default is every file in the repository, so a
+   word in a document or a test ("flow-root", "ring") would put a rule in the stylesheet every page loads. */
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../src/site";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    NorCal High School Field Hockey — design tokens and shared classes (DESIGN §33).
 
    A white page printed in one navy ink. The same navy, solid, is the band: the header and the
-   footer. One accent blue marks where you are; green and red belong to
-   results. Every hex below is measured: tests/ui/contrast.test.ts parses THIS FILE and re-measures
-   every pair, so editing a token here fails `pnpm test` if it breaks a floor.
+   footer. One accent blue marks where you are; green and red belong to results. Every hex below is
+   measured: tests/site/ui/contrast.test.ts parses THIS FILE and re-measures every pair, so editing a
+   token here fails `pnpm test` if it breaks a floor.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* The BOLD halves of next/font's metric-matched fallback faces (app/layout.tsx). next/font emits
    only a regular face for each family (`local(Arial)`, size-adjusted, no weight descriptor), and
    `body` sets `font-synthesis-weight: none`, so without these every 600–700 nav item, team name,
-   title and score was set in Arial REGULAR until the web font loaded. Both size-adjusts are
+   title and score is set in Arial REGULAR until the web font loads. Both size-adjusts are
    MEASURED (2026-11-12, Chromium, against Liberation Sans Bold, which shares Arial Bold's advances)
    and lean 0.5% narrow on purpose: a fallback line a hair too wide costs a whole line on the swap.
    The overrides are next/font's regular-face values rescaled to the bold size-adjust, so a bold
    fallback line is as tall, with the same baseline, as a regular one.
 
    Public Sans 700 over the h3 / h4, nav, <th> and <b> strings of /, /standings and /schedule/scval
-   (253 strings) is 99.26% of the bold fallback → 98.8%. (Titles are no longer Public Sans; the
-   site's heaviest weight is 700, so the range stops there.) Regular face: 90.59% / 21.46% at 104.87%. */
+   (253 strings) is 99.26% of the bold fallback → 98.8%. The site's heaviest weight is 700, so the
+   range stops there. Regular face: 90.59% / 21.46% at 104.87%. */
 @font-face {
   font-family: "Public Sans Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT");
@@ -93,7 +97,7 @@
   /* the navy band: header, footer */
   --sx-band:          #0c1b33;
   --sx-band-2:        #1d2c47;   /* the search field on the band */
-  --sx-band-3:        #2c3c5c;   /* a hairline on the band (the share cards' rules, components/metadata/og-theme.ts) */
+  --sx-band-3:        #2c3c5c;   /* a hairline on the band (the share cards' rules, src/site/metadata/og-theme.ts) */
   --sx-band-line:     #6b7891;   /* control outline on the band */
   --sx-band-edge:     #0c1b33;   /* the band's edge against the page (visible in dark only) */
   --sx-band-text:     #ffffff;
@@ -448,7 +452,7 @@
     .sx-wordmark-tail { font-size: 0.9375rem; }
     .sx-mast-nav { display: block; }
     /* A seventh nav link (volleyball's "Club season", while the club season is home; DESIGN §40): the row is tighter
-       from 768 to 1279 so it still fits (tests/ui/header-fit.test.ts). */
+       from 768 to 1279 so it still fits (tests/site/shell/header-fit.test.ts). */
     .sx-mast-nav[data-tight] { margin-left: 0.75rem; }
     .sx-mast-nav[data-tight] .sx-navtop { padding-inline: 0.3125rem; }
   }
@@ -532,7 +536,8 @@
      day (`data-far="1|2"` marks the outer cells). ── */
   .sx-datebar { container: datebar / inline-size; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; background: var(--sx-bg); border-bottom: 1px solid var(--sx-border); }
   .sx-datebar[data-sticky] { position: sticky; top: var(--sx-sticky-top, 3rem); z-index: 10; }
-  /* A short screen (a 568px phone, a phone on its side) keeps the header and the bottom bar; the date bar scrolls away. */
+  /* A short screen (a 568px phone, a phone on its side) keeps the header and the bottom bar; the date bar scrolls
+     away. */
   @media (max-height: 37.5rem) { .sx-datebar[data-sticky] { position: relative; top: auto; } }   /* relative, not static: the Calendar panel is placed against the bar */
   .sx-days { display: flex; flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; list-style: none; }
   .sx-days > li { display: flex; flex: 1 1 0; min-width: 0; }
@@ -547,7 +552,7 @@
   .sx-day[aria-current] { color: var(--sx-text); font-weight: 700; box-shadow: inset 0 -3px 0 var(--sx-accent); }
   .sx-day[aria-current] > b { font-weight: 700; }
   /* The word "Today" is the today marker: on the snapshot's day, or once the reader's Pacific date is k days past it
-     (html[data-day-ahead], components/layout/day-behind.ts) on the cell k days later (data-ahead-day). */
+     (html[data-day-ahead], src/site/features/schedule/day-behind.ts) on the cell k days later (data-ahead-day). */
   html:not([data-day-behind]) .sx-day[data-today],
   html[data-day-ahead="1"] .sx-day[data-ahead-day="1"],
   html[data-day-ahead="2"] .sx-day[data-ahead-day="2"],
@@ -668,21 +673,21 @@
   .sx-section { margin-top: 2.5rem; }
   .sx-section:first-child, .sx-section[data-first] { margin-top: 1.25rem; }
   /* The home page's festival notice, once the reader's clock is past its window: the festival head script stamps
-     data-fest-over (components/festival/follow-script.ts), so the notice comes down without waiting for a build
-     (components/home/FestivalNotice.tsx, DESIGN §35.3). */
+     data-fest-over (src/site/features/tournaments/event/event-follow-script.ts), so the notice comes down without
+     waiting for a build (src/site/features/home/EventNotice.tsx, DESIGN §35.3). */
   html[data-fest-over] [data-festival-notice] { display: none; }
-  /* A tournament game in progress (components/festival/live-window.ts): its "Live", "Now" and score so far show only
-     under <html data-fest-live>, stamped while the reader's clock is inside the event's 10-minute refreshes; at any
-     other time, and without JavaScript, the words beside them stand ("Next", the start time). */
+  /* A tournament game in progress (src/site/features/tournaments/event/live-window.ts): its "Live", "Now" and score so
+     far show only under <html data-fest-live>, stamped while the reader's clock is inside the event's 10-minute
+     refreshes; at any other time, and without JavaScript, the words beside them stand ("Next", the start time). */
   html:not([data-fest-live]) [data-fest-live-only] { display: none; }
   html[data-fest-live] [data-fest-live-off] { display: none; }
-  /* The day-behind stamp (components/layout/day-behind.ts): once the reader's clock is past the snapshot's Pacific day,
-     the snapshot day's today-only words give way to their dated form. Without JavaScript nothing is stamped and the
-     build's own words stand. */
+  /* The day-behind stamp (src/site/features/schedule/day-behind.ts): once the reader's clock is past the snapshot's
+     Pacific day, the snapshot day's today-only words give way to their dated form. Without JavaScript nothing is
+     stamped and the build's own words stand. */
   html:not([data-day-behind]) [data-day-behind-only],
   html[data-day-behind] [data-day-current-only] { display: none; }
   /* Shooting Star Thanksgiving's notice, under its own stamp (DESIGN §37). It takes the first-section spacing once the
-     festival's comes down, unless the awards notice (components/home/AwardsNotice.tsx) is above it. */
+     festival's comes down, unless the awards notice (src/site/features/home/AwardsNotice.tsx) is above it. */
   html[data-star-over] [data-star-notice] { display: none; }
   html[data-fest-over] [data-star-notice]:not([data-awards-notice] ~ *) { margin-top: 1.25rem; }
   /* The National Indoor Tournament Qualifier's (DESIGN §49), the same way: the first-section spacing once both earlier
@@ -695,7 +700,7 @@
   .sx-kicker { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.75rem; margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 1rem; }
   .sx-kicker > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.75rem; min-width: 0; }
   .sx-kicker > .sx-action { margin-left: auto; }
-  .sx-kicker-rule { display: none; } /* name kept: components/ui/SectionHeader.tsx still renders the span */
+  .sx-kicker-rule { display: none; } /* name kept: src/site/ui/SectionHeader.tsx still renders the span */
   .sx-section > :is(h2, h3):first-child { margin: 0 0 0.5rem; }
   .sx-dayhead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.625rem; margin: 0 0 0.5rem; color: var(--sx-text); }
   .sx-dayhead > :is(a, span) { font-family: var(--font-sans), sans-serif; font-size: 0.9375rem; line-height: 1.5rem; font-weight: 400; color: var(--sx-text-2); }
@@ -711,7 +716,8 @@
   .sx-strip-end { display: flex; align-items: center; gap: 0.875rem; margin-left: auto; font-size: 0.875rem; font-weight: 400; color: var(--sx-text-2); white-space: nowrap; }
   .sx-strip-end > .sx-action { min-height: 2.25rem; font-size: 0.875rem; }
   :is(.sx-strip, .sx-band) a:not(.sx-action) { color: inherit; text-decoration: none; }
-  /* A heading that is a link (a date, a division) fills the strip's height: a 17px line of text is under the 24px a target needs. */
+  /* A heading that is a link (a date, a division) fills the strip's height: a 17px line of text is under the 24px a
+     target needs. */
   :is(.sx-strip, .sx-band) :is(h2, h3, h4) a { display: inline-flex; align-items: center; min-height: 2.25rem; }
   :is(.sx-strip, .sx-band) a:not(.sx-action):hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .sx-strip ~ .sx-strip, .sx-gamelist + .sx-strip, .sx-tablewrap + .sx-strip { margin-top: 1rem; }
@@ -841,7 +847,6 @@
   .sx-game-note { grid-area: note; padding-left: 2rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; color: var(--sx-text-2); }
   .sx-game-note[data-decider] { font-weight: 600; color: var(--sx-text); }
   .sx-game-note > a { position: relative; z-index: 1; margin-left: 0.5rem; }   /* "Bracket" at the end of a next game's note; with the space before it (for the plain text), 0.75rem */
-  .sx-game-sep, .sx-game-meta, .sx-game-tag { display: none; }   /* retired elements; remove them from GameRow */
   /* The row opens the game. On a mouse the team names are links too (above the row link). On touch the
      row is ONE target: the names stop being links, and the teams are reached from the game page. */
   .sx-game-link { position: absolute; inset: 0; }
@@ -854,8 +859,8 @@
      under the names. The site's other rows indent it 2rem, the logo and its gap, which here only pushed it off the
      names' edge. */
   .sx-fest-games .sx-game-note { padding-left: 0; }
-  /* Their status slot's second line is a field ("Field 12"), which these lists keep short; one that is not ("Field to be
-     announced") wraps inside the slot instead of running on under the names. One line is still 1.75rem. */
+  /* Their status slot's second line is a field ("Field 12"), which these lists keep short; one that is not ("Field to
+     be announced") wraps inside the slot instead of running on under the names. One line is still 1.75rem. */
   .sx-fest-games .sx-game-status > small { padding-block: 0.25rem; line-height: 1.25rem; white-space: normal; overflow-wrap: anywhere; }
   .sx-game-status .sx-short { display: none; }
   /* A 320px phone: a narrower slot ("PPD" for "Postponed"), 15px names. A start time is 15px too: at 16px "10:00 AM"
@@ -869,7 +874,7 @@
     .sx-game-status .sx-short { display: inline; text-decoration: none; }
   }
   @container games (min-width: 44rem) { .sx-games { grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); } }
-  /* The club league's match rows (components/club-season/league): a name wraps instead of ending in an ellipsis.
+  /* The club league's match rows (src/site/features/club-season/league): a name wraps instead of ending in an ellipsis.
      A club's teams differ at the end of their names, which is the part a cut name loses. One line is still
      1.75rem. */
   .sx-club-games .sx-game-name { padding-block: 0.25rem; line-height: 1.25rem; white-space: normal; overflow-wrap: anywhere; }
@@ -902,7 +907,7 @@
   /* ── Your team line. On the Scores page, when the reader's team has NO game on the selected day:
      one 44px line above the first group (logo, name, star; at the right, its next game). One line at
      every width. When the team does play that day there is no line: its group is listed first, its
-     game first in the group, and the star in the row marks it. The old strip (`.sx-myteam`) is retired. ── */
+     game first in the group, and the star in the row marks it. ── */
   .sx-myline { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; min-height: 2.75rem; padding: 0 0.5rem; border-bottom: 1px solid var(--sx-border); font-size: 0.9375rem; line-height: 1.25rem; color: var(--sx-text); text-decoration: none; }
   .sx-myline:hover { background: var(--sx-surface-2); }
   .sx-myline > b { font-weight: 700; white-space: nowrap; }
@@ -936,10 +941,10 @@
   .sx-table thead th.sx-col-key { font-weight: 700; color: var(--sx-text); }
   .sx-table td.sx-col-quiet { color: var(--sx-text-2); }
   .sx-tablewrap { container: tablewrap / inline-size; }
-  /* The player stats tables (components/teams/TeamPlayerStats.tsx, the team and game pages): a name column and up to
-     five figures, sized to fit 320px with no scroller. They did not: a position kept whole ("Defensive specialist /"),
-     a surname like "Gottimukkula" and the cells' padding held volleyball's attacking table at 371px in a 288px column,
-     and the page, which clips what runs past its edge, cut off its last two columns (E, Hit%); field hockey's
+  /* The player stats tables (src/site/features/teams/TeamPlayerStats.tsx, the team and game pages): a name column and
+     up to five figures, sized to fit 320px with no scroller. They did not: a position kept whole ("Defensive specialist
+     /"), a surname like "Gottimukkula" and the cells' padding held volleyball's attacking table at 371px in a 288px
+     column, and the page, which clips what runs past its edge, cut off its last two columns (E, Hit%); field hockey's
      goalkeeping heads ("Goals against") cut off Save % at 390. Below 28rem the figures are 16px, a head and a position
      wrap between words, the goalkeeping heads are short (GP, Sv, GA, Sv%) and a name breaks where it must; below 20rem
      the cells are tighter too. A table that still does not fit scrolls on its own rather than lose a column. */
@@ -981,7 +986,7 @@
   .sx-table tr.sx-cutline:hover > td { background: linear-gradient(var(--sx-win), var(--sx-win)) left center / 100% 2px no-repeat; }
   .sx-table tr.sx-self > .sx-col-team { font-weight: 700; }               /* this page's team */
   @media (pointer: coarse) { .sx-table td, .sx-table tbody th { height: 2.75rem; } }
-  /* The club league's tables (components/club-season/league/LeagueParts.tsx). A club team's name is long and
+  /* The club league's tables (src/site/features/club-season/league/LeagueParts.tsx). A club team's name is long and
      its end tells one club's teams apart ("Red Rock 14 Cristine/Robin - Redwood City"), so it wraps and is
      never cut. */
   .sx-clubtable tbody th.sx-col-team { padding-block: 0.375rem; white-space: normal; overflow-wrap: anywhere; }
@@ -1115,7 +1120,8 @@
   .sx-foot-index { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
   .sx-foot-index a { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 2.25rem; font-size: 0.9375rem; font-weight: 500; color: var(--sx-band-text); text-decoration: none; }
   .sx-foot-index a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  /* The other sport sites (Attribution, lib/sports/sites.ts): a quieter label, then the links in the index's own face. */
+  /* The other sport sites (Attribution, src/catalog/sports/sites.ts): a quieter label, then the links in the index's
+     own face. */
   .sx-foot-sports { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
   .sx-foot-sports ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
   .sx-foot-sports a { display: inline-flex; align-items: center; min-height: 2.25rem; font-size: 0.9375rem; font-weight: 500; color: var(--sx-band-text); text-decoration: none; }
@@ -1137,7 +1143,7 @@
 
   /* ── Phone bar + More sheet. Five cells on the page colour (the band is the only dark plane on a
      phone). A cell is as wide as its word plus an equal share of the spare width, so the gaps between
-     the words are equal (at 320, "Standings" and "Playoffs" no longer touch). The selected cell: bold,
+     the words are equal, and "Standings" and "Playoffs" do not touch at 320. The selected cell: bold,
      the label in the accent, and a 3px accent bar on its top edge. ── */
   .sx-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--sx-bg); border-top: 1px solid var(--sx-border-strong); padding-bottom: env(safe-area-inset-bottom); }
   .sx-tabbar > ul { display: flex; max-width: 30rem; margin: 0 auto; padding: 0; list-style: none; }
@@ -1145,7 +1151,7 @@
   .sx-tabbar-tab {
     display: flex; align-items: center; justify-content: center; height: 3.25rem; margin-top: -1px; padding: 0 0.25rem;
     /* Capped in px: the label follows the reader's text size up to 15px and stops there, because five
-       words at 200% cannot share a 320px bar (tests/ui/tab-labels.test.ts). */
+       words at 200% cannot share a 320px bar (tests/site/shell/tab-labels.test.ts). */
     font-size: min(0.875rem, 15px); line-height: 1; font-weight: 500; letter-spacing: 0; color: var(--sx-text-2); text-decoration: none; cursor: pointer; list-style: none; white-space: nowrap;
   }
   .sx-tabbar-tab::-webkit-details-marker { display: none; }
@@ -1172,15 +1178,14 @@
   .sx-more-sheet > ul > li[data-prefs] { border-top-color: var(--sx-border-strong); }   /* the two preference rows: "Dark mode", "Switch to SoCal" */
   .sx-more-sheet > p { margin: 0; padding: 0.5rem 1rem 1rem; font-size: 0.875rem; color: var(--sx-text-2); }
   @media (min-width: 48rem) { .sx-tabbar { display: none; } }
-  /* Firefox only: the bar is `sticky` to the bottom, not `fixed`. Firefox for Android (160, address bar
-     at the bottom, hide-on-scroll on) did not draw the fixed bar while its toolbar was collapsed: the page
-     ran to the screen's bottom edge and the bar appeared only once the reader scrolled or left the app
-     and came back. A sticky bar is part of the scrolled content and is painted with it. The bar is the
-     body's last child and the body a column at least 100dvh tall, so it sits on the screen's bottom edge
-     on every page, and after the footer at the end, as the fixed one does; it takes its own room there,
-     so the body drops the padding that cleared the fixed bar. Gecko alone, by two Gecko-only features
-     (either one is enough): everywhere else stays `fixed`, which axe's target-size rule (scripts/a11y-axe.mjs) treats as
-     scrollable-past rather than as covering the targets under it. */
+  /* Firefox only: the bar is `sticky` to the bottom, not `fixed`. Firefox for Android (160, address bar at the bottom,
+     hide-on-scroll on) did not draw the fixed bar while its toolbar was collapsed: the page ran to the screen's bottom
+     edge and the bar appeared only once the reader scrolled or left the app and came back. A sticky bar is part of the
+     scrolled content and is painted with it. The bar is the body's last child and the body a column at least 100dvh
+     tall, so it sits on the screen's bottom edge on every page, and after the footer at the end, as the fixed one does;
+     it takes its own room there, so the body drops the padding that cleared the fixed bar. Gecko alone, by two
+     Gecko-only features (either one is enough): everywhere else stays `fixed`, which axe's target-size rule
+     (scripts/checks/a11y-axe.mjs) treats as scrollable-past rather than as covering the targets under it. */
   @supports (-moz-appearance: none) or selector(::-moz-range-thumb) {
     .sx-tabbar { position: sticky; left: auto; right: auto; }
     body { padding-bottom: 0; }
@@ -1226,7 +1231,8 @@
     color: var(--sx-text-2); font-weight: 500; box-shadow: none;
   }
   .sx-tabbar-tab:active { background: var(--sx-surface-2); }
-  /* The ring is inset 4px; 6px of inline padding (taken back as margin, so nothing moves) keeps it clear of the N and the last letter. */
+  /* The ring is inset 4px; 6px of inline padding (taken back as margin, so nothing moves) keeps it clear of the N and
+     the last letter. */
   .sx-wordmark:focus-visible { outline-offset: -4px; padding-inline: 0.375rem; margin-inline: -0.375rem; }
   .sx-tab:disabled, .sx-league-chip:disabled, .sx-opt:disabled { cursor: default; }
   /* A league row that stands outside a ScopeBar lays its section lists out the same way. */
@@ -1238,10 +1244,9 @@
   .sx-inset.sx-disclosure[open] { padding-bottom: 0.75rem; }
   .sx-disclosure[open] { padding-bottom: 0.75rem; }
 
-  /* Inside an old `.sx-list` item the item draws the hairline. */
+  /* Inside a `.sx-list` item the item draws the hairline. */
   .sx-list > li > :is(.sx-game, .sx-logrow):first-child { margin-top: 0; border-top: 0; }
 
-  .sx-pinned .sx-pin-note,
   [data-team-slug][data-pinned] .sx-pin-note { display: inline-block !important; }   /* inline-block: the note is drawn as the star, a sized box */
   /* PinControl's "This replaces your pinned team." before hydration. TeamIdentity server-renders a
      one-line style that sets `--sx-pin-other: none` on its own hero, so the note never paints there. */
@@ -1261,7 +1266,7 @@
     scroll-margin-top: -3rem;
   }
   /* A /schedule/<league> date group's own height estimate from the counts its `style` sets
-     (components/schedule/ScheduleList.tsx): a 2.25rem strip, then one 4.5rem row per game on a
+     (src/site/features/schedule/ScheduleList.tsx): a 2.25rem strip, then one 4.5rem row per game on a
      phone, per row of two from 768px and per row of three from 1184px (a long schedule has no
      rail, so its list reaches three 21rem columns there). */
   .sx-dategroup.sx-dategroup-est {
@@ -1332,9 +1337,9 @@
 
 /* ── Unlayered on purpose, to outrank Tailwind's `sr-only` utility: a visually hidden label keeps its
       spaces. The utility sets `white-space: nowrap` on an absolutely positioned box, so a space at its
-      end ("Sam Tow's ", "Number ") was dropped: a screen reader's text and a copied selection ran it into
-      what follows ("Sam Tow'sHudl profile", "Number5"). `pre-wrap` keeps the space and still wraps; the
-      box stays 1px and clipped, so nothing shows. (components/ui/JerseyNumber.tsx separates a jersey
+      end ("Jane Doe's ", "Number ") is dropped: a screen reader's text and a copied selection run it into
+      what follows ("Jane Doe'sHudl profile", "Number5"). `pre-wrap` keeps the space and still wraps; the
+      box stays 1px and clipped, so nothing shows. (src/site/ui/JerseyNumber.tsx separates a jersey
       number from the name beside it, which is a different box.) ── */
 .sr-only {
   white-space: pre-wrap;

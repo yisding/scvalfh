@@ -7,7 +7,7 @@
  *
  * A full run (ci.yml's `pnpm test`, no SCVAL_SPORT) checks every sport's files; a refresh checks its own.
  */
-import { SPORT_IDS, type SportId } from '../../lib/sports/current';
+import { SPORT_IDS, type SportId } from '../../src/catalog/sports/current';
 
 function refreshSport(): SportId | null {
   const raw = process.env.SCVAL_SPORT;
@@ -31,7 +31,7 @@ export function checks(sport: SportId): boolean {
 }
 
 /**
- * Whether the loaders imported at module scope (lib/data and the rest, which read the build SCVAL_SPORT picks, field
+ * Whether the loaders imported at module scope (src/store/season/ and the rest, which read the build SCVAL_SPORT picks, field
  * hockey when unset) are reading `sport`'s files in this run.
  */
 export function buildIs(sport: SportId): boolean {

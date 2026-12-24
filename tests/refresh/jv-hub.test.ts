@@ -1,23 +1,25 @@
 /**
- * The JV pages' view models (components/jv/jv-view.ts, jv-standings-view.ts) over the committed JV file of each
- * sport this run checks (./sport.ts): what /jv and /jv/<league> print must add up to the games lib/jv/jv.ts serves,
+ * The JV pages' view models (src/site/features/levels/jv-view.ts, jv-standings-view.ts) over the committed JV file of each
+ * sport this run checks (./sport.ts): what /jv and /jv/<league> print must add up to the games src/store/levels/jv.ts serves,
  * whatever day the file was read.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import type { SportId } from '../../lib/sports/current';
+import type { SportId } from '../../src/catalog/sports/current';
 import { REFRESH_SPORTS } from './sport';
+import { importWords } from '../support/words';
 
 async function load(sport: SportId) {
   vi.stubEnv('SCVAL_SPORT', sport);
   vi.resetModules();
   return {
-    format: await import('../../lib/format'),
-    leagues: await import('../../lib/leagues'),
-    teams: await import('../../lib/teams'),
-    jv: await import('../../lib/jv/jv'),
-    view: await import('../../components/jv/jv-view'),
-    tables: await import('../../components/jv/jv-standings-view'),
+    format: await importWords(),
+    leagues: await import('../../src/catalog/leagues/leagues'),
+    teams: await import('../../src/catalog/teams/teams'),
+    jv: await import('../../src/store/levels/jv'),
+    view: await import('../../src/site/features/levels/jv-view'),
+    lists: await import('../../src/site/features/levels/level-list-view'),
+    tables: await import('../../src/site/features/levels/jv-standings-view'),
   };
 }
 
@@ -69,7 +71,7 @@ describe.each(REFRESH_SPORTS)('%s: the JV pages of every league', (sport) => {
       // The cap cuts between days, never inside one, and always leaves the first day whole.
       for (const days of [hub.latest, hub.next]) {
         const rows = days.reduce((n, d) => n + d.rows.length, 0);
-        expect(days.length <= 1 || rows <= m.view.JV_HUB_MAX_ROWS, league).toBe(true);
+        expect(days.length <= 1 || rows <= m.lists.HUB_MAX_ROWS, league).toBe(true);
         for (const day of days) {
           expect(day.rows, `${league} ${day.dateKey}`).toHaveLength(
             all.filter((g) => g.dateKey === day.dateKey && (days === hub.latest ? g.status === 'final' : g.status !== 'final' && g.status !== 'postponed')).length,
@@ -94,11 +96,11 @@ describe.each(REFRESH_SPORTS)('%s: the JV pages of every league', (sport) => {
         expect(card.href).toBe(`/teams/${card.team.slug}#jv`);
         expect(card.games, card.team.slug).toBe(view.rows.length);
         expect(card.finals, card.team.slug).toBe(view.played);
-        expect(card.record, card.team.slug).toBe(view.record?.overall ?? null);
+        expect(card.record, card.team.slug).toBe(view.record);
         // A record exists exactly when the team has a final, and its numbers are that many games.
         expect(view.record !== null, card.team.slug).toBe(view.played > 0);
         if (view.record) {
-          expect(view.record.overall.split('-').reduce((n, x) => n + Number(x), 0), card.team.slug).toBe(view.played);
+          expect(view.record.split('-').reduce((n, x) => n + Number(x), 0), card.team.slug).toBe(view.played);
         }
         expect(view.played + view.toCome + view.noScore, card.team.slug).toBe(view.rows.length);
         // Its games are listed oldest first, and the scores it credits to si.com are the rows si.com scored.

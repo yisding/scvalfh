@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { NAV_LABELS, OG_BASE } from '../components/layout/site';
-import { TODAY_SCORES_PATH } from '../lib/home';
+import { OG_BASE } from '../src/site/metadata/site';
+import { NAV_LABELS } from '../src/site/words/nav-labels';
+import { TODAY_SCORES_PATH } from '../src/catalog/sports/home';
 
 export const metadata: Metadata = {
   title: 'Page not found',
   // Stated, not inherited: an inherited og:title is the templated one, with the site-name suffix
-  // that no og:title carries (components/layout/site.ts OG_BASE).
+  // that no og:title carries (src/site/metadata/site.ts OG_BASE).
   openGraph: { ...OG_BASE, title: 'Page not found' },
 };
 
@@ -27,7 +28,8 @@ export default function NotFound() {
           the way on is three plain links, not a second set of buttons. */}
       <ul className="sx-linkrow">
         <li>
-          {/* Today's score view: `/`, or /schedule while `/` is the club season's home (lib/home.ts). */}
+          {/* Today's score view: `/`, or /schedule while `/` is the club season's home
+              (src/catalog/sports/home.ts). */}
           <Link href={TODAY_SCORES_PATH} prefetch={false} className="sx-action">
             {NAV_LABELS.scores}
           </Link>

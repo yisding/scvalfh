@@ -1,0 +1,33 @@
+import SectionHeader from '../../../ui/SectionHeader';
+import type { LeagueHealthEntry } from '../views/health';
+import LeagueHealthCard from '../LeagueHealthCard';
+
+/**
+ * /about#health: one LeagueHealthCard per league, for how the most recent update went for it.
+ */
+export function HealthSection({ leagues }: { leagues: readonly LeagueHealthEntry[] }) {
+  return (
+    <section id="health" className="sx-section">
+      <SectionHeader kicker="Data health, by league" />
+      <p className="sx-prose">
+        Each league is checked on its own. This is how the latest update went for each.
+      </p>
+      <div className="sx-auto mt-2">
+        {leagues.map((l) => (
+          <LeagueHealthCard
+            key={l.summary.id}
+            region={l.summary.region}
+            shortName={l.summary.shortName}
+            name={l.summary.name}
+            health={l.health}
+            divisions={l.healthDivisions}
+            dropped={l.dropped}
+            problems={l.problems}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default HealthSection;

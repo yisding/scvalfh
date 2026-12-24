@@ -1,0 +1,63 @@
+/**
+ * The tournaments run by clubs and by the coaches' association that the national club rating reads (src/domain/club-rating/club-event-editions.ts, DESIGN §68.1,
+ * DATA-SOURCES §1.16m): each is captured after it ended, tied to no club of the site, and rated in the divisions its
+ * file holds, an indoor event as indoor.
+ */
+
+import { describe, expect, it } from 'vitest';
+
+import { CLUB_EVENT_RATED, CLUB_EVENT_TM_EDITIONS } from '../../src/domain/club-rating/club-event-editions';
+import { readRankingEditions } from '../../src/store/tournaments/ranking-results';
+import { RATED_EVENTS } from '../../src/domain/club-rating/rated-events';
+import { REPO } from '../support/helpers';
+
+const UNSCORED: Readonly<Record<string, number>> = { 'winter-escape-2025': 1, 'hcrp-holiday-hockey-2026': 3 };
+
+const files = CLUB_EVENT_TM_EDITIONS.map((c) => readRankingEditions(REPO).find((e) => e.id === c.id)!);
+
+describe('tournaments run by clubs and the coaches’ association', () => {
+  it('are captured whole after they ended, from the TourneyMachine tournament listed, with the organizer’s page quoted', () => {
+    for (const [i, e] of files.entries()) {
+      const c = CLUB_EVENT_TM_EDITIONS[i]!;
+      expect(e.resultsUrl, c.id).toContain(c.tournamentId);
+      expect(e.capturedOn > (e.end ?? e.start), c.id).toBe(true);
+      expect(e.sources, c.id).toHaveLength(2);
+      expect(e.divisions.every((d) => d.teams.every((t) => t.club === null))).toBe(true);
+      // TourneyMachine never scored one of the 2025 Winter Escape's 216 games, nor Howard County's three finals.
+      expect(e.divisions.flatMap((d) => d.games).filter((g) => g.score === null).length, c.id).toBe(UNSCORED[c.id] ?? 0);
+    }
+  });
+
+  it('are rated in every division their file holds, an indoor tournament as indoor and another as a showcase', () => {
+    for (const [i, r] of CLUB_EVENT_RATED.entries()) {
+      expect(RATED_EVENTS).toContainEqual(r);
+      expect(files[i]!.divisions.map((d) => d.name).sort()).toEqual(Object.keys(r.divisions).sort());
+      expect(r.role, r.id).toBe(files[i]!.kind === 'indoor-tournament' ? 'indoor' : 'showcase');
+    }
+  });
+
+  it('hold the 2025 Winter Escape: one open division of 108 teams, beside last season’s 2026 edition', () => {
+    const [d, ...more] = files.find((f) => f.id === 'winter-escape-2025')!.divisions;
+    expect(more).toEqual([]);
+    expect([d!.name, d!.format, d!.teams.length, d!.games.length]).toEqual(['OPEN DIVISION', '11v11', 108, 216]);
+    for (const id of ['winter-escape-2025', 'winter-escape-2026']) expect(RATED_EVENTS.find((r) => r.id === id)!.divisions).toEqual({ 'OPEN DIVISION': 'open' });
+  });
+
+  it('hold the Cape Ann Winter Classic: 40 teams, 80 games, no U-12', () => {
+    const e = files.find((f) => f.id === 'cape-ann-winter-classic-2026')!;
+    expect(e.divisions.map((d) => [d.name, d.teams.length, d.games.length])).toEqual([
+      ['U14', 12, 24],
+      ['U16', 16, 32],
+      ['U19', 12, 24],
+    ]);
+  });
+
+  it('hold three more of December 2026, from U-14 up (§72.1)', () => {
+    const held = (id: string) => files.find((f) => f.id === id)!.divisions.map((d) => [d.name, d.teams.length, d.games.length]);
+    expect(held('h2o-holiday-hockey-2026')).toEqual([['U14', 8, 16], ['U16', 8, 16]]);
+    expect(held('hcrp-holiday-hockey-2026')).toEqual([['U14', 7, 15], ['U16', 7, 15], ['U19', 6, 13]]);
+    const series = held('premier-sticks-winter-series-2026-12-19');
+    expect(series.map(([name]) => name).every((n) => /^U1[469] /.test(String(n)))).toBe(true);
+    expect([series.length, series.reduce((n, d) => n + Number(d[2]), 0)]).toEqual([8, 100]);
+  });
+});

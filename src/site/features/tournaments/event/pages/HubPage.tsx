@@ -1,0 +1,216 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+import NitqQualified from '../NitqQualified';
+import TeamCard from '../TeamCard';
+import { buildEventFollowCss } from '../event-follow-css';
+import { buildHubView } from '../event-hub-view';
+import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
+import ExternalLink from '../../../../ui/ExternalLink';
+import TeamTieLinks from '../../archive/TeamTieLinks';
+import SectionHeader from '../../../../ui/SectionHeader';
+import { plural } from '../../../../../core/words';
+import { FESTIVAL_EVENTS, placementNouns } from '../../../../../domain/tournaments/live-events';
+import { festivalInfo, festivalTeamSlugs } from '../../../../../store/tournaments/live-event-files';
+import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
+import { editionOfFestivalKey } from '../../../../../domain/tournaments/editions';
+import { lastArchiveEdition } from '../../../../../store/tournaments/tournaments';
+import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
+import { qualifiedByDivision } from '../qualify-view';
+import { AboutResults } from '../AboutResults';
+import EventChrome from '../EventChrome';
+import EventGameList from '../EventGameList';
+import { eventModel } from '../model/build-model';
+
+/**
+ * A live event's own page (/tournaments/festival/2026; DESIGN §35, §37, §57): "How are our teams doing?" One page for
+ * the four live events; what an event lacks its data leaves out, and its own rules are in ../AboutResults.tsx. Static
+ * like every page: a new score is a new deploy.
+ *
+ * Source order is reading order: where the event stands (from the file's statuses, never the clock); "Your
+ * teams", every team's card shipped hidden and shown by the followed-team stylesheet (the hub's own sheet,
+ * `cards`), with an empty state for no follows or no JS; the California teams, Northern then Southern; the latest
+ * slot with a result and the next slot; the divisions; the clubs; and how the results are made. An NITQ site's hub
+ * (DESIGN §49.8) starts its tab row with "All sites" and has "Qualified for the NIT" under the status line.
+ *
+ * Heading outline: h1 → (an NITQ site's: h2 Qualified for the NIT → h3 per division) → h2 Your teams (→ h3 per card) →
+ * h2 California teams (→ h3 Northern / Southern California → h4 per team) → h2 Latest results → h2 Up next → h2
+ * Divisions → h2 Clubs → h2 About these results. Field hockey's alone: another sport's build renders a 404.
+ */
+export function hubMetadata(event: FestivalKey): Metadata {
+  if (!HAS_FESTIVAL) return { title: 'Page not found' };
+  const info = festivalInfo(event);
+  const PAGE_TITLE = info.title;
+  const view = buildHubView(eventModel(event));
+  const what = view.divisions.some((d) => d.hasBracket) ? `Scores, pool tables and ${placementNouns(info).many}` : 'Scores and pool tables';
+  const california = view.california.length > 0 ? 'Follow your teams; California teams first.' : 'Follow your teams.';
+  const description = `${what} of the ${view.name}, ${view.place}, ${view.dates}: ${plural(view.teams, 'team')}, ${view.finals} of ${plural(view.games, 'game')} final, from TourneyMachine. ${california} Unofficial.`;
+  return {
+    title: PAGE_TITLE,
+    description,
+    alternates: { canonical: info.base },
+    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: PAGE_TITLE, description, url: info.base },
+  };
+}
+
+export function HubPage({ event }: { event: FestivalKey }) {
+  if (!HAS_FESTIVAL) notFound();
+  const m = eventModel(event);
+  const base = m.base;
+  // Last year's edition, through the series (DESIGN §58.4): the festival's 2025, an NITQ site's last qualifier there.
+  const lastYear = lastArchiveEdition(editionOfFestivalKey(event));
+  const view = buildHubView(m);
+  const cardsCss = buildEventFollowCss(festivalTeamSlugs(event), { marks: false, cards: true, event: m.event.id, emptyBySlug: m.event.site !== undefined });
+  const hasFinals = view.divisions.some((d) => d.hasBracket);
+  // An NITQ site's: who has gone on to the NIT from here (DESIGN §49.7), and the season's list (§49.8).
+  const qualified = m.event.qualifying ? qualifiedByDivision(m) : [];
+
+  return (
+    <div className="pb-section-lg">
+      <EventChrome
+        event={event}
+        title={view.name}
+        current="overview"
+        meta={
+          <>
+            <span>{view.place}</span>
+            <span>{view.dates}</span>
+          </>
+        }
+      />
+      <p className="mt-3 mb-0 text-body font-semibold text-ink">{view.status}</p>
+
+      {m.event.qualifying ? (
+        <NitqQualified divisions={qualified} listUrl={m.event.qualifying.listUrl} season={`${FESTIVAL_EVENTS.nitq.base}#qualified`} />
+      ) : null}
+
+      <section aria-labelledby="your-teams" className="sx-section">
+        <style dangerouslySetInnerHTML={{ __html: cardsCss }} />
+        <SectionHeader id="your-teams" kicker="Your teams" />
+        <p data-fest-empty="" className="sx-empty max-w-prose">
+          Tap Follow on any team to keep its games here. Saved in this browser only.
+        </p>
+        <ul className="m-0 list-none p-0">
+          {view.cards.map((card) => (
+            <TeamCard key={card.team.id} card={card} hiddenUntilFollowed />
+          ))}
+        </ul>
+      </section>
+
+      {view.california.length > 0 ? (
+        <section aria-labelledby="california" className="sx-section">
+          <SectionHeader id="california" kicker="California teams" action={{ href: `${base}/clubs`, label: 'All clubs' }} />
+          {view.california.map((group) => (
+            <div key={group.id} className="mt-4">
+              <SectionHeader strip kicker={group.heading} meta={plural(group.clubs.reduce((n, c) => n + c.teams.length, 0), 'team')} />
+              {group.clubs.map((club) => (
+                <div key={club.slug} className="mt-3">
+                  <ul className="sx-linkrow mt-0 text-cell text-ink-2">
+                    <li>
+                      <Link href={club.href} prefetch={false} className="sx-action">
+                        {club.name}
+                      </Link>
+                    </li>
+                    {club.region ? <li className="inline-flex items-center">{club.region}</li> : null}
+                    {club.site ? (
+                      <li>
+                        <Link href={club.site.href} prefetch={false} className="sx-action">
+                          {club.site.name} on this site
+                        </Link>
+                      </li>
+                    ) : club.squad ? (
+                      <li className="inline-flex items-center">
+                        <TeamTieLinks tie={club.squad} className="sx-action" />
+                      </li>
+                    ) : null}
+                  </ul>
+                  <ul className="m-0 list-none p-0">
+                    {club.teams.map((card) => (
+                      <TeamCard key={card.team.id} card={card} as="h4" />
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ))}
+        </section>
+      ) : null}
+
+      {view.latest ? (
+        <section aria-labelledby="latest" className="sx-section">
+          <SectionHeader id="latest" kicker="Latest results" meta={view.latest.heading} />
+          <EventGameList games={view.latest.rows} />
+        </section>
+      ) : null}
+
+      {view.next ? (
+        <section aria-labelledby="up-next" className="sx-section">
+          <SectionHeader id="up-next" kicker="Up next" meta={view.next.heading} action={{ href: `${base}/schedule`, label: 'Full schedule' }} />
+          <EventGameList games={view.next.rows} />
+        </section>
+      ) : null}
+
+      <section aria-labelledby="divisions" className="sx-section">
+        <SectionHeader id="divisions" kicker="Divisions" meta={plural(view.divisions.length, 'division')} />
+        <ul className="m-0 list-none p-0">
+          {view.divisions.map((d) => (
+            <li key={d.slug} className="flex flex-wrap items-baseline gap-x-3 border-t border-hairline py-2 first:border-t-0">
+              <Link href={d.href} prefetch={false} className="sx-action font-semibold">
+                {d.short}
+              </Link>{' '}
+              <span className="text-cell text-ink-2">
+                {d.format} · {d.facts}
+              </span>{' '}
+              {d.hasBracket ? (
+                <Link href={`${d.href}#bracket`} prefetch={false} className="sx-action ml-auto">
+                  {placementNouns(m.event).title}
+                  <span className="sr-only"> &mdash; {d.short}</span>
+                </Link>
+              ) : (
+                <Link href={`${d.href}#pools`} prefetch={false} className="sx-action ml-auto">
+                  Pools
+                  <span className="sr-only"> &mdash; {d.short}</span>
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="clubs" className="sx-section">
+        <SectionHeader id="clubs" kicker="Clubs" meta={plural(view.clubs.length, 'club')} action={{ href: `${base}/clubs`, label: 'All clubs' }} />
+        <ul className="m-0 flex list-none flex-wrap gap-x-5 p-0">
+          {view.clubs.map((club) => (
+            <li key={club.slug}>
+              <Link href={club.href} prefetch={false} className="sx-action">
+                {club.name}
+              </Link>
+              <span className="text-cell text-ink-2"> ({club.teams})</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="about" className="sx-section">
+        <SectionHeader id="about" kicker="About these results" />
+        <div className="flex max-w-prose flex-col gap-3 text-body text-ink-2">
+          {lastYear ? (
+            <p className="m-0">
+              Last year’s results, every division’s pool tables and scores:{' '}
+              <Link href={lastYear.path} prefetch={false}>
+                {lastYear.file.name}
+              </Link>
+              .
+            </p>
+          ) : null}
+          <AboutResults m={m} event={event} view={view} hasFinals={hasFinals} />
+          <p className="mb-0">
+            See a wrong score or a team under the wrong club?{' '}
+            <ExternalLink href={DATA_CORRECTIONS_URL}>Report it</ExternalLink>.
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

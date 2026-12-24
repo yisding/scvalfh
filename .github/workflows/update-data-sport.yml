@@ -1,21 +1,12 @@
-# One sport's data refresh, as a reusable workflow: the job update-data-soccer.yml, update-data-basketball.yml and
-# update-data-volleyball.yml each ran a copy of until 2026-12-06, when the three differed in their sport's name, the
-# sources left unread, whether the sport has a freshman level and the cron that reads rosters. Each of those three workflows keeps what is its own (its name, its crons, its manual input, the shared `update-data`
-# concurrency group and its permissions) and calls this one for the job; update-data.yml (field hockey: the season
-# window job, the VNN calendars, the festival) and update-data-val-soccer.yml (a league's own site, no players) are
-# different jobs and stay whole.
+# One sport's data refresh, as a reusable workflow: update-data-soccer.yml, update-data-basketball.yml and
+# update-data-volleyball.yml call it. It fetches the snapshot, then the player stats, the JV games, the freshman games
+# (where the sport has the level) and the rosters, rebuilds the player registry from them, tests it all, and commits
+# each file of data/<sport>/ whose content changed. Why, and what a red run leaves: docs/operations/refreshes.md, "The
+# sport refreshes".
 #
-# The job fetches the snapshot (`pnpm fetch-data`), then the player stats, the JV games, the freshman games where the
-# sport has the level and the varsity and JV rosters (weekly), tests them, and commits data/<sport>/snapshot.json, its
-# meta file and claims file, data/<sport>/player-stats.json, data/<sport>/jv.json, data/<sport>/freshman.json,
-# data/<sport>/rosters.json, data/<sport>/jv-rosters.json and (where the sport has the level) data/<sport>/freshman-rosters.json
-# only where the CONTENT changed (the same contentHash
-# rule as update-data.yml), with the player registry rebuilt from the rosters and the stats. The commit message starts
-# "data: refresh <sport>"; the push is what makes Cloudflare Workers Builds rebuild and deploy the sport's Worker.
-#
-# Every input reaches a script through env, never interpolated into it. `github.event_name` and
-# `github.event.schedule` below are the CALLER's: a called workflow runs in its caller's github context. The caller
-# holds the concurrency group, so this file sets none (a second group here would queue the job behind its own run).
+# Every input reaches a script through env, never interpolated into it. `github.event_name` and `github.event.schedule`
+# are the CALLER's: a called workflow runs in its caller's github context. The caller holds the concurrency group, so
+# this file sets none (a second group here would queue the job behind its own run).
 
 name: update-data-sport
 
@@ -61,7 +52,7 @@ jobs:
 
     env:
       SCVAL_SPORT: ${{ inputs.sport }}
-      # Where the steps that hold a file group back say why (scripts/held-back-issues.sh files it).
+      # Where the steps that hold a file group back say why (scripts/refresh/held-back-issues.sh files it).
       HELD_BACK_DIR: /tmp/held-back
 
     steps:
@@ -70,18 +61,8 @@ jobs:
         with:
           fetch-depth: 1
 
-      # pnpm BEFORE setup-node (see update-data.yml).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       # Exit 1 only on a run abort (nothing written, the previous snapshot stays). The official fixtures are
       # bundled (data/<sport>/official/), so no pdftotext is needed. FETCH_ARGS names the sources this sport does not
@@ -111,8 +92,8 @@ jobs:
           pnpm fetch-player-stats "${args[@]}"
 
       # Never fatal either. MaxPreps' JV feeds and, unless JV_ARGS says --no-sblive, each school's si.com JV team page
-      # (lib/jv/jv-teams.ts). The JV games a league's own schedule lists are not in this file: the build adds them from
-      # the snapshot (lib/jv/jv-official.ts).
+      # (src/domain/levels/jv-teams.ts). The JV games a league's own schedule lists are not in this file: the build adds
+      # them from the snapshot (src/domain/levels/jv-official.ts).
       - name: Fetch JV games
         id: jv
         continue-on-error: true
@@ -126,8 +107,8 @@ jobs:
           [ -n "$FORCE" ] && args+=(--force)
           pnpm fetch-jv "${args[@]}"
 
-      # Never fatal either. MaxPreps' freshman feeds (`pnpm fetch-jv --level freshman`, lib/freshman/freshman.ts): the
-      # freshman level, read from MaxPreps alone into data/<sport>/freshman.json (added 2026-11-25). Only where the
+      # Never fatal either. MaxPreps' freshman feeds (`pnpm fetch-jv --level freshman`, src/store/levels/freshman.ts):
+      # the freshman level, read from MaxPreps alone into data/<sport>/freshman.json (added 2026-11-25). Only where the
       # sport has the level (`freshman`): a skipped step's outcome is 'skipped', so nothing below counts it as fetched.
       - name: Fetch freshman games
         id: freshman
@@ -180,33 +161,35 @@ jobs:
 
       # Never fatal. When this run's fetches changed a file the registry is built from (a roster file, or the player
       # stats: a stat line names a player no roster lists, and the build makes that player a registry record), rebuild
-      # data/players.json over them and hold it to tests/players-registry.test.ts (scripts/refresh-player-registry.sh).
-      # It was rebuilt for a roster change alone until 2026-12-20, when basketball's stats added three players and left
-      # the committed registry behind them: every check of main that builds the registry and compares was red. A
-      # hand-curated data/player-identity.json entry the new rosters no longer support is curation drift: a warning, not
-      # a failure. When the build or the tests fail for another reason, the group they refuse (the rosters, or the
-      # stats) goes back to the committed files, the registry is the one the files left build, and an error annotation
-      # says why, so main never holds rosters or stats its registry refuses. The step's outputs say which group it put
-      # back (rosters_held, stats_held) and that it finished on its own (settled).
+      # data/players.json over them and hold it to tests/ingest/player-registry/players-registry.test.ts
+      # (scripts/refresh/refresh-player-registry.sh). It was rebuilt for a roster change alone until 2026-12-20, when
+      # basketball's stats added three players and left the committed registry behind them: every check of main that
+      # builds the registry and compares was red. A hand-curated data/player-identity.json entry the new rosters no
+      # longer support is curation drift: a warning, not a failure. When the build or the tests fail for another reason,
+      # the group they refuse (the rosters, or the stats) goes back to the committed files, the registry is the one the
+      # files left build, and an error annotation says why, so main never holds rosters or stats its registry refuses.
+      # The step's outputs say which group it put back (rosters_held, stats_held) and that it finished on its own
+      # (settled).
       - name: Rebuild the player registry
         id: registry
         continue-on-error: true
         timeout-minutes: 10
-        run: scripts/refresh-player-registry.sh "$SCVAL_SPORT"
+        run: scripts/refresh/refresh-player-registry.sh "$SCVAL_SPORT"
 
       # The refresh gate, tests/refresh, with the job's SCVAL_SPORT (tests/refresh/sport.ts): every data file of the
       # sport loads through its validating loader, its joins hold and its pages render, whatever the sources posted.
       # Nothing else of the suite runs here; the tests of fixed logic run in ci.yml, where no refresh can fail them.
-      # When the gate fails, scripts/refresh-test.sh puts back the one file group it refuses (this run's JV games,
-      # freshman games, stats or rosters) and keeps the others, so only a bad snapshot blocks the commit. The registry
-      # follows the stats and the rosters: when either goes back it is rebuilt over what is left.
+      # When the gate fails, scripts/refresh/restore-refused-files.sh puts back the one file group it refuses (this
+      # run's JV games, freshman games, stats or rosters) and keeps the others, so only a bad snapshot blocks the
+      # commit. The registry follows the stats and the rosters: when either goes back it is rebuilt over what is left.
       - name: Test
         id: test
-        run: scripts/refresh-test.sh "$SCVAL_SPORT" tests/refresh
+        run: scripts/refresh/restore-refused-files.sh "$SCVAL_SPORT" tests/refresh
 
       # Never fatal. The curated files' records the new rosters no longer support (a departed player, a re-entered
       # roster, a corrected grade): the loaders leave them out of the build instead of failing it
-      # (lib/players/roster-drift.ts), and this turns each into a warning on the run page, for a person to fix by hand.
+      # (src/domain/players/roster-drift.ts), and this turns each into a warning on the run page, for a person to fix by
+      # hand.
       - name: Report roster drift
         continue-on-error: true
         timeout-minutes: 5
@@ -221,13 +204,13 @@ jobs:
           set -euo pipefail
           # This sport's folder: every path below is under it, or is the registry's ($registry).
           dir="data/$SCVAL_SPORT"
-          registry="$(scripts/refresh-player-registry.sh --files)"
+          registry="$(scripts/refresh/refresh-player-registry.sh --files)"
           # The freshman roster pages, where the sport has the level and the file is committed: one of the rosters.
           freshman_rosters="$(git ls-files -- "$dir/freshman-rosters.json")"
           # A registry step that finished on its own (settled) left the rosters, the stats and the registry agreeing,
-          # whatever it put back (scripts/refresh-player-registry.sh). One its timeout killed did not: the registry may
-          # be half built, so it and both groups it is built from go back to the committed files, and the Held-back
-          # issues step hears which of the two had changed.
+          # whatever it put back (scripts/refresh/refresh-player-registry.sh). One its timeout killed did not: the
+          # registry may be half built, so it and both groups it is built from go back to the committed files, and the
+          # Held-back issues step hears which of the two had changed.
           if [ "$REGISTRY_SETTLED" != "true" ]; then
             git diff --quiet -- "$dir/rosters.json" "$dir/jv-rosters.json" $freshman_rosters || echo "unsettled_rosters=true" >> "$GITHUB_OUTPUT"
             git diff --quiet -- "$dir/player-stats.json" || echo "unsettled_stats=true" >> "$GITHUB_OUTPUT"
@@ -246,7 +229,7 @@ jobs:
             const next = read(process.argv[2]);
             const prev = read(process.argv[1]);
             // A new Pacific day (`today`, the day of `fetchedAt`) is a change too, even when no score moved: the site
-            // "today" is the day of the snapshot (lib/data.ts getToday), so dropping it would leave the home page on
+            // "today" is the day of the snapshot (src/store/season/snapshot.ts getToday), so dropping it would leave the home page on
             // yesterday until some score changed. At most one such commit a day.
             const changed = !next?.contentHash || !prev?.contentHash || next.contentHash !== prev.contentHash
               || next.today !== prev.today;
@@ -288,8 +271,8 @@ jobs:
           ' "$dir" "$FRESHMAN_LEVEL")
           # Nothing but the files below: snapshot.json, snapshot.meta.json and claims.json (which rides with the
           # snapshot), player-stats.json, jv.json, freshman.json (where the sport has the level), rosters.json,
-          # jv-rosters.json and freshman-rosters.json (the same), and the registry rebuilt from the rosters and the stats
-          # (data/players.json, each sport's player-index.json and the files filed by person it re-keys).
+          # jv-rosters.json and freshman-rosters.json (the same), and the registry rebuilt from the rosters and the
+          # stats (data/players.json, each sport's player-index.json and the files filed by person it re-keys).
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$SNAPSHOT" = "true" ]; then
@@ -326,18 +309,18 @@ jobs:
         run: |
           set -euo pipefail
           dir="data/$SCVAL_SPORT"
-          registry="$(scripts/refresh-player-registry.sh --files)"
+          registry="$(scripts/refresh/refresh-player-registry.sh --files)"
           before="$(git rev-parse HEAD~1)"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-          # The registry this commit carries, or the committed one its rosters and stats left as it was, was built before
-          # the rebase. When a commit it was rebased onto changed the registry's curation (a person editing
+          # The registry this commit carries, or the committed one its rosters and stats left as it was, was built
+          # before the rebase. When a commit it was rebased onto changed the registry's curation (a person editing
           # data/player-identity.json, or a file filed by person, meanwhile), rebuild it over the rebased files and hold
           # it to its tests again; when it no longer rebuilds, push the rest without the rosters, the stats and the
           # registry: main's registry was not built over this run's rosters or stats.
           if git show --name-only --format= HEAD | grep -qxE "data/players\.json|$dir/(jv-|freshman-)?rosters\.json|$dir/player-stats\.json" \
             && ! git diff --quiet "$before" HEAD~1 -- data/player-identity.json $registry; then
             if pnpm -s build-players --no-stamp \
-              && pnpm exec vitest run tests/players-registry.test.ts; then
+              && pnpm exec vitest run tests/ingest/player-registry/players-registry.test.ts; then
               git add -- $registry
               git commit --amend --no-edit
             else
@@ -345,7 +328,7 @@ jobs:
               # waits stay). The rosters go first, as they always did here; the stats stay when the registry then
               # rebuilds over main's rosters with them, so a day's stats do not wait behind the rosters (2026-12-01).
               # Stats the registry still refuses wait too: main's registry was not built over them.
-              why="main changed the registry's curation (data/player-identity.json or a file filed by person) while this refresh ran, and the registry no longer rebuilt over it (pnpm build-players or tests/players-registry.test.ts)"
+              why="main changed the registry's curation (data/player-identity.json or a file filed by person) while this refresh ran, and the registry no longer rebuilt over it (pnpm build-players or tests/ingest/player-registry/players-registry.test.ts)"
               in_commit() { git show --name-only --format= HEAD | grep -qxE "$1"; }
               # $1: the group (rosters, stats); $2: its words.
               hold() {
@@ -365,7 +348,7 @@ jobs:
                 back "$dir/rosters.json" "$dir/jv-rosters.json" "$dir/freshman-rosters.json" $registry
                 if in_commit "$dir/player-stats\.json" \
                   && pnpm -s build-players --no-stamp \
-                  && pnpm exec vitest run tests/players-registry.test.ts; then
+                  && pnpm exec vitest run tests/ingest/player-registry/players-registry.test.ts; then
                   git add -- $registry
                   stats_kept=true
                 fi
@@ -385,8 +368,8 @@ jobs:
 
       # Never fatal, and never failing the run (a failed run pushes nothing, so nothing deploys). A file group this
       # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
-      # accept it unchanged, closes it (scripts/held-back-issues.sh). A refresh that keeps serving an old copy is never
-      # silent: the rosters waited a week behind a green run (2026-11-24 to 12-01) before anyone looked.
+      # accept it unchanged, closes it (scripts/refresh/held-back-issues.sh). A refresh that keeps serving an old copy
+      # is never silent: the rosters waited a week behind a green run (2026-11-24 to 12-01) before anyone looked.
       - name: Held-back issues
         if: always() && steps.commit.outcome == 'success'
         continue-on-error: true
@@ -412,7 +395,7 @@ jobs:
           groups=(stats jv)
           [ "$FRESHMAN_LEVEL" = "true" ] && groups+=(freshman)
           groups+=(rosters)
-          scripts/held-back-issues.sh "$SCVAL_SPORT" "${groups[@]}"
+          scripts/refresh/held-back-issues.sh "$SCVAL_SPORT" "${groups[@]}"
 
       - name: Summary
         if: always()

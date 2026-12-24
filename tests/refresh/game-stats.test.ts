@@ -1,6 +1,6 @@
 /**
  * What a field hockey refresh must leave true of the game pages' Game stats sections
- * (components/game/game-stats-view.ts), built from the box scores and game notes it just fetched
+ * (src/site/features/game/game-stats-view.ts), built from the box scores and game notes it just fetched
  * (data/field-hockey/player-stats.json) joined to the snapshot's games:
  *
  *  - a game gets a section only with a table in it, and no scoring row of zeros;
@@ -8,18 +8,20 @@
  *  - what a game note adds on the team page is on that game's page too, on the same player's marked row.
  *
  * Each holds whatever the coaches entered, and of a file with no box scores at all. The view's own rules, over
- * synthetic box scores, are tests/ui/game-stats-view.test.ts.
+ * synthetic box scores, are tests/site/features/game/game-stats-view.test.ts.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import type { Game, TeamSlug } from '../../lib/types';
+import type { Game } from '../../src/model/game';
+import type { TeamSlug } from '../../src/model/ids';
 import { buildIs } from './sport';
+import { importSeason, type Season } from '../support/season';
 
-type StatsView = typeof import('../../components/game/game-stats-view');
-type GameView = typeof import('../../components/game/game-view');
-type Data = typeof import('../../lib/data');
-type PlayerStats = typeof import('../../lib/players/player-stats');
-type Rosters = typeof import('../../lib/players/rosters');
+type StatsView = typeof import('../../src/site/features/game/game-stats-view');
+type GameView = typeof import('../../src/site/features/game/game-view');
+type Data = Season;
+type PlayerStats = typeof import('../../src/store/players/player-stats');
+type Rosters = typeof import('../../src/store/players/rosters');
 
 // The loaders read the build SCVAL_SPORT picks (field hockey when unset); the rules below are field hockey's tables.
 describe.skipIf(!buildIs('field-hockey'))('field-hockey: the committed box scores on the game pages', () => {
@@ -30,11 +32,11 @@ describe.skipIf(!buildIs('field-hockey'))('field-hockey: the committed box score
   let rosters: Rosters;
 
   beforeAll(async () => {
-    data = await import('../../lib/data');
-    stats = await import('../../lib/players/player-stats');
-    rosters = await import('../../lib/players/rosters');
-    games = await import('../../components/game/game-view');
-    view = await import('../../components/game/game-stats-view');
+    data = await importSeason();
+    stats = await import('../../src/store/players/player-stats');
+    rosters = await import('../../src/store/players/rosters');
+    games = await import('../../src/site/features/game/game-view');
+    view = await import('../../src/site/features/game/game-stats-view');
   }, 600_000);
 
   it('gives a game a section only with a table in it, and no scoring row of zeros', () => {

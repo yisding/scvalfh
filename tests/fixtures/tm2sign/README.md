@@ -1,10 +1,10 @@
 # TM2Sign captures (NCVA events, 2026-12-06 and 2026-12-12)
 
 Eighteen answers of TM2Sign's public API (`https://tm2sign.com/api/public/`), the input of
-`tests/tm2sign.test.ts` (DATA-SOURCES §1.18); the two made-up files at the end are
-`tests/fetch-club-rosters-ncva.test.ts`'s. Each address was read once, on 2026-12-06 between 13:18 and 13:19
+`tests/ingest/sources/tm2sign/normalize.test.ts` (DATA-SOURCES §1.18); the two made-up files at the end are
+`tests/scripts/fetch-club-rosters-ncva.test.ts`'s. Each address was read once, on 2026-12-06 between 13:18 and 13:19
 UTC, one request at a time with starts 1.2 s apart, under a generic client name, through
-`lib/sources/tm2sign.ts`'s own addresses and `tm2signJson`. The events are the 2026 Power League (2136), the
+`src/ingest/sources/tm2sign/requests.ts`'s own addresses and `tm2signJson`. The events are the 2026 Power League (2136), the
 2026 Premier League (2164) and the 2027 Power League (2585, not yet played). Each file is named for its call, its
 ids and the minute (UTC) it was read, and holds the answer re-serialized on one line, trimmed by deleting whole
 rows: every kept row is as received, but for the keys removed below.
@@ -64,7 +64,7 @@ Removed before anything was written: the four officials' slots of every match (`
 `officials_position_one_user_id`, `officials_position_two_id`, `officials_position_two_user_id`) and each
 event's `stripe_account_id`, deleted from the answer in memory wherever they occurred. No other key of these
 answers names an official, a staff member, a phone number, a user id or a person's name
-(`tests/tm2sign.test.ts` scans every key). No roster was captured: a roster names players and staff, so its
+(`tests/ingest/sources/tm2sign/normalize.test.ts` scans every key). No roster was captured: a roster names players and staff, so its
 reader is tested on one made up in the test. Only team rows with no free-text note (`general_note`,
 `final_finish_note`) were kept. An envelope keeps its own `current_page`, `last_page`, `per_page`, `total`,
 `from`, `to` and addresses as received, so its `data` is shorter than they say.
@@ -80,8 +80,8 @@ in each, DATA-SOURCES §1.18), so sets four and five are tested on an edited cop
 ## The roster fetch's answers (made up)
 
 `roster-fetch-upstream.json` and `roster-fetch-expected.json` are not captures: no team, club or person in them
-is real. `tests/fetch-club-rosters-ncva.test.ts` drives `scripts/fetch-club-rosters-ncva.mjs` with them and
-holds it to the bytes it wrote before it moved onto `lib/sources/http.ts`'s `HttpClient` (2026-12-06), as changed
+is real. `tests/scripts/fetch-club-rosters-ncva.test.ts` drives `scripts/refresh/fetch-club-rosters-ncva.mjs` with them and
+holds it to the bytes it wrote before it moved onto `src/ingest/sources/http.ts`'s `HttpClient` (2026-12-06), as changed
 on 2026-12-13, when the fetch began to keep the 2026 league's 18s for their teams' pages (below), and again that
 day, when those 18s began to be compared on the classes of 2027 and 2028, the players who played up on them.
 
@@ -108,11 +108,11 @@ day, when those 18s began to be compared on the classes of 2027 and 2028, the pl
 ## The event fetch's whole read (2026-12-12)
 
 `whole-read-2136-2026-12-12T0615Z.json` is the first whole read of the 2026 Power League (2136), in the shape of
-`scripts/fetch-ncva.ts`'s `--capture` file and cut down: `readAt` (the instant the read began) and `answers`, each
+`scripts/refresh/fetch-ncva.ts`'s `--capture` file and cut down: `readAt` (the instant the read began) and `answers`, each
 an address and the body as `tm2signJson` parsed it, in the order asked. The read was the fetch's own reader
-(`scripts/lib/ncva-read.ts`), one request a second under the project's own client name (252 requests, 06:15 to
-06:19 UTC); `tests/fetch-ncva.test.ts`,
-`tests/ncva-schema.test.ts` and `tests/ncva-fixture.ts` replay it. 25 answers are kept, of five age groups: the
+(`src/ingest/ncva/ncva-read.ts`), one request a second under the project's own client name (252 requests, 06:15 to
+06:19 UTC); `tests/scripts/fetch-ncva.test.ts`,
+`tests/domain/club-season/ncva-schema.test.ts` and `tests/support/ncva-fixture.ts` replay it. 25 answers are kept, of five age groups: the
 14s (10254), 18 Championship (10251) and 18/17 League (11649), with their matches; the 13s (10255), which the
 archive entry keeps since 2026-12-12, and the 12s (10257), which it does not, whose rounds, standings, pools and
 matches are answered empty, so the 13s' team rows are read with no match of theirs and a test that widens the
