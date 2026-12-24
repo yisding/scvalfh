@@ -22,7 +22,7 @@ import type { PipelineContext } from '../context';
 import type { RunState } from '../state';
 
 export function stepNormalize(ctx: PipelineContext, state: RunState): void {
-  const { claims: fresh, norm } = collectMaxprepsClaims(state.rows, ctx.fetchedAt);
+  const { claims: fresh, norm, periodScores } = collectMaxprepsClaims(state.rows, ctx.fetchedAt);
   for (const w of norm.warnings) ctx.warn(w);
 
   // Contests another feed reported Deleted this run (contestState 1) are gone, not missing.
@@ -30,6 +30,7 @@ export function stepNormalize(ctx: PipelineContext, state: RunState): void {
   const m = matchMaxpreps({
     store: ctx.claims,
     fresh,
+    periodScores,
     editor: ctx.editor,
     feeds: state.feeds,
     deletedThisRun,

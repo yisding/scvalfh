@@ -14,8 +14,8 @@
  *    Mission (eight) and Cypress (eight) Tue Jan 5 to Fri Feb 12, fourteen games. Each sheet gives the CCS's last
  *    league day (Tue Feb 16) and seeding meeting (Wed Feb 17). The PDFs are not bundled: a league game is a game
  *    between two members of one division inside its league play (`classification: 'membership'`).
- *  - MaxPreps' four "PCAL - <division>" boys basketball leagues (team-context and standings, read 2026-11-25):
- *    Gabilan and Santa Lucia match the league; Mission and Cypress do not (each division's knownCause says how).
+ *  - MaxPreps' four "PCAL - <division>" boys basketball leagues (team-context and standings): each matches the
+ *    league's division (Gabilan and Santa Lucia read 2026-11-25, Mission and Cypress 2026-12-24).
  */
 
 import type { LeagueConfig } from '../shape';
@@ -33,8 +33,7 @@ const PCAL_BYLAWS = `${PDF}PCAL-By-Laws.Final_.Rev-May-2025-2.pdf`;
 const RULES = 'PCAL Sports Rules – Basketball (Mar 2024)';
 const BYLAWS = 'PCAL By-Laws (rev. May 2025)';
 const note = (division: string, dates: string) =>
-  `The PCAL publishes its ${division} boys basketball schedule as a PDF on pcalathletics.org, and this site does not copy it. A league game here is a game between two ${division} teams ${dates}, the dates of the schedule’s double round robin.`;
-const COMPUTED = 'This table is computed from the PCAL’s own 2026-27 schedule.';
+  `The PCAL publishes its ${division} boys basketball schedule as a PDF on pcalathletics.org, and this site does not copy it. A league game here is a game between two ${division} teams ${dates}, the dates of the schedule’s double round robin, or one of its games the schools moved outside them.`;
 
 export const PCAL_BASKETBALL_LEAGUE: LeagueConfig = {
   id: 'pcal', sectionId: 'ccs',
@@ -77,15 +76,7 @@ export const PCAL_BASKETBALL_LEAGUE: LeagueConfig = {
       expectedTeams: 8, gamesPerTeam: 14,
       leaguePlay: { first: '2027-01-05', last: '2027-02-12' },
       official: { mode: 'none', scheduleUrl: MISSION_SCHEDULE, note: note('Mission', 'from January 5 to February 12, 2027') },
-      // Read 2026-11-25: MaxPreps' Mission table also lists three Cypress teams.
-      maxprepsTeamCount: 11, maxprepsMissing: [],
-      maxprepsExtraRows: {
-        '03d12475-a2f6-44c3-9332-0f682de3a31f': 'North Monterey County, a Cypress team in the PCAL’s 2026-27 alignment (MaxPreps’ “PCAL - Mission”, read 2026-11-25)',
-        '42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d': 'Pajaro Valley, a Cypress team in the PCAL’s 2026-27 alignment (MaxPreps’ “PCAL - Mission”, read 2026-11-25)',
-        'e9a4a782-76c5-4b15-8dd6-f03b87464aa4': 'Stevenson, a Cypress team in the PCAL’s 2026-27 alignment (MaxPreps’ “PCAL - Mission”, read 2026-11-25)',
-      },
-      reportedTrust: 'records-only',
-      knownCause: `MaxPreps’ Mission table also lists North Monterey County, Pajaro Valley and Stevenson, which play in the Cypress, so its league records here can differ from ours. ${COMPUTED}`,
+      maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
       home: { miniRows: 3, lineAfter: 2, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 2, label: 'Automatic-berth line' },
     },
@@ -96,10 +87,7 @@ export const PCAL_BASKETBALL_LEAGUE: LeagueConfig = {
       expectedTeams: 8, gamesPerTeam: 14,
       leaguePlay: { first: '2027-01-05', last: '2027-02-12' },
       official: { mode: 'none', scheduleUrl: CYPRESS_SCHEDULE, note: note('Cypress', 'from January 5 to February 12, 2027') },
-      // Read 2026-11-25: MaxPreps lists three Cypress teams in its Mission table.
-      maxprepsTeamCount: 5, maxprepsMissing: ['north-monterey-county', 'pajaro-valley', 'stevenson'], maxprepsExtraRows: {},
-      reportedTrust: 'records-only',
-      knownCause: `MaxPreps lists North Monterey County, Pajaro Valley and Stevenson in its Mission table, so its Cypress table has five teams and leaves their games out of the others’ league records. ${COMPUTED}`,
+      maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
       home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
@@ -121,7 +109,16 @@ export const PCAL_BASKETBALL_LEAGUE: LeagueConfig = {
     points: { win: 1, tie: 0, loss: 0 }, orderBy: 'win-pct', orderScope: 'table', gamesWord: 'division',
     // A game between two members of one division inside its league play counts; members also meet in preseason
     // tournaments, which MaxPreps types 2 (tournament). The league holds no tournament (§1.7).
-    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2027-02-17', leagueGameOverrides: [],
+    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2027-02-17',
+    // Games of the schedules that MaxPreps dates outside their division's days (each still by Tue Feb 16, the CCS's last
+    // league day). It types each a league game on both sides and has no other row of that leg.
+    leagueGameOverrides: [
+      '5c0eeb59-1f97-402d-8cb2-36acac0acd4f', // Santa Lucia: Pacific Collegiate at Kirby, on the schedule Jan 28, played Dec 17
+      '39f09ede-0b86-436c-89fb-703f767b2a1d', // Santa Lucia: York at Monterey Bay Academy, on the schedule Jan 20, listed Feb 16
+      '48e09e75-12b2-4bf5-8946-80b7c5d7e91b', // Gabilan: Pacific Grove at Palma, on the schedule Jan 4, listed Jan 2
+      'df9bad6a-f808-4896-b522-c8f9beccd1d2', // Gabilan: Pacific Grove at Salinas, on the schedule Feb 11, listed Feb 12
+      '43bf8d1d-aca3-49bf-910f-3c30515ac22d', // Mission: Marina at St. Francis, on the schedule Feb 12, listed Feb 15
+    ],
     matcher: 'two-phase',
     // BYLAWS §23.3 (RULES §1.9 sends every tie for a berth there): head-to-head, then the record against the teams
     // placed above (from the champion down), then against those placed below, in order of finish — which is

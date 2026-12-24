@@ -9,29 +9,34 @@ import {
   HAS_NATIONAL_CLUBS,
   HAS_RECRUITING,
 } from '../../../../catalog/sports/features';
-import { NATIONAL_CLUBS_PATH } from '../../../../domain/club-rating/national-club-teams';
 import { getRosters } from '../../../../store/players/rosters';
 import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import ScopeBar from '../../../prefs/ScopeBar';
+import { CLUB_LIST_TITLE } from '../../../shared/clubs/club-list-title';
 import { trackedRostersWords } from '../../../shared/clubs/tie-words';
 import SectionHeader from '../../../ui/SectionHeader';
+import { plural } from '../../../../core/words';
 import { clubIndexLeagueLines, leagueClubsNote } from '../../club-season/club-league-view';
 import { CLUB_FIND_TEAM_PATH } from '../../../shared/clubs/club-season-paths';
+import RecruitingFoot from '../../recruiting/RecruitingFoot';
 import RecruitingTabs from '../../recruiting/RecruitingTabs';
+import TournamentTabs from '../../tournaments/TournamentTabs';
+import ClubLists from '../../tournaments/clubs/ClubLists';
 import ClubList from '../ClubList';
 import { buildClubsIndexView } from '../clubs-index-view';
 
-/** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
-const PAGE_TITLE = 'Club teams';
-
 /** It takes the root OG card: there is no clubs card (DESIGN §17.6). */
 export function clubsMetadata(): Metadata {
+  const players = `players on the ${trackedRostersWords(getRosters().teams.length)} here play for, or played for, with a public source for every tie`;
   return {
-    title: PAGE_TITLE,
-    description: `The youth ${SPORT.noun} clubs that players on the ${trackedRostersWords(getRosters().teams.length)} here play for, or played for, with a public source for every tie. Unofficial and incomplete.`,
+    title: CLUB_LIST_TITLE,
+    description: HAS_NATIONAL_CLUBS
+      ? `California’s youth ${SPORT.noun} clubs by area: how many tournaments each has played, and which ${players}. Unofficial and incomplete.`
+      : `The youth ${SPORT.noun} clubs that ${players}. Unofficial and incomplete.`,
     alternates: { canonical: '/clubs' },
-    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: PAGE_TITLE, url: '/clubs' },
+    // og:title never carries the site-name suffix (OG_BASE).
+    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: CLUB_LIST_TITLE, url: '/clubs' },
   };
 }
 
@@ -50,10 +55,15 @@ export function clubsMetadata(): Metadata {
  * JavaScript every section renders, NorCal's first. Under the tabs, the region switch (`ScopeBar` with no league row
  * and no stamp, as on /leaders) and a link to /club-calendar (DESIGN §34).
  *
+ * In field hockey's build (DESIGN §75.3) it is "California clubs", one of the two lists of clubs, under the tournaments'
+ * tab row with a switch to the other states' (/national-clubs); each club has how many tournaments it has played, and the
+ * recruiting pages are links at the foot.
+ *
  * In volleyball's build (DESIGN §17.7) each club gains its teams in the NCVA league, and one line per event after the
  * regions counts the league's clubs with no record here, which are not listed.
  *
- * The page is not in the nav; /teams, every team page's roster and /about link it.
+ * It is in the More sheet and the footer in field hockey's build and in no nav in the others; /teams, every team page's
+ * roster and /about link it.
  */
 export function ClubsPage() {
   if (!HAS_RECRUITING) notFound();
@@ -61,25 +71,17 @@ export function ClubsPage() {
   // Volleyball's build: each club's teams in the NCVA league, and one line per event counting the clubs with no record
   // (src/site/features/club-season/club-league-view.ts; [] and nothing added in every other build).
   const notes = leagueClubsNote();
-  const matchedRow = (
-    <ul className="sx-linkrow mt-6">
-      <li>
-        <Link href="/about#clubs-matched" prefetch={false} className="sx-action">
-          How players are matched
-        </Link>
-      </li>
-    </ul>
-  );
+  const foot = <RecruitingFoot current="clubs" about="/about#clubs-matched" label="How players are matched" />;
   const withLeague = (clubs: typeof view.regions[number]['clubs']) =>
     notes.length === 0 ? clubs : clubs.map((c) => ({ ...c, league: clubIndexLeagueLines(c.slug) }));
 
   return (
     <div className="pb-section-lg">
-      <PageHeader title="Club teams">
-        <RecruitingTabs current="clubs" />
+      <PageHeader title={CLUB_LIST_TITLE} meta={HAS_NATIONAL_CLUBS ? <span>{plural(view.clubCount, 'club')}</span> : undefined}>
+        {HAS_NATIONAL_CLUBS ? <TournamentTabs current="clubs" /> : <RecruitingTabs current="clubs" />}
       </PageHeader>
       {/* The region switch, as on /leaders: each club region below is one half's. */}
-      {view.clubCount > 0 ? <ScopeBar /> : null}
+      {HAS_NATIONAL_CLUBS ? <ClubLists current="california" /> : view.clubCount > 0 ? <ScopeBar /> : null}
       {HAS_CLUB_LEAGUE ? (
         // Volleyball's (DESIGN §46.5): the way to a team, then a jump to each area, since the list is thirteen phone
         // screens long. A branch of its own, so every other build's page carries nothing of it.
@@ -108,23 +110,13 @@ export function ClubsPage() {
             </ul>
           </nav>
         </>
-      ) : HAS_CLUB_CALENDAR || HAS_NATIONAL_CLUBS ? (
+      ) : HAS_CLUB_CALENDAR && !HAS_NATIONAL_CLUBS ? (
         <ul className="sx-linkrow">
-          {HAS_CLUB_CALENDAR ? (
-            <li>
-              <Link href="/club-calendar" prefetch={false} className="sx-action whitespace-normal">
-                Club calendar: when and where NorCal club teams play
-              </Link>
-            </li>
-          ) : null}
-          {/* Field hockey's (DESIGN §59): every club at the national tournaments, from any state. */}
-          {HAS_NATIONAL_CLUBS ? (
-            <li>
-              <Link href={NATIONAL_CLUBS_PATH} prefetch={false} className="sx-action whitespace-normal">
-                National clubs: every club at the tournaments
-              </Link>
-            </li>
-          ) : null}
+          <li>
+            <Link href="/club-calendar" prefetch={false} className="sx-action whitespace-normal">
+              Club calendar: when and where NorCal club teams play
+            </Link>
+          </li>
         </ul>
       ) : null}
 
@@ -154,10 +146,10 @@ export function ClubsPage() {
               {note}
             </p>
           ))}
-          {matchedRow}
+          {foot}
         </>
       ) : (
-        matchedRow
+        foot
       )}
     </div>
   );

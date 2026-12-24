@@ -48,11 +48,12 @@ same change: the drawn brackets add about 8 KB.
 | the NITQ's season hub; the largest of a site's five (DESIGN §49) | 0.4; 0.4, 0.4, 0.3, 0.4, 0.2 × `schedule` |
 | `/tournaments`; largest archived edition, past division, ranking-only division (DESIGN §44, §58, §74) | 0.3; 0.3, 0.8, 0.7 × `schedule` |
 | `/national-clubs`; largest club page (DESIGN §59, §74) | 0.3, 0.4 × `schedule` |
+| `/clubs`; largest `/clubs/<club>` (field hockey, DESIGN §75) | 0.2, 0.4 × `schedule` |
 | largest age group, round, day of play (volleyball, DESIGN §41) | 0.4, 0.7, 0.9 × `schedule` |
 | `/club-season/your-teams`; largest club team season | 0.5, 0.3 × `schedule` |
 | `/clubs`; largest `/clubs/<club>`; `/recruiting` (volleyball, DESIGN §17) | 0.3, 0.4, 2.8 × `schedule` |
 | first-load JS of `/`; of `/schedule/<league>`; of `/teams` and `/teams/<slug>` | `index`, `schedule`, `teams` + 24 KB |
-| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, `/club-season` and the club season's | `standings` + 24 KB |
+| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, field hockey's `/clubs` routes, `/club-season` and the club season's | `standings` + 24 KB |
 | first-load JS of `/schedule` (DESIGN §40) | `standings` + 24 KB where home is Scores, `index` + 24 KB where it is the club season |
 | Worker gzip: field hockey, soccer, basketball, volleyball, the VAL | baseline + 1000, + 800, + 1200, + 1600, − 300 KB |
 | JS the Worker loads at start, uncompressed | 1600 KB |
@@ -291,6 +292,10 @@ the largest ranking-only one, the 2025 NIT's U14 Wave 1, 70.2 KB (0.67, so 0.7).
 division's page, and weighed with them. The index of clubs is 30.7 KB (0.3); the largest club page, WC Eagles, 34.3 KB
 with its games ahead (0.33, so 0.4).
 
+California's clubs listed once (DESIGN §75), the same day and baseline: one of this site's clubs has its tournaments on
+its page at `/clubs`, so both routes have a line in field hockey's build. The list is 19.6 KB (0.19, so 0.2) and the
+largest club page, SF Hawks, 34.9 KB (0.33, so 0.4), beside `/national-clubs`' 30.8 and 34.8.
+
 ### The club season (volleyball)
 
 The NCVA league's pages (DESIGN §41), volleyball's build only. No baseline on `main`, so each line is a multiple of
@@ -360,6 +365,12 @@ moved the Next lines' allowance.
 ### The Worker
 
 Newest first. The older notes that say a cut "is not done yet" mean the one of 2026-12-15.
+
+The corrections, off-campus and JV tables, and the data files every sport shares, reach a Worker with its own sport's part
+only (scripts/bundler/fold-by-sport.ts, own-sport-data.ts). `pnpm build:cloudflare` at SCVAL_BUILD_AT=2026-12-24T23:00:00Z
+measured, with every sport's → with its own: soccer 2,208.1 → 2,181.6 KB (99.5 % of its line), basketball 2,575.1 → 2,551.3
+KB (98.4 %), volleyball 2,851.6 → 2,828.4 KB (94.5 %), the VAL's 1,073.9 → 1,041.4 KB (95.4 %). No line moved. Soccer and
+basketball are in season, and their data alone will reach their lines.
 
 Every line moved down on 2026-12-15 ([deployment](../deployment.md#what-the-worker-ships)): the build now puts a stub in
 place of next/og once the prerender has drawn every image (scripts/bundler/worker-prerender-only.ts, about 950 KB of

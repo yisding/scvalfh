@@ -146,7 +146,7 @@ describe('data/<sport>/', () => {
     expect(DATA_DIR).toBe(`data/${SPORT_ID}`);
   });
 
-  it('data/ holds one folder per sport and the cross-sport player registry and files filed by person, nothing else', () => {
+  it('data/ holds one folder per sport, the cross-sport player registry and files filed by person, and the broken links, nothing else', () => {
     const entries = readdirSync(path.join(REPO, 'data')).sort();
     expect(entries).toEqual(
       [
@@ -155,7 +155,9 @@ describe('data/<sport>/', () => {
         path.basename(PLAYERS_FILE),
         path.basename(PLAYER_ACCOUNTS_FILE),
         path.basename(COMMITMENTS_FILE),
-        // The one of them a build imports, typed `unknown` for tsc (tests/architecture/json-sidecars.test.ts).
+        'broken-links.json',
+        // The two a build imports, typed `unknown` for tsc (tests/architecture/json-sidecars.test.ts).
+        'broken-links.d.json.ts',
         'commitments.d.json.ts',
       ].sort(),
     );

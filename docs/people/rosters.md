@@ -90,7 +90,8 @@ last season's grade, so `other` is exactly `kept` + 1 (one such conflict a playe
 disagreement; a class year a profile, club-tie or commitment source states may be either grade's ([Girls soccer and boys basketball: recruiting](../research/soccer-and-basketball.md#girls-soccer-and-boys-basketball-recruiting)). Since 2026-12-05 a conflict on any field may be marked `preferred`, with a `note`
 saying why the cited page is the right one: the roster shows the page's value and prints the list's own as the
 disagreement, for as long as MaxPreps shows the value it was marked against (`kept`); once MaxPreps changes it the
-mark lapses, the list's value shows again and `pnpm roster-drift` says a person should re-read it. And a team may
+mark lapses, the list's value shows again and `pnpm roster-drift` says a person should re-read it. For a grade, MaxPreps'
+own rosters of two or more earlier seasons are such a page (since 2026-12-24). And a team may
 name which list its roster is read from (`listOfRecord`, below). A conflict may also cite, for a grade only, a
 player's recruiting profile (`recruiting-profile`) or a scouting site's page for the player (`scouting-site`), two
 kinds that never fill a value. Every value carries its source URL, kind and a confidence.
@@ -215,7 +216,7 @@ roster, where one was found: 48 schools on 2026-11-06 (`src/store/levels/jv-rost
   for Fremont (a Google Sheet), Branham (a Google Doc), Cupertino and Bishop's (Finalsite), Lick-Wilmerding
   and Marin Catholic (Blackbaud), Great Oak (SportsEngine) and Poway (its program's site); Mitty's, which no web page
   carries, from the owner's screenshots of the school's athletics app (no address, as with Cupertino basketball's
-  scorebook list). 553 players.
+  scorebook list). 552 players; a team manager a list names is left out.
 
 A player on the varsity roster the page shows is not repeated on the JV list, which counts them: several
 MaxPreps JV pages carry the whole program (Marin Academy's lists its 18 varsity players with their

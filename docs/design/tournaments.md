@@ -1,4 +1,4 @@
-# Design: club events and tournaments (§34, §35, §37, §38, §44, §49, §54, §57-§59, §74)
+# Design: club events and tournaments (§34, §35, §37, §38, §44, §49, §54, §57-§59, §74, §75)
 
 ## 34. Club calendar amendment (2026-11)
 
@@ -970,7 +970,7 @@ route folders and `components/festival/pages/nitq-routes.ts` (gone) went with th
 
 1. **Renamed club slugs** (`clubRenameRedirects`): a `{ from, to }` pair sends the old club page, at its old address
    and (for Brighton) the single-site address, to the new club page in one hop. `next.config.ts` passes
-   `tournamentClubRenames()` (since §74.1 `clubPageMoves()` in `src/store/tournaments/tournaments.ts`): each curated club's former slugs in the club registry
+   `tournamentClubRenames()` (since §74.1 `clubPageMoves()` in `src/store/tournaments/club-page-moves.ts`): each curated club's former slugs in the club registry
    (§56), per edition whose pages have the club, 75 pairs today. A former slug that is another club's slug at an
    edition keeps its page. No rule's source is under `/tournaments`: an old slug never had an address there.
 2. **The single-site NITQ addresses** of Dec 18-20, 2026 (`/nitq/schedule`, `/nitq/clubs/…`, `/nitq/teams/…`, `/nitq/u16`,
@@ -1115,6 +1115,8 @@ and lands on the same card of the index.
 
 ## 59. Every tournament for a club: /national-clubs (2026-12-20)
 
+*Revised by §75: a club of `/clubs` has its tournaments on its page there, and `/national-clubs` lists the other states'.*
+
 Owner ask, 2026-12-20: the national clubs better organized and unified, but not under `/clubs`. `/clubs` is where the
 owner goes to see club ties (§17), and a club from another state has none. So each club of the registry (§56) that
 played at a tournament this site has pages for gets a page of its own at `/national-clubs/<club>`, listing every
@@ -1185,7 +1187,7 @@ sport's build, and `src/store/tournaments/ranking-results.ts` stays the one modu
 
 ### 59.4 Joint squads, and the links with /clubs
 
-*Revised by §74.1: `/clubs/htc` links HTC CA alone, a /clubs club has at most one national page, and the two are two tabs.*
+*Revised by §74.1 and §75.1: `/clubs/htc` is HTC CA alone, and a club of `/clubs` has one page, there.*
 
 - **A joint squad** (`joint` in the registry: RUSH Devils, Alpha/Empower) has a page of its own, which says whose joint
   squad it is and links each member club's page. Each member's page lists the squad's teams too, each labelled "Joint
@@ -1241,7 +1243,8 @@ page says only what its source states.
 
 ### 74.1 One page for each club
 
-- **`/national-clubs/<club>` is the club's one tournament page.** An event has no page for a club:
+- **A club's tournaments are on one page**, `/national-clubs/<club>`, or `/clubs/<club>` for one of this site's (§75.1). An
+  event has no page for a club:
   `/tournaments/<series>/<edition>/clubs/<club>` is gone, and every old address of one is a 308 to the club's page at
   the event's anchor (`#festival-2026`; `clubPageRedirects`, `src/domain/tournaments/redirects.ts`). A program's leads to
   its parent's. Fitchburg's clubs had automatic names until its teams were tied by hand, so a table there says which club
@@ -1249,12 +1252,8 @@ page says only what its source states.
 - **A club's name is a link to that page, everywhere**: a live event's Clubs tab and team pages, the clubs entered in an
   event whose schedule is not out, and every archived page, opened at the event (`src/store/tournaments/club-pages.ts`). A name tied to no club is plain text. In a live
   event's games and tables a team's name leads to the team's page, which names its club.
-- **`/clubs/<slug>` is for players, programs and sources.** Its results and per-event links are gone. When the club has a
-  national page the two show one tab row, "Tournaments" and "Players" (`src/site/features/tournaments/clubs/ClubTabs.tsx`),
-  and "Leagues and play days" keeps the calendar's entries that are not tournaments. They stay two addresses because the
-  owner keeps `/clubs` for club ties (§59) and that route is every sport's.
-- **HTC is two clubs.** HTC CA, HTC's California program, is `/clubs/htc`'s; HTC of Madison, Conn. (`htc-fhc`) has its own
-  page and no `/clubs` one.
+- **HTC is two clubs.** HTC CA, HTC's California program, is `/clubs/htc`; HTC of Madison, Conn. (`htc-fhc`) is at
+  `/national-clubs/htc-fhc`.
 - **A club's results are its registry ties and the archive's hand ties** (`club` and `joint` in
   `data/field-hockey/past-results/`). The registry's rule reads the divisions the rating does and the U8 to U12 ones, whose
   teams play under the same names (`src/domain/club-rating/national-club-teams.ts`); a boys' or an adult team is on the page
@@ -1342,8 +1341,8 @@ page says only what its source states.
   (`src/site/features/tournaments/clubs/club-follow-css.ts`).
 - **The list of clubs** starts with a box that finds a club by name, town, a short name its teams play under or a program
   of its
-  (`src/site/features/tournaments/clubs/club-find.ts`), and reads `?q=`. A club of `/clubs` with no team at these tournaments is
-  found too, and leads to its page there. When the team search on `/teams` or the home page finds nothing in field hockey's
+  (`src/site/features/tournaments/clubs/club-find.ts`), and reads `?q=`. California's clubs are found too, and lead to their
+  own pages (§75.3). When the team search on `/teams` or the home page finds nothing in field hockey's
   build, it offers the same search.
 
 ### 74.4 The qualifiers
@@ -1385,7 +1384,7 @@ Clubs tab by win rate (§37.8). A shoot-out's winner counts only where the sourc
   or fewer say. The nine regions outside California are one row. The events with no published results are folded. No team
   is listed: a club's page has them. Year links keep the old hub's anchors (`#cal-cup-2026`).
 - **`/tournaments/nitq`** lists every site's past seasons.
-- **One tab row**, Tournaments, National clubs and Calendar (`src/site/features/tournaments/TournamentTabs.tsx`), heads the
+- **One tab row**, Tournaments, Clubs (§75.3) and Calendar (`src/site/features/tournaments/TournamentTabs.tsx`), heads the
   three. The calendar's "Earlier" keeps, folded, only the events with no results on this site, archived or on the event's own
   pages (`resultsPathOfCalendarEvent`, `src/store/tournaments/tournaments.ts`), and every link to an entry that has left goes
   to those results.
@@ -1397,13 +1396,13 @@ Clubs tab by win rate (§37.8). A shoot-out's winner counts only where the sourc
   reader's teams and About. While it is ahead or on, the reader's teams lead, then California's, the latest results, what
   is next and the age groups. The list of clubs is the Clubs tab's alone.
 - **Tournaments is a header link** in field hockey's build, its seventh (the row is drawn tight, §40), and Tournaments and
-  National clubs are in the footer. This revises "links in, not nav" (§17.6, §57.5): a family that follows a club
+  Clubs are in the footer (§75.3). This revises "links in, not nav" (§17.6, §57.5): a family that follows a club
   all winter had no way in but the More sheet. The phone bar keeps its four tabs. Other sports' navigation is unchanged.
 
 ### 74.7 Gates
 
-- **Prerender** (`scripts/checks/lib/prerender/`): one page per registry club with a result or an entry and none under an
-  event, and no division page for an edition of one division.
+- **Prerender** (`scripts/checks/lib/prerender/`): one page per registry club with a result or an entry (at `/clubs` for this
+  site's own, §75.1) and none under an event, and no division page for an edition of one division.
 - **Budgets** (`scripts/checks/lib/budgets/tournament-pages.ts`), measured 2026-12-24, each the multiple of `schedule`
   (117.6 KB) that holds it with room: the largest past division 82.2 KB (0.8 ×) and ranking-only division 70.3 KB (0.7 ×),
   since each prints a game where it decided something and again in its teams' folded runs; the largest club page 34.7 KB
@@ -1417,3 +1416,63 @@ Clubs tab by win rate (§37.8). A shoot-out's winner counts only where the sourc
 - **Redirects**: `tests/domain/tournaments/tournaments-redirects.test.ts` sends every old club address in one hop to a page of the
   build.
 
+## 75. California's clubs are listed once (2026-12-24)
+
+Owner ask, 2026-12-24: "there's a duplication and not really any link between the California clubs on the national clubs
+and California clubs pages. Think through how best to make that work." Twenty-one clubs were on both `/clubs` and
+`/national-clubs`, under two names and two descriptions, with half of what this site knows of each on either page. It
+wins over §17.6, §59.1, §59.4, §74.1, §74.3 and §74.6 where they differ.
+
+### 75.1 One page, at /clubs for this site's own
+
+- **A club in `data/field-hockey/clubs.json` has one page, `/clubs/<club>`**, in this order: what it is and its links; what
+  its teams play next, its titles and its seasons (`src/site/features/tournaments/clubs/ClubTournaments.tsx`, the same part
+  every club's page has, §74.3); its players here; its programs; its leagues and play days; sources. Under the name is a
+  row of jumps to the parts that have something in them, since the page is long. A club with no team at a tournament here
+  has neither the part nor the row.
+- **It is `/clubs`, not `/national-clubs`,** because the owner keeps `/clubs` for club ties (§59), every sport's build has
+  that route, and team pages, rosters and commitments link it.
+- **Every other club keeps `/national-clubs/<club>`**: the other states', and the three California ones known from the
+  tournaments alone (HB Field Hockey, SoCal Whipits and the joint squad RUSH Devils), whose breadcrumb leads to
+  California's list.
+- **One function gives a club's address** (`clubPagePath`, `src/store/tournaments/national-club-directory.ts`), so an event, an
+  archived page, the search and a squad's members all lead there, opened at the event.
+- **The old addresses are 308s, in one hop**: `/national-clubs/<club>` to `/clubs/<club>` (`siteClubRedirects`,
+  `src/domain/tournaments/redirects.ts`), and a club's old page at an event straight to the final page. A browser keeps the
+  anchor.
+
+### 75.2 One name and one description
+
+`clubs.json` holds a club's website and description, and a registry club with a `siteClub` may hold neither
+(`src/domain/tournaments/national-clubs-schema.ts`, rule 9): two files had let two descriptions of one club differ. The
+registry's name is the `/clubs` display name. So HTC's California program is "HTC CA" on a school's roster too, with its
+own town and description (it had all of HTC's), and "HTC" is the club of Madison, Conn. everywhere. A club's team pages at
+an event print the same description, one sentence of at most 40 words (the registry's own are at most 25).
+
+### 75.3 Two lists, one tab
+
+- **`/clubs` is "California clubs"**, by area: each club once, with its players here and how many tournaments its teams have
+  played, then "More Southern California clubs" for the ones known from the tournaments alone.
+- **`/national-clubs` is every other state's.** California is the first of its links to a state, and leads to `/clubs`. The box
+  finds California's clubs as well, listed under it, since a family looking for a club may not know which list it is on.
+- **Both are the Clubs tab** of the tournaments' row (Tournaments, Clubs, Calendar), with one switch in the same place on
+  each, California and National (`src/site/features/tournaments/clubs/ClubLists.tsx`). The NorCal and SoCal switch is beside
+  it on `/clubs` alone: it is the site's own setting, and other states have no such half.
+- **The More sheet and the footer have one row, Clubs**, to `/clubs`.
+- **`/commits` and `/recruiting` keep a tab row of their two**, and the three link one another in the last line of each
+  (`src/site/features/recruiting/RecruitingFoot.tsx`): a page has one tab row, and `/clubs` is now in the tournaments'.
+  Only field hockey's build differs; the others have no national clubs, and their pages are what they were.
+- **Not one list of 238 clubs**: under `/clubs` it would bury the ties the owner goes there for, and the players' counts and
+  schools mean nothing for a club from another state.
+- **Not a fourth tab, nor a switch of three (NorCal, SoCal, National)**: four tabs do not fit a phone, and the two halves
+  of California are a setting the whole site follows, where National is another page.
+
+### 75.4 Gates
+
+- **Tests** (`tests/site/features/tournaments/national-clubs-pages.test.ts`): the two lists have every club once between them,
+  each at an address with a page; a club of `/clubs` has none at `/national-clubs`, and the name `/clubs` gives it; every jump
+  has its part. `tests/site/features/tournaments/club-page.test.ts` reads the tournaments part of every club, wherever its page
+  is, and `tests/site/features/tournaments/club-find.test.ts` finds every club from the one box.
+- **Redirects**: `tests/domain/tournaments/tournaments-redirects.test.ts` and `scripts/checks/smoke-server.sh`.
+- **Budgets**: `/clubs` 19.6 KB (0.2 × `schedule`) and its largest club page, SF Hawks, 34.9 KB (0.4 ×), in field hockey's build;
+  first-load JS at `standings` + 24 KB on both.

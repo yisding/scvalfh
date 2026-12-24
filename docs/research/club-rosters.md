@@ -278,7 +278,8 @@
   height or position to compare. **The owner then decided it: a transfer.** The two registry records are joined in
   `data/player-identity.json` (`sameAs`), so his Salinas Valley Kings tie and Hudl page are on Salinas' JV row.
   **Field hockey: tied** (St.
-  Ignatius' JV Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti, SF Hawks' current-players page); ties
+  Ignatius' JV Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti, SF Hawks' current-players page; the
+  last was taken out on 2026-12-24, as the school's page lists her as the team's manager, not a player); ties
   another page had made gain the kept page (Bridget Schilb and Amelia Zedonis, NorCal Impact's directory;
   Jessica Long, SF Hawks' page); Natalie Jones, Julia Stone and Gabriella Jones stay left out, as on 2026-11-27.
 - **PrepSoccer pages, 2026-12-03.** The same day an address probe of `prepsoccer.com/player/<first-last>[-N]/` for
@@ -304,7 +305,8 @@
 - **Volleyball: a 2025-26 league roster makes a tie current, 2026-11-28 (owner decision, after review).** The ties
   that cite a 2026 Power League roster (the 2025-26 club season) but read unknown or past from their other pages were
   set by that roster: they now read current for 2025-26, showing the roster's team, or past for 2025-26
-  where a 2026-27 tie at another club is current (Brooklyn Gipson's and Abby Cardenas' Vision ties). Same review:
+  where a 2026-27 tie at another club is current (Brooklyn Gipson's and Abby Cardenas' Vision ties; 13 more on
+  2026-12-24, and one soccer tie, whose page has a newer line naming the other club). Same review:
   `isAnotherFormOf` compares a surname whole, so two hyphenated surnames sharing a last part never match, and a
   middle name is the one difference allowed.
 - **MaxPreps a year behind, or ahead, 2026-11-28 (owner's request).** Where a club roster's class is one year off
@@ -682,3 +684,54 @@ Reilly, Beatrix Monk; asOf 2025-26), which the status rule (`AFFILIATION_STATUSE
 would call current: the owner asked for every Lightning tie of this day to be historical, since the club has posted
 no 2026 roster (its 2026 league page, checked the same day, has no teams). The fetch now stops, rather than writing a
 Lightning roster empty, when a page shows no roster table or no players.
+
+**2026-12-24: volleyball club people who are players of the school lists.** The JV lists the schools' own sites gave came
+after the club round of 2026-12-14, so 23 of its club people were a second record of a player on this season's volleyball
+lists (Half Moon Bay, St. Ignatius, Riordan, Aptos, San Mateo and Scotts Valley), whose own row showed no club and no
+page. The name and the school are the same in each and the class year agrees or is not given; one X Team row rests on the
+name and class alone. Their league-roster rows are 24 ties of the school players in `data/volleyball/clubs.json` now, their
+records are out of `data/volleyball/club-people.json`, and the build moved their pages with them. Four more pairs stay
+as they are, since the school player has no volleyball row this season (one graduated, two in field hockey, one in soccer)
+and a tie would show nowhere, while the club team's page would lose the school and page it shows.
+Two names the clubs mistyped on TM2Sign (Absolute 14 White, the last name in the first-name field too; SF Elite 18 Gold, a
+stray opening quote mark) are put right by `src/domain/names/confirmed-spellings.ts`, at the read. A third, on MVVC's G 13
+Pink, a whole name typed as one word, is left as the club has it: no second source spells it.
+
+**2026-12-24: club people under another form of the school's name.** The comparison above asked for one name. 24 more club
+people are players of the school lists under a short form, a nickname, a second first name or half a surname (three share
+the name whole, two of them common names the earlier rounds left out). What joins each pair is a page or list that gives both names, or the
+club team and number the player's own Hudl profile gives, or a row of the same club the tie already cited. 17 ties cite
+the row now and seven are new, all medium; 16 pairs the name rules read as two names are in `ONE_PLAYER_NAMES`. One, on
+Silver Creek's JV, is a last name alone on MaxPreps (`data/player-identity.json` `names`).
+**Not joined, for the owner:** `p7882c19c62` (Lowell) and `p63bdbadd34`, whose class, positions and number agree but
+whose first names no source equates; and at Soledad `p06ab7f4f1e` and `p48958f9b1d`, and `p8c1b8891bd` and `p1c2d16d848`,
+class of 2029 on an 18s team, which its age group does not admit.
+
+**2026-12-24, the 2026-27 season on the clubs' and players' own pages.** An audit asked of each tracked player whose tie
+dated from 2025-26, and of each on a club list with no tie, which club the player is with now. Every page cited was read
+that day: the clubs' 2026-27 lists on SportsRecruits (Academy, Vision, MVVC, SF Elite, Panda, Sand City, Marin and others),
+TM2Sign's rosters, the players' Hudl and SportsRecruits pages, their Passport records, and AthleteOne's and GotSport
+Rankings' soccer rosters. A club list that names no season is read as 2026-27 where its age groups fit no other: its 16s
+are mostly the class of 2029, who were 15s in 2025-26.
+
+| Sport | New ties | High | Medium | Moved to the 2026-27 team | Set to past |
+|---|---|---|---|---|---|
+| Volleyball | 46 | 23 | 23 | 39 | 36 |
+| Basketball | 28 | 7 | 21 | 0 | 0 |
+| Soccer | 22 | 10 | 12 | 0 | 0 |
+| Field hockey | 3 | 3 | 0 | 0 | 1 |
+
+- **Volleyball.** 11 of the new ties are of players on the St. Ignatius, San Mateo and Riordan JV lists whom a club person
+  was a second record of; the build has moved the pages of those records to the players. `pbeebd39a49` (St. Ignatius) and a
+  Red Rock player of a like name are two people (`notSame`).
+- **Basketball.** Bay Area Tar Heels (San Jose), which had no city before, has a record from its own site. One player on its
+  2024 line (The King's Academy, JV) is not tied yet. In the rosters of The Passport one Serra row (`p809370afa3`) is a
+  letter off MaxPreps' spelling, and no third source settles which is right.
+- **Soccer.** `p133f2c411f` (Balboa) is current at two clubs, Palo Alto SC and SVSA, the academy that club runs. SVSA's
+  roster on GotSport opens only to a sign-in, so that tie cites the kept copy.
+- **Not tied:** `pc4e2c94801` and `p3e458726fc` (the list gives no class year or school), `p7b5a0ab3a5` at Academy (the
+  same), `pd8c04fbb28` and `pe3d45f5d0a` (teams too old for the class), `p6b5225ca8f` (the page names another school) and
+  `pfd957ab075` (the newest dated line names another team).
+- **Open, for the owner:** `p8fca92c337` at Academy, `p9b4c2a92c3`, `p3bb78d108a`, `pcea4ff97b6` and `p14d5fbd551` at
+  Burlingame SC (each page shows the name, the club and a team of the right age, and nothing else), and `p18ea64f43c` at
+  San Francisco Elite Academy (class of 2030, on a team two years older).

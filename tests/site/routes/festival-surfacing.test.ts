@@ -2,9 +2,8 @@
  * How the rest of the site leads to the National Hockey Festival's pages and the other tournaments' (DESIGN §35.8): the
  * home page's notice (src/site/features/home/EventNotice.tsx: a section head with where and when and one link to the
  * festival's pages at /tournaments/festival/2026, shown only while the build instant is within a week before the first
- * day and three days after the last), the More sheet's Tournaments and National clubs rows (DESIGN §57, §74.6), and the
- * row of two tabs that heads a California club's two pages, its players at /clubs and its tournaments at
- * /national-clubs (DESIGN §74.1).
+ * day and three days after the last), the More sheet's Tournaments and Clubs rows (DESIGN §57, §75.3), and the page of
+ * each of this site's clubs, which has its tournaments and its players (DESIGN §75.1).
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -17,7 +16,6 @@ import PrivacySection from '../../../src/site/features/about/sections/PrivacySec
 import EventNotice, { eventNoticeMeta, eventNoticeShown } from '../../../src/site/features/home/EventNotice';
 import { MORE_LINKS } from '../../../src/site/shell/nav-links';
 import { festivalClubs, getFestival } from '../../../src/store/tournaments/live-event-files';
-import { hasNationalClubPage } from '../../../src/store/tournaments/national-club-directory';
 import { getPastEditions } from '../../../src/store/tournaments/past-results';
 import { teamClubSlugs } from '../../../src/domain/tournaments/past-results-schema';
 import { liveEditions } from '../../../src/store/tournaments/tournaments';
@@ -59,66 +57,52 @@ describe('the festival notice on /', () => {
 });
 
 describe('the More sheet', () => {
-  // A phone has no other row to them: its bar keeps to the season's four tabs (DESIGN §74.6).
-  it('lists the tournaments, then the national clubs, once each and before History, as plain sheet rows', () => {
+  // A phone has no other row to them: its bar keeps to the season's four tabs (DESIGN §75.3).
+  it('lists the tournaments, then the clubs, once each and before History, as plain sheet rows', () => {
     const rows = MORE_LINKS.map((l) => l.href);
     const at = rows.indexOf('/tournaments');
-    expect(rows.slice(at, at + 3)).toEqual(['/tournaments', '/national-clubs', '/history/2025-26']);
-    for (const href of ['/tournaments', '/national-clubs']) expect(rows.filter((h) => h === href)).toHaveLength(1);
+    expect(rows.slice(at, at + 3)).toEqual(['/tournaments', '/clubs', '/history/2025-26']);
+    for (const href of ['/tournaments', '/clubs']) expect(rows.filter((h) => h === href)).toHaveLength(1);
     expect(MORE_LINKS[at]).toEqual({ href: '/tournaments', label: 'Tournaments' });
-    expect(MORE_LINKS[at + 1]).toEqual({ href: '/national-clubs', label: 'National clubs' });
+    expect(MORE_LINKS[at + 1]).toEqual({ href: '/clubs', label: 'Clubs' });
+    // The other states' clubs are one switch away on that page, not a row of their own.
+    expect(rows).not.toContain('/national-clubs');
     expect(rows.filter((h) => h.startsWith('/festival') || h.startsWith('/tournaments/'))).toEqual([]);
   });
 });
 
-describe('the tabs of a club with a page at /clubs and one at /national-clubs', () => {
+describe('the one page of a club of this site (DESIGN §75.1)', () => {
   const render = async (page: unknown, params: object) => renderToStaticMarkup(await (page as (p: object) => Promise<React.ReactElement>)({ params: Promise.resolve(params) }));
-  const playersPage = (slug: string) => render(ClubPage, { slug });
-  const tournamentsPage = (club: string) => render(NationalClubPage, { club });
-  /** The row's tabs as [href, label, whether it is this page], or null for a page without the row. */
-  const tabs = (html: string) => {
-    const nav = html.match(/<nav aria-label="Club"[^>]*>(.*?)<\/nav>/)?.[1];
-    return nav === undefined ? null : [...nav.matchAll(/<a ([^>]*)>([^<]*)<\/a>/g)].map((a) => [a[1]!.match(/href="([^"]*)"/)![1]!, a[2]!, a[1]!.includes('aria-current="page"')] as const);
-  };
+  const clubPage = (slug: string) => render(ClubPage, { slug });
   /** The /clubs clubs with a team at a tournament here: named by an archived team, or by a live event's club. */
   const live = new Set(liveEditions().flatMap((e) => festivalClubs(e.festivalKey)).flatMap((c) => (c.siteClub ? [c.siteClub] : [])));
   const archived = new Set(getPastEditions().flatMap((e) => e.divisions.flatMap((d) => d.teams.flatMap(teamClubSlugs))));
   const played = (slug: string) => live.has(slug) || archived.has(slug);
+  const sections = (html: string) => [...html.matchAll(/<section aria-labelledby="([^"]+)"/g)].map((m) => m[1]!);
 
-  it('head the players page of every club with a team at a tournament here, and lead to its tournaments and back', async () => {
-    const withRow = getClubSlugs().filter(played);
-    expect(withRow).toEqual(expect.arrayContaining(['hayward-hawks', 'htc', 'norcal-impact', 'sf-hawks']));
-    for (const slug of withRow) {
-      const row = tabs(await playersPage(slug));
-      const national = row?.[0]?.[0].replace('/national-clubs/', '') ?? '';
-      expect(row, slug).toEqual([
-        [`/national-clubs/${national}`, 'Tournaments', false],
-        [`/clubs/${slug}`, 'Players', true],
-      ]);
-      expect(hasNationalClubPage(national), `${slug}: ${national}`).toBe(true);
-      expect(tabs(await tournamentsPage(national)), national).toEqual([
-        [`/national-clubs/${national}`, 'Tournaments', true],
-        [`/clubs/${slug}`, 'Players', false],
-      ]);
+  it('has what its teams play and won, and then its players, for every club with a team at a tournament here', async () => {
+    const own = getClubSlugs().filter(played);
+    expect(own).toEqual(expect.arrayContaining(['hayward-hawks', 'htc', 'norcal-impact', 'sf-hawks']));
+    for (const slug of own) {
+      const parts = sections(await clubPage(slug));
+      expect(parts[0], slug).toBe('next');
+      expect(parts.some((id) => id.startsWith('season-')), slug).toBe(true);
+      expect(parts.indexOf('players'), slug).toBeGreaterThan(parts.findLastIndex((id) => id.startsWith('season-')));
     }
   });
 
-  it('are on no page of a club with no tournament here, and are every club page’s one way to its results', async () => {
+  it('has none of it for a club with no tournament here, and leads no club to an event’s page for it', async () => {
     const without = getClubSlugs().filter((slug) => !played(slug));
     expect(without.length).toBeGreaterThan(0);
-    for (const slug of getClubSlugs()) {
-      const html = await playersPage(slug);
-      if (!played(slug)) expect(tabs(html), slug).toBeNull();
-      expect([...html.matchAll(/href="\/national-clubs\//g)], slug).toHaveLength(played(slug) ? 1 : 0);
-      // No event has a page of its own for a club (DESIGN §74.1).
-      expect(html, slug).not.toMatch(/href="\/tournaments\/[^"/]+\/[^"/]+\/clubs\//);
-    }
+    for (const slug of without) expect(sections(await clubPage(slug)).filter((id) => id === 'next' || id.startsWith('season-')), slug).toEqual([]);
+    // No event has a page of its own for a club (DESIGN §74.1).
+    for (const slug of getClubSlugs()) expect(await clubPage(slug), slug).not.toMatch(/href="\/tournaments\/[^"/]+\/[^"/]+\/clubs\//);
   });
 
-  it('HTC’s are California’s HTC alone: Connecticut’s HTC has no players page here', async () => {
-    expect(tabs(await playersPage('htc'))?.[0]).toEqual(['/national-clubs/htc-ca', 'Tournaments', false]);
-    const connecticut = await tournamentsPage('htc-fhc');
-    expect(tabs(connecticut)).toBeNull();
+  it('HTC’s is California’s HTC alone: Connecticut’s HTC has its page with the other states’ clubs', async () => {
+    expect(await clubPage('htc')).toMatch(/<h1[^>]*>HTC CA<\/h1>/);
+    const connecticut = await render(NationalClubPage, { club: 'htc-fhc' });
+    expect(connecticut).toMatch(/<h1[^>]*>HTC<\/h1>/);
     expect(connecticut).not.toContain('href="/clubs/');
   });
 });

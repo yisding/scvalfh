@@ -65,8 +65,8 @@ export const FIXED_PAGES = ALL_FIXED_PAGES.filter(
 
 /**
  * Prerendered pages that are on purpose no sitemap entry (`noindex`, a view of one browser's list): the followed teams'
- * page (DESIGN §41.8). assert-vinext-prerender.ts exempts them from "prerendered but not in the sitemap" and fails when
- * the sitemap lists one.
+ * page (DESIGN §41.8). assert-vinext-prerender.ts exempts them from "prerendered but not in the sitemap", with the empty
+ * freshman league pages (./expected-families.ts `emptyFreshmanLeagueIds`), and fails when the sitemap lists one.
  */
 export const NOINDEX_PAGES: readonly string[] = FIXED_PAGES.filter((p) => p === 'club-season/your-teams').map((p) => `${p}.html`);
 

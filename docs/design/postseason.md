@@ -67,6 +67,9 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
   caveat becomes "From the results as posted; CCS’s bracket is the official record." The wording is chosen from
   config (same-place seats, `autoBerths`, an `at-large` rung), never from a league id. The CCS rounds' own
   outcomes ("won a quarterfinal") are not built.
+- **Out of the field.** From the seeding meeting's day a team in no division reads "Not in the CCS field", a play-in's
+  loser too (`src/site/features/playoffs/ccs-field.ts`): the field is the seed file's, or, in a build that names no CCS
+  division, every team of the published brackets once each block of `CCS.tournament` is read.
 - **Hosting words.** `CCS.highSeedHostsThrough: 'quarterfinals'` (the 2026 CCS calendar: quarterfinals "at Home
   Sites", semifinals "at Neutral Sites", finals "at Neutral Site"); each round's detail quotes the calendar
   ("At the higher seed’s field (CCS calendar: “at Home Sites”)."), and `confirmKeyDates` checks the calendar's

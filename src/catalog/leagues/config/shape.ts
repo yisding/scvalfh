@@ -306,8 +306,8 @@ export interface LeagueRules {
    * What makes a game a league game. 'contest-type' = MaxPreps' league flag (contestType 0 on either row)
    * between two members (SCVAL, EAL); 'official-fixtures' = a fixture in the league's own schedule
    * (BVAL, PCAL, MCAL); 'membership' = any game between two members of one division dated inside its
-   * leaguePlay, whatever MaxPreps' flag says (the San Diego divisions: on MaxPreps' schedules division-mates
-   * meet twice, a double round robin, except Metro Mesa's Bonita Vista and Helix, listed once, while MaxPreps
+   * leaguePlay (or named in leagueGameOverrides), whatever MaxPreps' flag says (the San Diego divisions: on
+   * MaxPreps' schedules division-mates meet twice, a double round robin, except Metro Mesa's Bonita Vista and Helix, listed once, while MaxPreps
    * flags as few as 0 of Patrick Henry's 10; the LA independents, five schools in no league whose
    * games against each other are the group's table, DESIGN §24.10). Under all three, excludeContestTypes rows
    * never count; 'membership' needs official mode 'none' (asserted).
@@ -322,7 +322,12 @@ export interface LeagueRules {
   excludeContestTypes: readonly number[];
   /** Games between two members on/after this local date are postseason (MCAL '2026-10-23', EAL '2026-10-30'). */
   postseasonFrom: string | null;
-  /** Human escape hatch: contests that are league games despite postseasonFrom. */
+  /**
+   * Contests a person has found to be league games though a rule above says otherwise: dated on or after
+   * `postseasonFrom`, or, under 'membership', typed one of `excludeContestTypes` or dated outside the division's
+   * `leaguePlay` (a game the schools moved). Each has a comment naming it on the league's schedule, so that a second row
+   * of the same game, should MaxPreps add one, is not counted beside it.
+   */
   leagueGameOverrides: readonly ContestId[];
   /**
    * 'membership' only: games between two members, inside leaguePlay, that are NOT league games, each with the

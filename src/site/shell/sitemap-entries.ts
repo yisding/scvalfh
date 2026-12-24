@@ -14,6 +14,7 @@ import { HOME_IS_CLUB_SEASON } from '../../catalog/sports/home';
 import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_RECRUITING } from '../../catalog/sports/features';
 import { ARCHIVE_PATH } from '../../catalog/sports/current-season';
 import { leagueEntries } from '../features/club-season/league/entries';
+import { freshmanLeagues } from '../features/levels/freshman-view';
 import { clubSeasonEntries } from './sitemap/club-season-entries';
 import { entry, latestOf } from './sitemap/entry';
 import type { SitemapEntry } from './sitemap/entry';
@@ -25,7 +26,7 @@ import {
   jvStamp,
   scoreDayEntries,
 } from './sitemap/season-entries';
-import { nationalClubEntries, tournamentEntries } from './sitemap/tournament-entries';
+import { nationalClubEntries, siteClubTournamentStamp, tournamentEntries } from './sitemap/tournament-entries';
 
 /**
  * /sitemap.xml — every route family (DESIGN §15.2).
@@ -49,7 +50,7 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     ...leagueAndTeamEntries(),
     // In the clubs' display order, so the first club page listed is the fullest one (scripts/checks/a11y-axe.mjs
     // samples it).
-    ...getClubSlugs().map((slug) => entry(`/clubs/${slug}`, new Date(getClubsLastChecked()), 'monthly', 0.3)),
+    ...getClubSlugs().map((slug) => entry(`/clubs/${slug}`, latestOf([Date.parse(getClubsLastChecked()), siteClubTournamentStamp(slug)]), 'monthly', 0.3)),
     ...clubSeasonEntries(),
     ...scoreDayEntries(),
     ...gameEntries(),
@@ -58,7 +59,10 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
   ];
 }
 
-/** The hubs and the pages there is one of, and each league's JV and freshman calendars after their hub. */
+/**
+ * The hubs and the pages there is one of, and each league's JV and freshman calendars after their hub: a freshman one
+ * only where the hub links it, for a league with a listed freshman game.
+ */
 function fixedPageEntries(): SitemapEntry[] {
   const snapshot = new Date(getFetchedAt());
   const clubs = new Date(getClubsLastChecked());
@@ -87,7 +91,10 @@ function fixedPageEntries(): SitemapEntry[] {
     entry('/jv', jv, 'daily', 0.5),
     ...LEAGUE_IDS.map((league) => entry(`/jv/${league}`, jv, 'daily', 0.4)),
     ...(freshman !== null
-      ? [entry('/freshman', freshman, 'daily', 0.4), ...LEAGUE_IDS.map((league) => entry(`/freshman/${league}`, freshman, 'daily', 0.3))]
+      ? [
+          entry('/freshman', freshman, 'daily', 0.4),
+          ...freshmanLeagues(LEAGUE_IDS).map((league) => entry(`/freshman/${league}`, freshman, 'daily', 0.3)),
+        ]
       : []),
     entry(ARCHIVE_PATH, new Date(getHistoryLastChecked()), 'yearly', 0.3),
     entry('/about', snapshot, 'monthly', 0.3),

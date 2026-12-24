@@ -9,8 +9,8 @@
     "notFinal": 32,
     "outsideRegistry": 353,
     "forfeit": 9,
-    "unscored": 0,
-    "excludedByConfig": 0
+    "unscored": 1,
+    "excludedByConfig": 1
   },
   "games": [
     {"contestId":"abece9d0-6994-4059-b20d-c2fefaeeb5fe","date":"2025-08-25","homeId":"74939af2-b0e3-417e-8e46-2222fbb6d0eb","homeSlug":"carlmont","awayId":"b15b7b84-7935-47d0-ba1d-21dcbb513666","awaySlug":"mills","homeScore":3,"awayScore":0,"site":"home"},
@@ -302,7 +302,6 @@
     {"contestId":"d95e9ea7-2e94-41c9-821f-2e52bba9ed67","date":"2025-09-09","homeId":"42f5c2a4-6e6d-4acf-af58-1e7516c28a34","homeSlug":"university-prep","awayId":"2b6a30cf-2b1d-4cee-92b8-da73dd638fe8","awaySlug":"ace-charter","homeScore":3,"awayScore":0,"site":"home"},
     {"contestId":"da5483a6-8460-458d-825d-479348db63d8","date":"2025-09-09","homeId":"5303348f-35e0-4054-aaa0-0cb11cce3b79","homeSlug":"mercy-burlingame","awayId":"ea49685b-2ffd-4ba3-80c5-d4c1ce3a8fa9","awaySlug":"aragon","homeScore":1,"awayScore":3,"site":"home"},
     {"contestId":"df174a24-5c4d-4e95-aac7-05c17153ee62","date":"2025-09-09","homeId":"23723b27-4092-4f9b-8f32-892896c67a84","homeSlug":"lincoln","awayId":"5e75f63f-09f0-4922-8a9d-78e239e9c1f9","awaySlug":"kings-academy","homeScore":3,"awayScore":0,"site":"home"},
-    {"contestId":"e155d74a-c416-4364-8fcf-98d02bff8b34","date":"2025-09-09","homeId":"b22f99e1-f106-4b39-8d64-35983d4da891","homeSlug":"priory","awayId":"69890515-0a8d-4a73-b798-b6ed4fe4d2ef","awaySlug":"macdonald","homeScore":1,"awayScore":1,"site":"home"},
     {"contestId":"eacdaf96-7a7c-41f5-a770-e7d370006df7","date":"2025-09-09","homeId":"1806a4eb-3371-4e7c-a755-835229bc515e","homeSlug":"sacred-heart-cathedral","awayId":"0f63870a-34f3-4d5b-9dbf-653c8410f969","awaySlug":"mitty","homeScore":0,"awayScore":3,"site":"home"},
     {"contestId":"f06068fa-77a2-41ad-a29c-5074af7cfedd","date":"2025-09-09","homeId":"d4260a64-7216-4919-8a8f-678899199df8","homeSlug":"westmoor","awayId":"71f8a5a3-7d91-4b95-9d41-3b0fbdcf1d82","awaySlug":"summit-shasta","homeScore":0,"awayScore":3,"site":"home"},
     {"contestId":"f847149c-5204-44ab-aacc-2b70461c228f","date":"2025-09-09","homeId":"de6d3780-e8f6-4a2a-93f2-b5d89499f9b0","homeSlug":"saint-francis","awayId":"e7e9de5f-0d5a-4d23-9e65-def42bf5ebbc","awaySlug":"burlingame","homeScore":3,"awayScore":0,"site":"home"},
@@ -845,7 +844,6 @@
     {"contestId":"4ffee3a0-7ae1-4b2c-9749-64f066110b5c","date":"2025-09-27","homeId":"2d8a130c-ec60-473d-941c-49fc2090cd23","homeSlug":"mt-madonna","awayId":"b22f99e1-f106-4b39-8d64-35983d4da891","awaySlug":"priory","homeScore":2,"awayScore":1,"site":"neutral"},
     {"contestId":"66243446-d654-4196-9b14-a6d28cb8b414","date":"2025-09-27","homeId":"4c310f02-1ea4-4c58-95a6-cd632c9c055b","homeSlug":"thomas-more","awayId":"2d8a130c-ec60-473d-941c-49fc2090cd23","awaySlug":"mt-madonna","homeScore":0,"awayScore":2,"site":"neutral"},
     {"contestId":"71f4eac1-68ae-499a-aec2-0a165516c75d","date":"2025-09-27","homeId":"8c56113f-9229-43a2-a56e-4f8443494857","homeSlug":"del-mar","awayId":"2d8a130c-ec60-473d-941c-49fc2090cd23","awaySlug":"mt-madonna","homeScore":2,"awayScore":0,"site":"neutral"},
-    {"contestId":"817ec1d2-7d6c-47ef-b736-0f258b87cf17","date":"2025-09-27","homeId":"2d8a130c-ec60-473d-941c-49fc2090cd23","homeSlug":"mt-madonna","awayId":"b22f99e1-f106-4b39-8d64-35983d4da891","awaySlug":"priory","homeScore":2,"awayScore":1,"site":"neutral"},
     {"contestId":"8aec4d39-79bb-404c-82a1-9686aefcbf95","date":"2025-09-27","homeId":"aede8bb3-d592-4aaf-949a-dd3f8fbe3b62","homeSlug":"san-jose","awayId":"66384f4b-72d0-4348-aefa-e9c9d0362ccf","awaySlug":"pacific-bay-christian","homeScore":0,"awayScore":2,"site":"neutral"},
     {"contestId":"93e5fe9a-8be7-4549-890e-33deecb277e3","date":"2025-09-27","homeId":"66384f4b-72d0-4348-aefa-e9c9d0362ccf","homeSlug":"pacific-bay-christian","awayId":"2d8a130c-ec60-473d-941c-49fc2090cd23","awaySlug":"mt-madonna","homeScore":2,"awayScore":0,"site":"neutral"},
     {"contestId":"a3f7dec9-d15e-46fe-a87d-27f8383ed17b","date":"2025-09-27","homeId":"aede8bb3-d592-4aaf-949a-dd3f8fbe3b62","homeSlug":"san-jose","awayId":"2d8a130c-ec60-473d-941c-49fc2090cd23","awaySlug":"mt-madonna","homeScore":2,"awayScore":0,"site":"neutral"},

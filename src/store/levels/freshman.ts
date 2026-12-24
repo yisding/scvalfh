@@ -8,8 +8,9 @@
  *
  * Freshman games are kept apart from varsity and the JV, as the JV is kept apart from varsity: nothing here feeds a
  * standings table, a record, a leader board, a rating or a postseason picture of either level, and the site keeps no
- * freshman tables. A game is listed as MaxPreps files it: none of the JV file's other sources (si.com, school sites,
- * league schedules) has the freshman level, so no merge runs. A game against MaxPreps' "Non Freshman Opponent" names
+ * freshman tables. A game is listed as MaxPreps files it, but for the rows named one by one in
+ * src/domain/levels/jv-corrections.ts (`FRESHMAN_CORRECTIONS`): none of the JV file's other sources (si.com, school
+ * sites, league schedules) has the freshman level, so no merge runs. A game against MaxPreps' "Non Freshman Opponent" names
  * that side in words (src/domain/games/cross-level.ts).
  *
  * `SCVAL_FRESHMAN` swaps in another file through node:fs (Node only; never set it on a Worker).
@@ -20,12 +21,17 @@ import { FRESHMAN_SPORT_SEASON_ID } from '../../catalog/sports/current-season';
 import { validateData } from '../../core/schema-primitives';
 import { withCrossLevelNames } from '../../domain/games/cross-level';
 import { byDateThenId } from '../../domain/games/game-order';
-import { FreshmanFileSchema, withoutUnsetOpponents, type FreshmanFile, type UnlistedGame } from '../../domain/levels/freshman-file';
+import { FreshmanFileSchema, type FreshmanFile } from '../../domain/levels/freshman-file';
+import { FRESHMAN_CORRECTIONS, applyJvCorrections, type JvCorrectionResult } from '../../domain/levels/jv-corrections';
 import type { JvTeam } from '../../domain/levels/level-file-schema';
 import { levelGames } from '../../domain/levels/level-games';
+import { rehostedSlugs } from '../../domain/levels/level-hosts';
+import { withholdImplausibleStarts, withoutUnsetGames, type UnlistedGame } from '../../domain/levels/level-rows';
 import { withholdLevelScores } from '../../domain/levels/tied-scores';
+import { withWorkingLinks } from '../../domain/links/broken-links';
 import type { Game } from '../../model/game';
 import type { ContestId, TeamSlug } from '../../model/ids';
+import { getBrokenLinks } from '../broken-links';
 import { bundledFreshman } from '../bundled/freshman';
 import { readOverride } from '../data-file';
 
@@ -38,10 +44,13 @@ function load(): FreshmanFile | null {
 }
 
 const file = load();
-const { listed, dropped } = withoutUnsetOpponents(file?.games ?? []);
+// A stream or ticket link that does not open its game is not shown (src/domain/links/broken-links.ts). It is dropped
+// from the rows as MaxPreps gives them, before the corrections.
+const corrections: JvCorrectionResult | null = file && applyJvCorrections(withWorkingLinks(file.games, getBrokenLinks()), FRESHMAN_CORRECTIONS);
+const { listed, dropped } = withoutUnsetGames(corrections?.games ?? []);
 // A level final in a sport that cannot end level (basketball) is no result: its score is withheld, as on the JV
 // pages (src/domain/levels/tied-scores.ts). MaxPreps is the freshman level's only source, so nothing fills it.
-const level = withholdLevelScores(listed, SPORT.scoring.allowsTies);
+const level = withholdLevelScores(withholdImplausibleStarts(listed).games, SPORT.scoring.allowsTies);
 const FRESHMAN = levelGames({
   games: withCrossLevelNames(level.games).sort(byDateThenId),
   teams: file?.teams ?? [],
@@ -64,9 +73,22 @@ export function getFreshmanFile(): FreshmanFile | null {
   return file;
 }
 
-/** The file's rows not listed because their opponent is a placeholder for one not set yet (FRESHMAN_PLACEHOLDER_IDS). */
+/**
+ * The file's rows not listed: those whose opponent or date is not set yet (src/domain/levels/level-rows.ts), and the
+ * second copies a correction names.
+ */
 export function getFreshmanDropped(): readonly UnlistedGame[] {
-  return dropped;
+  return [...dropped, ...(corrections?.excluded ?? [])];
+}
+
+/** What src/domain/levels/jv-corrections.ts `FRESHMAN_CORRECTIONS` changed; null in a build without the level. */
+export function getFreshmanCorrections(): JvCorrectionResult | null {
+  return corrections;
+}
+
+/** The address each game listed at the wrong school had → the one it has now (src/store/redirects/jv-games.ts). */
+export function getFreshmanRehostedSlugs(): Readonly<Record<string, string>> {
+  return rehostedSlugs(FRESHMAN.all(), FRESHMAN.slugOf, FRESHMAN_CORRECTIONS.hostFixes ?? {});
 }
 
 /** Every freshman game the site lists, oldest first. */

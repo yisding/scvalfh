@@ -48,6 +48,31 @@ describe('isAnotherFormOf', () => {
     expect(isAnotherFormOf('Luella Larochelle-Smith', 'Luella LaRochelle')).toBe(false); // the pair, not the shape
     expect(isAnotherFormOf('Gabi Basterra', 'Gabriela Basterra Ronda')).toBe(true); // 2026-12-22
     expect(isAnotherFormOf('Gabi Herrera', 'Gabriela Herrera Ronda')).toBe(false);
+    // The school and club rows of one volleyball player each (2026-12-24), either way round, and never the shape alone.
+    const joined: Array<[string, string]> = [
+      ['Emie Aiken', 'Emerson Aiken'],
+      ['Lulu Farwell', 'Lyndon Farwell'],
+      ['Jessica Zhu', 'Jiayin Zhu'],
+      ['Drea Chung', 'Andrea Chung'],
+      ['Ella Cabalu', 'Elyse Cabalu'],
+      ['Ella Schaumkel', 'Alliel Schaumkel'],
+      ['Mymy Lapuz', 'Mileena Lapuz'],
+      ['Jasi Lemoge', 'Jaslynn Lemoge'],
+      ['Ana S Garcia Cruz', 'Ana Sofia Garcia-Cruz'],
+      ['Dani Friend', 'Jordana Friend'],
+      ['Allie Lai', 'Alessandra Lai'],
+      ['Lauren Parubrub', 'Lauren Thompson-Parubrub'],
+      ['Gigi Castaillac', 'Gabrielle Castaillac'],
+      ['Gabi Tight', 'Gabriela Tight'],
+      ['Mady Reed', 'Madison Reed'],
+      ['Lillian Phung', 'Lily Phung'],
+    ];
+    for (const [school, club] of joined) {
+      expect(isAnotherFormOf(school, club), school).toBe(true);
+      expect(isAnotherFormOf(club, school), club).toBe(true);
+    }
+    expect(isAnotherFormOf('Jessica Chung', 'Jiayin Chung')).toBe(false);
+    expect(isAnotherFormOf('Lauren Tight', 'Lauren Thompson-Tight')).toBe(false);
     expect(isAnotherFormOf('Della Daniels', 'Della Smith-Rienecker')).toBe(false);
     expect(isAnotherFormOf('Catie Hubbard', 'Catherine Hubbard')).toBe(true); // a short form (src/domain/names/nicknames.ts)
     expect(isAnotherFormOf('Rosa Ana-Lopez', 'Ana Lopez')).toBe(false);

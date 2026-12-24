@@ -292,7 +292,7 @@ describe('the SCVAL girls soccer official schedule', () => {
 });
 
 describe('the soccer fixture ledger', () => {
-  it('is this build’s ledger, and every fixture is a cited neutral site whose host MaxPreps lists', async () => {
+  it('is this build’s ledger, and every fixture is a cited neutral site or host', async () => {
     // Importing the ledger asserts it (src/domain/corrections/ledger.ts assertLedger), against the soccer registry.
     const ledger = await import('../../../src/domain/corrections/ledger');
     const { SOCCER_LEDGER } = await import('../../../src/domain/corrections/soccer');
@@ -300,8 +300,20 @@ describe('the soccer fixture ledger', () => {
     expect(() => ledger.assertLedger(SOCCER_LEDGER)).not.toThrow();
     for (const f of SOCCER_LEDGER.fixtures) {
       const id = f.sources.maxpreps!;
-      expect(ledger.LEDGER_VIEW.hosts[id], ledger.fixtureKey(f)).toEqual({ home: f.home, neutral: true, source: f.neutral!.source, url: f.neutral!.url });
-      expect(f.neutral!.url, ledger.fixtureKey(f)).toContain(`?c=${id}`);
+      const view = ledger.LEDGER_VIEW.hosts[id];
+      if (f.host) expect(view, ledger.fixtureKey(f)).toEqual({ home: f.home, source: f.host.source, url: f.host.url });
+      else expect(view, ledger.fixtureKey(f)).toEqual({ home: f.home, neutral: true, source: f.neutral!.source, url: f.neutral!.url });
+      // MaxPreps' page of that very game, but for a host the NFHS Network's own channel names.
+      if (f.host?.source.startsWith('The NFHS Network has the game on')) expect(view.url).toMatch(/^https:\/\/www\.nfhsnetwork\.com\/events\//);
+      else expect(view.url, ledger.fixtureKey(f)).toContain(`?c=${id}`);
     }
+  });
+
+  it('has two games at the school MaxPreps lists as the visitor, one of them outside the registry', async () => {
+    const { LEDGER_VIEW } = await import('../../../src/domain/corrections/ledger');
+    const { getTeamBySlug } = await import('../../../src/catalog/teams/teams');
+    expect(LEDGER_VIEW.byContest.get('4891ad26-7142-47e7-85f3-63bb07fae636')).toMatchObject({ dateKey: '2027-02-09', home: 'independence', away: 'prospect' });
+    expect(LEDGER_VIEW.byContest.get('85f1dfce-2e85-437a-9714-19cd0c9af55a')).toMatchObject({ dateKey: '2026-12-11', home: 'newark-memorial', away: 'menlo-atherton' });
+    expect(getTeamBySlug('newark-memorial')).toBeUndefined();
   });
 });

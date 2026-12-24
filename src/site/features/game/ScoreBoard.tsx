@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
-import { CROSS_LEVEL_SUB, crossLevelOpponentOf } from '../../../domain/games/cross-level';
+import { crossLevelOpponentOf, crossLevelSub } from '../../../domain/games/cross-level';
 import { longDate, timeOfDayPT } from '../../../core/dates';
-import { gameAddress } from '../../../store/season/venue';
+import { gameAddress, offCampusPlace } from '../../../store/season/venue';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { Game } from '../../../model/game';
 
@@ -43,29 +43,31 @@ export interface ScoreBoardProps {
   away?: ScoreBoardSideMeta;
 }
 
+/**
+ * The line under a side outside the registry. MaxPreps' cross-level placeholder (src/domain/games/cross-level.ts) is
+ * not a school this site does not follow: it is no school, and gets its own line.
+ */
+function outsideLine(game: Game, teamId: string | null): string {
+  return crossLevelOpponentOf(teamId) ? crossLevelSub(game) : NON_MEMBER_NOTE;
+}
+
 function BoardSide({
   side,
-  teamId,
+  outside,
   which,
   meta,
   decided,
   showScore,
 }: {
   side: SideView;
-  /**
-   * The side's MaxPreps id: a cross-level placeholder (src/domain/games/cross-level.ts) gets its own line, not the
-   * non-member note.
-   */
-  teamId: string | null;
+  /** The line under the side's name when it is outside the registry (outsideLine). */
+  outside: string;
   which: 'away' | 'home';
   meta: ScoreBoardSideMeta | undefined;
   decided: boolean;
   showScore: boolean;
 }) {
   const team = side.slug ? getTeamBySlug(side.slug) : undefined;
-  // MaxPreps' cross-level placeholder (src/domain/games/cross-level.ts) is not a school this site does not follow: it
-  // is no school.
-  const outside = crossLevelOpponentOf(teamId) ? CROSS_LEVEL_SUB : NON_MEMBER_NOTE;
   const sub = meta?.sub ?? (team ? null : outside);
   const won = decided ? wonAttr(side) : undefined;
   const lost = decided ? lostAttr(side) : undefined;
@@ -141,8 +143,8 @@ export function ScoreBoard({ game, home, away }: ScoreBoardProps) {
           {display.sourceMark !== null ? ` ${sourceMarkWords(display.sourceMark)}.` : ''}{' '}
         </span>
         {/* Away before home, the same order as every list on the site. */}
-        <BoardSide side={display.away} teamId={game.away.teamId} which="away" meta={away} decided={decided} showScore={showScore} />{' '}
-        <BoardSide side={display.home} teamId={game.home.teamId} which="home" meta={home} decided={decided} showScore={showScore} />
+        <BoardSide side={display.away} outside={outsideLine(game, game.away.teamId)} which="away" meta={away} decided={decided} showScore={showScore} />{' '}
+        <BoardSide side={display.home} outside={outsideLine(game, game.home.teamId)} which="home" meta={home} decided={decided} showScore={showScore} />
       </h1>
     </div>
   );
@@ -170,10 +172,12 @@ export function GameFacts({ game, stamp, dayHref, omitStatusNote = false }: Game
   const display = describeGame(game);
   // A game still to play has its start time as the board's status line; it is not said again here.
   const timeAbove = statusLabelIsTime(game, display.statusLabel);
-  // Where: the venue's own name when a source gave one; else the league final's fixed site; else the host's school.
-  // The street address and Directions are in Details.
+  // Where: the venue's own name when a source gave one; else the league final's fixed site; else, for a game its host
+  // plays off campus, the school or the place it is at, and nothing where nobody says; else the host's school. The
+  // street address and Directions are in Details.
   const at = gameAddress(game);
-  const host = game.home.slug ? getTeamBySlug(game.home.slug) : undefined;
+  const elsewhere = offCampusPlace(game);
+  const host = elsewhere ? elsewhere.school : game.home.slug ? getTeamBySlug(game.home.slug) : undefined;
   const where = game.venue.name
     ? game.venue.name
     : at?.source === 'final-site' && at.school
@@ -182,14 +186,18 @@ export function GameFacts({ game, stamp, dayHref, omitStatusNote = false }: Game
         ? 'Neutral site'
         : crossLevelOpponentOf(game.home.teamId)
           ? // MaxPreps' cross-level placeholder hosts (src/domain/games/cross-level.ts): it is no school, so it has no
-            // campus.
-            'Away; MaxPreps does not name the host'
+            // campus. One that a correction put there is a team of the school MaxPreps names.
+            game.provenance.levelCorrection
+            ? `at ${game.provenance.levelCorrection.maxprepsName}`
+            : 'Away; MaxPreps does not name the host'
         : host
           ? // A school named for its city (Salinas, in Salinas) says the place once.
             host.name.includes(host.city)
             ? `at ${host.name}`
             : `at ${host.name}, ${host.city}`
-          : `at ${game.home.name}`;
+          : elsewhere
+            ? elsewhere.place && `at ${elsewhere.place}`
+            : `at ${game.home.name}`;
   return (
     <ul className="sx-metalist">
       <li>
@@ -200,7 +208,7 @@ export function GameFacts({ game, stamp, dayHref, omitStatusNote = false }: Game
         </Link>
         {timeAbove ? '' : game.isTimeTba ? ', time TBA' : `, ${timeOfDayPT(game.dateLocal)}`}
       </li>
-      <li>{where}</li>
+      {where ? <li>{where}</li> : null}
       {display.note && !omitStatusNote ? <li>{display.note}</li> : null}
       {/* The legend for the status line's † (a footnote mark is never left unexplained). */}
       {display.sourceMark !== null ? <li>&dagger; {sourceMarkWords(display.sourceMark)}</li> : null}

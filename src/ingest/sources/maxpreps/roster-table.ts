@@ -45,13 +45,15 @@ const cell = (s: string): string | null => {
  * digit in it (the table's own "-" for a blank one; ".", "#" and "-!" on Mills boys basketball JV, 2026-11) and a
  * spelled-out n/a ("n/a" and "na" on Lincoln boys basketball, "N/A" on Santa Cruz's JV, 2026-11), which the team page
  * would otherwise announce as "Number n/a". Applied to both sides of the table cross-check alike, so it still compares
- * what the coach typed. Every real number stays as typed: "00", "21/88", "#12", "GK", "Sub".
+ * what the coach typed. A number of three digits or more is none either: no shirt in these sports has one ("252" on
+ * Monta Vista volleyball; "100" to "102" on Mission girls soccer, three players entered the same day, 2026-12).
+ * Every real number stays as typed: "00", "21/88", "#12", "GK", "Sub".
  */
 export function jerseyOf(v: string | null): string | null {
   if (v === null) return null;
   // "Unknown", which MaxPreps' five-character jersey field keeps as "Unkno" (Priory boys basketball's stat-entry
   // "Player #Unknown", 2026-12-12), is no number either.
-  return !/[\p{L}\p{N}]/u.test(v) || /^n\s*\.?\s*\/?\s*a\s*\.?$/i.test(v) || /^unkno(wn?)?$/i.test(v.trim()) ? null : v;
+  return !/[\p{L}\p{N}]/u.test(v) || /^n\s*\.?\s*\/?\s*a\s*\.?$/i.test(v) || /^unkno(wn?)?$/i.test(v.trim()) || /^\d{3,}$/.test(v.trim()) ? null : v;
 }
 
 /**

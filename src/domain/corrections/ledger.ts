@@ -12,6 +12,7 @@
  * tests/domain/corrections/ledger.test.ts.
  */
 
+import { isCrossLevelGame } from '../games/cross-level';
 import { sideSlug } from '../games/game-slug';
 import { DATA_QUALITY } from '../../catalog/leagues/config/data-quality';
 import { findDivision, getSection, leagueOfDivision } from '../../catalog/leagues/leagues';
@@ -25,11 +26,14 @@ import { LEDGER, duplicateContests } from './sport-ledger';
 
 export { EMPTY_LEDGER, LEDGER } from './sport-ledger';
 
-/** A fixture's day where its MaxPreps contest is dated otherwise, and the citation. */
-export interface DateCorrection { dateKey: string; source: string }
 /**
- * A fixture's host where its MaxPreps contest lists the other school, and the citation; with `neutral`, the game
- * was played at neither school and `home` is the side MaxPreps lists as host.
+ * A fixture's day, and its start ('HH:MM', Pacific) where one is cited, where its MaxPreps contest has others, and the
+ * citation.
+ */
+export interface DateCorrection { dateKey: string; time?: string; from?: string; source: string }
+/**
+ * A fixture's host where its MaxPreps contest lists the other school or a neutral site, and the citation; with
+ * `neutral`, the game was played at neither school and `home` is the side MaxPreps lists as host.
  */
 export interface HostCorrection extends FixtureCitation { home: TeamSlug; neutral?: true }
 /** The day and host of a fixture linked to a league fixture that the league's document dates or places otherwise. */
@@ -54,9 +58,12 @@ export interface LedgerView {
   /**
    * MaxPreps contests that are not games, or are a fixture's duplicate rows: dropped.
    * Pipeline: src/ingest/claims/sources/maxpreps-claims.ts matchMaxpreps (applyExclusions, through exclusionsOf).
-   * Default: EXCLUSIONS below, for a stored file (src/domain/snapshot/migrations/recorded-results.ts).
+   * Default: EXCLUSIONS below, for a stored file (src/domain/snapshot/migrations/recorded-results.ts). Also
+   * src/domain/players/duplicate-games.ts, which takes a rejected contest's box score off the season's stats.
    */
   rejected: Readonly<Record<ContestId, string>>;
+  /** MaxPreps contests dropped while a side of them is a stand-in for a team (`rejectionOf`). Read where `rejected` is, but for the players' stats. */
+  standIns: Readonly<Record<ContestId, string>>;
   /**
    * The contest a fixture keeps, by each of its duplicate rows (which `rejected` drops).
    * Not the pipeline's. src/domain/snapshot/migrations/recorded-results.ts gives the kept game a dropped row's
@@ -65,14 +72,14 @@ export interface LedgerView {
    */
   duplicates: Readonly<Record<ContestId, ContestId>>;
   /**
-   * The day of a fixture whose MaxPreps contest is dated otherwise, by contest.
+   * The day of a fixture whose MaxPreps contest is dated otherwise, or the start of one it gives another, by contest.
    * Pipeline: src/ingest/claims/resolve.ts resolveMaxprepsClaim (applyDateCorrection).
    * Default: src/ingest/sources/maxpreps/games.ts normalizeGames (the JV script and tests), and a stored file.
    */
   dates: DateCorrections;
   /**
-   * The host of a fixture whose MaxPreps contest lists the other school, or a neutral site where it lists either, by
-   * contest.
+   * The host of a fixture whose MaxPreps contest lists the other school or a neutral site, or a neutral site where it
+   * lists either school, by contest.
    * Pipeline: src/ingest/claims/resolve.ts resolveMaxprepsClaim (applyHostCorrection).
    * Default: ./host-correction.ts, for normalizeGames and a stored file.
    */
@@ -117,7 +124,7 @@ export function ledgerView(ledger: FixtureLedger): LedgerView {
     const id = f.sources.maxpreps;
     if (id !== undefined) {
       byContest.set(id, f);
-      if (f.date) dates[id] = { dateKey: f.dateKey, source: f.date.source };
+      if (f.date) dates[id] = { dateKey: f.dateKey, ...(f.date.time !== undefined ? { time: f.date.time } : {}), ...(f.date.from !== undefined ? { from: f.date.from } : {}), source: f.date.source };
       if (f.host) hosts[id] = { home: f.home, source: f.host.source, url: f.host.url };
       if (f.neutral) hosts[id] = { home: f.home, neutral: true, source: f.neutral.source, url: f.neutral.url };
       if (f.result) results[id] = f.result;
@@ -126,11 +133,12 @@ export function ledgerView(ledger: FixtureLedger): LedgerView {
     if (f.listing) listed.push({ dateKey: f.dateKey, home: f.home, away: f.away, ...f.listing, ...(f.sources.official !== undefined ? { official: f.sources.official } : {}) });
     if (f.sources.official !== undefined && f.date) moves[f.sources.official] = { dateKey: f.dateKey, home: f.home, source: f.date.source };
   }
-  return { byContest, rejected, duplicates: duplicateContests(ledger), dates, hosts, results, listed, moves };
+  return { byContest, rejected, standIns: ledger.standIns ?? {}, duplicates: duplicateContests(ledger), dates, hosts, results, listed, moves };
 }
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const CLOCK_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const OFFICIAL_FIXTURE_RE = /^([a-z0-9-]+):(\d{4}-\d{2}-\d{2}):([a-z0-9-]+)@([a-z0-9-]+)$/;
 
 /** A league fixture's id (`division:date:away@home`) read apart, or null for anything else. */
@@ -145,9 +153,9 @@ const isCitation = (s: string): boolean => s.trim() !== '' && !/\.$/.test(s.trim
 /**
  * Throws `src/domain/corrections: <message>` on the first entry of `ledger` that could not be a game of this sport's
  * registry: a fixture whose sides are not two registry teams or whose day is no date of a season; a contest,
- * league fixture or (day, pair) named twice; a fact with no citation; a result that names other teams than the
- * fixture's, or a tally that follows no level score. What a fixture's linked contest actually holds is
- * `ledgerProblems`' check, which needs the games.
+ * league fixture or (day, pair) named twice; a fact with no citation; a start that is no time of day; a result that
+ * names other teams than the fixture's, a tally that follows no level score, or a forfeit its own side does not lose.
+ * What a fixture's linked contest actually holds is `ledgerProblems`' check, which needs the games.
  */
 export function assertLedger(ledger: FixtureLedger): void {
   const fail = (m: string): never => {
@@ -159,9 +167,11 @@ export function assertLedger(ledger: FixtureLedger): void {
     if (contests.has(id)) fail(`${what}: contest ${id} is named twice in the ledger`);
     contests.add(id);
   };
-  for (const [id, why] of Object.entries(ledger.rejected)) {
-    claim(id, 'rejected');
-    if (!why.trim()) fail(`rejected ${id}: needs a reason`);
+  for (const [what, rows] of [['rejected', ledger.rejected], ['standIns', ledger.standIns ?? {}]] as const) {
+    for (const [id, why] of Object.entries(rows)) {
+      claim(id, what);
+      if (!why.trim()) fail(`${what} ${id}: needs a reason`);
+    }
   }
   const keys = new Set<string>();
   const officials = new Set<string>();
@@ -171,11 +181,12 @@ export function assertLedger(ledger: FixtureLedger): void {
     if (keys.has(pair)) fail(`${key}: the pair has two fixtures on ${f.dateKey}`);
     keys.add(pair);
     if (f.home === f.away) fail(`${key}: a fixture has two sides`);
-    // A neutral site changes nothing of either side, so one of its sides may be a school outside the registry, named
-    // as the game's slug names it (src/domain/games/game-slug.ts sideSlug).
+    // Where a game was played is told by its sides' names, so one side of a fixture that cites it may be a school
+    // outside the registry, named as the game's slug names it (src/domain/games/game-slug.ts sideSlug).
     const outside = [f.home, f.away].filter((slug) => !getTeamBySlug(slug));
-    for (const slug of outside.slice(f.neutral ? 1 : 0)) fail(`${key}: ${slug} is not a team of the registry`);
-    if (outside.length === 1 && f.neutral && !SLUG_RE.test(outside[0])) fail(`${key}: ${outside[0]} is not a slug`);
+    const citesSite = f.neutral !== undefined || f.host !== undefined;
+    for (const slug of outside.slice(citesSite ? 1 : 0)) fail(`${key}: ${slug} is not a team of the registry`);
+    if (outside.length === 1 && citesSite && !SLUG_RE.test(outside[0])) fail(`${key}: ${outside[0]} is not a slug`);
     if (!isCalendarDate(f.dateKey)) fail(`${key}: dateKey ${f.dateKey} is not a valid YYYY-MM-DD date`);
     else if (!SECTIONS.some((s) => f.dateKey >= s.seasonWindow.start && f.dateKey <= s.seasonWindow.end)) {
       fail(`${key}: ${f.dateKey} is outside every section's season window`);
@@ -190,6 +201,9 @@ export function assertLedger(ledger: FixtureLedger): void {
     if (maxprepsDuplicates && maxpreps === undefined) fail(`${key}: duplicate rows are duplicates of a MaxPreps contest`);
     if (f.date && !f.date.source.trim()) fail(`${key}: the date needs a source`);
     if (f.date && maxpreps === undefined && official === undefined) fail(`${key}: a date is cited against a linked source's`);
+    if (f.date?.time !== undefined && !CLOCK_RE.test(f.date.time)) fail(`${key}: the start ${f.date.time} is not HH:MM`);
+    if (f.date?.time !== undefined && maxpreps === undefined) fail(`${key}: a start is cited against a MaxPreps contest's`);
+    if (f.date?.from !== undefined && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(f.date.from)) fail(`${key}: from ${f.date.from} is not YYYY-MM-DDTHH:MM`);
     if (f.host && !isCitation(f.host.source)) fail(`${key}: the host needs a source, one sentence without a final period`);
     if (f.host && maxpreps === undefined) fail(`${key}: a host is cited against a MaxPreps contest's`);
     if (f.neutral && !isCitation(f.neutral.source)) fail(`${key}: the neutral site needs a source, one sentence without a final period`);
@@ -234,6 +248,7 @@ export function assertLedger(ledger: FixtureLedger): void {
       if (!c.winner) fail(`${key}: a result with no goals names the winner`);
       if (c.winner !== f.home && c.winner !== f.away) fail(`${key}: the winner ${c.winner} is neither side of the fixture`);
       if (c.shootout !== null || c.shootoutWinner || c.otPeriods !== 0) fail(`${key}: a result with no goals records no overtime or tiebreak`);
+      if (c.forfeitBy) fail(`${key}: a forfeit is recorded with its nominal score`);
       continue;
     }
     if (c.winner) fail(`${key}: a winner is named only where no goals are given`);
@@ -248,6 +263,12 @@ export function assertLedger(ledger: FixtureLedger): void {
       if (tally[0] === tally[1]) fail(`${key}: a shootout tally has a winner`);
       if (c.goals[slugs[0]] !== c.goals[slugs[1]]) fail(`${key}: a shootout follows a level score`);
     }
+    if (c.forfeitBy) {
+      const winner = c.forfeitBy === f.home ? f.away : f.home;
+      if (c.forfeitBy !== f.home && c.forfeitBy !== f.away) fail(`${key}: ${c.forfeitBy} is neither side of the fixture`);
+      if (!(c.goals[c.forfeitBy] < c.goals[winner])) fail(`${key}: the team that forfeits loses`);
+      if (c.otPeriods !== 0 || c.shootout !== null || c.shootoutWinner) fail(`${key}: a forfeit has no overtime or tiebreak`);
+    }
   }
 }
 
@@ -257,10 +278,18 @@ assertLedger(LEDGER);
 export const LEDGER_VIEW: LedgerView = ledgerView(LEDGER);
 
 /**
- * Every contest the pipeline drops on sight: a ghost team's (DATA_QUALITY) and the ledger's rejected and duplicate
- * rows.
+ * Every contest the pipeline drops on sight: a ghost team's (DATA_QUALITY), the ledger's rejected and duplicate rows,
+ * and its stand-ins.
  */
-export const EXCLUSIONS = { ghostTeamIds: DATA_QUALITY.ghostTeamIds, rejected: LEDGER_VIEW.rejected };
+export const EXCLUSIONS = { ghostTeamIds: DATA_QUALITY.ghostTeamIds, rejected: LEDGER_VIEW.rejected, standIns: LEDGER_VIEW.standIns };
+
+/** Why the ledger drops `game`, or undefined: it is a rejected or duplicate row, or a stand-in with a side not named yet. */
+export function rejectionOf(
+  game: Pick<Game, 'contestId' | 'home' | 'away'>,
+  ex: Pick<LedgerView, 'rejected'> & Partial<Pick<LedgerView, 'standIns'>> = EXCLUSIONS,
+): string | undefined {
+  return ex.rejected[game.contestId] ?? (isCrossLevelGame(game) ? ex.standIns?.[game.contestId] : undefined);
+}
 
 /**
  * The fixtures whose linked MaxPreps contest, among `games` as published (after the ledger's date and host are
@@ -282,7 +311,7 @@ export function ledgerProblems(games: readonly Game[], view: Pick<LedgerView, 'b
     }
     if (g.dateKey !== f.dateKey) out.push(`fixture ${key}: contest ${g.contestId} is dated ${g.dateKey}, and the fixture cites no source for its own day`);
     if (f.neutral && g.site !== 'neutral') out.push(`fixture ${key}: contest ${g.contestId} is at ${g.home.name}, and the fixture cites a neutral site`);
-    else if (g.site === 'home' && g.home.slug !== f.home) out.push(`fixture ${key}: contest ${g.contestId} is at ${g.home.name}, and the fixture cites no source for its own host`);
+    else if (g.site === 'home' && sides[0] !== f.home) out.push(`fixture ${key}: contest ${g.contestId} is at ${g.home.name}, and the fixture cites no source for its own host`);
   }
   return out;
 }

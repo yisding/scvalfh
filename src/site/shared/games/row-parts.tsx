@@ -2,6 +2,7 @@ import { SPORT_TIEBREAK_TAG } from '../../../catalog/sports/deciders';
 import { monthDay } from '../../../core/dates';
 import { TEAMS, getTeamBySlug } from '../../../catalog/teams/teams';
 import type { Game } from '../../../model/game';
+import { offCampusPlace } from '../../../store/season/venue';
 
 import GhostMonogram from '../../ui/GhostMonogram';
 import { SourceMark, statusCase } from './StatusLabel';
@@ -69,10 +70,17 @@ export function rowState(display: Pick<GameDisplay, 'kind'>): RowState {
  * Where a game still to play is: `at Los Altos`. The host is the home side unless the site is
  * neutral; a venue name from the game's own page, or a MaxPreps location note written as a place
  * (`@ Saint Francis`), wins over it. (`venue.text` is otherwise a NOTE field, "Senior Night",
- * "White Uniforms", and is never printed as a place.) null for a neutral site nobody named.
+ * "White Uniforms", and is never printed as a place.) A game its host plays off campus is at the school
+ * or the place src/store/season/venue.ts `offCampusPlace` names. null for a neutral site nobody named,
+ * and for an off-campus game nobody places.
  */
-export function venueWords(game: Pick<Game, 'venue' | 'site'>, display: Pick<GameDisplay, 'kind' | 'home'>): string | null {
+export function venueWords(game: Game, display: Pick<GameDisplay, 'kind' | 'home'>): string | null {
   if (display.kind !== 'scheduled') return null;
+  const elsewhere = offCampusPlace(game);
+  if (elsewhere) {
+    const at = elsewhere.school?.shortName ?? elsewhere.place;
+    return at === null ? null : `at ${at}`;
+  }
   const noted = game.venue.text?.startsWith('@ ') ? game.venue.text.slice(2).trim() : '';
   const named = game.venue.name ?? (noted || null);
   if (named) return `at ${named}`;

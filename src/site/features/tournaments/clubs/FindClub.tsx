@@ -9,22 +9,21 @@ import type { NationalIndexView } from './national-index-view';
 /**
  * Find a club on /national-clubs by its name, its town or a short name its teams play under (DESIGN §74.3). It hides the
  * rows of the page's own list that do not match (`[data-club-row]`, whose attribute holds the words its text lacks) and
- * the states left with none (`[data-club-group]`), so results stay ordinary links in their order; a club of /clubs with no
- * team at these tournaments (`elsewhere`) is listed under the box, to its page there. It starts from the
- * address's `?q=`, which the team search on /teams links to. No network and no URL writes; without JavaScript the page is
- * the whole list and the box is not shown.
+ * the states left with none (`[data-club-group]`), so results stay ordinary links in their order; a California club, whose
+ * list is /clubs (§75.3), is listed under the box. It starts from the address's `?q=`, which the team search on /teams
+ * links to. No network and no URL writes; without JavaScript the page is the whole list and the box is not shown.
  */
 const never = () => () => {};
 const urlQuery = () => new URLSearchParams(window.location.search).get('q')?.trim() ?? '';
 const noQuery = () => '';
 
-export function FindClub({ elsewhere }: { elsewhere: NationalIndexView['elsewhere'] }) {
+export function FindClub({ california }: { california: NationalIndexView['california'] }) {
   const id = useId();
   const fromUrl = useSyncExternalStore(never, urlQuery, noQuery);
   const [typed, setTyped] = useState<string | null>(null);
   const [found, setFound] = useState<number | null>(null);
   const query = typed ?? fromUrl;
-  const others = query.trim() === '' ? [] : elsewhere.filter((c) => findsClub(clubWords(`${c.name} ${c.town ?? ''}`), query));
+  const others = query.trim() === '' ? [] : california.filter((c) => findsClub(`${clubWords(`${c.name} ${c.town ?? ''} California`)} ${c.find}`, query));
   const total = found === null ? null : found + others.length;
 
   // Hiding server-rendered rows is DOM work outside React's tree: an effect's job.
@@ -72,7 +71,7 @@ export function FindClub({ elsewhere }: { elsewhere: NationalIndexView['elsewher
               <Link href={c.href} prefetch={false} className="inline-flex min-h-6 items-center font-semibold">
                 {c.name}
               </Link>{' '}
-              <span className="text-cell text-ink-2">{[c.town, 'no team at these tournaments'].filter(Boolean).join(' · ')}</span>
+              <span className="text-cell text-ink-2">{c.town ?? 'California'}</span>
             </li>
           ))}
         </ul>

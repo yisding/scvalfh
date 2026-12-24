@@ -19,9 +19,11 @@
  *   the California Department of Education's school directory entry (1100 Rogge Rd, Salinas 93906).
  * - The VAL's eleven middle schools: read on 2026-11-21 from the map links of valleyal.org's girls soccer schedule
  *   pages; each school's home field and gym link the same street address.
+ * - A corrected address (or city) names its source on its row: the California Department of Education's school
+ *   directory or the school's own site.
  *
  * An address is where the school is, not necessarily the field a game is played on: a page that shows it as a
- * game's address says it is the host school's.
+ * game's address says which school's it is.
  */
 
 import type { SectionId, TeamId, TeamSlug } from '../../model/ids';

@@ -16,6 +16,7 @@
  */
 
 import { bundledJv } from '../bundled/jv';
+import { getBrokenLinks } from '../broken-links';
 import { getOfficialFixtures } from '../season/games';
 import { getSnapshot } from '../season/snapshot';
 import { readOverride } from '../data-file';
@@ -23,10 +24,14 @@ import { validateData } from '../../core/schema-primitives';
 import { localDateKey } from '../../core/dates';
 import { withCrossLevelNames } from '../../domain/games/cross-level';
 import { LEDGER_VIEW } from '../../domain/corrections/ledger';
-import { JV_CORRECTIONS, applyJvCorrections, type JvCorrectionResult } from '../../domain/levels/jv-corrections';
+import { JV_CORRECTIONS, applyJvCorrections, applyNotJvSides, type JvCorrectionResult, type JvNotJvResult } from '../../domain/levels/jv-corrections';
 import { jvCopiedScoreNote, restoreCommonScores, withholdCopiedScores, type JvCopiedScore } from '../../domain/levels/jv-copied-scores';
 import { levelGames } from '../../domain/levels/level-games';
+import { rehostedSlugs } from '../../domain/levels/level-hosts';
+import { jvLineNamer } from '../../domain/levels/jv-box-names';
+import { copySlugs, withholdImplausibleStarts, withoutPlaceholderCopies, withoutUnsetGames, type UnlistedGame } from '../../domain/levels/level-rows';
 import { withholdLevelScores, type LevelScore } from '../../domain/levels/tied-scores';
+import { withWorkingLinks } from '../../domain/links/broken-links';
 import { mergeJv, type JvMergeResult } from '../../domain/levels/jv-merge';
 import { jvSlotsOf, mergeJvOfficial, type JvOfficialMergeResult, type JvSlot } from '../../domain/levels/jv-official';
 import { mergeJvAdded, type JvAddedMergeResult } from '../../domain/levels/jv-added';
@@ -40,25 +45,41 @@ import {
   type JvClassification,
   type JvDivisionTable,
 } from '../../domain/levels/jv-standings';
+import { withJvBoxScoreFixes } from '../../domain/players/box-score-fixes';
 import type { BoxScore } from '../../domain/players/player-stats-schema';
 import { boxEvidenceFrom } from '../../domain/results/box-evidence';
 import type { GameStatsEntry } from '../players/player-stats';
+import { getEnrichedTeamRoster, getJvSquad } from '../players/rosters';
 import { SPORT } from '../../catalog/sports/current';
 import type { ContestId, DivisionId, LeagueId, TeamSlug } from '../../model/ids';
 import type { Game } from '../../model/game';
 
+/** `<slug>|<contest id>` of each box score that was another game's and is left out (src/domain/players/box-score-fixes.ts). */
+const MISFILED = new Set<string>();
+
 function load(): JvFile {
-  return validateData('jv', JvFileSchema, readOverride('src/store/levels/jv.ts', 'SCVAL_JV', bundledJv));
+  const read = validateData('jv', JvFileSchema, readOverride('src/store/levels/jv.ts', 'SCVAL_JV', bundledJv));
+  const teams = read.teams.map((t) => {
+    const { team, misfiled } = withJvBoxScoreFixes(t);
+    for (const contestId of misfiled) MISFILED.add(`${t.slug}|${contestId}`);
+    return team;
+  });
+  return { ...read, teams };
 }
 
 // ---------------------------------------------------------------- the merge, source by source
 
 const file = load();
-const corrections: JvCorrectionResult = applyJvCorrections(file.games);
+// A stream or ticket link that does not open its game is not shown (src/domain/links/broken-links.ts).
+const corrections: JvCorrectionResult = applyJvCorrections(withWorkingLinks(file.games, getBrokenLinks()));
+// A row with no opponent or no date yet is no game, and a start no school game has is not shown
+// (src/domain/levels/level-rows.ts).
+const { listed, dropped: unset } = withoutUnsetGames(corrections.games);
+const starts = withholdImplausibleStarts(listed);
 // A MaxPreps JV final level on the scoreboard in a sport that cannot end level (basketball, volleyball) loses its
 // score here, as a copied score does below, so the sources merged after fill it where they have the game
 // (src/domain/levels/tied-scores.ts).
-const level = withholdLevelScores(corrections.games, SPORT.scoring.allowsTies);
+const level = withholdLevelScores(starts.games, SPORT.scoring.allowsTies);
 // A MaxPreps JV final scored exactly like the same day's varsity game loses its score here, unless the JV team's own
 // box score adds up to it, so the sources merged below fill it where they have the game
 // (src/domain/levels/jv-copied-scores.ts).
@@ -73,6 +94,7 @@ const merged: JvMergeResult = mergeJv({
   today: localDateKey(file.fetchedAt),
   fetchedAt: file.fetchedAt,
   scoring: SPORT.scoring,
+  excluded: JV_CORRECTIONS.excludedSbliveGameIds,
 });
 const schoolSites: JvSchoolSiteMergeResult = mergeJvSchoolSites({
   games: merged.games,
@@ -81,11 +103,14 @@ const schoolSites: JvSchoolSiteMergeResult = mergeJvSchoolSites({
 });
 // No source below brings a score: a withheld one that many JV games end with is MaxPreps' again.
 const scored: Game[] = restoreCommonScores(schoolSites.games, copied.withheld);
+// A game a school's other team played is no longer its JV's, once the merges above have matched it by school and before
+// the league's schedule claims a game for the school (src/domain/levels/jv-corrections.ts).
+const notJv: JvNotJvResult = applyNotJvSides(scored);
 const SCHOOL_SITE_DIFFERS = new Map(schoolSites.differs.map((d) => [d.contestId, d.note]));
 // The league's own JV schedule, where its document has one: lists a JV game no source has yet (src/domain/levels/jv-official.ts).
 const JV_SLOTS: readonly JvSlot[] = jvSlotsOf(getSnapshot().games, getOfficialFixtures());
 const official: JvOfficialMergeResult = mergeJvOfficial({
-  games: scored,
+  games: notJv.games,
   slots: JV_SLOTS,
   fetchedAt: file.fetchedAt,
 });
@@ -96,15 +121,18 @@ const reported: JvAddedMergeResult = mergeJvAdded({
   today: localDateKey(file.fetchedAt),
   fetchedAt: file.fetchedAt,
 });
+// A game listed against "Non JV Opponent" and against the opponent's name is one game: every named row is in by now
+// (src/domain/levels/level-rows.ts).
+const copies = withoutPlaceholderCopies(reported.games);
 const classes: ReadonlyMap<ContestId, JvClassification> = classifyJvGames(
-  reported.games,
+  copies.listed,
   getSnapshot().games,
   getOfficialFixtures(),
   JV_CORRECTIONS.leagueGames,
   { claims: official.claims, divisions: new Set(JV_SLOTS.map((s) => s.division)) },
 );
 // A game against MaxPreps' "Non JV Opponent" names that side in words (src/domain/games/cross-level.ts), before its slug is made.
-const games: Game[] = withCrossLevelNames(withJvClassification(reported.games, classes));
+const games: Game[] = withCrossLevelNames(withJvClassification(copies.listed, classes));
 /** The divisions whose schedule schedules the JV round: a bundle carries a JV slot on every fixture or on none. */
 const JV_SCHEDULED_DIVISIONS: ReadonlySet<DivisionId> = new Set(JV_SLOTS.map((s) => s.division));
 const tables: JvDivisionTable[] = computeJvStandings(games, classes, localDateKey(file.fetchedAt), JV_SCHEDULED_DIVISIONS);
@@ -132,9 +160,24 @@ export function isJvScheduledDivision(division: DivisionId): boolean {
   return JV_SCHEDULED_DIVISIONS.has(division);
 }
 
-/** MaxPreps JV rows left out or re-pointed by src/domain/levels/jv-corrections.ts, before the merge. */
+/** MaxPreps JV rows left out, re-pointed or given another host by src/domain/levels/jv-corrections.ts, before the merge. */
 export function getJvCorrections(): JvCorrectionResult {
   return corrections;
+}
+
+/** Games whose side is not the JV team of the school MaxPreps names (src/domain/levels/jv-corrections.ts), after the merges. */
+export function getJvNotJvSides(): JvNotJvResult {
+  return notJv;
+}
+
+/** The rows not listed by rule, not by a correction (src/domain/levels/level-rows.ts): no opponent or date yet, and second copies. */
+export function getJvUnlisted(): { unset: readonly UnlistedGame[]; copies: ReadonlyArray<UnlistedGame & { copyOf: ContestId }> } {
+  return { unset, copies: copies.dropped };
+}
+
+/** MaxPreps' start (HH:MM) of each game whose start no school game has, which the pages show as not known. */
+export function getJvWithheldStarts(): ReadonlyMap<ContestId, string> {
+  return starts.withheld;
 }
 
 /** What the school athletics sites (src/domain/levels/jv-school-sites.ts) filled, added and disagreed with, after the si.com merge. */
@@ -171,14 +214,40 @@ export function getJvLevelScoreNote(game: Game): string | null {
   return JV.levelScoreNote(game);
 }
 
+/**
+ * The sentence beside a JV game whose MaxPreps final is only part of the game's (src/domain/levels/jv-corrections.ts
+ * scoresWithheld), or null: why it is not shown, and what is.
+ */
+export function getJvPartScoreNote(game: Game): string | null {
+  const entry = corrections.withheld.find((w) => w.game.contestId === game.contestId);
+  if (!entry) return null;
+  if (game.status !== 'final') return `${entry.source}, so no score is shown.`;
+  return `${entry.source}; ${game.provenance.scores === 'school-site' ? 'the school’s own result' : 'si.com’s score'} is shown.`;
+}
+
+/** The address each game listed at the wrong school had → the one it has now (src/store/redirects/jv-games.ts). */
+export function getJvRehostedSlugs(): Readonly<Record<string, string>> {
+  return rehostedSlugs(games, JV.slugOf, JV_CORRECTIONS.hostFixes ?? {});
+}
+
+/** The address of each second copy that is not listed, and that of the game it repeats (src/domain/levels/level-rows.ts). */
+export function getJvCopySlugs(): Readonly<Record<string, string>> {
+  return copySlugs(copies.dropped, JV.slugOf);
+}
+
 // ---------------------------------------------------------------- the games, as the pages ask for them
 
-/** contest id → school slug → that JV team's box score for the game (JvTeam.boxScores). */
+/**
+ * contest id → school slug → that JV team's box score for the game (JvTeam.boxScores), each line under the name the
+ * rosters show (src/domain/levels/jv-box-names.ts).
+ */
 const JV_BOX_SCORES = new Map<string, Map<string, BoxScore>>();
 for (const t of file.teams) {
-  for (const box of t.boxScores ?? []) {
+  if (!t.boxScores?.length) continue;
+  const nameOf = jvLineNamer([getJvSquad(t.slug)?.players ?? [], getEnrichedTeamRoster(t.slug)?.players ?? []]);
+  for (const box of t.boxScores) {
     const bySlug = JV_BOX_SCORES.get(box.contestId) ?? new Map<string, BoxScore>();
-    bySlug.set(t.slug, box);
+    bySlug.set(t.slug, { ...box, players: box.players.map((l) => ({ ...l, name: nameOf(l) })) });
     JV_BOX_SCORES.set(box.contestId, bySlug);
   }
 }
@@ -194,7 +263,7 @@ export function getJvGameStatsEntry(contestId: ContestId, slug: TeamSlug): GameS
   if (box) return { box, unread: false, credits: [] };
   const team = JV.team(slug);
   const unread = team?.stats?.status !== 'ok' || (team.unreadBoxScores ?? []).includes(contestId);
-  return { box, unread, credits: [] };
+  return { box, unread, ...(MISFILED.has(`${slug}|${contestId}`) ? { misfiled: true as const } : {}), credits: [] };
 }
 
 /** One school's JV entry (its two sources' status and pages); undefined only for a non-registry slug. */

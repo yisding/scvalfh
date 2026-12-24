@@ -123,7 +123,8 @@ const notFoundFiles = new Set(
 );
 const pageFiles = new Set(files.filter((f) => f.endsWith('.html') && f !== '404.html' && !notFoundFiles.has(f)));
 const sitemapFiles = sitemapPaths.map((p) => (p === '/' ? 'index' : p.slice(1)) + '.html');
-const unlisted = [...pageFiles].filter((f) => !sitemapFiles.includes(f) && !NOINDEX_PAGES.includes(f));
+const noindexFiles = [...NOINDEX_PAGES, ...expected.emptyFreshmanLeagueIds.map((id) => `freshman/${id}.html`)];
+const unlisted = [...pageFiles].filter((f) => !sitemapFiles.includes(f) && !noindexFiles.includes(f));
 const unrendered = sitemapFiles.filter((f) => !pageFiles.has(f));
 console.log(`sitemap: ${sitemapPaths.length} URLs; prerendered pages: ${pageFiles.size}` +
   `${notFoundFiles.size ? ` (+ ${notFoundFiles.size} prerendered 404s)` : ''}`);
@@ -131,9 +132,9 @@ const listedNotFound = sitemapFiles.filter((f) => notFoundFiles.has(f));
 if (listedNotFound.length) fail('in the sitemap but prerendered as a 404: ' + sample(listedNotFound));
 if (unrendered.length) fail('in the sitemap but not prerendered: ' + sample(unrendered));
 if (unlisted.length) fail('prerendered but not in the sitemap: ' + sample(unlisted));
-const listedNoindex = sitemapFiles.filter((f) => NOINDEX_PAGES.includes(f));
+const listedNoindex = sitemapFiles.filter((f) => noindexFiles.includes(f));
 if (listedNoindex.length) fail('a noindex page is in the sitemap: ' + sample(listedNoindex));
-for (const f of NOINDEX_PAGES) {
+for (const f of noindexFiles) {
   if (pageFiles.has(f) && !/<meta name="robots" content="noindex/.test(fs.readFileSync(path.join(dir, f), 'utf8'))) fail(`${f} is not marked noindex`);
 }
 if (new Set(sitemapFiles).size !== sitemapFiles.length) fail('the sitemap lists a URL twice');

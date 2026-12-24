@@ -82,6 +82,7 @@ says where that matters most. §33 is the look of the site today.
 | 72 | [The national club rating: three more events, Thanksgiving's odds, and frozen forecasts (2026-12-23)](design/club-rating.md#72-the-national-club-rating-three-more-events-thanksgivings-odds-and-frozen-forecasts-2026-12-23) | design/club-rating.md |  |
 | 73 | [The national club rating lists every club (2026-12-23)](design/club-rating.md#73-the-national-club-rating-lists-every-club-2026-12-23) | design/club-rating.md |  |
 | 74 | [One page per club, and results that say how they were won (2026-12-24)](design/tournaments.md#74-one-page-per-club-and-results-that-say-how-they-were-won-2026-12-24) | design/tournaments.md | wins over §35.3, §44.3, §57.5, §58.2, §58.3, §59.1 and §59.4 on the tournament pages |
+| 75 | [California's clubs are listed once (2026-12-24)](design/tournaments.md#75-californias-clubs-are-listed-once-2026-12-24) | design/tournaments.md | wins over §17.6, §59.1, §59.4, §74.1, §74.3 and §74.6 on the clubs |
 | 76 | [The national club rating: 2023-24, ten more events, and what a club calls its teams (2026-12-24)](design/club-rating.md#76-the-national-club-rating-2023-24-ten-more-events-and-what-a-club-calls-its-teams-2026-12-24) | design/club-rating.md |  |
 | 77 | [A club rating for Northern California's girls' volleyball (2026-12-24)](design/volleyball-rating.md#77-a-club-rating-for-northern-californias-girls-volleyball-2026-12-24) | design/volleyball-rating.md |  |
 

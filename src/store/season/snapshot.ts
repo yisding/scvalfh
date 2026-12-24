@@ -12,12 +12,14 @@ import { bundledPlayerStats } from '../bundled/player-stats';
 import { bundledSnapshot } from '../bundled/snapshot';
 import { localDateKey } from '../../core/dates';
 import { withCrossLevelNames } from '../../domain/games/cross-level';
+import { withWorkingLinks } from '../../domain/links/broken-links';
 import { withSdsFinalLinks } from '../../domain/postseason/sds-final-links';
 import { boxEvidenceFrom } from '../../domain/results/box-evidence';
 import { withFixtureGames } from '../../domain/results/fixture-games';
 import { loadSnapshot } from '../../domain/snapshot/snapshot-load';
 import { countsOf } from '../../domain/snapshot/counts';
 import type { Snapshot } from '../../model/snapshot';
+import { getBrokenLinks } from '../broken-links';
 import { readOverride } from '../data-file';
 import { SDS_BRACKETS_FILE } from '../postseason/sds-brackets-file';
 import { getHudlStreamsFile } from './hudl-streams';
@@ -52,12 +54,15 @@ export const stored = load();
  */
 export const snapshot: Snapshot = (() => {
   const listed = withFixtureGames(stored.games, stored.officialFixtures ?? [], localDateKey(stored.fetchedAt), stored.fetchedAt);
+  // A stream or ticket link that does not open its game is not shown (src/domain/links/broken-links.ts), here and on the bracket's games.
+  const linked = withWorkingLinks(listed.games, getBrokenLinks());
+  const playoffs = stored.playoffs && { ...stored.playoffs, games: withWorkingLinks(stored.playoffs.games, getBrokenLinks()) };
   // A San Diego final's stream and tickets from the bracket file, where its game has none (src/domain/postseason/sds-final-links.ts).
   // Then each game's Hudl TV broadcast, where a covered school streams it (src/store/season/hudl-streams.ts).
   // A game against MaxPreps' "Non Varsity Opponent" names that side in words (src/domain/games/cross-level.ts).
-  const games = withCrossLevelNames(withHudlStreams(withSdsFinalLinks(listed.games, SDS_BRACKETS_FILE), getHudlStreamsFile()));
-  if (listed.listed.length === 0) return { ...stored, games };
-  return { ...stored, games, officialFixtures: listed.rest, counts: countsOf(listed.games, stored.standings) };
+  const games = withCrossLevelNames(withHudlStreams(withSdsFinalLinks(linked, SDS_BRACKETS_FILE), getHudlStreamsFile()));
+  if (listed.listed.length === 0) return { ...stored, games, playoffs };
+  return { ...stored, games, playoffs, officialFixtures: listed.rest, counts: countsOf(listed.games, stored.standings) };
 })();
 
 export function getSnapshot(): Snapshot {

@@ -14,7 +14,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import NationalClubRoute from '../../../../app/national-clubs/[club]/page';
 import { placementSummary } from '../../../../src/site/features/tournaments/event/division-view';
 import { buildEventModel } from '../../../../src/site/features/tournaments/event/model/build-model';
 import { fedLabel, sidesOf } from '../../../../src/site/features/tournaments/event/model/sides';
@@ -37,9 +36,9 @@ import {
   festivalTeamSlugs,
   getFestival,
 } from '../../../../src/store/tournaments/live-event-files';
-import { hasNationalClubPage } from '../../../../src/store/tournaments/national-club-directory';
 import { FESTIVAL_EVENTS, placementNouns } from '../../../../src/domain/tournaments/live-events';
 import type { FestivalFile } from '../../../../src/domain/tournaments/event-file-schema';
+import { clubLinks, renderClubPage } from '../../../support/club-paths';
 import { stripTags } from '../../../support/html-text';
 import { festivalRoutes, params } from '../../../support/tournament-routes';
 
@@ -147,7 +146,6 @@ const sectionOf = (html: string, id: string) => {
   const to = html.indexOf('<section aria-labelledby=', from + 1);
   return html.slice(from, to === -1 ? undefined : to);
 };
-const clubLinks = (html: string) => [...html.matchAll(/href="\/national-clubs\/([a-z0-9-]+)([^"]*)"/g)].map((x) => ({ club: x[1]!, anchor: x[2]! }));
 
 describe('params', () => {
   it('prerenders every division and team of the event, and nothing else', () => {
@@ -205,9 +203,8 @@ describe('every page', () => {
   it('leads a club’s name to its one page, opened at this event, and none to a club page of the event’s own', () => {
     for (const [name, html] of EVERY_STATE) {
       expect(html, name).not.toMatch(/href="\/tournaments\/[^"/]+\/[^"/]+\/clubs\//);
-      expect(html, name).not.toContain('href="/clubs/');
       for (const { club, anchor } of clubLinks(html)) {
-        expect(hasNationalClubPage(club), `${name}: ${club}`).toBe(true);
+        expect(club, name).not.toBeNull();
         expect(anchor, `${name}: ${club}`).toBe('#winter-escape-2027');
       }
     }
@@ -282,7 +279,7 @@ describe('the hub', () => {
   it('leads each California club to a page that has this event, with the club’s teams here', async () => {
     for (const c of festivalClubs('winterescape').filter((x) => x.california)) {
       const [link] = clubLinks(clubs.slice(clubs.indexOf(`data-fest-club="${c.slug}"`)));
-      const page = render(await NationalClubRoute(params({ club: link!.club })));
+      const page = renderClubPage(link!.club!);
       expect(page.split('id="winter-escape-2027"'), c.slug).toHaveLength(2);
       for (const id of c.teamIds) {
         const { slug } = FILE.teams.find((t) => t.id === id)!;

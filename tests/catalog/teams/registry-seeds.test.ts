@@ -10,6 +10,7 @@
  *   - `sbliveSchoolId` is the school's, from src/catalog/schools/table. The CCS seed predates that field, so for the
  *     CCS schools it is one read off a si.com logo URL (ten, CCS_SCHOOL_IDS) or the id another sport's registry
  *     recorded for the same school (24, since the school table of 2026-12-06);
+ *   - a school fact MaxPreps gives another value for than the seed's capture is the later one (CORRECTED);
  *   - the seed's `officialCodes` live in LeagueConfig.officialCodes, never on a team;
  *   - the seed's `verified` / `notes` provenance blocks are not copied.
  */
@@ -88,6 +89,11 @@ const CCS_SCHOOL_IDS: Readonly<Record<string, string>> = {
   salinas: '12870',
 };
 
+/** Fields whose seed value is out of date: [the seed's, the school table's, whose row names the source]. */
+const CORRECTED: Readonly<Record<string, readonly [seed: string, table: string]>> = {
+  'helix.mascot': ['Scotties', 'Highlanders'],
+};
+
 const SOCAL_SEEDS: readonly Seed[] = [...SUNSET_SEEDS, ...CITY_SEEDS, ...NORTH_COUNTY_SEEDS, ...METRO_SEEDS, ...INDEPENDENTS_SEEDS];
 const SEEDS: readonly Seed[] = [...SCVAL_SEEDS, ...BVAL_SEEDS, ...PCAL_SEEDS, ...MCAL_SEEDS, ...EAL_SEEDS, ...SOCAL_SEEDS];
 
@@ -144,7 +150,10 @@ describe('registry seeds: src/catalog/teams/registry/* equals tests/fixtures/see
       const seed = SEEDS.find((s) => s.slug === json.slug)!;
       expect(seed, json.slug).toBeDefined();
       for (const key of COPIED) {
-        expect(seed[key], `${json.slug}.${key}`).toEqual(json[key]);
+        const field = `${json.slug}.${key}`;
+        const corrected = CORRECTED[field];
+        if (corrected) expect([json[key], seed[key]], field).toEqual(corrected);
+        else expect(seed[key], field).toEqual(json[key]);
       }
     }
   });

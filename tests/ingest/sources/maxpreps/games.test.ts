@@ -326,9 +326,9 @@ describe('normalize: the 43-feed corpus (DATA-SOURCES §5.1)', () => {
     for (const row of corpusRows) {
       const g = corpusById.get(row.contest.contestId);
       if (!g || g.site === 'neutral') continue;
-      const home = row.contest.teams.find((t) => t.homeAwayType === 0)!;
-      const away = row.contest.teams.find((t) => t.homeAwayType === 1)!;
-      expect(g.contestTypes, g.contestId).toEqual({ home: home.contestType, away: away.contestType });
+      // By team, since the ledger can name the host of a game whose row has both teams at a neutral site.
+      const typeOf = (teamId: string | null) => row.contest.teams.find((t) => t.teamId === teamId)!.contestType;
+      expect(g.contestTypes, g.contestId).toEqual({ home: typeOf(g.home.teamId), away: typeOf(g.away.teamId) });
     }
     const kinds = new Set(corpus.games.map((g) => `${g.contestTypes.home},${g.contestTypes.away}`));
     expect(kinds).toEqual(new Set(['0,0', '1,1', '2,2']));
@@ -693,6 +693,41 @@ describe('normalize: a fixture of the ledger that cites another day than MaxPrep
     const again = applyDateCorrection(stored, { dateKey: '2026-09-28', source: 'another source' });
     expect(again.dateKey).toBe('2026-09-28');
     expect(again.provenance.dateCorrection).toEqual({ ...stored.provenance.dateCorrection, source: 'another source' });
+  });
+
+  it('gives the game the start its fixture cites, on MaxPreps’ day or another, and keeps MaxPreps’ own', () => {
+    const plain = normalizeGames(rows, { fetchedAt: at, dates: {} }).games.find((g) => g.contestId === id)!;
+    const cited = { dateKey: '2026-09-25', time: '18:15', source: 'the Section has it at 6:15 PM' };
+    const g = applyDateCorrection(plain, cited);
+    expect(g).toEqual({
+      ...plain, dateLocal: '2026-09-25T18:15:00', dateUtc: '2026-09-26T01:15:00Z',
+      provenance: { ...plain.provenance, dateCorrection: { maxprepsDateLocal: '2026-09-25T16:00:00', maxprepsTimeTba: false, source: cited.source } },
+    });
+    expect(applyDateCorrection(g, cited), 'applied once').toBe(g);
+    // An edited start reaches a game stored with the earlier one, against what MaxPreps had.
+    const edited = applyDateCorrection(g, { ...cited, time: '18:30' });
+    expect([edited.dateLocal, edited.provenance.dateCorrection]).toEqual(['2026-09-25T18:30:00', g.provenance.dateCorrection]);
+    const moved = applyDateCorrection(plain, { ...cited, dateKey: '2026-11-02' });
+    expect([moved.dateLocal, moved.dateUtc, moved.dateKey, moved.isTimeTba]).toEqual(['2026-11-02T18:15:00', '2026-11-03T02:15:00Z', '2026-11-02', false]);
+  });
+
+  it('holds a day cited against a start of MaxPreps’ only while MaxPreps still has that start', () => {
+    const plain = normalizeGames(rows, { fetchedAt: at, dates: {} }).games.find((g) => g.contestId === id)!;
+    const cited = { dateKey: '2026-09-28', time: '18:15', from: '2026-09-25T16:00', source: 'the Section has it on Sep 28' };
+    const g = applyDateCorrection(plain, cited);
+    expect([g.dateLocal, g.provenance.dateCorrection?.maxprepsDateLocal]).toEqual(['2026-09-28T18:15:00', '2026-09-25T16:00:00']);
+    expect(applyDateCorrection(g, cited), 'a stored game keeps it').toBe(g);
+    // MaxPreps moves its row again, or takes the correction itself: the row's own start is the game's.
+    for (const dateLocal of ['2026-10-02T16:00:00', '2026-09-28T18:15:00']) {
+      const since = { ...plain, dateLocal, dateKey: dateLocal.slice(0, 10) };
+      expect(applyDateCorrection(since, cited)).toBe(since);
+    }
+  });
+
+  it('leaves a time a calendar has since given a game whose fixture cites a day and no start', () => {
+    const stored = normalizeGames(rows, { fetchedAt: at, dates }).games.find((g) => g.contestId === id)!;
+    const timed = { ...stored, dateLocal: '2026-09-29T16:00:00', dateUtc: '2026-09-29T23:00:00Z', isTimeTba: false };
+    expect(applyDateCorrection(timed, dates[id])).toBe(timed);
   });
 
   it('puts a time-TBA date at Pacific midnight, in daylight and in standard time', () => {

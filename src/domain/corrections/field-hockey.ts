@@ -6,6 +6,8 @@
 
 import type { FixtureLedger } from './shape';
 
+const mp = (path: string, contest: string): string => `https://www.maxpreps.com/${path}/?c=${contest}`;
+
 export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
   fixtures: [
     // ------------------------------------------------------------ a game played on another day than MaxPreps has
@@ -25,6 +27,30 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
       },
     },
 
+    // ------------------------------------------------------------ a start that overlaps the same team's next game
+    // Torrey Pines plays La Costa Canyon at 7:00 on Aug 22 (7b32ede6), and Rancho Bernardo plays San Pasqual at 4:15 on
+    // Sep 12 (304515fb). The Section's listing, read 2026-12-24, has a start and an end for each of the two games.
+    {
+      dateKey: '2026-08-22',
+      home: 'torrey-pines',
+      away: 'scripps-ranch',
+      sources: { maxpreps: 'd9df1def-27a4-4598-abd8-a27ea0fda855' },
+      date: {
+        time: '17:25',
+        source: 'cifsshome.org, the San Diego Section’s score listing, has it from 5:25 to 6:30 PM; MaxPreps has 7:00 PM, the start of Torrey Pines’ next game',
+      },
+    },
+    {
+      dateKey: '2026-09-12',
+      home: 'canyon-hills',
+      away: 'rancho-bernardo',
+      sources: { maxpreps: '900114b3-7de3-45b0-8329-937992174991' },
+      date: {
+        time: '15:10',
+        source: 'cifsshome.org, the San Diego Section’s score listing, has it from 3:10 to 3:55 PM; MaxPreps has 4:00 PM',
+      },
+    },
+
     // ------------------------------------------------------------ a game played at the other school than MaxPreps has
     // MCAL tournament final, Fri Oct 30: MaxPreps lists it as Redwood @ Tamalpais, the site on the 2026 play-off sheet
     // and on both schools' HomeCampus calendars (read Oct 29). The MCAL's own playoffs page, read Nov 15, 2026, has
@@ -38,6 +64,142 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
       host: {
         source: 'Moved to Redwood High School, per the MCAL’s playoffs page; MaxPreps lists Tamalpais as the host',
         url: 'https://www.mcalsports.org/FieldHockey.htm',
+      },
+    },
+    // The league's schedule, the NFHS Network's channel, or both have each of these at the other school than MaxPreps
+    // has, or at one of the two where MaxPreps has a neutral site (read 2026-12-24).
+    {
+      dateKey: '2026-08-26',
+      home: 'convent-sacred-heart',
+      away: 'tamalpais',
+      sources: { maxpreps: '24446b20-3b1e-40fc-926a-458bfa25793f' },
+      host: {
+        source: 'The MCAL’s 2026 schedule has Tamalpais at Convent of the Sacred Heart on Aug 26; MaxPreps lists Tamalpais as host',
+        url: 'https://www.mcalsports.org/Schedules/Fall/FieldHockey_26.pdf',
+      },
+    },
+    {
+      dateKey: '2026-09-03',
+      home: 'hollister',
+      away: 'carmel',
+      sources: { maxpreps: 'b9712828-109d-4478-b28c-982757cda10f' },
+      host: {
+        source: 'The NFHS Network has the game on the Hollister school’s channel, and the PCAL’s schedule has it at Hollister; MaxPreps lists Carmel as host',
+        url: 'https://www.nfhsnetwork.com/events/san-benito-high-school-hollister-ca/gamd0d8b18a4a',
+      },
+    },
+    {
+      dateKey: '2026-09-30',
+      home: 'marin-catholic',
+      away: 'archie-williams',
+      sources: { maxpreps: 'b2f8f4da-c65e-4baa-bc4a-215ded98f9cb' },
+      host: {
+        source: 'The NFHS Network has the game on Marin Catholic High School’s channel, and the MCAL’s 2026 schedule has it there; MaxPreps lists it at a neutral site',
+        url: 'https://www.nfhsnetwork.com/events/marin-catholic-high-school-kentfield-ca/gamee11223248',
+      },
+    },
+    {
+      dateKey: '2026-10-05',
+      home: 'eastlake',
+      away: 'otay-ranch',
+      sources: { maxpreps: '601ffe30-7e13-4bac-92f0-d03c53bac7ea' },
+      host: {
+        source: 'The NFHS Network has the game on Eastlake High School’s channel; MaxPreps lists Otay Ranch as host of both of the pair’s games',
+        url: 'https://www.nfhsnetwork.com/events/eastlake-high-school-chula-vista-ca/gam611bdd6299',
+      },
+    },
+    {
+      dateKey: '2026-10-19',
+      home: 'monterey',
+      away: 'carmel',
+      sources: { maxpreps: '2119e9ab-c2d5-4277-8dec-83eb27304c76' },
+      host: {
+        source: 'The NFHS Network has the game on Monterey High School’s channel, and the PCAL’s schedule has it at Monterey; MaxPreps lists Carmel as host',
+        url: 'https://www.nfhsnetwork.com/events/monterey-high-school-monterey-ca/gam75d6dfc7be',
+      },
+    },
+    {
+      dateKey: '2026-10-19',
+      home: 'marin-catholic',
+      away: 'tamalpais',
+      sources: { maxpreps: '63a2895d-a116-4b15-b12d-3222e24bb3c4' },
+      host: {
+        source: 'The NFHS Network has the game on Marin Catholic High School’s channel, and the MCAL’s 2026 schedule has it there; MaxPreps lists it at a neutral site',
+        url: 'https://www.nfhsnetwork.com/events/marin-catholic-high-school-kentfield-ca/gam292470a0ab',
+      },
+    },
+
+    // ------------------------------------------------------------ a game at a third school's field
+    // Tournament and showcase games MaxPreps lists at one side's home (read 2026-12-24), published at a neutral site.
+    {
+      dateKey: '2026-08-21',
+      home: 'newport-harbor',
+      away: 'scripps-ranch',
+      sources: { maxpreps: '9fa317b1-0932-4683-9e2f-13d7ff40fed4' },
+      neutral: {
+        source: 'cifsshome.org, the San Diego Section’s score listing, has it as a tournament game, and Torrey Pines High School as the site of the tournament that day; MaxPreps lists Newport Harbor as host',
+        url: 'https://www.cifsshome.org/widget/schedule-score?section_id=3&year=2026&sport_id=30&date_from=08%2F21%2F2026&date_to=08%2F21%2F2026',
+      },
+    },
+    {
+      dateKey: '2026-08-21',
+      home: 'mt-carmel',
+      away: 'scripps-ranch',
+      sources: { maxpreps: 'cdcdaf88-9074-4c10-be9e-b2948b46a092' },
+      neutral: {
+        source: 'cifsshome.org, the San Diego Section’s score listing, has it as a tournament game, and Torrey Pines High School as the site of the tournament that day; MaxPreps lists Mt. Carmel as host',
+        url: 'https://www.cifsshome.org/widget/schedule-score?section_id=3&year=2026&sport_id=30&date_from=08%2F21%2F2026&date_to=08%2F21%2F2026',
+      },
+    },
+    {
+      dateKey: '2026-09-12',
+      home: 'bonita',
+      away: 'chaparral',
+      sources: { maxpreps: '8a8c5d17-6815-4d77-a1e9-e686a793bc1c' },
+      neutral: {
+        source: 'A game of the tournament at Canyon Hills, as MaxPreps’ own location note says (“Canyon Hills Berger Invitational Varsity”); MaxPreps lists Bonita as host',
+        url: mp('ca/field-hockey/game/bonita-la-verne-vs-chaparral-temecula/9-12-2026', '8a8c5d17-6815-4d77-a1e9-e686a793bc1c'),
+      },
+    },
+    {
+      dateKey: '2026-09-12',
+      home: 'stevenson',
+      away: 'leland',
+      sources: { maxpreps: '736684df-8f24-4d8e-ad77-6a8b3ab0c77f' },
+      neutral: {
+        source: 'A game of the Roundup at Leigh High School, as MaxPreps’ own location note says (“Leigh Varsity Roundup”); MaxPreps lists Stevenson as host',
+        url: mp('ca/field-hockey/game/leland-san-jose-vs-stevenson-pebble-beach/9-12-2026', '736684df-8f24-4d8e-ad77-6a8b3ab0c77f'),
+      },
+    },
+    {
+      dateKey: '2026-10-03',
+      home: 'st-ignatius',
+      away: 'scripps-ranch',
+      sources: { maxpreps: 'cff8ed4b-86ff-4a29-829d-e1ba45792907' },
+      neutral: {
+        source: 'A showcase game at Archbishop Mitty High School, the location MaxPreps gives it, where Scripps Ranch had played at 9:00 that morning; MaxPreps lists St. Ignatius as host',
+        url: mp('ca/field-hockey/game/scripps-ranch-san-diego-vs-st-ignatius-college-preparatory-san-francisco/10-3-2026', 'cff8ed4b-86ff-4a29-829d-e1ba45792907'),
+      },
+    },
+    // Inferred: neither row names a site, and the two teams' other games around it say it was at neither school.
+    {
+      dateKey: '2026-09-12',
+      home: 'san-pasqual',
+      away: 'canyon-crest-academy',
+      sources: { maxpreps: 'cd5f0574-32fc-4ea3-9ae2-df22ae73c042' },
+      neutral: {
+        source: 'A game of the Canyon Hills tournament, where San Pasqual’s other four games of the day were played; MaxPreps lists San Pasqual as host',
+        url: mp('ca/field-hockey/game/canyon-crest-academy-san-diego-vs-san-pasqual-escondido/9-12-2026', 'cd5f0574-32fc-4ea3-9ae2-df22ae73c042'),
+      },
+    },
+    {
+      dateKey: '2026-10-10',
+      home: 'chico',
+      away: 'convent-sacred-heart',
+      sources: { maxpreps: '938250cc-d874-4742-8eaa-fbaf452d1b99' },
+      neutral: {
+        source: 'Convent played in Davis an hour earlier and Chico the evening before, so the game was not in Chico, though MaxPreps lists Chico as host',
+        url: mp('ca/field-hockey/game/chico-vs-convent-of-the-sacred-heart-san-francisco/10-10-2026', '938250cc-d874-4742-8eaa-fbaf452d1b99'),
       },
     },
 
@@ -532,6 +694,22 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
         maxpreps: '45732090-87ae-4b9b-86bb-7a3a0eb5a2fd',
         maxprepsDuplicates: {
           '3702e126-9414-4c0b-a13c-61e78ead2ed9': 'Newport Harbor at Glendora, Oct 22 with no score: the Tournament of Champions round-1 game was played Sat Oct 24 (45732090, Newport Harbor 3-0)',
+        },
+      },
+    },
+
+    // San Pasqual entered its Aug 22 tournament draw against Bonita Vista (Sep 18); Bonita of La Verne had entered the
+    // same 0-0 draw the day after it was played, beside its other game of the day (La Costa Canyon, 1:00 PM). The
+    // Section's power-rankings details (cifsdshome.org, school_id 726 San Pasqual and 629 Bonita Vista, read 2026-12-24)
+    // list one 0-0 draw for San Pasqual that afternoon and no game at all for Bonita Vista on Aug 22.
+    {
+      dateKey: '2026-08-22',
+      home: 'bonita',
+      away: 'san-pasqual',
+      sources: {
+        maxpreps: 'abebe6cd-c3d3-4909-9b40-6f236232f306',
+        maxprepsDuplicates: {
+          'e421585f-3ac7-4d82-bb2b-d7d32fda699c': 'Bonita Vista vs San Pasqual, Aug 22: a second MaxPreps row for San Pasqual’s 0-0 tournament draw with Bonita of La Verne (abebe6cd), entered against the wrong Bonita; the CIF-SDS details list no Aug 22 game for Bonita Vista',
         },
       },
     },

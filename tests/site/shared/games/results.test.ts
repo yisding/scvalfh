@@ -349,6 +349,21 @@ describe('a result recorded from a better source (the fixture ledger’s results
     expect(correctionProblems([other], corrections)).toHaveLength(1);
     expect(correctionProblems([maxpreps], corrections)).toEqual([]);
   });
+
+  it('records a forfeit of a game MaxPreps lists with no score: the win and the loss, with no goals to count', () => {
+    const listed = game({ home: 'tamalpais', away: 'marin-catholic', league: false, date: '2026-10-28', status: 'score-pending', contestId: id });
+    const forfeit: ResultCorrections = {
+      [id]: { goals: { tamalpais: 0, 'marin-catholic': 1 }, forfeitBy: 'tamalpais', otPeriods: 0, shootout: null, source: 'the league’s schedule marks it a forfeit', url: null },
+    };
+    const g = finalizeResult(listed, { corrections: forfeit });
+    expect([g.status, g.isForfeit, g.forfeitBy, g.decider, g.home.result, g.away.result]).toEqual(['final', true, 'home', 'FORFEIT', 'L', 'W']);
+    expect(g.result).toEqual({ winner: 'away', ending: 'forfeit', certainty: 'confirmed', basis: 'the league’s schedule marks it a forfeit' });
+    expect(describeGame(g).sentence).toBe('Tamalpais 0, Marin Catholic 1, final by forfeit.');
+    expect(finalizeResult(g, { corrections: forfeit }), 'applied once').toBe(g);
+    // The same score recorded as played, over the stored forfeit: the game is no longer one.
+    const played = applyResultCorrection(g, { [id]: { ...forfeit[id], forfeitBy: undefined } });
+    expect([played.isForfeit, played.forfeitBy, played.decider]).toEqual([false, null, 'REG']);
+  });
 });
 
 describe('a winner a source names with no score (a fixture’s result with no goals)', () => {

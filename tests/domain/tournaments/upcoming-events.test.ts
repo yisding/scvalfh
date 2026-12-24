@@ -154,7 +154,7 @@ describe('the pages', () => {
   it('lists the clubs entered, linked to their pages, from the club calendar', () => {
     // Sunshine: SF Hawks, from the club calendar, under its Northern California heading with the calendar's link.
     expect(sunshine).toContain('id="clubs"');
-    expect(sunshine).toContain('href="/national-clubs/sf-hawks">SF Hawks</a>');
+    expect(sunshine).toContain('href="/clubs/sf-hawks">SF Hawks</a>');
     expect(sunshine).toMatch(/id="clubs"><div><h2[^>]*>Northern California clubs</);
     expect(sunshine).toContain('href="/club-calendar"');
     expect(stripTags(sunshine)).toContain('the clubs are from the club calendar, which cites each club’s page');

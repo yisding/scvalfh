@@ -20,8 +20,8 @@
  *   team-rosters.json and player-index.json), and so does a stats refresh whose stats name a new player, or give
  *   one a new name or jersey number. Before 2026-12-06 the sport-only case held for soccer's and
  *   basketball's folders only; a VAL refresh built all five Workers.
- * The data files at `data/` itself are never excluded: every build reads commitments.json, and the others
- * (players.json, player-accounts.json, player-identity.json) are kept in for safety.
+ * The data files at `data/` itself are never excluded: every build reads commitments.json and broken-links.json, and
+ * the others (players.json, player-accounts.json, player-identity.json) are kept in for safety.
  *
  * Cloudflare's rules (developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/, read 2026-12-06): a path
  * a push changes is dropped if it matches an exclude, and the push builds if any path left matches an include; `*`

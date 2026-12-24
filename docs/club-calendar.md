@@ -5,8 +5,8 @@ Two builds have a club calendar (`HAS_CLUB_CALENDAR`), each from its own file: f
 The loader (`src/store/clubs/club-events.ts`) folds the build's literal, so each file stays out of every other Worker.
 `data/field-hockey/club-events.json` holds the club tournaments, play days, leagues, pickup sessions and national
 events that Northern California club teams play in, for `/club-calendar` (DESIGN §34), the "Leagues and play days"
-section of each club page, and the tournaments ahead on `/tournaments` and on a club's `/national-clubs` page (DESIGN
-§74.3, §74.6). It is research by hand, read on 2026-11-13 from
+section of each club page, and the tournaments ahead on `/tournaments` and on each club's page (DESIGN
+§74.3, §74.6, §75.1). It is research by hand, read on 2026-11-13 from
 the organizers' own pages and the 15 Northern California clubs' event and schedule pages, each quote
 then re-checked against its page (again on 2026-11-29 and 2026-12-12, its `capturedAt`); nothing refreshes it
 (`docs/DATA-SOURCES.md` §1.9).
@@ -45,7 +45,7 @@ pages its `sources` and `resources` cite (the SF Hawks list and the Stick Togeth
 new events), edit the file by hand, move `capturedAt` to the day you read them, and run `pnpm test`.
 
 **Volleyball's file** (2026-12-06) holds the NCVA's girls' events of the 2026-27 club season that the plan lists
-([Club volleyball on the volleyball build](design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06)): **9 events** (the Girls' Power League with its 28
+([Club volleyball on the volleyball build](design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06)): **9 events** (the Girls' Power League with its 22
 days, the Premier League, the Golden State Challenge, Presidents Day, the Girls 18s Sierra National Qualifier, March
 Madness, the Girls' Far Western National Qualifier with its nine days in Reno, the Bid Tournament and the Sunset Cup) and **4 places** (the NCVA's calendar of
 events, its Power League and Premier League pages and its venues page). It was read by hand on 2026-12-06 from

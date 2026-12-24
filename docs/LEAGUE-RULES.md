@@ -193,7 +193,18 @@ on the schedule whether or not MaxPreps lists it).
 - *A league game MaxPreps types otherwise* (`leagueGameOverrides`). Granite Hills at Southwest, Oct 16, is on the
   Metro Conference schedule and typed a tournament game; it counts, so Metro South Bay is twelve games and
   Granite Hills 6-0. The two Hilltop at Granite Hills games on Oct 29 and 30 are both real (East County Sports).
-- *A scrimmage is not a game.* Presentation at Willow Glen, Aug 31, is excluded.
+- *A league game the schools moved* (`leagueGameOverrides` too). In a league whose tables count games between members
+  inside its league-play dates (the PSAL in volleyball, basketball and soccer, the PCAL in the first two), a game the
+  league's own schedule has inside those dates and the two schools played before or after them still counts. Each is
+  named by its contest, with the date the league's schedule gives it (`src/catalog/leagues/config/<sport>/{pcal,psal}.ts`).
+  The dates themselves stay the league's, so a non-league meeting of two members outside them counts for nothing.
+- *A scrimmage is not a game.* Presentation at Willow Glen, Aug 31, is excluded, and so are five volleyball rows of
+  Aug 24 and 25, 2026 that MaxPreps' own notes call scrimmages. So, in boys basketball, are El Camino
+  at Woodside, Nov 18 (MaxPreps' own note says scrimmage), and Los Altos' unscored rows at Woodside and at Gunn, Nov 16
+  and 17: the CCS calendar allows only scrimmages before Nov 19.
+- *A forfeit a league records.* The AAA's boys basketball schedule marks June Jordan's first two Division 2 games as
+  forfeits: Dec 8 to Lycée Français, which MaxPreps lists with no score, and Dec 10 to Ruth Asawa SOTA, which it does
+  not list. Both count in the table, with no points for or against, and June Jordan's later games are excluded.
 - *Where a final is played.* A Section round with one named site is at that site, a neutral one, whoever a feed
   lists as host: the San Diego Section's three finals are at La Jolla High School (`src/domain/postseason/round-site.ts`).
 - *Where a playoff game is filed.* A San Diego Section playoff game is listed under the Section's playoffs on a
@@ -202,7 +213,8 @@ on the schedule whether or not MaxPreps lists it).
 To record a result from a better source, give the game's fixture in the ledger (`src/domain/corrections/<sport>.ts`,
 docs/DATA-SOURCES.md §4.1) a `result`: both teams' goals in play, the overtime periods, the tally (or null) and the
 citation. A game with no fixture yet gets one: its day, host and visitor, and `sources.maxpreps`, its MaxPreps
-contest. The next load applies it and recomputes the two teams' records.
+contest. The next load applies it and recomputes the two teams' records. A forfeit also names the team that forfeited
+(`forfeitBy`), and its goals are a nominal score.
 
 **A winner with no score.** Where a source names the winner of a game MaxPreps lists with no score and gives no
 score, the fixture's result has `goals: null` and `winner`. The sides are marked W and L, the game stays "score not
@@ -330,9 +342,8 @@ are the CCS committee’s call."), and the play-in card adds "Winner: <team> —
 run. The by-laws are a Google Doc. A league game counts when it matches a fixture; MaxPreps'
 `contestType` 2 and 4 (tournament, neutral) never count.
 
-**Known data gaps.** MaxPreps' Santa Teresa table leaves out **Prospect** (5 teams of 6) and counts
-four of Prospect's official league games as non-league, so MaxPreps' records differ from ours for
-that division; the cross-check there is records-only and shows the cause rather than an alarm. BVAL
+**Known data gaps.** None in MaxPreps' two tables: each holds its division's six teams (read 2026-12-24). The
+cross-check of Santa Teresa compares records only. BVAL
 revised both schedules after the research copy was made; a new revision is flagged but never
 applied automatically.
 

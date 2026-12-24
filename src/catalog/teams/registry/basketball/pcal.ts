@@ -10,8 +10,8 @@
  *   Cypress    : Everett Alvarez, Gonzales, Greenfield, King City, North Monterey County, Pajaro Valley, Seaside,
  *                Stevenson
  *   Santa Lucia: Anzar, Ceiba, Chartwell, Kirby, Monterey Bay Academy, Pacific Collegiate, Trinity Christian, York
- * A school's division can differ from its girls soccer one. MaxPreps' Mission and Cypress tables do not follow the
- * league's alignment; the league config records each difference.
+ * A school's division can differ from its girls soccer one. MaxPreps' four tables hold the same teams (Gabilan
+ * and Santa Lucia read 2026-11-25, Mission and Cypress 2026-12-24).
  *
  * A school the soccer registry holds (src/catalog/teams/registry/soccer/pcal.ts) is the same record of
  * src/catalog/schools/table on its basketball page. The other five (Oakwood, Ceiba, Chartwell, Kirby and Trinity

@@ -212,9 +212,13 @@ export function goalTables(team: NotedTeamStats, link: PlayerLink): GoalTables {
   const notedSaves = notedKeys(credits, ['saves']);
   const field = team.players.filter((p) => p.field !== null).sort(byScoring);
   const scoring = table(team, SCORING, field, () => true, notedScoring, link);
+  // A game has one winning goal at most: a sheet that gives more of them than the team has played games is not counting
+  // them (one coach gives one to every player who appeared), and the column says nothing.
+  const winners = team.players.reduce((n, p) => n + (p.field?.gameWinningGoals ?? 0), 0);
+  const shownMore = winners > (team.totals.field.gamesPlayed ?? Infinity) ? MORE.filter((c) => c.key !== 'gameWinningGoals') : MORE;
   // The "more" table lists only players with at least one of its numbers above zero. Notes add
   // goals and assists only, which are on the scoring table, so nothing here is marked.
-  const more = table(team, MORE, field, (values) => values.some((v) => v !== null && v > 0), new Set(), link);
+  const more = table(team, shownMore, field, (values) => values.some((v) => v !== null && v > 0), new Set(), link);
   const goalies = team.players
     .filter((p) => p.goalkeeping !== null)
     .sort(byTimeInGoal)

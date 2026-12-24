@@ -14,7 +14,7 @@ import type { Team } from '../../model/team';
 import type { MaxPrepsClient } from '../sources/maxpreps/requests';
 import type { RosterJoinPlayer } from '../sources/maxpreps/player-stats-roster';
 import type { BoxScoreSource } from '../team-files/box-scores';
-import { readBoxScores, readGameRows } from '../team-files/box-scores';
+import { OUTDATED_PER_RUN, readBoxScores, readGameRows } from '../team-files/box-scores';
 import { failedState, involves, readState } from './jv-source-state';
 
 /** What a team row holds of its JV stats: the per-game table's read, its box scores, the finals not read. */
@@ -38,14 +38,14 @@ function jvRosterPlayers(): (slug: string) => RosterJoinPlayer[] {
   };
   const varsity = read('rosters.json');
   const jv = read('jv-rosters.json');
-  // joinToRoster keys on the career id and the last row wins, so the JV roster's spelling is the one kept.
+  // Of the rows a line's career id and name both fit, joinToRoster takes the last, so the JV roster's spelling is the one kept.
   return (slug) => [...(varsity.find((t) => t.slug === slug)?.players ?? []), ...(jv.find((t) => t.slug === slug)?.players ?? [])];
 }
 
 /**
  * Each covered school's JV box scores (src/ingest/team-files/box-scores.ts, the varsity reader with the JV season id): its
  * per-game JV stats table, then a box score for each MaxPreps JV final of its in `games` whose row has a count above
- * zero, read again only when the row changed. Failures never fail the school or the run: a table that cannot be read,
+ * zero, read again only when the row, or the reader, changed. Failures never fail the school or the run: a table that cannot be read,
  * or that lists no game where the previous file holds box scores (a blip, not a wipe), keeps the previous box scores
  * (`stats` carried-forward); a box score that cannot be read keeps the previous one, or is named in `unreadBoxScores`.
  * Offline, a school with no `jv-game-stats-<slug>.json` capture keeps what the previous file had.
@@ -60,7 +60,9 @@ export async function readJvBoxScores(
   seasonId: string,
   fetchedAt: string,
 ): Promise<Map<string, TeamStats>> {
-  const src: BoxScoreSource = { client, fixtures: args.fixtures, capture, all: args.allBoxScores, prefix: 'jv-', sportSeasonId: seasonId };
+  const src: BoxScoreSource = {
+    client, fixtures: args.fixtures, capture, all: args.allBoxScores, outdated: { left: OUTDATED_PER_RUN }, prefix: 'jv-', sportSeasonId: seasonId,
+  };
   const rosterOf = jvRosterPlayers();
   const out = new Map<string, TeamStats>();
   await Promise.all(

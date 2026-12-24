@@ -22,18 +22,18 @@ import { teamSeeds, type Seed } from '../seed';
 
 export const WBAL_VOLLEYBALL_SEEDS: readonly Seed[] = teamSeeds('volleyball', 'wbal', [
   // ----- foothill (7) -----
-  { school: 'harker', division: 'foothill', sblive: '354602-harker-eagles' },
-  { school: 'kings-academy', division: 'foothill', sblive: '400762-kings-academy-knights' },
-  { school: 'menlo', division: 'foothill', sblive: '354636-menlo-school-knights' },
-  { school: 'mercy-burlingame', division: 'foothill', sblive: '354496-mercy-crusaders' },
-  { school: 'notre-dame-belmont', division: 'foothill', sblive: '361555-notre-dame-tigers' },
-  { school: 'presentation', division: 'foothill', sblive: '359174-presentation-panthers' },
-  { school: 'sacred-heart-prep', division: 'foothill', sblive: '354499-sacred-heart-prep-gators' },
+  { school: 'harker', division: 'foothill' },
+  { school: 'kings-academy', division: 'foothill' },
+  { school: 'menlo', division: 'foothill' },
+  { school: 'mercy-burlingame', division: 'foothill' },
+  { school: 'notre-dame-belmont', division: 'foothill' },
+  { school: 'presentation', division: 'foothill' },
+  { school: 'sacred-heart-prep', division: 'foothill' },
   // ----- skyline (6) -----
-  { school: 'castilleja', division: 'skyline', sblive: '354702-castilleja-gators' },
-  { school: 'crystal-springs', division: 'skyline', sblive: '400580-crystal-springs-uplands-gryphons' },
-  { school: 'eastside', division: 'skyline', sblive: '362143-eastside-college-prep-panthers' },
-  { school: 'notre-dame-san-jose', division: 'skyline', sblive: '359178-notre-dame-regents' },
-  { school: 'pinewood', division: 'skyline', sblive: '400951-pinewood-panthers' },
-  { school: 'priory', division: 'skyline', sblive: '354467-woodside-priory-panthers' },
+  { school: 'castilleja', division: 'skyline' },
+  { school: 'crystal-springs', division: 'skyline' },
+  { school: 'eastside', division: 'skyline' },
+  { school: 'notre-dame-san-jose', division: 'skyline' },
+  { school: 'pinewood', division: 'skyline' },
+  { school: 'priory', division: 'skyline' },
 ]);

@@ -42,6 +42,47 @@ const ONE_PLAYER_NAMES: ReadonlyArray<readonly [string, string]> = [
   // hers joins the two: it rests on a surname no other tracked school or kept club roster has, the class year, the
   // position (forward) and a schoolmate on the team (the owner's word, 2026-12-22).
   ['Gabi Basterra', 'Gabriela Basterra Ronda'],
+  // Woodside, class of 2028; MVVC G 16 White (2025-26) #3: her Hudl profile has that team and number, and MaxPreps' 2025-26
+  // Woodside roster has the club's first name in her grade.
+  ['Emie Aiken', 'Emerson Aiken'],
+  // Los Gatos, class of 2029; Vision 15 Blue (2025-26) #11: her Hudl profile is headed with both first names.
+  ['Lulu Farwell', 'Lyndon Farwell'],
+  // Leland, class of 2030; Panda 14-1 (2025-26) #8: her Hudl profile, under the club's first name, has that team and
+  // Leland's varsity #6, which is Jessica on MaxPreps.
+  ['Jessica Zhu', 'Jiayin Zhu'],
+  // Monterey, class of 2028; SAND 16-Gold (2025-26): her Hudl profile, under the club's first name, has Monterey's varsity #2.
+  ['Drea Chung', 'Andrea Chung'],
+  // Los Altos, class of 2028; ENCORE 16 Red (2025-26) #18: her Hudl profile is headed with both first names.
+  ['Ella Cabalu', 'Elyse Cabalu'],
+  // Archbishop Riordan, class of 2027; SF Elite 18 Gold (2025-26): MaxPreps' 2025-26 roster and the school's 2026 roster have
+  // the club's first name at #25, the number her Hudl profile has with Ella.
+  ['Ella Schaumkel', 'Alliel Schaumkel'],
+  // Sacred Heart Cathedral, class of 2027; SF Elite 17 Rachael (2025-26): her SportsRecruits page, under the club's first
+  // name, names the school.
+  ['Mymy Lapuz', 'Mileena Lapuz'],
+  // Saint Francis (Mountain View), class of 2028; NorStar 16-1 (2025-26): her NCSA page, under the club's first name, names
+  // the school and the club.
+  ['Jasi Lemoge', 'Jaslynn Lemoge'],
+  // Lincoln (San Francisco), class of 2028; SF TREMORS 16 WOLVERINES (2025-26): her NCSA and Prep Dig pages have the club's
+  // spelling and name the school.
+  ['Ana S Garcia Cruz', 'Ana Sofia Garcia-Cruz'],
+  // Palo Alto, class of 2028; Academy North 16 National (2025-26) #22: her Hudl profile has that team and number.
+  ['Dani Friend', 'Jordana Friend'],
+  // Mountain View, class of 2028; Vision 16 Blue (2025-26) #13: her Hudl profile and the club's own list have that team and
+  // number.
+  ['Allie Lai', 'Alessandra Lai'],
+  // Pioneer, class of 2029; MVVC G 16 Black (2025-26) #3: her Hudl profile has that team and number.
+  ['Lauren Parubrub', 'Lauren Thompson-Parubrub'],
+  // Sacred Heart Prep, class of 2028; ENCORE 16 Red (2025-26) #6: her Hudl profile has that team and number.
+  ['Gigi Castaillac', 'Gabrielle Castaillac'],
+  // Stevenson, class of 2028; SAND 16-Black (2025-26) #15: her Hudl profile has that team and number.
+  ['Gabi Tight', 'Gabriela Tight'],
+  // Aptos, class of 2027; Main Beach 17 Elite (2025-26): her Hudl and Prep Dig pages name the club, and no other tracked
+  // school has a player of either name.
+  ['Mady Reed', 'Madison Reed'],
+  // Santa Teresa; Stingray 15 Black (2025-26): MaxPreps' 2025-26 varsity has one player of the surname, under the club's first
+  // name, and the 2026-27 varsity one, under the long form.
+  ['Lillian Phung', 'Lily Phung'],
 ];
 
 /** The names (as `nameKey`s) a person has judged to be the same player as this one (`ONE_PLAYER_NAMES`). */

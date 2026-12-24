@@ -13,8 +13,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import ClubPage from '../../../app/clubs/[slug]/page';
-import NationalClubRoute, { generateStaticParams as nationalClubParams } from '../../../app/national-clubs/[club]/page';
 import sitemap from '../../../app/sitemap';
 import DivisionRoute, { generateMetadata as divisionMetadataRoute, generateStaticParams as divisionParams } from '../../../app/tournaments/[series]/[edition]/[division]/page';
 import EditionLayoutRoute from '../../../app/tournaments/[series]/[edition]/layout';
@@ -40,6 +38,7 @@ import { getFestival, hasFestival } from '../../../src/store/tournaments/live-ev
 import { getPastEditions, getPastMissing } from '../../../src/store/tournaments/past-results';
 import { builtEditions, builtSeries, seriesName } from '../../../src/store/tournaments/tournaments';
 import { UPCOMING_EVENTS } from '../../../src/domain/tournaments/upcoming-events';
+import { clubLinks, clubOfPath, isClubPath, renderClubPage } from '../../support/club-paths';
 import { textOf } from '../../support/html-text';
 import { festivalRoutes, params, upcomingRoutes } from '../../support/tournament-routes';
 
@@ -67,7 +66,9 @@ const divisionPage = (id: string, division: string) => once(`${id}/${division}`,
 /** The page a division is on: the edition's own, where it is the only one. */
 const pageOfDivision = (id: string, division: string) => (fileOf(id).divisions.length === 1 ? editionPage(id) : divisionPage(id, division));
 const seriesPageOf = (series: string) => once(`/${series}`, () => SeriesRoute(params({ series })));
-const clubPage = (club: string) => once(`club ${club}`, () => NationalClubRoute(params({ club })));
+const clubPages = new Map<string, string>();
+/** A registry club's one page (DESIGN §75.1). */
+const clubPage = (club: string) => clubPages.get(club) ?? clubPages.set(club, renderClubPage(club)).get(club)!;
 /** The edition's page inside its layout (the breadcrumb). */
 const withLayout = async (id: string, html: string) =>
   render((await EditionLayoutRoute({ children: createElement('div', { dangerouslySetInnerHTML: { __html: html } }), params: Promise.resolve(routeParams(id)) } as never)) as React.ReactElement);
@@ -105,7 +106,7 @@ describe('the tournaments index', () => {
     expect(links(jump)).toEqual(['coming', ...GROUPS].map((id) => `#${id}`));
     for (const id of ['coming', ...GROUPS]) expect(index).toContain(` id="${id}"`);
     // The way between the tournaments, the clubs and the calendar.
-    expect([...index.matchAll(/<a class="sx-tab"[^>]*href="([^"]*)"/g)].map((m) => m[1])).toEqual(['/tournaments', '/national-clubs', '/club-calendar']);
+    expect([...index.matchAll(/<a class="sx-tab"[^>]*href="([^"]*)"/g)].map((m) => m[1])).toEqual(['/tournaments', '/clubs', '/club-calendar']);
   });
 
   it('has each tournament with results as one line, under its name, its years the links', () => {
@@ -502,7 +503,6 @@ describe('a division’s page', () => {
 
 describe('a team’s name', () => {
   it('leads to its club’s one page, opened at the event, on every page of both National Club Championships', async () => {
-    const clubs = new Set(nationalClubParams().map((p) => `/national-clubs/${p.club}`));
     for (const id of ['ncc-2025', 'ncc-2026']) {
       const { file, edition } = editionOf(id);
       expect(file.divisions).toHaveLength(3);
@@ -521,9 +521,10 @@ describe('a team’s name', () => {
               expect(anchor).toBe(`t-${t.key}`);
               continue;
             }
-            expect(clubs, `${id} ${t.name}`).toContain(page);
+            const club = clubOfPath(page);
+            expect(club, `${id} ${t.name}: ${page}`).not.toBeNull();
             expect(anchor).toBe(`ncc-${edition}`);
-            expect(await clubPage(page.slice('/national-clubs/'.length)), page).toContain(` id="${anchor}"`);
+            expect(clubPage(club!), page).toContain(` id="${anchor}"`);
           }
         }
       }
@@ -547,13 +548,12 @@ describe('a team’s name', () => {
   });
 
   it('is never a link to a page or a place that is not there', async () => {
-    const clubs = new Set(nationalClubParams().map((p) => p.club));
     const missing = new Set<string>();
     for (const { archiveId, file } of all) {
       const htmls = [await editionPage(archiveId), ...(file.divisions.length > 1 ? await Promise.all(file.divisions.map((d) => divisionPage(archiveId, d.slug))) : [])];
-      for (const l of new Set(htmls.flatMap(links).filter((x) => x.startsWith('/national-clubs/')))) {
-        const [club, anchor] = l.slice('/national-clubs/'.length).split('#') as [string, string];
-        if (!clubs.has(club) || !(await clubPage(club)).includes(` id="${anchor}"`)) missing.add(l);
+      for (const l of new Set(htmls.flatMap(links).filter(isClubPath))) {
+        const club = clubOfPath(l);
+        if (club === null || !clubPage(club).includes(` id="${l.split('#')[1]}"`)) missing.add(l);
       }
     }
     expect([...missing]).toEqual([]);
@@ -594,7 +594,7 @@ describe('a joint squad of clubs on this site (Rush Devils, DESIGN §51.3)', () 
 
   it('is on both clubs’ pages, labelled with the other club, and on the squad’s own', async () => {
     for (const [club, other] of [['rush', 'VCRD'], ['vcrd', 'RUSH'], ['rush-devils', null]] as const) {
-      const html = await clubPage(club);
+      const html = clubPage(club);
       for (const [edition, division] of squad) {
         const row = html.split('<li').filter((r) => r.includes(`href="${games(edition, division)}"`));
         expect(row.length, `${club} ${edition}`).toBeGreaterThan(0);
@@ -606,24 +606,23 @@ describe('a joint squad of clubs on this site (Rush Devils, DESIGN §51.3)', () 
 });
 
 describe('a club named beside a team', () => {
-  it('leads to its one tournament page, as the team’s own name does (DESIGN §74.1)', async () => {
+  it('leads to its one page, opened at the event, as the team’s own name does (DESIGN §74.1)', async () => {
     // Where the team's name does not say the club ("SJK"), and a joint squad's clubs.
     const elsewhere = new Set<string>();
-    for (const { archiveId } of all) for (const l of links(await editionPage(archiveId))) if (/^\/clubs\//.test(l)) elsewhere.add(`${href(archiveId)} to ${l}`);
+    for (const { archiveId } of all) {
+      const at = `#${href(archiveId).split('/').slice(2).join('-')}`;
+      for (const { club, anchor } of clubLinks(await editionPage(archiveId))) if (club === null || anchor !== at) elsewhere.add(`${href(archiveId)} to ${club}${anchor}`);
+    }
     expect([...elsewhere]).toEqual([]);
   });
 });
 
 describe('surfacing', () => {
-  it('a club’s results are on its tournament page, which its players’ page leads to and does not repeat', async () => {
-    const players = render(await ClubPage(params({ slug: 'sf-hawks' })));
-    expect(links(players)).toContain('/national-clubs/sf-hawks');
-    expect(links(players).filter((l) => l.startsWith('/tournaments/'))).toEqual([]);
-    expect(players).not.toContain('id="last-season"');
-    const results = links(await clubPage('sf-hawks'));
+  it('a club’s results are on its page, each leading to the team’s games', async () => {
+    const results = links(clubPage('sf-hawks'));
     expect(results.some((l) => l.startsWith(`${href('sunshine-showcase-2026')}/u16-girls#t-`))).toBe(true);
     // A team with a published roster: its row on the edition's page has the way to it.
-    const infinity = links(await clubPage('infinity-sports')).filter((l) => l.startsWith('/tournaments/cal-cup/2025/'));
+    const infinity = links(clubPage('infinity-sports')).filter((l) => l.startsWith('/tournaments/cal-cup/2025/'));
     expect(infinity).toContain('/tournaments/cal-cup/2025/u19-women#t-infinity');
     expect(await divisionPage('cal-cup-2025', 'u19-women')).toContain('id="roster-infinity"');
   });

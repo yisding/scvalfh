@@ -36,7 +36,9 @@
  *   6. a `teams` name is listed once, and its club is a club;
  *   7. a Northern California club is a California club; a region, California flag, siteClub, website or description
  *      cites at least one piece of evidence; a description is at most 25 words;
- *   8. an event lists a club once, overrides only a club it lists, and ties a team only to a club it lists.
+ *   8. an event lists a club once, overrides only a club it lists, and ties a team only to a club it lists;
+ *   9. a club with a `siteClub` has no website or description here: data/field-hockey/clubs.json has them, once (DESIGN
+ *      §75.2).
  * That every siteClub names a club in data/field-hockey/clubs.json is checked by
  * src/domain/tournaments/national-club-registry.ts, which can see the clubs; this file cannot.
  *
@@ -100,13 +102,13 @@ export const NationalClubSchema = z.object({
    */
   siteClub: slugId.optional(),
   /**
-   * The club's own website (each club page links it), only with evidence. https where the site serves it; http only for
-   * a site that serves no https.
+   * The club's own website (its page links it), only with evidence and no `siteClub`. https where the site serves it;
+   * http only for a site that serves no https.
    */
   website: httpUrl.optional(),
   /**
    * One plain sentence on the club, at most 25 words, paraphrased from its own site: who it serves and what it runs.
-   * No superlatives or rankings, no people's names. Only with evidence.
+   * No superlatives or rankings, no people's names. Only with evidence and no `siteClub`.
    */
   description: text.optional(),
   evidence: z.array(ClubEvidenceSchema).optional(),
@@ -205,6 +207,9 @@ function checkNationalClubs(f: z.infer<typeof NationalClubsObject>, ctx: Ctx): v
     if (c.norCal && !c.california) issue(ctx, ['clubs', i, 'norCal'], 'a Northern California club is a California club');
     if ((c.region !== undefined || c.california || (c.siteClub !== undefined && c.match.length > 0) || c.website || c.description) && (c.evidence ?? []).length === 0) {
       issue(ctx, ['clubs', i, 'evidence'], 'a region, California flag, siteClub, website or description cites its evidence');
+    }
+    if (c.siteClub !== undefined && (c.website !== undefined || c.description !== undefined)) {
+      issue(ctx, ['clubs', i, 'siteClub'], `${c.slug}'s website and description are ${c.siteClub}'s in data/field-hockey/clubs.json`);
     }
     if (c.description && descriptionWords(c.description) > 25) {
       issue(ctx, ['clubs', i, 'description'], 'a club description is one sentence of at most 25 words');

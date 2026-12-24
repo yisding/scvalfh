@@ -26,6 +26,7 @@ import {
 } from '../../../src/domain/levels/jv-standings';
 import { jvSlotTeamFor } from '../../../src/domain/levels/jv-teams';
 import { LEAGUES } from '../../../src/catalog/leagues/leagues';
+import { SPORT } from '../../../src/catalog/sports/current';
 import { TEAMS, teamsInDivision } from '../../../src/catalog/teams/teams';
 import type { Game, OfficialFixture } from '../../../src/model/game';
 import { game } from '../../support/game-builder';
@@ -60,11 +61,36 @@ describe('classifyJvGames: a JV game takes its varsity counterpart’s classific
     const same = jv({ home: 'saint-francis', away: 'fremont', date: '2026-09-14' });
     const near = jv({ home: 'fremont', away: 'saint-francis', date: '2026-09-17' });
     const far = jv({ home: 'fremont', away: 'saint-francis', date: '2026-09-19' });
-    const c = classifyJvGames([same, near, far], [varsityLeague], []);
-    expect(c.get(same.contestId)).toEqual({ kind: 'league', division: 'de-anza', via: 'varsity-game', ref: varsityLeague.contestId });
-    expect(c.get(near.contestId)?.kind).toBe('league');
+    const classOf = (g: Game) => classifyJvGames([g], [varsityLeague], []).get(g.contestId);
+    expect(classOf(same)).toEqual({ kind: 'league', division: 'de-anza', via: 'varsity-game', ref: varsityLeague.contestId });
+    expect(classOf(near)?.kind).toBe('league');
     expect(JV_COUNTERPART_WINDOW_DAYS).toBe(3);
-    expect(c.get(far.contestId)).toEqual({ kind: 'uncounted', reason: 'no-varsity-counterpart', division: 'de-anza' });
+    expect(classOf(far)).toEqual({ kind: 'uncounted', reason: 'no-varsity-counterpart', division: 'de-anza' });
+  });
+
+  it('gives one varsity game to its nearest JV game only, and to both games of a JV doubleheader', () => {
+    // Two schools of one division, whatever the sport.
+    const division = TEAMS[0].division;
+    const [home, away] = teamsInDivision(division).map((t) => t.slug);
+    const varsity = game({ home, away, date: '2026-09-14', league: true });
+    const league = { kind: 'league', division, via: 'varsity-game', ref: varsity.contestId };
+    const uncounted = { kind: 'uncounted', reason: 'no-varsity-counterpart', division };
+    const beside = jv({ home, away, date: '2026-09-14' });
+    const again = jv({ home: away, away: home, date: '2026-09-14' });
+    // The two schools meet again at a tournament two days on.
+    const tournament = jv({ home: away, away: home, date: '2026-09-16' });
+    const c = classifyJvGames([tournament, beside], [varsity], []);
+    expect([c.get(beside.contestId), c.get(tournament.contestId)]).toEqual([league, uncounted]);
+    const both = classifyJvGames([beside, again, tournament], [varsity], []);
+    expect([beside, again, tournament].map((g) => both.get(g.contestId))).toEqual([league, league, uncounted]);
+    // A game rule 0 decides takes no varsity game from another.
+    const named = classifyJvGames([tournament, beside], [varsity], [], { [beside.contestId]: { division, source: 'the league’s schedule' } });
+    expect(named.get(tournament.contestId)).toEqual(league);
+    // The pages link the varsity game to the same JV game.
+    const twins = jvVarsityTwins([tournament, beside], [varsity]);
+    expect([...twins.varsityOf.keys()]).toEqual([beside.contestId]);
+    expect(twins.jvOf.get(varsity.contestId)).toBe(beside.contestId);
+    expect(jvVarsityTwins([beside, again], [varsity]).jvOf.size).toBe(0);
   });
 
   it('reads a varsity game the ledger moved on the day MaxPreps lists it, where no game is near on its own day', () => {
@@ -244,7 +270,7 @@ describe('the JV tables served from the committed files', () => {
       const row = table.rows.find((r) => r.slug === t.slug) ?? table.rows.find((r) => r.slug === null && r.jvFor === t.slug);
       const whose = row && row.slug === null ? `${row.name}: ` : '';
       if (table.status === 'shown' && row && row.record.gp > 0) {
-        expect(s.line).toMatch(new RegExp(`^${whose}(T-)?\\d+(st|nd|rd|th) in ${jvTableTitle(t.division)} · \\d+-\\d+-\\d+$`));
+        expect(s.line).toMatch(new RegExp(`^${whose}(T-)?\\d+(st|nd|rd|th) in ${jvTableTitle(t.division)} · \\d+-\\d+${SPORT.scoring.allowsTies ? '-\\d+' : ''}$`));
       } else {
         expect(s.line).toBeNull();
       }

@@ -19,6 +19,7 @@ import {
 } from '../../../../src/catalog/sports/features';
 import type { ArchiveEdition } from '../../../../src/domain/tournaments/archive-editions';
 import { archiveEditionsOf } from '../../../../src/domain/tournaments/archive-editions';
+import { siteClubOfClubs } from '../../../../src/domain/club-rating/national-club-teams';
 import { TEAMS } from '../../../../src/catalog/teams/teams';
 import { gameSlug } from '../../../../src/domain/games/game-slug';
 import { gameAliasTable } from '../../../../src/domain/games/game-urls';
@@ -26,7 +27,7 @@ import { seriesPath } from '../../../../src/domain/tournaments/editions';
 import type { Snapshot } from '../../../../src/model/snapshot';
 import { ncvaEvents } from '../../../../src/store/club-season/ncva';
 import { getClubSlugs } from '../../../../src/store/clubs/clubs';
-import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../../../src/store/levels/freshman';
+import { getFreshmanGameSlugs, getFreshmanGames, hasFreshmanLevel } from '../../../../src/store/levels/freshman';
 import { getJvGameSlugs } from '../../../../src/store/levels/jv';
 import { archiveDivisionParams } from '../../../../src/store/tournaments/archive';
 import {
@@ -34,7 +35,8 @@ import {
   festivalTeamSlugs,
 } from '../../../../src/store/tournaments/live-event-files';
 import { readNationalArchive } from '../../../../src/store/tournaments/national-club-archive';
-import { nationalTeamsAndPages } from '../../../../src/store/tournaments/national-club-directory';
+import { nationalTeamsAndPages, pagesAtNational } from '../../../../src/store/tournaments/national-club-directory';
+import { getNationalClubs } from '../../../../src/store/tournaments/national-clubs';
 import { readPastEditions } from '../../../../src/store/tournaments/past-results';
 import { readRankingEditions } from '../../../../src/store/tournaments/ranking-results';
 import { builtEditions, builtSeries, liveEditions } from '../../../../src/store/tournaments/tournaments';
@@ -67,6 +69,8 @@ export interface ExpectedFamilies {
   jvGameParams: readonly string[];
   /** The /freshman/[league] family: every league in a build with the freshman level, none in any other. */
   freshmanLeagueIds: readonly string[];
+  /** Those with no listed freshman game: an empty page each, `noindex` and no sitemap entry. */
+  emptyFreshmanLeagueIds: readonly string[];
   /** Every listed freshman game's slug (src/store/levels/freshman.ts): the /freshman/game/[id] family. */
   freshmanGameParams: readonly string[];
   /**
@@ -80,7 +84,7 @@ export interface ExpectedFamilies {
   tournamentEditions: readonly string[];
   tournamentPages: readonly string[];
   tournamentTeams: readonly string[];
-  /** /national-clubs (DESIGN §59): every club page (`national-clubs/<club>`); none outside field hockey. */
+  /** /national-clubs (DESIGN §59): every club page there (`national-clubs/<club>`); none outside field hockey. */
   nationalClubs: readonly string[];
   /**
    * The NCVA league's pages (DESIGN §41), as paths without `.html`: each age group's
@@ -148,6 +152,7 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     clubSlugs: getClubSlugs(),
     jvGameParams: getJvGameSlugs(),
     freshmanLeagueIds: hasFreshmanLevel() ? [...LEAGUE_IDS] : [],
+    emptyFreshmanLeagueIds: emptyFreshmanLeagues(),
     freshmanGameParams: getFreshmanGameSlugs(),
     ...tournamentFamilies(),
     nationalClubs: nationalClubFamily(),
@@ -155,13 +160,23 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
   };
 }
 
+/** The leagues whose teams are in no listed freshman game; none in a build without the level. */
+export function emptyFreshmanLeagues(): string[] {
+  if (!hasFreshmanLevel()) return [];
+  const playing = new Set(getFreshmanGames().flatMap((g) => [g.home.teamId, g.away.teamId]));
+  const leagues = new Set(TEAMS.filter((t) => playing.has(t.id)).map((t) => t.league));
+  return LEAGUE_IDS.filter((id) => !leagues.has(id));
+}
+
 /**
- * Every national club page (DESIGN §59), by club slug: the registry's clubs with a tied team at a live edition (the
- * events' files) or in a rated division of the archive (read from the repository); none outside field hockey.
+ * Every national club page (DESIGN §59, §75.1), by club slug: the registry's clubs with a tied team at a live edition (the
+ * events' files) or in the archive (read from the repository), but for this site's own, whose page is at /clubs; none
+ * outside field hockey.
  */
 export function nationalClubFamily(): string[] {
   if (!HAS_NATIONAL_CLUBS) return [];
-  return nationalTeamsAndPages(readNationalArchive(REPOSITORY)).pages.map((p) => p.club.slug);
+  const { teams, pages } = nationalTeamsAndPages(readNationalArchive(REPOSITORY));
+  return pagesAtNational(pages, siteClubOfClubs(getNationalClubs(), teams)).map((p) => p.club.slug);
 }
 
 /**

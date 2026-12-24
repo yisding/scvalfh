@@ -23,8 +23,8 @@ import {
   festivalTeamSlugs,
   getFestival,
 } from '../../../../src/store/tournaments/live-event-files';
-import { hasNationalClubPage } from '../../../../src/store/tournaments/national-club-directory';
 import { FESTIVAL_EVENTS } from '../../../../src/domain/tournaments/live-events';
+import { clubLinks } from '../../../support/club-paths';
 import { stripTags } from '../../../support/html-text';
 import { festivalRoutes, params } from '../../../support/tournament-routes';
 
@@ -104,11 +104,10 @@ describe('every page', () => {
   });
 
   it('leads a club’s name to its one page, opened at this event, and none to a club page of the event’s own', () => {
-    const clubLinks = (html: string) => [...html.matchAll(/href="\/national-clubs\/([a-z0-9-]+)([^"]*)"/g)].map((x) => [x[1]!, x[2]!] as const);
     for (const [name, html] of Object.entries(PAGES)) {
       expect(html, name).not.toMatch(/href="\/tournaments\/[^"/]+\/[^"/]+\/clubs\//);
-      for (const [club, anchor] of clubLinks(html)) {
-        expect(hasNationalClubPage(club), `${name}: ${club}`).toBe(true);
+      for (const { club, anchor } of clubLinks(html)) {
+        expect(club, name).not.toBeNull();
         expect(anchor, `${name}: ${club}`).toBe('#shootingstar-2026');
       }
     }

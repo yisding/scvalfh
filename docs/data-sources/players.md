@@ -41,7 +41,8 @@ else changed in either league. The 21 added rows were swept the same day for sch
 and commitments (see the overlay's, `data/field-hockey/clubs.json`'s and `data/field-hockey/commits.json`'s (gone; now
 `data/commitments.json`) notes): two NCSA profiles (Kaylee and Lexi True), one club tie (Kaylee True to Fly FHC), no
 commitment, and a grade conflict for Julia Foulke, whom MaxPreps' 2026-27 roster calls a senior while the school's list
-and MaxPreps' own earlier rosters put her in the class of 2028 (MaxPreps kept, as the overlay rule says). A read of the
+and MaxPreps' own earlier rosters put her in the class of 2028 (MaxPreps kept at first, as the overlay rule says; the
+school's class is shown since 2026-12-24, marked `preferred`). A read of the
 other leagues the same day (not written) found no player added, removed or changed. The file holds 1,702 players on 88
 of the 102 teams.
 
@@ -545,10 +546,11 @@ entered answers the same 400 "No data was found" envelope. `src/ingest/sources/m
 it with `parsePlayerStats`, unchanged. `scripts/refresh/fetch-player-stats.ts` reads it for each final of
 the team's in the snapshot whose row in the per-game table has a count above zero, and stores a
 digest of that row (`rowKey`) with it, so the next run reads the box score again only when the row
-changes (846 box scores on 2026-10-24, read in about seven minutes; a later run reads the changed
-ones). The game page's Game stats section shows them (`src/site/features/game/game-stats-view.ts`).
+changes, or when the reader has (`reader`; [Player stats](../people/player-stats.md)). There were 846 box scores on
+2026-10-24, read in about seven minutes; a later run reads the changed
+ones. The game page's Game stats section shows them (`src/site/features/game/game-stats-view.ts`).
 
-Shape **[V]**: `data.groups[]` = "Field Stats" and "Goaltending Stats", each with `subgroups[]` (a
+Shape **[V]**: `data.groups[]` = "Field Stats" and "Goaltending Stats" (soccer's is "Goaltending"), each with `subgroups[]` (a
 second "… (2)" subgroup carries the overflow columns), each a table: `stats.columns[]`
 `{name, header, displayName, overallValue, columnType}` and `stats.rows[].columns[i]`
 `{value, href, caption}` lined up with `stats.columns[i]`. The `Name` cell's `href` is the athlete's
@@ -558,6 +560,8 @@ FieldMinutesPlayed, Goals, GoalsPerGame, Assists, AssistsPerGame, Points, Points
 `Shots, ShotsPerGame, ShotsOnGoal, ShotsOnGoalPerGame, ShotsOnGoalPercentage, GameWinningGoal`;
 goalkeeping `GamesPlayed, MinutesPlayed, OvertimeMinutesPlayed, OpponentShotsOnGoal, GoalsAgainst,
 Saves, SavesPerGame, SavePercentage, GoalsAgainstAverage` and `ShutOuts, Win, Loss, Tie`.
+Soccer's field group adds `CornerKicks, PenaltyKicksMade, PenaltyKicksAttempted, YellowCards, RedCards` and its goalkeeping
+group `OpponentPenaltyKickSaves, OpponentPenaltyKickAttempts`, none of which the site keeps, nor soccer's `Steals`.
 `data.lastUpdated.timeStamp` is when the coach last entered stats (naive local time).
 
 Gotchas, all **[V]**:
@@ -568,6 +572,9 @@ Gotchas, all **[V]**:
 - Every cell is a string, `"0"` included, whether or not the coach tracks that stat (`Min` is `"0"`
   for every player on most teams). So a stat is **tracked** when the team's `overallValue` is above
   zero, and only then are its cells read: a tracked 0 is a real zero, an untracked stat is null.
+  A total can be blank, or `"0"`, above a column whose cells hold numbers, on one read of a game and not on the
+  next (seen 2026-12-24 in all four sports, on box scores and season sheets): the rows then give it, their sum, or for games
+  and sets played the largest.
   A team that tracks a stat but has a team total of 0 (no assists all season) reads as untracked.
   So does a stat whose team total is above 0 while **no player** holds any of it (Hollister's
   minutes: team 60, every player 0; Marin Catholic's shots faced: team 40, the goalkeeper 0; Fremont's
@@ -863,6 +870,17 @@ one, and the 2026-11-14 build's HTML and RSC payloads contain none.)
   --identity` lists it; CI fails only a pull request that added or edited such an entry.) Two `names` entries keep an official name the joins would
   have changed (Giuliana Borello, Theresa Berger). After the build: 6,843 players (6,275 with a MaxPreps
   career, 568 known by name alone), 86 in more than one sport, and no question left on the review list.
+- **22 more joins and two pairs kept apart on 2026-12-24.** Three players were on one MaxPreps varsity roster twice: a
+  stat import had made a row for each number a player wore (Oakwood volleyball, two players), or one under the formal
+  first name (Los Altos soccer). The rest are one student spelled two ways on two of a school's lists, twelve of them in
+  two sports, which the look-alike rule does not compare. `distinct` holds its first two entries: two pairs of rows on
+  Silver Creek's volleyball JV whose first names were ID numbers, which the read drops, so that only one last name was
+  left on both and the one-name rule had joined them. Seven `names` entries go with these, four of them for basketball
+  names MaxPreps mistypes. **A name with two letters turned round is settled here, not in
+  `src/domain/names/confirmed-spellings.ts`**: a row respelled at the read could not be the player the registry had under
+  the old spelling (`couldBe`, `src/ingest/player-registry/build/assign-ids.ts`), and would be given a new id. A player whose
+  id was made from the career the row is still under gets the same id back, so a respelling at the read is safe there: three
+  basketball names have one since 2026-12-24 (Santa Clara, Salinas JV and MacDonald), with the committed copies respelled too.
 - **2026-11-16 build**: 5,475 players (4,955 with a MaxPreps career, 520 known by name alone), 6,766 stints,
   11,153 observations, 984 in more than one season, 36 in more than one sport, 59 conflicts inside a stint
   and 60 class-year conflicts. The review list holds only what a rule decided: 44 joined careers and 9

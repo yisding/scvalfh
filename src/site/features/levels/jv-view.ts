@@ -8,7 +8,7 @@
 
 import { HAS_MAXPREPS } from '../../../catalog/sports/current';
 import { getTeamBySlug, teamsInLeague } from '../../../catalog/teams/teams';
-import { jvSlotTeamFor } from '../../../domain/levels/jv-teams';
+import { jvSblivePageUrl, jvSlotTeamFor } from '../../../domain/levels/jv-teams';
 import type { LeagueId, RegionId, TeamSlug } from '../../../model/ids';
 import { getJvGamesForOutsideTeam, getJvGamesForTeam, getJvTeam } from '../../../store/levels/jv';
 import type { Perspective } from '../../shared/games/describe-game';
@@ -67,7 +67,7 @@ export function buildTeamJvView(slug: TeamSlug): TeamJvView | null {
     perspective: slug,
     ...teamList(JV, getJvGamesForTeam(slug), team.id),
     maxprepsUrl: entry.maxprepsScheduleUrl,
-    sbliveUrl: entry.sbliveUrl,
+    sbliveUrl: jvSblivePageUrl(slug, entry.sbliveUrl),
     ...emptyWords(team.name, status),
   };
 }

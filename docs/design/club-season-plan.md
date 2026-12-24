@@ -19,7 +19,7 @@ tournament pages).
 **What it is.** A club-season section in the volleyball build only, behind a new `clubLeague` flag in
 `SPORT_FEATURES` (`src/catalog/sports/features.ts`; not `clubSeason`, which `club-rosters.json`'s `leagues[]` already uses
 for a league's school year), starting with the NCVA Girls Power League (TM2Sign event 2585, Jan 9 –
-May 23, 2027, 28 days of play). It is built like `/festival`: an event registry, one committed JSON file per event,
+May 23, 2027; TM2Sign lists 28 days, of which the NCVA's own schedule has play on 22). It is built like `/festival`: an event registry, one committed JSON file per event,
 thin route files round shared page bodies, a refresh workflow that runs twice a day, and every 10 to 15 minutes
 only on a one-off tournament's days ("Decided", the refresh cadence). It does not reuse
 festival's schema, which holds goals, ties, Eastern time and TourneyMachine's bracket boxes; volleyball needs sets
@@ -364,8 +364,8 @@ decisions stand. What this review changed or pinned down:
   day of play `/club-season/<season>/day/<date>` (one page for every event played that day), and a team
   `/clubs/<slug>/<season>/<team>` as already decided. `day` is therefore not a key an event can take.
 - *The league's file is written only when a shown fact changed, from its first run* (option 2 under "Reviewed
-  after pull requests 1 and 2", which had it arrive with the first tournament). The league plays on 28 days of
-  135, so about four runs in five find nothing new, and each commit builds a Worker. `fetch-ncva` writes a
+  after pull requests 1 and 2", which had it arrive with the first tournament). The league plays on 22 days of
+  135, so more than four runs in five find nothing new, and each commit builds a Worker. `fetch-ncva` writes a
   file only when its content key (everything but the read's time) differs from the committed one, as
   `fetch-festival` does, so a quiet run commits nothing. "Scores as of" is then the time of the last read that
   changed something, which can only understate how fresh the page is.

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { SPORT } from '../../../../catalog/sports/current';
@@ -10,6 +9,7 @@ import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import ScopeBar from '../../../prefs/ScopeBar';
 import SectionHeader from '../../../ui/SectionHeader';
+import RecruitingFoot from '../../recruiting/RecruitingFoot';
 import RecruitingTabs from '../../recruiting/RecruitingTabs';
 import CollegeList from '../CollegeList';
 import { buildCommitsView } from '../commit-view';
@@ -82,13 +82,7 @@ export function CommitsPage() {
         ))
       )}
 
-      <ul className="sx-linkrow mt-6">
-        <li>
-          <Link href="/about#commits-matched" prefetch={false} className="sx-action">
-            How commitments are matched
-          </Link>
-        </li>
-      </ul>
+      <RecruitingFoot current="commits" about="/about#commits-matched" label="How commitments are matched" />
     </div>
   );
 }

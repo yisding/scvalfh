@@ -7,7 +7,7 @@
     "notOnMaxPreps": 2
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · PCAL +0 · MCAL +0 · EAL +0 · Sunset +0 · City +0 · North +0 · Metro +0 · LA +0",
-  "contentHash": "5e05d54a52590bcc4c353db5c939ba8baf439e74fb467a9cc60d61b575f24fb0",
+  "contentHash": "3f7a2a6e9f30d98ae9e692e067babff656f824e6cb503f6a88a7d9e9b49d9290",
   "counts": {
     "byLeague": {
       "bval": {
@@ -47,15 +47,15 @@
       },
       "metro": {
         "backfilled": 0,
-        "finals": 111,
-        "games": 111,
+        "finals": 110,
+        "games": 110,
         "leagueGames": 32,
         "teams": 9
       },
       "north-county": {
         "backfilled": 0,
-        "finals": 279,
-        "games": 279,
+        "finals": 278,
+        "games": 278,
         "leagueGames": 102,
         "teams": 19
       },
@@ -81,8 +81,8 @@
         "teams": 8
       }
     },
-    "finals": 971,
-    "games": 977,
+    "finals": 970,
+    "games": 976,
     "leagueGames": 544,
     "mismatches": 38,
     "pending": 6,

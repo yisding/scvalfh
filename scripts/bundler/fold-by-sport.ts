@@ -24,11 +24,20 @@ import { parseAst, type Plugin } from 'vite';
 import { SPORT_IDS, type SportId } from '../../src/catalog/sports/current';
 
 /**
- * Modules that only declare data (seeds, league configs), under the repo root: nothing in them needs to run unless
- * something uses it. tests/architecture/fold-by-sport.test.ts holds them to that (no top-level statement but
- * declarations, no import for its side effects).
+ * Modules that only declare data (seeds, league configs, and the hand-kept tables a sport has to itself), under the repo
+ * root, each a folder or one module: nothing in them needs to run unless something uses it.
+ * tests/architecture/fold-by-sport.test.ts holds them to that (no top-level statement but declarations, no import for
+ * its side effects).
  */
-const DECLARATION_ONLY_DIRS = ['src/catalog/teams/registry/', 'src/catalog/leagues/config/'];
+export const DECLARATION_ONLY = [
+  'src/catalog/teams/registry/',
+  'src/catalog/leagues/config/',
+  'src/domain/off-campus/',
+  'src/domain/corrections/basketball.ts',
+  'src/domain/corrections/field-hockey.ts',
+  'src/domain/corrections/soccer.ts',
+  'src/domain/corrections/volleyball.ts',
+];
 /**
  * Where `bySport` is defined, relative to the repo root; a module elsewhere folds only the `bySport` it imports from
  * it.
@@ -171,7 +180,7 @@ export function foldBySportPlugin(sport: SportId): Plugin {
         const rel = path.relative(root, file).split(path.sep).join('/');
         if (rel.startsWith('../') || path.isAbsolute(rel) || rel.split('/').includes('node_modules')) return null;
         const folded = foldBySport(code, sport, whereabouts(rel));
-        const declarationOnly = DECLARATION_ONLY_DIRS.some((dir) => rel.startsWith(dir));
+        const declarationOnly = DECLARATION_ONLY.some((where) => rel.startsWith(where));
         if (folded === null && !declarationOnly) return null;
         return { code: folded ?? code, map: null, ...(declarationOnly ? { moduleSideEffects: false } : {}) };
       },

@@ -8,17 +8,16 @@
  *   Santa Teresa  : Branham, Independence, Leland, Live Oak, Silver Creek, Sobrato
  *   Almaden Valley: Gilroy, Lincoln, Oak Grove, Overfelt, Piedmont Hills, Prospect
  *   West Valley   : Andrew Hill, Del Mar, Gunderson, James Lick, Mt. Pleasant, San Jose, Yerba Buena
- * MaxPreps' four BVAL boys basketball tables do not follow it (standings read 2026-11-13): its "BVAL - Santa
- * Teresa - South" adds Gilroy to Santa Teresa's six, its "BVAL - Santa Teresa - North" holds four of Almaden
- * Valley's six, its "BVAL - West Valley" has Oak Grove and not Mt. Pleasant, whose team MaxPreps keeps in no
- * league. The league config records each difference.
+ * Two of MaxPreps' four BVAL boys basketball tables do not follow it (standings read 2026-12-24): its "BVAL - Santa
+ * Teresa - South" adds Gilroy to Santa Teresa's six, and its "BVAL - Santa Teresa - North" holds the other five of
+ * Almaden Valley's six. The league config records each difference.
  *
  * A school's id, slug, name, short name, abbr, acronym, mascot and city are the school's, the same in the soccer
  * registry (src/catalog/teams/registry/soccer/bval.ts) and, for the twelve field hockey schools,
  * src/catalog/teams/registry/field-hockey/bval.ts. The fourteen schools new to the site take MaxPreps' names, acronyms,
  * mascots and cities; Hill is "Andrew Hill", as BVAL names it, with MaxPreps' "Hill" an alias. Colors are each team's
- * `schoolColor1` / `schoolColor2` on MaxPreps' boys basketball standings (Mt. Pleasant's, in no table, from its girls
- * soccer row), and `maxprepsPath` is that row's `teamCanonicalUrl`. Abbrs are OURS.
+ * `schoolColor1` / `schoolColor2` on MaxPreps' boys basketball standings (Mt. Pleasant's from its girls soccer
+ * row), and `maxprepsPath` is that row's `teamCanonicalUrl`. Abbrs are OURS.
  *
  * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com boys basketball
  * games page (si.com/high-school/stats/california/basketball/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city,

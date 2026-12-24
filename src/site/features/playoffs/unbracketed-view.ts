@@ -10,7 +10,8 @@
  * results the day after (2025-11-01's on 2025-11-02; docs/DATA-SOURCES.md §1.4), which the sentence for an empty list
  * says.
  *
- * Pure: held by tests/site/features/playoffs/unbracketed-champion.test.ts and tests/site/routes/eal-views.test.ts.
+ * Pure: held by tests/site/features/playoffs/unbracketed-champion.test.ts, unbracketed-finish.test.ts beside it, and
+ * tests/site/routes/eal-views.test.ts.
  */
 
 import type { LeagueConfig, ShootoutInference } from '../../../catalog/leagues/config/shape';
@@ -19,11 +20,14 @@ import { shootoutPhrases } from '../../../catalog/leagues/shootout-phrases';
 import { shortDate } from '../../../core/dates';
 import { listWords } from '../../../core/words';
 import { byDateThenId } from '../../../domain/games/game-order';
+import { winnerOf } from '../../../domain/postseason/game-winner';
 import { LOCATION_ROUND_HEADING, roundFromLocation, type LocationRound } from '../../../domain/postseason/round-from-venue';
 import type { Game } from '../../../model/game';
 import type { LeagueId } from '../../../model/ids';
+import type { Team } from '../../../model/team';
 import type { LeagueSummary } from '../../../store/season/leagues';
 import { tournamentBracketView, type TournamentBracketView } from '../../shared/brackets/outside-tournament-bracket-view';
+import { describeGame } from '../../shared/games/describe-game';
 import { shootoutWords } from './shootout-words';
 
 type UnbracketedConfig = Extract<LeagueConfig['postseason'], { kind: 'unbracketed-tournament' }>;
@@ -122,6 +126,43 @@ export function unbracketedChampion(
         ? `${score} in overtime`
         : score;
   return `${winner.name} won the ${name}, beating ${loser.name} ${how} in the final on ${shortDate(g.dateKey)}.`;
+}
+
+/**
+ * A team's last result in an event that publishes no bracket, as its page's postseason line: 'AAA/CIF San Francisco City
+ * Section playoffs, Fri Oct 30: Washington 3, Lowell 1, final.' The round is said of one game only, the final: the one
+ * game of the event's last day (`dates.last`), whose winner won the event. Null for a team with no final in the event's
+ * days. No seed and no bracket word (DESIGN §22). Held by tests/site/features/playoffs/unbracketed-finish.test.ts.
+ */
+export function unbracketedFinish(
+  ps: Pick<UnbracketedConfig, 'name' | 'dates'>,
+  leagueId: LeagueId,
+  games: readonly Game[],
+  team: Pick<Team, 'slug' | 'name'>,
+): { label: string; sentence: string } | null {
+  const own = games
+    .filter(
+      (g) =>
+        g.postseason?.kind === 'league-postseason' &&
+        g.postseason.leagueId === leagueId &&
+        g.dateKey >= ps.dates.first &&
+        g.dateKey <= ps.dates.last,
+    )
+    .sort(byDateThenId);
+  const game = own.filter((g) => g.status === 'final' && (g.home.slug === team.slug || g.away.slug === team.slug)).at(-1);
+  if (!game) return null;
+  const isFinal = game.dateKey === ps.dates.last && own.filter((g) => g.dateKey === ps.dates.last).length === 1;
+  const winner = winnerOf(game);
+  const won = winner === team.slug;
+  const lost = winner !== null && !won;
+  const label = isFinal && won ? `Won the ${ps.name}` : isFinal && lost ? `Runner-up in the ${ps.name}` : `${lost ? 'Lost in' : 'In'} the ${ps.name}`;
+  const champion = isFinal && winner !== null ? (game.home.slug === winner ? game.home : game.away).name : null;
+  return {
+    label,
+    sentence:
+      `${ps.name}${isFinal ? ' final' : ''}, ${shortDate(game.dateKey)}: ${describeGame(game).sentence}` +
+      (champion ? ` ${champion} won the title.` : ''),
+  };
 }
 
 /** A league whose section publishes no bracket for its postseason (the EAL's Super Regional). */

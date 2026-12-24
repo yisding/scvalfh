@@ -11,7 +11,9 @@
  *
  *   1. a JV game already listed for the same two schools within ±JV_OFFICIAL_WINDOW_DAYS of the slot's date is
  *      that game (the nearest; a game is claimed by one slot only). It keeps everything MaxPreps says; only a
- *      start time MaxPreps leaves TBA is taken from the schedule, when the game is on the slot's own date;
+ *      start time MaxPreps leaves TBA is taken from the schedule, when the game is on the slot's own date.
+ *      A game on the day the fixture's varsity game is played (`playedOn`) is as near as one on the slot's
+ *      own date, even before the league window of rule 2 opens: the two levels move together;
  *   2. otherwise a listed JV game of the same two schools that no slot claimed, dated inside the division's
  *      JV league window (its first slot to JV_OFFICIAL_MOVED_DAYS after its last), is the slot's game moved to
  *      another day, and nothing is added (so a rescheduled game is never listed twice): with the slot's host,
@@ -60,6 +62,8 @@ export interface JvSlot {
   awaySlug: TeamSlug;
   dateKey: string;
   time: string | null;
+  /** The day the fixture's varsity game is on; absent for a fixture no varsity contest matched. */
+  playedOn?: string;
 }
 
 /**
@@ -77,6 +81,7 @@ export function jvSlotsOf(varsityGames: readonly Game[], unmatched: readonly Off
     slots.set(stamp.fixtureId, {
       fixtureId: stamp.fixtureId, division: stamp.division, source: stamp.source,
       awaySlug: m[1], homeSlug: m[2], dateKey: stamp.jv.dateKey, time: stamp.jv.time,
+      playedOn: g.dateKey,
     });
   }
   for (const f of unmatched) {
@@ -186,7 +191,9 @@ export function mergeJvOfficial(input: {
     return g.dateKey >= w.first && dayDiff(w.last, g.dateKey) <= JV_OFFICIAL_MOVED_DAYS;
   };
   const candidates = (f: JvSlot): Game[] =>
-    (byPair.get(pairKey(f.homeSlug, f.awaySlug)) ?? []).filter((g) => !claims.has(g.contestId) && inWindow(f, g));
+    (byPair.get(pairKey(f.homeSlug, f.awaySlug)) ?? []).filter(
+      (g) => !claims.has(g.contestId) && (inWindow(f, g) || g.dateKey === f.playedOn),
+    );
 
   const claims = new Map<ContestId, JvSlot>();
   const claimedSlots = new Set<string>();
@@ -198,10 +205,10 @@ export function mergeJvOfficial(input: {
   let matched = 0;
 
   // Rule 1: the nearest unclaimed listed game of the pair within the window, the slot's own host first when
-  // two are equally near.
+  // two are equally near. A game on the fixture's varsity day is at no distance.
   for (const f of slots) {
     const near = candidates(f)
-      .map((g) => ({ g, d: Math.abs(dayDiff(f.dateKey, g.dateKey)) }))
+      .map((g) => ({ g, d: g.dateKey === f.playedOn ? 0 : Math.abs(dayDiff(f.dateKey, g.dateKey)) }))
       .filter(({ d }) => d <= JV_OFFICIAL_WINDOW_DAYS)
       .sort(
         (a, b) =>
@@ -210,10 +217,10 @@ export function mergeJvOfficial(input: {
           byDateThenId(a.g, b.g),
       );
     if (near.length === 0) continue;
-    const { g, d } = near[0];
+    const { g } = near[0];
     claim(f, g);
     matched += 1;
-    if (d === 0 && g.isTimeTba && f.time !== null && g.status === 'scheduled') timeOf.set(g.contestId, f.time);
+    if (g.dateKey === f.dateKey && g.isTimeTba && f.time !== null && g.status === 'scheduled') timeOf.set(g.contestId, f.time);
   }
 
   // Rule 2: a game of the pair on another day inside the league window is the slot's game, moved. With the

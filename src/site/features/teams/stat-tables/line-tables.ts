@@ -5,7 +5,7 @@
  */
 
 import type { PlayerStatLine, TeamPlayerStats } from '../../../../domain/players/player-stats-schema';
-import { perGameRate } from '../../../../domain/players/stat-rates';
+import { overCountedGames, perGameRate, type StatCounts } from '../../../../domain/players/stat-rates';
 import { shownNameOf } from '../../../../store/players/rosters';
 import {
   type StatColumn,
@@ -35,14 +35,13 @@ export type PlayerLink = (p: PlayerStatLine) => Partial<Pick<StatRow, 'href' | '
 /** A line that joins no roster row. */
 export const NO_LINK: PlayerLink = () => ({});
 
-/** A player's entered totals, by stat key. */
-export type Line = Record<string, number | null | undefined>;
-
 export interface LineColumn extends StatColumn {
   /** The stats the column needs the team to track. */
   needs: readonly string[];
   /** The cell's number, from a player's line. */
-  value: (f: Line) => number | null;
+  value: (f: StatCounts) => number | null;
+  /** The line the cell reads, where not the season's: a rate's or a percentage's, over only the games it can be of. */
+  over?: (p: PlayerStatLine, team: Pick<TeamPlayerStats, 'players' | 'games'>) => StatCounts;
   /** Worked out here (a rate, a percentage) and printed to one decimal, rather than entered and printed whole. */
   derived?: boolean;
   /** The decimals a derived cell prints, where not one: a hitting percentage is '.214'. */
@@ -59,15 +58,16 @@ export interface LineModel {
 export const totalOf = (key: string): Pick<LineColumn, 'needs' | 'value'> => ({ needs: [key], value: (f) => f[key] ?? null });
 
 /** A column of a total over the games, or the sets, the player played. */
-export const perAppearance = (key: string, appearances: 'gamesPlayed' | 'setsPlayed'): Pick<LineColumn, 'needs' | 'value' | 'derived'> => ({
+export const perAppearance = (key: string, appearances: 'gamesPlayed' | 'setsPlayed'): Pick<LineColumn, 'needs' | 'over' | 'value' | 'derived'> => ({
   needs: [key, appearances],
+  over: (p, team) => overCountedGames(p, team, key, appearances),
   value: (f) => perGameRate(f[key], f[appearances]),
   derived: true,
 });
 
 /** The order of two lines by these totals, each most first; the name breaks what is left. */
 export function byTotals(...keys: string[]): LineModel['order'] {
-  const total = (p: PlayerStatLine, key: string) => (p.field as Line | null)?.[key] ?? -1;
+  const total = (p: PlayerStatLine, key: string) => (p.field as StatCounts | null)?.[key] ?? -1;
   return (a, b) => {
     for (const key of keys) {
       const apart = total(b, key) - total(a, key);
@@ -87,7 +87,7 @@ function cellText(column: LineColumn, value: number | null): string | null {
  * the page. A column appears only when the team tracks every stat it needs, and a table with no column is left out.
  */
 export function lineTables(
-  team: Pick<TeamPlayerStats, 'name' | 'tracked' | 'players'> & { slug?: string },
+  team: Pick<TeamPlayerStats, 'name' | 'tracked' | 'players' | 'games'> & { slug?: string },
   model: LineModel,
   link: PlayerLink = NO_LINK,
 ): NamedStatTable[] {
@@ -98,7 +98,7 @@ export function lineTables(
     const columns = spec.columns.filter((c) => c.needs.every((k) => tracked.has(k)));
     if (columns.length === 0) continue;
     const rows: StatRow[] = players.map((p, i) => {
-      const values = columns.map((c) => c.value(p.field as Line));
+      const values = columns.map((c) => c.value(c.over ? c.over(p, team) : (p.field as StatCounts)));
       return {
         key: p.careerId ?? `${p.shortName}-${i}`,
         name: shownNameOf(p.fullName, team.slug),

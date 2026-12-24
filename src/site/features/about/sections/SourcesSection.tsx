@@ -7,7 +7,7 @@ import SectionHeader from '../../../ui/SectionHeader';
 import { spaced } from '../../../ui/spaced';
 import { capitalized } from '../../../words/capitalized';
 import { listWords, numberWord, plural } from '../../../../core/words';
-import { getLeague, getSection, isIndependentLeague } from '../../../../catalog/leagues/leagues';
+import { READS_SBLIVE, getLeague, getSection, isIndependentLeague } from '../../../../catalog/leagues/leagues';
 import { SDS_BRACKET_SHEET_URL } from '../../../../catalog/leagues/config/sections';
 import { ARCHIVE_PATH, SOURCE_LINKS } from '../../../../catalog/sports/current-season';
 import { SPORT } from '../../../../catalog/sports/current';
@@ -18,9 +18,9 @@ import { officialSourceLabel } from '../LeagueHealthCard';
 /**
  * /about#sources: where the data comes from. Foundation's two paragraphs first (`SourcesProse`,
  * `ScopeProse`), then a definition list, one row per source:
- * its name and what we take from it, the sentence, and its links. The three feeds (MaxPreps, si.com,
- * cifsshome.org), one row per league (a group of independents, a league with no schedule document
- * and a league with its own documents each say so their own way), the CCS row, a row per section
+ * its name and what we take from it, the sentence, and its links. The three feeds (MaxPreps, si.com
+ * where the build reads it, cifsshome.org), one row per league (a group of independents, a league with no
+ * schedule document and a league with its own documents each say so their own way), the CCS row, a row per section
  * whose league runs an unbracketed tournament and per Southern California section, then the
  * paragraphs on official fixtures and last season's archive (`#history-coverage`). The club and
  * commitment pages are under /about#recruiting.
@@ -87,6 +87,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
             </span>
           </dd>
         </div>
+        {READS_SBLIVE ? (
         <div className={SOURCE}>
           <dt>
             <span className="block text-body font-semibold text-ink">High School on SI (si.com)</span>
@@ -111,6 +112,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
             </span>
           </dd>
         </div>
+        ) : null}
         <div className={SOURCE}>
           <dt>
             <span className="block text-body font-semibold text-ink">cifsshome.org</span>

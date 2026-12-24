@@ -23,7 +23,7 @@ import {
   pendingPlayerStats,
 } from '../../../../src/ingest/sources/maxpreps/player-stats';
 import type { PlayerStatsPage } from '../../../../src/ingest/sources/maxpreps/player-stats';
-import { joinToRoster } from '../../../../src/ingest/sources/maxpreps/player-stats-roster';
+import { isSharedFormLine, joinToRoster, type RosterJoinPlayer } from '../../../../src/ingest/sources/maxpreps/player-stats-roster';
 import { reconcileTotals } from '../../../../src/ingest/sources/maxpreps/player-stats-records';
 import {
   FIELD_STAT_KEYS,
@@ -187,12 +187,53 @@ describe("joinToRoster: MaxPreps' \"Player #N\" stand-in", () => {
     const line = (careerId: string, shortName: string, jersey: string) =>
       ({ careerId, careerUrl: null, shortName, jersey, field: null, goalkeeping: null }) as unknown as PlayerStatsPage['players'][number];
     const page = { players: [line('c1', 'A. Lee', '3'), line('c4', 'Player #4', '4')] } as unknown as PlayerStatsPage;
-    const { lines, warnings } = joinToRoster(page, [{ careerId: 'c1', athleteId: 'a1', fullName: 'Ava Lee' }]);
+    const { lines, warnings } = joinToRoster(page, [{ careerId: 'c1', athleteId: 'a1', fullName: 'Ava Lee', jersey: '3' }]);
     expect(lines.map((l) => [l.fullName, l.onRoster, l.athleteId])).toEqual([
       ['Ava Lee', true, 'a1'],
       ['Player #4', false, null],
     ]);
     expect(warnings).toEqual(["Player #4 has stats but names nobody (MaxPreps' placeholder for a number not on the roster)"]);
+  });
+});
+
+describe('joinToRoster: a career id MaxPreps gives several of the team’s rows', () => {
+  const row = (fullName: string, jersey: string | null, careerId = 'c1'): RosterJoinPlayer => ({ careerId, athleteId: `a-${fullName}-${jersey}`, fullName, jersey });
+  const sheet = (shortName: string, jersey: string | null, careerUrl: string | null = null) =>
+    ({ careerId: 'c1', careerUrl, shortName, jersey, field: null, goalkeeping: null }) as unknown as PlayerStatsPage['players'][number];
+  const joined = (line: ReturnType<typeof sheet>, roster: RosterJoinPlayer[]) => {
+    const { lines, warnings } = joinToRoster({ players: [line] } as unknown as PlayerStatsPage, roster);
+    return [lines[0].fullName, lines[0].athleteId, warnings.length];
+  };
+  const [lee, ortiz] = [row('Ava Lee', '3'), row('Bea Ortiz', '9')];
+
+  it('is the row whose name the sheet shortens or links, whatever the order of the roster', () => {
+    for (const roster of [[lee, ortiz], [ortiz, lee]]) {
+      expect(joined(sheet('A. Lee', '3'), roster)).toEqual(['Ava Lee', lee.athleteId, 0]);
+      expect(joined(sheet('B. Ortiz', '3'), roster)).toEqual(['Bea Ortiz', ortiz.athleteId, 0]);
+      expect(joined(sheet('Ortiz', null, 'https://example.org/athletes/bea-ortiz/?careerid=c1'), roster)).toEqual(['Bea Ortiz', ortiz.athleteId, 0]);
+    }
+  });
+
+  it('else the row on the sheet’s number, else none', () => {
+    expect(joined(sheet('C. Park', '9'), [lee, ortiz])).toEqual(['Bea Ortiz', ortiz.athleteId, 0]);
+    expect(joined(sheet('C. Park', '4'), [lee, ortiz])).toEqual(['C. Park', null, 1]);
+    expect(joined(sheet('C. Park', null), [row('Ava Lee', null), row('Bea Ortiz', null)])).toEqual(['C. Park', null, 1]);
+  });
+
+  it('the last of the rows that fit, and of rows that all spell one name', () => {
+    expect(joined(sheet('A. Lee', '3'), [lee, ortiz, row('Ava Lee', '30')])).toEqual(['Ava Lee', 'a-Ava Lee-30', 0]);
+    expect(joined(sheet('Whoever', '8'), [lee, row('Ava Lee', '30')])).toEqual(['Ava Lee', 'a-Ava Lee-30', 0]);
+  });
+
+  it('is nobody under MaxPreps’ form text, the number of one of the players notwithstanding', () => {
+    for (const form of ['P. Name', "P. Name B's", 'Player Name']) {
+      expect(joined(sheet(form, '9'), [lee, ortiz])).toEqual([form, null, 1]);
+      expect(isSharedFormLine(sheet(form, '9'), [lee, ortiz])).toBe(true);
+    }
+    // A career id of one player is that player's, whatever the sheet writes.
+    expect(joined(sheet('P. Name', '9'), [lee, row('Bea Ortiz', '9', 'c2')])).toEqual(['Ava Lee', lee.athleteId, 0]);
+    expect(isSharedFormLine(sheet('P. Name', '9'), [lee, row('Bea Ortiz', '9', 'c2')])).toBe(false);
+    expect(isSharedFormLine(sheet('A. Lee', '3'), [lee, ortiz])).toBe(false);
   });
 });
 
@@ -245,6 +286,50 @@ describe('reconcileTotals: the tracked stats hold up against the rows', () => {
     const fremont = parse('fremont')!;
     expect(fremont.tracked.goalkeeping).not.toContain('gamesPlayed');
     expect(fremont.players.every((p) => p.goalkeeping === null || p.goalkeeping.gamesPlayed === null)).toBe(true);
+  });
+});
+
+describe('a column MaxPreps gives no total for', () => {
+  const teamId = rosterOf('palo-alto').maxprepsTeamId!;
+  /** Palo Alto's sheet with `total` above the named columns, in every table that has them. */
+  const withTotal = (total: string | null, names: readonly string[]) => {
+    const body = mutable('palo-alto');
+    for (const sub of body.data.groups.flatMap((g) => g.subgroups)) for (const c of sub.stats.columns) if (names.includes(c.name)) c.overallValue = total;
+    return body;
+  };
+  const read = (body: unknown) => parsePlayerStats(body, { expectedTeamId: teamId })!;
+  const stated = parse('palo-alto')!;
+  const all = [...new Set(mutable('palo-alto').data.groups.flatMap((g) => g.subgroups.flatMap((s) => s.stats.columns.map((c) => c.name))))];
+
+  it.each([null, '', '0'])('reads the same lines and the same tracked stats with every total %j', (total) => {
+    const page = read(withTotal(total, all));
+    expect(page.players).toEqual(stated.players);
+    expect(page.tracked).toEqual(stated.tracked);
+  });
+
+  it('takes the players’ sum for the total, and for games played the most any one has', () => {
+    const page = read(withTotal(null, ['Goals', 'GamesPlayed']));
+    expect(page.totals.field.goals).toBe(stated.players.reduce((n, p) => n + (p.field?.goals ?? 0), 0));
+    expect(page.totals.field.gamesPlayed).toBe(Math.max(...stated.players.map((p) => p.field?.gamesPlayed ?? 0)));
+  });
+
+  it('keeps the total one table states where another leaves it blank', () => {
+    const body = mutable('palo-alto');
+    const [first, second] = body.data.groups[0].subgroups;
+    for (const [sub, total] of [[first, null], [second, '99']] as const) sub.stats.columns.find((c) => c.name === 'Goals')!.overallValue = total;
+    expect(read(body).totals.field.goals).toBe(99);
+  });
+
+  it('leaves a column of zeros untracked', () => {
+    const body = withTotal(null, ['Goals', 'Points', 'Assists']);
+    for (const sub of body.data.groups[0].subgroups) {
+      const at = sub.stats.columns.findIndex((c) => c.name === 'Assists');
+      if (at >= 0) for (const row of sub.stats.rows) row.columns[at].value = '0';
+    }
+    const page = read(body);
+    expect(page.tracked.field).not.toContain('assists');
+    expect(page.totals.field).not.toHaveProperty('assists');
+    expect(page.players.every((p) => p.field === null || p.field.assists === null)).toBe(true);
   });
 });
 

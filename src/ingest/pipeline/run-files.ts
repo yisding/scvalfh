@@ -13,6 +13,7 @@ import { SEASON_YEAR } from '../../catalog/sports/current-season';
 import { stableStringify } from '../../core/stable-json';
 import { boxEvidenceFrom, type BoxEvidence } from '../../domain/results/box-evidence';
 import { loadSnapshot } from '../../domain/snapshot/snapshot-load';
+import type { Game } from '../../model/game';
 import type { Snapshot } from '../../model/snapshot';
 import { claimsFileText, claimsPathOf, readClaimsFile } from '../claims/file';
 import type { ClaimsFile } from '../claims/types';
@@ -73,6 +74,19 @@ export function previousClaims(file: string | null, previous: Snapshot, sink: Lo
   if (file && claims) sink.log(`claims: ${rel(file)} does not match the previous snapshot; seeded from it`);
   else sink.log(`claims: no claims file beside the previous snapshot; seeded from it`);
   return undefined;
+}
+
+/**
+ * The stored games of the other levels, in the files beside the snapshot at `out` (jv.json and, where the build has one,
+ * freshman.json); null with no JV file there, as beside a run written outside data/.
+ */
+export function levelGamesBeside(out: string): Game[] | null {
+  const gamesOf = (name: string): Game[] | null => {
+    const file = path.join(path.dirname(out), name);
+    return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { games: Game[] }).games : null;
+  };
+  const jv = gamesOf('jv.json');
+  return jv && [...jv, ...(gamesOf('freshman.json') ?? [])];
 }
 
 export function metaPathOf(out: string): string {

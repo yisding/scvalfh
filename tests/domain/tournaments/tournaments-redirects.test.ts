@@ -21,9 +21,10 @@ import { divisionHref, editionHref } from '../../../src/site/features/tournament
 import { archiveEditions } from '../../../src/store/tournaments/archive';
 import { hasFestival } from '../../../src/store/tournaments/live-event-files';
 import { festivalClubs } from '../../../src/store/tournaments/live-event-files';
-import { getNationalClubPage } from '../../../src/store/tournaments/national-club-directory';
+import { getNationalOnlyPages } from '../../../src/store/tournaments/national-club-directory';
 import { PAST_RESULTS_DIR, getPastEditions, readArchiveEditionKeys } from '../../../src/store/tournaments/past-results';
-import { clubPageMoves } from '../../../src/store/tournaments/tournaments';
+import { clubPageMoves, siteClubPageMoves } from '../../../src/store/tournaments/club-page-moves';
+import { clubOfPath, isClubPath } from '../../support/club-paths';
 import { REPO } from '../../support/helpers';
 
 type Rule = { source: string; destination: string; permanent?: boolean; statusCode?: number };
@@ -58,7 +59,7 @@ function expectOneHop(from: string, to: string, status: 307 | 308): void {
 
 const PAST_KEYS = readArchiveEditionKeys(REPO, PAST_RESULTS_DIR);
 const RANKING_KEYS = readArchiveEditionKeys(REPO, RANKING_RESULTS_DIR);
-const INPUT = { clubMoves: clubPageMoves(), past: PAST_KEYS, ranking: RANKING_KEYS };
+const INPUT = { clubMoves: clubPageMoves(), siteClubs: siteClubPageMoves(), past: PAST_KEYS, ranking: RANKING_KEYS };
 const LIVE = TOURNAMENT_EDITIONS.filter((e) => e.kind === 'event' && e.state === 'live');
 
 describe('every old address reaches its new one in one hop', () => {
@@ -114,7 +115,7 @@ describe('a club’s old page at one event (DESIGN §74.1): permanent, one hop, 
       ['/tournaments/festival/2026/clubs/wc-eagles', '/national-clubs/wc-eagles#festival-2026'],
       ['/festival/clubs/wc-eagles', '/national-clubs/wc-eagles#festival-2026'],
       ['/shootingstar/clubs/wc-eagles', '/national-clubs/wc-eagles#shootingstar-2026'],
-      ['/nitq/clubs/sf-hawks', '/national-clubs/sf-hawks#nitq-brighton-2027'],
+      ['/nitq/clubs/sf-hawks', '/clubs/sf-hawks#nitq-brighton-2027'],
     ] as const) {
       expectOneHop(from, to, 308);
     }
@@ -122,11 +123,11 @@ describe('a club’s old page at one event (DESIGN §74.1): permanent, one hop, 
 
   it('by a slug the club had before (DESIGN §56), a program’s to its parent’s, and a name the site made up to the club it was', () => {
     for (const [from, to] of [
-      ['/festival/clubs/san-francisco-hawks', '/national-clubs/sf-hawks#festival-2026'],
+      ['/festival/clubs/san-francisco-hawks', '/clubs/sf-hawks#festival-2026'],
       ['/festival/clubs/htc', '/national-clubs/htc-fhc#festival-2026'],
-      ['/nitq/brighton/clubs/san-francisco-hawks', '/national-clubs/sf-hawks#nitq-brighton-2027'],
-      ['/nitq/clubs/san-francisco-hawks', '/national-clubs/sf-hawks#nitq-brighton-2027'],
-      ['/tournaments/festival/2026/clubs/norcal-wolves', '/national-clubs/norcal-impact#festival-2026'],
+      ['/nitq/brighton/clubs/san-francisco-hawks', '/clubs/sf-hawks#nitq-brighton-2027'],
+      ['/nitq/clubs/san-francisco-hawks', '/clubs/sf-hawks#nitq-brighton-2027'],
+      ['/tournaments/festival/2026/clubs/norcal-wolves', '/clubs/norcal-impact#festival-2026'],
       ['/tournaments/nitq-fitchburg/2027/clubs/agh-black', '/national-clubs/agh#nitq-fitchburg-2027'],
       // A page a club had by its teams' name, before the registry said whose they are.
       ['/tournaments/nitq-fitchburg/2027/clubs/aim-fh', '/national-clubs/aim-athletes#nitq-fitchburg-2027'],
@@ -145,7 +146,7 @@ describe('a club’s old page at one event (DESIGN §74.1): permanent, one hop, 
         expect(at?.status, from).toBe(308);
         const [page, anchor] = at!.to.split('#');
         if (page === `${e.path}/clubs`) continue;
-        expect(getNationalClubPage(page!.slice(NATIONAL_CLUBS_PATH.length + 1)), `${from} -> ${page}`).toBeDefined();
+        expect(clubOfPath(page!), `${from} -> ${page}`).not.toBeNull();
         expect(anchor, from).toBe(editionAnchor(e.path));
         expect(hop(page!), page).toBeNull();
       }
@@ -154,16 +155,25 @@ describe('a club’s old page at one event (DESIGN §74.1): permanent, one hop, 
 
   it('every move leads to a club with a page, and no move’s old slug is a club of that event with another page', () => {
     for (const m of clubPageMoves()) {
-      if (m.to !== null) expect(getNationalClubPage(m.to), `${m.festivalKey} ${m.from}`).toBeDefined();
+      if (m.to !== null) expect(clubOfPath(m.to), `${m.festivalKey} ${m.from}`).not.toBeNull();
     }
     for (const r of clubPageRedirects([])) {
-      const club = /^\/national-clubs\/([a-z0-9-]+)#/.exec(r.destination)?.[1];
-      if (club) expect(getNationalClubPage(club), r.source).toBeDefined();
+      if (!r.destination.includes(':')) expect(clubOfPath(r.destination), r.source).not.toBeNull();
     }
   });
 
+  it('one of this site’s clubs: its old page at /national-clubs, to its page at /clubs (DESIGN §75.1)', () => {
+    expectOneHop('/national-clubs/sf-hawks', '/clubs/sf-hawks', 308);
+    expectOneHop('/national-clubs/htc-ca', '/clubs/htc', 308);
+    const moved = siteClubPageMoves();
+    expect(moved.size).toBeGreaterThan(15);
+    for (const [slug, to] of moved) expect(clubOfPath(to), slug).toBe(slug);
+    // A club with no page of its own here has nothing to move, and every other club stays.
+    for (const { club } of getNationalOnlyPages()) expect(hop(nationalClubPath(club.slug)), club.slug).toBeNull();
+  });
+
   it('a move wins over the rule for every other club, and is made at the older addresses alone when asked', () => {
-    const move: ClubPageMove = { festivalKey: 'festival', from: 'old-club', to: 'new-club' };
+    const move: ClubPageMove = { festivalKey: 'festival', from: 'old-club', to: nationalClubPath('new-club') };
     const rules: Rule[] = clubPageRedirects([move]);
     expect(hop('/festival/clubs/old-club', rules)?.to).toBe(`${nationalClubPath('new-club')}#festival-2026`);
     expect(hop('/tournaments/festival/2026/clubs/old-club', rules)?.to).toBe(`${nationalClubPath('new-club')}#festival-2026`);
@@ -247,7 +257,7 @@ describe('rule order', () => {
   });
 
   it('a club’s rules come before the deep rules, which would carry its old page over', () => {
-    const lastClub = rules.findLastIndex((r) => r.destination.startsWith(`${NATIONAL_CLUBS_PATH}/`));
+    const lastClub = rules.findLastIndex((r) => isClubPath(r.destination) || r.destination.startsWith(`${NATIONAL_CLUBS_PATH}/`));
     expect(at((r) => r.source.endsWith('/:path+'))).toBeGreaterThan(lastClub);
   });
 });
@@ -268,7 +278,7 @@ describe('no redirect shadows a page', () => {
 
   it('every destination is a tournament page or a club’s', () => {
     for (const r of tournamentRedirects(true, INPUT)) {
-      expect([TOURNAMENTS_PATH, NATIONAL_CLUBS_PATH].some((p) => r.destination === p || r.destination.startsWith(`${p}/`)), r.source).toBe(true);
+      expect([TOURNAMENTS_PATH, NATIONAL_CLUBS_PATH, '/clubs'].some((p) => r.destination === p || r.destination.startsWith(`${p}/`)), r.source).toBe(true);
     }
   });
 

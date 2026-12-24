@@ -25,7 +25,7 @@ const PSAL_BASKETBALL_SCHEDULE = 'https://docs.google.com/spreadsheets/d/14zxebG
 const PSAL_CONSTITUTION = 'https://docs.google.com/document/d/1MIpTtsVq3pCI8JnFN3hhHrTyVpNEhE3irPqsdII64SM/edit';
 const CONSTITUTION = 'PSAL Constitution';
 const note = (division: string, dates: string) =>
-  `The PSAL keeps its ${division} boys basketball schedule in a Google Sheet it edits through the season, so this site does not copy it. A league game here is a game between two ${division} teams ${dates}, the dates of the schedule’s double round robin.`;
+  `The PSAL keeps its ${division} boys basketball schedule in a Google Sheet it edits through the season, so this site does not copy it. A league game here is a game between two ${division} teams ${dates}, the dates of the schedule’s double round robin, or one of its games the schools moved outside them.`;
 const COMPUTED = 'This table is computed from the PSAL’s own 2026-27 schedule.';
 
 export const PSAL_BASKETBALL_LEAGUE: LeagueConfig = {
@@ -118,7 +118,17 @@ export const PSAL_BASKETBALL_LEAGUE: LeagueConfig = {
     // A game between two members of one division inside its league play counts; members also meet in preseason
     // tournaments, which MaxPreps types 2 (tournament). The Bay's last league day is Tue Feb 16, so the league's
     // postseason opens with the CCS seeding day.
-    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2027-02-17', leagueGameOverrides: [],
+    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2027-02-17',
+    // Games of the schedule that MaxPreps dates outside their division's days. It types each a league game on both sides
+    // and has no other row of that leg.
+    leagueGameOverrides: [
+      'f7b0d7b7-fa95-4b5c-a2a4-0e7a3869f750', // Bay: Design Tech at Thomas More, on the schedule Jan 14, listed Jan 11
+      '9f1bbc68-5b9e-4b0a-9f91-24ce9a8fec3d', // Bay: University Prep at Design Tech, on the schedule Feb 9, listed Jan 12
+      '8284ee43-1ad8-41a9-9a74-63977de1b540', // Coast: Kehillah at Cristo Rey San Jose, on the schedule Feb 9, played Dec 9
+      '041d2cd1-7c53-4dea-afd0-6fa2231a795b', // North: Summit Prep at KIPP Esperanza, on the schedule Feb 11, listed Feb 12
+      '88223c2b-d170-403f-a507-eb3a7246d462', // South: East Palo Alto Academy at KIPP Navigate, on the schedule Jan 27, played Dec 16
+      '1b19db74-e2c7-4a1b-ba99-9827d3d845d8', // South: Stratford at Summit Tahoma, on the schedule Jan 15, played Dec 16
+    ],
     matcher: 'two-phase',
     // §406: head-to-head, then a play-in game if time permits, the second-round record, head-to-head against the
     // next-highest finisher, the second-round winner and a drawing. Only the first is computed; a tie that reaches
