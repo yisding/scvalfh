@@ -27,6 +27,11 @@ export function isPlaceholderName(name: string | null | undefined): boolean {
   return name !== null && name !== undefined && PLACEHOLDER_NAME.test(name.trim());
 }
 
+/** The form text alone: "Player Name", "Player Name B'S". */
+export function isFormName(name: string): boolean {
+  return /^player\s+name\b/i.test(name.trim()) && isPlaceholderName(name);
+}
+
 /** A roster row MaxPreps' stat entry created for a bare number: no first name, a "Player #N" last name. */
 export function isPlaceholderRow(p: { firstName: string | null; lastName: string | null }): boolean {
   return p.firstName === null && isPlaceholderName(p.lastName);

@@ -138,7 +138,7 @@ export async function readBoxScores(
           const box = page ? toBoxScore(page, roster, contestId, row.rowKey) : null;
           return box
             ? { contestId, box }
-            : { contestId, box: null, warning: `box score ${contestId}: its per-game row has stats but MaxPreps lists no player for the game` };
+            : { contestId, box: null, warning: `box score ${contestId}: its per-game row has stats but MaxPreps names no player for the game` };
         } catch (err) {
           return {
             contestId,

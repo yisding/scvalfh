@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { monthDay } from '../../../core/dates';
 import { mapsSearchHref } from '../../words/maps-search-href';
 import { gameAddress } from '../../../store/season/venue';
 import { addressLine } from '../../../domain/games/address-line';
@@ -53,6 +54,7 @@ const BUTTONS: ReadonlySet<string> = new Set(['Directions', 'NFHS stream', 'Hudl
  */
 export function LevelGameDetails({ level, model, className }: { level: Level; model: LevelGameModel; className?: string }) {
   const { game, countsAs } = model;
+  const { hostCorrection, dateCorrection } = game.provenance;
   const address = gameAddress(game)?.address ?? null;
   const links = [...(address ? [{ href: mapsSearchHref(address), label: 'Directions' }] : []), ...model.links];
   const buttons = links.filter((l) => BUTTONS.has(l.label));
@@ -65,10 +67,24 @@ export function LevelGameDetails({ level, model, className }: { level: Level; mo
     <section className={className} aria-labelledby={id}>
       <SectionHeader kicker="Details" as="h2" id={id} />
       <dl className="m-0 flex flex-col gap-3 text-body text-ink">
-        {address ? (
+        {address || hostCorrection ? (
           <div>
             <dt className="sr-only">Address</dt>
-            <dd className="m-0">{addressLine(address)}</dd>
+            <dd className="m-0">
+              {/* A space before the second line, for the page's plain text (a search snippet); the lines are blocks. */}
+              {address ? <span className="block">{addressLine(address)}</span> : null}{' '}
+              {/* The host shown is a better source's, not MaxPreps' (src/domain/levels/level-hosts.ts): say so, on whose
+                  word, as a varsity page does. */}
+              {hostCorrection ? <span className="block text-cell text-ink-2">{hostCorrection.source}.</span> : null}
+            </dd>
+          </div>
+        ) : null}
+        {dateCorrection ? (
+          <div>
+            <dt className="sr-only">Date</dt>
+            <dd className="m-0 text-cell text-ink-2">
+              Date corrected from MaxPreps&rsquo; {monthDay(dateCorrection.maxprepsDateLocal)} &mdash; {dateCorrection.source}.
+            </dd>
           </div>
         ) : null}
         <div>

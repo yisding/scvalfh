@@ -136,6 +136,18 @@ describe('what a line shows', () => {
     expect(ana).toMatchObject({ listedAs: 'Anna Lima', from: { name: { src: 'maxpreps-roster' } } });
   });
 
+  it("MaxPreps' own spelling is listedAs where the school's list, which is the list of record, spells the name as shown", () => {
+    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Zuri Stclair', official: 'Zuri St. Clair', basis: 'the player says so' }] as PlayerIdentity['names'];
+    const { jv } = publish({
+      varsity: [row('Zed Quay')],
+      jv: [row('Zuri Stclair', { jersey: '4' }), row('Bea Ortiz', { jersey: '5' })],
+      schoolJv: [{ name: 'Zuri St. Clair' }, { name: 'Bea Ortiz' }, { name: 'Cy Park' }],
+      names,
+    });
+    expect(jv.record).toBe('school');
+    expect(jv.players.map((l) => [l.name, l.listedAs])).toEqual([['Zuri St. Clair', 'Zuri Stclair'], ['Bea Ortiz', null], ['Cy Park', null]]);
+  });
+
   it("the official name read from the season's JV page where the varsity list cuts the last name to its initial (Wilcox, PR #313 review)", () => {
     const v = row('Piper M', { jersey: '6' });
     const { varsity } = publish({ varsity: [v, row('Bea Ortiz')], jv: [row('Piper MacMahon', { careerId: v.careerId, jersey: '6' }), row('Cy Park')] });

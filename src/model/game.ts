@@ -469,7 +469,8 @@ export interface Game {
      * the sides because the game was played at the school MaxPreps lists as the visitor: MaxPreps' host's slug and the
      * override's citation, which the game page prints. With `neutral`, the ledger cites a neutral site instead: the
      * sides are MaxPreps' own and only `site` changed. With `maxprepsNeutral`, MaxPreps has the game at a neutral site
-     * and `maxprepsHome` is the side it lists first, which may be the host itself.
+     * and `maxprepsHome` is the side it lists first, which may be the host itself. On a JV or freshman game it is
+     * src/domain/levels/level-hosts.ts', where a school outside the registry is named by its slugged name.
      */
     hostCorrection?: { maxprepsHome: TeamSlug; neutral?: true; maxprepsNeutral?: true; source: string; url: string | null };
     /** The evidence of DATA-SOURCES §5.2, rule 4a: result flags contradict the score, or the two rows disagree. */

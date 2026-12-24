@@ -26,6 +26,8 @@ import { LEDGER_VIEW } from '../../domain/corrections/ledger';
 import { JV_CORRECTIONS, applyJvCorrections, applyNotJvSides, type JvCorrectionResult, type JvNotJvResult } from '../../domain/levels/jv-corrections';
 import { jvCopiedScoreNote, restoreCommonScores, withholdCopiedScores, type JvCopiedScore } from '../../domain/levels/jv-copied-scores';
 import { levelGames } from '../../domain/levels/level-games';
+import { rehostedSlugs } from '../../domain/levels/level-hosts';
+import { jvLineNamer } from '../../domain/levels/jv-box-names';
 import { withholdImplausibleStarts, withoutPlaceholderCopies, withoutUnsetGames, type UnlistedGame } from '../../domain/levels/level-rows';
 import { withholdLevelScores, type LevelScore } from '../../domain/levels/tied-scores';
 import { mergeJv, type JvMergeResult } from '../../domain/levels/jv-merge';
@@ -45,6 +47,7 @@ import { withJvBoxScoreFixes } from '../../domain/players/box-score-fixes';
 import type { BoxScore } from '../../domain/players/player-stats-schema';
 import { boxEvidenceFrom } from '../../domain/results/box-evidence';
 import type { GameStatsEntry } from '../players/player-stats';
+import { getEnrichedTeamRoster, getJvSquad } from '../players/rosters';
 import { SPORT } from '../../catalog/sports/current';
 import type { ContestId, DivisionId, LeagueId, TeamSlug } from '../../model/ids';
 import type { Game } from '../../model/game';
@@ -146,7 +149,7 @@ export function isJvScheduledDivision(division: DivisionId): boolean {
   return JV_SCHEDULED_DIVISIONS.has(division);
 }
 
-/** MaxPreps JV rows left out or re-pointed by src/domain/levels/jv-corrections.ts, before the merge. */
+/** MaxPreps JV rows left out, re-pointed or given another host by src/domain/levels/jv-corrections.ts, before the merge. */
 export function getJvCorrections(): JvCorrectionResult {
   return corrections;
 }
@@ -200,14 +203,35 @@ export function getJvLevelScoreNote(game: Game): string | null {
   return JV.levelScoreNote(game);
 }
 
+/**
+ * The sentence beside a JV game whose MaxPreps final is only part of the game's (src/domain/levels/jv-corrections.ts
+ * scoresWithheld), or null: why it is not shown, and what is.
+ */
+export function getJvPartScoreNote(game: Game): string | null {
+  const entry = corrections.withheld.find((w) => w.game.contestId === game.contestId);
+  if (!entry) return null;
+  if (game.status !== 'final') return `${entry.source}, so no score is shown.`;
+  return `${entry.source}; ${game.provenance.scores === 'school-site' ? 'the school’s own result' : 'si.com’s score'} is shown.`;
+}
+
+/** The address each game listed at the wrong school had → the one it has now (src/store/redirects/jv-games.ts). */
+export function getJvRehostedSlugs(): Readonly<Record<string, string>> {
+  return rehostedSlugs(games, JV.slugOf, JV_CORRECTIONS.hostFixes ?? {});
+}
+
 // ---------------------------------------------------------------- the games, as the pages ask for them
 
-/** contest id → school slug → that JV team's box score for the game (JvTeam.boxScores). */
+/**
+ * contest id → school slug → that JV team's box score for the game (JvTeam.boxScores), each line under the name the
+ * rosters show (src/domain/levels/jv-box-names.ts).
+ */
 const JV_BOX_SCORES = new Map<string, Map<string, BoxScore>>();
 for (const t of file.teams) {
-  for (const box of t.boxScores ?? []) {
+  if (!t.boxScores?.length) continue;
+  const nameOf = jvLineNamer([getJvSquad(t.slug)?.players ?? [], getEnrichedTeamRoster(t.slug)?.players ?? []]);
+  for (const box of t.boxScores) {
     const bySlug = JV_BOX_SCORES.get(box.contestId) ?? new Map<string, BoxScore>();
-    bySlug.set(t.slug, box);
+    bySlug.set(t.slug, { ...box, players: box.players.map((l) => ({ ...l, name: nameOf(l) })) });
     JV_BOX_SCORES.set(box.contestId, bySlug);
   }
 }

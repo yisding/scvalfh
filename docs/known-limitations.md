@@ -280,6 +280,8 @@
   scores could tell more games apart, but the JV file does not store them: read by hand on 2026-12-24, two girls soccer
   JV games whose score is si.com's (North Monterey County at Everett Alvarez, Dec 7; Del Mar at Milpitas, Dec 18) have
   halves on MaxPreps' JV row that are not the varsity game's, so MaxPreps' score may be the right one there.
+- A JV or freshman game keeps the host MaxPreps lists where only its varsity game is at the other school, or where its
+  ticket and its stream name different schools ([JV and freshman games](jv-and-freshman.md#jv-standings), "The host").
 - Rosters and player stats cover all 102 teams (§1.1j, §1.1k): the 43 teams of the four earlier leagues
   were read live on 2026-10-03 and the six EAL teams on 2026-10-04 (every page parsed, no team failed;
   Corning has no roster and no stats at MaxPreps), and all 99 again on 2026-10-05 Pacific (`fetchedAt`

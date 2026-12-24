@@ -103,7 +103,8 @@ written before slugs gets them when it is read (`src/domain/snapshot/snapshot-lo
 Two places answer the redirects, both built from the snapshot (`src/store/redirects/games.ts`):
 
 - `next.config.ts` `redirects()` carries the old **slugs**: few, one per change. (Vercel allows a config 1,024
-  redirects.)
+  redirects.) It carries the JV and freshman games' too, whose files keep no aliases (`src/store/redirects/jv-games.ts`,
+  [JV game pages](jv-and-freshman.md#jv-game-pages)).
 - `proxy.ts` carries the old **id** URLs, one per game published before slugs (about a thousand a sport). It is the
   site's only request-time code, and its matcher runs it for those four URL shapes only: a slug starts with a date,
   so no page the site links to ever touches it.

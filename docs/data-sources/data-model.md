@@ -114,7 +114,8 @@ ledger and fails if any fact of the real one shows in the snapshot, and the froz
 
 The lists that are about a team or a league rather than one game stay in `DATA_QUALITY`
 (`src/catalog/leagues/config/data-quality.ts`): ghost teams, ignored si.com team ids, ignored MaxPreps leagues and the
-schools search reports as not covered. JV games have their own corrections (`src/domain/levels/jv-corrections.ts`).
+schools search reports as not covered. JV and freshman games have their own corrections
+(`src/domain/levels/jv-corrections.ts`, and `src/domain/levels/level-host-fixes.ts` for the host).
 
 ### 4.2 Claims: what each source says about a game
 
