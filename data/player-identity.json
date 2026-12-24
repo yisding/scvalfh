@@ -1255,14 +1255,14 @@
       "team": "christopher",
       "name": "Soren Kazemi",
       "careerId": "gu1t09fhaehj3",
-      "basis": "One player. Christopher's two rows swapped names between 2026-12-08 and 2026-12-12. Read 2026-12-08: row c3fe6a82 (career eqnmbc7qkcbj3) was \"Soren Kazemi\" #12, grade 12, and row ec1968d5 (career gu1t09fhaehj3) \"Naol Benti\", grade 10. Read 2026-12-12: row c3fe6a82 is \"Naol Benti\" #12, grade 10, SG, and row ec1968d5 \"Soren Kazemi\" #24, grade 12, PG. Both career pages are claimed and now agree with the rows (gu1t09fhaehj3: \"Soren Kazemi\", graduatingClass 2027, #24, PG; eqnmbc7qkcbj3: \"Naol Benti\", graduatingClass 2029, #12, SG), and MaxPreps' stat sheet has filed \"N. Benti\" #12 under eqnmbc7qkcbj3 all season, so the 2026-12-12 rows are taken as right: Soren Kazemi, class of 2027 as his Hudl page says, is career gu1t09fhaehj3. The gu1t09fhaehj3 page read 2026-12-03 named Naol Benti with sophomore basketball and football seasons; it now names Soren Kazemi and still lists football, which MaxPreps' pages alone do not settle. Decided 2026-12-12 on MaxPreps' current pages; to be re-read."
+      "basis": "One player. Christopher's two rows swapped names between 2026-12-08 and 2026-12-12. Read 2026-12-08: row c3fe6a82 (career eqnmbc7qkcbj3) was \"Soren Kazemi\" #12, grade 12, and row ec1968d5 (career gu1t09fhaehj3) \"Naol Benti\", grade 10. Read 2026-12-12: row c3fe6a82 is \"Naol Benti\" #12, grade 10, SG, and row ec1968d5 \"Soren Kazemi\" #24, grade 12, PG. Both career pages are claimed and now agree with the rows (gu1t09fhaehj3: \"Soren Kazemi\", graduatingClass 2027, #24, PG; eqnmbc7qkcbj3: \"Naol Benti\", graduatingClass 2029, #12, SG), and MaxPreps' stat sheet has filed \"N. Benti\" #12 under eqnmbc7qkcbj3 all season, so the 2026-12-12 rows are taken as right: Soren Kazemi, class of 2027 as his Hudl page says, is career gu1t09fhaehj3. The gu1t09fhaehj3 page read 2026-12-03 named Naol Benti with sophomore basketball and football seasons; it now names Soren Kazemi and still lists football, which MaxPreps' pages alone do not settle. Decided 2026-12-12 on MaxPreps' current pages; to be re-read. Read 2026-12-24: MaxPreps' football rosters (25-26 and 26-27) and 25-26 JV basketball roster have career gu1t09fhaehj3 under pac6cd5cbaf's name, and its 25-26 varsity basketball roster has eqnmbc7qkcbj3 under p85d463276d's, so the careers are the other way round and only this season's basketball rows are crossed. The names, numbers and classes on the rows stand (Hudl team 284199). Put the careers back if MaxPreps corrects the rows."
     },
     {
       "sport": "basketball",
       "team": "christopher",
       "name": "Naol Benti",
       "careerId": "eqnmbc7qkcbj3",
-      "basis": "One player, the other half of the Christopher swap (see Soren Kazemi's entry): read 2026-12-12, Christopher's MaxPreps row c3fe6a82 under career eqnmbc7qkcbj3 is \"Naol Benti\" #12, grade 10, SG; the career's page is claimed and names him (graduatingClass 2029, #12, SG), and MaxPreps' stat sheet files \"N. Benti\" #12 under it. Until 2026-12-08 he was on row ec1968d5 under career gu1t09fhaehj3, which is now Soren Kazemi's. Class of 2029, as his Hudl page says. Decided 2026-12-12."
+      "basis": "One player, the other half of the Christopher swap (see Soren Kazemi's entry): read 2026-12-12, Christopher's MaxPreps row c3fe6a82 under career eqnmbc7qkcbj3 is \"Naol Benti\" #12, grade 10, SG; the career's page is claimed and names him (graduatingClass 2029, #12, SG), and MaxPreps' stat sheet files \"N. Benti\" #12 under it. Until 2026-12-08 he was on row ec1968d5 under career gu1t09fhaehj3, which is now Soren Kazemi's. Class of 2029, as his Hudl page says. Decided 2026-12-12. Read 2026-12-24: MaxPreps' football rosters (25-26 and 26-27) and 25-26 JV basketball roster have career gu1t09fhaehj3 under pac6cd5cbaf's name, and its 25-26 varsity basketball roster has eqnmbc7qkcbj3 under p85d463276d's, so the careers are the other way round and only this season's basketball rows are crossed. The names, numbers and classes on the rows stand (Hudl team 284199). Put the careers back if MaxPreps corrects the rows."
     },
     {
       "sport": "soccer",
@@ -2354,6 +2354,15 @@
         "Seanna Valencia Price"
       ],
       "basis": "Two people. \"Sage Valencia Price\": soccer 26-27 varsity #12 grade 11 (school's varsity list, recruiting profile (ncsa)). \"Seanna Valencia Price\": soccer 26-27 jv (school's JV list). Listed in the same season, classes of 2028 and unknown. No other player of the team has either name. The boosters' page lists both, Sage in its Varsity Team column and Seanna in its JV Team column. Decided 2026-12-23."
+    },
+    {
+      "sport": "basketball",
+      "team": "st-ignatius",
+      "names": [
+        "Ethan Tam",
+        "Ethan Tom"
+      ],
+      "basis": "Two people. The school's site has a bio for each on its Frosh Blue and Frosh Red teams (#5, 5-5 and #5, 5-8), and Hudl has two class of 2030 profiles (33256339, 33140128). Read 2026-12-24."
     }
   ],
   "names": [

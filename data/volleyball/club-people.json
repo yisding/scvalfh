@@ -1664,29 +1664,6 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (OMNI 15 National, 15s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school; her MaxPreps career (Maya Sah, MaxPreps career dpi9f7m93ppo8) has her on its girls volleyball roster, class of 2029, a class her team's age group admits."
     },
     {
-      "playerId": "p0b7a847263",
-      "name": "Alexandra Qiu",
-      "school": {
-        "name": "Monta Vista High School",
-        "city": "Cupertino",
-        "state": "CA",
-        "team": "monta-vista"
-      },
-      "commitment": null,
-      "confidence": "medium",
-      "sources": [
-        {
-          "url": "https://www.maxpreps.com/ca/cupertino/monta-vista-matadors/athletes/alexandra-qiu/?careerid=h9secv3t9oodd",
-          "kind": "maxpreps",
-          "quote": "Monta Vista volleyball roster, 2024-25 JV (Fr.): Alexandra Qiu",
-          "statedSchool": "Monta Vista",
-          "statedClassYear": 2028,
-          "statedClub": null
-        }
-      ],
-      "basis": "Monta Vista's volleyball roster on MaxPreps lists her (2024-25 JV (Fr.); MaxPreps career h9secv3t9oodd), so her class is 2028; Panda Volleyball Club's league roster lists a player of her name (2025-26 Panda 16-1 (16s)), a class its age group admits. No other tracked school has a player of the name, on its lists this season or on the past rosters read. Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26), on the owner's request after Mitty's Mia Porcella, and re-read the same day. Medium confidence: no page names her club beside her school. A school this site covers: her row links its page, though its lists this season do not name her."
-    },
-    {
       "playerId": "p0b98b1e0c7",
       "name": "Charlotte Neves",
       "school": {
@@ -20498,9 +20475,17 @@
           "statedSchool": "American Canyon",
           "statedClassYear": 2026,
           "statedClub": "Absolute Volleyball Club"
+        },
+        {
+          "url": "https://www.maxpreps.com/ca/american-canyon/american-canyon-wolves/athletes/maren-espiritu/?careerid=4jfidplmbumk4",
+          "kind": "maxpreps",
+          "quote": "American Canyon volleyball roster, 2025-26 varsity (Jr.), 2026-27 varsity (Sr.): Maren Espiritu",
+          "statedSchool": "American Canyon",
+          "statedClassYear": 2027,
+          "statedClub": null
         }
       ],
-      "basis": "Her own pages (Prep Dig player page) name American Canyon as her high school; a page that names her club or club team gives it. Matched to her row of Absolute Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+      "basis": "Her own pages (Prep Dig player page) name American Canyon as her high school; a page that names her club or club team gives it. Matched to her row of Absolute Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice. Her school's MaxPreps rosters have her a junior in 2025-26 and a senior in 2026-27, so her class is 2027, as her Hudl page says; Prep Dig's 2026 is the slip (2026-12-24)."
     },
     {
       "playerId": "p91097e18e4",
@@ -23248,29 +23233,6 @@
         }
       ],
       "basis": "Her own pages (Prep Dig player page) name Bishop O'Dowd as her high school; a page that names her club or club team gives it. Matched to her row of Absolute Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
-    },
-    {
-      "playerId": "pa538d3dc10",
-      "name": "Laura Chen",
-      "school": {
-        "name": "Cupertino High School",
-        "city": "Cupertino",
-        "state": "CA",
-        "team": "cupertino"
-      },
-      "commitment": null,
-      "confidence": "medium",
-      "sources": [
-        {
-          "url": "https://www.maxpreps.com/ca/cupertino/cupertino-pioneers/athletes/laura-chen/?careerid=jrv3n5635g3sc",
-          "kind": "maxpreps",
-          "quote": "Cupertino volleyball roster, 2024-25 JV (So.): Laura Chen",
-          "statedSchool": "Cupertino",
-          "statedClassYear": 2027,
-          "statedClub": null
-        }
-      ],
-      "basis": "Cupertino's volleyball roster on MaxPreps lists her (2024-25 JV (So.); MaxPreps career jrv3n5635g3sc), so her class is 2027; Panda Volleyball Club's league roster lists a player of her name (2025-26 Panda 16-1 (16s)), a class its age group admits. No other tracked school has a player of the name, on its lists this season or on the past rosters read. Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26), on the owner's request after Mitty's Mia Porcella, and re-read the same day. Medium confidence: no page names her club beside her school. A school this site covers: her row links its page, though its lists this season do not name her."
     },
     {
       "playerId": "pa55c17e3ad",
@@ -31279,11 +31241,11 @@
           "kind": "maxpreps",
           "quote": "Mountain View volleyball roster, 2023-24 JV (Jr.), 2024-25 varsity (Jr.), 2025-26 varsity (Sr.): Jessica Dekovic",
           "statedSchool": "Mountain View",
-          "statedClassYear": 2025,
+          "statedClassYear": 2026,
           "statedClub": null
         }
       ],
-      "basis": "Her own pages (Hudl profile) name Mountain View High School as her high school; a page that names her club or club team gives it. Matched to her row of Mountain View Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice. A school this site covers: her row links its page, though its lists this season do not name her. Her school's MaxPreps roster lists her too (2023-24 JV (Jr.), 2024-25 varsity (Jr.), 2025-26 varsity (Sr.)), with her class, 2025 (2026-12-14, the past rosters' read)."
+      "basis": "Her own pages (Hudl profile) name Mountain View High School as her high school; a page that names her club or club team gives it. Matched to her row of Mountain View Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice. A school this site covers: her row links its page, though its lists this season do not name her. Her school's MaxPreps roster lists her too (2023-24 JV (Jr.), 2024-25 varsity (Jr.), 2025-26 varsity (Sr.)), with her class, 2026 (its 2023-24 grade of 11 is a slip) (2026-12-14, the past rosters' read)."
     },
     {
       "playerId": "pe1ef5e4865",

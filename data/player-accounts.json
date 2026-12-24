@@ -4,7 +4,9 @@
     "Each person's own recruiting pages, across every sport, under the person's registry id (data/players.json). A page is the person's, not a roster's: it follows her from season to season, school to school and squad to squad, and a page that shows her in two sports is one account.",
     "Linked by the profile rule (README \"Recruiting profiles\"): a page names the player and a sport, and the school or a class year that agrees with the roster together with a hometown in the school's area. A MaxPreps career page is linked only once the player or a parent has claimed it, and a PrepSoccer player page (a scouting site's, written for any player it covers) only where the page says the player has claimed it (owner decision, 2026-12-03), as is a Prep Hoops player page, its basketball sister site's (owner decision, 2026-12-13). A TopDrawerSoccer player page, which the site writes for any player and never marks claimed, is linked only where it carries something the player or family put there: a Follow link to her own social account, the contact-sharing line, or a profile photo; a SoccerWire player page, a listing the family buys and fills in, is always the player's own (owner decision, 2026-12-19). Social media is never a profile.",
     "A page shows a person's accounts on a roster row through data/<sport>/player-index.json, and checks each against the row: a class year the page states must agree with the row's grade, and a MaxPreps page must be the row's own career's.",
-    "`pnpm build-players` keeps the file keyed: an id the registry retires (two records found to be one person) is rewritten to the one that stays, and `name` to the person's official name. Nothing else in it is ever written by a script."
+    "`pnpm build-players` keeps the file keyed: an id the registry retires (two records found to be one person) is rewritten to the one that stays, and `name` to the person's official name. Nothing else in it is ever written by a script.",
+    "2026-12-24: seven claimed MaxPreps career pages were taken out, because MaxPreps' own past rosters show each career under another player: eohe2bm6q2h33 and qjso5msd25haa (Priory basketball 23-24 to 25-26), cujcacnaauhn7 (Carmel lacrosse 24-25, basketball 25-26), c57mr2qi3v6n7 (Carmel football JV 24-25), cdhd047rlg4ee (Alisal girls soccer 25-26), q6d0irhkaq155 (Palo Alto volleyball 25-26), k17rdd40g0p77 (BASIS Independent Silicon Valley volleyball 25-26). Link a claimed page only when no earlier roster has its career under another name.",
+    "2026-12-24: Christopher's two basketball careers are crossed on MaxPreps this season, so neither career page is linked; see the two sameAs entries in data/player-identity.json."
   ],
   "jvResearch": {
     "field-hockey": {
@@ -12664,8 +12666,8 @@
               "list": "varsity"
             }
           ],
-          "classOf": 2027,
-          "note": "On Hollister High School's own boys basketball team on Hudl (HHS  Boys Varsity Basketball, 2025-2026); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+          "classOf": null,
+          "note": "On Hollister High School's own boys basketball team on Hudl (HHS  Boys Varsity Basketball, 2025-2026); the page's class of 2027 is one year off the class of 2028 the roster's grade gives, so it is not recorded here (the owner's word of 2026-12-14 that a class year one off is still the same player when the page names the school). Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
         },
         {
           "platform": "maxpreps",
@@ -13818,18 +13820,6 @@
           ],
           "classOf": 2030,
           "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2026 - Present); class of 2030 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/matias-kueh/?careerid=qjso5msd25haa",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2030,
-          "note": "The player’s own MaxPreps career page, claimed by the player (careerPlayerData.isClaimed is true, career-claimed-athlete) and badged “Claimed profile” on the roster page; claimed since its team’s last sweep, or on a row new since then. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
         }
       ]
     },
@@ -16701,24 +16691,6 @@
           ],
           "classOf": 2027,
           "note": "On Valley Christian High School's own field hockey team on Hudl (Girls Varsity Field Hockey, 2026 - Present); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
-        }
-      ]
-    },
-    {
-      "playerId": "p16e1094493",
-      "name": "Feifei Wan",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/feifei-wan/?careerid=k17rdd40g0p77",
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2030,
-          "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
         }
       ]
     },
@@ -20145,8 +20117,8 @@
               "list": "varsity"
             }
           ],
-          "classOf": 2028,
-          "note": "NCSA Women's Soccer profile naming Ann Sobrato High School (Morgan Hill, CA); class of 2028, one year ahead of the grade MaxPreps' roster shows, which still carries last season's grade (the overlay records it as a grade conflict). Re-read at assembly on 2026-11-21."
+          "classOf": null,
+          "note": "NCSA Women's Soccer profile naming Ann Sobrato High School (Morgan Hill, CA); class of 2028, one year off the class of 2029 the roster's grade gives, so it is not recorded here (the owner's word of 2026-12-14; the page names Ann Sobrato High School). Re-read at assembly on 2026-11-21."
         },
         {
           "platform": "hudl",
@@ -33168,42 +33140,6 @@
       ]
     },
     {
-      "playerId": "p2d3526f400",
-      "name": "Sloane McFadden",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/sloane_mcfadden2",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her SportsRecruits volleyball profile names her club (15 Black; Marin Volleyball Club); class of 2030. On Marin Volleyball Club's league roster (2025-26 MARIN 14 Black). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/26176626",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (2027 Marin 15 Black; Marin Volleyball Club); class of 2030. On Marin Volleyball Club's league roster (2025-26 MARIN 14 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p2d35934a26",
       "name": "Tyler Liu",
       "accounts": [
@@ -43390,7 +43326,7 @@
     },
     {
       "playerId": "p3b4c51bc7d",
-      "name": "Jhaylen Richards",
+      "name": "Jhaylen Richard",
       "accounts": [
         {
           "platform": "hudl",
@@ -43406,7 +43342,7 @@
             }
           ],
           "classOf": 2028,
-          "note": "On Kathleen MacDonald High School's own boys basketball team on Hudl (MHS Boys JV basketball, 2025 - Present; MHS Mens Varsity Basketball, 2024 - Present); class of 2028 agrees with the roster. The page names the player Jhaylen Richard, another form of the row's name. Found by the 2026-12-22 Hudl team-roster sweep and read twice."
+          "note": "On Kathleen MacDonald High School's own boys basketball team on Hudl (MHS Boys JV basketball, 2025 - Present; MHS Mens Varsity Basketball, 2024 - Present); class of 2028 agrees with the roster. The page names the player Jhaylen Richard, the spelling the row has too (MaxPreps' is respelled, src/domain/names/confirmed-spellings.ts). Found by the 2026-12-22 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -43571,7 +43507,7 @@
             }
           ],
           "classOf": 2027,
-          "note": "SportsRecruits field hockey profile: class of 2027, Fairfax, CA. Its summary line names no school, so it is linked on the class year plus a hometown in the school's own area. Found by the 2026-10-12 address probe and re-read."
+          "note": "SportsRecruits field hockey profile: class of 2027, Fairfax, CA. The profile's high school entry names Redwood High School, Larkspur (re-read 2026-12-24). Found by the 2026-10-12 address probe and re-read."
         },
         {
           "platform": "maxpreps",
@@ -45204,6 +45140,27 @@
           ],
           "classOf": null,
           "note": "Her Hudl profile names her club (Monterey Girls 18 Gold; Sand City Volleyball Club); no class year. On Sand City Volleyball Club's league roster (2025-26 SAND 18-Gold). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p3d9a5eb709",
+      "name": "Liliana Martinez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24904877",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her Hudl profile names her club (Academy 14 North HP - Hailey; Academy Volleyball); class of 2029. On Academy Volleyball Club's league roster (2025-26 Academy North 15 HP-1). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -55638,6 +55595,27 @@
       ]
     },
     {
+      "playerId": "p4afda2ad68",
+      "name": "Elysse Ho",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/elysse_ho2",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her SportsRecruits volleyball profile names her club (Academy 15 North HP-1; Academy Volleyball Club (Girls)); no class year. On Academy Volleyball Club's league roster (2025-26 Academy North 14 HP-3). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p4b02687367",
       "name": "Aubrey Estrada",
       "accounts": [
@@ -62127,42 +62105,6 @@
       ]
     },
     {
-      "playerId": "p5539c45672",
-      "name": "Charlotte Adami",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/charlotte_adami3",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her SportsRecruits volleyball profile names her club (15 Gold; SF Elite Volleyball-Girls); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/22664316",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": null,
-          "note": "Her Hudl profile names her club (12 Nono; 13 Salazar; 14 Salazar; SF Elite Volleyball Club); no class year. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p553a5965db",
       "name": "Neema Ishengoma",
       "accounts": [
@@ -66875,6 +66817,42 @@
           ],
           "classOf": 2030,
           "note": "A softball page (class of 2030, ZIP 95035, Milpitas, the school's own city). The JV list gives no grade, so the class year is checked as a high school class this season (owner's decision, 2026-11-25); no other tracked school has a Daniela Gomez. Found by the 2026-11-25 SportsRecruits address probe of the rows with no grade; read through the page's own profile call in a browser, twice, agreeing."
+        }
+      ]
+    },
+    {
+      "playerId": "p5c5bf112f3",
+      "name": "Sloane McFadden",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sloane_mcfadden2",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her SportsRecruits volleyball profile names her club (15 Black; Marin Volleyball Club); class of 2030. On Marin Volleyball Club's league roster (2025-26 MARIN 14 Black). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26176626",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (2027 Marin 15 Black; Marin Volleyball Club); class of 2030. On Marin Volleyball Club's league roster (2025-26 MARIN 14 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -80407,18 +80385,6 @@
           ],
           "classOf": 2028,
           "note": "On Carmel High School Boys' Varsity Basketball (2024 - Present)'s own boys basketball team on Hudl (Carmel High School Boys' Varsity Basketball (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/jackson-kott/?careerid=c57mr2qi3v6n7",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2028,
-          "note": "Claimed MaxPreps career page (Carmel (CA); Boys Basketball (Varsity, Junior), Boys Football (JV, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -88596,6 +88562,42 @@
       ]
     },
     {
+      "playerId": "p7b3ec36b5f",
+      "name": "Leia Schmidt",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/leia_schmidt3",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her SportsRecruits volleyball profile names her club (15 Gold; SF Elite Volleyball-Girls); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/15702845",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (12 Nono; 13 Jason; 13 Salazar; 14 Salazar; SF Elite Volleyball Club); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 follow-up (Hudl athlete search, keeping a name with a middle name or one letter off) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p7b4568821e",
       "name": "Mara Angeles",
       "accounts": [
@@ -94452,27 +94454,6 @@
       ]
     },
     {
-      "playerId": "p83a095b4ef",
-      "name": "Liliana Martinez",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/24904877",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her Hudl profile names her club (Academy 14 North HP - Hailey; Academy Volleyball); class of 2029. On Academy Volleyball Club's league roster (2025-26 Academy North 15 HP-1). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p83a1531d95",
       "name": "Jasmine Michaela Pili",
       "accounts": [
@@ -96361,18 +96342,6 @@
           ],
           "classOf": 2027,
           "note": "On Christopher High School's own boys basketball team on Hudl (Boys Varsity Basketball, 2024 - Present); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/soren-kazemi/?careerid=gu1t09fhaehj3",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "Claimed MaxPreps career page (Christopher (Gilroy, CA); basketball and football), the row's own career since Christopher's two rows swapped names (data/player-identity.json, read 2026-12-12: \"Soren Kazemi\", graduatingClass 2027, #24, PG). Until then this link was career eqnmbc7qkcbj3, now Naol Benti's."
         }
       ]
     },
@@ -101384,27 +101353,6 @@
       ]
     },
     {
-      "playerId": "p8c8b5c7721",
-      "name": "Elysse Ho",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/elysse_ho2",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": null,
-          "note": "Her SportsRecruits volleyball profile names her club (Academy 15 North HP-1; Academy Volleyball Club (Girls)); no class year. On Academy Volleyball Club's league roster (2025-26 Academy North 14 HP-3). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p8c8c54f1e0",
       "name": "Safiya Jawad",
       "accounts": [
@@ -102910,7 +102858,7 @@
     },
     {
       "playerId": "p8eb5d8fd03",
-      "name": "Adrian Seaborn",
+      "name": "Adrian Seabron",
       "accounts": [
         {
           "platform": "hudl",
@@ -102925,7 +102873,7 @@
             }
           ],
           "classOf": 2028,
-          "note": "On Santa Clara High School's own boys basketball team on Hudl (SCHS Boys Varsity Basketball, 2026); class of 2028 agrees with the roster. The page names the player Adrian Seabron, another form of the row's name. Found by the 2026-12-22 Hudl team-roster sweep and read twice."
+          "note": "On Santa Clara High School's own boys basketball team on Hudl (SCHS Boys Varsity Basketball, 2026); class of 2028 agrees with the roster. The page names the player Adrian Seabron, the spelling the row has too (MaxPreps' is respelled, src/domain/names/confirmed-spellings.ts). Found by the 2026-12-22 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -106249,8 +106197,8 @@
               "list": "varsity"
             }
           ],
-          "classOf": 2027,
-          "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+          "classOf": null,
+          "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”). MaxPreps' class follows its roster grade of 12, which is marked corrected to 11 (see the row's grade conflict), so it is not recorded here."
         }
       ]
     },
@@ -118344,7 +118292,7 @@
             }
           ],
           "classOf": 2027,
-          "note": "SportsRecruits volleyball profile: class of 2027, Palo Alto, CA, Marin Volleyball Club, the club her Hudl page on Palo Alto High School's own team lists for 2026. The page names no school, so it is linked on the class year, the hometown and the club. Read three times on 2026-11-13."
+          "note": "SportsRecruits volleyball profile: class of 2027, Palo Alto, CA, Marin Volleyball Club, the club her Hudl page on Palo Alto High School's own team lists for 2026. The page names Palo Alto High School (re-read 2026-12-24). Read three times on 2026-11-13."
         },
         {
           "platform": "hudl",
@@ -122059,7 +122007,7 @@
             }
           ],
           "classOf": 2028,
-          "note": "SportsRecruits field hockey profile: class of 2028, Portola Valley, CA. Its summary line names no school, so it is linked on the class year plus a hometown in the school's own area. Found by the 2026-10-12 address probe and re-read."
+          "note": "SportsRecruits field hockey profile: class of 2028, Portola Valley, CA. The profile's high school entry names Saint Francis (re-read 2026-12-24). Found by the 2026-10-12 address probe and re-read."
         },
         {
           "platform": "sportsrecruits",
@@ -122074,7 +122022,7 @@
             }
           ],
           "classOf": 2028,
-          "note": "SportsRecruits lacrosse profile: class of 2028, Portola Valley, CA. Its summary line names no school, so it is linked on the class year plus a hometown in the school's own area. Found by the 2026-10-12 address probe and re-read."
+          "note": "SportsRecruits lacrosse profile: class of 2028, Portola Valley, CA. The profile's high school entry names St Francis HS, Mountain View (re-read 2026-12-24). Found by the 2026-10-12 address probe and re-read."
         }
       ]
     },
@@ -124045,18 +123993,6 @@
           ],
           "classOf": 2029,
           "note": "On Christopher High School's own boys basketball team on Hudl (Christopher High School Boys Varsity Basketball (2026 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/naol-benti/?careerid=eqnmbc7qkcbj3",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Claimed MaxPreps career page (Christopher (Gilroy, CA); basketball), the row's own career since Christopher's two rows swapped names (data/player-identity.json, read 2026-12-12: \"Naol Benti\", graduatingClass 2029, #12, SG). Until then this link was career gu1t09fhaehj3, now Soren Kazemi's."
         }
       ]
     },
@@ -124558,18 +124494,6 @@
           ],
           "classOf": 2029,
           "note": "On Palo Alto High School's own volleyball team on Hudl (Palo Alto High School - Girls Volleyball - Varsity); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/palo-alto/palo-alto-vikings/athletes/autumn-cleland/?careerid=q6d0irhkaq155",
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. MaxPreps also puts this career on another player’s row (Emi Yu-Yang’s), a page that is not hers. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
         }
       ]
     },
@@ -134211,18 +134135,6 @@
           ],
           "classOf": 2027,
           "note": "NCSA page that names Carmel High School (Carmel, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/sebastian-rieser/?careerid=cujcacnaauhn7",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "Claimed MaxPreps career page (Carmel (CA); Boys Basketball (Varsity, Senior), Boys Lacrosse (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         },
         {
           "platform": "prephoops",
@@ -148919,24 +148831,6 @@
       ]
     },
     {
-      "playerId": "pd183a7c58b",
-      "name": "Jazlynne Cruz",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/jazlynne-cruz/?careerid=cdhd047rlg4ee",
-          "linkedBy": [
-            {
-              "build": "soccer",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Claimed MaxPreps career page (Alisal High School; the page's isClaimed is true), the career the row itself links; graduating class 2029 on the page agrees with the roster. Found by the 2026-12-12 sweep of every varsity row without a MaxPreps account and read twice in separate runs."
-        }
-      ]
-    },
-    {
       "playerId": "pd18beaee31",
       "name": "Nathaniel Trujillo",
       "accounts": [
@@ -153166,42 +153060,6 @@
           ],
           "classOf": 2030,
           "note": "On Sacred Heart Cathedral High School's own girls soccer team on Hudl (SHC Girls Varsity Soccer, 2026); class of 2030 agrees with the roster. Found by the 2026-12-22 Hudl team-roster sweep and read twice."
-        }
-      ]
-    },
-    {
-      "playerId": "pd7f6efd60a",
-      "name": "Leia Schmidt",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/leia_schmidt3",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her SportsRecruits volleyball profile names her club (15 Gold; SF Elite Volleyball-Girls); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/15702845",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (12 Nono; 13 Jason; 13 Salazar; 14 Salazar; SF Elite Volleyball Club); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 follow-up (Hudl athlete search, keeping a name with a middle name or one letter off) and read twice, 2026-12-14."
         }
       ]
     },
@@ -164060,7 +163918,7 @@
     },
     {
       "playerId": "pe78a4c74e6",
-      "name": "Antione Lewis",
+      "name": "Antoine Lewis",
       "accounts": [
         {
           "platform": "ncsa",
@@ -170606,8 +170464,8 @@
               "list": "varsity"
             }
           ],
-          "classOf": 2028,
-          "note": "The page names Santa Teresa High School and class of 2028, which agrees with the roster. School/teams read from the page's own profile JSON (served without login), in separate fetches that agree."
+          "classOf": 2029,
+          "note": "The page names Santa Teresa High School and class of 2029 (re-read 2026-12-24; it read 2028 when first linked). The roster row has no grade to check it against. School/teams read from the page's own profile JSON (served without login), in separate fetches that agree."
         }
       ]
     },
@@ -171719,6 +171577,42 @@
           ],
           "classOf": 2028,
           "note": "The player’s own MaxPreps career page, claimed by the player (careerPlayerData.isClaimed is true, career-claimed-athlete) and badged “Claimed profile” on the roster page; claimed since its team’s last sweep, or on a row new since then. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        }
+      ]
+    },
+    {
+      "playerId": "pf2b2317fbe",
+      "name": "Charlotte Adami",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/charlotte_adami3",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her SportsRecruits volleyball profile names her club (15 Gold; SF Elite Volleyball-Girls); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22664316",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her Hudl profile names her club (12 Nono; 13 Salazar; 14 Salazar; SF Elite Volleyball Club); no class year. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -177960,18 +177854,6 @@
           ],
           "classOf": 2028,
           "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/eli-ali/?careerid=eohe2bm6q2h33",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2028,
-          "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
         }
       ]
     },

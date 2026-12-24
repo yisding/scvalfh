@@ -1,6 +1,6 @@
 {
   "builtBy": "Merged on 2026-11-26 from each build's data/<sport>/commits.json (each round as `rounds` records it), by person (data/players.json id). A college two files held is one record, with both files' programs and sources; a commitment two files held (Katarina Smith's, in field hockey and soccer) is one, the better-sourced record with the other's sources added.",
-  "capturedAt": "2026-12-22",
+  "capturedAt": "2026-12-24",
   "notes": [
     "Each person's college commitment, in any sport, under the person's registry id (data/players.json): a person has at most one. A build shows the commitments of the people on its varsity rosters this season, found through data/<sport>/player-index.json, so a two-sport player's commitment is on both builds' pages and stays with her from season to season.",
     "The research rules are each round's (`rounds`, README \"College commitments\"): official sources only, social media only as an official account's post, every commitment checked twice. `pnpm build-players` keeps the file keyed (an id the registry retires is rewritten to the one that stays, `name` to the official name); nothing else in it is ever written by a script."
@@ -34,7 +34,7 @@
     },
     "soccer": {
       "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15), on 2026-12-05 over Saint Francis’s list (README, \"Girls soccer and boys basketball: recruiting\"), and one commitment added on 2026-12-06 from a school's own article read for a club tie, and a round on 2026-12-12 over every soccer row after MaxPreps' refresh of 2026-12-11. A round on 2026-12-13 over every row of all four builds (README \"College commitments\", DATA-SOURCES §1.15). A round on 2026-12-19 over the 15 teams rated highest by Elo (README, \"Girls soccer and boys basketball: recruiting\", the 2026-12-19 entry), with St. Ignatius' players' own SportsRecruits pages and Aptos' list put together that day. One commitment added on 2026-12-19 from a player's own TopDrawerSoccer page, which the owner confirmed with the school paper's article (Leah McDowell, Sequoia, to Loyola Marymount).",
-      "capturedAt": "2026-12-22",
+      "capturedAt": "2026-12-24",
       "notes": [
         "Players on the tracked girls varsity soccer rosters a public page says have committed to, or signed with, a college team, in soccer or any other sport. The rules are field hockey's (README, \"College commitments\"): the page names the player, the college and the sport, and either names her high school or gives the roster's class year with a hometown in the school's own area (a row with no grade needs the school, with one exception below); offers, interests, visits and camps are not commitments; a social-media post counts only from an official college, school or club account (none is cited here).",
         "22 commitments: 19 soccer, 1 field hockey, 1 softball, 1 track and field; 1 signed; 9 high, 13 medium (counted 2026-11-25). Allison Park's (Illinois) is signed: the college's own signing release names her with her high school. Isabella Cain's row on Los Gatos' roster has no grade: her sources (TopDrawerSoccer) give class of 2028 and Los Gatos as her hometown but name no school, so her commitment is medium confidence. Kat Smith's is a field hockey commitment (Ithaca), on her soccer roster row.",
@@ -3177,8 +3177,8 @@
       "name": "Ma'Lia Patolo",
       "college": "uc-santa-barbara",
       "sport": "soccer",
-      "status": "committed",
-      "asOf": null,
+      "status": "signed",
+      "asOf": "2026-12-23",
       "confidence": "high",
       "sources": [
         {
@@ -3188,9 +3188,17 @@
           "statedSchool": "Crystal Springs Upland School",
           "statedClassYear": 2027,
           "sourceDate": null
+        },
+        {
+          "url": "https://ucsbgauchos.com/news/2026/12/23/gauchos-sign-nine-to-incoming-womens-soccer-class.aspx",
+          "kind": "college",
+          "quote": "Patolo arrives from Crystal Springs Uplands School and MVLA Soccer Club",
+          "statedSchool": "Crystal Springs Uplands School",
+          "statedClassYear": null,
+          "sourceDate": "2026-12-23"
         }
       ],
-      "basis": "TopDrawerSoccer's club-player profile (on its California girls commitment search, class of 2027) names her, UC Santa Barbara and her high school, 'Crystal Springs Upland School' (Crystal Springs Uplands School, Hillsborough; no namesake), class of 2027 = roster grade 12. Club MVLA agrees with clubs.json's tie (MVLA ECNL G2008/09). PrepSoccer's page malia-patolo (school link team/ca/crystal-springs-uplands, Hillsborough, CA; class 2027) confirms school and class but shows no commitment. Not on SoccerWire's tracker or PrepSoccer's California list. No date on the page; no signing story on UCSB's athletics feed (latest 200 stories read 2026-12-03). Roster new since 2026-11-25. Read 2026-12-03 in three separate runs (list pass, run A, run B), agreeing. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
+      "basis": "TopDrawerSoccer's club-player profile (on its California girls commitment search, class of 2027) names her, UC Santa Barbara and her high school, 'Crystal Springs Upland School' (Crystal Springs Uplands School, Hillsborough; no namesake), class of 2027 = roster grade 12. Club MVLA agrees with clubs.json's tie (MVLA ECNL G2008/09). PrepSoccer's page malia-patolo (school link team/ca/crystal-springs-uplands, Hillsborough, CA; class 2027) confirms school and class but shows no commitment. Not on SoccerWire's tracker or PrepSoccer's California list. UCSB's release of 2026-12-23 announces the signing class and names the school and club; asOf is the announcement date. Roster new since 2026-11-25. Read 2026-12-03 in three separate runs (list pass, run A, run B), agreeing. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
     },
     {
       "playerId": "p3a0bf680a3",
@@ -3544,9 +3552,17 @@
           "statedSchool": null,
           "statedClassYear": 2027,
           "sourceDate": "2025-09-17"
+        },
+        {
+          "url": "https://sfhsathletics.com/news/2026/11/12/athletic-news-11-lancers-commit-to-ncaa-institutions.aspx",
+          "kind": "school-site",
+          "quote": "Mehr | Khera | Soccer | University of Pittsburgh",
+          "statedSchool": "Saint Francis High School",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-11-12"
         }
       ],
-      "basis": "High: her own claimed PrepSoccer page (its school link leads to Prep Soccer's Saint Francis, Mountain View team page) shows the commitment to Pittsburgh, and SoccerWire's player page names Saint Francis High School with Pitt. SoccerWire's September 2025 commitment list (published 2025-09-17) is the earliest date. Found by the research of 2026-12-05 (Saint Francis’s list, posted by its team Instagram, was new that day); every quote read by the pass and again at assembly the same day."
+      "basis": "High: her own claimed PrepSoccer page (its school link leads to Prep Soccer's Saint Francis, Mountain View team page) shows the commitment to Pittsburgh, and SoccerWire's player page names Saint Francis High School with Pitt. SoccerWire's September 2025 commitment list (published 2025-09-17) is the earliest date. Found by the research of 2026-12-05 (Saint Francis’s list, posted by its team Instagram, was new that day); every quote read by the pass and again at assembly the same day. Saint Francis' own athletics page of 2026-11-12 lists the player among 11 class of 2027 athletes who have recently committed; it does not say signed."
     },
     {
       "playerId": "p4ee2f81dd0",
@@ -3773,9 +3789,9 @@
       "name": "Sherlyn Farfan",
       "college": "stanislaus-state",
       "sport": "soccer",
-      "status": "committed",
-      "asOf": null,
-      "confidence": "medium",
+      "status": "signed",
+      "asOf": "2026-12-14",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://www.montereysurf.com/",
@@ -3784,9 +3800,17 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": null
+        },
+        {
+          "url": "https://warriorathletics.com/news/2026/12/14/womens-soccer-stan-state-womens-soccer-announces-nine-member-signing-class.aspx",
+          "kind": "college",
+          "quote": "Sherlyn Farfan | Defensive Midfielder | Salinas, Calif. | Rancho San Juan High School",
+          "statedSchool": "Rancho San Juan High School",
+          "statedClassYear": null,
+          "sourceDate": "2026-12-14"
         }
       ],
-      "basis": "Medium: one page, which names no school, class year or hometown. Monterey Surf's own home page shows the club's feed, where the club congratulates 'Monterey Surf's Sherlynn Farfan on her verbal commitment to continue her academic and soccer career at California State University Stanislaus'. The match rests on the name and the club: clubs.json ties this row to Monterey Surf's N1 G2008/09 team by the team's GotSport roster (added 2026-11-25 with the club's record), and no other tracked school has a row under the name. The post spells her Sherlynn; MaxPreps and the club's GotSport roster both spell her Sherlyn. The roster row is a Rancho San Juan (Salinas) senior.  Listed on the owner's ruling of 2026-11-25: a page that ties the commitment to the player through her club alone (the club's own announcement, or a list or profile naming the club and not the school) counts when the roster row is already tied to that club. Found by the 2026-11-25 list pass, read twice, and again at assembly. No date on the page; the college's women's soccer feed had no signing story on 2026-11-25."
+      "basis": "High: Stanislaus State's own release of 2026-12-14 announces its signing class and names the player with Rancho San Juan High School and Salinas. Monterey Surf's home page had announced the verbal commitment (spelled with a double n), and clubs.json ties this row to that club."
     },
     {
       "playerId": "p61692b3d97",
@@ -4623,18 +4647,18 @@
       "sport": "volleyball",
       "status": "committed",
       "asOf": null,
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://sportsrecruits.com/athlete/emi_yu_yang3",
           "kind": "sportsrecruits",
           "quote": "Watch Emi's recruiting video • 2027 • Setter, Defensive Specialist • Marin Volleyball Club • Palo Alto, CA • Committed to Hamilton College",
-          "statedSchool": null,
+          "statedSchool": "Palo Alto High School",
           "statedClassYear": 2027,
           "sourceDate": null
         }
       ],
-      "basis": "Rule (b): her own SportsRecruits volleyball profile's description (in the page's served HTML meta tags, not drawn by script; fetched twice on 2026-11-13, both reads identical) gives the class of 2027, the roster's class, and the hometown Palo Alto, CA, the school's city, with 'Committed to Hamilton College'. The roster lists her as a setter, as the profile does. SportsRecruits' commits feed lists 'Emi Yu-Yang, 2027, Volleyball' under program id 183. No page naming Palo Alto High School was found, so medium. Her Hudl profile, which is on Palo Alto High School's own volleyball team, lists the same club, Marin Volleyball Club, for 2026 (data/volleyball/clubs.json), so the SportsRecruits page's club agrees with a page that names her school; the commitment itself still rests on the one page."
+      "basis": "Rule (b): her own SportsRecruits volleyball profile's description (in the page's served HTML meta tags, not drawn by script; fetched twice on 2026-11-13, both reads identical) gives the class of 2027, the roster's class, and the hometown Palo Alto, CA, the school's city, with 'Committed to Hamilton College'. The roster lists her as a setter, as the profile does. SportsRecruits' commits feed lists 'Emi Yu-Yang, 2027, Volleyball' under program id 183. The profile's high school entry names Palo Alto High School (re-read 2026-12-24), so high. Her Hudl profile, which is on Palo Alto High School's own volleyball team, lists the same club, Marin Volleyball Club, for 2026 (data/volleyball/clubs.json), so the SportsRecruits page's club agrees with a page that names her school; the commitment itself still rests on the one page."
     },
     {
       "playerId": "pa9cd86cdd0",
@@ -5829,9 +5853,9 @@
       "name": "Eva Sedillos",
       "college": "minot-state",
       "sport": "soccer",
-      "status": "committed",
-      "asOf": null,
-      "confidence": "medium",
+      "status": "signed",
+      "asOf": "2026-11-11",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://www.montereysurf.com/",
@@ -5848,9 +5872,25 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": null
+        },
+        {
+          "url": "https://thesandpiper.org/senior-soccer-star-takes-aim-at-university-in-north-dakota/",
+          "kind": "news",
+          "quote": "signing Nov. 11 to Minot State University in North Dakota",
+          "statedSchool": "the Padres (The Sandpiper is Carmel High School's student paper)",
+          "statedClassYear": null,
+          "sourceDate": "2026-12-08"
+        },
+        {
+          "url": "https://www.minotdailynews.com/sports/local-sports/2026/11/minot-state-university-announces-national-signing-day-class-of-student-athletes",
+          "kind": "news",
+          "quote": "The following student-athletes have signed to continue their academic and athletic careers at Minot State University: … Eva Sedillos - Carmel, California",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-11-19"
         }
       ],
-      "basis": "Club rule: Monterey Surf's own feed on its home page (as served; the captions are in the page's HTML) has two posts: the club's own ('verbal commitment … at Minot University!') and a repost of Minot State women's soccer's official account ('Welcome to Minot State, Eva Sedillos!'), which fixes the college as Minot State University. clubs.json ties this Carmel row to Monterey Surf N1 G2008/09 (GotSport roster, birth years 2008/09 admitting class 2027 = grade 12); no other tracked row has the name. No class year or date on the posts. Medium. Minot State's athletics feed (latest 200 stories) has no signing story. Roster new since 2026-11-25. Read twice in separate runs. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
+      "basis": "High: the school's student paper (2026-12-08) says the player, a senior and Monterey Surf player, signed with Minot State on Nov. 11, and Minot State's signing class, printed by the Minot Daily News on 2026-11-19, lists the player under women's soccer from Carmel, California. Monterey Surf's feed had announced the verbal commitment."
     },
     {
       "playerId": "pc1c637f424",

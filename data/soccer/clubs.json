@@ -45,7 +45,8 @@
     "1974 Newark FC, 2026-12-19 (owner's request, and the owner gave its site, newarksoccer.org): a record written from the club's own site (Newark, East Bay; since 1974; Girls Academy and NorCal Premier girls teams), its GotSport club id 13073 mapped in club-rosters.json. Four ties followed: Averie Sui (Sacred Heart Prep; her PrepSoccer page names the club, high, the GA 09/10 roster that also lists her at Silicon Valley SA settled by it), Dhiaan Plaha (Santa Clara; her NCSA page's 2026 line, high) and, by the league-roster rule on GA 10/11 alone (medium), Tsehai Melendez (Santa Clara) and Tatum Hadfield (Valley Christian). Not linked: Bella Torres (GA 08/09), a name at Capuchino and Soledad; Nayelli Sanchez (Cristo Rey San Jose, GA 08/09), class year differs.",
     "Aptos, 2026-12-19 (its list put together that day, README): ten ties, from pnpm compare-club-rosters over the kept copy and the players' own pages: Isabella Hartnett at De Anza Force (high: her SportsRecruits page and the Santa Cruz Sentinel name the school and the club), Scarlett Stateler at Monterey Surf, Ava Marcus at Pajaro Valley (PV United), Tayanna Bonilla and Emilie Santiago at Almaden FC (its GA teams on Hudl), and Aubrie Ford, Pierce Culbertson, Aria Slawinski (class year one off), Amilia Federman ('Amelia') and Kate Deteso ('Kathleen') at Santa Cruz United, all medium. Not tied: Emilie Santiago's 'Santiago-Merino' rows on three GotSport lists. 1974 Newark FC, the same day (the owner asked for other players on its rosters): its girls teams on GotSport Rankings (15 found; the GA, ORANGE and BLACK teams of high school age read from the members API, 55 names), Hudl (four girls teams, empty), PrepSoccer's program page (three players, none tracked), its own site (no rosters) and web searches: no new tie. The near-misses stand apart: Monterey's Kylee Williams (GA 09/10's Kyla Williams, another spelling, 80 miles away), the freshman Kayla Perezes of Half Moon Bay and Monterey (GA 08/09's Kayla Perez-Soriano), and Cristo Rey San Jose's Nayelli Sanchez, whose namesake on GA 08/09 goes to Vallejo High (the owner, 2026-12-19).",
     "Round of 2026-12-22 (README, the 2026-12-22 round): four new ties and one raised, each source read twice. New: Sophia Forbus (Harbor) at Santa Cruz United (medium, the league's own 2026-27 roster); Amelia Sinphanich (St. Ignatius) earlier at De Anza Force (high, the player's NCSA page); Makena Reeves (Lincoln, San Francisco) at SF United and Lizete Quintero (San Jose) at North Valley Youth Soccer League (medium: each NCSA page names a look-alike school and is linked as likely the player's). Raised to high: Ava Abadou (St. Ignatius) at MVLA. Clubs on the pages with no record, so not tied: SF Nighthawks, IMG Academy, Santa Rosa United, Juventus Sport Club.",
-    "Saint Francis' JV, 2026-12-22 (README, \"2026-12-22 (owner's ask): Saint Francis girls soccer, player by player\"): ten ties for eight of its 18 JV players, whose list the school posted that day. Six from the leagues' 2026-27 rosters (Samantha Correa, Ellie Mejias and Gabi Basterra at MVLA, Ciara Lee at Bay Area Surf, Alexis Trenh at De Anza Force, Rebekah Malloy at Los Gatos United), one from a roster whose class year is a year off (Mila Zanghi at Bay Area Surf), and three from Cali Martire's own pages (MVLA, SVSA, Palo Alto SC). High where the player's page names the school, else medium. Mejias is the roster's Elena and Basterra its Gabriela Basterra Ronda."
+    "Saint Francis' JV, 2026-12-22 (README, \"2026-12-22 (owner's ask): Saint Francis girls soccer, player by player\"): ten ties for eight of its 18 JV players, whose list the school posted that day. Six from the leagues' 2026-27 rosters (Samantha Correa, Ellie Mejias and Gabi Basterra at MVLA, Ciara Lee at Bay Area Surf, Alexis Trenh at De Anza Force, Rebekah Malloy at Los Gatos United), one from a roster whose class year is a year off (Mila Zanghi at Bay Area Surf), and three from Cali Martire's own pages (MVLA, SVSA, Palo Alto SC). High where the player's page names the school, else medium. Mejias is the roster's Elena and Basterra its Gabriela Basterra Ronda.",
+    "Round of 2026-12-24 (docs/research/club-rosters.md, the 2026-12-24 round): 22 new ties for 22 players, each page read that day: 10 high, from the player's own page naming the school or from a league roster and a page of the player's together, and 12 medium, from the leagues' 2026-27 rosters or the player's own page with the row's class year. Five say unknown, since the page gives the club no season. p133f2c411f (Balboa) is current at two clubs, Palo Alto SC and SVSA, the academy that club runs. SVSA's GotSport roster (287147) opens only to a sign-in, so that tie cites the copy kept in club-rosters.json. Not tied, since the team is too old for the class: pd8c04fbb28 and pe3d45f5d0a; not tied, since the page names another school: p6b5225ca8f. Waiting for the owner, since the page shows the name, the club and the team alone, or a team two years older than the class: p18ea64f43c, p9b4c2a92c3, p3bb78d108a, pcea4ff97b6 and p14d5fbd551."
   ],
   "clubs": [
     {
@@ -25366,6 +25367,584 @@
         }
       ],
       "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; the name, class year and position are her NCSA page's), lists this club team. Medium: the page names no school. Status past: the entry ends in 2024. Read twice, 2026-12-22 (README, “2026-12-22 (owner's ask): Saint Francis girls soccer, player by player”)."
+    },
+    {
+      "playerId": "p41cdd0de0c",
+      "name": "Britney Liang",
+      "club": "sf-glens-soccer-club",
+      "clubTeam": "Academy 10G GA",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/britney_liang",
+          "kind": "sportsrecruits",
+          "quote": "Academy 10G GA, San Francisco Glens",
+          "statedSchool": "George Washington High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's own SportsRecruits page names the school (\"George Washington High School\") and the class of 2028 and lists the club, with no season, so the status is unknown. Read 2026-12-24."
+    },
+    {
+      "playerId": "p978a3d8554",
+      "name": "Maya Moreno",
+      "club": "sf-glens-soccer-club",
+      "clubTeam": "2010 GA",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/maya_moreno2",
+          "kind": "sportsrecruits",
+          "quote": "2010 GA, SF Glens Academy",
+          "statedSchool": "George Washington Highschool",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's own SportsRecruits page names the school (\"George Washington Highschool\") and the class of 2029 and lists the club, with no season, so the status is unknown. Read 2026-12-24."
+    },
+    {
+      "playerId": "p0387cc310e",
+      "name": "Jettaya Catalani Veneziale",
+      "club": "sf-glens-soccer-club",
+      "clubTeam": "2010 Girls Academy",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/jettaya_catalani_veneziale",
+          "kind": "sportsrecruits",
+          "quote": "2010 Girls Academy, SF Glens",
+          "statedSchool": "Lowell",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's own SportsRecruits page names the school (\"Lowell\") and the class of 2029 and lists the club, with no season, so the status is unknown. Read 2026-12-24."
+    },
+    {
+      "playerId": "peb69ade455",
+      "name": "Isabella Fernandez",
+      "club": "sf-glens-soccer-club",
+      "clubTeam": "Sf Glens 2010 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/isabella_fernandez13",
+          "kind": "sportsrecruits",
+          "quote": "just last season I came to sf glens to play Girls academy as of the 26/27 team I am supposed to play with the u16 team",
+          "statedSchool": "El Camino high school",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's own SportsRecruits page names the school (\"El Camino high school\") and the class of 2029, lists the club's 2010 GA team, and says the player is on its 26/27 team: high, current for 2026-27. Read 2026-12-24."
+    },
+    {
+      "playerId": "p34be75d376",
+      "name": "Hannah Yeung",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "Burlingame SC 2009G Gold",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/hannah_yeung",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC 2009G Gold, Burlingame SC Girls",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's own SportsRecruits page, on the club's own list, gives the class of 2028, the row's class, and a hometown that is the school's own city; it names no school: medium, on the owner's decision of 2026-12-12. It gives no season, so the status is unknown. Read 2026-12-24."
+    },
+    {
+      "playerId": "p1b07d43ce9",
+      "name": "Emma Merrill",
+      "club": "de-anza-force",
+      "clubTeam": "09G ECNL-RL",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/emma_merrill",
+          "kind": "sportsrecruits",
+          "quote": "09G ECNL-RL, De Anza Force SC-Girls; De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's own SportsRecruits page, on the club's own list, gives the class of 2027, the row's class; it names no school. No other tracked school has a player of the name: medium, on the owner's decision of 2026-12-12. It gives no season, so the status is unknown. Read 2026-12-24."
+    },
+    {
+      "playerId": "p5c4941e98e",
+      "name": "Ava Golshan",
+      "club": "de-anza-force",
+      "clubTeam": "ECNL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/62271/40578",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL G2010/11 | Golshan, Ava | Goal Keeper | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27",
+          "classYearDiffers": true
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/136979/40778",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL RL G2008/09 | Golshan, Ava | Goal Keeper | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27",
+          "classYearDiffers": true
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/ava_golshan",
+          "kind": "sportsrecruits",
+          "quote": "09G ECNL-RL, De Anza Force SC-Girls; De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Two of the club's 2026-27 league rosters (ECNL Girls Northern Cal and ECNL RL Girls Golden State) list a goalkeeper of this name with the class of 2030, a year off the row's class of 2029; the player's own SportsRecruits page, on the club's own list, gives 2029. No other tracked school has a player of the name, and no page names the school: medium. The class year one off is accepted by the owner's rule of 2026-12-14 (each source marked classYearDiffers). Current for 2026-27: the season's rosters list the player. Read 2026-12-24."
+    },
+    {
+      "playerId": "pb7fe734343",
+      "name": "Ashley Luong",
+      "club": "de-anza-force",
+      "clubTeam": "Force (CA) ECNL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/45841/40580",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL G2008/09 | Luong, Ashley | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/ashley_luong",
+          "kind": "sportsrecruits",
+          "quote": "09G ECNL, De Anza Force SC-Girls",
+          "statedSchool": "The King's Academy",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2008/09) lists a player of this name with the class of 2027. The player's own SportsRecruits page names the school (\"The King's Academy\"), the class of 2027 and this club: high confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "p30f6d60a53",
+      "name": "Daphne Dueber",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United FC ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/132300/41211",
+          "kind": "league-roster",
+          "quote": "SF United FC ECNL RL G2010/11 | Dueber, Daphne | Fwd/Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/daphne_dueber",
+          "kind": "sportsrecruits",
+          "quote": "SF United U16G ECNL RL, SF United FC Girls",
+          "statedSchool": "Archbishop Riordan",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: SF United FC ECNL RL G2010/11) lists a player of this name with no class year. The player's own SportsRecruits page names the school (\"Archbishop Riordan\"), the class of 2029 and this club: high confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "p131342d943",
+      "name": "Nova Fiordalis",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United FC ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/132298/41213",
+          "kind": "league-roster",
+          "quote": "SF United FC ECNL RL G2008/09 | Fiordalis, Nova | Goal Keeper | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/nova_fiordalis2",
+          "kind": "sportsrecruits",
+          "quote": "SF United U19G ECNL RL, SF United FC Girls",
+          "statedSchool": "Archbishop Riordan",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: SF United FC ECNL RL G2008/09) lists a player of this name with the class of 2027. The player's own SportsRecruits page names the school (\"Archbishop Riordan\"), the class of 2027 and this club: high confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "peef8f74f88",
+      "name": "Delaney Nemes",
+      "club": "san-francisco-elite-academy",
+      "clubTeam": "San Francisco Elite Academy ECNL RL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133409/41210",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2011/12 | Nemes, Delaney | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/delaney_nemes",
+          "kind": "sportsrecruits",
+          "quote": "2011/12G ECNL RL (U15), San Francisco Elite Academy Girls",
+          "statedSchool": "Archbishop Riordan High School",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2011/12) lists a player of this name with the class of 2030. The player's own SportsRecruits page names the school (\"Archbishop Riordan High School\"), the class of 2030 and this club: high confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "pc916896841",
+      "name": "Aaliyah Howard",
+      "club": "san-francisco-elite-academy",
+      "clubTeam": "San Francisco Elite Academy ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133412/41212",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2009/10 | Howard, Aaliyah | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/aaliyah_howard2",
+          "kind": "sportsrecruits",
+          "quote": "2009/10G ECNL RL (U17), San Francisco Elite Academy Girls",
+          "statedSchool": "Sacred heart cathedral prepatory",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2009/10) lists a player of this name with the class of 2028. The player's own SportsRecruits page names the school (\"Sacred heart cathedral prepatory\"), the class of 2028 and this club: high confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "p133f2c411f",
+      "name": "Rosalie Porter",
+      "club": "silicon-valley-soccer-academy",
+      "clubTeam": "GA 08/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/rosalie_porter",
+          "kind": "sportsrecruits",
+          "quote": "SVSA U19 GA, Silicon Valley Soccer Academy",
+          "statedSchool": "Balboa High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://rankings.gotsport.com/teams/287147/roster",
+          "kind": "league-roster",
+          "quote": "GA 08/09 | Porter | Rosalie | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's own SportsRecruits page names Balboa High School and the class of 2028 and lists the club's U19 Girls Academy team: high confidence. Read 2026-12-24. The club's Girls Academy roster on GotSport Rankings (Silicon Valley SA: GA 08/09) lists the name with no class year or position, from the kept copy (data/soccer/club-rosters.json); the page draws its rows by script and was not read again. Current for 2026-27, as the club's other ties on that roster are. The academy is Palo Alto Soccer Club's own, so the tie to that club stands beside this one, both current."
+    },
+    {
+      "playerId": "p3a1990ccb9",
+      "name": "Miranda Paschke",
+      "club": "san-francisco-elite-academy",
+      "clubTeam": "San Francisco Elite Academy ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133412/41212",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2009/10 | Paschke, Miranda | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/miranda_paschke",
+          "kind": "sportsrecruits",
+          "quote": "2009/10G ECNL RL (U17), San Francisco Elite Academy Girls",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2009/10) lists a player of this name with the class of 2029. The player's own SportsRecruits page, on the club's own list, gives the class of 2029, the row's class, and names no school. No other tracked school has a player of the name: medium confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "p84c2bd0e62",
+      "name": "Mia Rodriguez",
+      "club": "san-francisco-elite-academy",
+      "clubTeam": "San Francisco Elite Academy ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133411/41211",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2010/11 | Rodriguez, Mia | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/mia_rodriguez33",
+          "kind": "sportsrecruits",
+          "quote": "2010/11G ECNL RL (U16), San Francisco Elite Academy Girls",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2010/11) lists a player of this name with the class of 2030. The player's own SportsRecruits page, on the club's own list, gives the class of 2030, the row's class, and names no school. No other tracked school has a player of the name: medium confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "p6d8f4d5978",
+      "name": "Macy Carver",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United FC ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/132299/41212",
+          "kind": "league-roster",
+          "quote": "SF United FC ECNL RL G2009/10 | Carver, Macy | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/macy_carver",
+          "kind": "sportsrecruits",
+          "quote": "SF United U16G Azul, SF United FC Girls",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: SF United FC ECNL RL G2009/10) lists a player of this name with no class year. The player's own SportsRecruits page, on the club's own list, gives the class of 2029, the row's class, and names no school. No other tracked school has a player of the name: medium confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "p96d0e907bb",
+      "name": "Tatum Kim",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United FC ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/132299/41212",
+          "kind": "league-roster",
+          "quote": "SF United FC ECNL RL G2009/10 | Kim, Tatum | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/tatum_kim",
+          "kind": "sportsrecruits",
+          "quote": "SF United U16G Azul, SF United FC Girls",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: SF United FC ECNL RL G2009/10) lists a player of this name with no class year. The player's own SportsRecruits page, on the club's own list, gives the class of 2029, the row's class, and names no school. No other tracked school has a player of the name: medium confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "p5cbed3ef8c",
+      "name": "Kristina Martinez",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United FC ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/132299/41212",
+          "kind": "league-roster",
+          "quote": "SF United FC ECNL RL G2009/10 | Martinez, Kristina | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/kristina_martinez",
+          "kind": "sportsrecruits",
+          "quote": "SF United U17G ECNL RL, SF United FC Girls",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: SF United FC ECNL RL G2009/10) lists a player of this name with no class year. The player's own SportsRecruits page, on the club's own list, gives the class of 2028, the row's class, and names no school. No other tracked school has a player of the name: medium confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "pf1027b2e2d",
+      "name": "Rosa Edmonds",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United FC ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/132300/41211",
+          "kind": "league-roster",
+          "quote": "SF United FC ECNL RL G2010/11 | Edmonds, Rosa | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/rosa_edmonds",
+          "kind": "sportsrecruits",
+          "quote": "SF United U16G ECNL RL, SF United FC Girls",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: SF United FC ECNL RL G2010/11) lists a player of this name with the class of 2029. The player's own SportsRecruits page, on the club's own list, gives the class of 2029, the row's class, and names no school. No other tracked school has a player of the name: medium confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "p73ac210b03",
+      "name": "Naomi O'Malley",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United FC ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/132300/41211",
+          "kind": "league-roster",
+          "quote": "SF United FC ECNL RL G2010/11 | O'malley, Naomi | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/naomi_omalley",
+          "kind": "sportsrecruits",
+          "quote": "SF United U16G ECNL RL, SF United FC Girls",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: SF United FC ECNL RL G2010/11) lists a player of this name with no class year. The player's own SportsRecruits page, on the club's own list, gives the class of 2029, the row's class, and names no school. No other tracked school has a player of the name: medium confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "p0a6e6a800f",
+      "name": "Maren Prothro",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United FC ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/132300/41211",
+          "kind": "league-roster",
+          "quote": "SF United FC ECNL RL G2010/11 | Prothro, Maren | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/maren_prothro",
+          "kind": "sportsrecruits",
+          "quote": "SF United U16G ECNL RL, SF United FC Girls",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: SF United FC ECNL RL G2010/11) lists a player of this name with no class year. The player's own SportsRecruits page, on the club's own list, gives the class of 2029, the row's class, and names no school. No other tracked school has a player of the name: medium confidence. Current: the season's roster lists the player. Both read 2026-12-24."
+    },
+    {
+      "playerId": "p465dee1c2a",
+      "name": "Alanna Torres",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "Burlingame SC - ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/111580/41211",
+          "kind": "league-roster",
+          "quote": "Burlingame SC - ECNL RL G2010/11 | Torres, Alanna | Goal Keeper | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/alanna_torres",
+          "kind": "sportsrecruits",
+          "quote": "(G11) Burlingame SC ECNL RL G11, Burlingame SC Girls",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: Burlingame SC - ECNL RL G2010/11) lists a player of this name with no class year. The player's own SportsRecruits page, on the club's own list, gives the class of 2030, the row's class, and names no school. No other tracked school has a player of the name: medium confidence. Current: the season's roster lists the player. Both read 2026-12-24."
     }
   ],
   "notSame": [

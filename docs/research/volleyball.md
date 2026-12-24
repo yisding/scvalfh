@@ -77,8 +77,8 @@ by source. Counted from the files on 2026-11-14:
   the 2026-11-22 round, matching exact first names, missed it). From 2026-11-13: Maura
   Hambly (Palo Alto) signed with Cal on 2026-11-11 (Cal's own release names her with Palo Alto High School); Aanya
   Hotha (Saratoga) to Penn, Kylee Mark (Monta Vista) to Cal Poly and Katie Hamburger (Homestead) to Tulane in beach
-  volleyball, each from her school's student paper; Emi Yu-Yang (Palo Alto) to Hamilton, medium confidence, from
-  her own SportsRecruits page. From 2026-11-14: Chayse Courtney (Mitty) to Stanford, Abby Cardenas (Saint Francis)
+  volleyball, each from her school's student paper; Emi Yu-Yang (Palo Alto) to Hamilton, from
+  her own SportsRecruits page (high since 2026-12-24, as the page's school entry names Palo Alto). From 2026-11-14: Chayse Courtney (Mitty) to Stanford, Abby Cardenas (Saint Francis)
   to UC Irvine, Eileen Pfeffer (St. Ignatius) to Nevada and Whitney Fleming (Valley Christian) to UC Riverside, from
   Prep Dig's player pages and its California list (PrepVolleyball or Vision's College Bound page agreeing for
   Courtney and Fleming), and Orli Jones (Notre Dame San Jose) to Portland, from her own SportsRecruits page. Every

@@ -5684,7 +5684,32 @@
         "Teya Halali's SportsRecruits page (class of 2029, Midfield/Defense, Campbell, CA) is linked: a 2026-27 sophomore is class of 2029, so it agrees with the roster. NCSA direct lookups found only other sports or other people (Eleanor Graham, Natalie Flores, Charlotte Hannagan, Alyssa Sanchez).",
         "The three rows MaxPreps added by 2026-10-07 were swept that day. The school site's only populated roster, 2024-25 JV (westmontathletics.com, VNN team 135114), lists Kaylee True, Lexi True and Savannah Murdock (sic) as freshmen, class of 2028, which agrees with grade 11; its 2025-26 and 2026-27 rosters are still empty. Kaylee True's and Lexi True's NCSA field hockey pages name Westmont and the class of 2028 and are linked; their heights and positions are not filled (a profile never fills a field), and Lexi's 2024 jersey there (#20) is not MaxPreps' current #22. Savannah Murdoch: none found on SportsRecruits, NCSA, FieldLevel or Hudl (Westmont has no Hudl field hockey team), and a re-read by an independent refuter kept both links."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "c8e42488-bbfc-49dd-b103-c94b01f3750d",
+          "playerId": "p5dfed01aaf",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "12",
+              "other": "11",
+              "kind": "news",
+              "source": "https://docs.google.com/document/d/1QmdYHE-GZb3RtZXyBmR09mjA0-8Er-Wz/edit",
+              "note": "The league's 2026-27 all-league list has the player as a junior, its 2025-26 list as a sophomore, and the school paper says junior; MaxPreps' 12 is the slip.",
+              "preferred": true
+            }
+          ],
+          "fullName": "Kaia Costa",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "westmont",
       "sources": [
         {
