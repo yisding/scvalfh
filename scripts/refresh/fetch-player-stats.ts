@@ -38,7 +38,8 @@
  * zero gets the team's box score for that game in `games`, read again only when the row's digest
  * (`rowKey`) differs from the one the stored box score was read against, so a run reads the games a
  * coach entered or edited since the last run, not every game (`--all-box-scores` reads them all,
- * about 850 calls). A failed table or box score call never fails the team: the previous box scores
+ * about 850 calls). A box score an older version of the reader read (`reader`) is read again too, up to
+ * OUTDATED_PER_RUN of them a run (src/ingest/team-files/box-scores.ts). A failed table or box score call never fails the team: the previous box scores
  * are kept, with a warning (a table that lists no game counts as failed), and a box score kept after
  * its own read failed is read again on the next run. After a `pnpm fetch-rosters` that renamed or
  * added players, run with `--all-box-scores`: a kept box score keeps the names it was read with. A
@@ -46,7 +47,8 @@
  * player to another) is not noticed until something in the row moves. A final the corrections ledger
  * says MaxPreps lists twice gets the second contest's box score too: the site takes it back off the
  * season totals, which count both (src/domain/players/duplicate-games.ts). When either of the two cannot be
- * read, the team keeps its last read whole.
+ * read, the team keeps its last read whole. So does the box score of a contest the ledger rejects as no game: the
+ * snapshot does not list it, and the season totals count it all the same.
  *
  * Game notes (src/domain/players/note-stats.ts). For a team a game note on one of its finals in data/field-hockey/snapshot.json
  * credits with goals, assists or saves (teamsCreditedByNotes), the same per-game table's totals are
@@ -88,11 +90,11 @@ import {
   validateAssembled,
   writeIfChanged,
 } from '../../src/ingest/team-files/team-file';
-import { readBoxScores, readGameRows } from '../../src/ingest/team-files/box-scores';
+import { OUTDATED_PER_RUN, isOutdated, readBoxScores, readGameRows } from '../../src/ingest/team-files/box-scores';
 import type { BoxScoreSource } from '../../src/ingest/team-files/box-scores';
 import { INDEPENDENT_LEAGUES, LEAGUES_PROPER } from '../../src/catalog/leagues/leagues';
 import { seasonWindowBounds } from '../../src/catalog/leagues/league-rules';
-import { unreadDuplicate } from '../../src/domain/players/duplicate-games';
+import { UNCOUNTED_CONTESTS, unreadDuplicate } from '../../src/domain/players/duplicate-games';
 import { teamsCreditedByNotes } from '../../src/domain/players/note-stats';
 import { inSeasonWindow } from '../../src/ingest/pipeline/steps/window-step';
 import {
@@ -185,10 +187,10 @@ const NOTES = [
   `One entry per registry team, all ${LEAGUES_PROPER.length} leagues (${LEAGUES_PROPER.map((l) => l.shortName).join(', ')}) and the ${INDEPENDENT_LEAGUES.map((l) => l.name).join(', ')}, read the same way. A team with status pending has not been covered by any run yet: nothing was fetched and nothing is claimed for it.`,
   "Rows come from MaxPreps' team-season-player-stats rollup (the JSON behind each team's /stats/ page) and are joined to data/field-hockey/rosters.json on the career id in each row's player link.",
   'Every number is what the coach entered on MaxPreps, for all of this season\'s varsity games, league and non-league alike. Coverage is the coach\'s choice: a team MaxPreps has no stats for is status none.',
-  "A stat is tracked for a team when the team's own total is above zero and at least one player holds some of it; only then are its cells read, so a tracked 0 is a real zero and an untracked stat is null for every player. A total no player holds any of is dropped with a warning; rows adding up to more than a team total are kept as published and warned about. Per-game and percentage columns are dropped: they are arithmetic on the counts.",
+  "A stat is tracked for a team when the team's own total is above zero and at least one player holds some of it; only then are its cells read, so a tracked 0 is a real zero and an untracked stat is null for every player. Where MaxPreps leaves the total blank, the players' own numbers give it: their sum, or for games and sets played the largest. A total no player holds any of is dropped with a warning; rows adding up to more than a team total are kept as published and warned about. Per-game and percentage columns are dropped: they are arithmetic on the counts.",
   "A team with status carried-forward keeps the previous file's rows after a failed fetch; its own fetchedAt says when those rows were read.",
   "gameTotals, where present, are MaxPreps' per-game team totals (team-season-game-stats rollup), kept only for a team a game note on one of its finals credits with goals, assists or saves (lib/players/note-stats.ts), so a noted stat the coach also entered is not counted twice.",
-  "games, where present, are the team's box scores (team-contest-player-stats), one per final in data/field-hockey/snapshot.json whose row in the team's per-game table has a count above zero, read the same way as the season rows: a stat is tracked when the game's team total is above zero and some player holds it, and a player's line holds only the stats they have a number for. rowKey is a digest of the per-game row the box score was read against; a box score is read again when its row changes.",
+  "games, where present, are the team's box scores (team-contest-player-stats), one per final in data/field-hockey/snapshot.json whose row in the team's per-game table has a count above zero, read the same way as the season rows, and a player's line holds only the stats they have a number for. rowKey is a digest of the per-game row the box score was read against, and reader the version of this site's reader (1 where absent); a box score is read again when either changes.",
 ];
 
 /**
@@ -261,7 +263,8 @@ async function readPage(slug: string, maxprepsTeamId: string, { client, fixtures
 
 /**
  * What the team's per-game table gives: its box scores and, for a team with game notes, its per-game totals. Neither fails
- * the team, except a box score its season totals cannot be corrected without (`unreadDuplicate`). Totals not read are left out, never carried: they may predate what the coach has entered since.
+ * the team, except a box score its season totals cannot be corrected without: one of a game MaxPreps lists twice
+ * (`unreadDuplicate`), or of a contest that is no game (`UNCOUNTED_CONTESTS`). Totals not read are left out, never carried: they may predate what the coach has entered since.
  */
 async function readGames(slug: string, maxprepsTeamId: string, inputs: Inputs, warnings: string[]): Promise<{ gameTotals?: GameRow['total'][]; games: BoxScore[] }> {
   const { source, finals, noted } = inputs;
@@ -273,11 +276,16 @@ async function readGames(slug: string, maxprepsTeamId: string, inputs: Inputs, w
   const table = 'rows' in read && read.rows.length === 0 ? { error: 'the per-game table lists no game' } : read;
   if ('rows' in table) {
     const roster = inputs.rosters.teams.find((t) => t.slug === slug)?.players ?? [];
-    const box = await readBoxScores(source, slug, maxprepsTeamId, table.rows, finals.get(slug) ?? new Set(), roster, prior, warnings);
+    const contests = new Set([...(finals.get(slug) ?? []), ...UNCOUNTED_CONTESTS]);
+    const box = await readBoxScores(source, slug, maxprepsTeamId, table.rows, contests, roster, prior, warnings);
     inputs.onBoxScoresRead(box.read);
     const unread = unreadDuplicate(box.games, box.failed);
     if (unread !== null) {
       throw new Error(`box score ${unread} not read: MaxPreps lists its game twice, and the season totals count both`);
+    }
+    const uncounted = box.failed.find((id) => UNCOUNTED_CONTESTS.has(id));
+    if (uncounted !== undefined) {
+      throw new Error(`box score ${uncounted} not read: its contest is no game, and the season totals count it`);
     }
     return { ...totals, games: box.games };
   }
@@ -376,7 +384,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   );
   let boxScoresRead = 0;
   const inputs: Inputs = {
-    source: { client, fixtures: args.fixtures, capture: prepareCapture(args), all: args.allBoxScores, prefix: '' },
+    source: { client, fixtures: args.fixtures, capture: prepareCapture(args), all: args.allBoxScores, outdated: { left: OUTDATED_PER_RUN }, prefix: '' },
     rosters,
     noted,
     finals: finalsBySlug(snapshotGames),
@@ -406,11 +414,12 @@ export async function main(argv: readonly string[]): Promise<number> {
   reportTeams(teams);
   const outcome = reportLeagues(teams, scope);
   const c = file.counts;
+  const outdated = teams.reduce((n, t) => n + (t.games ?? []).filter(isOutdated).length, 0);
   console.log(
     `\n${c.players} player stat lines on ${c.teamsWithStats} of ${c.teams} teams · ` +
       // A sport with no goalkeeper group (basketball) has no goalkeepers to count.
       `${GOALIE_STAT_KEYS.length > 0 ? `${c.goalkeepers} goalkeepers · ` : ''}${teams.reduce((n, t) => n + (t.games?.length ?? 0), 0)} box scores ` +
-      `(${boxScoresRead} read this run) · ${outcome.failures}`,
+      `(${boxScoresRead} read this run${outdated ? `, ${outdated} of an older reader left for the next` : ''}) · ${outcome.failures}`,
   );
 
   return writeIfChanged({

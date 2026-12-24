@@ -9,7 +9,8 @@ game-winning goals, steals, minutes and goalkeeping — built by `pnpm fetch-pla
 JSON behind each team's MaxPreps `/stats/` page and joined to `data/field-hockey/rosters.json` on the career id
 in each row's player link. A stat is kept only where the team tracks it (its team total is above
 zero and at least one player holds some of it), so a 0 is a real zero and an untracked stat is null; per-game and percentage columns are
-dropped. On 2026-10-03, 28 of the 43 teams had published stats (312 players, 41 goalkeepers: SCVAL 10 of
+dropped. Where MaxPreps leaves the total blank or 0 above a column with numbers in it, the players' own numbers give it.
+On 2026-10-03, 28 of the 43 teams had published stats (312 players, 41 goalkeepers: SCVAL 10 of
 15 teams, BVAL 8 of 12, PCAL 3 of 7, MCAL 7 of 9); on 2026-10-04, with the six EAL teams, 33 of the 49
 (404 players, 63 goalkeepers; five EAL teams, Corning none); on 2026-10-06, with the 50 Southern
 California teams, 62 of the 99 (758 players); on 2026-10-06, with the three independents,
@@ -37,15 +38,23 @@ table from its note alone), each such row is marked, and the note is quoted unde
 reads MaxPreps' per-game team table (`team-season-game-stats/rollup/v1`, one call) and, for each
 final of the team's in the snapshot whose row there has a count above zero, the team's box score
 for that game (`team-contest-player-stats/v1?teamId=&contestId=`, `src/ingest/sources/maxpreps/box-score.ts`),
-read with the season rollup's rules (a stat is tracked when the game's team total is above zero and
-a player holds some of it). Each stored box score keeps a digest of the row it was read against
-(`rowKey`), and is read again only when the row changes, so a run reads the games coaches entered or
+read with the season rollup's rules. Each stored box score keeps a digest of the row it was read against
+(`rowKey`) and the version of the reader that read it (`reader`, absent for version 1), and is read again only when the
+row changes or the reader has (below), so a run reads the games coaches entered or
 edited since the last one: about 170 calls and 30 seconds on 2026-10-24, against about 850 calls and
 seven minutes to read all 846 box scores (`--all-box-scores`). A failed table or box score call never
 fails the team: the stored box scores are kept (a table that lists no game counts as failed), and one
 kept after its own read failed is read again on the next run. A kept box score keeps the names it
 was read with, so after a `pnpm fetch-rosters` that renamed or added players, run
 `pnpm fetch-player-stats --all-box-scores`.
+
+**When the reader changes.** A fix to how a box score is read reaches the stored ones by its version: raise
+`BOX_SCORE_READER` (`src/ingest/sources/maxpreps/box-score.ts`) with it, and each run reads up to 300 box scores of an
+older reader again (`OUTDATED_PER_RUN`, about two and a half minutes; `src/ingest/team-files/box-scores.ts`), varsity and
+JV each, until none is left. The run prints how many are. No scheduled run reads stats outside a sport's season, so then
+read its box scores again by hand: `pnpm fetch-player-stats --force --all-box-scores` and
+`pnpm fetch-jv --force --all-box-scores --no-sblive`, with `SCVAL_SPORT`. The season's own lines are read whole every run.
+
 A coach's edit that moves a goal from one player to another without changing any of the game's
 team totals is not noticed until something else in the row changes. On 2026-10-24: 846 box scores,
 4,811 player lines on 69 teams, about 58 KB of gzip JSON in the Worker bundle (which moved the Worker budget, DESIGN §24.6).

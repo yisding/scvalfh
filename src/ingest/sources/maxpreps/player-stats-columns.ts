@@ -20,7 +20,7 @@ export const FIELD_COLUMNS = {
   GameWinningGoal: 'gameWinningGoals',
 } as const satisfies Record<string, FieldStatKey>;
 
-/** MaxPreps column name → our key, for the "Goaltending Stats" group. */
+/** MaxPreps column name → our key, for the "Goaltending Stats" group, which in soccer is named "Goaltending". */
 export const GOALIE_COLUMNS = {
   GamesPlayed: 'gamesPlayed',
   MinutesPlayed: 'minutes',
@@ -34,7 +34,10 @@ export const GOALIE_COLUMNS = {
   Tie: 'ties',
 } as const satisfies Record<string, GoalieStatKey>;
 
-/** Arithmetic on the counts above; dropped on purpose (see the header). */
+/**
+ * Read for nothing: arithmetic on the counts above (see the header), and soccer's counts this site does not show
+ * (corner kicks, penalty kicks, cards).
+ */
 export const DERIVED_COLUMNS = new Set([
   'GoalsPerGame',
   'AssistsPerGame',
@@ -45,6 +48,13 @@ export const DERIVED_COLUMNS = new Set([
   'SavesPerGame',
   'SavePercentage',
   'GoalsAgainstAverage',
+  'CornerKicks',
+  'PenaltyKicksMade',
+  'PenaltyKicksAttempted',
+  'YellowCards',
+  'RedCards',
+  'OpponentPenaltyKickSaves',
+  'OpponentPenaltyKickAttempts',
 ]);
 
 /**
@@ -164,6 +174,7 @@ export const GROUPS: Readonly<Record<string, GroupSpec>> = BASKETBALL
     : {
         'Field Stats': { kind: 'field', columns: FIELD_COLUMNS },
         'Goaltending Stats': { kind: 'goalkeeping', columns: GOALIE_COLUMNS },
+        Goaltending: { kind: 'goalkeeping', columns: GOALIE_COLUMNS },
       };
 
 export const SKIPPED_GROUPS: ReadonlySet<string> = BASKETBALL ? BASKETBALL_SKIPPED_GROUPS : new Set();
