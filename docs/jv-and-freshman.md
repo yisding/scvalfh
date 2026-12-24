@@ -47,8 +47,9 @@ game has, and kept apart from varsity the same way:
   table it counts in, linked; non-league and why; or not counted and why).
 - **The varsity game played beside it** (`jvVarsityTwins`: the same two schools' varsity game nearest the JV
   date within three days, the counterpart rule the JV tables use) is named and linked, and that varsity game's
-  page links back to the JV game ("JV game"). Only a one-to-one pair links back: a varsity game two JV games
-  sit beside links neither.
+  page links back to the JV game ("JV game"). A varsity game goes with its nearest JV game only, so a second meeting
+  days later names none, and only a one-to-one pair links back: a varsity game with two JV games equally near links
+  neither.
 - **Game stats** (added 2026-11-27): on a final, each school's JV box score as its coach entered it on MaxPreps, drawn
   by the varsity page's own section (`src/site/features/game/GameStats.tsx` over `getJvGameStatsEntry` in
   `src/store/levels/jv.ts`; `JvGameStats` in `src/site/features/levels/JvGameSections.tsx`) with the same tables, notes
@@ -90,10 +91,14 @@ a JV game: MaxPreps' own row where one exists for the two schools within three d
 with the same host, on any other day: the game moved), and otherwise a scheduled game with the schedule's
 date, time and host and no score, contest id `official-jv:<fixture id>`, tagged **SCHED** in every list and
 classified a league game without a varsity counterpart. It is gone the day MaxPreps lists the game. A
-MaxPreps JV game on the slot's date with its time still TBA takes the schedule's time.
+MaxPreps JV game on the slot's date with its time still TBA takes the schedule's time. A JV game on the day the
+fixture's varsity game is played (`JvSlot.playedOn`) is as near as one on the slot's own date, whatever that day is:
+Lynbrook at Saratoga, volleyball, was played at both levels on Aug 31, before El Camino's first JV slot, so it is the
+JV game of the pair's Sep 23 fixture.
 
-Only SCVAL boys basketball has JV slots today (98 fixtures; on 2026-11-10, 83 matched a MaxPreps JV game, 1
-was found moved and 14 are listed from the schedule, 12 of them El Camino's). Its two schedule PDFs give the
+Three sports have JV slots. On 2026-12-24 boys basketball has 230 (SCVAL and BVAL: 213 matched a listed JV game, 1 was
+found moved and 16 are listed from the schedule), volleyball 244 (SCVAL and BVAL: 231 matched, 13 listed) and girls
+soccer 340 (BVAL and PCAL: 203 matched, 137 listed, 42 of them Santa Lucia's). SCVAL basketball's two schedule PDFs give the
 starting times (JV 5:30 before a 7:00 varsity game; on a quad day the boys JV at 3:00 or 4:30, by the `B` or
 `G` beside the day's games) and move the last JV round to Monday Feb 15, and its By-Laws make the JV round a
 double round robin (Article V §2). The SCVAL soccer schedules give starting times by site format only, and
@@ -118,7 +123,9 @@ budget and the JV tables are a different kind of claim, stated once at the top o
   takes the classification of its varsity counterpart, the varsity game between the same two schools
   within ±3 days (the nearest; two equally near decide nothing; with none, a varsity game the fixture ledger moved is
   read on the day MaxPreps lists it, since a school that entered the wrong day entered it for both levels): it counts for that division's JV table
-  when the varsity game counts for its varsity table, and is non-league when the varsity game is. With
+  when the varsity game counts for its varsity table, and is non-league when the varsity game is. One varsity game
+  decides only its nearest JV game (two on the same day, a doubleheader, both keep it): a tournament meeting two days
+  after the league date does not count because the league game is near it. With
   no varsity game, a fixture on the league's official schedule that no varsity contest matched counts
   the same way. A game between two schools of different divisions, or against a school outside the
   registry, is non-league; one between two schools of one division with no counterpart at all is not

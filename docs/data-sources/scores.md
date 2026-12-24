@@ -1043,7 +1043,7 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
 
 - **JV standings** (`src/domain/levels/jv-standings.ts`, computed at build time from the file and the snapshot).
   A JV game takes its varsity counterpart's classification: the varsity game of the same pair within
-  ±3 days, nearest (two equally near decide nothing), counts it for its division when the varsity game
+  ±3 days, nearest (two equally near decide nothing; a varsity game goes with its nearest JV game only), counts it for its division when the varsity game
   counts (`countsFor`), makes it non-league when the varsity game is, and leaves it uncounted when the
   varsity game is a postseason game; failing that, an official fixture no varsity contest matched
   (`snapshot.officialFixtures`), same pair, ±3 days, counts it. A pair from different divisions or
