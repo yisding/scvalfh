@@ -168,13 +168,13 @@ describe('getBracketPlace on a decided CCS quarterfinal (Codex review, 2026-11-0
 
 describe('follow-ups: the day page and the division jumps (2026-11-03)', () => {
   it('files every CCS game of a day under its division, never under a league, with the division’s bracket linked', async () => {
-    const { dayGroups } = await import('../../../../src/site/features/schedule/day-summary');
+    const { dayGroups } = await import('../../../../src/site/features/schedule/day-groups');
     const days = [...new Set(byKind('ccs').map((g) => g.dateKey))];
     for (const day of days) {
       const groups = dayGroups(getGames().filter((g) => g.dateKey === day));
       for (const g of byKind('ccs').filter((x) => x.dateKey === day)) {
         const group = groups.find((gr) => gr.games.includes(g))!;
-        expect(group.id, `src/site/features/schedule/day-summary.ts ${g.contestId}`).toMatch(/^postseason-ccs/);
+        expect(group.id, `src/site/features/schedule/day-groups.ts ${g.contestId}`).toMatch(/^postseason-ccs/);
         expect(group.leagueId).toBeNull();
         if (group.id.startsWith('postseason-ccs-division-')) {
           expect(group.kicker).toMatch(/^CCS Division [12] · \d+$/);

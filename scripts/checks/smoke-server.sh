@@ -365,8 +365,8 @@ sharded redirect <<< "$aliases"
 quiet=0
 echo "308 every old game URL and its OG image ($n_redirects)"
 # The awards draft's old address is a 307 to the published post on Stick Together, in field hockey's build alone
-# (src/site/features/home/awards.ts); in the others it is the 404 any unknown path is.
-awards_url=$(grep -oE "https://www\.sticktogetherfh\.com/[^']*" src/site/features/home/awards.ts)
+# (src/store/redirects/awards.ts); in the others it is the 404 any unknown path is.
+awards_url=$(grep -oE "https://www\.sticktogetherfh\.com/[^']*" src/store/redirects/awards.ts)
 if [ "${SCVAL_SPORT:-field-hockey}" = field-hockey ]; then
   expect /draft/awards 307 '' ''
   [ "$(header location)" = "$awards_url" ] || fail /draft/awards "location '$(header location)', expected $awards_url"

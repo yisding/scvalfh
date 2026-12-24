@@ -33,7 +33,7 @@ export interface OfficialFixturesProps {
   /** 'details' collapses the list behind a summary; 'plain' always shows it. */
   variant?: 'details' | 'plain';
   /**
-   * Replaces the note above the list with a lead-in sentence (a future day page's "Also on
+   * Replaces the note above the list with a lead-in sentence (a day page's "Also on
    * <SHORT>’s schedule for this day, but not listed by any source:"). Since the lead already says
    * that, only the rest of the note follows the list: no result here, and the schedule links.
    */

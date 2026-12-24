@@ -216,7 +216,7 @@ export function buildTeamJvView(slug: TeamSlug): TeamJvView | null {
  * the varsity page's NorCal vs SoCal block is for varsity alone.
  *
  * With `league` as well, only the games with a side in that league: a league tab's slice of the block,
- * as `gamesOfLeague` (src/site/features/schedule/day-summary.ts) slices the varsity groups.
+ * as `gamesOfLeague` (src/site/features/schedule/day-groups.ts) slices the varsity groups.
  */
 export function buildDayJvView(
   dateKey: string,

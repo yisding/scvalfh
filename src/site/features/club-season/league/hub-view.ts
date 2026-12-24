@@ -8,8 +8,9 @@
  * no links), so the hub reads the same the week a new league lands. The states are `leagueState` of
  * src/domain/club-season/club-day.ts. Held by tests/site/features/club-season/club-hub.test.ts over files built in memory.
  */
-import { dateWithYear, shortDate } from '../../../../core/dates';
+import { shortDate } from '../../../../core/dates';
 import { plural } from '../../../../core/words';
+import { datesInWords } from '../../../words/date-spans';
 import type { LeagueState } from '../../../../domain/club-season/club-day';
 import { dayIndex, leagueState, standingsTop } from '../../../../domain/club-season/club-day';
 import {
@@ -86,17 +87,6 @@ export interface HubLeague {
 
 export function dayLink(season: string, day: string, hasPage: boolean): HubDayLink {
   return { day, label: shortDate(`${day}T12:00:00`), heading: dayHeading(day), href: hasPage ? dayPath(season, day) : null };
-}
-
-/** 'Jan 10 to May 10, 2026'; the year of each end when they differ; one day alone as 'Jan 10, 2026'. */
-export function rangeWords(first: string, last: string): string {
-  if (first === last) return dateWithYear(`${first}T12:00:00`);
-  const a = first.slice(0, 4) === last.slice(0, 4) ? shortMonthDay(first) : dateWithYear(`${first}T12:00:00`);
-  return `${a} to ${dateWithYear(`${last}T12:00:00`)}`;
-}
-
-function shortMonthDay(day: string): string {
-  return dateWithYear(`${day}T12:00:00`).replace(/, \d{4}$/, '');
 }
 
 /**
@@ -203,7 +193,7 @@ export function hubLeague(entry: NcvaEventEntry, span?: string): HubLeague {
   const { season } = entry;
   const state = entryState(entry);
   const all = [...state.pages, ...state.upcoming, ...state.empty].sort();
-  const range = all.length > 0 ? rangeWords(all[0], all.at(-1)!) : null;
+  const range = all.length > 0 ? datesInWords(all[0], all.at(-1)!) : null;
   const finished = state.kind === 'finished';
   return {
     key: `${entry.info.key}-${season}`,

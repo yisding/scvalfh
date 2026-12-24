@@ -23,8 +23,6 @@ export interface OverviewDivision {
   rows: StandingsRowData[];
   /** The labelled rule in the compact table; null when the division draws none (EAL). */
   ladderLine: { after: number; label: string } | null;
-  /** `Full <division heading ?? SHORT> table`; no page prints it since the 2026-11-12 refresh. */
-  fullLabel: string;
   /** `/standings/<league>#<division>` */
   fullHref: string;
   caption: string;
@@ -65,7 +63,6 @@ export function buildOverviewDivision(input: {
     anchorId: config.id === league.id ? null : config.id,
     rows: standingsRows(input.standings, input.teams),
     ladderLine: (input.pictureReady ?? true) ? config.ladderLine : null,
-    fullLabel: `Full ${heading ?? league.shortName} table`,
     fullHref: `/standings/${league.id}#${config.id}`,
     caption: `${heading ? `${league.shortName} ${heading}` : league.shortName} standings, league games only${through}.`,
   };

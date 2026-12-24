@@ -9,14 +9,14 @@
  * restores the server's hrefs and text once every group is shown again. Without JavaScript none
  * of this runs and the rail is unchanged.
  *
- * Pure and dependency-free on purpose: it is bundled into `/schedule/<league>`'s one client module,
- * whose first-load JS is held to a budget (scripts/checks/assert-budgets.ts). Turbopack tree-shakes
- * `src/core/dates` per export (ScheduleFilters already pulls its `plural` in through src/site/words/plural),
- * so this module formats its own two date strings to keep `monthDay`/`shortDate`, `parseLocal`,
- * `weekdayIndex` and the name tables out of that chunk, and it never reads a clock.
+ * Pure, with no import but the months' names, on purpose: it is bundled into `/schedule/<league>`'s one client module,
+ * whose first-load JS is held to a budget (scripts/checks/assert-budgets.ts). It formats its own two
+ * date strings to keep `src/core/dates`'s `monthDay`, `shortDate`, `parseLocal` and `weekdayIndex` out of
+ * that chunk, and it never reads a clock.
  * tests/site/features/schedule/rail-targets.test.ts holds the formatting to `src/core/dates`'s output for every date in the
  * snapshot.
  */
+import { MONTHS, MONTHS_LONG } from '../../words/month-names';
 
 export type RailKind = 'up' | 'month' | 'today' | 'down';
 
@@ -59,13 +59,6 @@ export function railTargets(
 }
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
-const MONTHS = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-] as const;
-const MONTHS_LONG = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-] as const;
 /** Sakamoto's month offsets: the weekday of a Gregorian date in integer arithmetic alone. */
 const SAKAMOTO = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4] as const;
 

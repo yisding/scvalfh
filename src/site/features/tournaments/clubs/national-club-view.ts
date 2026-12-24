@@ -16,11 +16,12 @@ import { eventModel } from '../event/model/build-model';
 import { cardOf } from '../event/qualify-view';
 import { siteClubInfo, type SiteClubLookup } from '../event/site-clubs';
 import { editionWhen } from '../archive/edition-view';
+import { datesWithYear } from '../../../words/date-spans';
 import { finishWords, recordWords, teamRecord } from '../archive/team-results';
 import { teamAnchor } from '../archive/archive-links';
 import { type ClubLink } from '../archive/club-ties';
 import { getFestival } from '../../../../store/tournaments/live-event-files';
-import { eventPlace } from '../event/event-hub-view';
+import { eventPlace } from '../../../words/event-place';
 import { plural } from '../../../../core/words';
 import { archiveDivisionPath, archiveEditionPath } from '../../../../store/tournaments/national-club-archive';
 import {
@@ -217,7 +218,7 @@ function editionHead(t: NationalTeam['team']): Omit<NationalEditionView, 'teams'
       key: teamEditionKey(t),
       name: tournament.name,
       href: t.edition.path,
-      when: editionWhen({ start: tournament.startDate, end: tournament.endDate }),
+      when: datesWithYear(tournament.startDate, tournament.endDate),
       place: eventPlace(tournament),
     };
   }

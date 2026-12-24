@@ -19,13 +19,14 @@ import { SDS_BRACKETS_FILE } from '../../../store/postseason/sds-brackets-file';
 import { sdsDivisionTeams } from '../../../domain/postseason/sds-division-teams';
 import { requireCcs } from '../../../catalog/leagues/config/sections';
 import type { LeagueConfig, PairingConfig, PostseasonConfig } from '../../../catalog/leagues/config/shape';
-import { findLeague, getDivision, outsideTournamentOf, pairingWindow, sectionOf, unbracketedQualifiersOf } from '../../../catalog/leagues/leagues';
+import { findLeague, getDivision, outsideTournamentOf, pairingWindow, unbracketedQualifiersOf } from '../../../catalog/leagues/leagues';
 import { tournamentOutcome, tournamentOutcomeCopy } from '../../../domain/postseason/league-tournament';
 import { postseasonHref, atFinalSite } from '../../../domain/postseason/postseason-kind';
 import { ccsOutcomeFor } from '../../../domain/postseason/play-in-outcomes';
 import { outcomesFor, pairingDatesLabel, playoffOutcomeLabel } from '../../../domain/standings/ladder';
 import { PICTURE_NOT_YET_LABEL, pictureNotYetRule } from '../../../domain/standings/picture';
 import { getTeamById, getTeamBySlug } from '../../../catalog/teams/teams';
+import { shootoutWords } from './shootout-words';
 import { eventFinish, eventFinishCopy } from '../../shared/brackets/outside-tournament-bracket-view';
 
 export interface TeamPostseasonLine {
@@ -38,7 +39,7 @@ export interface TeamPostseasonLine {
    * nothing here is official.' for a CCS ladder and for a league tournament still projected from the table;
    * 'From the results as posted; nothing here is official.' once that tournament has results; for a CCS ladder
    * team whose play-in or crossover is final, 'From the results as posted; CCS’s bracket is the official record.'
-   * (src/domain/postseason/play-in-outcomes.ts, plan final-10, 2026-10-30); null for the EAL (every team is in; nothing is
+   * (src/domain/postseason/play-in-outcomes.ts); null for the EAL (every team is in; nothing is
    * projected), a San Diego league (the Section places teams) and the Sunset.
    */
   caveat: string | null;
@@ -47,7 +48,7 @@ export interface TeamPostseasonLine {
 const PROJECTED_CAVEAT = 'Projected from the table today; nothing here is official.';
 const RESULTS_CAVEAT = 'From the results as posted; nothing here is official.';
 // A CCS league's own play-in or crossover result is a fact, not a projection; the berth it leads to is still the
-// CCS committee's to record, and its bracket is where that record is (plan final-10, 2026-10-30).
+// CCS committee's to record, and its bracket is where that record is.
 const CCS_RESULTS_CAVEAT = 'From the results as posted; CCS’s bracket is the official record.';
 
 /**
@@ -78,7 +79,7 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
       ? eventFinish(event.bracket.games, getGames({ postseason: true }).filter((g) => g.postseason?.kind === 'outside-tournament'), team.slug)
       : null;
     if (event && finish) {
-      const words = eventFinishCopy(finish, team.slug, event.name, sectionOf(league.id).shootout?.words ?? 'a shootout');
+      const words = eventFinishCopy(finish, team.slug, event.name, shootoutWords(league.id));
       return { ...words, href: `/playoffs#${event.id}`, linkText: event.name, caveat: RESULTS_CAVEAT };
     }
     // 'was' once the event's last day has passed.
@@ -183,7 +184,7 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
           )
         : null;
       if (finish) {
-        const words = eventFinishCopy(finish, team.slug, ps.name, sectionOf(league.id).shootout?.words ?? 'a shootout');
+        const words = eventFinishCopy(finish, team.slug, ps.name, shootoutWords(league.id));
         return { ...words, href: postseasonHref(league), linkText: 'Postseason', caveat: RESULTS_CAVEAT };
       }
       // The rule and the dates, never a bracket or a seed (DESIGN §22); past tense once the event's last day has passed.
@@ -248,7 +249,7 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
       const playIn = ps.pairings.find((p) => p.tag === 'bval-play-in');
       // The crossover sentence is for a team those games are about: an automatic berth (the crossover orders
       // them), the 4th-place play-in, or the 5th-place at-large candidate. A team below that (SCVAL 'out', 6th or
-      // lower: Cupertino, 7th in De Anza on 2026-10-29) has no game left that changes its place, so it reads the
+      // lower) has no game left that changes its place, so it reads the
       // ladder's own words instead (src/catalog/leagues/config/field-hockey/scval.ts SCVAL rung 'No automatic berth'; DESIGN §15.8 "never eliminat…").
       const candidate = statuses.some((s) => s === 'aq' || s === 'play-in' || s === 'at-large');
       let sentence: string;

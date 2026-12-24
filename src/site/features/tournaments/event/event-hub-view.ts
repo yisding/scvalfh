@@ -1,4 +1,6 @@
+import { dateSpan } from '../../../../core/dates';
 import { plural } from '../../../../core/words';
+import { eventPlace } from '../../../words/event-place';
 import { type FestivalClub } from '../../../../store/tournaments/live-event-files';
 import { FESTIVAL_EVENTS } from '../../../../domain/tournaments/live-events';
 import { festivalResultsStamp } from '../../../../domain/tournaments/results-stamp';
@@ -94,32 +96,6 @@ export interface HubViewModel {
   finals: number;
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-/** 'Nov 26–28' from two date keys in one month; 'Nov 30–Dec 2' across two. */
-export function eventDates(start: string, end: string): string {
-  const [, sm, sd] = start.split('-').map(Number);
-  const [, em, ed] = end.split('-').map(Number);
-  if (start === end) return `${MONTHS[sm - 1]} ${sd}`;
-  return sm === em ? `${MONTHS[sm - 1]} ${sd}–${ed}` : `${MONTHS[sm - 1]} ${sd}–${MONTHS[em - 1]} ${ed}`;
-}
-
-/** 'Fla.' for the feed's 'FL': the site's AP state style. Only the venues' states are ever needed. */
-const AP_STATE: Record<string, string> = { FL: 'Fla.', CA: 'Calif.', VA: 'Va.' };
-
-/**
- * Where the event is played: 'Naples, Fla.'; with more than one complex their towns, one state named once
- * ('Glen Allen and Midlothian, Va.').
- */
-export function eventPlace(tournament: EventModel['file']['tournament']): string {
-  const venues = tournament.venues ?? [tournament.venue];
-  const state = (s: string) => AP_STATE[s] ?? s;
-  const states = [...new Set(venues.map((v) => v.state))];
-  const towns = [...new Set(venues.map((v) => v.city))];
-  if (states.length === 1) return `${towns.join(' and ')}, ${state(states[0]!)}`;
-  return venues.map((v) => `${v.city}, ${state(v.state)}`).join(' and ');
-}
-
 function daysBetween(a: string, b: string): number {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
 }
@@ -202,7 +178,7 @@ export function buildHubView(m: EventModel, site: SiteClubLookup = siteClubInfo)
     name: tournament.name,
     place: eventPlace(tournament),
     venue: (tournament.venues ?? [tournament.venue]).map((v) => v.name).join(' and '),
-    dates: eventDates(tournament.startDate, tournament.endDate),
+    dates: dateSpan(tournament.startDate, tournament.endDate),
     status: text,
     complete,
     stamp: stampWords(fetchedAt),
@@ -241,7 +217,7 @@ export function buildChrome(m: EventModel): EventChromeModel {
   return {
     name: tournament.name,
     place: eventPlace(tournament),
-    dates: eventDates(tournament.startDate, tournament.endDate),
+    dates: dateSpan(tournament.startDate, tournament.endDate),
     stamp: stampWords(fetchedAt),
     fetchedAt,
     resultsStamp: festivalResultsStamp(m.file),

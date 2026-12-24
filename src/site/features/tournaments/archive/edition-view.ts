@@ -2,9 +2,9 @@
  * An archived edition's page (DESIGN §44, §58): its dates, whether it was still being played when it was read, and its
  * divisions. Pure, as every builder of the archive: it takes the edition it reads, so tests feed files built in memory.
  */
-import { dateSpan, dateWithYear } from '../../../../core/dates';
 import { ordinal, plural } from '../../../../core/words';
 import type { PastEdition, PastGame } from '../../../../domain/tournaments/past-results-schema';
+import { datesWithYear } from '../../../words/date-spans';
 import type { NextLink } from './archive-links';
 import { divisionHref, nextLink, teamHref } from './archive-links';
 import type { LocalTeamRow } from './club-ties';
@@ -12,9 +12,7 @@ import { localTeams, localTeamsHeading } from './club-ties';
 
 /** 'Jan 23–25, 2026'; 'Apr 18, 2026' for one day; 'Dec 20, 2025–Feb 14, 2026' for a winter league. */
 export function editionWhen(e: Pick<PastEdition, 'start' | 'end'>): string {
-  const end = e.end ?? e.start;
-  if (e.start.slice(0, 4) !== end.slice(0, 4)) return `${dateWithYear(e.start)}–${dateWithYear(end)}`;
-  return `${dateSpan(e.start, end)}, ${end.slice(0, 4)}`;
+  return datesWithYear(e.start, e.end ?? e.start);
 }
 
 export const isForfeit = (g: Pick<PastGame, 'label'>) => /forfeit$/i.test(g.label ?? '');

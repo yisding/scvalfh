@@ -1,8 +1,9 @@
-import { IS_FIELD_HOCKEY } from '../../../catalog/sports/current';
+import { IS_FIELD_HOCKEY } from '../../catalog/sports/current';
 
 /**
- * The 2026 NCFH.net Awards, published on Stick Together on Dec 8, 2026. They were drafted here at `/draft/awards`,
- * a page that is gone now; the home page links to the post (src/site/features/home/AwardsNotice.tsx).
+ * The 2026 NCFH.net Awards, published on Stick Together on Dec 8, 2026: the home page links to the post
+ * (src/site/features/home/AwardsNotice.tsx), and `/draft/awards`, where they were drafted, leads to it.
+ * scripts/checks/smoke-server.sh reads the URL out of this file.
  */
 export const AWARDS_URL = 'https://www.sticktogetherfh.com/ncfh-awards-2026/';
 

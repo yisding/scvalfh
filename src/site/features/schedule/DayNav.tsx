@@ -11,7 +11,7 @@ import { aheadOf } from './day-behind';
 import { CalendarGlyph, ChevronLeft, ChevronRight } from '../../ui/glyphs';
 
 import SeasonCalendar from './SeasonCalendar';
-import { dayRegions, gamesOfLeague } from './day-summary';
+import { dayRegions, gamesOfLeague } from './day-groups';
 import { dateBarView, dayCountWords } from './scores-page-view';
 
 /**

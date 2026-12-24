@@ -62,12 +62,12 @@ describe('the team finder’s matcher', () => {
 
 describe('the club pages’ reading aids in the volleyball build', () => {
   let view: LeagueViews;
-  let parts: typeof import('../../../../src/site/features/club-season/league/LeagueParts');
+  let parts: typeof import('../../../../src/site/features/club-season/league/LeagueTables');
 
   beforeAll(async () => {
     stubBuild('volleyball');
     view = await leagueViews();
-    parts = await import('../../../../src/site/features/club-season/league/LeagueParts');
+    parts = await import('../../../../src/site/features/club-season/league/LeagueTables');
   });
 
   afterAll(restoreBuild);

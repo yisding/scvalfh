@@ -10,7 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import AwardsNotice from '../../../../src/site/features/home/AwardsNotice';
-import { AWARDS_DRAFT_PATH, AWARDS_URL } from '../../../../src/site/features/home/awards';
+import { AWARDS_DRAFT_PATH, AWARDS_URL } from '../../../../src/store/redirects/awards';
 import { SPORT_IDS } from '../../../../src/catalog/sports/current';
 import EventNotice from '../../../../src/site/features/home/EventNotice';
 import { REPO } from '../../../support/helpers';

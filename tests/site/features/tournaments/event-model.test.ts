@@ -11,6 +11,7 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { dateSpan } from '../../../../src/core/dates';
 import { buildClubIndexView } from '../../../../src/site/features/tournaments/event/club-index-view';
 import { buildClubView } from '../../../../src/site/features/tournaments/event/event-club-view';
 import { buildDivisionView } from '../../../../src/site/features/tournaments/event/division-view';
@@ -35,7 +36,7 @@ import { teamCard } from '../../../../src/site/features/tournaments/event/model/
 import { teamGame, teamGames } from '../../../../src/site/features/tournaments/event/model/team-games';
 import { type EventModel } from '../../../../src/site/features/tournaments/event/model/event-model';
 import { bothClocks, clockET, clockPT, dayLabelET, slotHeading, stampWords, whenET } from '../../../../src/site/features/tournaments/event/event-time';
-import { buildHubView, californiaGroups, eventDates, statusLine } from '../../../../src/site/features/tournaments/event/event-hub-view';
+import { buildHubView, californiaGroups, statusLine } from '../../../../src/site/features/tournaments/event/event-hub-view';
 import { buildScheduleView } from '../../../../src/site/features/tournaments/event/schedule-view';
 import { buildTeamView } from '../../../../src/site/features/tournaments/event/event-team-view';
 import type { SiteClubLookup } from '../../../../src/site/features/tournaments/event/site-clubs';
@@ -115,8 +116,8 @@ describe('the clock words (from UTC instants, in the named zones)', () => {
   });
 
   it('writes the event dates', () => {
-    expect(eventDates('2026-11-26', '2026-11-28')).toBe('Nov 26–28');
-    expect(eventDates('2026-11-30', '2026-12-02')).toBe('Nov 30–Dec 2');
+    expect(dateSpan('2026-11-26', '2026-11-28')).toBe('Nov 26–28');
+    expect(dateSpan('2026-11-30', '2026-12-02')).toBe('Nov 30–Dec 2');
   });
 
   it('labels every slot of the committed file from its startUtc, which is its start at the venue', () => {

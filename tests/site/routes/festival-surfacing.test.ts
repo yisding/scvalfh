@@ -9,9 +9,10 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
+import { dateSpan } from '../../../src/core/dates';
 import ClubPage from '../../../app/clubs/[slug]/page';
 import PrivacySection from '../../../src/site/features/about/sections/PrivacySection';
-import EventNotice, { festivalDates, eventNoticeMeta, eventNoticeShown } from '../../../src/site/features/home/EventNotice';
+import EventNotice, { eventNoticeMeta, eventNoticeShown } from '../../../src/site/features/home/EventNotice';
 import { MORE_LINKS } from '../../../src/site/shell/nav-links';
 import { festivalClubs, getFestival } from '../../../src/store/tournaments/live-event-files';
 import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
@@ -24,8 +25,8 @@ const BASE = FESTIVAL_EVENTS.festival.base;
 describe('the festival notice on /', () => {
   it('says where and when from the festival file', () => {
     expect(eventNoticeMeta(tournament)).toBe('Naples, Fla. · Nov 26–28');
-    expect(festivalDates('2026-11-30', '2026-12-02')).toBe('Nov 30–Dec 2');
-    expect(festivalDates('2026-11-26', '2026-11-26')).toBe('Nov 26');
+    expect(dateSpan('2026-11-30', '2026-12-02')).toBe('Nov 30–Dec 2');
+    expect(dateSpan('2026-11-26', '2026-11-26')).toBe('Nov 26');
   });
 
   it('is up from the venue’s midnight a week before the first day to the end of the third day after the last', () => {

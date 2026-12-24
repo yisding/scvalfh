@@ -21,7 +21,7 @@ export function MissingResultsBanner({ text, targetId, className }: MissingResul
   return (
     <p className={['sx-note', className].filter(Boolean).join(' ')}>
       {/* The link is the line's only content, so it is a standalone target: 24px tall at least (WCAG 2.2 SC 2.5.8),
-          as `scripts/checks/a11y-axe.mjs`'s probe asks (the VAL's /standings/val on 2026-12-18). */}
+          which `scripts/checks/a11y-axe.mjs` probes. */}
       <a href={`#${targetId}`} className="sx-link inline-block min-h-6">
         {words}
       </a>

@@ -4,7 +4,7 @@
  *
  * The site's "today" is the snapshot's day (src/store/season/snapshot.ts getToday), never the clock, so every page in a build agrees
  * with the data it shows. A build only happens when a refresh commits, though, and a refresh that fails (or never
- * runs: GitHub fired none of the scheduled refreshes on 2026-12-02) leaves the last build up. Without this, the
+ * runs: GitHub can skip its scheduled runs) leaves the last build up. Without this, the
  * morning after, the home page would still open on yesterday and call it "Today".
  *
  * The build bakes in the Pacific midnights that start each of the next eight days (DST is the server's to work out,

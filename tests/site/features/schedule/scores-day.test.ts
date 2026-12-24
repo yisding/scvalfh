@@ -17,7 +17,7 @@
  * SCVAL_JV), so a JV case is on an August day. The dates are found from the data (dateWhere), never hard-coded,
  * and only the shape is asserted; a case the frozen season does not hold fails naming it.
  *
- * The grouping itself (dayGroups, dayRegions, the date bar's cells) is tests/site/features/schedule/day-summary.test.ts, on built games.
+ * The grouping itself (dayGroups, dayRegions) is tests/site/features/schedule/day-groups.test.ts, on built games.
  */
 
 import type { ReactElement } from 'react';
@@ -35,7 +35,7 @@ import { importSeason, type Season } from '../../../support/season';
 stubFinal2026Snapshot();
 
 type Data = Season;
-type Day = typeof import('../../../../src/site/features/schedule/day-summary');
+type Day = typeof import('../../../../src/site/features/schedule/day-summary') & typeof import('../../../../src/site/features/schedule/day-groups');
 
 let data: Data;
 let day: Day;
@@ -49,7 +49,7 @@ beforeAll(async () => {
   // After stubFinal2026Snapshot's own beforeAll (which resets the modules) and before src/store/levels/jv.ts is first read.
   vi.stubEnv('SCVAL_JV', path.join(path.dirname(FINAL_2026_SNAPSHOT), 'jv-august.json'));
   data = await importSeason();
-  day = await import('../../../../src/site/features/schedule/day-summary');
+  day = { ...(await import('../../../../src/site/features/schedule/day-summary')), ...(await import('../../../../src/site/features/schedule/day-groups')) };
   jvView = await import('../../../../src/site/features/levels/jv-view');
   teams = await import('../../../../src/catalog/teams/teams');
   levels = await import('../../../../src/site/words/level-words');

@@ -1,10 +1,11 @@
 import { nitqSites, type NitqSiteData } from '../../../../store/tournaments/live-event-files';
 import { NITQ_SEASON, nitqPlaces, nitqWeekends, type NitqAge, type NitqSite, type NitqWeekend } from '../../../../domain/tournaments/nitq-season';
+import { dateSpan, monthDay } from '../../../../core/dates';
 import { plural } from '../../../../core/words';
 import { eventModel } from './model/build-model';
 import { type EventModel, type TeamRef } from './model/event-model';
 import { type TeamCardModel } from './model/team-card';
-import { eventDates, statusLine } from './event-hub-view';
+import { statusLine } from './event-hub-view';
 import { cardOf, qualifiedByDivision } from './qualify-view';
 
 /**
@@ -117,7 +118,7 @@ function siteCard(site: NitqSite, data: NitqSiteData | undefined): NitqSiteCardM
     place: site.place,
     href: m ? m.base : null,
     venue: m ? m.file.tournament.venue.name : null,
-    dates: eventDates(site.startDate, site.endDate),
+    dates: dateSpan(site.startDate, site.endDate),
     status: m ? statusLine(m).text : 'Schedule not posted yet',
     qualified: decided > 0 ? `${divisions.map((d) => `${d.short} ${Math.min(d.teams.length, d.places)} of ${d.places}`).join(' · ')} qualified` : null,
     official: divisions.length > 0 && divisions.every((d) => d.official),
@@ -135,7 +136,7 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
   const lastBegun = weekends.findLastIndex(begun);
   const weekendModel = (w: NitqWeekend, heading: string): NitqWeekendModel => ({
     heading,
-    dates: eventDates(w.startDate, w.endDate),
+    dates: dateSpan(w.startDate, w.endDate),
     sites: w.sites.map((s) => cards.get(s.slug)!),
   });
   const currentWeekend = lastBegun >= 0 ? weekends[lastBegun]! : null;
@@ -156,7 +157,7 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
           slug: data.site.slug,
           place: data.site.place,
           href: d.href,
-          date: eventDates(day, day),
+          date: monthDay(day),
           official: d.official,
           decided: `${Math.min(d.teams.length, d.places)} of ${d.places}`,
           teams: d.teams.map((t) => t.team),
@@ -171,7 +172,7 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
   const california: NitqCaliforniaModel[] = models.flatMap(({ data, m }) => {
     const teamIds = m.clubs.filter((c) => c.california).flatMap((c) => c.teamIds);
     if (teamIds.length === 0) return [];
-    return [{ slug: data.site.slug, place: data.site.place, href: m.base, dates: eventDates(data.site.startDate, data.site.endDate), cards: teamIds.map((id) => cardOf(m, id)) }];
+    return [{ slug: data.site.slug, place: data.site.place, href: m.base, dates: dateSpan(data.site.startDate, data.site.endDate), cards: teamIds.map((id) => cardOf(m, id)) }];
   });
 
   const places = ages.reduce((n, a) => n + a.places, 0);
@@ -182,9 +183,9 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
   const slugs = new Set<string>([...ages.flatMap((a) => a.sites.flatMap((g) => g.teams.map((t) => t.slug))), ...california.flatMap((c) => c.cards.map((k) => k.team.slug))]);
   return {
     title: NITQ_SEASON.title,
-    meta: `${NITQ_SEASON.season} · ${plural(NITQ_SEASON.sites.length, 'site')} · ${eventDates(first.startDate, last.endDate)}`,
+    meta: `${NITQ_SEASON.season} · ${plural(NITQ_SEASON.sites.length, 'site')} · ${dateSpan(first.startDate, last.endDate)}`,
     status: [
-      currentWeekend ? `Weekend ${lastBegun + 1} of ${weekends.length}` : `${plural(weekends.length, 'weekend')}, starting ${eventDates(first.startDate, first.startDate)}`,
+      currentWeekend ? `Weekend ${lastBegun + 1} of ${weekends.length}` : `${plural(weekends.length, 'weekend')}, starting ${monthDay(first.startDate)}`,
       `${played} of ${plural(NITQ_SEASON.sites.length, 'site')} played`,
       `${filled} of ${places} NIT places decided`,
     ].join(' · '),

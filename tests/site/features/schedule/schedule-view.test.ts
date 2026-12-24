@@ -2,7 +2,7 @@
  * The schedule and scores pages (SPEC §10.4, §8.1; DESIGN §33): league scoping (`/schedule/<league>`),
  * `/schedule` as the Scores page for today (date bar, calendar anchors, region and league scopes), the
  * `ScheduleFilters` props per league, the timeline rail's chips and the fixture statuses. A day's grouping
- * (`/scores/[date]`) is tests/site/features/schedule/day-summary.test.ts and tests/site/features/schedule/scores-day.test.ts.
+ * (`/scores/[date]`) is tests/site/features/schedule/day-groups.test.ts and tests/site/features/schedule/scores-day.test.ts.
  *
  * League-specific values run on the all-2026-10-02 CORPUS snapshot (SPEC §13.6): SCVAL_SNAPSHOT is
  * set before src/store/season/ is imported (dynamic imports after `vi.resetModules()`). Every assertion

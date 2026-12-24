@@ -6,7 +6,10 @@ import { notFound } from 'next/navigation';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
-import { LeagueBracket, LeagueHead, MatchList, PoolTable } from '../league/LeagueParts';
+import { LeagueHead } from '../league/LeagueParts';
+import { LeagueBracket } from '../league/LeagueBracket';
+import { MatchList } from '../league/MatchList';
+import { PoolTable } from '../league/LeagueTables';
 import { buildRoundView } from '../league/round-view';
 
 /**

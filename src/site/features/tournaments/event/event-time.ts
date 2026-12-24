@@ -10,6 +10,7 @@
  * `formatToParts`, not `format`: recent ICU puts a narrow no-break space before AM/PM, and these words are
  * matched by tests and read by copy gates as plain text.
  */
+import { MONTHS } from '../../../words/month-names';
 
 export const VENUE_ZONE = 'America/New_York';
 export const HOME_ZONE = 'America/Los_Angeles';
@@ -43,8 +44,6 @@ function formatFor(zone: string): Intl.DateTimeFormat {
   }
   return fmt;
 }
-
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 function partsIn(iso: string, zone: string): ZonedParts {
   const at = new Date(iso);

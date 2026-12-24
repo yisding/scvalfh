@@ -1,11 +1,11 @@
 import { SectionHeader } from '../../ui/SectionHeader';
-import { AWARDS_URL } from './awards';
+import { AWARDS_URL } from '../../../store/redirects/awards';
 import { IS_FIELD_HOCKEY } from '../../../catalog/sports/current';
 
 /**
  * The home page's pointer to the 2026 NCFH.net Awards, published on Stick Together on Dec 8, 2026. The post was
  * drafted here at /draft/awards and now lives only on Stick Together, so this is the site's one link to it (the
- * draft's old address redirects there: src/site/features/home/awards.ts).
+ * draft's old address redirects there: src/store/redirects/awards.ts).
  *
  * The same face as the festival notice (src/site/features/home/EventNotice.tsx): a section head with the heading, where
  * and when beside it, and one link at the right. A heading row, not a filled banner: navy is the band's alone and the

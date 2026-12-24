@@ -5,7 +5,8 @@ import { notFound } from 'next/navigation';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
-import { LeagueHead, StandingsTable } from '../league/LeagueParts';
+import { LeagueHead } from '../league/LeagueParts';
+import { StandingsTable } from '../league/LeagueTables';
 import { buildAgeGroupView } from '../league/age-group-view';
 
 /**

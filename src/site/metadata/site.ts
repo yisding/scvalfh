@@ -63,10 +63,9 @@ const SITE_HEAD = bySport<{ readonly name: string; readonly wordmark: string; re
  * /about) names exactly what is covered. The repo name, the Worker name, the `scvalfh.*` storage
  * keys and the `SCVAL_*` env names deliberately stay as they are.
  *
- * The brand stays NorCal after the Southern California amendment (owner decision, 2026-10-06; DESIGN
- * §24.1): the site is NorCal Field Hockey ("ncfh", its forum's name too) and covers Southern
- * California's results behind the NorCal/SoCal toggle, whose default is NorCal. A neutral
- * "California" brand was built and reverted the same day. What a reader is told about the second
+ * The brand is NorCal though the site covers Southern California too (DESIGN §24.1): it is NorCal Field
+ * Hockey ("ncfh", its forum's name too), with Southern California's results behind the NorCal/SoCal
+ * toggle, whose default is NorCal. What a reader is told about the second
  * region is in the words that describe the site rather than the name: SITE_DESCRIPTION names both
  * regions, NorCal first, and SITE_SCOPE_NOTE names every section and league covered.
  */
@@ -197,14 +196,14 @@ function sectionCoverage(section: SectionConfig, leagues: readonly LeagueConfig[
 
 /**
  * The site's meta description (root layout, manifest), one clause per region in REGIONS order, so NorCal
- * leads (owner decision, 2026-10-06: the brand and the focus stay NorCal; DESIGN §24.1): "Scores,
+ * leads (the brand and the focus are NorCal; DESIGN §24.1): "Scores,
  * standings, schedules and playoff pictures for the 49 NorCal girls varsity field hockey teams in SCVAL,
  * BVAL and PCAL (CCS), MCAL (NCS) and EAL (Northern Section), and for the 53 Southern California teams
  * in Sunset (Southern Section), City, North and Metro (San Diego Section) and three Southern Section
  * independents. Rebuilt twice daily from MaxPreps; unofficial." The counts are the registry's (TEAMS by its league's region), the league
  * lists leaguesBySectionWords('short', region): a team or league added in the config changes the
  * sentence. The lead region carries the full noun phrase under its short name, the brand's word; the
- * second names its region in full, as the owner's wording of the sentence does.
+ * second names its region in full.
  */
 export const SITE_DESCRIPTION = (() => {
   const clauses = REGIONS.map((region, i) => {
@@ -216,7 +215,7 @@ export const SITE_DESCRIPTION = (() => {
   const schools = `Scores, standings, schedules and playoff pictures for ${clauses.join(', and for ')}.`;
   // A build that also follows a club season says so, and where those results come from (DESIGN §42.4). It promises
   // no cadence: the league is read only in its season's window, and the school season's twice-daily rebuild does not
-  // hold all year (review S6), so "Built from" is true whatever the month.
+  // hold all year, so "Built from" is true whatever the month.
   if (HAS_CLUB_LEAGUE) {
     return `${schools} Also the club season, the NCVA’s Girls Power League. Built from MaxPreps and the NCVA’s results on TM2Sign; unofficial.`;
   }
@@ -231,10 +230,8 @@ export const SITE_DESCRIPTION = (() => {
  * conferences, plus the Southern Section’s five independents (Bonita, Chaminade, Glendora, Harvard-Westlake
  * and Thousand Oaks), schools in no field hockey league. Other teams appear only as opponents."
  *
- * Until 2026-10-06 the second sentence read "Teams outside these nine leagues, including the Southern
- * Section’s Glendora, Harvard-Westlake and Thousand Oaks, appear only as opponents." The independents are
- * covered now (owner decision: every California team with a 2026 varsity game), so the note names them as
- * covered, and "outside these nine leagues" would no longer be the whole of what appears only as an opponent.
+ * The independents are named as covered: every California team with a varsity game this season is, so "outside these
+ * nine leagues" would not be the whole of what appears only as an opponent.
  *
  * The volleyball build adds one sentence after it, the club season (CLUB_SEASON_SCOPE, DESIGN §42.4): "The club
  * season pages follow the NCVA’s Girls Power League: last season’s results, and this season’s once the NCVA makes
@@ -279,8 +276,8 @@ export const ROOT_OG_ALT = `${SITE_NAME} — ${SEASON_YEARS_DISPLAY} standings, 
  * page, so the title is the page's own (`Season leaders`, `MCAL tournament`, a team's record; the
  * home page's is SITE_NAME), and every page states it. A page that leaves `openGraph.title` out
  * inherits its TEMPLATED `<title>`, `… — NorCal High School Field Hockey`
- * (node_modules/next/dist/lib/metadata/resolve-metadata.js `inheritFromMetadata`), which is how the
- * suffix used to appear on some pages and not others. An `openGraph.title.template` in the root
+ * (node_modules/next/dist/lib/metadata/resolve-metadata.js `inheritFromMetadata`), which would put
+ * the suffix on some pages and not others. An `openGraph.title.template` in the root
  * layout is no way out: vinext's metadata shim (node_modules/vinext/dist/shims/metadata.js) applies
  * no og:title template, so the Next and vinext builds would print different og:titles.
  */

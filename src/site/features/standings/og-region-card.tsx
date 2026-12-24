@@ -16,16 +16,10 @@ import { SITE_WORDMARK } from '../../metadata/site';
  * The two-region leaders card shared by the root OG card (app/opengraph-image.tsx) and the /standings
  * card (app/standings/opengraph-image.tsx), DESIGN-socal §2.4 and design-review UI §7.
  *
- * Nine one-per-line league rows no longer fit 1200×630: at the five-league sizes (56px padding, a 56px
- * title, 32px names, 10px row padding) nine single-line rows alone were ≈ 522px against 518px of room,
- * before any row wrapped. So the leagues sit in two region columns side by side (NorCal, then SoCal, in
- * REGIONS order), each under a region heading ('Northern California' / 'Southern California', in the
- * dark theme's text-3 grey), with a smaller title from SITE_WORDMARK (shorter than SITE_NAME, so one
- * line). The design's first sizes (a 44px title, 24px names over a 120px column, 22px text at line height
- * 1.3, 6px row padding, 48px padding) were MEASURED too tall: with every leader line at its longest the
- * root card needed 716px. The sizes below (REGION_CARD) measure 538px for the root card and 567px for the
- * /standings card (its eyebrow line) at the longest lines, rendered by satori/resvg on 2026-10-06
- * (tests/site/features/standings/og-region-card.test.ts, which fails above 630). The SoCal column is the taller one: North
+ * The leagues sit in two region columns side by side (NorCal, then SoCal, in REGIONS order), each under a region
+ * heading, because one row per league does not fit 1200×630. The title is SITE_WORDMARK, shorter than SITE_NAME, so it
+ * is one line. The sizes (REGION_CARD) are measured: at the longest lines the root card is 538px high and the
+ * /standings card, with its eyebrow, 567px as satori/resvg draws them; the SoCal column is the taller one, since North
  * County's three divisions wrap to four lines. Columns are (1200 − 2 × 56 − 40) / 2 = 524px wide.
  *
  * The row TEXT is `leaderClause` (leader-lines.ts) over standings-page-view's `leaderLine`, so the

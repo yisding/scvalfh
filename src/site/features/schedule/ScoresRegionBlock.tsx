@@ -10,7 +10,7 @@ import type { Game, OfficialFixture } from '../../../model/game';
 
 import GameList from '../../shared/game-list/GameList';
 import OfficialFixtures from './OfficialFixtures';
-import { dayGroups, gamesOfLeague, groupsByStart, type DayGroup, type DayRegion } from './day-summary';
+import { dayGroups, gamesOfLeague, groupsByStart, type DayGroup, type DayRegion } from './day-groups';
 import { MAIN_LEVEL, SECOND_LEVEL } from '../../words/level-words';
 
 /** One league's unreported official fixtures of the day (the day page's `fixtureLeagues`). */

@@ -9,8 +9,7 @@ import { pairingSentence, type PairingView, type SeatView } from './pairings-vie
  * games (#4 v #4 is the play-in for the SCVAL 7th automatic berth) and BVAL's Oct 31 play-in, where
  * the Santa Teresa champion hosts Mt. Hamilton #4.
  *
- * Replaces the old SCVAL-only crossover component: seat labels come from config (`seatLabels`), there is
- * no "is this side El Camino" mirror test, and a hosting seat is marked `(host)` in words. Each
+ * Seat labels come from config (`seatLabels`), and a hosting seat is marked `(host)` in words. Each
  * pairing is a row (PlayInCard.tsx): the site's game row once the game exists. Every seat follows the table, so the
  * pairings move with every result; a seat with more than one contender says so in words.
  */

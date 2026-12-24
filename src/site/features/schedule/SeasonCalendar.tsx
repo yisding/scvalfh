@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 
 import { longDate, parseLocal, weekdayIndex } from '../../../core/dates';
+import { MONTHS_LONG } from '../../words/month-names';
 import { aheadOf } from './day-behind';
 
 /**
@@ -32,11 +33,6 @@ export interface SeasonCalendarProps {
   today?: string;
   className?: string;
 }
-
-const MONTHS_LONG = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-] as const;
 
 /** Monday first. */
 const WEEKDAY_LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'] as const;

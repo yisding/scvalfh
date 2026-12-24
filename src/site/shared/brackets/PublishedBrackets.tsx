@@ -25,7 +25,7 @@ export interface TournamentBracketsProps {
   navLabel?: string;
   /** The snapshot's day (YYYY-MM-DD): "as MaxPreps had them on …". */
   readOn: string;
-  /** CCS games no bracket holds, drawn by round under the brackets (app/playoffs/page.tsx); usually nothing. */
+  /** CCS games no bracket holds, drawn by round under the brackets (src/site/features/playoffs/CcsBracket.tsx); usually nothing. */
   extra?: React.ReactNode;
   /** The link row under the brackets (the official bracket, Scores). */
   children?: React.ReactNode;

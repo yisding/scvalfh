@@ -42,7 +42,7 @@ export interface LeagueTournamentProps {
   /** The play-in round's written rule from config, printed under the bracket while there is a play-in. */
   playInRule?: string | null;
   /**
-   * Inside another page's league section (the MCAL section on /playoffs, since 2026-11-03): the ids take this
+   * Inside another page's league section (the MCAL section on /playoffs): the ids take this
    * prefix ('mcal-seeds', 'mcal-bracket'), so they never collide with that page's own (#bracket is the CCS
    * bracket there), the bracket takes no heading of its own (the league's h2 heads it) and Seeds is an h3.
    */
