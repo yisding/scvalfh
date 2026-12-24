@@ -99,6 +99,10 @@ export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
       'e235c3e2-7d42-44bc-b4dc-d0ec8501c0d8',
     ]),
     ...aaaGames(AAA_SCHEDULE, { place: 'Kezar Pavilion' }, 'Kezar Pavilion', ['03de2f23-42fb-49f2-b664-97a04623ae67']),
+    ...aaaGames(AAA_SCHEDULE, { place: 'James Denman Middle School' }, '“Denman MS”, James Denman Middle School', [
+      '0d7324ef-3ae4-4941-aecd-315c326e4bd2',
+      'dac740d5-8fff-4c11-acf8-ab4071fd1740',
+    ]),
     // As the note of Sterne's Feb 10 game has it: a church's gym, and not which.
     ...aaaGames(AAA_SCHEDULE, null, '“Greek Orthodox”, not at the school', [
       'a7a71042-2686-4ba3-be7d-b8bd201c2409',

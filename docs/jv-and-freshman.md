@@ -231,7 +231,7 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   Cupertino of Sep 9 to Sep 11 (Homestead's weekly update). Basketball moves one, North Salinas at Soledad, from Feb 3 to
   Feb 2, by the PCAL's schedule and the game's NFHS listing, and withholds one score (`scoresWithheld`): MaxPreps' 42-21
   for Summit Shasta at South San Francisco of Dec 19 is of the first two quarters.
-  Basketball leaves out 13 rows (and 5 freshman ones), girls soccer 9 and volleyball 6: second copies, a game entered
+  Basketball leaves out 17 rows (and 8 freshman ones), girls soccer 9 and volleyball 6: second copies, a game entered
   against a school of a like name, rows left over from a schedule since redrawn, and scrimmages, by MaxPreps' note, a
   school's ticket or a day before the season's first. Harbor's girls soccer game with "Fremont" of Dec 19,
   entered against another school of the name, is Fremont's.

@@ -322,8 +322,15 @@ const WCAL_BASKETBALL_JV_LEG = {
   source: 'MaxPreps has it as a league game for both JV teams, and only with it does each JV team have two games against each of the other seven WCAL schools; the varsities play this leg on Feb 16',
 };
 
+/** Why a basketball row from before the CCS calendar's first games (src/catalog/sports/basketball.ts) is no game. */
+const beforeFirstGames = (what: string): string => `${what}, with no score: the CCS calendar allows only scrimmages before Nov 19`;
+
 const BASKETBALL_JV_CORRECTIONS: JvCorrections = {
   excludedContestIds: {
+    '2a5ce146-5492-45c9-9f4a-75071c3316a3': beforeFirstGames('Amador Valley at Serra, Nov 17'),
+    '94b568a0-d5de-4739-bfb5-4e0f1a641535': beforeFirstGames('Alisal at Gonzales, Nov 17'),
+    'e7a1aa27-83b8-4889-8b0f-9ada2c45542f': beforeFirstGames('Kirby at Harbor, Nov 18'),
+    '65690d03-fd4c-4c33-b849-31b2003a63ab': beforeFirstGames('Prospect at Silver Creek, Nov 18'),
     '9eccee12-50bf-4c28-b28e-7c72ef9ac868': 'Westmoor at International, Nov 17: a scrimmage (MaxPreps’ own note on the row says so), not a game',
     'ac8bd328-ce6f-4ca5-b380-af96b7b996e9': 'Wallenberg at International, Nov 19: a scrimmage (MaxPreps’ own note on the row says so), not a game',
     '51fe8a94-450b-4857-bbe3-e8bdebe0b458': 'Hillsdale at Sacred Heart Prep, Nov 24, 39-35: a scrimmage (MaxPreps’ own note on the row says so), not a game',
@@ -368,7 +375,7 @@ const BASKETBALL_JV_CORRECTIONS: JvCorrections = {
 const pcalJvMatches = (division: DivisionId, label: string, ids: readonly ContestId[]): NonNullable<JvCorrections['leagueGames']> =>
   Object.fromEntries(ids.map((id) => [id, {
     division,
-    source: `The PCAL’s ${label} volleyball schedule has the two schools that day; MaxPreps has no varsity match for it`,
+    source: `The PCAL’s ${label} volleyball schedule has the two schools that day; MaxPreps has no varsity match within three days of it`,
   }]));
 
 const VOLLEYBALL_JV_CORRECTIONS: JvCorrections = {
@@ -412,6 +419,7 @@ const VOLLEYBALL_JV_CORRECTIONS: JvCorrections = {
       '5b406198-3b32-4362-817a-eb5528e07118',
       'd2b11046-8874-4fa2-b78f-024da5d06296',
     ]),
+    ...pcalJvMatches('gabilan', 'Gabilan', ['8a2f0031-f035-43f4-9841-e2c935aa4882']),
     ...pcalJvMatches('mission', 'Mission', [
       'f41c4a16-16cf-4281-bfcd-36cddaf473fb',
       'be26ed88-f409-4bb5-bcad-7b35dd6fae66',
@@ -447,7 +455,10 @@ export const FRESHMAN_CORRECTIONS: JvCorrections = {
       // Scrimmages: before Nov 19 the CCS calendar (src/catalog/sports/basketball.ts) allows nothing else, and Ann
       // Sobrato's ticket pages call both of its games one.
       '5d582028-c70d-4222-8bbb-75fbb43040b0': 'South San Francisco at Woodside, Nov 17: a scrimmage (MaxPreps’ own note on the row says so), not a game',
-      '7a0747cc-b8e7-403f-8dd4-a28e97625ea8': 'Los Altos at Gunn, Nov 17, with no score: the CCS calendar allows only scrimmages before Nov 19',
+      '7a0747cc-b8e7-403f-8dd4-a28e97625ea8': beforeFirstGames('Los Altos at Gunn, Nov 17'),
+      '7ee7b28a-90bb-493e-ab63-4c679439c123': beforeFirstGames('Carlmont at Menlo, Nov 16'),
+      '43da27c8-56de-4360-b8c3-6f55dfc8f16a': beforeFirstGames('Amador Valley at Serra, Nov 17'),
+      '69167529-882c-4f63-9073-ad8d8bdf1f0d': beforeFirstGames('Salinas at Soledad, Nov 17'),
       '0b93f378-59c5-4c71-bf91-ad8f73360d01': 'Watsonville at Ann Sobrato, Nov 17: a scrimmage (Ann Sobrato’s own ticket page says so), not a game',
       '86cf4a02-64e8-4bd9-af4e-2f8278163e28': 'Westmont at Ann Sobrato, Nov 21: a scrimmage (Ann Sobrato’s own ticket page says so), not a game',
       '3752a404-1c5f-4b35-8deb-60834baeb7e9': 'Burlingame at San Mateo, Jan 22: a second copy of the Jan 23 game at Capuchino (2f3aa4a9); both rows carry the same NFHS event, dated 01/23/2027',

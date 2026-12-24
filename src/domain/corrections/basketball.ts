@@ -125,7 +125,9 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
         url: 'https://drive.google.com/file/d/1nH7_Sv3IS85PbS-UXlxIDU4X6v3KNg1b/view',
       },
     },
-    // The AAA's schedule has all 13 of each Division 1 team's games, and MaxPreps every one but this.
+    // The AAA's schedule has all 13 of each Division 1 team's games, and MaxPreps every pairing but this. The two differ
+    // on one day: Lowell at Mission (095dc00d) is Feb 9 on MaxPreps (changed Dec 18) and Jan 27 on the schedule (as of
+    // Dec 22), and nothing else read says which.
     {
       dateKey: '2027-01-15',
       home: 'oconnell',

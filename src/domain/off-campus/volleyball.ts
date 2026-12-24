@@ -9,13 +9,21 @@ import type { OffCampusTable } from './shape';
 const AAA_SCHEDULE = 'https://docs.google.com/spreadsheets/d/1dWBZC5vUx4Law3ikCArFCAk1Nf-O-RUIxhwlIndi4JU/edit';
 
 /**
- * Matches of a tournament day that MaxPreps gives a host and no note: one of the two schools has another match an hour or
- * two away at another school, or at a neutral site. The day's matches were in one place, and nothing names it.
+ * Matches of a tournament day that MaxPreps gives a host, where one of the two schools has other matches the same day at
+ * another school or a neutral site. No note on the match itself says whose gym it was in; a tournament can use several.
  */
 const tournamentDay = (matches: readonly ContestId[]): OffCampusTable['games'] =>
   Object.fromEntries(matches.map((id) => [id, {
     at: null,
     source: 'A tournament match, by the two schools’ other matches that day; MaxPreps lists one of them as host and does not say whose gym it was in',
+    url: null,
+  }]));
+
+/** Monterey's matches at the Monterey Bay JV Championship, Oct 24. */
+const harborJvChampionship = (matches: readonly ContestId[]): OffCampusTable['games'] =>
+  Object.fromEntries(matches.map((id) => [id, {
+    at: 'harbor',
+    source: 'A match of the Monterey Bay JV Championship at Harbor High School, as MaxPreps’ location note on another match of that day says',
     url: null,
   }]));
 
@@ -90,8 +98,19 @@ export const VOLLEYBALL_OFF_CAMPUS: OffCampusTable = {
       'a42e8191-69f6-4cc1-8014-f37daae55aac',
       '1facc0f2-0072-44d5-bda0-7e5de69b4c39',
       '7a853adb-c7f2-49b1-ae86-8bca6252c8b5',
+      '4fa3b5db-a4ad-45e8-8a94-ef37ee1437c8',
+      '55a908b8-76b4-42f5-ad18-1c91c017d9b1',
+      'cbb9abb5-9cd4-4278-8f3b-a3d8e347125f',
+      'e9a3931f-17e8-46b3-8f79-ae039602b659',
+      '5cb5f2f7-e7eb-446e-9890-c6edeab64cd3',
+      'cfd47d53-49c1-4446-a448-acd5cec98b8a',
+      'dda8a769-d7b2-428c-b782-cc380a7bbdc6',
+      '26dd50a1-41bc-4b22-9cf6-6316c66fab36',
+      'cb69c809-75ae-483c-bb15-786bfad5653c',
+      'd49afe61-81ed-4fab-91dc-1892dfd008e3',
+      '8127aefa-61c5-4bac-a059-c482ade2e9af',
+      'eb49e22c-b886-4fc1-b869-cce97e64c4f8',
       '74461039-36f4-41cf-aef6-782287055d3f',
-      'bf4c2b0b-2da5-44f1-893c-f5247e06a309',
       '70a3523c-17e5-4a42-93a6-e8f14bfb3f08',
       '998c2744-9d67-4e60-9f3e-40142efae22f',
       '587aa189-de6a-45d7-a0ff-433b50ebbf73',
@@ -131,10 +150,15 @@ export const VOLLEYBALL_OFF_CAMPUS: OffCampusTable = {
       '4622c70f-e7f2-4ff3-88aa-50b91aac7e2d',
       '46f2be7d-dfba-4396-bb20-05d46a54c336',
       '78e35afb-f488-42d5-9f36-4f2b7628a1c6',
-      '1ab89469-05e2-4aa0-94fd-c11197eb0163',
-      'dffb0a29-a52c-4890-947a-f2905d69e537',
-      'ea050fb3-7f69-4e69-91ba-98cc09a3b673',
+      '05cc11ef-2095-48c1-8f4c-b8f6164f207b',
     ]),
+    // Matches of a tournament whose place MaxPreps' notes on the same teams' other matches of the day name.
+    'bf4c2b0b-2da5-44f1-893c-f5247e06a309': {
+      at: 'san-jose',
+      source: 'A match of San Jose High School’s Bulldog Classic, as MaxPreps’ location notes on the two schools’ other matches that day say',
+      url: null,
+    },
+    ...harborJvChampionship(['1ab89469-05e2-4aa0-94fd-c11197eb0163', 'dffb0a29-a52c-4890-947a-f2905d69e537', 'ea050fb3-7f69-4e69-91ba-98cc09a3b673']),
   },
   mistakenNotes: {
     '89c2e64a-9768-4b2c-94a8-71a849f44d3a': {

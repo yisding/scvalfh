@@ -343,10 +343,11 @@ such note means:
   Altos in volleyball and basketball: work on Mountain View's gyms runs to the summer of 2027 (Mountain View Voice, Aug
   14, 2026), and MaxPreps' notes on eighteen of its home games say Los Altos (read 2026-12-24). A game whose note
   names another place is there, not at Los Altos. An entry ends with its season.
-- `games`: single games no note places. Nineteen are the AAA's (`aaa.ts`): its schedules give each game a site beside its
-  home team, and KIPP San Francisco, Marshall, Sterne, Wallenberg and Lycée Français host at other schools' gyms and at
+- `games`: single games no note places. Twenty-one are the AAA's (`aaa.ts`): its schedules give each game a site beside its
+  home team, and KIPP San Francisco, Marshall, Sterne, Wallenberg, Lycée Français and City Arts and Leadership host at other schools' gyms and at
   halls in the city. Others are tournament games whose host is a guess of MaxPreps': the PCAL's December basketball at
-  Salinas, and 53 volleyball matches and two soccer games that no source places, which print no school's address.
+  Salinas, and 62 volleyball matches and two soccer games with nothing to say whose gym or field they were on, which
+  print no school's address.
 - `mistakenNotes`: ten SCCAL girls soccer games and a PCAL volleyball match whose note names the visitor's school, while
   the league's schedule or the match's own stream has them at their host's. The host's address stands, and the page prints the citation in the note's place.
 

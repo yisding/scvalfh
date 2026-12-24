@@ -1895,7 +1895,7 @@
       "city": "East Palo Alto",
       "region": "peninsula",
       "youth": true,
-      "description": "An East Palo Alto club founded and led by Keba Phipps, a two-time Olympian, with clinics, small-group training and open gyms, which it also uses to choose its teams in place of large tryouts.",
+      "description": "An East Palo Alto club founded and led by Keba Phipps, a two-time Olympian, with clinics, small-group training and open gyms, which it also uses to choose its teams.",
       "founded": null,
       "programs": [
         {
@@ -1908,7 +1908,7 @@
       "sources": [
         {
           "url": "https://www.legacyonevolleyballclub.com/",
-          "what": "Home page: founded and led by Keba Phipps; training, open gyms, tryouts"
+          "what": "Home page: founded and led by Keba Phipps"
         },
         {
           "url": "https://www.legacyonevolleyballclub.com/training",
