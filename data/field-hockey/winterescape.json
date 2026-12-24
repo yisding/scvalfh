@@ -285,7 +285,7 @@
       "slug": "open"
     }
   ],
-  "fetchedAt": "2026-12-20T20:49:57.231Z",
+  "fetchedAt": "2026-12-24T16:01:51.688Z",
   "fields": [
     {
       "id": "field-a1",
@@ -418,7 +418,7 @@
       "score": null,
       "sides": [
         {
-          "label": "Empower",
+          "label": "Breakaway Recruit - Empower",
           "source": null,
           "teamId": "h2026121417431197537b4c80fab0740"
         },
@@ -1411,7 +1411,7 @@
           "teamId": "h20261214174311975abdfcfad61be4a"
         },
         {
-          "label": "Empower",
+          "label": "Breakaway Recruit - Empower",
           "source": null,
           "teamId": "h2026121417431197537b4c80fab0740"
         }
@@ -4266,7 +4266,7 @@
       "score": null,
       "sides": [
         {
-          "label": "Empower",
+          "label": "Breakaway Recruit - Empower",
           "source": null,
           "teamId": "h2026121417431197537b4c80fab0740"
         },
@@ -6364,7 +6364,7 @@
       "score": null,
       "sides": [
         {
-          "label": "Empower",
+          "label": "Breakaway Recruit - Empower",
           "source": null,
           "teamId": "h2026121417431197537b4c80fab0740"
         },
@@ -8285,7 +8285,7 @@
           "teamId": "h20261214174311974deac7e64efc84b"
         },
         {
-          "label": "Empower",
+          "label": "Breakaway Recruit - Empower",
           "source": null,
           "teamId": "h2026121417431197537b4c80fab0740"
         }
@@ -9323,7 +9323,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/17/2026 9:09:49 PM",
+  "sourceVersion": "v6_12/24/2026 1:53:11 PM",
   "teams": [
     {
       "divisionKey": 4,
@@ -9999,6 +9999,22 @@
     },
     {
       "divisionKey": 2,
+      "id": "h2026121417431197537b4c80fab0740",
+      "name": "Breakaway Recruit - Empower",
+      "poolId": "h20261214174311972668b8d26b70e45-d",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "open-breakaway-recruit-empower"
+    },
+    {
+      "divisionKey": 2,
       "id": "h202612141743119758bd0a7041b904b",
       "name": "Centercourt FHC",
       "poolId": "h20261214174311972668b8d26b70e45-d",
@@ -10204,22 +10220,6 @@
         "w": 0
       },
       "slug": "open-elevate-fhc"
-    },
-    {
-      "divisionKey": 2,
-      "id": "h2026121417431197537b4c80fab0740",
-      "name": "Empower",
-      "poolId": "h20261214174311972668b8d26b70e45-d",
-      "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "l": 0,
-        "pts": 0,
-        "t": 0,
-        "w": 0
-      },
-      "slug": "open-empower"
     },
     {
       "divisionKey": 2,
