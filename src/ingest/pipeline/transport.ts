@@ -142,7 +142,7 @@ export interface RecordingOptions {
   note?: string;
 }
 
-/** File extension of a recorded resource (SPEC §7.3). */
+/** File extension of a recorded resource (DATA-SOURCES §5.5). */
 export function recordedExtension(key: ResourceKey): string {
   return specOf(key).ext;
 }

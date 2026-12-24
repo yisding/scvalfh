@@ -1,5 +1,5 @@
 /**
- * The proof that SCVAL is unchanged (SPEC §5.11 items 1 and 2, plus the §5.9 phase isolation case).
+ * The proof that SCVAL is unchanged (items 1 and 2, plus the §5.9 phase isolation case).
  *
  * The expected values (tests/golden/scval-committed.json) were captured from `main` before any lib change
  * (Stage 0), when the site was SCVAL only. The games they were computed from are in the frozen snapshot of

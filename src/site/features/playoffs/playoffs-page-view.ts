@@ -112,7 +112,7 @@ function ccsPostseason(playoffs: CcsPlayoffs): CcsPostseason {
       today < seedingDay
         ? `Ordered by league ${orderedBy}; nothing here is official until ${meeting}.`
         : `Ordered by league ${orderedBy}. CCS seeded the field on ${meeting}; results update twice a day.`,
-    // SPEC §10.7 item 8: the paragraph is the sport's CCS config's, verbatim.
+    // DESIGN §3.8 item 8: the paragraph is the sport's CCS config's, verbatim.
     atLarge: met || leagues.every((l) => l.pictureNote !== null) ? null : requireCcs().atLargeParagraph,
     keyDates: {
       ccs: keyDates,

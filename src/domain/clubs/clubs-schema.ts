@@ -2,7 +2,7 @@
  * The Zod contract for data/field-hockey/clubs.json — the youth field hockey clubs around the 43 schools swept on
  * 2026-10-03, plus any club a tracked player is tied to, plus three clubs met near the EAL teams'
  * schools on 2026-10-04 (notes[4]), and which players on the tracked varsity rosters a public page
- * ties to one (SPEC §1.1j2, DESIGN §17).
+ * ties to one (DATA-SOURCES §1.1j2, DESIGN §17).
  *
  * The file is research, not a script's output: it was begun by hand on its `capturedAt` date (the
  * first sweep), every affiliation checked twice (a checker re-opened each source, then an
@@ -109,7 +109,7 @@ export const CLUB_REGION_SITE_REGION: Record<ClubRegion, RegionId | null> = {
  *          is still with it (asOf, when set, is the date or season it gives); never worded as
  *          current
  * One exception, the owner's (2026-12-07): Lightning's ties of that day are past even where a Fall 2025 roster is
- * cited (asOf 2025-26), since the club has posted no 2026 roster (README, "Club rosters in the other sports").
+ * cited (asOf 2025-26), since the club has posted no 2026 roster (docs/people/club-rosters.md, "Club rosters in the other sports").
  */
 export const AFFILIATION_STATUSES = ['current', 'past', 'unknown'] as const;
 export type AffiliationStatus = (typeof AFFILIATION_STATUSES)[number];

@@ -1,4 +1,4 @@
-/** The Marin County Athletic League (NCS): its LeagueConfig (SPEC §2.2), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/** The Marin County Athletic League (NCS): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
 
 import type { LeagueConfig } from '../shape';
 import { officialSchedulePath } from '../../../sports/all-seasons';

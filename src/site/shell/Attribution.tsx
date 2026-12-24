@@ -11,7 +11,7 @@ import { OTHER_SPORT_SITES } from '../../catalog/sports/sites';
 import { FOOTER_LINKS, REPORT_LINK } from './nav-links';
 
 /**
- * The footer that ends EVERY page (DESIGN §33; SPEC §6): the same navy band as the header. A site
+ * The footer that ends EVERY page (DESIGN §33; docs/legal.md): the same navy band as the header. A site
  * index in the header's own words, the other sport sites ("Other sports": each sport is its own build on its
  * own origin, src/catalog/sports/sites.ts), the two preferences as plain text buttons ("Dark mode",
  * "Switch to SoCal": not switches), then two lines: when the data was last updated (the long form of
@@ -20,7 +20,7 @@ import { FOOTER_LINKS, REPORT_LINK } from './nav-links';
  *
  * The long forms (every source and league rules link, the scope note, the full not-affiliated line)
  * are src/site/features/about/site-prose.tsx, rendered on /about. Saying where the numbers came from on
- * every page is not negotiable (SPEC §6): the line here names both sources, and "About" is one tap
+ * every page is not negotiable (docs/legal.md): the line here names both sources, and "About" is one tap
  * from the detail.
  *
  * Every link carries `prefetch={false}` like the nav (src/site/shell/NavLink.tsx): the footer is

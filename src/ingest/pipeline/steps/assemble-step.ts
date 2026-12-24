@@ -40,7 +40,7 @@ import type { RequestCounts } from '../transport';
 import type { StandingsStepResult } from './standings-step';
 
 /**
- * SPEC §7.11 budgets, raised deliberately for the Southern California amendment (DESIGN-socal §2.2):
+ * The size budgets, raised deliberately when Southern California was added (DESIGN §24.6):
  * 49 teams in five leagues measured 980 KB with 101 source rows against 1.6 MB / 140. The 50 SoCal
  * teams roughly double the games, teams and standings rows (~1,700 B per game, ~1,140 B per team,
  * ~2,430 B per standings row, ~430 B per source row, measured on the 49-team file), so the snapshot

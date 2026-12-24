@@ -1,5 +1,5 @@
 /**
- * Prerender-only code out of the Cloudflare Worker (README "Cloudflare Workers", "What the Worker ships").
+ * Prerender-only code out of the Cloudflare Worker (docs/deployment.md, "Cloudflare Workers", "What the Worker ships").
  *
  * `pnpm build:cloudflare` prerenders every route by running the Worker bundle in Node, then ships that bundle. next/og and
  * its WebAssembly, about 950 KB of gzip, are needed for the first half alone: every image is a `.route` body in the static

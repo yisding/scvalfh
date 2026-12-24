@@ -1,5 +1,5 @@
 /**
- * The NCVA league's pages in the volleyball build (DESIGN §41; docs/MULTI-SPORT.md, "Ready to build", item 5a): every
+ * The NCVA league's pages in the volleyball build (DESIGN §41; docs/design/club-season-plan.md, item 5a): every
  * age group page, every round page and every team season page the build prerenders, rendered here from the committed
  * event file.
  *

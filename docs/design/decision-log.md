@@ -30,11 +30,9 @@
 > leaders reading, the independents on /leaders, text width, the postseason week and brackets, and one
 > postseason shape for every league). Each dated amendment wins over anything above it.
 >
-> **`SPEC §n` and `BUILD-BRIEF` in code comments** refer to the build-time research spec and
-> build brief, which are not kept in this repo. Their §1.x sections survive, condensed, as
-> `docs/DATA-SOURCES.md` §1.x; every other section number does NOT match DATA-SOURCES' numbering,
-> so treat it as historical. New comments cite DESIGN, DATA-SOURCES, LEAGUE-RULES or BYLAWS
-> sections instead.
+> **`SPEC §n` and `BUILD-BRIEF`** were the build-time research spec and build brief, which are not kept in this repo.
+> [docs/README.md](../README.md#where-an-old-citation-points) says where each number lives now. New comments cite DESIGN,
+> DATA-SOURCES, LEAGUE-RULES or BYLAWS sections.
 >
 > **Wilcox has since been removed.** Every Wilcox row, wireframe and "no results reported"
 > example below predates the news that Wilcox is not fielding a team this season. The site then

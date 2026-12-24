@@ -18,7 +18,7 @@ import {
 } from '../../../catalog/teams/team-search';
 
 /**
- * Find a team (SPEC §9.3): a pure, zero-network matcher (src/catalog/teams/team-search.ts) over the pre-serialized
+ * Find a team (DESIGN §15.1): a pure, zero-network matcher (src/catalog/teams/team-search.ts) over the pre-serialized
  * 102-team index the page passes in. Two modes:
  *
  * - `filter` (/teams): the page's own server-rendered, grouped list IS the result list. This
@@ -111,7 +111,7 @@ export function pinResultDetail(entry: TeamSearchEntry): string {
 /**
  * The Southern California sections, spelled out (this is a client module: src/catalog/leagues/leagues stays out of the
  * bundle). A SoCal league's short name ('City', 'Metro', 'Valley') reads like a place, not a league, to a
- * NorCal reader searching all 102 teams, so its result line names the section too (DESIGN-socal §2.4).
+ * NorCal reader searching all 102 teams, so its result line names the section too (DESIGN §24.3).
  * NorCal results keep today's line.
  */
 const SOCAL_SECTION_WORDS: Readonly<Partial<Record<TeamSearchEntry['sectionShort'], string>>> = {

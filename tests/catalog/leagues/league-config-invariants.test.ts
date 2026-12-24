@@ -69,7 +69,7 @@ function expectViolation(mutate: () => () => void, message: RegExp): void {
   expect(() => assertLeagues()).not.toThrow();
 }
 
-describe('leagues: lookups (SPEC §2.3)', () => {
+describe('leagues: lookups', () => {
   it('finds every league, division and section by id, and throws on an unknown one', () => {
     for (const l of LEAGUES) {
       expect(getLeague(l.id)).toBe(l);
@@ -146,7 +146,7 @@ describe('leagues: lookups (SPEC §2.3)', () => {
   });
 });
 
-describe('leagues: assertLeagues invariants (SPEC §2.4)', () => {
+describe('leagues: assertLeagues invariants', () => {
   it('passes on the shipped config', () => {
     expect(() => assertLeagues()).not.toThrow();
   });
@@ -497,7 +497,7 @@ describe('leagues: assertLeagues invariants (SPEC §2.4)', () => {
   });
 });
 
-describe('leagues: SoCal invariants (DESIGN-socal §2.1.7)', () => {
+describe('leagues: SoCal invariants (DESIGN §24.5)', () => {
   it('reserves the region ids: no section, league or division may take one', () => {
     expectViolation(() => {
       const d = getDivision('valley') as { id: string };

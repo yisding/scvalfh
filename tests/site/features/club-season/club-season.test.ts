@@ -1,5 +1,5 @@
 /**
- * The club season in the volleyball build (docs/MULTI-SPORT.md, "Club volleyball on the volleyball build", owner,
+ * The club season in the volleyball build (docs/design/club-season-plan.md, owner,
  * 2026-12-06; DESIGN §34, §40): the club season's hub, /club-season, rendered at `/` while the build's home is the
  * club season, and /club-calendar.
  *

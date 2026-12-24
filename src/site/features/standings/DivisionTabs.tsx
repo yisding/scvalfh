@@ -17,7 +17,7 @@ export interface DivisionTabsProps {
   /**
    * `region` (optional) puts `data-region-scope` on the pill, so the scope stylesheet shows only the
    * reader's region's pills (/leaders and /history, whose SoCal anchors carry the `-socal` suffix:
-   * DESIGN-socal §2.4). Pills with no region always show.
+   * DESIGN §24.3). Pills with no region always show.
    *
    * `srSuffix` (optional) follows the visible label in an sr-only span (', Southern California'), so
    * two pills with the same visible text and different targets have different accessible names when

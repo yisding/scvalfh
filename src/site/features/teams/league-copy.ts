@@ -43,7 +43,7 @@ export interface TeamLeagueCopy {
   leaguePlayEnds: string;
   /**
    * `The SCVAL league season ends Wed Oct 28 and the SCVAL crossover is Fri Oct 30.` — the end-of-season
-   * sentence of TeamNextGame (SPEC §10.5).
+   * sentence of TeamNextGame (DESIGN §15.8).
    */
   seasonEndSentence: string;
   /**
@@ -171,7 +171,7 @@ export function leagueCopy(
     }
     case 'section-playoffs': {
       // The San Diego Section draws its brackets after its seeding meeting (config keyDates), and this site
-      // projects no seed (DESIGN-socal §2.4), so the sentence says when the brackets come, nothing more.
+      // projects no seed (DESIGN §24.3), so the sentence says when the brackets come, nothing more.
       const seeding = league.keyDates.find((d) => d.id === 'seeding-meeting');
       const when = seeding ? ` after its ${shortDate(seeding.date)} seeding meeting` : '';
       // Past tense once the last finals day has passed; once the brackets are transcribed (data/field-hockey/sds-brackets-2026.json)

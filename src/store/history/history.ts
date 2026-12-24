@@ -6,7 +6,7 @@
  * league's own end-of-season documents (SCVAL's two PDFs, BVAL's Google Sheet and all-league
  * documents; for PCAL, MCAL and EAL we found no official final standings, so they are marked
  * 'unavailable' with the reason, never filled from a third party). MaxPreps cannot serve a prior season at all — the year segment of
- * a league URL is cosmetic and always returns the CURRENT table (SPEC §1.1h) — so the daily cron has
+ * a league URL is cosmetic and always returns the CURRENT table (DATA-SOURCES §1.1h) — so the daily cron has
  * nothing to fetch and this file is committed, built once by `scripts/season/build-history.ts`.
  *
  * Validated once at module scope, so a bad file fails at import time rather than half-way through a render.

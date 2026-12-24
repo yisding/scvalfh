@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * Fetch every registry team's MaxPreps season player stats into data/<sport>/player-stats.json (SPEC §1.1k), joined to
+ * Fetch every registry team's MaxPreps season player stats into data/<sport>/player-stats.json (DATA-SOURCES §1.1k), joined to
  * data/<sport>/rosters.json on the career id: run `pnpm fetch-rosters` first when the rosters have changed.
  *
  *   pnpm fetch-player-stats                       live

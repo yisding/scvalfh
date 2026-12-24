@@ -9,7 +9,7 @@ import type { LeagueId, RegionId } from '../../model/ids';
 import { UNAVAILABLE, notifyStore, subscribeStore, useIsHydrated, useStoredValue, writeStored } from './local-store';
 
 /**
- * The remembered league and region, the client half (SPEC §8.2; DESIGN-socal §2.4).
+ * The remembered league and region, the client half (DESIGN §15.3, §24.3).
  *
  * The SOURCE OF TRUTH on the client is `<html data-league>` and `<html data-region>`, which the
  * prefs script stamped before first paint (src/site/prefs/prefs-script.ts) and which the scope
@@ -23,8 +23,7 @@ import { UNAVAILABLE, notifyStore, subscribeStore, useIsHydrated, useStoredValue
  * by pinning a team (`usePinnedTeam().pin`); the region by `setRegion` (the region switcher) and by
  * `setLeague`, which writes the league's region alongside it. Following a URL or a link-mode chip
  * never writes either. This module is the region's whole client state: the RegionSwitcher lives in
- * the existing LeagueSwitcher.tsx, so the toggle adds no client module (first-load JS, DESIGN-socal
- * §2.4).
+ * the existing LeagueSwitcher.tsx, so the toggle adds no client module (first-load JS, DESIGN §24.3).
  */
 
 export type LeagueFocus = 'panel' | 'card';

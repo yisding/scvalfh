@@ -26,7 +26,7 @@ import type { GameModel } from './game-view';
  * Four honesty rules live here:
  *
  * 1. **`contest.location` is a NOTE field, not a venue field.** Live values include "Senior Night"
- *    and a coach's scoring note, so it is printed as a note and never labelled "Venue" (SPEC §4).
+ *    and a coach's scoring note, so it is printed as a note and never labelled "Venue" (DATA-SOURCES §4).
  * 2. **The address is src/store/season/venue.ts `gameAddress`'s, and Directions appear only when there is one.**
  *    MaxPreps gives a game no address in the sweep, so it is almost always a school's campus from
  *    src/catalog/schools/table: the named venue's school, the league final's fixed site, or the host. A neutral
@@ -36,7 +36,7 @@ import type { GameModel } from './game-view';
  *    venue name the header shows it; otherwise the header says whose school hosts, and the address
  *    here is that school's. A school can play off campus, so the address is never labelled the field.
  * 4. **Where the two sources disagree about the host, it says so.** Home and away are always
- *    MaxPreps' (SPEC §5.5.4 — it is the only source that states them), but where a league's official
+ *    MaxPreps' (DATA-SOURCES §5.1 — it is the only source that states them), but where a league's official
  *    schedule names the other school, `provenance.hostConflict` is printed rather than left unread.
  */
 export interface GameDetailsProps {

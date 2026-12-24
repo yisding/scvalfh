@@ -1,5 +1,5 @@
 /**
- * Pin labels and picker-tile names (SPEC §10.1, §13.3). Pure and dependency-free on purpose (ZERO runtime
+ * Pin labels and picker-tile names. Pure and dependency-free on purpose (ZERO runtime
  * imports): MyTeamCard, PinTile and TeamFinder are `'use client'` modules, and the team page builds
  * `PinControl`'s label with it.
  *

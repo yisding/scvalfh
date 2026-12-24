@@ -4,7 +4,7 @@ import { OG_SIZE } from '../src/site/metadata/og-theme';
 import { ROOT_OG_ALT } from '../src/site/metadata/site';
 
 /**
- * The root OG card (SPEC §8.4; DESIGN-socal §2.4). TEXT ONLY: no logo file, no school colors and no
+ * The root OG card (DESIGN §24.3). TEXT ONLY: no logo file, no school colors and no
  * third-party image request — the same constraint that made TeamMonogram a color square instead of a
  * hotlinked mascot.
  *

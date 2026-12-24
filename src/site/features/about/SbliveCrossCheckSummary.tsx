@@ -4,7 +4,7 @@ import type { SbliveCrossCheck } from '../../../model/run-report';
 import ExternalLink from '../../ui/ExternalLink';
 
 /**
- * The si.com (High School on SI, formerly SBLive) score cross-check (SPEC §10.8, DESIGN §9,
+ * The si.com (High School on SI, formerly SBLive) score cross-check (DESIGN §9,
  * /about#cross-check), under owner decision D2: MaxPreps is the primary source; si.com's score is
  * published only when MaxPreps has no result for an official league game or its row is clearly
  * wrong (those rows are listed under /about#backfills). A plain disagreement keeps MaxPreps' score

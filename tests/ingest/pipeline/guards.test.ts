@@ -1,5 +1,5 @@
 /**
- * Abort and freeze scopes (SPEC §7.5) through the real step sequence with no-op (or stand-in)
+ * Abort and freeze scopes (DATA-SOURCES §5.1) through the real step sequence with no-op (or stand-in)
  * official/si.com steps: one case per league-freeze trigger with and without previous data
  * (a wrong-season meta, ≥50% failed feeds, finals regression, not in the run), the systemic
  * run-abort thresholds, and the frozen league's re-classification with its previous degraded set.
@@ -366,7 +366,7 @@ describe('frozen-league re-classification', () => {
     expect(divisionClassification(getLeague('bval'), 'mt-hamilton', degraded)).toBe('fallback-contest-type');
     expect(divisionClassification(getLeague('bval'), 'santa-teresa', degraded)).toBe('official-fixtures');
     expect(divisionClassification(getLeague('eal'), 'eal', degraded)).toBe('contest-type');
-    // The San Diego divisions count every game between two members (DESIGN-socal §2.1.7): 'membership',
+    // The San Diego divisions count every game between two members (DESIGN §24.5): 'membership',
     // never 'official-fixtures' (they have no document) and never a fallback.
     expect(divisionClassification(getLeague('north-county'), 'valley', new Set(['valley']))).toBe('membership');
     expect(divisionClassification(getLeague('sunset'), 'sunset', degraded)).toBe('membership');

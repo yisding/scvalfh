@@ -1,7 +1,7 @@
 /**
  * src/site/features/playoffs/key-dates-view.ts: the CCS key dates and each league's own, in the calendar's words.
  *
- * Values are asserted on the all-2026-10-02 corpus snapshot (SPEC §13.6), loaded by pointing SCVAL_SNAPSHOT at it
+ * Values are asserted on the all-2026-10-02 corpus snapshot, loaded by pointing SCVAL_SNAPSHOT at it
  * before src/store/season/ is imported, so a live refresh cannot break them.
  */
 

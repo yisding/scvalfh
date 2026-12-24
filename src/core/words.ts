@@ -12,7 +12,7 @@ export const EN_DASH = '–';
 export const EM_DASH = '—';
 
 /**
- * Count copy with real plurals (SPEC §0.4): `plural(1, 'game')` → '1 game', `plural(3, 'game')` →
+ * Count copy with real plurals: `plural(1, 'game')` → '1 game', `plural(3, 'game')` →
  * '3 games', `plural(2, 'loss', 'losses')` → '2 losses'.
  */
 export function plural(n: number, one: string, many: string = `${one}s`): string {

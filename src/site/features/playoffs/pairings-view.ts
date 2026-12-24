@@ -1,5 +1,5 @@
 /**
- * A CCS league's deciding games as cards: SCVAL's crossovers and the play-ins (SPEC §6.1). Each seat is named as config
+ * A CCS league's deciding games as cards: SCVAL's crossovers and the play-ins (DESIGN §3.8). Each seat is named as config
  * names it ('De Anza #4') with every team that could still take it; a seat with two contenders is unsettled, and the notes
  * say which by-law settles it. Read by LeaguePairings.tsx. Pure: held by tests/site/features/playoffs/pairings-view.test.ts.
  */
@@ -108,7 +108,7 @@ function chainSpan(league: LeagueConfig): string | null {
 }
 
 /**
- * The config-driven notes a pairing card may need (SPEC §6.1): when the hosting seat is shared by
+ * The config-driven notes a pairing card may need (DESIGN §3.8): when the hosting seat is shared by
  * co-champions, which by-laws decide who hosts (BVAL: `Santa Teresa co-champions: BVAL By-Laws §6b-f
  * decide who hosts.`); and, for any seat with more than one contender, why it is not settled.
  */

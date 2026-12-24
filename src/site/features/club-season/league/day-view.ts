@@ -3,7 +3,7 @@
  * clubs' teams on one Pacific day, by event, age group and site. The counting is src/domain/club-season/club-day.ts. One
  * page covers every event of the season played that day.
  *
- * A day can hold 600 matches or more, past what a page may weigh (docs/MULTI-SPORT.md, "Requirements", Gates), so the page
+ * A day can hold 600 matches or more, past what a page may weigh (DESIGN §41.3, Gates), so the page
  * lists the matches with a team that has a page here (`clubHasRecord`) and says so, with the count it leaves out and the
  * age groups' pages that hold every match. Teams only: no player, coach, official or work assignment. Outside the
  * volleyball build the params are [] and the view null, so the route 404s.

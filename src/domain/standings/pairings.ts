@@ -1,4 +1,4 @@
-/** A league's postseason pairings (SPEC §5.7), seated from the computed standings. */
+/** A league's postseason pairings (docs/LEAGUE-RULES.md, "What the site does with each league's rules"), seated from the computed standings. */
 
 import { getLeague } from '../../catalog/leagues/leagues';
 import { inPairingWindow } from '../../catalog/leagues/league-rules';

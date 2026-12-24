@@ -1807,7 +1807,7 @@ export const CCS_SCHOOLS: readonly School[] = [
     section: 'ccs',
     colors: ['034CB2', 'C8880A'],
     colorSource: 'maxpreps-standings',
-    // NB: the HTML schedule page under this path serves LOS GATOS data (SPEC §2.1, verdict 30).
+    // NB: the HTML schedule page under this path serves LOS GATOS data (verdict 30).
     // We only ever read this team through the API, keyed on the GUID.
     maxprepsPath: '/ca/san-jose/presentation-panthers/',
     sbliveSchoolId: '2823',

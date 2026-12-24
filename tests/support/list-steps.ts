@@ -159,7 +159,7 @@ export function applyVnnEvents(
 }
 
 /**
- * SPEC §5.3, PER SITE: put back the venue names and confirmed start times a school calendar
+ * DATA-SOURCES §5.1, PER SITE: put back the venue names and confirmed start times a school calendar
  * published before, for the schools whose feed produced nothing this run.
  *
  * There are only two verified feeds and the failure that happens is ONE of them, so a pooled

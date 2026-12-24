@@ -1,8 +1,8 @@
 /**
- * The one word that says what `/` is in a build (docs/MULTI-SPORT.md, "The home page and the high school season";
+ * The one word that says what `/` is in a build (DESIGN §40;
  * DESIGN §40): the score day view ('scores': DESIGN §33, "Home is Scores") or the club season's hub ('club-season', the
  * page of /club-season). Volleyball's is the hub until its build rolls to the next high school season in August;
- * setting it back is this word (README, "Rolling a build to a new season"). Every address and rule that follows from it
+ * setting it back is this word (docs/season-rollover.md). Every address and rule that follows from it
  * is derived in src/catalog/sports/home.ts. This module is apart from it so that a test can force the word and have
  * the rules follow (tests/support/home-build.ts).
  */

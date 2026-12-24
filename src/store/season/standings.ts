@@ -43,7 +43,7 @@ export interface StandingContext {
   /**
    * division.gamesPerTeam. null where the league has no fixed schedule (the Sunset: its ten teams meet 0, 1
    * or 2 times, and a Sunset game is one MaxPreps marks as a league game), so no reader may print "of N",
-   * LEFT or MAX for it (DESIGN-socal §2.1.7).
+   * LEFT or MAX for it (DESIGN §24.5).
    */
   scheduled: number | null;
   /** computed.gp */

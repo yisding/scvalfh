@@ -1,6 +1,6 @@
 /**
  * MaxPreps team stats GAME BY GAME — `GET /gatewayweb/react/team-season-game-stats/rollup/v1
- * ?teamId=&sportSeasonId=` on the ghost API (SPEC §1.1k), the sibling of the player stats rollup
+ * ?teamId=&sportSeasonId=` on the ghost API (DATA-SOURCES §1.1k), the sibling of the player stats rollup
  * (src/ingest/sources/maxpreps/player-stats.ts) in the same page chunk.
  *
  * Read for every team with stats, for two jobs. It says which games the coach has entered stats

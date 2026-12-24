@@ -49,7 +49,7 @@ export type GameLogRowProps = GameBaseProps & {
 export const GAME_LOG_ROW_GRID = WIDE_SCORES ? 'sx-logrow sx-logrow-wide' : 'sx-logrow';
 
 export function gameLogRowClass(game: Game, className?: string): string {
-  // The non-league rule is `display.isNonLeague` (SPEC §10.4): neither counted for a league table
+  // The non-league rule is `display.isNonLeague` (DESIGN §15.2): neither counted for a league table
   // nor postseason. A postseason game is neither league nor NL, so it takes no rule.
   const nonLeague = gameKind(game) === 'non-league';
   return [

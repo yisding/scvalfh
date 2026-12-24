@@ -1,5 +1,5 @@
 /**
- * DESIGN §10.9(a), SPEC §12.3: axe-core over one page of every route family, in both themes and at both widths, against
+ * DESIGN §10.9(a): axe-core over one page of every route family, in both themes and at both widths, against
  * the real production build. Exits 1 on a serious or critical violation, an undersized standalone target or a failed probe.
  *
  *   pnpm build && pnpm exec next start -p 3117 &

@@ -1,5 +1,5 @@
 /**
- * Player stats a coach wrote in MaxPreps' game note instead of the stats sheet (SPEC §1.1k), for
+ * Player stats a coach wrote in MaxPreps' game note instead of the stats sheet (DATA-SOURCES §1.1k), for
  * every registry team.
  *
  * MaxPreps' `contest.location` is a 50-character free-text note (src/ingest/sources/maxpreps/games.ts splitLocation),

@@ -1,4 +1,4 @@
-/** src/catalog/teams/team-search.ts over the real registry and config (SPEC §9.1-§9.2 regression cases). */
+/** src/catalog/teams/team-search.ts over the real registry and config (DESIGN §15.1 regression cases). */
 
 import { describe, expect, it } from 'vitest';
 

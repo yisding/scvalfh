@@ -1,5 +1,5 @@
 /**
- * src/ingest/sources/scval/schedule-grid.ts — the two official SCVAL schedule-grid PDFs (SPEC §1.3).
+ * src/ingest/sources/scval/schedule-grid.ts — the two official SCVAL schedule-grid PDFs (DATA-SOURCES §1.3).
  *
  * `tests/fixtures/scval/{da,ec}-pdftotext.txt` are the REAL `pdftotext -layout` output of
  * https://scval.com/fallSports/26-27%20SCVAL%20FH%20{DA,EC}%20Final.pdf, and

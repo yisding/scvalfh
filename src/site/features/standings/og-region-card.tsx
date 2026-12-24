@@ -14,7 +14,7 @@ import { SITE_WORDMARK } from '../../metadata/site';
 
 /**
  * The two-region leaders card shared by the root OG card (app/opengraph-image.tsx) and the /standings
- * card (app/standings/opengraph-image.tsx), DESIGN-socal §2.4 and design-review UI §7.
+ * card (app/standings/opengraph-image.tsx), DESIGN §24.3 and design-review UI §7.
  *
  * The leagues sit in two region columns side by side (NorCal, then SoCal, in REGIONS order), each under a region
  * heading, because one row per league does not fit 1200×630. The title is SITE_WORDMARK, shorter than SITE_NAME, so it

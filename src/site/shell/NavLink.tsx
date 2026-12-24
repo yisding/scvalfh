@@ -36,7 +36,7 @@ import type { LeagueId, TeamSlug } from '../../model/ids';
  * are their own inner component. The lit look itself is CSS only (`.sx-navtop[aria-current]`,
  * `.sx-tabbar-tab[aria-current]`, `:has([data-pending])`), so neither face carries state classes.
  *
- * League-aware targets (SPEC §8.3). Scores, Standings, Teams and Playoffs carry `leagueHrefs` (built by the
+ * League-aware targets (DESIGN §15.3). Scores, Standings, Teams and Playoffs carry `leagueHrefs` (built by the
  * server bars from the league config) and every link gets `slugLeague` (the same `{slug: league}`
  * map the prefs script embeds). After hydration the link points at `leagueHrefs[L] ?? href`, where L
  * is the PAGE's league when the path names one (`/standings|schedule|playoffs/<id>`, or

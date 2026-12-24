@@ -20,8 +20,7 @@ const READS_SBLIVE = LEAGUES.some((l) => l.sblive.backfill);
  * bracket sheet (MaxPreps had no contest, or no score) says so the same way, and links the sheet. Both sources are linked, but a link that is
  * already one of the final's result links in DETAILS (`GameModel.resultLinks`) is not repeated here.
  *
- * `SourceDisagreement` is the site's credibility mechanism applied to one contest (DESIGN §9,
- * SPEC §5.7): when MaxPreps and si.com publish different numbers we show which one we publish and
+ * `SourceDisagreement` is the site's credibility mechanism applied to one contest (DESIGN §9): when MaxPreps and si.com publish different numbers we show which one we publish and
  * why, say so on the page, and link both sources so a reader can check. It sits directly under the
  * scoreboard, because a disagreement buried in a footer is a disagreement hidden.
  *

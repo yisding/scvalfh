@@ -17,7 +17,7 @@
  * never rendered: it names players who are on no tracked roster.
  *
  * Hand-kept in the file and carried over: `clubSlugs` (a club with no entry is compared but never linked), and the leagues this
- * script does not read, with their teams (README, "Club rosters").
+ * script does not read, with their teams (docs/people/club-rosters.md).
  */
 
 import { spawn } from 'node:child_process';

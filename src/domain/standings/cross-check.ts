@@ -1,5 +1,5 @@
 /**
- * The published MaxPreps cross-check (DESIGN §9, SPEC §5.8): the per-row mismatch the engine
+ * The published MaxPreps cross-check (DESIGN §9, DATA-SOURCES §2): the per-row mismatch the engine
  * (src/domain/standings/engine.ts computeDivision) stores on every Standing, the field-by-field rows for
  * /about#cross-check, and why a division has no comparison at all.
  */
@@ -65,7 +65,7 @@ export function crossCheckSkipReason(division: DivisionId): string | null {
 
 /**
  * Field-by-field cross-check rows for /about#cross-check (DESIGN §9), by the division's
- * `reportedTrust` (SPEC §5.8): 'full' = all six fields; 'records-only' = records and league
+ * `reportedTrust` (DATA-SOURCES §2): 'full' = all six fields; 'records-only' = records and league
  * goals; 'informational' = league record only. Rows of a division with a known cause carry it.
  * A division with no MaxPreps table (`crossCheckSkipReason`) is skipped: it has no reported rows
  * and no page to link, so no row is ever built for it.

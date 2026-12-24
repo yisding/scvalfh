@@ -530,7 +530,7 @@ export async function main(argv: readonly string[]): Promise<number> {
     ],
   };
 
-  // ---- The Sunset and the three San Diego Section leagues (DESIGN-socal §2.2): no official final standings.
+  // ---- The Sunset and the three San Diego Section leagues (DESIGN §24.7): no official final standings.
   // Checked 2026-10-06: cifss.org's field hockey page and its scores site (scores.cifss.org, SBLive's), and
   // cifsds.org's field hockey page and the Section's 2025-26 power rankings (cifsdshome widget, year_id=175).
   const sunset = {

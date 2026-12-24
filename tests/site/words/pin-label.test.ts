@@ -1,5 +1,5 @@
 /**
- * `src/site/words/pin-label.ts` over the real 102-team registry (SPEC §10.1).
+ * `src/site/words/pin-label.ts` over the real 102-team registry.
  *
  * WCAG 2.5.3 Label in Name: a tile's VISIBLE label is `shortName`, so the accessible name has to contain it.
  * The picker's break points are asserted against tests/support/text-metrics.ts (static Public Sans 12 px / 500 widths),

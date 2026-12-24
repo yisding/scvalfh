@@ -1,5 +1,5 @@
 /**
- * Every old game URL arrives, in the committed snapshot of each sport this run checks (./sport.ts; SPEC §8.1):
+ * Every old game URL arrives, in the committed snapshot of each sport this run checks (./sport.ts; DESIGN §15.2):
  * proxy.ts, next.config.ts `redirects()` and src/store/redirects/games.ts against the games as src/store/season/snapshot.ts reads them.
  *
  * A segment is followed the way the servers answer it (`redirects` run before the proxy,

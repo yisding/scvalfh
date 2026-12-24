@@ -28,7 +28,7 @@ import { SEASON_DISPLAY } from '../../../../catalog/sports/current-season';
 import { SPORT, SPORT_AUDIENCE } from '../../../../catalog/sports/current';
 
 /**
- * `/schedule/<league>` — "My league's whole season" (SPEC §8.1, §10.4; DESIGN §33): every game with at least one side in
+ * `/schedule/<league>` — "My league's whole season" (DESIGN §15.2, §33): every game with at least one side in
  * the league, by date, oldest first. A cross-league game appears in both leagues' lists.
  *
  *  1. **Every contest is server-rendered into the HTML.** No pagination, no virtualization, no client-side data fetch:
@@ -86,7 +86,7 @@ export function LeagueSchedulePage({ league }: { league: string }) {
         end={<LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />}
       />
 
-      {/* The page league's region only, plus All → the Scores page (DESIGN-socal §2.4); then the
+      {/* The page league's region only, plus All → the Scores page (DESIGN §24.3); then the
           filters on their own row. */}
       <ScopeBar
         region={false}

@@ -1,5 +1,5 @@
 /**
- * The club season's scope and "not affiliated" text (docs/MULTI-SPORT.md, "Club volleyball on the volleyball build",
+ * The club season's scope and "not affiliated" text (docs/design/club-season-plan.md,
  * item 8; DESIGN §42.4): on the volleyball build the NCVA, USA Volleyball and TM2Sign join the "Unofficial, not
  * affiliated" text, and the scope note, the site description and /about say the site also follows the club season.
  * Every other build's text stays word for word what it was, which this suite pins sport by sport (each build is its

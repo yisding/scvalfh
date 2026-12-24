@@ -1,6 +1,6 @@
 /**
  * The footer (src/site/shell/Attribution.tsx) on every page, and the long-form prose it used to
- * hold (src/site/features/about/site-prose.tsx), which /about carries (DESIGN §33; SPEC §6).
+ * hold (src/site/features/about/site-prose.tsx), which /about carries (DESIGN §33; docs/legal.md).
  *
  * Saying where the numbers come from on every page is not negotiable: the footer's short line names
  * both sources and says the site is unofficial. The long forms — every source and league rules

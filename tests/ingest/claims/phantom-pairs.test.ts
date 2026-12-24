@@ -13,7 +13,7 @@ import { ScheduleResponseSchema, type ScheduleRow } from '../../../src/ingest/so
 import type { Game } from '../../../src/model/game';
 import { corpusDir } from '../../support/helpers';
 
-// ---------------------------------------------------------------- SPEC §7.6 (multi-league corpus)
+// ---------------------------------------------------------------- DATA-SOURCES §5.1 (multi-league corpus)
 
 const CORPUS_SCHEDULES = path.join(corpusDir('all-2026-10-02'), 'maxpreps', 'schedule');
 const FETCHED_AT = '2026-10-02T15:00:00.000Z';
@@ -58,7 +58,7 @@ function variant(g: Game, patch: Partial<Game> & { modifiedOn?: string }): Game 
   };
 }
 
-describe('dedupePhantomPairs (SPEC §7.6 step 4)', () => {
+describe('dedupePhantomPairs (DATA-SOURCES §5.1 step 4)', () => {
   const clean = applyExclusions(corpus.games, CORPUS_EXCLUSIONS).games;
   // A Mt. Hamilton league game and a non-league game, both from the corpus.
   const league = clean.find((g) => g.leagueDivision === 'mt-hamilton' && g.status === 'final')!;

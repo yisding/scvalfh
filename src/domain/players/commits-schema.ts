@@ -1,6 +1,6 @@
 /**
  * The Zod contract for data/commitments.json — which players a public page says have committed to play a sport in
- * college (their high school sport or any other), and the colleges they committed to (SPEC §1.1j3, DESIGN §21).
+ * college (their high school sport or any other), and the colleges they committed to (DATA-SOURCES §1.1j3, DESIGN §21).
  *
  * One file for every build since 2026-11-26: a commitment is a fact about a person, filed under her registry id
  * (data/players.json), and each build shows the commitments of the people on its own varsity rosters this season

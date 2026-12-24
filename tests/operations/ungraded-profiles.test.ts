@@ -1,5 +1,5 @@
 /**
- * A recruiting profile on a roster row with no grade (README, "Girls soccer and boys basketball: recruiting",
+ * A recruiting profile on a roster row with no grade (docs/research/soccer-and-basketball.md,
  * "Rows with no grade"). src/store/players/rosters.ts checks a stated class year against the grade a row shows, and a
  * row with no grade has nothing to check it by, so since 2026-11-25 (owner's decision) such a row may take a page
  * on a class year with no grade to confirm it. What still holds, read from the files of every sport whatever

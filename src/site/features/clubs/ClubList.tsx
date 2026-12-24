@@ -14,7 +14,7 @@ import type { ClubIndexRow } from './clubs-index-view';
  *
  * In volleyball's build each club gains its teams in the NCVA league (`league`: "21 teams in the NCVA Girls Power
  * League 2025-26"), a line of its entry, or in brackets after its name in the line of clubs with no tied player
- * (docs/MULTI-SPORT.md, "One club page": "each row gaining its teams in the league"). Absent in every other build.
+ * (DESIGN §17.7: "each row gaining its teams in the league"). Absent in every other build.
  *
  * The name link is the main way into every club page, so it is 44px tall on a touch screen. It
  * carries `prefetch={false}` for the reason every per-row link does (tests/ui/prefetch-policy):

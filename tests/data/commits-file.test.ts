@@ -1,5 +1,5 @@
 /**
- * data/commitments.json (SPEC §1.1j3, DESIGN §21), as the field hockey build serves it: the committed file
+ * data/commitments.json (DATA-SOURCES §1.1j3, DESIGN §21), as the field hockey build serves it: the committed file
  * validates and holds every load-time invariant; src/store/players/commits.ts serves the commitments of the people on this
  * build's varsity rows in display order (DESIGN §21.1); and a bad file — built in memory, never written to disk —
  * is refused at load with a message that names what is wrong (the path, or the team, player and college).

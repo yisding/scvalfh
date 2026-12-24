@@ -1,8 +1,8 @@
 /**
- * /playoffs as it is rendered (SPEC §6.3, §10.7): the blocks and their order, the league row, each region's block, and the
+ * /playoffs as it is rendered (DESIGN §3.8): the blocks and their order, the league row, each region's block, and the
  * page before and after the CCS seeding meeting.
  *
- * Values are asserted on the all-2026-10-02 corpus snapshot (SPEC §13.6), loaded by pointing SCVAL_SNAPSHOT at it
+ * Values are asserted on the all-2026-10-02 corpus snapshot, loaded by pointing SCVAL_SNAPSHOT at it
  * before src/store/season/ is imported, so a live refresh cannot break them.
  */
 
@@ -203,7 +203,7 @@ describe('/playoffs (rendered)', () => {
   });
 });
 
-describe('/playoffs by region (DESIGN-socal §2.4)', () => {
+describe('/playoffs by region (DESIGN §24.3)', () => {
   it('a neutral header, then the NorCal block (CCS, MCAL pointer, EAL card) and the SoCal block', async () => {
     expect(html, PAGE).toMatch(/<h1[^>]*>Playoffs<\/h1>/);
     expect(html, PAGE).toContain('data-region-option="socal"');

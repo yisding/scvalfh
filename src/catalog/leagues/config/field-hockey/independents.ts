@@ -1,4 +1,4 @@
-/** The LA independents (Southern Section): its LeagueConfig (SPEC §2.2), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/** The LA independents (Southern Section): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
 
 import { SS_BLUE_BOOK_FH_URL, SS_FIELD_HOCKEY_URL } from '../sections';
 import type { LeagueConfig } from '../shape';

@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { NEXT_DATA_RE, parseBootstrap } from '../../../../src/ingest/sources/maxpreps/bootstrap';
 import { SPORT_SEASON_ID } from '../../../../src/catalog/sports/current-season';
 
-describe('maxpreps: the __NEXT_DATA__ crossorigin trap (SPEC §1.1h)', () => {
+describe('maxpreps: the __NEXT_DATA__ crossorigin trap (DATA-SOURCES §1.1h)', () => {
   it('matches the tag even with crossorigin between id and type', () => {
     const html =
       '<html><script id="__NEXT_DATA__" crossorigin="anonymous" type="application/json">' +

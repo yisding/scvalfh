@@ -18,11 +18,11 @@ export type GameStatus =
   | 'final'
   /** contestState 5 ScoreNotReported */
   | 'score-pending'
-  /** inferred from a /reschedul/i location note — [U] (SPEC §4 notes) */
+  /** inferred from a /reschedul/i location note — [U] (DATA-SOURCES §4 notes) */
   | 'postponed';
 
 // NOTE: contestState 1 (Deleted) rows are DROPPED, never stored as a canceled game,
-// because such rows can carry real scrimmage scores (SPEC §5.5.2).
+// because such rows can carry real scrimmage scores (DATA-SOURCES §5.1).
 
 export type Outcome = 'W' | 'L' | 'T';
 
@@ -177,14 +177,14 @@ export interface ResultCorrection {
   certainty?: 'reported';
 }
 
-/** One side of a contest. `teamId` null ⇒ a non-SCVAL opponent, name only (SPEC §4 notes). */
+/** One side of a contest. `teamId` null ⇒ a non-SCVAL opponent, name only (DATA-SOURCES §4 notes). */
 export interface GameSide {
   teamId: TeamId | null;
   /** Our slug when this side is a registry member. */
   slug: TeamSlug | null;
   name: string;
   city?: string;
-  /** null, never coerced to 0 (SPEC §5.5.3). */
+  /** null, never coerced to 0 (DATA-SOURCES §5.1). */
   score: number | null;
   /** MaxPreps `teams[].result`; null before the game. */
   result: Outcome | null;
@@ -215,7 +215,7 @@ export interface PostseasonTag {
   /**
    * 'mcal-tournament' is the tag of any league whose postseason.kind is 'league-tournament' (MCAL today); the
    * literal is kept for snapshot stability (src/domain/snapshot/schema/game.ts PostseasonTagSchema). src/domain/games/classify.ts assigns.
-   * 'section-playoffs' is the San Diego Section's playoffs (DESIGN-socal §2.1.7): any game between two
+   * 'section-playoffs' is the San Diego Section's playoffs (DESIGN §24.5): any game between two
    * teams of a section whose leagues' postseason.kind is 'section-playoffs', dated on or after the
    * leagues' `postseasonFrom` (Nov 2) or carrying contestType 4, whether or not the two share a conference;
    * one label for the whole tournament, never 'league-postseason'.

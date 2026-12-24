@@ -15,7 +15,7 @@ import { SCORES_METADATA } from '../src/site/features/home/home-metadata';
  * blocks above it (src/site/features/home/HomeScoreDay.tsx). Static: "today" is the snapshot's own Pacific day, never
  * `Date.now()`, and there is no `searchParams` in this signature.
  *
- * Imports are relative, never `@/` (README, "Local development"): tests render pages with `react-dom/server` under
+ * Imports are relative, never `@/` (docs/development.md): tests render pages with `react-dom/server` under
  * Vitest, which has no path alias.
  */
 

@@ -5,7 +5,7 @@
  *
  * The page is the school's varsity team in this build's sport and gender on Hudl: its schedule, its livestreams and replays,
  * and its roster. Nothing on the site is read from it: Hudl's rosters carry over from one season to the next, so a page's
- * "2026-2027" roster can be last season's team (README, "Hudl team pages").
+ * "2026-2027" roster can be last season's team (docs/links-and-mascots.md, "Hudl team pages").
  *
  * Each school was found through Hudl's public GraphQL endpoint (docs/DATA-SOURCES.md, "Hudl team pages"): the school by name
  * and city (`fanSearch`), its teams (`teamHeadersForSchool`), and the team's canonical address

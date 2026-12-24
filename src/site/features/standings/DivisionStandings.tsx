@@ -11,7 +11,7 @@ import type { StandingsTableProps } from './standings-table/types';
 import type { DivisionView } from './division/division-view';
 
 /**
- * One division's section on a league's standings (SPEC §10.3; DESIGN §33), in this order: the h2
+ * One division's section on a league's standings (DESIGN §15.7, §33), in this order: the h2
  * (the division: "De Anza"), the league's health note, the ONE-line missing-results link, the table,
  * the dagger's footnote when a counted score came from si.com, then the division's notes as a plain
  * list and its source links. The `id` is the `#<division>` anchor target; `html { scroll-padding-top }`
@@ -52,7 +52,7 @@ export function DivisionStandings({ view, showHealth = false, first = false, cla
     context: view.context,
     // GP is drawn only while some team still has league games to play.
     columns: ['gp'],
-    // The dagger marks a row only in a `full` division (SPEC §5.8): elsewhere MaxPreps differs for a
+    // The dagger marks a row only in a `full` division (DATA-SOURCES §2): elsewhere MaxPreps differs for a
     // known reason, which the notes state instead of a mark on every row.
     flaggedSlugs: view.comparison.flag ? view.mismatches.map((m) => m.slug) : [],
     ...(view.berthRuleAfter === undefined ? {} : { berthRuleAfter: view.berthRuleAfter }),

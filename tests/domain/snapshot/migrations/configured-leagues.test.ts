@@ -140,7 +140,7 @@ describe('the "league added" upgrade (a v2 file written before the EAL existed)'
   });
 });
 
-// ---------------------------------------------------------------- the Southern California leagues (DESIGN-socal §2.1.10)
+// ---------------------------------------------------------------- the Southern California leagues (DESIGN §24.7)
 
 const SOCAL_LEAGUES = leaguesInRegion('socal').map((l) => l.id);
 const SOCAL_DIVISIONS = new Set(leaguesInRegion('socal').flatMap((l) => l.divisions.map((d) => d.id)));

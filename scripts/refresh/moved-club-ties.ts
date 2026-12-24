@@ -10,7 +10,7 @@
  *   pnpm moved-club-ties:volleyball --write          store the findings in the copy (`staleCitations`), then print the report
  *
  * Run `--write` after a fetch of the copy (the weekly workflow does, right after its fetch, and again after a rebase;
- * README, "Club rosters in the other sports"), and for the pull-request skew (a tie merged after the weekly commit), never to
+ * docs/people/club-rosters.md, "Club rosters in the other sports"), and for the pull-request skew (a tie merged after the weekly commit), never to
  * make a hand-edited tie pass: it prints each entry it newly stores, and `ci` fails a pull request that stores an entry for
  * a tie it adds or edits (scripts/checks/stale-citations-check.ts). tests/data/club-rosters-file.test.ts requires every problem `checkCitations` finds
  * to be named in `staleCitations`, so a copy fresh from the fetch, which writes no list, fails it until the list is written.

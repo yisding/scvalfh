@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * Fetch every registry team's MaxPreps roster page into data/<sport>/rosters.json (SPEC §1.1j), or the pages one or two
+ * Fetch every registry team's MaxPreps roster page into data/<sport>/rosters.json (DATA-SOURCES §1.1j), or the pages one or two
  * levels down into jv-rosters.json and freshman-rosters.json. A build with no freshman season writes nothing for that level.
  *
  *   pnpm fetch-rosters                       live

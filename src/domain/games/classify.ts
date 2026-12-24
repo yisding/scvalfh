@@ -1,6 +1,6 @@
 /**
  * Classification: which division's table a game belongs to, decided ONCE (in the pipeline, and when
- * `loadSnapshot` reclassifies an older file) and persisted as `Game.countsFor` (SPEC §5.1). Pure: no I/O, no clock.
+ * `loadSnapshot` reclassifies an older file) and persisted as `Game.countsFor` (DATA-SOURCES §3.1). Pure: no I/O, no clock.
  *
  * Membership of the same division (`Game.leagueDivision`) is always necessary, never sufficient:
  *  - SCVAL keeps its original contest-type evidence (`isLeague`) and excludes only CCS section games,
@@ -9,7 +9,7 @@
  *    exclude their own postseason (the EAL's Super Regional) and their `excludeContestTypes` rows;
  *  - BVAL, PCAL and MCAL count a game only when it matched a fixture of that division in the
  *    league's official schedule, and never a postseason game or a contestType 2/4 row;
- *  - the San Diego divisions ('membership', DESIGN-socal §2.1.7) count every game between two members
+ *  - the San Diego divisions ('membership', DATA-SOURCES §3.1) count every game between two members
  *    dated inside the division's leaguePlay, whatever MaxPreps' league flag says: division-mates
  *    play each other home and away on MaxPreps' schedules (a double round robin; on Mon Oct 5 Pacific
  *    every pair was listed twice except Bonita Vista and Helix, once), while MaxPreps flags as few as 0
@@ -142,7 +142,7 @@ function outsideTournamentPair(home: Team | undefined, away: Team | undefined, d
  *     leagues' rules.postseasonFrom (Nov 2, the play-ins), and contestId in neither league's leagueGameOverrides →
  *     { kind: 'section-playoffs', leagueId: the shared league or null, via: 'section-postseason-window' }. Ahead of
  *     rule 3, so a San Diego playoff game between two teams of one conference is never 'league-postseason': the
- *     Section's playoffs are one tournament with one label (DESIGN-socal §2.1.7).
+ *     Section's playoffs are one tournament with one label (DATA-SOURCES §3.1).
  *  3. both sides members of one league L with rules.postseasonFrom, game.dateKey >= postseasonFrom, and
  *     contestId NOT in L.rules.leagueGameOverrides → { kind, leagueId: L, via: 'league-postseason-window' }, where
  *     kind is 'mcal-tournament' for a 'league-tournament' league and 'league-postseason' otherwise (the EAL).

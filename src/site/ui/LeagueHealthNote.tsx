@@ -3,7 +3,7 @@ import { formatStamp } from '../../core/dates';
 import type { LeagueId } from '../../model/ids';
 
 /**
- * The league's data-health note (SPEC §10.0, §10.2). A SERVER component: league-scoped pages
+ * The league's data-health note. A SERVER component: league-scoped pages
  * render it above their first table. It renders NOTHING while the league is `fresh`; otherwise an
  * inset note with the pipeline's reasons verbatim (plain sentences, safe to render as written) and,
  * when the league is `frozen` (its data carried from an earlier run), `Shown as of <stamp>.` with

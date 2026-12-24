@@ -1,5 +1,5 @@
 /**
- * One malformed si.com row never aborts a run (SPEC §7.5: si.com is "source stale" at worst): a game
+ * One malformed si.com row never aborts a run (DATA-SOURCES §5.1: si.com is "source stale" at worst): a game
  * webPath with whitespace, or a non-numeric game id, is dropped from the si.com rows with a warning and
  * the run still writes a schema-valid snapshot. Real official and si.com steps over the all-2026-10-02
  * corpus, with the defect written into a temp variant.

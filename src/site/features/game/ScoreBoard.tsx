@@ -29,7 +29,7 @@ import { sourceMarkWords } from '../../shared/games/source-mark';
  *
  * `GameFacts` is the list under the board: the date (the link back to that score day) and the start
  * time, where it is played, the words for a score that is not MaxPreps' own (the legend of the `†`
- * the status line carries, SPEC §7.9), and the short Updated stamp when the page passes one.
+ * the status line carries, DATA-SOURCES §5.2), and the short Updated stamp when the page passes one.
  */
 export interface ScoreBoardSideMeta {
   sub?: string | null;

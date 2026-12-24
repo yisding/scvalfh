@@ -29,7 +29,7 @@ const CHIPS: LeagueChip[] = [
   { id: 'mcal', shortName: 'MCAL', sectionShort: 'NCS', region: 'norcal' },
   { id: 'eal', shortName: 'EAL', sectionShort: 'NS', region: 'norcal' },
 ];
-/** The SoCal leagues (DESIGN-socal §2.1.5): the Southern Section's Sunset, the San Diego Section's three. */
+/** The SoCal leagues (DESIGN §24.2): the Southern Section's Sunset, the San Diego Section's three. */
 const SOCAL_CHIPS: LeagueChip[] = [
   { id: 'sunset', shortName: 'Sunset', sectionShort: 'SS', region: 'socal' },
   { id: 'city', shortName: 'City', sectionShort: 'SDS', region: 'socal' },
@@ -67,7 +67,7 @@ describe.each([
 });
 
 /**
- * Both regions (DESIGN-socal §2.4; design-review UI §3): each section list carries its region as
+ * Both regions (DESIGN §24.3; design-review UI §3): each section list carries its region as
  * `data-region-scope` in scope and anchor mode, and there is no wrapper element around a region (it
  * would make the region one flex item).
  */

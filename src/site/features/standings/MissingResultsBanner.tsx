@@ -1,5 +1,5 @@
 /**
- * The one line above a division's table (SPEC §10.3): `1 official league result missing — listed
+ * The one line above a division's table (DESIGN §15.7): `1 official league result missing — listed
  * below the table.`, a link to the rows in the division's notes (`#missing-<division>`). A league
  * with no schedule document (EAL) reads `1 league result missing — …`: nothing there is official.
  *

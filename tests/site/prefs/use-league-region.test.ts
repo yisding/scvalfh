@@ -1,5 +1,5 @@
 /**
- * `setRegion` (src/site/prefs/use-league.ts) against the real prefs script (DESIGN-socal §2.4).
+ * `setRegion` (src/site/prefs/use-league.ts) against the real prefs script (DESIGN §24.3).
  *
  * The 2026-10-06 review found that a NorCal → SoCal → NorCal round trip lost the pinned team's
  * league for good: setRegion wrote `scvalfh.league = 'all'` when the stamped league was in the other

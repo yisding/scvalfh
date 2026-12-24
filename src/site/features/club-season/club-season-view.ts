@@ -1,5 +1,5 @@
 /**
- * /club-season, the club season's hub (DESIGN §40; docs/MULTI-SPORT.md, "The home page and the high school season"), as
+ * /club-season, the club season's hub (DESIGN §40), as
  * data: the way to the high school season, the season's calendar and the local clubs. The league's own blocks are
  * league/hub-view.ts. Every word the hub prints about the season is chosen here or in
  * src/site/features/club-calendar/calendar-view.ts, whose view it reuses.

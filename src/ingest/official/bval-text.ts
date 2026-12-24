@@ -1,5 +1,5 @@
 /**
- * BVAL schedule docx TEXT → bundle fixtures (SPEC §7.8). Used ONLY by
+ * BVAL schedule docx TEXT → bundle fixtures (DATA-SOURCES §1.3a). Used ONLY by
  * `scripts/season/build-official-fixtures.ts --bval-text <A> <B>` and by tests/ingest/official/bval-text.test.ts, which
  * proves that the two division texts (tests/fixtures/official/{bval-sched-A,bval-sched-B}.txt) reproduce the
  * fixtures of data/field-hockey/official/bval-2026.json exactly. The cron never parses a docx: it reads the

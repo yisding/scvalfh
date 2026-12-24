@@ -1,6 +1,5 @@
 /**
- * A TM2Sign team roster's address, and the team's row id in it: the one reader of that address (docs/MULTI-SPORT.md,
- * "Club volleyball on the volleyball build", "Players between school and club"). A tie made from a league roster cites
+ * A TM2Sign team roster's address, and the team's row id in it: the one reader of that address (docs/design/club-season-plan.md, "Players between school and club"). A tie made from a league roster cites
  * `https://tm2sign.com/api/public/scheduler-teams/<id>/roster` (source kind `league-roster`), and `<id>` is the team's
  * row id in the event's feed: the key that joins the tie to a team of an event file (src/domain/clubs/club-teams.ts), the
  * kept copy's team (src/ingest/club-rosters/moved-ties.ts) and the comparison's `rosterSource` (src/ingest/club-rosters/club-rosters.ts).

@@ -1,5 +1,5 @@
 /**
- * The site-facing read API (SPEC §13.3), against the frozen 2026-10-02 snapshot (tests/support/helpers.ts
+ * The site-facing read API, against the frozen 2026-10-02 snapshot (tests/support/helpers.ts
  * GOLDEN_SNAPSHOT), loaded and written to a temp file in SCVAL_SNAPSHOT. SCVAL has its real 2026-10-02
  * results; every other league is registry teams with no results and a degraded health row. A second snapshot, the same file plus a
  * few synthetic EAL league games, drives the EAL cases (a fresh module instance), a third the Southern California
@@ -642,7 +642,7 @@ describe('data: an EAL table with results', () => {
 
 /**
  * The same golden snapshot plus synthetic Southern California games, the SoCal standings, windows and
- * counts recomputed and the file re-validated by loadSnapshot (DESIGN-socal §2.1.7). City Western:
+ * counts recomputed and the file re-validated by loadSnapshot (DESIGN §24.5). City Western:
  * La Jolla beat Scripps Ranch (flagged) and Bishop's beat Canyon Hills in a shootout (0-0 flagged W/L,
  * NOT flagged a league game: membership counts it anyway). City Eastern: Patrick Henry–Point Loma (Sep 29,
  * unflagged, no score) is a missing league result. Mission Bay–Clairemont is flagged between two City

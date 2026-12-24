@@ -1,5 +1,5 @@
 /**
- * Builds `tests/fixtures/corpus/variants/finals-regression/previous-snapshot.json` (SPEC §7.3): a
+ * Builds `tests/fixtures/corpus/variants/finals-regression/previous-snapshot.json` (DATA-SOURCES §5.5): a
  * previous snapshot of the all-2026-10-02 corpus in which three Santa Teresa league games the
  * corpus does NOT have as finals were final — the two 10/01 contests MaxPreps now lists as
  * score-pending (Del Mar–Prospect 3c691d2c, Live Oak–Ann Sobrato be7bd768) and Westmont–Del Mar

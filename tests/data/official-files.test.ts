@@ -1,5 +1,5 @@
 /**
- * data/field-hockey/official/{bval,pcal,mcal}-2026.json (SPEC §7.8): each bundle passes the schema and the
+ * data/field-hockey/official/{bval,pcal,mcal}-2026.json (DATA-SOURCES §1.3a): each bundle passes the schema and the
  * config checks, every division is a double round robin (30 + 30, 42, 72), the build script
  * reproduces the committed bytes, codes resolve through the league's scope only, and York is never
  * a fixture side.

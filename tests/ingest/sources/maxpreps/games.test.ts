@@ -21,7 +21,7 @@ const result = normalizeGames(rows, { fetchedAt: '2026-09-29T15:00:00.000Z' });
 const { games } = result;
 const byId = new Map(games.map((g) => [g.contestId, g]));
 
-describe('normalize: dedupe and drops (SPEC §5.5.1-2)', () => {
+describe('normalize: dedupe and drops (DATA-SOURCES §5.1-2)', () => {
   it('reads all 293 team rows from the 15 captured feeds', () => {
     expect(rows.length).toBe(293);
   });
@@ -54,7 +54,7 @@ describe('normalize: dedupe and drops (SPEC §5.5.1-2)', () => {
   });
 });
 
-describe('normalize: scores are never invented (SPEC §5.5.3)', () => {
+describe('normalize: scores are never invented (DATA-SOURCES §5.1)', () => {
   it('gives every non-final game two null scores', () => {
     for (const g of games) {
       if (g.status === 'final') continue;
@@ -92,7 +92,7 @@ describe('normalize: scores are never invented (SPEC §5.5.3)', () => {
   });
 });
 
-describe('normalize: home/away and site (SPEC §5.5.4)', () => {
+describe('normalize: home/away and site (DATA-SOURCES §5.1)', () => {
   it('maps homeAwayType 0 to home and 1 to away', () => {
     // Leigh @ Los Altos, 2026-08-28: Los Altos is homeAwayType 0 and lost 1-2. Leigh is a registry
     // member now (BVAL Mt. Hamilton), so the side carries its slug — but it is still not a league
@@ -129,7 +129,7 @@ describe('normalize: home/away and site (SPEC §5.5.4)', () => {
   });
 });
 
-describe('normalize: league flag and division (SPEC §5.5.5)', () => {
+describe('normalize: league flag and division (DATA-SOURCES §5.1)', () => {
   it('flags a conference game and names its division', () => {
     // Saint Francis @ Los Altos, 2026-09-16 — contestType 0 on both rows.
     const g = games.find(
@@ -222,7 +222,7 @@ describe('normalize: details', () => {
   });
 });
 
-// ---------------------------------------------------------------- SPEC §7.6 (multi-league corpus)
+// ---------------------------------------------------------------- DATA-SOURCES §5.1 (multi-league corpus)
 
 const CORPUS_SCHEDULES = path.join(corpusDir('all-2026-10-02'), 'maxpreps', 'schedule');
 const FETCHED_AT = '2026-10-02T15:00:00.000Z';
@@ -259,7 +259,7 @@ function editTeams(
   };
 }
 
-describe('normalize: the 43-feed corpus (SPEC §7.6)', () => {
+describe('normalize: the 43-feed corpus (DATA-SOURCES §5.1)', () => {
   it('reads all 43 feeds, including the three that carry a TBA row', () => {
     expect(feeds.size).toBe(43);
     for (const slug of ['sobrato', 'stevenson', 'university-sf']) {
@@ -472,8 +472,7 @@ describe('normalize: a level final in a 1 v 1 league (EAL)', () => {
     expect(g.provenance.resultConflict).toMatch(/^MaxPreps marks Chico W and Tamalpais L on a 1-1 score\.$/);
   });
 
-  // The 'SO' rule is keyed on the SECTION (SectionConfig.shootout), not one shared league (DESIGN-socal
-  // §2.1.3): the San Diego Section's shootout covers its three conferences, the Southern Section has no rule.
+  // The 'SO' rule is keyed on the SECTION (SectionConfig.shootout), not one shared league (docs/LEAGUE-RULES.md, "How a game's result is read"): the San Diego Section's shootout covers its three conferences, the Southern Section has no rule.
   it('reads a San Diego cross-conference 0-0 flagged W/L as a shootout win (Clairemont–Eastlake, Sep 1)', () => {
     // City Eastern v Metro Mesa: two conferences, one section whose rule ends a level game with a shootout.
     const id = 'eeeeeeee-0000-4000-8000-0000000000a1';

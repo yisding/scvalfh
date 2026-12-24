@@ -15,7 +15,7 @@ import { resolveTeam } from '../../catalog/teams/resolve-team';
 import type { TeamSlug } from '../../model/ids';
 import { icsLine, unfoldIcs } from './http';
 
-/** [V] the only two verified siteIds (SPEC §1.5). */
+/** [V] the only two verified siteIds (DATA-SOURCES §1.5). */
 export const VNN_SITE_IDS: ReadonlyArray<{ slug: TeamSlug; siteId: string; school: string }> = [
   { slug: 'palo-alto', siteId: '2635290', school: 'Palo Alto High School' },
   { slug: 'los-gatos', siteId: '2634860', school: 'Los Gatos High School' },

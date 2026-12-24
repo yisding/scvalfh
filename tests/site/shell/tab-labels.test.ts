@@ -1,5 +1,5 @@
 /**
- * The phone bar's labels fit their cells (SPEC §8.3, DESIGN §33).
+ * The phone bar's labels fit their cells (DESIGN §15.4, §33).
  *
  * The bar is four text tabs and a More cell: Scores, Standings, Playoffs, Teams, More. They are the
  * first four header links, in the header's order, so the two bars never disagree. A cell is NOT an

@@ -2,7 +2,7 @@
  * `recordAsOf` (src/site/features/game/game-sides.ts) — the scoreboard sub-line is the league record AT
  * the game, not today's (G-1).
  *
- * Built from the all-2026-10-02 CORPUS snapshot (SPEC §13.6), like the other game-view tests, so
+ * Built from the all-2026-10-02 CORPUS snapshot, like the other game-view tests, so
  * the run is deterministic and a frozen league on the live snapshot cannot make standings and games
  * disagree. The one point where "as of this game" and "today" must agree is a team's most recent
  * league final, so that is the anchor. Earlier finals must then never show more games than the

@@ -1,5 +1,5 @@
 /**
- * The two choices a keyboard must be able to make on today's scores, with nothing stored: a league (WCAG 2.4.3, SPEC §8.2)
+ * The two choices a keyboard must be able to make on today's scores, with nothing stored: a league (WCAG 2.4.3, DESIGN §15.3)
  * and a region. Each probe tabs to the button, presses Enter, and reads what the page then shows and where focus is.
  */
 import { SCORE_VIEW } from './build.mjs';

@@ -1,5 +1,5 @@
 /**
- * The /standings overview (SPEC §10.0, §10.3): the section → league → division outline and each division's compact table.
+ * The /standings overview (DESIGN §15.2, §15.7): the section → league → division outline and each division's compact table.
  * Pure: it takes the snapshot's records in and returns strings and rows.
  */
 import { standingsRows } from './standings-rows';
@@ -69,7 +69,7 @@ export function buildOverviewDivision(input: {
   };
 }
 
-/** The section → league → division outline, config order (SPEC §10.0 heading outline). */
+/** The section → league → division outline, config order (DESIGN §15.2 heading outline). */
 export function overviewOutline(
   leagueIds: readonly LeagueId[],
   divisionOf: (division: DivisionId) => OverviewDivision,

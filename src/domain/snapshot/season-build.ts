@@ -1,5 +1,5 @@
 /**
- * The Season record written into every snapshot (SPEC §5.9). Server-only: it reads the league
+ * The Season record written into every snapshot. Server-only: it reads the league
  * config and the registry, so it is NOT part of src/catalog/sports/current-season.ts, which stays a dependency-free
  * constants leaf that client modules reach through src/core/dates.
  */
@@ -24,7 +24,7 @@ const maxOf = (dates: readonly string[]): string | null =>
 const minOf = (dates: readonly string[]): string | null =>
   dates.length === 0 ? null : dates.reduce((a, b) => (b < a ? b : a));
 
-/** The season window, computed from the games and never hardcoded (SPEC §5.8). */
+/** The season window, computed from the games and never hardcoded. */
 export function seasonWindowOf(games: readonly Game[]): SeasonWindow {
   const dates = games.map((g) => g.dateLocal).sort();
   const leagueDates = games.filter((g) => g.isLeague).map((g) => g.dateLocal).sort();

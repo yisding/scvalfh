@@ -40,8 +40,7 @@ export function leadersMetadata(): Metadata {
  *
  * One static page, built by ../leaders-view.ts from the two files every other page reads (the sport's player-stats.json
  * and snapshot.json), so a player's line is the one on their team page and a school's record is the one in its standings
- * row. Under the title, one tab row, Teams / Players (anchors; the page's only control). Per region (DESIGN-socal §2.3,
- * §2.4), two sections, `#schools` and then `#players` (SoCal's `#schools-socal`, `#players-socal`, every board id
+ * row. Under the title, one tab row, Teams / Players (anchors; the page's only control). Per region (DESIGN §24.2, §24.3), two sections, `#schools` and then `#players` (SoCal's `#schools-socal`, `#players-socal`, every board id
  * suffixed too, so both regions render on one page without a duplicate id), each carrying `data-region-scope` so the
  * reader's region shows. Each section (../LeaderSection.tsx) is a grid of top-five boards, every board visible at once,
  * each a compact table with all of its columns (a points board's G, A and Pts).

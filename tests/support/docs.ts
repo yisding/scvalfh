@@ -199,7 +199,7 @@ export const plainTitle = (s: string): string =>
 
 /**
  * The headings a data file cites from the README and MULTI-SPORT.md as they were before they were split, quoted
- * (`README, "Clubs"`, a second title after it) or by date (`README, the 2026-12-18 entry`).
+ * (`docs/people/clubs.md`, a second title after it) or by date (`README, the 2026-12-18 entry`).
  */
 export function oldCitations(json: string): string[] {
   const out: string[] = [];

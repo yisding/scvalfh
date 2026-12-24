@@ -1,5 +1,5 @@
 /**
- * The words and ids that say which teams a /leaders board covers (DESIGN-socal §2.3, §2.4), from
+ * The words and ids that say which teams a /leaders board covers (DESIGN §24.2, §24.3), from
  * src/catalog/leagues/leagues.ts config, never typed in. The team pages read these too (the Elo disclosure, the
  * board link's id suffix), so they live apart from the page's assembly.
  */

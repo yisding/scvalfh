@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * The next season's MaxPreps ids (SPEC §1.1h, §7.13). Run once, by hand, when the season rolls over.
+ * The next season's MaxPreps ids (DATA-SOURCES §1.1h; docs/season-rollover.md). Run once, by hand, when the season rolls over.
  *
  *   pnpm discover-season
  *   pnpm discover-season --ssid <sportSeasonId>   pin the season explicitly

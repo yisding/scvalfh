@@ -1,5 +1,5 @@
 /**
- * Carry-forward never double-counts and never silently drops (SPEC §7.5, §7.6, §7.9 rule 10): runs the
+ * Carry-forward never double-counts and never silently drops (DATA-SOURCES §5.1, §5.2 rule 10): runs the
  * real pipeline (real official and si.com steps) over the all-2026-10-02 corpus with that corpus's own
  * output as the previous snapshot, and one upstream change per case:
  *  - a failed team feed while MaxPreps re-keys or adds a contest the previous run had (step 06 carry);

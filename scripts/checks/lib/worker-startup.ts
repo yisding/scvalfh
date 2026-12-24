@@ -1,5 +1,5 @@
 /**
- * What a Worker loads when it starts (README "Cloudflare Workers", "Start-up"): its entry module and every module that
+ * What a Worker loads when it starts (docs/deployment.md, "Cloudflare Workers", "Start-up"): its entry module and every module that
  * one imports statically, however many steps away. Cloudflare refuses an upload whose start-up takes more than a second
  * of CPU, so the season's data must be reached only through an `import()`.
  */

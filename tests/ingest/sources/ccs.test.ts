@@ -1,5 +1,5 @@
 /**
- * src/ingest/sources/ccs.ts — the CIF-CCS calendar and the MaxPreps tournament-page read (SPEC §1.4, §5.9).
+ * src/ingest/sources/ccs.ts — the CIF-CCS calendar and the MaxPreps tournament-page read (DATA-SOURCES §1.4, §5.6).
  *
  * `tests/fixtures/ccs/field-hockey.ics` is the REAL feed from
  * https://cifccs.org/calendar/Field_Hockey?print=ical — including its "CCS Semfinals" typo, which

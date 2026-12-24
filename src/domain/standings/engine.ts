@@ -1,6 +1,5 @@
 /**
- * Standings computed from game rows: one body for every league, driven by src/catalog/leagues/leagues.ts (SPEC
- * §5.2-§5.8). SCVAL's by-laws are the reference (the block below the imports has their articles) and its tables are
+ * Standings computed from game rows: one body for every league, driven by src/catalog/leagues/leagues.ts (docs/LEAGUE-RULES.md, "How the engine reads a tie"). SCVAL's by-laws are the reference (the block below the imports has their articles) and its tables are
  * golden-gated byte for byte.
  *
  * Every other league is the same body with its own config: points, the tiebreak chain (keyed by where the tied points
@@ -93,7 +92,7 @@ function bump(rec: { w: number; l: number; t: number }, outcome: Outcome): void 
   else rec.t += 1;
 }
 
-/** CIF convention: a tie is half a win. Asserted against MaxPreps' own pct (SPEC §5.6). */
+/** CIF convention: a tie is half a win. Asserted against MaxPreps' own pct. */
 const winPct = (r: { w: number; t: number; gp: number }): number => (r.gp > 0 ? (r.w + r.t / 2) / r.gp : 0);
 
 /**
@@ -268,7 +267,7 @@ const allEqual = (values: readonly number[]): boolean => values.every((v) => v =
  * Points each team of `group` earned against `target` (PCAL §23.3.1(b)/§23.3.3(c): "compare one team
  * at a time"), or `null` when the tied teams have not all met `target` the same number of times (at
  * least once): an unplayed meeting is not a 0-point meeting, so it can neither separate nor be
- * passed over (SPEC §5.5).
+ * passed over (docs/LEAGUE-RULES.md, "How the engine reads a tie").
  */
 function pointsVsEach(ctx: DivisionCtx, group: readonly TeamId[], target: TeamId): number[] | null {
   const r = group.map((id) => pointsVs(ctx, id, target));
@@ -279,13 +278,13 @@ function pointsVsEach(ctx: DivisionCtx, group: readonly TeamId[], target: TeamId
 /**
  * A stage that cannot be applied YET: the tied teams have not all met the placed team it must compare
  * them on. Skipping to the next stage would decide the tie on the steps the by-laws put after it, so
- * the chain stops and the teams stay level on its terminal uncomputable stage (SPEC §5.5).
+ * the chain stops and the teams stay level on its terminal uncomputable stage (docs/LEAGUE-RULES.md, "How the engine reads a tie").
  */
 const HALT = 'halt' as const;
 
 /**
  * Stage keys, higher is better; `null` = the stage is skipped for this group; `HALT` = the chain stops
- * here, unresolved (SPEC §5.5). `head-to-head`, `division-wins`, `h2h-goals-against` and
+ * here, unresolved (docs/LEAGUE-RULES.md, "How the engine reads a tie"). `head-to-head`, `division-wins`, `h2h-goals-against` and
  * `h2h-goal-diff` are SCVAL's original stages (golden-gated).
  */
 function stageKeys(
@@ -458,7 +457,7 @@ function splitChain(chain: readonly TiebreakStage[]): {
 // ---------------------------------------------------------------- partition-restart (SCVAL, PCAL, EAL)
 
 /**
- * The original SCVAL `resolveGroup`, parameterized (SPEC §5.3): `chain` is the chain of the ORIGINAL points
+ * The original SCVAL `resolveGroup`, parameterized (docs/LEAGUE-RULES.md, "How the engine reads a tie"): `chain` is the chain of the ORIGINAL points
  * bucket; a stage key of `null` skips the stage; the terminal uncomputable stage replaces the
  * literal 'coin-flip'.
  */
@@ -529,7 +528,7 @@ function settledBeforeWalk(group: readonly TeamId[], chain: readonly TiebreakSta
 // ---------------------------------------------------------------- seed-one-restart (BVAL, MCAL)
 
 /**
- * How MCAL's last tournament place was settled (SPEC §5.4b), as `lastSpotSeed` decided it: one team swept
+ * How MCAL's last tournament place was settled (docs/LEAGUE-RULES.md, "MCAL"), as `lastSpotSeed` decided it: one team swept
  * the other 2-0, or a play-in between `pair`. `group` is every team the case depends on (the pair, plus
  * the 5th seed in the three-way 5-7 case, or the whole bucket when three or more are level at the last
  * place); `fifth` is the 5th seed draw numbers placed in the three-way 5-7 case.
@@ -551,7 +550,7 @@ const byName = (ids: readonly TeamId[]): TeamId[] =>
   [...ids].sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
 
 /**
- * Bring the first team (or a shared first cluster) out of `group` with `chain` (SPEC §5.4).
+ * Bring the first team (or a shared first cluster) out of `group` with `chain` (docs/LEAGUE-RULES.md, "How the engine reads a tie").
  * `narrow` decides among several teams level on the deciding stage's best key.
  */
 function pickFirst(
@@ -592,7 +591,7 @@ function pickFirst(
  * `narrowing` is set when `group` is the subgroup a stage left level at its best key while seeding
  * one team out of a larger tie: the chain then runs among the subgroup only ("The above criteria will
  * be used to break the tie, seeding one team"). MCAL's last-place rules (the three-way 5-7 draw and the
- * play-in, SPEC §5.4b) apply to teams tied ON POINTS for those places, never to such a remainder.
+ * play-in, docs/LEAGUE-RULES.md, "MCAL") apply to teams tied ON POINTS for those places, never to such a remainder.
  */
 function seedOne(
   group: readonly TeamId[],
@@ -618,7 +617,7 @@ function seedOne(
 /** MCAL Tie-Breaking Criteria for the play-in pair: criteria 1-2, then draw numbers. */
 const PLAY_IN_CHAIN: readonly TiebreakStage[] = ['h2h-win-pct', 'record-above-tie', 'draw-number'];
 
-/** MCAL's last tournament place (SPEC §5.4b): a play-in decides it unless one team swept 2-0. */
+/** MCAL's last tournament place (docs/LEAGUE-RULES.md, "MCAL"): a play-in decides it unless one team swept 2-0. */
 function lastSpotSeed(group: readonly TeamId[], place: number, above: readonly TeamId[], ctx: SeedCtx): TeamId[][] {
   const ps = ctx.league.postseason;
   if (ps.kind !== 'league-tournament' || ps.lastSpot === null) return seedOne(group, place, above, ctx);
@@ -681,7 +680,7 @@ function lastSpotSeed(group: readonly TeamId[], place: number, above: readonly T
 }
 
 /**
- * How the league's last tournament place is settled over `rows` (SPEC §5.4b), or null when no tie on
+ * How the league's last tournament place is settled over `rows` (docs/LEAGUE-RULES.md, "MCAL"), or null when no tie on
  * points reaches past it (or the league has no league tournament). It runs this engine's own
  * seed-one-restart over the points bucket holding the last place, with the division's counted finals
  * (`divisionGames`) and the same chain lookup, so a play-in pair is exactly the pair the table shows
@@ -853,7 +852,7 @@ function computeDivision(
     }
     const above = resolved.slice(0, i).flatMap((r) => (r ?? []).flat());
     // 'record-vs-placed' reads every lower bucket, a bucket not settled yet as one level cluster; the other
-    // place-relative stages read only the lower places already settled (SPEC §5.4a).
+    // place-relative stages read only the lower places already settled (docs/LEAGUE-RULES.md, "How the engine reads a tie").
     const below = chain.includes('record-vs-placed')
       ? buckets.slice(i + 1).flatMap((b, k) => resolved[i + 1 + k] ?? settledBeforeWalk(b.group, b.chain, ctx))
       : ctx.placedBelowOf(i);
@@ -864,7 +863,7 @@ function computeDivision(
     }
   };
 
-  // Two passes (SPEC §5.4a): buckets whose chain reads other places go last, so the places they
+  // Two passes (docs/LEAGUE-RULES.md, "How the engine reads a tie"): buckets whose chain reads other places go last, so the places they
   // read are settled. For SCVAL every bucket is pass 1, and its order is unchanged from the goldens.
   const pass2 = (i: number): boolean =>
     buckets[i].group.length > 1 && buckets[i].chain.some((s) => PLACE_VS_STAGES.has(s));
@@ -923,7 +922,7 @@ function computeDivision(
   return rows;
 }
 
-/** Notes (SPEC §5.6), rendered verbatim. SCVAL's strings are pinned by the goldens. */
+/** Notes, rendered verbatim. SCVAL's strings are pinned by the goldens. */
 function tiebreakNote(
   team: Team,
   record: ComputedRecord,

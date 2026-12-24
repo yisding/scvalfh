@@ -1,5 +1,5 @@
 /**
- * The team page's player stats section (SPEC §1.1k), over data/<sport>/player-stats.json, for every team of every league.
+ * The team page's player stats section (DATA-SOURCES §1.1k), over data/<sport>/player-stats.json, for every team of every league.
  * What the section holds is its sport's (`Sport.stats.model`): stat-tables/goals.ts (scoring, more, goalkeeping cards),
  * stat-tables/basketball.ts and stat-tables/volleyball.ts (tables of one line per player). Each player's row links to the
  * roster row it joins.

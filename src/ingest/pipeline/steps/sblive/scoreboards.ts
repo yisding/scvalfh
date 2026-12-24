@@ -18,7 +18,7 @@ import { sbliveLeagueScoresUrl, sbliveScoresUrl } from '../../../sources/sblive/
 import type { RunContext } from '../../contract';
 import { read, type Attempt } from './attempts';
 
-/** The scoreboard window (SPEC §7.7: ≤ 15 scoreboards). */
+/** The scoreboard window (DATA-SOURCES §5.0: ≤ 15 scoreboards). */
 export const SBLIVE_SCOREBOARD_DAYS = 14;
 
 /**

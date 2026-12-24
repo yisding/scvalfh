@@ -1,5 +1,5 @@
 /**
- * `assertDoubleRoundRobin` (SPEC §7.8): the structural proof that a division's official fixture
+ * `assertDoubleRoundRobin` (DATA-SOURCES §1.3a): the structural proof that a division's official fixture
  * list is the league's double round robin. Used by the build script before it writes a bundle, by
  * tests/data/official-files.test.ts, and by the cron at load (a failure there degrades the file's
  * divisions to contest-type classification; it never aborts the run).
@@ -89,7 +89,7 @@ export function assertDoubleRoundRobin(fixtures: readonly OfficialFixture[], div
   if (problems.length > 0) throw new OfficialValidationError(division, problems);
 }
 
-// ---------------------------------------------------------------- revision checks (SPEC §2.1, §7.3)
+// ---------------------------------------------------------------- revision checks (DATA-SOURCES §1.3a)
 
 /** Lowercase hex sha256 of a document's bytes (or of a UTF-8 string) — the revision-check body. */
 export function sha256Hex(input: string | Uint8Array): string {
@@ -97,7 +97,7 @@ export function sha256Hex(input: string | Uint8Array): string {
 }
 
 /**
- * The `officialChanges` cell (SPEC §2.1): the text of the first `<td>` whose text contains
+ * The `officialChanges` cell (DATA-SOURCES §1.3a): the text of the first `<td>` whose text contains
  * `cellMarker`, with tags turned into spaces, `&nbsp;`/`&amp;` decoded, whitespace collapsed and
  * trimmed. The marker is matched against that decoded text, not the raw cell HTML, so a marker split
  * by a tag or spelled with `&amp;` still matches. null when no cell holds the marker.

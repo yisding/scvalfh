@@ -1,5 +1,5 @@
 /**
- * Box scores (SPEC §1.1k): MaxPreps' per-game team table (src/ingest/sources/maxpreps/game-stats.ts), one
+ * Box scores (DATA-SOURCES §1.1k): MaxPreps' per-game team table (src/ingest/sources/maxpreps/game-stats.ts), one
  * team's box score for one game (src/ingest/sources/maxpreps/box-score.ts), their place in
  * data/field-hockey/player-stats.json (src/domain/players/player-stats-schema.ts BoxScoreSchema) and how
  * scripts/refresh/fetch-player-stats.ts reads them: only for the team's finals, and again only when the

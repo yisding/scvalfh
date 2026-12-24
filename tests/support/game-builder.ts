@@ -1,5 +1,5 @@
 /**
- * The synthetic Game builder every engine test uses (SPEC §12.2). A built game is schema-valid:
+ * The synthetic Game builder every engine test uses. A built game is schema-valid:
  * its contestId is a GUID, `contestTypes`, `postseason` and `countsFor` are set exactly as the
  * pipeline sets them (`postseasonTag`, then `classifyGame`).
  *

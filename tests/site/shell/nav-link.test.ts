@@ -1,5 +1,5 @@
 /**
- * NavLink's league-aware targets and its active state (SPEC §8.3).
+ * NavLink's league-aware targets and its active state (DESIGN §15.4).
  *
  * The ACTIVE state comes from the base `href` only (prefix matching), so a league target never
  * breaks `aria-current`; the TARGET is `leagueHrefs[L] ?? href`, where L is the page's league

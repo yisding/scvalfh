@@ -1,6 +1,6 @@
 /**
  * What the NCVA league pages exist for: the build's event files, and the addresses of their age groups, rounds and teams
- * (DESIGN §41; docs/MULTI-SPORT.md, "Ready to build", item 5a).
+ * (DESIGN §41; docs/design/club-season-plan.md, item 5a).
  *
  * The files are read through src/store/club-season/ncva.ts at build time, so every function here is called from a render,
  * `generateStaticParams` or `generateMetadata`, never at a module's top. Outside the volleyball build, and on the Worker,

@@ -1,5 +1,5 @@
 /**
- * PLAYOFF source: CIF Central Coast Section (SPEC §1.4, §5.9).
+ * PLAYOFF source: CIF Central Coast Section (DATA-SOURCES §1.4, §5.6).
  *
  * Two cheap, optional, season-gated reads:
  *   1. `https://cifccs.org/calendar/Field_Hockey?print=ical` — 2 KB, five all-day VEVENTs, the
@@ -25,7 +25,7 @@ export const CCS_ICAL_URL = SOURCE_LINKS.ccsCalendar;
 
 /**
  * Both CCS reads are gated to the run-up to the playoffs: nothing changes before the league season
- * ends, and the bylaws-derived dates already render the section (SPEC §5.9). The date lives in
+ * ends, and the bylaws-derived dates already render the section (DATA-SOURCES §5.6). The date lives in
  * `CCS.pollFrom` (src/catalog/leagues/config/sections.ts): it opens before the last league games (BVAL Oct 30), the BVAL
  * play-in (Oct 31) and CCS entries (Nov 2).
  */

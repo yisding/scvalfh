@@ -1,5 +1,5 @@
 /**
- * The game page's Game stats section (SPEC §1.1k): each followed side's box score for this game, as its coach entered it on
+ * The game page's Game stats section (DATA-SOURCES §1.1k): each followed side's box score for this game, as its coach entered it on
  * MaxPreps (`TeamPlayerStats.games` in data/<sport>/player-stats.json). Pure, so tests can assert it over synthetic box
  * scores (tests/site/features/game/game-stats-view.test.ts) and over the real file (tests/refresh/game-stats.test.ts).
  *

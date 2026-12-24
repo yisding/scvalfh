@@ -5,7 +5,7 @@ import PlayInCard, { type PlayInSide } from './PlayInCard';
 import { pairingSentence, type PairingView, type SeatView } from './pairings-view';
 
 /**
- * A CCS league's postseason pairings from config (SPEC §6.1, §10.7): SCVAL's four Oct 30 crossover
+ * A CCS league's postseason pairings from config (DESIGN §3.8): SCVAL's four Oct 30 crossover
  * games (#4 v #4 is the play-in for the SCVAL 7th automatic berth) and BVAL's Oct 31 play-in, where
  * the Santa Teresa champion hosts Mt. Hamilton #4.
  *

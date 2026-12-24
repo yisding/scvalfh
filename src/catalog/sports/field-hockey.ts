@@ -103,7 +103,7 @@ export const FIELD_HOCKEY_GIRLS_SEASON = {
    * Saint Francis' season list has "Girls Field Hockey Freshman Fall 26-27" as 4150d924-08c4-47d0-a177-e5287a6fd7ff.
    */
   freshmanSportSeasonId: null,
-  /** MaxPreps' CCS tournament page — currently `<div class="not-published">` (SPEC §1.4). */
+  /** MaxPreps' CCS tournament page — currently `<div class="not-published">` (DATA-SOURCES §1.4). */
   ccsBracketPath:
     '/tournament/3jB4uWWtwk20vrdggAkzMA/field-hockey-26/2026-central-coast-section-field-hockey-championship.htm',
 } as const satisfies MaxprepsSportSeason;

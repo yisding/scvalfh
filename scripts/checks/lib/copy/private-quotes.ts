@@ -1,5 +1,5 @@
 /**
- * Whether a page shows what data/<sport>/clubs.json and data/commitments.json keep but never render (SPEC §1.1j2, §1.1j3;
+ * Whether a page shows what data/<sport>/clubs.json and data/commitments.json keep but never render (DATA-SOURCES §1.1j2, §1.1j3;
  * DESIGN §17.2, §21.2): a record's `basis`, or a run of a source's verbatim `quote`. Both can name people who are not on
  * the tracked rosters (a club's director, a teammate, a coach), so a hit is a privacy failure, not a style one.
  */

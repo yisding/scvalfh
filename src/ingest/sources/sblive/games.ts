@@ -39,7 +39,7 @@ export interface SbliveSide {
   sbliveSchoolId?: string | null;
   /** Our slug (resolveSbliveSide); null for a school that is not one of our teams or cannot be told apart. */
   slug: TeamSlug | null;
-  /** How `slug` was resolved. D2 backfill accepts only 'team-id' and 'school-id' (SPEC §7.9). */
+  /** How `slug` was resolved. D2 backfill accepts only 'team-id' and 'school-id' (DATA-SOURCES §5.2). */
   via: SbliveResolution['via'];
   /** Why the side did not resolve, when it did not. */
   refused?: SbliveResolution['refused'];
@@ -59,7 +59,7 @@ export interface SbliveGame {
   /** true only when BOTH sides carry a number. */
   isScored: boolean;
   url: string | null;
-  /** Kept for the log only. NEVER used to decide isLeague (SPEC §1.2 caveat 2). */
+  /** Kept for the log only. NEVER used to decide isLeague (DATA-SOURCES §1.2 caveat 2). */
   gameTypeLabel: string | null;
   origin: 'team-games' | 'scoreboard';
 }
@@ -93,7 +93,7 @@ function orderSides(a: SbliveSide, b: SbliveSide): [SbliveSide, SbliveSide] {
   return ka <= kb ? [a, b] : [b, a];
 }
 
-/** The unordered-pair half of the cross-check join key (SPEC §5.7). */
+/** The unordered-pair half of the cross-check join key. */
 export function sblivePairKey(sides: readonly SbliveSide[]): string {
   return sides.map(sideJoinKey).sort().join('~');
 }
@@ -152,7 +152,7 @@ export function parseTeamGamesPage(html: string, url = sbliveTeamGamesUrl(''), w
 /**
  * Parse the statewide `?date=` scoreboard. Its `gameTeams[]` carry a name, a score and a logo URL
  * but no webPath and no isHome, which is exactly why the cross-check joins on an UNORDERED pair and
- * why identity comes from the logo URL's si.com team or school id (SPEC §7.9).
+ * why identity comes from the logo URL's si.com team or school id (DATA-SOURCES §5.2).
  */
 export function parseScoresPage(html: string, url = sbliveScoresUrl(''), warn?: SbliveParseWarn): SbliveGame[] {
   return parseScoresDay(html, url, warn).games;

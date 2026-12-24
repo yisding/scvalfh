@@ -1,9 +1,9 @@
 /**
- * The standings pages' view models and markup (SPEC §10.3, §8.1, §10.0, §10.9):
+ * The standings pages' view models and markup (DESIGN §15.7, §15.2, §15.8):
  * the pure view modules under `src/site/features/standings/`, `standings-page-view.ts`, which reads the snapshot for
  * them, the per-league page `/standings/<league>` and the all-league overview `/standings`.
  *
- * League-specific values are asserted on the all-2026-10-02 CORPUS snapshot (SPEC §13.6), loaded by
+ * League-specific values are asserted on the all-2026-10-02 CORPUS snapshot, loaded by
  * pointing SCVAL_SNAPSHOT at it BEFORE src/store/season/ is imported (dynamic imports after
  * `vi.resetModules()`), so live fetch #2 cannot break them. Every assertion message names the
  * module that produced the value, so a failure routes to its owner.
@@ -297,7 +297,7 @@ describe('the /standings overview', () => {
     }
   });
 
-  it('wraps each region’s sections in <div id="norcal|socal" data-region-scope> (DESIGN-socal §2.4)', () => {
+  it('wraps each region’s sections in <div id="norcal|socal" data-region-scope> (DESIGN §24.3)', () => {
     const html = renderOverview();
     const norcal = html.indexOf('<div id="norcal" data-region-scope="norcal">');
     const socal = html.indexOf('<div id="socal" data-region-scope="socal">');
@@ -441,7 +441,7 @@ describe('the ladder line (standings-view.ts ladderLineAfter)', () => {
   });
 });
 
-describe('Southern California tables (standings-view.ts, DESIGN-socal §2.1.7)', () => {
+describe('Southern California tables (standings-view.ts, DESIGN §24.5)', () => {
   const SV = 'src/site/features/standings/division/division-view.ts';
 
   it('a ‘site’ league says the order is this site’s points, never that its rules require it', () => {

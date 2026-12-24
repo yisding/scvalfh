@@ -49,7 +49,10 @@ Start with [ARCHITECTURE.md](ARCHITECTURE.md). The rest is reference: open the p
 
 | Page | What it answers |
 |---|---|
-| [operations/runbook.md](operations/runbook.md) | each scheduled refresh, and what to do when one fails |
+| [operations/refreshes.md](operations/refreshes.md) | what each scheduled refresh writes, when, and what a failure leaves |
+| [operations/runbook.md](operations/runbook.md) | what to do when one fails, and how to run one by hand |
+| [operations/budgets.md](operations/budgets.md) | each size limit, and the measurement it comes from |
+| [operations/vinext-patch.md](operations/vinext-patch.md) | what each part of the vinext patch mends |
 | [operations/curated-files.md](operations/curated-files.md) | the files kept by hand or captured once |
 | [legal.md](legal.md) | what each source allows, and what we do |
 | [known-limitations.md](known-limitations.md) | what is wrong or missing, and known |

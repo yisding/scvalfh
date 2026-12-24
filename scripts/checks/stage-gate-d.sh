@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# The Stage D gate (SPEC §12.3, §13.6), runnable on one machine: the CI job list of
+# The Stage D gate, runnable on one machine: the CI job list of
 # .github/workflows/ci.yml in one script, against all three deploys of the site.
 #
 #   pnpm typecheck && pnpm lint && pnpm test   # first (the gate assumes them)

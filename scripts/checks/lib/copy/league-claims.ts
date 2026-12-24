@@ -1,5 +1,5 @@
 /**
- * Claims no page and no view model may make about a league (DESIGN §22.5, DESIGN-socal §2.4). Each is a sourced fact the
+ * Claims no page and no view model may make about a league (DESIGN §22.5, §24.3). Each is a sourced fact the
  * copy must not contradict, not a style rule. Pure patterns and the sentence reading some of them need;
  * scripts/checks/assert-copy.ts applies them to the built pages, and says which page gets which.
  */

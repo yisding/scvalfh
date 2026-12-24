@@ -132,7 +132,7 @@ async function readMeta(ctx: PipelineContext, state: RunState, leagueId: LeagueI
 /**
  * The reason a division's MaxPreps reads are skipped: config sets `maxprepsLeagueId: null` for a
  * division MaxPreps publishes no table for (the San Diego Section's Valley division in 2026-27: none
- * of its six members carries a MaxPreps league, DESIGN-socal §1). Steps 03 and 04 make no request for
+ * of its six members carries a MaxPreps league, DATA-SOURCES §2). Steps 03 and 04 make no request for
  * it (never `/leagues/null/v1`), record its meta and reported table as 'skipped', and log this sentence;
  * the division's cross-check reads the same fact from config (src/domain/standings/cross-check.ts buildCrossCheck).
  */

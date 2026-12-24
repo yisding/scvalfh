@@ -1,5 +1,5 @@
 /**
- * A day's games as the Scores page lists them: by region, then by league or postseason event (SPEC §10.4; DESIGN §24.3).
+ * A day's games as the Scores page lists them: by region, then by league or postseason event (DESIGN §15.2, §24.3).
  *
  * A league's group counts its league games and its postseason games apart (`MCAL · 1 postseason game`, `SCVAL · 2 league
  * games · 1 postseason game`; the league clause is dropped at zero). A postseason game no league owns (a San Diego playoff
@@ -96,7 +96,7 @@ function groupRound(games: readonly Game[]): string | null {
 const EVENT_RANK: Readonly<Record<string, number>> = { ccs: 0, 'section-playoffs': 1, 'outside-tournament': 2 };
 
 /**
- * One day's games grouped by league (SPEC §10.4), config order, then one group per postseason event no
+ * One day's games grouped by league (DESIGN §15.2), config order, then one group per postseason event no
  * league owns (`CCS · 4`, `San Diego Section playoffs · 3`, `Tournament of Champions · 1`), then
  * `Non-league · <n>` for the rest. A game appears exactly once: in the league whose table it counts for (or
  * whose postseason it is), in its event's group, otherwise under Non-league.
@@ -204,7 +204,7 @@ export interface DayRegion {
   name: string;
   /** 'NorCal' | 'SoCal': the header badges and the description. */
   shortName: string;
-  /** '' for NorCal, '-socal' for SoCal (the DESIGN-socal §2.4 id rule). */
+  /** '' for NorCal, '-socal' for SoCal (the DESIGN §24.3 id rule). */
   idSuffix: '' | '-socal';
   /** dayGroups over the block's games; a group id the other block can repeat ('non-league') takes idSuffix. */
   groups: DayGroup[];

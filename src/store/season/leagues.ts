@@ -16,7 +16,7 @@ export interface LeagueSummary {
   id: LeagueId;
   name: string;
   shortName: string;
-  /** NorCal or SoCal: the league's section's region (DESIGN-socal §2.1.1), for the region switcher and wrappers. */
+  /** NorCal or SoCal: the league's section's region (DESIGN §24.3), for the region switcher and wrappers. */
   region: RegionId;
   /** Plain words for the league card ('Chico, Corning, Susanville, Davis and Fair Oaks'): LeagueConfig.cities. */
   cities: string;
@@ -65,7 +65,7 @@ export function getLeagueSummaries(region?: RegionId): LeagueSummary[] {
   return region ? SUMMARIES.filter((s) => s.region === region) : SUMMARIES;
 }
 
-/** One region of the site (DESIGN-socal §2.4): its sections, each with its leagues' summaries, config order. */
+/** One region of the site (DESIGN §24.3): its sections, each with its leagues' summaries, config order. */
 export interface RegionSummary {
   region: RegionConfig;
   sections: Array<{ section: SectionConfig; leagues: LeagueSummary[] }>;

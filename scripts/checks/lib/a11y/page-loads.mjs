@@ -126,7 +126,7 @@ function clubFollowJob([path, hook], theme, width, tag) {
 
 /**
  * What a reader may have stored, and the stamp each must produce. 'city' is always among field hockey's leagues, so a SoCal
- * league runs whatever snapshot the tree holds. The pin and region runs (DESIGN-socal §2.4) are field hockey's: a pin alone,
+ * league runs whatever snapshot the tree holds. The pin and region runs (DESIGN §24.3) are field hockey's: a pin alone,
  * whose league the head script derives; the SoCal first visit; and a stored region against a pin of the other region, where
  * the pin is kept and no league comes from it. No league at all is the plain page, one of the routes.
  */

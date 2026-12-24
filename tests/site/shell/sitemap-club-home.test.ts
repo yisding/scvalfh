@@ -10,7 +10,7 @@
  * The 2026-27 season's guard, deleted at the rollover: the fixture is one season's (its game days, games, JV games
  * and archive address are the 2026-27 build's), so when the build rolls to 2027-28 this file,
  * tests/fixtures/volleyball/sitemap-before-club-home.json and that file's section of tests/fixtures/volleyball/README.md
- * are deleted; the folder's history fixtures stay (README, "Rolling a build to a new season", the home page step). The
+ * are deleted; the folder's history fixtures stay (docs/season-rollover.md, the home page step). The
  * first test says so if they are forgotten. Nothing here reads the home switch (src/catalog/sports/home-switch.ts SPORT_HOME):
  * the sitemap's addresses and the prerender lists do not depend on it (only `/`'s stamp does, which
  * tests/site/prefs/home-switch.test.ts holds), so the build is loaded as committed.

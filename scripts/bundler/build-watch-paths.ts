@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * The build watch paths of each sport's Worker: which pushes to `main` Cloudflare Workers Builds builds it for
- * (README, "How the sites deploy"). They are a Cloudflare setting, kept in the dashboard (Workers & Pages → the
+ * (docs/deployment.md, "How the sites deploy"). They are a Cloudflare setting, kept in the dashboard (Workers & Pages → the
  * Worker → Settings → Build → Build watch paths) or the Builds API (`path_includes`, `path_excludes`), never in this
  * repository: Cloudflare's docs say neither the Wrangler configuration nor `cloudflare.config.ts` stores them. This
  * file is the record of what they should be, and tests/operations/build-watch-paths.test.ts holds it to the code: no build

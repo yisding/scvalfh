@@ -3,10 +3,10 @@
  * from a live response or an official PDF keeps its citation. The only import is the sport switch
  * (src/catalog/sports/current.ts), so this is for server modules as that is; a client module that needs the time zone
  * takes it from src/core/time-zone.ts. League, division and CCS facts live in src/catalog/leagues/config/; the Season
- * record is built by src/domain/snapshot/season-build.ts (SPEC §13.3).
+ * record is built by src/domain/snapshot/season-build.ts.
  *
  * The bootstrap step in scripts/refresh/fetch-data.ts re-reads the season ids on every run and ABORTS rather than
- * publishing a half-migrated season if they ever change (SPEC §1.1h, §5.2).
+ * publishing a half-migrated season if they ever change (DATA-SOURCES §1.1h, §5.1).
  */
 
 import { MAXPREPS_SPORT_SEASON, SPORT, SPORT_SEASON } from './current';
@@ -26,7 +26,7 @@ export const MAXPREPS_SPORT_WEB = `${MAXPREPS_WEB}/ca/${SPORT.maxpreps.slug}`;
 /** si.com's California root for the sport (ex-SBLive): team, scoreboard and league pages sit under it. */
 export const SBLIVE_WEB = `https://www.si.com/high-school/stats/california/${SPORT.sblive.slug}`;
 
-/** The bootstrap page whose __NEXT_DATA__ carries ssid + allSeasonId (SPEC §1.1h, verdict 5). */
+/** The bootstrap page whose __NEXT_DATA__ carries ssid + allSeasonId (DATA-SOURCES §1.1h, verdict 5). */
 export const BOOTSTRAP_URL = MAXPREPS_SEASON ? `${MAXPREPS_WEB}${MAXPREPS_SEASON.hubPath}` : '';
 /** The ssid the bootstrap page serves for this season (SportSeason.hubSportSeasonId, else the season's own). */
 export const HUB_SPORT_SEASON_ID: string = MAXPREPS_SEASON ? (MAXPREPS_SEASON.hubSportSeasonId ?? MAXPREPS_SEASON.sportSeasonId) : '';
@@ -70,7 +70,7 @@ export const JV_SPORT_SEASON_ID: string = MAXPREPS_SEASON?.jvSportSeasonId ?? ''
  */
 export const FRESHMAN_SPORT_SEASON_ID: string | null = MAXPREPS_SEASON?.freshmanSportSeasonId ?? null;
 
-/** MaxPreps' CCS tournament page — currently `<div class="not-published">` (SPEC §1.4); null before MaxPreps makes one. */
+/** MaxPreps' CCS tournament page — currently `<div class="not-published">` (DATA-SOURCES §1.4); null before MaxPreps makes one. */
 export const CCS_BRACKET_URL: string | null =
   MAXPREPS_SEASON?.ccsBracketPath == null ? null : `${MAXPREPS_WEB}${MAXPREPS_SEASON.ccsBracketPath}`;
 

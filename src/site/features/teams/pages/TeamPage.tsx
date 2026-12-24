@@ -174,7 +174,7 @@ function TeamSchedule({ view, schedule }: { view: TeamPageView; schedule: TeamPa
  * A team with no results still gets this whole page: the header without figures, the schedule and every empty line
  * (DESIGN §8). `#player-stats` and `#roster` are on every team page in a build that lists players: each prints one honest
  * line when it has nothing. The postseason block's anchor is `#postseason` in every league, so an MCAL page carries no
- * CCS concept inside `<main>` (SPEC §10.5, §10.9).
+ * CCS concept inside `<main>` (DESIGN §15.8).
  */
 export function TeamPage({ slug }: { slug: string }) {
   const view = buildTeamPageView(slug);

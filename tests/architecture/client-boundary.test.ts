@@ -1,5 +1,5 @@
 /**
- * The client boundary (SPEC §0.4, §10.2): no `'use client'` module may reach, through its static
+ * The client boundary: no `'use client'` module may reach, through its static
  * imports, a server-only module — the snapshot, the registry, the league config, the engines, the
  * pipeline, zod or any Node built-in. Those would ship the whole data layer (and every league's
  * config) to every phone, or fail outright in the browser.

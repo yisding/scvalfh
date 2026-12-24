@@ -12,7 +12,7 @@ export const envelope = <T extends z.ZodTypeAny>(data: T) =>
     data,
   });
 
-/** GET /leagues/{leagueId}/v1 — the season-key assertion (SPEC §1.1f). */
+/** GET /leagues/{leagueId}/v1 — the season-key assertion (DATA-SOURCES §1.1f). */
 export const LeagueMetaSchema = z.looseObject({
   leagueId: z.string(),
   name: z.string(),
@@ -29,7 +29,7 @@ export const LeagueMetaSchema = z.looseObject({
 
 export type LeagueMeta = z.infer<typeof LeagueMetaSchema>;
 
-/** GET /leagues/{leagueId}/standings/v1?sportseasonid= (SPEC §1.1a). */
+/** GET /leagues/{leagueId}/standings/v1?sportseasonid= (DATA-SOURCES §1.1a). */
 export const StandingsRowSchema = z.looseObject({
   schoolId: z.string(),
   schoolName: z.string(),
@@ -77,12 +77,12 @@ export type StandingsRow = z.infer<typeof StandingsRowSchema>;
 export const StandingsResponseSchema = envelope(z.array(StandingsRowSchema));
 
 /**
- * One entry of contest.teams[] (SPEC §1.1b).
+ * One entry of contest.teams[] (DATA-SOURCES §1.1b).
  *
  * `teamId` and `name` are nullable: an opponent MaxPreps has not named yet ("TBA") arrives as
  * `teamId: null, name: null, isTeamTBA: true` (Ann Sobrato 64c8188b, Stevenson 55207683, University
  * 64e0b2e5 on 2026-10-02), and one such row must never reject a whole feed. `splitTbaRows` removes
- * those rows before anything reads a side (SPEC §7.6 step 1).
+ * those rows before anything reads a side (DATA-SOURCES §5.1 step 1).
  */
 export const ContestTeamSchema = z.looseObject({
   teamId: z.string().nullable(),
@@ -95,12 +95,12 @@ export const ContestTeamSchema = z.looseObject({
   teamCanonicalUrl: z.string().nullable().optional(),
   color1: z.string().nullable().optional(),
   color2: z.string().nullable().optional(),
-  /** null before the game. NEVER coerce to 0 (SPEC §5.5.3). */
+  /** null before the game. NEVER coerce to 0 (DATA-SOURCES §5.1). */
   score: z.number().nullable(),
   result: z.string().nullable(),
-  /** 0 = home, 1 = away, 2 = neutral (SPEC §1.1g). */
+  /** 0 = home, 1 = away, 2 = neutral (DATA-SOURCES §1.1g). */
   homeAwayType: z.number(),
-  /** 0 = league / conference, 1 = non-conference (SPEC §1.1g). */
+  /** 0 = league / conference, 1 = non-conference (DATA-SOURCES §1.1g). */
   contestType: z.number(),
   index: z.number().nullable().optional(),
   isForfeit: z.boolean(),
@@ -144,11 +144,11 @@ export const TeamCalculatedSchema = z.looseObject({
 export const CalculatedFieldsSchema = z.looseObject({
   contestId: z.string(),
   title: z.string().nullable().optional(),
-  /** 1 Deleted · 2 Pregame · 3 InProgress · 4 Final · 5 ScoreNotReported (SPEC §1.1g). */
+  /** 1 Deleted · 2 Pregame · 3 InProgress · 4 Final · 5 ScoreNotReported (DATA-SOURCES §1.1g). */
   contestState: z.number(),
   canonicalUrl: z.string().nullable(),
   description: z.string().nullable().optional(),
-  /** Trust these, not dateCode (SPEC §1.1g / risk 10). */
+  /** Trust these, not dateCode (DATA-SOURCES §1.1g / risk 10). */
   isDateTba: z.boolean(),
   isTimeTba: z.boolean(),
   isLiveGameInProgress: z.boolean().nullable().optional(),
@@ -170,7 +170,7 @@ export const CalculatedFieldsSchema = z.looseObject({
   teamsCalculated: z.array(TeamCalculatedSchema),
 });
 
-/** GET /gatewayweb/react/schedule-calculated/v1?teamId=&sportSeasonId= (SPEC §1.1b). */
+/** GET /gatewayweb/react/schedule-calculated/v1?teamId=&sportSeasonId= (DATA-SOURCES §1.1b). */
 export const ScheduleRowSchema = z.looseObject({
   contest: ContestSchema,
   calculatedFields: CalculatedFieldsSchema,
@@ -197,7 +197,7 @@ function dropDeletedUndatedRows(rows: unknown): unknown {
 export const ScheduleResponseSchema = envelope(z.preprocess(dropDeletedUndatedRows, z.array(ScheduleRowSchema)));
 
 /**
- * GET /gatewayweb/react/team-context/v1?teamId=&sportSeasonId= (SPEC §1.1e).
+ * GET /gatewayweb/react/team-context/v1?teamId=&sportSeasonId= (DATA-SOURCES §1.1e).
  *
  * ⚠️ ~738 KB per team, almost all of it `schoolSportSeasonsData` (844 entries). Never in the daily
  * cron — this is the once-per-season league-resolution read that scripts/season/discover-season.ts uses.
@@ -232,7 +232,7 @@ export type TeamContext = z.infer<typeof TeamContextSchema>['data'];
 
 /**
  * Guard the Presentation/Los Gatos class of routing bug: a team's schedule feed must contain that
- * team (SPEC §7.2). An empty feed is legitimate (a school that has published nothing). Throws
+ * team (docs/ARCHITECTURE.md, "The pipeline's steps"). An empty feed is legitimate (a school that has published nothing). Throws
  * `${label} for ${teamId} contains no row for that teamId`, as `fail(message)` (default: an Error).
  * Used by MaxPrepsClient.getSchedule, src/ingest/pipeline/steps/schedules-step.ts and scripts/refresh/fetch-jv.ts ('JV feed').
  */

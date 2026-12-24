@@ -59,11 +59,11 @@ export interface NormalizeOptions {
 export interface NormalizeResult {
   games: Game[];
   /**
-   * Contests removed on purpose (SPEC §7.6): here only 'tba-opponent', one entry per TBA row, for a
+   * Contests removed on purpose (DATA-SOURCES §5.1): here only 'tba-opponent', one entry per TBA row, for a
    * contest that no other row published. Deleted and malformed rows are counted in `stats`.
    */
   dropped: DroppedContest[];
-  /** Non-fatal oddities worth a log line (SPEC §5.5.5 "log, don't pick silently"). */
+  /** Non-fatal oddities worth a log line (DATA-SOURCES §5.1 "log, don't pick silently"). */
   warnings: string[];
   stats: {
     rows: number;
@@ -81,7 +81,7 @@ function toOutcome(value: string | null | undefined): Outcome | null {
   return value && OUTCOMES.has(value) ? (value as Outcome) : null;
 }
 
-/** contestState → our status (SPEC §1.1g). State 1 never reaches here. */
+/** contestState → our status (DATA-SOURCES §1.1g). State 1 never reaches here. */
 function statusFromContestState(state: number, isLive: boolean): GameStatus {
   switch (state) {
     case 4:
@@ -254,7 +254,7 @@ function toGame(
   let status = statusFromContestState(cf.contestState, isLive);
 
   // Defensive: a "final" without two numbers is a pending score, not a 0. Keeps the snapshot
-  // invariant true and never invents a scoreline (SPEC §5.5.3, DESIGN §5.3).
+  // invariant true and never invents a scoreline (DATA-SOURCES §5.1, DESIGN §5.3).
   if (status === 'final' && (homeScore === null || awayScore === null)) {
     warnings.push(`contest ${c.contestId}: contestState 4 with a null score — treated as score-pending`);
     status = 'score-pending';
@@ -264,7 +264,7 @@ function toGame(
   const keepScores = status === 'final';
 
   const location = splitLocation(c.location);
-  // The only postponement signal we have is a /reschedul/i note on `location` — [U] (SPEC §4).
+  // The only postponement signal we have is a /reschedul/i note on `location` — [U] (DATA-SOURCES §4).
   if (status !== 'final' && location.text && /reschedul/i.test(location.text)) {
     status = 'postponed';
   }

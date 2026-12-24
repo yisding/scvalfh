@@ -31,7 +31,7 @@ import { SPORT_ID, bySport, type SportId } from './current';
  *   /club-season/<season>/<key>/, and a club team's season page under /clubs/<slug>/<season>/<team>, read from the
  *   NCVA event files at build time (src/store/club-season/ncva.ts): volleyball's.
  * - `clubTeamGroups`: a club page's players grouped by club team (src/domain/clubs/club-team-groups.ts;
- *   docs/MULTI-SPORT.md, "One club page", item 6), and the school's side of the same grouping (item 7; DESIGN §17.4,
+ *   DESIGN §17.7, item 6), and the school's side of the same grouping (item 7; DESIGN §17.4,
  *   §17.8): the team links on a school's club lines and its summary of players by club team, which need the event
  *   files besides (`clubLeague`). Volleyball's, by the NCVA league's teams; soccer and basketball need a source of
  *   club teams of their own first.

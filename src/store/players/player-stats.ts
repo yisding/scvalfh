@@ -1,5 +1,5 @@
 /**
- * The read API for data/<sport>/player-stats.json — each team's MaxPreps season player stats (SPEC §1.1k).
+ * The read API for data/<sport>/player-stats.json — each team's MaxPreps season player stats (DATA-SOURCES §1.1k).
  *
  * Built by `scripts/refresh/fetch-player-stats.ts`; see src/domain/players/player-stats-schema.ts for what a number means
  * (a tracked 0 is a real zero, an untracked stat is null). Validated once at module scope, so a bad file

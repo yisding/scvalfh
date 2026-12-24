@@ -31,7 +31,7 @@ export interface StatusGroup {
    */
   statusText: string;
   /**
-   * The rung's verbatim legend from config (`statusLegend`, SPEC §5.7 / §10.3): the place range
+   * The rung's verbatim legend from config (`statusLegend`, DESIGN §15.7): the place range
    * and what the rung leads to ("4th place — play-in Fri Oct 30 for the SCVAL 7th berth"), the
    * consequence the chip beside it cannot say.
    */

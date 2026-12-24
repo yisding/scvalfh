@@ -22,7 +22,7 @@ import ClubPrograms from '../ClubPrograms';
 import ClubSources from '../ClubSources';
 
 /**
- * /clubs/[slug] — "Who here plays for this club, and how do we know?" (DESIGN §17.1, SPEC §1.1j2). A club no tracked
+ * /clubs/[slug] — "Who here plays for this club, and how do we know?" (DESIGN §17.1, DATA-SOURCES §1.1j2). A club no tracked
  * player is tied to still gets its page, with an honest empty state (DESIGN §8): what the club is, what it runs and
  * where that was read are true whether or not a public page names a player here.
  *
@@ -35,7 +35,7 @@ import ClubSources from '../ClubSources';
  * spelling. A source's verbatim quote, an affiliation's basis and its confidence are not in the view
  * (src/site/shared/clubs/club-page.ts). The club record itself names no individual.
  *
- * The club's teams in the league (volleyball's build, DESIGN §17.7; docs/MULTI-SPORT.md, "One club page", item 6) come
+ * The club's teams in the league (volleyball's build, DESIGN §17.7, item 6) come
  * before its players, one section per season of the NCVA event files. When the club's players are grouped by team
  * (src/domain/clubs/club-team-groups.ts), a player whose listing cites a team's league roster is listed under that team,
  * and the players' section keeps the rest under "No team page". In every other build `clubLeagueView` is null.

@@ -53,7 +53,7 @@ export interface SportRatings {
 /**
  * How the sport scores, and the words for it: what a team scores (a goal, a point), whether a game may end
  * level, and the labels of the for / against / difference columns. The stored keys stay `gf`, `ga` and `gd`
- * in every sport (docs/MULTI-SPORT.md, "Goal vocabulary"); only what a reader sees changes.
+ * in every sport (docs/sports/one-build-per-sport.md); only what a reader sees changes.
  */
 export interface SportScoring {
   /** Whether a game may end level. false (basketball): overtime is played until one team leads, so a record is W-L. */
@@ -188,7 +188,7 @@ interface SportSeasonBase {
 }
 
 /**
- * One program's season, read from MaxPreps. Every id here is read from a live MaxPreps response (SPEC §1.1h, §5.2)
+ * One program's season, read from MaxPreps. Every id here is read from a live MaxPreps response (DATA-SOURCES §1.1h, §5.1)
  * and re-checked by scripts/season/discover-season.ts: the stored values are what MaxPreps serves, not derived.
  */
 export interface MaxprepsSportSeason extends SportSeasonBase {
@@ -199,7 +199,7 @@ export interface MaxprepsSportSeason extends SportSeasonBase {
   readonly label: string;
   readonly sportSeasonId: string;
   readonly allSeasonId: string;
-  /** MaxPreps' California hub for the program, under maxpreps.com: the bootstrap page (SPEC §1.1h). */
+  /** MaxPreps' California hub for the program, under maxpreps.com: the bootstrap page (DATA-SOURCES §1.1h). */
   readonly hubPath: string;
   /**
    * The ssid the hub's `__NEXT_DATA__` serves when it is not `sportSeasonId` (null when they agree). The

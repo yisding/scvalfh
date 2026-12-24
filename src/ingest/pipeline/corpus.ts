@@ -1,5 +1,5 @@
 /**
- * The offline corpus (SPEC §7.3): a directory with a Zod-validated `manifest.json` that maps every
+ * The offline corpus (DATA-SOURCES §5.5): a directory with a Zod-validated `manifest.json` that maps every
  * resource key (`resourcePath(key)`) to a captured file or to an HTTP status number, plus optional
  * VARIANT overlays — directories with their own partial manifest whose entries replace or add to
  * the corpus's (a `null` entry removes one) — and an optional `previous` snapshot file.

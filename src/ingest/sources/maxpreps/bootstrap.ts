@@ -9,7 +9,7 @@ import { BOOTSTRAP_URL } from '../../../catalog/sports/current-season';
 import { MaxPrepsError } from './error';
 
 /**
- * The bootstrap read of https://www.maxpreps.com/ca/field-hockey/ (SPEC §1.1h).
+ * The bootstrap read of https://www.maxpreps.com/ca/field-hockey/ (DATA-SOURCES §1.1h).
  * `.query.ssid` is [U]; `navBarProps.genderSportData.allSeasonId` is [V] and lives under
  * navBarProps, NOT layoutProps.
  */
@@ -53,7 +53,7 @@ export interface Bootstrap {
 
 /**
  * ⚠️ The tag carries `crossorigin="anonymous"` BETWEEN `id` and `type`, so a regex that assumes
- * `type=` follows `id=` immediately fails (SPEC §1.1h, verdicts 5/9/11).
+ * `type=` follows `id=` immediately fails (DATA-SOURCES §1.1h, verdicts 5/9/11).
  */
 export const NEXT_DATA_RE = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/;
 

@@ -12,7 +12,7 @@
 #      `pnpm assert:text-runs --vinext` on the Worker's prerender, together bounded by BUILD_TIMEOUT. SCVAL_BUILD_AT is
 #      the run's own start when the caller gives none (ci pins the repository's last update; the deploy builds at its
 #      own time).
-#   Not gated: the smoke and axe passes (README, "The NCVA league refresh", says where a failed deploy shows).
+#   Not gated: the smoke and axe passes (docs/operations/runbook.md, "The NCVA league refresh", says where a failed deploy shows).
 #
 #   scripts/refresh/ncva-gate.sh <failure-file>
 #

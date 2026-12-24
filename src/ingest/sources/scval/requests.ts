@@ -27,7 +27,7 @@ export const SCVAL_STANDINGS_INDEX = 'https://www.scval.com/standings/';
 
 /**
  * The 2025-26 end-of-season PDFs — the only source of prior-season data, because MaxPreps' league
- * URL year segment is cosmetic and always serves the CURRENT table (SPEC §1.1h gotcha).
+ * URL year segment is cosmetic and always serves the CURRENT table (DATA-SOURCES §1.1h gotcha).
  * Published once a year; `scripts/season/build-history.ts` turns them into data/field-hockey/history-2025-26.json.
  */
 export const SCVAL_HISTORY_PDFS = {
@@ -43,7 +43,7 @@ export interface StandingsPdfLink {
 /**
  * Poll https://www.scval.com/standings/ for the season's field hockey standings PDF (2026-27's by default: the
  * season object's years, src/catalog/sports/all-seasons.ts). There is none as
- * of 2026-09-29 (zero hrefs match 26-27), so the URL is discovered, never hardcoded (SPEC §1.3).
+ * of 2026-09-29 (zero hrefs match 26-27), so the URL is discovered, never hardcoded (DATA-SOURCES §1.3).
  * Filenames carry literal spaces and apostrophes and must be percent-encoded per segment.
  */
 export function findStandingsPdfLink(

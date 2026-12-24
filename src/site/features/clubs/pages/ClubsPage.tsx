@@ -36,7 +36,7 @@ export function clubsMetadata(): Metadata {
 }
 
 /**
- * /clubs — "Which clubs do players here play for?" (DESIGN §17.1, SPEC §1.1j2): the clubs of the build's clubs.json and,
+ * /clubs — "Which clubs do players here play for?" (DESIGN §17.1, DATA-SOURCES §1.1j2): the clubs of the build's clubs.json and,
  * for each, how many players on the tracked rosters a public page ties to it, current and earlier stated apart, and
  * from which schools. A 404 in the VAL's middle school build.
  *
@@ -50,7 +50,7 @@ export function clubsMetadata(): Metadata {
  * JavaScript every section renders, NorCal's first. Under the tabs, the region switch (`ScopeBar` with no league row and
  * no stamp, as on /leaders) and a link to /club-calendar (DESIGN §34).
  *
- * In volleyball's build (DESIGN §17.7; docs/MULTI-SPORT.md, "One club page", item 6) each club gains its teams in the
+ * In volleyball's build (DESIGN §17.7, item 6) each club gains its teams in the
  * NCVA league, and one line per event after the regions counts the league's clubs with no record here, which are not
  * listed.
  *

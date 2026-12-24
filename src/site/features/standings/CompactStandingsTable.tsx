@@ -17,7 +17,7 @@ import type { StandingsRowData } from './standings-table/types';
 import { ladderLineAfter, ladderRow } from './ladder-line';
 
 /**
- * The COMPACT table of the all-league `/standings` overview (SPEC §10.3; DESIGN §33 for the face):
+ * The COMPACT table of the all-league `/standings` overview (DESIGN §15.7, §33 for the face):
  * place, team (logo and short name, a link to the team page), W-L-T, Pts, and Last 5 where the table
  * itself is at least 24rem wide (`sx-col-wide`: a container query on `.sx-tablewrap`, so a table in a
  * narrow column drops it and one in a wide column shows it). Every team of the division, in the

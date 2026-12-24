@@ -2,7 +2,7 @@
 
 Each refresh is a GitHub workflow that reads a public source, tests what it wrote, and commits the files whose content
 changed. The commit is the deploy: Cloudflare Workers Builds rebuilds a site's Worker on a push that touches its
-`data/<sport>/` (scripts/bundler/build-watch-paths.ts; README, "Cloudflare Workers"). `ci` is apart from all of this: it
+`data/<sport>/` (`scripts/bundler/build-watch-paths.ts`; [deployment](../deployment.md)). `ci` is apart from all of this: it
 gates what a person changes, and never runs on a refresh's push.
 
 ## The table
@@ -54,7 +54,7 @@ minute, and GitHub starts a scheduled run 5 to 15 minutes late as it is.
 ## The sport refreshes
 
 `fetch-data` writes the snapshot; the other scripts write a file each. A league that cannot be read is frozen or degraded
-inside the snapshot, with its reasons on the site, and the run still commits (SPEC §7.5, §7.14). The job fails, and commits
+inside the snapshot, with its reasons on the site, and the run still commits (DATA-SOURCES §5.1). The job fails, and commits
 nothing, only when the run aborts: season ids changed, the assembled snapshot did not validate, or every source was down.
 
 **Nothing optional costs the day's scores.** The stats, the JV and freshman games, the rosters and the registry may each
@@ -73,8 +73,8 @@ the last day of a month needs the next month in an evening run's cron.
 
 **In season** field hockey ran at 5:00 and 14:00 UTC (10 PM, the evening's results, and 7 AM Pacific, what was entered
 overnight) and volleyball at 6:20 and 14:20 (a match can run five sets, so an hour later). Since 2026-11-21, with their
-seasons over, both have the Saturday run alone; a new season restores the two daily crons (README, "Rolling a build to a
-new season"). SPEC §5.2 allows one or two runs a day, never more. Soccer runs half an hour after field hockey's hours,
+seasons over, both have the Saturday run alone; a new season restores the two daily crons ([season rollover](../season-rollover.md)).
+One or two runs a day are allowed, never more (DATA-SOURCES §5.0). Soccer runs half an hour after field hockey's hours,
 basketball after soccer (a quad day's varsity game tips at 7:45 PM), the VAL an hour after soccer.
 
 **What differs.** Field hockey has the VNN school calendars and the issue per official schedule revised upstream, and

@@ -118,7 +118,7 @@ describe('league copy: never configured, never rendered', () => {
   });
 });
 
-describe('league copy: SoCal copy is honest (DESIGN-socal §2.4 copy rules)', () => {
+describe('league copy: SoCal copy is honest (DESIGN §24.3 copy rules)', () => {
   const strings = socal().flatMap((l) => renderedStrings(l).map((text) => [l.id, text] as const)).filter(([, t]) => t);
 
   it('never says "at-large" or "automatic qualifier" (non-CCS pages), nor "eliminated"', () => {

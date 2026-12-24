@@ -184,7 +184,7 @@ export interface RegionLeadersView {
   resultsThrough: string | null;
 }
 
-/** The finals that put NorCal and SoCal teams on one Elo scale (DESIGN-socal §2.3), counted at build time. */
+/** The finals that put NorCal and SoCal teams on one Elo scale (DESIGN §24.2), counted at build time. */
 export interface CrossRegionFinals {
   /** This season's finals the Elo fit counts between a NorCal and a SoCal team. */
   thisSeason: number;

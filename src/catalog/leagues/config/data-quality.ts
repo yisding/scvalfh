@@ -1,5 +1,5 @@
 /**
- * The data-quality lists (SPEC §2.2) that are about a team, a league or a school, not about one game: MaxPreps
+ * The data-quality lists (DATA-SOURCES §5.4) that are about a team, a league or a school, not about one game: MaxPreps
  * ghost teams to drop, si.com ids and MaxPreps leagues to ignore, and the schools search reports as not covered.
  * src/catalog/leagues/assert-leagues.ts assertLeagues() checks them against the config. What this site records of a single game (a row
  * that is no game, another day, another host, a result a better source has, a game no feed lists) is the fixture

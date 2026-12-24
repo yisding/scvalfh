@@ -1,14 +1,13 @@
 /**
  * How this build's sport settles a level game, for the client's use: the same facts as `Sport.scoring`, read from the
- * inlined SCVAL_SPORT so that a client bundle never loads a sport definition for one of them (docs/MULTI-SPORT.md,
- * "Guards"). tests/catalog/sports/sports.test.ts holds each to the sport's own.
+ * inlined SCVAL_SPORT so that a client bundle never loads a sport definition for one of them (docs/sports/one-build-per-sport.md, "Guards that must keep passing"). tests/catalog/sports/sports.test.ts holds each to the sport's own.
  */
 
 /**
  * Whether a game of this build's sport cannot end level (basketball: overtime is played until one team leads;
  * volleyball: a match is the best of five sets; `Sport.scoring.allowsTies` false). Read from the inlined SCVAL_SPORT (next.config.ts `env`, vite.config.ts
  * `define`), not from src/catalog/sports/current, so this leaf never loads a sport definition into a client bundle
- * (docs/MULTI-SPORT.md, "Guards"); tests/catalog/sports/sports.test.ts holds it to the sport's own `allowsTies`.
+ * (docs/sports/one-build-per-sport.md, "Guards that must keep passing"); tests/catalog/sports/sports.test.ts holds it to the sport's own `allowsTies`.
  */
 export const SPORT_HAS_NO_TIES = process.env.SCVAL_SPORT === 'basketball' || process.env.SCVAL_SPORT === 'volleyball';
 

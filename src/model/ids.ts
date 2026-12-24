@@ -23,7 +23,7 @@ export type ContestId = string;
 export type SectionId = 'ccs' | 'sfs' | 'ncs' | 'ns' | 'ss' | 'sds' | 'none';
 
 /**
- * The site's two halves, the NorCal/SoCal toggle (DESIGN-socal §2.1.1). A property of a SECTION
+ * The site's two halves, the NorCal/SoCal toggle (DESIGN §24.3). A property of a SECTION
  * (SectionConfig.region in src/catalog/leagues/config/sections.ts), so a league's or a team's region is always derived from its
  * section and never stored in the snapshot. Not the clubs' CLUB_REGIONS (src/domain/clubs/clubs-schema.ts) and not a
  * venue's `address.region` (a state code): those are separate concepts that happen to share the word.

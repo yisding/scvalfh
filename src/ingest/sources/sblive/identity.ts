@@ -143,7 +143,7 @@ function isIgnoredSbliveTeamId(id: string): boolean {
 }
 
 /**
- * Resolve one si.com side to a registry team, id first (SPEC §7.9, steps 0-6):
+ * Resolve one si.com side to a registry team, id first (DATA-SOURCES §5.2, steps 0-6):
  *   0. teamId ∈ DATA_QUALITY.sbliveIgnoredTeamIds                 → null, 'ignored-team'
  *   1. teamId === some Team.external.sbliveTeamId                 → that team, via 'team-id'
  *   2. schoolId === some Team.external.sbliveSchoolId             → that team, via 'school-id'

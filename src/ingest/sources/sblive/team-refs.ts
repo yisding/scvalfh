@@ -19,7 +19,7 @@ export interface SbliveTeamRef {
 /**
  * Harvest `{id, name, webPath}` from a league standings page. The RECORDS on that page are
  * deliberately ignored — only the web paths are usable, because SBLive's league buckets are wrong
- * (SPEC §1.2 caveat 1). This is how the si.com team slugs are recovered instead of guessed.
+ * (DATA-SOURCES §1.2 caveat 1). This is how the si.com team slugs are recovered instead of guessed.
  */
 export function parseStandingsTeamRefs(html: string, url = ''): SbliveTeamRef[] {
   const props = StandingsPropsSchema.parse(requireBlock(html, 'organizations/Standings', url));

@@ -30,7 +30,7 @@ export interface SiteHeaderProps {
   snapshotAt: string;
   /** The instant staleness is measured against (the build instant). Omit to never show stale. */
   now?: string;
-  /** `{ slug: league }` for every team, so the nav can follow the page's league (SPEC §8.3). */
+  /** `{ slug: league }` for every team, so the nav can follow the page's league (DESIGN §15.3). */
   slugLeague?: Readonly<Record<TeamSlug, LeagueId>>;
 }
 

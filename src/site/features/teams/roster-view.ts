@@ -1,5 +1,5 @@
 /**
- * The team page's roster section (SPEC §1.1j), derived from the team's varsity squad in src/store/players/rosters.ts.
+ * The team page's roster section (DATA-SOURCES §1.1j), derived from the team's varsity squad in src/store/players/rosters.ts.
  * Pure, so tests can assert it over built squads (tests/site/features/teams/roster-view.test.ts) and over the real files
  * (tests/refresh/team-pages.test.ts).
  *

@@ -1,5 +1,5 @@
 /**
- * The college commitments page (/commits) and the team roster's commitment line (SPEC §1.1j3,
+ * The college commitments page (/commits) and the team roster's commitment line (DATA-SOURCES §1.1j3,
  * DESIGN §21), derived from src/store/players/commits.ts. Pure, so tests/site/features/commits/commit-view.test.ts can assert it
  * over the real files; every word the page or a roster line prints about a commitment is chosen
  * here, in one module.

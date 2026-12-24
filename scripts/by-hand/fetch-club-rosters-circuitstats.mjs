@@ -2,7 +2,7 @@
 /**
  * Add the Nike EYBL and Under Armour Association (UAA) team rosters of the programs data/basketball/clubs.json has a record for
  * to data/basketball/club-rosters.json, from Circuit Stats, so the high school rosters can be compared with them as with The
- * Passport's (README, "Club rosters in the other sports").
+ * Passport's (docs/people/club-rosters.md, "Club rosters in the other sports").
  *
  *   pnpm fetch-club-rosters:basketball-circuitstats             update data/basketball/club-rosters.json
  *   pnpm fetch-club-rosters:basketball-circuitstats --dry-run   fetch and count, write nothing

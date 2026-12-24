@@ -26,7 +26,7 @@ import { streakString } from '../../words/form-words';
  *
  * The card carries the facts a link preview can usefully hold: the identity line (mascot · division
  * heading · league · city), the place in the team's table, league record, points, games counted,
- * goals, streak, the last result and the next game (SPEC §8.4). A team with no reported results says so instead of
+ * goals, streak, the last result and the next game. A team with no reported results says so instead of
  * showing `0-0-0` — a shared link is the most damaging place to get the never-0-0 rule wrong
  * (DESIGN §5.3). Both game lines come from `gameHeadline`, which is built on `describeGame`, so
  * this image cannot disagree with the page it belongs to.
@@ -78,7 +78,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const known = hasResults && standing ? standing : null;
   const record = known ? recordString(known.computed) : EM_DASH;
   // `<place> of <N> in <division heading or league short>`; a team with no results is never
-  // placed (SPEC §8.4). A shared place is a real tiebreak outcome, so it says so.
+  // placed. A shared place is a real tiebreak outcome, so it says so.
   const placeLine = known
     ? `${ordinal(known.computed.place)} ${placeScope(view.divisionSize, view.scopeLabel)}${
         known.tiebreak.shared ? ' (tied)' : ''

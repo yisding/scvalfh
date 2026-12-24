@@ -20,7 +20,7 @@ import type { StandingsColumn, StandingsRowData, StandingsTableProps } from './t
 
 /**
  * The league W-L-T, with a † after it when this team's record includes a score published from
- * si.com (SPEC §7.9). The † hangs: it is placed just past the record's last digit and takes no
+ * si.com (DATA-SOURCES §5.2). The † hangs: it is placed just past the record's last digit and takes no
  * width, so it sits in the cell's right padding and a marked record's digits right-align with
  * every other row's.
  */
@@ -45,7 +45,7 @@ export function LeagueRecord({ record, context }: { record: string; context: Sta
 
 /**
  * `6/12` games counted of the division's scheduled league games, or the bare count (`6`) in a league
- * with no fixed schedule (the Sunset, `scheduled` null: DESIGN-socal §2.1.7), which has no "of N".
+ * with no fixed schedule (the Sunset, `scheduled` null: DESIGN §24.5), which has no "of N".
  */
 export function gpText(context: StandingContext | undefined): string {
   if (!context) return EM_DASH;

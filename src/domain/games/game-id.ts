@@ -1,5 +1,5 @@
 /**
- * Game ids, and the game link (SPEC §13.3). Pure and client-safe: its one import is the slug leaf.
+ * Game ids, and the game link. Pure and client-safe: its one import is the slug leaf.
  *
  * A game's page is `/game/<slug>` (src/domain/games/game-slug.ts: `2026-10-06-santa-catalina-at-greenfield`); `gameHref` is
  * the one way to build that link. The contest id is the game's identity, not its URL: a MaxPreps contest id is a

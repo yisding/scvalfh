@@ -1,5 +1,5 @@
 /**
- * The team card's postseason copy (SPEC §10.5): one label, one sentence, a link and the honesty line for a
+ * The team card's postseason copy (DESIGN §15.8): one label, one sentence, a link and the honesty line for a
  * team's postseason, by its league's postseason kind. Read by the team view (src/site/features/teams/team-view.ts,
  * which wraps it in its pairing- and bracket-aware lines). Server-only: it reads the snapshot through src/store/season/games.
  */

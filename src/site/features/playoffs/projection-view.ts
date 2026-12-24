@@ -1,6 +1,6 @@
 /**
  * One division's CCS qualification table: who holds an automatic berth, the play-in place or an at-large place if the
- * season ended today, where the ladder line falls, and what a tie leaves unsettled (SPEC §6.1, §10.7).
+ * season ended today, where the ladder line falls, and what a tie leaves unsettled (DESIGN §3.8).
  *
  * Every CCS league qualifies by its own ladder, stated in config: SCVAL's first three per division plus a 4th-place
  * play-in, BVAL's Mt. Hamilton 1st-3rd plus a play-in at the Santa Teresa champion, PCAL's top two. There is no merged 1-16

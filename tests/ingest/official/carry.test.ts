@@ -23,7 +23,7 @@ const stamp = (
   pass,
 });
 
-describe('scval-pdf: SPEC §5.3 per-division carry-forward', () => {
+describe('scval-pdf: DATA-SOURCES §5.1 per-division carry-forward', () => {
   const fixture = (
     division: OfficialFixture['division'],
     dateKey: string,

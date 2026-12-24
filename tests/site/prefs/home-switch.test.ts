@@ -24,8 +24,7 @@ import { repoPath, resolveFile, runtimeImports, SITE_ROOTS, modulesUnder, mustEx
 import { textOf } from '../../support/html-text';
 
 /**
- * Each build's home as committed. Volleyball's entry is the one test line that changes with SPORT_HOME (README,
- * "Rolling a build to a new season").
+ * Each build's home as committed. Volleyball's entry is the one test line that changes with SPORT_HOME (docs/season-rollover.md).
  */
 const COMMITTED_HOME: Record<SportId, SportHome> = {
   'field-hockey': 'scores',

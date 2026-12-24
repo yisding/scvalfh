@@ -4,13 +4,13 @@ import { useSyncExternalStore } from 'react';
 
 /**
  * What the site keeps in this browser, and the whole storage layer for it (see /about#a11y). Nothing here is ever written
- * by following a URL (SPEC §8.2):
+ * by following a URL (DESIGN §15.3):
  *
  * - `scvalfh.theme`: the Light/Dark choice (theme-script.ts);
  * - `scvalfh.pinnedTeam`: the pinned team's slug (use-pinned-team.ts);
  * - `scvalfh.league`: the remembered league, an id or `'all'` (use-league.ts, prefs-script.ts), written by a home scope
  *   chip, a "Show <SHORT> here" button or pinning a team;
- * - `scvalfh.region`: `'norcal'` or `'socal'` (the same two modules; DESIGN-socal §2.4), written by the region switcher
+ * - `scvalfh.region`: `'norcal'` or `'socal'` (the same two modules; DESIGN §24.3), written by the region switcher
  *   and by remembering a league;
  * - followed teams (follow-list.ts), written by a Follow control: one list per live event in field hockey's build
  *   (`scvalfh.festivalTeams` and its siblings, src/site/features/tournaments/event/event-follow-script.ts) and

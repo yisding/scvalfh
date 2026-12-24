@@ -1,5 +1,5 @@
 /**
- * The snapshot-level invariants (SPEC §4.1 checkAgainstConfig): every id, count and cross-reference in a
+ * The snapshot-level invariants (checkAgainstConfig): every id, count and cross-reference in a
  * snapshot checked against the config and the team registry, each failure a named issue with a path.
  * SnapshotSchema is the shapes (src/domain/snapshot/snapshot-schema.ts) refined by these checks.
  */
@@ -38,7 +38,7 @@ function allowedStages(leagueId: string): ReadonlySet<TiebreakStage> {
   return out;
 }
 
-/** SPEC §4.1 checkAgainstConfig, items 1-10. */
+/** The snapshot against the configuration: the ten numbered checks below. */
 function checkAgainstConfig(s: z.infer<typeof SnapshotObject>, ctx: Ctx): void {
   // 1. teams = the registry, as sets AND in order; slug and abbr unique.
   const ids = s.teams.map((t) => t.id);

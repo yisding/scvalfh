@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Vercel's "Ignored Build Step" for the projects this repo deploys (README "Deploy notes"): the field hockey
+# Vercel's "Ignored Build Step" for the projects this repo deploys (docs/deployment.md): the field hockey
 # site, the girls soccer site (SCVAL_SPORT=soccer, soccer.ncfh.net), the boys basketball site
 # (SCVAL_SPORT=basketball), the girls volleyball site (SCVAL_SPORT=volleyball) and the VAL's middle school soccer
 # site (SCVAL_SPORT=val-soccer). Every push to main reaches every project; this skips a build whose changes since

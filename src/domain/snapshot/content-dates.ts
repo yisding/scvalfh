@@ -61,7 +61,7 @@ function withoutUrls(game: Game): Game {
 }
 
 /**
- * `games` with `provenance.contentChangedAt` set against the previous snapshot (SPEC §7.4 step 13):
+ * `games` with `provenance.contentChangedAt` set against the previous snapshot (step 13):
  * a game whose content (UNSEEN aside) equals the previous copy of the same contest keeps that copy's
  * stamp, or none if it had none (the field's first run: nothing says when it last changed, so
  * gameContentStamp falls back to MaxPreps' stamp); a game that differs, or that the previous

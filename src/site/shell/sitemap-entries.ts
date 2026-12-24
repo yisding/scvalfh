@@ -28,7 +28,7 @@ import {
 import { nationalClubEntries, tournamentEntries } from './sitemap/tournament-entries';
 
 /**
- * /sitemap.xml — every route family (SPEC §8.1).
+ * /sitemap.xml — every route family (DESIGN §15.2).
  *
  * `lastModified` is never `Date.now()`, so a rebuild with unchanged data does not churn every entry's date, and it is as
  * close to when THAT page's content changed as the data can say, because Google trusts `lastmod` only from a sitemap

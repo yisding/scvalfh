@@ -305,7 +305,7 @@ The followed teams' page: a hidden card for each of the 422 teams, 46,052 B at l
 A team's season page: 0.3 × since 2026-12-14 (it was 0.2 ×), by the rule: the largest, academy-volleyball's 2025-26
 g17acdvp1nc, 28,432 B on the Worker (26.0 KB on Next), over the old 24,089 B line.
 
-The club pages with the club's league teams (DESIGN §17.7; docs/MULTI-SPORT.md, item 6), volleyball's build only: the
+The club pages with the club's league teams (DESIGN §17.7), volleyball's build only: the
 other builds' /clubs pages have no line (DESIGN §17.6). Each line is a multiple of `schedule`, as the league pages'
 are, set on 2026-12-12 by §24.6's rule (measured × 1.12 / baseline, rounded up to one decimal) at level 9 on the
 archived 2026 Power League and main's clubs.json of 805 memberships: /clubs 20,695 B with the teams (0.17 → 0.2 ×);
@@ -351,7 +351,7 @@ moved the Next lines' allowance.
 
 Newest first. The older notes that say a cut "is not done yet" mean the one of 2026-12-15.
 
-Every line moved down on 2026-12-15 (README, "What the Worker ships"): the build now puts a stub in place of next/og
+Every line moved down on 2026-12-15 ([deployment](../deployment.md#what-the-worker-ships)): the build now puts a stub in place of next/og
 once the prerender has drawn every image (scripts/bundler/worker-prerender-only.ts, about 950 KB of gzip in every
 Worker), and folds `bySport` so each Worker holds its own sport's registry and league configs, not all five
 (scripts/bundler/fold-by-sport.ts; the "not done yet" notes below are that). `pnpm build:cloudflare` at
@@ -363,7 +363,7 @@ below: field hockey + 1000 KB (87.9 % used), soccer + 800 KB (90.8 %), basketbal
 carry and this cut. The older lines follow.
 
 baseline + 2500 KB for volleyball since 2026-12-13 (it was + 1700 KB). The build took in the rest of the CCS and the
-AAA (160 teams, from 60; README, "The rest of the CCS and the AAA in the volleyball build"), and every bundled data
+AAA (160 teams, from 60; [coverage](../coverage.md)), and every bundled data
 file grew with the registry, none out of proportion. gzip -9, before (origin/main) and after: snapshot.json 249,166 →
 474,441, player-stats.json 264,060 → 469,641, claims.json 203,346 → 394,457, team-rosters.json 155,711 → 324,074,
 rosters.json 123,365 → 267,026, jv.json 118,996 → 233,403, jv-rosters.json 60,799 → 135,096, prior-season.json 22,970
@@ -372,7 +372,7 @@ rosters.json 123,365 → 267,026, jv.json 118,996 → 233,403, jv-rosters.json 6
 rounded to 100 KB, the rule of every move below: baseline + 2500 KB = 3,985,651 B (92 % used). Keeping each sport's
 Worker to its own data and configs would take growth like this back out; it is not done yet.
 
-The volleyball build's own line (2026-12-12; docs/MULTI-SPORT.md, "Ready to build", item 3): baseline + 1700 KB,
+The volleyball build's own line (2026-12-12): baseline + 1700 KB,
 checked by the volleyball job in ci after its `build:cloudflare`. Measured on this tree at
 SCVAL_BUILD_AT=2026-12-12T12:00:00Z: 2,859,357 B over 347 files (13,263,472 B raw; 2,858,328 B before the registry's
 per-slot ages). The allowance is the measured bytes plus about 10 %, rounded to 100 KB, the rule of every move below:
@@ -424,7 +424,7 @@ only field hockey's and volleyball's), each by the same rule (the measured bytes
 over the baseline's 1,392.2 KB), measured that day: soccer 2,951.6 KB → + 1900 KB (89.6 % used), basketball 3,271.9 KB
 → + 2300 KB (88.6 %), the VAL's 1,972.1 KB → + 800 KB (90.0 %).
 
-What the Worker loads before it can answer anything (README, "Start-up"). Cloudflare refuses an upload that takes more
+What the Worker loads before it can answer anything ([deployment](../deployment.md#start-up)). Cloudflare refuses an upload that takes more
 than a second of CPU to start. At 9.6 MB, most of it the season's data, soccer's took over half a second on a test
 machine, and its deploys were failing now and then (2026-12-22). A module that brings the data back in goes behind an
 `import()`, as app/layout.tsx does.

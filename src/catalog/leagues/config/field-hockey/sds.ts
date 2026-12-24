@@ -1,5 +1,5 @@
 /**
- * What the three San Diego Section leagues share (city.ts, north-county.ts, metro.ts; DESIGN-socal §2.1):
+ * What the three San Diego Section leagues share (city.ts, north-county.ts, metro.ts; docs/LEAGUE-RULES.md, "The San Diego Section"):
  * one official note and set of links, one rules block, the Section playoffs as each league's postseason,
  * and the same phases, key dates and last league date.
  */
@@ -11,7 +11,7 @@ import {
 } from '../sections';
 import type { DivisionConfig, LeagueConfig, LeagueRules, PhaseStep, PostseasonConfig } from '../shape';
 
-/** Every San Diego division's official note (DESIGN-socal §2.1.6, verbatim). */
+/** Every San Diego division's official note (verbatim). */
 const SDS_OFFICIAL_NOTE =
   'We found no schedule or standings published by a San Diego Section league. Members come from the Section’s 2026-27 League Alignment, and this site counts every game between two members of the division as a league game whether or not MaxPreps marks it as one.';
 

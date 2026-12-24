@@ -1,6 +1,5 @@
 /**
- * Every data/ JSON file the code imports has a `<name>.d.json.ts` sidecar beside it (README,
- * "Typecheck memory").
+ * Every data/ JSON file the code imports has a `<name>.d.json.ts` sidecar beside it (docs/development.md, "Data files").
  *
  * With `allowArbitraryExtensions` on, tsc resolves `import x from '…/snapshot.json'` to
  * `snapshot.d.json.ts` and never reads the JSON, so the import is typed `unknown` (the loaders

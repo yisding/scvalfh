@@ -39,7 +39,7 @@ interface RecruitingWords {
 
 /**
  * The words that differ by sport: where the research looked and how a place backs a match. Field hockey's
- * were written with its 2026-10 sweeps (README, "Clubs"); volleyball's with the 2026-11-13 and 2026-11-14 rounds
+ * were written with its 2026-10 sweeps (docs/people/clubs.md); volleyball's with the 2026-11-13 and 2026-11-14 rounds
  * (data/volleyball/clubs.json's notes); girls soccer's and boys basketball's with the round of 2026-11-21
  * (data/soccer/clubs.json's and data/basketball/clubs.json's notes).
  */
@@ -72,7 +72,7 @@ const WORDS = bySport<RecruitingWords>({
     profilePlace: 'a hometown in the school’s own area',
     clubKind: null,
     // The WCAL and the WBAL joined the build on 2026-11-14, after the 2026-11-13 research; the round of 2026-11-14
-    // searched their nineteen schools the same way (README, "Girls volleyball: recruiting"), so no school is unsearched.
+    // searched their nineteen schools the same way (docs/research/volleyball.md), so no school is unsearched.
     unsearched: null,
     claimedPage: null,
   },

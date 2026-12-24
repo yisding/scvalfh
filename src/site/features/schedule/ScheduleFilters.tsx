@@ -25,7 +25,7 @@ import { applyFilters } from './filter-dom';
  * (`#2026-09-24`) have it. Active filters echo back as removable chips and the live count is announced, so a filtered
  * list never looks like the whole season.
  *
- * Being a client module it imports nothing that reaches the registry or the league config (SPEC §0.4): the page hands it
+ * Being a client module it imports nothing that reaches the registry or the league config (tests/architecture/client-boundary.test.ts): the page hands it
  * the league's divisions (`[]`, so no division `<select>`, for a single-division league) and teams as plain data.
  */
 export interface ScheduleFiltersProps {

@@ -808,7 +808,7 @@ describe('the EAL’s own config strings pass all five rules', () => {
   });
 });
 
-// ---------------------------------------------------------------- the SoCal leagues (DESIGN-socal §2.4)
+// ---------------------------------------------------------------- the SoCal leagues (DESIGN §24.3)
 
 describe('sunsetLeagueClaims / SUNSET_LEAGUE_CLAIM: "Sunset League" only beside "all-sports"', () => {
   it.each([

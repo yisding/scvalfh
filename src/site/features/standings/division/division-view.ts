@@ -1,6 +1,6 @@
 import type { DivisionConfig, LeagueConfig } from '../../../../catalog/leagues/config/shape';
 /**
- * One division's full table on /standings/<league> (SPEC §10.3): its rows, the words around them and its notes.
+ * One division's full table on /standings/<league> (DESIGN §15.7): its rows, the words around them and its notes.
  *
  * Pure: records come in (standings, teams, cross-check rows, per-row context, missing results) and strings and arrays go
  * out, so a test can run it over any snapshot. League facts (headings, ladders, citations, official sources, the

@@ -1,7 +1,7 @@
 /**
  * The read API for data/commitments.json — which players on this build's varsity rosters a public page says have
  * committed to play a sport in college (their own sport or any other), and those colleges with the team in each
- * sport a player here committed to (SPEC §1.1j3, DESIGN §21).
+ * sport a player here committed to (DATA-SOURCES §1.1j3, DESIGN §21).
  *
  * The file is research, written by hand and checked twice; no script rebuilds it (see src/domain/players/commits-schema.ts),
  * and `pnpm build-players` only keeps it keyed.

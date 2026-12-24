@@ -7,7 +7,7 @@ import { differencesByTeam, pairSwaps } from './division/table-differences';
 import type { StandingsRowData } from './standings-table/types';
 
 /**
- * A division's notes (DESIGN §9, §8, §33; SPEC §10.3): a plain list under the table that holds every
+ * A division's notes (DESIGN §9, §8, §33, §15.7): a plain list under the table that holds every
  * fact specific to THIS division, always visible, and nothing when there is nothing to say.
  *
  *  1. The table's own notes: shared places, the team with no results, any `standing.mismatch`.
@@ -125,7 +125,7 @@ export function StandingsNotes({
               </ul>
             </li>
           ) : null}
-          {/* Agreement comes ONLY from the view's comparison (SPEC §10.3): an empty mismatch list
+          {/* Agreement comes ONLY from the view's comparison (DESIGN §15.7): an empty mismatch list
               is not agreement where MaxPreps leaves a team out or is informational only. */}
           {comparison.agreement ? <li>{comparison.agreement}</li> : null}
           {comparison.knownCause ? <li>{comparison.knownCause}</li> : null}

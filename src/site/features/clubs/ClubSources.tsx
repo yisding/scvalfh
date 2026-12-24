@@ -9,7 +9,7 @@ import type { ClubHostLink, ClubPageView } from '../../shared/clubs/club-page';
  * the last line links.
  *
  * The roster pages are why the players section can stay narrow: a club's own roster names many more
- * players than the tracked varsity rows, and those are linked, never copied (SPEC §1.1j2, the
+ * players than the tracked varsity rows, and those are linked, never copied (DATA-SOURCES §1.1j2, the
  * privacy posture). A club with no public roster page says that instead, which is what the data
  * can back; it does not claim the club has more players than the page lists.
  *

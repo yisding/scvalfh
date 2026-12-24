@@ -3,7 +3,7 @@
  *  - outside the Central Coast Section, no CCS concept inside `<main>` (the footer is outside it), but for the one link to
  *    the CCS playoffs;
  *  - with no bracket of its own, no seed word: its seeding is quoted or described, never applied, or it has no playoffs;
- *  - where the table's order is this site's own, never "rules require" (DESIGN-socal §2.1.7): no document says so.
+ *  - where the table's order is this site's own, never "rules require" (DESIGN §24.5): no document says so.
  */
 import {
   ALL_DIVISIONS,

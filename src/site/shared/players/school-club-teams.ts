@@ -1,5 +1,5 @@
 /**
- * The club team a school's roster row links (docs/MULTI-SPORT.md, "Club volleyball on the volleyball build", "Players
+ * The club team a school's roster row links (docs/design/club-season-plan.md, "Players
  * between school and club" and "Ready to build", item 7; DESIGN §17.4): for one tie of a player to a club, the teams of
  * the build's NCVA event files the tie's league rosters cite, each as the link a roster row's club line prints.
  *

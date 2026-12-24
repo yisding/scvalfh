@@ -1,4 +1,4 @@
-/** The Sunset (Southern Section): its LeagueConfig (SPEC §2.2), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/** The Sunset (Southern Section): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
 
 import { SITE_POINTS_CITATIONS, SS_BLUE_BOOK_FH_URL, SS_FIELD_HOCKEY_URL } from '../sections';
 import type { LeagueConfig } from '../shape';
@@ -11,7 +11,7 @@ function nonLeague(a: string, b: string, leagueDate: string): string {
 export const SUNSET: LeagueConfig = {
   // A field-hockey-only grouping, NOT the all-sports Sunset League (Orange County: Huntington Beach, Edison,
   // Fountain Valley, Marina, Los Alamitos, Newport Harbor, Corona del Mar [U]): hence the name, which the copy
-  // rules keep apart from "Sunset League" (DESIGN-socal §2.4). Membership [V]: eight of the ten schools of
+  // rules keep apart from "Sunset League" (DESIGN §24.3). Membership [V]: eight of the ten schools of
   // MaxPreps' 2024-25 (c538c7d2-…) and 2025-26 (1ab67ce6-…) Sunset tables; no Sunset site, bylaws, schedule or
   // standings document was found [U: not found] (research-cifss.md §2). The other two, Bonita and Chaminade,
   // are listed with the LA independents (owner decision, 2026-10-06; DESIGN §24.10): MaxPreps and si.com file

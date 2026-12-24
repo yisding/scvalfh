@@ -1,5 +1,5 @@
 /**
- * The team finder (src/site/shared/search/TeamFinder.tsx, SPEC §9.3): its initial markup in both modes
+ * The team finder (src/site/shared/search/TeamFinder.tsx, DESIGN §15.1): its initial markup in both modes
  * (react-dom/server), its wiring to src/catalog/teams/team-search.ts, the pin-mode buttons' accessible names for all
  * 102 teams, and unique `useId` ids when a page renders two finders.
  */
@@ -169,7 +169,7 @@ describe('pin-mode result buttons', () => {
         divisionHeading: entry.divisionLabel,
         leagueShort: entry.leagueShort,
       });
-      // A SoCal result's visible line names its section too (DESIGN-socal §2.4), so its name does.
+      // A SoCal result's visible line names its section too (DESIGN §24.3), so its name does.
       const section = resultDetail(entry).slice(pinResultDetail(entry).length);
       expect(name, entry.slug).toBe(`${label}${section}`);
       expect(name.startsWith('Pin '), entry.slug).toBe(true);

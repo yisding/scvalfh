@@ -11,7 +11,7 @@ import { DayMatchList } from '../league/DayParts';
 import { LeagueHead } from '../league/LeagueParts';
 
 /**
- * /club-season/<season>/day/<date> — one Pacific day of play (DESIGN §41.7; docs/MULTI-SPORT.md, "Ready to build", item
+ * /club-season/<season>/day/<date> — one Pacific day of play (DESIGN §41.7; docs/design/club-season-plan.md, item
  * 5b): the matches of the local clubs' teams, by event, age group and site, in the order played. One page covers every
  * event of the season played that day. It says plainly that it lists the teams that have a page on this site and links
  * the age groups' pages, which hold every match; each team links to its page and each match's round and pool to the

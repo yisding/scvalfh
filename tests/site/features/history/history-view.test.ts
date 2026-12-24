@@ -187,7 +187,7 @@ describe('AwardsBlock', () => {
   });
 });
 
-describe('/history/2025-26 by region (app/history/[season]/page.tsx, DESIGN-socal §2.4)', () => {
+describe('/history/2025-26 by region (app/history/[season]/page.tsx, DESIGN §24.3)', () => {
   it('scopes each league section and pill by region, and names the Section as the SoCal documents’ publisher', async () => {
     const { default: HistoryPage } = await import('../../../../app/history/[season]/page');
     const html = renderToStaticMarkup(createElement(HistoryPage));

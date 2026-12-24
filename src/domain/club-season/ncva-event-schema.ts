@@ -1,7 +1,7 @@
 /**
  * The Zod contract for an NCVA event file, `data/volleyball/ncva-<key>-<season>.json` (src/domain/club-season/ncva-events.ts): one
  * event of one season as TM2Sign publishes it (DATA-SOURCES §1.18), written by scripts/refresh/fetch-ncva.ts and read at
- * build time by src/store/club-season/ncva.ts. The plan is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
+ * build time by src/store/club-season/ncva.ts. The plan is docs/design/club-season-plan.md.
  *
  * What it holds. The event (TM2Sign's id, name, days and public flag as read; the read's time is `fetchedAt`), the
  * kept age groups (the registry's `ages`: the 13s to 18s for the archived 2026 Power League, "18 Championship",
@@ -225,7 +225,7 @@ export const NcvaMatchSchema = z.strictObject({
   split: z.boolean().default(false),
   tiebreaker: z.boolean().default(false),
   /**
-   * The team row that works (officiates) the match, as read: kept, shown by no page (MULTI-SPORT, "Decided"). The one
+   * The team row that works (officiates) the match, as read: kept, shown by no page (docs/design/club-season-plan.md). The one
    * id the schema does not hold to a team of the file: a team of an age group the file does not keep can work a
    * match (2136: a 13s team works one 14s match, outside a file of the 14s to 18s).
    */

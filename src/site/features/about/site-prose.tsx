@@ -11,9 +11,9 @@ import { SOURCE_LINKS } from '../../../catalog/sports/current-season';
 import { CLUB_SEASON_BODIES, SITE_SCOPE_NOTE } from '../../metadata/site';
 
 /**
- * The three paragraphs that used to fill the footer (DESIGN §33; SPEC §6), kept word for word and
+ * The three paragraphs that used to fill the footer (DESIGN §33; docs/legal.md), kept word for word and
  * link for link so /about can carry them: where the data and each league's rules come from
- * (`SourcesProse`), exactly what is covered (`ScopeProse`, SPEC §11) and the not-affiliated line
+ * (`SourcesProse`), exactly what is covered (`ScopeProse`, DESIGN §15.8) and the not-affiliated line
  * (`DisclaimerProse`). The footer itself now says the short version on every page.
  *
  * The league and section lists are built from src/catalog/leagues/leagues.ts in config order, so they read exactly
@@ -22,7 +22,7 @@ import { CLUB_SEASON_BODIES, SITE_SCOPE_NOTE } from '../../metadata/site';
  * takes its rules from its section's guidelines, so it is named in the second clause, linked to its
  * `officialUrl`, not credited with alignment. A league whose table this site orders by its own
  * 3-1-0 points (`rules.orderScope === 'site'`: the Sunset and the three San Diego leagues,
- * DESIGN-socal §2.1.7) publishes no rules at all, so it is not credited with rules either: per
+ * DESIGN §24.5) publishes no rules at all, so it is not credited with rules either: per
  * section, "Sunset: we found no published league rules; Southern Section rules from the CIF
  * Southern Section" (what we found, not a claim that none exist: review 2026-10-06), the section
  * linked to the document its rules are in (SectionConfig.rulesSource). The not-affiliated line names

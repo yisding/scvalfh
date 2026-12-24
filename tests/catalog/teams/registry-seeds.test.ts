@@ -4,11 +4,11 @@
  * its five independents, and the San Diego Section's City, North County and Metro conferences). The
  * SS seed file holds the Sunset eight and then the five independents; TEAMS (LEAGUES order) puts the
  * independents last, after the San Diego Section's 40. Every transcribed field
- * must equal the seed JSON (SPEC §3.1), except the documented differences:
+ * must equal the seed JSON, except the documented differences:
  *   - `section` is derived from the league (ccs for scval/bval/pcal, ncs for mcal, ns for eal, ss for
  *     sunset and independents, sds for city/north-county/metro);
  *   - `sbliveSchoolId` is the school's, from src/catalog/schools/table. The CCS seed predates that field, so for the
- *     CCS schools it is SPEC §3.2's (ten, observed on si.com logo URLs) or the id another sport's registry
+ *     CCS schools it is one read off a si.com logo URL (ten, CCS_SCHOOL_IDS) or the id another sport's registry
  *     recorded for the same school (24, since the school table of 2026-12-06);
  *   - the seed's `officialCodes` live in LeagueConfig.officialCodes, never on a team;
  *   - the seed's `verified` / `notes` provenance blocks are not copied.
@@ -74,7 +74,7 @@ const REGISTRY_JSON = [
   ...SS_JSON.filter((s) => s.league === 'independents'),
 ];
 
-/** SPEC §3.2: si.com school ids for CCS schools, not in the CCS seed. */
+/** si.com school ids for CCS schools, read off its logo URLs: they are not in the CCS seed. */
 const CCS_SCHOOL_IDS: Readonly<Record<string, string>> = {
   'los-altos': '12174',
   'valley-christian': '319',
@@ -163,7 +163,7 @@ describe('registry seeds: src/catalog/teams/registry/* equals tests/fixtures/see
     expect([...CITY_SEEDS, ...NORTH_COUNTY_SEEDS, ...METRO_SEEDS].every((s) => s.section === 'sds')).toBe(true);
   });
 
-  it("carries the school's sbliveSchoolId: the seed file's, SPEC §3.2's for ten CCS schools, else the school table's", () => {
+  it("carries the school's sbliveSchoolId: the seed file's, the one si.com's logo URL gave for ten CCS schools, else the school table's", () => {
     const fromTableAlone: string[] = [];
     for (const json of ALL_JSON) {
       const seed = SEEDS.find((s) => s.slug === json.slug)!;

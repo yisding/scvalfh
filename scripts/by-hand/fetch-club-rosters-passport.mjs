@@ -2,7 +2,7 @@
 /**
  * Keep a copy of the public club basketball team rosters of the Northern California boys events on The Passport,
  * so the high school basketball rosters can be compared with them (`pnpm compare-club-rosters:basketball`;
- * README, "Boys basketball: club rosters").
+ * docs/people/club-rosters.md).
  *
  * The Passport (Open Gym Premier's platform; `sportspassports.com` redirects there) runs the events of Grassroots
  * 365 (G365), adidas 3SSB, The Stage, the Breakthrough Circuit, Strictly Hoops and For the Love of the Game. Its

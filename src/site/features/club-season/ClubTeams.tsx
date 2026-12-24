@@ -6,7 +6,7 @@ import { plural } from '../../../core/words';
 import type { ClubLeagueSeason } from './club-league-view';
 
 /**
- * A club page's teams in one season of the NCVA league (DESIGN §17.7; docs/MULTI-SPORT.md, "One club page", item
+ * A club page's teams in one season of the NCVA league (DESIGN §17.7, item
  * 6): one section per season the build's event files hold, each team once, newest first, headed by the season ("2025-26 teams": a team
  * is last season's until this season's file holds it), with the event and the read's stamp under it, then one strip per
  * age group, oldest first, linking the age group's standings. Each team is an entry in the roster's grid card (the

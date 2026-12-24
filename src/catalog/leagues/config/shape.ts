@@ -1,5 +1,5 @@
 /**
- * The league config's shape (SPEC §2.1): the types every region, section, league and division entry in
+ * The league config's shape: the types every region, section, league and division entry in
  * src/catalog/leagues/config/ satisfies. Types only, but for SHOOTOUT_INFERENCES, the one value a type here is read
  * from (ShootoutInference); assertLeagues() in src/catalog/leagues/assert-leagues.ts checks every section's shootout against it.
  */
@@ -20,7 +20,7 @@ import type { PlayoffStatus, TiebreakStage } from '../../../model/standings';
 import type { SeasonPhase } from '../../../model/season';
 
 /**
- * One half of the site's NorCal/SoCal toggle (DESIGN-socal §2.1.1, §2.4). A region is a set of sections;
+ * One half of the site's NorCal/SoCal toggle (DESIGN §24.3). A region is a set of sections;
  * a league's region is its section's, and nothing stores it (the snapshot derives it from config). The
  * ids are reserved route segments (RESERVED_SEGMENTS) and never a section, league or division id, so a
  * `#socal` anchor or a `data-region-scope="socal"` value can never be read as a league.
@@ -65,7 +65,7 @@ export interface SectionConfig {
    * those three by their initials.
    */
   briefLabel: string;
-  /** The NorCal/SoCal half of the site this section's leagues sit in (DESIGN-socal §2.1.1). */
+  /** The NorCal/SoCal half of the site this section's leagues sit in (DESIGN §24.3). */
   region: RegionId;
   /** MaxPreps' id of the section; null for a section MaxPreps does not know ('none', the VAL's place). */
   maxprepsSectionId: string | null;
@@ -282,7 +282,7 @@ export interface LeagueRules {
    * points only to decide the champion and this site extends the same points to the table (EAL); 'site' = no
    * league document orders the table or awards points at all (the Sunset and the three San Diego leagues),
    * so this site orders it by its own 3-1-0 points and every reader says so — never "as {league} rules
-   * require" (DESIGN-socal §2.1.7).
+   * require" (DESIGN §24.5).
    */
   orderScope: 'table' | 'title' | 'site';
   /**
@@ -682,7 +682,7 @@ export interface DataQualityConfig {
 }
 
 /**
- * The CCS section block (SPEC §2.1). The snapshot's `playoffs.keyDates` / `playoffs.format` copies
+ * The CCS section block. The snapshot's `playoffs.keyDates` / `playoffs.format` copies
  * (src/model/postseason.ts CcsPlayoffs) reuse these types, so config and snapshot cannot drift.
  */
 export interface CcsConfig {

@@ -10,7 +10,7 @@ import { officialScheduleLabel } from '../standings/rule-words';
 
 /**
  * Fixtures a league's official schedule publishes and no source has a contest for
- * (`snapshot.officialFixtures`, SPEC §7.8): `Scheduled by <SHORT>, not reported`.
+ * (`snapshot.officialFixtures`, DATA-SOURCES §3.1): `Scheduled by <SHORT>, not reported`.
  *
  * Rendered as data, never hard-coded, one block per league; the sentence says exactly what is true:
  * the league scheduled it, no result was published (MaxPreps has no contest, and si.com's score —

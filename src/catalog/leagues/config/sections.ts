@@ -1,9 +1,8 @@
 /**
- * The regions and sections (SPEC §2.2; DESIGN-socal §2.1): REGIONS, the sections' official documents, the
+ * The regions and sections (DESIGN §24): REGIONS, the sections' official documents, the
  * Tournament of Champions, SECTIONS, the citations every 'site' league shares and the CCS section block.
  * Each league has a file of its own beside this one (named as its seeds in src/catalog/teams/registry/);
- * src/catalog/leagues/table.ts assembles them, and src/catalog/leagues/leagues.ts asserts the whole config at import
- * (SPEC §2.4).
+ * src/catalog/leagues/table.ts assembles them, and src/catalog/leagues/leagues.ts asserts the whole config at import.
  */
 
 import { CCS_BRACKET_URL } from '../../sports/current-season';
@@ -247,7 +246,7 @@ export const SECTIONS: readonly SectionConfig[] = bySport<readonly SectionConfig
   'val-soccer': VAL_SOCCER_SECTIONS,
 });
 
-// ---------- Southern California (DESIGN-socal §2.1; research-cifss.md, research-cifsds.md) ----------
+// ---------- Southern California (DESIGN §24; research-cifss.md, research-cifsds.md) ----------
 //
 // No SoCal league publishes a schedule, standings or a points rule, so all four are 'site' leagues: the
 // table is this site's 3-1-0 points, and every string in their configs says so instead of citing a league rule.
@@ -285,7 +284,6 @@ const FIELD_HOCKEY_CCS: CcsConfig = {
     allocation: 'CCS Field Hockey Bylaws 2026-27 §4a (BVAL 4, PCAL 2, SCVAL 7, 3 at-large)',
     change: 'CCS Field Hockey Committee report 2025-11-20 §IV (PCAL reduced from 3 automatic berths to 2)',
   },
-  // SPEC §10.7 item 8, verbatim.
   laterDivisions: null,
   roundDaysNote: null,
   atLargeParagraph:

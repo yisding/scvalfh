@@ -1,6 +1,6 @@
 /**
  * The two-region leaders card (src/site/features/standings/og-region-card.tsx), shared by the root OG card and
- * the /standings card (DESIGN-socal §2.4; design-review UI §7): nine league rows in two region columns
+ * the /standings card (DESIGN §24.3; design-review UI §7): nine league rows in two region columns
  * must fit 1200×630 even when every division's leader line is at its longest.
  *
  * The fit is MEASURED, not estimated: each card is rendered by the same `ImageResponse` the routes use

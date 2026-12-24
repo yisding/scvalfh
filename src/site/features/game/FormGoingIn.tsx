@@ -19,7 +19,7 @@ import type { GameSideModel } from './game-sides';
  * instead of an empty row of boxes (FormStrip).
  *
  * An opponent outside the teams this site follows has no record here at all (DESIGN §8), so its
- * row says so in words (SPEC §10.6), beside the same ghost square its game rows use. A member
+ * row says so in words, beside the same ghost square its game rows use. A member
  * side's name links its team page.
  */
 export interface FormGoingInProps {

@@ -1,5 +1,5 @@
 /**
- * Transports and the corpus (SPEC §7.3): the manifest schema and variant overlays, FixtureTransport
+ * Transports and the corpus (DATA-SOURCES §5.5): the manifest schema and variant overlays, FixtureTransport
  * (files, HTTP-status entries, missing keys, hash bodies), RecordingTransport into a temp dir and
  * its replay, LiveTransport over injected clients (never the network), and MeteredTransport.
  */
@@ -165,7 +165,7 @@ describe('the live resource map', () => {
   it('the live MaxPreps sweep is the bootstrap page, a meta and a table for each division that has one, and every team’s schedule', () => {
     const maxpreps = everyKey().filter((k) => k.kind.startsWith('maxpreps-'));
     const count = (kind: ResourceKey['kind']) => maxpreps.filter((k) => k.kind === kind).length;
-    // Some divisions have no MaxPreps table: the San Diego Valley (DESIGN-socal §2.1.7) and the LA independents, a
+    // Some divisions have no MaxPreps table: the San Diego Valley (DESIGN §24.5) and the LA independents, a
     // group with no league at all (DESIGN §24.9).
     const withTable = ALL_DIVISIONS.filter((d) => d.maxprepsLeagueId !== null);
     expect(withTable.length).toBeLessThan(ALL_DIVISIONS.length);

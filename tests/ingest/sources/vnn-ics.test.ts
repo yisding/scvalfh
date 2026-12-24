@@ -1,5 +1,5 @@
 /**
- * src/ingest/sources/vnn-ics.ts — the VNN / PlayOn "Mascot Media Bolt" school calendars (SPEC §1.5).
+ * src/ingest/sources/vnn-ics.ts — the VNN / PlayOn "Mascot Media Bolt" school calendars (DATA-SOURCES §1.5).
  *
  * `tests/fixtures/vnn/palo-alto-excerpt.ics` is a trimmed excerpt of the REAL Palo Alto feed
  * (siteId 2635290): four Varsity and two JV field-hockey VEVENTs plus the real VCALENDAR header.

@@ -1,5 +1,5 @@
 /**
- * The live resource table (SPEC §7.3): for every ResourceKey kind, its upstream URL, which request
+ * The live resource table (DATA-SOURCES §5.0): for every ResourceKey kind, its upstream URL, which request
  * budget it counts against, its recorded file extension, whether its body is a hash, and how
  * LiveTransport fetches it. src/ingest/pipeline/transport.ts reads every per-kind fact from here, so a new
  * kind is one entry below (plus its key and corpus path in src/ingest/pipeline/contract.ts), and a kind
@@ -70,7 +70,7 @@ function teamOrThrow(slug: TeamSlug) {
 
 /**
  * A division's MaxPreps league id, or a throw for a division MaxPreps publishes no table for (the
- * San Diego Section's Valley division: src/catalog/leagues/config/field-hockey/north-county.ts sets maxprepsLeagueId null, DESIGN-socal §2.1.7).
+ * San Diego Section's Valley division: src/catalog/leagues/config/field-hockey/north-county.ts sets maxprepsLeagueId null, DESIGN §24.5).
  * Steps 03 and 04 never build a key for such a division (league-meta-step.ts and reported-step.ts skip it with
  * no request), so reaching this throw is a pipeline bug, and it surfaces before any request instead
  * of as a GET of `/leagues/null/v1`.

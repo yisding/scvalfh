@@ -20,7 +20,7 @@ import { officialFixtureId } from '../../../domain/games/official-fixture-id';
 import type { OfficialFixture } from '../../../model/game';
 import type { DivisionId, TeamSlug } from '../../../model/ids';
 
-/** The year of the grids' dates, which print none: field hockey's season is September and October of the year it starts in (SPEC §1.3). */
+/** The year of the grids' dates, which print none: field hockey's season is September and October of the year it starts in (DATA-SOURCES §1.3). */
 export const SCVAL_GRID_YEAR = seasonStartYear('field-hockey');
 
 const MONTHS: Record<string, number> = {

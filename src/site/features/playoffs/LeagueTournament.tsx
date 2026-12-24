@@ -22,7 +22,7 @@ import type {
 } from './league-tournament-view';
 
 /**
- * A league's own tournament (SPEC §6.2, §10.7 `/playoffs/<league>`; MCAL): the bracket, drawn by the
+ * A league's own tournament (docs/LEAGUE-RULES.md, "MCAL"; DESIGN §3.8 `/playoffs/<league>`; MCAL): the bracket, drawn by the
  * site's one bracket drawer (Bracket.tsx) with the play-in as its first round when one is needed or
  * possible, and the Seeds table.
  *

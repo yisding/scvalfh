@@ -1,5 +1,5 @@
 /**
- * The NCVA events the volleyball build follows (docs/MULTI-SPORT.md, "Club volleyball on the volleyball build";
+ * The NCVA events the volleyball build follows (docs/design/club-season-plan.md;
  * DATA-SOURCES §1.18): one entry per event and season, each read by `pnpm fetch-ncva` into one committed file,
  * `data/volleyball/ncva-<key>-<season>.json`.
  *
@@ -11,7 +11,7 @@
  *   2025-26). The file's name is computed from it (./ncva-event-files.ts), so rolling the build to
  *   a new season rolls the names: the archived entry leaves and the current one becomes the archive.
  * - The same key may appear once per season: the 2027 league (event 2585) is `power-league` and `current` beside the
- *   2026 league's `archive` entry (docs/MULTI-SPORT.md, "Ready to build", item 8).
+ *   2026 league's `archive` entry (docs/design/club-season-plan.md, item 8).
  * - A `current` entry may have no file yet: `pnpm fetch-ncva` writes nothing for an event whose public flag has never
  *   been on, so the 2027 league is registered before the NCVA makes its results public, and its first file is the
  *   first refresh after that (.github/workflows/update-data-ncva.yml). The loader skips a current entry with no file
@@ -19,7 +19,7 @@
  *   finished event read before it was archived: its file is always committed, and a missing one fails the build.
  * - `ages` is the entry's choice of age groups: an age group is kept when every age its name gives is in the range
  *   ("16" is 16; "18 Championship" is 18; "18/17 League" is 18 and 17). A `current` entry keeps the 14s to the
- *   18s, the groups that can hold a high school player (MULTI-SPORT, "Decided", age groups); an `archive` entry the
+ *   18s, the groups that can hold a high school player (docs/design/club-season-plan.md, age groups); an `archive` entry the
  *   13s to the 18s, since last season's 13s are this season's freshmen (`NCVA_SLOT_AGES`; the plan's review, 2026-12-12: 20 ties
  *   in data/volleyball/clubs.json cite a 13s row of event 2136).
  *
@@ -57,8 +57,7 @@ export const NCVA_SLOT_AGES: Readonly<Record<NcvaSeasonSlot, { readonly min: num
 };
 
 export const NCVA_EVENTS: readonly NcvaEventInfo[] = [
-  // The finished 2026 league (Jan 10 – May 10, 2026), published as the 2025-26 season's record (MULTI-SPORT,
-  // "Decided": last season's league is published as a record), with its 13s (the plan's review, 2026-12-12).
+  // The finished 2026 league (Jan 10 – May 10, 2026), published as the 2025-26 season's record (docs/design/club-season-plan.md: last season's league is published as a record), with its 13s (the plan's review, 2026-12-12).
   { key: 'power-league', season: 'archive', eventId: 2136, title: 'Girls Power League', ages: NCVA_SLOT_AGES.archive },
   // The 2027 league (Jan 9 – May 23, 2027), read twice a day by .github/workflows/update-data-ncva.yml: no file until
   // the NCVA turns its results on (DATA-SOURCES §1.18, "The switch that says results are public").

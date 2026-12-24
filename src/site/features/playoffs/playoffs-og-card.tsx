@@ -14,14 +14,14 @@ import { listWords } from '../../../core/words';
 import { shortDate } from '../../../core/dates';
 
 /**
- * The `/playoffs/<league>` OG card (SPEC §8.4): "MCAL tournament", the six seeds, the round dates.
+ * The `/playoffs/<league>` OG card: "MCAL tournament", the six seeds, the round dates.
  * TEXT ONLY, like every card on this site (DESIGN §12.4).
  *
  * `dynamicParams` does not reach a metadata route (see app/teams/[slug]/opengraph-image.tsx), so this
  * file states its own `generateStaticParams` — the page's own `tournamentStaticParams` — and checks
  * the param with the page's `tournamentLeague` (src/site/features/playoffs/tournament-league.ts) BEFORE
  * `getLeagueTournament`, which throws for a CCS league: `/playoffs/scval/opengraph-image` and
- * `/playoffs/nope/opengraph-image` answer 404 (SPEC §8.1). The round titles are the page's
+ * `/playoffs/nope/opengraph-image` answer 404 (DESIGN §15.2). The round titles are the page's
  * `ROUND_TITLES` and a shared seat reads `A, B or C` as on the page. The alt is static: a per-league alt would
  * need `generateImageMetadata`, which changes the image URL shape.
  */

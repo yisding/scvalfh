@@ -1,6 +1,6 @@
 /**
- * The remembered league and region, pass one: stamp `<html>` BEFORE first paint (SPEC §8.2;
- * DESIGN-socal §2.4).
+ * The remembered league and region, pass one: stamp `<html>` BEFORE first paint (DESIGN §15.3;
+ * DESIGN §24.3).
  *
  * A SEPARATE inline `<head>` script, beside the theme stamp and today's pinned-team marker script
  * (src/site/prefs/pinned-team-script.ts, unchanged). It stamps five attributes on `<html>`:
@@ -18,7 +18,7 @@
  * - `data-pin-stale`  — when a pin is stored but is no longer a known slug, so the My-team slot can
  *                       say "That team is no longer in the data" instead of vanishing.
  *
- * The region's precedence (DESIGN-socal §2.4, design-review UI §5): a valid stored league wins and
+ * The region's precedence (DESIGN §24.3, design-review UI §5): a valid stored league wins and
  * the region is ITS region (so a stored `city` with a stored `norcal` still stamps SoCal: the league
  * is the more specific act); else a valid stored region `scvalfh.region`, with the pin's league as
  * the effective league only when the pin is in that region; else a valid pin (region and league
@@ -89,7 +89,7 @@ export const PREFS_RESTAMP = '__sxPrefs';
 
 /**
  * The storage key of the remembered region: a region id (`'norcal'` | `'socal'`). Written only by
- * the region switcher, `setLeague` and pinning (DESIGN-socal §2.4); never by a link.
+ * the region switcher, `setLeague` and pinning (DESIGN §24.3); never by a link.
  */
 export const REGION_KEY = 'scvalfh.region';
 

@@ -104,7 +104,7 @@ function LeagueGroup({ group, first }: { group: TeamsLeagueGroup; first: boolean
  * visible team, and hides the league row while a query is typed. Without JavaScript the finder is not painted
  * (`sx-js-only`) and the list IS the page; the league row's `#<league>` anchors work either way.
  *
- * Regions (DESIGN-socal §2.4): one `<div id="norcal|socal" data-region-scope>` per region inside `#team-list`, and the
+ * Regions (DESIGN §24.3): one `<div id="norcal|socal" data-region-scope>` per region inside `#team-list`, and the
  * scope stylesheet shows the reader's region; the finder stays outside them and searches every team, and while it is
  * searching both regions' lists show. The last section sits outside `#team-list`, so the finder never hides it.
  */

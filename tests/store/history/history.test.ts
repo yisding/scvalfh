@@ -8,7 +8,7 @@
  * BVAL's fixtures are the real 2025-26 files too: the standings Google Sheet's CSV export and the
  * HTML export of the two all-league Google Docs, all linked from bval.org (read 2026-10-03).
  *
- * The verified values the parsers must reproduce (SPEC §1.3) are asserted literally on the fixtures: if a parser
+ * The verified values the parsers must reproduce (DATA-SOURCES §1.3) are asserted literally on the fixtures: if a parser
  * drifts, the numbers on /history/2025-26 drift with it. The committed file is held to the parsers' output and to
  * the script's byte-for-byte rebuild, and its entries to rules that hold whatever a league published; none of its
  * sentences, dates or URLs is repeated here.
@@ -288,7 +288,7 @@ describe('history: the committed JSON file', () => {
   });
 });
 
-describe('history: the SCVAL entry is scoped to SCVAL (SPEC §0.2 #12, §4.2)', () => {
+describe('history: the SCVAL entry is scoped to SCVAL (#12, §4.2)', () => {
   it('names only the 15 SCVAL registry teams and the two SCVAL divisions', () => {
     const scval = teamsInLeague('scval');
     expect(scval).toHaveLength(15);

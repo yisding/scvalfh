@@ -1,5 +1,5 @@
 /**
- * The playoff ladder (SPEC §5.7): a place's status, the outcomes a level place straddles, and the
+ * The playoff ladder (docs/LEAGUE-RULES.md, "What the site does with each league's rules"): a place's status, the outcomes a level place straddles, and the
  * ladder's labels, legends and badges. Copy only: it reads config, never the standings engine.
  */
 

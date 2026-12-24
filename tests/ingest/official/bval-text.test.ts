@@ -1,5 +1,5 @@
 /**
- * src/ingest/official/bval-text.ts (SPEC §7.8): the two BVAL docx texts reproduce the fixtures of
+ * src/ingest/official/bval-text.ts (DATA-SOURCES §1.3a): the two BVAL docx texts reproduce the fixtures of
  * data/field-hockey/official/bval-2026.json exactly; the time-override forms and their varsity times; any
  * other override throws; the `BVAL MEETINGS` lines (which contain `@`) are ignored; the play-in
  * line is an event.

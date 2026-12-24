@@ -1,5 +1,5 @@
 /**
- * The remembered league, the CSS half (SPEC §8.2). `src/site/shell/RootShell.tsx` renders this as an UNLAYERED
+ * The remembered league, the CSS half (DESIGN §15.3). `src/site/shell/RootShell.tsx` renders this as an UNLAYERED
  * inline `<style>` in `<head>`: Tailwind cannot generate a selector per (league id × attribute)
  * pair, and an unlayered rule outranks every `@layer`, utilities included, so the pre-paint state
  * always wins over a component's own classes.
@@ -15,7 +15,7 @@
  *                          there is none) is drawn selected before hydration. Never colour alone:
  *                          weight 700 and a 3px ink bar.
  *
- * The region half (DESIGN-socal §2.4), keyed off `data-region` (stamped `"socal"` only; absent =
+ * The region half (DESIGN §24.3), keyed off `data-region` (stamped `"socal"` only; absent =
  * NorCal):
  *
  * - `[data-region-scope="socal"]`  hidden unless the region is SoCal — but only once JS has run
@@ -89,7 +89,7 @@ export function buildLeagueScopeCss(leagueIds: readonly string[]): string {
     rules.push(`html[data-league="${id}"] [data-league-option="${id}"]{${SELECTED}}`);
   }
   rules.push(`html:not([data-league]) [data-league-option="all"]{${SELECTED}}`);
-  // The region half (DESIGN-socal §2.4), verbatim from the design.
+  // The region half (DESIGN §24.3), verbatim from the design.
   rules.push(`html[data-js]:not([data-region="${SOCAL}"]) [data-region-scope="${SOCAL}"]{display:none}`);
   rules.push(`html[data-region="${SOCAL}"] [data-region-scope="${NORCAL}"]{display:none}`);
   rules.push(`html:not([data-region="${SOCAL}"]) .sx-seg>[data-region-option="${NORCAL}"]{${SEG_SELECTED}}`);

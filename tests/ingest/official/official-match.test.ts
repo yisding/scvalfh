@@ -474,7 +474,7 @@ describe('legacy matcher: matching SCVAL fixtures to MaxPreps contests', () => {
     const res = applyOfficialFixtures([g], [fixture('2026-09-09', 'homestead', 'valley-christian')]);
     expect(res.matched).toBe(1);
     expect(res.warnings.some((w) => /host the other way round/.test(w))).toBe(true);
-    // Home/away is NOT rewritten — SPEC §5.5.4 takes it only from MaxPreps' homeAwayType …
+    // Home/away is NOT rewritten — DATA-SOURCES §5.1 takes it only from MaxPreps' homeAwayType …
     expect(res.games[0].home.slug).toBe('homestead');
     // … but the disagreement survives the run on the game, like a league-flag disagreement does.
     const note = res.games[0].provenance.hostConflict ?? '';

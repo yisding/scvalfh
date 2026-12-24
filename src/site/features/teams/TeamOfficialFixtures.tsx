@@ -12,7 +12,7 @@ import TeamMonogram from '../../ui/TeamMonogram';
 import { fixtureOpponent } from './team-schedule';
 
 /**
- * Fixtures that exist in the league's official schedule and in NO data source (SPEC §1.3, §7.8).
+ * Fixtures that exist in the league's official schedule and in NO data source (DATA-SOURCES §1.3, §3.1).
  *
  * This is how the site tells the truth about a hole instead of hiding it: a fixture MaxPreps never
  * published (and si.com could not fill under owner decision D2) lives here, rendered from the

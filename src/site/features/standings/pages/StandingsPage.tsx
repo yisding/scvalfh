@@ -16,12 +16,12 @@ import { LEAGUES_PROPER, isIndependentLeague } from '../../../../catalog/leagues
 import { ordersByRecord } from '../../../../domain/standings/order';
 
 /**
- * /standings — "Where does everyone stand?" (SPEC §8.1, §10.3; DESIGN §33): every division of every league as a COMPACT
+ * /standings — "Where does everyone stand?" (DESIGN §15.2, §15.7, §33): every division of every league as a COMPACT
  * table. Per region, a grid of leagues (`sx-auto`): a league with several divisions takes a whole row and sets them side
  * by side, a single-division one takes one column. How the order is worked out is on /about, linked once at the end.
  *
  * Anchors resolve with no JavaScript: `#ccs`/`#ncs`/`#ns`/`#ss`/`#sds` (an empty marker at the top of each section's
- * first league), every league id, every division id, and `#norcal`/`#socal` (the region wrappers, DESIGN-socal §2.4: a
+ * first league), every league id, every division id, and `#norcal`/`#socal` (the region wrappers, DESIGN §24.3: a
  * deep link into the hidden region opens it, src/site/prefs/league-scope-css.ts). A single-division league whose
  * division id equals its league id (PCAL, EAL) has ONE element carrying the id.
  *
@@ -32,7 +32,7 @@ const BY_RECORD = LEAGUES_PROPER.length > 0 && LEAGUES_PROPER.every((l) => order
 const ORDERED_ON = BY_RECORD ? 'league record' : 'points (3 a win, 1 a tie)';
 
 /**
- * /standings — "Where does everyone stand?" (SPEC §8.1, §10.3; DESIGN §33): every division of every
+ * /standings — "Where does everyone stand?" (DESIGN §15.2, §15.7, §33): every division of every
  * league as a COMPACT table (place, team, W-L-T, Pts, and Last 5 where the table is wide enough).
  *
  * Layout. Under the title: the league row (anchor tabs, the region switch, the short "Updated"
@@ -44,7 +44,7 @@ const ORDERED_ON = BY_RECORD ? 'league record' : 'points (3 a win, 1 a tie)';
  * Anchors keep resolving with no JavaScript and no redirect: `#de-anza` and `#el-camino` are real
  * elements here, as are `#ccs`/`#ncs`/`#ns`/`#ss`/`#sds` (an empty marker at the top of each section's
  * first league), every league id and every division id, and `#norcal`/`#socal` (the region wrappers,
- * DESIGN-socal §2.4: a deep link into the hidden region opens it,
+ * DESIGN §24.3: a deep link into the hidden region opens it,
  * src/site/prefs/league-scope-css.ts). A single-division league whose division id equals its
  * league id (PCAL, EAL) has ONE element carrying the id; every id on the page is unique.
  *

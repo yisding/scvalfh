@@ -1,6 +1,6 @@
 /**
  * The read API for data/<sport>/clubs.json — the sport's youth clubs, and which players on its rosters a public
- * page ties to one (SPEC §1.1j2, DESIGN §17).
+ * page ties to one (DATA-SOURCES §1.1j2, DESIGN §17).
  *
  * The file is research, written by hand and checked twice; no script rebuilds it (see src/domain/clubs/clubs-schema.ts),
  * and `pnpm build-players` only keeps its `memberships` keyed (a retired id rewritten to the one that stayed, `name`

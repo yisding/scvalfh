@@ -6,7 +6,7 @@
  * league schedule files (`officialSchedulePath`), the bracket files the pages import (`seasonFileNames`), and the
  * calendar year a parser adds to a date printed without one (`seasonStartYear`). A file a page imports is still a
  * static import with its name spelled out, because a bundler needs the literal: tests/architecture/season-names.test.ts fails
- * when one of those is not the name computed here, and README "Rolling a build to a new season" is the procedure.
+ * when one of those is not the name computed here, and docs/season-rollover.md is the procedure.
  * The NCVA event files are named after the season too, by src/domain/club-season/ncva-event-files.ts.
  *
  * It imports nothing but the sport definitions.

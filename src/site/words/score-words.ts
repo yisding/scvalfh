@@ -4,7 +4,7 @@
  * level ('GF', 'W-L-T'); basketball scores points and cannot ('PF', 'W-L').
  *
  * SERVER-SIDE BY CONVENTION: this reads src/catalog/sports/current, and Turbopack keeps a whole sport definition
- * once a client bundle reads one field of it (docs/MULTI-SPORT.md, "Guards"). A 'use client' component takes
+ * once a client bundle reads one field of it (docs/sports/one-build-per-sport.md, "Guards that must keep passing"). A 'use client' component takes
  * these strings as props from the server component that renders it. src/domain/games/record-words's `recordString` and
  * `recordWords` already print a record the sport's way and are client-safe.
  */

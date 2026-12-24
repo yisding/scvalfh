@@ -1,5 +1,5 @@
 /**
- * The /teams index (SPEC §10.5, DESIGN §18): region → section → league → division → standings table, in config
+ * The /teams index (DESIGN §15.2, §18): region → section → league → division → standings table, in config
  * order, and the sentence that says where each league's membership comes from. Server-only: it reads the
  * snapshot through src/store/season/games.
  */
@@ -45,7 +45,7 @@ export interface TeamsSectionGroup {
   leagues: TeamsLeagueGroup[];
 }
 
-/** One region's half of /teams (DESIGN-socal §2.4): its sections, in a `<div id="<region>">` wrapper. */
+/** One region's half of /teams (DESIGN §24.3): its sections, in a `<div id="<region>">` wrapper. */
 export interface TeamsRegionGroup {
   id: RegionId;
   name: string;
@@ -62,7 +62,7 @@ export function buildTeamsByRegion(): TeamsRegionGroup[] {
 }
 
 /**
- * The sentence that says where each league's membership comes from (DESIGN-socal §2.1.7,
+ * The sentence that says where each league's membership comes from (DESIGN §24.5,
  * `LeagueConfig.alignmentSource`), grouped. NorCal's half is today's sentence word for word: its four
  * leagues' official schedules, and the EAL, which publishes none (its six are MaxPreps' EAL table less
  * Red Bluff). The SoCal half names each source with the leagues that use it, in config order.
@@ -91,7 +91,7 @@ export function alignmentSentence(): string {
   return `${norcal} In Southern California it comes ${listWords(socal)}.`;
 }
 
-/** /teams: section → league → division → standings table, config order (SPEC §10.5, DESIGN §18); `region` keeps one region's. */
+/** /teams: section → league → division → standings table, config order (DESIGN §15.2, §18); `region` keeps one region's. */
 export function buildTeamsByLeague(region?: RegionId): TeamsSectionGroup[] {
   const teams = getTeams();
   return getTeamsGrouped(region).map(({ section, leagues }) => ({

@@ -81,7 +81,7 @@ export function shiftDateKey(dateKey: string, days: number): string {
   return new Date((dayNumber(dateKey) + days) * 86_400_000).toISOString().slice(0, 10);
 }
 
-/** 'YYYY-MM-DD' — the URL key for /scores/[date] (SPEC §4, DESIGN §1.1). */
+/** 'YYYY-MM-DD' — the URL key for /scores/[date] (DESIGN §1.1). */
 export function isoDateKey(value: string): string {
   const { year, month, day } = parseLocal(value);
   return `${year}-${pad(month)}-${pad(day)}`;

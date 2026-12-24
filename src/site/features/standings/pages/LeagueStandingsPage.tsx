@@ -30,7 +30,7 @@ import type { Game } from '../../../../model/game';
 import { ARCHIVE_PATH, ARCHIVE_SEASON } from '../../../../catalog/sports/current-season';
 
 /**
- * /standings/<league> — "Where do WE stand?" (SPEC §8.1, §10.3; DESIGN §33): one league's full standings. Every division
+ * /standings/<league> — "Where do WE stand?" (DESIGN §15.2, §15.7, §33): one league's full standings. Every division
  * on ONE page with a `#<division>` anchor each, since the page's job is comparison and anchors work without JavaScript
  * (DESIGN §1.2). From 1024 a main column and a 21rem rail; below that the rail follows the tables.
  *
@@ -134,7 +134,7 @@ function PageFoot({ caveats, playoffs, league }: { caveats: readonly string[]; p
           </Link>
         </li>
         {/* Only a league with published 2025-26 standings (`hasHistory` decides) has a finished
-            season to compare with (SPEC §8.1). */}
+            season to compare with (DESIGN §15.2). */}
         {hasHistory(league.id) ? (
           <li>
             <Link href={`${ARCHIVE_PATH}#${league.id}`} prefetch={false} className="sx-action">
@@ -189,7 +189,7 @@ export function LeagueStandingsPage({ league }: { league: string }) {
     >
       <PageHeader title={standingsLabel(summary.id)} />
 
-      {/* The page league's region only, plus All → the index (DESIGN-socal §2.4). */}
+      {/* The page league's region only, plus All → the index (DESIGN §24.3). */}
       <ScopeBar
         region={false}
         league={{

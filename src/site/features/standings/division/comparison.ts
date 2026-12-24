@@ -1,4 +1,4 @@
-/** How a division's table compares with MaxPreps' own (SPEC §5.8, §10.3). */
+/** How a division's table compares with MaxPreps' own (DATA-SOURCES §2; DESIGN §15.7). */
 import type { DivisionConfig } from '../../../../catalog/leagues/config/shape';
 import { crossCheckSkipReason } from '../../../../domain/standings/cross-check';
 import type { CrossCheckRow } from '../../../../model/run-report';
@@ -15,7 +15,7 @@ export interface MismatchNote {
   url: string;
 }
 
-/** What the notes say about MaxPreps' own table for this division (SPEC §5.8, §10.3). */
+/** What the notes say about MaxPreps' own table for this division (DATA-SOURCES §2; DESIGN §15.7). */
 export interface ComparisonView {
   /** The agreement sentence — only when trust is not informational, nothing is left out and no row differs. */
   agreement: string | null;

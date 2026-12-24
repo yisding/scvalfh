@@ -269,7 +269,7 @@ describe('buildLeadersView — rules, over the committed data', () => {
 
 describe('the /leaders page, over the committed data', () => {
   it('renders each region’s two sections, NorCal first, the teams first in each, every board anchor in order', () => {
-    // The page is app/leaders/page.tsx's (DESIGN-socal §2.4): both regions render, NorCal first (the reading
+    // The page is app/leaders/page.tsx's (DESIGN §24.3): both regions render, NorCal first (the reading
     // order with JavaScript off), each region's ids suffixed as buildLeadersView names them.
     const html = renderToStaticMarkup(LeadersPage());
     const view = buildLeadersView();

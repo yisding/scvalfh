@@ -1,4 +1,4 @@
-/** The Santa Clara Valley Athletic League (CCS): its LeagueConfig (SPEC §2.2), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/** The Santa Clara Valley Athletic League (CCS): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
 
 import type { LeagueConfig } from '../shape';
 

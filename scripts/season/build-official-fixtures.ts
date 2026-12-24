@@ -1,5 +1,5 @@
 /**
- * Writes the bundled official fixture files (SPEC §7.8):
+ * Writes the bundled official fixture files (DATA-SOURCES §1.3a):
  *
  *   data/field-hockey/official/bval-2026.json   60 fixtures (Mt. Hamilton 30, Santa Teresa 30) + the 10/31 play-in event
  *   data/field-hockey/official/pcal-2026.json   42 fixtures

@@ -1,5 +1,5 @@
 /**
- * The five sport sites this codebase builds, one per sport (docs/MULTI-SPORT.md, "one sport per build"), and where
+ * The five sport sites this codebase builds, one per sport (docs/sports/one-build-per-sport.md), and where
  * each is served, so a page of one can link to the others: the footer's "Other sports" row
  * (src/site/shell/Attribution.tsx) and a team page's "Other sports" block (src/site/features/teams/TeamOtherSports.tsx).
  *

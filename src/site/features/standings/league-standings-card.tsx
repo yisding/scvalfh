@@ -54,7 +54,7 @@ function rowTracks(divisions: number) {
 }
 
 /**
- * The league standings card (SPEC §8.4), shared by `/standings/<league>` and
+ * The league standings card, shared by `/standings/<league>` and
  * `/schedule/<league>`: `<SHORT> standings · through <date>`, then each division's top 4 with PTS
  * and W-L-T (a single-division league: one column, top 6; three or more divisions: each name over
  * its PTS and W-L-T, see `rowTracks`), or `No league results yet`.

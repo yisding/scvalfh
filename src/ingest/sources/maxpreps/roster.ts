@@ -165,7 +165,7 @@ export function parseRosterPage(page: string, opts: ParseRosterOptions = {}): Ro
   const teamId = countData.teamId;
   if (pp.schoolId && pp.schoolId !== teamId) fail(`schoolId ${pp.schoolId} ≠ countData.teamId ${teamId}`);
   if (opts.expectedTeamId && teamId !== opts.expectedTeamId) {
-    // The Presentation URL once served Los Gatos (SPEC §2.1): a wrong team here is the same bug.
+    // The Presentation URL once served Los Gatos: a wrong team here is the same bug.
     fail(`page is for team ${teamId}, expected ${opts.expectedTeamId}`);
   }
   if (countData.sportSeasonId && countData.sportSeasonId !== sportSeasonId) {

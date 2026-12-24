@@ -1,5 +1,5 @@
 /**
- * SPEC §5.11 item 3: the SCVAL corpus through the whole new pipeline (the real cron script with the
+ * The SCVAL corpus through the whole new pipeline (the real cron script with the
  * real official and si.com steps) reproduces the goldens captured on `main` before any change.
  * `tests/golden/scval-corpus.json` holds the 2026-09-29 offline run's SCVAL rows, cross-check,
  * counted division games and the official-fixture stamps. The only SCVAL difference the spec allows

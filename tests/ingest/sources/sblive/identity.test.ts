@@ -1,5 +1,5 @@
 /**
- * Id-first si.com side resolution (SPEC §7.9, owner decision D2 rule 7).
+ * Id-first si.com side resolution (DATA-SOURCES §5.2, owner decision D2 rule 7).
  *
  * The statewide namesakes — University (Irvine 458756 / San Francisco 456869), Los Altos
  * (Hacienda Heights 458731 / Los Altos 458850), Santa Clara (Oxnard 456804 / Santa Clara 496839) and

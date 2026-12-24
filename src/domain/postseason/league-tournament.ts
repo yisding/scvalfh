@@ -68,7 +68,7 @@ export interface SixthPlaceDecision {
 type Seeds = ReadonlyArray<{ seed: number; seat: CrossoverSeat }>;
 
 /**
- * Rendered on a one-goal tournament result MaxPreps does not mark as overtime (SPEC §6.2; `mayHideShootout`): a
+ * Rendered on a one-goal tournament result MaxPreps does not mark as overtime (docs/LEAGUE-RULES.md, "MCAL"; `mayHideShootout`): a
  * shootout after two overtimes is recorded by MaxPreps as a regulation score with the tally as the goals (Tamalpais
  * 3-1 Marin Catholic, Oct 28, 2026, was 0-0; the 2025 final likewise), while a real overtime goal carries the OT
  * decider. A game the league config names in `resultNotes` prints that sourced sentence instead.
@@ -86,7 +86,7 @@ export function mayHideShootout(game: Pick<Game, 'status' | 'home' | 'away' | 'd
   if (game.decider === 'OT' || game.decider === '2OT' || game.decider === 'SO' || game.decider === 'FORFEIT') return false;
   return Math.abs(game.home.score - game.away.score) === 1;
 }
-/** Three-way tie for 5th whose two play-in teams' earlier meeting produced no winner (SPEC §6.2, verbatim). */
+/** Three-way tie for 5th whose two play-in teams' earlier meeting produced no winner (docs/LEAGUE-RULES.md, "MCAL", verbatim). */
 export const EARLIER_MEETING_NOTE =
   'The higher draw number hosts because their earlier meeting did not produce a winner (MCAL Tie-Breaking Criteria: "or # if needed").';
 
@@ -140,7 +140,7 @@ const nameOfSlug = (slug: TeamSlug): string => getTeamBySlug(slug)?.name ?? slug
 const NO_PLAY_IN: SixthPlaceDecision = { playInNeeded: 'no', contenders: [], host: null, seats: [], note: null };
 
 /**
- * The last tournament place (SPEC §6.2, §5.4b). The engine (src/domain/standings/engine.ts `lastSpotOutcome`) decides
+ * The last tournament place (docs/LEAGUE-RULES.md, "MCAL"). The engine (src/domain/standings/engine.ts `lastSpotOutcome`) decides
  * whether a play-in is needed and between whom, or that a 2-0 sweep settled it; this adds what only the
  * bracket needs: 'possible' while a league meeting the case depends on is unplayed, the host (the higher
  * draw number, or in the three-way 5-7 case the winner of the pair's earlier meeting) and the notes.
@@ -378,7 +378,7 @@ function fixedOrBoth(
   return qfWinners.every((w) => w !== null) ? (qfWinners as Array<{ seed: number; slug: TeamSlug }>) : null;
 }
 
-/** The whole league tournament picture (SPEC §6.2), resolved round by round from the matched results. */
+/** The whole league tournament picture (docs/LEAGUE-RULES.md, "MCAL"), resolved round by round from the matched results. */
 export function buildLeagueTournament(
   league: LeagueConfig, rows: readonly Standing[], games: readonly Game[], phase: SeasonPhase, asOf: string,
 ): LeagueTournamentProjection {
@@ -450,7 +450,7 @@ export function buildLeagueTournament(
   };
 }
 
-// ---------------------------------------------------------------- a team's outcome (SPEC §6.2; DESIGN §24.13)
+// ---------------------------------------------------------------- a team's outcome (docs/LEAGUE-RULES.md, "MCAL"; DESIGN §24.13)
 
 /**
  * Where one team stands in the tournament, read from the matched results: the champion or the runner-up once

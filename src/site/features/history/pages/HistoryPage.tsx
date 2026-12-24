@@ -49,15 +49,15 @@ export function historyMetadata(): Metadata {
 }
 
 /**
- * `/history/[season]` (DESIGN §1.1, §3.9; SPEC §10.8): the archived season's final standings. The title, the league row
+ * `/history/[season]` (DESIGN §1.1, §3.9, §15.2): the archived season's final standings. The title, the league row
  * (no Updated stamp: an archive does not change), the season's postseason, then one section per league (`#scval`,
- * `#bval`, …), each carrying its region's `data-region-scope` (DESIGN-socal §2.4).
+ * `#bval`, …), each carrying its region's `data-region-scope` (DESIGN §24.3).
  *
  * A league whose own end-of-season documents we could read shows its divisions in pairs: varsity standings (row 1 bold,
  * with the plain label "Champion"), JV standings, all-league awards. A league we found no official final standings for
  * says "No standings available", with the reason, any official document it did publish and what was checked, and shows no
  * table in its place. MaxPreps cannot serve a prior season at all: the year segment of its league URL is cosmetic and
- * always returns the current table (SPEC §1.1h). So this page is the only place last season's numbers live, and it is
+ * always returns the current table (DATA-SOURCES §1.1h). So this page is the only place last season's numbers live, and it is
  * not part of the snapshot the scheduled update rebuilds: scripts/season/build-history.ts builds its files once.
  *
  * The postseason comes before any league, so SoCal, where no league published standings, still has last season's

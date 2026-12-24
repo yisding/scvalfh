@@ -50,7 +50,7 @@ function GeneratedRules({ league }: { league: LeagueConfig }) {
   const unit = rules.gamesWord;
   // Only a league without a schedule document reaches the contest-type branch (EAL, the Sunset; SCVAL,
   // the other contest-type league, is quoted by QuotedRules instead). A San Diego league counts every game
-  // between two members of a division ('membership', DESIGN-socal §2.1.7), whatever MaxPreps' flag says.
+  // between two members of a division ('membership', DESIGN §24.5), whatever MaxPreps' flag says.
   const postseasonNoun =
     postseason.kind === 'unbracketed-tournament' || postseason.kind === 'section-playoffs'
       ? `${postseason.name} games`

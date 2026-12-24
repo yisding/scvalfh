@@ -1,5 +1,5 @@
 /**
- * Every route of the `next build` is prerendered, with EXACT page sets (SPEC §12.3, §8.1).
+ * Every route of the `next build` is prerendered, with EXACT page sets (DESIGN §15.2).
  *
  *   pnpm build && pnpm assert:prerender
  *

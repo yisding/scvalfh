@@ -1,5 +1,5 @@
 /**
- * The literal guard of the pages (SPEC §12.2): app/ and components/ read league and division ids from config instead
+ * The literal guard of the pages: app/ and components/ read league and division ids from config instead
  * of spelling them, and link a game through gameHref.
  *
  * Over every .ts/.tsx/.mts/.mjs file under app/ and components/, parsed with the TypeScript compiler (so comments and
@@ -9,9 +9,9 @@
  *     src/store/season/snapshot.ts (src/store/history/history.ts for which leagues have a 2025-26 archive);
  *  2. no `/game/${…}` template literal: game links go through gameHref (a `sblive:` id would 404).
  *
- * Each failure names the file and line, so it routes to that file's owner (SPEC §13.2).
+ * Each failure names the file and line, so it routes to that file's owner.
  *
- * (The file's name is from its first rule, since removed: no import of a name SPEC §0.4 deleted from src/catalog/sports/current-season,
+ * (The file's name is from its first rule, since removed: no import of a name deleted from src/catalog/sports/current-season,
  * src/domain/standings, src/catalog/teams/teams or src/model/. None of those names is exported any more, so `pnpm typecheck` holds it.)
  */
 
@@ -35,7 +35,7 @@ const ID_LITERALS = new Set([
   'mt-hamilton',
   'santa-teresa',
   'marin-county',
-  // The Southern California amendment (DESIGN-socal §2.1.8): four leagues, eight divisions ('sunset' is both).
+  // The Southern California amendment: four leagues, eight divisions ('sunset' is both).
   'sunset',
   'city',
   'north-county',
@@ -98,7 +98,7 @@ function scanSource(file: string, text: string): Finding[] {
 
 const FILES = SITE_ROOTS.flatMap(listFiles);
 
-describe('id literals and hand-built game URLs in the pages (SPEC §12.2)', () => {
+describe('id literals and hand-built game URLs in the pages', () => {
   it('scans a non-trivial tree', () => {
     expect(FILES.filter((f) => f.startsWith('app/')).length).toBeGreaterThan(10);
     expect(FILES.filter((f) => f.startsWith('src/site/')).length).toBeGreaterThan(300);

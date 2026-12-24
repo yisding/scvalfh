@@ -1,5 +1,5 @@
 /**
- * The NCVA league's pages as data (src/domain/club-season/club-season.ts; DESIGN §41; docs/MULTI-SPORT.md, "Ready to build", item
+ * The NCVA league's pages as data (src/domain/club-season/club-season.ts; DESIGN §41; docs/design/club-season-plan.md, item
  * 5a), on a file built in memory and validated against the event file contract, so every case is one a real file can
  * hold: a pool table counted from its matches, with the finish only where a later seat states it and the pool is
  * complete; a bracket drawn from the tracking labels, with a bye, a match not played, a forfeit recorded as 25-0 sets

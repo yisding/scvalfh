@@ -110,7 +110,7 @@ export default function RootShell({ children, fontVariables }: { children: React
         ) : HAS_CLUB_LEAGUE ? (
           <script dangerouslySetInnerHTML={{ __html: CLUB_HEAD_SCRIPT }} />
         ) : null}
-        {/* The remembered league and region (SPEC §8.2, DESIGN-socal §2.4), a SEPARATE blocking
+        {/* The remembered league and region (DESIGN §15.3, §24.3), a SEPARATE blocking
             script: stamps data-js, data-league, data-region (SoCal only), data-pin and
             data-pin-stale on <html> before first paint, so the scope stylesheet below paints the
             right region and home panel first (CLS 0, no reordering). */}

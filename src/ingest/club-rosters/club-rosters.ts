@@ -118,7 +118,7 @@ export const ClubRosterTeamSchema = z
      * The classes the team's age group admits, on a roster that gives no class year and whose age group is
      * not a birth year (a TM2Sign volleyball team: USA Volleyball's July 1 age definition, README "Club
      * rosters in the other sports"; a Circuit Stats basketball team: its circuit's grade-based age group and the
-     * class below it, README "Club rosters in the other sports"); its rows are compared on these. On a TM2Sign team whose own classes have all
+     * class below it, docs/people/club-rosters.md, "Club rosters in the other sports"); its rows are compared on these. On a TM2Sign team whose own classes have all
      * graduated (the 2026 league's 18s, kept for its season page's roster, src/store/clubs/league-rosters.ts), the two
      * classes after them: a player still in high school played up on it (2026-12-13). May be empty on a TM2Sign
      * team, which no row of it ever agrees with.

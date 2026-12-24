@@ -59,7 +59,7 @@ const SITE_HEAD = bySport<{ readonly name: string; readonly wordmark: string; re
 });
 
 /**
- * Branding (SPEC §11). "NorCal" is the term local field hockey coverage uses: "Bay Area" is false
+ * Branding (DESIGN §15.8). "NorCal" is the term local field hockey coverage uses: "Bay Area" is false
  * for Monterey, Salinas and Greenfield, and "CCS" is false for MCAL and EAL. The scope note (footer and
  * /about) names exactly what is covered. The repo name, the Worker name, the `scvalfh.*` storage
  * keys and the `SCVAL_*` env names deliberately stay as they are.
@@ -224,7 +224,7 @@ export const SITE_DESCRIPTION = (() => {
 })();
 
 /**
- * What the site covers, in one paragraph for the footer and /about (SPEC §11; DESIGN-socal §2.4, §24.9),
+ * What the site covers, in one paragraph for the footer and /about (DESIGN §15.8, §24.3, §24.9),
  * built from SECTIONS, LEAGUES_PROPER and the independent groups in config order: "Covers the CIF
  * Central Coast Section (SCVAL, BVAL, PCAL), the North Coast Section’s MCAL, the Northern Section’s EAL, the
  * Southern Section’s Sunset field hockey league and the San Diego Section’s City, North and Metro

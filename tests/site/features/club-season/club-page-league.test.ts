@@ -1,6 +1,5 @@
 /**
- * `/clubs/<slug>` and `/clubs` with the club's teams in the NCVA league, in the volleyball build (docs/MULTI-SPORT.md,
- * "One club page", "Ready to build", item 6; DESIGN §17.7), rendered from the committed files:
+ * `/clubs/<slug>` and `/clubs` with the club's teams in the NCVA league, in the volleyball build (DESIGN §17.7, "Ready to build", item 6; DESIGN §17.7), rendered from the committed files:
  *
  *   - every club page: one h1, no heading level skipped, the volleyball copy rule, no player in its title or description,
  *     its players' lists never called a team's roster, every link to a team season page a page the build makes;

@@ -85,7 +85,7 @@ export const GROUPS_SENTENCE = historyGroupsSentence();
 
 /**
  * The league row: every league of the archive, each tab an anchor to its section; the lists are region-scoped
- * (DESIGN-socal §2.4), so a reader sees their region's leagues. A one-league archive draws no row (ScopeBar drops it).
+ * (DESIGN §24.3), so a reader sees their region's leagues. A one-league archive draws no row (ScopeBar drops it).
  */
 export function historyLeagueRow(): LeagueSwitcherProps {
   const ids = new Set<string>(HISTORY_LEAGUES.map((l) => l.id));

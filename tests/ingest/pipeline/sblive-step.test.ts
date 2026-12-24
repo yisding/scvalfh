@@ -17,7 +17,7 @@ import { testRunArgs } from '../../pipeline/support/run-args';
 import { applyBackfill } from '../../support/checked-decisions';
 import { AT, GRE_AT_CAT, HOL_AT_GRE, TODAY, input, nonFinalsNeverScored, sb } from '../crosscheck/backfill/rows';
 
-describe('stepSblive (SPEC §7.9): scoreboards, targeted team pages, D2, reconcile', () => {
+describe('stepSblive (DATA-SOURCES §5.2): scoreboards, targeted team pages, D2, reconcile', () => {
   const CORPUS = path.join(corpusDir('all-2026-10-02'), 'sblive');
   const files: Record<string, string> = {
     'sblive/scores/2026-09-30': path.join(CORPUS, 'scores/2026-09-30.html'),

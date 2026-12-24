@@ -1,6 +1,6 @@
 /**
  * `src/site/features/commits/commit-view.ts` and /commits over the committed data/commitments.json,
- * data/field-hockey/rosters.json and data/field-hockey/rosters-enrichment.json (SPEC §1.1j3, DESIGN §21), plus the team
+ * data/field-hockey/rosters.json and data/field-hockey/rosters-enrichment.json (DATA-SOURCES §1.1j3, DESIGN §21), plus the team
  * roster's commitment line.
  *
  * The page makes promises a test can hold it to:

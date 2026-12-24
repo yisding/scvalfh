@@ -1,7 +1,7 @@
 /**
- * The SERVER half of the schedule filter contract (SPEC §10.4): the registry-dependent writers of
+ * The SERVER half of the schedule filter contract (DESIGN §15.2): the registry-dependent writers of
  * the `data-*` attributes that `ScheduleFilters` reads. They moved here unchanged in behaviour
- * from `filter-data.ts`, so the client module never reaches src/catalog/teams/teams (SPEC §0.4 client boundary).
+ * from `filter-data.ts`, so the client module never reaches src/catalog/teams/teams (tests/architecture/client-boundary.test.ts client boundary).
  */
 
 import { getTeamBySlug } from '../../../catalog/teams/teams';
@@ -33,7 +33,7 @@ export function gameFilterAttrs(game: Game): GameFilterAttrs {
 }
 
 /**
- * The `ScheduleFilters` props for one league (SPEC §10.4), from plain inputs: the league's teams
+ * The `ScheduleFilters` props for one league (DESIGN §15.2), from plain inputs: the league's teams
  * (short names; `divisionLabel` from the summary's `divisionHeading`, null in a one-table league)
  * and its divisions — `[]` for a single-division league, so no division select renders.
  */

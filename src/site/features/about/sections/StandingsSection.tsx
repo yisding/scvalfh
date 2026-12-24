@@ -40,7 +40,7 @@ export function StandingsSection({ standings }: { standings: AboutStandings }) {
             </>
           ) : (
             <>
-          {/* DESIGN-socal §2.1.7: the Southern California leagues publish no points rule, so the
+          {/* DESIGN §24.5: the Southern California leagues publish no points rule, so the
               sentence names the leagues that do award points, then says this site applies the same
               3-1-0 to the rest (never that their rules require it). */}
           {siteOrdered.length > 0

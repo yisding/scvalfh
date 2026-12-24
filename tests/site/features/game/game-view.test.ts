@@ -1,9 +1,9 @@
 /**
- * The /game/[id] view model and route params (SPEC §10.6, §8.1, §8.4):
+ * The /game/[id] view model and route params (DESIGN §15.2):
  * `src/site/features/game/game-view.ts`, `src/site/features/game/*`, `src/site/features/game/ScoreBoard.tsx`,
  * `app/game/[id]/page.tsx` and `app/game/[id]/opengraph-image.tsx`.
  *
- * League-specific values are asserted on the all-2026-10-02 CORPUS snapshot (SPEC §13.6; it holds
+ * League-specific values are asserted on the all-2026-10-02 CORPUS snapshot (it holds
  * two si.com-only PCAL games and one si.com score on a score-pending MaxPreps contest). The MCAL
  * postseason note and a superseded game's aliases do not occur in the corpus, so one block runs on a
  * copy of it with one MCAL one-goal final tagged as a tournament game and one `supersededGames`
@@ -384,7 +384,7 @@ describe('MCAL postseason note and superseded aliases (corpus copy)', () => {
   });
 });
 
-describe('Southern California games (corpus copy with synthetic SoCal games, DESIGN-socal §2.1)', () => {
+describe('Southern California games (corpus copy with synthetic SoCal games, DESIGN §24)', () => {
   let C: Loaded;
   let shootoutWin: Game;
   let playoff: Game;

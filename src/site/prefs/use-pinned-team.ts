@@ -17,7 +17,7 @@ import {
 import { focusAfterWrite, setLeague, type LeagueFocus } from './use-league';
 
 /**
- * The one optional personalization: pin a team (DESIGN §1 decision 5, §7.12; SPEC §8.2).
+ * The one optional personalization: pin a team (DESIGN §1 decision 5, §7.12; DESIGN §15.3).
  *
  * `localStorage`, no account, no cookie, nothing leaves the browser. `ready` is false until after
  * hydration, so a server-rendered fallback never flashes the wrong state: the caller reserves the
@@ -29,7 +29,7 @@ import { focusAfterWrite, setLeague, type LeagueFocus } from './use-league';
  * scope stylesheet reserves the My-team slot from it.
  *
  * Pinning a team ALSO remembers its league (`setLeague(leagueId)`): pinning is one of the three
- * writes SPEC §8.2 allows. Unpinning leaves the league alone.
+ * writes DESIGN §15.3 allows. Unpinning leaves the league alone.
  *
  * A stored slug that is no longer in the snapshot is CLEARED from storage and reported as
  * `stalePin` for the rest of this page view (with `html[data-pin-stale]`), so the caller can say
@@ -44,7 +44,7 @@ export interface PinOptions {
 
 export interface UnpinOptions {
   /**
-   * `'auto'` (SPEC §8.2): one frame later, focus the unpinned team's tile when it is rendered (the
+   * `'auto'` (DESIGN §15.3): one frame later, focus the unpinned team's tile when it is rendered (the
    * first rendered `[data-team-slug="<slug>"]` that is, or contains, a link or button), else
    * `unpinFallbackTarget()` (the slot's finder, the first-visit finder, or its heading). A function
    * returns the element to focus instead. Omitted: focus is left alone.
@@ -62,7 +62,7 @@ export interface PinnedTeamState {
   /** A stored slug that is no longer in the snapshot. It has been cleared from storage. */
   stalePin: string | null;
   /**
-   * Pin `slug`; with `leagueId` also remember that league (SPEC §8.2 write 3). Returns false — and
+   * Pin `slug`; with `leagueId` also remember that league (DESIGN §15.3 write 3). Returns false — and
    * changes nothing — when storage is unavailable.
    */
   pin: (slug: string, leagueId?: LeagueId, opts?: PinOptions) => boolean;
@@ -127,7 +127,7 @@ export function isNearViewport(el: Element): boolean {
 }
 
 /**
- * Where focus goes after an unpin when the team's own tile is not rendered (SPEC §8.2, WCAG 2.4.3):
+ * Where focus goes after an unpin when the team's own tile is not rendered (DESIGN §15.3, WCAG 2.4.3):
  * the first-visit block's finder (`[data-scope="none"]`, shown when no league is remembered); else
  * that block's heading (`#find-your-team`, or its SoCal copy
  * `#find-your-team-socal` if a region block repeats it — whichever is rendered — made programmatically
@@ -138,7 +138,7 @@ export function unpinFallbackTarget(): HTMLElement | null {
   const field = [...document.querySelectorAll<HTMLElement>('[data-scope="none"] input[type="search"]')].find(isRendered);
   if (field) return field;
   // The heading of the region on screen: NorCal keeps today's id, a SoCal copy of a repeated id
-  // takes the `-socal` suffix (DESIGN-socal §2.4 id rule). `getElementById` alone returns the first
+  // takes the `-socal` suffix (DESIGN §24.3 id rule). `getElementById` alone returns the first
   // copy, which is display:none in the SoCal view (design-review UI §1), so take the first RENDERED.
   for (const id of ['find-your-team', 'find-your-team-socal']) {
     const heading = document.getElementById(id);

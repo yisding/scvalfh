@@ -6,7 +6,7 @@
  *
  * Read from the inlined SCVAL_SPORT (next.config.ts `env`, vite.config.ts `define`), as src/catalog/sports/deciders.ts reads it, not
  * from src/catalog/sports/current: the top nav uses it, and the nav is in every page's first-load JS, which must not carry a
- * sport definition (docs/MULTI-SPORT.md, "Guards"). tests/site/words/val-soccer.test.ts holds the VAL's words to its season's
+ * sport definition (docs/sports/one-build-per-sport.md, "Guards that must keep passing"). tests/site/words/val-soccer.test.ts holds the VAL's words to its season's
  * page subtitles.
  */
 

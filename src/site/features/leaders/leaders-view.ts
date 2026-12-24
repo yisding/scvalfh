@@ -1,6 +1,6 @@
 /**
  * The /leaders page (DESIGN §16, §23, §28): leaderboards over every covered league and the independents,
- * built once per region (NorCal, then SoCal: DESIGN-socal §2.3, §2.4), derived from the two files the rest
+ * built once per region (NorCal, then SoCal: DESIGN §24.2, §24.3), derived from the two files the rest
  * of the site already reads. Pure, so tests can assert it over synthetic games (tests/site/features/leaders/leaders-view.test.ts)
  * and over the committed data (tests/site/features/leaders/leaders-view-live.test.ts).
  *
@@ -155,7 +155,7 @@ export function buildLeadersView(sources?: LeaderSources): LeadersView {
 }
 
 /**
- * The page's one tab row. Each region's tabs go to its own suffixed anchors (DESIGN-socal §2.4): `#schools`/`#players`
+ * The page's one tab row. Each region's tabs go to its own suffixed anchors (DESIGN §24.3): `#schools`/`#players`
  * for NorCal and `#schools-socal`/`#players-socal` for SoCal; the scope stylesheet shows the reader's pair. With
  * JavaScript off all four show, so each carries its region in sr-only text ('Teams, Southern California'): the same
  * visible words go to different boards. A build that lists no players (the VAL's middle schools) has the Teams boards

@@ -8,7 +8,7 @@ import type { DivisionId } from '../../model/ids';
 
 //
 // The matcher (formerly `applyOfficialFixtures`) lives in src/ingest/official/match.ts as
-// `matchOfficialFixtures(games, fixtures, { matcher: 'legacy', … })` (SPEC §7.8).
+// `matchOfficialFixtures(games, fixtures, { matcher: 'legacy', … })` (DATA-SOURCES §3.1).
 
 export interface CarryOfficialResult {
   /** The previous snapshot's unmatched fixtures for the divisions that were not read. */
@@ -20,7 +20,7 @@ export interface CarryOfficialResult {
 }
 
 /**
- * SPEC §5.3, PER DIVISION: what to put back when one grid could not be read this run.
+ * DATA-SOURCES §5.1, PER DIVISION: what to put back when one grid could not be read this run.
  *
  * The two grids are two requests and either can fail alone, so "did this run produce any official
  * fixtures at all" is the wrong question — El Camino matching all 56 of its fixtures legitimately

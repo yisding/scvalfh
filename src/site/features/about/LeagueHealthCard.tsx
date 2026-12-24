@@ -8,7 +8,7 @@ import ExternalLink from '../../ui/ExternalLink';
 import type { HealthDivision } from './views/health';
 
 /**
- * One league's data health on /about#health (SPEC §10.8): how the last run went for THIS league,
+ * One league's data health on /about#health: how the last run went for THIS league,
  * in words — its state, the MaxPreps league pages and whether their tables were read (counting
  * member rows only, with the division's known cause when MaxPreps' table differs on purpose, such
  * as a row for a non-member), the team schedule feeds
@@ -34,7 +34,7 @@ export interface LeagueHealthCardProps {
   dropped: number;
   /** Source rows for this league that were stale or failed in the last run. */
   problems: ReadonlyArray<{ label: string; status: string; error?: string }>;
-  /** The league's region: the card's `data-region-scope` on /about (DESIGN-socal §2.4). */
+  /** The league's region: the card's `data-region-scope` on /about (DESIGN §24.3). */
   region?: 'norcal' | 'socal';
   className?: string;
 }

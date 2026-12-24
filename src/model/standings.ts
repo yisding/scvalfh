@@ -52,7 +52,7 @@ export interface ComputedRecord {
   w: number;
   l: number;
   t: number;
-  /** (w + t/2) / gp — CIF convention, asserted against MaxPreps (SPEC §5.6). 0 when gp === 0. */
+  /** (w + t/2) / gp — CIF convention, asserted against MaxPreps. 0 when gp === 0. */
   winPct: number;
   /** 3*w + 1*t — By-Laws Article VI §2. THE ordering key. */
   pts: number;

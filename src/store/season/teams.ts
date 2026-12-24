@@ -26,7 +26,7 @@ export function getTeamSlugs(): TeamSlug[] {
 
 let searchIndex: SearchIndex | null = null;
 
-/** The pre-serialized search index of every team (SPEC §9.1), in LEAGUES then registry order. Built once. */
+/** The pre-serialized search index of every team (DESIGN §15.1), in LEAGUES then registry order. Built once. */
 export function getTeamSearchIndex(): SearchIndex {
   if (searchIndex) return searchIndex;
   const teams = LEAGUES.flatMap((l) => snapshot.teams.filter((t) => t.league === l.id)).map((t) => ({

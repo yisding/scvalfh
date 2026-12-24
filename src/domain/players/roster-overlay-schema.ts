@@ -4,8 +4,7 @@
  * (src/store/players/rosters.ts):
  *
  *   - RosterEnrichmentSchema: per player, a value another page gives, or a disagreement with MaxPreps; per team, its
- *     coaches, the pages consulted and the notes. A record is joined to its row on team slug + MaxPreps athleteId (SPEC
- *     §1.1j), or, once MaxPreps has reissued or respelled that row, to the row its person (`playerId`) is on
+ *     coaches, the pages consulted and the notes. A record is joined to its row on team slug + MaxPreps athleteId (DATA-SOURCES §1.1j), or, once MaxPreps has reissued or respelled that row, to the row its person (`playerId`) is on
  *     (src/ingest/player-registry/overlay-join.ts). It ignores the keys below.
  *   - TeamFactsFileSchema: per team, what a person found of its roster elsewhere: `otherRosters`, `schoolRoster`,
  *     `listOfRecord`, `listedFills`.

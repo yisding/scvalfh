@@ -1,4 +1,4 @@
-/** Classification (SPEC §5.1): postseason tags, then countsFor, decided once and persisted. */
+/** Classification (DATA-SOURCES §3.1): postseason tags, then countsFor, decided once and persisted. */
 
 import { describe, expect, it, vi } from 'vitest';
 
@@ -287,7 +287,7 @@ describe('classify: the LA independents (membership, DESIGN §24.10)', () => {
   });
 });
 
-describe('classify: San Diego (membership, DESIGN-socal §2.1.7)', () => {
+describe('classify: San Diego (membership, DESIGN §24.5)', () => {
   // City Western's leaguePlay is Sep 1 – Oct 30; every pair of division-mates meets twice on MaxPreps'
   // schedules, flagged by MaxPreps or not.
   it('counts a game between two City Western teams whether or not MaxPreps flags it a league game', () => {

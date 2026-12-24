@@ -1,11 +1,11 @@
 /**
- * The league-tournament view (SPEC §6.2, §10.7 `/playoffs/<league>`; MCAL):
+ * The league-tournament view (docs/LEAGUE-RULES.md, "MCAL"; DESIGN §3.8 `/playoffs/<league>`; MCAL):
  * `buildTournamentView` in src/site/features/playoffs/league-tournament-view.ts over the ENGINE's output
  * (src/domain/standings/engine.ts computeStandings → src/domain/postseason/league-tournament buildLeagueTournament), and the rendered page.
  *
  * The synthetic seasons run through the real standings engine, so the shared 6th the table shows
  * (`resolvedBy: 'play-in'`) and the play-in pair the bracket uses are the engine's own, not a
- * hand-built fixture. The rendered page runs on the all-2026-10-02 CORPUS snapshot (SPEC §13.6).
+ * hand-built fixture. The rendered page runs on the all-2026-10-02 CORPUS snapshot.
  * Every assertion message names the module that produced the value.
  */
 

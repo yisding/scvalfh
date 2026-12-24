@@ -37,7 +37,7 @@ export function aboutMetadata(): Metadata {
 }
 
 /**
- * `/about` (DESIGN §3.10, SPEC §10.8): where the data comes from for every league, how each league's standings are
+ * `/about` (DESIGN §3.10): where the data comes from for every league, how each league's standings are
  * computed, each league's data health, every si.com backfill, every contest dropped on purpose, the published
  * cross-checks, the update cadence, privacy and the not-affiliated disclaimer.
  *

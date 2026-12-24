@@ -6,7 +6,7 @@ import type { BackfillRowView } from './views/last-run';
 import ExternalLink from '../../ui/ExternalLink';
 
 /**
- * Every si.com score this site published (owner decision D2, SPEC §7.9; /about#backfills): the
+ * Every si.com score this site published (owner decision D2, DATA-SOURCES §5.2; /about#backfills): the
  * date, the game, si.com's value, what MaxPreps said ("no MaxPreps contest" or "no score" when it
  * said nothing), the rule that applied in words, and both sources' links. Nothing is backfilled
  * silently: a row here is also marked on its game everywhere it is shown.

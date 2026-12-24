@@ -12,7 +12,7 @@ import { GamePage } from '../../../src/site/features/game/pages/GamePage';
  * and it follows the game: one moved to another day has the new date in its URL. Every segment the game was published at
  * before is an alias (`Game.aliases`, src/domain/games/game-urls.ts) and is not a page: a slug it had is a 308 from
  * next.config.ts, and its contest id (`/game/<MaxPreps GUID>`, `/game/sblive-<n>`, …) is a 308 from proxy.ts
- * (src/store/redirects/games.ts, SPEC §8.1). The OG image's params are exactly these (`gameStaticParams`).
+ * (src/store/redirects/games.ts, DESIGN §15.2). The OG image's params are exactly these (`gameStaticParams`).
  *
  * `dynamicParams = false`: a slug that is not in the snapshot 404s instead of being rendered on demand from a snapshot
  * that does not have it.

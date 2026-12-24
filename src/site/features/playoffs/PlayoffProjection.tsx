@@ -20,7 +20,7 @@ import {
 import { splitStatusLabel } from '../../words/status-label';
 
 /**
- * One division's projected CCS qualification (spec §5.6; SPEC §10.7), for any CCS league: a plain
+ * One division's projected CCS qualification (spec §5.6; DESIGN §3.8), for any CCS league: a plain
  * table of who is in, under the division's strip. Rendered only until CCS seeds its field; after
  * that the bracket is the answer and the page draws no projection.
  *
@@ -185,7 +185,7 @@ export function PlayoffProjection({
                     </td>
                   </tr>
                   {lineLabel && index + 1 === lineAfter && index + 1 < rows.length ? (
-                    // The ladder line (SPEC §10.3): the labelled qualification line. Not a data row.
+                    // The ladder line (DESIGN §15.6): the labelled qualification line. Not a data row.
                     <tr className="sx-cutline">
                       <td colSpan={CCS_BY_RECORD ? 4 : 5}>
                         <span>{lineLabel}</span>

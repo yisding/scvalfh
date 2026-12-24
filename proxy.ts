@@ -15,7 +15,7 @@ import { NextResponse, type NextRequest } from 'next/server';
  * config may carry on Vercel; the few renamed slugs, which a matcher could not tell from live ones, are there.
  *
  * The table is built from the whole snapshot, so it is imported for the request that needs it: the Worker loads this
- * file when it starts (README "Cloudflare Workers", "Start-up").
+ * file when it starts (docs/deployment.md, "Cloudflare Workers", "Start-up").
  */
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   const [, , param, ...rest] = request.nextUrl.pathname.split('/');

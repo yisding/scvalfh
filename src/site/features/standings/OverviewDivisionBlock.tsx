@@ -4,7 +4,7 @@ import CompactStandingsTable from './CompactStandingsTable';
 import type { OverviewDivision } from './overview-view';
 
 /**
- * One division of a league in an overview (SPEC §10.3; DESIGN §33): a group strip with the
+ * One division of a league in an overview (DESIGN §15.7, §33): a group strip with the
  * division's name, which links the full standings at `/standings/<league>#<division>`, then its
  * COMPACT standings table. A single-division league has no strip: its table sits directly under the
  * league's own heading, whose "Full standings" link is the way to the full one.

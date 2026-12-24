@@ -1,5 +1,5 @@
 /**
- * A league's own tournament (MCAL's; the VAL's) as seeds, a play-in and rounds (SPEC §6.2): `buildTournamentView` turns the
+ * A league's own tournament (MCAL's; the VAL's) as seeds, a play-in and rounds (docs/LEAGUE-RULES.md, "MCAL"): `buildTournamentView` turns the
  * engine's `LeagueTournamentProjection` into what LeagueTournament.tsx and the OG card draw. A slot nobody holds yet reads
  * `TBD` or the written rule, never blank. tournament-league.ts feeds it from the store. Pure: held by
  * tests/site/features/playoffs/league-tournament-view.test.ts.

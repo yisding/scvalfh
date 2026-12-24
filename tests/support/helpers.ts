@@ -39,7 +39,7 @@ export const EAL_CORPUS: CorpusName = 'eal-2026-10-04';
  */
 export const SOCAL_CORPUS: CorpusName = 'socal-2026-10-06';
 
-/** The directory of a named corpus (SPEC §7.3, §12.1). */
+/** The directory of a named corpus (DATA-SOURCES §5.5). */
 export function corpusDir(corpus: CorpusName): string {
   return corpus === 'scval' ? FIXTURE_DIR : path.join(CORPUS_ROOT, corpus);
 }
@@ -429,5 +429,5 @@ export function clubsViewOf(sport: string): Pick<ClubsView, 'season' | 'clubs' |
 
 // ---------------------------------------------------------------- synthetic games
 
-/** The schema-valid synthetic Game builder lives in ./game-builder (SPEC §12.2). */
+/** The schema-valid synthetic Game builder lives in ./game-builder. */
 export { game, type GameSpec } from './game-builder';

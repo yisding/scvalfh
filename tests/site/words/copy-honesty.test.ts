@@ -1,5 +1,5 @@
 /**
- * The copy-honesty checklist (SPEC §10.9) over every league's VIEW MODELS, i.e. the values the
+ * The copy-honesty checklist (DESIGN §15.8) over every league's VIEW MODELS, i.e. the values the
  * Stage C builders hand to the pages (the built HTML is checked separately by
  * scripts/checks/assert-copy.ts):
  *
@@ -25,13 +25,13 @@
  *     never official, Davis and Bella Vista are never Northern Section schools, Red Bluff is only
  *     "not fielding a varsity team in 2026", never "EAL school(s)"; and no seed word in a view of an
  *     unbracketed league (EAL), whose seeding is quoted, never applied;
- *  8. the SoCal claims (DESIGN-socal §2.4), in every view: "Sunset League" only in a sentence that
+ *  8. the SoCal claims (DESIGN §24.3), in every view: "Sunset League" only in a sentence that
  *     says "all-sports", never "Sunset school(s)" / "Sunset member(s)"; no seed word in a view of a
  *     'section-playoffs' (City, North County, Metro) or 'no-postseason' (Sunset) league either; and
  *     never "rules require" in a view of a league whose table order is this site's own
  *     (orderScope 'site': every SoCal league).
  *
- * League-specific data comes from the offline corpora (SPEC §13.6: SCVAL_SNAPSHOT =
+ * League-specific data comes from the offline corpora (SCVAL_SNAPSHOT =
  * corpusSnapshotPath(...) before src/store/season/ is imported), so a live fetch cannot move it. The
  * all-2026-10-02 corpus holds four leagues' data; the EAL is in it but frozen with no games of its
  * own. So a second collection runs over the EAL corpus (EAL_CORPUS, a fresh module graph): /standings/eal, /schedule/eal and the /playoffs EAL card as
@@ -285,7 +285,7 @@ function coChampionConfigText(...configs: Leagues[]): string[] {
 
 // ---------------------------------------------------------------- the checklist
 
-describe('copy honesty over every league’s view models (SPEC §10.9)', () => {
+describe('copy honesty over every league’s view models (DESIGN §15.8)', () => {
   /** Both collections: the all-2026-10-02 corpus and the EAL corpus. */
   const all = () => [...subjects, ...eal.subjects];
   const nonCcs = () =>

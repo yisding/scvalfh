@@ -3,7 +3,7 @@
  * Compare a sport's kept copy of its club team rosters (data/<sport>/club-rosters.json) with its high school rosters, varsity
  * and JV: which players the league-roster rule matches (src/ingest/club-rosters/compare-club-rosters.ts), and how each stands in
  * data/<sport>/clubs.json. It reads and reports only: clubs.json is research, so a person adds a new match there, its page
- * re-read (README, "Club rosters").
+ * re-read (docs/people/club-rosters.md).
  *
  *   pnpm compare-club-rosters                  the counts, and every match clubs.json does not cite yet: under the row's own
  *                                              name, then under another form of it, which a person checks before tying

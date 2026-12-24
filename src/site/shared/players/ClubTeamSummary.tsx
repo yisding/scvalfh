@@ -5,7 +5,7 @@ import { plural } from '../../../core/words';
 
 /**
  * A school's players by club and team, after the roster's list and its legend (volleyball's build; DESIGN §17.8;
- * docs/MULTI-SPORT.md, "Ready to build", item 7). One line of links per group: "2025-26 teams", newest season first, each
+ * docs/design/club-season-plan.md, item 7). One line of links per group: "2025-26 teams", newest season first, each
  * team linking its page with how many of the roster's players are on it, then "Clubs with no team page": the clubs of
  * players whose current tie has no team with a page here, linking the club's page. The season heads its group, so last
  * season's team is never worded as this season's; the rule and the counts are src/domain/clubs/club-team-summary.ts. A team's

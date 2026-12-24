@@ -6,7 +6,7 @@
  * /standings/<league>, /schedule/<league>, /teams, /playoffs and the home scope row) builds them
  * through here; /playoffs keeps its own tournament-aware targets.
  *
- * Regions (DESIGN-socal §2.4): every chip carries its league's region, which the switcher stamps on
+ * Regions (DESIGN §24.3): every chip carries its league's region, which the switcher stamps on
  * its section lists as `data-region-scope` (scope and anchor modes), so an index page holds both
  * regions' chips and the scope stylesheet shows the reader's. A per-league page (`link` mode on
  * /standings/<league> and /schedule/<league>) is handed only its own league's region —

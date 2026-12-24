@@ -48,7 +48,7 @@ describe('maxpreps: URLs', () => {
   });
 });
 
-describe('maxpreps: retries and the courtesy budget (SPEC §5.2-5.3)', () => {
+describe('maxpreps: retries and the courtesy budget (DATA-SOURCES §5.0-5.3)', () => {
   it('retries a 429 and then succeeds', async () => {
     const fetchImpl = vi
       .fn()
@@ -165,7 +165,7 @@ describe('maxpreps: retries and the courtesy budget (SPEC §5.2-5.3)', () => {
   });
 });
 
-describe('maxpreps: MaxPrepsClient.raw (the LiveTransport read, SPEC §7.2-§7.3)', () => {
+describe('maxpreps: MaxPrepsClient.raw (the LiveTransport read, docs/ARCHITECTURE.md; DATA-SOURCES §5.5)', () => {
   it('returns the body and status untouched, through the polite User-Agent', async () => {
     const body = corpusFeedText('leigh');
     const fetchImpl = vi.fn().mockResolvedValue(response(body));

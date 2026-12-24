@@ -15,7 +15,7 @@ import { normalizeTeamKey, sideJoinKey, unorderedPairKey } from '../../../src/ca
 import { onPrimaryInk } from '../../../src/catalog/teams/monogram-ink';
 
 /**
- * FROZEN (SPEC §0.3): the 15 SCVAL slugs, abbrs, MaxPreps ids, names and division memberships.
+ * FROZEN: the 15 SCVAL slugs, abbrs, MaxPreps ids, names and division memberships.
  * localStorage pins, /teams/<slug> URLs, fixture names and the goldens depend on them.
  */
 const SCVAL_FROZEN: ReadonlyArray<[slug: string, abbr: string, id: string, name: string, division: string]> = [
@@ -309,7 +309,7 @@ describe('teams: the registry is the leagues of the config', () => {
   });
 });
 
-describe('teams: the cross-source join key (SPEC §5.7)', () => {
+describe('teams: the cross-source join key', () => {
   it('keys a side by slug, else by its flattened name, and a pair in either order', () => {
     expect(sideJoinKey({ slug: 'los-altos', name: 'Los Altos' })).toBe('los-altos');
     expect(sideJoinKey({ slug: null, name: 'St. Francis (Mountain View)' })).toBe('name:stfrancismountainview');

@@ -26,7 +26,7 @@ import { LevelCalendarLink, LevelHubGames, LevelTeamIndex } from '../LevelHubPar
  * computed (src/domain/levels/jv-standings.ts) and unofficial, one section per league (`#scval`, …), one block per
  * division (`#de-anza`, …); under them the league's latest JV results and next JV games, a link to its whole JV season
  * (`/jv/<league>`), and every school's JV team. Each league's section carries its region's `data-region-scope`
- * (DESIGN-socal §2.4), so the reader's region shows; a deep link into the other region opens it
+ * (DESIGN §24.3), so the reader's region shows; a deep link into the other region opens it
  * (src/site/prefs/league-scope-css.ts).
  *
  * Its own page rather than a section of `/standings/<league>`: those pages carry the varsity tables at their weight
@@ -43,7 +43,7 @@ export function JvHubPage() {
     <div className="pb-section-lg">
       <PageHeader title={SECOND_LEVEL.short} />
       {/* The league row: anchors to each league's section, the region switch and the short stamp. Each league's
-          section is region-scoped (DESIGN-socal §2.4). */}
+          section is region-scoped (DESIGN §24.3). */}
       <ScopeBar
         league={{ mode: 'anchor', label: 'Leagues', leagues: leagueChips(), hrefs: leagueHrefs(null) }}
         stamp={<LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />}

@@ -17,7 +17,7 @@ import SdsBracket from '../../shared/brackets/SdsBracket';
 import { sectionBracketSentence, sectionRoundRows } from './section-playoffs-view';
 
 /**
- * The San Diego Section's playoffs (DESIGN-socal §2.4), bracket-first (spec §5.6): the Section's own brackets
+ * The San Diego Section's playoffs (DESIGN §24.4), bracket-first (spec §5.6): the Section's own brackets
  * once transcribed (src/store/season/sds-brackets.ts getSdsBrackets, null on the placeholder), then the Section's
  * rule from config, where its dates come from, its sources and its round calendar, then one section per
  * conference. No seed and no projection: the Section places teams from its power rankings, and the one place a

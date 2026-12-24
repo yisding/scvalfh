@@ -241,7 +241,7 @@ sharded page <<< "$paths"
 quiet=0
 echo "200 every page in /sitemap.xml ($(grep -c . <<< "$paths"):$families)"
 
-# Old game URLs (SPEC §8.1): every segment a game was published at before (a slug it had; its contest id, the
+# Old game URLs (DESIGN §15.2): every segment a game was published at before (a slug it had; its contest id, the
 # URL before slugs: /game/<MaxPreps GUID>, /game/sblive-<n>, /game/cifsds-<a>-at-<b>, /game/official-<date>-<a>-at-<b>)
 # is a permanent redirect to the game's slug, and its OG image to that page's (next.config.ts redirects() for a
 # slug, proxy.ts for an id; src/store/redirects/games.ts). The slug is a page the sitemap lists, so it was fetched above.
@@ -314,7 +314,7 @@ if [ -n "$aliases" ]; then
     fail "/game/$from?utm_source=share" "location '$(header location)' lost the query string"
 fi
 
-# Anchors that old links and the jump links rely on, with no JavaScript (SPEC §8.1). Field hockey's are named one by
+# Anchors that old links and the jump links rely on, with no JavaScript (DESIGN §15.2). Field hockey's are named one by
 # one; another sport's build is held to its leagues' ids on /standings and /playoffs (DESIGN §41.5: the volleyball run
 # that failed on field hockey's names, DESIGN §40.6).
 if [ "$sport" != field-hockey ]; then
@@ -335,7 +335,7 @@ expect /standings/bval 200 text/html "$public"
 from_build /standings/bval
 for id in mt-hamilton santa-teresa; do grep -qF "id=\"$id\"" "$tmp/b" || fail /standings/bval "no id=\"$id\""; done
 expect /playoffs 200 text/html "$public"
-# The SoCal cards (DESIGN-socal §2.4): the Sunset's 'no-postseason' card, the three San Diego
+# The SoCal cards (DESIGN §24.3): the Sunset's 'no-postseason' card, the three San Diego
 # leagues' 'section-playoffs' cards and the Southern Section independents' 'no-postseason' card
 # (DESIGN §24.9), which the nav's /playoffs#<id> targets resolve to.
 for id in scval bval pcal eal key-dates sunset city north-county metro independents; do
@@ -474,7 +474,7 @@ done
 # An OG card for an unknown param is notFound() in the metadata route: an empty 404 that keeps the
 # headers() cache rule, as `next start` sends it (Next gives only page 404s the no-store header).
 # The 404 is as stable as any 200 here, both changing only with a new snapshot and deploy.
-# The three new families validate their param before any accessor (SPEC §8.1): /playoffs/scval,
+# The three new families validate their param before any accessor (DESIGN §15.2): /playoffs/scval,
 # /playoffs/eal, /playoffs/sunset and /playoffs/city are real leagues but not tournament leagues
 # (the EAL's Super Regional has no bracket, the Southern Section holds no playoffs, the San Diego
 # Section publishes its own), so their cards must 404 too.

@@ -102,7 +102,7 @@ describe('decideVnn', () => {
   });
 });
 
-describe('vnn-ics: SPEC §5.3 per-site carry-forward', () => {
+describe('vnn-ics: DATA-SOURCES §5.1 per-site carry-forward', () => {
   /** One Palo Alto game and one Los Gatos game, both already annotated from their own calendars. */
   const previousGames = [
     {

@@ -3,7 +3,7 @@
  * the evening of Oct 5 Pacific, with `--leagues sunset,city,north-county,metro --no-official --no-ccs
  * --no-vnn`) through the real cron script (its cached snapshot, tests/support/helpers.ts corpusSnapshotPath): the Sunset
  * and the San Diego Section's three conferences are fetched, the five NorCal leagues are frozen "not fetched in
- * this run" (DESIGN-socal §2.2).
+ * this run" (DESIGN §24.7).
  *
  * What it pins, each against the corpus's own files wherever the value can be read there:
  *  - the nullable MaxPreps league: the San Diego Valley division has no MaxPreps table, so it has no

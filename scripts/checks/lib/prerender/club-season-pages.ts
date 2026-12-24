@@ -122,7 +122,7 @@ function checkTeamPages({ season, info, file }: NcvaEventEntry, { read, short }:
 }
 
 /**
- * A club's page is its one home in the league (docs/MULTI-SPORT.md, "One club page", item 6): the stamp, and a link to the
+ * A club's page is its one home in the league (DESIGN §17.7, item 6): the stamp, and a link to the
  * season page of each of its teams in any file.
  */
 function checkClubPages(entries: readonly NcvaEventEntry[], { read, short }: PageCheck): number {

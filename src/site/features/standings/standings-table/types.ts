@@ -52,7 +52,7 @@ export interface StandingsTableProps {
   notes?: 'inline' | 'none';
   /** `mini` shows only this many rows (default: all of them). */
   limit?: number;
-  /** The MaxPreps league page, deep-linked under the table (SPEC §6). */
+  /** The MaxPreps league page, deep-linked under the table (docs/legal.md). */
   sourceUrl?: string;
   className?: string;
   id?: string;

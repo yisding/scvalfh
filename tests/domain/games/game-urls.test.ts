@@ -1,5 +1,5 @@
 /**
- * src/domain/games/game-slug.ts and src/domain/games/game-urls.ts — a game's URL segment and the segments it had (SPEC §8.1): what a slug
+ * src/domain/games/game-slug.ts and src/domain/games/game-urls.ts — a game's URL segment and the segments it had (DESIGN §15.2): what a slug
  * says, which game keeps a shared one, what becomes an alias and whose it is, and the upgrade of a file written
  * before slugs. proxy.ts's matcher is held to `isLegacyGameParam` here. The table the servers answer from is
  * tests/refresh/game-aliases.test.ts. Last, src/domain/games/game-id.ts: a game id as the URL parameter a game page had before slugs.

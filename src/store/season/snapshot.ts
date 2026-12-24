@@ -28,7 +28,7 @@ import { withHudlStreams } from '../../domain/links/hudl-streams';
  * Turbopack for `next build`, Vite/Rolldown for vinext's Node server and its Cloudflare Worker.
  * Nothing reads data/ from disk at run time. That is what lets the Worker serve at all: workerd's
  * node:fs sees only /bundle, /tmp and /dev, and this module runs in the Worker, on an instance's first page (never
- * as it starts, which has a second at most: README "Cloudflare Workers", "Start-up"), so the old
+ * as it starts, which has a second at most: docs/deployment.md, "Cloudflare Workers", "Start-up"), so the old
  * `readFileSync(path.join(process.cwd(), 'data', 'field-hockey', 'snapshot.json'))` threw before any request was
  * served. A missing file is now a build error (the import does not resolve): run `pnpm fetch-data`
  * first.

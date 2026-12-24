@@ -1,7 +1,7 @@
 /**
- * src/site/features/playoffs/projection-view.ts: the per-division CCS ladder projection for every CCS league (SPEC §6.1).
+ * src/site/features/playoffs/projection-view.ts: the per-division CCS ladder projection for every CCS league (DESIGN §3.8).
  *
- * Values are asserted on the all-2026-10-02 corpus snapshot (SPEC §13.6), loaded by pointing SCVAL_SNAPSHOT at it
+ * Values are asserted on the all-2026-10-02 corpus snapshot, loaded by pointing SCVAL_SNAPSHOT at it
  * before src/store/season/ is imported, so a live refresh cannot break them. On that snapshot De Anza's 3rd place is shared (Los Altos, Valley Christian),
  * El Camino's 4th straddles the play-in and at-large places, Santa Teresa's champions are level (Prospect, Westmont) and
  * Mt. Hamilton's 4th is shared: every by-law consequence of an uncomputable tiebreak shows up at once.

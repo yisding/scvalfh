@@ -10,7 +10,7 @@
  * Every value is padded with a leading and trailing space so a client match can be an exact
  * `includes(' slug ')` test rather than a substring that would let `los-altos` match `altos`.
  *
- * CLIENT BOUNDARY (SPEC §0.4, §10.4): the client `ScheduleFilters` imports this module, so it
+ * CLIENT BOUNDARY (tests/architecture/client-boundary.test.ts; DESIGN §15.2): the client `ScheduleFilters` imports this module, so it
  * keeps only client-safe code — types, constants and pure functions over a `Game` — and NEVER
  * imports src/catalog/teams/teams or any other server module. The registry-dependent writers of the attributes
  * (`gameDivisions`, `gameFilterAttrs`) live in `filter-data-server.ts`.

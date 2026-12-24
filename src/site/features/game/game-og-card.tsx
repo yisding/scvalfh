@@ -22,7 +22,7 @@ import { dateWithYear, timeOfDayPT } from '../../../core/dates';
  * Params are EXACTLY the page's (`gameStaticParams`: each game's slug, so a card is
  * `/game/<slug>/opengraph-image`; an alias's card is redirected to it, as the alias's page is:
  * src/store/redirects/games.ts). The kicker names the league (`BVAL · Santa Teresa`,
- * `Non-league`, `MCAL semifinal`), and a si.com score says `Score via si.com` (SPEC §8.4).
+ * `Non-league`, `MCAL semifinal`), and a si.com score says `Score via si.com`.
  *
  * The record under each name is `GameSideModel.sub` from the same model, so it is the league
  * record AS OF this game (`recordAsOf`, G-1) — a card shared weeks later still shows the record
@@ -49,7 +49,7 @@ export function generateStaticParams(): Array<{ id: string }> {
  */
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  // buildGameView looks the slug up before any accessor that can throw (SPEC §8.1).
+  // buildGameView looks the slug up before any accessor that can throw (DESIGN §15.2).
   const model = buildGameView(id);
   if (!model) notFound();
 

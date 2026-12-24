@@ -1,5 +1,5 @@
 /**
- * The NCVA league's pages as data (DESIGN §41; docs/MULTI-SPORT.md, "Ready to build", item 5a): what an age group's
+ * The NCVA league's pages as data (DESIGN §41; docs/design/club-season-plan.md, item 5a): what an age group's
  * page, a round's page and a club team's season page show, worked out from one event file. Pure: every function takes
  * the file (or a piece of it) as a parameter and reads nothing, so tests/domain/club-season/ncva-club-season.test.ts feeds files built in
  * memory and tests/data/ncva-club-season-data.test.ts the committed one. The pages reach the file through src/store/club-season/ncva.ts

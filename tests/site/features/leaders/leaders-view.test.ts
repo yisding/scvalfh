@@ -884,7 +884,7 @@ describe('LeaderBoardTable', () => {
   });
 });
 
-// ---------------------------------------------------------------- per region (DESIGN-socal §2.3)
+// ---------------------------------------------------------------- per region (DESIGN §24.2)
 
 describe('buildLeadersView — each region its own boards, one Elo scale', () => {
   // NorCal: Mitty, Leigh and Stevenson play each other twice (4 games each). SoCal: La Jolla, Torrey Pines,

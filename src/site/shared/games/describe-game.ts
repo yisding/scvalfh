@@ -10,7 +10,7 @@
  * and the /leaders school boards' goal totals (src/site/features/leaders/school-boards.ts).
  *
  * Deviation from DESIGN §5.2: the data model has no `cancelled` status, because MaxPreps contestState 1 (Deleted) rows
- * are dropped rather than stored (SPEC §5.5.2). The cancelled branch is reachable only if a source adds the status; it
+ * are dropped rather than stored (DATA-SOURCES §5.1). The cancelled branch is reachable only if a source adds the status; it
  * is kept so the §5.2 table stays implemented end to end.
  */
 
@@ -95,7 +95,7 @@ export interface GameDisplay {
   shootoutText: string | null;
   /**
    * Non-league carries the word, a 2px rule and (in MarginStrip) an outline column. From
-   * `countsFor` (SPEC §10.4): a game that counts for no division table and is not a postseason
+   * `countsFor` (DESIGN §15.2): a game that counts for no division table and is not a postseason
    * game. A postseason game carries `postseasonTag` instead.
    */
   isNonLeague: boolean;

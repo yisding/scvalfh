@@ -18,7 +18,7 @@ import { shortDate } from '../../../core/dates';
  * an en dash here exactly as it does in the HTML. The card can no more invent a `0-0` than the page
  * can.
  *
- * The title is `<Thu Sep 24> · <n> games in <k> leagues` (SPEC §8.4) and the day's headline result
+ * The title is `<Thu Sep 24> · <n> games in <k> leagues` and the day's headline result
  * — the final with the largest margin — leads the lines.
  */
 

@@ -202,7 +202,7 @@ export function getEloBoard(region: RegionId = 'norcal'): EloBoardView {
 }
 
 /**
- * The Elo board a team's page reads its place from: its own region's (DESIGN-socal §2.3). Its board link is
+ * The Elo board a team's page reads its place from: its own region's (DESIGN §24.2). Its board link is
  * `/leaders#elo-rating` for NorCal and `/leaders#elo-rating-socal` for SoCal (`board.id`).
  */
 export function getEloBoardForTeam(team: Pick<Team, 'league'>): EloBoardView {

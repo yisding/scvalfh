@@ -168,7 +168,7 @@ export function buildNotice(leagueId: LeagueId, views: DivisionView[]): Standing
 
 // ---------------------------------------------------------------- the /standings overview
 
-/** One region's half of /standings (DESIGN-socal §2.4): its sections, wrapped in `<div id="<region>">`. */
+/** One region's half of /standings (DESIGN §24.3): its sections, wrapped in `<div id="<region>">`. */
 export interface StandingsOverviewRegion {
   id: RegionId;
   name: RegionConfig['name'];

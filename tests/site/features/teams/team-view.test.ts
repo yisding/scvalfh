@@ -1,8 +1,8 @@
 /**
- * The teams pages' view models and markup (SPEC §10.5, §8.1, §10.0, §10.9):
+ * The teams pages' view models and markup (DESIGN §15.8, §15.2):
  * `src/site/features/teams/team-view.ts`, `components/teams/*`, `/teams` and `/teams/[slug]`.
  *
- * League-specific values are asserted on the all-2026-10-02 CORPUS snapshot (SPEC §13.6), loaded by
+ * League-specific values are asserted on the all-2026-10-02 CORPUS snapshot, loaded by
  * pointing SCVAL_SNAPSHOT at it BEFORE src/store/season/ is imported (dynamic imports after
  * `vi.resetModules()`), so live fetch #2 cannot break them. The "no results" case (gp 0) does not
  * occur in the corpus, so one block runs on a copy of it with one MCAL team's results zeroed, and the San Diego
@@ -178,7 +178,7 @@ describe('identity lines (src/site/features/teams/team-view.ts identityLine)', (
     );
   });
 
-  it('a single-division team has no division label (SPEC §10.5 example)', () => {
+  it('a single-division team has no division label (DESIGN §15.8 example)', () => {
     expect(view.buildTeamPageView('tamalpais')!.identityLine, 'src/site/features/teams/team-view.ts tamalpais').toBe(
       'Red-Tailed Hawks girls varsity field hockey · MCAL · Mill Valley',
     );
@@ -287,7 +287,7 @@ describe('postseason lines per kind (src/site/features/playoffs/team-postseason-
   });
 });
 
-describe('Southern California team pages (DESIGN-socal §2.4)', () => {
+describe('Southern California team pages (DESIGN §24.3)', () => {
   it('the honesty line is the accessor’s: a CCS ladder is projected, a tournament still read from the table too', async () => {
     expect(dataLine.getTeamPostseasonLine('saint-francis')!.caveat).toBe('Projected from the table today; nothing here is official.');
     expect(textOf(await renderTeam('saint-francis'))).toContain('Projected from the table today; nothing here is official.');
@@ -423,7 +423,7 @@ describe('/teams/[slug] pages (app/teams/[slug]/page.tsx)', () => {
 
   it('every page: the Elo card is the /leaders board’s rating and place, and names no place below its top 10', async () => {
     const { buildLeadersView } = await import('../../../../src/site/features/leaders/leaders-view');
-    // One Elo board per region (DESIGN-socal §2.3): a team's place is on its own region's board, whose id
+    // One Elo board per region (DESIGN §24.2): a team's place is on its own region's board, whose id
     // is `elo-rating` (NorCal) or `elo-rating-socal` (SoCal), and the card links that board.
     const regions = buildLeadersView().regions;
     const boardFor = (league: string) => {
@@ -507,7 +507,7 @@ describe('/teams (app/teams/page.tsx)', () => {
     expect([...h3s].sort(), 'app/teams/page.tsx division h3s').toEqual([...headings].sort());
     expect(html, 'app/teams/page.tsx: no h4').not.toContain('<h4');
     // Region → league order; the regions are `<div id="norcal|socal" data-region-scope>` inside #team-list
-    // (DESIGN-socal §2.4), so the finder's lift can show both while searching.
+    // (DESIGN §24.3), so the finder's lift can show both while searching.
     expect(html, 'app/teams/page.tsx region wrappers').toMatch(/<div id="team-list"><div id="norcal" data-region-scope="norcal">/);
     expect(html, 'app/teams/page.tsx region wrappers').toContain('<div id="socal" data-region-scope="socal">');
     expect(html, 'app/teams/page.tsx lift hook').toContain('data-teams-page=""');

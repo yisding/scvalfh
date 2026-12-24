@@ -14,7 +14,7 @@
  * game renders no numeric score anywhere, AND a genuine 0-0 final still renders two zeros. A
  * component that suppressed every zero would pass the first assertion and be wrong.
  *
- * Multi-league (SPEC §10.4, §13.6): every walk covers every configured league. The rule runs twice.
+ * Multi-league (DESIGN §15.2): every walk covers every configured league. The rule runs twice.
  * Over the bundled data/field-hockey/snapshot.json (replaced twice a day by the data cron) it asserts
  * per-game INVARIANTS only — loops that pass trivially when a set is empty, because a day with no
  * score-pending game (every score entered, or backfilled by D2 rule 3) or no 0-0 final is a normal day.

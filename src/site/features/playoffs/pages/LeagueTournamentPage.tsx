@@ -20,13 +20,13 @@ import LeagueTournament from '../LeagueTournament';
 import { titleSentence, tournamentLeague, tournamentView } from '../tournament-league';
 
 /**
- * /playoffs/<league> — a league's own tournament (SPEC §6.2, §6.3, §10.7): "MCAL tournament — who do we play?". Only the
+ * /playoffs/<league> — a league's own tournament (docs/LEAGUE-RULES.md, "MCAL"; DESIGN §3.8): "MCAL tournament — who do we play?". Only the
  * leagues whose postseason is their own tournament have this page (tournament-league.ts); a CCS league's is /playoffs.
  *
  * In order: the champion once the final has a winner, the bracket and the seeds (seeds first while they are projected),
  * the section's note on why it holds no championship, and how the tournament works, with the league's citations.
  *
- * Inside `<main>` this page carries no CCS concept (SPEC §10.9): "CCS" appears only in the `CCS playoffs (…)` link. The
+ * Inside `<main>` this page carries no CCS concept (DESIGN §15.8): "CCS" appears only in the `CCS playoffs (…)` link. The
  * league, field and round dates are the metadata description's alone, since on the page the bracket says them.
  */
 

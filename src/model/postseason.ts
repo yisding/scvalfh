@@ -41,7 +41,7 @@ export interface CcsAutoQualifiers {
   total: number | null;
 }
 
-/** One VEVENT from `cifccs.org/calendar/Field_Hockey?print=ical` (SPEC §1.4). */
+/** One VEVENT from `cifccs.org/calendar/Field_Hockey?print=ical` (DATA-SOURCES §1.4). */
 export type CcsEventKind =
   | 'entries-due'
   | 'seeding'

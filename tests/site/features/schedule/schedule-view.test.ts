@@ -1,10 +1,10 @@
 /**
- * The schedule and scores pages (SPEC §10.4, §8.1; DESIGN §33): league scoping (`/schedule/<league>`),
+ * The schedule and scores pages (DESIGN §15.2, §33): league scoping (`/schedule/<league>`),
  * `/schedule` as the Scores page for today (date bar, calendar anchors, region and league scopes), the
  * `ScheduleFilters` props per league, the timeline rail's chips and the fixture statuses. A day's grouping
  * (`/scores/[date]`) is tests/site/features/schedule/day-groups.test.ts and tests/site/features/schedule/scores-day.test.ts.
  *
- * League-specific values run on the all-2026-10-02 CORPUS snapshot (SPEC §13.6): SCVAL_SNAPSHOT is
+ * League-specific values run on the all-2026-10-02 CORPUS snapshot: SCVAL_SNAPSHOT is
  * set before src/store/season/ is imported (dynamic imports after `vi.resetModules()`). Every assertion
  * message names the module that produced the value.
  */
@@ -289,7 +289,7 @@ describe('the timeline rail’s today chip (src/site/features/schedule/TimelineR
   });
 });
 
-describe('Southern California schedule pages (DESIGN-socal §2.4)', () => {
+describe('Southern California schedule pages (DESIGN §24.3)', () => {
   it('the rail’s postseason chip: the Section’s playoffs for a San Diego league, none for the Sunset', async () => {
     // The rail itself, over two game days (it draws nothing for a league with no dates yet).
     const { TimelineRail } = await import('../../../../src/site/features/schedule/TimelineRail');

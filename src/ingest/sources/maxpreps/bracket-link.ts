@@ -51,7 +51,7 @@ export function bracketOf(row: ScheduleRow, copies: readonly ScheduleRow[], warn
  * prerendered page, and React does not filter a URL scheme — so a `javascript:` or `data:` value
  * upstream would be emitted verbatim into a clickable link. The zod contract refuses one
  * (`httpUrl`); this drops it to null with a warning first, because one bad row must not take a
- * whole run down with it (SPEC §5.3).
+ * whole run down with it (DATA-SOURCES §5.1).
  */
 export function httpUrlOrNull(
   value: string | null | undefined,

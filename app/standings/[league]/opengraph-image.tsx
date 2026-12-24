@@ -4,13 +4,13 @@ import { OG_SIZE } from '../../../src/site/metadata/og-theme';
 import { LEAGUE_STANDINGS_CARD_ALT } from '../../../src/site/metadata/league-standings-card-alt';
 
 /**
- * The `/standings/<league>` OG card (SPEC §8.4), rendered by
+ * The `/standings/<league>` OG card, rendered by
  * `src/site/features/standings/league-standings-card.tsx`.
  *
  * `dynamicParams` cannot reach a metadata route (Next's metadata-route loader drops it; see
  * app/teams/[slug]/opengraph-image.tsx), so this file states its own `generateStaticParams` —
  * EXACTLY the page's — and validates the param before any accessor that can throw, answering an
- * unknown league with a 404 (SPEC §8.1). The alt is static: a per-league alt would need
+ * unknown league with a 404 (DESIGN §15.2). The alt is static: a per-league alt would need
  * `generateImageMetadata`, which changes the image URL shape.
  */
 export const alt = LEAGUE_STANDINGS_CARD_ALT;

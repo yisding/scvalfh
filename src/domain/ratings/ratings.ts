@@ -2,7 +2,7 @@
  * Team ratings on the Elo scale (DESIGN §20): one number per team that says how strong its results
  * have been, opponents and margins included, comparable across every league, the independents and both regions.
  *
- * One fit over every registry team, NorCal and SoCal together (DESIGN-socal §2.3): nothing here knows
+ * One fit over every registry team, NorCal and SoCal together (docs/ratings.md): nothing here knows
  * a region. What makes the two regions one scale is the finals between them, which are few (on
  * 2026-10-06, 7 NorCal–San Diego finals with 8 more scheduled Oct 16–17, and 11 last season through
  * Leigh, Gilroy and Mitty), while the Sunset and the San Diego Section are linked by 38 finals; so

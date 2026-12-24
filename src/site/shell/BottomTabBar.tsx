@@ -21,7 +21,7 @@ import { MORE_LEAD, MORE_LINKS, TABS } from './nav-links';
  * cell's top edge AND a 700 label, never colour alone.
  *
  * After hydration the four tabs follow the page's league, else the remembered one (`/schedule/<id>#<date>`,
- * `/standings/<id>`, `/playoffs#<id>` or `/playoffs/mcal`, `/teams#<id>`; SPEC §8.3); the static HTML keeps the index
+ * `/standings/<id>`, `/playoffs#<id>` or `/playoffs/mcal`, `/teams#<id>`; DESIGN §15.3); the static HTML keeps the index
  * hrefs. Scores opens on the latest results, not on the top of a season-long list: its href carries the date as a
  * fragment (scoresHrefs). The header's Scores link stays plain `/schedule`.
  */

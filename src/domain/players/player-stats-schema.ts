@@ -1,6 +1,6 @@
 /**
  * The Zod contract for data/<sport>/player-stats.json — each team's MaxPreps season player stats, joined
- * to data/<sport>/rosters.json on the career id (SPEC §1.1k).
+ * to data/<sport>/rosters.json on the career id (DATA-SOURCES §1.1k).
  *
  * Separate from src/store/players/player-stats.ts (the read API, which imports the file) so
  * scripts/refresh/fetch-player-stats.ts can validate what it is about to write without importing what it

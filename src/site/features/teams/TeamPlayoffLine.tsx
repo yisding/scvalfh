@@ -6,7 +6,7 @@ import ExternalLink from '../../ui/ExternalLink';
 import type { TeamPageView } from './team-view';
 
 /**
- * Where this team stands in its league's postseason picture (SPEC §10.5): the CCS ladder for SCVAL,
+ * Where this team stands in its league's postseason picture (DESIGN §15.8): the CCS ladder for SCVAL,
  * BVAL and PCAL, the MCAL tournament for MCAL, the Super Regional for the EAL. The copy is `getTeamPostseasonLine(slug)` from
  * src/site/features/playoffs/team-postseason-line.ts — the same accessor the home page's pinned card uses — so the two cannot disagree:
  *
@@ -14,7 +14,7 @@ import type { TeamPageView } from './team-view';
  *   Oct 31 play-in, or "No automatic berth; …"), and `CCS playoffs →`;
  * - MCAL: the ladder label and the tournament format, `MCAL tournament →`. No CCS sentence, no
  *   berth meter and no CCS bracket link: the North Coast Section holds no field hockey
- *   championship, so a CCS concept on an MCAL page would be false (SPEC §10.9);
+ *   championship, so a CCS concept on an MCAL page would be false (DESIGN §15.8);
  * - the EAL: the status chip (a Super Regional place or outside the top six) and the Super
  *   Regional's dates and what is not published, from src/store/season/snapshot.ts. No CCS sentence, no CCS link and
  *   no bracket, because none is published.

@@ -136,13 +136,14 @@ needed. Two steps take that out (gzip, measured 2026-12-15):
 The data itself stays in the bundle: to answer a 404 the Worker imports the route's module and the root layout. Taking it
 out would need vinext to read a route's settings without importing the route.
 
-`scripts/checks/assert-budgets.ts` holds each Worker to these sizes plus about 10 %.
+`scripts/checks/assert-budgets.ts` holds each Worker to these sizes plus about 10 %
+([operations/budgets.md](operations/budgets.md) has every limit and where its number comes from).
 
 ## The vinext patch
 
 `patches/vinext@1.4.5.patch` and `patches/@vinext__cloudflare@1.3.4.patch` are applied when pnpm installs, so
 `node_modules/vinext` is never the stock package. Each fix has a comment in the patch and a line in
-`pnpm-workspace.yaml`. Without them:
+`pnpm-workspace.yaml`, and [operations/vinext-patch.md](operations/vinext-patch.md) goes through them. Without them:
 
 | Gap | What broke |
 |---|---|

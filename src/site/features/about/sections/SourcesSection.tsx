@@ -284,7 +284,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
             </div>
           );
         })}
-        {/* One card per Southern California section (DESIGN-socal §2.4): the document its leagues'
+        {/* One card per Southern California section (DESIGN §24.3): the document its leagues'
             rules come from (`rulesSource`), and its postseason in one sentence from config. */}
         {socalSections.map((section) => {
           const sectionLeagues = leagues.filter((l) => l.section.id === section.id);

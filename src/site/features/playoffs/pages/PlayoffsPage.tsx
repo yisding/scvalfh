@@ -18,7 +18,7 @@ import UnbracketedLeagueSection from '../UnbracketedLeagueSection';
 import { playoffsPageModel, type PlayoffsPageModel } from '../playoffs-page-view';
 
 /**
- * /playoffs — "Are we in, and who do we play?" (SPEC §6.3, §10.7; DESIGN-socal §2.4): every league's postseason under the
+ * /playoffs — "Are we in, and who do we play?" (DESIGN §3.8, §24.4): every league's postseason under the
  * league row, whose tabs are anchors to the leagues' sections, one block per region. A section's bracket, once it exists,
  * is the first thing in its region's block; a league's projection is drawn only until the seeding meeting.
  *

@@ -15,7 +15,7 @@ export function isTbaSide(team: Pick<ContestTeam, 'teamId' | 'name'>): boolean {
 }
 
 /**
- * SPEC §7.6 step 1: remove every row with a TBA side and record it, one `DroppedContest` per row,
+ * DATA-SOURCES §5.1 step 1: remove every row with a TBA side and record it, one `DroppedContest` per row,
  * with reason 'tba-opponent'. Pure; the order of the kept rows is the input order.
  */
 export function splitTbaRows(rows: readonly ScheduleRow[]): {

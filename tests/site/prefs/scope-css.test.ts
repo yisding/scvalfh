@@ -1,5 +1,5 @@
 /**
- * The scope stylesheet (src/site/prefs/league-scope-css.ts, SPEC §8.2): one rule per league id
+ * The scope stylesheet (src/site/prefs/league-scope-css.ts, DESIGN §15.3): one rule per league id
  * for each per-league family, the fixed rules that hide and show blocks, and nothing that could carry a league
  * hue. What a selected tab looks like is the stylesheet's own business (and globals.css'), not asserted here.
  */
@@ -43,7 +43,7 @@ describe('buildLeagueScopeCss', () => {
     expect(rules.filter((r) => r.startsWith('html:not([data-league]) [data-league-option="all"]{'))).toHaveLength(1);
   });
 
-  it('has the region rules (DESIGN-socal §2.4)', () => {
+  it('has the region rules (DESIGN §24.3)', () => {
     // SoCal blocks hide only once JS has run: without it both regions render, NorCal first.
     expect(rules).toContain('html[data-js]:not([data-region="socal"]) [data-region-scope="socal"]{display:none}');
     expect(rules).toContain('html[data-region="socal"] [data-region-scope="norcal"]{display:none}');

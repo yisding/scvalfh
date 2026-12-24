@@ -1,5 +1,5 @@
 /**
- * Copy honesty over the BUILT HTML (SPEC §10.9, §12.3): what a reader can actually be served.
+ * Copy honesty over the BUILT HTML (DESIGN §15.8): what a reader can actually be served.
  *
  *   pnpm build && pnpm assert:copy
  *   pnpm build:cloudflare && pnpm assert:copy --vinext

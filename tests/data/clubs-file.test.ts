@@ -1,5 +1,5 @@
 /**
- * data/field-hockey/clubs.json (SPEC §1.1j2, DESIGN §17): the committed file validates and joins the rosters;
+ * data/field-hockey/clubs.json (DATA-SOURCES §1.1j2, DESIGN §17): the committed file validates and joins the rosters;
  * src/store/clubs/clubs.ts serves it in display order (DESIGN §17.5); and a bad file, built in memory from the real
  * one and never written to disk, is refused at load with a message that names what is wrong (the path, or the
  * team, player and club).

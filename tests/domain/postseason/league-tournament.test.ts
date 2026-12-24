@@ -1,4 +1,4 @@
-/** src/domain/postseason/league-tournament.ts — the MCAL tournament (SPEC §6.2): every sixthPlaceRule branch, the builders and status. */
+/** src/domain/postseason/league-tournament.ts — the MCAL tournament (docs/LEAGUE-RULES.md, "MCAL"): every sixthPlaceRule branch, the builders and status. */
 
 import { describe, expect, it } from 'vitest';
 

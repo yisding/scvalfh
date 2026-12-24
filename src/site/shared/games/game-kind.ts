@@ -1,5 +1,5 @@
 /**
- * What kind of game a row is: a league game, a postseason game or neither (SPEC §10.4), and the words for it: the league
+ * What kind of game a row is: a league game, a postseason game or neither (DESIGN §15.2), and the words for it: the league
  * and postseason chips, and the noun of a result sentence.
  */
 
@@ -110,11 +110,11 @@ export function postseasonTagOf(
   return `${league.shortName} ${word}`;
 }
 
-/** The three kinds of game the site tells apart (SPEC §10.4). */
+/** The three kinds of game the site tells apart (DESIGN §15.2). */
 export type GameKind = 'league' | 'postseason' | 'non-league';
 
 /**
- * What kind of game this is (SPEC §10.4): `league` when it counts for a division table
+ * What kind of game this is (DESIGN §15.2): `league` when it counts for a division table
  * (`countsFor`), else `postseason` when it carries a postseason tag, else `non-league`. The one
  * definition of the split; `isNonLeague` below and every count of league, postseason and
  * non-league games read it.
@@ -132,7 +132,7 @@ const GAME_KIND_LABEL: Readonly<Record<GameKind, 'League' | 'Postseason' | 'Non-
 
 /**
  * The one word for what kind of game this is, as the team page's Last and Next headers print it
- * (SPEC §10.4): `League` for a counted game, `Postseason` for a tagged one, `Non-league` otherwise.
+ * (DESIGN §15.2): `League` for a counted game, `Postseason` for a tagged one, `Non-league` otherwise.
  */
 export function gameKindLabel(game: Pick<Game, 'countsFor' | 'postseason'>): 'League' | 'Postseason' | 'Non-league' {
   return GAME_KIND_LABEL[gameKind(game)];

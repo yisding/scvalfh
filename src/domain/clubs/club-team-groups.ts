@@ -1,5 +1,5 @@
 /**
- * The grouping of a club page's players by club team (docs/MULTI-SPORT.md, "Club volleyball on the volleyball build",
+ * The grouping of a club page's players by club team (docs/design/club-season-plan.md,
  * "One club page, and what the other sports get": "One rule for every build, so a reader can predict it: a club's
  * players are grouped by team when at least two thirds of them have one, and listed as now otherwise; teams run oldest
  * first; a player with no team follows under 'No team named'"). Item 6 of "Ready to build".

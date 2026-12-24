@@ -1,6 +1,6 @@
 /**
  * Cross-check: our computed records against MaxPreps' own published table, for all 15 teams that
- * MaxPreps carries (DESIGN §9, SPEC §7.7).
+ * MaxPreps carries (DESIGN §9).
  *
  * A disagreement is NOT a test failure — MaxPreps' De Anza arithmetic is known to be suspect and
  * the site's whole credibility mechanism is publishing the difference. What IS asserted is that
@@ -36,7 +36,7 @@ for (const which of ['da', 'ec'] as const) {
 }
 
 // Standings read the persisted classification (`countsFor`), so the normalized games are
-// classified first, exactly as the pipeline's step 10 does (SPEC §7.6).
+// classified first, exactly as the pipeline's step 10 does (DATA-SOURCES §5.1).
 const games = classifyGames(
   normalizeGames(allScheduleRows(), { fetchedAt: '2026-09-29T15:00:00.000Z' }).games,
 );
@@ -76,7 +76,7 @@ describe('computed vs reported', () => {
     }
   });
 
-  it('reproduces MaxPreps win percentage with the tie-as-half-a-win formula (SPEC §5.6)', () => {
+  it('reproduces MaxPreps win percentage with the tie-as-half-a-win formula', () => {
     // With matching records the formula must agree; a difference would mean the formula is wrong.
     const withMatchingRecords = standings.filter((s) => s.reported && !s.mismatch);
     for (const s of withMatchingRecords) {

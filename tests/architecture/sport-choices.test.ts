@@ -1,5 +1,5 @@
 /**
- * Every choice among sports names every sport (docs/MULTI-SPORT.md, "The seam"), so adding a sport to SPORT_IDS
+ * Every choice among sports names every sport (docs/sports/one-build-per-sport.md), so adding a sport to SPORT_IDS
  * cannot leave a choice silently falling into another sport's value.
  *
  * - A choice of a value is `bySport({...})` (src/catalog/sports/current.ts): its record must name every SportId, which the

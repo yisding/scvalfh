@@ -5,7 +5,7 @@ import type { StatTable } from './stat-table';
 import { statText } from './stat-table';
 
 /**
- * The team page's player stats (SPEC §1.1k): season totals as the coach entered them on MaxPreps.
+ * The team page's player stats (DATA-SOURCES §1.1k): season totals as the coach entered them on MaxPreps.
  *
  * The field tables are real `<table>`s — a stat line is tabular data a reader scans down a column
  * — kept to at most five numeric columns so they fit 320px without a scroller (DESIGN §10.8):

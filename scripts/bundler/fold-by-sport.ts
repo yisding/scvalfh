@@ -1,5 +1,5 @@
 /**
- * Each sport's build to its own sport's code (vite.config.ts; README "Cloudflare Workers", "What the Worker ships").
+ * Each sport's build to its own sport's code (vite.config.ts; docs/deployment.md, "Cloudflare Workers", "What the Worker ships").
  *
  * A choice among sports is `bySport({ 'field-hockey': …, soccer: …, … })` (src/catalog/sports/current.ts): it returns the
  * build's own value at run time, so every other sport's value was still evaluated and bundled. src/catalog/teams/table.ts and

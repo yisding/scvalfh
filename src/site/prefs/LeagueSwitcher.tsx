@@ -12,7 +12,7 @@ import { ALL_LEAGUES } from './prefs-script';
 import { SINGLE_REGION } from './single-region';
 
 /**
- * The league chips (SPEC §8.3). One component, three modes:
+ * The league chips (DESIGN §15.4). One component, three modes:
  *
  * - `scope` (home): `<div role="group">` of `<button aria-pressed>` chips — `All SCVAL BVAL PCAL
  *   MCAL EAL` — and the ONLY chips that write the remembered league (`setLeague`). The selected
@@ -37,7 +37,7 @@ import { SINGLE_REGION } from './single-region';
  * nothing is drawn between sections. No league hue anywhere. `link` and `anchor` rows are screen-only
  * (`sx-print-hide`); the `scope` row is `sx-js-only`, which print hides too.
  *
- * Regions (DESIGN-socal §2.4). In `scope` and `anchor` mode each section list carries
+ * Regions (DESIGN §24.3). In `scope` and `anchor` mode each section list carries
  * `data-region-scope="<its region>"`, so the scope stylesheet shows only the effective region's
  * lists once JS has run (both, NorCal first, without it). The attribute sits on the lists themselves,
  * never on a wrapper. `link` mode is handed
@@ -146,7 +146,7 @@ function ScopeSwitcher({ leagues, label, includeAll, className }: LeagueSwitcher
     setLeague(id);
     const chip = leagues.find((l) => l.id === id);
     // 'All' shows every league OF THE REGION ON SCREEN (the other region's lists are hidden), so the
-    // sentence names it: "Showing every Southern California league." (DESIGN-socal §2.4).
+    // sentence names it: "Showing every Southern California league." (DESIGN §24.3).
     setSaid(chip ? `Showing ${chip.shortName}.` : `Showing every ${REGION_WORDS[region].name} league.`);
   };
 
@@ -220,7 +220,7 @@ export interface RegionSwitcherProps {
 }
 
 /**
- * The NorCal/SoCal control (DESIGN-socal §2.4, DESIGN §33). The region is a real change of data, so
+ * The NorCal/SoCal control (DESIGN §24.3, §33). The region is a real change of data, so
  * it has a switch: `<div role="group" aria-label="Region" class="sx-seg">` of two
  * `<button class="sx-opt" aria-pressed data-region-option>` as direct children. Before hydration the
  * scope stylesheet fills the selected one from `html[data-region]` (`.sx-seg > [data-region-option]`,

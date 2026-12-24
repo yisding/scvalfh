@@ -1,5 +1,5 @@
 /**
- * The weight budgets (SPEC §12.4) over a finished build: each page's HTML gzip, each route's first-load JS, the snapshot
+ * The weight budgets (DESIGN §15.10) over a finished build: each page's HTML gzip, each route's first-load JS, the snapshot
  * and the Worker, against the baselines of tests/golden/page-weights-main.json.
  *
  *   pnpm build && pnpm assert:budgets                       # the `next build`, and the Worker when one is built

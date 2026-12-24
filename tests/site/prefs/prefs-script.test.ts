@@ -1,5 +1,5 @@
 /**
- * The pre-paint prefs stamp (src/site/prefs/prefs-script.ts, SPEC §8.2), evaluated as the
+ * The pre-paint prefs stamp (src/site/prefs/prefs-script.ts, DESIGN §15.3), evaluated as the
  * browser would run it: the exact script string in a `node:vm` context with a fake `localStorage`,
  * `document.documentElement` and `window`.
  */
@@ -173,7 +173,7 @@ describe('buildPrefsScript', () => {
 });
 
 /**
- * The region stamp (DESIGN-socal §2.4): `data-region="socal"` only, absent = NorCal. Precedence: a
+ * The region stamp (DESIGN §24.3): `data-region="socal"` only, absent = NorCal. Precedence: a
  * valid stored league wins (its region); else a valid stored region (the pin's league only if it is
  * in that region); else a valid pin; else NorCal.
  */

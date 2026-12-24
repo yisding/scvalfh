@@ -587,7 +587,7 @@ describe('snapshotContentHash', () => {
   });
 });
 
-// The budgets were raised deliberately for the Southern California amendment (DESIGN-socal §2.2): a
+// The budgets were raised deliberately for the Southern California amendment (DESIGN §24.7): a
 // change to them is a decision, so it is pinned here, with the labels printed from the constants.
 // tests/refresh/snapshot-file.test.ts holds the committed field hockey file to them.
 describe('the snapshot budgets', () => {

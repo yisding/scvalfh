@@ -148,14 +148,14 @@ jobs:
       - name: Assert every route is static
         run: pnpm assert:prerender
 
-      # SPEC §12.4 against the Stage-0 baselines in tests/golden/page-weights-main.json: the snapshot
+      # DESIGN §15.10 against the Stage-0 baselines in tests/golden/page-weights-main.json: the snapshot
       # size, gzip weight of /, /standings, /standings/<league>, /schedule, /schedule/<league>, /teams
       # and /playoffs, and first-load client JS (which catches config, the registry or zod leaking
       # into the browser through a 'use client' import).
       - name: Assert the weight budgets
         run: pnpm assert:budgets
 
-      # SPEC §10.9 over the built HTML: no "Gabilan" (except the lowercase MaxPreps URL slug), no
+      # DESIGN §15.8 over the built HTML: no "Gabilan" (except the lowercase MaxPreps URL slug), no
       # "eliminated", no division label on a single-division league, no CCS concept inside <main>
       # of an MCAL or EAL page (or in the /playoffs EAL card), none of the five EAL claims (DESIGN
       # §22.5: the umpires' grid called official, Davis or Bella Vista called Northern Section
@@ -235,7 +235,7 @@ jobs:
 
       # vite.config.ts inlines SCVAL_BUILD_AT into the build (define), so the 404s this server renders
       # on request measure the snapshot's age against the same instant as every prerendered page
-      # whatever the server's environment says (README, "Deploy notes"); the smoke checks that they
+      # whatever the server's environment says (docs/deployment.md); the smoke checks that they
       # agree on the stale-snapshot notice. The pin is passed anyway so the step matches the build
       # step, as a server that read it at run time would need.
       - name: Start the vinext server
@@ -351,7 +351,7 @@ jobs:
   # it was as a job of its own (soccer, basketball, val-soccer, volleyball), and fail-fast is off so one sport's failure
   # is reported without cancelling the others.
   #
-  # These sports ship only as Cloudflare Workers (one per sport, README "Cloudflare Workers"), so each is built as its
+  # These sports ship only as Cloudflare Workers (one per sport, docs/deployment.md, "Cloudflare Workers"), so each is built as its
   # Worker alone, and the build assertions run on the Worker's prerender: every route prerendered, the weight budgets,
   # copy honesty and run-together words (`--vinext`, scripts/checks/lib/built-pages.ts). There is no `next build` of them: it
   # was a whole second build of each sport, checked for pages no site serves. Field hockey's `next build` is the a11y

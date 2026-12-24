@@ -1,5 +1,5 @@
 /**
- * A day of play as data (DESIGN §41.7; docs/MULTI-SPORT.md, "Ready to build", item 5b): which days an event file has
+ * A day of play as data (DESIGN §41.7; docs/design/club-season-plan.md, item 5b): which days an event file has
  * matches on, the matches of the local clubs' teams on one day grouped as the day page prints them, and where a league
  * stands against the day its file was read (the hub's league block). Pure: every function takes the file or its index
  * as a parameter and reads nothing, so tests/domain/club-season/ncva-club-day.test.ts feeds files built in memory and

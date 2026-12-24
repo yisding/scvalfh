@@ -11,7 +11,7 @@
  *               (src/domain/clubs/clubs-schema.ts). Never rendered. A graduate's may be her career page on her school's MaxPreps
  *               roster, which is no account of hers unless it is claimed (data/player-accounts.json).
  *   confidence  high: a page that names her club or team names the school; medium: a page of her name and her roster's class
- *               that names no club, in the club's area (README, "Club players' high schools").
+ *               that names no club, in the club's area (docs/sports/volleyball.md high schools").
  *
  * Research, written by hand and never by a data job. `pnpm build-players` keeps it keyed: an id the registry retires becomes the
  * one that stayed, and `name` the person's official name.

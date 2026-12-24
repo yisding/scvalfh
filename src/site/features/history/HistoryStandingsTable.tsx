@@ -13,7 +13,7 @@ import TeamMonogram from '../../ui/TeamMonogram';
  * Columns: place, team (logo and name, a link to the team page for a school this site follows),
  * league record, and Overall where the league's source publishes it. The team is named by the registry
  * (historySchoolName), not by the source's spelling, so "St. Francis" in the PDF prints "Saint Francis"
- * as everywhere else. `overallRecord` is null for every SCVAL row (SPEC §1.3: that PDF column was empty
+ * as everywhere else. `overallRecord` is null for every SCVAL row (DATA-SOURCES §1.3: that PDF column was empty
  * for the 2025-26 season), so SCVAL has no Overall column at all; a league whose source publishes it
  * (BVAL's sheet) gets it in every one of its tables (the page decides once per league: `hasOverall`),
  * and a row that has none still shows a dash there. Overall answers to the table's own width

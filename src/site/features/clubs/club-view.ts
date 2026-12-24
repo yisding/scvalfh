@@ -1,5 +1,5 @@
 /**
- * One club's page (/clubs/[slug], SPEC §1.1j2, DESIGN §17), derived from src/store/clubs/clubs.ts. Pure, so
+ * One club's page (/clubs/[slug], DATA-SOURCES §1.1j2, DESIGN §17), derived from src/store/clubs/clubs.ts. Pure, so
  * tests/site/features/clubs/club-view.test.ts can assert it over the real files.
  *
  * What the page promises, and this module enforces:

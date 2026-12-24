@@ -78,7 +78,7 @@ export const viewport: Viewport = {
 
 /**
  * The document itself is src/site/shell/RootShell.tsx. The Worker loads this file when it starts and that one imports
- * the season's data, so it is imported only when a page is rendered (README "Cloudflare Workers", "Start-up").
+ * the season's data, so it is imported only when a page is rendered (docs/deployment.md, "Cloudflare Workers", "Start-up").
  */
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const { default: RootShell } = await import('../src/site/shell/RootShell');

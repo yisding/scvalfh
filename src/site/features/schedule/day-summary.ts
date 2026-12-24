@@ -119,7 +119,7 @@ export function dayDescription(games: readonly Game[], longDateText: string): st
   return parts.join(' ');
 }
 
-/** `Thu Sep 24 · 23 games in 4 leagues` — the per-date OG card's title line (SPEC §8.4). */
+/** `Thu Sep 24 · 23 games in 4 leagues` — the per-date OG card's title line. */
 export function dayCardTitle(shortDateText: string, games: readonly Game[]): string {
   const k = leaguesInvolved(games).length;
   return `${shortDateText} · ${plural(games.length, 'game')} in ${plural(k, 'league')}`;

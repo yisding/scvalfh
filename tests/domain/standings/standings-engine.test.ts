@@ -1,5 +1,5 @@
 /**
- * The stage interpreter beyond SCVAL (SPEC §5.3-§5.8): every new stage, both multi-team
+ * The stage interpreter beyond SCVAL (docs/LEAGUE-RULES.md, "How the engine reads a tie"): every new stage, both multi-team
  * procedures, MCAL's last tournament place, uncomputable stages, ladders, pairings, the
  * cross-check trust levels and missingOfficialResults. Synthetic tables only.
  */
@@ -852,7 +852,7 @@ describe('cross-check trust levels (§5.8)', () => {
   });
 });
 
-describe('Southern California: ladders, the cross-check skip, uneven games (DESIGN-socal §2.1.7)', () => {
+describe('Southern California: ladders, the cross-check skip, uneven games (DESIGN §24.5)', () => {
   it('maps every Sunset place to no-postseason, and San Diego 1st to tournament, 2nd and below to selection', () => {
     for (const place of [1, 5, 10, 99]) expect(playoffStatusFor('sunset', place)).toBe('no-postseason');
     for (const d of ['city-western', 'city-eastern', 'avocado', 'palomar', 'valley', 'metro-mesa', 'metro-south-bay']) {

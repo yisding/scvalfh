@@ -7,7 +7,7 @@ import { JerseyNumber } from '../../ui/JerseyNumber';
 import type { RosterFact, RosterView } from './roster-view';
 
 /**
- * The team page's roster (SPEC §1.1j): every varsity player the team's list of record names (MaxPreps'
+ * The team page's roster (DATA-SOURCES §1.1j): every varsity player the team's list of record names (MaxPreps'
  * roster page, or the school's own list where MaxPreps lists nobody or a person chose the school's), with
  * whatever number, grade, position and height somebody published.
  *

@@ -56,13 +56,13 @@ export interface ClientOptions {
   /** Injected in tests; defaults to global fetch. */
   fetchImpl?: typeof fetch;
   userAgent?: string;
-  /** Per-request timeout. SPEC §5.3: 15 s. */
+  /** Per-request timeout. DATA-SOURCES §5.1: 15 s. */
   timeoutMs?: number;
-  /** Total attempts for a retryable failure. SPEC §5.3: 3. */
+  /** Total attempts for a retryable failure. DATA-SOURCES §5.1: 3. */
   attempts?: number;
-  /** SPEC §5.2: <= 3. */
+  /** DATA-SOURCES §5.0: <= 3. */
   concurrency?: number;
-  /** SPEC §5.2: ~500 ms between request starts. */
+  /** DATA-SOURCES §5.0: ~500 ms between request starts. */
   spacingMs?: number;
   /** Test seam so retry backoff does not really sleep. */
   sleep?: (ms: number) => Promise<void>;
@@ -106,7 +106,7 @@ export class MaxPrepsClient {
   /**
    * The raw body and HTTP status of one MaxPreps resource, through the same gate (<= 3 concurrent,
    * >= 500 ms between request starts), retries/backoff and User-Agent as every other read
-   * (SPEC §7.2-§7.3: LiveTransport's MaxPreps rows). Nothing is parsed or validated here: the
+   * (docs/ARCHITECTURE.md, "The pipeline's steps"; DATA-SOURCES §5.5: LiveTransport's MaxPreps rows). Nothing is parsed or validated here: the
    * pipeline step that owns the resource does that. A non-2xx answer still throws `MaxPrepsError`
    * (with `httpStatus`) after the retry policy, so a 4xx/5xx is never returned silently.
    */
@@ -135,7 +135,7 @@ export class MaxPrepsClient {
     }
     const parsed = schema.safeParse(raw);
     if (!parsed.success) {
-      // Schema drift must fail loudly rather than silently writing garbage (SPEC §7.9).
+      // Schema drift must fail loudly rather than silently writing garbage (DATA-SOURCES §5.2).
       const issues = parsed.error.issues
         .slice(0, 5)
         .map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`)
@@ -149,7 +149,7 @@ export class MaxPrepsClient {
   }
 
   /**
-   * The body is read INSIDE the timer's scope: SPEC §5.3's 15s per-request timeout has to cover
+   * The body is read INSIDE the timer's scope: DATA-SOURCES §5.1's 15s per-request timeout has to cover
    * the whole exchange, and clearing the abort timer as soon as the headers arrived left a
    * connection that then stalled mid-body with no timeout at all.
    */
@@ -173,7 +173,7 @@ export class MaxPrepsClient {
             };
           }
           // Retry 429 and 5xx only; never retry another 4xx — a 404 means the URL is wrong
-          // and retrying it just adds load (SPEC §5.3).
+          // and retrying it just adds load (DATA-SOURCES §5.1).
           const retryable = res.status === 429 || res.status >= 500;
           // Best effort, inside the timer like a 2xx body: a body that cannot be read (or stalls
           // until the abort) leaves `body` empty rather than turning a 4xx into a retry.
@@ -259,7 +259,7 @@ export class MaxPrepsClient {
     return maxprepsTeamContextUrl(teamId, sportSeasonId);
   }
 
-  /** ~738 KB. Season bootstrap only — never in the daily sweep (SPEC §5.4). */
+  /** ~738 KB. Season bootstrap only — never in the daily sweep (DATA-SOURCES §5.0). */
   async getTeamContext(
     teamId: string,
     sportSeasonId = SPORT_SEASON_ID,

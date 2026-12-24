@@ -163,7 +163,7 @@ function postseasonChip(leagueId: LeagueId): { label: string; href: string; sr: 
         sr: `CCS playoffs, ${longDate(ccsFirstDay(requireCcs().keyDates))} to ${longDate(ccsLastDay(requireCcs().keyDates))}`,
       };
     case 'section-playoffs':
-      // 'Section playoffs Nov 2–14' (DESIGN-socal §2.4): short enough for the rail; the spoken form names it in full.
+      // 'Section playoffs Nov 2–14' (DESIGN §24.3): short enough for the rail; the spoken form names it in full.
       return {
         label: `Section playoffs ${dateSpan(ps.dates.first, ps.dates.last)}`,
         href: `/playoffs#${league.id}`,

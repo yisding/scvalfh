@@ -29,7 +29,7 @@ export function commitsMetadata(): Metadata {
 }
 
 /**
- * /commits — "Who here has committed to play in college, and where?" (DESIGN §21.1, SPEC §1.1j3): players on the tracked
+ * /commits — "Who here has committed to play in college, and where?" (DESIGN §21.1, DATA-SOURCES §1.1j3): players on the tracked
  * varsity rosters that a public page says have committed to (or signed with) a college team, in the build's sport or
  * any other. A 404 in the VAL's middle school build.
  *

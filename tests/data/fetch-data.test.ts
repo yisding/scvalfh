@@ -1,6 +1,6 @@
 /**
  * End to end: the real cron script (`scripts/refresh/fetch-data.ts --fixtures …`, with the real official
- * and si.com steps) over the two committed corpora (SPEC §7.3, §12.2):
+ * and si.com steps) over the two committed corpora (DATA-SOURCES §5.5):
  *   - the SCVAL corpus (2026-09-29): every registry team in the snapshot, every other league frozen
  *     "not fetched in this run" — never an abort;
  *   - the all-2026-10-02 corpus: per-league counts, LeagueHealth, the 56 MaxPreps resources in live-shaped

@@ -1,4 +1,4 @@
-/** The EAL (Northern Section): its LeagueConfig (SPEC §2.2), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
+/** The EAL (Northern Section): its LeagueConfig (docs/LEAGUE-RULES.md), listed in LEAGUES by src/catalog/leagues/leagues.ts. */
 
 import { NS_GUIDELINES_URL } from '../sections';
 import type { LeagueConfig } from '../shape';

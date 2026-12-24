@@ -6,7 +6,7 @@
  * indistinguishable from nothing only to a careless reader (here it is full ink, `hasScore: true`),
  * and every state carries a written label plus a letter plus a weight before it carries a hue.
  *
- * Multi-league (SPEC §10.4): the chips come from `countsFor` / `postseason` / `provenance.scores`
+ * Multi-league (DESIGN §15.2): the chips come from `countsFor` / `postseason` / `provenance.scores`
  * (`leagueTag`, `postseasonTag`, `sourceMark`). Every game here is built in this file; the never-0-0 rule
  * over a whole snapshot's rendered pages is tests/site/shared/games/rendered-never-00.test.ts'.
  */
@@ -423,7 +423,7 @@ describe('§5.2 row 11 — non-league', () => {
   });
 });
 
-describe('chips — league, postseason and source (SPEC §10.4)', () => {
+describe('chips — league, postseason and source (DESIGN §15.2)', () => {
   it('gives a counted game its league chip and no NL', () => {
     const d = describeGame(final(2, 1));
     expect(d.leagueTag, 'src/site/shared/games/describe-game.ts leagueTag').toBe('SCVAL');
@@ -552,7 +552,7 @@ describe('rendered rows and the scoreboard (GameRow, ScoreBoard: UI pass, league
     const { gameLogRowClass } = await import('../../../../src/site/shared/games/GameLogRow');
     expect(gameLogRowClass(final(2, 1)), 'src/site/shared/games/GameLogRow.tsx league').not.toContain('sx-nonleague');
     expect(gameLogRowClass(nonMember())).toContain('sx-nonleague');
-    // MaxPreps' own league flag is evidence, never the classification (SPEC §10.4).
+    // MaxPreps' own league flag is evidence, never the classification (DESIGN §15.2).
     expect(gameLogRowClass(final(2, 1, { isLeague: true, countsFor: null }))).toContain('sx-nonleague');
     const postseason = final(2, 1, {
       countsFor: null,
@@ -608,7 +608,7 @@ describe('margin glyphs', () => {
   });
 });
 
-describe('game kind (SPEC §10.4, the team page’s Last and Next headers)', () => {
+describe('game kind (DESIGN §15.2, the team page’s Last and Next headers)', () => {
   it('says League for a counted game, Postseason for a tagged one, Non-league otherwise', () => {
     const ccs: Game['postseason'] = { kind: 'ccs', leagueId: null, via: 'ccs-window' };
     expect(gameKindLabel({ countsFor: 'de-anza', postseason: null })).toBe('League');

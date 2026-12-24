@@ -61,7 +61,7 @@ export function getPlayoffsOrNull(): CcsPlayoffs | null {
 }
 
 /**
- * A CCS league's ladder projection (SPEC §6.1): rows per division from the computed table, every
+ * A CCS league's ladder projection (docs/LEAGUE-RULES.md): rows per division from the computed table, every
  * status a written word. Throws for any other league: a league-tournament league (see getLeagueTournament) or
  * an unbracketed one (the EAL draws no bracket and gets no projection; DESIGN §22).
  */

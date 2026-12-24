@@ -1,7 +1,7 @@
 /**
  * src/site/features/playoffs/pairings-view.ts: the league pairings (SCVAL's crossover, BVAL's play-in) as cards.
  *
- * Values are asserted on the all-2026-10-02 corpus snapshot (SPEC §13.6), loaded by pointing SCVAL_SNAPSHOT at it
+ * Values are asserted on the all-2026-10-02 corpus snapshot, loaded by pointing SCVAL_SNAPSHOT at it
  * before src/store/season/ is imported, so a live refresh cannot break them. On that snapshot Santa Teresa's champions are level (Prospect, Westmont) and
  * Mt. Hamilton's 4th is shared, so both seats of BVAL's play-in are unsettled.
  */

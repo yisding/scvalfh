@@ -32,7 +32,7 @@ export const LEAGUES = snapshot
 /** Whether the build has a BVAL league: the keyboard probe and a fold run use it. */
 export const HAS_BVAL = LEAGUES.includes('bval');
 
-/** The SoCal leagues (DESIGN-socal §2.1.5). tests/site/prefs/prefs-script.test.ts holds the head script's own map to the config. */
+/** The SoCal leagues (DESIGN §24.2). tests/site/prefs/prefs-script.test.ts holds the head script's own map to the config. */
 const SOCAL_LEAGUES = new Set(['sunset', 'city', 'north-county', 'metro', 'independents']);
 
 /**

@@ -3,7 +3,7 @@
 import { usePinnedTeam } from './use-pinned-team';
 
 /**
- * "Your team" on a team page's header (DESIGN §33; SPEC §8.2, §10.2). Choosing a team also remembers
+ * "Your team" on a team page's header (DESIGN §33, §15.3). Choosing a team also remembers
  * its league (`leagueId`), one of the three writes of `scvalfh.league` the spec allows.
  *
  * The control says the STATE and offers the ACTION as two different things, so it can never read as
@@ -14,7 +14,7 @@ import { usePinnedTeam } from './use-pinned-team';
  *
  * `label` is the team's pin label, built by the caller with `pinLabel()` from src/site/words/pin-label.ts
  * (`Pin Leigh, Mt. Hamilton · BVAL`), so this module never reaches the registry or the league config
- * (the client boundary, SPEC §0.4). It names the team in the button's accessible name after the
+ * (the client boundary, tests/architecture/client-boundary.test.ts). It names the team in the button's accessible name after the
  * visible words (WCAG 2.5.3).
  *
  * The control stays `invisible` until the stored choice has been read, so it never shows the wrong
@@ -28,7 +28,7 @@ import { usePinnedTeam } from './use-pinned-team';
  */
 export interface PinControlProps {
   slug: string;
-  /** The team's league: pinning remembers it (SPEC §8.2). */
+  /** The team's league: pinning remembers it (DESIGN §15.3). */
   leagueId: string;
   /** `pinLabel(…)` from src/site/words/pin-label.ts: 'Pin Leigh, Mt. Hamilton · BVAL'. */
   label: string;

@@ -12,7 +12,7 @@ export interface AboutStandings {
   tableOrdered: LeagueSummary[];
   /**
    * Leagues that publish no points rule or standings (the Sunset, the San Diego leagues): this site applies its own
-   * 3-1-0 and says so, never that their rules require it (DESIGN-socal §2.1.7).
+   * 3-1-0 and says so, never that their rules require it (DESIGN §24.5).
    */
   siteOrdered: LeagueSummary[];
   /** Every league that publishes its points rule. */

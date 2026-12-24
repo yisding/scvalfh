@@ -48,8 +48,8 @@ export const SBLIVE_LEAGUE_SLUGS: readonly string[] = LEAGUES.flatMap((l) => l.s
 
 /**
  * The HTTP options every si.com request uses (LiveTransport). A Chrome-like UA is
- * required — si.com 403s a non-browser agent (SPEC §1.2) — and the requests are spaced and serial:
- * a run reads at most ~23 si.com pages (SPEC §7.7).
+ * required — si.com 403s a non-browser agent (DATA-SOURCES §1.2) — and the requests are spaced and serial:
+ * a run reads at most ~23 si.com pages (DATA-SOURCES §5.0).
  */
 export const SBLIVE_HTTP_OPTIONS: Readonly<HttpClientOptions> = Object.freeze({
   userAgent: CHROME_USER_AGENT,

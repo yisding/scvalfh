@@ -1,6 +1,6 @@
 /**
  * The contract of a MaxPreps roster capture, data/<sport>/rosters.json (and jv-rosters.json, the same shape): every
- * registry team's roster as its page printed it, one entry per team (SPEC §1.1j). It is a source, not what a page shows:
+ * registry team's roster as its page printed it, one entry per team (DATA-SOURCES §1.1j). It is a source, not what a page shows:
  * the squads the pages list are built from it (src/ingest/player-registry/team-rosters/). Kept apart from any
  * reader, so scripts/refresh/fetch-rosters.ts can check what it is about to write.
  *

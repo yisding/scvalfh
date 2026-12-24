@@ -127,7 +127,7 @@ function leagueOfGame(game: Game, away: Team | undefined, home: Team | undefined
 
 /**
  * The /game/[id] params: every game's slug (src/domain/games/game-slug.ts: `2026-10-06-santa-catalina-at-greenfield`). The
- * page AND its opengraph-image both return exactly this (SPEC §8.1, §10.6), so the OG URL a page points at
+ * page AND its opengraph-image both return exactly this (DESIGN §15.2), so the OG URL a page points at
  * always exists. An alias is not one (a slug the game had, or its id, the URL before slugs): next.config.ts
  * and proxy.ts redirect those to the slug (src/store/redirects/games.ts).
  */

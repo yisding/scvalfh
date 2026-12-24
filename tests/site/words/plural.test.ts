@@ -1,5 +1,5 @@
 /**
- * Real plurals in count copy (SPEC §0.4): src/site/words/plural.ts, which replaced the '1 league games' /
+ * Real plurals in count copy: src/site/words/plural.ts, which replaced the '1 league games' /
  * '1 games' templates.
  */
 import { describe, expect, it } from 'vitest';
