@@ -1,21 +1,11 @@
-# One sport's data refresh, as a reusable workflow: the job update-data-soccer.yml, update-data-basketball.yml and
-# update-data-volleyball.yml each ran a copy of until 2026-12-06, when the three differed in their sport's name, the
-# sources left unread, whether the sport has a freshman level and the cron that reads rosters. Each of those three workflows keeps what is its own (its name, its crons, its manual input, the shared `update-data`
-# concurrency group and its permissions) and calls this one for the job; update-data.yml (field hockey: the season
-# window job, the VNN calendars, the festival) and update-data-val-soccer.yml (a league's own site, no players) are
-# different jobs and stay whole.
+# One sport's data refresh, as a reusable workflow: update-data-soccer.yml, update-data-basketball.yml and
+# update-data-volleyball.yml call it. It fetches the snapshot, then the player stats, the JV games, the freshman games (where
+# the sport has the level) and the rosters, rebuilds the player registry from them, tests it all, and commits each file of
+# data/<sport>/ whose content changed. Why, and what a red run leaves: docs/operations/refreshes.md, "The sport refreshes".
 #
-# The job fetches the snapshot (`pnpm fetch-data`), then the player stats, the JV games, the freshman games where the
-# sport has the level and the varsity and JV rosters (weekly), tests them, and commits data/<sport>/snapshot.json, its
-# meta file and claims file, data/<sport>/player-stats.json, data/<sport>/jv.json, data/<sport>/freshman.json,
-# data/<sport>/rosters.json, data/<sport>/jv-rosters.json and (where the sport has the level) data/<sport>/freshman-rosters.json
-# only where the CONTENT changed (the same contentHash
-# rule as update-data.yml), with the player registry rebuilt from the rosters and the stats. The commit message starts
-# "data: refresh <sport>"; the push is what makes Cloudflare Workers Builds rebuild and deploy the sport's Worker.
-#
-# Every input reaches a script through env, never interpolated into it. `github.event_name` and
-# `github.event.schedule` below are the CALLER's: a called workflow runs in its caller's github context. The caller
-# holds the concurrency group, so this file sets none (a second group here would queue the job behind its own run).
+# Every input reaches a script through env, never interpolated into it. `github.event_name` and `github.event.schedule`
+# are the CALLER's: a called workflow runs in its caller's github context. The caller holds the concurrency group, so this
+# file sets none (a second group here would queue the job behind its own run).
 
 name: update-data-sport
 

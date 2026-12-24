@@ -1,0 +1,185 @@
+# The scheduled refreshes
+
+Each refresh is a GitHub workflow that reads a public source, tests what it wrote, and commits the files whose content
+changed. The commit is the deploy: Cloudflare Workers Builds rebuilds a site's Worker on a push that touches its
+`data/<sport>/` (scripts/bundler/build-watch-paths.ts; README, "Cloudflare Workers"). `ci` is apart from all of this: it
+gates what a person changes, and never runs on a refresh's push.
+
+## The table
+
+Times are UTC, as cron fields are. "Held" means the committed file stays and an issue is open; the run is green.
+
+| Workflow | When | Runs | Writes | Gate | What a failure leaves |
+| --- | --- | --- | --- | --- | --- |
+| update-data (field hockey) | Saturdays 14:00, Aug to Nov | `fetch-data`, `fetch-player-stats`, `fetch-jv` | snapshot, its meta and claims files, player-stats, jv | `vitest run tests/refresh` | A fetch abort or a snapshot the tests refuse: red, nothing committed. Stats or JV: held, the rest is committed |
+| update-data-soccer | 5:30 and 14:30, Nov to Mar | update-data-sport: the same, freshman games, rosters on the Monday 14:30 run | the same, freshman, the roster files, the player registry | the same | the same, by file group |
+| update-data-basketball | 6:07 and 15:07, Nov to Mar | update-data-sport, as soccer (rosters on the Monday 15:07 run) | as soccer | the same | the same |
+| update-data-volleyball | Saturdays 14:20, Aug to Nov | update-data-sport, no freshman level; rosters every run | snapshot, player-stats, jv, the roster files, the registry | the same | the same |
+| update-data-val-soccer | 6:30 and 15:30, Nov to Feb | `fetch-data`, `fetch-jv` | snapshot, its meta and claims files, jv | the same | the same (snapshot red, JV held) |
+| update-data-festival, -shootingstar, -winterescape | every 10 minutes while games are on | update-data-tournament: `fetch-festival --event …` | that event's file | the event's data tests | Red, nothing committed; the next run reads it all again |
+| update-data-nitq | every 10 minutes on game days, and 11:17 daily, Dec and Jan | `fetch-nitq`, with `--official` once a day | nitq.json, nitq-qualified.json | the event's data tests | A site not read keeps its entry, the others are committed, then red |
+| update-data-ncva | 7:20 and 13:20, Dec to May, up to the league's last day | `fetch-ncva` through scripts/refresh/ncva-refresh.sh | ncva-\<event\>-\<season\>.json | the whole suite and a Worker build with its checks | Held, with the issue "NCVA league refresh" |
+| update-club-rosters-volleyball | Tuesdays 10:23, mid Dec to Feb | `fetch-club-rosters:volleyball`, then two reports | club-rosters.json | the whole suite | Held, with the issue "Club roster check: volleyball" |
+
+A scheduled workflow runs only from the default branch, so a cron line does nothing until it is merged.
+
+## What every refresh does
+
+- **It commits only a change of content.** Each file has a content key that leaves out the time of the read, so a run that
+  finds nothing new writes the committed bytes back and commits nothing.
+- **It works on the branch's tip.** The checkout names the branch, not the commit the run was queued at, so a run that
+  waited behind another sees what that one pushed.
+- **It rebases before it pushes.** Only one workflow writes each file, so a rebase does not conflict unless a person
+  commits the same file by hand.
+- **The push has no `[skip ci]`.** The commit is what starts the host's rebuild.
+- **A push made with a workflow's token starts no other workflow.** `ci` does not run on it, so the job's own gate is all
+  that stands between the file and the site.
+- **Inputs reach a script through `env`**, never interpolated into it.
+
+### The hours, and who waits for whom
+
+The five sport refreshes share the concurrency group `update-data`, so no two push at once. GitHub keeps one pending run
+a group, and a newer one cancels it: a run queued behind those would be dropped just when it matters. So each tournament,
+the NCVA league and the club rosters have a group of their own.
+
+The cost of that is accepted. A tournament's push can land in the second between a sport refresh's pull and its push. The
+sport refresh pushes once, with no retry, so it fails, and its next scheduled run recovers the data. After the last run
+of a season a person runs it by hand. The tournaments, the league and the rosters try a push three times.
+
+UTC hours 7 and 13 are the NCVA refresh's, and no other workflow may have a cron in them
+(tests/operations/workflows/update-data-ncva.test.ts). An event whose runs would fall there leaves the hour out
+(src/domain/tournaments/live-events.ts `cronClearHoursUtc`; the NITQ's do). A new cron keeps off :00, GitHub's busiest
+minute, and GitHub starts a scheduled run 5 to 15 minutes late as it is.
+
+## The sport refreshes
+
+`fetch-data` writes the snapshot; the other scripts write a file each. A league that cannot be read is frozen or degraded
+inside the snapshot, with its reasons on the site, and the run still commits (SPEC §7.5, §7.14). The job fails, and commits
+nothing, only when the run aborts: season ids changed, the assembled snapshot did not validate, or every source was down.
+
+**Nothing optional costs the day's scores.** The stats, the JV and freshman games, the rosters and the registry may each
+fail to fetch, team by team (src/ingest/team-files/team-scope.ts), and keep their previous rows. When the tests fail on the
+fetched files, the step puts the optional ones back, one group at a time, and runs the tests again
+(scripts/refresh/restore-refused-files.sh; field hockey's workflow does it in its Test step); only a failure that is the
+snapshot's own stops the commit. The player registry (data/players.json) is built from the rosters and the stats, so it is
+rebuilt whenever one of them changes or is put back (scripts/refresh/refresh-player-registry.sh). scripts/refresh/held-back-issues.sh keeps one issue open per group held back, and
+closes it on the first run that accepts the group. Every gate runs exactly `vitest run tests/refresh`.
+
+**The window.** Each script reads its season's window (src/ingest/pipeline/steps/window-step.ts, from the league configs)
+and writes nothing outside it. Field hockey's workflow also has a `window` job that decides before anything is checked
+out; its dates repeat the config's, and tests/operations/workflows/update-data.test.ts holds them to it. The window is
+Pacific and the cron UTC, which is 7 or 8 hours ahead: an evening run falls on the next UTC day, so a window that ends on
+the last day of a month needs the next month in an evening run's cron.
+
+**In season** field hockey ran at 5:00 and 14:00 UTC (10 PM, the evening's results, and 7 AM Pacific, what was entered
+overnight) and volleyball at 6:20 and 14:20 (a match can run five sets, so an hour later). Since 2026-11-21, with their
+seasons over, both have the Saturday run alone; a new season restores the two daily crons (README, "Rolling a build to a
+new season"). SPEC §5.2 allows one or two runs a day, never more. Soccer runs half an hour after field hockey's hours,
+basketball after soccer (a quad day's varsity game tips at 7:45 PM), the VAL an hour after soccer.
+
+**What differs.** Field hockey has the VNN school calendars and the issue per official schedule revised upstream, and
+reads PDFs (poppler). Soccer and basketball skip the VNN calendars. Volleyball also skips si.com, which it has no pages
+on, and cifsshome.org, where a season of girls volleyball is longer than the 60 pages a Section the cross-check reads. The
+VAL's primary source is the league's own TeamSideline site, two pages, and that build lists no players, so it is a
+workflow of its own (update-data-val-soccer.yml). The other three are one job, update-data-sport.yml.
+
+## The TourneyMachine events
+
+The festival, Shooting Star Thanksgiving and the Winter Escape share one job, update-data-tournament.yml; each caller
+holds its crons, its days and its tournament id.
+
+**The crons** are derived, not chosen: `pnpm festival-crons --event <event>` (src/domain/tournaments/event-crons.ts).
+Games start on the hour and last 55 minutes. Six runs follow each slot's end, 12 to 62 minutes after it (:07 to :57), and
+one a day follows the last slot by 2 h 15 min. Scores are entered at the fields 10 to 30 minutes after a slot, unevenly: on
+Nov 26 2026, 18 minutes after the 9 AM slot ended, 4 of its 12 results were in. The early runs catch the quick ones, the
+later ones the rest. Every run reads the whole feed, so a late score is caught by any of them. Day-of-week is `*`, because
+cron fires on either day field when both are restricted.
+
+The lines are the derivation over the slots as first published, frozen in tests/fixtures/\<event\>/slots-\<year\>.json, and
+update-data-tournament.test.ts holds them to that copy, never to the live file: the suite also gates other refreshes and
+`ci`, and a slot TourneyMachine moves must fail none of them. When one moves, the "Schedule drift check" step leaves a
+warning on the run with the lines to paste.
+
+**The load.** The `window` job checks nothing out. Inside the event's Eastern dates it asks TourneyMachine for a version
+stamp of some 30 bytes (`TournamentResultsLastUpdated`, which its own web app polls), and compares it with the committed
+file's `sourceVersion`. Equal, and the rest is skipped: no install, no download, no commit. So the source sees about six
+tiny requests an hour, and the whole feed only when scores have moved. When the check itself fails the refresh runs: a
+missed score costs more than one read. The fetch script checks again against its checkout, which is what a manual run
+relies on. The dates carry the year the crons cannot, so the lines do nothing in a later year. `force` skips both.
+
+**The Winter Escape** has no JSON feed (it answers a redirect to an error page, as the NITQ's do), so its job reads the
+tournament's HTML pages, one a division. The showcase divisions are not read (live-events.ts `skipDivisions`).
+
+## The indoor qualifiers (NITQ)
+
+Fourteen sites from Dec 12 to Jan 18, each a TourneyMachine tournament of its own, and a site is posted only days before it
+is played. So the crons are not derived from slots. They run every ten minutes on the host table's game days, from 9:09 AM
+to 8:59 PM Eastern, and once a day at 6:17 AM. The daily run reads every site in its window whatever its version, finds a
+newly posted one in TourneyMachine's search, and reads USA Field Hockey's "NIT Qualified Teams" page. A site's window is
+from 14 days before its first day to the day after its last (src/domain/tournaments/nitq-season.ts `nitqSiteActive`). On a
+game day the change check looks only at the sites playing that day or the day before.
+
+A site that cannot be read keeps its committed entry. The others are committed first, and the job then ends red, so the
+run says which.
+
+## The NCVA league
+
+`pnpm fetch-ncva` reads the registry's current events (src/domain/club-season/ncva-events.ts) whole from TM2Sign's public
+API, one request a second, about 250 requests for a league. An archived season is never read again.
+
+**The hours.** A league day's last match is scored near 10 PM Pacific, so the 7:20 run follows it. Both runs are clear of
+the `update-data` group's hours. The last run is the night read of the league's last
+day: the "League window" job lets nothing through after 12:00 UTC on May 24, 2027, until a person moves that date for a new
+season, and warns on every run after it.
+
+**A flag decides what may be shown.** TM2Sign has a public flag for each event's results. Before it is first turned on,
+the fetch makes one request and writes nothing. When a flag that was on is turned off, the results are withdrawn: the
+committed file with just those taken out is committed, whatever the gate says, and the rest of the read waits.
+
+**The gate is `ci`'s part for the file**: the whole suite, then the volleyball Worker's build and four of the checks `ci`
+runs on it (scripts/refresh/ncva-gate.sh). Not the typecheck, the lint, the smoke test or axe. It runs on exactly the tree
+to be committed, and once more if a rebase moved the base. A base that moves again after that pushes nothing but a
+withdrawal. A failed deploy shows as the Workers Builds check on the commit.
+
+**The issue is the signal.** A failed or refused fetch, or a held file, ends the run green and opens "NCVA league refresh"
+(scripts/refresh/ncva-refresh-issue.sh). It is commented on when the kind of trouble changes, and closed by the first
+clean run. The run is red only when nobody would hear of it otherwise: the decision did not finish, the commit or push
+failed, or the issue could not be written.
+
+**No text from the source is trusted.** Logs are printed with workflow commands stopped by a random token. Commit messages
+and annotations carry counts and ids only. The summary and the issue quote the source only through
+scripts/refresh/fenced-block.sh, whose fence no name can close.
+
+**Branches.** A manual run works on the default branch alone, so no other branch gains a league commit and the issue is
+written from one place. There is no guard on the repository's name: a rename would silently stop the refresh.
+
+## The volleyball club rosters
+
+Once a week, while the league's rosters fill, the job reads them again (about 1,190 requests at one a second, 20 to 25
+minutes) and reports what a person should look at. **It writes no tie between a player and a club.** That is a person's
+decision.
+
+1. **Fetch.** The copy is written only when every roster was read.
+2. **Record the stale citations.** A tie in clubs.json cites the roster it came from. A citation the new copy no longer
+   backs (she left, her name is spelled otherwise, the team was renamed) is stored in the copy as `staleCitations`, so it is
+   written down, never refused. tests/data/club-rosters-file.test.ts fails on one that is not stored, which is how a wrong
+   tie added by hand still fails.
+3. **Decide.** The copy counts as changed by its content key, which leaves out the dates. A league that answers short is
+   refused: more than a tenth of its teams not listed any more. A team whose source emptied or dropped its roster is
+   carried forward (owner decision, 2026-12-12), so a wave of emptied rosters is not a short answer. A changed copy must
+   then pass the whole suite.
+4. **Report.** `compare-club-rosters` lists players a league roster names who have no tie to that club. `moved-club-ties`
+   lists ties whose roster no longer backs them. Both go to the summary, and one issue holds them while either has rows. It
+   is edited in place (which sends no mail), closed by the first run that finds both empty, and reopened by the next that
+   does not.
+5. **Commit and push.** A rebase can bring in new ties, so after one that moved the base the citations, the comparison and
+   the suite run again: what is pushed is always a tree that passed. When upstream already held the same change, the
+   refresh counts as pushed.
+
+One gap stays open. A pull request tested before this commit and merged after it is a tree nobody tested, and a tie it adds
+on a changed roster can fail on main. `ci` on main shows it, and the next weekly run stores the citation;
+`pnpm moved-club-ties:volleyball --write` does it sooner.
+
+The copy is never bundled or rendered (tests/scripts/moved-club-ties.test.ts walks the build's imports), so the site is
+the same after the commit. The crons carry no year and fire again each winter: until the fetch's league list is rolled to
+the new season, such a run finds nothing new.

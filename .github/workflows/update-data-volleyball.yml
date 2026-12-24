@@ -1,32 +1,9 @@
-# The girls volleyball site's data refresh (SCVAL_SPORT=volleyball; docs/MULTI-SPORT.md): update-data.yml's job
-# for data/volleyball/, narrowed to what the volleyball build reads, as update-data-basketball.yml is for
-# basketball. It fetches the snapshot (MaxPreps, the bundled official SCVAL and BVAL fixtures, the CCS calendar
-# and MaxPreps' CCS tournament page, with the CIF State bracket pages its teams' games name; si.com and the VNN school calendars are field hockey's sources, and the
-# cifsshome.org listing is too long to read for volleyball), then the player stats and the JV games, then the
-# varsity and JV rosters (on every run), tests them, and commits
-# data/volleyball/snapshot.json, its meta file, data/volleyball/player-stats.json, data/volleyball/jv.json,
-# data/volleyball/rosters.json and data/volleyball/jv-rosters.json only where the CONTENT changed (the same
-# contentHash rule as update-data.yml).
-#
-# Schedule: once a week, 20 minutes after field hockey's weekly refresh (14:20 UTC on Saturdays: 6:20 AM Pacific
-# during standard time), in the fall season's months (owner decision, 2026-11-21: with the CIF state finals of
-# Nov 20-21 played, the one run left is Sat Nov 28). In season it ran twice a day, at 6:20 and 14:20 UTC (11:20
-# PM and 7:20 AM Pacific during daylight time; a league night's varsity match starts at 6:45 or 7:00 and can run
-# five sets, so the evening run was an hour later than field hockey's), and a new season restores those crons.
-# The scripts' own guard is the volleyball season window (src/catalog/leagues/config/volleyball/sections.ts: Aug 1 –
-# Dec 1 Pacific; src/ingest/pipeline/steps/window-step.ts), so a run outside it writes nothing. December is out of the
-# cron's months: no Saturday is left in the window by then (Dec 5 is after Dec 1).
-#
-# All four refreshes share the `update-data` concurrency group, so they never push at the same time as each other, and
-# each rebases before it pushes. The festival refresh (update-data-festival.yml) has its own group: in its hours one of
-# its pushes can land in the ~1 s between this job's pull and its push, and this push, not retried, then fails.
-# Sat Nov 28 is this job's last scheduled run in the window, so a manual run recovers the data (an accepted risk,
-# 2026-11-26).
-# The commit messages start "data: refresh volleyball". The push is what makes Cloudflare Workers Builds rebuild
-# and deploy the volleyball Worker (README "Cloudflare Workers").
-#
-# The job itself is update-data-sport.yml's, the one definition the soccer, basketball and volleyball refreshes
-# call: this file holds what is this sport's own (its crons, its manual input, the group and what it tells the job).
+# The girls volleyball site's data refresh (SCVAL_SPORT=volleyball): Saturdays, 20 minutes after field hockey's, now that
+# the season is over; in season, twice a day. The months are the volleyball window's
+# (src/catalog/leagues/config/volleyball/sections.ts: Aug 1 to Dec 1, Pacific; no Saturday of December is in it), which the
+# scripts themselves hold. The job is update-data-sport.yml's; this file holds what is this sport's own: its cron, its
+# manual input, the group and what it tells the job. The reasoning, and what a red run leaves:
+# docs/operations/refreshes.md, "The sport refreshes".
 
 name: update-data-volleyball
 

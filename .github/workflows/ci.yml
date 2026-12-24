@@ -1,72 +1,20 @@
-# The build gate: the checks every change has to pass, plus the accessibility pass that
-# DESIGN §10.9 asks for and that a headless browser is needed to run. The gates job runs the
-# source checks (typecheck, lint, roster drift, stale citations), the test job the test suite in two halves side
-# by side; the a11y job makes the field hockey
-# `next build` and runs the build assertions on it (every route static, the weight budgets, copy
-# honesty) before it serves it.
+# The build gate: every check a change has to pass. Nothing here refreshes data (docs/operations/refreshes.md); a refresh
+# gates its own files, and this fails on anything a person changed. `pnpm gate:d` (scripts/checks/stage-gate-d.sh) runs the
+# same list on one machine.
 #
-# This is deliberately separate from update-data.yml, which refreshes data/field-hockey/snapshot.json on a
-# schedule and runs only tests/refresh on the snapshot it just wrote. That job must stay narrow — it
-# commits to the default branch — while this one must fail loudly on anything a human changed.
+#   gates       typecheck, lint, roster drift, stale citations; no build
+#   test        the whole suite, in two halves
+#   a11y        field hockey's `next build`: every route static, the weight budgets, copy honesty, words not run together
+#   vinext      the same app built with vinext and served by `vinext start`
+#   cloudflare  the same app as the Worker that ships, served in workerd
+#   sport       each other sport's Worker, by SCVAL_SPORT, held to the same assertions on its prerender
 #
-# The a11y job runs axe-core against the real production build over one page of every route
-# family (and the per-league pages), in both themes, and fails on a serious or critical violation. It is the automatable
-# part of §10.9; the grayscale and forced-colors comparisons in (b) and (c) are still done by eye.
-# The build is made once, there: gates and test never build, so they all run side by side. Every `next build` here
-# skips Next's own type check (SCVAL_SKIP_BUILD_TYPECHECK, next.config.ts), which gates' Typecheck runs
-# once over the whole tree.
+# The three servers answer one contract, scripts/checks/smoke-server.sh, which names the few checks that differ by deploy.
+# axe runs once on a pull request, against vinext, whose prerender is the one the Worker serves, and there checks a sample
+# (SCVAL_A11Y_SAMPLE); a push to main and a manual run check everything on all three, so a failure of `next start` or
+# workerd alone is still reported. No build repeats Next's type check (SCVAL_SKIP_BUILD_TYPECHECK): gates runs it once.
 #
-# On a pull request the axe pass runs once, against the vinext server (the vinext job). That is the
-# same vinext prerender the Worker serves (`pnpm build:cloudflare` prerenders in Node first and ships
-# those pages), and the axe pass is the longest step of the workflow, so running it three times on
-# every push to a pull request mostly re-checked the same markup. A push to main and a manual run still put
-# all three servers through it, so an accessibility failure specific to `next start` or workerd is still
-# reported on main. That pull request run, and the volleyball Worker's (the build's only axe pass), check a sample
-# (SCVAL_A11Y_SAMPLE): every route in both themes and at both widths but not in all four pairs, about half the loads.
-# Everything else runs on every event.
-#
-# The vinext job builds the same app with vinext (Vite) instead of Next and serves it with
-# `vinext start`, the second toolchain package.json carries alongside Next. It proves what the
-# Next build proves — every route prerendered at build time — and then that the server answers
-# like `next start` does: status codes, content types, the next.config headers() cache rule,
-# immutable precompressed assets, the root not-found, ETags. Then it runs the same axe pass (the
-# only one on a pull request). It runs beside the others, not after them, so a vinext regression is
-# reported even when Next is red too.
-#
-# The cloudflare job does the same for the third deploy, vinext's Cloudflare Workers target: it
-# validates the deploy setup with a dry run (no credentials needed), builds the Worker, checks
-# that every prerendered route was packaged into its Static Assets upload, and runs the Worker
-# locally in workerd (`vite preview`) for the smoke and (outside a pull request) axe passes. The upload
-# itself is Cloudflare Workers Builds' job, on every push to main (README "Cloudflare Workers"). The other sports' jobs also
-# build their sport's Worker and check it is packaged under its own name (one Worker per sport); volleyball's also
-# weighs it against a line of its own.
-#
-# All three servers — `next start` in a11y, `vinext start` in vinext, workerd in cloudflare — are
-# held to one response contract by the same script, scripts/checks/smoke-server.sh, which names the few
-# checks that differ by deploy and why (route families with exact counts from the snapshot, the
-# unknown-param 404s of every dynamic family and their OG images, the old anchors).
-# scripts/checks/assert-vinext-prerender.ts is the prerender check both vinext builds share;
-# scripts/checks/assert-prerender.ts is the `next build` one. scripts/checks/a11y-axe.mjs also runs `/` once per
-# remembered league and with a pin, /teams with a query typed, a keyboard focus probe, and prints
-# the home-page fold measurements. The smoke fetches its thousands of URLs one shard per core and the
-# axe pass its pages one per core, so both scale with the runner rather than the page count.
-#
-# scripts/checks/stage-gate-d.sh (`pnpm gate:d`) runs this whole job list on one machine, against all three
-# servers in turn.
-#
-# The sport job builds each other sport's site (docs/MULTI-SPORT.md), one matrix entry per SCVAL_SPORT, each reported
-# under the sport's own name: soccer (girls soccer), basketball (boys basketball), volleyball (girls volleyball) and
-# val-soccer (the Valley Athletic League's middle school girls soccer, the first build read from a league's own site
-# rather than MaxPreps). Each is built as its Cloudflare Worker, the only way these sites ship, and runs the same build
-# assertions on the Worker's prerender, which is vinext's (`--vinext`; there is no `next build` and no separate vinext
-# Node build of a sport but field hockey): every route prerendered, the weight budgets, copy honesty. The typecheck, lint and test suite are sport-independent
-# (tests/catalog/leagues/soccer.test.ts, tests/basketball*.test.ts, tests/catalog/sports/volleyball.test.ts and tests/site/words/val-soccer.test.ts load each
-# sport's configuration, tests/refresh loads every sport's data, and the VAL's pipeline runs offline in
-# tests/pipeline), so gates and test run them once. Volleyball also serves its Worker in workerd and runs the smoke
-# and axe passes on it (DESIGN §41.5): scripts/checks/smoke-server.sh and scripts/checks/a11y-axe.mjs read SCVAL_SPORT, check that
-# build's own leagues and pages, and sample the NCVA league's pages. The VAL's Worker gets the axe pass too (since
-# 2026-12-14). Soccer's and basketball's are not smoked or put through axe yet, nor the VAL's smoked. Volleyball's work is split
-# over two entries that run side by side (see the sport job), since one after another it was the longest job.
+# Not covered: soccer's, basketball's and the VAL's Workers are not smoked, nor are the first two put through axe.
 
 name: ci
 
