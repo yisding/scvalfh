@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { finalsBySlug } from '../../../scripts/refresh/fetch-player-stats';
-import { withoutDuplicateGames } from '../../../src/domain/players/duplicate-games';
+import { unreadDuplicate, withoutDuplicateGames } from '../../../src/domain/players/duplicate-games';
 import {
   FIELD_STAT_KEYS,
   GOALIE_STAT_KEYS,
@@ -133,6 +133,24 @@ describe('withoutDuplicateGames', () => {
     const after = withoutDuplicateGames({ ...t, players: [...t.players, line('Ana', '9', { gamesPlayed: 1, goals: 0, assists: 0 })] }, DUPLICATES);
     expect(after.players[0].field!.goals).toBe(3);
     expect(after.players[4].field!.gamesPlayed).toBe(1);
+  });
+});
+
+describe('unreadDuplicate', () => {
+  const [first, second] = [box('first', THE_GAME), box('second', THE_GAME)];
+
+  it('names a contest of a pair that was not read, when both have stats entered', () => {
+    expect(unreadDuplicate([OTHER, second], ['first'], DUPLICATES)).toBe('first');
+    expect(unreadDuplicate([OTHER, first], ['second'], DUPLICATES)).toBe('second');
+    expect(unreadDuplicate([], ['first', 'second'], DUPLICATES)).not.toBeNull();
+    // Kept from an earlier run, but its row has moved since.
+    expect(unreadDuplicate([first, second], ['second'], DUPLICATES)).toBe('second');
+  });
+
+  it('is null when both were read, when only one has stats entered, and for any other game', () => {
+    expect(unreadDuplicate([first, second], [], DUPLICATES)).toBeNull();
+    expect(unreadDuplicate([OTHER], ['first'], DUPLICATES)).toBeNull();
+    expect(unreadDuplicate([first, second], ['other'], DUPLICATES)).toBeNull();
   });
 });
 

@@ -55,6 +55,7 @@ counts twice in them. Where the corrections ledger names the second contest (`ma
 [the fixture ledger](../data-sources/data-model.md#41-the-fixture-ledger-this-sites-own-record-of-a-game)), the script
 reads and keeps its box score too, and `src/domain/players/duplicate-games.ts` takes it back off the season lines and
 team totals as the site loads the file: The King's Academy's volleyball match with American on 2026-10-10 is the first.
+If either box score cannot be read, the team keeps its last read whole (`carried-forward`) until the next run.
 It needs the second box score, so a season last read before 2026-12-24 is not corrected until its stats are read again:
 Torrey Pines (Oct 6, 2026) and Harvard-Westlake (Oct 22, 2026) still have one field hockey game counted twice.
 

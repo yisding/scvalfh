@@ -29,6 +29,7 @@ import { boxScoreUrl } from '../../../../src/ingest/sources/maxpreps/requests';
 import { parseGameRows } from '../../../../src/ingest/sources/maxpreps/game-stats';
 import { parsePlayerStats } from '../../../../src/ingest/sources/maxpreps/player-stats';
 import { getTeamBySlug } from '../../../../src/catalog/teams/teams';
+import { LEDGER_VIEW } from '../../../../src/domain/corrections/ledger';
 import { main } from '../../../../scripts/refresh/fetch-player-stats';
 import { FIXTURE_DIR } from '../../../support/helpers';
 import { runMain } from '../../../support/run-main';
@@ -198,5 +199,32 @@ describe('scripts/refresh/fetch-player-stats.ts and box scores', () => {
     expect(emptied.warnings).toContain('box scores: per-game table not read (the per-game table lists no game); the previous box scores are kept');
     rmSync(dir, { recursive: true, force: true });
   });
-});
 
+  it('keeps the last read of a team whole when a box score of a game MaxPreps lists twice cannot be read', async () => {
+    const dir = tmp();
+    const fixtures = path.join(dir, 'fixtures');
+    cpSync(FIXTURE_DIR, fixtures, { recursive: true });
+    const out = path.join(dir, 'player-stats.json');
+    const first = paloAlto(await build(fixtures, out, '2026-10-24T21:00:00.000Z'));
+    // The ledger comes to call one of Palo Alto's three finals a second row of another.
+    const [kept, second] = PALO_ALTO_BOXES;
+    const duplicates = LEDGER_VIEW.duplicates as Record<string, string>;
+    duplicates[second] = kept;
+    try {
+      for (const id of [kept, second]) {
+        const boxFile = path.join(fixtures, `box-palo-alto-${id}.json`);
+        const body = readFileSync(boxFile, 'utf8');
+        writeFileSync(boxFile, '{"status":500}');
+        const res = await runMain(main, ['--fixtures', fixtures, '--leagues', 'scval', '--out', out, '--fetched-at', '2026-10-25T00:00:00.000Z', '--all-box-scores']);
+        expect(res.output).toContain(`box score ${id} not read: MaxPreps lists its game twice`);
+        const failed = paloAlto(PlayerStatsFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')) as unknown));
+        expect(failed).toMatchObject({ status: 'carried-forward', players: first.players, totals: first.totals, games: first.games, fetchedAt: first.fetchedAt });
+        writeFileSync(boxFile, body);
+      }
+      expect(paloAlto(await build(fixtures, out, '2026-10-25T01:00:00.000Z')).status).toBe('ok');
+    } finally {
+      delete duplicates[second];
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

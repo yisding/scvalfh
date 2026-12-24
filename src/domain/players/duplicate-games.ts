@@ -73,10 +73,29 @@ function withoutBox(team: TeamPlayerStats, box: BoxScore): Pick<TeamPlayerStats,
 }
 
 /**
+ * The contest whose failed read leaves a game counted twice with no telling by how much, if there is one: either contest
+ * of a pair in `duplicates`, both with stats entered (`games`, the box scores held, and `failed`, the contests whose box
+ * score was not read this run). The stats fetch keeps the team's last read whole then.
+ */
+export function unreadDuplicate(
+  games: readonly BoxScore[],
+  failed: readonly string[],
+  duplicates: LedgerView['duplicates'] = LEDGER_VIEW.duplicates,
+): string | null {
+  const entered = new Set([...failed, ...games.map((g) => g.contestId)]);
+  for (const pair of Object.entries(duplicates)) {
+    const unread = pair.find((id) => failed.includes(id));
+    if (unread !== undefined && pair.every((id) => entered.has(id))) return unread;
+  }
+  return null;
+}
+
+/**
  * `team` with no box score of a contest in `duplicates` (each second contest → the one kept), and those games' stats
  * counted once. A second contest whose first has no box score holds the game's only stats, which MaxPreps counted
- * once: they are the first one's. Season lines that do not hold the box score are left as MaxPreps has them. The same
- * object when no box score is a duplicate's.
+ * once: they are the first one's (a first one with stats entered that could not be read never gets here:
+ * `unreadDuplicate`). Season lines that do not hold the box score are left as MaxPreps has them. The same object when no
+ * box score is a duplicate's.
  */
 export function withoutDuplicateGames(team: TeamPlayerStats, duplicates: LedgerView['duplicates'] = LEDGER_VIEW.duplicates): TeamPlayerStats {
   let out = team;

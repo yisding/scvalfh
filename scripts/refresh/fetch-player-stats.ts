@@ -45,7 +45,8 @@
  * score the coach changed without changing any of the game's team totals (a goal moved from one
  * player to another) is not noticed until something in the row moves. A final the corrections ledger
  * says MaxPreps lists twice gets the second contest's box score too: the site takes it back off the
- * season totals, which count both (src/domain/players/duplicate-games.ts).
+ * season totals, which count both (src/domain/players/duplicate-games.ts). When either of the two cannot be
+ * read, the team keeps its last read whole.
  *
  * Game notes (src/domain/players/note-stats.ts). For a team a game note on one of its finals in data/field-hockey/snapshot.json
  * credits with goals, assists or saves (teamsCreditedByNotes), the same per-game table's totals are
@@ -91,6 +92,7 @@ import { readBoxScores, readGameRows } from '../../src/ingest/team-files/box-sco
 import type { BoxScoreSource } from '../../src/ingest/team-files/box-scores';
 import { INDEPENDENT_LEAGUES, LEAGUES_PROPER } from '../../src/catalog/leagues/leagues';
 import { seasonWindowBounds } from '../../src/catalog/leagues/league-rules';
+import { unreadDuplicate } from '../../src/domain/players/duplicate-games';
 import { teamsCreditedByNotes } from '../../src/domain/players/note-stats';
 import { inSeasonWindow } from '../../src/ingest/pipeline/steps/window-step';
 import {
@@ -259,7 +261,7 @@ async function readPage(slug: string, maxprepsTeamId: string, { client, fixtures
 
 /**
  * What the team's per-game table gives: its box scores and, for a team with game notes, its per-game totals. Neither fails
- * the team. Totals not read are left out, never carried: they may predate what the coach has entered since.
+ * the team, except a box score its season totals cannot be corrected without (`unreadDuplicate`). Totals not read are left out, never carried: they may predate what the coach has entered since.
  */
 async function readGames(slug: string, maxprepsTeamId: string, inputs: Inputs, warnings: string[]): Promise<{ gameTotals?: GameRow['total'][]; games: BoxScore[] }> {
   const { source, finals, noted } = inputs;
@@ -273,6 +275,10 @@ async function readGames(slug: string, maxprepsTeamId: string, inputs: Inputs, w
     const roster = inputs.rosters.teams.find((t) => t.slug === slug)?.players ?? [];
     const box = await readBoxScores(source, slug, maxprepsTeamId, table.rows, finals.get(slug) ?? new Set(), roster, prior, warnings);
     inputs.onBoxScoresRead(box.read);
+    const unread = unreadDuplicate(box.games, box.failed);
+    if (unread !== null) {
+      throw new Error(`box score ${unread} not read: MaxPreps lists its game twice, and the season totals count both`);
+    }
     return { ...totals, games: box.games };
   }
   if (noted.has(slug) && !('rows' in read)) {
