@@ -47,6 +47,11 @@ function slotSlug(side: Pick<GameSide, 'slug' | 'teamId'>): TeamSlug | null {
   return side.slug ?? jvOutsideTeamByMaxprepsId(side.teamId)?.jvFor ?? null;
 }
 
+/** The registry pair of a JV game, by the schools its sides play for (`slotSlug`); null when a side has none. */
+function jvPairOf(g: Pick<Game, 'home' | 'away'>): string | null {
+  return pairOf({ home: { slug: slotSlug(g.home) }, away: { slug: slotSlug(g.away) } });
+}
+
 /** The nearest candidate within the window, `ambiguous` when two are equally near, or null. */
 function nearest<T extends { dateKey: string }>(date: string, candidates: readonly T[]): T | 'ambiguous' | null {
   const near = candidates
@@ -58,19 +63,58 @@ function nearest<T extends { dateKey: string }>(date: string, candidates: readon
   return near[0].c;
 }
 
+/** A varsity game and how far a JV date is from it. A lower rank is nearer; any match on a listed day ranks after every match on a game's own day. */
+interface NearVarsity {
+  game: Game;
+  rank: number;
+}
+
 /**
  * The varsity game nearest a JV date. Where none is near on its own day, one the fixture ledger moved is read on the
  * day MaxPreps lists it (`provenance.dateCorrection`): a school that entered the wrong day entered it for both levels.
  */
-function nearestVarsity(date: string, varsityGames: readonly Game[]): Game | 'ambiguous' | null {
+function nearestVarsity(date: string, varsityGames: readonly Game[]): NearVarsity | 'ambiguous' | null {
   const twin = nearest(date, varsityGames);
-  if (twin !== null) return twin;
+  if (twin === 'ambiguous') return twin;
+  if (twin !== null) return { game: twin, rank: Math.abs(dayDiff(date, twin.dateKey)) };
   const listed = varsityGames.flatMap((game) => {
     const moved = game.provenance.dateCorrection;
     return moved ? [{ dateKey: moved.maxprepsDateLocal.slice(0, 10), game }] : [];
   });
   const was = nearest(date, listed);
-  return was === null || was === 'ambiguous' ? was : was.game;
+  if (was === null || was === 'ambiguous') return was;
+  return { game: was.game, rank: JV_COUNTERPART_WINDOW_DAYS + 1 + Math.abs(dayDiff(date, was.dateKey)) };
+}
+
+/**
+ * Each JV game's varsity counterpart, by the JV game's contest id: the varsity game of the same two schools nearest its
+ * date (`nearestVarsity`), or `ambiguous`. A varsity game is the counterpart of its nearest JV game only: a further one
+ * (a tournament meeting two days after the league date) has none. Two at the same distance, a JV doubleheader, both
+ * keep it.
+ */
+function counterparts(jvGames: readonly Game[], varsityGames: readonly Game[]): Map<ContestId, Game | 'ambiguous'> {
+  const varsityByPair = new Map<string, Game[]>();
+  for (const g of varsityGames) {
+    const key = pairOf(g);
+    if (key) varsityByPair.set(key, [...(varsityByPair.get(key) ?? []), g]);
+  }
+  const near = new Map<ContestId, NearVarsity | 'ambiguous'>();
+  const nearestRank = new Map<ContestId, number>();
+  for (const g of jvGames) {
+    const key = jvPairOf(g);
+    const twin = key === null ? null : nearestVarsity(g.dateKey, varsityByPair.get(key) ?? []);
+    if (twin === null) continue;
+    near.set(g.contestId, twin);
+    if (twin === 'ambiguous') continue;
+    const { contestId } = twin.game;
+    nearestRank.set(contestId, Math.min(twin.rank, nearestRank.get(contestId) ?? twin.rank));
+  }
+  const out = new Map<ContestId, Game | 'ambiguous'>();
+  for (const [jv, twin] of near) {
+    if (twin === 'ambiguous') out.set(jv, twin);
+    else if (twin.rank === nearestRank.get(twin.game.contestId)) out.set(jv, twin.game);
+  }
+  return out;
 }
 
 /**
@@ -81,7 +125,8 @@ function nearestVarsity(date: string, varsityGames: readonly Game[]): Game | 'am
  *      division is non-league;
  *   1. a varsity game between the same two schools within ±3 days (the nearest; two equally near decide nothing): the
  *      JV game counts for that game's division table when the varsity game does (`countsFor`), is non-league when it
- *      is, and is left uncounted when it is a postseason game;
+ *      is, and is left uncounted when it is a postseason game. Of the JV games rule 0 leaves, a varsity game decides
+ *      only the nearest to it (`counterparts`); a further one goes on to the next rules;
  *   2. a fixture on the league's official schedule that no varsity contest matched (`snapshot.officialFixtures`), same
  *      pair, within ±3 days of its date or of the JV date the schedule gives it (OfficialFixture.jv): it counts for
  *      that division;
@@ -111,11 +156,6 @@ export function classifyJvGames(
     divisions: ReadonlySet<DivisionId>;
   } = { claims: new Map(), divisions: new Set() },
 ): Map<ContestId, JvClassification> {
-  const varsityByPair = new Map<string, Game[]>();
-  for (const g of varsityGames) {
-    const key = pairOf(g);
-    if (key) varsityByPair.set(key, [...(varsityByPair.get(key) ?? []), g]);
-  }
   // A fixture is a candidate on its own date and on the JV date its schedule gives it, when that is another day.
   const fixturesByPair = new Map<string, Array<{ dateKey: string; fixture: OfficialFixture }>>();
   for (const f of officialFixtures) {
@@ -126,6 +166,8 @@ export function classifyJvGames(
   }
 
   const out = new Map<ContestId, JvClassification>();
+  /** The games rule 0 leaves to rules 1 to 4: both schools' division, and the pair. */
+  const undecided: Array<{ g: Game; key: string; division: DivisionId; sameDivision: boolean }> = [];
   for (const g of jvGames) {
     const named = leagueGames[g.contestId];
     if (named) {
@@ -140,7 +182,7 @@ export function classifyJvGames(
     }
     const homeSlug = slotSlug(g.home);
     const awaySlug = slotSlug(g.away);
-    const key = pairOf({ home: { slug: homeSlug }, away: { slug: awaySlug } });
+    const key = jvPairOf(g);
     const home = homeSlug ? getTeamBySlug(homeSlug) : undefined;
     const away = awaySlug ? getTeamBySlug(awaySlug) : undefined;
     if (!key || !home || !away) {
@@ -157,12 +199,17 @@ export function classifyJvGames(
       out.set(g.contestId, { kind: 'non-league', reason: 'off-jv-schedule' });
       continue;
     }
-    const twin = nearestVarsity(g.dateKey, varsityByPair.get(key) ?? []);
+    undecided.push({ g, key, division: home.division, sameDivision });
+  }
+
+  const varsityOf = counterparts(undecided.map((u) => u.g), varsityGames);
+  for (const { g, key, division, sameDivision } of undecided) {
+    const twin = varsityOf.get(g.contestId);
     if (twin === 'ambiguous') {
       out.set(
         g.contestId,
         sameDivision
-          ? { kind: 'uncounted', reason: 'ambiguous', division: home.division }
+          ? { kind: 'uncounted', reason: 'ambiguous', division }
           : { kind: 'non-league', reason: 'different-divisions' },
       );
       continue;
@@ -171,7 +218,7 @@ export function classifyJvGames(
       if (twin.countsFor !== null) {
         out.set(g.contestId, { kind: 'league', division: twin.countsFor, via: 'varsity-game', ref: twin.contestId });
       } else if (twin.postseason !== null && sameDivision) {
-        out.set(g.contestId, { kind: 'uncounted', reason: 'varsity-postseason', division: home.division });
+        out.set(g.contestId, { kind: 'uncounted', reason: 'varsity-postseason', division });
       } else {
         out.set(g.contestId, { kind: 'non-league', reason: sameDivision ? 'varsity-non-league' : 'different-divisions' });
       }
@@ -191,7 +238,7 @@ export function classifyJvGames(
     out.set(
       g.contestId,
       sameDivision
-        ? { kind: 'uncounted', reason: fixture === 'ambiguous' ? 'ambiguous' : 'no-varsity-counterpart', division: home.division }
+        ? { kind: 'uncounted', reason: fixture === 'ambiguous' ? 'ambiguous' : 'no-varsity-counterpart', division }
         : { kind: 'non-league', reason: 'different-divisions' },
     );
   }
@@ -201,7 +248,8 @@ export function classifyJvGames(
 /**
  * Each JV game's varsity game: the varsity game of the same two schools nearest its date within
  * JV_COUNTERPART_WINDOW_DAYS (of the day MaxPreps lists, for a game the ledger moved), by the rule classifyJvGames
- * reads a twin by (a JV slot team plays for its school; two equally near decide nothing). Both lists read it: the JV
+ * reads a twin by (`counterparts`: a JV slot team plays for its school; two equally near decide nothing; a varsity game
+ * goes with its nearest JV game). Both lists read it: the JV
  * game page names its varsity game, and the varsity game page its JV game, so the link is kept only where it is
  * one-to-one: a varsity game two JV games point at (a JV doubleheader beside one varsity game) links neither of them
  * back.
@@ -210,20 +258,12 @@ export function jvVarsityTwins(
   jvGames: readonly Game[],
   varsityGames: readonly Game[],
 ): { varsityOf: Map<ContestId, Game>; jvOf: Map<ContestId, ContestId> } {
-  const varsityByPair = new Map<string, Game[]>();
-  for (const g of varsityGames) {
-    const key = pairOf(g);
-    if (key) varsityByPair.set(key, [...(varsityByPair.get(key) ?? []), g]);
-  }
   const varsityOf = new Map<ContestId, Game>();
   const claims = new Map<ContestId, ContestId[]>();
-  for (const g of jvGames) {
-    const key = pairOf({ home: { slug: slotSlug(g.home) }, away: { slug: slotSlug(g.away) } });
-    if (!key) continue;
-    const twin = nearestVarsity(g.dateKey, varsityByPair.get(key) ?? []);
-    if (!twin || twin === 'ambiguous') continue;
-    varsityOf.set(g.contestId, twin);
-    claims.set(twin.contestId, [...(claims.get(twin.contestId) ?? []), g.contestId]);
+  for (const [jv, twin] of counterparts(jvGames, varsityGames)) {
+    if (twin === 'ambiguous') continue;
+    varsityOf.set(jv, twin);
+    claims.set(twin.contestId, [...(claims.get(twin.contestId) ?? []), jv]);
   }
   const jvOf = new Map<ContestId, ContestId>();
   for (const [varsity, jv] of claims) if (jv.length === 1) jvOf.set(varsity, jv[0]);

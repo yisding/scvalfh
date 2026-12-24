@@ -26,7 +26,7 @@ import { getSection } from '../../catalog/leagues/leagues';
 import { pacificMidnightUtc } from '../../domain/corrections/date-correction';
 import { flagConflictSentence, isLevelWithWinner, unsettleLevelFinal } from '../../domain/postseason/tied-final';
 import { roundSiteOf } from '../../domain/postseason/round-site';
-import { unswapHost } from '../../domain/corrections/host-correction';
+import { sidesWereSwapped, unswapHost } from '../../domain/corrections/host-correction';
 import { SPORT_ID } from '../../catalog/sports/current';
 import { resolveTeam } from '../../catalog/teams/resolve-team';
 import type { Game, GameSide, Outcome } from '../../model/game';
@@ -213,10 +213,10 @@ export function maxprepsClaimFromGame(stored: Game, snapshotFetchedAt: string): 
   }
 
   // 06 the ledger's host and day.
-  // A neutral site swapped no sides, so its flags read as MaxPreps wrote them.
-  const hostCorrected = g.provenance.hostCorrection !== undefined && !g.provenance.hostCorrection.neutral;
+  // Where no sides were swapped, the flags read as MaxPreps wrote them.
+  const swapped = sidesWereSwapped(g);
   g = unswapHost(g);
-  if (wasSettled && hostCorrected && isLevelWithWinner(g.home, g.away)) g = withFlagSentenceFirst(g);
+  if (wasSettled && swapped && isLevelWithWinner(g.home, g.away)) g = withFlagSentenceFirst(g);
   const moved = g.provenance.dateCorrection;
   if (moved) {
     const { dateCorrection: _moved, ...provenance } = g.provenance;

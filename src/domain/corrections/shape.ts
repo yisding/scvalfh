@@ -31,7 +31,10 @@ export type FixtureListing = Omit<AddedGame, 'dateKey' | 'home' | 'away' | 'offi
 export interface CanonicalFixture {
   /** The day the game was played (YYYY-MM-DD), as this site records it. */
   dateKey: string;
-  /** The school that hosted, by slug; at a neutral site, the side the sources list first. */
+  /**
+   * The school that hosted, by slug; at a neutral site, the side the sources list first. With `host` or `neutral`, one
+   * of the two sides may be a school outside the registry, by the name the game's slug gives it.
+   */
   home: TeamSlug;
   away: TeamSlug;
   /** Where each source has this game. At least one of `maxpreps`, `official` or the fixture's `listing`. */
@@ -55,11 +58,14 @@ export interface CanonicalFixture {
     official?: string;
   };
   /**
-   * Cited where `dateKey` is not the day the linked source gives. The source gives no start time, so none is
-   * invented: the game reads "time TBA". `source` names the source, what it says, and what MaxPreps says.
+   * Cited where `dateKey` is not the day the linked source gives, or where its start time is wrong. `time` ('HH:MM',
+   * Pacific) is the start `source` gives or shows; with none, no time is invented and the game reads "time TBA".
+   * `source` names the source, what it says, and what MaxPreps says. `from` ('YYYY-MM-DDTHH:MM', Pacific) is the start
+   * MaxPreps had when the entry was written: with it, the entry holds only while MaxPreps still has that start, so a
+   * game MaxPreps moves again is shown where MaxPreps has it. A game still to be played needs one.
    */
-  date?: { source: string };
-  /** Cited where `home` is the school MaxPreps lists as the visitor. */
+  date?: { source: string; time?: string; from?: string };
+  /** Cited where `home` is the school MaxPreps lists as the visitor, or where MaxPreps has the game at a neutral site. */
   host?: FixtureCitation;
   /**
    * Cited where the game was played at neither school though MaxPreps lists a host (a tournament game at a third
@@ -69,7 +75,8 @@ export interface CanonicalFixture {
   neutral?: FixtureCitation;
   /**
    * The result as a better source than the feed records it: the goals in play, the overtime periods, the tiebreak
-   * tally; or, with `goals` null, the winner alone. Where MaxPreps has another result, it is kept on the game.
+   * tally; the team that forfeited; or, with `goals` null, the winner alone. Where MaxPreps has another result, it is
+   * kept on the game.
    */
   result?: ResultCorrection;
   /**
@@ -87,4 +94,10 @@ export interface FixtureLedger {
    * never a fixture.
    */
   rejected: Readonly<Record<ContestId, string>>;
+  /**
+   * MaxPreps contests that hold a place for a game, with why: against one of its stand-ins for a team it is not told
+   * (src/domain/games/cross-level.ts), where a listing above has the game or nothing says which it is. Dropped only
+   * while a side is a stand-in; once MaxPreps names both schools the row is the game, and a listing gives way to it.
+   */
+  standIns?: Readonly<Record<ContestId, string>>;
 }

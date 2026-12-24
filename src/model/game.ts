@@ -171,6 +171,8 @@ export interface ResultCorrection {
   shootout: Readonly<Record<TeamSlug, number>> | null;
   /** The team that won the tiebreak after a level score, where the source says who won it and gives no tally. */
   shootoutWinner?: TeamSlug;
+  /** The team that forfeited, where the source says so: it loses, and `goals` is the nominal score. */
+  forfeitBy?: TeamSlug;
   /** The source and what it says, one sentence without a final period. */
   source: string;
   url: string | null;
@@ -466,17 +468,19 @@ export interface Game {
      * Set when the fixture ledger’s host (src/domain/corrections/, src/domain/corrections/host-correction.ts) swapped
      * the sides because the game was played at the school MaxPreps lists as the visitor: MaxPreps' host's slug and the
      * override's citation, which the game page prints. With `neutral`, the ledger cites a neutral site instead: the
-     * sides are MaxPreps' own and only `site` changed.
+     * sides are MaxPreps' own and only `site` changed. With `maxprepsNeutral`, MaxPreps has the game at a neutral site
+     * and `maxprepsHome` is the side it lists first, which may be the host itself. On a JV or freshman game it is
+     * src/domain/levels/level-hosts.ts', where a school outside the registry is named by its slugged name.
      */
-    hostCorrection?: { maxprepsHome: TeamSlug; neutral?: true; source: string; url: string | null };
+    hostCorrection?: { maxprepsHome: TeamSlug; neutral?: true; maxprepsNeutral?: true; source: string; url: string | null };
     /** The evidence of DATA-SOURCES §5.2, rule 4a: result flags contradict the score, or the two rows disagree. */
     resultConflict?: string;
     /** Why a same-division game does NOT count (e.g. "Not on the official BVAL schedule; not counted"). */
     classificationNote?: string;
     /**
-     * Set when the fixture ledger’s date (src/domain/corrections/) moved this contest off MaxPreps' date:
-     * MaxPreps' own `dateLocal` and the override's source sentence, so the game page can say the date was
-     * corrected, from what, and on whose word.
+     * Set when the fixture ledger’s date (src/domain/corrections/) moved this contest off MaxPreps' date, or off its
+     * start time on the same day: MaxPreps' own `dateLocal` and the override's source sentence, so the game page can
+     * say the date or the time was corrected, from what, and on whose word.
      */
     dateCorrection?: { maxprepsDateLocal: string; maxprepsTimeTba: boolean; source: string };
     /**
@@ -485,6 +489,12 @@ export interface Game {
      * came from.
      */
     overtimeNote?: string;
+    /**
+     * Set on a JV game whose opponent was another team of the school MaxPreps names, not its JV
+     * (src/domain/levels/jv-corrections.ts): the published side is the "Non JV Opponent" placeholder
+     * (src/domain/games/cross-level.ts), and this keeps the school MaxPreps names and the citation, for the game page.
+     */
+    levelCorrection?: { maxprepsName: string; source: string };
   };
 }
 

@@ -39,8 +39,11 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
 - **CCS**: SCVAL has four automatic berths (De Anza 1-3, El Camino 1) and BVAL six (Mt. Hamilton 1-3, the Santa
   Teresa and Almaden Valley champions, and the winner of a play-in on Wed Oct 28, Santa Teresa's second-place
   team at the West Valley champion: a `bval-play-in` pairing). The championship is an Open Division and
-  Divisions 1-5; /playoffs draws every division's games by round, not by division (`ccsDivisions: []`), and
-  links MaxPreps' bracket, whose six blocks `CCS.tournament` names. The CCS calendar feed names the Oct 31 and
+  Divisions 1-5; /playoffs draws each from MaxPreps' published brackets ("The brackets, one per division", below),
+  since the build names no division of its own (`ccsDivisions: []`), and links MaxPreps' bracket, whose six blocks
+  `CCS.tournament` names. A game's place and a team's line name its own division and that division's champion
+  (`src/site/shared/brackets/bracket-place.ts`), and once all six are read, from the seeding meeting's day, a team in
+  none reads "Not in the CCS field" (`src/site/features/playoffs/ccs-field.ts`). The CCS calendar feed names the Oct 31 and
   Nov 3 rounds the other way round from the CCS Playoff Calendar; the Playoff Calendar's order is used, and the
   run logs the difference.
 - **CIF State**: the regional and state rounds after the section finals (Nov 10-21) are listed as postseason
@@ -53,7 +56,7 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
 - **Player stats**: `Sport.stats.model: 'volleyball'`. A player's one line (13 keys: sets played, kills, attack
   errors and attempts, aces, serve errors and attempts, solo blocks, block assists, digs, assists, serve
   receptions and reception errors) is read from the six groups of MaxPreps' rollup; the per-set rates and the
-  hitting percentage are worked out from the counts. The team page shows four small tables, the game page a
+  hitting percentage are worked out from the counts, the percentage over the matches with attempts entered. The team page shows four small tables, the game page a
   box score per side, and /leaders has kills, aces, digs and assists per set, kills and solo blocks, beside
   the school boards (record, league record, average margin in sets, Elo). 23 of the 41 teams had entered
   stats on 2026-11-14. A roster's positions read Outside hitter, Middle blocker, Setter, Libero and so on.
@@ -78,7 +81,8 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
   for a grade, and one El Camino JV row prints "7", stored with no grade), and the WCAL's and the WBAL's from
   their own documents ("WCAL and WBAL last season"). BVAL is marked unavailable, as in the winter builds.
 
-What it leaves out: si.com (the winter builds read it; this one does not yet), the VNN calendars and the region
+What it leaves out: si.com (the winter builds read it; this one does not yet, so its footer and /about do not name it
+as a source: `READS_SBLIVE`, `src/catalog/leagues/leagues.ts`), the VNN calendars and the region
 toggle. /club-calendar is on since 2026-12-06 ([Club calendar](../club-calendar.md#the-club-calendar)).
 
 **The club season's home** (owner, 2026-12-06; DESIGN §40;
@@ -93,7 +97,7 @@ team" on a first visit, and every link that meant today's scores points there. T
 seventh link, on a tighter row from 768 to 1279px, and the More sheet a first row for it, above the reader's team. Every
 other address of the build keeps its page: `tests/site/shell/sitemap-club-home.test.ts` holds every address of the
 sitemap from before the switch (`tests/fixtures/volleyball/sitemap-before-club-home.json`) but `/` to a prerendered page
-of the same kind. The test and its fixture last until the build rolls to 2027-28
+of the same kind, except three games the corrections ledger rejects. The test and its fixture last until the build rolls to 2027-28
 ([Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season), step 2). The hub's league
 blocks, the league's pages and the refresh are later pull requests of the plan.
 
@@ -185,7 +189,7 @@ players in volleyball without a high school link see if you can find evidence of
 pages. Link all the recruiting pages you can find for the players. Let's give volleyball club players a full player
 record in our data jsons like high school players. If you find links to schools outside of our covered high schools
 display them also"). Every player of a club's league roster in the kept copy whose row no club tie cites is a *club
-person* of `data/players.json` (`src/ingest/player-registry/club-people.ts`; 5,319 on the committed copy, both club
+person* of `data/players.json` (`src/ingest/player-registry/club-people.ts`; 5,294 on the committed copy, both club
 seasons), with an id that never changes, a stint a club season on her club (level `club`) and the class year her own
 pages give. Her recruiting pages are filed under her in `data/player-accounts.json` (round `club`), and what her pages
 say of her (her high school, her commitment) in `data/volleyball/club-people.json`; `pnpm build-players` rebuilds the
@@ -196,7 +200,8 @@ her pages, as a school roster's. The pages were found by name on SportsRecruits,
 when the player has claimed it, a new platform), each linked only when it names her club or club team, or, naming no
 club, gives a class her team admits and places her in the area this site covers as the only page of her name; each read
 twice. 2,152 pages are linked for 1,816 club people (1,670 Hudl, 360 SportsRecruits, 122 Prep Dig), with the high
-schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments. Where a page tied a roster
+schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments. Prep Dig's Recruiting table,
+which that round did not read, and SportsRecruits' "Committed to" line gave 17 more on 2026-12-24. Where a page tied a roster
 row to a player on a covered school's lists, the row became a club tie of that player in `data/volleyball/clubs.json`
 instead. NCSA answers only a browser challenge now and was not read. Follow-ups the same day, on the owner's reports of
 players left unlinked (Pearl Chertock, Evonne Hsieh, Samira Zamora Espinoza, Isabel Qiu, Mia Porcella, Ella Biagi,
@@ -209,7 +214,8 @@ with a class her team admits, has that school with her career page as its source
 whose class is a class year of hers; 175 schools, and 56 records gained the class), and where the school player is in
 the registry (a senior of 2025-26 on a stat sheet) the row became her club tie. A tie now also cites her older row at
 the same club, which the comparison sets aside as an older season (23), and `ONE_PLAYER_NAMES` gained three pairs (a
-hyphenated surname's first half, a surname with its particle, a renamed MaxPreps career). A page or roster whose class
+hyphenated surname's first half, a surname with its particle, a renamed MaxPreps career), and 16 on 2026-12-24
+([Club rosters](../research/club-rosters.md)). A page or roster whose class
 disagrees with her own page's is left out (Naomi Garcia, Tatum Titley), as is a namesake on another club (Half Moon
 Bay's Sophia Serrano is SF Elite's). The top 25 teams of each age group (2026-12-14, the owner's request after Laguna
 Creek's Peni (Mina) Brown, a school this site does not cover; 13s to 18s, from the 2025-26 standings): 1,101 of their
@@ -387,7 +393,8 @@ now". What made that possible:
   (`src/domain/players/class-years.ts`, called by `src/domain/players/roster-join.ts`), which accepts the corrected class on a marked
   row. Until 2026-12-05 the roster kept MaxPreps' grade and said MaxPreps shows last season's; since then every
   page shows the corrected grade, marked as from the cited page, and the roster prints MaxPreps' own as the
-  disagreement ([The rosters the pages read](../people/rosters.md#rosters)). 109 basketball rows and 2 soccer rows carry the marker.
+  disagreement ([The rosters the pages read](../people/rosters.md#rosters)). On 2026-12-24, 140
+  basketball, 15 soccer and 4 volleyball rows carry the marker, and 11 rows of the four sports a grade marked `preferred`.
 - Since 2026-12-05 every build's pages read `data/<sport>/team-rosters.json`, which `pnpm build-players` writes from
   the registry: a team's roster is read from a list of record (MaxPreps, a school's own list where MaxPreps lists
   nobody, or the one a person names in the overlay's `listOfRecord`), and a conflict marked `preferred` shows the

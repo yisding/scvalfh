@@ -1860,7 +1860,7 @@
           "capturedAt": "2026-11-13",
           "confidence": "medium",
           "kind": "news",
-          "title": "The Epitaph (Homestead's student paper), Nov 2, 2026: 'Varsity girls field hockey pulls ahead of FHS Firebirds 3-2', naming two sophomores",
+          "title": "The Epitaph (Homestead's student paper), Nov 2, 2026: 'Varsity girls field hockey pulls ahead of FHS Firebirds 3-2', naming two sophomores (page gone when read Dec 24, 2026)",
           "url": "https://hhsepitaph.com/16760/sports/game-review-varsity-girls-field-hockey-pulls-ahead-of-fhs-firebirds-3-2/"
         }
       ],
@@ -3703,9 +3703,9 @@
           "source": "https://www.maxpreps.com/ca/saratoga/saratoga-falcons/field-hockey/"
         },
         {
-          "name": "Zinneerah Ahmed",
-          "role": "Assistant Coach",
-          "source": "https://www.maxpreps.com/ca/saratoga/saratoga-falcons/field-hockey/"
+          "name": "Laura Maskell",
+          "role": "Head Coach",
+          "source": "https://www.maxpreps.com/ca/saratoga/saratoga-falcons/field-hockey/staff/"
         },
         {
           "name": "Amy Williams",
@@ -3768,6 +3768,13 @@
           "kind": "school-site",
           "title": "shs-athletics.com — Saratoga HS athletics site (shs-athletics.com, Home Campus) player page: 'Kaylee Stone / Grade 9' (current grade; no team rows listed yet, and she is ",
           "url": "https://www.shs-athletics.com/player/kaylee-stone"
+        },
+        {
+          "capturedAt": "2026-12-24",
+          "confidence": "high",
+          "kind": "maxpreps-team",
+          "title": "MaxPreps team staff page (26-27 coach names)",
+          "url": "https://www.maxpreps.com/ca/saratoga/saratoga-falcons/field-hockey/staff/"
         }
       ],
       "schoolRoster": {
@@ -4599,7 +4606,7 @@
           "source": "https://gilroyhs.gilroyunified.org/mustang-athletics"
         },
         {
-          "name": "Taylor Silacci",
+          "name": "Tayler Silacci",
           "role": "Assistant Coach",
           "source": "https://www.maxpreps.com/ca/gilroy/gilroy-mustangs/field-hockey/staff/"
         }
@@ -4640,7 +4647,12 @@
           "source": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/field-hockey/staff/"
         },
         {
-          "name": "Greg Wolf",
+          "name": "Mackenzie Huntze",
+          "role": "Assistant Coach",
+          "source": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/field-hockey/staff/"
+        },
+        {
+          "name": "Madie Huntze",
           "role": "Assistant Coach",
           "source": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/field-hockey/staff/"
         }
@@ -4654,7 +4666,7 @@
       "slug": "leigh",
       "sources": [
         {
-          "capturedAt": "2026-10-03",
+          "capturedAt": "2026-12-24",
           "confidence": "high",
           "kind": "maxpreps-team",
           "title": "MaxPreps team staff page (26-27 coach names)",
@@ -5671,20 +5683,40 @@
           "name": "Gordon Pound",
           "role": "Head Coach",
           "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/field-hockey/staff/"
-        },
-        {
-          "name": "Hayley Romero-Morin",
-          "role": "Assistant Coach",
-          "source": "https://www.maxpreps.com/ca/campbell/westmont-warriors/field-hockey/staff/"
         }
       ],
       "notes": [
-        "The official athletics site (westmontathletics.com, VNN) has an empty 2026-27 roster and an empty 2025-26 one; only 2024-25 is populated. MaxPreps' staff list names Gordon Pound as Head Coach alongside Trish Casillas; the school page names Casillas, so Pound's entry is as MaxPreps lists it.",
+        "The official athletics site (westmontathletics.com, VNN) has an empty 2026-27 roster and an empty 2025-26 one; only 2024-25 is populated. MaxPreps' staff list names Gordon Pound as Head Coach alongside Trish Casillas; the school page names Casillas, so Pound's entry is as MaxPreps lists it. It also lists Hayley Romero-Morin as Assistant Coach, the school page’s Haley Romero Morin, Head JV Coach: one coach, shown once, as the school has her.",
         "Positions are blank on MaxPreps for all 20 rows (17 when swept on 2026-10-03; Kaylee True, Lexi True and Savannah Murdoch were added by 2026-10-07). MaxPreps' 2025-26 roster (same career ids) lists a position for 9 returning players, but it is a different season and positions change between seasons, so none was filled.",
         "Teya Halali's SportsRecruits page (class of 2029, Midfield/Defense, Campbell, CA) is linked: a 2026-27 sophomore is class of 2029, so it agrees with the roster. NCSA direct lookups found only other sports or other people (Eleanor Graham, Natalie Flores, Charlotte Hannagan, Alyssa Sanchez).",
         "The three rows MaxPreps added by 2026-10-07 were swept that day. The school site's only populated roster, 2024-25 JV (westmontathletics.com, VNN team 135114), lists Kaylee True, Lexi True and Savannah Murdock (sic) as freshmen, class of 2028, which agrees with grade 11; its 2025-26 and 2026-27 rosters are still empty. Kaylee True's and Lexi True's NCSA field hockey pages name Westmont and the class of 2028 and are linked; their heights and positions are not filled (a profile never fills a field), and Lexi's 2024 jersey there (#20) is not MaxPreps' current #22. Savannah Murdoch: none found on SportsRecruits, NCSA, FieldLevel or Hudl (Westmont has no Hudl field hockey team), and a re-read by an independent refuter kept both links."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "c8e42488-bbfc-49dd-b103-c94b01f3750d",
+          "playerId": "p5dfed01aaf",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "12",
+              "other": "11",
+              "kind": "news",
+              "source": "https://docs.google.com/document/d/1QmdYHE-GZb3RtZXyBmR09mjA0-8Er-Wz/edit",
+              "note": "The league's 2026-27 all-league list has the player as a junior, its 2025-26 list as a sophomore, and the school paper says junior; MaxPreps' 12 is the slip.",
+              "preferred": true
+            }
+          ],
+          "fullName": "Kaia Costa",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "westmont",
       "sources": [
         {
@@ -5885,9 +5917,10 @@
               "field": "grade",
               "kept": "11",
               "kind": "news",
-              "note": "BenitoLink 2026-09-25 names \"sophomore Bella Guzman\" as a player to watch (Isabella is the only Guzman on the 2026-27 roster). MaxPreps' own career page for the same career id lists Soccer 25-26 as a Freshman, which also gives grade 10 in 2026-27. MaxPreps' roster says 11 (class of 2028); MaxPreps is kept and the other value recorded.",
+              "note": "BenitoLink 2026-09-25 names \"sophomore Bella Guzman\" as a player to watch (Isabella is the only Guzman on the 2026-27 roster). MaxPreps' career page for the same career id lists Soccer 25-26 as a Freshman, and its second varsity row and its JV row of 2026-27 both say 10, so 10 is shown over the first varsity row's 11.",
               "other": "10",
-              "source": "https://benitolink.com/baler-alumna-takes-reins-of-field-hockey-program/"
+              "source": "https://benitolink.com/baler-alumna-takes-reins-of-field-hockey-program/",
+              "preferred": true
             }
           ],
           "fullName": "Isabella Guzman",
@@ -6831,7 +6864,7 @@
         {
           "name": "Rosanna McCormick",
           "role": "Head Coach",
-          "source": "https://athletics.stevensonschool.org/field-hockey/"
+          "source": "https://stevensonschool.org/teams/field-hockey/"
         }
       ],
       "notes": [
@@ -6842,11 +6875,11 @@
       "slug": "stevenson",
       "sources": [
         {
-          "capturedAt": "2026-10-03",
+          "capturedAt": "2026-12-24",
           "confidence": "high",
           "kind": "school-site",
-          "title": "athletics.stevensonschool.org — Field Hockey page: head coach Rosanna McCormick; no roster",
-          "url": "https://athletics.stevensonschool.org/field-hockey/"
+          "title": "stevensonschool.org — Field Hockey page: head coach Rosanna McCormick; no roster",
+          "url": "https://stevensonschool.org/teams/field-hockey/"
         }
       ],
       "schoolRoster": {
@@ -7659,8 +7692,8 @@
         },
         {
           "name": "Robin Ackley",
-          "role": "Assistant Coach",
-          "source": "https://www.maxpreps.com/ca/mill-valley/tamalpais-red-tailed-hawks/field-hockey/"
+          "role": "Head Coach",
+          "source": "https://www.maxpreps.com/ca/mill-valley/tamalpais-red-tailed-hawks/field-hockey/staff/"
         },
         {
           "name": "Katherine Armistead",
@@ -7694,6 +7727,13 @@
           "kind": "maxpreps-team",
           "title": "MaxPreps team home page (staff list)",
           "url": "https://www.maxpreps.com/ca/mill-valley/tamalpais-red-tailed-hawks/field-hockey/"
+        },
+        {
+          "capturedAt": "2026-12-24",
+          "confidence": "high",
+          "kind": "maxpreps-team",
+          "title": "MaxPreps team staff page (26-27 coach names)",
+          "url": "https://www.maxpreps.com/ca/mill-valley/tamalpais-red-tailed-hawks/field-hockey/staff/"
         }
       ],
       "schoolRoster": {
@@ -7707,20 +7747,10 @@
         {
           "name": "Yasmin Garrett",
           "role": "Head Coach",
-          "source": "https://sites.google.com/berkeley.net/bhsathletics/Sports/fall-sports/field-hockey"
+          "source": "https://www.maxpreps.com/ca/berkeley/berkeley-yellowjackets/field-hockey/staff/"
         },
         {
           "name": "Vanessa Stuckey",
-          "role": "Coach",
-          "source": "https://sites.google.com/berkeley.net/bhsathletics/Sports/fall-sports/field-hockey"
-        },
-        {
-          "name": "Ailsa Collier",
-          "role": "Coach",
-          "source": "https://sites.google.com/berkeley.net/bhsathletics/Sports/fall-sports/field-hockey"
-        },
-        {
-          "name": "Samantha Haan",
           "role": "Coach",
           "source": "https://sites.google.com/berkeley.net/bhsathletics/Sports/fall-sports/field-hockey"
         },
@@ -7733,7 +7763,7 @@
       "notes": [
         "No 2026 roster exists on the school's athletics site (its newest roster link is 'VARSITY 2025'); grades are derived from MaxPreps career data and one school-paper sentence.",
         "Not filled: Eliana Gilbert (no dated class year on her career page). MaxPreps' 2025-26 JV roster lists 'Eliana Gilbert (GK)' (So.) under another career id; not applied because the identity rests on the name alone. MaxPreps' 2025-26 JV page also has 'Soraya Berent (GK)' (So.), consistent with the career-page grade used for Soraya June Berent.",
-        "The coaches list comes from an undated block on the school Google Site; Ailsa Collier is also a 2025-26 senior player on MaxPreps.",
+        "The school’s Google Site names Vanessa Stuckey as varsity head coach and no other coach; MaxPreps’ staff list has Yasmin Garrett as Head Coach and Vanessa Stuckey as Assistant Coach (both read 2026-12-24), so Stuckey’s role is given as Coach. Two names of an older, undated block on the site, on neither page now, are left out.",
         "2026-12-13: Sage Murphy's grade from Hudl (kind hudl, medium): she is on the school's JV team there, class of 2029; MaxPreps lists her on varsity with no grade."
       ],
       "players": [
@@ -7857,10 +7887,10 @@
           "url": "https://berkeleyhighjacket.com/2026/sports/new-field-turf-on-bhs-field"
         },
         {
-          "capturedAt": "2026-10-03",
+          "capturedAt": "2026-12-24",
           "confidence": "high",
           "kind": "school-site",
-          "title": "BHS Athletics Google Site, Field Hockey: Varsity Head Coach Yasmin Garrett and a coaches list; roster links stop at 2025 (no 2026 roster).",
+          "title": "BHS Athletics Google Site, Field Hockey: Varsity Head Coach Vanessa Stuckey; roster links stop at 2025 (no 2026 roster).",
           "url": "https://sites.google.com/berkeley.net/bhsathletics/Sports/fall-sports/field-hockey"
         },
         {
@@ -7876,6 +7906,13 @@
           "kind": "hudl",
           "title": "Hudl, Berkeley High School Girls JV Field Hockey (team 893034), 2026-2027 roster: 17 players with class years (Sage Murphy 2029). The school's varsity team on Hudl (581993) lists one player and no class year.",
           "url": "https://fan.hudl.com/usa/ca/berkeley/organization/22185/berkeley-high-school/team/893034/girls-junior-varsity-field-hockey/roster?ss=2026"
+        },
+        {
+          "capturedAt": "2026-12-24",
+          "confidence": "high",
+          "kind": "maxpreps-team",
+          "title": "MaxPreps team staff page (26-27 coach names)",
+          "url": "https://www.maxpreps.com/ca/berkeley/berkeley-yellowjackets/field-hockey/staff/"
         }
       ],
       "schoolRoster": {
@@ -8058,11 +8095,6 @@
         {
           "name": "Ashley Hurd",
           "role": "Head Coach",
-          "source": "https://www.maxpreps.com/ca/kentfield/marin-catholic-wildcats/field-hockey/"
-        },
-        {
-          "name": "Patricia Hubbard",
-          "role": "Statistician",
           "source": "https://www.maxpreps.com/ca/kentfield/marin-catholic-wildcats/field-hockey/"
         }
       ],
@@ -8349,10 +8381,10 @@
         }
       ],
       "notes": [
-        "MaxPreps listed no 2026-27 roster for Marin Academy when the team was swept (2026-10-03, 0 rows). On 2026-10-07 MaxPreps lists 18 players, all with a grade, none with a number or position. They agree with the school page's 18 entries (first name, last initial and class year): 15 exactly, Josie Marvel as 'Jocelyn M.' (2029) and Val Saeltzer as 'Valentina S.' (2028) by nickname, and Julia Foulke, grade 12 on MaxPreps, as 'Julia F.' with class of 2028; MaxPreps' grade stands. The school page adds nothing MaxPreps lacks, so nothing is filled.",
+        "MaxPreps listed no 2026-27 roster for Marin Academy when the team was swept (2026-10-03, 0 rows). On 2026-10-07 MaxPreps lists 18 players, all with a grade, none with a number or position. They agree with the school page's 18 entries (first name, last initial and class year): 15 exactly, Josie Marvel as 'Jocelyn M.' (2029) and Val Saeltzer as 'Valentina S.' (2028) by nickname, and Julia Foulke, grade 12 on MaxPreps, as 'Julia F.' with class of 2028 (her grade: the last note). The school page adds nothing MaxPreps lacks, so nothing is filled.",
         "Swept 2026-10-07 for recruiting profiles and school sources: none linked. Marin Academy has no Hudl field hockey team and NCSA's school page lists no field hockey athletes; about 720 SportsRecruits and 150 NCSA addresses and guessed FieldLevel addresses found no field hockey page for any of the 18. Not linked (other sports): SportsRecruits lacrosse pages for Tessa Urban (her bio calls her a starter on Marin Academy's varsity field hockey team), Camilla Olbres, Josie Marvel (as Jocelyn), Hailey Rabb, Paige Fredrickson and Heidi Strack; Hudl basketball pages for Grace Kawaja, Penelope Lee, Val Saeltzer and Kaia Cestar, whose class years agree with the roster.",
         "No 2026-27 source gives a number, position or height for these players. MaxPreps' 2026-27 JV page lists all 37 of the program (these 18 and the school's 19 JV players), and every career page names the JV team, so the JV page is the whole program; the school's varsity page lists exactly these 18, so none is marked JV. Prior-season numbers (2025-26 varsity) are not used.",
-        "Julia Foulke's grade: MaxPreps' 2026-27 roster says Sr.; the school's list and MaxPreps' own 2024-25 and 2025-26 rosters put her in the class of 2028. MaxPreps is kept and both disagreements are under her conflicts. An independent refuter re-read every source on 2026-10-07 and kept the finding."
+        "Julia Foulke's grade: MaxPreps' 2026-27 roster says Sr.; the school's list and MaxPreps' own 2024-25 and 2025-26 rosters put her in the class of 2028. An independent refuter re-read every source on 2026-10-07 and kept the finding. MaxPreps was kept, with both disagreements under her conflicts, until 2026-12-24; the school's 11 is shown now."
       ],
       "otherRosters": {
         "checkedOn": "2026-10-03",
@@ -8369,15 +8401,16 @@
               "field": "grade",
               "kept": "12",
               "kind": "school-site",
-              "note": "The school's 2026 varsity page lists 'Julia F.', class of 2028 (grade 11), the only Julia F. on its varsity or JV lists; MaxPreps' 2026-27 roster says Sr. (12). MaxPreps is kept and the other value recorded.",
+              "note": "The school's 2026 varsity page lists 'Julia F.', class of 2028 (grade 11), the only Julia F. on its varsity or JV lists. MaxPreps had her in grade 9 on JV in 2024-25 and grade 10 on varsity in 2025-26 (the other conflict), so its 2026-27 Sr. skips a year and 11 is shown.",
               "other": "11",
-              "source": "https://www.ma.org/athletics/athletic-teams/team-details/~athletics-team-id/175"
+              "source": "https://www.ma.org/athletics/athletic-teams/team-details/~athletics-team-id/175",
+              "preferred": true
             },
             {
               "field": "grade",
               "kept": "12",
               "kind": "maxpreps-career",
-              "note": "MaxPreps' 2025-26 varsity roster lists '26 | Julia Foulke | So.' under the same career id (j4onffc1utvg0), and its 2024-25 JV roster '26 | Julia Foulke | Fr.', so grade 11 in 2026-27; her career history runs Freshman 2024, Sophomore 2025, Senior 2026, with no junior year, and a duplicate career record (4hti3mer8s788) says Junior, class of 2028. MaxPreps' current Sr. is kept and the other value recorded.",
+              "note": "MaxPreps' 2025-26 varsity roster lists '26 | Julia Foulke | So.' under the same career id (j4onffc1utvg0), and its 2024-25 JV roster '26 | Julia Foulke | Fr.', so grade 11 in 2026-27; her career history runs Freshman 2024, Sophomore 2025, Senior 2026, with no junior year, and a duplicate career record (4hti3mer8s788) says Junior, class of 2028. The school's page says the same, and its value is the one shown.",
               "other": "11",
               "source": "https://www.maxpreps.com/ca/san-rafael/marin-academy-wildcats/field-hockey/25-26/roster/"
             }

@@ -11,6 +11,7 @@
  * while its feed is not read.
  */
 
+import { rejectionOf } from '../../../domain/corrections/ledger';
 import { GUID_RE, isOfficialContestId } from '../../../domain/games/game-id';
 import { byDateThenId } from '../../../domain/games/game-order';
 import type { Game } from '../../../model/game';
@@ -26,11 +27,32 @@ import { resolveCarriedClaims, resolveMaxprepsClaim } from '../resolve';
 import type { ClaimStore } from '../store';
 import type { FeedRead, Fixture, FixtureDecisions, FixtureId, MaxprepsClaim, MaxprepsGame } from '../types';
 
-/** The contests the feeds read this run, as claims stamped `fetchedAt`, and normalize's result (warnings, stats, TBA drops). */
-export function collectMaxprepsClaims(rows: readonly ScheduleRow[], fetchedAt: string): { claims: MaxprepsClaim[]; norm: NormalizeResult } {
+/** MaxPreps' columns of a side's score by period (a volleyball side's points in each set). */
+const PERIODS = Array.from({ length: 30 }, (_, i) => `b${i + 1}`);
+
+/** Each contest's score by period, the sides in team id order, as one string. A contest with none entered is absent. */
+export function periodScoresOf(rows: readonly ScheduleRow[]): Map<ContestId, string> {
+  const out = new Map<ContestId, string>();
+  for (const { contest } of rows) {
+    const sides = contest.teams.map((t) => ({ id: t.teamId ?? '', periods: PERIODS.map((k) => (typeof t[k] === 'number' ? t[k] : '')) }));
+    if (sides.length !== 2 || sides.some((s) => s.periods.every((p) => p === ''))) continue;
+    sides.sort((a, b) => (a.id < b.id ? -1 : 1));
+    out.set(contest.contestId, sides.map((s) => `${s.id}:${s.periods.join(',')}`).join('|'));
+  }
+  return out;
+}
+
+/**
+ * The contests the feeds read this run, as claims stamped `fetchedAt`, normalize's result (warnings, stats, TBA drops)
+ * and the contests' scores by period.
+ */
+export function collectMaxprepsClaims(
+  rows: readonly ScheduleRow[],
+  fetchedAt: string,
+): { claims: MaxprepsClaim[]; norm: NormalizeResult; periodScores: ReadonlyMap<ContestId, string> } {
   const norm = normalizeGames(rows, { fetchedAt, dates: {}, hosts: {} });
   const claims = norm.games.map((g): MaxprepsClaim => ({ ref: g.contestId, seenAt: fetchedAt, game: g as MaxprepsGame }));
-  return { claims, norm };
+  return { claims, norm, periodScores: periodScoresOf(rows) };
 }
 
 /** The team ids whose feed this run did not read: failed, or its league not in the run. */
@@ -71,6 +93,8 @@ export interface MaxprepsMatch {
 export function matchMaxpreps(input: {
   store: ClaimStore;
   fresh: readonly MaxprepsClaim[];
+  /** The fresh contests' scores by period (`periodScoresOf`): what tells a pair's two tournament matches of one day from one match listed twice. */
+  periodScores: ReadonlyMap<ContestId, string>;
   editor: EditorView;
   feeds: ReadonlyMap<TeamSlug, FeedRead>;
   deletedThisRun: ReadonlySet<ContestId>;
@@ -79,13 +103,17 @@ export function matchMaxpreps(input: {
   /** The fetchedAt of the run that wrote the claims read (null: none read): the run a listing was last published by. */
   lastRun: string | null;
 }): MaxprepsMatch {
-  const { store, fresh, editor } = input;
+  const { store, fresh, periodScores, editor } = input;
   const freshRefs = new Set(fresh.map((c) => c.ref));
 
   // Fresh claims through the editor's day and host, in normalize's order.
   const view1 = fresh.map((c) => resolveMaxprepsClaim(c, editor)).sort(byDateThenId);
   const excluded = applyExclusions(view1, exclusionsOf(editor));
-  const deduped = dedupePhantomPairs(excluded.games);
+  const differentScores = (a: Game, b: Game): boolean => {
+    const [x, y] = [periodScores.get(a.contestId), periodScores.get(b.contestId)];
+    return x !== undefined && y !== undefined && x !== y;
+  };
+  const deduped = dedupePhantomPairs(excluded.games, { playedTwice: differentScores });
   const dropped: DroppedContest[] = [];
   // A TBA row whose contest another feed published with both sides named is not a dropped contest.
   for (const row of [...input.tbaDropped, ...input.normDropped]) if (!freshRefs.has(row.contestId)) dropped.push(row);
@@ -121,7 +149,11 @@ export function matchMaxpreps(input: {
   }
   // By day, then id: the previous publication's order (src/ingest/pipeline/steps/assemble-step.ts), its games being these.
   const candidateGames = [...carriedGames.values()].map(({ game }) => game).sort(byDateThenId);
-  const merged = dedupePhantomPairs([...deduped.games, ...candidateGames], { preferred: (g) => freshRefs.has(g.contestId) });
+  // Two carried contests of one pair were both published by the last run, which had read their scores.
+  const merged = dedupePhantomPairs([...deduped.games, ...candidateGames], {
+    preferred: (g) => freshRefs.has(g.contestId),
+    playedTwice: (a, b) => (carriedGames.has(a.contestId) && carriedGames.has(b.contestId)) || differentScores(a, b),
+  });
   dropped.push(...merged.dropped);
   const losers = new Set(merged.dropped.map((d) => d.contestId));
   const carried = candidateGames.filter((g) => !losers.has(g.contestId));
@@ -143,11 +175,11 @@ export function matchMaxpreps(input: {
   return { view, decisions, dropped, unusedExclusions: excluded.unused, droppedByConfig: excluded.dropped.length + deduped.dropped.length, carried: carried.map((g) => g.contestId), games };
 }
 
-/** Whether the editor's ledger rejects the claim's contest today, or a side of it is a ghost team (applyExclusions' rule). */
+/** Whether the editor's ledger drops the claim's contest today, or a side of it is a ghost team (applyExclusions' rule). */
 function isExcludedNow(c: MaxprepsClaim, editor: EditorView): boolean {
   const exclusions = exclusionsOf(editor);
   return (
-    Object.hasOwn(exclusions.rejected, c.ref) ||
+    rejectionOf({ contestId: c.ref, home: c.game.home, away: c.game.away }, exclusions) !== undefined ||
     [c.game.home.teamId, c.game.away.teamId].some((id) => id !== null && Object.hasOwn(exclusions.ghostTeamIds, id))
   );
 }

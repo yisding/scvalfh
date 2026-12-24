@@ -5,6 +5,7 @@
  */
 
 import { shownName } from '../../../domain/names/name-parts';
+import { isPlaceholderName } from '../../../domain/names/placeholder-name';
 import type { Cite, RosterLine } from '../../../domain/players/team-rosters-schema';
 import type { Observation } from '../registry-schema';
 import { nameOfLine } from './line-name';
@@ -35,7 +36,7 @@ export function lineOf(rows: Entry, sources: LineSources): RosterLine {
     firstName,
     lastName,
     alsoSpelled,
-    listedAs,
+    listedAs: listedAs ?? onMaxPreps(name, observations, sources),
     jersey: shown.jersey,
     grade: shown.grade === null ? null : Number(shown.grade),
     positions,
@@ -46,6 +47,16 @@ export function lineOf(rows: Entry, sources: LineSources): RosterLine {
     conflicts,
     maxpreps: maxprepsOf(rows, observations, sources),
   };
+}
+
+/**
+ * MaxPreps' own spelling of a line read from the school's list, where it is another than the line shows: the name its stat
+ * lines are filed under. Its stand-in for a number nobody named is no spelling.
+ */
+function onMaxPreps(name: string, observations: readonly Observation[], { level, other }: LineSources): string | null {
+  if (other?.source !== 'maxpreps') return null;
+  const row = observations.find((o) => o.src === srcOf(other, level) && o.name !== undefined && o.rejected !== true);
+  return row?.name === undefined || row.name === name || isPlaceholderName(row.name) ? null : row.name;
 }
 
 const MAXPREPS_PAGES: ReadonlySet<Observation['src']> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'maxpreps-freshman-roster']);

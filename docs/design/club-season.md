@@ -130,7 +130,7 @@ Scores" and its Chrome line in the volleyball build; the other four builds keep 
   tests/store/clubs/sport-pages.test.ts, tests/data/club-events-file.test.ts and tests/site/shell/header-fit.test.ts gained their cases.
 - tests/site/shell/sitemap-club-home.test.ts holds every address of the volleyball build's sitemap from before the switch
   (tests/fixtures/volleyball/sitemap-before-club-home.json, 1,960 addresses at 660f7a2) but `/` to a prerendered page
-  of the same kind, by the prerender gates' own lists. It lasts until the build rolls to 2027-28, when that season's
+  of the same kind, by the prerender gates' own lists, except three games the corrections ledger rejects. It lasts until the build rolls to 2027-28, when that season's
   days, games and archive address leave the build; it is deleted then with its fixture.
 - `assert:budgets` gains first-load JS rows for `/schedule` (every build: `standings` + 24 KB where home is Scores,
   `index` + 24 KB where it is the club season) and `/club-season` (`standings` + 24 KB, volleyball); the `/` lines
@@ -799,7 +799,7 @@ build (`HAS_CLUB_LEAGUE`), from `src/site/metadata/site.ts`:
 
 | Where | Volleyball build |
 |---|---|
-| Footer (`SOURCE_LINE`) | "Scores come from MaxPreps and SI.com, club results from the NCVA on TM2Sign. This is an unofficial site, not affiliated with any school, league, CIF section, the NCVA, USA Volleyball or TM2Sign." |
+| Footer (`SOURCE_LINE`) | "Scores come from MaxPreps, club results from the NCVA on TM2Sign. This is an unofficial site, not affiliated with any school, league, CIF section, the NCVA, USA Volleyball or TM2Sign." |
 | Disclaimer (`DisclaimerProse`, /about#not-affiliated) | "… CIF-CCS, MaxPreps, SI, the NCVA, USA Volleyball or TM2Sign. Records are computed …" |
 | /about's "In full" | "… MaxPreps, Sports Illustrated, the Northern California Volleyball Association (NCVA), USA Volleyball and TM2Sign; none of them endorses or operates this site. All team names, colors and marks belong to their respective schools and clubs. … On the club season pages, the NCVA’s own results and standings are the source of truth for anything that matters competitively." |
 | Scope note (`SITE_SCOPE_NOTE`, footer and /about#sources) | "… Other teams appear only as opponents. The club season pages follow the NCVA’s Girls Power League: last season’s results, and this season’s once the NCVA makes them public." |
@@ -1225,6 +1225,10 @@ and replaces [Players on club rosters alone are not people here](../people/regis
 - **The clubs' own lists.** A SportsRecruits profile §43.6's rule finds on a club's public player list is filed under
   the club person too (176 of the lists' 235 pages; 20 more are school players' pages), so the row's link no longer rests on the list alone.
 - **Found.** 2,152 pages linked for 1,816 club people (1,670 Hudl, 360 SportsRecruits, 122 Prep Dig); the high schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments in `data/volleyball/club-people.json`; 70 roster rows whose pages named a covered school's player became club ties of that player (49 new, 21 grown), with 83 of their pages filed under them. Two girls who changed clubs between the seasons, each with a Hudl page naming both, are one person each (`alsoOn`). Decided by hand: 15 schools (two pages naming two schools: the later, or the one more pages name; a "Saint Francis" or "Foothill" with no town, by the club's area: Mountain View, Pleasanton), one roster row judged a school player's (Vivi Casamento of Saint Francis, Genevieve on Red Rock's roster, `ONE_PLAYER_NAMES`), and two pages left out that matched two club people of one name with no club on the page.
+
+- **Read again, 2026-12-24.** Prep Dig's Recruiting table (a college marked "Committed"), which the first round did not
+  read, and SportsRecruits' "Committed to" line gave 17 commitments more, each on a page the site already linked or its
+  player's record already named. Each college is in the page's own words.
 
 ### 47.4 Pages
 

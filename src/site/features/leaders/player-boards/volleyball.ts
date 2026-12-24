@@ -1,6 +1,6 @@
 /** Volleyball's player boards (`Sport.stats.model` 'volleyball'): four per-set rates, then two season totals. */
 
-import { hittingPercent } from '../../../../domain/players/stat-rates';
+import { ATTACKS, hittingPercent, overAttemptedGames } from '../../../../domain/players/stat-rates';
 import { threeDecimals } from '../../../shared/players/stat-table';
 import { field, type PlayerBoardSpec } from './board-spec';
 import { boardsOver } from './per-appearance';
@@ -36,11 +36,12 @@ export const VOLLEYBALL_PLAYER_BOARDS: PlayerBoardSpec[] = [
       label: 'Hit%',
       title: 'Hitting percentage',
       cell: (e) => {
-        const v = hittingPercent(e.player.field?.kills, e.player.field?.attackErrors, e.player.field?.attackAttempts);
+        const f = overAttemptedGames(e.player, e.stats, ATTACKS);
+        const v = hittingPercent(f.kills, f.attackErrors, f.attackAttempts);
         return { text: v === null ? null : threeDecimals(v) };
       },
     },
-    lead: 'Kills as the coach entered them, for the season; Hit% is kills less errors over attempts, where the coach enters all three.',
+    lead: 'Kills as the coach entered them, for the season; Hit% is kills less errors over attempts, in the matches the coach enters all three.',
   }),
   totalBoard({
     id: 'most-blocks', title: 'Most solo blocks', statWord: 'solo blocks', key: 'soloBlocks',

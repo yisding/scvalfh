@@ -116,7 +116,7 @@ naming the largest modules and what imports each.
 ### What the Worker ships
 
 The Worker's own bundle renders the pages during the build and is then uploaded, so it also carries what only the build
-needed. Two steps take that out (gzip, measured 2026-12-15):
+needed. Three steps take that out (gzip, measured 2026-12-15 for the first two):
 
 | Worker | Before | After | Change |
 |---|---:|---:|---:|
@@ -129,9 +129,11 @@ needed. Two steps take that out (gzip, measured 2026-12-15):
 - **The image renderer** (`scripts/bundler/worker-prerender-only.ts`). Every preview image is drawn during the build, so
   once the pages are packed the renderer is replaced by a stub that throws, and its WebAssembly is deleted. The build
   fails instead of guessing if the chunk is not exactly what it expects or any image did not render.
-- **The other sports' teams and leagues** (`scripts/bundler/fold-by-sport.ts`). A `bySport({ … })` call whose argument
-  names each sport once is replaced by this build's value, so the rest is dropped.
+- **The other sports' teams, leagues and corrections** (`scripts/bundler/fold-by-sport.ts`). A `bySport({ … })` call whose
+  argument names each sport once is replaced by this build's value, so the rest is dropped.
   `pnpm assert:vinext --cloudflare` fails a Worker that names another sport's team.
+- **The other sports' part of a shared data file** (`scripts/bundler/own-sport-data.ts`): the links of
+  `data/broken-links.json` and the research rounds of `data/commitments.json`.
 
 The data itself stays in the bundle: to answer a 404 the Worker imports the route's module and the root layout. Taking it
 out would need vinext to read a route's settings without importing the route.

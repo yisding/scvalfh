@@ -28,8 +28,10 @@ export const JV_FILL_NOTE = 'MaxPreps has no score for this JV game, so the scor
 const JV_SBLIVE_ONLY_NOTE = 'MaxPreps lists no JV contest for this game, so it is si.com’s.';
 
 export type JvUnusedReason =
+  | 'excluded'
   | 'copies-disagree'
   | 'level-score'
+  | 'token-score'
   | 'opponent-not-registry'
   | 'ambiguous'
   | 'maxpreps-pair-nearby'
@@ -210,6 +212,17 @@ export function isPossibleLevelScore(score: number, scoring: LevelScoring): bool
   return scoring.allowsTies || (scoring.unit === 'set' && score === 1);
 }
 
+/** The most points either side has in a token score. */
+export const TOKEN_SCORE_MAX = 2;
+
+/**
+ * Whether a si.com score says only who won. si.com's JV basketball pages carry 2-0 for games MaxPreps scores 31-25 and
+ * 43-33, so in a sport scored in points a final where neither side has more than TOKEN_SCORE_MAX is not a score.
+ */
+export function isTokenScore(scores: readonly [number, number], scoring: LevelScoring): boolean {
+  return scoring.unit === 'point' && Math.max(...scores) <= TOKEN_SCORE_MAX;
+}
+
 /**
  * The si.com rows merged into the MaxPreps games:
  *   1. disagreement: a MaxPreps final whose si.com copy has a different score keeps MaxPreps' score; si.com's is
@@ -226,9 +239,9 @@ export function isPossibleLevelScore(score: number, scoring: LevelScoring): bool
  * instead be a JV team outside the registry that ./jv-teams.ts JV_OUTSIDE_TEAMS ties to a MaxPreps team id (York). Any
  * other row against a school outside the registry is not matched: there is no id to match it by.
  *
- * A level score that cannot be a real result (`isPossibleLevelScore`) is used by none of the rules (reason
- * 'level-score'). si.com, like MaxPreps (./tied-scores.ts), carries 0-0 for a JV game nobody scored: Burton at Lowell,
- * JV basketball, Dec 7, 2026, was 0-0 on both.
+ * A level score that cannot be a real result (`isPossibleLevelScore`, reason 'level-score') and a score that only says
+ * who won (`isTokenScore`, reason 'token-score') are used by none of the rules: a game with no other score has none.
+ * Nor is a row that is not the JV game it says it is (`excluded`, reason 'excluded').
  */
 export function mergeJv(input: {
   games: readonly Game[];
@@ -242,14 +255,19 @@ export function mergeJv(input: {
    * allowed.
    */
   scoring?: LevelScoring;
+  /** The si.com rows not to use at all, by si.com game id (src/domain/levels/jv-corrections.ts excludedSbliveGameIds). */
+  excluded?: Readonly<Record<string, string>>;
 }): JvMergeResult {
   const scoring = input.scoring ?? { allowsTies: true, unit: '' };
   const unused: JvMergeResult['unused'] = [];
   const usable: JvSbliveRow[] = [];
   for (const row of input.sblive) {
-    if (row.copiesDisagree) unused.push({ sbliveGameId: row.sbliveGameId, reason: 'copies-disagree' });
+    if (input.excluded?.[row.sbliveGameId] !== undefined) unused.push({ sbliveGameId: row.sbliveGameId, reason: 'excluded' });
+    else if (row.copiesDisagree) unused.push({ sbliveGameId: row.sbliveGameId, reason: 'copies-disagree' });
     else if (row.sides[0].score === row.sides[1].score && !isPossibleLevelScore(row.sides[0].score, scoring))
       unused.push({ sbliveGameId: row.sbliveGameId, reason: 'level-score' });
+    else if (isTokenScore([row.sides[0].score, row.sides[1].score], scoring))
+      unused.push({ sbliveGameId: row.sbliveGameId, reason: 'token-score' });
     else if (!rowPair(row)) unused.push({ sbliveGameId: row.sbliveGameId, reason: 'opponent-not-registry' });
     else usable.push(row);
   }

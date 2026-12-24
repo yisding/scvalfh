@@ -110,14 +110,15 @@ const CLUB_SEASON_SCOPE: string | null = HAS_CLUB_LEAGUE
 /**
  * The footer's sources sentence: every high school build's (MaxPreps, si.com, no section), and a build read from a
  * league's own site, which names the site and no section (the VAL's middle schools belong to none). Volleyball's
- * adds the club season's source and the bodies behind it (CLUB_SEASON_BODIES, DESIGN §42.4).
+ * names no si.com, which it does not read (src/catalog/leagues/leagues.ts READS_SBLIVE), and adds the club season's
+ * source and the bodies behind it (CLUB_SEASON_BODIES, DESIGN §42.4).
  */
 export const SOURCE_LINE = bySport<string>({
   'field-hockey': HIGH_SCHOOL_SOURCE_LINE,
   soccer: HIGH_SCHOOL_SOURCE_LINE,
   basketball: HIGH_SCHOOL_SOURCE_LINE,
   volleyball:
-    'Scores come from MaxPreps and SI.com, club results from the NCVA on TM2Sign. This is an unofficial site, not affiliated with any school, league, CIF section, the NCVA, USA Volleyball or TM2Sign.',
+    'Scores come from MaxPreps, club results from the NCVA on TM2Sign. This is an unofficial site, not affiliated with any school, league, CIF section, the NCVA, USA Volleyball or TM2Sign.',
   'val-soccer':
     'Scores come from the Valley Athletic League’s own site, valleyal.org. This is an unofficial site, not affiliated with any school, school district or league.',
 });

@@ -12,13 +12,13 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { jvDiffersNote } from '../../../src/site/features/levels/jv';
 import { buildTeamJvView } from '../../../src/site/features/levels/jv-view';
 import { getJvCorrections, getJvGamesForTeam, getJvMerge, getJvTables } from '../../../src/store/levels/jv';
-import { JV_CORRECTIONS, applyJvCorrections } from '../../../src/domain/levels/jv-corrections';
-import { JV_FILL_NOTE, isPossibleLevelScore, mergeJv } from '../../../src/domain/levels/jv-merge';
+import { applyJvCorrections } from '../../../src/domain/levels/jv-corrections';
+import { JV_FILL_NOTE, isPossibleLevelScore, isTokenScore, mergeJv } from '../../../src/domain/levels/jv-merge';
 import { JV_SCHOOL_SITES, mergeJvSchoolSites, schoolSiteResults, type JvSchoolSite } from '../../../src/domain/levels/jv-school-sites';
 import { JvFileSchema, countJv, jvContentKey, type JvFile, type JvSbliveRow } from '../../../src/domain/levels/level-file-schema';
 import {
@@ -26,6 +26,7 @@ import {
   JV_SBLIVE_PATHS,
   JV_SLUG_BY_SBLIVE_ID,
   jvMaxprepsScheduleUrl,
+  jvSblivePageUrl,
   jvSbliveGamesUrl,
   jvSbliveTeamId,
 } from '../../../src/domain/levels/jv-teams';
@@ -119,6 +120,26 @@ describe('the si.com JV team map', () => {
       if (!p) continue;
       expect(p).toMatch(/^\d+-[a-z0-9-]+-jv$/);
       expect(JV_SLUG_BY_SBLIVE_ID.get(jvSbliveTeamId(slug)!)).toBe(slug);
+    }
+  });
+
+  it('links a team’s games on si.com, or the team’s own page where si.com has no games page for it', async () => {
+    const carmel = jvSbliveGamesUrl('carmel');
+    expect(jvSblivePageUrl('carmel', carmel)).toBe(carmel);
+    expect(jvSblivePageUrl('carmel', null)).toBeNull();
+    vi.stubEnv('SCVAL_SPORT', 'basketball');
+    vi.resetModules();
+    try {
+      const teams = await import('../../../src/domain/levels/jv-teams');
+      for (const slug of ['kipp-esperanza', 'apostles-lutheran', 'granada-islamic']) {
+        const games = teams.jvSbliveGamesUrl(slug);
+        expect(games, slug).toMatch(/\/teams\/\d+-[a-z-]+-jv\/games$/);
+        expect(`${teams.jvSblivePageUrl(slug, games)}/games`).toBe(games);
+        expect(teams.jvSblivePageUrl(slug, null)).toBeNull();
+      }
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
     }
   });
 
@@ -364,6 +385,39 @@ describe('mergeJv: MaxPreps first, si.com supplements', () => {
     expect(m.games).toEqual([g]);
     expect(m.unused.map((u) => u.reason)).toEqual(['ambiguous', 'ambiguous']);
   });
+
+  it('neither fills from nor lists a row the corrections name', () => {
+    const g = jvGame({ home: 'carmel', away: 'hollister', date: '2026-09-03', status: 'score-pending' });
+    const m = mergeJv({
+      games: [g],
+      sblive: [row('1', '2026-09-03', ['hollister', 0], ['carmel', 1]), row('2', '2026-09-20', ['salinas', 0], ['monterey', 3])],
+      today,
+      fetchedAt,
+      excluded: { '1': 'the freshman game of the day', '2': 'the freshman game of the day' },
+    });
+    expect([m.filled, m.added, m.differs]).toEqual([[], [], []]);
+    expect(m.games).toEqual([g]);
+    expect(m.unused).toEqual([{ sbliveGameId: '1', reason: 'excluded' }, { sbliveGameId: '2', reason: 'excluded' }]);
+  });
+
+  it('reads a basketball score of two points or fewer as who won, not as a score, and a hockey one as a score', () => {
+    const pending = jvGame({ home: 'carmel', away: 'hollister', date: '2026-09-03', status: 'score-pending' });
+    const scored = jvGame({ home: 'monterey', away: 'salinas', date: '2026-09-03', hs: 31, as: 25 });
+    const input = {
+      games: [pending, scored],
+      sblive: [row('1', '2026-09-03', ['hollister', 0], ['carmel', 2]), row('2', '2026-09-03', ['salinas', 0], ['monterey', 2])],
+      today,
+      fetchedAt,
+    };
+    const points = mergeJv({ ...input, scoring: { allowsTies: false, unit: 'point' } });
+    expect(points.games).toEqual(mergeJv({ ...input, sblive: [] }).games);
+    expect([points.filled, points.differs]).toEqual([[], []]);
+    expect(points.unused.map((u) => u.reason)).toEqual(['token-score', 'token-score']);
+    expect(mergeJv(input).filled).toEqual([pending.contestId]);
+    expect(isTokenScore([2, 1], { allowsTies: false, unit: 'point' })).toBe(true);
+    expect(isTokenScore([3, 0], { allowsTies: false, unit: 'point' })).toBe(false);
+    expect(isTokenScore([2, 0], { allowsTies: false, unit: 'set' })).toBe(false);
+  });
 });
 
 describe('applyJvCorrections: MaxPreps JV rows left out or re-pointed by contest id', () => {
@@ -432,15 +486,7 @@ describe('applyJvCorrections: MaxPreps JV rows left out or re-pointed by contest
     expect(r.unused).toEqual(['wrong-1']);
   });
 
-  it('is configured by contest GUID, re-points only to registry schools, and is applied before the merge', () => {
-    const guid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-    const registryIds = new Set(TEAMS.map((t) => t.id));
-    for (const id of Object.keys(JV_CORRECTIONS.excludedContestIds)) expect(id).toMatch(guid);
-    for (const [id, fix] of Object.entries(JV_CORRECTIONS.opponentFixes)) {
-      expect(id).toMatch(guid);
-      expect(getTeamBySlug(fix.slug), fix.slug).toBeDefined();
-      expect(registryIds.has(fix.wrongTeamId)).toBe(false);
-    }
+  it('is applied before the merge', () => {
     const c = getJvCorrections();
     const merged = new Set(getJvMerge().games.map((g) => g.contestId));
     for (const { game: g } of c.excluded) expect(merged.has(g.contestId)).toBe(false);

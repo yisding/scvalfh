@@ -40,8 +40,8 @@ const NOT_YET_REPORTED: ReadonlySet<Game['status']> = new Set<Game['status']>([
  * place of a fixture id. What "classified" means is the league's rule (src/domain/games/classify.ts): under
  * 'contest-type' (EAL) a game MaxPreps flags as a league game between two members; under
  * 'membership' (Sunset, San Diego, the LA independents) EVERY game between two members on MaxPreps' schedule inside
- * leaguePlay, flagged or not — the double round robin is the schedule, so an unflagged Patrick Henry game dated before
- * today with no score is a missing league result too.
+ * leaguePlay, or named in rules.leagueGameOverrides, flagged or not — the double round robin is the schedule, so an
+ * unflagged Patrick Henry game dated before today with no score is a missing league result too.
  */
 export function missingOfficialResults(
   games: readonly Game[],

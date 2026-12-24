@@ -37,6 +37,8 @@ export interface PlayerStatsView extends GoalTables {
   tables?: NamedStatTable[];
   /** Some table shows a figure this site works out from the entered totals (a rate, a percentage). */
   showsDerived?: boolean;
+  /** Some of a game's stats are another game's and off the season, so a rate of one is over a game fewer. */
+  leavesGameOut?: boolean;
   /** The derived rates are per set played (volleyball), not per game: the legend says which. */
   ratesPerSet?: boolean;
 }
@@ -106,6 +108,7 @@ export function buildPlayerStatsView(
     ...NO_GOAL_TABLES,
     tables,
     showsDerived: showsDerived(tables, LINE),
+    ...(team.games?.some((g) => g.uncounted) ? { leavesGameOut: true } : {}),
     ...(VOLLEYBALL ? { ratesPerSet: true } : {}),
   };
 }

@@ -11,6 +11,7 @@ import { pairingsHref } from '../../../domain/postseason/postseason-kind';
 import type { Game } from '../../../model/game';
 import type { Team } from '../../../model/team';
 import { getBracketPlace } from '../../shared/brackets/bracket-place';
+import { isPoolGame } from '../../shared/brackets/round-robin-view';
 import { describeGame } from '../../shared/games/describe-game';
 import { getTeamPostseasonLine, type TeamPostseasonLine } from '../playoffs/team-postseason-line';
 import { inOpenPairing } from './team-schedule';
@@ -27,7 +28,8 @@ import { inOpenPairing } from './team-schedule';
  * 'Lost in the CCS Division 1 quarterfinal' ('Won the Open Division final' / 'Lost in the Division I first round'
  * for the San Diego Section, which this site never calls a champion, DESIGN §24.5). The sentence after the game says
  * how the bracket ended once its final has a winner ('St. Ignatius won CCS Division 1.'), and the next round's
- * matchup only while that round is still to come, so the line never tells a past game as one to play.
+ * matchup only while that round is still to come, so the line never tells a past game as one to play. A pool game of a
+ * division played as a round robin decides no team's run by itself, so its label is the round robin's name, won or lost.
  */
 function bracketAwareLine(line: TeamPostseasonLine | null, team: Team, games: readonly Game[], today: string): TeamPostseasonLine | null {
   if (!line) return line;
@@ -45,7 +47,9 @@ function bracketAwareLine(line: TeamPostseasonLine | null, team: Team, games: re
   const ccs = game.postseason?.kind === 'ccs';
   let label = round;
   let after = place.next;
-  if (winner !== null && winner !== team.slug) {
+  if (isPoolGame(game) && !place.isFinal) {
+    after = place.decided;
+  } else if (winner !== null && winner !== team.slug) {
     // Out: the round it lost in, then how its bracket ended (or the next round, while that is still to come).
     label = place.isFinal && ccs ? `${round.replace(/ final$/, '')} runner-up` : `Lost in the ${round}`;
     after = place.decided ?? (place.nextDateKey !== null && place.nextDateKey >= today ? place.next : null);

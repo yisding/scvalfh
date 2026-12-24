@@ -16,7 +16,7 @@ independents' group, which no MaxPreps table gathers (two of its five sit in Max
 alone in their own leagues), so only its five schedules are read.
 
 **Player stats — 102 rollup requests, plus one per-game table per team with stats and a box score per
-final changed since the last run, in a separate process:** the workflow then
+final changed since the last run (and up to 300 that an older reader read), in a separate process:** the workflow then
 runs `scripts/refresh/fetch-player-stats.ts` (one stats rollup per registry team, all nine leagues and the five independents, §1.1k) as a non-fatal step
 (`continue-on-error`), so a stats outage never costs the day's scores, and commits
 `data/field-hockey/player-stats.json` with the snapshot when its content changed. It is not part of the 131 below
@@ -237,7 +237,8 @@ and each league's `withdrawnNames`) and everything dropped is published in the s
   City) `8396a0d3-8021-458d-b592-a5cb2c4a366d` has no league and team size 0; every contest with
   it is dropped.
 - **Excluded contests** (the fixture ledger, §4.1: a fixture's `sources.maxprepsDuplicates`, a second MaxPreps row
-  for a game that has one, and the ledger's `rejected` rows, which are no game): contests named by id with the reason. Two MCAL —
+  for a game that has one, the ledger's `rejected` rows, which are no game, and its `standIns`, rows against MaxPreps'
+  unnamed opponent): contests named by id with the reason. Two MCAL —
   `5b9ff911-a640-4947-b9fd-8a629e775b33` (Tamalpais vs the Crescent City ghost; duplicates
   Tamalpais vs Del Norte of San Diego) and `5cf5e3df-6e72-4f44-9b8d-e69da30b85c5` (Archie Williams
   at Marin Academy, Aug 18: not on the official schedule; a spurious unscored row); two Palomar
@@ -247,11 +248,36 @@ and each league's `withdrawnNames`) and everything dropped is published in the s
   Valley, Oct 23) and `3702e126-9414-4c0b-a13c-61e78ead2ed9` (Newport Harbor at Glendora's unscored
   Oct 22 row; the game was played Oct 24). Two volleyball tournament matches MaxPreps lists twice, rows created seconds
   apart: `030db3d8-cf56-47ac-afad-122c35db544d` (Balboa vs Sacred Heart Cathedral, Sep 26, never scored) and
-  `2423c119-7295-4e4f-886e-791f8e820a63` (The King's Academy vs American, Oct 10). An excluded id
+  `2423c119-7295-4e4f-886e-791f8e820a63` (The King's Academy vs American, Oct 10). Three games entered a second time
+  against another school of the name: field hockey's `e421585f-3ac7-4d82-bb2b-d7d32fda699c` (San Pasqual's Aug 22 draw
+  with Bonita of La Verne, under Bonita Vista), and volleyball's `fa4f493b-8bed-426f-a776-6ce07227925f` (Leigh and Mercy
+  of Burlingame, Sep 12, under Mercy of San Francisco) and `b60c83d7-aeae-4964-bc06-2fc592106c95` (Gonzales at King
+  City, Sep 25, under King City of Missouri). Eight volleyball rows that are no match of the schools they name: five
+  scrimmages of Aug 24 and 25 by MaxPreps' own notes, before the first day for matches (`8915986f-ff7f-4f3f-a8e5-16a0c2a64ef0`,
+  `26bd5c34-28e4-4f80-8725-31bfa008a5e8`, `2c1b909d-07e2-4e3c-a998-9c92656f4f08`, `bcc209ca-473e-40ab-9693-78e06aa8be34`
+  and `22bde033-350a-487b-89ac-866e907d484c`); `ef9fa0ae-dd53-48a1-b660-37e60bd9c8de` (Santa Catalina at St. Francis,
+  Sep 12, a slot never played); `9829ee6a-f5cd-4515-ac97-618088b6ee82` (Midland at Oak Grove, Sep 16: the match was Oak
+  Grove of Ojai's); and `c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484` (Monta Vista vs Mercy Burlingame, Sep 12, which the
+  ledger lists instead as Mercy Burlingame's match with Monte Vista Christian, a reported result).
+  Two older field hockey ones: `5c14da41-b4c8-412f-aff3-34c8b454af35` (Presentation at Willow Glen, Aug 31, a
+  scrimmage) and `e767ad95-30ad-4777-b1bb-0dac58d9db3f` (Southwest at El Capitan, Oct 30, a third row for a pair that
+  played twice). Two boys basketball stand-ins (read 2026-12-24), out while MaxPreps names no opponent:
+  `c9979302-9b5f-40c0-afd7-e61bde6c56f0` ("Varsity Opponent" at Silicon Valley International, stored as Jan 1, 1900) and
+  `48be38b3-81d2-48b4-876c-6dbf95538a47` (Jefferson's Feb 5 game with South San Francisco, which the ledger lists from
+  the PAL's schedule until then). Eight boys basketball rows (read 2026-12-24): three from before the CCS calendar's first game,
+  `509d0eeb-c532-415b-9e40-140e72a224c1` (El Camino at Woodside, Nov 18, noted a scrimmage),
+  `ed0d0a77-5a73-459d-bc42-5623eb2781d1` and `0a84edba-5bc4-43bb-a330-df45f945f00b` (Los Altos at Woodside and at Gunn, Nov
+  16 and 17); `9b16c1f0-4d4e-44f4-8876-df3b173737eb` (Lincoln at Mission, Jan 29, where the AAA has Wallenberg at
+  Mission at that hour); and June Jordan's four rows after its two forfeits, `93b2526f-0c39-42fe-bc64-b7d31cf7d171`,
+  `f83713ae-95e0-481b-883f-240edbd3406a`, `1c63347a-9ab2-47b4-9658-082b768a1354` and
+  `33bd1e7c-8f9d-4262-b302-e7cd034403b8` (Jan 7 to Feb 8), which the AAA's schedule marks as off. An excluded id
   that no longer appears is logged once ("exclusion no longer needed").
 - **Phantom duplicates:** two contests for the same pair on the same day inside one division keep
   the better one (final with a score over score-pending over scheduled, then contestType 0, then the
-  later MaxPreps modification). Non-league doubleheaders are never touched.
+  later MaxPreps modification). Non-league doubleheaders are never touched. Two schools of one division can also meet
+  twice at one tournament: two finals typed 2 on both sides, at different start times and with different set scores, are
+  two matches, and both are kept (Rancho San Juan and Soledad at Gonzales' volleyball tournament, Sep 19, 2026, both
+  2-1 to Soledad). With no set scores on one of the two, or the same ones on both, they are one match.
 - **Ignored si.com team ids** (`sbliveIgnoredTeamIds`): `456851` York (PCAL, JV only), `512156`
   Tamalpais JV, `485528` Wilcox (SCVAL, not fielding a team), `490259` Red Bluff (EAL, not fielding
   a varsity team in 2026), `490260` Red Bluff JV, and `635037` Educational Outreach Academy (a

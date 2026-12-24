@@ -108,7 +108,9 @@ assembled by `src/catalog/teams/teams.ts`. A registry file lists a league's team
 the division, and what is the team's own in that sport: its si.com team, an abbreviation or aliases that differ); what
 is the school's (MaxPreps id, names, mascot, city, colors, MaxPreps path, si.com school id, VNN site, campus address) is
 written once, in `src/catalog/schools/table/` (one file per section; `src/catalog/teams/registry/seed.ts` `teamSeeds`
-joins the two, and `tests/catalog/teams/school-table.test.ts` holds them together). To add a team for a school the table
+joins the two, and `tests/catalog/teams/school-table.test.ts` holds them together). Where a section below says a league's
+cities and addresses are MaxPreps', a row whose comment names another source is the exception: the California Department
+of Education's school directory or the school's own site, read 2026-12-24. To add a team for a school the table
 has, add one entry to the sport's registry file; for a new school, add its record to its section's table file first. The
 CCS holds a 16-team championship fed by SCVAL (7 berths), BVAL (4), PCAL (2) and three at-large berths; the NCS holds no
 field hockey championship, so MCAL's own six-team tournament is its postseason; the Northern Section's EAL postseason is
@@ -178,9 +180,8 @@ finals between registry teams in 2025-26 (114 with SCVAL alone) and 335 girls so
   bval.org/girls-soccer/, the BVAL Basketball By-Laws (rev. 5/29/26: most wins is champion, six automatic CCS
   berths) and Girls Soccer By-Laws (rev. 3/10/25: 3-1-0 points, no overtime, six automatic berths).
 - **League games come from BVAL's schedules**, not MaxPreps' flag: MaxPreps' boys basketball tables do not
-  follow BVAL's four divisions (it has no Almaden Valley table, and puts Gilroy and Oak Grove in other divisions),
-  and it keeps three teams in no league (Mt. Pleasant in basketball, Gilroy and Willow Glen in girls soccer). Each
-  division's `knownCause` says so on /standings.
+  follow BVAL's four divisions (it has no Almaden Valley table: its "Santa Teresa - North" holds the other five teams,
+  and Gilroy is in its "Santa Teresa - South"; read 2026-12-24). The two divisions' `knownCause` says so on /standings.
 - **The schedules are bundles built by a script**: `SCVAL_SPORT=basketball pnpm build-bval-winter-fixtures` (or
   `soccer`) parses the `pandoc -t plain` text of each division's Google Doc
   (`tests/fixtures/official/source/bval-{basketball-boys,soccer-girls}-*.txt`) into
@@ -221,7 +222,8 @@ between two members of one division inside its league play (`classification: 'me
   14 games each, Jan 5 to Feb 12 (the Basketball Bylaws' §1 still says 7 and 10). Ties are broken head-to-head and
   then on the record against each other team from the top down (`record-vs-placed`, §9.2-9.3 and §9.1.2-9.1.3);
   CCS power points, coin flips and blind draws are not computed. Both sports send Bay 1-3 and Ocean 1 to the CCS.
-  MaxPreps lists Woodside in its Ocean basketball table (`maxprepsMissing`, `maxprepsExtraRows`). El Camino of
+  MaxPreps lists Woodside in its Ocean basketball table (`maxprepsMissing`, `maxprepsExtraRows`) and has neither of
+  South San Francisco's basketball games with Jefferson, which the corrections ledger lists from the PAL's schedule. El Camino of
   South San Francisco is `el-camino-ssf`, since SCVAL has an El Camino division.
 - **SCCAL** (`src/catalog/leagues/config/soccer/sccal.ts, src/catalog/leagues/config/basketball/sccal.ts`, `src/catalog/teams/registry/soccer/sccal.ts, src/catalog/teams/registry/basketball/sccal.ts`): Aptos,
   Harbor, San Lorenzo Valley, Santa Cruz, Scotts Valley and Soquel (Mount Madonna fields neither team), from the
@@ -276,8 +278,8 @@ league's own schedule, which is not copied.
   Mission 8, Cypress 8, Santa Lucia 8 (a school's division can differ from its soccer one), ordered on the league
   record; eight berths (§1.9): the Gabilan's top four, the Mission's top two, the Cypress and Santa Lucia champions.
   Ties follow By-Laws §23.3 (head-to-head, then the record against the teams placed above and below, `record-vs-placed`;
-  CCS points and the coin flip are not computed). MaxPreps' PCAL tables follow an older alignment in most divisions
-  (`maxprepsMissing`, `maxprepsExtraRows`, `knownCause`). The field hockey registry's slugs are kept for the schools it
+  CCS points and the coin flip are not computed). MaxPreps' PCAL tables hold the same teams except girls soccer's
+  Gabilan and Santa Lucia (read 2026-12-24; `maxprepsMissing`, `maxprepsExtraRows`, `knownCause`). The field hockey registry's slugs are kept for the schools it
   holds (Carmel, Greenfield, Hollister, Monterey, Salinas, Santa Catalina, Stevenson); Marina is `marina-mariners`
   (field hockey's `marina` is Huntington Beach's), and Watsonville's St. Francis `st-francis-watsonville`. The WCAL's
   Saint Francis no longer carries the "St. Francis" spellings: that name is Watsonville's now.
@@ -334,7 +336,11 @@ its aliases never collide with San Jose's Lincoln.
   between two members of one division inside its league play.
   - Boys basketball: Division 1 has 10 teams, in Blue and Gold groups of five, 13 games a team (twice against its
     own group, once against the other's), so `gamesPerTeam` is null. Division 2 has 7 teams in a double round robin
-    of 12 games. Both run Dec 7 to Feb 11-12. Tables are ordered on the share of games won (Part I §31(B)). Eight
+    of 12 games. Both run Dec 7 to Feb 11-12. The schedule as edited Dec 22 has June Jordan forfeiting its first two
+    Division 2 games and playing none of the other ten, so each other team of the division has one or two fewer games
+    left than the table counts. Two Division 1 rows on MaxPreps are second games the schedule does not have (Galileo at
+    Lowell Jan 30, Lincoln at Lowell Feb 6) and count in no table.
+    Tables are ordered on the share of games won (Part I §31(B)). Eight
     teams make the City Section playoffs (Part XII §3): Division 1's top six and Division 2's top two, with a play-in
     on Feb 16 and the final at Kezar Pavilion on Feb 25.
   - Girls soccer: Division I has 6 teams (10 games, Jan 8 to Feb 17) and Division II has 7 (12 games, Jan 6 to Feb
@@ -362,6 +368,8 @@ its aliases never collide with San Jose's Lincoln.
     division (`unbracketedQualifiersOf` in `src/catalog/leagues/stages.ts`; `assertLeagues`, rule 2b).
   - `published`: the field and format as the AAA states them. The team page's postseason line and the /playoffs
     sentence use it in place of "the top N schools".
+  - With no bracket published, a team's line is its last result in the event's days, and the one game of the last day
+    is the final (`unbracketedFinish`, `src/site/features/playoffs/unbracketed-view.ts`).
   - `sourceLabel`: the source link's label, which had been field hockey's "Guidelines (PDF)".
 - **CCS independents** (`src/catalog/leagues/config/basketball/independents.ts`, `src/catalog/teams/registry/basketball/independents.ts`):
   the CCS's 2026-27 League Placement lists 13 associate members in no league. Eight have a boys varsity basketball

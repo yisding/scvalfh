@@ -84,7 +84,7 @@ function nonLeagueReason(c: Classified<'non-league'>, game: Game): string {
 }
 
 const UNCOUNTED_REASON: Readonly<Record<Classified<'uncounted'>['reason'], string>> = {
-  'no-varsity-counterpart': `no ${MAIN_LEVEL.long} game of the two schools is within three days of it, so this site cannot tell whether it is a league game`,
+  'no-varsity-counterpart': `no ${MAIN_LEVEL.long} game of the two schools within three days goes with it, so this site cannot tell whether it is a league game`,
   ambiguous: `two ${MAIN_LEVEL.long} games of the two schools are equally near it, so this site cannot tell which one it goes with`,
   'varsity-postseason': `its ${MAIN_LEVEL.long} game is a postseason game`,
 };

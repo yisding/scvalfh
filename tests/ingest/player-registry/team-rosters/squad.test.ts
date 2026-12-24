@@ -61,20 +61,20 @@ describe('which list says who is on a squad', () => {
   });
 
   it('varsity: once MaxPreps lists the team, a name the list put together here spells fuller cites no page of that list', () => {
-    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Zuri Stclair', official: 'Zuri St. Clair', basis: 'the story spells it so' }] as PlayerIdentity['names'];
+    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Ivy Stvrain', official: 'Ivy St. Vrain', basis: 'the story spells it so' }] as PlayerIdentity['names'];
     const { varsity } = publish({
-      varsity: [row('Zuri Stclair', { jersey: '7' })],
+      varsity: [row('Ivy Stvrain', { jersey: '7' })],
       assembled: true,
-      listed: [{ firstName: 'Zuri', lastName: 'St. Clair', position: null, source: NEWS }],
+      listed: [{ firstName: 'Ivy', lastName: 'St. Vrain', position: null, source: NEWS }],
       names,
     });
     expect(varsity.record).toBe('maxpreps');
     expect(varsity.lists[1]).toMatchObject({ source: 'school', assembled: true, unlisted: 0 });
-    const [zuri] = varsity.players;
-    expect(zuri).toMatchObject({ name: 'Zuri St. Clair', listedAs: 'Zuri Stclair' });
+    const [ivy] = varsity.players;
+    expect(ivy).toMatchObject({ name: 'Ivy St. Vrain', listedAs: 'Ivy Stvrain' });
     // A list put together here copies its spelling from another page: off the record it is no page to cite (a
     // school's own list is: the official-name test below), so the name is the registry's own.
-    expect(zuri.from.name).toBeNull();
+    expect(ivy.from.name).toBeNull();
     expect(varsity.players.flatMap((l) => [...Object.values(l.from), ...l.conflicts]).some((c) => c?.src === 'assembled-roster')).toBe(false);
   });
 

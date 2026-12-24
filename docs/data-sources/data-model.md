@@ -44,7 +44,9 @@ file whose games no longer classify under the current rules or registry (a `coun
   scrimmage into the standings).
 - `venue.text` (raw `contest.location`, often a note like `"Scrimmage"` or `"Too be rescheduled"`)
   is kept separate from `venue.name` (only ever populated from a game page's ld+json `Place`,
-  fetched lazily, never in the sweep).
+  fetched lazily, never in the sweep). Where the note names a place that is not the host's campus, the off-campus
+  table (`src/domain/off-campus/`) says which, and the game has that school's address or, at any other place, none:
+  [§4.3](#43-the-off-campus-table-where-a-game-its-host-plays-elsewhere-is).
 - `Game.provenance.scores` is `'maxpreps'` or `'sblive'`; a backfilled game also carries a
   `backfill` record (rule, si.com game id, MaxPreps' value) and, where si.com overrode MaxPreps,
   `scoreConflict`. A si.com-only game has the contest id `sblive:<si.com game id>`; its page, like every
@@ -71,14 +73,17 @@ ledger every run (§4.2).
 | `sources.maxprepsDuplicates` | other MaxPreps rows for the same game, each with why | drops them (`dropped`, 'excluded-by-config'); a box score entered on one comes off the season's player stats ([Player stats](../people/player-stats.md)) |
 | `sources.official` | the league fixture that is this game, played on another day or at the other school | looks for si.com's score and lists the game on the ledger's day, at its host |
 | `sources.official` with a `listing` | the league fixture the listed game is, on the league's own day or another | gives the game the fixture's stamp, so it counts as the league's own and the fixture is no longer missing |
-| `date` (a citation) | the fixture's day is not the one MaxPreps gives | publishes the fixture's day, time TBA; MaxPreps' date is kept in `provenance.dateCorrection` |
-| `host` (a citation) | the fixture's host is the school MaxPreps lists as visitor | swaps the sides; MaxPreps' host is kept in `provenance.hostCorrection` |
-| `result` (cited) | the goals in play, overtime and tally a better source records, or the winner alone | publishes it; MaxPreps' result is kept in `provenance.resultCorrection` (or `reportedWinner`) |
+| `date` (a citation, with a `time` where it gives one) | the fixture's day is not the one MaxPreps gives, or its start time is wrong | publishes the fixture's day at the cited start, or time TBA with none; MaxPreps' date and start are kept in `provenance.dateCorrection`. With `from`, the start MaxPreps had, it holds only while MaxPreps still has that start, so a game MaxPreps moves again follows MaxPreps; an entry for a game still to be played gives one |
+| `host` (a citation) | the fixture's host is the school MaxPreps lists as visitor, or either school where MaxPreps has a neutral site | swaps the sides where the host is listed second and puts the game at its school; what MaxPreps has is kept in `provenance.hostCorrection`, and the game no longer carries the note that the league's schedule names another host (`provenance.hostConflict`) |
+| `neutral` (a citation) | the game was at neither school (a tournament game at a third school's gym), though MaxPreps lists a host | publishes it at a neutral site, the sides as MaxPreps has them; its citation is kept in `provenance.hostCorrection` |
+| `result` (cited) | the goals in play, overtime and tally a better source records, a forfeit (`forfeitBy`, with a nominal score), or the winner alone | publishes it; MaxPreps' result is kept in `provenance.resultCorrection` (or `reportedWinner`) |
 | `listing` (cited) | the game is on no feed: the source's own account of it | puts it on the schedule (`official:<date>-<away>-at-<home>`) until a feed lists the pair that day |
 
 An edit reaches the site without a refetch: the snapshot loader applies the ledger's days, hosts, results and listings
 to the committed file as it reads it (`recordStoredResults` in `src/domain/snapshot/migrations/recorded-results.ts`; the
 days since 2026-12-22). A game moved that way keeps the URL it was published at until the next run names it for its day.
+A corrected mascot or city in the school table reaches a stored file the same way
+(`src/domain/snapshot/migrations/school-facts.ts`); a finished season's file is written again only the next season.
 
 Besides the teams' own accounts, a result may cite a post on X by a reporter named in `src/domain/clubs/reporter-posts.ts` (John
 Devine of the Monterey Herald alone so far; owner decision, 2026-12-22). Santa Catalina's 2026 season has three, all
@@ -87,9 +92,14 @@ a league fixture on no feed; and 1-0 over Salinas, which MaxPreps and the league
 calendar (`santacatalina.org/athletics-calendar/athletics-schedule`) Oct 22, the evening Devine posted the score.
 
 The ledger's `rejected` list holds MaxPreps rows that are no game at all (a scrimmage, a row for a game never
-played); they are dropped and are no fixture's.
+played); they are dropped and are no fixture's. Its `standIns` list holds rows against MaxPreps' unnamed opponent
+("Varsity Opponent", "Non Varsity Opponent") that are no cross-level game: one is dropped only while that opponent is
+unnamed, so once MaxPreps names the school the row is the game, and a listing for it gives way. A box score entered on one comes off the season's player stats
+([Player stats](../people/player-stats.md)), unless `REJECTED_BUT_PLAYED` in `src/domain/corrections/box-scores.ts` says
+the match was played.
 
-`assertLedger` runs at import: a fixture is two registry teams on a day of a season; a contest, a league fixture
+`assertLedger` runs at import: a fixture is two registry teams on a day of a season (one of the two may be a school
+outside the registry where the fixture cites `host` or `neutral`, named as the game's slug names it); a contest, a league fixture
 and a (day, pair) are each in the ledger once; every fact is cited; a result names the fixture's own two teams.
 `ledgerProblems` checks the other way, against the games a run (or the committed snapshot,
 `tests/domain/corrections/ledger.test.ts`) holds: a fixture whose linked contest is another pair, another day or another host than
@@ -97,7 +107,7 @@ it states is reported in the run log and not applied.
 
 Who reads the ledger. The pipeline reads it once, as the editor's claims (`src/ingest/claims/editor.ts`, the one module
 under `src/ingest/claims/` that imports `LEDGER`), and hands the slices of those claims (`EditorView`: `ledgerView` of
-them) to every rule it calls: the rejected and duplicate rows to `matchMaxpreps`, the days and hosts to
+them) to every rule it calls: the rejected, stand-in and duplicate rows to `matchMaxpreps`, the days and hosts to
 `resolveMaxprepsClaim`, the result corrections to `finalizeResult`, the listings and `ledgerProblems` to the results
 step, the moves to the official and si.com steps and to assembly. The rule modules' parameters still default to
 `LEDGER_VIEW` (and `EXCLUSIONS`), which is what the snapshot loader
@@ -109,7 +119,8 @@ ledger and fails if any fact of the real one shows in the snapshot, and the froz
 
 The lists that are about a team or a league rather than one game stay in `DATA_QUALITY`
 (`src/catalog/leagues/config/data-quality.ts`): ghost teams, ignored si.com team ids, ignored MaxPreps leagues and the
-schools search reports as not covered. JV games have their own corrections (`src/domain/levels/jv-corrections.ts`).
+schools search reports as not covered. JV and freshman games have their own corrections
+(`src/domain/levels/jv-corrections.ts`, and `src/domain/levels/level-host-fixes.ts` for the host).
 
 ### 4.2 Claims: what each source says about a game
 
@@ -316,3 +327,32 @@ its snapshot's, gives every MaxPreps game of the snapshot a claim.
 **In the workflows.** The update-data workflows (`update-data.yml` and the soccer, basketball and volleyball ones)
 commit the sport's claims file with its snapshot, and when only the run's timestamp moved they revert it with the
 snapshot (`git checkout`, or `rm` when it is new and untracked).
+
+### 4.3 The off-campus table: where a game its host plays elsewhere is
+
+No source gives a game an address, so a home game has its host's campus (`src/store/season/venue.ts` `gameAddress`),
+which is wrong where the host plays at another school, a park or a college. MaxPreps' location note often says so, but it
+is free text: event names, "Senior Night", the host's own campus under another name, and now and then the visitor's
+school. So no rule reads it. `src/domain/off-campus/` (one file per sport, `shape.ts` the types) says by hand what each
+such note means:
+
+- `notes`, by host and note: a registry school, whose address and Directions the game then has; another place, by its
+  name, with no address; or null, where the note only says that the game is not at the host's (an event at another
+  school) or another source contradicts it.
+- `seasons`: a team whose home games of one season are all at another school. In 2026-27 that is Mountain View, at Los
+  Altos in volleyball and basketball: work on Mountain View's gyms runs to the summer of 2027 (Mountain View Voice, Aug
+  14, 2026), and MaxPreps' notes on eighteen of its home games say Los Altos (read 2026-12-24). A game whose note
+  names another place is there, not at Los Altos. An entry ends with its season.
+- `games`: single games no note places. Twenty-one are the AAA's (`aaa.ts`): its schedules give each game a site beside its
+  home team, and KIPP San Francisco, Marshall, Sterne, Wallenberg, Lycée Français and City Arts and Leadership host at other schools' gyms and at
+  halls in the city. Others are tournament games whose host is a guess of MaxPreps': the PCAL's December basketball at
+  Salinas, and 62 volleyball matches and two soccer games with nothing to say whose gym or field they were on, which
+  print no school's address.
+- `mistakenNotes`: ten SCCAL girls soccer games and a PCAL volleyball match whose note names the visitor's school, while
+  the league's schedule or the match's own stream has them at their host's. The host's address stands, and the page prints the citation in the note's place.
+
+The header, the list row, the Next card, Details and the event's JSON-LD all read `offCampusPlace` in
+`src/store/season/venue.ts`, on the varsity, JV and freshman pages alike, so none names the host's campus for a game
+that is elsewhere. The host, the sides and the league are not touched: a game at a neutral site, or hosted by the other
+school, belongs to the ledger (§4.1). `SCVAL_SPORT=<sport> pnpm off-campus` prints the entries no game answers to any
+more. A note that is new to MaxPreps changes nothing until someone reads it and adds it.

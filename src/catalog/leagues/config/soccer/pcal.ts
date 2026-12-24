@@ -22,8 +22,9 @@
  *    schedule. Read against MaxPreps that day, 26 of the 156 fixtures had no game (most of them Santa Lucia's: Anzar,
  *    Marina, Monterey Bay Academy, St. Francis and York were each missing six to eight), eight were on another date,
  *    and York and Pacific Grove's two had home and away swapped.
- *  - MaxPreps' four "PCAL - <division>" girls soccer leagues (team-context and standings, read 2026-11-25): Cypress
- *    matches the league; the other three follow an older alignment (each division's knownCause says how).
+ *  - MaxPreps' four "PCAL - <division>" girls soccer leagues (team-context and standings): the Mission (read
+ *    2026-12-24) and the Cypress (2026-11-25) match the league; the Gabilan and the Santa Lucia do not (their
+ *    knownCause says how).
  */
 
 import { officialSchedulePath } from '../../../sports/all-seasons';
@@ -46,7 +47,7 @@ const BUNDLE = officialSchedulePath('soccer', 'pcal');
  */
 const bundled = (url: string, sha256: string) =>
   ({ source: 'pcal-pdf', mode: 'bundled', bundledFile: BUNDLE, scheduleUrl: url, revisionCheckUrl: url, bundledSha256: sha256, revisedOn: null }) as const;
-const OLDER = 'MaxPreps’ PCAL girls soccer tables follow an older alignment, so its league records here can differ from ours. This table is computed from the PCAL’s own 2026-27 schedule.';
+const COMPUTED = 'so its league records here can differ from ours. This table is computed from the PCAL’s own 2026-27 schedule.';
 
 export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
   id: 'pcal', sectionId: 'ccs',
@@ -84,15 +85,10 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
       expectedTeams: 7, gamesPerTeam: 12,
       leaguePlay: { first: '2027-01-05', last: '2027-02-12' },
       official: bundled(GABILAN_SCHEDULE, '954a441a6345a70416e4003217675090da73f4b745d271ab1d1581f2392ac5f4'),
-      // Read 2026-11-25: MaxPreps' Gabilan table lists Pajaro Valley and Soledad (Mission teams) and leaves out
-      // Pacific Collegiate and Watsonville, which it lists in its Mission table.
-      maxprepsTeamCount: 7, maxprepsMissing: ['pacific-collegiate', 'watsonville'],
-      maxprepsExtraRows: {
-        '42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d': 'Pajaro Valley, a Mission team in the PCAL’s 2026-27 alignment (MaxPreps’ “PCAL - Gabilan”, read 2026-11-25)',
-        '41b63d87-2795-4ed9-9264-e6d7e19c5971': 'Soledad, a Mission team in the PCAL’s 2026-27 alignment (MaxPreps’ “PCAL - Gabilan”, read 2026-11-25)',
-      },
+      // Read 2026-12-24: MaxPreps' Gabilan table leaves out Pacific Collegiate and Watsonville.
+      maxprepsTeamCount: 5, maxprepsMissing: ['pacific-collegiate', 'watsonville'], maxprepsExtraRows: {},
       reportedTrust: 'records-only',
-      knownCause: `MaxPreps’ Gabilan table lists Pajaro Valley and Soledad, which play in the Mission, and leaves out Pacific Collegiate and Watsonville. ${OLDER}`,
+      knownCause: `MaxPreps’ Gabilan table leaves out Pacific Collegiate and Watsonville, ${COMPUTED}`,
       home: { miniRows: 5, lineAfter: 4, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 4, label: 'Automatic-berth line' },
     },
@@ -103,15 +99,8 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
       expectedTeams: 7, gamesPerTeam: 12,
       leaguePlay: { first: '2027-01-05', last: '2027-02-12' },
       official: bundled(MISSION_SCHEDULE, '64f9b3ab5e210eeb612e67537b485b30e55612eda339f9fd435c83fe0b6122b7'),
-      // Read 2026-11-25: MaxPreps' Mission table lists Pacific Collegiate and Watsonville (Gabilan teams) and leaves
-      // out Gonzales, Pajaro Valley and Soledad.
-      maxprepsTeamCount: 6, maxprepsMissing: ['gonzales', 'pajaro-valley', 'soledad'],
-      maxprepsExtraRows: {
-        'eddcc26a-1a48-4c33-a8e9-7cd666f7d42a': 'Pacific Collegiate, a Gabilan team in the PCAL’s 2026-27 alignment (MaxPreps’ “PCAL - Mission”, read 2026-11-25)',
-        '78ab1d8a-38ee-4c32-a9a5-ea05afd088a4': 'Watsonville, a Gabilan team in the PCAL’s 2026-27 alignment (MaxPreps’ “PCAL - Mission”, read 2026-11-25)',
-      },
-      reportedTrust: 'records-only',
-      knownCause: `MaxPreps’ Mission table lists Pacific Collegiate and Watsonville, which play in the Gabilan, and leaves out Gonzales, Pajaro Valley and Soledad. ${OLDER}`,
+      // MaxPreps' Mission table holds the division's seven teams (read 2026-12-24).
+      maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
       home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
@@ -143,7 +132,7 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
         'bc77f6b7-1674-4bf9-b06e-812926f746ad': 'Trinity Christian, on none of the PCAL’s 2026-27 girls soccer schedules (MaxPreps’ “PCAL - Santa Lucia”, read 2026-11-25)',
       },
       reportedTrust: 'records-only',
-      knownCause: `MaxPreps’ Santa Lucia table lists Ceiba, Oakwood and Trinity Christian, which are on none of the PCAL’s girls soccer schedules, and keeps Monterey Bay Academy, Pacific Grove, St. Francis, Santa Catalina and York in no league. MaxPreps also lacks many of the division’s league games; those are listed from the PCAL’s schedule. ${OLDER}`,
+      knownCause: `MaxPreps’ Santa Lucia table lists Ceiba, Oakwood and Trinity Christian, which are on none of the PCAL’s girls soccer schedules, and keeps Monterey Bay Academy, Pacific Grove, St. Francis, Santa Catalina and York in no league. MaxPreps also lacks many of the division’s league games; those are listed from the PCAL’s schedule. MaxPreps’ table follows an older alignment, ${COMPUTED}`,
       home: { miniRows: 3, lineAfter: 1, lineLabel: 'Play-in host' },
       ladderLine: { after: 1, label: 'Play-in host' },
     },

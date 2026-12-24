@@ -58,7 +58,7 @@ describe('the volleyball build', () => {
   it('names the NCVA, USA Volleyball and TM2Sign in every "not affiliated" text', async () => {
     const { site, disclaimer, notAffiliated } = await load('volleyball');
     expect(site.SOURCE_LINE).toBe(
-      'Scores come from MaxPreps and SI.com, club results from the NCVA on TM2Sign. This is an unofficial site, not affiliated with any school, league, CIF section, the NCVA, USA Volleyball or TM2Sign.',
+      'Scores come from MaxPreps, club results from the NCVA on TM2Sign. This is an unofficial site, not affiliated with any school, league, CIF section, the NCVA, USA Volleyball or TM2Sign.',
     );
     // One "or", before the last name.
     expect(site.SOURCE_LINE.match(/\bor\b/g)).toHaveLength(1);

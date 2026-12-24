@@ -27,7 +27,7 @@ import { seriesPath } from '../../../../src/domain/tournaments/editions';
 import type { Snapshot } from '../../../../src/model/snapshot';
 import { ncvaEvents } from '../../../../src/store/club-season/ncva';
 import { getClubSlugs } from '../../../../src/store/clubs/clubs';
-import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../../../src/store/levels/freshman';
+import { getFreshmanGameSlugs, getFreshmanGames, hasFreshmanLevel } from '../../../../src/store/levels/freshman';
 import { getJvGameSlugs } from '../../../../src/store/levels/jv';
 import { archiveDivisionParams } from '../../../../src/store/tournaments/archive';
 import {
@@ -69,6 +69,8 @@ export interface ExpectedFamilies {
   jvGameParams: readonly string[];
   /** The /freshman/[league] family: every league in a build with the freshman level, none in any other. */
   freshmanLeagueIds: readonly string[];
+  /** Those with no listed freshman game: an empty page each, `noindex` and no sitemap entry. */
+  emptyFreshmanLeagueIds: readonly string[];
   /** Every listed freshman game's slug (src/store/levels/freshman.ts): the /freshman/game/[id] family. */
   freshmanGameParams: readonly string[];
   /**
@@ -150,11 +152,20 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     clubSlugs: getClubSlugs(),
     jvGameParams: getJvGameSlugs(),
     freshmanLeagueIds: hasFreshmanLevel() ? [...LEAGUE_IDS] : [],
+    emptyFreshmanLeagueIds: emptyFreshmanLeagues(),
     freshmanGameParams: getFreshmanGameSlugs(),
     ...tournamentFamilies(),
     nationalClubs: nationalClubFamily(),
     ...leagueFamilies(HAS_CLUB_LEAGUE ? ncvaEvents() : []),
   };
+}
+
+/** The leagues whose teams are in no listed freshman game; none in a build without the level. */
+export function emptyFreshmanLeagues(): string[] {
+  if (!hasFreshmanLevel()) return [];
+  const playing = new Set(getFreshmanGames().flatMap((g) => [g.home.teamId, g.away.teamId]));
+  const leagues = new Set(TEAMS.filter((t) => playing.has(t.id)).map((t) => t.league));
+  return LEAGUE_IDS.filter((id) => !leagues.has(id));
 }
 
 /**

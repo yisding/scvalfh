@@ -366,6 +366,12 @@ moved the Next lines' allowance.
 
 Newest first. The older notes that say a cut "is not done yet" mean the one of 2026-12-15.
 
+The corrections, off-campus and JV tables, and the data files every sport shares, reach a Worker with its own sport's part
+only (scripts/bundler/fold-by-sport.ts, own-sport-data.ts). `pnpm build:cloudflare` at SCVAL_BUILD_AT=2026-12-24T23:00:00Z
+measured, with every sport's → with its own: soccer 2,208.1 → 2,181.6 KB (99.5 % of its line), basketball 2,575.1 → 2,551.3
+KB (98.4 %), volleyball 2,851.6 → 2,828.4 KB (94.5 %), the VAL's 1,073.9 → 1,041.4 KB (95.4 %). No line moved. Soccer and
+basketball are in season, and their data alone will reach their lines.
+
 Every line moved down on 2026-12-15 ([deployment](../deployment.md#what-the-worker-ships)): the build now puts a stub in
 place of next/og once the prerender has drawn every image (scripts/bundler/worker-prerender-only.ts, about 950 KB of
 gzip in every Worker), and folds `bySport` so each Worker holds its own sport's registry and league configs, not all

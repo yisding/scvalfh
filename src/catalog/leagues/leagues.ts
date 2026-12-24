@@ -67,6 +67,12 @@ export const LEAGUES_PROPER: readonly LeagueConfig[] = LEAGUES.filter((l) => l.i
 /** The groups of independents, config order (one today: the LA independents). */
 export const INDEPENDENT_LEAGUES: readonly LeagueConfig[] = LEAGUES.filter((l) => l.independents === true);
 
+/**
+ * Whether this build reads si.com: some league takes a score from it (LeagueConfig.sblive.backfill). Volleyball reads no
+ * si.com page, so its pages and footer never name it as a source of scores.
+ */
+export const READS_SBLIVE: boolean = LEAGUES.some((l) => l.sblive.backfill);
+
 const REGION_BY_ID = new Map<string, RegionConfig>(REGIONS.map((r) => [r.id, r]));
 
 const SECTION_BY_ID = new Map<string, SectionConfig>(SECTIONS.map((s) => [s.id, s]));

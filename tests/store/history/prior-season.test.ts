@@ -24,7 +24,7 @@ import {
 } from '../../../src/ingest/sources/maxpreps/prior-season';
 import { SEASON_YEAR } from '../../../src/catalog/sports/current-season';
 import { ScheduleRowSchema, type ScheduleRow } from '../../../src/ingest/sources/maxpreps/payload';
-import { SPORT } from '../../../src/catalog/sports/current';
+import { SPORT, SPORT_IDS } from '../../../src/catalog/sports/current';
 import { TEAMS, getTeamBySlug } from '../../../src/catalog/teams/teams';
 import { sportDataDir } from '../../../src/ingest/player-registry/registry-file';
 import { REPO } from '../../support/helpers';
@@ -54,7 +54,9 @@ describe('data/field-hockey/prior-season.json', () => {
     // Every hand exclusion names a contest the file does not hold.
     const ids = new Set(file.games.map((g) => g.contestId));
     for (const id of Object.keys(PRIOR_EXCLUDED_CONTEST_IDS)) expect(ids.has(id), id).toBe(false);
-    expect(Object.keys(PRIOR_EXCLUDED_CONTEST_IDS)).toHaveLength(file.excluded.excludedByConfig);
+    // The list is every sport's: each sport's file counts the ids its own feeds held.
+    const counted = SPORT_IDS.map((sport) => (JSON.parse(readFileSync(path.join(REPO, sportDataDir(sport), 'prior-season.json'), 'utf8')) as PriorSeason).excluded.excludedByConfig);
+    expect(Object.keys(PRIOR_EXCLUDED_CONTEST_IDS)).toHaveLength(counted.reduce((a, b) => a + b, 0));
     // Every registry team has at least one final, so every one starts from a prior rating.
     const played = new Set(file.games.flatMap((g) => [g.homeSlug, g.awaySlug]));
     expect(TEAMS.filter((t) => !played.has(t.slug)).map((t) => t.slug)).toEqual([]);

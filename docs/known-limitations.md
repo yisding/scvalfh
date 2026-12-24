@@ -18,8 +18,7 @@
   Glendora, each the only field hockey team in its all-sports league, are covered as the Southern
   Section independents: they have team pages and count in the Elo fit and the SoCal boards, and their
   table is this site's count of their games against each other, with no ladder (DESIGN §24.9, §24.10).
-- **MaxPreps is wrong or incomplete for some leagues.** MaxPreps' Santa Teresa table leaves out
-  Prospect and counts four of its league games as non-league; its PCAL data is missing some
+- **MaxPreps is wrong or incomplete for some leagues.** MaxPreps' PCAL data is missing some
   official league games and dates others differently; it orders MCAL and the EAL by winning percentage and,
   after Oct 22, counts MCAL tournament games in league records; two EAL league games had no score on
   MaxPreps on 2026-10-04, and the site lists them as missing results rather than guess. MaxPreps also
@@ -240,6 +239,8 @@
   `CCS bracket`) rather than guessed.
 - **CCS tickets: GoFan-only is unverified.** The CCS pages that say so are unreachable from the research sandbox,
   so the site does not say it (§1.4, [L]).
+- **No refresh checks a stream or ticket link.** `data/broken-links.json` holds what the pages said on 2026-12-24
+  (§1.19). An event a school deletes later stays linked until someone opens it or MaxPreps drops it.
 - `scoreboard-contests-by-ids`' `teams[0]`-is-home assumption is unverified — never relied on.
 - CCS CloudFront PDF hashes change on every re-upload — always re-derive at fetch time, never
   hardcode.
@@ -281,6 +282,8 @@
   scores could tell more games apart, but the JV file does not store them: read by hand on 2026-12-24, two girls soccer
   JV games whose score is si.com's (North Monterey County at Everett Alvarez, Dec 7; Del Mar at Milpitas, Dec 18) have
   halves on MaxPreps' JV row that are not the varsity game's, so MaxPreps' score may be the right one there.
+- A JV or freshman game keeps the host MaxPreps lists where only its varsity game is at the other school, or where its
+  ticket and its stream name different schools ([JV and freshman games](jv-and-freshman.md#jv-standings), "The host").
 - Rosters and player stats cover all 102 teams (§1.1j, §1.1k): the 43 teams of the four earlier leagues
   were read live on 2026-10-03 and the six EAL teams on 2026-10-04 (every page parsed, no team failed;
   Corning has no roster and no stats at MaxPreps), and all 99 again on 2026-10-05 Pacific (`fetchedAt`

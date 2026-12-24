@@ -17,11 +17,11 @@ export const VOLLEYBALL = {
   /** [V] a school's team context names the sport 'Volleyball'; the girls' team pages sit under /volleyball/. */
   maxpreps: { slug: 'volleyball', sportName: 'Volleyball' },
   /**
-   * si.com's girls volleyball segment, by the pattern of its girls soccer one. The volleyball build reads no
-   * si.com page (`sblive.backfill` is off in both leagues, and the JV fetch runs with --no-sblive), and no page
-   * links to it.
+   * si.com's girls volleyball segment, 'volleyball' ('girls-volleyball' answers 404; both read 2026-12-24). The
+   * volleyball build reads no si.com page (`sblive.backfill` is off in every league, and the JV fetch runs with
+   * --no-sblive), and no page links to it.
    */
-  sblive: { slug: 'girls-volleyball', replacesZeroZeroTies: false },
+  sblive: { slug: 'volleyball', replacesZeroZeroTies: false },
   /**
    * [V] "Volleyball, Girls" = 13 in the cifsshome.org widget's Sport select ("Volleyball, Boys" = 11, "Beach
    * Volleyball, Girls" = 232), read 2026-11-14. The SCVAL schedules allow no contest before Aug 27 (first

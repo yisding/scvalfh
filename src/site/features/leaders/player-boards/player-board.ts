@@ -62,6 +62,8 @@ export function playerBoard(
     ? ` ${listWords(names(unfactored))} ${unfactored.length === 1 ? 'has' : 'have'} not played enough counted games for a schedule factor yet.`
     : '';
 
+  const asides = [...new Set(ranked.flatMap(({ item }) => spec.aside?.(item) ?? []))].map((s) => ` ${s}`).join('');
+
   return {
     id: `${spec.id}${scope.suffix}`,
     kind: 'player',
@@ -79,7 +81,7 @@ export function playerBoard(
           rows: extra,
         }
       : null,
-    note: `${spec.lead} ${coverage}${unfactoredNote}${spec.adjusted && unadjusted ? UNADJUSTED_NOTE : ''}`,
+    note: `${spec.lead} ${coverage}${unfactoredNote}${asides}${spec.adjusted && unadjusted ? UNADJUSTED_NOTE : ''}`,
     method: spec.method ?? null,
     empty:
       tracking.length === 0

@@ -68,7 +68,8 @@ export const VAL_SCHOOLS: readonly School[] = [
     colorSource: 'placeholder',
     maxprepsPath: null,
     aliases: ['Cupertino Bears', 'Cupertino Middle School', 'Cupertino Middle', 'Cupertino MS'],
-    address: { street: '1650 Bernardo Dr.', city: 'Sunnyvale', region: 'CA', postalCode: '94087' },
+    // The street: the California Department of Education's school directory (read 2026-12-24)
+    address: { street: '1650 S Bernardo Ave', city: 'Sunnyvale', region: 'CA', postalCode: '94087' },
   },
   {
     id: 'val-egan',

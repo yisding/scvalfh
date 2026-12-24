@@ -29,7 +29,8 @@ of the account a search had found. On 2026-11-27 the owner gave Saratoga's (`tog
 of the 102 teams. On 2026-12-05 the owner gave Del Mar's (`donsfieldhockey`): 59 records for 56.
 
 On 2026-12-23 every club then without a record was researched, in all four sports: 22 of the 29 field hockey clubs,
-55 of the 61 soccer clubs, 67 of the 77 volleyball clubs and 28 of the 58 basketball clubs have an account now. The
+55 of the 61 soccer clubs, 67 of the 77 volleyball clubs and 28 of the 58 basketball clubs have an account now (Bay Area
+Tar Heels, the 59th since 2026-12-24, has not been looked up). The
 same round covered the national clubs of `national-clubs.json`, whose accounts are the field hockey file's `national`
 list (129 records; a national club with a `siteClub` reads that club's record in `clubs`): the
 /national-clubs pages and the tournaments' club and team pages link them beside the club's website. How each was

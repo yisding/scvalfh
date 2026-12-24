@@ -558,15 +558,15 @@
       },
       "metro": {
         "backfilled": 0,
-        "finals": 111,
-        "games": 111,
+        "finals": 110,
+        "games": 110,
         "leagueGames": 32,
         "teams": 9
       },
       "north-county": {
         "backfilled": 0,
-        "finals": 279,
-        "games": 279,
+        "finals": 278,
+        "games": 278,
         "leagueGames": 102,
         "teams": 19
       },
@@ -592,8 +592,8 @@
         "teams": 8
       }
     },
-    "finals": 971,
-    "games": 977,
+    "finals": 970,
+    "games": 976,
     "leagueGames": 544,
     "mismatches": 38,
     "pending": 6,
@@ -922,6 +922,16 @@
       "teams": [
         "Marin Academy",
         "Archie Williams"
+      ]
+    },
+    {
+      "contestId": "e421585f-3ac7-4d82-bb2b-d7d32fda699c",
+      "dateKey": "2026-08-22",
+      "note": "Bonita Vista vs San Pasqual, Aug 22: a second MaxPreps row for San Pasqual’s 0-0 tournament draw with Bonita of La Verne (abebe6cd), entered against the wrong Bonita; the CIF-SDS details list no Aug 22 game for Bonita Vista",
+      "reason": "excluded-by-config",
+      "teams": [
+        "San Pasqual",
+        "Bonita Vista"
       ]
     },
     {
@@ -4086,69 +4096,6 @@
     },
     {
       "aliases": [
-        "e421585f-3ac7-4d82-bb2b-d7d32fda699c"
-      ],
-      "away": {
-        "city": "Chula Vista",
-        "name": "Bonita Vista",
-        "result": "T",
-        "score": 0,
-        "slug": "bonita-vista",
-        "teamId": "7f4d50f0-8690-493c-b4bc-262b512e8851"
-      },
-      "contestId": "e421585f-3ac7-4d82-bb2b-d7d32fda699c",
-      "contestTypes": {
-        "away": 2,
-        "home": 2
-      },
-      "countsFor": null,
-      "dateKey": "2026-08-22",
-      "dateLocal": "2026-08-22T14:30:00",
-      "dateUtc": "2026-08-22T21:30:00Z",
-      "decider": "REG",
-      "forfeitBy": null,
-      "home": {
-        "city": "Escondido",
-        "name": "San Pasqual",
-        "result": "T",
-        "score": 0,
-        "slug": "san-pasqual",
-        "teamId": "a1109c06-7436-4b72-a30e-459eb6d00925"
-      },
-      "isDateTba": false,
-      "isForfeit": false,
-      "isLeague": false,
-      "isOt": false,
-      "isTimeTba": false,
-      "leagueDivision": null,
-      "otPeriods": 0,
-      "postseason": null,
-      "provenance": {
-        "fetchedAt": "2026-11-28T21:27:06.554Z",
-        "maxprepsModifiedOn": "2026-09-18T23:05:30",
-        "schedule": "maxpreps-api",
-        "scores": "maxpreps-api"
-      },
-      "result": {
-        "certainty": "reported",
-        "ending": "regulation",
-        "winner": null
-      },
-      "shootout": null,
-      "site": "neutral",
-      "slug": "2026-08-22-bonita-vista-vs-san-pasqual",
-      "status": "final",
-      "urls": {
-        "goFan": null,
-        "maxpreps": "https://www.maxpreps.com/ca/field-hockey/game/bonita-vista-chula-vista-vs-san-pasqual-escondido/8-22-2026/?c=e421585f-3ac7-4d82-bb2b-d7d32fda699c",
-        "nfhsStream": null
-      },
-      "venue": {
-        "text": null
-      }
-    },
-    {
-      "aliases": [
         "a1c9c142-912a-4ed2-b052-cb1bde6d2818"
       ],
       "away": {
@@ -4212,7 +4159,9 @@
     },
     {
       "aliases": [
-        "abebe6cd-c3d3-4909-9b40-6f236232f306"
+        "2026-08-22-bonita-vista-vs-san-pasqual",
+        "abebe6cd-c3d3-4909-9b40-6f236232f306",
+        "e421585f-3ac7-4d82-bb2b-d7d32fda699c"
       ],
       "away": {
         "city": "Escondido",
@@ -79775,7 +79724,7 @@
         "ga": 17,
         "gd": 47,
         "gf": 64,
-        "gp": 27,
+        "gp": 26,
         "homeRecord": {
           "l": 3,
           "t": 1,
@@ -79791,18 +79740,18 @@
         ],
         "neutralRecord": {
           "l": 2,
-          "t": 5,
+          "t": 4,
           "w": 2
         },
         "place": 2,
-        "pts": 39,
+        "pts": 38,
         "streak": {
           "count": 1,
           "result": "L"
         },
-        "t": 6,
+        "t": 5,
         "w": 11,
-        "winPct": 0.5185185185185185
+        "winPct": 0.5192307692307693
       },
       "playoffStatus": "selection",
       "reported": null,
@@ -80707,7 +80656,7 @@
       "division": "metro-mesa",
       "hasReportedResults": true,
       "mismatch": true,
-      "mismatchDetail": "league record 0-8-0 vs MaxPreps 0-7-0; overall record 4-14-3 vs MaxPreps 4-13-3; league goals 2-31 vs MaxPreps 1-29",
+      "mismatchDetail": "league record 0-8-0 vs MaxPreps 0-7-0; overall record 4-14-2 vs MaxPreps 4-13-3; league goals 2-31 vs MaxPreps 1-29",
       "overall": {
         "awayRecord": {
           "l": 6,
@@ -80717,7 +80666,7 @@
         "ga": 49,
         "gd": -22,
         "gf": 27,
-        "gp": 21,
+        "gp": 20,
         "homeRecord": {
           "l": 7,
           "t": 0,
@@ -80733,18 +80682,18 @@
         ],
         "neutralRecord": {
           "l": 1,
-          "t": 3,
+          "t": 2,
           "w": 0
         },
         "place": 5,
-        "pts": 15,
+        "pts": 14,
         "streak": {
           "count": 4,
           "result": "L"
         },
-        "t": 3,
+        "t": 2,
         "w": 4,
-        "winPct": 0.2619047619047619
+        "winPct": 0.25
       },
       "playoffStatus": "selection",
       "reported": {

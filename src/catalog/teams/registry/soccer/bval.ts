@@ -8,14 +8,13 @@
  *   Santa Teresa: Christopher, Evergreen Valley, Lincoln, Live Oak, Oak Grove, Santa Teresa, Silver Creek, Sobrato
  *   West Valley : Andrew Hill, Del Mar, Gunderson, Independence, James Lick, Mt. Pleasant, Overfelt, Prospect,
  *                 San Jose, Yerba Buena
- * MaxPreps' BVAL girls soccer tables (standings read 2026-11-13) hold the same Santa Teresa eight (as "BVAL -
- * Santa Teresa - West") and West Valley ten; its Mt. Hamilton table has six rows, because MaxPreps keeps Gilroy's
- * and Willow Glen's girls soccer teams in no league (team-context leagueId all zeros): see `maxprepsMissing`.
+ * MaxPreps' BVAL girls soccer tables hold the same teams: Mt. Hamilton's eight (read 2026-12-24), Santa Teresa's
+ * eight (as "BVAL - Santa Teresa - West") and West Valley's ten (read 2026-11-13).
  *
  * A school's id, slug, name, short name, abbr, acronym, mascot and city are the school's, the same as in the
  * basketball registry (src/catalog/teams/registry/basketball/bval.ts), which says where they come from. Colors are each
- * team's `schoolColor1` / `schoolColor2` on MaxPreps' girls soccer standings; Gilroy's and Willow Glen's, in no table,
- * are their team-context colors (the same values). `maxprepsPath` is the team's girls soccer page.
+ * team's `schoolColor1` / `schoolColor2` on MaxPreps' girls soccer standings; Gilroy's and Willow Glen's are their
+ * team-context colors (the same values). `maxprepsPath` is the team's girls soccer page.
  *
  * si.com ids (`sbliveTeamId`, `sbliveSlug`, `sbliveSchoolId`): each read from the team's own si.com girls soccer games
  * page (si.com/high-school/stats/california/girls-soccer/teams/<id>-<slug>/games, 2026-11-21: name, mascot, city,

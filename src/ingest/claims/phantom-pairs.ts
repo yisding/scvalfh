@@ -1,6 +1,6 @@
 /**
- * One league game MaxPreps lists as two contests on one day: which of the two is kept. Held by
- * tests/ingest/claims/phantom-pairs.test.ts.
+ * One league game MaxPreps lists as two contests on one day: which of the two is kept, and when the two are two
+ * matches of one tournament. Held by tests/ingest/claims/phantom-pairs.test.ts.
  */
 
 import { getTeamById } from '../../catalog/teams/teams';
@@ -30,6 +30,11 @@ function comparePhantom(a: Game, b: Game): number {
   return a.contestId < b.contestId ? -1 : a.contestId > b.contestId ? 1 : 0;
 }
 
+/** A final of a tournament (contestType 2 on both rows) with a score and a start time. */
+function isTimedTournamentFinal(g: Game): boolean {
+  return phantomStatusRank(g) === 3 && g.contestTypes.home === 2 && g.contestTypes.away === 2 && !g.isTimeTba;
+}
+
 /**
  * Of the contests one pair of teams has on one day, keep one (DATA-SOURCES §5.4, "Phantom duplicates"). ONLY contests
  * whose two sides are registry members of the SAME division are grouped, by (dateKey, unordered teamId pair); each
@@ -37,12 +42,16 @@ function comparePhantom(a: Game, b: Game): number {
  * `maxprepsModifiedOn`, then the smaller contestId) and records the others as 'phantom-duplicate'. Any other pair (a
  * non-league double-header, a cross-division or non-member game) is never touched. Order is kept.
  *
+ * Two schools can meet twice at one tournament, so two of its scored finals at different start times are both kept where
+ * `playedTwice` (optional; never, by default) says so of them: the pipeline answers from the set scores, which a `Game`
+ * does not carry. One match entered twice under two times has one set of them.
+ *
  * `preferred` (optional) ranks above everything else: a group keeps a preferred contest over any other
  * (the pipeline prefers this run's rows over games carried from the previous snapshot).
  */
 export function dedupePhantomPairs(
   games: readonly Game[],
-  opts: { preferred?: (game: Game) => boolean } = {},
+  opts: { preferred?: (game: Game) => boolean; playedTwice?: (a: Game, b: Game) => boolean } = {},
 ): {
   games: Game[];
   dropped: DroppedContest[];
@@ -50,6 +59,8 @@ export function dedupePhantomPairs(
   const preferred = opts.preferred ?? (() => false);
   const order = (a: Game, b: Game): number =>
     (preferred(a) === preferred(b) ? 0 : preferred(a) ? -1 : 1) || comparePhantom(a, b);
+  const isSecondMatch = (a: Game, b: Game): boolean =>
+    isTimedTournamentFinal(a) && isTimedTournamentFinal(b) && a.dateLocal !== b.dateLocal && (opts.playedTwice?.(a, b) ?? false);
   const groups = new Map<string, Game[]>();
   for (const game of games) {
     const home = game.home.teamId ? getTeamById(game.home.teamId) : undefined;
@@ -66,8 +77,13 @@ export function dedupePhantomPairs(
   const dropped: DroppedContest[] = [];
   for (const group of groups.values()) {
     if (group.length < 2) continue;
-    const [keep, ...rest] = [...group].sort(order);
-    for (const g of rest) {
+    const kept: Game[] = [];
+    for (const g of [...group].sort(order)) {
+      const keep = kept.find((k) => !isSecondMatch(k, g));
+      if (!keep) {
+        kept.push(g);
+        continue;
+      }
       losers.set(g.contestId, g);
       dropped.push(
         droppedRow(

@@ -1076,13 +1076,6 @@
       "basis": "One player. \"Lulu Guevera\": field-hockey 26-27 varsity #3 grade 12 (MaxPreps roster, MaxPreps stat sheet). \"Louella (lulu) Guevara\": field-hockey 26-27 varsity grade 12 (MaxPreps roster, overlay (school-site)); field-hockey 26-27 jv (MaxPreps JV roster). Same school, both class of 2027. No other player of the school has either name. The rows with no number give her name and her nickname, the numbered varsity row the nickname alone and the surname with two letters swapped; both a senior. MaxPreps lists her twice on the 26-27 varsity roster, under two careers. Read from the repository's copies of the lists (data/), not the live pages. Decided 2026-11-22."
     },
     {
-      "sport": "soccer",
-      "team": "monta-vista",
-      "name": "Ishani Chaudhuri",
-      "careerId": "ha9ktccgfjn33",
-      "basis": "One player. \"Ishani Chaudhuri\": soccer 26-27 varsity (MaxPreps roster); soccer 26-27 jv (MaxPreps JV roster). \"Ishani Chaudhury\": soccer 26-27 varsity grade 9 (MaxPreps roster). Same school, classes of unknown and 2030. No other player of the school has either name. A rare first name, the surnames one letter apart, neither row with a number: MaxPreps lists her twice on the 26-27 varsity roster, under two careers. Read from the repository's copies of the lists (data/), not the live pages. Decided 2026-11-22."
-    },
-    {
       "sport": "volleyball",
       "team": "riordan",
       "name": "Izzy Saavedra",
@@ -1262,14 +1255,14 @@
       "team": "christopher",
       "name": "Soren Kazemi",
       "careerId": "gu1t09fhaehj3",
-      "basis": "One player. Christopher's two rows swapped names between 2026-12-08 and 2026-12-12. Read 2026-12-08: row c3fe6a82 (career eqnmbc7qkcbj3) was \"Soren Kazemi\" #12, grade 12, and row ec1968d5 (career gu1t09fhaehj3) \"Naol Benti\", grade 10. Read 2026-12-12: row c3fe6a82 is \"Naol Benti\" #12, grade 10, SG, and row ec1968d5 \"Soren Kazemi\" #24, grade 12, PG. Both career pages are claimed and now agree with the rows (gu1t09fhaehj3: \"Soren Kazemi\", graduatingClass 2027, #24, PG; eqnmbc7qkcbj3: \"Naol Benti\", graduatingClass 2029, #12, SG), and MaxPreps' stat sheet has filed \"N. Benti\" #12 under eqnmbc7qkcbj3 all season, so the 2026-12-12 rows are taken as right: Soren Kazemi, class of 2027 as his Hudl page says, is career gu1t09fhaehj3. The gu1t09fhaehj3 page read 2026-12-03 named Naol Benti with sophomore basketball and football seasons; it now names Soren Kazemi and still lists football, which MaxPreps' pages alone do not settle. Decided 2026-12-12 on MaxPreps' current pages; to be re-read."
+      "basis": "One player. Christopher's two rows swapped names between 2026-12-08 and 2026-12-12. Read 2026-12-08: row c3fe6a82 (career eqnmbc7qkcbj3) was \"Soren Kazemi\" #12, grade 12, and row ec1968d5 (career gu1t09fhaehj3) \"Naol Benti\", grade 10. Read 2026-12-12: row c3fe6a82 is \"Naol Benti\" #12, grade 10, SG, and row ec1968d5 \"Soren Kazemi\" #24, grade 12, PG. Both career pages are claimed and now agree with the rows (gu1t09fhaehj3: \"Soren Kazemi\", graduatingClass 2027, #24, PG; eqnmbc7qkcbj3: \"Naol Benti\", graduatingClass 2029, #12, SG), and MaxPreps' stat sheet has filed \"N. Benti\" #12 under eqnmbc7qkcbj3 all season, so the 2026-12-12 rows are taken as right: Soren Kazemi, class of 2027 as his Hudl page says, is career gu1t09fhaehj3. The gu1t09fhaehj3 page read 2026-12-03 named Naol Benti with sophomore basketball and football seasons; it now names Soren Kazemi and still lists football, which MaxPreps' pages alone do not settle. Decided 2026-12-12 on MaxPreps' current pages; to be re-read. Read 2026-12-24: MaxPreps' football rosters (25-26 and 26-27) and 25-26 JV basketball roster have career gu1t09fhaehj3 under pac6cd5cbaf's name, and its 25-26 varsity basketball roster has eqnmbc7qkcbj3 under p85d463276d's, so the careers are the other way round and only this season's basketball rows are crossed. The names, numbers and classes on the rows stand (Hudl team 284199). Put the careers back if MaxPreps corrects the rows."
     },
     {
       "sport": "basketball",
       "team": "christopher",
       "name": "Naol Benti",
       "careerId": "eqnmbc7qkcbj3",
-      "basis": "One player, the other half of the Christopher swap (see Soren Kazemi's entry): read 2026-12-12, Christopher's MaxPreps row c3fe6a82 under career eqnmbc7qkcbj3 is \"Naol Benti\" #12, grade 10, SG; the career's page is claimed and names him (graduatingClass 2029, #12, SG), and MaxPreps' stat sheet files \"N. Benti\" #12 under it. Until 2026-12-08 he was on row ec1968d5 under career gu1t09fhaehj3, which is now Soren Kazemi's. Class of 2029, as his Hudl page says. Decided 2026-12-12."
+      "basis": "One player, the other half of the Christopher swap (see Soren Kazemi's entry): read 2026-12-12, Christopher's MaxPreps row c3fe6a82 under career eqnmbc7qkcbj3 is \"Naol Benti\" #12, grade 10, SG; the career's page is claimed and names him (graduatingClass 2029, #12, SG), and MaxPreps' stat sheet files \"N. Benti\" #12 under it. Until 2026-12-08 he was on row ec1968d5 under career gu1t09fhaehj3, which is now Soren Kazemi's. Class of 2029, as his Hudl page says. Decided 2026-12-12. Read 2026-12-24: MaxPreps' football rosters (25-26 and 26-27) and 25-26 JV basketball roster have career gu1t09fhaehj3 under pac6cd5cbaf's name, and its 25-26 varsity basketball roster has eqnmbc7qkcbj3 under p85d463276d's, so the careers are the other way round and only this season's basketball rows are crossed. The names, numbers and classes on the rows stand (Hudl team 284199). Put the careers back if MaxPreps corrects the rows."
     },
     {
       "sport": "soccer",
@@ -2040,6 +2033,195 @@
       "name": "Michelle Tannaci",
       "careerId": "ufls2j60l40vf",
       "basis": "One player in two sports. \"Michelle Tannaci\": volleyball 25-26 varsity #1 grade 9 (MaxPreps stat sheet); volleyball 26-27 varsity grade 10 (MaxPreps roster). \"Michelle Tannaci\": soccer 26-27 varsity grade 10 (school's varsity list). The profile page on the school's own site (stfrancisscp.homecampus.com/player/michelle-tannaci, read 2026-12-23) lists both teams for 2026. Decided 2026-12-23."
+    },
+    {
+      "sport": "volleyball",
+      "team": "oakwood",
+      "name": "Serena Ngyuen",
+      "careerId": "dm3hu2arddqj3",
+      "basis": "One player. \"Serena Nguyen\": volleyball 26-27 varsity #2 and #16 (MaxPreps roster, a row for each number, both made 2026-12-09 with no grade; MaxPreps stat sheet). \"Serena Ngyuen\": volleyball 26-27 varsity #2/16 grade 9 (MaxPreps roster) and jv #2/16 grade 9 (MaxPreps JV roster). Same school, season and pair of numbers, two letters of the last name turned round. The rows of 2026-12-09 are one for each number of the players typed \"#2/16\", \"#3/17\" and \"#12/18\" on the older rows. Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "oakwood",
+      "name": "Gabby Zelenyak",
+      "careerId": "18ti0dfvvbvn7",
+      "basis": "One player. \"Gabby Zelenyak\": volleyball 26-27 varsity #31 with no grade (MaxPreps roster row made 2026-12-09, and one box score, the match of 2026-10-08, the only one with no line for #22). \"Gabriella Zelenyak\": volleyball 25-26 varsity #22 grade 11; 26-27 varsity #22 grade 12 (MaxPreps roster and stat sheet). Same school; Gabby is short for Gabriella, and MaxPreps has \"Gabby Zelenyak\" in grade 10 on its 24-25 basketball roster, the same class of 2027. No other player of the school has the last name. Decided 2026-12-24."
+    },
+    {
+      "sport": "soccer",
+      "team": "los-altos",
+      "name": "Maggie Woolfrey",
+      "careerId": "s6p29at2qfkl5",
+      "basis": "One player. \"Maggie Woolfrey\": soccer 26-27 varsity grade 9 (MaxPreps roster row made 2026-11-15). \"Margaret Woolfrey\": soccer 26-27 varsity with no grade (MaxPreps roster row made 2026-12-10, a minute after the \"Katarina Smith\" and \"Kaitlyn Byon\" rows that repeat Kat Smith and Katie Byon; MaxPreps stat sheet). Same school, season and list; Maggie is short for Margaret, and no other player of the school has the last name. Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "san-mateo",
+      "name": "Brian Zamudio",
+      "careerId": "1r712gdpnjb66",
+      "basis": "One player. \"Brian Zamudio\": basketball 26-27 varsity #5 (MaxPreps roster; Hudl profile, class of 2030), a row MaxPreps no longer listed on 2026-12-24. \"Brian Zemudio Angulo\": basketball 26-27 jv #5 grade 9 (MaxPreps JV roster). Same school, season, number and class of 2030; \"Zemudio\" is \"Zamudio\" with one letter wrong, beside a second family name. No other player of the team has either name. Decided 2026-12-24."
+    },
+    {
+      "sport": "soccer",
+      "team": "oakwood",
+      "name": "Oliwia Janus",
+      "careerId": "5v3d4gp2dhs22",
+      "basis": "One player in two sports. \"Oliwia Janas\": volleyball 26-27 varsity #15 grade 11 (MaxPreps roster; the same MaxPreps career has varsity basketball). \"Oliwia Janus\": soccer 26-27 varsity #14 grade 11 (MaxPreps roster). Same school and class, an unusual first name, one letter of the last name apart. Decided 2026-12-24."
+    },
+    {
+      "sport": "soccer",
+      "team": "stevenson",
+      "name": "Aaliyah Broughton- Arzadon",
+      "careerId": "8udck6ns9dn99",
+      "basis": "One player in two sports. \"Aaliyah Boughton-Arzadon\": volleyball 26-27 jv #8 grade 10 (MaxPreps JV roster; Hudl profile). \"Aaliyah Broughton- Arzadon\": soccer 26-27 jv #8 grade 10 (MaxPreps JV roster). Same school, class and number, one letter apart. Decided 2026-12-24."
+    },
+    {
+      "sport": "soccer",
+      "team": "stevenson",
+      "name": "Ysabela Ruis",
+      "careerId": "kffmfuhdps4td",
+      "basis": "One player in two sports. \"Ysabella Rius\" and \"Ysabela Rius\": volleyball 26-27 varsity #16 and jv #11 grade 9 (MaxPreps rosters; Hudl profile). \"Ysabela Ruis\": soccer 26-27 jv #20 grade 9 (MaxPreps JV roster). Same school and class, two letters of the last name turned round. Decided 2026-12-24."
+    },
+    {
+      "sport": "soccer",
+      "team": "kipp-san-jose",
+      "name": "Monica Rivera",
+      "careerId": "cd0o1avu5eibb",
+      "basis": "One player in two sports. \"Monica Rivera\": soccer 26-27 varsity grade 11 (MaxPreps roster), a MaxPreps career that has volleyball jv 24-25 as a freshman. \"Monica Rivera Aristorena\": volleyball 26-27 jv #13 grade 11 (MaxPreps JV roster). Same school, sport of the earlier season and class of 2028; one list leaves out the second family name. Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "st-francis-watsonville",
+      "name": "Lea Padilla",
+      "careerId": "1sv8uqfru36cc",
+      "basis": "One player in two sports. \"Lea Padilla\": volleyball 26-27 varsity grade 11 (MaxPreps roster). \"Lea Rose Padilla\": soccer 26-27 varsity grade 11 (MaxPreps roster, the school's own list); her linked SportsRecruits page is a volleyball page under \"Lea Padilla\", class of 2028. Same school and class. Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "st-francis-watsonville",
+      "name": "Aly Peterson",
+      "careerId": "qkltk8lt4s900",
+      "basis": "One player in two sports. \"Aly Peterson\": volleyball 26-27 varsity grade 11 (MaxPreps roster). \"Alyssandra Peterson\": soccer 26-27 varsity grade 11 (the school's own list, MaxPreps JV roster). Same school and class; Aly is short for Alyssandra, and no other player of either team has the last name. Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "st-francis-watsonville",
+      "name": "Abby Bedolla",
+      "careerId": "ml0ra26q5npue",
+      "basis": "One player in two sports. \"Abby Bedolla\": volleyball 26-27 varsity grade 11 (MaxPreps roster). \"Abigail Bedolla\": soccer 26-27 varsity grade 11 (MaxPreps roster, the school's own list). Same school and class; Abby is short for Abigail, and no other player of either team has the last name. Decided 2026-12-24."
+    },
+    {
+      "sport": "soccer",
+      "team": "westmont",
+      "name": "Natasha Curyea",
+      "careerId": "iersk1vh3pom6",
+      "basis": "One player in two sports. \"Natasha Curvea\": volleyball 26-27 varsity #15 grade 11 (MaxPreps roster). \"Natasha Curyea\": soccer 26-27 varsity grade 11 (this site's list from MaxPreps' 25-26 roster), whose own note has her on Westmont's varsity volleyball team this fall on Hudl. Same school and class, one letter apart. Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "nueva",
+      "name": "Langely Vassallo",
+      "careerId": "pkjfcspof40ff",
+      "basis": "One player. \"Langely Vassallo\": volleyball 25-26 varsity #14 grade 10 (MaxPreps stat sheet). \"Langley Vasallo\": volleyball 26-27 varsity #23 grade 11 (MaxPreps roster); her SportsRecruits page is under \"Langley Vassallo\". Same school, both class of 2028. No other player of the team has either name. Decided 2026-12-24."
+    },
+    {
+      "sport": "soccer",
+      "team": "monterey",
+      "name": "Sofia Desousa",
+      "careerId": "esntvgbh40uvf",
+      "basis": "One player in two sports. \"Sofia Desouza\": volleyball 26-27 jv #15 grade 9 (MaxPreps JV roster). \"Sofia Desousa\": soccer 26-27 jv #50 grade 9 (MaxPreps JV roster). Same school and class, one letter apart, and no other player of either team has the last name. Decided 2026-12-24."
+    },
+    {
+      "sport": "soccer",
+      "team": "monterey",
+      "name": "Leslie Zepeda",
+      "careerId": "c6nr9anf1qqbb",
+      "basis": "One player in two sports. \"Leslie Zepeda Vega\": volleyball 26-27 jv #10 grade 11 (MaxPreps JV roster). \"Leslie Zepeda\": soccer 26-27 jv grade 11 (MaxPreps JV roster). Same school and class; one list leaves out the second family name. Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "salinas",
+      "name": "Guadalupe Mora",
+      "careerId": "6hjg4jdtpa0bb",
+      "basis": "One player in two sports. \"Guadalupe Mora\": volleyball 26-27 jv grade 10 (school's JV list). \"Guadalupe Mora-Sandoval\": soccer 26-27 jv #11 grade 10 (MaxPreps JV roster; the career page behind it gives the last name as \"Mora\"). Same school and class. Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "santa-cruz",
+      "name": "Thomas Bardales Toldeo",
+      "careerId": "ucvu9nmu13vff",
+      "basis": "One player. \"Tomas Bardales\": basketball 26-27 freshman #12 grade 9 (MaxPreps freshman roster). \"Thomas Bardales Toldeo\": basketball 26-27 freshman (school's freshman list). Same school, season and squad; Tomas and Thomas are one name, and one list leaves out the second family name. Decided 2026-12-24."
+    },
+    {
+      "sport": "soccer",
+      "team": "monta-vista",
+      "name": "Tiffany Kwok",
+      "careerId": "qk6s6hphgplee",
+      "basis": "One player in two sports. \"Tiffany Kwok\": volleyball 26-27 jv #14 grade 10 (MaxPreps JV roster, school's JV list), a MaxPreps career that was on the JV soccer roster this season too. \"Tiffany Kwok\": soccer 26-27 jv grade 10 (school's JV list). Same school, season and class. Decided 2026-12-24."
+    },
+    {
+      "sport": "soccer",
+      "team": "los-gatos",
+      "name": "Bella Cain",
+      "careerId": "ao7df2ja59g55",
+      "basis": "One player. \"Bella Cain\": soccer 25-26 varsity grade 10 (all-league list). \"Isabella Cain\": soccer 25-26 varsity #10 grade 10 (MaxPreps stat sheet); 26-27 varsity #10 grade 11 (MaxPreps roster). Same school, season, team and class; Bella is short for Isabella. Decided 2026-12-24."
+    },
+    {
+      "sport": "field-hockey",
+      "team": "salinas",
+      "name": "Mireille Gonzales",
+      "careerId": "hrut1f53qvun7",
+      "basis": "One player. \"Mireille Gonzales\": field-hockey 25-26 varsity #11 grade 11 (MaxPreps stat sheet), whose MaxPreps career page has the last name cut off as \"Gonzales-Mo\". \"Mireille Gonzalez-Morales\": field-hockey 26-27 varsity (MaxPreps roster, the school's own site). Same school and team, an unusual first name. Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "saratoga",
+      "name": "YuenJen Li",
+      "careerId": "9vugk7vr3udbb",
+      "basis": "One player. \"YuenJen Li\": volleyball 25-26 jv grade 10 (all-league list). \"Jen Li\": volleyball 26-27 varsity #6 grade 11 (MaxPreps roster), whose MaxPreps career page has the first name \"Yuenjen\". Same school, both class of 2028. Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "mountain-view",
+      "name": "Aneesh Vasudevan",
+      "careerId": "rvpc1u0feulee",
+      "basis": "One player. \"Aneesh Vasudevan\": basketball 25-26 jv grade 9 (all-league list). \"Aneesh Vasuvaden\": basketball 26-27 varsity #23 grade 10 (MaxPreps roster), whose MaxPreps career is on the 25-26 JV roster as \"Vasudevan\". Same school, both class of 2029. Decided 2026-12-24."
+    },
+    {
+      "sport": "field-hockey",
+      "team": "harvard-westlake",
+      "name": "Alexandra Leibzon",
+      "careerId": "gmtk2ul2nmpl5",
+      "basis": "One player whom MaxPreps' 2026-27 roster lists twice. \"Alexandra Leibzon\": varsity #10 grade 11, no position and no stats. \"Sasha Leibzon\": varsity #10 grade 11, forward, with the stats; her own Hudl profile (https://www.hudl.com/profile/23774075) has her as #10 on the varsity, class of 2028. Sasha is short for Alexandra. Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "macdonald",
+      "name": "Annika Evangelne",
+      "careerId": "nm7t28progjcc",
+      "basis": "One player whom MaxPreps' 2026-27 JV roster lists twice, #16 and grade 11 in both rows. The first spelling is on six JV box scores to Oct 3, the second, \"Annika Evangelista\", on three from Oct 8, none has both, and the second row was made on Oct 8 or 9. Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "lynbrook",
+      "name": "Guan-Sheng Wu",
+      "careerId": "fs6v0p7i8p255",
+      "basis": "One player whom MaxPreps' 2026-27 varsity roster lists twice, both as #24. \"Johanson Wu\" has the grade (10), the height and the box scores; \"Guan-Sheng Wu\" was added on Dec 18, 2026 with none of them. The school's own varsity roster has one Wu, Guan-Sheng, #24 and grade 10 (https://www.lynbrookvikings.com/player/guan-sheng-wu, read 2026-12-24), and its other names match the rest of MaxPreps' list one for one. Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "lynbrook",
+      "name": "Liuen Yu",
+      "careerId": "94ct05a6p3n33",
+      "basis": "One player whom MaxPreps' 2026-27 varsity roster lists twice, both as #32. \"Daniel Yu\" has the grade (12), the height and the box scores; \"Liuen Yu\" was added on Dec 18, 2026 with none of them. The school's own page is headed Liuen Yu at an address that reads liuen-daniel-yu, #32, grade 12, 5'11 (https://www.lynbrookvikings.com/player/liuen-daniel-yu, read 2026-12-24). Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "aptos",
+      "name": "Sienna Fozzati",
+      "careerId": "1rsf2cn3uircc",
+      "basis": "One player who moved from Aptos to Stevenson. \"Sienna Fozzati\": volleyball 25-26 varsity #9 (Aptos). \"Sienna Fozzati\": volleyball 26-27 varsity #10 grade 11 (Stevenson, MaxPreps roster). Her own Hudl profile (https://www.hudl.com/profile/27588543, read 2026-12-24) gives the class of 2028, as Stevenson does, with Aptos' 2025 varsity #9 and Sand City's 17 Gold of 2025 #9, and that team's league roster has one player of the name, #9. No 2026-27 list of Aptos has her. MaxPreps' grade 9 at Aptos (class of 2029) does not fit its own stats for her in Oct 2024. Decided 2026-12-24."
     }
   ],
   "rowSplits": [
@@ -2052,7 +2234,26 @@
       "basis": "MaxPreps files two Leigh rows under career k2kl80co8kck4 (read 2026-11-13): the varsity roster's Adriana Yam (#43, grade 10, row created 2026-08-26, career link .../athletes/adriana-yam/) and the JV roster's Ayva Garcia (#44, grade 10, row created 2026-09-16, career link .../athletes/ayva-garcia/). The two names share nothing, so they are read as two players. The career stays with the varsity row, which was created first; that choice is a convention, not a finding."
     }
   ],
-  "distinct": [],
+  "distinct": [
+    {
+      "sport": "volleyball",
+      "team": "silver-creek",
+      "careerIds": [
+        "o9qoptsqdbgl5",
+        "sfba2d8encvaa"
+      ],
+      "basis": "Two players, #2 and #4 on MaxPreps' 26-27 JV roster (14 rows, one a number), whose first names were typed as two different school numbers; the last name is a common one. Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "silver-creek",
+      "careerIds": [
+        "1q0vvvro3c599",
+        "pllrncl31qqk4"
+      ],
+      "basis": "Two rows, #8 and #13 on MaxPreps' 26-27 JV roster (14 rows, one a number), each with its own career; nothing but the last name says they are one player. Decided 2026-12-24."
+    }
+  ],
   "notSame": [
     {
       "sport": "field-hockey",
@@ -2188,6 +2389,15 @@
         "Seanna Valencia Price"
       ],
       "basis": "Two people. \"Sage Valencia Price\": soccer 26-27 varsity #12 grade 11 (school's varsity list, recruiting profile (ncsa)). \"Seanna Valencia Price\": soccer 26-27 jv (school's JV list). Listed in the same season, classes of 2028 and unknown. No other player of the team has either name. The boosters' page lists both, Sage in its Varsity Team column and Seanna in its JV Team column. Decided 2026-12-23."
+    },
+    {
+      "sport": "basketball",
+      "team": "st-ignatius",
+      "names": [
+        "Ethan Tam",
+        "Ethan Tom"
+      ],
+      "basis": "Two people. The school's site has a bio for each on its Frosh Blue and Frosh Red teams (#5, 5-5 and #5, 5-8), and Hudl has two class of 2030 profiles (33256339, 33140128). Read 2026-12-24."
     }
   ],
   "names": [
@@ -2343,6 +2553,73 @@
       "name": "Roger Torres Guiterrez",
       "official": "Roger Torres Gutierrez",
       "basis": "The school's JV page writes \"Gutierrez\", the usual form of the family name; MaxPreps' \"Guiterrez\" turns two letters round. Decided 2026-12-23."
+    },
+    {
+      "sport": "volleyball",
+      "team": "oakwood",
+      "name": "Serena Nguyen",
+      "official": "Serena Nguyen",
+      "basis": "MaxPreps' newest varsity rows and its stat sheet write \"Nguyen\", the usual form of the family name; the older rows' \"Ngyuen\" turns two letters round. Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "san-mateo",
+      "name": "Brian Zamudio",
+      "official": "Brian Zamudio",
+      "basis": "MaxPreps' varsity roster and his Hudl profile write \"Zamudio\"; the JV roster's \"Zemudio Angulo\" has one letter wrong. Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "monterey",
+      "name": "Sofia Desouza",
+      "official": "Sofia Desouza",
+      "basis": "MaxPreps' 26-27 JV volleyball roster writes \"Desouza\" and her club's league roster \"De Souza\", with a z; only MaxPreps' JV soccer roster has \"Desousa\". The z spelling is also the one her club tie is filed by. Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "mountain-view",
+      "name": "Aneesh Vasuvaden",
+      "official": "Aneesh Vasudevan",
+      "basis": "MaxPreps' 2026-27 roster turns letters round (\"Vasuvaden\"); its own 2025-26 JV roster under the same career (rvpc1u0feulee), his career page, his Hudl profile and SCVAL's 2025-26 all-league list all write \"Vasudevan\". Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "riordan",
+      "name": "Judah Van Ewjik",
+      "official": "Judah Van Ewijk",
+      "basis": "MaxPreps' 2026-27 roster turns two letters round (\"Ewjik\"); its own 2025-26 varsity roster (career tbd849et5ppcc) and his Prep Hoops page write \"Ewijk\". Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "half-moon-bay",
+      "name": "Levi Meighan",
+      "official": "Levi Meighen",
+      "basis": "MaxPreps' 2025-26 and 2026-27 rosters write \"Meighan\"; its 2024-25 varsity roster (career 3ll78tc0qili2) and his own Hudl profile write \"Meighen\". Decided 2026-12-24."
+    },
+    {
+      "sport": "basketball",
+      "team": "sobrato",
+      "name": "Obadiah Gonzalez",
+      "official": "Obadiah Gonzales",
+      "basis": "MaxPreps' 2026-27 JV roster writes \"Gonzalez\"; its 2025-26 freshman roster (career bl1mppqgpm7sc) and his own Hudl profile write \"Gonzales\". Decided 2026-12-24."
+    },
+    {
+      "sport": "volleyball",
+      "team": "silver-creek",
+      "name": "Heng",
+      "official": "Skyla Heng",
+      "basis": "MaxPreps' 2026-27 JV roster has the last name alone (#1, grade 11). Her own Hudl profile (https://www.hudl.com/profile/27615797) gives Skyla Heng, Silver Creek High School's JV, #1 and the class of 2028. Decided 2026-12-24."
+    },
+    {
+      "sport": "field-hockey",
+      "team": "harvard-westlake",
+      "name": "Alexandra Leibzon",
+      "parts": {
+        "first": "Alexandra",
+        "last": "Leibzon",
+        "nickname": "Sasha"
+      },
+      "basis": "MaxPreps' 2026-27 roster has both Alexandra and Sasha Leibzon, #10 and grade 11, one player; her own Hudl profile (https://www.hudl.com/profile/23774075) and the row with her stats say Sasha. Decided 2026-12-24."
     }
   ]
 }

@@ -18,7 +18,7 @@ import type { CifssConflictRow, DivisionHealth, LeagueHealth } from '../../../mo
 import type { Snapshot } from '../../../model/snapshot';
 import { applyDateCorrection } from '../../corrections/date-correction';
 import { applyHostCorrection } from '../../corrections/host-correction';
-import { EXCLUSIONS, LEDGER_VIEW } from '../../corrections/ledger';
+import { EXCLUSIONS, LEDGER_VIEW, rejectionOf } from '../../corrections/ledger';
 import { byDateThenId } from '../../games/game-order';
 import { withDuplicateUrls } from '../../games/game-urls';
 import { ccsBracketGames } from '../../postseason/ccs-bracket-games';
@@ -75,12 +75,22 @@ function unfillSettledLevelScore(g: Game): Game {
   };
 }
 
+/** How a stored host note may end: MaxPreps "is the only source" of a host the league's schedule, quoted before it, states too. */
+const ONLY_SOURCE_OF_HOST = 'and MaxPreps is the only source of the two that states home and away.';
+
+/** `g` with its host note ending as src/ingest/official/match.ts ends it; the same object when it does, or has none. */
+function hostNoteOf(g: Game): Game {
+  const note = g.provenance.hostConflict;
+  if (!note?.endsWith(ONLY_SOURCE_OF_HOST)) return g;
+  return { ...g, provenance: { ...g.provenance, hostConflict: `${note.slice(0, -ONLY_SOURCE_OF_HOST.length)}and this site follows MaxPreps.` } };
+}
+
 /** Why the config now drops a stored game (the pipeline's applyExclusions rule: a ghost side first), or null. */
 function exclusionOf(g: Game): { reason: 'ghost-team' | 'excluded-by-config'; note: string } | null {
   for (const id of [g.home.teamId, g.away.teamId]) {
     if (id !== null && id in EXCLUSIONS.ghostTeamIds) return { reason: 'ghost-team', note: EXCLUSIONS.ghostTeamIds[id] };
   }
-  const why = EXCLUSIONS.rejected[g.contestId];
+  const why = rejectionOf(g);
   return why === undefined ? null : { reason: 'excluded-by-config', note: why };
 }
 
@@ -89,7 +99,7 @@ function exclusionOf(g: Game): { reason: 'ghost-team' | 'excluded-by-config'; no
  */
 function recorded(g: Game, cifss: ReadonlyMap<string, CifssConflictRow>, box: BoxEvidence | undefined): Game {
   // The day and host its fixture in the ledger names first, as the pipeline's normalize step does.
-  return finalizeResult(unfillSettledLevelScore(applyHostCorrection(applyDateCorrection(g, LEDGER_VIEW.dates[g.contestId]))), { cifss: cifss.get(g.contestId), box });
+  return finalizeResult(unfillSettledLevelScore(hostNoteOf(applyHostCorrection(applyDateCorrection(g, LEDGER_VIEW.dates[g.contestId])))), { cifss: cifss.get(g.contestId), box });
 }
 
 function cifssRowsOf(raw: Json): Map<string, CifssConflictRow> {
@@ -145,8 +155,8 @@ export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
   const kept = withAddedGames(withDuplicateUrls(v2.games.filter((g) => exclusionOf(g) === null), excluded, LEDGER_VIEW.duplicates), v2.fetchedAt);
   const stored = new Map(v2.games.map((g) => [g.contestId, g]));
   const games = kept.map((g) => recorded(g, cifss, box));
-  // A game the ledger moved to another day takes its place in the file's order.
-  if (games.some((g, i) => g.dateKey !== kept[i].dateKey)) games.sort(byDateThenId);
+  // A game the ledger moved to another day, or to another time of its day, takes its place in the file's order.
+  if (games.some((g, i) => g.dateLocal !== kept[i].dateLocal)) games.sort(byDateThenId);
   const unfilled: Game[] = [];
   games.forEach((g) => {
     const was = stored.get(g.contestId);

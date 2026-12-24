@@ -25,10 +25,12 @@ export async function main(argv: readonly string[]): Promise<number> {
       return 0;
     }
     const { runPipeline } = await import('../../src/ingest/pipeline/run');
-    const { writeOutputs } = await import('../../src/ingest/pipeline/run-files');
+    const { levelGamesBeside, writeOutputs } = await import('../../src/ingest/pipeline/run-files');
     const { claimsPathOf } = await import('../../src/ingest/claims/file');
     const { stepOfficial } = await import('../../src/ingest/pipeline/steps/official-step');
     const { stepSblive } = await import('../../src/ingest/pipeline/steps/sblive-step');
+    const { unusedBrokenLinks } = await import('../../src/domain/links/broken-links');
+    const { getBrokenLinks } = await import('../../src/store/broken-links');
     const { args: resolved, ctx } = prepareRun(args);
     const result = await runPipeline(ctx, { official: stepOfficial, sblive: stepSblive });
     if (result === null) return 0; // out of season: nothing fetched, nothing written
@@ -39,6 +41,11 @@ export async function main(argv: readonly string[]): Promise<number> {
     const metaPath = writeOutputs(resolved.out, result);
     const rel = (p: string) => p.replace(`${process.cwd()}/`, '');
     ctx.log(`wrote ${rel(resolved.out)}, ${rel(metaPath)} and ${rel(claimsPathOf(resolved.out))}`);
+    // The entries of data/broken-links.json a person can take out; the JV and freshman games are those of their last refresh.
+    const levels = levelGamesBeside(resolved.out);
+    if (levels) {
+      for (const entry of unusedBrokenLinks([...result.snapshot.games, ...levels], getBrokenLinks())) ctx.log(`  broken link no longer needed: ${entry}`);
+    }
     return 0;
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);

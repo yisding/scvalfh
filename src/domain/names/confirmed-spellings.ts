@@ -404,4 +404,35 @@ export const NAME_SPELLINGS: readonly {
     ],
     basis: "Ana Faivailo (Seaside volleyball): the coach typed the whole name as the first name over a row MaxPreps' stat entry had made for the number, whose last name stayed 'Player #13'; the player's own Hudl profile (hudl.com/profile/29102994, class of 2029, Seaside) is titled 'Ana Faivailo'. Found by the 2026-12-22 read of every roster; keyed to the whole name, so no one else is respelled.",
   },
+  {
+    maxpreps: "Constance Wendt-Fahey Wendt-Fahey",
+    spelled: "Constance Wendt-Fahey",
+    wholeName: true,
+    parts: [['Constance Wendt-Fahey', 'Constance']],
+    basis: "Constance Wendt-Fahey (Absolute Volleyball Club, TM2Sign's roster, not MaxPreps'): the club typed the last name in the first-name field too. Read on the live roster 2026-12-24; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "‘Amelia Leha’uli",
+    spelled: "Amelia Leha’uli",
+    wholeName: true,
+    basis: "Amelia Leha’uli (SF Elite Volleyball Club, TM2Sign's roster, not MaxPreps'): a stray opening quote mark before the first name; Archbishop Riordan's 2025-26 lists write it without one. Read on the live roster 2026-12-24; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Adrian Seaborn",
+    spelled: "Adrian Seabron",
+    wholeName: true,
+    basis: "p8eb5d8fd03 (Santa Clara basketball): MaxPreps' roster has two letters of the last name the wrong way round; the school's own player page (schsathletics.com) and the Hudl profile (hudl.com/profile/33172298, on the school's team) both write it as here. Read 2026-12-24; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Antione Lewis",
+    spelled: "Antoine Lewis",
+    wholeName: true,
+    basis: "pe78a4c74e6 (Salinas basketball, JV): MaxPreps' JV roster has two letters of the first name the wrong way round; the school's own player page (salinascowboys.com) and the NCSA page both write it as here. Read 2026-12-24; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Jhaylen Richards",
+    spelled: "Jhaylen Richard",
+    wholeName: true,
+    basis: "p3b4c51bc7d (MacDonald basketball): MaxPreps' basketball roster adds an s to the last name; the school's own list (macdonald.homecampus.com), the Hudl profile (hudl.com/profile/22611193) and MaxPreps' own football roster write it without one. Read 2026-12-24; keyed to the whole name, so no one else is respelled.",
+  },
 ];

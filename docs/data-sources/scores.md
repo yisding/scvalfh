@@ -157,8 +157,10 @@ lazily, one request per game, never in the scheduled run).
   `contest.location`.
 - **Duplicates named by hand** (`PRIOR_EXCLUDED_CONTEST_IDS` in `src/ingest/sources/maxpreps/prior-season.ts`, counted
   under `excluded.excludedByConfig`): a row is listed only when another source shows it repeats a game
-  the feeds already carry. One so far, checked 2026-10-07: at Helix's one-day tournament on Sat
-  2025-10-18, Patrick Henry played Helix twice. Patrick Henry's own 2025-26 schedule
+  the feeds already carry, or when the two MaxPreps rows are the same one twice. Two so far, each counted in its own
+  sport's file. Girls volleyball's `817ec1d2` (Mount Madonna 2-1 Priory, Sat 2025-09-27, 11:30 AM) was created three
+  seconds after `4ffee3a0`, with the same start and the same three set scores. Field hockey's, checked 2026-10-07: at
+  Helix's one-day tournament on Sat 2025-10-18, Patrick Henry played Helix twice. Patrick Henry's own 2025-26 schedule
   (`phpatriots.net/varsity/field-hockey/schedule-results`) lists 11:20 AM, L 0-3, and 4:10 PM, L 0-1,
   plus a home game against Mission Bay on Oct 17. MaxPreps holds both as `1bd0e53f` (3-0, entered with
   the 4:10 time) and `bb3d5c20` (1-0), each with a different save count for Patrick Henry's keeper (9
@@ -167,6 +169,9 @@ lazily, one request per game, never in the scheduled run).
   duplicate. Fountain Valley's and El Capitan's games at the same event exist only as such Oct 17 rows,
   so they are kept under that date. No newspaper or tournament page reported any of these scores, and
   si.com repeats MaxPreps.
+- **Level finals in a sport without ties** (`Sport.scoring.allowsTies` false: basketball and volleyball) are left out and
+  counted under `excluded.unscored`: a volleyball match stored 1-1 had its score entered before the end, so it says who
+  won no more than a blank one does. One so far, in volleyball's file.
 - **Results MaxPreps lacks** (soccer and basketball, read 2026-12-24): `data/soccer/official/aaa-results-2025-26.json`
   holds 16 AAA girls soccer games of 2025-26 from cifsf.org and `data/basketball/official/aaa-results-2025-26.json` 2
   boys basketball games, which `scripts/season/lib/prior-season-official.ts` adds under `cifsf-<row id>`, unless MaxPreps
@@ -719,14 +724,15 @@ physical tickets will be sold at playoff venues" (CCS Athletics News, `https://c
 2026-04-29; `https://cifccs.org/Playoffs/fall_playoff_brackets_-_info`) is known from search snippets only: both
 pages returned a CloudFront 403 to the research sandbox on 2026-10-29, so the site prints no "GoFan only"
 sentence (plan item final-13, skipped until a person reads the page). A game's own GoFan link (MaxPreps
-`goFanUrl`) is still its Tickets chip. GoFan's robots.txt is `Disallow: /`, so it is linked, never read. Its
+`goFanUrl`) is still its Tickets chip. GoFan's robots.txt is `Disallow: /`, so it is linked, and no refresh or
+script reads it; the events its ticket links open were read once, on 2026-12-24 (§1.19). Its
 public JSON (`https://api.gofan.co/v2/events/search?schoolId=<id>`; MCAL `CA23031`, Tamalpais `CA68035`; no MCAL
 field hockey final was listed at 2026-10-29T21:48Z) is recorded here and not polled.
 
 **Streams**: the NFHS Network's association pages `https://www.nfhsnetwork.com/associations/cifccs/field-hockey`
 and `https://www.nfhsnetwork.com/associations/cifsds/field-hockey` (read 2026-10-29; section-hosted games stream
 under the association slug, as the 2025 CCS final did) are recorded as link targets, not read. A game's own
-`nfhsStreamUrl` is what the site prints.
+`nfhsStreamUrl` is what the site prints, unless §1.19's file says it does not open the game.
 
 **Access from the research sandbox on 2026-10-29**: cifccs.org, cifns.org and cifsds.org returned CloudFront
 403s; MaxPreps' web pages answered once and then 403 (its WAF; the API was unaffected); fieldhockeyumpires.org's
@@ -900,7 +906,8 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
   final of two registry schools with no MaxPreps JV contest of the pair within ±14 days becomes a
   `sblive:<id>` game (rule `absent-fixture`, host from si.com's `isHome`). Never used: a game two JV
   pages list with different scores, a row against a school outside the registry, two rows equally
-  near one game. On 2026-10-05: 7 filled, 12 added (8 involve PCAL schools), 3 differ.
+  near one game, a row `JV_CORRECTIONS.excludedSbliveGameIds` names, and a basketball score where neither side has more
+  than two points (si.com's Burton 0, Lowell 2 of Dec 7, 2026: it says only who won). On 2026-10-05: 7 filled, 12 added (8 involve PCAL schools), 3 differ.
 - **Audit of 2026-11-03: what the merge left out, and why.**
   - si.com rows unused: Edison v Harvard-Westlake twice on Sep 3 (1-0 and 4-0; `ambiguous`) and Edison v
     Fountain Valley on Sep 11, Oct 1 and Oct 15 (`maxpreps-pair-nearby`) are Edison-entered copies of
@@ -910,14 +917,21 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
     date of the Sep 16 game MaxPreps has (same score). All correctly unused.
   - `opponent-not-registry`: Marin Academy (no si.com path then; with it, the live read of 2026-11-03
     resolves all four finals on both pages, and they agree with MaxPreps) and York (below).
-  - Uncounted (`no-varsity-counterpart`, 20): same-division games with no varsity game within ±3 days,
-    mostly early-season or extra JV-only games (Edison v Newport Harbor Sep 24 and Oct 6, both
-    "Non League" on si.com), and a few that may be a league fixture's JV leg played on another day (Los
-    Gatos at Lynbrook Oct 26, Homestead at Los Altos Oct 26, Harvard-Westlake at Glendora Oct 19). No
-    source says which, so they stay uncounted.
+  - Uncounted (`no-varsity-counterpart`, 13 on 2026-12-24): same-division games no varsity game within ±3 days goes
+    with, mostly early-season or extra JV-only games (Edison v Newport Harbor Sep 24 and Oct 6, both
+    "Non League" on si.com). Homestead at Los Altos Oct 26 (0-0) is a third meeting: the pair's two league games
+    both count, Homestead's weekly update having the Oct 7 one as played.
+  - Named league games (`leagueGames`): a JV game played days from its varsity game counts where a source shows the
+    league date it was made for. MaxPreps gives each JV row's creation time, and its rows were first made in date
+    order: Harvard-Westlake at Glendora Oct 19 was made for Oct 8, Los Gatos at Lynbrook Oct 26 for Oct 15, and Archie
+    Williams at San Francisco University Oct 20 for Oct 16; Chaparral at Temecula Valley Oct 26 replaced the row of
+    Oct 5. Monterey at Salinas Oct 9 is on PCAL's schedule; the varsities moved theirs to Oct 13.
   - MaxPreps rows naming the wrong school, a reschedule's leftover row, and a stale Palomar row: left out
     or corrected in `src/domain/levels/jv-corrections.ts` (each entry names its evidence). Every correction is by
     contest id and reported unused once MaxPreps changes the row.
+  - MaxPreps rows with the two schools' sides the wrong way round (read 2026-12-24): 169 JV games and 1 freshman one, by
+    the game's NFHS channel, the league's schedule or the school's ticket page ([The host](../jv-and-freshman.md#jv-standings),
+    `src/domain/levels/level-host-fixes.ts`).
   - **York** (MaxPreps e9a91bc8, si.com JV 456850 "York Falcons Junior Varsity", Monterey, linking
     varsity 456851). PCAL's schedule PDF, Note 1: "Santa Catalina is Varsity only. York is JV only. They
     are paired together in this schedule as CAT/YOR. The V contest will take priority in event of time
@@ -939,11 +953,19 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
     Santa Catalina's eight JV games as York's until 2026-12-13; those addresses redirect (`src/store/redirects/jv-games.ts`).
     Rosters read that day: neither school has a JV roster on MaxPreps in any sport; York's soccer and
     volleyball varsity rosters are empty there (basketball lists 11), Santa Catalina's soccer roster lists 20.
-  - **Cancelled Salinas games.** Salinas' si.com JV page marks six league games "Cancelled" (each game
+  - **Cancelled PCAL games.** Salinas' si.com JV page marks six league games "Cancelled" (each game
     page read 2026-11-03: Stevenson Sep 11 and Oct 12, Greenfield Sep 18 and Oct 16, Carmel Oct 21,
-    Hollister Oct 27); MaxPreps still lists them, unscored. They are left out, as a deleted MaxPreps row
+    Hollister Oct 27), and Monterey's one, Carmel at Monterey Oct 19 (read 2026-12-24); MaxPreps still lists them,
+    unscored. They are left out, as a deleted MaxPreps row
     is. The JV si.com parser keeps scored finals only, so it does not read "Cancelled"; other schools'
     cancellations were not swept.
+  - **Saratoga has no JV team** (varsity only): MaxPreps keeps two unscored JV rows against it (Lynbrook Sep 17, Palo
+    Alto Sep 22) and si.com a 3-0 win at Mitty Sep 10 that is St. Ignatius', on its own JV schedule. All three are left
+    out.
+  - **Saint Francis' freshman games.** Saint Francis' own JV schedule (`sfhsathletics.com`, schedule 1182, read
+    2026-12-24) reads 14-0 and lists none of six MaxPreps JV rows, which its freshman team played: Homestead Aug 31,
+    Lynbrook Sep 17 and Oct 7, University Prep Sep 25, Monta Vista Sep 29, Palo Alto Oct 13. The University Prep row is
+    left out; the other five stay in the opponents' JV games, against a "Non-JV team".
 - **School athletics sites** (`src/domain/levels/jv-school-sites.ts`, transcribed 2026-11-03). A sweep of school,
   league and press sites for every past JV league game with no score found two that publish JV results:
   `sfhsathletics.com/sports/jv-field-hockey/schedule` (Saint Francis, Sidearm; also a text export at
@@ -962,8 +984,8 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
   Leigh on Sep 15 and at Los Altos on Oct 7, both "Played" with no score: rows with `score: null`, listed as
   past games with no score and never used to fill or contradict one. Its "vs"/"@" on a JV result line is not
   reliable (the Oct 14 game at St. Ignatius reads "vs"), so each row's host and start are the issue's own
-  schedule for that week. Left out: Aug 31 against "Saint Francis (Freshman)" (2-0; MaxPreps has a 1-0 against
-  Saint Francis' JV), and results with no score (the Sep 21 loss to St. Ignatius, the Sep 25 win over Monta
+  schedule for that week. Left out: Aug 31 against "Saint Francis (Freshman)" (2-0; MaxPreps has a 1-0, filed
+  against Saint Francis' JV and corrected, above), and results with no score (the Sep 21 loss to St. Ignatius, the Sep 25 win over Monta
   Vista). Its 2-1 JV loss to Cupertino on Fri Sep 11 moves MaxPreps' Sep 9 row there
   (`src/domain/levels/jv-corrections.ts` dateMoves).
   Fremont's athletics site (`fremonthsathletics.org/field-hockey#fhschedule`, given by the owner on 2026-11-15)
@@ -1030,7 +1052,8 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
   Mission Hills, Harvard-Westlake; 120 box scores), 4 of 123 soccer schools, 5 of 133 basketball and 8 of 60
   volleyball; every game a table listed was a MaxPreps JV contest in the JV file. `pnpm fetch-jv` reads them
   (`src/ingest/team-files/box-scores.ts`, the varsity reader) into `teams[].boxScores` of the JV file; the JV game pages show
-  them. The season rollup (`team-season-player-stats`) also answers for the JV and is not read.
+  them, with the box scores entered under the wrong game corrected as the varsity's are (`src/domain/corrections/box-scores.ts`).
+  The season rollup (`team-season-player-stats`) also answers for the JV and is not read.
 - **Cost:** 102 MaxPreps JSON calls through the MaxPreps client's gate and up to 102 si.com pages one at
   a time, 1 s apart (§1.2's client options); the 102 pages take at least 101 seconds of that spacing alone
   (about a minute in all when it was 49 calls and 48 pages). A failure is scoped to the school and the
@@ -1043,7 +1066,7 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
 
 - **JV standings** (`src/domain/levels/jv-standings.ts`, computed at build time from the file and the snapshot).
   A JV game takes its varsity counterpart's classification: the varsity game of the same pair within
-  ±3 days, nearest (two equally near decide nothing), counts it for its division when the varsity game
+  ±3 days, nearest (two equally near decide nothing; a varsity game goes with its nearest JV game only), counts it for its division when the varsity game
   counts (`countsFor`), makes it non-league when the varsity game is, and leaves it uncounted when the
   varsity game is a postseason game; failing that, an official fixture no varsity contest matched
   (`snapshot.officialFixtures`), same pair, ±3 days, counts it. A pair from different divisions or
@@ -1074,7 +1097,7 @@ noted, not read, until their 2027 season.
   (`/soccer/girls/freshman/winter/`, `/basketball/freshman/`), as `jv/` is for the JV (`maxprepsLevelTeamUrl`).
 - Placeholders: "Non Freshman Opponent" `505c1a99-e49f-4daa-8ec8-355baf311697` (a side MaxPreps does not name; the
   game is listed, `src/domain/games/cross-level.ts`); "Freshman Opponent" `b51244ab-a965-47e5-addb-4f44f26c49ed` (an opponent not
-  set; the game is not listed, `src/store/levels/freshman.ts`).
+  set; the game is not listed, `UNSET_OPPONENT_IDS` in `src/domain/levels/level-rows.ts`).
 - 2026-11-25: 42 soccer games for 20 of 123 schools, one final (St. Ignatius 10-0 against "Non Freshman Opponent",
   Nov 19); 453 basketball games for 75 of 133 schools, seven finals. Woodside's JV feed has Terra Nova at Woodside on
   Dec 8 with the venue "Freshman Team", and the freshman feeds list the same pair that day as a freshman game: both are
@@ -1109,6 +1132,44 @@ Girls Soccer rules page (`valleyal.org/content/8308/Girls-Soccer`), cited in `sr
 Budget: two requests a run (one a level), twice a day in season, with the site's polite User-Agent. A page that cannot
 be read keeps the previous snapshot (the league freezes and, with one league, the run aborts); a page whose heading or
 level is not the configured one is never read as it.
+
+### 1.19 GAME LINKS — streams and tickets that do not open their game
+
+A game's stream (NFHS Network) and tickets (GoFan) are the addresses MaxPreps gives (`nfhsStreamUrl`, `goFanUrl`), and
+some open no game or another one: a school deletes and re-enters an event, or files one event under two games.
+`data/broken-links.json`, one file for every build, lists them by sport. Each entry carries the day its page was read:
+
+| List | Holds | What the site does |
+|---|---|---|
+| `dead` | event ids whose page is gone, streams and tickets apart | no game shows the link |
+| `otherGame` | a contest, an event, and what the event's page is | that contest does not show the link; the event's own game does |
+| `replacements` | a contest and its own event's address | shown where the contest has no working link of that kind |
+
+The rule (`src/domain/links/broken-links.ts`) runs where each level's games are read (`src/store/season/snapshot.ts`,
+`src/store/levels/jv.ts`, `src/store/levels/freshman.ts`), so every page takes a game's links after it, and the stored
+files keep what MaxPreps said. It goes by the event's id, so a new address from MaxPreps shows on the next refresh with
+nothing to edit. `pnpm fetch-data` logs each entry no stored game needs any more (`broken link no longer needed: …`), and
+a person takes it out.
+
+**What counts as what.** An event of another opponent, of another day with another opponent, or at another school for
+another game is another game's. A tournament's own ticket on a game of that day is right. An event of the same two
+schools on another day is the right event: the game's date is the question, not its link. A GoFan title can name the
+wrong school (Carlmont's 7118658 says "Mills" and its record names Woodside), so the opponent in the event's own record
+decides. A replacement must name both schools and the day; a past game takes only a stream its school's channel lists.
+
+**As read on 2026-12-24**, at the site owner's request and by Claude Code, not by a script here, every stream and ticket
+link of the site's varsity, JV and freshman games was opened: 252 streams and 63 tickets were dead, 30 links (26 tickets, 4 streams) opened another game, and four games got their own
+event back.
+
+**How to check them again.** A person opens the address:
+
+- A stream works when `https://www.nfhsnetwork.com/events/<school>/<event>` stays on that address and names the game. It is
+  dead when it redirects to `/schools/<school>`, or answers 403 with "Looks like this page is taking a timeout" while
+  another event of the same school opens. The game's own event, if there is one, is on the school's page
+  (`/schools/<school>/<Sport>`, "View all" for the upcoming and the on-demand lists).
+- A ticket link works when `https://gofan.co/event/<number>` names an event. GoFan's generic page means the event was deleted or
+  archived. The school's own GoFan page lists what it sells now.
+- GoFan disallows every crawler (legal.md), so no script or refresh may read it.
 
 ### 1.6 Rejected sources (one line each)
 

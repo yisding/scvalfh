@@ -17,7 +17,7 @@ import type { LeagueId } from '../../../model/ids';
 import type { Team } from '../../../model/team';
 import { getHeadToHead } from '../../../store/season/head-to-head';
 import { getStandingFor } from '../../../store/season/standings';
-import { gameAddress } from '../../../store/season/venue';
+import { gameAddress, offCampusPlace } from '../../../store/season/venue';
 import { describeGame } from '../../shared/games/describe-game';
 import { tiebreakRuleOf } from '../../shared/games/how-decided';
 import { mapsSearchHref } from '../../words/maps-search-href';
@@ -62,7 +62,7 @@ export type NextCard =
   | (NextOpponent & {
       kind: 'game';
       game: Game;
-      /** Venue name, 'Neutral site' or '<City>, CA' — or null when we cannot say honestly. */
+      /** Venue name, where an off-campus game is, 'Neutral site' or '<City>, CA' — or null when we cannot say honestly. */
       place: string | null;
       earlier: EarlierMeeting | null;
       /** Directions, NFHS stream, Tickets, MaxPreps game (box score once final): only links that exist. */
@@ -193,15 +193,18 @@ export function earlierMeeting(
 
 /**
  * Where the next game is, in words, or nothing. A published venue name wins. Without one we only
- * say what we know: a neutral site is 'Neutral site'; an away game at a registry school is played
- * at that school, so its city ('Santa Clara, CA') is honest. When the official schedule names the
- * other school as host (`hostConflict`) the sources disagree on WHERE, so we print nothing rather
- * than pick one; a home game needs no line, and a host outside the registry has no city here.
+ * say what we know: a neutral site is 'Neutral site'; a game its host plays off campus is at the school
+ * or the place src/store/season/venue.ts `offCampusPlace` names, home and away alike; any other away game at a
+ * registry school is played at that school, so its city ('Santa Clara, CA') is honest. When the official
+ * schedule names the other school as host (`hostConflict`) the sources disagree on WHERE, so we print nothing
+ * rather than pick one; a home game needs no line, and a host outside the registry has no city here.
  */
 function placeLine(game: Game, team: Team): string | null {
   if (game.venue.name) return game.venue.name;
   if (game.provenance.hostConflict) return null;
   if (game.site === 'neutral') return 'Neutral site';
+  const elsewhere = offCampusPlace(game);
+  if (elsewhere) return elsewhere.school?.name ?? elsewhere.place;
   const mineIsHome = game.home.slug === team.slug;
   if (mineIsHome) return null;
   const host = game.home.slug ? getTeamBySlug(game.home.slug) : undefined;
@@ -211,7 +214,7 @@ function placeLine(game: Game, team: Team): string | null {
 /** The NEXT card's external pills (named apart from describe-game's private `chipsFor`). */
 function nextChips(game: Game): NextChip[] {
   const chips: NextChip[] = [];
-  // src/store/season/venue.ts: the game's own address, else the final's fixed site or the venue's or host's school.
+  // src/store/season/venue.ts: the game's own address, else the final's fixed site or the school the game is at.
   const address = gameAddress(game)?.address;
   if (address) chips.push({ href: mapsSearchHref(address), label: 'Directions' });
   // Named for what is behind them: 'Stream' and 'MaxPreps' did not say which stream or which page.

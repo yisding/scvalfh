@@ -1,13 +1,14 @@
 /** Basketball's stat tables on the team page (`Sport.stats.model` 'basketball'), most points first. */
 
-import { shootingPercent } from '../../../../domain/players/stat-rates';
+import { FIELD_GOALS, FREE_THROWS, THREE_POINTERS, overAttemptedGames, shootingPercent, type Attempted } from '../../../../domain/players/stat-rates';
 import { byTotals, perAppearance, totalOf, type LineColumn, type LineModel } from './line-tables';
 
 const rate = (key: string) => perAppearance(key, 'gamesPlayed');
 
-const pct = (made: string, attempts: string): Pick<LineColumn, 'needs' | 'value' | 'derived'> => ({
-  needs: [made, attempts],
-  value: (f) => shootingPercent(f[made], f[attempts]),
+const pct = (of: Attempted): Pick<LineColumn, 'needs' | 'value' | 'over' | 'derived'> => ({
+  needs: [...of.made, of.attempts],
+  value: (f) => shootingPercent(f[of.made[0]], f[of.attempts]),
+  over: (p, team) => overAttemptedGames(p, team, of),
   derived: true,
 });
 
@@ -26,9 +27,9 @@ export const BASKETBALL_LINE: LineModel = {
     {
       id: 'shooting', kicker: 'Shooting', captionWords: 'shooting percentages',
       columns: [
-        { key: 'fieldGoalPercent', label: 'FG%', title: 'Field goal percentage', ...pct('fieldGoalsMade', 'fieldGoalAttempts') },
-        { key: 'threePointPercent', label: '3P%', title: 'Three-point percentage', ...pct('threePointsMade', 'threePointAttempts') },
-        { key: 'freeThrowPercent', label: 'FT%', title: 'Free throw percentage', ...pct('freeThrowsMade', 'freeThrowAttempts') },
+        { key: 'fieldGoalPercent', label: 'FG%', title: 'Field goal percentage', ...pct(FIELD_GOALS) },
+        { key: 'threePointPercent', label: '3P%', title: 'Three-point percentage', ...pct(THREE_POINTERS) },
+        { key: 'freeThrowPercent', label: 'FT%', title: 'Free throw percentage', ...pct(FREE_THROWS) },
         { key: 'freeThrowsMade', label: 'FTM', title: 'Free throws made', ...totalOf('freeThrowsMade') },
       ],
     },

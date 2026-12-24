@@ -92,9 +92,13 @@ export function scheduledPerText(league: LeagueConfig, official: DivisionConfig[
   const subject = standaloneName(league.id);
   // A build read from the league's own site (the VAL): its schedule page is every game this site has.
   if (!HAS_MAXPREPS) return `League games are every game on ${subject}’s own schedule page`;
-  // A league whose own schedule exists but is not transcribed here (soccer's WCAL and WBAL).
+  // A league whose own schedule exists but is not transcribed here (soccer's WCAL and WBAL), and the games its config
+  // counts or leaves out by name.
   if (official.scheduleUrl !== undefined) {
-    return `League games are every game between two division members on MaxPreps’ schedules inside league play (${subject}’s own schedule is not copied here)`;
+    const { leagueGameOverrides, nonLeagueGames } = league.rules;
+    const moved = leagueGameOverrides.length ? ', or moved out of it by the schools' : '';
+    const extra = nonLeagueGames ? ', except a meeting the league’s schedule does not have' : '';
+    return `League games are every game between two division members on MaxPreps’ schedules inside league play${moved}${extra} (${subject}’s own schedule is not copied here)`;
   }
   return league.rules.classification === 'membership'
     ? `League games are every game between two division members on MaxPreps’ schedules (${subject} publishes no schedule)`

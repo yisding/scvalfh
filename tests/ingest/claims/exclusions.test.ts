@@ -6,6 +6,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import { NON_VARSITY_OPPONENT_ID } from '../../../src/domain/games/cross-level';
+import type { Game } from '../../../src/model/game';
 import { normalizeGames } from '../../../src/ingest/sources/maxpreps/games';
 import { applyExclusions, type Exclusions } from '../../../src/ingest/claims/exclusions';
 import { ScheduleResponseSchema, type ScheduleRow } from '../../../src/ingest/sources/maxpreps/payload';
@@ -90,5 +92,17 @@ describe('applyExclusions (DATA-SOURCES §5.4)', () => {
       [GHOST_CONTEST, 'excluded-by-config'],
     ]);
     expect(corpus.games.length).toBe(before);
+  });
+
+  it('drops a stand-in while MaxPreps names no team for a side, and keeps it as the game once it does', () => {
+    const [slot, other] = corpus.games.filter((g) => !(g.contestId in CORPUS_EXCLUSIONS.rejected));
+    const ex: Exclusions = { ghostTeamIds: {}, rejected: {}, standIns: { [slot.contestId]: 'a slot MaxPreps has no opponent for' } };
+    const unnamed: Game = { ...slot, away: { ...slot.away, teamId: NON_VARSITY_OPPONENT_ID, slug: null, name: 'Non Varsity Opponent' } };
+    expect(applyExclusions([unnamed, other], ex)).toMatchObject({
+      games: [other],
+      dropped: [{ contestId: slot.contestId, reason: 'excluded-by-config', note: 'a slot MaxPreps has no opponent for' }],
+      unused: [],
+    });
+    expect(applyExclusions([slot, other], ex)).toEqual({ games: [slot, other], dropped: [], unused: [slot.contestId] });
   });
 });

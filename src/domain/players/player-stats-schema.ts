@@ -107,8 +107,8 @@ export const BoxScoreLineSchema = z.object({
 /**
  * One game's box score for the team, as the coach entered it on MaxPreps
  * (`team-contest-player-stats/v1`, the season rollup's shape for a single game): what the game page
- * shows. Read only for a final in the snapshot whose row in the team's per-game table has a count
- * above zero.
+ * shows. Read only for a final in the snapshot, or a contest the corrections ledger rejects, whose row in the team's
+ * per-game table has a count above zero.
  */
 export const BoxScoreSchema = z
   .object({
@@ -120,6 +120,11 @@ export const BoxScoreSchema = z
      * row's digest has changed, so a run makes one call per changed game, not one per game.
      */
     rowKey: z.string().min(1),
+    /**
+     * The version of the box-score reader it was read with (src/ingest/sources/maxpreps/box-score.ts
+     * BOX_SCORE_READER), absent for the first: one read by an older version is read again though its row is the same.
+     */
+    reader: z.number().int().min(2).optional(),
     tracked: z.object({ field: z.array(fieldKey), goalkeeping: z.array(goalieKey) }),
     players: z.array(BoxScoreLineSchema).min(1),
     warnings: z.array(z.string()),
@@ -251,10 +256,17 @@ export const PlayerStatsFileSchema = PlayerStatsPartialSchema.refine(
 );
 
 export type GameTotal = z.infer<typeof GameTotalSchema>;
-export type BoxScore = z.infer<typeof BoxScoreSchema>;
+export type BoxScore = z.infer<typeof BoxScoreSchema> & {
+  /**
+   * The stats whose counts in this game the season's lines leave out, being another game's
+   * (src/domain/players/box-score-fixes.ts): a rate of one is over a game fewer. Set as the site loads the file, which
+   * never holds it.
+   */
+  uncounted?: readonly string[];
+};
 export type BoxScoreLine = z.infer<typeof BoxScoreLineSchema>;
 export type PlayerStatLine = z.infer<typeof PlayerStatLineSchema>;
-export type TeamPlayerStats = z.infer<typeof TeamPlayerStatsSchema>;
+export type TeamPlayerStats = Omit<z.infer<typeof TeamPlayerStatsSchema>, 'games'> & { games?: BoxScore[] };
 export type PlayerStatsCounts = z.infer<typeof PlayerStatsCountsSchema>;
 export type PlayerStatsFile = z.infer<typeof PlayerStatsFileSchema>;
 

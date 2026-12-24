@@ -24,10 +24,14 @@ const maxOf = (dates: readonly string[]): string | null =>
 const minOf = (dates: readonly string[]): string | null =>
   dates.length === 0 ? null : dates.reduce((a, b) => (b < a ? b : a));
 
-/** The season window, computed from the games and never hardcoded. */
+/** The games that have a day. MaxPreps stores a row whose date is not set at a stand-in one, Jan 1, 1900. */
+const dated = (games: readonly Game[]): Game[] => games.filter((g) => !g.isDateTba);
+
+/** The season window, computed from the games that have a day and never hardcoded. */
 export function seasonWindowOf(games: readonly Game[]): SeasonWindow {
-  const dates = games.map((g) => g.dateLocal).sort();
-  const leagueDates = games.filter((g) => g.isLeague).map((g) => g.dateLocal).sort();
+  const withDay = dated(games);
+  const dates = withDay.map((g) => g.dateLocal).sort();
+  const leagueDates = withDay.filter((g) => g.isLeague).map((g) => g.dateLocal).sort();
   return {
     firstGame: dates[0] ?? null,
     lastGame: dates[dates.length - 1] ?? null,
@@ -38,13 +42,13 @@ export function seasonWindowOf(games: readonly Game[]): SeasonWindow {
 /**
  * One league's window: over games with at least one registry side in the league AND
  * `postseason === null` (crossover, play-in, MCAL tournament, EAL Super Regional, San Diego Section playoff
- * and CCS games never extend it).
+ * and CCS games never extend it) that has a day.
  * `lastLeagueGame` = max dateLocal where `countsFor` is one of the league's divisions, any status.
  */
 export function leagueWindowOf(games: readonly Game[], leagueId: LeagueId): SeasonWindow {
   const league = LEAGUES.find((l) => l.id === leagueId);
   const divisions = new Set<string>(league ? league.divisions.map((d) => d.id) : []);
-  const inScope = games.filter(
+  const inScope = dated(games).filter(
     (g) => g.postseason === null
       && (leagueOfSide(g.home) === leagueId || leagueOfSide(g.away) === leagueId),
   );

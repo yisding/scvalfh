@@ -35,9 +35,9 @@ const jvSideAction = (slug: string) => ({ href: teamSectionHref(JV, slug), label
  * "Game stats": each JV side's box score, as its coach entered it on MaxPreps (JvTeam.boxScores in the JV file), drawn
  * by the varsity page's own section (src/site/features/game/GameStats.tsx) over the JV lookup. Nothing when neither
  * side has a table, and nothing on a game whose MaxPreps score was its varsity game's and is withheld
- * (src/domain/levels/jv-copied-scores.ts): its entries may be the varsity game's too.
+ * (src/domain/levels/jv-copied-scores.ts): its entries may be the varsity game's too (`statsWithheld`).
  */
 export function JvGameStats({ model, className }: { model: JvGameModel; className?: string }) {
-  if (model.scoreWithheld) return null;
+  if (model.statsWithheld) return null;
   return <GameStats model={model} className={className} lookup={getJvGameStatsEntry} sideAction={jvSideAction} />;
 }
