@@ -53,6 +53,11 @@ describe('the ledger: one fixture per game', () => {
       expect(LEDGER_VIEW.byContest.has(id), id).toBe(false);
     }
     expect(Object.keys(LEDGER_VIEW.rejected).sort()).toEqual([...duplicates, ...Object.keys(LEDGER.rejected)].sort());
+    // Each second row leads to the contest its fixture keeps.
+    expect(Object.keys(LEDGER_VIEW.duplicates).sort()).toEqual(duplicates.sort());
+    for (const [id, kept] of Object.entries(LEDGER_VIEW.duplicates)) {
+      expect(Object.keys(LEDGER_VIEW.byContest.get(kept)!.sources.maxprepsDuplicates!), id).toContain(id);
+    }
   });
 
   it('reads as the slices the pipeline’s steps work on', () => {

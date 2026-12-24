@@ -16,6 +16,7 @@ import {
   isGameUrlSegment,
   isLegacyGameParam,
   needsGameUrls,
+  withDuplicateUrls,
   withGameAliases,
   withGameSlugs,
   withLegacyGameUrls,
@@ -270,6 +271,27 @@ describe('the load upgrade: a file written before slugs', () => {
     expect(late[0]).toBe(moved);
     expect(late[1].slug).toBe('2026-10-06-a-at-b-2');
     expect(gameAliasTable(late).get('2026-10-06-a-at-b')).toBe('2026-10-13-a-at-b');
+  });
+});
+
+describe('withDuplicateUrls: a second row of a game, dropped when the file is read', () => {
+  const kept: UrlGame = { ...g(GUID_A, '2026-10-10', 'a', 'b', { site: 'neutral' }), slug: '2026-10-10-a-vs-b', aliases: [GUID_A] };
+  const second: UrlGame = { ...g(GUID_B, '2026-10-10', 'a', 'b'), slug: '2026-10-10-a-at-b', aliases: [GUID_B, '2026-10-10-old-a-at-b'] };
+  const other: UrlGame = { ...g(GUID_C, '2026-10-10', 'c', 'd'), slug: '2026-10-10-c-at-d' };
+
+  it('leads every address of the row to the game kept, and the next run keeps them', () => {
+    const out = withDuplicateUrls([kept, other], [second], { [GUID_B]: GUID_A });
+    expect(out).toEqual([{ ...kept, aliases: ['2026-10-10-a-at-b', '2026-10-10-old-a-at-b', GUID_A, GUID_B] }, other]);
+    expect(out[1]).toBe(other);
+    expect(gameAliasTable(out).get('2026-10-10-a-at-b')).toBe('2026-10-10-a-vs-b');
+    const feed = [kept, other].map((game) => ({ ...game, slug: undefined, aliases: undefined }));
+    expect(withGameAliases(withGameSlugs(feed, { previous: out }), { previous: out })).toEqual(out);
+  });
+
+  it('takes nothing another game has, and nothing from a row dropped for another reason', () => {
+    const holder = { ...other, aliases: ['2026-10-10-a-at-b'] };
+    expect(withDuplicateUrls([kept, holder], [second], { [GUID_B]: GUID_A })[0].aliases).toEqual(['2026-10-10-old-a-at-b', GUID_A, GUID_B]);
+    expect(withDuplicateUrls([kept, other], [second], {})).toEqual([kept, other]);
   });
 });
 

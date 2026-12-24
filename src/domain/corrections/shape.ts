@@ -5,8 +5,8 @@
  * never stated twice. A game with no fixture is published as the sources have it.
  *
  * The words, which mean other things elsewhere in this repo:
- *  - ledger: this one, kept by hand. ./{basketball,field-hockey,soccer}.ts hold its entries and the site cites it. What
- *    a refresh records about itself is a run ledger (src/ingest/pipeline/run-ledger.ts).
+ *  - ledger: this one, kept by hand. ./{basketball,field-hockey,soccer,volleyball}.ts hold its entries and the site
+ *    cites it. What a refresh records about itself is a run ledger (src/ingest/pipeline/run-ledger.ts).
  *  - fixture: here, an entry of this ledger. A league fixture (`OfficialFixture`) is a game on a league's own schedule,
  *    and a claims fixture (src/ingest/claims/types.ts) is any game a run has a claim about.
  *  - claim: what one source says of a game, in the pipeline only. Each entry here is read as the editor's claim

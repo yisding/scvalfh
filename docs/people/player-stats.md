@@ -50,6 +50,17 @@ A coach's edit that moves a goal from one player to another without changing any
 team totals is not noticed until something else in the row changes. On 2026-10-24: 846 box scores,
 4,811 player lines on 69 teams, about 58 KB of gzip JSON in the Worker bundle (which moved the Worker budget, DESIGN §24.6).
 
+MaxPreps' season totals add up every box score, so a game it lists as two contests, with the stats entered on both,
+counts twice in them. Where the corrections ledger names the second contest (`maxprepsDuplicates`,
+[the fixture ledger](../data-sources/data-model.md#41-the-fixture-ledger-this-sites-own-record-of-a-game)), the script
+reads and keeps its box score too, and `src/domain/players/duplicate-games.ts` takes it back off the season lines and
+team totals as the site loads the file: The King's Academy's volleyball match with American on 2026-10-10 is the first.
+If either box score cannot be read, the team keeps its last read whole (`carried-forward`) until the next run.
+Torrey Pines' field hockey game of Oct 6, 2026 and Harvard-Westlake's of Oct 22 are the others. It needs the second box
+score, so it corrects a season once the stats have been read with the entry in the ledger. Games played is exact only for
+the players the box score lists and those in every game: it lists only players with a stat, and MaxPreps does not say who
+else it counted in it, so a Harvard-Westlake player with no stat that day may show one game too many.
+
 The same file feeds the player boards on `/leaders` (`src/site/features/leaders/player-boards.ts`): most
 points, Elo-adjusted points (see [Elo-adjusted goals and points](../ratings.md#elo-adjusted-goals-and-points)), assists, saves and clean sheets
 (MaxPreps' goalkeeper "shutouts"), one set of boards per region.

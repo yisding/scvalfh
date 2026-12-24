@@ -13,7 +13,8 @@
  * For the proxy the snapshot is IMPORTED (src/store/bundled/snapshot.ts), as src/store/season/snapshot.ts imports it, so the Worker and the proxy's own bundle
  * carry it without a filesystem; `SCVAL_SNAPSHOT` swaps the file where there is one. It is read as stored, with
  * only the slug upgrade a file from before slugs needs (src/domain/games/game-urls.ts addGameUrls, the same call
- * src/domain/snapshot/snapshot-load.ts makes first) and none of src/store/season/snapshot.ts's validation, which takes about a second: this
+ * src/domain/snapshot/snapshot-load.ts makes first) and the ledger's duplicate rows dropped, their addresses the kept
+ * games' (withDuplicateUrls, as the load does it), and none of src/store/season/snapshot.ts's validation, which takes about a second: this
  * runs on a request. What src/store/season/snapshot.ts adds to the file on reading it is therefore not in the table: a schedule-only
  * game, or an added game the file predates. Both were published at `official-<date>-<away>-at-<home>`, which
  * `legacyGameTarget` sends to that segment without its prefix: the game's slug, or (for one at a neutral site, whose
@@ -23,8 +24,9 @@
  */
 
 import { bundledSnapshot } from '../bundled/snapshot';
+import { LEDGER, duplicateContests } from '../../domain/corrections/sport-ledger';
 import { GAME_SLUG_RE } from '../../domain/games/game-slug';
-import { addGameUrls, gameAliasTable, isLegacyGameParam, needsGameUrls, type UrlGame } from '../../domain/games/game-urls';
+import { addGameUrls, gameAliasTable, isLegacyGameParam, needsGameUrls, withDuplicateUrls, type UrlGame } from '../../domain/games/game-urls';
 
 export interface GameRedirect {
   source: string;
@@ -45,7 +47,11 @@ function storedGames(): UrlGame[] {
     }
   }
   const file = (needsGameUrls(raw) ? addGameUrls(raw) : raw) as { schemaVersion?: unknown; games?: unknown } | null;
-  return file?.schemaVersion === 2 && Array.isArray(file.games) ? (file.games as UrlGame[]) : [];
+  if (file?.schemaVersion !== 2 || !Array.isArray(file.games)) return [];
+  const games = file.games as UrlGame[];
+  const duplicates = duplicateContests(LEDGER);
+  const second = (g: UrlGame) => g.contestId in duplicates;
+  return withDuplicateUrls(games.filter((g) => !second(g)), games.filter(second), duplicates);
 }
 
 let table: ReadonlyMap<string, string> | undefined;
