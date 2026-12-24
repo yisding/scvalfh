@@ -154,7 +154,7 @@ export interface RunLog {
   warn(line: string, scope?: SourceStatus['scope']): void;
 }
 
-/** What steps may read and record. The pipeline core implements it in src/ingest/pipeline/ledger.ts (PipelineContext). */
+/** What steps may read and record. ./context.ts implements it (PipelineContext). */
 export interface RunContext extends RunLog {
   /**
    * The run's claim store (src/ingest/claims/store.ts). Absent in a context built by hand (a test's), where the official and

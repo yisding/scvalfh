@@ -1,25 +1,14 @@
 /**
- * The run's ledgers (SPEC §7.2, §7.5, §7.11): the deterministic SourceStatus order, the league
- * state machine (only ever towards worse), the dropped list, and the RunContext they back.
+ * The run ledgers (src/ingest/pipeline/run-ledger.ts): the fixed SourceStatus order, the league state machine (only ever
+ * towards worse) and the dropped list. The editor's ledger is another thing (tests/domain/corrections/ledger.test.ts).
  */
 
 import { describe, expect, it } from 'vitest';
 
 import { LEAGUES } from '../../../src/catalog/leagues/leagues';
-import {
-  DroppedLedger,
-  LeagueLedger,
-  PipelineContext,
-  SILENT_SINK,
-  SourceLedger,
-  asOfStamp,
-  hasPreviousData,
-  lastFreshStamp,
-} from '../../../src/ingest/pipeline/ledger';
+import { DroppedLedger, LeagueLedger, SourceLedger } from '../../../src/ingest/pipeline/run-ledger';
 import { TEAMS } from '../../../src/catalog/teams/teams';
-import type { Snapshot } from '../../../src/model/snapshot';
 import type { SourceStatus } from '../../../src/model/run-report';
-import { testRunArgs } from '../../pipeline/support/run-args';
 
 const AT = '2026-10-02T15:00:00.000Z';
 
@@ -131,41 +120,5 @@ describe('DroppedLedger', () => {
     d.add({ ...base, contestId: 'c', reason: 'excluded-by-config', dateKey: '2026-08-18' });
     d.add({ ...base, contestId: 'b', reason: 'tba-opponent', dateKey: '2026-09-12' });
     expect(d.all().map((x) => x.contestId)).toEqual(['c', 'b', 'a']);
-  });
-});
-
-describe('PipelineContext', () => {
-  it('derives today from fetchedAt (Pacific), never the clock, and lists leagues in config order', () => {
-    const ctx = new PipelineContext({
-      args: testRunArgs({ fetchedAt: '2026-10-03T05:00:00.000Z', leagues: ['mcal', 'scval'] }),
-      transport: { mode: 'fixture', get: async () => ({ url: '', httpStatus: 200, body: '' }) },
-      previous: null,
-      sink: SILENT_SINK,
-    });
-    expect(ctx.today).toBe('2026-10-02');
-    expect(ctx.leaguesInRun()).toEqual(['scval', 'mcal']);
-    ctx.warn('something', { league: 'mcal', team: 'tamalpais' });
-    ctx.log('plain');
-    expect(ctx.logLines).toEqual(['WARN something [mcal/tamalpais]', 'plain']);
-    ctx.degrade('mcal', 'partial', 'why', 'because');
-    expect(ctx.leagues.state('mcal')).toBe('partial');
-    expect(ctx.leagues.stateCause('mcal')).toBe('because');
-  });
-
-  it('formats the as-of stamp and knows when a league has previous data', () => {
-    expect(asOfStamp('2026-09-29T14:02:00.000Z')).toBe('Tue Sep 29, 7:02 AM');
-    const previous = {
-      leagueHealth: [
-        { leagueId: 'scval', lastFreshAt: '2026-10-01T14:00:00.000Z' },
-        { leagueId: 'bval', lastFreshAt: null },
-      ],
-    } as unknown as Snapshot;
-    expect(hasPreviousData(previous, 'scval')).toBe(true);
-    expect(hasPreviousData(previous, 'bval')).toBe(false);
-    expect(hasPreviousData(previous, 'pcal')).toBe(false);
-    expect(hasPreviousData(null, 'scval')).toBe(false);
-    expect(lastFreshStamp(previous, 'scval')).toBe('Thu Oct 1, 7:00 AM');
-    expect(lastFreshStamp(previous, 'bval')).toBeNull();
-    expect(lastFreshStamp(null, 'scval')).toBeNull();
   });
 });

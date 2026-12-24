@@ -323,7 +323,7 @@ export interface FixtureDecisions {
   box?: BoxEvidence;
 }
 
-/** One team feed's read this run, as step 05 records it (src/ingest/pipeline/ledger.ts TeamFeedInfo). */
+/** One team feed's read this run, as step 05 records it (src/ingest/pipeline/state.ts TeamFeedInfo). */
 export interface FeedRead {
   teamId: TeamId;
   status: 'ok' | 'failed' | 'skipped' | 'not-fetched';
@@ -394,7 +394,7 @@ export type StageTrace =
       games: readonly Game[];
     }
   | {
-      /** The view the run resolved through `through` (src/ingest/pipeline/run.ts): what `state.games` is after that stage. */
+      /** The view the run resolved through `through` (src/ingest/pipeline/stages.ts publish): what `state.games` is after that stage. */
       stage: 'view';
       through: Stage;
       games: readonly Game[];

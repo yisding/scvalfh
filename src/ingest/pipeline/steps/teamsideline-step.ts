@@ -28,7 +28,8 @@ import { fallYearOf, teamsidelineGames } from '../../sources/teamsideline-games'
 import { teamsidelineLevel, teamsidelineLevelUrl, teamsidelinePageMismatch } from '../../sources/teamsideline-season';
 import type { LeagueId } from '../../../model/ids';
 import type { SourceStatus } from '../../../model/run-report';
-import type { PipelineContext, RunState } from '../ledger';
+import type { PipelineContext } from '../context';
+import type { RunState } from '../state';
 import { classifyFetchError } from '../read';
 
 /** Every league of the run frozen to its previous snapshot, with the reason. */

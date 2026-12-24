@@ -64,7 +64,7 @@ import {
   type ResourceKey,
   type RunContext,
 } from '../contract';
-import { carriedFromOf } from '../ledger';
+import { carriedFromOf } from '../previous';
 import { classifyFetchError, type FetchFailure } from '../read';
 
 /** The ledger check of the moves this step's fixtures cannot hold (src/ingest/crosscheck/backfill.ts, beside playedFixture). */

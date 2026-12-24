@@ -5,7 +5,7 @@
  */
 
 import type { RunArgs } from '../../../src/ingest/pipeline/contract';
-import { parseRunArgs } from '../../../src/ingest/pipeline/run';
+import { parseRunArgs } from '../../../src/ingest/pipeline/cli';
 import { REPO } from '../../support/helpers';
 
 /** The pinned clock: a live run's default `fetchedAt` (2026-10-02, 8 AM Pacific). */

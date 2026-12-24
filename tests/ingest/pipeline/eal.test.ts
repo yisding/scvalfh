@@ -105,8 +105,8 @@ describe('the EAL corpus run', () => {
           failed: 0,
         });
       } else {
-        expect(h.state, `src/ingest/pipeline/ledger.ts: ${h.leagueId}`).toBe('frozen');
-        expect(h.reasons.join(' '), `src/ingest/pipeline/ledger.ts: ${h.leagueId}`).toContain('not fetched in this run');
+        expect(h.state, `src/ingest/pipeline/run-ledger.ts: ${h.leagueId}`).toBe('frozen');
+        expect(h.reasons.join(' '), `src/ingest/pipeline/run-ledger.ts: ${h.leagueId}`).toContain('not fetched in this run');
       }
     }
   });

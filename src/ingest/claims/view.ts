@@ -1,6 +1,6 @@
 /**
  * The view: the ordered list of fixtures the run publishes, the decisions each stage took for
- * them, and the run-level facts resolve reads. The run (src/ingest/pipeline/run.ts) publishes `games(stage)` after each
+ * them, and the run-level facts resolve reads. The run (src/ingest/pipeline/stages.ts) publishes `games(stage)` after each
  * stage: every fixture of the order resolved through that stage (src/ingest/claims/resolve.ts), in order.
  *
  * Several rules decide by list order (the official matcher takes the first game, the backfill's used set, the

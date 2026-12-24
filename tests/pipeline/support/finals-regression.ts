@@ -16,8 +16,9 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import type { OfficialStep, SbliveStep } from '../../../src/ingest/pipeline/contract';
-import { SILENT_SINK } from '../../../src/ingest/pipeline/ledger';
-import { parseRunArgs, prepareRun, runPipeline } from '../../../src/ingest/pipeline/run';
+import { SILENT_SINK } from '../../../src/ingest/pipeline/context';
+import { runPipeline } from '../../../src/ingest/pipeline/run';
+import { parseRunArgs, prepareRun } from '../../../src/ingest/pipeline/cli';
 import { stableStringify } from '../../../src/core/stable-json';
 import { REPO, VARIANTS_DIR, corpusDir } from '../../support/helpers';
 

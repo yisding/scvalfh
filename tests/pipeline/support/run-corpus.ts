@@ -12,8 +12,13 @@ import type { ClaimsFile } from '../../../src/ingest/claims/types';
 import type { FixtureLedger } from '../../../src/domain/corrections/shape';
 import type { PipelineResult, PipelineSteps, RunArgs, Transport } from '../../../src/ingest/pipeline/contract';
 import { loadCorpus } from '../../../src/ingest/pipeline/corpus';
-import { SILENT_SINK, type PipelineContext } from '../../../src/ingest/pipeline/ledger';
-import { createPipelineContext, parseRunArgs, runPipeline } from '../../../src/ingest/pipeline/run';
+import {
+  SILENT_SINK,
+  type PipelineContext,
+  createPipelineContext,
+} from '../../../src/ingest/pipeline/context';
+import { runPipeline } from '../../../src/ingest/pipeline/run';
+import { parseRunArgs } from '../../../src/ingest/pipeline/cli';
 import { FixtureTransport } from '../../../src/ingest/pipeline/transport';
 import type { Snapshot } from '../../../src/model/snapshot';
 import { REPO, corpusDir, variantDir, type CorpusName } from '../../support/helpers';

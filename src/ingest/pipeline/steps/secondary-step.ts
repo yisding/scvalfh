@@ -51,7 +51,8 @@ import type { CcsDivisionName, ContestId } from '../../../model/ids';
 import type { Game } from '../../../model/game';
 import type { TournamentBracket } from '../../../model/postseason';
 import type { SecondaryStepResult } from '../contract';
-import { carriedFromOf, type PipelineContext } from '../ledger';
+import { carriedFromOf } from '../previous';
+import { type PipelineContext } from '../context';
 import { classifyFetchError } from '../read';
 import { resourceUrl } from '../transport';
 

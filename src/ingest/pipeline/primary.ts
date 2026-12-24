@@ -11,7 +11,8 @@
  */
 
 import { PRIMARY_SOURCE } from '../../catalog/sports/current';
-import type { PipelineContext, RunState } from './ledger';
+import type { PipelineContext } from './context';
+import type { RunState } from './state';
 import { stepBootstrap } from './steps/bootstrap-step';
 import { stepLeagueMeta } from './steps/league-meta-step';
 import { stepNormalize } from './steps/normalize-step';

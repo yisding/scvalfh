@@ -30,7 +30,8 @@ import { createSheetFixtures, storedSheetRows } from '../../claims/sources/sds-s
 import type { SdsTabTrace } from '../../claims/types';
 import type { ContestId } from '../../../model/ids';
 import type { Game } from '../../../model/game';
-import { carriedFromOf, type PipelineContext } from '../ledger';
+import { carriedFromOf } from '../previous';
+import { type PipelineContext } from '../context';
 import { classifyFetchError } from '../read';
 import { resourceUrl } from '../transport';
 

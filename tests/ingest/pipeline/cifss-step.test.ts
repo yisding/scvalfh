@@ -11,8 +11,9 @@ import { describe, expect, it } from 'vitest';
 
 import { TransportError, type ResourceKey, type Transport } from '../../../src/ingest/pipeline/contract';
 import type { RawResponse } from '../../../src/ingest/sources/http';
-import { SILENT_SINK, emptyRunState } from '../../../src/ingest/pipeline/ledger';
-import { createPipelineContext, parseRunArgs } from '../../../src/ingest/pipeline/run';
+import { SILENT_SINK, createPipelineContext } from '../../../src/ingest/pipeline/context';
+import { emptyRunState } from '../../../src/ingest/pipeline/state';
+import { parseRunArgs } from '../../../src/ingest/pipeline/cli';
 import { stepCifss } from '../../../src/ingest/pipeline/steps/cifss-step';
 import { resourceUrl } from '../../../src/ingest/pipeline/transport';
 import { CIFSS_SECTIONS } from '../../../src/ingest/sources/cifss';

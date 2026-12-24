@@ -38,13 +38,9 @@ import type { DivisionHealth } from '../../../model/run-report';
 import type { DivisionId, LeagueId } from '../../../model/ids';
 import type { Game } from '../../../model/game';
 import { RunAbort } from '../contract';
-import {
-  hasPreviousData,
-  lastFreshStamp,
-  previousDivisionHealth,
-  type PipelineContext,
-  type RunState,
-} from '../ledger';
+import { hasPreviousData, lastFreshStamp, previousDivisionHealth } from '../previous';
+import { type PipelineContext } from '../context';
+import { type RunState } from '../state';
 
 /** §7.5 (c): a division whose counted finals dropped by this many freezes its league. */
 export const FINALS_REGRESSION_FREEZE = 3;

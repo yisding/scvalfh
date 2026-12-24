@@ -9,7 +9,7 @@ import { classifyGames } from '../../src/domain/games/classify';
 import { applyBackfillDecision, decideBackfill, type BackfillInput, type BackfillResult } from '../../src/ingest/crosscheck/backfill';
 import { applyReconcile, decideReconcile, type ReconcileOptions, type ReconcileResult } from '../../src/ingest/crosscheck/sblive-crosscheck';
 import { applyOfficialDecision, type OfficialDecision } from '../../src/ingest/official/match';
-import type { PipelineContext } from '../../src/ingest/pipeline/ledger';
+import type { PipelineContext } from '../../src/ingest/pipeline/context';
 import type { RunContext, SecondaryStepResult } from '../../src/ingest/pipeline/contract';
 import { logClassification } from '../../src/ingest/pipeline/steps/classify-step';
 import { stepCcsBrackets, stepVnn } from '../../src/ingest/pipeline/steps/secondary-step';
@@ -198,7 +198,7 @@ export function carryVnnForward(
 
 /**
  * Step 09 over a game list: the school calendars, CCS and the bracket sheet, each part over the games the part
- * before it left. The run calls the parts itself (src/ingest/pipeline/run.ts), each over the view the stage before
+ * before it left. The run calls the parts itself (src/ingest/pipeline/stages.ts), each over the view the stage before
  * resolved, in this order.
  */
 export async function stepSecondary(ctx: PipelineContext, games: readonly Game[]): Promise<SecondaryStepResult> {

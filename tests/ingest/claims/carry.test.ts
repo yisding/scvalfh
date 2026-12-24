@@ -19,8 +19,9 @@ import { claimsFileText, claimsPathOf, parseClaimsText } from '../../../src/inge
 import type { ClaimsFile } from '../../../src/ingest/claims/types';
 import { LEDGER, LEDGER_VIEW } from '../../../src/domain/corrections/ledger';
 import { GUID_RE } from '../../../src/domain/games/game-id';
-import { SILENT_SINK } from '../../../src/ingest/pipeline/ledger';
-import { parseRunArgs, prepareRun, runPipeline } from '../../../src/ingest/pipeline/run';
+import { SILENT_SINK } from '../../../src/ingest/pipeline/context';
+import { runPipeline } from '../../../src/ingest/pipeline/run';
+import { parseRunArgs, prepareRun } from '../../../src/ingest/pipeline/cli';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';
 import { REPO, corpusDir, variantDir } from '../../support/helpers';

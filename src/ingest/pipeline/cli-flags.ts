@@ -1,6 +1,6 @@
 /**
  * The `--leagues` and `--fetched-at` flag parsers, shared by every CLI that takes them
- * (src/ingest/pipeline/run.ts parseRunArgs for fetch-data, and scripts/refresh/fetch-rosters.ts,
+ * (src/ingest/pipeline/cli.ts parseRunArgs for fetch-data, and scripts/refresh/fetch-rosters.ts,
  * scripts/refresh/fetch-player-stats.ts and scripts/refresh/fetch-jv.ts), so they all read those flags by one rule.
  *
  * Pure (no fs, no network).

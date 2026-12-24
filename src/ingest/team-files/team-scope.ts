@@ -1,7 +1,7 @@
 /**
  * What scripts/refresh/fetch-rosters.ts and scripts/refresh/fetch-player-stats.ts share: which registry teams a
  * run covers, and how a run reports its teams league by league. The flag parsers for `--leagues`
- * and `--fetched-at` live in src/ingest/pipeline/cli-flags.ts, shared with fetch-data (src/ingest/pipeline/run.ts
+ * and `--fetched-at` live in src/ingest/pipeline/cli-flags.ts, shared with fetch-data (src/ingest/pipeline/cli.ts
  * parseRunArgs), so the CLIs read those flags by one rule.
  *
  * Both scripts walk the whole 102-team registry. `--leagues scval,bval` narrows a run to those

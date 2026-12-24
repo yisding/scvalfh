@@ -138,7 +138,7 @@ describe('the SoCal corpus run', () => {
     ]);
     for (const h of snapshot.leagueHealth) {
       if ((NORCAL as readonly string[]).includes(h.leagueId) || h.leagueId === 'independents') {
-        expect(h.reasons, `src/ingest/pipeline/ledger.ts: ${h.leagueId}`).toEqual([notFetchedReason(h.leagueId)]);
+        expect(h.reasons, `src/ingest/pipeline/run-ledger.ts: ${h.leagueId}`).toEqual([notFetchedReason(h.leagueId)]);
         continue;
       }
       const n = teamsInLeague(h.leagueId).length;

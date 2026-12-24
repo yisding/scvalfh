@@ -3,7 +3,7 @@
  * ledger's shape rules (assertLedger), the slices each pipeline step reads (ledgerView), and every fixture checked
  * against the games the sources gave (ledgerProblems, over the snapshot as the 2026 season ended). What must hold of
  * the snapshot a refresh just wrote is tests/refresh/field-hockey-data.test.ts. The pipeline's source ledger is
- * another thing (tests/ingest/pipeline/ledger.test.ts).
+ * another thing (tests/ingest/pipeline/run-ledger.test.ts).
  */
 
 import { describe, expect, it } from 'vitest';

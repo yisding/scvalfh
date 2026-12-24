@@ -16,7 +16,8 @@ import type { FixtureLedger } from '../../../src/domain/corrections/shape';
 import { LEAGUE_IDS, divisionsOf, getLeague } from '../../../src/catalog/leagues/leagues';
 import { RunAbort, type OfficialStep } from '../../../src/ingest/pipeline/contract';
 import { loadCorpus } from '../../../src/ingest/pipeline/corpus';
-import { PipelineContext, SILENT_SINK, emptyRunState, type RunState, type TeamFeedInfo } from '../../../src/ingest/pipeline/ledger';
+import { PipelineContext, SILENT_SINK } from '../../../src/ingest/pipeline/context';
+import { emptyRunState, type RunState, type TeamFeedInfo } from '../../../src/ingest/pipeline/state';
 import {
   FINALS_REGRESSION_FREEZE,
   SYSTEMIC_FAILED_FEEDS_SHARE,

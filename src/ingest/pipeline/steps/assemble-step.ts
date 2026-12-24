@@ -28,7 +28,8 @@ import type { Game, OfficialFixture } from '../../../model/game';
 import type { LeagueHealth } from '../../../model/run-report';
 import type { Snapshot } from '../../../model/snapshot';
 import { RunAbort, type SnapshotMeta } from '../contract';
-import type { PipelineContext, RunState } from '../ledger';
+import type { PipelineContext } from '../context';
+import type { RunState } from '../state';
 import type { RequestCounts } from '../transport';
 import type { StandingsStepResult } from './standings-step';
 

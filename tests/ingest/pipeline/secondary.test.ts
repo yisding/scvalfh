@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { TransportError, resourcePath, type ResourceKey, type Transport } from '../../../src/ingest/pipeline/contract';
-import { PipelineContext, SILENT_SINK } from '../../../src/ingest/pipeline/ledger';
+import { PipelineContext, SILENT_SINK } from '../../../src/ingest/pipeline/context';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';
 import type { SourceStatus } from '../../../src/model/run-report';

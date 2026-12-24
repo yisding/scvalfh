@@ -24,7 +24,7 @@ export function claimsPathOf(snapshotOut: string): string {
   return snapshotOut.replace(/\.json$/, '') + '.claims.json';
 }
 
-/** Over this many bytes the run warns (src/ingest/pipeline/run.ts), as the snapshot has SNAPSHOT_MAX_BYTES. */
+/** Over this many bytes the run warns (src/ingest/pipeline/stages.ts), as the snapshot has SNAPSHOT_MAX_BYTES. */
 export const CLAIMS_WARN_BYTES = 3_000_000;
 
 type AnyClaim = { seenAt?: string; game?: { provenance: Record<string, unknown> } };

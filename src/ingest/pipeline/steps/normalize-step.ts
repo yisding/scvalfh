@@ -25,7 +25,8 @@
 
 import { collectMaxprepsClaims, matchMaxpreps } from '../../claims/sources/maxpreps-claims';
 import { attachEditorClaims } from '../../claims/editor';
-import type { PipelineContext, RunState } from '../ledger';
+import type { PipelineContext } from '../context';
+import type { RunState } from '../state';
 
 export function stepNormalize(ctx: PipelineContext, state: RunState): void {
   const { claims: fresh, norm } = collectMaxprepsClaims(state.rows, ctx.fetchedAt);

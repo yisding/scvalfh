@@ -5053,7 +5053,7 @@ object, and `src/catalog/sports/all-seasons.ts` computes what is named after a s
    placeholder, and the script writes nothing in that build.
 9. **The snapshot** needs no step. `data/<sport>/snapshot.json` holds one season. The first refresh after step 1
    finds the finished season's file there, sees that its `season.year` is another season's, and starts from
-   nothing (`src/ingest/pipeline/run.ts` `readPrevious`); the bootstrap step still aborts rather than write a season
+   nothing (`src/ingest/pipeline/run-files.ts` `readPrevious`); the bootstrap step still aborts rather than write a season
    whose ids are not the constants'. The finished season's file is then left only in git history: copy it aside
    first if a later page is to read it.
 
