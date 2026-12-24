@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "e8a330da20a91e3f202df8990f19e9cd6dcc19130c5bc450910376391b0b9a06",
+  "contentHash": "545efbd0fc0bede46b80719ae5e326c2bde92717e9bf945110edc01984b19568",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -19,8 +19,8 @@
       },
       "bval": {
         "backfilled": 0,
-        "finals": 181,
-        "games": 369,
+        "finals": 185,
+        "games": 372,
         "leagueGames": 141,
         "teams": 26
       },
@@ -33,7 +33,7 @@
       },
       "pal": {
         "backfilled": 0,
-        "finals": 113,
+        "finals": 115,
         "games": 249,
         "leagueGames": 110,
         "teams": 16
@@ -47,22 +47,22 @@
       },
       "psal": {
         "backfilled": 0,
-        "finals": 117,
+        "finals": 118,
         "games": 290,
         "leagueGames": 104,
         "teams": 23
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 59,
+        "finals": 60,
         "games": 103,
         "leagueGames": 30,
         "teams": 6
       },
       "scval": {
         "backfilled": 0,
-        "finals": 112,
-        "games": 236,
+        "finals": 113,
+        "games": 237,
         "leagueGames": 98,
         "teams": 15
       },
@@ -81,21 +81,21 @@
         "teams": 8
       }
     },
-    "finals": 690,
-    "games": 1738,
+    "finals": 696,
+    "games": 1741,
     "leagueGames": 847,
     "mismatches": 13,
-    "pending": 20,
+    "pending": 15,
     "teams": 158
   },
   "crossCheck": {
     "agreements": 75,
     "backfilled": 0,
-    "compared": 154,
+    "compared": 142,
     "conflicts": 1,
     "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-24T06:21:38.005Z",
+  "fetchedAt": "2026-12-24T15:13:49.404Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -258,7 +258,7 @@
     },
     {
       "label": "cupertino schedule",
-      "rowCount": 23,
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -398,7 +398,7 @@
     },
     {
       "label": "independence schedule",
-      "rowCount": 19,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -448,7 +448,7 @@
     },
     {
       "label": "prospect schedule",
-      "rowCount": 22,
+      "rowCount": 26,
       "status": "ok"
     },
     {
@@ -458,7 +458,7 @@
     },
     {
       "label": "del-mar schedule",
-      "rowCount": 23,
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -478,7 +478,7 @@
     },
     {
       "label": "san-jose schedule",
-      "rowCount": 29,
+      "rowCount": 30,
       "status": "ok"
     },
     {
@@ -1412,11 +1412,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-12-09",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
       "label": "sblive scoreboard 2026-12-10",
       "rowCount": 24,
       "status": "ok"
@@ -1477,6 +1472,11 @@
       "status": "ok"
     },
     {
+      "label": "sblive scoreboard 2026-12-24",
+      "rowCount": 1,
+      "status": "ok"
+    },
+    {
       "label": "sblive anzar games",
       "rowCount": 16,
       "status": "ok"
@@ -1502,6 +1502,11 @@
       "status": "ok"
     },
     {
+      "label": "sblive kings-academy games",
+      "rowCount": 11,
+      "status": "ok"
+    },
+    {
       "label": "sblive lincoln games",
       "rowCount": 26,
       "status": "ok"
@@ -1509,11 +1514,6 @@
     {
       "label": "sblive los-altos games",
       "rowCount": 29,
-      "status": "ok"
-    },
-    {
-      "label": "sblive prospect games",
-      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -1557,7 +1557,7 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-23",
+  "today": "2026-12-24",
   "warnings": 27,
   "window": {
     "firstGame": "1900-01-01T16:30:00",
