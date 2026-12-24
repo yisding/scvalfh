@@ -12,13 +12,12 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   OG_ENGINE_STUB,
   exportedNames,
-  imageRoutes,
   stripAfterPrerender,
   strippedProblems,
   stripPrerenderOnly,
-  unrenderedImageProblems,
   wasmImports,
 } from '../../scripts/bundler/worker-prerender-only';
+import { imageRoutes, unrenderedImageProblems } from '../../scripts/bundler/image-routes';
 
 const OG_SRC = 'node_modules/.pnpm/@vercel+og@1.0.3/node_modules/@vercel/og/dist/index.edge.js';
 const ENGINE = [
