@@ -47,7 +47,7 @@ What is basketball's own (each from a document read 2026-11-10, cited in
 - **Player stats**: `Sport.stats.model: 'basketball'`. A player's one line (17 keys: points, field goals,
   three-pointers, free throws, rebounds, assists, steals, blocks, turnovers, fouls, minutes, games) is read
   from the "Shooting" and "Totals" groups of MaxPreps' rollup; there is no goalkeeper group and game notes
-  credit nobody. The team page shows four small tables, the game page a box score per side, and /leaders has
+  credit nobody. A shooting percentage is over the games with attempts entered. The team page shows four small tables, the game page a box score per side, and /leaders has
   points, rebounds and assists per game, steals, blocks and three-pointers, beside the school boards (record,
   league record, points per game, points allowed, average margin, Elo). No team had 2026-27 stats on
   2026-11-10, so the parsers are tested on Palo Alto's 2025-26 sheets with invented player names

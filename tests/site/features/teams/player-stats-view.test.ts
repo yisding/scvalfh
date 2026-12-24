@@ -35,6 +35,7 @@ import type {
 import { TEAMS, teamsInLeague } from '../../../../src/catalog/teams/teams';
 import type { Game } from '../../../../src/model/game';
 import { buildFixturePlayerStats } from '../../../support/helpers';
+import { statLine, teamStats } from '../../../support/player-stats-builder';
 
 interface Case {
   slug: string;
@@ -162,6 +163,32 @@ describe('buildPlayerStatsView — rules, over the committed file', () => {
       }
       if (!view.scoring && !view.more && view.goalies.length === 0) expect(html, slug).not.toContain('<table');
     }
+  });
+});
+
+describe('the game-winning goals column', () => {
+  const [ana, bea] = [
+    { gamesPlayed: 3, goals: 4, shots: 6, gameWinningGoals: 2 },
+    { gamesPlayed: 3, goals: 1, shots: 0, gameWinningGoals: 1 },
+  ];
+  const view = (games: number, ...lines: Array<Record<string, number>>) => {
+    const tracked = Object.keys(lines[0]) as TeamStats['tracked']['field'];
+    const team = teamStats({ tracked: { field: tracked, goalkeeping: [] }, totals: { field: { gamesPlayed: games }, goalkeeping: {} }, players: lines.map((l, i) => statLine(`Player ${i}`, `${i}`, l)) });
+    return buildPlayerStatsView('palo-alto', [], team, new Map())!;
+  };
+
+  it('is shown while the team has no more of them than games', () => {
+    expect(view(3, ana, bea).more!.columns.map((c) => c.label)).toEqual(['Sh', 'GWG']);
+  });
+
+  it('is left out where the players hold more of them than the team has played games, and the table with it when it was alone', () => {
+    const { more, scoring } = view(2, ana, bea);
+    expect(more!.columns.map((c) => c.label)).toEqual(['Sh']);
+    // A player listed for a game-winning goal alone goes with the column.
+    expect(more!.rows).toHaveLength(1);
+    expect(scoring!.rows).toHaveLength(2);
+    const alone = (line: Record<string, number>) => Object.fromEntries(Object.entries(line).filter(([k]) => k !== 'shots'));
+    expect(view(2, alone(ana), alone(bea)).more).toBeNull();
   });
 });
 

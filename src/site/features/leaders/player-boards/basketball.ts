@@ -1,6 +1,6 @@
 /** Basketball's player boards (`Sport.stats.model` 'basketball'): three per-game rates, then three season totals. */
 
-import { shootingPercent } from '../../../../domain/players/stat-rates';
+import { THREE_POINTERS, overAttemptedGames, shootingPercent } from '../../../../domain/players/stat-rates';
 import { oneDecimal } from '../../../shared/players/stat-table';
 import { field, type PlayerBoardSpec } from './board-spec';
 import { boardsOver } from './per-appearance';
@@ -41,10 +41,11 @@ export const BASKETBALL_PLAYER_BOARDS: PlayerBoardSpec[] = [
       label: '3P%',
       title: 'Three-point percentage',
       cell: (e) => {
-        const v = shootingPercent(e.player.field?.threePointsMade, e.player.field?.threePointAttempts);
+        const f = overAttemptedGames(e.player, e.stats, THREE_POINTERS);
+        const v = shootingPercent(f.threePointsMade, f.threePointAttempts);
         return { text: v === null ? null : oneDecimal(v) };
       },
     },
-    lead: 'Three-pointers made, for the season; 3P% is made over attempted, where the coach enters both.',
+    lead: 'Three-pointers made, for the season; 3P% is made over attempted, in the games the coach enters both.',
   }),
 ];
