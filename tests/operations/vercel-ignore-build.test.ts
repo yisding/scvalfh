@@ -91,8 +91,8 @@ describe('scripts/vercel-ignore-build.sh', () => {
     for (const other of ['soccer', 'basketball', 'volleyball', 'val-soccer']) expect(decide(other, valData, festivalData), other).toBe(SKIP);
   });
 
-  it('builds every project on a change to a file filed by person, which every build reads', () => {
-    for (const file of ['data/commitments.json', 'data/player-accounts.json']) {
+  it('builds every project on a change to a file filed by person or to the broken links, which every build reads', () => {
+    for (const file of ['data/commitments.json', 'data/player-accounts.json', 'data/broken-links.json']) {
       const base = git('rev-parse', 'HEAD');
       const head = commit([file]);
       for (const sport of ['field-hockey', 'soccer', 'basketball', 'volleyball', 'val-soccer']) expect(decide(sport, base, head), `${sport} ${file}`).toBe(BUILD);
