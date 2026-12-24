@@ -6,7 +6,7 @@
  * A game's page is `<gamePath>/<slug>`: the slug a varsity game of the same facts would have
  * (src/domain/games/game-slug.ts), `-2` on the second game of a same-day pair, by start time then contest id
  * (src/domain/games/game-urls.ts rule 1). A level's file stores no slugs, so there is no history to keep: a game moved
- * to another day is at its new date's URL and the old one is gone.
+ * to another day is at its new date's URL, and the old one leads there only where src/store/redirects/jv-games.ts says so.
  */
 
 import { SPORT } from '../../catalog/sports/current';

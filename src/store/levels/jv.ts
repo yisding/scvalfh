@@ -26,6 +26,7 @@ import { LEDGER_VIEW } from '../../domain/corrections/ledger';
 import { JV_CORRECTIONS, applyJvCorrections, applyNotJvSides, type JvCorrectionResult, type JvNotJvResult } from '../../domain/levels/jv-corrections';
 import { jvCopiedScoreNote, restoreCommonScores, withholdCopiedScores, type JvCopiedScore } from '../../domain/levels/jv-copied-scores';
 import { levelGames } from '../../domain/levels/level-games';
+import { rehostedSlugs } from '../../domain/levels/level-hosts';
 import { withholdImplausibleStarts, withoutPlaceholderCopies, withoutUnsetGames, type UnlistedGame } from '../../domain/levels/level-rows';
 import { withholdLevelScores, type LevelScore } from '../../domain/levels/tied-scores';
 import { mergeJv, type JvMergeResult } from '../../domain/levels/jv-merge';
@@ -146,7 +147,7 @@ export function isJvScheduledDivision(division: DivisionId): boolean {
   return JV_SCHEDULED_DIVISIONS.has(division);
 }
 
-/** MaxPreps JV rows left out or re-pointed by src/domain/levels/jv-corrections.ts, before the merge. */
+/** MaxPreps JV rows left out, re-pointed or given another host by src/domain/levels/jv-corrections.ts, before the merge. */
 export function getJvCorrections(): JvCorrectionResult {
   return corrections;
 }
@@ -198,6 +199,22 @@ export function getJvLevelScores(): ReadonlyMap<ContestId, LevelScore> {
 /** The sentence beside a JV game whose MaxPreps final was level in a sport with no ties: what MaxPreps had and what is shown. */
 export function getJvLevelScoreNote(game: Game): string | null {
   return JV.levelScoreNote(game);
+}
+
+/**
+ * The sentence beside a JV game whose MaxPreps final is only part of the game's (src/domain/levels/jv-corrections.ts
+ * scoresWithheld), or null: why it is not shown, and what is.
+ */
+export function getJvPartScoreNote(game: Game): string | null {
+  const entry = corrections.withheld.find((w) => w.game.contestId === game.contestId);
+  if (!entry) return null;
+  if (game.status !== 'final') return `${entry.source}, so no score is shown.`;
+  return `${entry.source}; ${game.provenance.scores === 'school-site' ? 'the school’s own result' : 'si.com’s score'} is shown.`;
+}
+
+/** The address each game listed at the wrong school had → the one it has now (src/store/redirects/jv-games.ts). */
+export function getJvRehostedSlugs(): Readonly<Record<string, string>> {
+  return rehostedSlugs(games, JV.slugOf, JV_CORRECTIONS.hostFixes ?? {});
 }
 
 // ---------------------------------------------------------------- the games, as the pages ask for them

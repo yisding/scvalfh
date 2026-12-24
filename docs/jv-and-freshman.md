@@ -39,7 +39,9 @@ game has, and kept apart from varsity the same way:
 - **The slug** is the varsity rule's (`assignGameSlugs` in `src/domain/games/game-urls.ts`): the date,
   then away `at` home, `-2` on a same-day pair's second game by start time then contest id. The JV file stores
   no slugs, so a JV game has no aliases: one moved to another day is at its new date's URL and the old one 404s
-  unless `src/store/redirects/jv-games.ts` says where it leads.
+  unless `src/store/redirects/jv-games.ts` says where it leads. A game given the other school as its host has a redirect
+  without an entry there: its old address is worked out from the correction (`rehostedSlugs` in
+  `src/domain/levels/level-hosts.ts`). The freshman level's addresses work the same way.
   A JV page is under `/jv/game/`, so a JV game and the varsity game of the same pair and day never share a URL.
 - **The records under the names** are each JV team's record over its listed JV finals, after this game on a
   final and going in otherwise (the team page's JV header counts the same rows). York, in Santa Catalina's
@@ -55,9 +57,12 @@ game has, and kept apart from varsity the same way:
   by the varsity page's own section (`src/site/features/game/GameStats.tsx` over `getJvGameStatsEntry` in
   `src/store/levels/jv.ts`; `JvGameStats` in `src/site/features/levels/JvGameSections.tsx`) with the same tables, notes
   and legend; a side's strip links the school's JV games. Only where at least one side has a table, and never on a game
-  whose MaxPreps score was its varsity game's and is withheld (its entries may be the varsity game's too). JV games have
+  whose MaxPreps score was its varsity game's and is withheld (its entries may be the varsity game's too). A game whose
+  score is withheld as part of the game's keeps its box score. JV games have
   no game-note credits. Few JV coaches enter stats: on 2026-11-27, 12 field hockey schools, 8 volleyball, 5 basketball
   and 4 soccer had a JV per-game table on MaxPreps. See "JV box scores" below.
+- **Details** says on whose word a game has another host or another day than MaxPreps gives it
+  (`src/site/features/levels/LevelGameSections.tsx`; "Corrections" below).
 - **No form strip, no bracket, no rating**: the JV feeds carry none of them.
 
 ### Games between two levels
@@ -214,7 +219,9 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   deleted rows are, instead of reading as played games with no score; 3 are left over from a reschedule; 2 are
   Saratoga's, which has no JV team; and 1 is a freshman game. Two games are moved: St. Ignatius at Los Altos,
   which MaxPreps still dates Sep 9, to Oct 8, when St. Ignatius' schedule says it was played, and Homestead's game with
-  Cupertino of Sep 9 to Sep 11 (Homestead's weekly update).
+  Cupertino of Sep 9 to Sep 11 (Homestead's weekly update). Basketball moves one, North Salinas at Soledad, from Feb 3 to
+  Feb 2, by the PCAL's schedule and the game's NFHS listing, and withholds one score (`scoresWithheld`): MaxPreps' 42-21
+  for Summit Shasta at South San Francisco of Dec 19 is of the first two quarters.
   Basketball leaves out 9 rows, girls soccer 8 and volleyball 3: second copies, a game entered against a school of a
   like name, and rows left over from a schedule since redrawn. Harbor's girls soccer game with "Fremont" of Dec 19,
   entered against another school of the name, is Fremont's.
@@ -226,6 +233,15 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   Var combined @ 6pm") needs nothing: Piedmont Hills deleted both MaxPreps rows. Every other game on that schedule
   (dates, hosts, the neutral Menlo game at Monta Vista, the JV-only and varsity-only days, the 5/7, 4/6 and 4/6:15
   start times) already matched.
+- **The host** (`src/domain/levels/level-host-fixes.ts`, by contest id, applied first of the corrections by
+  `src/domain/levels/level-hosts.ts`): 170 JV games are at the other of the two schools than MaxPreps lists (read
+  2026-12-24): 130 in volleyball, 36 in field hockey, 3 in girls soccer and 1 in basketball, besides 3 freshman basketball
+  games. A stream is on the channel of the school that hosts and a school sells the tickets of its own gate, so either
+  names the host. Each entry gives its evidence, which the game page prints: the NFHS stream, beside the varsity game of
+  the day or the league's schedule where they say the same, or, with no stream, a schedule or a ticket page with the varsity
+  game. Left as MaxPreps has them: a game whose ticket and stream name different schools, a tournament game (its ticket is
+  the tournament's), and a game that only its varsity game places. No rule could do this: in SCCAL basketball a pair's
+  JV and varsity teams play the same evening at opposite schools. The entry holds while MaxPreps lists the wrong host; the redirect stays.
 - **Rows that are not a game as they stand** (`src/domain/levels/level-rows.ts`, by rule, after the corrections; the first
   two also on the freshman level). A row whose opponent is MaxPreps' "Tournament Opponent" or "Freshman Opponent", or
   that has no date (MaxPreps stores 1900 or 1901), is not listed until MaxPreps sets it: three basketball rows on
@@ -327,7 +343,10 @@ on MaxPreps) into `data/<sport>/freshman.json`, a file of the JV file's shape (`
 rules hold: one call per school through the MaxPreps client's gate, a failed school keeps its previous games
 (`carried-forward`), a `--leagues` run keeps the other leagues' rows, and the file is rewritten only when its content
 changed. MaxPreps is the only source: si.com is `unavailable` for every school, and none of the JV file's other
-sources (school sites, league schedules) has the level. `update-data-soccer.yml` and `update-data-basketball.yml`
+sources (school sites, league schedules) has the level. Its rows take the same hand corrections as the JV's
+(`FRESHMAN_CORRECTIONS` in `src/domain/levels/jv-corrections.ts`): on 2026-12-24 three basketball games have the other
+school as host, and Burlingame at San Mateo of Jan 22 is left out, a second copy of the pair's Jan 23 game at Capuchino.
+`update-data-soccer.yml` and `update-data-basketball.yml`
 run it after the JV fetch, allowed to fail.
 
 `src/store/levels/freshman.ts` is the read API. It keeps the level **apart from varsity and the JV**: nothing reads it

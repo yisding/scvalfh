@@ -44,8 +44,8 @@ describe('the volleyball build’s addresses from before the club season’s hom
   let families: ReturnType<typeof import('../../../scripts/checks/lib/prerender/expected-families').expectedFamilies>;
   let fails: string[];
   /**
-   * Where a renamed game's old segment leads now: its varsity alias (src/domain/games/game-urls.ts), its JV rename
-   * (src/store/redirects/jv-games.ts).
+   * Where a renamed game's old segment leads now: its varsity alias (src/domain/games/game-urls.ts), its JV rename or
+   * its address with the other host (src/store/redirects/jv-games.ts).
    */
   let aliasTarget: (param: string) => string | undefined;
   let renamedJv: Readonly<Record<string, string>>;
@@ -63,7 +63,8 @@ describe('the volleyball build’s addresses from before the club season’s hom
     families = expectedFamilies(data.getSnapshot(), (msg) => fails.push(msg));
     const table = (await import('../../../src/domain/games/game-urls')).gameAliasTable(data.getSnapshot().games);
     aliasTarget = (param) => table.get(param);
-    renamedJv = (await import('../../../src/store/redirects/jv-games')).RENAMED_JV_GAMES;
+    const { RENAMED_JV_GAMES } = await import('../../../src/store/redirects/jv-games');
+    renamedJv = { ...RENAMED_JV_GAMES, ...(await import('../../../src/store/levels/jv')).getJvRehostedSlugs() };
     rejected = (await import('../../../src/domain/corrections/ledger')).LEDGER.rejected;
   });
 

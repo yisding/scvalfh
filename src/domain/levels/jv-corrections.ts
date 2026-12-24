@@ -2,10 +2,11 @@
  * Corrections to MaxPreps' JV rows, applied at load (src/store/levels/jv.ts) before the si.com merge: the JV
  * counterpart of the varsity fixture ledger (src/domain/corrections/).
  *
- * data/field-hockey/jv.json keeps what each source said; this list says which of MaxPreps' JV rows the site does not
- * take as said, and why. Every entry is a contest id, read and checked by hand, never a rule over names. The one rule
- * is the JV slot: a row filed under a school that fields no JV team (Santa Catalina) is the game of the team that plays
- * its slot (York), by the league's own schedule.
+ * data/<sport>/jv.json keeps what each source said; this list says which of MaxPreps' JV rows the site does not take as
+ * said, and why. Every entry is a contest id, read and checked by hand, never a rule over names; the games at the wrong
+ * school are in ./level-host-fixes.ts. The one rule is the JV slot: a row filed under a school that fields no JV team
+ * (Santa Catalina) is the game of the team that plays its slot (York), by the league's own schedule. The freshman file
+ * takes the same kinds of entry (`FRESHMAN_CORRECTIONS`).
  *
  * Two kinds of entry apply later than the rest. A game of a school's other team filed as its JV's (`opponentFixes` with
  * no slug) keeps the school's name through the merges, which match by school, so that another source fills its score
@@ -21,6 +22,8 @@ import { NON_JV_OPPONENT_ID, crossLevelOpponentOf } from '../games/cross-level';
 import { byDateThenId } from '../games/game-order';
 import { toLocalTimestamp } from '../../core/dates';
 import { jvSlotTeamFor, type JvSlotTeam } from './jv-teams';
+import { FRESHMAN_HOST_FIXES, JV_HOST_FIXES } from './level-host-fixes';
+import { applyLevelHosts, type LevelHostFixes } from './level-hosts';
 import { getTeamBySlug } from '../../catalog/teams/teams';
 import type { ContestId, DivisionId, TeamId, TeamSlug } from '../../model/ids';
 import type { Game } from '../../model/game';
@@ -45,7 +48,7 @@ export interface JvDateMove {
   /** MaxPreps' date the move applies to (YYYY-MM-DD): a row MaxPreps has since moved is left alone. */
   fromDateKey: string;
   dateKey: string;
-  /** One sentence: the source and what it says. */
+  /** One sentence, with no final period: the source and what it says. The game page prints it. */
   source: string;
 }
 
@@ -60,6 +63,14 @@ export interface JvTimeFix {
   /** The start time shown (HH:MM, Pacific). */
   time: string;
   /** One sentence: the source and what it says. */
+  source: string;
+}
+
+/** A final whose score is only part of the game's, where no source has the whole: the game reads "score not reported". */
+export interface JvScoreWithheld {
+  /** MaxPreps' score the entry applies to, [home, away]: a row MaxPreps has since rescored is left alone. */
+  maxpreps: readonly [number, number];
+  /** One sentence, with no final period: why it is not the final. The game page prints it. */
   source: string;
 }
 
@@ -88,10 +99,17 @@ export interface JvCorrections {
    */
   excludedSbliveGameIds?: Readonly<Record<string, string>>;
   opponentFixes: Readonly<Record<ContestId, JvOpponentFix>>;
+  /**
+   * A game at the other school than MaxPreps lists (./level-host-fixes.ts). Its sides are swapped before any other
+   * entry is read, so `side` and the [home, away] scores of an entry for the same game are those of the true host.
+   */
+  hostFixes?: LevelHostFixes;
   /** A game played on another day than MaxPreps' row says; the time of day is kept. */
   dateMoves?: Readonly<Record<ContestId, JvDateMove>>;
   /** A final rescored from the school's own page where si.com agrees with it against MaxPreps. */
   scoreFixes?: Readonly<Record<ContestId, JvScoreFix>>;
+  /** A final whose MaxPreps score is not the game's, and no source has the one that is. */
+  scoresWithheld?: Readonly<Record<ContestId, JvScoreWithheld>>;
   /** A game the host school's own schedule starts at another time. */
   timeFixes?: Readonly<Record<ContestId, JvTimeFix>>;
   /**
@@ -202,7 +220,7 @@ const FIELD_HOCKEY_JV_CORRECTIONS: JvCorrections = {
     '8e66943e-e4b5-486d-9365-fe309c468e23': {
       fromDateKey: '2026-09-09',
       dateKey: '2026-10-08',
-      source: 'St. Ignatius’ JV schedule has this game on Oct 8, “Rescheduled from 9/9/26”; MaxPreps still dates it Sep 9.',
+      source: 'St. Ignatius’ JV schedule has this game on Oct 8, “Rescheduled from 9/9/26”; MaxPreps still dates it Sep 9',
     },
     // Homestead's athletic director's weekly update (owner, 2026-11-15): JV "Lost 2 - 1 vs Cupertino (Friday 9/11)",
     // the day of the pair's 5-5 varsity tie (its fixture in the ledger, src/domain/corrections/field-hockey.ts, dates
@@ -210,7 +228,7 @@ const FIELD_HOCKEY_JV_CORRECTIONS: JvCorrections = {
     'e8207b3a-c887-40c6-94ec-0976eb224c33': {
       fromDateKey: '2026-09-09',
       dateKey: '2026-09-11',
-      source: 'Homestead’s athletic director’s weekly update has this game on Friday Sep 11, a 2-1 loss for Homestead; MaxPreps dates it Sep 9, the league schedule’s day.',
+      source: 'Homestead’s athletic director’s weekly update has this game on Friday Sep 11, a 2-1 loss for Homestead; MaxPreps dates it Sep 9, the league schedule’s day',
     },
   },
   scoreFixes: {
@@ -325,6 +343,19 @@ const BASKETBALL_JV_CORRECTIONS: JvCorrections = {
       source: 'PCAL Cypress basketball schedule: Everett Alvarez at King City, Mon Feb 8, JV 5:30; MaxPreps has no varsity game for it',
     },
   },
+  dateMoves: {
+    'f26a107d-548d-4db1-a565-111f5c34c752': {
+      fromDateKey: '2027-02-03',
+      dateKey: '2027-02-02',
+      source: 'The PCAL Mission schedule has North Salinas at Soledad on Tue Feb 2, JV at 5:30, as the game’s NFHS listing does',
+    },
+  },
+  scoresWithheld: {
+    'ed4e951d-a9a8-415d-81d5-05b6d27d0bec': {
+      maxpreps: [21, 42],
+      source: 'MaxPreps has a score for the first two quarters only (20-13, 22-8, then 0-0, 0-0); its own recap says 70-30 and Summit Shasta’s JV box score adds up to 73',
+    },
+  },
 };
 
 const VOLLEYBALL_JV_CORRECTIONS: JvCorrections = {
@@ -344,15 +375,36 @@ const VOLLEYBALL_JV_CORRECTIONS: JvCorrections = {
 };
 
 /** This build's JV corrections, by sport (each entry names a contest of that sport's JV file). */
-export const JV_CORRECTIONS: JvCorrections = bySport<JvCorrections>({
-  'field-hockey': FIELD_HOCKEY_JV_CORRECTIONS,
-  soccer: SOCCER_JV_CORRECTIONS,
-  // A level JV basketball final (0-0, both rows marked T) needs no entry: the score of every such row is withheld by
-  // rule (src/domain/levels/tied-scores.ts).
-  basketball: BASKETBALL_JV_CORRECTIONS,
-  volleyball: VOLLEYBALL_JV_CORRECTIONS,
-  'val-soccer': { excludedContestIds: {}, opponentFixes: {} },
-});
+export const JV_CORRECTIONS: JvCorrections = {
+  hostFixes: JV_HOST_FIXES,
+  ...bySport<JvCorrections>({
+    'field-hockey': FIELD_HOCKEY_JV_CORRECTIONS,
+    soccer: SOCCER_JV_CORRECTIONS,
+    // A level JV basketball final (0-0, both rows marked T) needs no entry: the score of every such row is withheld by
+    // rule (src/domain/levels/tied-scores.ts).
+    basketball: BASKETBALL_JV_CORRECTIONS,
+    volleyball: VOLLEYBALL_JV_CORRECTIONS,
+    'val-soccer': { excludedContestIds: {}, opponentFixes: {} },
+  }),
+};
+
+/**
+ * This build's freshman corrections: the same kinds of entry, applied to data/<sport>/freshman.json
+ * (src/store/levels/freshman.ts).
+ */
+export const FRESHMAN_CORRECTIONS: JvCorrections = {
+  hostFixes: FRESHMAN_HOST_FIXES,
+  excludedContestIds: bySport<JvCorrections['excludedContestIds']>({
+    'field-hockey': {},
+    soccer: {},
+    basketball: {
+      '3752a404-1c5f-4b35-8deb-60834baeb7e9': 'Burlingame at San Mateo, Jan 22: a second copy of the Jan 23 game at Capuchino (2f3aa4a9); both rows carry the same NFHS event, dated 01/23/2027',
+    },
+    volleyball: {},
+    'val-soccer': {},
+  }),
+  opponentFixes: {},
+};
 
 /**
  * A row filed under a school that fields no JV team (Santa Catalina) is its slot team's (York's): the side
@@ -370,6 +422,8 @@ export interface JvCorrectionResult {
   games: Game[];
   /** Rows left out, with why. */
   excluded: Array<{ game: Game; reason: string }>;
+  /** Games given the host MaxPreps lists as the visitor. */
+  hosted: Array<{ game: Game; source: string }>;
   /** Rows whose side was re-pointed to a registry school. */
   fixed: Array<{ game: Game; source: string }>;
   /** Rows moved to the date a better source gives. */
@@ -378,6 +432,8 @@ export interface JvCorrectionResult {
   rescored: Array<{ game: Game; source: string }>;
   /** Games moved to the start time the host school's own schedule gives. */
   retimed: Array<{ game: Game; source: string }>;
+  /** Finals whose score is not the game's, now played games with no score: the game as MaxPreps has it. */
+  withheld: Array<{ game: Game; source: string }>;
   /** Entries that matched no row (or a row MaxPreps has since fixed). */
   unused: ContestId[];
 }
@@ -406,6 +462,17 @@ function rescored(g: Game, fix: JvScoreFix): Game {
   };
 }
 
+/** A final as a played game with no score, which another source may still fill. */
+function withoutScore(g: Game): Game {
+  return {
+    ...g,
+    status: 'score-pending',
+    home: { ...g.home, score: null, result: null },
+    away: { ...g.away, score: null, result: null },
+    decider: null,
+  };
+}
+
 function moved(g: Game, move: JvDateMove): Game {
   const dateLocal = `${move.dateKey}${g.dateLocal.slice(10)}`;
   return {
@@ -426,9 +493,12 @@ export function applyJvCorrections(games: readonly Game[], config: JvCorrections
   const movedRows: JvCorrectionResult['moved'] = [];
   const rescoredRows: JvCorrectionResult['rescored'] = [];
   const retimed: JvCorrectionResult['retimed'] = [];
+  const withheld: JvCorrectionResult['withheld'] = [];
   const seen = new Set<ContestId>();
   const out: Game[] = [];
-  for (const g of games) {
+  // Before the rest, since each branch below ends the row: a game can be at the other school and on another day.
+  const hosts = applyLevelHosts(games, config.hostFixes ?? {});
+  for (const g of hosts.games) {
     const why = config.excludedContestIds[g.contestId];
     if (why !== undefined) {
       seen.add(g.contestId);
@@ -495,6 +565,13 @@ export function applyJvCorrections(games: readonly Game[], config: JvCorrections
       out.push(r);
       continue;
     }
+    const partial = config.scoresWithheld?.[g.contestId];
+    if (partial && g.status === 'final' && g.home.score === partial.maxpreps[0] && g.away.score === partial.maxpreps[1]) {
+      seen.add(g.contestId);
+      withheld.push({ game: g, source: partial.source });
+      out.push(withoutScore(g));
+      continue;
+    }
     out.push(g);
   }
   const unused = [
@@ -503,8 +580,11 @@ export function applyJvCorrections(games: readonly Game[], config: JvCorrections
     ...Object.keys(config.dateMoves ?? {}),
     ...Object.keys(config.scoreFixes ?? {}),
     ...Object.keys(config.timeFixes ?? {}),
-  ].filter((id) => !seen.has(id));
-  return { games: out.sort(byDateThenId), excluded, fixed, moved: movedRows, rescored: rescoredRows, retimed, unused };
+    ...Object.keys(config.scoresWithheld ?? {}),
+  ]
+    .filter((id) => !seen.has(id))
+    .concat(hosts.unused);
+  return { games: out.sort(byDateThenId), excluded, hosted: hosts.hosted, fixed, moved: movedRows, rescored: rescoredRows, retimed, withheld, unused };
 }
 
 export interface JvNotJvResult {

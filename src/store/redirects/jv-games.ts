@@ -1,10 +1,14 @@
 /**
- * JV game addresses that changed, by the slug a JV game had and the one it has now. A JV game's page is
+ * JV and freshman game addresses that changed, by the slug a game had and the one it has now. A JV game's page is
  * `/jv/game/<slug>` and its OG image; the slug is the one a varsity game of the same facts would have (src/store/levels/jv.ts), and
  * the JV file keeps no slug history, so a JV game whose side was renamed has a new address and nothing carries the
  * old one. Where that happened to published pages, the old address is kept here and its URLs are 308s to the new ones
  * (next.config.ts `redirects()`, beside the renamed games' and teams'), so a link shared before the rename still
  * lands. A varsity game needs none of this: its old slug is one of its `aliases` (src/domain/games/game-urls.ts).
+ *
+ * A game listed at the wrong school has its two sides the other way round in its old address. Those are not written
+ * here: they are worked out from the entries that give the games their host (src/domain/levels/level-hosts.ts
+ * `rehostedSlugs`).
  *
  * Volleyball, 2026-12-13: the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents joined the
  * registry, so a side that was an outside school (MaxPreps' "KIPP San Jose Collegiate", "Washington" of San Francisco,
@@ -50,7 +54,10 @@ export const RENAMED_JV_GAMES: Readonly<Record<string, string>> = bySport<Readon
     '2027-02-06-king-city-at-york': '2027-02-06-king-city-at-santa-catalina',
     '2027-02-12-soledad-at-york': '2027-02-12-soledad-at-santa-catalina',
   },
-  basketball: {},
+  basketball: {
+    // Moved to its league date (src/domain/levels/jv-corrections.ts dateMoves).
+    '2027-02-03-north-salinas-at-soledad': '2027-02-02-north-salinas-at-soledad',
+  },
   volleyball: {
     '2026-08-27-basis-independent-silicon-valley-at-notre-dame-san-jose': '2026-08-27-basis-silicon-valley-at-notre-dame-san-jose',
     '2026-08-27-mt-pleasant-at-kipp-san-jose-collegiate': '2026-08-27-mt-pleasant-at-kipp-san-jose',
@@ -64,7 +71,7 @@ export const RENAMED_JV_GAMES: Readonly<Record<string, string>> = bySport<Readon
     '2026-09-05-branham-vs-washington': '2026-09-05-branham-vs-washington-sf',
     '2026-09-05-el-camino-vs-branham': '2026-09-05-el-camino-ssf-vs-branham',
     '2026-09-05-independence-vs-washington': '2026-09-05-independence-vs-washington-sf',
-    '2026-09-08-pinewood-at-the-kehillah-school': '2026-09-08-pinewood-at-kehillah',
+    '2026-09-08-pinewood-at-the-kehillah-school': '2026-09-08-kehillah-at-pinewood',
     '2026-09-08-the-nueva-school-at-eastside': '2026-09-08-nueva-at-eastside',
     '2026-09-09-st-ignatius-at-lincoln': '2026-09-09-st-ignatius-at-lincoln-sf',
     '2026-09-10-basis-independent-silicon-valley-at-castilleja': '2026-09-10-basis-silicon-valley-at-castilleja',
@@ -105,15 +112,40 @@ export const RENAMED_JV_GAMES: Readonly<Record<string, string>> = bySport<Readon
   'val-soccer': {},
 });
 
+/** The freshman games' addresses: the second copy of a game leads to the game (src/domain/levels/jv-corrections.ts). */
+export const RENAMED_FRESHMAN_GAMES: Readonly<Record<string, string>> = bySport<Readonly<Record<string, string>>>({
+  'field-hockey': {},
+  soccer: {},
+  basketball: {
+    '2027-01-22-burlingame-at-san-mateo': '2027-01-23-san-mateo-vs-burlingame',
+  },
+  volleyball: {},
+  'val-soccer': {},
+});
+
+/** A slug → slug table of a level's games (its renames, or its rehosted games), old to new. */
+type Moves = Readonly<Record<string, string>>;
+
 /**
- * The redirects for every renamed JV game whose new slug is a JV game of this build (`isJvGame`) and whose old one is
- * not: a page at a slug always beats a redirect from it.
+ * The redirects of one level: every move whose new slug is a game of this build (`isGame`) and whose old one is not. A
+ * page at a slug always beats a redirect from it.
  */
-export function renamedJvGameRedirects(isJvGame: (slug: string) => boolean): GameRedirect[] {
-  return Object.entries(RENAMED_JV_GAMES)
-    .filter(([old, slug]) => isJvGame(slug) && !isJvGame(old))
+function levelRedirects(gamePath: string, moves: readonly Moves[], isGame: (slug: string) => boolean): GameRedirect[] {
+  return moves
+    .flatMap((m) => Object.entries(m))
+    .filter(([old, slug]) => isGame(slug) && !isGame(old))
     .flatMap(([old, slug]) => [
-      { source: `/jv/game/${old}`, destination: `/jv/game/${slug}`, permanent: true as const },
-      { source: `/jv/game/${old}/opengraph-image`, destination: `/jv/game/${slug}/opengraph-image`, permanent: true as const },
+      { source: `${gamePath}/${old}`, destination: `${gamePath}/${slug}`, permanent: true as const },
+      { source: `${gamePath}/${old}/opengraph-image`, destination: `${gamePath}/${slug}/opengraph-image`, permanent: true as const },
     ]);
+}
+
+/** The JV's redirects; `rehosted` is src/store/levels/jv.ts `getJvRehostedSlugs`. */
+export function renamedJvGameRedirects(isJvGame: (slug: string) => boolean, rehosted: Moves = {}): GameRedirect[] {
+  return levelRedirects('/jv/game', [RENAMED_JV_GAMES, rehosted], isJvGame);
+}
+
+/** The freshman level's redirects; `rehosted` is src/store/levels/freshman.ts `getFreshmanRehostedSlugs`. */
+export function renamedFreshmanGameRedirects(isFreshmanGame: (slug: string) => boolean, rehosted: Moves = {}): GameRedirect[] {
+  return levelRedirects('/freshman/game', [RENAMED_FRESHMAN_GAMES, rehosted], isFreshmanGame);
 }

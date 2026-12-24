@@ -52,6 +52,9 @@ export function JvSection({ jv }: { jv: AboutJv }) {
           counts, or when it matches a fixture on the league&rsquo;s official schedule. One with no
           varsity counterpart is not counted and is named under its table (today{' '}
           {plural(uncounted, 'game', 'games')}).
+          {corrections.hosted.length > 0
+            ? ` Where MaxPreps lists a JV game at the wrong one of its two schools, going by the game’s stream, its tickets or the league’s schedule, it is shown at the school that hosts (${plural(corrections.hosted.length, 'game', 'games')} today).`
+            : null}
         </p>
         {official.slots > 0 ? (
           <p>

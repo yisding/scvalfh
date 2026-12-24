@@ -28,6 +28,7 @@ import {
   getJvGamesOn,
   getJvLevelScoreNote,
   getJvLevelScores,
+  getJvPartScoreNote,
   getJvSchoolSiteDiffersNote,
   jvGameHref,
 } from '../../../store/levels/jv';
@@ -46,6 +47,9 @@ export function jvDiffersNote(game: Game): string | null {
   // shown.
   const copied = getJvCopiedScoreNote(game);
   if (copied) return copied;
+  // A MaxPreps score of only part of the game (src/domain/levels/jv-corrections.ts scoresWithheld).
+  const part = getJvPartScoreNote(game);
+  if (part) return part;
   const conflict = game.provenance.scoreConflict;
   if (!conflict || game.provenance.scores === 'sblive') return getJvSchoolSiteDiffersNote(game.contestId);
   return (
@@ -125,7 +129,10 @@ export const JV: Level = {
       return { label, detail, sentence: detail };
     },
     notes: jvNotes,
-    // A rare score that is the varsity game's (jv-copied-scores.ts), or a level final in a sport with no ties (tied-scores.ts).
-    scoreWithheld: (game) => (getJvCopiedScores().has(game.contestId) || getJvLevelScores().has(game.contestId)) && game.status !== 'final',
+    // A rare score that is the varsity game's (jv-copied-scores.ts), a level final in a sport with no ties (tied-scores.ts), or a
+    // score of part of the game (jv-corrections.ts).
+    scoreWithheld: (game) =>
+      (getJvCopiedScores().has(game.contestId) || getJvLevelScores().has(game.contestId) || getJvPartScoreNote(game) !== null) &&
+      game.status !== 'final',
   },
 };
