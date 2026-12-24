@@ -50,6 +50,7 @@ Code and data cite this record as `DATA-SOURCES §n`. A number is never reused o
 | 4 | [Data model](data-sources/data-model.md#4-data-model) | data-sources/data-model.md |
 | 4.1 | [The fixture ledger: this site's own record of a game](data-sources/data-model.md#41-the-fixture-ledger-this-sites-own-record-of-a-game) | data-sources/data-model.md |
 | 4.2 | [Claims: what each source says about a game](data-sources/data-model.md#42-claims-what-each-source-says-about-a-game) | data-sources/data-model.md |
+| 4.3 | [The off-campus table: where a game its host plays elsewhere is](data-sources/data-model.md#43-the-off-campus-table-where-a-game-its-host-plays-elsewhere-is) | data-sources/data-model.md |
 | 5 | [Cron fetch plan](data-sources/run-rules.md#5-cron-fetch-plan) | data-sources/run-rules.md |
 | 5.0 | [Request budget per run](data-sources/run-rules.md#50-request-budget-per-run) | data-sources/run-rules.md |
 | 5.1 | [Order, aborts and freezes](data-sources/run-rules.md#51-order-aborts-and-freezes) | data-sources/run-rules.md |

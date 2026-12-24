@@ -10,7 +10,7 @@ import { SCHOOL_ADDRESSES, schoolAddress } from '../../src/catalog/schools/schoo
 import { SCHOOLS, schoolTableProblems } from '../../src/catalog/schools/table';
 import { TEAMS } from '../../src/catalog/teams/teams';
 import type { Game } from '../../src/model/game';
-import { gameAddress } from '../../src/store/season/venue';
+import { gameAddress, offCampusPlace } from '../../src/store/season/venue';
 import { addressLine } from '../../src/domain/games/address-line';
 import { game } from '../support/game-builder';
 
@@ -67,6 +67,29 @@ describe('gameAddress (src/store/season/venue.ts)', () => {
     expect(gameAddress({ ...g, site: 'neutral' })).toBeNull();
     expect(gameAddress({ ...g, provenance: { ...g.provenance, hostConflict: 'the official schedule has Cupertino hosting.' } }))
       .toBeNull();
+  });
+
+  it('a game whose note names another place is there, by the off-campus table: that school’s address, or none', () => {
+    const noted = (home: string, text: string): Game => {
+      const g = game({ home, away: 'fremont' });
+      return { ...g, venue: { ...g.venue, text } };
+    };
+    const atVista = noted('mission-vista', 'Game played at Vista High School');
+    expect(gameAddress(atVista)).toMatchObject({ source: 'off-campus', address: schoolAddress('vista') });
+    expect(offCampusPlace(atVista)).toMatchObject({ school: { slug: 'vista' }, place: null, source: null });
+    const atCollege = noted('lick-wilmerding', '@ City College of SF');
+    expect(gameAddress(atCollege)).toBeNull();
+    expect(offCampusPlace(atCollege)).toEqual({ school: null, place: 'City College of San Francisco', source: null });
+    // A note the table does not have is a note: the host's campus stands.
+    const plain = noted('mission-vista', 'Senior Night');
+    expect(gameAddress(plain)).toMatchObject({ source: 'host-school', address: schoolAddress('mission-vista') });
+    expect(offCampusPlace(plain)).toBeNull();
+    // What already says where the game is, or that nobody can, comes first.
+    const named: Game = { ...atVista, venue: { ...atVista.venue, name: 'Fremont High School' } };
+    expect(gameAddress(named)).toMatchObject({ source: 'venue-school', address: schoolAddress('fremont') });
+    const disputed: Game = { ...atVista, provenance: { ...atVista.provenance, hostConflict: 'the official schedule has Fremont hosting.' } };
+    for (const g of [named, disputed, { ...atVista, site: 'neutral' as const }]) expect(offCampusPlace(g)).toBeNull();
+    expect(gameAddress(disputed)).toBeNull();
   });
 
   it('the MCAL final is at its fixed site (Redwood, where it was moved), whoever MaxPreps lists as home', () => {
