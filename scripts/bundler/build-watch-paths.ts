@@ -13,7 +13,7 @@
  * Every Worker builds on every path (`*`) but:
  * - what no build reads: the docs, the tests, the workflows and the Markdown at the root;
  * - the other four sports' data folders. Each build renders its own sport's copy of a data file, chosen by the
- *   literal `process.env.SCVAL_SPORT` that the build replaces (src/store/players/player-index.ts and its siblings), so a
+ *   literal `process.env.SCVAL_SPORT` that the build replaces (src/store/bundled/), so a
  *   refresh that writes only `data/<sport>/` (a sport's scores or schedule) changes no other site. A refresh that
  *   also writes the shared files builds the other Workers too, as it should: the weekly roster refresh rebuilds the
  *   registry (scripts/refresh/refresh-player-registry.sh: data/players.json, the person-filed files, every sport's

@@ -31,11 +31,6 @@
  * automatically. A player index of another season (a rollover nobody rebuilt the registry for) throws at import.
  */
 
-import bundledFieldHockey from '../../../data/field-hockey/clubs.json';
-import bundledBasketball from '../../../data/basketball/clubs.json';
-import bundledVolleyball from '../../../data/volleyball/clubs.json';
-import bundledSoccer from '../../../data/soccer/clubs.json';
-import bundledValSoccer from '../../../data/val-soccer/clubs.json';
 import {
   CLUB_REGIONS,
   ClubsFileSchema,
@@ -45,6 +40,7 @@ import {
   type ClubsFile,
   type ClubsView,
 } from '../../domain/clubs/clubs-schema';
+import { bundledClubs } from '../bundled/clubs';
 import { goneFrom } from '../players/player-index';
 import { reportDrift } from '../../domain/players/roster-drift';
 import { joinToRoster, playerKey, type JoinTeam } from '../players/roster-join';
@@ -53,9 +49,6 @@ import type { TeamSlug } from '../../model/ids';
 import { bySport } from '../../catalog/sports/current';
 import { HAS_RECRUITING } from '../../catalog/sports/features';
 import { isResearched, validateData } from '../../core/schema-primitives';
-
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundled = process.env.SCVAL_SPORT === 'basketball' ? bundledBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledSoccer : bundledFieldHockey;
 
 /** The rows a tie may join: every team's varsity squad, and every team's JV squad. */
 export interface ClubJoinRows {
@@ -139,14 +132,14 @@ export function loadClubTiesForCopy(raw: unknown, rows: ClubJoinRows = siteRows(
 // so each such build validates and joins its file, a placeholder with no club yet included (a round not yet run).
 // The VAL's middle school build lists no players and has no recruiting pages: its file is served as it is.
 const { file, rows: ROW_BY_PLAYER, unjoined: UNJOINED } = HAS_RECRUITING
-  ? loadAndJoin(bundled, siteRows(), getRosterSeason())
+  ? loadAndJoin(bundledClubs, siteRows(), getRosterSeason())
   : {
       // Served as it is, with no ties: the build lists no players, so no row is anybody.
       file: {
-        builtBy: (bundled as unknown as ClubsFile).builtBy,
-        capturedAt: (bundled as unknown as ClubsFile).capturedAt,
-        notes: (bundled as unknown as ClubsFile).notes,
-        clubs: (bundled as unknown as ClubsFile).clubs,
+        builtBy: (bundledClubs as unknown as ClubsFile).builtBy,
+        capturedAt: (bundledClubs as unknown as ClubsFile).capturedAt,
+        notes: (bundledClubs as unknown as ClubsFile).notes,
+        clubs: (bundledClubs as unknown as ClubsFile).clubs,
         season: getRosterSeason(),
         affiliations: [],
         jvAffiliations: [],

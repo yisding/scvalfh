@@ -6,20 +6,13 @@
  * and places. Nothing here reads the snapshot.
  */
 
-import bundledFileBasketball from '../../../data/basketball/sds-brackets-2026.json';
-import bundledFileFieldHockey from '../../../data/field-hockey/sds-brackets-2026.json';
-import bundledFileSoccer from '../../../data/soccer/sds-brackets-2026.json';
-import bundledFileValSoccer from '../../../data/val-soccer/sds-brackets-2026.json';
-import bundledFileVolleyball from '../../../data/volleyball/sds-brackets-2026.json';
+import { bundledSdsBrackets } from '../bundled/sds-brackets';
 import { validateData } from '../../core/schema-primitives';
 import type { SdsBracketsFile } from '../../domain/postseason/sds-brackets-schema';
 import { SdsBracketsSchema } from '../../domain/postseason/sds-brackets-schema';
 
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundledFile = process.env.SCVAL_SPORT === 'basketball' ? bundledFileBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledFileVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledFileValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledFileSoccer : bundledFileFieldHockey;
-
 function loadFile(): SdsBracketsFile {
-  return validateData('sds-brackets', SdsBracketsSchema, bundledFile);
+  return validateData('sds-brackets', SdsBracketsSchema, bundledSdsBrackets);
 }
 
 export const SDS_BRACKETS_FILE: SdsBracketsFile = loadFile();

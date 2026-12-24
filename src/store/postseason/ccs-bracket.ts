@@ -19,21 +19,14 @@
  * real sixteen-seed field before the 2026 file exists.
  */
 
-import bundledFileBasketball from '../../../data/basketball/ccs-bracket-2026.json';
-import bundledFileFieldHockey from '../../../data/field-hockey/ccs-bracket-2026.json';
-import bundledFileSoccer from '../../../data/soccer/ccs-bracket-2026.json';
-import bundledFileValSoccer from '../../../data/val-soccer/ccs-bracket-2026.json';
-import bundledFileVolleyball from '../../../data/volleyball/ccs-bracket-2026.json';
+import { bundledCcsBracket } from '../bundled/ccs-bracket';
 import { validateData } from '../../core/schema-primitives';
 import type { CcsSeedFile, CcsSeeds } from '../../domain/postseason/ccs-bracket-schema';
 import { CcsSeedFileSchema } from '../../domain/postseason/ccs-bracket-schema';
 
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundledFile = process.env.SCVAL_SPORT === 'basketball' ? bundledFileBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledFileVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledFileValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledFileSoccer : bundledFileFieldHockey;
-
 /** The owner file, validated once at import (a bad file fails the build and `pnpm test`, never a render). */
 function loadSeedFile(): CcsSeedFile {
-  return validateData('ccs-bracket', CcsSeedFileSchema, bundledFile);
+  return validateData('ccs-bracket', CcsSeedFileSchema, bundledCcsBracket);
 }
 
 const seedFile = loadSeedFile();

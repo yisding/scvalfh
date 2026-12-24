@@ -33,20 +33,13 @@
 
 import { z } from 'zod';
 
-import bundledFieldHockey from '../../../data/field-hockey/instagram.json';
-import bundledBasketball from '../../../data/basketball/instagram.json';
-import bundledVolleyball from '../../../data/volleyball/instagram.json';
-import bundledSoccer from '../../../data/soccer/instagram.json';
-import bundledValSoccer from '../../../data/val-soccer/instagram.json';
+import { bundledInstagram } from '../bundled/instagram';
 import { getNationalClubs } from '../tournaments/national-clubs';
 import { getClub } from '../clubs/clubs';
 import { sourceUrl } from '../../domain/clubs/clubs-schema';
 import { calendarDateKey, slugId, validateData } from '../../core/schema-primitives';
 import { DATA_DIR } from '../../catalog/sports/current';
 import { TEAMS } from '../../catalog/teams/teams';
-
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundled = process.env.SCVAL_SPORT === 'basketball' ? bundledBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledSoccer : bundledFieldHockey;
 
 const text = z.string().trim().min(1);
 
@@ -160,7 +153,7 @@ export function loadInstagram(raw: unknown): InstagramFile {
   return file;
 }
 
-const FILE = loadInstagram(bundled);
+const FILE = loadInstagram(bundledInstagram);
 const BY_TEAM = new Map(FILE.teams.map((a) => [`${a.slug} ${a.level}`, a]));
 const BY_CLUB = new Map(FILE.clubs.map((a) => [a.slug, a]));
 const BY_NATIONAL = new Map(FILE.national.map((a) => [a.slug, a]));

@@ -10,8 +10,7 @@
  * Every other build serves no events: the route is a 404 there (src/catalog/sports/features.ts HAS_CLUB_CALENDAR).
  */
 
-import bundledFieldHockey from '../../../data/field-hockey/club-events.json';
-import bundledVolleyball from '../../../data/volleyball/club-events.json';
+import { bundledClubEvents } from '../bundled/club-events';
 import { validateData } from '../../core/schema-primitives';
 import { DATA_DIR } from '../../catalog/sports/current';
 import { getClub } from './clubs';
@@ -34,17 +33,8 @@ export function loadClubEvents(raw: unknown, hasClub: (slug: string) => boolean 
 
 const EMPTY: ClubEventsFile = { builtBy: '', capturedAt: '1970-01-01', notes: [], resources: [], events: [] };
 
-/**
- * The literal `process.env.SCVAL_SPORT`, not src/catalog/sports/current.ts IS_FIELD_HOCKEY: every build replaces it with the
- * sport's name, so the bundler folds this and leaves each of the two files out of every other sport's Worker (as
- * src/store/tournaments/live-event-files.ts does for its files). Two builds have a file; the rest serve EMPTY.
- */
-const file: ClubEventsFile =
-  (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'
-    ? loadClubEvents(bundledFieldHockey)
-    : process.env.SCVAL_SPORT === 'volleyball'
-      ? loadClubEvents(bundledVolleyball)
-      : EMPTY;
+/** Two builds have a file; the rest serve EMPTY. */
+const file: ClubEventsFile = bundledClubEvents === null ? EMPTY : loadClubEvents(bundledClubEvents);
 
 /**
  * Calendar order: dated events by first day, then last day, then name; the expected events (no

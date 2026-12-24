@@ -41,8 +41,11 @@ const SOURCES: ReadonlyArray<{ file: string; text: string }> = ALL_ROOTS.flatMap
 /** The source without comments, so a file named in a comment is not read as code. */
 const code = (text: string): string => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
 
-/** The modules that import the season-named files (a page's data is bundled: src/store/season/snapshot.ts says why). */
-const IMPORTERS = ['src/store/history/history.ts', 'src/store/postseason/ccs-bracket.ts', 'src/store/postseason/sds-brackets-file.ts'];
+/** The modules that import the season-named files, each a leaf of src/store/bundled/ holding one of the four. */
+const IMPORTERS = [
+  'src/store/bundled/ccs-bracket.ts', 'src/store/bundled/history-brackets.ts',
+  'src/store/bundled/history.ts', 'src/store/bundled/sds-brackets.ts',
+];
 
 /** A file name that ends in a year or a school year: `ccs-bracket-2026.json`, `history-2025-26.json`. */
 const SEASON_NAMED = /-\d{4}(?:-\d{2})?\.json$/;
@@ -63,7 +66,7 @@ describe('season-named files the pages import', () => {
       .map((m) => ({ file, sport: m[2] as SportId, name: m[3] })),
   );
 
-  it('are imported only by the three modules that hold them', () => {
+  it('are imported only by the four modules that hold them', () => {
     expect([...new Set(imports.map((i) => i.file))].sort()).toEqual([...IMPORTERS].sort());
   });
 

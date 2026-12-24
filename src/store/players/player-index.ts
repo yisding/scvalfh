@@ -10,11 +10,7 @@
  * The file is rewritten by `pnpm build-players` with the registry and the rosters.
  */
 
-import bundledFieldHockey from '../../../data/field-hockey/player-index.json';
-import bundledBasketball from '../../../data/basketball/player-index.json';
-import bundledVolleyball from '../../../data/volleyball/player-index.json';
-import bundledSoccer from '../../../data/soccer/player-index.json';
-import bundledValSoccer from '../../../data/val-soccer/player-index.json';
+import { bundledPlayerIndex } from '../bundled/player-index';
 import { readOverride } from '../data-file';
 import { validateData } from '../../core/schema-primitives';
 import { maxPrepsCareerId, type JvResearch } from '../../domain/players/accounts-schema';
@@ -23,12 +19,9 @@ import type { CommitSport } from '../../domain/players/commits-schema';
 import type { PlayerProfile, ProfilePlatform } from '../../domain/players/rosters-schema';
 import { SPORT_ID } from '../../catalog/sports/current';
 
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundled = process.env.SCVAL_SPORT === 'basketball' ? bundledBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledSoccer : bundledFieldHockey;
-
 const MODULE = 'src/store/players/player-index.ts';
 
-const file: PlayerIndexFile = validateData('player-index', PlayerIndexFileSchema, readOverride(MODULE, 'SCVAL_PLAYER_INDEX', bundled));
+const file: PlayerIndexFile = validateData('player-index', PlayerIndexFileSchema, readOverride(MODULE, 'SCVAL_PLAYER_INDEX', bundledPlayerIndex));
 if (file.sport !== SPORT_ID) throw new Error(`player-index is ${file.sport}'s, this build is ${SPORT_ID}'s`);
 
 const GONE = new Map(file.gone);

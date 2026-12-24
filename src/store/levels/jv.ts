@@ -17,11 +17,7 @@
  * games this module serves carry that classification as `countsFor`.
  */
 
-import bundledFieldHockey from '../../../data/field-hockey/jv.json';
-import bundledBasketball from '../../../data/basketball/jv.json';
-import bundledVolleyball from '../../../data/volleyball/jv.json';
-import bundledSoccer from '../../../data/soccer/jv.json';
-import bundledValSoccer from '../../../data/val-soccer/jv.json';
+import { bundledJv } from '../bundled/jv';
 import { getOfficialFixtures } from '../season/games';
 import { getSnapshot } from '../season/snapshot';
 import { readOverride } from '../data-file';
@@ -53,11 +49,8 @@ import { SPORT } from '../../catalog/sports/current';
 import type { ContestId, DivisionId, LeagueId, TeamSlug } from '../../model/ids';
 import type { Game } from '../../model/game';
 
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundled = process.env.SCVAL_SPORT === 'basketball' ? bundledBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledSoccer : bundledFieldHockey;
-
 function load(): JvFile {
-  return validateData('jv', JvFileSchema, readOverride('src/store/levels/jv.ts', 'SCVAL_JV', bundled));
+  return validateData('jv', JvFileSchema, readOverride('src/store/levels/jv.ts', 'SCVAL_JV', bundledJv));
 }
 
 const file = load();
@@ -201,7 +194,6 @@ export function getJvGameStatsEntry(contestId: ContestId, slug: TeamSlug): GameS
   const unread = team?.stats?.status !== 'ok' || (team.unreadBoxScores ?? []).includes(contestId);
   return { box, unread, credits: [] };
 }
-
 
 /** One school's JV entry (its two sources' status and pages); undefined only for a non-registry slug. */
 export function getJvTeam(slug: TeamSlug): JvTeam | undefined {

@@ -28,16 +28,8 @@
  */
 
 import { z } from 'zod';
-import bundledEnrichmentFieldHockey from '../../../data/field-hockey/rosters-enrichment.json';
-import bundledEnrichmentBasketball from '../../../data/basketball/rosters-enrichment.json';
-import bundledEnrichmentVolleyball from '../../../data/volleyball/rosters-enrichment.json';
-import bundledEnrichmentSoccer from '../../../data/soccer/rosters-enrichment.json';
-import bundledEnrichmentValSoccer from '../../../data/val-soccer/rosters-enrichment.json';
-import bundledTeamRostersFieldHockey from '../../../data/field-hockey/team-rosters.json';
-import bundledTeamRostersBasketball from '../../../data/basketball/team-rosters.json';
-import bundledTeamRostersVolleyball from '../../../data/volleyball/team-rosters.json';
-import bundledTeamRostersSoccer from '../../../data/soccer/team-rosters.json';
-import bundledTeamRostersValSoccer from '../../../data/val-soccer/team-rosters.json';
+import { bundledTeamRosters } from '../bundled/team-rosters';
+import { bundledRostersEnrichment } from '../bundled/rosters-enrichment';
 import { readOverride } from '../data-file';
 import {
   CONFLICT_KINDS,
@@ -76,11 +68,6 @@ import type { TeamSlug } from '../../model/ids';
 
 /** Names this module in a failed override read. */
 const MODULE = 'src/store/players/rosters.ts';
-
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundledEnrichment = process.env.SCVAL_SPORT === 'basketball' ? bundledEnrichmentBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledEnrichmentVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledEnrichmentValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledEnrichmentSoccer : bundledEnrichmentFieldHockey;
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundledTeamRosters = process.env.SCVAL_SPORT === 'basketball' ? bundledTeamRostersBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledTeamRostersVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledTeamRostersValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledTeamRostersSoccer : bundledTeamRostersFieldHockey;
 
 /** What MaxPreps' read of a team's roster page came to (src/domain/players/rosters-schema.ts TeamRosterStatus). */
 export type TeamRosterStatus = NonNullable<SquadList['status']>;
@@ -477,7 +464,7 @@ if (file.sport !== SPORT_ID) throw new Error(`team-rosters is ${file.sport}'s, t
 assertPlayerIndexSeason(file.season);
 
 function loadEnrichment(): RosterEnrichment {
-  const enrichment = validateData('rosters-enrichment', RosterEnrichmentSchema, readOverride(MODULE, 'SCVAL_ROSTERS_ENRICHMENT', bundledEnrichment));
+  const enrichment = validateData('rosters-enrichment', RosterEnrichmentSchema, readOverride(MODULE, 'SCVAL_ROSTERS_ENRICHMENT', bundledRostersEnrichment));
   if (enrichment.season !== file.season) {
     throw new Error(`rosters-enrichment is for season ${enrichment.season}, rosters for ${file.season}`);
   }
@@ -489,7 +476,7 @@ function loadEnrichment(): RosterEnrichment {
 }
 
 const enrichment = loadEnrichment();
-const teamFacts = validateData('rosters-enrichment team facts', TeamFactsFileSchema, readOverride(MODULE, 'SCVAL_ROSTERS_ENRICHMENT', bundledEnrichment));
+const teamFacts = validateData('rosters-enrichment team facts', TeamFactsFileSchema, readOverride(MODULE, 'SCVAL_ROSTERS_ENRICHMENT', bundledRostersEnrichment));
 const OTHER_ROSTERS = new Map(teamFacts.teams.map((t) => [t.slug, t.otherRosters ?? NOT_CHECKED]));
 const SCHOOL_ROSTERS = new Map(teamFacts.teams.flatMap((t) => (t.schoolRoster ? [[t.slug, t.schoolRoster] as const] : [])));
 const LIST_OF_RECORD = new Map(teamFacts.teams.flatMap((t) => (t.listOfRecord ? [[t.slug, t.listOfRecord] as const] : [])));

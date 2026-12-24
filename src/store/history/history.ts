@@ -13,16 +13,8 @@
  * way), so a bad file fails at import time rather than half-way through a render.
  */
 
-import bundledBracketsFieldHockey from '../../../data/field-hockey/history-brackets-2025-26.json';
-import bundledBracketsBasketball from '../../../data/basketball/history-brackets-2025-26.json';
-import bundledBracketsVolleyball from '../../../data/volleyball/history-brackets-2025-26.json';
-import bundledBracketsSoccer from '../../../data/soccer/history-brackets-2025-26.json';
-import bundledBracketsValSoccer from '../../../data/val-soccer/history-brackets-2025-26.json';
-import bundledHistoryFieldHockey from '../../../data/field-hockey/history-2025-26.json';
-import bundledHistoryBasketball from '../../../data/basketball/history-2025-26.json';
-import bundledHistoryVolleyball from '../../../data/volleyball/history-2025-26.json';
-import bundledHistorySoccer from '../../../data/soccer/history-2025-26.json';
-import bundledHistoryValSoccer from '../../../data/val-soccer/history-2025-26.json';
+import { bundledHistoryBrackets } from '../bundled/history-brackets';
+import { bundledHistory } from '../bundled/history';
 import {
   BRACKET_SECTION_IDS,
   BRACKET_TOURNAMENT_IDS,
@@ -55,11 +47,6 @@ import { ARCHIVE_SEASON } from '../../catalog/sports/current-season';
 import { getTeamBySlug } from '../../catalog/teams/teams';
 import type { DivisionId, LeagueId, SectionId, TeamSlug } from '../../model/ids';
 import { IS_FIELD_HOCKEY } from '../../catalog/sports/current';
-
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundledBrackets = process.env.SCVAL_SPORT === 'basketball' ? bundledBracketsBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledBracketsVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledBracketsValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledBracketsSoccer : bundledBracketsFieldHockey;
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundledHistory = process.env.SCVAL_SPORT === 'basketball' ? bundledHistoryBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledHistoryVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledHistoryValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledHistorySoccer : bundledHistoryFieldHockey;
 
 /**
  * data/field-hockey/history-2025-26.json is imported, so the build bundles it, for the reason given in
@@ -291,7 +278,7 @@ export function getHistoryUnpublishedTies(leagueId: LeagueId): HistoryRow[] {
  * module scope, like the standings above.
  */
 function loadBrackets() {
-  return validateData('history brackets', HistoryBracketsSchema, bundledBrackets);
+  return validateData('history brackets', HistoryBracketsSchema, bundledHistoryBrackets);
 }
 
 /**
@@ -299,7 +286,7 @@ function loadBrackets() {
  * hold too few of a section's schools to key its bracket by registry slug); it holds `published`, the 2025-26
  * brackets read whole from MaxPreps' tournament pages, validated here as their own contract.
  */
-const otherBrackets = IS_FIELD_HOCKEY ? null : validateData('history brackets', OtherHistoryBracketsSchema, bundledBrackets);
+const otherBrackets = IS_FIELD_HOCKEY ? null : validateData('history brackets', OtherHistoryBracketsSchema, bundledHistoryBrackets);
 
 const brackets = IS_FIELD_HOCKEY
   ? loadBrackets()

@@ -10,7 +10,7 @@
  *    host or a side's name changed. Such an alias looks like any slug, so no matcher could single it out, and there
  *    are few (one per change). next.config.ts gives it the games as src/store/season/snapshot.ts reads them.
  *
- * For the proxy the snapshot is IMPORTED here, as src/store/season/snapshot.ts imports it, so the Worker and the proxy's own bundle
+ * For the proxy the snapshot is IMPORTED (src/store/bundled/snapshot.ts), as src/store/season/snapshot.ts imports it, so the Worker and the proxy's own bundle
  * carry it without a filesystem; `SCVAL_SNAPSHOT` swaps the file where there is one. It is read as stored, with
  * only the slug upgrade a file from before slugs needs (src/domain/games/game-urls.ts addGameUrls, the same call
  * src/domain/snapshot/snapshot-load.ts makes first) and none of src/store/season/snapshot.ts's validation, which takes about a second: this
@@ -22,16 +22,9 @@
  * tests/refresh/game-aliases.test.ts holds every answer to a page src/store/season/snapshot.ts has.
  */
 
-import bundledSnapshotFieldHockey from '../../../data/field-hockey/snapshot.json';
-import bundledSnapshotBasketball from '../../../data/basketball/snapshot.json';
-import bundledSnapshotVolleyball from '../../../data/volleyball/snapshot.json';
-import bundledSnapshotSoccer from '../../../data/soccer/snapshot.json';
-import bundledSnapshotValSoccer from '../../../data/val-soccer/snapshot.json';
+import { bundledSnapshot } from '../bundled/snapshot';
 import { GAME_SLUG_RE } from '../../domain/games/game-slug';
 import { addGameUrls, gameAliasTable, isLegacyGameParam, needsGameUrls, type UrlGame } from '../../domain/games/game-urls';
-
-/** This build's copy, chosen on the inlined SCVAL_SPORT itself so a bundler leaves the other sports' files out (src/store/season/snapshot.ts). */
-const bundledSnapshot: unknown = process.env.SCVAL_SPORT === 'basketball' ? bundledSnapshotBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledSnapshotVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledSnapshotValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledSnapshotSoccer : bundledSnapshotFieldHockey;
 
 export interface GameRedirect {
   source: string;

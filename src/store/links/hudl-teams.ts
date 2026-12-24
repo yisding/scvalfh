@@ -26,17 +26,10 @@
 
 import { z } from 'zod';
 
-import bundledFieldHockey from '../../../data/field-hockey/hudl-teams.json';
-import bundledBasketball from '../../../data/basketball/hudl-teams.json';
-import bundledVolleyball from '../../../data/volleyball/hudl-teams.json';
-import bundledSoccer from '../../../data/soccer/hudl-teams.json';
-import bundledValSoccer from '../../../data/val-soccer/hudl-teams.json';
+import { bundledHudlTeams } from '../bundled/hudl-teams';
 import { calendarDateKey, httpsUrl, slugId, validateData } from '../../core/schema-primitives';
 import { DATA_DIR } from '../../catalog/sports/current';
 import { TEAMS } from '../../catalog/teams/teams';
-
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundled = process.env.SCVAL_SPORT === 'basketball' ? bundledBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledSoccer : bundledFieldHockey;
 
 const text = z.string().trim().min(1);
 const hudlId = z.string().regex(/^[1-9][0-9]*$/, 'expected a Hudl id: digits');
@@ -117,7 +110,7 @@ export function loadHudlTeams(raw: unknown): HudlTeamsFile {
   return file;
 }
 
-const FILE = loadHudlTeams(bundled);
+const FILE = loadHudlTeams(bundledHudlTeams);
 const BY_TEAM = new Map(FILE.teams.map((t) => [t.slug, t]));
 
 export function getHudlTeamsFile(): HudlTeamsFile {

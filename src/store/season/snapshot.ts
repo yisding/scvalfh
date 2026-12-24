@@ -8,16 +8,8 @@
  * standings.ts, …); `snapshot` and `stored` are for those modules.
  */
 
-import bundledPlayerStatsBasketball from '../../../data/basketball/player-stats.json';
-import bundledSnapshotBasketball from '../../../data/basketball/snapshot.json';
-import bundledPlayerStatsFieldHockey from '../../../data/field-hockey/player-stats.json';
-import bundledSnapshotFieldHockey from '../../../data/field-hockey/snapshot.json';
-import bundledPlayerStatsSoccer from '../../../data/soccer/player-stats.json';
-import bundledSnapshotSoccer from '../../../data/soccer/snapshot.json';
-import bundledPlayerStatsValSoccer from '../../../data/val-soccer/player-stats.json';
-import bundledSnapshotValSoccer from '../../../data/val-soccer/snapshot.json';
-import bundledPlayerStatsVolleyball from '../../../data/volleyball/player-stats.json';
-import bundledSnapshotVolleyball from '../../../data/volleyball/snapshot.json';
+import { bundledPlayerStats } from '../bundled/player-stats';
+import { bundledSnapshot } from '../bundled/snapshot';
 import { localDateKey } from '../../core/dates';
 import { withCrossLevelNames } from '../../domain/games/cross-level';
 import { withSdsFinalLinks } from '../../domain/postseason/sds-final-links';
@@ -29,15 +21,6 @@ import type { Snapshot } from '../../model/snapshot';
 import { readOverride } from '../data-file';
 import { SDS_BRACKETS_FILE } from '../postseason/sds-brackets-file';
 import { getHudlStreamsFile, withHudlStreams } from './hudl-streams';
-
-/**
- * This build's copy (data/<sport>/:
- * src/catalog/sports/current.ts DATA_DIR). Chosen on the inlined SCVAL_SPORT itself, not on IS_FIELD_HOCKEY, so a bundler
- * folds the comparison and leaves the other sports' files out of the Worker (scripts/checks/assert-budgets.ts).
- */
-const bundledPlayerStats: unknown = process.env.SCVAL_SPORT === 'basketball' ? bundledPlayerStatsBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledPlayerStatsVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledPlayerStatsValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledPlayerStatsSoccer : bundledPlayerStatsFieldHockey;
-
-const bundledSnapshot = process.env.SCVAL_SPORT === 'basketball' ? bundledSnapshotBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledSnapshotVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledSnapshotValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledSnapshotSoccer : bundledSnapshotFieldHockey;
 
 /**
  * data/field-hockey/snapshot.json is IMPORTED, so every toolchain bundles it into the server code at build time:

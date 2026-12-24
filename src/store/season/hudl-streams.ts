@@ -29,16 +29,9 @@
 
 import { z } from 'zod';
 
-import bundledFieldHockey from '../../../data/field-hockey/hudl-streams.json';
-import bundledBasketball from '../../../data/basketball/hudl-streams.json';
-import bundledVolleyball from '../../../data/volleyball/hudl-streams.json';
-import bundledSoccer from '../../../data/soccer/hudl-streams.json';
-import bundledValSoccer from '../../../data/val-soccer/hudl-streams.json';
+import { bundledHudlStreams } from '../bundled/hudl-streams';
 import { calendarDateKey, httpsUrl, validateData } from '../../core/schema-primitives';
 import type { Game } from '../../model/game';
-
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundled = process.env.SCVAL_SPORT === 'basketball' ? bundledBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledSoccer : bundledFieldHockey;
 
 const text = z.string().trim().min(1);
 
@@ -94,7 +87,7 @@ export function loadHudlStreams(raw: unknown): HudlStreamsFile {
   return validateData('hudl-streams', HudlStreamsFileSchema, raw);
 }
 
-const FILE: HudlStreamsFile = loadHudlStreams(bundled);
+const FILE: HudlStreamsFile = loadHudlStreams(bundledHudlStreams);
 
 export function getHudlStreamsFile(): HudlStreamsFile {
   return FILE;

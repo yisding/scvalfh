@@ -17,8 +17,7 @@
  * (Node only; never set it on a Worker).
  */
 
-import bundledBasketball from '../../../data/basketball/freshman.json';
-import bundledSoccer from '../../../data/soccer/freshman.json';
+import { bundledFreshman } from '../bundled/freshman';
 import { withCrossLevelNames } from '../../domain/games/cross-level';
 import { readOverride } from '../data-file';
 import { validateData } from '../../core/schema-primitives';
@@ -39,14 +38,7 @@ export const FreshmanFileSchema = JvFileSchema.refine((f) => f.sblive.length ===
 export type FreshmanFile = JvFile;
 
 /** This build's copy, or null in a build that does not cover the freshman level. */
-const bundled: unknown =
-  FRESHMAN_SPORT_SEASON_ID === null
-    ? null
-    : process.env.SCVAL_SPORT === 'basketball'
-      ? bundledBasketball
-      : process.env.SCVAL_SPORT === 'soccer'
-        ? bundledSoccer
-        : null;
+const bundled: unknown = FRESHMAN_SPORT_SEASON_ID === null ? null : bundledFreshman;
 
 function load(): FreshmanFile | null {
   if (bundled === null) return null;

@@ -12,11 +12,7 @@
  * status 'pending'; one whose coach entered nothing is status 'none'.
  */
 
-import bundledFieldHockey from '../../../data/field-hockey/player-stats.json';
-import bundledBasketball from '../../../data/basketball/player-stats.json';
-import bundledVolleyball from '../../../data/volleyball/player-stats.json';
-import bundledSoccer from '../../../data/soccer/player-stats.json';
-import bundledValSoccer from '../../../data/val-soccer/player-stats.json';
+import { bundledPlayerStats } from '../bundled/player-stats';
 import { getSnapshot } from '../season/snapshot';
 import { readOverride } from '../data-file';
 import { validateData } from '../../core/schema-primitives';
@@ -37,14 +33,11 @@ import { fold, nameKey } from '../../domain/names/name-compare';
 import { getEnrichedTeamRoster, type MergedPlayer } from './rosters';
 import type { TeamSlug } from '../../model/ids';
 
-/** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
-const bundled = process.env.SCVAL_SPORT === 'basketball' ? bundledBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledSoccer : bundledFieldHockey;
-
 function load(): PlayerStatsFile {
   return validateData(
     'player-stats',
     PlayerStatsFileSchema,
-    readOverride('src/store/players/player-stats.ts', 'SCVAL_PLAYER_STATS', bundled),
+    readOverride('src/store/players/player-stats.ts', 'SCVAL_PLAYER_STATS', bundledPlayerStats),
   );
 }
 
