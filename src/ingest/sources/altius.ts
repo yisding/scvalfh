@@ -9,8 +9,8 @@
  *   - `competitions/<id>/teams`: one row per team: its name, its code and its final standing, blank until there is one.
  *
  * Read as text with regular expressions, as the site's other HTML sources are. Anything not found where it is expected
- * throws, so a changed page fails the capture (scripts/by-hand/fetch-jph-results.ts) instead of writing a partial file. No
- * player's page, line-up or statistic is read.
+ * throws, so a changed page fails the capture (scripts/by-hand/fetch-jph-results.ts) instead of writing a partial file.
+ * No player's page, line-up or statistic is read.
  *
  * Pure, no network. Build-only (tests/architecture/build-only-boundary.test.ts).
  */

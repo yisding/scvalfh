@@ -4,13 +4,10 @@ import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, SOURCES_MAX, budgetLabel } fro
 import { snapshotContentHash } from '../../../src/domain/snapshot/content-hash';
 import { SnapshotSchema } from '../../../src/domain/snapshot/snapshot-invariants';
 import { loadSnapshot, parseSnapshot } from '../../../src/domain/snapshot/snapshot-load';
-import {
-  GameSchema,
-  LeagueHealthSchema,
-  PostseasonTagSchema,
-  SeasonSchema,
-  TeamSchema,
-} from '../../../src/domain/snapshot/snapshot-schema';
+import { GameSchema, PostseasonTagSchema } from '../../../src/domain/snapshot/schema/game';
+import { LeagueHealthSchema } from '../../../src/domain/snapshot/schema/run-report';
+import { SeasonSchema } from '../../../src/domain/snapshot/schema/season';
+import { TeamSchema } from '../../../src/domain/snapshot/schema/team';
 import { TEAMS } from '../../../src/catalog/teams/teams';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';

@@ -1,8 +1,12 @@
 /**
- * Step 01 (SPEC §7.4): the season-window guard. Outside the union of the sections' season windows
- * (2026-08-01 … 2026-11-28) there is nothing to fetch, so the run logs, exits 0 and writes nothing —
- * rather than rewriting the snapshot's stamp every day — unless `--force`. `today` is the context's
- * localDateKey(fetchedAt), never the wall clock.
+ * Step 01, window: whether there is anything to fetch today.
+ *
+ * Reads   the run's day (`ctx.today`, the local day of `fetchedAt`, never the wall clock) and the sections' season
+ *         windows.
+ * Decides false outside the union of those windows, unless `--force`.
+ * Writes  one log line. The run then exits 0 and writes no file, rather than rewriting the snapshot's stamp every day.
+ *
+ * Held by tests/data/fetch-data.test.ts.
  */
 
 import { monthDay } from '../../../core/dates';

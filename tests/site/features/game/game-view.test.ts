@@ -397,7 +397,7 @@ describe('Southern California games (corpus copy with synthetic SoCal games, DES
     const { game } = await import('../../../support/game-builder');
     const { loadSnapshot } = await import('../../../../src/domain/snapshot/snapshot-load');
     const { computeStandings } = await import('../../../../src/domain/standings/engine');
-    const { countsOf } = await import('../../../../src/domain/snapshot/snapshot-migrate');
+    const { countsOf } = await import('../../../../src/domain/snapshot/counts');
     const { getLeague } = await import('../../../../src/catalog/leagues/leagues');
     const base = loadSnapshot(JSON.parse(readFileSync(corpusPath, 'utf8')) as unknown);
     // Clairemont (City Eastern) 0, Eastlake (Metro Mesa) 0, flagged W/L, Sep 1: a San Diego shootout win

@@ -5,26 +5,25 @@
  * kind is one entry below (plus its key and corpus path in src/ingest/pipeline/contract.ts), and a kind
  * without an entry is a compile error.
  *
- * The corpus path stays in contract.ts (resourcePath), which must not load lib/sources at runtime.
+ * The corpus path stays in contract.ts (resourcePath), which must not load src/ingest/sources at runtime.
  */
 
 import { requireCcs, sdsBracketSheetCsvUrl } from '../../catalog/leagues/config/sections';
 import { getDivision, getLeague } from '../../catalog/leagues/leagues';
+import { BOOTSTRAP_URL } from '../../catalog/sports/current-season';
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import type { DivisionId, TeamSlug } from '../../model/ids';
 import { googleDocTextUrl } from '../official/bval-live';
 import { officialChangesCellText, sha256Hex } from '../official/validate';
-import { BOOTSTRAP_URL } from '../../catalog/sports/current-season';
 import { CCS_ICAL_URL } from '../sources/ccs';
 import { CIFSS_SEASON_FROM, cifssListingUrl } from '../sources/cifss';
-import type { HttpClient } from '../sources/http';
-import { maxprepsLeagueMetaUrl, maxprepsScheduleUrl, maxprepsStandingsUrl, type MaxPrepsClient } from '../sources/maxpreps';
-import { isTournamentPageUrl, tournamentDivisionsUrl } from '../sources/maxpreps-tournament';
-import { sbliveLeagueScoresUrl, sbliveScoresUrl } from '../sources/sblive';
-import { SCVAL_STANDINGS_INDEX, scvalScheduleUrl } from '../sources/scval-pdf';
+import type { HttpClient, RawResponse } from '../sources/http';
+import { maxprepsLeagueMetaUrl, maxprepsScheduleUrl, maxprepsStandingsUrl, type MaxPrepsClient } from '../sources/maxpreps/requests';
+import { isTournamentPageUrl, tournamentDivisionsUrl } from '../sources/maxpreps/tournament';
+import { sbliveLeagueScoresUrl, sbliveScoresUrl } from '../sources/sblive/requests';
+import { SCVAL_STANDINGS_INDEX, scvalScheduleUrl } from '../sources/scval/requests';
+import { teamsidelineLevelUrl } from '../sources/teamsideline/requests';
 import { VNN_SITE_IDS, vnnIcsUrl } from '../sources/vnn-ics';
-import { getTeamBySlug } from '../../catalog/teams/teams';
-import { teamsidelineLevelUrl } from '../sources/teamsideline-season';
-import type { DivisionId, TeamSlug } from '../../model/ids';
-import type { RawResponse } from '../sources/http';
 import { TransportError, type ResourceKey } from './contract';
 import type { RequestHost } from './transport';
 
@@ -72,7 +71,7 @@ function teamOrThrow(slug: TeamSlug) {
 /**
  * A division's MaxPreps league id, or a throw for a division MaxPreps publishes no table for (the
  * San Diego Section's Valley division: src/catalog/leagues/config/field-hockey/north-county.ts sets maxprepsLeagueId null, DESIGN-socal §2.1.7).
- * Steps 03 and 04 never build a key for such a division (league-meta.ts and reported.ts skip it with
+ * Steps 03 and 04 never build a key for such a division (league-meta-step.ts and reported-step.ts skip it with
  * no request), so reaching this throw is a pipeline bug, and it surfaces before any request instead
  * of as a GET of `/leagues/null/v1`.
  */
@@ -242,7 +241,7 @@ export const RESOURCES: { [K in ResourceKind]: ResourceSpec<KeyOf<K>> } = {
   'tournament-divisions': {
     host: 'other',
     ext: '.html',
-    // Built from two GUIDs a tournament page of ours links (src/ingest/sources/maxpreps-tournament.ts tournamentDivisionsRef).
+    // Built from two GUIDs a tournament page of ours links (src/ingest/sources/maxpreps/tournament.ts tournamentDivisionsRef).
     url: (key) => tournamentDivisionsUrl(key),
     fetch: (c, url) => httpText(c.http, url),
   },

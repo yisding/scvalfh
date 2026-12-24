@@ -17,10 +17,55 @@
  *   pnpm fetch-player-stats --fetched-at <iso>    pin the stamp (reproducible fixture builds)
  *   pnpm fetch-player-stats --force               run even outside the season window
  *
- * A failure is one team's (scripts/lib/team-sweep.ts): it keeps its previous rows, or is an `error` when there are none, and
- * the run then exits 1 with the file written. A box score or per-game table that cannot be read never fails its team. A row
- * of the previous file that no longer validates is dropped and named; a previous file that is not JSON stops the run with
- * nothing written. A file that differs only in its `fetchedAt` stamps is left as it was.
+ * Stats move after every game, so .github/workflows/update-data.yml runs this right after
+ * `pnpm fetch-data`, twice a day in season; each call is 0.2–35 KB. The budget is the MaxPreps
+ * client's own (concurrency <= 3, 500 ms between request starts, 15 s timeout, retry 429/5xx only).
+ * Run `pnpm fetch-rosters` first when the rosters have changed: a stats row whose player is not on
+ * the roster is still published, under the stats sheet's own short name, with a warning. A team
+ * whose roster has no MaxPreps page id yet (its roster fetch failed, or is still pending) is
+ * still read, on its registry id (the registry id IS MaxPreps' team GUID, and the response's own
+ * teamId is checked against it); its rows are then all "not on the roster".
+ *
+ * Two guards keep the scheduled run from churning the repository. Outside the season window
+ * (the pipeline's own guard, src/ingest/pipeline/steps/window-step.ts over src/catalog/leagues/config/sections.ts' section windows,
+ * Aug 1 – Nov 28 Pacific, on the date of `--fetched-at`) it fetches and writes nothing. And when the
+ * new file differs from the previous one only in its `fetchedAt` stamps, the previous file is left
+ * exactly as it was (`playerStatsContentKey`), so there is nothing to commit.
+ *
+ * Box scores (src/ingest/sources/maxpreps/box-score.ts), for the game pages. For every team with stats the
+ * run also reads MaxPreps' per-game team table (src/ingest/sources/maxpreps/game-stats.ts): one more small
+ * call per team. Each final of the team's in data/field-hockey/snapshot.json whose row there has a count above
+ * zero gets the team's box score for that game in `games`, read again only when the row's digest
+ * (`rowKey`) differs from the one the stored box score was read against, so a run reads the games a
+ * coach entered or edited since the last run, not every game (`--all-box-scores` reads them all,
+ * about 850 calls). A failed table or box score call never fails the team: the previous box scores
+ * are kept, with a warning (a table that lists no game counts as failed), and a box score kept after
+ * its own read failed is read again on the next run. After a `pnpm fetch-rosters` that renamed or
+ * added players, run with `--all-box-scores`: a kept box score keeps the names it was read with. A
+ * score the coach changed without changing any of the game's team totals (a goal moved from one
+ * player to another) is not noticed until something in the row moves.
+ *
+ * Game notes (src/domain/players/note-stats.ts). For a team a game note on one of its finals in data/field-hockey/snapshot.json
+ * credits with goals, assists or saves (teamsCreditedByNotes), the same per-game table's totals are
+ * also kept in `gameTotals`, so a noted stat the coach has also entered is not counted twice.
+ * Offline it reads `game-stats-<slug>.json` beside the rollup captures; a missing capture, or a
+ * failed call, leaves `gameTotals` out with a warning and never fails the team; its noted stats
+ * are then not counted (src/domain/players/note-stats.ts counts only what it can check). The previous run's
+ * totals are not carried forward for this: they may predate what the coach has entered since.
+ *
+ * A partial run still publishes, and failures are scoped to the team (src/ingest/team-files/team-scope.ts): a team
+ * whose call fails or does not parse keeps the previous file's rows with status 'carried-forward'
+ * (or 'error' when there is nothing to carry), and never stops another team or another league from
+ * being read. A team outside a `--leagues` run keeps the previous file's row untouched (or is
+ * 'pending' when the file has none). The process exits 1 when a team the run covered failed, so a
+ * scheduler notices; the report ends with one line per league. A team MaxPreps has no stats for is
+ * status 'none' — that is the coach's choice, not a failure.
+ *
+ * The previous file is salvaged row by row (readPreviousFile): a row that no longer validates on
+ * its own (a slug gone from the registry, a changed id, a broken status) is dropped and named in
+ * the log, and that team alone has nothing to keep — pending when out of scope, which also exits 1
+ * and is never reported as "kept as they were". A file from another season keeps nothing (its
+ * teams read as absent). A file that is not JSON at all stops the run: exit 1, nothing written.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -55,17 +100,7 @@ import {
 } from '../../src/domain/players/player-stats-schema';
 import type { BoxScore, PlayerStatsFile, TeamPlayerStats } from '../../src/domain/players/player-stats-schema';
 import { RostersSchema } from '../../src/domain/players/roster-capture-schema';
-import { MaxPrepsClient } from '../../src/ingest/sources/maxpreps';
-import type { GameRow } from '../../src/ingest/sources/maxpreps-game-stats';
-import {
-  fetchPlayerStats,
-  joinToRoster,
-  parsePlayerStats,
-  pendingPlayerStats,
-  playerStatsUrl,
-  teamStatsPageUrl,
-} from '../../src/ingest/sources/maxpreps-player-stats';
-import type { PlayerStatsPage } from '../../src/ingest/sources/maxpreps-player-stats';
+import type { Rosters } from '../../src/domain/players/roster-capture-schema';
 import { SEASON_YEAR } from '../../src/catalog/sports/current-season';
 import { loadSnapshot } from '../../src/domain/snapshot/snapshot-load';
 import type { Game } from '../../src/model/game';
@@ -74,12 +109,16 @@ import { runCliIfMain } from '../lib/cli';
 import { requireMaxpreps } from '../../src/ingest/team-files/require-maxpreps';
 import { DATA_DIR } from '../../src/catalog/sports/current';
 import { BUILT_BY } from '../../src/ingest/pipeline/built-by';
-import type { Rosters } from '../../src/domain/players/roster-capture-schema';
 import type { Team } from '../../src/model/team';
 import { asPath, readFlags } from '../lib/flags';
 import type { FlagTable } from '../lib/flags';
 import { reportLeagues, sweepTeams } from '../lib/team-sweep';
 import type { SweepScope } from '../lib/team-sweep';
+import { MaxPrepsClient, playerStatsUrl, teamStatsPageUrl } from '../../src/ingest/sources/maxpreps/requests';
+import type { GameRow } from '../../src/ingest/sources/maxpreps/game-stats';
+import { fetchPlayerStats, parsePlayerStats, pendingPlayerStats } from '../../src/ingest/sources/maxpreps/player-stats';
+import type { PlayerStatsPage } from '../../src/ingest/sources/maxpreps/player-stats';
+import { joinToRoster } from '../../src/ingest/sources/maxpreps/player-stats-roster';
 
 interface Args {
   fixtures: string | null;

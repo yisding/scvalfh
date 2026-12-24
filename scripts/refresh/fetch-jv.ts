@@ -14,8 +14,27 @@
  *   pnpm fetch-jv --fetched-at <iso>    pin the stamp (reproducible fixture builds)
  *   pnpm fetch-jv --force               run even outside the season window
  *   pnpm fetch-jv --all-box-scores      read every JV box score again, whatever its row says
- *   pnpm fetch-jv --level freshman      the freshman level into data/<sport>/freshman.json: MaxPreps only, no box scores.
- *                                       A build with no freshman season id refuses it
+ *   pnpm fetch-jv --level freshman      the freshman level instead (below), into data/<sport>/freshman.json
+ *
+ * The MaxPreps call is the varsity pipeline's own schedule-calculated read with the JV season id
+ * (JV_SPORT_SEASON_ID) and the school's registry id, through the MaxPreps client's budget
+ * (concurrency <= 3, 500 ms between request starts); each JV row becomes a Game exactly as a
+ * varsity row does (src/ingest/sources/maxpreps/games.ts normalizeGames), except that no JV game is read as a shootout
+ * win (`level: 'jv'`: the sections' shootout rules are varsity rules). si.com pages go through the si.com client's
+ * own gate (one at a time, 1 s apart, the browser User-Agent si.com requires). The file keeps what
+ * each source said; src/domain/levels/jv-merge.ts decides what the site shows, MaxPreps first.
+ *
+ * JV box scores (added 2026-11-27, for the JV game pages): for each covered school, MaxPreps' per-game JV stats
+ * table and, for each MaxPreps JV final of the school's whose row there has a count above zero, the school's box
+ * score for that game, read with the varsity reader (src/ingest/team-files/box-scores.ts) and the JV season id, again only
+ * when the row changed. One more call per school, plus one per new or edited game. Captures and fixtures are
+ * `jv-game-stats-<slug>.json` and `jv-box-<slug>-<contest id>.json`. A failure here never fails the school or the
+ * run (readJvBoxScores). The freshman level reads none.
+ *
+ * .github/workflows/update-data.yml runs this after `pnpm fetch-data` and `pnpm fetch-player-stats`,
+ * twice a day in season, and a failure here never costs the day's snapshot. The guards are the
+ * player-stats script's: outside the season window nothing is fetched or written, and a file that
+ * differs from the previous one only in its `fetchedAt` stamps is not rewritten (jvContentKey).
  *
  * The file keeps what each source said; src/domain/levels/jv-merge.ts decides what the site shows, MaxPreps first. A JV game
  * is built as a varsity one is, but is never read as a shootout win: the sections' shootout rules are varsity rules.
@@ -61,8 +80,6 @@ import {
   maxprepsLevelTeamUrl,
 } from '../../src/catalog/sports/current-season';
 import { HttpClient } from '../../src/ingest/sources/http';
-import { MaxPrepsClient, maxprepsScheduleUrl } from '../../src/ingest/sources/maxpreps';
-import { SBLIVE_HTTP_OPTIONS } from '../../src/ingest/sources/sblive';
 import { TEAMS, getTeamBySlug } from '../../src/catalog/teams/teams';
 import type { LeagueId } from '../../src/model/ids';
 import type { Team } from '../../src/model/team';
@@ -80,6 +97,8 @@ import { PENDING, UNAVAILABLE, involves } from '../../src/ingest/levels/jv-sourc
 import { readPreviousJvFile } from '../../src/ingest/levels/previous-jv-file';
 import { asPath, readFlags } from '../lib/flags';
 import type { FlagTable } from '../lib/flags';
+import { MaxPrepsClient, maxprepsScheduleUrl } from '../../src/ingest/sources/maxpreps/requests';
+import { SBLIVE_HTTP_OPTIONS } from '../../src/ingest/sources/sblive/requests';
 
 /** The level a run reads: the JV (the default) or the freshman team. */
 export type FetchLevel = 'jv' | 'freshman';

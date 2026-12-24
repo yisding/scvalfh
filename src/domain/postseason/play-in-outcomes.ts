@@ -1,13 +1,28 @@
 /**
- * What a CCS league's own postseason games did to a team (plan final-10, 2026-10-30): the SCVAL 4th-place
- * play-in and crossover (Fri Oct 30; two crossovers moved to Thu Oct 29) and the BVAL play-in (Sat Oct 31).
+ * What a CCS league's own postseason games did to a team: the SCVAL 4th-place play-in and crossovers, and the BVAL
+ * play-in.
  *
- * Read only from a pairing's MATCHED game (src/domain/standings/pairings.ts leaguePairings: the pairing's tag, inside its window,
- * one seat contender on each side) once that game is final. Until then there is no outcome and every surface keeps
- * the ladder's projected words. The winner is the higher score, else the side MaxPreps marks 'W' (the convention
- * src/domain/postseason/game-winner.ts winnerOf and src/domain/postseason/league-tournament.ts tournamentGameWinner follow); a level final with no flag decides nothing,
- * so it is no outcome either.
+ * Read only from a pairing's MATCHED game (../standings/pairings.ts leaguePairings: the pairing's tag, inside its
+ * window, one seat contender on each side) once that game is final. Until then there is no outcome and every surface
+ * keeps the ladder's projected words. The winner is the higher score, else the side MaxPreps marks 'W' (as
+ * ./game-winner.ts winnerOf and ./league-tournament.ts tournamentGameWinner have it); a level final with no flag
+ * decides nothing, so it is no outcome either.
  *
+ * The block below the imports has the wording and how a league's config chooses it. Held by
+ * tests/domain/postseason/play-in-outcomes.test.ts.
+ */
+
+import { EN_DASH, ordinal, ordinalWord } from '../../core/words';
+import { shortDate } from '../../core/dates';
+import type { LeagueConfig, PairingConfig } from '../../catalog/leagues/config/shape';
+import { getLeague } from '../../catalog/leagues/leagues';
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import type { Game } from '../../model/game';
+import type { LeaguePairing } from '../../model/postseason';
+import type { TeamSlug } from '../../model/ids';
+import { winningSide } from './game-winner';
+
+/*
  * Copy (DESIGN §15.8: never "eliminat…"; CCS words are fine here, these are CCS-ladder surfaces only):
  * - a play-in winner: label 'Won the play-in'; SCVAL 'Won the 4th-place play-in: an automatic CCS qualifier.',
  *   BVAL 'Won the play-in: BVAL’s fourth automatic CCS berth.';
@@ -24,16 +39,6 @@
  * Santa Teresa champion) is for the league's `autoBerths`-th berth; a league whose ladder has an 'at-large' rung
  * (SCVAL) submits the loser, one without it (BVAL) does not. The CCS rounds' outcomes (won a quarterfinal…) are P2.
  */
-
-import { EN_DASH, ordinal, ordinalWord } from '../../core/words';
-import { shortDate } from '../../core/dates';
-import type { LeagueConfig, PairingConfig } from '../../catalog/leagues/config/shape';
-import { getLeague } from '../../catalog/leagues/leagues';
-import { getTeamBySlug } from '../../catalog/teams/teams';
-import type { Game } from '../../model/game';
-import type { LeaguePairing } from '../../model/postseason';
-import type { TeamSlug } from '../../model/ids';
-import { winningSide } from './game-winner';
 
 export interface CcsOutcome {
   /** 'play-in': the team's final play-in; 'crossover': a final crossover game (SCVAL #1–#3). */

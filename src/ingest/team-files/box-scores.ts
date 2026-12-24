@@ -1,8 +1,8 @@
 /**
  * A team's MaxPreps box scores, read the way scripts/refresh/fetch-player-stats.ts reads a varsity team's and
- * scripts/refresh/fetch-jv.ts a JV team's: the team's per-game table (src/ingest/sources/maxpreps-game-stats.ts) says which
+ * scripts/refresh/fetch-jv.ts a JV team's: the team's per-game table (src/ingest/sources/maxpreps/game-stats.ts) says which
  * games the coach entered stats for, and each such final gets the team's box score for that game
- * (src/ingest/sources/maxpreps-box-score.ts), read again only when its row's digest (`rowKey`) changed.
+ * (src/ingest/sources/maxpreps/box-score.ts), read again only when its row's digest (`rowKey`) changed.
  *
  * Offline (`fixtures`), the per-game table is `<prefix>game-stats-<slug>.json` and a box score
  * `<prefix>box-<slug>-<contest id>.json`; live, `capture` saves each body under the same names. The varsity
@@ -12,12 +12,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import type { BoxScore } from '../../domain/players/player-stats-schema';
-import type { MaxPrepsClient } from '../sources/maxpreps';
-import { boxScoreUrl, fetchBoxScore, toBoxScore } from '../sources/maxpreps-box-score';
-import { fetchGameRows, gameStatsUrl, parseGameRows, type GameRow } from '../sources/maxpreps-game-stats';
-import { parsePlayerStats, type PlayerStatsPage, type RosterJoinPlayer } from '../sources/maxpreps-player-stats';
 import { SPORT_SEASON_ID } from '../../catalog/sports/current-season';
+import type { BoxScore } from '../../domain/players/player-stats-schema';
+import { fetchBoxScore, toBoxScore } from '../sources/maxpreps/box-score';
+import { fetchGameRows, parseGameRows, type GameRow } from '../sources/maxpreps/game-stats';
+import { parsePlayerStats, type PlayerStatsPage } from '../sources/maxpreps/player-stats';
+import type { RosterJoinPlayer } from '../sources/maxpreps/player-stats-roster';
+import { boxScoreUrl, gameStatsUrl, type MaxPrepsClient } from '../sources/maxpreps/requests';
 import { saveCapture } from './team-file';
 
 export interface BoxScoreSource {

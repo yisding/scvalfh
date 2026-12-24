@@ -11,18 +11,12 @@
 
 import { z } from 'zod';
 
-import { GUID_RE, TEAMSIDELINE_ID_RE } from '../../domain/games/game-id';
-import { formatIssues } from '../../core/schema-primitives';
-import { GameSchema, OfficialFixtureSchema, OfficialStampSchema, SBLIVE_ID_RE } from '../../domain/snapshot/snapshot-schema';
 import { SPORT_IDS } from '../../catalog/sports/current';
-import {
-  CLAIMS_SCHEMA_VERSION,
-  MAXPREPS_GAME_OMITTED,
-  MAXPREPS_PROVENANCE_KEYS,
-  MULTI_CLAIM_SOURCES,
-  RECONSTRUCTED_FIELDS,
-  type ClaimSource,
-} from './types';
+import { formatIssues } from '../../core/schema-primitives';
+import { GUID_RE, TEAMSIDELINE_ID_RE } from '../../domain/games/game-id';
+import { GameSchema, OfficialFixtureSchema, OfficialStampSchema } from '../../domain/snapshot/schema/game';
+import { SBLIVE_ID_RE } from '../../domain/snapshot/schema/ids';
+import { CLAIMS_SCHEMA_VERSION, MAXPREPS_GAME_OMITTED, MAXPREPS_PROVENANCE_KEYS, MULTI_CLAIM_SOURCES, RECONSTRUCTED_FIELDS, type ClaimSource } from './types';
 
 const isoUtc = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/, 'expected an ISO UTC stamp');
 const ref = z.string().min(1);
@@ -73,7 +67,7 @@ const OfficialClaimSchema = z
 
 const publishedSide = z.object({ score: z.number().int().nullable(), result: z.enum(['W', 'L', 'T']).nullable() }).strict();
 const scoreConflict = z.object({ sblive: scorePair, note: z.string() }).strict();
-/** What a rule-3 or rule-4 fill published (src/ingest/crosscheck/backfill.ts BackfillPublished). */
+/** What a rule-3 or rule-4 fill published (src/ingest/crosscheck/backfill/types.ts BackfillPublished). */
 const backfillPublished = z
   .object({
     home: publishedSide,

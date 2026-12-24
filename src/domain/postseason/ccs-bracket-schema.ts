@@ -1,25 +1,13 @@
 /**
- * The Zod contract for data/field-hockey/ccs-bracket-2026.json — the CCS field hockey championship's seeds, transcribed by
- * hand from the MaxPreps tournament page (CCS.bracketUrl) once the CCS committee's seeding meeting (Mon Nov 2,
- * 1:00 PM) has been entered there, so src/store/postseason/ccs-bracket.ts getCcsSeeds() can put a seed beside each team in
- * the bracket the site draws from `playoffs.games`.
+ * The Zod contract for data/field-hockey/ccs-bracket-2026.json: the CCS field hockey championship's seeds, entered by
+ * hand from the MaxPreps tournament page (CCS.bracketUrl) once the committee's seeding meeting is entered there, so
+ * src/store/postseason/ccs-bracket.ts getCcsSeeds() can put a seed beside each team of the bracket.
  *
- * Why a hand-entered file (decided 2026-10-29, plan final-05): a published MaxPreps bracket page is server
- * HTML (round headers, each team's seed, score and `?c=<contestId>` link), but no published page has ever
- * been captured, so a parser would be written blind; MaxPreps' schedule feeds give the game, the division
- * and `bracketIsPublished`, never a seed. The owner copies the 16 seeds in once (about ten minutes) and runs
- * `pnpm test` before committing — the suite runs tests/store/postseason/ccs-bracket.test.ts. Until then the file is the placeholder `{ season, retrievedOn:
- * null, source: null, divisions: [] }` and the bracket prints no seed (getCcsSeeds() is null). A pipeline
- * seed parser is a follow-up (P2), and this file is its switch: when a parser lands, the owner file wins
- * while it is non-empty.
- *
- * What this contract guards, on the src/domain/history/history-brackets-schema.ts pattern: a slip cannot reach the page.
- * `divisions` is empty or exactly the two CCS divisions in config order (CCS.ccsDivisions: 'Division 1',
- * 'Division 2'); each has exactly eight seeds numbered 1..8 — MaxPreps and the CCS bracket sheets number
- * each division 1-8, and the committee's 9-16 for Division 2 is a grouping, never a printed number
- * (data/field-hockey/history-brackets-2025-26.json shows both divisions seeded 1-8); every slug is a registry team of a
- * league with `sectionId === 'ccs'` (SCVAL, BVAL, PCAL) and appears once in the whole file; `retrievedOn`
- * and `source` are required as soon as a division is filled.
+ * Entered by hand because MaxPreps' schedule feeds give the game, the division and `bracketIsPublished`, never a seed,
+ * and no published bracket page had been captured to write a parser against. The owner copies the 16 seeds in once
+ * (about ten minutes) and runs `pnpm test` before committing (tests/store/postseason/ccs-bracket.test.ts). Until then
+ * the file is the placeholder `{ season, retrievedOn: null, source: null, divisions: [] }` and the bracket prints no
+ * seed. If a parser is ever added, this file wins while it is non-empty.
  */
 
 import { z } from 'zod';
@@ -29,6 +17,16 @@ import { LEAGUE_IDS, getLeague } from '../../catalog/leagues/leagues';
 import { dateKey, httpsUrl, slugId } from '../../core/schema-primitives';
 import { teamsInLeague } from '../../catalog/teams/teams';
 import type { CcsDivisionName } from '../../model/ids';
+
+/*
+ * What this contract guards, on the src/domain/history/history-brackets-schema.ts pattern: a slip cannot reach the page.
+ * `divisions` is empty or exactly the two CCS divisions in config order (CCS.ccsDivisions: 'Division 1',
+ * 'Division 2'); each has exactly eight seeds numbered 1..8 — MaxPreps and the CCS bracket sheets number
+ * each division 1-8, and the committee's 9-16 for Division 2 is a grouping, never a printed number
+ * (data/field-hockey/history-brackets-2025-26.json shows both divisions seeded 1-8); every slug is a registry team of a
+ * league with `sectionId === 'ccs'` (SCVAL, BVAL, PCAL) and appears once in the whole file; `retrievedOn`
+ * and `source` are required as soon as a division is filled.
+ */
 
 /** Seeds per CCS division: MaxPreps and the CCS bracket sheets number each division 1-8. */
 const CCS_DIVISION_SIZE = 8;

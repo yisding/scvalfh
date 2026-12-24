@@ -16,7 +16,7 @@ import { fixtureOfContest } from '../../../src/ingest/claims/published';
 import { conflictsFromSnapshot, decisionsFromSbliveStep, storedConflictsOf, storedFillsOf, writeBackSbliveClaims } from '../../../src/ingest/claims/sources/sblive-claims';
 import { ClaimStore } from '../../../src/ingest/claims/store';
 import type { ClaimsFile } from '../../../src/ingest/claims/types';
-import { earlierFillsOf } from '../../../src/ingest/crosscheck/backfill';
+import { earlierFillsOf } from '../../../src/ingest/crosscheck/backfill/rule10-carry';
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';

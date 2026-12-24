@@ -185,7 +185,7 @@ rename in step 3 is done, as `holdsChampionship`, by an upgrade on load and no s
      instances under `lib/sports/field-hockey/`.
    - Split `SectionConfig` into a generic section and a per-sport overlay.
    - Rename `holdsFieldHockeyChampionship`. Done as `holdsChampionship`, without a `schemaVersion` bump: a file
-     under the old name is renamed on load (`renameChampionshipFlag`, `src/domain/snapshot/snapshot-migrate.ts`), and
+     under the old name is renamed on load (`renameChampionshipFlag`, `src/domain/snapshot/migrations/championship-flag.ts`), and
      each sport's next refresh writes the new one.
 4. **Per-sport data.**
    - Put each new sport's files under `data/<sport>/` behind a static import map
@@ -376,8 +376,8 @@ with its season already played, so the postseason code ran on real results the d
   of the CCS.
 - **The brackets, one per division (2026-11-14).** MaxPreps' tournament pages are server HTML that carries a
   whole bracket (every matchup, seed, result, and the ids that join one game to the next), so a build that names
-  no CCS division of its own (`CCS.ccsDivisions` empty) reads them whole: `src/ingest/sources/maxpreps-tournament.ts`
-  parses a page, step 09 (`src/ingest/pipeline/steps/secondary-step.ts` `stepBrackets`) stores every CCS division from the
+  no CCS division of its own (`CCS.ccsDivisions` empty) reads them whole: `src/ingest/sources/maxpreps/tournament.ts`
+  parses a page, step 09 (`src/ingest/pipeline/steps/brackets-step.ts` `stepBrackets`) stores every CCS division from the
   tournament page the bracket poll already reads, and one page per CIF State division a team of ours plays in
   (the `bracket.url` of its games; resource `tournament-bracket`, corpus path `maxpreps/tournament/<bracket id>`),
   as `playoffs.brackets`, each bracket carried from the previous snapshot when its page was not read. /playoffs
@@ -903,7 +903,7 @@ requests under "Ready to build".
 1. *The home page (this week; 1).* `/` becomes the club season's home, with the club calendar and the way to the
    high school season ("The home page and the high school season" above). It needs nothing from the fetcher.
    (Done, 2026-12-06; its departures are under "Ready to build", item 1.)
-2. *Foundations (to mid December; 2, 2b, 3 and 4).* `src/ingest/sources/tm2sign.ts` (addresses and a pure `normalize`,
+2. *Foundations (to mid December; 2, 2b, 3 and 4).* `src/ingest/sources/tm2sign/` (addresses and a pure `normalize`,
    build-only) and `scripts/refresh/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sent Node's
    default User-Agent; it is moved over). The weekly roster fetch and comparison, from mid December to February
    ("Decided" above), so the 2027 teams gain their players. `lib/ncva/`: the event registry, the zod schema with
@@ -1068,7 +1068,7 @@ tests and green on its own:
    test line (README, "Rolling a build to a new season", step 2). The calendar file left out the Girls 18s Sierra
    National Qualifier (TM2Sign 2584), a girls' event not then on the list under "Events" (added the same day, on
    the owner's decision), and links no registration or results page.
-2. *The source.* `src/ingest/sources/tm2sign.ts` (addresses, paging, a pure `normalize`), and the roster fetch moved onto
+2. *The source.* `src/ingest/sources/tm2sign/` (addresses, paging, a pure `normalize`), and the roster fetch moved onto
    `HttpClient` and `POLITE_USER_AGENT`. No page changes. **Done, 2026-12-06** (DATA-SOURCES §1.18 and §1.17),
    with these departures: the roster script keeps its name and `.mjs` (its path is in the `builtBy` line it
    writes) and is run with `tsx` as the volleyball build, whose site `POLITE_USER_AGENT` names, and its entry
@@ -1089,7 +1089,7 @@ tests and green on its own:
    replace the script's (any 4xx but a 429 fails at once where every failure was retried; a 429, a 5xx, a timeout
    or a dropped connection gets three tries, about 1 s and then 2 s apart or the server's Retry-After (seconds only, capped at 30 s before the same ±20 % jitter, so at most about 36 s), a 15 s
    timeout, starts a second apart, a retry's too: the client's gate spaces only each address's first try, so
-   `src/ingest/sources/tm2sign.ts`'s `pacedFetch` wraps the fetch it is handed and spaces every attempt, and
+   `src/ingest/sources/tm2sign/requests.ts`'s `pacedFetch` wraps the fetch it is handed and spaces every attempt, and
    `src/ingest/sources/http.ts` is not changed); paging as corrected in §1.18 (only matches stop at 100 unpaged; the source's
    next-page address drops the filters; groups too come 20 to a page); no match of more than three sets exists in
    events 2136, 2147 or 2164, so that fixture is a 3-0 in three sets (the Premier League's 824778) and sets four
@@ -1213,7 +1213,7 @@ tests and green on its own:
    name in `data/volleyball/` and an `import.meta.glob` over `data/` with it. The Worker's line is
    baseline + 1700 KB (volleyball's Worker 2,859,357 B gzip over 347 files; scripts/checks/assert-budgets.ts); with the 13s
    the file bundled would cross it (about 3,208,076 B, against 3,166,451), but the test is what holds it out. The two
-   exceptions became one rule, read with `teamClubSlots` (`src/ingest/sources/tm2sign.ts`, which `normalize` still
+   exceptions became one rule, read with `teamClubSlots` (`src/ingest/sources/tm2sign/normalize.ts`, which `normalize` still
    leaves out): two rows of one code in one age group are two teams only when both carry a `club_team_id` and the
    two differ, each then a team by its row id (`power-league-<row id>`), as a code-less row is; otherwise one team
    holds every row. In the file: TuoCo's `G14TUCVBNC` is two teams (257024, 18 matches; 257026, 13); the five 18s
@@ -1251,7 +1251,7 @@ tests and green on its own:
    kept-roster code, where the pages' other club code is, and `lib/ncva/` stays the file's registry, schema and loader), and
    the pages hand it `ncvaEvents()` and `getVarsityClubAffiliations()` with `getJvClubAffiliations()`, the ties
    `/clubs/<slug>` names players by. The helper that reads a row id out of a roster address is not beside `rosterSource`:
-   `club-rosters.ts` is the comparison, 800 lines no page loads, and `src/ingest/sources/tm2sign.ts`, where `rosterTeamId` was, is
+   `club-rosters.ts` is the comparison, 800 lines no page loads, and `src/ingest/sources/tm2sign/`, where `rosterTeamId` was, is
    build-only (`tests/architecture/build-only-boundary.test.ts`), so the one reader is now a leaf with no import,
    `src/domain/clubs/tm2-roster-address.ts`; `moved-ties.ts` and `rosterSource` (which had `TM2_TEAM`, now gone) call it, and
    `tm2sign.ts` re-exports it. The event is told by the tie's `sourceDate`, which a `league-roster` source gives as the
@@ -1896,7 +1896,7 @@ on this build.
   can reach must stay a leaf.
 - `tests/architecture/legacy-imports.test.ts`. No deleted `src/catalog/sports/current-season` name may come back.
 - `tests/architecture/sport-choices.test.ts`. Every choice among sports names every sport ("Choosing among sports" above).
-- `tests/ingest/sources/maxpreps-client.test.ts` and the si.com corpus fixtures, which hold exact URLs.
+- `tests/ingest/sources/maxpreps/requests.test.ts` and the si.com corpus fixtures, which hold exact URLs.
 - `pnpm assert:prerender`, `assert:budgets` and `assert:copy` on the built site.
 - First-load JS. Turbopack keeps a whole `as const` sport object once any of its fields is read,
   so client modules must not reach `lib/sports/` through a hot leaf. `src/catalog/sports/deciders` takes `TIME_ZONE`

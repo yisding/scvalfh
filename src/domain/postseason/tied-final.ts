@@ -1,13 +1,25 @@
 /**
- * A level final in a game that must have a winner: the one rule for it, pure, read by the pipeline's classify
- * step (src/ingest/pipeline/steps/classify-step.ts) and by the snapshot's load-time upgrade (src/domain/snapshot/snapshot-migrate.ts).
+ * A level final in a game that must have a winner: the one rule for it, read by the pipeline's classify step
+ * (src/ingest/claims/resolve.ts) and by the upgrade of a stored file (../snapshot/migrations/recorded-results.ts).
+ * Pure.
  *
- * MaxPreps records a game settled by a tiebreak (field hockey's shootout, soccer's kicks from the penalty mark)
- * as the level score with one side marked W and the other L, and stores no tally. src/ingest/sources/maxpreps-games.ts reads
- * that shape as a win where a SECTION's rule ends every level varsity game that way (SectionConfig.shootout: the
- * Northern Section's 1 v 1s, the San Diego Section's shootout). This module covers the games no section rule
- * reaches but which cannot end level whatever the regular-season rule is:
+ * MaxPreps records a game settled by a tiebreak as the level score with one side marked W and the other L, and stores
+ * no tally. src/ingest/sources/maxpreps/games.ts reads that as a win where a SECTION's rule ends every level varsity
+ * game that way (SectionConfig.shootout). This module covers the games no section rule reaches but which cannot end
+ * level; the block below the imports lists them, and the ones left alone on purpose.
  *
+ * Such a final gets decider 'SO' (src/model/game.ts Decider), so `sideOutcome` (src/domain/games/score.ts), the one
+ * derivation of every W, L and T, gives the marked side the win, and the sentence in `provenance.resultConflict` that
+ * called the flags a contradiction is dropped. The score and the overtime count stay. No source says HOW the tie was
+ * broken, so the copy says only that MaxPreps credits the win (src/site/shared/games/describe-game.ts `tiebreakRuleOf`:
+ * 'unverified').
+ */
+
+import { SPORT } from '../../catalog/sports/current';
+import type { Game, GameSide } from '../../model/game';
+
+/*
+ * The games it covers:
  *  - a postseason game (any `Game.postseason` tag: a CCS or San Diego playoff, a league tournament, a play-in, a
  *    crossover, the Tournament of Champions). Saint Francis 1, Archbishop Mitty 1 (CCS Division 1 semifinal, Nov
  *    11, 2026, contest 7d6e0426) is marked W for Saint Francis, who play the final; the 2025 CCS semifinal Willow
@@ -16,14 +28,6 @@
  *    advanced the marked side.
  *  - any game of a sport that cannot end level (`Sport.scoring.allowsTies` false: basketball plays overtime
  *    until one team leads). A level basketball score is a score entered wrong; the marked side still won.
- *
- * Such a final gets decider 'SO' ("level on the scoreboard, won by the marked side", src/model/game.ts Decider), so
- * `sideOutcome` (src/domain/games/score.ts), the one derivation of every W, L and T, gives the marked side the win, and the
- * sentence in `provenance.resultConflict` that called the flags a contradiction is dropped: they are the
- * result. The score, the overtime count and everything else stay as recorded. No source this site reads says
- * HOW the tie was broken, so the copy says only that MaxPreps credits the win (src/site/shared/games/describe-game.ts
- * `tiebreakRuleOf`: inference 'unverified').
- *
  *  - a tournament game (MaxPreps' contestType 2 on either row): Huntington Beach 0, Hockaday 0 (Aug 21) and
  *    University 0, Gilroy 0 (Sep 12) are marked W and L. A tournament game marked that way was played to a
  *    winner (owner decision, 2026-11-13).
@@ -37,9 +41,6 @@
  *  - JV games: the JV pipeline (scripts/refresh/fetch-jv.ts) tags no postseason and never calls this.
  */
 
-import { SPORT } from '../../catalog/sports/current';
-import type { Game, GameSide } from '../../model/game';
-
 /** A level score whose result flags are complementary W and L (either order). */
 export function isLevelWithWinner(home: Pick<GameSide, 'score' | 'result'>, away: Pick<GameSide, 'score' | 'result'>): boolean {
   return (
@@ -50,7 +51,7 @@ export function isLevelWithWinner(home: Pick<GameSide, 'score' | 'result'>, away
 }
 
 /**
- * The sentence src/ingest/sources/maxpreps-games.ts writes into `provenance.resultConflict` when a side's flag contradicts
+ * The sentence src/ingest/sources/maxpreps/games.ts writes into `provenance.resultConflict` when a side's flag contradicts
  * the score. One definition, so the writer and `settleLevelFinal`, which removes it, cannot drift apart.
  */
 export function flagConflictSentence(home: Pick<GameSide, 'name' | 'score' | 'result'>, away: Pick<GameSide, 'name' | 'score' | 'result'>): string {
@@ -96,7 +97,7 @@ export function settleLevelFinal(game: Game): Game {
 /**
  * A settled level final as it was before `settleLevelFinal`: the decider is the overtime count again and the flag
  * sentence is back at the head of the result conflict, before any feed-disagreement sentence (the order
- * src/ingest/sources/maxpreps-games.ts writes them in). The same object when the game cannot be one `settleLevelFinal`
+ * src/ingest/sources/maxpreps/games.ts writes them in). The same object when the game cannot be one `settleLevelFinal`
  * settled: not a final, a forfeit, not 'SO', a tally stored, not level with W and L marked, or a game that need not
  * have a winner. The caller rules out the other ways a final becomes 'SO' (a shootout section's rule at
  * normalize, a ledger result, the bracket sheet's score): this module cannot tell them apart. Used to seed the

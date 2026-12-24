@@ -1,30 +1,28 @@
 /**
- * When a page's content last changed, for the sitemap's `lastmod` (src/site/shell/sitemap-entries.ts).
+ * When a page's content last changed, for the sitemap's `lastmod` (src/site/shell/sitemap-entries.ts). Google uses
+ * `lastmod` only from a sitemap whose dates are consistently right, and stamping every URL with the snapshot's
+ * `fetchedAt` is not: twice a day every game, date and team entry would "change", August finals included. So a page
+ * that shows a fixed set of games takes the latest of THOSE games' own stamps.
  *
- * Google uses `lastmod` only from a sitemap whose dates are consistently right, and a sitemap that
- * stamps every URL with the snapshot's `fetchedAt` is not: twice a day, all ~1,000 game, date and
- * team entries "changed", including August finals nothing has touched since. So a page that shows
- * a fixed set of games takes the latest of THOSE games' own stamps instead.
- *
- * A game's stamp is MaxPreps' `modifiedOn` for the contest (`provenance.maxprepsModifiedOn`), which
- * the API publishes without an offset. It is UTC: the newest one in every snapshot lands seconds
- * before the snapshot's own `fetchedAt` (2026-10-17T16:50:23 against 16:50:40.580Z), and read as
- * Pacific time it would be seven hours in the future. It is clamped to `fetchedAt`, so no page ever
- * claims a change after the data it was built from was read. Where the page's version of the game
- * is not MaxPreps' — a si.com score (`provenance.backfill`) or a disagreement this site prints
- * (`scoreConflict`) — or MaxPreps published no stamp, nothing says when it changed, so the stamp is
- * the snapshot's `fetchedAt`: possibly later than the truth, never earlier.
- *
- * Both of those are fallbacks now. The pipeline records `provenance.contentChangedAt` itself
- * (stampContentChanges, called from src/ingest/pipeline/steps/assemble-step.ts): the run at which the game's
- * published content last differed from the previous snapshot's copy. That covers what MaxPreps'
- * stamp cannot — an official schedule revision that moves or reclassifies a game, a host conflict,
- * a si.com score — and is the stamp whenever it is set. A game unchanged since the field was
- * introduced has none, and falls back to the rules above.
+ * A game's stamp is `provenance.contentChangedAt`, the run at which its published content last differed from the
+ * previous snapshot's copy (stampContentChanges, called from src/ingest/pipeline/steps/assemble-step.ts). That covers
+ * what MaxPreps' own stamp cannot: a schedule revision that moves or reclassifies a game, a host conflict, a si.com
+ * score. The block below the imports has the fallback for a game that has none.
  */
+
 import { contentKey } from '../../core/stable-json';
 import type { ContentRemoval } from '../../model/run-report';
 import type { Game } from '../../model/game';
+
+/*
+ * The fallback, for a game unchanged since `contentChangedAt` was introduced: MaxPreps' `modifiedOn` for the contest
+ * (`provenance.maxprepsModifiedOn`), which the API publishes without an offset. It is UTC: the newest one in every
+ * snapshot lands seconds before the snapshot's own `fetchedAt` (2026-10-17T16:50:23 against 16:50:40.580Z), and read as
+ * Pacific time it would be seven hours in the future. It is clamped to `fetchedAt`, so no page ever claims a change
+ * after the data it was built from was read. Where the page's version of the game is not MaxPreps' (a si.com score,
+ * `provenance.backfill`, or a disagreement this site prints, `scoreConflict`) or MaxPreps published no stamp, nothing
+ * says when it changed, so the stamp is the snapshot's `fetchedAt`: possibly later than the truth, never earlier.
+ */
 
 /** `2026-09-10T19:51:44` (MaxPreps, no offset, UTC) as an ISO instant; null when it does not parse. */
 function maxprepsInstant(modifiedOn: string): number | null {

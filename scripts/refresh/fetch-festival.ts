@@ -3,10 +3,12 @@
  * Read a tournament of src/domain/tournaments/live-events.ts from TourneyMachine into data/field-hockey/<event>.json: divisions,
  * pools, standings, every game, and the placement games with the pool places that feed them (DESIGN §35, §37, §54).
  *
- *   pnpm fetch-festival                       the National Hockey Festival: check, and read the feed when it changed
- *   pnpm fetch-festival --event shootingstar  Shooting Star Thanksgiving
- *   pnpm fetch-festival --event winterescape  the Winter Escape Showcase, read from HTML pages: its JSON feed is closed
- *                                             (src/ingest/sources/tourneymachine-pages.ts)
+ *   pnpm fetch-festival                       check, and read the feed when it changed
+ *   pnpm fetch-festival --event shootingstar  the same for Shooting Star Thanksgiving
+ *   pnpm fetch-festival --event winterescape  the NFHCA Winter Escape Showcase, Sanford (DESIGN §54), read from
+ *                                             TourneyMachine's HTML pages: its JSON feed is closed
+ *                                             (src/ingest/sources/tourneymachine/pages-event.ts, DATA-SOURCES §1.16d, §1.16i).
+ *                                             The NITQ's sites are read by scripts/refresh/fetch-nitq.ts (DESIGN §49.8).
  *   pnpm fetch-festival --force               read the feed even when its version is the committed one
  *   pnpm fetch-festival --dry-run             fetch and report, write nothing
  *   pnpm fetch-festival --out <path>          write somewhere else
@@ -18,31 +20,43 @@
  * The file is written only when something but `fetchedAt` changed; a feed that cannot be read faithfully fails the run (exit 1)
  * and leaves the committed file. Field hockey's alone: another build says so and stops (exit 0).
  *
- * Node's fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
+ * The normalized file (src/ingest/sources/tourneymachine/feed-event.ts) is held to src/domain/tournaments/event-file-schema.ts and written only
+ * when its content key (everything but `fetchedAt`) differs from the committed file's, so a run that finds nothing
+ * new leaves nothing to commit. A feed the normalizer cannot read faithfully fails the run (exit 1) and the
+ * committed file stays as it was.
+ *
+ * Field hockey's alone: another sport's build has no festival, so the script says so and stops (exit 0).
+ * Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
  */
 
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { parseFetchedAtFlag } from '../../src/ingest/pipeline/cli-flags';
-import { festivalEvent, type FestivalEventInfo } from '../../src/domain/tournaments/live-events';
-import { FestivalFileSchema, festivalContentKey, type FestivalFile } from '../../src/domain/tournaments/event-file-schema';
+import { festivalEvent } from '../../src/domain/tournaments/live-events';
+import type { FestivalEventInfo } from '../../src/domain/tournaments/live-events';
+import { FestivalFileSchema, festivalContentKey } from '../../src/domain/tournaments/event-file-schema';
+import type { FestivalFile } from '../../src/domain/tournaments/event-file-schema';
 import { HttpClient } from '../../src/ingest/sources/http';
 import { IS_FIELD_HOCKEY, SPORT_ID } from '../../src/catalog/sports/current';
+import { runCliIfMain } from '../lib/cli';
+import { asPath, readFlags } from '../lib/flags';
+import type { FlagTable } from '../lib/flags';
+import { prepareCapture, saveCapture, validateAssembled, writeIfChanged } from '../../src/ingest/team-files/team-file';
+import { festivalCounts, normalizeFestival } from '../../src/ingest/sources/tourneymachine/feed-event';
 import {
   cachedCopyVersion,
   feedIsCurrent,
-  festivalCounts,
-  lastUpdatedUrl,
-  normalizeFestival,
   parseLastUpdated,
+} from '../../src/ingest/sources/tourneymachine/feed-version';
+import {
+  lastUpdatedUrl,
   tournamentResultsUrl,
-} from '../../src/ingest/sources/tourneymachine';
-import { runCliIfMain } from '../lib/cli';
-import { asPath, readFlags, type FlagTable } from '../lib/flags';
-import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine-pages';
-import { parseTmTournamentPage, tmDivisionPageUrl, tmTournamentPageUrl } from '../../src/ingest/sources/tourneymachine-html';
-import { prepareCapture, saveCapture, validateAssembled, writeIfChanged } from '../../src/ingest/team-files/team-file';
+  tmDivisionPageUrl,
+  tmTournamentPageUrl,
+} from '../../src/ingest/sources/tourneymachine/requests';
+import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine/pages-event';
+import { parseTmTournamentPage } from '../../src/ingest/sources/tourneymachine/pages';
 
 const USAGE =
   'Usage: pnpm fetch-festival [--event festival|shootingstar|winterescape] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';

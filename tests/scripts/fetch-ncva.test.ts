@@ -14,7 +14,7 @@ import { NCVA_EVENTS } from '../../src/domain/club-season/ncva-events';
 import { ncvaFilePath } from '../../src/domain/club-season/ncva-event-files';
 import { NcvaEventFileSchema, formatNcvaEventFile, isScored, type NcvaEventFile } from '../../src/domain/club-season/ncva-event-schema';
 import { POLITE_USER_AGENT } from '../../src/ingest/sources/http';
-import { divisionsUrl, eventUrl } from '../../src/ingest/sources/tm2sign';
+import { divisionsUrl, eventUrl } from '../../src/ingest/sources/tm2sign/requests';
 import { EXIT_FLAG_TURNED_OFF, main, oneLine, replayGet, writeEventFile, type NcvaCapture, type NcvaRunStatus } from '../../scripts/refresh/fetch-ncva';
 import { decideWrite, lossAllowance, rejoinClubs, withdrawalOnly, withholdResults } from '../../src/ingest/ncva/ncva-event';
 import { readEventWhole } from '../../src/ingest/ncva/ncva-read';

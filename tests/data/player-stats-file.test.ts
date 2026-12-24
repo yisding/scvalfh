@@ -20,16 +20,17 @@ import {
   PlayerStatsPartialSchema,
   countPlayerStats,
   playerStatsContentKey,
-  type PlayerStatsFile,
 } from '../../src/domain/players/player-stats-schema';
+import type { PlayerStatsFile } from '../../src/domain/players/player-stats-schema';
 import { readRosterCapture } from '../../src/ingest/player-registry/roster-captures';
-import { RostersSchema, countRosters, type Rosters } from '../../src/domain/players/roster-capture-schema';
-import { pendingRoster } from '../../src/ingest/sources/maxpreps-roster';
-import { pendingPlayerStats } from '../../src/ingest/sources/maxpreps-player-stats';
+import { RostersSchema, countRosters } from '../../src/domain/players/roster-capture-schema';
+import type { Rosters } from '../../src/domain/players/roster-capture-schema';
 import { TEAMS, teamsInLeague } from '../../src/catalog/teams/teams';
 import { main } from '../../scripts/refresh/fetch-player-stats';
 import { FIXTURE_DIR, REPO, runScript } from '../support/helpers';
 import { runMain } from '../support/run-main';
+import { pendingRoster } from '../../src/ingest/sources/maxpreps/roster';
+import { pendingPlayerStats } from '../../src/ingest/sources/maxpreps/player-stats';
 
 const ARGS = (out: string, fetchedAt: string, extra: readonly string[]) => ['--fixtures', FIXTURE_DIR, '--out', out, '--fetched-at', fetchedAt, ...extra];
 

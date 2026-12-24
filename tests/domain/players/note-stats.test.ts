@@ -1,7 +1,7 @@
 /**
  * src/domain/players/note-stats.ts — goals, assists and saves a coach wrote in MaxPreps' game note, added to the
  * MaxPreps numbers for any team — src/domain/names/name-aliases.ts, and the per-game totals that keep a noted
- * stat from counting twice (src/ingest/sources/maxpreps-game-stats.ts).
+ * stat from counting twice (src/ingest/sources/maxpreps/game-stats.ts).
  *
  * The rules are asserted on synthetic games, Homestead's real notes among them (Sep 28 – Oct 5),
  * so they hold whatever the next refresh brings. Two tests read committed files on purpose: every curated
@@ -32,7 +32,7 @@ import {
 } from '../../../src/domain/players/note-stats';
 import { FIELD_STAT_KEYS, GOALIE_STAT_KEYS, type PlayerStatLine, type TeamPlayerStats } from '../../../src/domain/players/player-stats-schema';
 import { getEnrichedTeamRoster } from '../../../src/store/players/rosters';
-import { contestIdFromUrl, parseGameStats } from '../../../src/ingest/sources/maxpreps-game-stats';
+import { contestIdFromUrl, parseGameStats } from '../../../src/ingest/sources/maxpreps/game-stats';
 import { getTeamBySlug } from '../../../src/catalog/teams/teams';
 import type { Game } from '../../../src/model/game';
 import type { TeamSlug } from '../../../src/model/ids';

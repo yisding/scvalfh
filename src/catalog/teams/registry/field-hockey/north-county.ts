@@ -17,7 +17,7 @@
  * guessed; si.com's league buckets are stale (it spreads the Valley six over its Avocado and
  * Palomar pages) and are never membership evidence. si.com's team search lists a second team named
  * Del Norte, Mission Vista, San Marcos and Westview, so those names are statewide namesakes
- * (STATEWIDE_AMBIGUOUS in src/ingest/sources/sblive.ts) and si.com sides with them resolve by id only.
+ * (STATEWIDE_AMBIGUOUS in src/ingest/sources/sblive/identity.ts) and si.com sides with them resolve by id only.
  */
 
 import { teamSeeds, type Seed } from '../seed';
@@ -32,7 +32,7 @@ export const NORTH_COUNTY_SEEDS: readonly Seed[] = teamSeeds('field-hockey', 'no
     school: 'san-marcos',
     division: 'avocado',
     // si.com also lists a San Marcos of Santa Barbara (459073), so 'San Marcos' is in STATEWIDE_AMBIGUOUS
-    // (src/ingest/sources/sblive.ts) and si.com sides resolve to this team by these ids only.
+    // (src/ingest/sources/sblive/identity.ts) and si.com sides resolve to this team by these ids only.
     sblive: '459066-san-marcos-knights',
   },
   { school: 'torrey-pines', division: 'avocado', sblive: '459049-torrey-pines-falcons' },
@@ -42,7 +42,7 @@ export const NORTH_COUNTY_SEEDS: readonly Seed[] = teamSeeds('field-hockey', 'no
     division: 'palomar',
     // si.com also lists a Crescent City Del Norte (458609), and shows it playing Tamalpais and Davis on Oct
     // 16, the games MaxPreps gives this team. So 'Del Norte' is in STATEWIDE_AMBIGUOUS
-    // (src/ingest/sources/sblive.ts) and si.com sides resolve to this team by these ids only.
+    // (src/ingest/sources/sblive/identity.ts) and si.com sides resolve to this team by these ids only.
     sblive: '458937-del-norte-nighthawks',
   },
   { school: 'fallbrook', division: 'palomar', sblive: '458653-fallbrook-warriors' },
@@ -50,7 +50,7 @@ export const NORTH_COUNTY_SEEDS: readonly Seed[] = teamSeeds('field-hockey', 'no
     school: 'mission-vista',
     division: 'palomar',
     // si.com lists a second Mission Vista (480754, located 'Vista, CA', whose games page serves si.com's
-    // index); this one carries the games. 'Mission Vista' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive.ts),
+    // index); this one carries the games. 'Mission Vista' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive/identity.ts),
     // so si.com sides resolve to this team by these ids only.
     sblive: '464852-mission-vista',
   },
@@ -75,7 +75,7 @@ export const NORTH_COUNTY_SEEDS: readonly Seed[] = teamSeeds('field-hockey', 'no
     division: 'valley',
     // si.com has a second Westview, the Westview Wildcats of West Los Angeles (464882, which si.com shows
     // playing Sage Creek on Sep 30 and Oct 28), so 'Westview' is in STATEWIDE_AMBIGUOUS
-    // (src/ingest/sources/sblive.ts) and si.com sides resolve to this team by these ids only.
+    // (src/ingest/sources/sblive/identity.ts) and si.com sides resolve to this team by these ids only.
     sblive: '458949-westview-wolverines',
   },
 ]);

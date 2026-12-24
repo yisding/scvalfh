@@ -1,7 +1,7 @@
 /**
  * A club's public player list on SportsRecruits and an athlete's public profile, as far as
- * data/volleyball/club-recruiting.json keeps them (src/store/clubs/club-recruiting.ts is the file's contract and the rule
- * its pages read it by; scripts/by-hand/fetch-club-recruiting.mjs is the read). Pure: text in, rows out.
+ * data/volleyball/club-recruiting.json keeps them (src/store/clubs/club-recruiting.ts is the file's contract and the
+ * rule its pages read it by; scripts/by-hand/fetch-club-recruiting.mjs is the read). Pure: text in, rows out.
  *
  * THE LIST is the page a club embeds on its own site (`…/organization/<club>/embed/?type=players&teamid=all`): its
  * teams, each a heading and its players, a player a link to her profile whose text is "Name, 2028" (her graduating

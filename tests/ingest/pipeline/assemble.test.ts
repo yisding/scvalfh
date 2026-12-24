@@ -1,7 +1,7 @@
 /**
  * src/ingest/pipeline/steps/assemble-step.ts — `supersededGamesOf` (snapshot refinement 10): the map from a si.com fill's
  * `sblive:` id to the MaxPreps contest that later matched the same official fixture, carried while both ends
- * hold. The fills themselves are src/ingest/crosscheck/backfill.ts's (tests/ingest/crosscheck/backfill.test.ts, rule 10).
+ * hold. The fills themselves are src/ingest/crosscheck/backfill.ts's (tests/ingest/crosscheck/backfill/backfill.test.ts, rule 10).
  */
 
 import { describe, expect, it } from 'vitest';

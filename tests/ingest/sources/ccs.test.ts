@@ -29,7 +29,7 @@ import {
   readTournamentPage,
 } from '../../../src/ingest/sources/ccs';
 import { requireCcs } from '../../../src/catalog/leagues/config/sections';
-import { CcsCalendarEventSchema } from '../../../src/domain/snapshot/snapshot-schema';
+import { CcsCalendarEventSchema } from '../../../src/domain/snapshot/schema/postseason';
 import { REPO } from '../../support/helpers';
 
 const ics = readFileSync(path.join(REPO, 'tests', 'fixtures', 'ccs', 'field-hockey.ics'), 'utf8');

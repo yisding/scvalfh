@@ -22,7 +22,8 @@ import { parseArgs } from 'node:util';
 
 import { UPCOMING_EVENTS, type UpcomingEvent } from '../../src/ingest/club-rating/forecast-events';
 import { HttpClient } from '../../src/ingest/sources/http';
-import { parseTmDivisionPage, parseTmTournamentPage, tmDivisionPageUrl, tmTournamentPageUrl } from '../../src/ingest/sources/tourneymachine-html';
+import { parseTmDivisionPage, parseTmTournamentPage } from '../../src/ingest/sources/tourneymachine/pages';
+import { tmDivisionPageUrl, tmTournamentPageUrl } from '../../src/ingest/sources/tourneymachine/requests';
 import { runCliIfMain } from '../lib/cli';
 import { poolChecks, seasonPriors } from '../../src/ingest/club-rating/build';
 import { seasonOf } from '../../src/domain/club-rating/rated-events';

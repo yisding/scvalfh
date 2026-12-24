@@ -203,7 +203,7 @@ export function bundleToFixtures(bundle: OfficialBundle): OfficialFixture[] {
   });
 }
 
-/** Repo root, from this module's location (lib/official/). */
+/** Repo root, from this module's location (src/ingest/official/). */
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
 
 /** Read and validate a league's bundle file (schema + config checks). Throws on any problem. */

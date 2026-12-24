@@ -1,7 +1,7 @@
 /**
  * si.com for a winter build (girls soccer, boys basketball): the registry's si.com ids, the JV team pages, the
  * statewide namesakes, rule 4c's switch, and a real team games page read through the same parser and side
- * resolver the pipeline uses. tests/ingest/sources/soccer-sblive.test.ts and tests/ingest/sources/basketball-sblive.test.ts call this with
+ * resolver the pipeline uses. tests/ingest/sources/sblive/soccer.test.ts and tests/ingest/sources/sblive/basketball.test.ts call this with
  * their sport; each sets SCVAL_SPORT before importing anything that reads it, so field hockey's tests never
  * see it (vitest runs each test file in its own module graph).
  */
@@ -19,7 +19,8 @@ type Modules = {
   current: typeof import('../../src/catalog/sports/current');
   teams: typeof import('../../src/catalog/teams/teams');
   leagues: typeof import('../../src/catalog/leagues/leagues');
-  sblive: typeof import('../../src/ingest/sources/sblive');
+  sblive: typeof import('../../src/ingest/sources/sblive/games');
+  identity: typeof import('../../src/ingest/sources/sblive/identity');
   jvTeams: typeof import('../../src/domain/levels/jv-teams');
 };
 
@@ -47,7 +48,8 @@ export function describeWinterSblive(c: WinterSbliveCase): void {
       current: await import('../../src/catalog/sports/current'),
       teams: await import('../../src/catalog/teams/teams'),
       leagues: await import('../../src/catalog/leagues/leagues'),
-      sblive: await import('../../src/ingest/sources/sblive'),
+      sblive: await import('../../src/ingest/sources/sblive/games'),
+      identity: await import('../../src/ingest/sources/sblive/identity'),
       jvTeams: await import('../../src/domain/levels/jv-teams'),
     };
   });
@@ -87,9 +89,9 @@ export function describeWinterSblive(c: WinterSbliveCase): void {
       for (const t of m.teams.TEAMS) {
         if ((c.noSblive ?? []).includes(t.slug)) continue;
         const ext = t.external;
-        expect(m.sblive.resolveSbliveSide({ name: 'anything', rawId: ext.sbliveTeamId }), t.slug).toMatchObject({ slug: t.slug, via: 'team-id' });
+        expect(m.identity.resolveSbliveSide({ name: 'anything', rawId: ext.sbliveTeamId }), t.slug).toMatchObject({ slug: t.slug, via: 'team-id' });
         expect(
-          m.sblive.resolveSbliveSide({ name: 'anything', image: `https://assets.scorebooklive.com/uploads/production/school/${ext.sbliveSchoolId}/image/x.png` }),
+          m.identity.resolveSbliveSide({ name: 'anything', image: `https://assets.scorebooklive.com/uploads/production/school/${ext.sbliveSchoolId}/image/x.png` }),
           t.slug,
         ).toMatchObject({ slug: t.slug, via: 'school-id' });
       }
@@ -111,10 +113,10 @@ export function describeWinterSblive(c: WinterSbliveCase): void {
 
     it('never resolves a statewide namesake by name', () => {
       for (const name of c.namesakes) {
-        expect(m.sblive.STATEWIDE_AMBIGUOUS.has(normalizeTeamKey(name)), name).toBe(true);
-        expect(m.sblive.resolveSbliveSide({ name }), name).toMatchObject({ slug: null, refused: 'ambiguous-name' });
+        expect(m.identity.STATEWIDE_AMBIGUOUS.has(normalizeTeamKey(name)), name).toBe(true);
+        expect(m.identity.resolveSbliveSide({ name }), name).toMatchObject({ slug: null, refused: 'ambiguous-name' });
       }
-      expect(m.sblive.STATEWIDE_AMBIGUOUS.size).toBe(c.namesakes.length);
+      expect(m.identity.STATEWIDE_AMBIGUOUS.size).toBe(c.namesakes.length);
     });
 
     it('keeps the leagues’ si.com standings slugs for the id harvest, with the si.com wording on game pages', () => {

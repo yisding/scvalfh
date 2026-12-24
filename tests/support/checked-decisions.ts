@@ -1,17 +1,18 @@
 /**
  * `applyBackfill` and `reconcile` of ./list-steps (decide + apply over a game list), each call checked against the
- * decision it was composed from. tests/ingest/crosscheck/backfill.test.ts and tests/ingest/crosscheck/sblive-crosscheck.test.ts call these two in place of
+ * decision it was composed from. tests/ingest/crosscheck/backfill/backfill.test.ts and tests/ingest/crosscheck/sblive-crosscheck.test.ts call these two in place of
  * the plain ones, so every scenario those files build is also held to what a decision may do: what it does to its
  * game, that the rule-2 games are the fixtures they consume, in the order the decision says, and that decide leaves
  * its input alone. A scenario added there is checked here with nothing more to write. The decisions themselves, on
- * known inputs, are tests/ingest/crosscheck/backfill-decide.test.ts.
+ * known inputs, are tests/ingest/crosscheck/backfill/apply.test.ts.
  */
 
 import { expect } from 'vitest';
 
-import { decideBackfill, type BackfillInput, type BackfillResult } from '../../src/ingest/crosscheck/backfill';
+import { decideBackfill } from '../../src/ingest/crosscheck/backfill';
+import { type BackfillInput, type BackfillResult } from '../../src/ingest/crosscheck/backfill/types';
 import { decideReconcile, type ReconcileOptions, type ReconcileResult } from '../../src/ingest/crosscheck/sblive-crosscheck';
-import type { SbliveGame } from '../../src/ingest/sources/sblive';
+import type { SbliveGame } from '../../src/ingest/sources/sblive/games';
 import type { Game } from '../../src/model/game';
 import * as steps from './list-steps';
 

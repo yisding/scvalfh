@@ -19,16 +19,17 @@ import {
   RostersSchema,
   countRosters,
   rostersContentKey,
-  type Rosters,
 } from '../../src/domain/players/roster-capture-schema';
+import type { Rosters } from '../../src/domain/players/roster-capture-schema';
 import { getEnrichedTeamRoster, getRosters } from '../../src/store/players/rosters';
 import { sortedPlayers } from '../../src/domain/players/roster-row';
-import { jerseyOf, pendingRoster } from '../../src/ingest/sources/maxpreps-roster';
 import { JV_SPORT_SEASON_ID, SPORT_SEASON_ID } from '../../src/catalog/sports/current-season';
 import { TEAMS, teamsInLeague } from '../../src/catalog/teams/teams';
 import type { TeamSlug } from '../../src/model/ids';
 import { rosterFailureAnnotations } from '../../scripts/refresh/fetch-rosters';
 import { FIXTURE_DIR, REPO, runScript } from '../support/helpers';
+import { pendingRoster } from '../../src/ingest/sources/maxpreps/roster';
+import { jerseyOf } from '../../src/ingest/sources/maxpreps/roster-table';
 
 const FILE = path.join(REPO, 'data', 'field-hockey', 'rosters.json');
 const text = readFileSync(FILE, 'utf8');

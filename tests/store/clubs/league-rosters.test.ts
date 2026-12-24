@@ -10,18 +10,11 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ClubRostersFileSchema } from '../../../src/ingest/club-rosters/club-rosters';
-import {
-  LEAGUE_ROSTERS_PATH,
-  leagueRosters,
-  readLeagueRosters,
-} from '../../../src/store/clubs/league-rosters';
-import {
-  indexLeagueRosters,
-  rosterOfRows,
-  type LeagueRostersCopy,
-} from '../../../src/domain/clubs/league-rosters';
-import { rosterUrl } from '../../../src/ingest/sources/tm2sign';
+import { LEAGUE_ROSTERS_PATH, leagueRosters, readLeagueRosters } from '../../../src/store/clubs/league-rosters';
+import { indexLeagueRosters, rosterOfRows } from '../../../src/domain/clubs/league-rosters';
+import type { LeagueRostersCopy } from '../../../src/domain/clubs/league-rosters';
 import { REPO } from '../../support/helpers';
+import { rosterUrl } from '../../../src/ingest/sources/tm2sign/requests';
 
 const team = (league: string, id: number, names: Array<[string, string]>, more: Partial<LeagueRostersCopy['teams'][number]> = {}): LeagueRostersCopy['teams'][number] => ({
   league,

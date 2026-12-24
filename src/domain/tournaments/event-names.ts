@@ -1,7 +1,7 @@
 /**
  * The name rules the festival's slugs are made by, shared by the build-time normalizer
- * (src/ingest/sources/tourneymachine.ts: division and team slugs) and the events' clubs
- * (src/domain/tournaments/event-clubs.ts: automatic club names and slugs), so both sides cut a TourneyMachine team name the same way.
+ * (src/ingest/sources/tourneymachine/feed-event.ts: division and team slugs) and the read API (src/store/tournaments/live-event-files.ts:
+ * automatic club names and slugs), so both sides cut a TourneyMachine team name the same way.
  *
  * Pure, with no imports.
  */

@@ -7,8 +7,8 @@
  *              league's TeamSideline claim as read; for a contest or an editor's listing carried for a feed the run
  *              did not read, that game with every other source's stored claim folded in (resolveCarriedClaims)
  *   official   the official step's stamps and notes             (src/ingest/official/match.ts applyOfficialDecision)
- *   sblive     si.com's fill, then its disagreement             (src/ingest/crosscheck/backfill.ts, crosscheck.ts)
- *   vnn        the school calendars' venue and start time       (src/ingest/sources/vnn-ics.ts applyVnnStageDecision)
+ *   sblive     si.com's fill, then its disagreement             (src/ingest/crosscheck/backfill.ts, sblive-crosscheck.ts)
+ *   vnn        the school calendars' venue and start time       (src/ingest/crosscheck/school-calendars.ts)
  *   sdsSheet   the bracket sheet's score or time                (src/ingest/crosscheck/sds-sheet-results.ts)
  *   classify   classifyGames with the run's degraded divisions, then settleLevelFinal
  *   guards     a frozen league's game as last published          (FixtureDecisions.frozen)
@@ -16,37 +16,29 @@
  *
  * A fixture that first appears at a later stage (an si.com rule-2 game, a sheet game, a frozen league's passthrough,
  * an editor listing) starts from the game it enters with and is folded from that stage on. `resolveView` over the
- * view's order is what the run publishes after each stage (src/ingest/pipeline/run.ts). Pure.
+ * view's order is what the run publishes after each stage (src/ingest/pipeline/stages.ts). Pure.
  */
 
-import { classifyGames } from '../../domain/games/classify';
-import { applyBackfillDecision } from '../crosscheck/backfill';
-import { applyReconcile } from '../crosscheck/sblive-crosscheck';
-import { applyOfficialDecision } from '../official/match';
+import { SDS_BRACKET_SHEET_URL } from '../../catalog/leagues/config/sections';
 import { applyDateCorrection } from '../../domain/corrections/date-correction';
-import { settleLevelFinal } from '../../domain/postseason/tied-final';
-import { applySdsSheetDecision } from '../crosscheck/sds-sheet-results';
 import { applyHostCorrection } from '../../domain/corrections/host-correction';
-import { addedGame, finalizeResult } from '../../domain/results/result';
+import { classifyGames } from '../../domain/games/classify';
 import { isOfficialContestId, officialContestId } from '../../domain/games/game-id';
-import { applyVnnStageDecision } from '../sources/vnn-ics';
+import { settleLevelFinal } from '../../domain/postseason/tied-final';
+import { finalizeResult } from '../../domain/results/result';
+import { addedGame } from '../../domain/results/added-games';
 import type { Game } from '../../model/game';
+import { applyBackfillDecision } from '../crosscheck/backfill/apply';
+import { applyReconcile } from '../crosscheck/sblive-crosscheck';
+import { applyVnnCarry, applyVnnStageDecision } from '../crosscheck/school-calendars';
+import { applySdsSheetDecision } from '../crosscheck/sds-sheet-results';
+import { applyOfficialDecision } from '../official/match';
+import type { SdsSheetResult } from '../sources/sds-bracket-sheet';
 import type { EditorView } from './editor';
 import type { ClaimStore } from './store';
-import { SDS_BRACKET_SHEET_URL } from '../../catalog/leagues/config/sections';
-import type { SdsSheetResult } from '../sources/sds-bracket-sheet';
-import { applyVnnCarry } from '../sources/vnn-ics';
-import {
-  STAGES,
-  type Fixture,
-  type FixtureDecisions,
-  type FixtureId,
-  type MaxprepsClaim,
-  type RunFacts,
-  type Stage,
-} from './types';
+import { STAGES, type Fixture, type FixtureDecisions, type FixtureId, type MaxprepsClaim, type RunFacts, type Stage } from './types';
 
-/** The game a MaxPreps claim holds, on the editor's day and at the editor's host (src/ingest/sources/maxpreps-games.ts normalizeGames' order). */
+/** The game a MaxPreps claim holds, on the editor's day and at the editor's host (src/ingest/sources/maxpreps/games.ts normalizeGames' order). */
 export function resolveMaxprepsClaim(claim: MaxprepsClaim, editor: Pick<EditorView, 'dates' | 'hosts'>): Game {
   return applyHostCorrection(applyDateCorrection(claim.game as Game, editor.dates[claim.ref]), editor.hosts);
 }

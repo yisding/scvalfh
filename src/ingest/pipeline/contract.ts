@@ -1,9 +1,14 @@
 /**
- * The pipeline contract (SPEC §7.2): resource keys, transports, run arguments, the run context
- * and the step signatures every pipeline module codes against. Types plus `resourcePath` and three
- * error classes; no I/O.
+ * The pipeline contract: resource keys and their corpus paths (`resourcePath`), transports, run arguments, the run
+ * context, the step signatures every pipeline module codes against, and three error classes. No I/O.
  */
 
+import type { Game, OfficialFixture } from '../../model/game';
+import type { CcsDivisionName, ContestId, DivisionId, LeagueId, TeamSlug } from '../../model/ids';
+import type { CcsCalendarEvent, TournamentBracket } from '../../model/postseason';
+import type { DroppedContest, LeagueRunState, SbliveCrossCheck, SourceStatus } from '../../model/run-report';
+import type { SeasonWindow } from '../../model/season';
+import type { Snapshot } from '../../model/snapshot';
 import type { EditorView } from '../claims/editor';
 import type { SbliveStageDecisions } from '../claims/sources/sblive-claims';
 import type { ClaimStore } from '../claims/store';
@@ -11,13 +16,7 @@ import type { ClaimsFile, StageTrace } from '../claims/types';
 import type { OfficialDecision } from '../official/match';
 import type { CifssSectionKey } from '../sources/cifss';
 import type { RawResponse } from '../sources/http';
-import type { SbliveGame } from '../sources/sblive';
-import type { CcsCalendarEvent, TournamentBracket } from '../../model/postseason';
-import type { CcsDivisionName, ContestId, DivisionId, LeagueId, TeamSlug } from '../../model/ids';
-import type { DroppedContest, LeagueRunState, SbliveCrossCheck, SourceStatus } from '../../model/run-report';
-import type { Game, OfficialFixture } from '../../model/game';
-import type { SeasonWindow } from '../../model/season';
-import type { Snapshot } from '../../model/snapshot';
+import type { SbliveGame } from '../sources/sblive/games';
 
 /** One upstream resource. `resourcePath(key)` is its manifest key and its corpus file stem. */
 export type ResourceKey =
@@ -154,7 +153,7 @@ export interface RunLog {
   warn(line: string, scope?: SourceStatus['scope']): void;
 }
 
-/** What steps may read and record. The pipeline core implements it in src/ingest/pipeline/ledger.ts (PipelineContext). */
+/** What steps may read and record. ./context.ts implements it (PipelineContext). */
 export interface RunContext extends RunLog {
   /**
    * The run's claim store (src/ingest/claims/store.ts). Absent in a context built by hand (a test's), where the official and

@@ -1,13 +1,23 @@
 /**
- * The San Diego Section's 2026 brackets, drawn from the Section's PUBLISHED bracket and joined to the
- * results MaxPreps posts (plan final-07, 2026-10-29).
+ * The San Diego Section's brackets, drawn from the Section's PUBLISHED bracket and joined to the results MaxPreps
+ * posts. The placed teams and the round dates come from data/field-hockey/sds-brackets-2026.json, entered by hand from
+ * the Section's sheet (./sds-brackets-schema.ts says why, and what it guards). The site projects nothing: until the
+ * file is filled no San Diego bracket is drawn (DESIGN §24.8).
  *
- * Where the brackets come from: data/field-hockey/sds-brackets-2026.json, which the owner transcribes from the Section's
- * bracket sheet once it is linked after the Sat Oct 31 seeding meeting (src/domain/postseason/sds-brackets-schema.ts says
- * why it is a hand-entered file and what it guards). The site still projects nothing: until the file is
- * filled, getSdsBrackets() is null and no San Diego bracket is drawn (DESIGN §24.8; the reversal covers the
- * Section's published bracket only).
- *
+ * The block below the imports has the template, the games and how a game joins its card. The only words this module
+ * writes are a not-yet-known place ("Winner of 8 v 9", "Winner of the play-in"). Places print as bare numerals; the
+ * word "seed" is banned on San Diego surfaces (scripts/checks/lib/copy-rules.ts SEED_CLAIM), and no champion is named
+ * here (DESIGN §24.5). Rendering is src/site/shared/brackets/'s.
+ */
+
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import { shiftDateKey } from '../../core/dates';
+import type { Game } from '../../model/game';
+import type { TeamSlug } from '../../model/ids';
+import { winnerOf } from './game-winner';
+import type { SdsBracketsDivision, SdsBracketsFile, SdsDivisionId } from './sds-brackets-schema';
+
+/*
  * The template: the file gives the placed teams and the round dates; the pairings are the Section's
  * fixed template, which the 2025 sheet confirms (data/field-hockey/history-brackets-2025-26.json):
  *   - 12 teams: first round 8 v 9, 5 v 12, 6 v 11, 7 v 10; quarterfinals 1 v (8/9), 4 v (5/12),
@@ -18,7 +28,8 @@
  * A team that skips a round reaches its next card from the template, never from a MaxPreps row.
  *
  * The games: MaxPreps' rows, and since 2026-11-06 the games MaxPreps lacks or has no score for, from the Section's
- * own bracket sheet (src/ingest/crosscheck/sds-sheet-results.ts, in the pipeline), which are ordinary snapshot games here.
+ * own bracket sheet (src/ingest/crosscheck/sds-sheet-results.ts, in the pipeline), which are ordinary snapshot games
+ * here.
  *
  * The join: a card takes the `section-playoffs`-tagged game between the two teams that can stand in its
  * places, dated from the day before its round to the day before the next round (the Section moves single
@@ -28,19 +39,7 @@
  * Bonita Vista v Westview is not), the later game says who came through, and the earlier card shows that
  * team advancing with no score. A level final marked W and L is the Section's shootout convention
  * (src/model/game.ts Decider 'SO'), so the side marked W wins it.
- *
- * Copy: the only words this module writes are a not-yet-known place ("Winner of 8 v 9", "Winner of the
- * play-in"). Places print as bare numerals; the word "seed" is banned on San Diego surfaces
- * (scripts/checks/lib/copy-rules.ts SEED_CLAIM), and no champion is named here (DESIGN §24.5). Rendering is
- * final-08's (components/playoffs/), not this module's.
  */
-
-import { getTeamBySlug } from '../../catalog/teams/teams';
-import { shiftDateKey } from '../../core/dates';
-import type { Game } from '../../model/game';
-import type { TeamSlug } from '../../model/ids';
-import { winnerOf } from './game-winner';
-import type { SdsBracketsDivision, SdsBracketsFile, SdsDivisionId } from './sds-brackets-schema';
 
 /** One place on a card: a placed team with the Section's number, or a place still to be decided. */
 export type LiveBracketSlot = { seed: number; slug: TeamSlug } | { tbd: true; text: string };

@@ -113,7 +113,7 @@ beforeAll(async () => {
   // A copy of the corpus in which one scheduled EAL league game is tagged a Super Regional game:
   // no league game is that late in the capture, so the row is given MaxPreps' playoff type (4) and the
   // tag the pipeline writes for it. The tag has to be the config's own: a snapshot whose tags differ
-  // from the current config is reclassified on load (src/domain/snapshot/snapshot-migrate.ts needsReclassification).
+  // from the current config is reclassified on load (src/domain/snapshot/migrations/reclassify.ts needsReclassification).
   const snap = JSON.parse(readFileSync(path0, 'utf8')) as Snapshot;
   const target = snap.games.find(
     (g) => g.status === 'scheduled' && g.countsFor !== null && g.home.slug === 'chico' && g.away.slug === 'lassen',
@@ -224,7 +224,7 @@ describe('an EAL team page (/teams/davis)', () => {
 describe('the 9/28 Chico-Davis game page (decider SO, no stored tally)', () => {
   it('names Chico first, tags it (SO), and says MaxPreps marks Chico the winner and the tally is not shown', async () => {
     const game = gameOn(eal, 'chico', 'davis', '2026-09-28');
-    expect(game.decider, 'src/ingest/sources/maxpreps-games.ts decider').toBe('SO');
+    expect(game.decider, 'src/ingest/sources/maxpreps/games.ts decider').toBe('SO');
     expect(game.shootout, 'the fixture ledger’s result (src/domain/corrections/): the tally on MaxPreps’ game page').toEqual({ home: 2, away: 1 });
     const model = eal.gm.buildGameViewOf(game.contestId)!;
     const title = eal.gm.gameTitle(model);

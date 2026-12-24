@@ -14,7 +14,7 @@ import { cifssEvidenceFrom, recordCifssClaims } from '../../../src/ingest/claims
 import { storedVnnPublished, vnnPublishedFrom, writeBackVnnClaims } from '../../../src/ingest/claims/sources/vnn-claims';
 import { ClaimStore } from '../../../src/ingest/claims/store';
 import { TransportError, resourcePath, type ResourceKey, type Transport } from '../../../src/ingest/pipeline/contract';
-import { PipelineContext, SILENT_SINK } from '../../../src/ingest/pipeline/ledger';
+import { PipelineContext, SILENT_SINK } from '../../../src/ingest/pipeline/context';
 import type { CifssCrossCheck } from '../../../src/model/run-report';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';

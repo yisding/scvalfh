@@ -33,8 +33,9 @@ const capture = (name: string) => JSON.parse(readFileSync(path.join(FIXTURES, na
 type Modules = {
   current: typeof import('../../../src/catalog/sports/current');
   schema: typeof import('../../../src/domain/players/player-stats-schema');
-  source: typeof import('../../../src/ingest/sources/maxpreps-player-stats');
-  gameStats: typeof import('../../../src/ingest/sources/maxpreps-game-stats');
+  source: typeof import('../../../src/ingest/sources/maxpreps/player-stats');
+  columns: typeof import('../../../src/ingest/sources/maxpreps/player-stats-columns');
+  gameStats: typeof import('../../../src/ingest/sources/maxpreps/game-stats');
   notes: typeof import('../../../src/domain/players/note-stats');
   teamView: typeof import('../../../src/site/features/teams/player-stats-view');
   gameView: typeof import('../../../src/site/features/game/game-stats-view');
@@ -60,8 +61,9 @@ beforeAll(async () => {
   m = {
     current: await import('../../../src/catalog/sports/current'),
     schema: await import('../../../src/domain/players/player-stats-schema'),
-    source: await import('../../../src/ingest/sources/maxpreps-player-stats'),
-    gameStats: await import('../../../src/ingest/sources/maxpreps-game-stats'),
+    source: await import('../../../src/ingest/sources/maxpreps/player-stats'),
+    columns: await import('../../../src/ingest/sources/maxpreps/player-stats-columns'),
+    gameStats: await import('../../../src/ingest/sources/maxpreps/game-stats'),
     notes: await import('../../../src/domain/players/note-stats'),
     teamView: await import('../../../src/site/features/teams/player-stats-view'),
     gameView: await import('../../../src/site/features/game/game-stats-view'),
@@ -110,10 +112,10 @@ describe('the basketball stat model', () => {
 
   it('maps every kept MaxPreps column to a key of the line', () => {
     const keys = new Set<string>(m.schema.FIELD_STAT_KEYS);
-    for (const map of [m.source.BASKETBALL_SHOOTING_COLUMNS, m.source.BASKETBALL_TOTALS_COLUMNS]) {
+    for (const map of [m.columns.BASKETBALL_SHOOTING_COLUMNS, m.columns.BASKETBALL_TOTALS_COLUMNS]) {
       for (const key of Object.values(map)) expect(keys.has(key), key).toBe(true);
     }
-    const mapped = new Set<string>([...Object.values(m.source.BASKETBALL_SHOOTING_COLUMNS), ...Object.values(m.source.BASKETBALL_TOTALS_COLUMNS)]);
+    const mapped = new Set<string>([...Object.values(m.columns.BASKETBALL_SHOOTING_COLUMNS), ...Object.values(m.columns.BASKETBALL_TOTALS_COLUMNS)]);
     expect([...keys].filter((k) => !mapped.has(k))).toEqual([]);
   });
 

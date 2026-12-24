@@ -32,7 +32,7 @@ type Modules = {
   scvalFixtures: typeof import('../../../src/ingest/official/transcribe/scval-volleyball');
   bvalFixtures: typeof import('../../../src/ingest/official/transcribe/bval-winter') & typeof import('../../../src/ingest/official/bval-winter-text');
   statsSchema: typeof import('../../../src/domain/players/player-stats-schema');
-  statsSource: typeof import('../../../src/ingest/sources/maxpreps-player-stats');
+  statsSource: typeof import('../../../src/ingest/sources/maxpreps/player-stats');
   statsView: typeof import('../../../src/site/features/teams/player-stats-view');
   history: typeof import('../../../src/store/history/history');
   order: typeof import('../../../src/domain/standings/order');
@@ -58,7 +58,7 @@ beforeAll(async () => {
     scvalFixtures: await import('../../../src/ingest/official/transcribe/scval-volleyball'),
     bvalFixtures: { ...(await import('../../../src/ingest/official/transcribe/bval-winter')), ...(await import('../../../src/ingest/official/bval-winter-text')) },
     statsSchema: await import('../../../src/domain/players/player-stats-schema'),
-    statsSource: await import('../../../src/ingest/sources/maxpreps-player-stats'),
+    statsSource: await import('../../../src/ingest/sources/maxpreps/player-stats'),
     statsView: await import('../../../src/site/features/teams/player-stats-view'),
     history: await import('../../../src/store/history/history'),
     order: await import('../../../src/domain/standings/order'),

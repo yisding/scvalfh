@@ -7,7 +7,7 @@
  *
  * A division the run does not read (a grid that failed or parsed empty, `--no-official`, a bundled file that failed
  * validation) is carried from these claims: each of its games with no stamp of its own gets the stamp its contest
- * last showed, and its unmatched rows come back, exactly as src/ingest/sources/scval-pdf.ts carryOfficialForward carried
+ * last showed, and its unmatched rows come back, exactly as src/ingest/official/carry.ts carryOfficialForward carried
  * them from the previous snapshot.
  *
  * The stage's decisions (a stamp and its notes, or the classification note) are the official step's: the real step
@@ -20,12 +20,12 @@
 
 import { isDeepStrictEqual } from 'node:util';
 
-import { applyOfficialDecision, type OfficialDecision } from '../../official/match';
-import { carryOfficialForward, type CarryOfficialResult } from '../../sources/scval-pdf';
 import { stableStringify } from '../../../core/stable-json';
-import type { ContestId, DivisionId } from '../../../model/ids';
 import type { Game, OfficialFixture, OfficialStamp } from '../../../model/game';
+import type { ContestId, DivisionId } from '../../../model/ids';
 import type { Snapshot } from '../../../model/snapshot';
+import { carryOfficialForward, type CarryOfficialResult } from '../../official/carry';
+import { applyOfficialDecision, type OfficialDecision } from '../../official/match';
 import { baseFixtureId, fixtureSideKey } from '../identity';
 import { publishedFixture } from '../published';
 import type { ClaimStore } from '../store';

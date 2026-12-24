@@ -21,7 +21,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   const { claimsPathOf, writeClaimsFile } = await import('../../src/ingest/claims/file');
   const { claimsFromSnapshot } = await import('../../src/ingest/claims/from-snapshot');
   const { ClaimStore } = await import('../../src/ingest/claims/store');
-  const { readPrevious } = await import('../../src/ingest/pipeline/run');
+  const { readPrevious } = await import('../../src/ingest/pipeline/run-files');
 
   let snapshotFile = path.join(process.cwd(), DATA_DIR, 'snapshot.json');
   for (let i = 0; i < argv.length; i += 1) {

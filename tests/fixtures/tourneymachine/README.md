@@ -1,7 +1,7 @@
 # TourneyMachine captures (2026 National Hockey Festival, 2026-11-26)
 
 Three reads of TourneyMachine's whole-tournament feed on the festival's first morning, the input of
-`tests/ingest/sources/tourneymachine.test.ts` (DATA-SOURCES §1.16):
+`tests/ingest/sources/tourneymachine/feed-event.test.ts` (DATA-SOURCES §1.16):
 
 - `tournament-results-2026-11-26T1511Z.json`, `…T1518Z.json`, `…T1535Z.json`:
   `TournamentResults.aspx?IDTournament=h20260601141424398b290c0851f3e4c&nofile=true` at 15:11, 15:18 and

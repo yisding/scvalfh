@@ -1,16 +1,15 @@
 /**
- * A contest played at the other school than MaxPreps lists as host, or at neither (a tournament game at a third
- * school's field, its fixture citing a neutral site): its fixture in the ledger names the school
- * that hosted and cites a source for it (src/domain/corrections/ledger.ts LEDGER_VIEW.hosts). The game with its two sides
- * swapped, so the school that hosted is `home` everywhere the site reads a host (the game page's "at", the
- * address, the bracket, the home edge in the ratings). MaxPreps' host and the fixture's citation are kept in
- * `provenance.hostCorrection`, which the game page prints. A neutral site keeps MaxPreps' sides and sets `site`, so
- * the game reads "vs", has no host's address, and counts in neither side's home or away record.
+ * The corrections ledger's host on a game (./ledger.ts LEDGER_VIEW.hosts): a contest played at the other school than
+ * MaxPreps lists, or at neither (a tournament game at a third school's field). The two sides are swapped, so the school
+ * that hosted is `home` everywhere the site reads a host: the "at" on the game page, the address, the bracket, the home
+ * edge in the ratings. A neutral site keeps MaxPreps' sides and sets `site`: the game reads "vs", has no host's
+ * address, and counts in neither side's home or away record. MaxPreps' host and the citation are kept in
+ * `provenance.hostCorrection`, which the game page prints.
  *
- * Applied twice, to the same effect: by the pipeline's normalize step (src/ingest/sources/maxpreps-games.ts), before anything
- * reads the game, and by the snapshot loader to a stored file (src/domain/snapshot/snapshot-migrate.ts), so an edit to
- * the ledger reaches the committed data without a refetch. A game whose home is already the override's school is returned
- * as it is, so a second pass changes nothing. Pure.
+ * Applied twice, to the same effect: when the pipeline resolves a MaxPreps contest
+ * (src/ingest/sources/maxpreps/games.ts, src/ingest/claims/resolve.ts), before anything reads the game, and when a
+ * stored file is loaded (../snapshot/migrations/recorded-results.ts), so an edit to the ledger reaches the committed
+ * data without a refetch. A second pass changes nothing. Pure.
  */
 
 import { LEDGER_VIEW, type HostCorrections } from './ledger';

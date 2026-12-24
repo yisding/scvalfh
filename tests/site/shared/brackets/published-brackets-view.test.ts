@@ -31,7 +31,7 @@ let drawn: TournamentBracketsView;
 beforeAll(async () => {
   vi.stubEnv('SCVAL_SPORT', 'volleyball');
   vi.resetModules();
-  const { parseTournamentBrackets } = await import('../../../../src/ingest/sources/maxpreps-tournament');
+  const { parseTournamentBrackets } = await import('../../../../src/ingest/sources/maxpreps/tournament');
   view = await import('../../../../src/site/shared/brackets/published-brackets-view');
   const read = (rel: string) => readFileSync(path.join(CORPUS, rel), 'utf8');
   brackets = [

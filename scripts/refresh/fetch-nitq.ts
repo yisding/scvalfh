@@ -14,10 +14,19 @@
  *   pnpm fetch-nitq --fetched-at <iso> stamp what is read with this time (tests)
  *   pnpm fetch-nitq --out <path> --official-out <path>   write somewhere else
  *
- * A site's tournament is looked up in TourneyMachine's search until one is found: USA Field Hockey's, on the site's first day
- * and in its town. From then on it is read as fetch-festival reads a pages event, the version stamp first. A site that cannot be
- * read keeps its committed entry and makes the run exit 1 after the others are written. A file is written only when something
- * but `fetchedAt` changed. Node's fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
+ * A site's TourneyMachine tournament is the committed file's once read. Until then the run looks it up in
+ * TourneyMachine's search (one request: `Tournaments/Search?query=NITQ`), as the tournament whose customer is USA
+ * Field Hockey, whose first day is the site's and whose town is the site's (DATA-SOURCES §1.16d). A site not posted
+ * yet is skipped and said so. For each site with a tournament, the run is scripts/refresh/fetch-festival.ts's for a pages
+ * event: the ~30-byte version stamp first, and only when it moved (or with --force) the tournament page and one page
+ * per division, normalized by src/ingest/sources/tourneymachine/pages-event.ts. The venue is the host table's when it names one,
+ * else the tournament title's ("2026 Ithaca College NITQ" → Ithaca College, in the site's town).
+ *
+ * A site that cannot be read or normalized keeps its committed entry and makes the run exit 1, after the others are
+ * written: one qualifier's bad page must not stop a weekend's other sites. Each file is written only when its
+ * content (everything but `fetchedAt`) changed, so a quiet run leaves nothing to commit.
+ *
+ * Field hockey's alone. Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -25,19 +34,29 @@ import path from 'node:path';
 
 import { parseFetchedAtFlag } from '../../src/ingest/pipeline/cli-flags';
 import { FESTIVAL_EVENTS } from '../../src/domain/tournaments/live-events';
-import { festivalContentKey, type FestivalFile } from '../../src/domain/tournaments/event-file-schema';
-import { NITQ_SEASON, nitqSite, nitqSiteActive, nitqVenueFromTitle, type NitqSite } from '../../src/domain/tournaments/nitq-season';
-import { NitqOfficialFileSchema, NitqSeasonFileSchema, type NitqOfficialFile, type NitqSeasonFile } from '../../src/domain/tournaments/nitq-schema';
+import { festivalContentKey } from '../../src/domain/tournaments/event-file-schema';
+import type { FestivalFile } from '../../src/domain/tournaments/event-file-schema';
+import { NITQ_SEASON, nitqSite, nitqSiteActive, nitqVenueFromTitle } from '../../src/domain/tournaments/nitq-season';
+import type { NitqSite } from '../../src/domain/tournaments/nitq-season';
+import { NitqOfficialFileSchema, NitqSeasonFileSchema } from '../../src/domain/tournaments/nitq-schema';
+import type { NitqOfficialFile, NitqSeasonFile } from '../../src/domain/tournaments/nitq-schema';
 import { contentKey } from '../../src/core/stable-json';
 import { HttpClient } from '../../src/ingest/sources/http';
 import { IS_FIELD_HOCKEY, SPORT_ID } from '../../src/catalog/sports/current';
-import { festivalCounts, lastUpdatedUrl, parseLastUpdated } from '../../src/ingest/sources/tourneymachine';
-import { parseTmTournamentPage, tmDivisionPageUrl, tmTournamentPageUrl } from '../../src/ingest/sources/tourneymachine-html';
-import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine-pages';
 import { parseNitQualified } from '../../src/ingest/sources/usafh-nit-qualified';
 import { runCliIfMain } from '../lib/cli';
-import { asPath, readFlags, type FlagTable } from '../lib/flags';
+import { asPath, readFlags } from '../lib/flags';
+import type { FlagTable } from '../lib/flags';
 import { validateAssembled, writeIfChanged } from '../../src/ingest/team-files/team-file';
+import { festivalCounts } from '../../src/ingest/sources/tourneymachine/feed-event';
+import {
+  lastUpdatedUrl,
+  tmDivisionPageUrl,
+  tmTournamentPageUrl,
+} from '../../src/ingest/sources/tourneymachine/requests';
+import { parseLastUpdated } from '../../src/ingest/sources/tourneymachine/feed-version';
+import { parseTmTournamentPage } from '../../src/ingest/sources/tourneymachine/pages';
+import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine/pages-event';
 
 const USAGE =
   'Usage: pnpm fetch-nitq [--site <slug>]… [--all] [--official] [--force] [--dry-run] [--today <YYYY-MM-DD>] [--fetched-at <iso>] [--out <path>] [--official-out <path>]';

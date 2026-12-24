@@ -31,8 +31,8 @@ import { LEAGUES, getDivision, getLeague, getSection } from '../../../src/catalo
 import { readManifest } from '../../../src/ingest/pipeline/corpus';
 import { NO_MAXPREPS_TABLE_REASON } from '../../../src/ingest/pipeline/steps/league-meta-step';
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
-import { ScheduleResponseSchema, type ScheduleRow } from '../../../src/ingest/sources/maxpreps';
-import { parseScoresPage, parseTeamGamesPage } from '../../../src/ingest/sources/sblive';
+import { ScheduleResponseSchema, type ScheduleRow } from '../../../src/ingest/sources/maxpreps/payload';
+import { parseScoresPage, parseTeamGamesPage } from '../../../src/ingest/sources/sblive/games';
 import { divisionGames } from '../../../src/domain/standings/engine';
 import { TEAMS, getTeamBySlug, teamsInDivision, teamsInLeague } from '../../../src/catalog/teams/teams';
 import type { Game } from '../../../src/model/game';
@@ -138,7 +138,7 @@ describe('the SoCal corpus run', () => {
     ]);
     for (const h of snapshot.leagueHealth) {
       if ((NORCAL as readonly string[]).includes(h.leagueId) || h.leagueId === 'independents') {
-        expect(h.reasons, `src/ingest/pipeline/ledger.ts: ${h.leagueId}`).toEqual([notFetchedReason(h.leagueId)]);
+        expect(h.reasons, `src/ingest/pipeline/run-ledger.ts: ${h.leagueId}`).toEqual([notFetchedReason(h.leagueId)]);
         continue;
       }
       const n = teamsInLeague(h.leagueId).length;
@@ -262,7 +262,7 @@ describe('the membership classification (the San Diego divisions)', () => {
     const eastern = new Set(teamsInDivision('city-eastern').map((t) => t.slug));
     const games = snapshot.games.filter((g) => g.home.slug === ph.slug || g.away.slug === ph.slug);
     const divisionGamesOfPh = games.filter((g) => eastern.has(g.home.slug!) && eastern.has(g.away.slug!));
-    expect(divisionGamesOfPh, 'src/ingest/sources/maxpreps-games.ts').toHaveLength(10);
+    expect(divisionGamesOfPh, 'src/ingest/sources/maxpreps/games.ts').toHaveLength(10);
     for (const g of divisionGamesOfPh) {
       expect(g.isLeague, `MaxPreps' flag: ${g.contestId}`).toBe(false);
       expect(g.countsFor, `src/domain/games/classify.ts: ${g.contestId}`).toBe('city-eastern');
@@ -283,7 +283,7 @@ describe('the membership classification (the San Diego divisions)', () => {
         [g.home.slug, g.away.slug].some((s) => getTeamBySlug(s ?? '')?.division === 'city-eastern'),
     );
     const flagged = mb.filter((g) => g.isLeague);
-    expect(flagged, 'src/ingest/sources/maxpreps-games.ts: Mission Bay’s league-flagged City Eastern games').toHaveLength(5);
+    expect(flagged, 'src/ingest/sources/maxpreps/games.ts: Mission Bay’s league-flagged City Eastern games').toHaveLength(5);
     for (const g of flagged) {
       expect(g.countsFor, `src/domain/games/classify.ts: ${g.contestId}`).toBeNull();
       expect(g.provenance.classificationNote, `src/domain/games/classify.ts crossDivisionNote: ${g.contestId}`).toBe(note);
@@ -313,19 +313,19 @@ describe('the section shootout and level games', () => {
     // one-goal win read as a shootout, the fixture ledger's result) is a different record.
     const games = levelWithResult().filter((g) => !g.provenance.resultCorrection?.maxpreps || g.provenance.resultCorrection.maxpreps.home === g.provenance.resultCorrection.maxpreps.away);
     // The eight in the design inventory (Clairemont–Eastlake 9/1 … Westview–San Pasqual 10/2).
-    expect(games.map((g) => g.contestId.slice(0, 8)).sort(), 'src/ingest/sources/maxpreps-games.ts').toEqual(
+    expect(games.map((g) => g.contestId.slice(0, 8)).sort(), 'src/ingest/sources/maxpreps/games.ts').toEqual(
       ['f99ce5ed', '7551a71d', 'ce29e835', 'd8aad805', 'ae312fa8', 'e6488575', '829af66a', 'fb944ba7'].sort(),
     );
     for (const g of games) {
-      expect(g.decider, `src/ingest/sources/maxpreps-games.ts: ${g.contestId}`).toBe('SO');
+      expect(g.decider, `src/ingest/sources/maxpreps/games.ts: ${g.contestId}`).toBe('SO');
       // MaxPreps stores no tally. One is recorded only where a second source's score is the level score with the
-      // tally added (src/domain/results/result.ts unfoldShootout), and then the game says which source.
+      // tally added (src/domain/results/shootout-tally.ts unfoldShootout), and then the game says which source.
       expect(g.shootout === null, `src/domain/results/result.ts: a tally needs its source: ${g.contestId}`).toBe(
         g.provenance.shootoutSource === undefined && g.provenance.resultCorrection === undefined,
       );
       expect(g.result, `src/domain/results/result.ts: ${g.contestId}`).toMatchObject({ winner: g.home.result === 'W' ? 'home' : 'away' });
       expect(['shootout', 'unstated'], `src/domain/results/result.ts: ${g.contestId}`).toContain(g.result?.ending);
-      expect(g.provenance.resultConflict, `src/ingest/sources/maxpreps-games.ts: ${g.contestId}`).toBeUndefined();
+      expect(g.provenance.resultConflict, `src/ingest/sources/maxpreps/games.ts: ${g.contestId}`).toBeUndefined();
       const winner = g.home.result === 'W' ? 'home' : 'away';
       expect(sideOutcome(g, winner), `src/domain/games/score.ts sideOutcome: ${g.contestId}`).toBe('W');
       expect(sideOutcome(g, winner === 'home' ? 'away' : 'home'), `src/domain/games/score.ts sideOutcome: ${g.contestId}`).toBe('L');
@@ -346,7 +346,7 @@ describe('the section shootout and level games', () => {
       (g) => g.status === 'final' && sunset.has(g.home.slug ?? '') && sunset.has(g.away.slug ?? '') && g.home.score === g.away.score,
     );
     expect(level.length, 'the corpus: Sunset games that ended level').toBeGreaterThan(0);
-    for (const g of level) expect(g.decider, `src/ingest/sources/maxpreps-games.ts: ${g.contestId}`).not.toBe('SO');
+    for (const g of level) expect(g.decider, `src/ingest/sources/maxpreps/games.ts: ${g.contestId}`).not.toBe('SO');
   });
 });
 
@@ -390,7 +390,7 @@ describe('missing league results and the si.com sides', () => {
       const rows = key.startsWith('sblive/scores/') ? parseScoresPage(html) : parseTeamGamesPage(html);
       for (const row of rows) {
         for (const s of row.sides) {
-          if (s.slug) expect(getTeamBySlug(s.slug), `src/ingest/sources/sblive.ts: ${s.name}`).toBeDefined();
+          if (s.slug) expect(getTeamBySlug(s.slug), `src/ingest/sources/sblive/games.ts: ${s.name}`).toBeDefined();
           else unresolved.add(s.name);
         }
       }
@@ -398,7 +398,7 @@ describe('missing league results and the si.com sides', () => {
     // York (JV only) and the EAL's si.com placeholder: none of the si.com phantoms of the league buckets
     // (Westlake, Los Alamitos, Madison, Santana, Castle Park, Chula Vista, …) appears on a captured scoreboard or
     // team page. Glendora, Harvard-Westlake and Thousand Oaks resolve now: they are the registry's independents.
-    expect([...unresolved].sort(), 'src/ingest/sources/sblive.ts').toEqual(['Educational Outreach Academy', 'York'].sort());
+    expect([...unresolved].sort(), 'src/ingest/sources/sblive/games.ts').toEqual(['Educational Outreach Academy', 'York'].sort());
   });
 });
 

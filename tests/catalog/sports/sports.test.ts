@@ -13,7 +13,7 @@ import * as season from '../../../src/catalog/sports/current-season';
 import { CCS_ICAL_URL } from '../../../src/ingest/sources/ccs';
 import { CIFSS_SEASON_FROM, CIFSS_SPORT_ID } from '../../../src/ingest/sources/cifss';
 import { POLITE_USER_AGENT } from '../../../src/ingest/sources/http';
-import { SBLIVE_GAME_PATH_PREFIX } from '../../../src/ingest/sources/sblive';
+import { SBLIVE_GAME_PATH_PREFIX } from '../../../src/ingest/sources/sblive/games';
 import { VNN_SUMMARY_RE } from '../../../src/ingest/sources/vnn-ics';
 import { FIELD_HOCKEY, FIELD_HOCKEY_GIRLS_SEASON } from '../../../src/catalog/sports/field-hockey';
 import { GENDER_NAME, PROGRAM_WORDS, SPORT, SPORT_AUDIENCE, SPORT_SEASON, MAXPREPS_SPORT_SEASON } from '../../../src/catalog/sports/current';

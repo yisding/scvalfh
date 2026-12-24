@@ -9,8 +9,9 @@
  * picture for the other. The median is the lower one for an even count (the 8th of 16 teams), so "the median
  * team has played two" means more than half the league's teams have.
  *
- * Pure: it takes the games-played column (each team's counted LEAGUE games, `Standing.computed.gp`), so every
- * sport's build and any test applies the same rule. src/store/season/postseason.ts `isPlayoffPictureReady` reads it for a league.
+ * Pure: it takes the games-played column (each team's counted LEAGUE games, `Standing.computed.gp`), so every sport's
+ * build and any test applies the same rule. src/store/season/postseason.ts `isPlayoffPictureReady` reads it for a
+ * league.
  */
 
 /** The median team's league games before the picture opens, when some team has yet to play one. */

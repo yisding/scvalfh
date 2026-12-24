@@ -2,7 +2,7 @@
  * From a whole read of one NCVA event to its file (src/domain/club-season/ncva-event-schema.ts), and the decision whether to write it: the
  * pure half of scripts/refresh/fetch-ncva.ts, exercised offline by tests/scripts/fetch-ncva.test.ts on canned answers.
  *
- * - `assembleEventFile`: the read normalized (src/ingest/sources/tm2sign.ts `normalize`), cut to the kept age groups, the
+ * - `assembleEventFile`: the read normalized (src/ingest/sources/tm2sign/normalize.ts `normalize`), cut to the kept age groups, the
  *   team rows joined into teams (below), each team's club joined to its record through `clubSlugs`, the results of
  *   a round or an event whose public flag is off left out, and a report of what a person should look at.
  * - `rejoinClubs`: a committed file's club slugs rewritten from the current `clubSlugs`, nothing read.
@@ -26,19 +26,21 @@
  * Build-only (scripts/ is outside the build).
  */
 
-import { agesOfDivision, type NcvaEventInfo } from '../../domain/club-season/ncva-events';
 import {
-  NcvaEventFileSchema,
   codeSlug,
   isScored,
   ncvaContentKey,
+  NcvaEventFileSchema,
   rowSlug,
   type NcvaEventFile,
   type NcvaMatch,
   type NcvaStanding,
   type NcvaTeam,
 } from '../../domain/club-season/ncva-event-schema';
-import { eventUrl, normalize, teamClubSlots, type Tm2Team } from '../sources/tm2sign';
+import { agesOfDivision, type NcvaEventInfo } from '../../domain/club-season/ncva-events';
+import { normalize, teamClubSlots } from '../sources/tm2sign/normalize';
+import { eventUrl } from '../sources/tm2sign/requests';
+import type { Tm2Team } from '../sources/tm2sign/values';
 import type { NcvaWholeRead } from './ncva-read';
 
 /** What the fetch reports for a person (the run log): each shape a team's rows take that is not one row a team. */

@@ -28,10 +28,11 @@ import {
   seasonWindow,
   type PriorSeason,
 } from '../../src/domain/history/prior-season-schema';
-import { priorGamesFromFeeds } from '../../src/ingest/sources/maxpreps-prior-season';
+import { priorGamesFromFeeds } from '../../src/ingest/sources/maxpreps/prior-season';
 import { SEASON_YEAR, SPORT_SEASON_ID } from '../../src/catalog/sports/current-season';
 import { DATA_DIR, GENDER_NAME, SPORT, SPORT_AUDIENCE, SPORT_SEASON } from '../../src/catalog/sports/current';
-import { MaxPrepsClient, type ScheduleRow } from '../../src/ingest/sources/maxpreps';
+import { MaxPrepsClient } from '../../src/ingest/sources/maxpreps/requests';
+import { type ScheduleRow } from '../../src/ingest/sources/maxpreps/payload';
 import { TEAMS } from '../../src/catalog/teams/teams';
 import type { TeamSlug } from '../../src/model/ids';
 import { runCliIfMain } from '../lib/cli';

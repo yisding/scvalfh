@@ -1,8 +1,8 @@
 /**
- * src/ingest/official/match.ts and src/ingest/pipeline/steps/official-step.ts (SPEC §7.8).
+ * src/ingest/official/match.ts, on the corpora and on made fixtures.
  *
  *  - the two-phase matcher on the all-2026-10-02 corpus (43 raw schedules normalized with
- *    src/ingest/sources/maxpreps-games.ts, classified with src/domain/games/classify.ts): BVAL 60/60, PCAL 34/42 with the CAT/STE
+ *    src/ingest/sources/maxpreps/games.ts, classified with src/domain/games/classify.ts): BVAL 60/60, PCAL 34/42 with the CAT/STE
  *    and MON/CAR legs uncrossed and every moved leg 1-13 days, MCAL 72/72;
  *  - pass 3 assigns globally by smallest |Δdays|;
  *  - postseason and excludeContestTypes contests are never candidates (the published ct-2 reason);
@@ -11,19 +11,18 @@
  *    De Anza fixtures;
  *  - decideOfficialMatches (cross-game) and applyOfficialDecision (per game), the two halves matchOfficialFixtures
  *    composes: which contests are stamped and by which pass, the notes, and that decide changes no input game;
- *  - the MCAL officialChanges hash re-derived from the captured Schedir.htm equals config;
- *  - stepOfficial over the corpus: revision/changes checks, SCVAL carry, a failed bundle.
+ *  - the MCAL officialChanges hash re-derived from the captured Schedir.htm equals config.
  */
 
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { classifyGames, postseasonTag } from '../../../src/domain/games/classify';
 import { EXCLUSIONS } from '../../../src/domain/corrections/ledger';
 import { LEAGUES, getLeague } from '../../../src/catalog/leagues/leagues';
-import { applyExclusions, normalizeGames } from '../../../src/ingest/sources/maxpreps-games';
+import { normalizeGames } from '../../../src/ingest/sources/maxpreps/games';
+import { applyExclusions } from '../../../src/ingest/claims/exclusions';
 import {
   applyOfficialDecision,
   decideOfficialMatches,
@@ -35,36 +34,12 @@ import {
 import { loadBundledFixtures } from '../../../src/ingest/official/official-schema';
 import { officialDocumentOf } from '../../../src/catalog/leagues/official-documents';
 import { officialChangesCellText, officialChangesHash, sha256Hex } from '../../../src/ingest/official/validate';
-import {
-  FixtureMissing,
-  TransportError,
-  resourcePath,
-  type ResourceKey,
-  type RunContext,
-  type Transport,
-} from '../../../src/ingest/pipeline/contract';
-import { isExcludedFor, stepOfficial } from '../../../src/ingest/pipeline/steps/official-step';
-import { ScheduleResponseSchema } from '../../../src/ingest/sources/maxpreps';
-import { parseSchedulePdfText } from '../../../src/ingest/sources/scval-pdf';
+import { isExcludedFor } from '../../../src/ingest/pipeline/steps/official/match-league';
+import { ScheduleResponseSchema } from '../../../src/ingest/sources/maxpreps/payload';
+import { parseSchedulePdfText } from '../../../src/ingest/sources/scval/schedule-grid';
 import type { Game, OfficialFixture, OfficialStamp } from '../../../src/model/game';
 import type { LeagueId } from '../../../src/model/ids';
-import type { LeagueRunState, SourceStatus } from '../../../src/model/run-report';
-import type { Snapshot } from '../../../src/model/snapshot';
 import { REPO, allScheduleRows, corpusDir, game } from '../../support/helpers';
-import { testRunArgs } from '../../pipeline/support/run-args';
-
-/** Lets one test break a bundle at load (the step's validation-failure path). */
-const breakBundle = vi.hoisted(() => ({ league: null as string | null }));
-vi.mock('../../../src/ingest/official/official-schema', async (importOriginal) => {
-  const mod = await importOriginal<typeof import('../../../src/ingest/official/official-schema')>();
-  return {
-    ...mod,
-    loadBundledFixtures: (league: string, root?: string) => {
-      const fixtures = mod.loadBundledFixtures(league, root);
-      return breakBundle.league === league ? fixtures.slice(1) : fixtures;
-    },
-  };
-});
 
 const CORPUS = corpusDir('all-2026-10-02');
 const FETCHED_AT = '2026-10-02T15:00:00.000Z';
@@ -741,258 +716,5 @@ describe('MCAL officialChanges', () => {
       .toBe('Boys & Girls Field Hockey: none');
     expect(officialChangesHash('<td><i>Girls</i>&nbsp;Field Hockey: none</td>', 'Girls Field Hockey:'))
       .toBe(sha256Hex('Girls Field Hockey: none'));
-  });
-});
-
-// ---------------------------------------------------------------- stepOfficial
-
-interface Recorded {
-  ctx: RunContext;
-  sources: SourceStatus[];
-  degraded: Array<{ league: LeagueId; state: Exclude<LeagueRunState, 'fresh'>; reason: string; cause?: string }>;
-  warnings: string[];
-}
-
-function corpusTransport(overrides: Record<string, string | number | null> = {}): Transport {
-  const manifest = JSON.parse(readFileSync(path.join(CORPUS, 'manifest.json'), 'utf8')) as {
-    files: Record<string, string | number>;
-  };
-  return {
-    mode: 'fixture',
-    async get(key: ResourceKey) {
-      const p = resourcePath(key);
-      const entry = p in overrides ? overrides[p] : manifest.files[p];
-      if (entry === undefined || entry === null) throw new FixtureMissing(key);
-      if (typeof entry === 'number') throw new TransportError(`HTTP ${entry}`, `fixture:${p}`, entry);
-      if (p in overrides) return { url: `fixture:${p}`, httpStatus: 200, body: entry };
-      return { url: `fixture:${p}`, httpStatus: 200, body: readFileSync(path.join(CORPUS, entry), 'utf8') };
-    },
-  };
-}
-
-function makeCtx(opts: {
-  transport?: Transport;
-  previous?: Snapshot | null;
-  leagues?: LeagueId[];
-  official?: boolean;
-} = {}): Recorded {
-  const sources: SourceStatus[] = [];
-  const degraded: Recorded['degraded'] = [];
-  const warnings: string[] = [];
-  const args = testRunArgs({
-    fixtures: CORPUS, fetchedAt: FETCHED_AT, leagues: opts.leagues ?? null,
-    sblive: false, official: opts.official ?? true, ccs: false, vnn: false,
-  });
-  const ctx: RunContext = {
-    args,
-    fetchedAt: FETCHED_AT,
-    today: TODAY,
-    previous: opts.previous ?? null,
-    transport: opts.transport ?? corpusTransport(),
-    source: (row) => void sources.push(row),
-    degrade: (league, state, reason, cause) => void degraded.push({ league, state, reason, cause }),
-    drop: () => undefined,
-    leaguesInRun: () => opts.leagues ?? LEAGUES.map((l) => l.id),
-    log: () => undefined,
-    warn: (line) => void warnings.push(line),
-  };
-  return { ctx, sources, degraded, warnings };
-}
-
-describe('stepOfficial over the corpus', () => {
-  const games = corpusGames();
-  beforeEach(() => {
-    breakBundle.league = null;
-  });
-
-  it('matches every league, checks every revision, and degrades nothing', async () => {
-    const rec = makeCtx();
-    const res = await stepOfficial(rec.ctx, games);
-    expect(res.degradedDivisions.size).toBe(0);
-    expect(res.revisedUpstream.size).toBe(0);
-    expect(res.carriedDivisions.size).toBe(0);
-    expect(rec.degraded).toEqual([]);
-    expect(res.games).toHaveLength(games.length);
-    const stamped = (source: string) => res.games.filter((g) => g.official?.source === source).length;
-    expect(stamped('bval-docx')).toBe(60);
-    expect(stamped('pcal-pdf')).toBe(34);
-    expect(stamped('mcal-pdf')).toBe(72);
-    expect(stamped('scval-pdf')).toBeGreaterThan(0);
-    expect(res.unmatched.filter((f) => f.league === 'pcal')).toHaveLength(8);
-    expect(res.unmatched.filter((f) => f.league === 'bval' || f.league === 'mcal')).toEqual([]);
-
-    const rows = rec.sources.map((r) => [r.kind, r.scope?.division ?? r.scope?.league, r.status]);
-    expect(rows).toEqual([
-      ['official-schedule', 'de-anza', 'ok'],
-      ['official-schedule', 'el-camino', 'ok'],
-      ['standings-index', 'scval', 'skipped'],
-      ['official-schedule', 'mt-hamilton', 'ok'],
-      ['official-schedule', 'santa-teresa', 'ok'],
-      ['official-revision-check', 'mt-hamilton', 'ok'],
-      ['official-revision-check', 'santa-teresa', 'ok'],
-      ['official-schedule', 'pcal', 'ok'],
-      ['official-revision-check', 'pcal', 'ok'],
-      ['official-schedule', 'marin-county', 'ok'],
-      ['official-revision-check', 'marin-county', 'ok'],
-      ['official-revision-check', 'mcal', 'ok'],
-    ]);
-    // Only the SCVAL divisions are live PDFs; no bundled division is ever "missing".
-    expect(rec.sources.find((r) => r.kind === 'standings-index')?.error).toBe('not in corpus');
-  });
-
-  it('a revised BVAL document is read live and its fixtures used: no warning, no stale row, no league reason', async () => {
-    // The revision moves Leigh @ Gilroy (Sep 17) to a 4pm start.
-    const revised = readFileSync(path.join(REPO, 'tests', 'fixtures', 'official', 'bval-sched-A.txt'), 'utf8')
-      .replace(/^Leigh @ Gilroy$/m, 'Leigh @ Gilroy 4pm');
-    const rec = makeCtx({
-      transport: corpusTransport({ 'official/revision/mt-hamilton': `${'a'.repeat(64)}\n`, 'official/text/mt-hamilton': revised }),
-    });
-    const res = await stepOfficial(rec.ctx, games);
-    expect(res.revisedUpstream.size).toBe(0);
-    expect(rec.degraded).toEqual([]);
-    expect(rec.warnings.filter((w) => w.includes('mt-hamilton'))).toEqual([]);
-    expect(rec.sources.find((r) => r.kind === 'official-revision-check' && r.scope?.division === 'mt-hamilton')?.status).toBe('ok');
-    expect(rec.sources.find((r) => r.kind === 'official-schedule' && r.scope?.division === 'mt-hamilton')).toMatchObject({
-      status: 'ok', rowCount: 30, label: expect.stringContaining('live document'),
-    });
-    const moved = res.fixtures?.find((f) => f.id === 'mt-hamilton:2026-09-17:leigh@gilroy');
-    expect(moved?.time).toBe('16:00');
-    expect(res.fixtures?.filter((f) => f.division === 'mt-hamilton')).toHaveLength(30);
-    expect(res.games.filter((g) => g.official?.division === 'mt-hamilton')).toHaveLength(30);
-  });
-
-  it('a revised document that cannot be read: ONE warning, stale row, revisedUpstream, league reason — bundled fixtures still used', async () => {
-    const rec = makeCtx({ transport: corpusTransport({ 'official/revision/mt-hamilton': `${'a'.repeat(64)}\n` }) });
-    const res = await stepOfficial(rec.ctx, games);
-    expect([...res.revisedUpstream]).toEqual(['mt-hamilton']);
-    const reason = 'BVAL revised the Mt. Hamilton schedule after our copy (revised 9/20/26); official dates may be out of date.';
-    expect(rec.sources.find((r) => r.kind === 'official-revision-check' && r.scope?.division === 'mt-hamilton')).toMatchObject({
-      status: 'stale', error: reason, id: 'bval-docx',
-    });
-    expect(rec.degraded).toEqual([{ league: 'bval', state: 'partial', reason, cause: 'upstream revised' }]);
-    expect(rec.warnings.filter((w) => w.includes('mt-hamilton'))).toEqual([
-      `mt-hamilton: ${reason} (the new document could not be read: not in corpus)`,
-    ]);
-    expect(res.games.filter((g) => g.official?.division === 'mt-hamilton')).toHaveLength(30);
-  });
-
-  it('a revised BVAL document that does not parse keeps the bundled copy, with the parse error in its one warning', async () => {
-    const rec = makeCtx({
-      transport: corpusTransport({ 'official/revision/mt-hamilton': `${'a'.repeat(64)}\n`, 'official/text/mt-hamilton': 'not a schedule' }),
-    });
-    const res = await stepOfficial(rec.ctx, games);
-    expect([...res.revisedUpstream]).toEqual(['mt-hamilton']);
-    const mine = rec.warnings.filter((w) => w.includes('mt-hamilton'));
-    expect(mine).toHaveLength(1);
-    expect(mine[0]).toMatch(/the new document could not be read: no "GAME TIMES:" line/);
-    expect(res.fixtures?.filter((f) => f.division === 'mt-hamilton')).toHaveLength(30);
-  });
-
-  it('a revised PCAL document names no division (single-division league)', async () => {
-    const rec = makeCtx({ transport: corpusTransport({ 'official/revision/pcal': 'b'.repeat(64) }) });
-    await stepOfficial(rec.ctx, games);
-    expect(rec.degraded.map((d) => d.reason)).toEqual(['PCAL revised its schedule after our copy; official dates may be out of date.']);
-  });
-
-  it('an MCAL changes-page edit: stale row scoped to the league, marin-county revisedUpstream', async () => {
-    const rec = makeCtx({ transport: corpusTransport({ 'official/changes/mcal': 'c'.repeat(64) }) });
-    const res = await stepOfficial(rec.ctx, games);
-    const reason = 'MCAL posted a schedule change after our copy; official dates may be out of date.';
-    expect(rec.sources.find((r) => r.scope?.league === 'mcal' && r.scope.division === undefined)).toMatchObject({
-      kind: 'official-revision-check', status: 'stale', error: reason,
-    });
-    expect([...res.revisedUpstream]).toEqual(['marin-county']);
-    expect(rec.degraded).toEqual([{ league: 'mcal', state: 'partial', reason, cause: 'schedule changes posted' }]);
-    expect(res.games.filter((g) => g.official?.division === 'marin-county')).toHaveLength(72);
-  });
-
-  it('a failed revision fetch is an error row and nothing else', async () => {
-    const rec = makeCtx({ transport: corpusTransport({ 'official/revision/pcal': 503 }) });
-    const res = await stepOfficial(rec.ctx, games);
-    expect(rec.sources.find((r) => r.kind === 'official-revision-check' && r.scope?.division === 'pcal')).toMatchObject({
-      status: 'error', httpStatus: 503,
-    });
-    expect(res.revisedUpstream.size).toBe(0);
-    expect(rec.degraded).toEqual([]);
-  });
-
-  it('a bundle that fails validation degrades its divisions with the verbatim reason', async () => {
-    breakBundle.league = 'pcal';
-    const rec = makeCtx();
-    const res = await stepOfficial(rec.ctx, games);
-    expect([...res.degradedDivisions]).toEqual(['pcal']);
-    expect(rec.degraded).toEqual([
-      {
-        league: 'pcal', state: 'degraded',
-        reason: "The official PCAL schedule file failed validation; league games are identified by MaxPreps' league flag this run.",
-        cause: 'official file invalid',
-      },
-    ]);
-    expect(rec.sources.find((r) => r.kind === 'official-schedule' && r.scope?.division === 'pcal')?.status).toBe('error');
-    expect(res.games.some((g) => g.official?.division === 'pcal')).toBe(false);
-    // The other leagues are untouched.
-    expect(res.games.filter((g) => g.official?.division === 'marin-county')).toHaveLength(72);
-  });
-
-  it('carries the previous annotations of ONE failed SCVAL grid, per division', async () => {
-    const first = await stepOfficial(makeCtx().ctx, games);
-    const previous = {
-      fetchedAt: '2026-10-01T15:00:00.000Z',
-      games: first.games,
-      officialFixtures: first.unmatched,
-      sources: [],
-    } as unknown as Snapshot;
-    const rec = makeCtx({ transport: corpusTransport({ 'scval/pdf-text/de-anza': 503 }), previous });
-    const res = await stepOfficial(rec.ctx, games);
-    expect([...res.carriedDivisions]).toEqual(['de-anza']);
-    expect(rec.sources.find((r) => r.scope?.division === 'de-anza')).toMatchObject({
-      status: 'stale', carriedFrom: '2026-10-01T15:00:00.000Z', httpStatus: 503,
-    });
-    expect(rec.sources.find((r) => r.scope?.division === 'el-camino')?.status).toBe('ok');
-    const stamp = (gs: Game[], division: string) =>
-      gs.filter((g) => g.leagueDivision === division && g.official).map((g) => [g.contestId, g.official!.fixtureId]).sort();
-    expect(stamp(res.games, 'de-anza')).toEqual(stamp(first.games, 'de-anza'));
-    expect(stamp(res.games, 'el-camino')).toEqual(stamp(first.games, 'el-camino'));
-    expect(res.unmatched.filter((f) => f.division === 'de-anza')).toEqual(first.unmatched.filter((f) => f.division === 'de-anza'));
-  });
-
-  it('a grid that failed in the previous run too keeps the stamp of when it was last read', async () => {
-    const first = await stepOfficial(makeCtx().ctx, games);
-    const previous = {
-      fetchedAt: '2026-10-01T15:00:00.000Z',
-      games: first.games,
-      officialFixtures: first.unmatched,
-      sources: [
-        {
-          id: 'scval-pdf', kind: 'official-schedule', scope: { league: 'scval', division: 'de-anza' },
-          label: 'De Anza official schedule (PDF)', url: 'https://example.invalid/de-anza.pdf',
-          fetchedAt: '2026-10-01T15:00:00.000Z', status: 'stale', carriedFrom: '2026-09-30T15:00:00.000Z',
-        },
-      ],
-    } as unknown as Snapshot;
-    const rec = makeCtx({ transport: corpusTransport({ 'scval/pdf-text/de-anza': 503 }), previous });
-    await stepOfficial(rec.ctx, games);
-    expect(rec.sources.find((r) => r.scope?.division === 'de-anza')).toMatchObject({
-      status: 'stale', carriedFrom: '2026-09-30T15:00:00.000Z',
-    });
-  });
-
-  it('touches only the leagues in the run', async () => {
-    const rec = makeCtx({ leagues: ['scval'] });
-    const res = await stepOfficial(rec.ctx, games);
-    expect(new Set(rec.sources.map((r) => r.scope?.league))).toEqual(new Set(['scval']));
-    expect(res.games.some((g) => g.official && g.official.source !== 'scval-pdf')).toBe(false);
-  });
-
-  it('--no-official: no request is made, bundled fixtures are still matched', async () => {
-    const transport: Transport = { mode: 'fixture', get: vi.fn(async (key: ResourceKey) => { throw new FixtureMissing(key); }) };
-    const rec = makeCtx({ transport, official: false });
-    const res = await stepOfficial(rec.ctx, games);
-    expect(transport.get).not.toHaveBeenCalled();
-    expect(res.games.filter((g) => g.official?.source === 'bval-docx')).toHaveLength(60);
-    expect(rec.sources.filter((r) => r.status === 'skipped').map((r) => r.kind)).toEqual([
-      'official-schedule', 'official-schedule', 'standings-index',
-      'official-revision-check', 'official-revision-check', 'official-revision-check', 'official-revision-check', 'official-revision-check',
-    ]);
   });
 });

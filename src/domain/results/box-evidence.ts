@@ -1,16 +1,15 @@
 /**
- * Box scores as evidence about a game's result. Each team's coach enters a box score on MaxPreps apart from the
- * game's score (data/field-hockey/player-stats.json, scripts/refresh/fetch-player-stats.ts): its scorers' goals, its goalkeepers'
- * goals against and overtime minutes. It is one more slightly unreliable source (about 7% of the sides with
- * goals tracked do not total the game's score), but it is entered separately, so where it agrees with another
- * source it settles a disagreement, and a goalkeeper's overtime minutes say a game went to overtime when
- * MaxPreps' count is 0. Two box scores are two sources: one team's scorers and the OTHER team's goalkeepers are
- * entered by different coaches. A coach may also enter shootout goals as ordinary goals (Tamalpais' box for its
- * 0-0, 3-1 shootout with Marin Catholic totals 3), which is why a box score is never read against a level score
- * with the winner marked.
+ * Box scores as evidence about a game's result. Each team's coach enters a box score on MaxPreps apart from the game's
+ * score (data/field-hockey/player-stats.json, scripts/refresh/fetch-player-stats.ts): its scorers' goals, its
+ * goalkeepers' goals against and overtime minutes. It is one more slightly unreliable source (about 7% of the sides
+ * with goals tracked do not total the game's score), but it is entered separately, so where it agrees with another
+ * source it settles a disagreement, and a goalkeeper's overtime minutes say a game went to overtime when MaxPreps'
+ * count is 0. Two box scores are two sources: one team's scorers and the OTHER team's goalkeepers are entered by
+ * different coaches. A coach may also enter shootout goals as ordinary goals (Tamalpais' box for its 0-0, 3-1 shootout
+ * with Marin Catholic totals 3), which is why a box score is never read against a level score with the winner marked.
  *
- * Pure: `boxEvidenceFrom` reads the player-stats file as plain JSON, defensively, so src/store/season/snapshot.ts and the
- * pipeline can call it without importing src/store/players/player-stats.ts (which imports src/store/season/).
+ * Pure: `boxEvidenceFrom` reads the player-stats file as plain JSON, defensively, so src/store/season/snapshot.ts and
+ * the pipeline can call it without importing src/store/players/player-stats.ts (which imports src/store/season/).
  */
 
 import type { BoxSide, Game } from '../../model/game';

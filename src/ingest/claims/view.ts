@@ -1,7 +1,7 @@
 /**
- * The view: the ordered list of fixtures the run publishes, the decisions each stage took for
- * them, and the run-level facts resolve reads. The run (src/ingest/pipeline/run.ts) publishes `games(stage)` after each
- * stage: every fixture of the order resolved through that stage (src/ingest/claims/resolve.ts), in order.
+ * The view: the ordered list of fixtures the run publishes, the decisions each stage took for them, and the run-level
+ * facts resolve reads. The run (src/ingest/pipeline/stages.ts) publishes `games(stage)` after each stage: every fixture
+ * of the order resolved through that stage (src/ingest/claims/resolve.ts), in order.
  *
  * Several rules decide by list order (the official matcher takes the first game, the backfill's used set, the
  * sheet's first candidate), so the order is kept exactly as the legacy steps built their game list: a stage's new
@@ -15,10 +15,10 @@
  */
 
 import { byDateThenId } from '../../domain/games/game-order';
-import type { ContestId } from '../../model/ids';
 import type { Game } from '../../model/game';
+import type { ContestId } from '../../model/ids';
 import type { EditorView } from './editor';
-import { NO_DECISIONS, applyStage } from './resolve';
+import { applyStage, NO_DECISIONS } from './resolve';
 import type { ClaimStore } from './store';
 import { STAGES, type Fixture, type FixtureDecisions, type FixtureId, type RunFacts, type Stage } from './types';
 

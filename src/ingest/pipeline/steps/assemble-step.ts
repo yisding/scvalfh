@@ -1,34 +1,41 @@
 /**
- * Step 13 (SPEC §7.4, §7.11): the snapshot, validated by `parseSnapshot` (a schema failure is a run
- * abort: nothing is written), the size and sources budgets (warn here, fail in tests), the
- * `snapshot.meta.json` object with its per-league rows and `commitSummary`, and the run's summary
- * line.
+ * Step 13, assemble: the snapshot and its meta file.
+ *
+ * Reads   everything the run gathered: the state, the tables, the request counts and the fixtures' histories.
+ * Decides each game's URL and the old ones it keeps (`gameUrlsOf`), which contest took over which game
+ *         (`supersededGamesOf`), and the commit summary.
+ * Writes  the snapshot, `snapshot.meta.json` with a row per league, and the run's summary line. The size and `sources`
+ *         budgets warn here and fail in the tests.
+ * Fails   RUN ABORT when `parseSnapshot` rejects the result: nothing is written.
+ *
+ * Held by tests/ingest/pipeline/assemble.test.ts.
  */
 
-import { ccsBracketGames } from '../../../domain/postseason/ccs-bracket-games';
-import { contentRemovalsOf, stampContentChanges } from '../../../domain/snapshot/content-dates';
-import { byDateThenId } from '../../../domain/games/game-order';
-import { dayDiff, localDateKey } from '../../../core/dates';
-import { isOfficialContestId, isSbliveContestId } from '../../../domain/games/game-id';
-import { baseGameSlug } from '../../../domain/games/game-slug';
-import { withGameAliases, withGameSlugs } from '../../../domain/games/game-urls';
-import type { FixtureMoves } from '../../../domain/corrections/ledger';
-import { withFixtureGames } from '../../../domain/results/fixture-games';
-import { SDS_SHEET_DATE_TOLERANCE_DAYS, isCifsdsContest } from '../../crosscheck/sds-sheet-results';
 import { CCS } from '../../../catalog/leagues/config/sections';
 import { getLeague } from '../../../catalog/leagues/leagues';
-import { buildSeason } from '../../../domain/snapshot/season-build';
-import { countsOf } from '../../../domain/snapshot/snapshot-migrate';
-import { snapshotContentHash } from '../../../domain/snapshot/content-hash';
-import { parseSnapshot } from '../../../domain/snapshot/snapshot-load';
-import { stableStringify } from '../../../core/stable-json';
 import { TEAMS } from '../../../catalog/teams/teams';
-import type { ContestId } from '../../../model/ids';
+import { dayDiff, localDateKey } from '../../../core/dates';
+import { stableStringify } from '../../../core/stable-json';
+import type { FixtureMoves } from '../../../domain/corrections/ledger';
+import { isOfficialContestId, isSbliveContestId } from '../../../domain/games/game-id';
+import { byDateThenId } from '../../../domain/games/game-order';
+import { baseGameSlug } from '../../../domain/games/game-slug';
+import { withGameAliases, withGameSlugs } from '../../../domain/games/game-urls';
+import { ccsBracketGames } from '../../../domain/postseason/ccs-bracket-games';
+import { withFixtureGames } from '../../../domain/results/fixture-games';
+import { contentRemovalsOf, stampContentChanges } from '../../../domain/snapshot/content-dates';
+import { snapshotContentHash } from '../../../domain/snapshot/content-hash';
+import { buildSeason } from '../../../domain/snapshot/season-build';
+import { parseSnapshot } from '../../../domain/snapshot/snapshot-load';
+import { countsOf } from '../../../domain/snapshot/counts';
 import type { Game, OfficialFixture } from '../../../model/game';
+import type { ContestId } from '../../../model/ids';
 import type { LeagueHealth } from '../../../model/run-report';
 import type { Snapshot } from '../../../model/snapshot';
+import { isCifsdsContest, SDS_SHEET_DATE_TOLERANCE_DAYS } from '../../crosscheck/sds-sheet-results';
+import type { PipelineContext } from '../context';
 import { RunAbort, type SnapshotMeta } from '../contract';
-import type { PipelineContext, RunState } from '../ledger';
+import type { RunState } from '../state';
 import type { RequestCounts } from '../transport';
 import type { StandingsStepResult } from './standings-step';
 

@@ -9,14 +9,15 @@ import { z } from 'zod';
 import { classifyGame } from '../games/classify';
 import { CCS, SECTIONS } from '../../catalog/leagues/config/sections';
 import { mustHaveWinner } from '../postseason/tied-final';
-import { resolveResult } from '../results/result';
 import { CCS_LEAGUE_IDS, LEAGUES, findDivision, findLeague, getSection } from '../../catalog/leagues/leagues';
 import { statusesOf } from '../../catalog/leagues/league-rules';
-import { CIFSDS_ID_RE, OFFICIAL_ID_RE, SBLIVE_ID_RE, SnapshotObject } from './snapshot-schema';
+import { SnapshotObject } from './snapshot-schema';
 import { TEAMS, getTeamBySlug } from '../../catalog/teams/teams';
 import type { DivisionId } from '../../model/ids';
 import type { Snapshot } from '../../model/snapshot';
 import type { TiebreakStage } from '../../model/standings';
+import { resolveResult } from '../results/resolve-result';
+import { CIFSDS_ID_RE, OFFICIAL_ID_RE, SBLIVE_ID_RE } from './schema/ids';
 
 type Ctx = z.RefinementCtx;
 
@@ -149,7 +150,7 @@ function checkAgainstConfig(s: z.infer<typeof SnapshotObject>, ctx: Ctx): void {
     // 'SO' only between two teams of a section that decides a level varsity game by shootout (SectionConfig.
     // shootout: the Northern Section's 1 v 1s, the San Diego Section's shootout, which covers games between its
     // conferences too), or in a game that must have a winner (a postseason game; a sport with no ties:
-    // src/domain/postseason/tied-final.ts); without a tally, a level score flagged W/L. Keyed on the section, as src/ingest/sources/maxpreps-games.ts is.
+    // src/domain/postseason/tied-final.ts); without a tally, a level score flagged W/L. Keyed on the section, as src/ingest/sources/maxpreps/games.ts is.
     if (g.decider === 'SO') {
       const home = g.home.slug ? getTeamBySlug(g.home.slug) : undefined;
       const away = g.away.slug ? getTeamBySlug(g.away.slug) : undefined;

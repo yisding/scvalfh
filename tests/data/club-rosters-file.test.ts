@@ -44,7 +44,7 @@ const NAMES: Record<CopyCheck, string> = {
   season: 'is for this season, from its own sources, and keeps only players who can be in high school now',
   'player fields': 'keeps nothing but a name, a class year, a position and the roster label for a player (and in volleyball, her jersey number)',
   'club map': 'maps a club only to a record clubs.json has, and only a club the copy holds',
-  addresses: "holds TM2Sign's addresses as src/ingest/sources/tm2sign.ts writes them",
+  addresses: "holds TM2Sign's addresses as src/ingest/sources/tm2sign/ writes them",
   citations: "backs every tie that cites a kept roster (the page is in the copy, at the tie's club, and lists the player as the tie names her), or names each problem in staleCitations; and the tie's own quote and fields hold, stored or not",
   'as written': 'is as pnpm moved-club-ties:volleyball --write writes it: writing the stored list again changes nothing',
   carried: 'says which teams are carried forward, in a note that dates no read, and no tie resting on one is a finding',

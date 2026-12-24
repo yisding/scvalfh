@@ -1,16 +1,18 @@
 /**
- * The editor's claims: the fixture ledger (src/domain/corrections) read as one claim per fixture, and the slices each step
+ * The editor's claims: the corrections ledger (src/domain/corrections/) read as one claim per fixture, and the slices
+ * each step
  * reads from them. Rebuilt from the ledger every run with `seenAt` the run's stamp, never carried: in the
  * claims file they are informational, and src/ingest/claims/store.ts fromFile discards them.
  *
- * This is the one module under lib/claims that reads the ledger itself (tests/ingest/claims/boundary.test.ts); the rest
+ * This is the one module under src/ingest/claims that reads the ledger itself (tests/ingest/claims/boundary.test.ts);
+ * the rest
  * of the claims code takes an `EditorView` as an argument, so a test can hand in any ledger.
  */
 
 import { DATA_QUALITY } from '../../catalog/leagues/config/data-quality';
-import { LEDGER, fixtureKey, ledgerView, type LedgerView } from '../../domain/corrections/ledger';
+import { fixtureKey, LEDGER, ledgerView, type LedgerView } from '../../domain/corrections/ledger';
 import type { FixtureLedger } from '../../domain/corrections/shape';
-import type { Exclusions } from '../sources/maxpreps-games';
+import type { Exclusions } from './exclusions';
 import type { ClaimStore } from './store';
 import type { EditorClaim } from './types';
 

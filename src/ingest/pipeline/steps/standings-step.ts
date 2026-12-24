@@ -1,23 +1,28 @@
 /**
- * Step 12 (SPEC §7.4, §7.10): the tables per the by-laws (`computeStandings` with MaxPreps' reported
- * rows for the cross-check), `assertFullTable`, the kept win-percentage log check, the published
- * cross-check, and one `LeagueHealth` row per configured league in config order.
+ * Step 12, standings: the tables per the by-laws, and each league's health.
  *
- * `DivisionHealth.official.missingPast` comes from `missingOfficialResults()` (src/domain/standings/missing.ts) —
- * the same function src/store/season/snapshot.ts uses, never a second implementation. A division whose league
- * publishes no schedule (official mode 'none': EAL) has `official: null` and carries the same count,
- * from the same function, as `missingLeaguePast`; no other division has that field.
+ * Reads   the games to publish and MaxPreps' reported rows.
+ * Decides the order (src/domain/standings/engine.ts, held to one row per member by assertFullTable) and the cross-check
+ *         with the reported table. The kept win-percentage check is logged.
+ * Writes  the standings rows, the cross-check rows, and one LeagueHealth row per configured league, in config order.
+ *
+ * `missingPast` is src/domain/standings/missing.ts's count, the same function the site uses, never a second one. A
+ * division whose league publishes no schedule (official mode 'none', the EAL) has `official: null` and carries the
+ * count as `missingLeaguePast`; no other division has that field. Held by tests/ingest/pipeline/run.test.ts and
+ * tests/domain/standings/.
  */
 
 import type { LeagueConfig } from '../../../catalog/leagues/config/shape';
 import { LEAGUES } from '../../../catalog/leagues/leagues';
+import { teamsInLeague } from '../../../catalog/teams/teams';
 import { buildCrossCheck } from '../../../domain/standings/cross-check';
 import { assertFullTable, computeStandings, divisionGames } from '../../../domain/standings/engine';
 import { missingOfficialResults } from '../../../domain/standings/missing';
-import { teamsInLeague } from '../../../catalog/teams/teams';
 import type { CrossCheckRow, DivisionHealth, LeagueHealth } from '../../../model/run-report';
 import type { Standing } from '../../../model/standings';
-import { previousDivisionHealth, previousLeagueHealth, type PipelineContext, type RunState } from '../ledger';
+import type { PipelineContext } from '../context';
+import { previousDivisionHealth, previousLeagueHealth } from '../previous';
+import type { RunState } from '../state';
 import { divisionClassification } from './guards-step';
 
 export interface StandingsStepResult {

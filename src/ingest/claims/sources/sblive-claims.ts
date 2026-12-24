@@ -1,10 +1,10 @@
 /**
- * si.com (stage `sblive`): one claim per si.com value a game published, on the fixture of that game. A fill
- * (D2 rules 2-4, src/ingest/crosscheck/backfill.ts) is keyed by its si.com row and holds what the game published: the value
+ * si.com (stage `sblive`): one claim per si.com value a game published, on the fixture of that game. A fill (D2 rules
+ * 2-4, src/ingest/crosscheck/backfill.ts) is keyed by its si.com row and holds what the game published: the value
  * written onto a MaxPreps contest (rules 3 and 4), or the whole `sblive:` game (rule 2), with the row itself when the
  * run that wrote it read it. A si.com disagreement on a game with no fill (rule 5's conflict, or the note on a game
- * MaxPreps has not scored, src/ingest/crosscheck/sblive-crosscheck.ts) is a conflict mark keyed by the game's contest, with the
- * scores the game showed beside it.
+ * MaxPreps has not scored, src/ingest/crosscheck/sblive-crosscheck.ts) is a conflict mark keyed by the game's contest,
+ * with the scores the game showed beside it.
  *
  * Rule 10 reads these claims: a fill whose item this run did not consult is carried while still eligible, and a run
  * that reads no si.com data keeps each disagreement while the game still shows the scores it was published beside,
@@ -20,22 +20,17 @@
 
 import { isDeepStrictEqual } from 'node:util';
 
-import {
-  applyBackfillDecision,
-  backfillPublishedOf,
-  isCarriableRule2Game,
-  type BackfillDecision,
-  type BackfillPublished,
-  type EarlierFills,
-} from '../../crosscheck/backfill';
-import { applyReconcile, type ReconcileDecision } from '../../crosscheck/sblive-crosscheck';
-import { byDateThenId } from '../../../domain/games/game-order';
-import { isSbliveContestId } from '../../../domain/games/game-id';
-import type { SbliveGame } from '../../sources/sblive';
 import { stableStringify } from '../../../core/stable-json';
+import { isSbliveContestId } from '../../../domain/games/game-id';
+import { byDateThenId } from '../../../domain/games/game-order';
 import type { BackfillProvenance, Game } from '../../../model/game';
 import type { ContestId } from '../../../model/ids';
 import type { Snapshot } from '../../../model/snapshot';
+import { applyBackfillDecision } from '../../crosscheck/backfill/apply';
+import { backfillPublishedOf, isCarriableRule2Game } from '../../crosscheck/backfill/rule10-carry';
+import type { BackfillDecision, BackfillPublished, EarlierFills } from '../../crosscheck/backfill/types';
+import { applyReconcile, type ReconcileDecision } from '../../crosscheck/sblive-crosscheck';
+import type { SbliveGame } from '../../sources/sblive/games';
 import { publishedFixture } from '../published';
 import type { ClaimStore } from '../store';
 import type { SbliveClaim } from '../types';

@@ -1,13 +1,14 @@
 /**
- * Step 10 (SPEC §7.4, §7.10): THE classification, decided once and persisted: `classifyGames`
- * (src/domain/games/classify.ts) sets `postseason` then `countsFor` on every game, with the official step's
- * degraded divisions (classified by contest-type, never by membership alone). Then, with the tags known, a level
- * final marked W and L in a game that must have a winner (a postseason game; any game of a sport with no ties)
- * becomes the marked side's win, decider 'SO' (src/domain/postseason/tied-final.ts), before the standings step counts it.
+ * Step 10, classify: THE classification, decided once and stored.
  *
- * Both are rules of one game, so the stage takes no cross-game decision: its one input is the run-level fact of the
- * degraded divisions, and the run resolves the view through stage `classify` (src/ingest/claims/resolve.ts applies the
- * same two rules to each fixture's game). This module logs what the stage did.
+ * Reads   the games so far and the divisions the official step degraded.
+ * Decides per game, in src/ingest/claims/resolve.ts: `postseason`, then `countsFor` (src/domain/games/classify.ts; a
+ *         degraded division goes by contest type, never by membership alone); then a level final marked W and L in a
+ *         game that must have a winner becomes the marked side's win (src/domain/postseason/tied-final.ts), before the
+ *         standings count it.
+ * Writes  the log lines here: what the stage did.
+ *
+ * Both are rules of one game, so the stage takes no decision across games. Held by tests/ingest/pipeline/run.test.ts.
  */
 
 import type { DivisionId } from '../../../model/ids';

@@ -15,7 +15,7 @@ import { PlayerStatsFileSchema, type PlayerStatsFile } from '../../src/domain/pl
 import type { TeamRostersFile } from '../../src/domain/players/team-rosters-schema';
 import { describeDrift, getRosterDrift } from '../../src/domain/players/roster-drift';
 import { loadSnapshot } from '../../src/domain/snapshot/snapshot-load';
-import { ScheduleResponseSchema, type ScheduleRow } from '../../src/ingest/sources/maxpreps';
+import { ScheduleResponseSchema, type ScheduleRow } from '../../src/ingest/sources/maxpreps/payload';
 import { TEAMS } from '../../src/catalog/teams/teams';
 import type { DivisionId, LeagueId } from '../../src/model/ids';
 import type { Snapshot } from '../../src/model/snapshot';

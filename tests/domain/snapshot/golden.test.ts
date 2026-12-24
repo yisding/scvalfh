@@ -20,7 +20,7 @@ import { buildSeason } from '../../../src/domain/snapshot/season-build';
 import { buildCrossCheck } from '../../../src/domain/standings/cross-check';
 import { computeStandings, divisionGames } from '../../../src/domain/standings/engine';
 import { playoffOutcomeLabel, statusBadge, statusLegend } from '../../../src/domain/standings/ladder';
-import { countsOf } from '../../../src/domain/snapshot/snapshot-migrate';
+import { countsOf } from '../../../src/domain/snapshot/counts';
 import { loadSnapshot, parseSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import { stableStringify } from '../../../src/core/stable-json';
 import type { Game, GameStatus } from '../../../src/model/game';

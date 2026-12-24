@@ -21,15 +21,15 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { SCVAL_HISTORY_PDFS } from '../../src/ingest/sources/scval/requests';
 import {
-  SCVAL_HISTORY_PDFS,
   ScvalClient,
-  hasPdftotext,
   parseAllLeaguePdfText,
   parseStandingsPdfText,
   type AllLeagueBlock,
   type HistoryStandingsBlock,
-} from '../../src/ingest/sources/scval-pdf';
+} from '../../src/ingest/sources/scval/history';
+import { hasPdftotext } from '../../src/ingest/sources/scval/pdf-text';
 import {
   BVAL_HISTORY_SOURCES,
   BVAL_SEASON_SHEETS,

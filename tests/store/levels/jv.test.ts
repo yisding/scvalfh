@@ -28,7 +28,7 @@ import {
   jvSbliveGamesUrl,
   jvSbliveTeamId,
 } from '../../../src/domain/levels/jv-teams';
-import { combineJvCopies, parseJvTeamGamesPage, type JvSbliveCopy } from '../../../src/ingest/sources/sblive-jv';
+import { combineJvCopies, parseJvTeamGamesPage, type JvSbliveCopy } from '../../../src/ingest/sources/sblive/jv';
 import { TEAMS, getTeamBySlug } from '../../../src/catalog/teams/teams';
 import type { Game } from '../../../src/model/game';
 import { main } from '../../../scripts/refresh/fetch-jv';

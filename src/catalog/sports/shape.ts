@@ -160,7 +160,7 @@ export interface Sport {
  * Where a season's games, scores and the league's own table are read first: the source the pipeline's first stage
  * builds its game list from (src/ingest/pipeline/primary.ts). Every other source is read against what this one lists.
  *  - 'maxpreps': MaxPreps' team schedules and league tables (every high school build).
- *  - 'teamsideline': the league's own TeamSideline site, one schedule page a level (src/ingest/sources/teamsideline.ts), for
+ *  - 'teamsideline': the league's own TeamSideline site, one schedule page a level (src/ingest/sources/teamsideline/page.ts), for
  *    a league MaxPreps does not carry (the Valley Athletic League's middle schools).
  */
 export type PrimarySourceId = 'maxpreps' | 'teamsideline';
@@ -226,7 +226,7 @@ export interface TeamsidelineLevelPage {
 }
 
 /**
- * One program's season, read from the league's own TeamSideline site (src/ingest/sources/teamsideline.ts). The pages'
+ * One program's season, read from the league's own TeamSideline site (src/ingest/sources/teamsideline/page.ts). The pages'
  * ids are read from the league site's own links; the run checks each page's heading and level against these, as
  * the MaxPreps bootstrap checks the season ids, and reads nothing from a page that does not match.
  */

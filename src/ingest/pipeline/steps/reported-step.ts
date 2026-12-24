@@ -1,36 +1,36 @@
 /**
- * Step 04 (SPEC §7.4): MaxPreps' own standings table per division → `reported` rows, used for the
- * published cross-check only (never for order). Rows resolve by GUID, then name. A member missing
- * from the table warns unless config lists it in `maxprepsMissing`; a row config lists in
- * `maxprepsExtraRows` (a known non-member, EAL: Red Bluff's 0-0-0 row) is skipped without a warning;
- * a row count different from `maxprepsTeamCount` (which counts those rows) warns. The health's
- * `reportedRows` counts the members the table resolved to (no extra row, no unknown school), as a
- * carried table does (its member standings with a reported row), so a fresh read and a carried one
- * print the same count; the source row's `rowCount` stays the table as read. A row MaxPreps
- * leaves undated (`modifiedOn` null, parsed as '') never sets the table's upstream date.
+ * Step 04, reported: MaxPreps' own standings table per division, for the published cross-check only, never for order.
  *
- * A division with `maxprepsLeagueId: null` (the San Diego Section's Valley) has no table: it is not
- * requested and its health says 'skipped' (NO_MAXPREPS_TABLE_REASON, league-meta.ts).
+ * Reads   one table per division; `maxprepsLeagueId: null` has none, is not requested, and its health says 'skipped'.
+ * Decides which registry team each row is, by GUID and then by name. A member the table lacks warns unless config lists
+ *         it (`maxprepsMissing`); a known non-member (`maxprepsExtraRows`: Red Bluff's 0-0-0 row in the EAL) is skipped
+ *         without a warning; a row count other than `maxprepsTeamCount`, which counts those rows, warns.
+ * Writes  `state.reported`, `state.divisions[].reportedTable` and `reportedRows`, and a source row. `reportedRows`
+ *         counts the members resolved, as a carried table does, so a fresh read and a carried one print the same count;
+ *         the source row's `rowCount` is the table as read.
+ * Fails   SOURCE STALE on no rows, an HTTP error, another shape or no network: the previous snapshot's rows for the
+ *         division are carried, or it is 'missing', and the league is `partial` with a reason.
  *
- * 0 rows / HTTP error / schema drift / network → SOURCE STALE, never an abort: the previous
- * snapshot's reported rows for that division are carried (`reportedTable: 'carried'`, the row
- * `status: 'stale'` with `carriedFrom`), or, with nothing to carry, `'missing'`. The league becomes
- * `partial` with a reason sentence.
+ * A row MaxPreps leaves undated (`modifiedOn` null) never sets the table's upstream date. Held by
+ * tests/ingest/pipeline/eal.test.ts and run.test.ts.
  */
 
 import { getLeague } from '../../../catalog/leagues/leagues';
 import { divisionLabel } from '../../../catalog/leagues/league-names';
-import { StandingsResponseSchema, type StandingsRow } from '../../sources/maxpreps';
 import { toReportedRecord } from '../../../domain/standings/engine';
 import { teamsInDivision } from '../../../catalog/teams/teams';
 import { resolveTeam } from '../../../catalog/teams/resolve-team';
 import type { DivisionConfig } from '../../../catalog/leagues/config/shape';
 import type { LeagueId } from '../../../model/ids';
 import type { SourceStatus } from '../../../model/run-report';
-import { asOfDay, carriedFromOf, type PipelineContext, type RunState } from '../ledger';
 import { classifyFetchError, parseJsonBody } from '../read';
 import { resourceUrl } from '../transport';
 import { NO_MAXPREPS_TABLE_REASON } from './league-meta-step';
+import { StandingsResponseSchema } from '../../sources/maxpreps/payload';
+import type { StandingsRow } from '../../sources/maxpreps/payload';
+import type { PipelineContext } from '../context';
+import { asOfDay, carriedFromOf } from '../previous';
+import type { RunState } from '../state';
 
 function readFailedReason(division: DivisionConfig, carriedFrom: string | null): string {
   const head = `MaxPreps' ${divisionLabel(division.id)} table could not be read this run`;
@@ -155,7 +155,7 @@ export async function stepReported(ctx: PipelineContext, state: RunState): Promi
   for (const leagueId of ctx.leaguesInRun()) {
     for (const division of getLeague(leagueId).divisions) {
       if (division.maxprepsLeagueId === null) {
-        // No table to read (league-meta.ts NO_MAXPREPS_TABLE_REASON): no request, no source row (there
+        // No table to read (league-meta-step.ts NO_MAXPREPS_TABLE_REASON): no request, no source row (there
         // is no URL to cite), no carry and no degrade: the league stays fresh, its other divisions'
         // tables are read as usual, and this division's cross-check is 'skipped' from config.
         const info = state.divisions.get(division.id);

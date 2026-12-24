@@ -1,6 +1,6 @@
 /**
  * No-op official and si.com steps for the unit pipeline tests (SPEC §7.2: the pipeline core's own
- * tests may pass no-op steps). They never import steps/official.ts or steps/sblive.ts.
+ * tests may pass no-op steps). They never import steps/official-step.ts or steps/sblive-step.ts.
  */
 
 import type { OfficialStep, PipelineSteps, SbliveStep } from '../../../src/ingest/pipeline/contract';

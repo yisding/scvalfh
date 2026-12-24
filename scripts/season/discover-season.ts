@@ -17,7 +17,9 @@
  * expected and never counted as a change, and a person checks that the school is still its only field hockey team.
  */
 
-import { MaxPrepsClient, MaxPrepsError, TBA_TEAM_ID } from '../../src/ingest/sources/maxpreps';
+import { MaxPrepsClient } from '../../src/ingest/sources/maxpreps/requests';
+import { MaxPrepsError } from '../../src/ingest/sources/maxpreps/error';
+import { TBA_TEAM_ID } from '../../src/ingest/sources/maxpreps/tba-rows';
 import { ALL_DIVISIONS, isIndependentDivision } from '../../src/catalog/leagues/leagues';
 import {
   ALL_SEASON_ID,

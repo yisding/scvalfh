@@ -95,13 +95,13 @@ sportSeasonId/year/season/level/stateCode`, plus freshness probes
 |---|---|---|---|
 | `teams[].homeAwayType` | `0` | home | **[V]** |
 | | `1` | away | **[V]** |
-| | `2` | neutral (both sides `2`; `src/ingest/sources/maxpreps-games.ts` reads it as `site: 'neutral'`) | **[V]** observed 2026-10-29 on 2025 postseason rows: both rows of the 2025 EAL Super Regional (Nov 1 2025; a real capture, `tests/fixtures/maxpreps/postseason-2025/sched-davis-2025-super-regional.json`) and both sides of the 2025 CCS Division 1 final at Los Altos HS (`e6091e07`, Los Gatos's feed, transcribed; §1.4). Not seen on a regular-season row |
+| | `2` | neutral (both sides `2`; `src/ingest/sources/maxpreps/games.ts` reads it as `site: 'neutral'`) | **[V]** observed 2026-10-29 on 2025 postseason rows: both rows of the 2025 EAL Super Regional (Nov 1 2025; a real capture, `tests/fixtures/maxpreps/postseason-2025/sched-davis-2025-super-regional.json`) and both sides of the 2025 CCS Division 1 final at Los Altos HS (`e6091e07`, Los Gatos's feed, transcribed; §1.4). Not seen on a regular-season row |
 | `teams[].contestType` | `0` | league/conference game | **[V]** 21/21 agreement with prose |
 | | `1` | non-conference | **[V]** |
 | `calculatedFields.contestState` | `0` | unknown | **[U]** not observed |
 | | `1` | **Deleted** — `canonicalUrl` null, may still carry a real score (observed: a scrimmage with a 0-4 score) — **must be dropped before constructing a `Game`** | **[V]** |
 | | `2` | Pregame / scheduled | **[V]** |
-| | `3` | ContestInProgress (live): observed on three Southern California contests dated 2026-10-05, read that evening (~17:05 PT) while they were being played or had just ended: Otay Ranch at Eastlake `601ffe30-7e13-4bac-92f0-d03c53bac7ea`, Chaparral at Temecula Valley `37865d67-1dd6-480f-b1ca-e36d2bb275e9`, University City at Point Loma `c65dd446-70ac-4df9-9859-b6c62a81b091`. `src/ingest/sources/maxpreps-games.ts` reads it as `live` | **[V]** 3 contests, 2026-10-05 |
+| | `3` | ContestInProgress (live): observed on three Southern California contests dated 2026-10-05, read that evening (~17:05 PT) while they were being played or had just ended: Otay Ranch at Eastlake `601ffe30-7e13-4bac-92f0-d03c53bac7ea`, Chaparral at Temecula Valley `37865d67-1dd6-480f-b1ca-e36d2bb275e9`, University City at Point Loma `c65dd446-70ac-4df9-9859-b6c62a81b091`. `src/ingest/sources/maxpreps/games.ts` reads it as `live` | **[V]** 3 contests, 2026-10-05 |
 | | `4` | Boxscore / final | **[V]** |
 | | `5` | ScoreNotReported | **[V]** |
 | `contest.dateCode` | `0` | date+time known | **[V]** |
@@ -136,7 +136,7 @@ of the page wrapper's element in the flight stream, `self.__next_f`, read by `fl
 `athleteData`: an array of **38-element positional arrays** (37 until MaxPreps added `isClaimed`, between
 2026-11-10 and 2026-11-12), one per athlete — the same tuple encoding
 as the schedule page (1.1i), so it is pinned behind an adapter with loud assertions
-(`src/ingest/sources/maxpreps-roster.ts`, written by `scripts/refresh/fetch-rosters.ts` to `data/field-hockey/rosters.json`).
+(`src/ingest/sources/maxpreps/roster.ts`, written by `scripts/refresh/fetch-rosters.ts` to `data/field-hockey/rosters.json`).
 
 **Scope: every registry team, all nine leagues and the five independents (102).** The roster page is the same page for a team
 of any league, so `scripts/refresh/fetch-rosters.ts` walks the whole registry (`TEAMS`), and
@@ -1872,14 +1872,14 @@ team with stats: it says which games a box score is read for, and keeps its tota
 game note credits; see "Box scores" and "Stats in the game note" below), and, not used,
 `team-season-stats/rollup/v1` and `team-leaderboard-leaders/v2`; a `leagueId=` parameter limits the
 rollup to league games.
-`src/ingest/sources/maxpreps-player-stats.ts`, written by `scripts/refresh/fetch-player-stats.ts` to
+`src/ingest/sources/maxpreps/player-stats.ts`, written by `scripts/refresh/fetch-player-stats.ts` to
 `data/field-hockey/player-stats.json`.
 
 **Box scores [V] 2026-10-24.** `GET /gatewayweb/react/team-contest-player-stats/v1?teamId=&contestId=`
 (no `rollup/` segment; that path is a 404) answers one team's player stats for one game in the
 season rollup's shape below, with no GamesPlayed column, each column's `overallValue` the team's
 total for the game, and only the players the coach entered something for; a game with nothing
-entered answers the same 400 "No data was found" envelope. `src/ingest/sources/maxpreps-box-score.ts` reads
+entered answers the same 400 "No data was found" envelope. `src/ingest/sources/maxpreps/box-score.ts` reads
 it with `parsePlayerStats`, unchanged. `scripts/refresh/fetch-player-stats.ts` reads it for each final of
 the team's in the snapshot whose row in the per-game table has a count above zero, and stores a
 digest of that row (`rowKey`) with it, so the next run reads the box score again only when the row
@@ -1974,7 +1974,7 @@ Gotchas, all **[V]**:
     `team-season-game-stats/rollup/v1` (same parameters) gives the TEAM's stats game by game **[V]**
     2026-10-06: Homestead's four sheet goals are entered on Lynbrook (3) and Los Altos (1, in a game
     Homestead lost 0-1), and Sep 28, Sep 30 and Oct 5 have 0 goals and 0 saves.
-    `scripts/refresh/fetch-player-stats.ts` reads it (`src/ingest/sources/maxpreps-game-stats.ts`) for every team
+    `scripts/refresh/fetch-player-stats.ts` reads it (`src/ingest/sources/maxpreps/game-stats.ts`) for every team
     with stats, for the box scores, and keeps its totals in the team's `gameTotals` for each team a
     note credits (one, Homestead, on 2026-10-06), and a noted game whose
     goals, assists or saves the coach also entered adds none of that stat. A note never credits more
@@ -1992,7 +1992,7 @@ Gotchas, all **[V]**:
     marks each changed row and quotes the note (`src/site/features/game/game-stats-view.ts`).
   - **Overtime.** A final MaxPreps records with 0 overtime periods counts as one period of
     overtime (two for "double OT" / "2OT") when its note says so: "OT" in capitals as a word of
-    its own, or "overtime", never right after "no", "not", "without" or "never" (`overtimeFromNote` in `src/ingest/sources/maxpreps-games.ts`, the same
+    its own, or "overtime", never right after "no", "not", "without" or "never" (`overtimeFromNote` in `src/ingest/sources/maxpreps/games.ts`, the same
     place the "reschedul…" note already marks a postponement). Only a level score or a one-goal
     margin can come out of sudden victory, so a note on any other score is reported, not read. The
     game keeps the note in `provenance.overtimeNote`, and its page says the OT is the note's.
@@ -2037,7 +2037,7 @@ Gotchas, all **[V]**:
   Corning and Lassen have none). Red Bluff's 2025-26 games are outside the registry and left out. The
   EAL's 2025-11-01 tournament games carried `contestType` 5 on both rows, with the round in
   `contest.location`.
-- **Duplicates named by hand** (`PRIOR_EXCLUDED_CONTEST_IDS` in `src/ingest/sources/maxpreps-prior-season.ts`, counted
+- **Duplicates named by hand** (`PRIOR_EXCLUDED_CONTEST_IDS` in `src/ingest/sources/maxpreps/prior-season.ts`, counted
   under `excluded.excludedByConfig`): a row is listed only when another source shows it repeats a game
   the feeds already carry. One so far, checked 2026-10-07: at Helix's one-day tournament on Sat
   2025-10-18, Patrick Henry played Helix twice. Patrick Henry's own 2025-26 schedule
@@ -2059,7 +2059,7 @@ by the player registry (m). No page reads it. **[V] 2026-11-14.**
 - The source is the stat-sheet rollup of (k), asked for with LAST season's varsity `sportSeasonId` (the one
   `data/field-hockey/prior-season.json` was built from): `team-season-player-stats/rollup/v1?teamId=&sportSeasonId=`
   honours the season id, as the schedule read of (l) does. It is read for who is on it, not for the numbers
-  (`src/ingest/sources/maxpreps-stats-names.ts`): every table of every group has a `Name` column whose cell holds the
+  (`src/ingest/sources/maxpreps/stats-names.ts`): every table of every group has a `Name` column whose cell holds the
   short name ("S. Lewis"), the career link (`…/athletes/storey-lewis/?careerid=…`) and the class as a caption
   ("(Jr)"; 77 of 2,265 cells in the 2026-11-14 captures were blank), and most have `Jersey`.
 - **It is not a roster.** A sheet lists the players a coach entered a line for. A team with no stats that
@@ -2353,7 +2353,7 @@ team}`, `gameTypeLabel`, `statusId`/`shortStatusText` (`3`/`"F"` = final, `1` = 
    team of that name, and Chico's one team named Chico (458564; the search also returns fuzzy
    matches, Pleasant Valley, Chino, Chino Hills, Ayala and Don Lugo, which are other names). So only
    Davis joined the name-collision list (§5.3). The same search for the 50 Southern California names
-   (2026-10-06) added seven more (§5.3 step 4; `STATEWIDE_AMBIGUOUS` in `src/ingest/sources/sblive.ts`).
+   (2026-10-06) added seven more (§5.3 step 4; `STATEWIDE_AMBIGUOUS` in `src/ingest/sources/sblive/games.ts`).
 10. ⚠️ **The statewide scoreboard is truncated at 24 games a day.** `.../scores?date=` server-renders
    only the day's first 24 games; the browser loads the rest through si.com's own GraphQL client.
    On 2026-10-06 the page's `query.scoreboardDate.games` said `totalCount` 29 with
@@ -2582,7 +2582,7 @@ redirects.
     (2026-11-16). Each card's top side is MaxPreps' home team.
 - **2025-26 CCS and CIF State brackets in the soccer, basketball and volleyball builds**
   (`data/<sport>/history-brackets-2025-26.json` `published`, `PublishedBracketsSchema`; read 2026-11-16). MaxPreps'
-  tournament pages, read whole by `src/ingest/sources/maxpreps-tournament.ts`: the 2025 Central Coast Section Girls
+  tournament pages, read whole by `src/ingest/sources/maxpreps/tournament.ts`: the 2025 Central Coast Section Girls
   Volleyball Championship, the CIF Central Coast Section 2026 Girls' Soccer Championships and the 2026 CIF Central
   Coast Section Boys' Basketball Championships (California), every division, and the CIF State divisions a team of
   ours played in. Found from last season's team schedules (a bracket game's `tournamentCanonicalUrl` under the prior
@@ -2770,7 +2770,7 @@ the untested plan the paragraph carried since the preseason).
   (`https://www.nfhsnetwork.com/events/cifccs/gamd457a295b4`) **[V]**. `bracketGameIndex` is 0 on every row
   and says nothing about the slot. Every 2026 crossover, Tournament of Champions and EAL row carries the
   all-zero GUID as `tournamentId` **[V]**.
-- **What the pipeline does with them** (since 2026-10-29). `src/ingest/sources/maxpreps-games.ts` sets `Game.bracket` only for a
+- **What the pipeline does with them** (since 2026-10-29). `src/ingest/sources/maxpreps/games.ts` sets `Game.bracket` only for a
   real `tournamentId` (`isRealGuid` refuses null and the all-zero id); when two feeds disagree on
   `bracketName` it warns and keeps the copy with `bracketIsPublished` true. `src/domain/games/classify.ts` rule 1c tags a
   game whose `bracket.tournamentId` is `CCS.tournament.id` (or whose tournament name says "Central Coast
@@ -2791,7 +2791,7 @@ the untested plan the paragraph carried since the preseason).
   published bracket block on a MaxPreps tournament page lists every matchup: each school's id, name and seed,
   each side's result, the contest's id, an unplayed game's start, and the ids of the matchup that feeds each
   side and of the one its winner goes to (the all-zero GUID is "none"); a bye is a matchup with one school.
-  `src/ingest/sources/maxpreps-tournament.ts` reads all of it and the pipeline stores it as `playoffs.brackets`: the
+  `src/ingest/sources/maxpreps/tournament.ts` reads all of it and the pipeline stores it as `playoffs.brackets`: the
   CCS divisions from the tournament page above, and each CIF State division a registry team plays in from the
   page its games' `bracket.url` names (a `maxpreps.com/tournament/….htm` URL, checked before it is requested;
   source rows `cif bracket Division …`). The CIF State pages draw two regionals side by side; the tree is read
@@ -3884,7 +3884,7 @@ the league's standings grid (Place, Team, W, L, T, GB, GP, PCT, Streak, PTS), ev
 time, home and away team, each side's score once entered with the winner in bold, the field with a map link, and any
 comment row such as "Moved to 1/13."), and the playoff schedule (Playoff Round 1-3, game labels G1-G5, seats such as
 "4th" and "G1 Winner"). The grids are drawn twice, once for wide screens and once (`Mobile…`) for phones; the parser
-(`src/ingest/sources/teamsideline.ts`) reads the wide copy only, by the grids' own control ids. robots.txt allows every path.
+(`src/ingest/sources/teamsideline/page.ts`) reads the wide copy only, by the grids' own control ids. robots.txt allows every path.
 
 What 2026-27 holds (read 2026-11-21): each level is a single round robin of the eleven schools, 55 games, ten a team,
 Mon Dec 14 to Thu Jan 28, 4:00 PM on the home school's field; the two levels play the same pairs on the same days, each
@@ -4423,7 +4423,7 @@ assembler per sport built the files from them with a second read, and they are k
   (`sportsrecruits.com/athlete/<first>_<last>[N]`, stopping after two misses) of 68 club players, stopped for its
   pace. *The schools*: siwildcats.com's women's soccer roster (Sidearm; newest season 2025-26); shschools.org's
   `z-2021-hpr-shp-team-detail?Team=144882` and `144881` (varsity, JV) for 2026-27 and 2025-26, schedules only.
-  *MaxPreps*: both teams' 2025-26 varsity roster pages (and SHP's JV), parsed with `src/ingest/sources/maxpreps-roster.ts` at
+  *MaxPreps*: both teams' 2025-26 varsity roster pages (and SHP's JV), parsed with `src/ingest/sources/maxpreps/roster.ts` at
   the season the page serves: no players. *Hudl* (`hudl.com/api/public/graphql/query`): `teamHeader(teamId)` with the
   team id base64 `Team<id>`, `school(internalSchoolId){teamHeaders}`, and `roster(input: {teamId, seasonId})`
   (`firstName lastName graduationYear jersey position height`) for every girls soccer team of both schools,
@@ -4584,7 +4584,7 @@ assembler per sport built the files from them with a second read, and they are k
   its ad-targeting string (`"tracking":"career,..."`) kept. A claim is `isClaimed: true` (the athlete's; the page also
   carries `career-claimed-athlete`) or `career-claimed-parent` (a parent's; `isClaimed` false, no badge on the career
   page, MaxPreps' "Claim" button still shown). *MaxPreps roster pages*: every varsity team's `rosterUrl` with status ok
-  (455 teams, 7,381 rows) fetched again and read with `parseRosterTable` (`src/ingest/sources/maxpreps-roster.ts`) for the
+  (455 teams, 7,381 rows) fetched again and read with `parseRosterTable` (`src/ingest/sources/maxpreps/roster.ts`) for the
   rendered "Claimed profile" badge, which marks both kinds of claim. The badge and the career page agree on 7,356 of
   the 7,357 rows both cover (Hillsdale's Kayla Tam is badged, her page unclaimed: not linked); a page is linked only
   where both say claimed, so each is read twice. `pnpm fetch-rosters --capture` does not write under `--dry-run`
@@ -4629,7 +4629,7 @@ Fla.; `/festival`, DESIGN §35) publishes its schedule, pool tables and results 
 `h20260601141424398b290c0851f3e4c`. The field hockey build only (`HAS_FESTIVAL`, `src/catalog/sports/current.ts`); another
 sport's build reads neither file. Decoded on 2026-11-26 from the JSON TourneyMachine's own public web app loads (its
 `global.js`), with no login and no key. Two endpoints, both under
-`https://tourneymachine.com/Public/Service/JSON/` (`src/ingest/sources/tourneymachine.ts`):
+`https://tourneymachine.com/Public/Service/JSON/` (`src/ingest/sources/tourneymachine/feed-event.ts`):
 
 - **`TournamentResultsLastUpdated.aspx?IDTournament=…`** (~30 bytes, `cache-control: public, max-age=10`): a JSON
   string such as `"v6_11\/26\/2026 3:26:47 PM"` that changes whenever the tournament does; the web app polls it and
@@ -4687,7 +4687,7 @@ Budget: `.github/workflows/update-data-festival.yml` runs three times an hour af
 Each run costs TourneyMachine one ~30-byte version read; only a run whose version moved reads the whole feed once
 (`scripts/refresh/fetch-festival.ts`, through `src/ingest/sources/http.ts`: the site's descriptive User-Agent, a 15 s timeout,
 retries on 429/5xx only), and only a change in content commits. The browser never calls TourneyMachine. The job tests
-the read with `tests/ingest/sources/tourneymachine.test.ts` (three trimmed captures of 2026-11-26 in `tests/fixtures/tourneymachine/`),
+the read with `tests/ingest/sources/tourneymachine/feed-event.test.ts` (three trimmed captures of 2026-11-26 in `tests/fixtures/tourneymachine/`),
 `tests/data/festival-file.test.ts` and `tests/store/tournaments/festival-clubs.test.ts` before it commits.
 
 **Clubs (the `festival` event of `data/field-hockey/national-clubs.json`, DESIGN §56; `festival-clubs.json` until 2026-12-20), by hand on 2026-11-26.** TourneyMachine names teams, not clubs
@@ -4898,7 +4898,7 @@ themselves, and its `notes` say what the source left out.
   but the public HTML pages still answer: `Public/Results/Tournament.aspx?IDTournament=…` (name, dates, place, each
   division with its "Champion:" line) and `Division.aspx?IDTournament=…&IDDivision=…` (the champion, each pool table
   with W L T P GD GS GA, and every game row: number, day, time, field, sides with any bracket seed, scores, and the
-  winner's mark). `src/ingest/sources/tourneymachine-html.ts` reads them; `pnpm fetch-past-results` (one request a second;
+  winner's mark). `src/ingest/sources/tourneymachine/pages.ts` reads them; `pnpm fetch-past-results` (one request a second;
   `--capture`/`--from` keep and replay the pages) writes the ten TourneyMachine editions listed in
   `src/ingest/tournament-captures/past-results-editions.ts`. TourneyMachine has no rosters and names no bracket round.
 - **Finding past ids.** USA Field Hockey's event and news pages link most ("Schedule & Results", "Results"); the
@@ -4983,7 +4983,7 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   timeout, three tries of a 429, a 5xx, a timeout or a dropped connection (any other 4xx, or an answer that is not
   JSON, fails at once), one request at a time with starts a second apart, a retry's too (the module's
   `pacedFetch` spaces every attempt; the client's own gate spaces only each address's first try); until then it sent Node's
-  default User-Agent. Its addresses and its reading of a list and of a roster are `src/ingest/sources/tm2sign.ts`'s
+  default User-Agent. Its addresses and its reading of a list and of a roster are `src/ingest/sources/tm2sign/`'s
   (§1.18): `normalizeRoster` copies the players' two names and, since 2026-12-13, the jersey number, never the staff. The requests are the
   same (a team list with no `page`, which answers every row: 889 for the 2026 league on 2026-12-06, then each
   roster), and the same answers write the same file: `tests/scripts/fetch-club-rosters-ncva.test.ts` holds it to the bytes
@@ -5107,7 +5107,7 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   league rosters (262 a run). Kept: a name, a class, a profile address and a college. Of the 63 clubs with a record,
   five have a list that names their league players (Academy, City Beach, Lakas, Marin, SF Elite's girls list).
 
-### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed; its calls, paging and row shapes are `src/ingest/sources/tm2sign.ts`; its events list is transcribed by hand into the volleyball club calendar; the 2026 league read whole by `pnpm fetch-ncva` since 2026-12-12; the 2027 league read twice a day by `update-data-ncva.yml` once it is on `main`, item 8)
+### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed; its calls, paging and row shapes are `src/ingest/sources/tm2sign/`; its events list is transcribed by hand into the volleyball club calendar; the 2026 league read whole by `pnpm fetch-ncva` since 2026-12-12; the 2027 league read twice a day by `update-data-ncva.yml` once it is on `main`, item 8)
 
 Probed 2026-12-05, one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round. The
 question: once the high school volleyball season is over, is there enough public data to follow Northern California
@@ -5119,8 +5119,8 @@ NCVA's own events; no schedule or result is fetched yet; the 2026-27 calendar be
 built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build". A third pass that day (30
 requests to check each call's shape, 18 for the captures and 5 more to settle the `Unavailable` label (the
 Premier League's match pages 4, 5, 26 and 30 and match 824778 again), under a generic client name) built
-`src/ingest/sources/tm2sign.ts`: the address of every call below, how a list is paged, and a pure `normalize` of their
-rows, tested over trimmed captures in `tests/fixtures/tm2sign/` (`tests/ingest/sources/tm2sign.test.ts`) and held out of the pages
+`src/ingest/sources/tm2sign/`: the address of every call below, how a list is paged, and a pure `normalize` of their
+rows, tested over trimmed captures in `tests/fixtures/tm2sign/` (`tests/ingest/sources/tm2sign/normalize.test.ts`) and held out of the pages
 and of the Worker's entry by `tests/architecture/build-only-boundary.test.ts`. No script read an event with it then, and no event
 had been read whole: the rows' types came from the pages the captures were cut from. That pass corrected the
 bullets marked "corrected" below. On 2026-12-12 `pnpm fetch-ncva` read event 2136 whole ("The whole read", below),
@@ -5223,7 +5223,7 @@ which settled the bullets marked "2026-12-12".
   arrays, never paged. The envelope's `next_page_url`, `first_page_url`, `last_page_url` and `path` drop the filters
   (`…/scheduler-matches?page=2`), so following one would read the unfiltered table. A page past the last answers 200
   with an empty `data`. Pages filtered by event or age group come in id order, `filter[date]`'s in start-time order,
-  and the date is the Pacific day. `src/ingest/sources/tm2sign.ts` builds each page's address from the filters, reads
+  and the date is the Pacific day. `src/ingest/sources/tm2sign/requests.ts` builds each page's address from the filters, reads
   `page=1` to `last_page`, and refuses a read whose rows are not the `total` the source counts, whose count moved
   between pages, that meets a row id twice (a list that shifted between two pages), or that runs past 500 pages. A whole season is 89 match pages, and the other lists come 20 to a
   page (45 pages of teams, 12 of courts, 17 of groups, the pools and brackets likewise: 22 for the 16s alone) unless
@@ -5333,7 +5333,7 @@ which settled the bullets marked "2026-12-12".
     `event_registration_id` (the Premier League's 271806).
   - `filter[club_team_id]` answers 400, and `filter[alternate_identifier]` without an event "Request is too
     broad".
-- **What `src/ingest/sources/tm2sign.ts` keeps and drops (2026-12-06).** `normalize` gives plain typed rows: an event's id,
+- **What `src/ingest/sources/tm2sign/` keeps and drops (2026-12-06).** `normalize` gives plain typed rows: an event's id,
   name, days and public flag; an age group's, round's (with its public flag and `is_league_standings_round`),
   group's, pool's or bracket's and court's (with its site) ids, names and order; a team's row id, age group, name,
   club and USAV code; a match's start and end as instants, court, round, group, pool or bracket, both seats (team,
@@ -5516,7 +5516,7 @@ Complex NITQ", divisions "U-16 Girls" (`h20261210104552322bd80185d1d3046`) and "
   the pool tables in TourneyMachine's order with W, L, T, P, GD and GS, every game row with its number, day, time,
   "Legacy Center - Field 1", sides with `data-teamid` once named, and scores once posted, and the bracket drawing,
   whose `game selectable` boxes give each crossover's left/top). Read by `scripts/refresh/fetch-nitq.ts` (first by
-  `scripts/refresh/fetch-festival.ts --event nitq`, which now refuses it) through `src/ingest/sources/tourneymachine-pages.ts`; the pages as read on 2026-12-18 are
+  `scripts/refresh/fetch-festival.ts --event nitq`, which now refuses it) through `src/ingest/sources/tourneymachine/pages-event.ts`; the pages as read on 2026-12-18 are
   `tests/fixtures/nitq/` (`tests/domain/tournaments/nitq-normalize.test.ts`). They hold no coordinates, no game state but the score,
   no pool or game keys, and, once a crossover side is filled, no word of the pool place it came from (DESIGN §49.1).
 - **Structure on 2026-12-18.** Six pools per division (U-16: 4, 4, 3, 3, 4, 4 teams; U-19: 3, 3, 3, 4, 3, 3), every
@@ -6404,7 +6404,7 @@ ledger every run (§4.2).
 | `listing` (cited) | the game is on no feed: the source's own account of it | puts it on the schedule (`official:<date>-<away>-at-<home>`) until a feed lists the pair that day |
 
 An edit reaches the site without a refetch: the snapshot loader applies the ledger's days, hosts, results and listings to
-the committed file as it reads it (`recordStoredResults` in `src/domain/snapshot/snapshot-migrate.ts`; the days since
+the committed file as it reads it (`recordStoredResults` in `src/domain/snapshot/migrations/recorded-results.ts`; the days since
 2026-12-22). A game moved that way keeps the URL it was published at until the next run names it for its day.
 
 Besides the teams' own accounts, a result may cite a post on X by a reporter named in `src/domain/clubs/reporter-posts.ts` (John
@@ -6507,13 +6507,13 @@ each row is about; it changes no game), "applies" is the per-game function that 
 | `maxpreps` (the contest GUID) | the contest as `toGame` builds it with no ledger fact applied (`game`); on a seeded claim, `reconstructed` | step 06, `collectMaxprepsClaims` (`src/ingest/claims/sources/maxpreps-claims.ts`) over the rows of step 05 | `matchMaxpreps`: the editor's rejected rows and the ghost teams dropped, phantom pairs deduped, the carry | `resolveMaxprepsClaim`: the editor's day, then its host (`src/ingest/claims/resolve.ts`) | a side's feed failed or was not fetched: the claim is carried while the contest is neither dropped nor reported Deleted, and the game is folded from the fixture's stored claims (caveat 2); a frozen league keeps the claims the run started with (`keepFrozenClaims`, `guards`) |
 | `official` (the league fixture's id, `division:date:away@home`) | the document row as read (`fixture`), the stamp, and `lastMatch`: the contest and stamp the last publication showed, with the notes the game showed beside the stamp (`leagueFlagNote`, `hostNote`); a row no game matched sits on a fixture of its own | step 07, `src/ingest/pipeline/steps/official-step.ts` (SCVAL's PDFs live, the bundled BVAL, PCAL and MCAL files) | `decideOfficialMatches` (`src/ingest/official/match.ts`) | `applyOfficialDecision`: the stamp, its league-flag and host notes, or the classification note | a division not read (a grid failed or parsed empty, `--no-official`, a bundled file that failed validation): `carryOfficialFromClaims` gives each game of it the stamp its contest last showed, no notes, and brings the division's unmatched rows back; with the claims file alone, a league the run does not read is carried the same way with the notes (caveat 5) |
 | `sblive` (the si.com row's game id; `contest:<id>` for a disagreement mark) | a fill (rule 2: the whole `sblive:` game as published; rules 3 and 4: the value written onto the contest), with the row when the run read it, or a disagreement (`conflict`) with the scores the game showed beside it | step 08, `src/ingest/pipeline/steps/sblive-step.ts` | `decideBackfill` (rules 2 to 4 and the carry, rule 10, `src/ingest/crosscheck/backfill.ts`) and `decideReconcile` (rule 5, `src/ingest/crosscheck/sblive-crosscheck.ts`) | `applyBackfillDecision`, then `applyReconcile`; rule 2's games enter the view after the official stage, each on a fixture created from its row (`createSbliveFixtures`) | rule 10 re-applies the stored fills where still eligible (`storedFillsOf`) and a disagreement is kept while its game shows the scores it was published beside (`carriedConflicts`); the cross-check report is carried from the previous snapshot (caveat 4) |
-| `vnn` (`<school>:contest:<id>`) | `applied`: the venue name and address and the confirmed start time the game showed when published, whatever wrote them | step 09, `stepVnn` in `src/ingest/pipeline/steps/secondary-step.ts` | `decideVnn` over the events read; `decideVnnCarry` for a school whose calendar did not answer | `applyVnnStageDecision`: the events' decision, then the carry's | per school: the claims fill a hole with what the game last showed (`vnnPublishedFrom`); only with a previous snapshot. A claim never creates a fixture |
+| `vnn` (`<school>:contest:<id>`) | `applied`: the venue name and address and the confirmed start time the game showed when published, whatever wrote them | step 09, `stepVnn` in `src/ingest/pipeline/steps/school-calendars-step.ts` | `decideVnn` over the events read; `decideVnnCarry` for a school whose calendar did not answer | `applyVnnStageDecision`: the events' decision, then the carry's | per school: the claims fill a hole with what the game last showed (`vnnPublishedFrom`); only with a previous snapshot. A claim never creates a fixture |
 | `sdsSheet` (`<division>:<slugA>~<slugB>`, the pair sorted) | the sheet's result or its game to play as last published (the row without its host), the `host`, and, in `published`, the `contestId` and `dateLocal` of the game it was published on and, on a game the sheet scored or only the sheet has, the `fetchedAt` the game showed (the run that wrote the sheet's score, or built the game) | step 09, `src/ingest/pipeline/steps/sds-sheet-step.ts` | `decideSdsSheet` (`src/ingest/crosscheck/sds-sheet-results.ts`) | `applySdsSheetDecision`: the sheet's score (rule 2) or time (rule 4); a game only the sheet has (`cifsds:`, rules 3 and 5) enters the view on a fixture created from its row (`createSheetFixtures`) | per tab: the rows the previous publication showed, read back in its order (`storedSheetRows`) |
 | `cifss` (`contest:<id>`) | the cross-check report's conflict row for the game: the cifsshome.org score and its link | step 11b, `src/ingest/pipeline/steps/cifss-step.ts` (the report), recorded by `recordCifssClaims` | none: evidence only, handed to each game by `cifssEvidenceFrom` | `finalizeResult` (`withCifssScore`) at stage `results` | the report itself is carried over this run's games when a Section was not read in full; the claims are replaced every run by the report's rows (with the claims file alone and no report to carry, the stored claims stay) |
 | `box` (the contest) | the sides' box-score entry of the player-stats file, by team slug | the run, from `<data dir>/player-stats.json` (none with `--fixtures`), recorded by `recordBoxClaims` | none: evidence only, handed over by `boxEvidenceOf` | `finalizeResult` (`withBoxScore`) at stage `results` | the results step leaves each game's box evidence as the game holds it, and the stored claims stay until the end of the run, when `writeBackBoxClaims` rewrites them from the published games, so a carried contest shows the box score it was last published with |
 | `editor` (the ledger's `fixtureKey`) | the ledger's `CanonicalFixture` | `ledgerEditor` when the run's context is built, put on the store by `attachEditorClaims` | `matchMaxpreps` (rejected rows), the results step (listings, `ledgerProblems`), the official and si.com steps (moves) | `resolveMaxprepsClaim` (day and host), `finalizeResult` (result corrections) | never carried: rebuilt from the ledger every run, written to the file for information, discarded on read; a listing's fixture keeps its `published` history, which holds the stamp the listing was built with |
 
-**The stage driver** (`src/ingest/pipeline/run.ts`, `src/ingest/claims/view.ts`, `src/ingest/claims/resolve.ts`). The run keeps a view: the
+**The stage driver** (`src/ingest/pipeline/stages.ts`, `src/ingest/claims/view.ts`, `src/ingest/claims/resolve.ts`). The run keeps a view: the
 fixtures it publishes, in order, and the decisions each stage has taken about them. At each game stage, in the order
 `maxpreps`, `official`, `sblive`, `vnn`, `sdsSheet`, `classify`, `guards`, `results`, three things happen:
 
@@ -6843,7 +6843,7 @@ on points differently (see `docs/LEAGUE-RULES.md`).
 ### 5.3 si.com identity: id first
 
 si.com team names are not safe keys (statewide collisions, JV teams, renamed schools). The resolver
-in `src/ingest/sources/sblive.ts` identifies each side in this order:
+in `src/ingest/sources/sblive/games.ts` identifies each side in this order:
 
 1. the si.com **team id** is in the ignored list → refused (`ignored-team`);
 2. the team id equals a registry team's `sbliveTeamId` → that team (`team-id`);
@@ -6851,7 +6851,7 @@ in `src/ingest/sources/sblive.ts` identifies each side in this order:
    (`school-id`);
 4. the normalized name is `university`, `losaltos`, `santaclara`, `davis`, `westview`, `delnorte`,
    `marina`, `sanmarcos`, `missionvista`, `granitehills` or `southwest` (names shared with other
-   schools statewide: §1.2 caveat 9; `STATEWIDE_AMBIGUOUS` in `src/ingest/sources/sblive.ts`) → refused
+   schools statewide: §1.2 caveat 9; `STATEWIDE_AMBIGUOUS` in `src/ingest/sources/sblive/games.ts`) → refused
    (`ambiguous-name`). The last seven come from si.com's team search for the 50 Southern California
    names on 2026-10-06 **[V]**: Westview (ours 458949, San Diego; 464882 is West Los Angeles's, which
    si.com shows playing Sage Creek); Del Norte (ours 458937, San Diego; 458609 is Crescent City's, the
@@ -6955,7 +6955,7 @@ Diego), `a05bedf5`. `tests/fixtures/sblive/pcal-1002/` is the research record fo
 fills of 2026-10-02: `fill-candidates.json` (how the pages were captured, the si.com team ids, the
 fills, the rows dropped and the cross-check against MaxPreps) and `games-verified.json` (what each
 game page shows), with the team and game pages they cite. No test, script or manifest reads these
-files except `team-456851-york-falcons.html`, which `tests/ingest/crosscheck/backfill.test.ts` parses (York is JV
+files except `team-456851-york-falcons.html`, which `tests/ingest/crosscheck/backfill/backfill.test.ts` parses (York is JV
 only, `DATA_QUALITY.sbliveIgnoredTeamIds`). Keep them when fixtures are refreshed.
 
 **Postseason fixtures (2026-10-29/30).** No real 2026 bracket exists yet, so the CCS and San Diego bracket code is

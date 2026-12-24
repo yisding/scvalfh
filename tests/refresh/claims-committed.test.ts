@@ -7,7 +7,7 @@
  *
  * Two properties are NOT asserted, because the data crons may legitimately break them: the file's size (the pipeline
  * warns past CLAIMS_WARN_BYTES, and that warning is the signal), and that its `fetchedAt` is the snapshot's (the
- * pipeline ignores a mismatched file and seeds from the snapshot, src/ingest/pipeline/run.ts `previousClaims`; a data cron
+ * pipeline ignores a mismatched file and seeds from the snapshot, src/ingest/pipeline/run-files.ts `previousClaims`; a data cron
  * commit landing on main before a branch merges, or a workflow revert, makes one). When the stamps DO match the file
  * is the one the pipeline wrote for that snapshot, and then every MaxPreps game of the snapshot has a claim. A frozen
  * league's games are the previous snapshot's and its claims the ones the run started with (keepFrozenClaims), so the

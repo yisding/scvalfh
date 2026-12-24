@@ -1,35 +1,33 @@
 /**
- * Steps 02-06 for a build whose primary source is the league's own TeamSideline site (src/ingest/pipeline/primary.ts; the
- * VAL): one schedule page, the main level's (src/catalog/sports/shape.ts TeamsidelineSportSeason.pages.main), holds the whole
- * league's season, its scores and its table, so it takes the place of MaxPreps' bootstrap, league metas, reported
- * tables and team feeds at once.
+ * Steps 02-06 for a build whose primary source is the league's own TeamSideline site (../primary.ts; the VAL): one page
+ * holds the whole league's season, its scores and its table, so it takes the place of all five MaxPreps steps.
  *
- *  - COLLECT: the page (resource `teamsideline-schedule`), parsed whole (src/ingest/sources/teamsideline.ts) and checked to
- *    be the configured program and level (teamsidelinePageMismatch, the counterpart of the MaxPreps bootstrap's season
- *    check), then read as games (src/ingest/sources/teamsideline-games.ts), one `teamsideline` claim a game.
- *  - MATCH: the claims onto the store by contest id (a new game gets a fixture of its own, named by its day and
- *    sides); a game the page no longer lists loses its claim. The view starts from every game, by date then id.
- *  - A page that cannot be read, or is not the configured one, publishes nothing new: every league of the run is
- *    frozen to its previous snapshot (step 11 substitutes those games; with every league frozen the run aborts as a
- *    systemic outage, so the previous snapshot stays).
+ * Reads   the main level's schedule page (`teamsideline-schedule`; src/ingest/sources/teamsideline/).
+ * Decides that it is the configured program and level (the counterpart of the bootstrap's season check), and which
+ *         stored fixture each game is, by contest id: a new game gets a fixture of its own, and a game the page no
+ *         longer lists loses its claim.
+ * Writes  the view, every game by date then id, and one source row. The league's own table is not compared with the
+ *         computed one (that cross-check reads MaxPreps' record shape), so each division's reported table is 'skipped'.
+ * Fails   LEAGUE FREEZE of every league when the page cannot be read or is another one. With every league frozen step
+ *         11 aborts the run, so the previous snapshot stays.
  *
- * The league's own table is read with the page; it is not compared with the computed one yet (the reported-table
- * cross-check reads MaxPreps' record shape), so every division's reported table is 'skipped'.
+ * Held by tests/ingest/pipeline/val-soccer.test.ts.
  */
 
+import { LEAGUES } from '../../../catalog/leagues/leagues';
+import { SEASON_YEAR } from '../../../catalog/sports/current-season';
+import { byDateThenId } from '../../../domain/games/game-order';
+import type { LeagueId } from '../../../model/ids';
+import type { SourceStatus } from '../../../model/run-report';
 import { attachEditorClaims } from '../../claims/editor';
 import { baseFixtureId, fixtureSideKey } from '../../claims/identity';
 import type { TeamsidelineClaim } from '../../claims/types';
-import { byDateThenId } from '../../../domain/games/game-order';
-import { LEAGUES } from '../../../catalog/leagues/leagues';
-import { SEASON_YEAR } from '../../../catalog/sports/current-season';
-import { parseTeamsidelinePage, type TeamsidelinePage } from '../../sources/teamsideline';
-import { fallYearOf, teamsidelineGames } from '../../sources/teamsideline-games';
-import { teamsidelineLevel, teamsidelineLevelUrl, teamsidelinePageMismatch } from '../../sources/teamsideline-season';
-import type { LeagueId } from '../../../model/ids';
-import type { SourceStatus } from '../../../model/run-report';
-import type { PipelineContext, RunState } from '../ledger';
+import { fallYearOf, teamsidelineGames } from '../../sources/teamsideline/games';
+import { parseTeamsidelinePage, type TeamsidelinePage } from '../../sources/teamsideline/page';
+import { teamsidelineLevel, teamsidelineLevelUrl, teamsidelinePageMismatch } from '../../sources/teamsideline/requests';
+import type { PipelineContext } from '../context';
 import { classifyFetchError } from '../read';
+import type { RunState } from '../state';
 
 /** Every league of the run frozen to its previous snapshot, with the reason. */
 function freezeRun(ctx: PipelineContext, leagues: readonly LeagueId[], reason: string, cause: string): void {

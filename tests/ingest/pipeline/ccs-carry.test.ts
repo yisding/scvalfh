@@ -1,5 +1,5 @@
 /**
- * Step 09's CCS carry (src/ingest/pipeline/steps/secondary-step.ts `stepCcs`): a run that does not read CCS —
+ * Step 09's CCS carry (src/ingest/pipeline/steps/ccs-step.ts `stepCcs`): a run that does not read CCS —
  * `--leagues mcal` (no CCS league in the run), `--no-ccs`, the season gate, a corpus without the
  * resources, a failed request, or a tournament page `readTournamentPage` does not recognise (the 403
  * body MaxPreps' WAF serves) — keeps the previous snapshot's `bracketPublished`, `divisionsPublished`,
@@ -22,7 +22,7 @@ import type { Snapshot } from '../../../src/model/snapshot';
 import { REPO } from '../../support/helpers';
 import { snapshotOf, writeTempVariant } from '../../pipeline/support/run-corpus';
 
-const STEP = 'src/ingest/pipeline/steps/secondary-step.ts';
+const STEP = 'src/ingest/pipeline/steps/ccs-step.ts';
 
 /** One event the corpus never contains, so a carried calendar is unmistakable. */
 const EVENT: CcsCalendarEvent = {

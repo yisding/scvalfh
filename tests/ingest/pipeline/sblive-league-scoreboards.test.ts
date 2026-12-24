@@ -1,5 +1,5 @@
 /**
- * si.com's league scoreboards (src/ingest/sources/sblive.ts sbliveLeagueScoresUrl): read for a day the statewide scoreboard cut
+ * si.com's league scoreboards (src/ingest/sources/sblive/games.ts sbliveLeagueScoresUrl): read for a day the statewide scoreboard cut
  * short (its page holds a day's first 24 games), for the leagues of ours that played that day. The plan, the parser
  * over a real page, and the field hockey corpus run with one statewide day cut short, with and without the league page.
  */
@@ -9,10 +9,16 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { leagueScoreboardPlan, SBLIVE_LEAGUE_SCOREBOARD_CAP, SBLIVE_LEAGUE_SCOREBOARD_FAILURES, stepSblive } from '../../../src/ingest/pipeline/steps/sblive-step';
+import { stepSblive } from '../../../src/ingest/pipeline/steps/sblive-step';
+import {
+  leagueScoreboardPlan,
+  SBLIVE_LEAGUE_SCOREBOARD_CAP,
+  SBLIVE_LEAGUE_SCOREBOARD_FAILURES,
+} from '../../../src/ingest/pipeline/steps/sblive/scoreboards';
 import { stepOfficial } from '../../../src/ingest/pipeline/steps/official-step';
 import { getLeague } from '../../../src/catalog/leagues/leagues';
-import { parseLeagueScoresPage, parseScoresDay, sbliveLeagueScoresUrl } from '../../../src/ingest/sources/sblive';
+import { parseLeagueScoresPage, parseScoresDay } from '../../../src/ingest/sources/sblive/games';
+import { sbliveLeagueScoresUrl } from '../../../src/ingest/sources/sblive/requests';
 import { teamsInLeague } from '../../../src/catalog/teams/teams';
 import type { SourceStatus } from '../../../src/model/run-report';
 import { corpusDir, REPO } from '../../support/helpers';

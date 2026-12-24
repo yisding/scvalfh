@@ -6,7 +6,7 @@
 
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import type { ScheduleRow } from '../../../../src/ingest/sources/maxpreps';
+import type { ScheduleRow } from '../../../../src/ingest/sources/maxpreps/payload';
 import type { Game, PostseasonTag } from '../../../../src/model/game';
 import { importWords, type Words } from '../../../support/words';
 
@@ -15,7 +15,7 @@ interface Modules {
   format: Words;
   describe: typeof import('../../../../src/site/shared/games/describe-game');
   level: typeof import('../../../../src/domain/postseason/tied-final');
-  normalize: typeof import('../../../../src/ingest/sources/maxpreps-games');
+  normalize: typeof import('../../../../src/ingest/sources/maxpreps/games');
   teams: typeof import('../../../../src/catalog/teams/teams');
   builder: typeof import('../../../support/game-builder');
   helpers: typeof import('../../../support/helpers');
@@ -31,7 +31,7 @@ beforeAll(async () => {
     format: await importWords(),
     describe: await import('../../../../src/site/shared/games/describe-game'),
     level: await import('../../../../src/domain/postseason/tied-final'),
-    normalize: await import('../../../../src/ingest/sources/maxpreps-games'),
+    normalize: await import('../../../../src/ingest/sources/maxpreps/games'),
     teams: await import('../../../../src/catalog/teams/teams'),
     builder: await import('../../../support/game-builder'),
     helpers: await import('../../../support/helpers'),

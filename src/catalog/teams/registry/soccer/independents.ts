@@ -9,7 +9,7 @@
  *
  * si.com: each team's girls soccer games page (`team.id`, `team.webPath`, `team.school.id`), read 2026-12-15, found
  * through si.com's team search by name and city; never guessed. The search also finds the Oakwood Owls of North
- * Hollywood, so Oakwood is a statewide namesake here too (src/ingest/sources/sblive.ts). Luis Valdez's si.com school id
+ * Hollywood, so Oakwood is a statewide namesake here too (src/ingest/sources/sblive/games.ts). Luis Valdez's si.com school id
  * (39446) is on its school record since this change.
  */
 

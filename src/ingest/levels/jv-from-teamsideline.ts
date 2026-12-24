@@ -13,9 +13,13 @@ import { JvFileSchema, countJv, jvContentKey } from '../../domain/levels/level-f
 import type { Game } from '../../model/game';
 import { BUILT_BY } from '../pipeline/built-by';
 import { HttpClient } from '../sources/http';
-import { parseTeamsidelinePage } from '../sources/teamsideline';
-import { fallYearOf, teamsidelineGames } from '../sources/teamsideline-games';
-import { teamsidelineLevel, teamsidelineLevelUrl, teamsidelinePageMismatch } from '../sources/teamsideline-season';
+import { parseTeamsidelinePage } from '../sources/teamsideline/page';
+import { fallYearOf, teamsidelineGames } from '../sources/teamsideline/games';
+import {
+  teamsidelineLevel,
+  teamsidelineLevelUrl,
+  teamsidelinePageMismatch,
+} from '../sources/teamsideline/requests';
 import { prepareCapture, saveCapture, validateAssembled, writeIfChanged } from '../team-files/team-file';
 import { TEAMSIDELINE_NOTES } from './jv-notes';
 import { UNAVAILABLE } from './jv-source-state';

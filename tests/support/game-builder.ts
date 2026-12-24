@@ -10,7 +10,7 @@
  * stamp for it must name its own `source`.
  *
  * Result flags follow the score unless `results` overrides them, and the decider is set the way
- * src/ingest/sources/maxpreps-games.ts sets it: a level final flagged {W, L} between two teams of a section whose
+ * src/ingest/sources/maxpreps/games.ts sets it: a level final flagged {W, L} between two teams of a section whose
  * `shootout` rule is set (the Northern Section's EAL, the San Diego Section, across its conferences)
  * is 'SO' (no tally) unless it is a tournament row the section's rule does not cover; otherwise forfeit,
  * then the overtime count; then, as the classify step does, a level postseason final flagged {W, L} is 'SO' in
@@ -22,11 +22,11 @@
 import { classifyGame, crossDivisionNote, postseasonTag } from '../../src/domain/games/classify';
 import { getDivision, getSection, leagueOfDivision } from '../../src/catalog/leagues/leagues';
 import { settleLevelFinal } from '../../src/domain/postseason/tied-final';
-import { countsOf } from '../../src/domain/snapshot/snapshot-migrate';
 import { resolveTeam } from '../../src/catalog/teams/resolve-team';
 import type { Decider, Game, GameStatus, OfficialStamp, Outcome, PostseasonTag } from '../../src/model/game';
 import type { DivisionId } from '../../src/model/ids';
 import type { Snapshot } from '../../src/model/snapshot';
+import { countsOf } from '../../src/domain/snapshot/counts';
 
 let seq = 0;
 
@@ -104,7 +104,7 @@ export function game(spec: GameSpec): Game {
 
   const homeResult: Outcome | null = final ? (spec.results?.home ?? (hs! > as! ? 'W' : hs! < as! ? 'L' : 'T')) : null;
   const awayResult: Outcome | null = final ? (spec.results?.away ?? (as! > hs! ? 'W' : as! < hs! ? 'L' : 'T')) : null;
-  // As src/ingest/sources/maxpreps-games.ts: a tournament row (contestType 2 on either side) is outside a section rule that does
+  // As src/ingest/sources/maxpreps/games.ts: a tournament row (contestType 2 on either side) is outside a section rule that does
   // not cover tournaments (the San Diego Section's, SectionConfig.shootout.coversTournaments false).
   const rule = home.section === away.section ? getSection(home.section).shootout : null;
   const types = spec.contestTypes ?? (league ? { home: 0, away: 0 } : { home: 1, away: 1 });

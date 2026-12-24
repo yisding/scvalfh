@@ -18,22 +18,23 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import {
-  ClubRostersFileSchema,
-  clubKey,
-  rosterName,
-  rosterSource,
-  type ClubRostersFile,
-} from '../../src/ingest/club-rosters/club-rosters';
+import { ClubRostersFileSchema, clubKey, rosterName, rosterSource } from '../../src/ingest/club-rosters/club-rosters';
+import type { ClubRostersFile } from '../../src/ingest/club-rosters/club-rosters';
 import { birthYearClassYears } from '../../src/ingest/club-rosters/roster-class-years';
 import { isAnotherFormOf } from '../../src/ingest/player-registry/name-forms';
 import { describeChange } from '../../src/ingest/club-rosters/club-rosters-change';
 import type { ClubsView } from '../../src/domain/clubs/clubs-schema';
-import { checkCitations, copyText, findCarriedTies, findMovedTies, staleCitationsOf } from '../../src/ingest/club-rosters/moved-ties';
+import {
+  checkCitations,
+  copyText,
+  findCarriedTies,
+  findMovedTies,
+  staleCitationsOf,
+} from '../../src/ingest/club-rosters/moved-ties';
 import { nameKey } from '../../src/domain/names/name-compare';
 import { recaseName } from '../../src/domain/names/recase-name';
-import { eventUrl, rosterUrl } from '../../src/ingest/sources/tm2sign';
 import { rosterTeamId } from '../../src/domain/clubs/tm2-roster-address';
+import { eventUrl, rosterUrl } from '../../src/ingest/sources/tm2sign/requests';
 
 export type CopySport = 'soccer' | 'volleyball' | 'basketball' | 'field-hockey';
 export type ClubsForCopy = Pick<ClubsView, 'season' | 'clubs' | 'affiliations' | 'jvAffiliations'>;
@@ -135,7 +136,7 @@ export function copyFailures(sport: CopySport, text: string, clubs: ClubsForCopy
   }
 
   if (sport === 'volleyball') {
-    // TM2Sign's addresses as src/ingest/sources/tm2sign.ts writes them.
+    // TM2Sign's addresses as src/ingest/sources/tm2sign/ writes them.
     for (const t of file.teams) {
       if (t.url !== rosterUrl(t.teamId as number) || rosterTeamId(t.url) !== t.teamId) fail('addresses', `${t.teamName}: ${t.url} is not team ${t.teamId}'s roster address`);
     }

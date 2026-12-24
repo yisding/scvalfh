@@ -22,7 +22,7 @@ import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import { buildSdsBrackets } from '../../../src/domain/postseason/sds-bracket';
 import { sdsDivisionTeams } from '../../../src/domain/postseason/sds-division-teams';
 import { decideSdsSheet, sheetResultsFromGames, type SdsSheetApplyInput } from '../../../src/ingest/crosscheck/sds-sheet-results';
-import { GameSchema } from '../../../src/domain/snapshot/snapshot-schema';
+import { GameSchema } from '../../../src/domain/snapshot/schema/game';
 import { parseSdsBracketTab, type SdsSheetResult } from '../../../src/ingest/sources/sds-bracket-sheet';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';

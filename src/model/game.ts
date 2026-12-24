@@ -46,7 +46,7 @@ export type Decider = 'REG' | 'OT' | '2OT' | 'SO' | 'FORFEIT';
 export interface Record3 { w: number; l: number; t: number }
 
 /**
- * How a final ended, as this site records it (src/domain/results/result.ts `resolveResult`, the one place it is decided):
+ * How a final ended, as this site records it (src/domain/results/resolve-result.ts `resolveResult`, the one place it is decided):
  *  - 'regulation' / 'overtime': decided, or left level, on goals in play;
  *  - 'shootout': level in play and settled by the sport's tiebreak (field hockey's shootout or 1 v 1s, soccer's
  *    penalty kicks): a tally is stored, an official sheet says so, a second source records the level score with
@@ -214,7 +214,7 @@ export interface GameVenue {
 export interface PostseasonTag {
   /**
    * 'mcal-tournament' is the tag of any league whose postseason.kind is 'league-tournament' (MCAL today); the
-   * literal is kept for snapshot stability (src/domain/snapshot/snapshot-schema.ts PostseasonTagSchema). src/domain/games/classify.ts assigns.
+   * literal is kept for snapshot stability (src/domain/snapshot/schema/game.ts PostseasonTagSchema). src/domain/games/classify.ts assigns.
    * 'section-playoffs' is the San Diego Section's playoffs (DESIGN-socal §2.1.7): any game between two
    * teams of a section whose leagues' postseason.kind is 'section-playoffs', dated on or after the
    * leagues' `postseasonFrom` (Nov 2) or carrying contestType 4, whether or not the two share a conference;
@@ -244,7 +244,7 @@ export interface PostseasonTag {
 /**
  * What MaxPreps' schedule-calculated feed says about the tournament bracket a game belongs to, copied from the
  * row's `contest.tournamentId` / `tournamentBracketId` and `calculatedFields.bracketName` / `bracketIsPublished` /
- * `bracketMatchupID` / `tournamentName` / `tournamentCanonicalUrl`. Set by src/ingest/sources/maxpreps-games.ts only when the
+ * `bracketMatchupID` / `tournamentName` / `tournamentCanonicalUrl`. Set by src/ingest/sources/maxpreps/games.ts only when the
  * tournamentId is a real GUID: every 2026 crossover, Tournament of Champions and EAL row, and 2025's Super
  * Regional rows, carry the all-zero GUID with every bracket field null (read 2026-10-29), while the 2025 CCS
  * rows of Los Gatos carry the CCS championship's id, `bracketName 'Division 1'`, `bracketIsPublished true`.
@@ -392,15 +392,15 @@ export interface Game {
      */
     shootoutSource?: { source: 'sblive' | 'cifss'; score: { home: number; away: number } };
     /**
-     * What each team's own box score on MaxPreps says of the game, where it bears on the result
-     * (src/domain/results/box-evidence.ts): the goals its scorers total, the goals its goalkeepers conceded and their overtime minutes,
+     * What each team's own box score on MaxPreps says of the game, where it bears on the result (src/domain/results/
+     * box-evidence.ts): the goals its scorers total, the goals its goalkeepers conceded and their overtime minutes,
      * as its coach entered them. A separate entry from the score, so it can confirm it or contradict it.
      */
     boxScore?: { home?: BoxSide; away?: BoxSide };
     /** Set when the overtime shown is from a goalkeeper's overtime minutes in a box score and MaxPreps records none. */
     overtimeEvidence?: 'box-score';
     /**
-     * Set when the published score is not MaxPreps' but the one the other sources agree on (src/domain/results/result.ts
+     * Set when the published score is not MaxPreps' but the one the other sources agree on (src/domain/results/adjudicate.ts
      * adjudicateScore): MaxPreps' score and flags, kept so the choice can be made again as evidence changes, and
      * the sources that carried the published one.
      */
@@ -458,7 +458,7 @@ export interface Game {
     dateCorrection?: { maxprepsDateLocal: string; maxprepsTimeTba: boolean; source: string };
     /**
      * NEW. Set when MaxPreps records no overtime but the coach's game note says the game went to it
-     * (src/ingest/sources/maxpreps-games.ts overtimeFromNote): the note, so the game page can say where the OT came from.
+     * (src/ingest/sources/maxpreps/games.ts overtimeFromNote): the note, so the game page can say where the OT came from.
      */
     overtimeNote?: string;
   };

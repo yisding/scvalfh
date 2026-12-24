@@ -83,15 +83,14 @@ import {
   TM2_SPACING_MS,
   UNPAGED_MATCH_ROWS,
   eventUrl,
-  normalizeRoster,
   pacedFetch,
   parseListPage,
   readPaged,
   rosterUrl,
   teamsUrl,
   tm2signJson,
-  usavAge,
-} from '../../src/ingest/sources/tm2sign';
+} from '../../src/ingest/sources/tm2sign/requests';
+import { normalizeRoster, usavAge } from '../../src/ingest/sources/tm2sign/normalize';
 import { SPORT_ID } from '../../src/catalog/sports/current';
 import { runCliIfMain } from '../lib/cli';
 import { carryForward, withCarryNote } from '../lib/club-rosters-carry.mjs';

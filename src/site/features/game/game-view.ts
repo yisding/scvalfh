@@ -69,7 +69,8 @@ import {
 } from '../../shared/games/describe-game';
 import { capitalized } from '../../words/capitalized';
 import { SCORE_UNITS } from '../../words/score-words';
-import { otherScores, resolveResult } from '../../../domain/results/result';
+import { otherScores } from '../../../domain/results/other-scores';
+import { resolveResult } from '../../../domain/results/resolve-result';
 import { SPORT, SPORT_AUDIENCE } from '../../../catalog/sports/current';
 
 // ---------------------------------------------------------------- types
@@ -783,7 +784,7 @@ function postseasonView(game: Game, league: LeagueConfig | null): PostseasonView
 
 /**
  * `scoreNote` (D7): what this site does with a score the feed cannot state plainly. The rule it
- * cites is the section's (SectionConfig.shootout, keyed on the section as src/ingest/sources/maxpreps-games.ts keys decider
+ * cites is the section's (SectionConfig.shootout, keyed on the section as src/ingest/sources/maxpreps/games.ts keys decider
  * 'SO'): the Northern Section's Guidelines for the EAL (a 10-minute sudden-victory period, then 1 v 1s)
  * and the San Diego Field Hockey Officials Association's procedures for the San Diego Section (a
  * 10-minute 7 v 7 sudden-victory period, then 1 v 1 shootouts), whose rule covers a game between two of
@@ -836,7 +837,7 @@ function scoreNoteFor(
     }
   }
   if (display.kind === 'final' && game.decider !== 'SO' && evidence && (p.adjudicated || p.resultCorrection || result?.certainty === 'disputed' || result?.certainty === 'confirmed')) {
-    // The sources differ on this score: which one is published, and why (src/domain/results/result.ts adjudicateScore).
+    // The sources differ on this score: which one is published, and why (src/domain/results/adjudicate.ts adjudicateScore).
     notes.push(p.adjudicated ? `${evidence} This site shows ${level}.` : evidence);
   }
   if (display.kind === 'final' && p.overtimeEvidence === 'box-score') {
@@ -857,7 +858,7 @@ function scoreNoteFor(
         // asserted. si.com and the Section's power rankings record Mt. Carmel–Poway (Sep 11) as 2-0 where
         // MaxPreps has 0-0 marked W/L, so this note says what MaxPreps lists and why the win counts, then
         // what the other sources record (`disagreement`). "Outside a tournament": the SDFHOA procedures do
-        // not cover invitational tournaments (coversTournaments false), and src/ingest/sources/maxpreps-games.ts reads no 'SO'
+        // not cover invitational tournaments (coversTournaments false), and src/ingest/sources/maxpreps/games.ts reads no 'SO'
         // from a tournament row.
         const scope = section.shootout.coversTournaments ? '' : ' outside a tournament';
         notes.push(

@@ -1,7 +1,7 @@
 /**
- * Girls soccer's fixture ledger (src/domain/corrections/shape.ts): the tournament games MaxPreps lists at one school's home
- * though its own location note puts them at a third school's field, published at a neutral site
- * (src/domain/corrections/host-correction.ts). Read 2026-12-13.
+ * Girls soccer's entries in the corrections ledger (./shape.ts): the tournament games MaxPreps lists at one school's
+ * home though its own location note puts them at a third school's field, published at a neutral site
+ * (./host-correction.ts). Read 2026-12-13.
  */
 
 import type { FixtureLedger } from './shape';

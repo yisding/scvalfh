@@ -14,12 +14,12 @@
  * game against a team the header marks "(NO JV)" has (soccer's Gunderson): that game has no JV game, nor has any
  * other game of that team. A note this reads no other way throws, so a new form is read by a person first.
  *
- * Read by src/ingest/official/transcribe/bval-winter.ts (the bundled copy, from the transcribed text) and by the cron's
- * official step (src/ingest/pipeline/steps/official-step.ts), which reads a division's live document whenever BVAL has revised
- * it after our copy.
+ * Read by scripts/season/build-bval-winter-fixtures.ts (the bundled copy, from the transcribed text) and by the cron's
+ * official step (src/ingest/pipeline/steps/official-step.ts), which reads a division's live document whenever BVAL has
+ * revised it after our copy.
  */
 
-import { type BundleFixture } from './official-schema';
+import type { BundleFixture } from './official-schema';
 import { officialFixtureId } from '../../domain/games/official-fixture-id';
 import type { SportId } from '../../catalog/sports/current';
 import { resolveOfficialName } from '../../catalog/teams/resolve-team';

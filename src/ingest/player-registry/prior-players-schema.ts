@@ -8,7 +8,7 @@
  * It is not a roster. A stat sheet lists the players a coach entered a line for, so a team whose
  * coach entered nothing has status 'none' and a team's list can be short of its real roster; the
  * file claims only that each listed player was on the team's sheet. Names are rebuilt from the
- * career link (src/ingest/sources/maxpreps-stats-names.ts) and say so (`nameFrom`).
+ * career link (src/ingest/sources/maxpreps/stats-names.ts) and say so (`nameFrom`).
  *
  * Not sport-bound: it validates no slug against a registry, so one script can read all three sports'
  * copies. scripts/season/fetch-prior-players.ts checks the slugs against the registry it writes for.
@@ -23,8 +23,8 @@
 
 import { z } from 'zod';
 
-import { seasonYear } from './registry-schema';
 import { SPORT_IDS } from '../../catalog/sports/current';
+import { seasonYear } from './registry-schema';
 
 const text = z.string().min(1);
 

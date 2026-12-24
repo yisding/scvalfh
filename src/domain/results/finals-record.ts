@@ -1,3 +1,8 @@
+/**
+ * A win-loss-tie record counted straight from a list of games, for the pages that have no standings table to read one
+ * from. The varsity tables count in src/domain/standings/engine.ts.
+ */
+
 import { sideOutcome } from '../games/score';
 import type { Game, Record3 } from '../../model/game';
 

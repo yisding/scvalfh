@@ -1,33 +1,31 @@
 /**
- * Step 05 (SPEC §7.4): one schedule feed per registry team (FETCHABLE_TEAMS, registry order) of
- * every league in the run — every game, league and non-league.
+ * Step 05, schedules: one MaxPreps schedule feed per registry team of every league in the run, every game in it, league
+ * or not.
  *
- * Kept behaviour from the single-file cron:
- *  - the requests run in parallel (the MaxPreps client's gate keeps ≤3 in flight, ≥500 ms apart) but
- *    results land in per-team SLOTS, so the committed `sources` never reorder between runs;
- *  - a feed must contain its own teamId (the Presentation/Los Gatos routing bug);
- *  - an EMPTY feed for a team the previous snapshot holds games for is treated as a failure, so the
- *    carry-forward restores its rows instead of silently deleting its non-league games;
- *  - a failed feed carries that team's games from the stored MaxPreps claims (step 06 does the carry).
- * New: TBA rows are split off per feed first (§7.6), so one TBA row never rejects a whole feed;
- * ≥50% of a league's feeds failing is §7.5 trigger b (frozen with previous data, else degraded).
+ * Reads   the feeds, in parallel (the client's gate keeps at most 3 in flight, 500 ms or more apart), into per-team
+ *         slots, so the committed `sources` never reorder between runs.
+ * Decides whether each feed is its team's: it must hold its own teamId, and an EMPTY feed of a team the previous
+ *         snapshot has games for is a failure, so the carry restores its rows instead of silently deleting its
+ *         non-league games.
+ * Writes  `state.rows`, `state.feeds` and a source row per team. A TBA row is split off first (`state.tbaDropped`), so
+ *         one never rejects a whole feed.
+ * Fails   a failed feed carries its team's games from the stored claims (step 06 does the carry); half of a league's
+ *         feeds or more is LEAGUE FREEZE (b).
+ *
+ * Held by tests/ingest/pipeline/guards.test.ts and carry.test.ts.
  */
 
 import { getLeague } from '../../../catalog/leagues/leagues';
-import { ScheduleResponseSchema, assertFeedHasTeam, splitTbaRows, type ScheduleRow } from '../../sources/maxpreps';
 import { FETCHABLE_TEAMS, TEAMS } from '../../../catalog/teams/teams';
 import type { LeagueId } from '../../../model/ids';
 import type { SourceStatus } from '../../../model/run-report';
 import type { Team } from '../../../model/team';
-import {
-  asOfStamp,
-  carriedFromOf,
-  hasPreviousData,
-  lastFreshStamp,
-  type PipelineContext,
-  type RunState,
-} from '../ledger';
+import { assertFeedHasTeam, ScheduleResponseSchema, type ScheduleRow } from '../../sources/maxpreps/payload';
+import { splitTbaRows } from '../../sources/maxpreps/tba-rows';
+import type { PipelineContext } from '../context';
+import { asOfStamp, carriedFromOf, hasPreviousData, lastFreshStamp } from '../previous';
 import { classifyFetchError, parseJsonBody } from '../read';
+import type { RunState } from '../state';
 import { resourceUrl } from '../transport';
 
 /** §7.5 trigger b: this share (or more) of a league's attempted feeds failed. */

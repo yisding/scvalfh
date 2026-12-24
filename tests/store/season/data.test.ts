@@ -24,7 +24,7 @@ import {
 import { ladderRung } from '../../../src/catalog/leagues/league-rules';
 import { REGIONS, SECTIONS } from '../../../src/catalog/leagues/config/sections';
 import { buildSeason } from '../../../src/domain/snapshot/season-build';
-import { countsOf } from '../../../src/domain/snapshot/snapshot-migrate';
+import { countsOf } from '../../../src/domain/snapshot/counts';
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import { computeStandings } from '../../../src/domain/standings/engine';
 import { leaguePairings } from '../../../src/domain/standings/pairings';

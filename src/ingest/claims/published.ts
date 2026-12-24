@@ -2,9 +2,9 @@
  * The fixture of a published game: the claims an evidence source or a write-back keeps
  * about a game go to the fixture that game is. A MaxPreps contest is the fixture holding its MaxPreps claim; a
  * `cifsds:` game is the fixture the bracket sheet's stage created for it, found by the contest its sheet claim was
- * published on; an `official:` game (an editor's listing) is the editor's fixture, named by the listing's
- * fixtureKey, which is the contest id without its prefix; an si.com rule-2 game (`sblive:`) is the fixture the si.com
- * stage keeps its fill on (src/ingest/claims/sources/sblive-claims.ts). Pure apart from `publishedFixture`, which may create a
+ * published on; an `official:` game (an editor's listing) is the editor's fixture, named by the listing's fixtureKey,
+ * which is the contest id without its prefix; an si.com rule-2 game (`sblive:`) is the fixture the si.com stage keeps
+ * its fill on (src/ingest/claims/sources/sblive-claims.ts). Pure apart from `publishedFixture`, which may create a
  * fixture in the store.
  */
 

@@ -17,7 +17,7 @@ import { carryOfficialFromClaims, decisionsFromOfficialStep, storedOfficialFromS
 import { ClaimStore } from '../../../src/ingest/claims/store';
 import { ALL_DIVISIONS } from '../../../src/catalog/leagues/leagues';
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
-import { carryOfficialForward } from '../../../src/ingest/sources/scval-pdf';
+import { carryOfficialForward } from '../../../src/ingest/official/carry';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';
 import { corpusSnapshotPath, final2026SnapshotRaw } from '../../support/helpers';

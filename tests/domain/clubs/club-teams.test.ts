@@ -23,7 +23,7 @@ import { type NcvaTeam } from '../../../src/domain/club-season/ncva-event-schema
 import { type NcvaEventEntry } from '../../../src/domain/club-season/ncva-event-files';
 import { isClubSeason } from '../../../src/domain/clubs/clubs-schema';
 import { joinClubTeams, type TieToJoin } from '../../../src/domain/clubs/club-teams';
-import { rosterUrl } from '../../../src/ingest/sources/tm2sign';
+import { rosterUrl } from '../../../src/ingest/sources/tm2sign/requests';
 import { clubsViewOf, REPO } from '../../support/helpers';
 import { ALL_ROOTS } from '../../support/import-graph';
 

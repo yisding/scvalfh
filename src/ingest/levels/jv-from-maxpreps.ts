@@ -5,8 +5,9 @@ import type { JvSourceState } from '../../domain/levels/level-file-schema';
 import { byDateThenId } from '../../domain/games/game-order';
 import type { Game } from '../../model/game';
 import type { Team } from '../../model/team';
-import { ScheduleResponseSchema, assertFeedHasTeam, splitTbaRows, type ScheduleRow } from '../sources/maxpreps';
-import { normalizeGames } from '../sources/maxpreps-games';
+import { ScheduleResponseSchema, assertFeedHasTeam, type ScheduleRow } from '../sources/maxpreps/payload';
+import { splitTbaRows } from '../sources/maxpreps/tba-rows';
+import { normalizeGames } from '../sources/maxpreps/games';
 import { failedState, involves, readState } from './jv-source-state';
 import type { PreviousJv } from './previous-jv-file';
 

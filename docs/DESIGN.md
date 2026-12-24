@@ -5390,7 +5390,7 @@ except where this section says otherwise (§35.4 times, §35.7 the freshness pol
 ### 35.1 Data
 
 - **One committed file, refreshed by a job.** `data/field-hockey/festival.json` is TourneyMachine's public results
-  feed trimmed and normalized by `src/ingest/sources/tourneymachine.ts` (`normalizeFestival`, a pure function over the
+  feed trimmed and normalized by `src/ingest/sources/tourneymachine/feed-event.ts` (`normalizeFestival`, a pure function over the
   raw JSON) and written by `scripts/refresh/fetch-festival.ts` (`pnpm fetch-festival`); its schema and joins are
   `src/domain/tournaments/event-file-schema.ts`, its loader `src/store/tournaments/live-event-files.ts` (docs/DATA-SOURCES.md). Pages read only
   the committed file: the browser never calls TourneyMachine, and `lib/sources` stays out of app/ and components/.
@@ -6816,7 +6816,7 @@ jersey number too."
 - **Not done.** A club position for every player. The sources that have one are each club's own roster page and
   SportsRecruits team pages: one source a club, uneven, and joined to a league roster by name alone for some 4,500
   players on no tracked roster. Not looked into further.
-- **Tests.** `tests/ingest/sources/tm2sign.test.ts` (the roster read), `tests/scripts/fetch-club-rosters-ncva.test.ts` (a kept player is
+- **Tests.** `tests/ingest/sources/tm2sign/normalize.test.ts` (the roster read), `tests/scripts/fetch-club-rosters-ncva.test.ts` (a kept player is
   two names and a number, by the roster's own), `tests/store/clubs/league-rosters.test.ts` (the reader, and the committed copy's
   player keys), `tests/site/features/club-season/club-team-roster.test.ts` (each page's numbers are its roster's, a tracked player's her
   row's; her school position among her facts; the merge in memory).
@@ -7287,8 +7287,8 @@ section says otherwise. It is built the day before play starts, with no game pla
 ### 49.1 The pages source
 
 TourneyMachine's JSON feed answers a 302 for this tournament (DATA-SOURCES §1.16d), so the event reads the HTML pages
-instead (`source: 'pages'` in `src/domain/tournaments/live-events.ts`): `src/ingest/sources/tourneymachine-pages.ts` turns the tournament page
-and its two division pages (parsed by `src/ingest/sources/tourneymachine-html.ts`, which also reads the bracket drawing's game
+instead (`source: 'pages'` in `src/domain/tournaments/live-events.ts`): `src/ingest/sources/tourneymachine/pages-event.ts` turns the tournament page
+and its two division pages (parsed by `src/ingest/sources/tourneymachine/pages.ts`, which also reads the bracket drawing's game
 boxes) into the same `FestivalFile`. What the pages lack the event supplies or the normalizer derives:
 
 - **Venue.** None on the pages: the event's `venue` (the Legacy Center's address from USA Field Hockey's page). The
@@ -7940,7 +7940,7 @@ Wolves (a NorCal Impact team).
 
 ### 54.1 What the pages source learned
 
-`src/ingest/sources/tourneymachine-pages.ts` and `src/ingest/sources/tourneymachine.ts` (DATA-SOURCES §1.16i):
+`src/ingest/sources/tourneymachine/pages-event.ts` and `src/ingest/sources/tourneymachine/feed-event.ts` (DATA-SOURCES §1.16i):
 
 - **Divisions left out.** The tournament page lists three showcases beside the four divisions (GK/Shooter Showcase,
   READY2PLAY, UCS): sessions for individual players. `skipDivisions` now applies to the pages source too, and

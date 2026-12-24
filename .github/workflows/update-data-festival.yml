@@ -189,7 +189,7 @@ jobs:
 
       # The festival file through its validating loader and the clubs map against it; not the whole suite.
       - name: Test
-        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine.test.ts tests/store/tournaments/festival-clubs.test.ts
+        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/ingest/sources/tourneymachine/feed-version.test.ts tests/store/tournaments/festival-clubs.test.ts
 
       # Non-blocking: TourneyMachine moved or added a slot when the cron lines the fetched file derives differ from
       # this file's. A warning on the run, never a failure (the scores still commit); the fix is to paste the lines

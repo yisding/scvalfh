@@ -1,15 +1,16 @@
 /**
- * A fixture's history of contest ids. A game is published under one contest id at a time, but not always the same
- * one: si.com's rule 2 publishes a game MaxPreps does not list as `sblive:<id>`, the San Diego bracket sheet one as
- * `cifsds:<pair>`, the editor's listing one as `official:<key>`, and when MaxPreps lists the game later its contest
- * takes the game over. The fixture records every contest id its game was published under (`Fixture.published`),
- * and when a MaxPreps contest takes over a game whose fixture another source created, the contest's claim joins that
- * fixture (ClaimStore.merge), so the fixture's id is the same before and after.
+ * A claims fixture's history of contest ids. A game is published under one contest id at a time, but not always the
+ * same one: si.com's rule 2 publishes a game MaxPreps does not list as `sblive:<id>`, the San Diego bracket sheet one
+ * as `cifsds:<pair>`, the editor's listing one as `official:<key>`, and when MaxPreps lists the game later its contest
+ * takes the game over. The fixture records every contest id its game was published under (`Fixture.published`), and the
+ * contest's claim joins the fixture another source created (ClaimStore.merge), so the fixture's id is the same before
+ * and after.
  *
- * Which contest takes a game over is the rule assembly has always published as `supersededGames` (lib/pipeline/
- * steps/assemble.ts supersededGamesOf), read here off the claims instead of the previous snapshot's games: an
- * `sblive:` game by the contest stamped with the official fixture its fill was published on; a `cifsds:` game or an
- * editor listing by the nearest contest of the same two schools within SDS_SHEET_DATE_TOLERANCE_DAYS of its day.
+ * Which contest takes a game over is the rule assembly publishes as `supersededGames`
+ * (src/ingest/pipeline/steps/assemble-step.ts supersededGamesOf), read here off the claims: an `sblive:` game by the
+ * contest stamped with the official fixture its fill was published on; a `cifsds:` game or an editor listing by the
+ * nearest contest of the same two schools within SDS_SHEET_DATE_TOLERANCE_DAYS of its day. Held by
+ * tests/ingest/claims/supersede.test.ts.
  */
 
 import { dayDiff } from '../../core/dates';

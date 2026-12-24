@@ -9,19 +9,21 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { TransportError, type ResourceKey, type Transport } from '../../../src/ingest/pipeline/contract';
+import { TransportError } from '../../../src/ingest/pipeline/contract';
+import type { ResourceKey, Transport } from '../../../src/ingest/pipeline/contract';
 import type { RawResponse } from '../../../src/ingest/sources/http';
-import { SILENT_SINK, emptyRunState } from '../../../src/ingest/pipeline/ledger';
-import { createPipelineContext, parseRunArgs } from '../../../src/ingest/pipeline/run';
 import { stepCifss } from '../../../src/ingest/pipeline/steps/cifss-step';
 import { resourceUrl } from '../../../src/ingest/pipeline/transport';
 import { CIFSS_SECTIONS } from '../../../src/ingest/sources/cifss';
-import type { ScheduleRow } from '../../../src/ingest/sources/maxpreps';
 import { resolveTeam } from '../../../src/catalog/teams/resolve-team';
 import type { CifssCrossCheck } from '../../../src/model/run-report';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';
 import { REPO, game } from '../../support/helpers';
+import { SILENT_SINK, createPipelineContext } from '../../../src/ingest/pipeline/context';
+import { emptyRunState } from '../../../src/ingest/pipeline/state';
+import { parseRunArgs } from '../../../src/ingest/pipeline/cli';
+import type { ScheduleRow } from '../../../src/ingest/sources/maxpreps/payload';
 
 /** A real listing with no games: its column heads and an empty body. */
 const EMPTY = '<html><body><table class="table"><thead><tr><th>Home Score</th><th>Away Score</th></tr></thead><tbody></tbody></table></body></html>';

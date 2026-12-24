@@ -34,7 +34,7 @@ import { officialDocumentOf } from '../../../src/catalog/leagues/official-docume
 import { officialChangesCellText, sha256Hex, tdCellBodies } from '../../../src/ingest/official/validate';
 import { BOOTSTRAP_URL } from '../../../src/catalog/sports/current-season';
 import { HttpError, type HttpResponse } from '../../../src/ingest/sources/http';
-import { MaxPrepsError } from '../../../src/ingest/sources/maxpreps';
+import { MaxPrepsError } from '../../../src/ingest/sources/maxpreps/error';
 import { ALL_DIVISIONS } from '../../../src/catalog/leagues/leagues';
 import { TEAMS, getTeamBySlug } from '../../../src/catalog/teams/teams';
 import { REPO, corpusDir, variantDir } from '../../support/helpers';

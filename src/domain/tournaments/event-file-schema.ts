@@ -1,7 +1,7 @@
 /**
  * The Zod contract for data/field-hockey/festival.json — the 2026 National Hockey Festival's divisions, pools,
  * teams and games as TourneyMachine publishes them (/festival, DESIGN §35), normalized by
- * src/ingest/sources/tourneymachine.ts and written by scripts/refresh/fetch-festival.ts.
+ * src/ingest/sources/tourneymachine/feed-event.ts and written by scripts/refresh/fetch-festival.ts.
  *
  * The feed's own words are kept verbatim (team names, division names, the placement slots' "Pool T 3rd Place"
  * labels); nothing here calls a game a final or a championship. Times: `start` is the venue's wall clock (the feed's
@@ -98,7 +98,7 @@ export const FestivalPoolSchema = z.object({ id: text, name: text, teamIds: z.ar
 export const FestivalDivisionSchema = z.object({
   /** TourneyMachine's integer division id (1, 3, 5, 9, 14, 16, 22, 29). */
   key: int,
-  /** 'u14-11v11' (src/ingest/sources/tourneymachine.ts divisionLabels). */
+  /** 'u14-11v11' (src/ingest/sources/tourneymachine/feed-event.ts divisionLabels). */
   slug: slugId,
   /** The feed's name: 'U-19 Girls 11v11'. */
   name: text,

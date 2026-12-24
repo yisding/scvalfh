@@ -27,12 +27,16 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { recaseName } from '../../../src/domain/names/recase-name';
-import { PlayerStatsFileSchema, type PlayerStatsFile } from '../../../src/domain/players/player-stats-schema';
-import { RostersSchema, type Rosters } from '../../../src/domain/players/roster-capture-schema';
-import { parsePlayerStats, joinToRoster } from '../../../src/ingest/sources/maxpreps-player-stats';
-import { parseRosterPage, parseRosterTable } from '../../../src/ingest/sources/maxpreps-roster';
+import { PlayerStatsFileSchema } from '../../../src/domain/players/player-stats-schema';
+import type { PlayerStatsFile } from '../../../src/domain/players/player-stats-schema';
+import { RostersSchema } from '../../../src/domain/players/roster-capture-schema';
+import type { Rosters } from '../../../src/domain/players/roster-capture-schema';
 import { getTeamBySlug } from '../../../src/catalog/teams/teams';
 import { FIXTURE_DIR, runScript } from '../../support/helpers';
+import { parsePlayerStats } from '../../../src/ingest/sources/maxpreps/player-stats';
+import { joinToRoster } from '../../../src/ingest/sources/maxpreps/player-stats-roster';
+import { parseRosterPage } from '../../../src/ingest/sources/maxpreps/roster';
+import { parseRosterTable } from '../../../src/ingest/sources/maxpreps/roster-table';
 
 const ROSTER_SAMPLE = ['leigh', 'greenfield', 'del-mar', 'stevenson', 'monterey', 'university-sf', 'marin-catholic'];
 const STATS_SAMPLE = ['leigh', 'stevenson', 'university-sf', 'marin-catholic', 'berkeley', 'del-mar', 'monterey'];

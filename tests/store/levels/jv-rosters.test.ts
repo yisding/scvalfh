@@ -19,10 +19,10 @@ import { JvSiteRostersFileSchema } from '../../../src/domain/levels/school-site-
 import { readJvSiteRosters, readRosterCapture } from '../../../src/ingest/player-registry/roster-captures';
 import { getEnrichedTeamRoster } from '../../../src/store/players/rosters';
 import { ROSTER_TEAM_COUNT, RostersSchema } from '../../../src/domain/players/roster-capture-schema';
-import { jvRosterUrl } from '../../../src/ingest/sources/maxpreps-roster';
 import { TEAMS, getTeamBySlug } from '../../../src/catalog/teams/teams';
 import { REPO } from '../../support/helpers';
 import { textOf } from '../../support/html-text';
+import { jvRosterUrl } from '../../../src/ingest/sources/maxpreps/requests';
 
 const read = (name: string): unknown => JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', name), 'utf8'));
 

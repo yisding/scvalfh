@@ -1,32 +1,19 @@
 /**
- * Standings computed from game rows: a stage interpreter driven by src/catalog/leagues/leagues.ts (SPEC §5.2-§5.8).
+ * Standings computed from game rows: one body for every league, driven by src/catalog/leagues/leagues.ts (SPEC
+ * §5.2-§5.8). SCVAL's by-laws are the reference (the block below the imports has their articles) and its tables are
+ * golden-gated byte for byte.
  *
- * SCVAL (SCVAL Field Hockey By-Laws 2026-27) is the reference and is golden-gated byte for byte:
- * Article VI §1: the divisions play a double round robin; DIVISION GAMES ONLY count to the
- *   division record.
- * Article VI §2: 3 points for a win, 1 for a tie. "The division placement/standings will be the
- *   order of team points." A tie at the top means co-champions.
- * Article VI §3: if tied in points, better head-to-head record among the tied teams. "Work to
- *   bring one team out (once one is out start again through the tie breakers)."
- * Article VI §4: then the greater number of wins in division play.
- * Article VI §5: then the least goals given up between the tied teams.
- * Article VI §6: then goal differential between the tied teams.
- * Article VI §7: then a coin flip — which we cannot compute, so those teams SHARE a place and
- *   carry `tiebreak.shared`.
- * Article VII §2: places 1-3 are automatic qualifiers; 4th plays in on Oct 30 for the SCVAL 7th
- *   AQ; the play-in loser and both 5th-place teams go to CCS for at-large consideration.
+ * Every other league is the same body with its own config: points, the tiebreak chain (keyed by where the tied points
+ * bucket starts), the multi-team procedure (`partition-restart` for SCVAL, PCAL and EAL, `seed-one-restart` for BVAL
+ * and MCAL), MCAL's last tournament place, citations and ladder. The EAL breaks no tie at all (`['no-rule']`): a tie
+ * for first is co-champions.
  *
- * Every other league is the same body with its own config: points, the tiebreak chain (keyed by
- * where the tied points bucket starts), the multi-team procedure (`partition-restart` for SCVAL,
- * PCAL and EAL, `seed-one-restart` for BVAL and MCAL), MCAL's last tournament place, citations and
- * ladder. The EAL breaks no tie at all (`['no-rule']`): a tie for first is co-champions.
+ * MaxPreps' own row is kept verbatim on every Standing for the published cross-check: its De Anza arithmetic is
+ * internally suspect (Homestead and Cupertino both report 0 league goals for), which is why this site computes and
+ * publishes the disagreement instead of trusting it.
  *
- * MaxPreps' own row is kept verbatim on every Standing for the published cross-check: its De Anza
- * arithmetic is internally suspect (Homestead and Cupertino both report 0 league goals for),
- * which is exactly why we compute and publish the disagreement instead of trusting it.
- *
- * Its neighbours in src/domain/standings/ hold the rest: ladder.ts (playoff statuses and their copy),
- * cross-check.ts (the MaxPreps comparison), missing.ts (missing league results) and pairings.ts.
+ * Beside it: ladder.ts (playoff statuses and their copy), cross-check.ts (the MaxPreps comparison), missing.ts (missing
+ * league results) and pairings.ts.
  */
 
 import { byDateThenId } from '../games/game-order';
@@ -51,6 +38,23 @@ import type { Game, Outcome, Record3 } from '../../model/game';
 import type { Team } from '../../model/team';
 import { compareToReported } from './cross-check';
 import { playoffStatusFor } from './ladder';
+
+/*
+ * SCVAL (SCVAL Field Hockey By-Laws 2026-27) is the reference and is golden-gated byte for byte:
+ * Article VI §1: the divisions play a double round robin; DIVISION GAMES ONLY count to the
+ *   division record.
+ * Article VI §2: 3 points for a win, 1 for a tie. "The division placement/standings will be the
+ *   order of team points." A tie at the top means co-champions.
+ * Article VI §3: if tied in points, better head-to-head record among the tied teams. "Work to
+ *   bring one team out (once one is out start again through the tie breakers)."
+ * Article VI §4: then the greater number of wins in division play.
+ * Article VI §5: then the least goals given up between the tied teams.
+ * Article VI §6: then goal differential between the tied teams.
+ * Article VI §7: then a coin flip — which we cannot compute, so those teams SHARE a place and
+ *   carry `tiebreak.shared`.
+ * Article VII §2: places 1-3 are automatic qualifiers; 4th plays in on Oct 30 for the SCVAL 7th
+ *   AQ; the play-in loser and both 5th-place teams go to CCS for at-large consideration.
+ */
 
 // ---------------------------------------------------------------- accumulation
 

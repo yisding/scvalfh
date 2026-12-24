@@ -83,7 +83,7 @@ describe('the soccer PCAL config', () => {
     vi.stubEnv('SCVAL_SPORT', 'soccer');
     vi.resetModules();
     const { getLeague } = await import('../../src/catalog/leagues/leagues');
-    const { isExcludedFor } = await import('../../src/ingest/pipeline/steps/official-step');
+    const { isExcludedFor } = await import('../../src/ingest/pipeline/steps/official/match-league');
     const { getSnapshot } = await import('../../src/store/season/snapshot');
     const pcal = getLeague('pcal');
     const id = '879e86fa-8463-4512-87f3-6f77342c4de9';

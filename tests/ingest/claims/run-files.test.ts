@@ -14,8 +14,10 @@ import { describe, expect, it } from 'vitest';
 import { claimsFileText, claimsPathOf, parseClaimsText } from '../../../src/ingest/claims/file';
 import type { ClaimsFile } from '../../../src/ingest/claims/types';
 import { loadCorpus } from '../../../src/ingest/pipeline/corpus';
-import { SILENT_SINK } from '../../../src/ingest/pipeline/ledger';
-import { parseRunArgs, prepareRun, runPipeline, writeOutputs } from '../../../src/ingest/pipeline/run';
+import { SILENT_SINK } from '../../../src/ingest/pipeline/context';
+import { runPipeline } from '../../../src/ingest/pipeline/run';
+import { parseRunArgs, prepareRun } from '../../../src/ingest/pipeline/cli';
+import { writeOutputs } from '../../../src/ingest/pipeline/run-files';
 import { REPO, corpusDir, variantDir } from '../../support/helpers';
 import { NOOP_STEPS } from '../../pipeline/support/noop-steps';
 

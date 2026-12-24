@@ -1,38 +1,15 @@
 /**
- * The fixture ledger of this build's sport (src/domain/corrections/shape.ts), checked at import, and the ways the pipeline
- * and the snapshot loader read it. This is the one module that knows the ledger's shape: every step that merges a
- * source into the record asks it for the slice that step works on, keyed the way the step meets the game.
+ * This build's corrections ledger (./shape.ts has its shape and its words), checked at import, and the one module that
+ * knows how to read it: a step that merges a source into the record asks for the slice it works on, keyed the way the
+ * step meets the game. `LedgerView` says what each slice is and who reads it.
  *
  * The pipeline reads the ledger once, as the editor's claims (src/ingest/claims/editor.ts), and passes their slices
- * (`ledgerView` of those claims, the same as LEDGER_VIEW) to every rule it calls. LEDGER_VIEW itself is what the
- * rule modules' parameters default to, for the snapshot loader, the site, the JV script and the tests.
+ * (`ledgerView` of those claims, the same as LEDGER_VIEW) to every rule it calls. LEDGER_VIEW itself is what those
+ * rules' parameters default to, for the snapshot loader, the site, the JV script and the tests.
  *
- *   rejected   MaxPreps contests that are not games, or are a fixture's duplicate rows → dropped
- *              pipeline: src/ingest/claims/sources/maxpreps-claims.ts matchMaxpreps (applyExclusions, through exclusionsOf)
- *              default:  EXCLUSIONS, src/domain/snapshot/snapshot-migrate.ts
- *   dates      the day of a fixture whose MaxPreps contest is dated otherwise, by contest
- *              pipeline: src/ingest/claims/resolve.ts resolveMaxprepsClaim (applyDateCorrection)
- *              default:  src/ingest/sources/maxpreps-games.ts normalizeGames (scripts/refresh/fetch-jv.ts, tests), src/domain/snapshot/snapshot-migrate.ts
- *   hosts      the host of a fixture whose MaxPreps contest lists the other school, or a neutral site where it
- *              lists either, by contest
- *              pipeline: src/ingest/claims/resolve.ts resolveMaxprepsClaim (applyHostCorrection)
- *              default:  src/domain/corrections/host-correction.ts applyHostCorrection (src/domain/snapshot/snapshot-migrate.ts)
- *   results    the result of a fixture a better source records, by contest
- *              pipeline: src/ingest/claims/resolve.ts stage `results` (finalizeResult), src/ingest/pipeline/steps/results-step.ts
- *                        (correctionProblems), src/ingest/pipeline/steps/guards-step.ts (the finals count)
- *              default:  src/domain/results/result.ts applyResultCorrection (src/domain/snapshot/snapshot-migrate.ts)
- *   listed     the fixtures no feed lists, as games to put on the schedule
- *              pipeline: src/ingest/pipeline/steps/results-step.ts decideResults (decideAddedGames), src/ingest/pipeline/steps/guards-step.ts
- *              default:  src/domain/results/result.ts withAddedGames (src/domain/snapshot/snapshot-migrate.ts), src/store/levels/jv.ts
- *   moves      the day and host of a fixture linked to a league fixture, by league fixture id
- *              pipeline: src/ingest/pipeline/steps/official-step.ts, sblive.ts (playedFixture), assemble.ts (fixtureGame)
- *              default:  src/ingest/crosscheck/backfill.ts playedFixture, src/domain/results/fixture-games.ts fixtureGame (src/store/season/snapshot.ts)
- *   byContest  the fixture a MaxPreps contest is
- *              pipeline: src/ingest/pipeline/steps/results-step.ts (ledgerProblems), src/ingest/claims/from-snapshot.ts maxprepsBaseId
- *                        (a linked contest's fixture is named after the ledger's)
- *
- * `ledgerProblems` is the other direction: the ledger checked against the games the sources gave, so a fixture
- * whose linked contest is another pair, another day or another host than it states is reported, never applied.
+ * `ledgerProblems` is the other direction: the ledger checked against the games the sources gave, so a fixture whose
+ * linked contest is another pair, another day or another host than it states is reported, never applied. Held by
+ * tests/domain/corrections/ledger.test.ts.
  */
 
 import { sideSlug } from '../games/game-slug';
@@ -76,14 +53,52 @@ export type HostCorrections = Readonly<Record<ContestId, HostCorrection>>;
 export type ResultCorrections = Readonly<Record<ContestId, ResultCorrection>>;
 export type FixtureMoves = Readonly<Record<string, FixtureMove>>;
 
+/** The ledger as the steps read it. Each slice names its reader in the pipeline, then who reads it by default (LEDGER_VIEW). */
 export interface LedgerView {
-  /** The fixture a MaxPreps contest is, by contest id. */
+  /**
+   * The fixture a MaxPreps contest is, by contest id.
+   * Pipeline: results-step.ts (`ledgerProblems`); src/ingest/claims/from-snapshot.ts maxprepsBaseId, which names a linked
+   * contest's claims fixture after this one.
+   */
   byContest: ReadonlyMap<ContestId, CanonicalFixture>;
+  /**
+   * MaxPreps contests that are not games, or are a fixture's duplicate rows: dropped.
+   * Pipeline: src/ingest/claims/sources/maxpreps-claims.ts matchMaxpreps (applyExclusions, through exclusionsOf).
+   * Default: EXCLUSIONS below, for a stored file (src/domain/snapshot/migrations/recorded-results.ts).
+   */
   rejected: Readonly<Record<ContestId, string>>;
+  /**
+   * The day of a fixture whose MaxPreps contest is dated otherwise, by contest.
+   * Pipeline: src/ingest/claims/resolve.ts resolveMaxprepsClaim (applyDateCorrection).
+   * Default: src/ingest/sources/maxpreps/games.ts normalizeGames (the JV script and tests), and a stored file.
+   */
   dates: DateCorrections;
+  /**
+   * The host of a fixture whose MaxPreps contest lists the other school, or a neutral site where it lists either, by
+   * contest.
+   * Pipeline: src/ingest/claims/resolve.ts resolveMaxprepsClaim (applyHostCorrection).
+   * Default: ./host-correction.ts, for normalizeGames and a stored file.
+   */
   hosts: HostCorrections;
+  /**
+   * The result of a fixture a better source records, by contest.
+   * Pipeline: src/ingest/claims/resolve.ts stage `results` (finalizeResult), results-step.ts (correctionProblems),
+   * guards-step.ts (the finals count).
+   * Default: src/domain/results/result-correction.ts, for a stored file.
+   */
   results: ResultCorrections;
+  /**
+   * The fixtures no feed lists, as games to put on the schedule.
+   * Pipeline: results-step.ts decideResults (decideAddedGames), guards-step.ts.
+   * Default: src/domain/results/added-games.ts withAddedGames, for a stored file; src/store/levels/jv.ts.
+   */
   listed: readonly AddedGame[];
+  /**
+   * The day and host of a fixture linked to a league fixture, by league fixture id.
+   * Pipeline: official-step.ts, sblive-step.ts (playedFixture), assemble-step.ts (fixtureGame).
+   * Default: src/ingest/crosscheck/backfill/fixture-moves.ts playedFixture; src/domain/results/fixture-games.ts
+   * fixtureGame, for the site (src/store/season/snapshot.ts).
+   */
   moves: FixtureMoves;
 }
 
@@ -92,7 +107,7 @@ export function fixtureKey(f: Pick<CanonicalFixture, 'dateKey' | 'home' | 'away'
   return `${f.dateKey}-${f.away}-at-${f.home}`;
 }
 
-/** The ledger as each step reads it (the module comment's table). */
+/** The ledger as each step reads it. */
 export function ledgerView(ledger: FixtureLedger): LedgerView {
   const byContest = new Map<ContestId, CanonicalFixture>();
   const rejected: Record<ContestId, string> = { ...ledger.rejected };

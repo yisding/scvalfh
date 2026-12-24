@@ -4,7 +4,7 @@ import { TEAMS } from '../../catalog/teams/teams';
 import type { JvSbliveRow, JvSourceState } from '../../domain/levels/level-file-schema';
 import { jvSbliveTeamId } from '../../domain/levels/jv-teams';
 import type { Team } from '../../model/team';
-import { combineJvCopies, parseJvTeamGamesPage, type JvSbliveCopy } from '../sources/sblive-jv';
+import { combineJvCopies, parseJvTeamGamesPage, type JvSbliveCopy } from '../sources/sblive/jv';
 import type { LevelRun } from './jv-from-maxpreps';
 import { UNAVAILABLE, failedState, readState } from './jv-source-state';
 

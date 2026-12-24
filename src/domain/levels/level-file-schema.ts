@@ -3,11 +3,15 @@
  * JV schedule feeds, plus the scored si.com JV finals that src/domain/levels/jv-merge.ts may supplement them with), and
  * data/<sport>/freshman.json, the same shape read from MaxPreps alone (src/domain/levels/freshman-file.ts adds its rules).
  *
- * Kept apart from the read APIs (src/store/levels/), so scripts/refresh/fetch-jv.ts can validate what it is about to
- * write without importing what it is about to overwrite. The file stores what each source said, not a blend: `games` are
- * MaxPreps' contests exactly as src/ingest/sources/maxpreps-games.ts builds a varsity game from a schedule row, and
- * `sblive` are si.com's scored JV finals. The merge is a pure function of the file, decided again on every load, so a
- * failed feed's rows can be carried forward per source.
+ * Separate from src/store/levels/jv.ts (the read API, which imports the file) so scripts/refresh/fetch-jv.ts can
+ * validate what it is about to write without importing what it is about to overwrite — the same
+ * split as src/domain/players/player-stats-schema.ts / src/store/players/player-stats.ts.
+ *
+ * The file stores what each source said, not a blend: `games` are MaxPreps' JV contests exactly as
+ * src/ingest/sources/maxpreps/games.ts builds a varsity game from a schedule row, and `sblive` are si.com's scored JV
+ * finals. What the site shows is `mergeJv(games, sblive, today)`, a pure function of the file, so
+ * a failed feed's rows can be carried forward per source and the merge is decided again on every
+ * load.
  *
  * Invariants:
  *   1. exactly one team per registry team, in registry order, each with its registry id
@@ -26,10 +30,10 @@ import { isSbliveContestId } from '../games/game-id';
 import { JV_SLUG_BY_SBLIVE_ID } from './jv-teams';
 import { dateKey, httpUrl, slugId } from '../../core/schema-primitives';
 import { BoxScoreSchema } from '../players/player-stats-schema';
-import { GameSchema } from '../snapshot/snapshot-schema';
 import { contentKey } from '../../core/stable-json';
 import { HAS_MAXPREPS } from '../../catalog/sports/current';
 import { TEAMS, getTeamBySlug } from '../../catalog/teams/teams';
+import { GameSchema } from '../snapshot/schema/game';
 
 const JV_SLUGS: ReadonlySet<string> = new Set(TEAMS.map((t) => t.slug));
 /** How many teams a level's file holds: TEAMS.length. */

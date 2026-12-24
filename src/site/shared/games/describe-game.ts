@@ -39,7 +39,7 @@ import {
 import { divisionHeading } from '../../../catalog/leagues/league-names';
 import { isOfficialContestId } from '../../../domain/games/game-id';
 import { pairingRoundOf } from '../../../store/season/postseason-round-label';
-import { resolveResult } from '../../../domain/results/result';
+import { resolveResult } from '../../../domain/results/resolve-result';
 import { shootoutRuleSectionOf, shootoutSectionOf } from '../../../domain/results/section-rule';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { Game, Outcome, PostseasonTag } from '../../../model/game';
@@ -343,7 +343,7 @@ export function shootoutCitationParts(citation: string): { source: string; proce
  *    first goal cannot give (field hockey only: `SPORT_OVERTIME_IS_SUDDEN_VICTORY`). Corning 2, Bella Vista 0
  *    (Oct 5, EAL) has one overtime period recorded.
  *
- * Keyed on the section, as src/ingest/sources/maxpreps-games.ts keys 'SO', not on the table the game counts in: Mission Hills
+ * Keyed on the section, as src/ingest/sources/maxpreps/games.ts keys 'SO', not on the table the game counts in: Mission Hills
  * 1, Del Norte 2 (Sep 14, 59b0f6a5, Valley v Palomar, countsFor null) has 2 overtime periods recorded and
  * read '(2 OT)', which the San Diego rule of one period then a shootout cannot give. A postseason-tagged
  * game is left alone: the SDFHOA playoff procedure is one full 10-minute period, then a 10-minute
@@ -381,7 +381,7 @@ export function overtimeInDoubt(game: Game): boolean {
  *    sections: src/domain/postseason/tied-final.ts): the sport's own tiebreak (`SPORT_TIEBREAK_WORDS`: 'a shootout',
  *    soccer's 'penalty kicks'), 'unverified', because the feed marks the winner and says nothing of how.
  *
- * Whether the tiebreak is established is the recorded result's call (src/domain/results/result.ts `resolveResult`, ending
+ * Whether the tiebreak is established is the recorded result's call (src/domain/results/resolve-result.ts `resolveResult`, ending
  * 'shootout'): a stored tally, the San Diego Section's own bracket sheet ("1-1 (2-1 SO)"), a second source that
  * records the level score with the one goal a shootout winner is credited (Escondido 0, El Capitan 0: si.com and
  * cifsshome.org both have 1-0), or a section whose box scores show it (the EAL). Anything else is 'unverified'.

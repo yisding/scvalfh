@@ -5,11 +5,11 @@
  * row id in the event's feed: the key that joins the tie to a team of an event file (src/domain/clubs/club-teams.ts), the
  * kept copy's team (src/ingest/club-rosters/moved-ties.ts) and the comparison's `rosterSource` (src/ingest/club-rosters/club-rosters.ts).
  *
- * A leaf with no import, so the site's pages may load it: src/ingest/sources/tm2sign.ts, which builds the address
+ * A leaf with no import, so the site's pages may load it: src/ingest/sources/tm2sign/requests.ts, which builds the address
  * (`rosterUrl`), is build-only (tests/architecture/build-only-boundary.test.ts) and re-exports `rosterTeamId` from here.
  */
 
-/** Exactly the addresses `rosterUrl` (src/ingest/sources/tm2sign.ts) writes. */
+/** Exactly the addresses `rosterUrl` (src/ingest/sources/tm2sign/requests.ts) writes. */
 export const TM2_ROSTER_ADDRESS = /^https:\/\/tm2sign\.com\/api\/public\/scheduler-teams\/(\d+)\/roster$/;
 
 /** The team's row id out of a roster address (`rosterUrl`'s inverse), or null for any other address. */

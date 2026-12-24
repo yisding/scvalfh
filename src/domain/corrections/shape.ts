@@ -1,26 +1,16 @@
 /**
- * The fixture ledger: this site's own record of a game, and where each source has it.
+ * The shape of the corrections ledger: this site's own record of a game its sources have wrong, and where each source
+ * has it. One `CanonicalFixture` per game states its day, host and visitor, and `sources` names the row of each source
+ * that is that game. The sources are merged into the fixture (./ledger.ts), never the other way round, and a fact is
+ * never stated twice. A game with no fixture is published as the sources have it.
  *
- * Every source this site reads is wrong now and then: MaxPreps dates a game on the league's day and not the day
- * it was played, lists a game twice, stores a shootout tally as the score, or never lists the game at all. The
- * ledger is where this site says what a game WAS, once: one `CanonicalFixture` per game, stating its day, host and
- * visitor, and under `sources` which row of which source is that game. The sources are then merged into the
- * fixture (src/domain/corrections/ledger.ts), never the other way round:
- *
- *  - the MaxPreps contest named in `sources.maxpreps` supplies everything the fixture does not state (the start
- *    time, the score, the links); where it disagrees with a fact the fixture cites (`date`, `host`, `result`) the
- *    fixture's fact is published and MaxPreps' version is kept in the game's provenance, which the game page prints;
- *  - a contest in `sources.maxprepsDuplicates` is another MaxPreps row for the same game and is dropped, as is a
- *    row in the ledger's `rejected` list, which is no game at all (a scrimmage, a row for a game never played);
- *  - the league fixture named in `sources.official` is this game, so the league's schedule, si.com's score for it
- *    and the JV game that goes with it are looked for on the fixture's day and at its host;
- *  - a fixture with a `listing` is on no feed: the listing is the citing source's account of it (start, site,
- *    result), and the game is on the schedule from it until a feed lists the pair on that day. Where the league
- *    scheduled it, `sources.official` names the league's fixture too, and the game counts as that fixture.
- *
- * A game with no fixture is published as the sources have it: the ledger holds only the games a person has had to
- * say something about. A fact is never stated twice: a game with a corrected date and a corrected result is one
- * fixture, and a correction to it is an edit to that fixture.
+ * The words, which mean other things elsewhere in this repo:
+ *  - ledger: this one, kept by hand. ./{basketball,field-hockey,soccer}.ts hold its entries and the site cites it. What
+ *    a refresh records about itself is a run ledger (src/ingest/pipeline/run-ledger.ts).
+ *  - fixture: here, an entry of this ledger. A league fixture (`OfficialFixture`) is a game on a league's own schedule,
+ *    and a claims fixture (src/ingest/claims/types.ts) is any game a run has a claim about.
+ *  - claim: what one source says of a game, in the pipeline only. Each entry here is read as the editor's claim
+ *    (src/ingest/claims/editor.ts).
  */
 
 import type { AddedGame, ResultCorrection } from '../../model/game';
@@ -46,14 +36,19 @@ export interface CanonicalFixture {
   away: TeamSlug;
   /** Where each source has this game. At least one of `maxpreps`, `official` or the fixture's `listing`. */
   sources: {
-    /** The MaxPreps contest that is this game. */
+    /**
+     * The MaxPreps contest that is this game. It supplies everything the fixture does not state (the start time, the
+     * score, the links); where it disagrees with a fact the fixture cites (`date`, `host`, `result`), the fixture's is
+     * published and MaxPreps' version is kept in the game's provenance, which the game page prints.
+     */
     maxpreps?: ContestId;
     /** Other MaxPreps contests that are this same game (a second row, a stale earlier date): each is dropped, with why. */
     maxprepsDuplicates?: Readonly<Record<ContestId, string>>;
     /**
      * The league fixture (`division:date:away@home`) that is this game, where it was played on another day, and
      * maybe at the other school, than the league's document says, and MaxPreps has no contest for it. With a
-     * `listing`, the league fixture the listed game is, on the league's day or another.
+     * `listing`, the league fixture the listed game is, on the league's day or another. The league's schedule,
+     * si.com's score for it and the JV game that goes with it are looked for on this fixture's day and at its host.
      */
     official?: string;
   };
@@ -74,13 +69,16 @@ export interface CanonicalFixture {
    * tally; or, with `goals` null, the winner alone. Where MaxPreps has another result, it is kept on the game.
    */
   result?: ResultCorrection;
-  /** The citing source's account of a game no feed lists. Never with `sources.maxpreps`. */
+  /**
+   * The citing source's account of a game no feed lists (start, site, result): the game is on the schedule from it
+   * until a feed lists the pair on that day. Never with `sources.maxpreps`.
+   */
   listing?: FixtureListing;
 }
 
 export interface FixtureLedger {
   /** In the order they were recorded; a contest, a league fixture and a (day, pair) each appear in at most one. */
   fixtures: readonly CanonicalFixture[];
-  /** MaxPreps contests that are no game at all, with why: dropped, and never a fixture. */
+  /** MaxPreps contests that are no game at all (a scrimmage, a row for a game never played), with why: dropped, and never a fixture. */
   rejected: Readonly<Record<ContestId, string>>;
 }

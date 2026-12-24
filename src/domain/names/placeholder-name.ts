@@ -11,7 +11,7 @@
  * number at all comes out as "Player #Unknown" (Priory boys basketball, 2026-12-12; its jersey field keeps "Unkno").
  *
  * It is a number that played, not a known person. The roster keeps the row under "Player #4", the
- * word "null" dropped (src/ingest/sources/maxpreps-roster.ts), and its stat lines join to it as any row's
+ * word "null" dropped (src/ingest/sources/maxpreps/roster.ts), and its stat lines join to it as any row's
  * do; data/field-hockey/rosters-enrichment.json gives it a name where another source ties one to the number. Left
  * unnamed it is never a registry player: the number may be anyone's (Gilroy's "Player #11" and
  * "Player #12" were once joined into one person under "null Player #12").
