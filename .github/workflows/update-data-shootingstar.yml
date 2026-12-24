@@ -1,6 +1,6 @@
 # Shooting Star Thanksgiving 2026's results (Performance Sport Events, Nov 27-29, Glover Park, Glen Allen, and River
 # City Sportsplex, Midlothian, Va.; /tournaments/shootingstar/2026, DESIGN §37, §57): `pnpm fetch-festival --event shootingstar` reads
-# TourneyMachine's feed into data/field-hockey/shootingstar.json (scripts/fetch-festival.ts, DATA-SOURCES §1.16a), the
+# TourneyMachine's feed into data/field-hockey/shootingstar.json (scripts/refresh/fetch-festival.ts, DATA-SOURCES §1.16a), the
 # event's data tests run on it, and the file is committed only when its content changed (festivalContentKey:
 # everything but `fetchedAt`). The commit is the deploy: Cloudflare Workers Builds rebuilds the field hockey Worker on
 # a push touching data/field-hockey/, and the pages show the new scores. Field hockey's build only; the job writes
@@ -9,15 +9,15 @@
 # This is update-data-festival.yml's job for a second tournament (owner ask, 2026-11-28: "do the same things we did
 # for the Festival"); its header explains every choice, and only what differs is said here.
 #
-# Schedule (lib/festival/festival-crons.ts, the festival's rule). Games start on the hour (Fri and Sat 8 AM-7 PM ET,
+# Schedule (src/domain/tournaments/event-crons.ts, the festival's rule). Games start on the hour (Fri and Sat 8 AM-7 PM ET,
 # Sun 8 AM-1 PM: TourneyMachine's slots). Games last 55 minutes (the club packet: "55 minute games (2 x 25 min
 # halves)", "55 minute games (4 x 12 min quarters)"), so a slot ends at :55 as the festival's does
-# (lib/festival/events.ts scheduleGameMinutes), and six runs follow it, 12 to 62
+# (src/domain/tournaments/live-events.ts scheduleGameMinutes), and six runs follow it, 12 to 62
 # minutes after, :07, :17, :27, :37, :47 and :57 past the next hour; one catch-up a day follows its last slot by
 # 2 h 15 min. Cron fields are UTC and Virginia is on EST (UTC-5) all three days, so the Friday and Saturday evening
 # runs (00:07-01:57 UTC) and the 10:10 PM ET catch-ups fall on the next UTC day. The lines below are exactly what
 # `pnpm festival-crons --event shootingstar` derived from shootingstar.json as first published (2026-11-28); the
-# frozen copy of those slots is tests/fixtures/shootingstar/slots-2026.json, and tests/workflows.test.ts holds the
+# frozen copy of those slots is tests/fixtures/shootingstar/slots-2026.json, and tests/operations/workflows.test.ts holds the
 # lines to it, never to the live file. The "Schedule drift check" step warns (never fails) when TourneyMachine moves
 # a slot; paste its lines here.
 #
@@ -171,20 +171,20 @@ jobs:
 
       # Both events' files through the validating loader (it loads both) and the clubs maps against them; not the whole suite.
       - name: Test
-        run: pnpm exec vitest run tests/festival-file.test.ts tests/tourneymachine.test.ts tests/festival-clubs.test.ts tests/shootingstar-file.test.ts
+        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/shootingstar-file.test.ts
 
       # Non-blocking: what the pages' copy says of the event (no finals, 3/1/0 points, the names they print) still
-      # holds for the file just fetched (tests/ui/shootingstar-pages.test.ts, the two describes ci alone would
+      # holds for the file just fetched (tests/site/features/tournaments/shootingstar-pages.test.ts, the two describes ci alone would
       # otherwise check: a data commit runs no ci). A warning on the run, never a failure: the scores still commit,
       # and the fix is to the copy.
       - name: Copy check
         continue-on-error: true
         run: |
           set +e -uo pipefail
-          if pnpm exec vitest run tests/ui/shootingstar-pages.test.ts -t "the event as the copy describes it|the event’s names as published" > copy-check.log 2>&1; then
+          if pnpm exec vitest run tests/site/features/tournaments/shootingstar-pages.test.ts -t "the event as the copy describes it|the event’s names as published" > copy-check.log 2>&1; then
             echo "the pages' copy still holds for this read"
           else
-            echo "::warning::the Shooting Star pages' copy no longer matches the data (finals, points or names changed): see tests/ui/shootingstar-pages.test.ts"
+            echo "::warning::the Shooting Star pages' copy no longer matches the data (finals, points or names changed): see tests/site/features/tournaments/shootingstar-pages.test.ts"
             tail -40 copy-check.log
           fi
           rm -f copy-check.log

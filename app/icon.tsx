@@ -1,4 +1,4 @@
-import { monogramImage } from '../components/metadata/monogram-image';
+import { monogramImage } from '../src/site/metadata/monogram-image';
 
 /**
  * The favicon: a plain `FH` monogram (DESIGN §7.1's language, applied to the site itself).

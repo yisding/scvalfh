@@ -1,19 +1,19 @@
 import type { NextConfig } from 'next';
 
-import { awardsRedirects } from './lib/awards';
-import { getGames } from './lib/data';
-import { renamedGameRedirects } from './lib/game-aliases';
-import { renamedJvGameRedirects } from './lib/jv/jv-aliases';
-import { getJvGameBySlug } from './lib/jv/jv';
-import { renamedTeamRedirects } from './lib/team-aliases';
-import { formerSlugRedirects } from './lib/ncva/club-season';
-import { ncvaEvents } from './lib/ncva/ncva';
-import { readPastEditionKeys } from './lib/past-results/past-results';
-import { getClub } from './lib/players/clubs';
-import { getTeamBySlug } from './lib/teams';
-import { tournamentRedirects } from './lib/tournaments/redirects';
-import { tournamentClubRenames } from './lib/tournaments/tournaments';
-import { IS_FIELD_HOCKEY, SPORT_HOME } from './lib/sports/current';
+import { awardsRedirects } from './src/site/features/home/awards';
+import { getGames } from './src/store/season/games';
+import { renamedGameRedirects } from './src/store/redirects/games';
+import { renamedJvGameRedirects } from './src/store/redirects/jv-games';
+import { getJvGameBySlug } from './src/store/levels/jv';
+import { renamedTeamRedirects } from './src/store/redirects/teams';
+import { formerSlugRedirects } from './src/domain/club-season/club-season';
+import { ncvaEvents } from './src/store/club-season/ncva';
+import { readPastEditionKeys } from './src/store/tournaments/past-results';
+import { getClub } from './src/store/clubs/clubs';
+import { getTeamBySlug } from './src/catalog/teams/teams';
+import { tournamentRedirects } from './src/domain/tournaments/redirects';
+import { tournamentClubRenames } from './src/store/tournaments/tournaments';
+import { IS_FIELD_HOCKEY, SPORT_HOME } from './src/catalog/sports/current';
 
 /**
  * The site is static route families built from one JSON snapshot — pages `/`, `/standings`,
@@ -23,7 +23,7 @@ import { IS_FIELD_HOCKEY, SPORT_HOME } from './lib/sports/current';
  * data/player-accounts.json through data/field-hockey/player-index.json, and the roster files, not the snapshot), the
  * tournaments (field hockey only, DESIGN §57, §58): `/tournaments`, `/tournaments/[series]`,
  * `/tournaments/[series]/[edition]` and, for an edition with the festival family's pages, its `/schedule`, `/clubs`,
- * `/clubs/[club]`, `/teams/[team]` and `/[division]` (from lib/tournaments/registry.ts and the events' files and national-clubs.json under
+ * `/clubs/[club]`, `/teams/[team]` and `/[division]` (from src/domain/tournaments/editions.ts and the events' files and national-clubs.json under
  * data/field-hockey, DESIGN §35, §37, §49.8, §54, §56), and for an archived edition its `/[division]` (the files of
  * data/field-hockey/past-results and ranking-results, read at build time, DESIGN §44, §58), plus the OG
  * images beside them and the metadata routes (icons, manifest, sitemap, robots) — every one
@@ -49,7 +49,7 @@ const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: process.env.SCVAL_SKIP_BUILD_TYPECHECK === '1' },
 
   /**
-   * The sport this build covers (lib/sports/current.ts; docs/MULTI-SPORT.md): `SCVAL_SPORT=soccer pnpm build`
+   * The sport this build covers (src/catalog/sports/current.ts; docs/MULTI-SPORT.md): `SCVAL_SPORT=soccer pnpm build`
    * builds the soccer site, anything unset builds field hockey. `env` inlines it into the browser bundles as
    * well as the server's, so a client component never reads a different sport from the page it hydrates.
    * SCVAL_HOME is the build's SPORT_HOME, inlined so app/page.tsx's branch on it folds: the score view's script stays
@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
    * reads this key from next.config too; `next start` serves the same pages from disk). When the
    * prerender outgrows it, the handler evicts the earliest-seeded routes (/about, /schedule, every
    * /game page, …) while seeding, and their first request renders on demand instead of serving the
-   * build, which scripts/smoke-server.sh catches as `x-nextjs-cache: MISS`.
+   * build, which scripts/checks/smoke-server.sh catches as `x-nextjs-cache: MISS`.
    *
    * Measured after `pnpm build:vinext` on 2026-12-21 (the archive's editions under /tournaments and the national club
    * pages, DESIGN §58 and §59: 5,224 seeded routes): dist/server/prerendered-routes holds 979,885,283 bytes — 3,478
@@ -88,7 +88,7 @@ const nextConfig: NextConfig = {
    *
    * Earlier measurements, same method: 163,011,433 bytes on 2026-10-04 (49 teams in five leagues,
    * 396 games, 57 game days: 537 .html, 536 .rsc, 522 .route; 384 MB was 2.47 ×) and 127,990,691
-   * bytes on 2026-10-02 (43 teams, 364 games). scripts/smoke-server.sh (`x-nextjs-cache: MISS`) is
+   * bytes on 2026-10-02 (43 teams, 364 games). scripts/checks/smoke-server.sh (`x-nextjs-cache: MISS`) is
    * the check that the setting is enough.
    */
   cacheMaxMemorySize: 1920 * 1024 * 1024,
@@ -112,7 +112,7 @@ const nextConfig: NextConfig = {
    *
    * This is also Next's and Vercel's own default for a page that must revalidate, and vinext does not
    * read it as non-cacheable (no `no-store`, `no-cache` or `private`), so its prerendered pages are
-   * still served from the build (`x-nextjs-cache: HIT`, scripts/smoke-server.sh).
+   * still served from the build (`x-nextjs-cache: HIT`, scripts/checks/smoke-server.sh).
    *
    * The open-tab half of freshness is not this header's: the client router reuses a prefetched
    * static page for `x-nextjs-stale-time` (five minutes) without a request.
@@ -137,34 +137,34 @@ const nextConfig: NextConfig = {
    * the four icon routes, all built from the same snapshot and all wanting the same freshness.
    */
   /**
-   * A game's page is `/game/<slug>` (lib/game-slug.ts), and the slug follows the game: one moved to another day,
+   * A game's page is `/game/<slug>` (src/domain/games/game-slug.ts), and the slug follows the game: one moved to another day,
    * or whose host or opponent's name changed, has a new slug, and the one it had is an alias (`Game.aliases`,
-   * lib/game-urls.ts). Each such alias is a 308 to the page it is at now, and the same for its OG image
-   * (lib/game-aliases.ts). Built at build time from the games as the pages read them (lib/data.ts), so a data
+   * src/domain/games/game-urls.ts). Each such alias is a 308 to the page it is at now, and the same for its OG image
+   * (src/store/redirects/games.ts). Built at build time from the games as the pages read them (src/store/season/snapshot.ts), so a data
    * commit's redeploy brings the new ones; vinext bakes them into its server entry, so the Worker has them too.
    *
    * The OLD ID URLS (`/game/<MaxPreps GUID>` and the rest) are not here: there is one per game published before
    * slugs, more than the 1,024 redirects a config may carry on Vercel, so proxy.ts answers those.
-   * scripts/smoke-server.sh checks both kinds on all three servers.
+   * scripts/checks/smoke-server.sh checks both kinds on all three servers.
    *
-   * A team whose slug changed (lib/team-aliases.ts) has the same: its old `/teams/<slug>` and OG image are 308s to
-   * the new ones. So does a JV game page whose slug changed when a side was renamed (lib/jv/jv-aliases.ts): the JV file
+   * A team whose slug changed (src/store/redirects/teams.ts) has the same: its old `/teams/<slug>` and OG image are 308s to
+   * the new ones. So does a JV game page whose slug changed when a side was renamed (src/store/redirects/jv-games.ts): the JV file
    * keeps no slug history, so those are listed by hand.
    *
    * In volleyball's build, a club team whose slug changed during an NCVA league (a row with no code given one: the
-   * event file's `formerSlugs`) has its old season page address 308 to the new one (lib/ncva/club-season.ts
+   * event file's `formerSlugs`) has its old season page address 308 to the new one (src/domain/club-season/club-season.ts
    * formerSlugRedirects, for a team whose club has a record: the pages' own check; DESIGN §41). Read from the event files here, in Node, as the prerender reads them; another
    * build reads none (`ncvaEvents()` is []).
    *
    * In field hockey's build, the awards draft's old address, `/draft/awards`, is a 307 to the published post on
-   * Stick Together (lib/awards.ts); and the tournament pages' short and old addresses (lib/tournaments/redirects.ts,
+   * Stick Together (src/site/features/home/awards.ts); and the tournament pages' short and old addresses (src/domain/tournaments/redirects.ts,
    * DESIGN §57.3): each series' short address ('/festival', '/nitq', …) a 307 to its current edition, each old deep
    * link ('/festival/schedule', '/nitq/brighton/u16', and Brighton's single-site '/nitq/u16' of Dec 18-20, 2026) a
-   * 308 to the same page under /tournaments, and each club slug renamed by the club registry (lib/tournaments/tournaments.ts
+   * 308 to the same page under /tournaments, and each club slug renamed by the club registry (src/store/tournaments/tournaments.ts
    * tournamentClubRenames, DESIGN §56) a 308 to its new club page; and the archive's old addresses (DESIGN §58.5):
    * '/club-results' a 308 to /tournaments, and each past edition's '/club-results/<id>' and its divisions a 308 to the
    * edition's pages under /tournaments, from the files' ids and series, read here in Node as the NCVA files are.
-   * tests/tournaments-redirects.test.ts holds the total well under Vercel's 1,024.
+   * tests/domain/tournaments/tournaments-redirects.test.ts holds the total well under Vercel's 1,024.
    */
   async redirects() {
     return [

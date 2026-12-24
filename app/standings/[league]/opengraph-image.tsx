@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation';
 
-import { OG_SIZE } from '../../../components/metadata/og-theme';
-import { LEAGUE_STANDINGS_CARD_ALT } from '../../../components/metadata/league-standings-card-alt';
+import { OG_SIZE } from '../../../src/site/metadata/og-theme';
+import { LEAGUE_STANDINGS_CARD_ALT } from '../../../src/site/metadata/league-standings-card-alt';
 
 /**
  * The `/standings/<league>` OG card (SPEC §8.4), rendered by
- * `components/metadata/league-standings-card.tsx`.
+ * `src/site/features/standings/league-standings-card.tsx`.
  *
  * `dynamicParams` cannot reach a metadata route (Next's metadata-route loader drops it; see
  * app/teams/[slug]/opengraph-image.tsx), so this file states its own `generateStaticParams` —
@@ -18,15 +18,15 @@ export const size = OG_SIZE;
 export const contentType = 'image/png';
 
 export async function generateStaticParams(): Promise<{ league: string }[]> {
-  const { getLeagueIds } = await import('../../../lib/data');
+  const { getLeagueIds } = await import('../../../src/store/season/leagues');
   return getLeagueIds().map((league) => ({ league }));
 }
 
 export default async function Image({ params }: PageProps<'/standings/[league]'>) {
   const { league } = await params;
   const [{ getLeagueSummary }, { leagueStandingsCard }] = await Promise.all([
-    import('../../../lib/data'),
-    import('../../../components/metadata/league-standings-card'),
+    import('../../../src/store/season/leagues'),
+    import('../../../src/site/features/standings/league-standings-card'),
   ]);
   if (!getLeagueSummary(league)) notFound();
   return leagueStandingsCard(league);

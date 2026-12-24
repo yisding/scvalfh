@@ -1,28 +1,28 @@
 import type { Metadata } from 'next';
 
-import AboutJumpList from '../../components/about/AboutJumpList';
-import { buildAboutView } from '../../components/about/about-view';
-import BackfillsSection from '../../components/about/sections/BackfillsSection';
-import ContactSection from '../../components/about/sections/ContactSection';
-import ConventionsSection from '../../components/about/sections/ConventionsSection';
-import CrossCheckSection from '../../components/about/sections/CrossCheckSection';
-import DroppedSection from '../../components/about/sections/DroppedSection';
-import FreshnessSection from '../../components/about/sections/FreshnessSection';
-import HealthSection from '../../components/about/sections/HealthSection';
-import JvSection from '../../components/about/sections/JvSection';
-import NotAffiliatedSection from '../../components/about/sections/NotAffiliatedSection';
-import PostseasonSection from '../../components/about/sections/PostseasonSection';
-import PrivacySection from '../../components/about/sections/PrivacySection';
-import RatingsSection from '../../components/about/sections/RatingsSection';
-import RecruitingSection from '../../components/about/sections/RecruitingSection';
-import SourcesSection from '../../components/about/sections/SourcesSection';
-import StandingsSection from '../../components/about/sections/StandingsSection';
-import PageHeader from '../../components/layout/PageHeader';
-import ScopeBar from '../../components/prefs/ScopeBar';
-import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
-import ExternalLink from '../../components/ui/ExternalLink';
-import { HAS_MAXPREPS, SPORT_AUDIENCE } from '../../lib/sports/current';
-import LeagueSiteAbout from '../../components/about/LeagueSiteAbout';
+import AboutJumpList from '../../src/site/features/about/AboutJumpList';
+import { buildAboutView } from '../../src/site/features/about/about-view';
+import BackfillsSection from '../../src/site/features/about/sections/BackfillsSection';
+import ContactSection from '../../src/site/features/about/sections/ContactSection';
+import ConventionsSection from '../../src/site/features/about/sections/ConventionsSection';
+import CrossCheckSection from '../../src/site/features/about/sections/CrossCheckSection';
+import DroppedSection from '../../src/site/features/about/sections/DroppedSection';
+import FreshnessSection from '../../src/site/features/about/sections/FreshnessSection';
+import HealthSection from '../../src/site/features/about/sections/HealthSection';
+import JvSection from '../../src/site/features/about/sections/JvSection';
+import NotAffiliatedSection from '../../src/site/features/about/sections/NotAffiliatedSection';
+import PostseasonSection from '../../src/site/features/about/sections/PostseasonSection';
+import PrivacySection from '../../src/site/features/about/sections/PrivacySection';
+import RatingsSection from '../../src/site/features/about/sections/RatingsSection';
+import RecruitingSection from '../../src/site/features/about/sections/RecruitingSection';
+import SourcesSection from '../../src/site/features/about/sections/SourcesSection';
+import StandingsSection from '../../src/site/features/about/sections/StandingsSection';
+import PageHeader from '../../src/site/layout/PageHeader';
+import ScopeBar from '../../src/site/prefs/ScopeBar';
+import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../src/site/metadata/site';
+import ExternalLink from '../../src/site/ui/ExternalLink';
+import { HAS_MAXPREPS, SPORT_AUDIENCE } from '../../src/catalog/sports/current';
+import LeagueSiteAbout from '../../src/site/features/about/LeagueSiteAbout';
 
 /**
  * `/about` (DESIGN §3.10, SPEC §10.8) — where the data comes from for every league, how each
@@ -48,13 +48,13 @@ import LeagueSiteAbout from '../../components/about/LeagueSiteAbout';
  * Section's Blue Book, the San Diego Section's Green Book), their tables are ordered by this site's own
  * 3-1-0 points and every sentence says so, and their postseason is the Sunset's "no playoffs" note or the
  * San Diego Section's playoffs as the Green Book writes them. The EAL's sentences, which name the Northern
- * Section's Guidelines, are unchanged word for word (tests/ui/eal-views.test.ts pins them); a sentence
+ * Section's Guidelines, are unchanged word for word (tests/site/routes/eal-views.test.ts pins them); a sentence
  * that names a section's rules document reads it from `rulesSource` (`rulesDocument`).
  *
- * The page is a composition: components/about/about-view.ts reads the data once (`buildAboutView()`, in
+ * The page is a composition: src/site/features/about/about-view.ts reads the data once (`buildAboutView()`, in
  * the order the page always read it) and works out the sentences more than one section shares; each
- * `<section>` is a server component under components/about/sections/, in page order, taking its slice of
- * the view; a league's rules block is components/about/LeagueRules.tsx and the section index AboutJumpList.
+ * `<section>` is a server component under src/site/features/about/sections/, in page order, taking its slice of
+ * the view; a league's rules block is src/site/features/about/LeagueRules.tsx and the section index AboutJumpList.
  *
  * Layout (DESIGN §33): the title with the long Updated line under it (the one page that shows it
  * there), a three-sentence summary, then, from 1024, the sections beside a rail that holds the

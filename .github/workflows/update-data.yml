@@ -17,22 +17,22 @@
 # a fire outside SEASON_START … SEASON_END (Pacific) skips the `refresh` job whole, where it used to
 # do a checkout, an apt install, `pnpm install --frozen-lockfile` and the whole test suite before
 # correctly writing nothing. The two dates repeat the sections' season windows
-# (lib/league-config/sections.ts, read by seasonWindowBounds), because this job runs without the
-# repo's code; tests/workflows.test.ts holds them to it. The scripts' own guard
-# (lib/pipeline/steps/window.ts; fetch-player-stats and fetch-jv import the same `inSeasonWindow`)
+# (src/catalog/leagues/config/sections.ts, read by seasonWindowBounds), because this job runs without the
+# repo's code; tests/operations/workflows.test.ts holds them to it. The scripts' own guard
+# (src/ingest/pipeline/steps/window-step.ts; fetch-player-stats and fetch-jv import the same `inSeasonWindow`)
 # stays, for a run by hand and as the second check: out of season, they exit 0 and write nothing.
 #
 # Player stats ride the same run because they move after every game, as the scores do, and the
 # same commit, so a refresh is still one deploy. The game pages' box scores ride in the same file
-# (scripts/fetch-player-stats.ts reads each one only when its game's row changes). They cover every registry team of the nine
+# (scripts/refresh/fetch-player-stats.ts reads each one only when its game's row changes). They cover every registry team of the nine
 # leagues and the independents (102 small rollup calls, then the per-game tables and changed box
 # scores, through the MaxPreps client's politeness gate); a failure is scoped
-# to the team, which keeps its previous rows (scripts/lib/team-scope.ts), so one league's outage never
+# to the team, which keeps its previous rows (src/ingest/team-files/team-scope.ts), so one league's outage never
 # blocks another's stats. Their fetch is allowed to fail: a MaxPreps hiccup on the stats endpoint
 # must never cost the day's scores. Nor may the stats file the fetch wrote: when the tests fail
 # and data/field-hockey/player-stats.json changed in this run, the Test step restores the committed one and runs
 # the tests again, so only a failure that is not the stats file's blocks the snapshot commit.
-# The JV games ride the same run on the same terms as the stats (scripts/fetch-jv.ts: 102 MaxPreps JV
+# The JV games ride the same run on the same terms as the stats (scripts/refresh/fetch-jv.ts: 102 MaxPreps JV
 # feeds through the same politeness gate, then up to 102 si.com JV pages one at a time, 1 s apart):
 # allowed to fail, scoped to the team and the source, and a JV file the tests refuse is restored the
 # same way, so JV never costs the day's scores or stats.
@@ -126,7 +126,7 @@ jobs:
     timeout-minutes: 60
 
     env:
-      # Where the Test step says why it held a file back (scripts/held-back-issues.sh files it).
+      # Where the Test step says why it held a file back (scripts/refresh/held-back-issues.sh files it).
       HELD_BACK_DIR: /tmp/held-back
 
     steps:
@@ -298,7 +298,7 @@ jobs:
 
       # One open issue per official schedule revised upstream (a stale official-revision-check
       # row) and per league frozen in this run AND the previous one, each with the published
-      # reasons as its body (scripts/data-issues.ts builds them, typed and tested). Edited in place
+      # reasons as its body (scripts/refresh/data-issues.ts builds them, typed and tested). Edited in place
       # on later runs: never more than one open issue per title. Runs before the commit step, which
       # may restore the unchanged files.
       - name: Open or update issues
@@ -312,7 +312,7 @@ jobs:
           git show HEAD:data/field-hockey/snapshot.meta.json > "$PREV" 2>/dev/null || echo '{}' > "$PREV"
           OUT="${RUNNER_TEMP:-/tmp}/issues"
           rm -rf "$OUT" && mkdir -p "$OUT"
-          pnpm exec tsx scripts/data-issues.ts "$PREV" "$OUT"
+          pnpm exec tsx scripts/refresh/data-issues.ts "$PREV" "$OUT"
           for title_file in "$OUT"/*.title; do
             [ -e "$title_file" ] || continue
             title=$(cat "$title_file")
@@ -337,7 +337,7 @@ jobs:
           # `git log` would stop telling anyone which refresh actually moved a score.
           #
           # snapshot.meta.json publishes `contentHash`: a SHA-256 over the snapshot with every
-          # `fetchedAt` stripped (lib/snapshot/snapshot-hash.ts). That is what "changed" means here.
+          # `fetchedAt` stripped (src/domain/snapshot/content-hash.ts). That is what "changed" means here.
           PREV="${RUNNER_TEMP:-/tmp}/previous-snapshot-meta.json"
           git show HEAD:data/field-hockey/snapshot.meta.json > "$PREV" 2>/dev/null || true
           SNAPSHOT=$(node -e '
@@ -350,7 +350,7 @@ jobs:
             const prev = read(process.argv[1]);
             // No hash on either side ⇒ treat it as changed rather than silently skipping.
             // A new Pacific day (`today`, the day of `fetchedAt`) is a change too, even when no score moved: the site
-            // "today" is the day of the snapshot (lib/data.ts getToday), so dropping it would leave the home page on
+            // "today" is the day of the snapshot (src/store/season/snapshot.ts getToday), so dropping it would leave the home page on
             // yesterday until some score changed. At most one such commit a day.
             const changed = !next?.contentHash || !prev?.contentHash || next.contentHash !== prev.contentHash
               || next.today !== prev.today;
@@ -364,11 +364,11 @@ jobs:
             git checkout -- data/field-hockey/claims.json 2>/dev/null || rm -f data/field-hockey/claims.json
           fi
           # The player stats. fetch-player-stats leaves the file untouched when only its stamps
-          # would change (playerStatsContentKey in lib/players/player-stats-schema.ts), so a plain diff is
+          # would change (playerStatsContentKey in src/domain/players/player-stats-schema.ts), so a plain diff is
           # the content check.
           if git diff --quiet -- data/field-hockey/player-stats.json; then STATS=false; else STATS=true; fi
           # The JV games: fetch-jv leaves the file untouched when only its stamps would change
-          # (jvContentKey in lib/jv/jv-schema.ts), so a plain diff is the content check here too.
+          # (jvContentKey in src/domain/levels/jv-schema.ts), so a plain diff is the content check here too.
           if git diff --quiet -- data/field-hockey/jv.json; then JV=false; else JV=true; fi
           echo "snapshot=$SNAPSHOT" >> "$GITHUB_OUTPUT"
           echo "stats=$STATS" >> "$GITHUB_OUTPUT"
@@ -444,7 +444,7 @@ jobs:
 
       # Never fatal, and never failing the run (a failed run pushes nothing, so nothing deploys). A file group this
       # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
-      # accept it unchanged, closes it (scripts/held-back-issues.sh). A refresh that keeps serving an old copy is never
+      # accept it unchanged, closes it (scripts/refresh/held-back-issues.sh). A refresh that keeps serving an old copy is never
       # silent.
       - name: Held-back issues
         if: always() && steps.commit.outcome == 'success'
@@ -459,7 +459,7 @@ jobs:
           COMMITTED_JV: ${{ steps.commit.outputs.jv == 'true' && steps.push.outcome == 'success' }}
           TRIED_STATS: ${{ steps.stats.outcome == 'success' && steps.commit.outputs.stats != 'true' }}
           TRIED_JV: ${{ steps.jv.outcome == 'success' && steps.commit.outputs.jv != 'true' }}
-        run: scripts/held-back-issues.sh field-hockey stats jv
+        run: scripts/refresh/held-back-issues.sh field-hockey stats jv
 
       - name: Summary
         if: always()

@@ -7,7 +7,7 @@
  *
  * Built by running the real pipeline over the corpus plus a temporary overlay that turns those
  * three contests into finals, with the real official (steps/official.ts) and si.com
- * (steps/sblive.ts) steps. Rebuild with `B1_REBUILD_VARIANTS=1 pnpm exec vitest run tests/pipeline/guards.test.ts`
+ * (steps/sblive.ts) steps. Rebuild with `B1_REBUILD_VARIANTS=1 pnpm exec vitest run tests/ingest/pipeline/guards.test.ts`
  * (the committed file is kept as first written, a four-league snapshot, for the loader's league-added upgrade).
  */
 
@@ -15,11 +15,11 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import type { OfficialStep, SbliveStep } from '../../../lib/pipeline/contract';
-import { SILENT_SINK } from '../../../lib/pipeline/ledger';
-import { parseRunArgs, prepareRun, runPipeline } from '../../../lib/pipeline/run';
-import { stableStringify } from '../../../lib/stable-json';
-import { REPO, VARIANTS_DIR, corpusDir } from '../../helpers';
+import type { OfficialStep, SbliveStep } from '../../../src/ingest/pipeline/contract';
+import { SILENT_SINK } from '../../../src/ingest/pipeline/ledger';
+import { parseRunArgs, prepareRun, runPipeline } from '../../../src/ingest/pipeline/run';
+import { stableStringify } from '../../../src/core/stable-json';
+import { REPO, VARIANTS_DIR, corpusDir } from '../../support/helpers';
 
 const CORPUS_ALL = corpusDir('all-2026-10-02');
 const FINALS_REGRESSION_DIR = path.join(VARIANTS_DIR, 'finals-regression');

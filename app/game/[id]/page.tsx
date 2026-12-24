@@ -2,28 +2,28 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import FormGoingIn from '../../../components/game/FormGoingIn';
-import GameDetails from '../../../components/game/GameDetails';
-import GameStats from '../../../components/game/GameStats';
-import { GameSourceLine, ResultFlagConflict, SourceDisagreement } from '../../../components/game/GameSources';
-import SeasonSeries from '../../../components/game/SeasonSeries';
-import { VarsityJvGame } from '../../../components/jv/JvGameSections';
+import FormGoingIn from '../../../src/site/features/game/FormGoingIn';
+import GameDetails from '../../../src/site/features/game/GameDetails';
+import GameStats from '../../../src/site/features/game/GameStats';
+import { GameSourceLine, ResultFlagConflict, SourceDisagreement } from '../../../src/site/features/game/GameSources';
+import SeasonSeries from '../../../src/site/features/game/SeasonSeries';
+import { VarsityJvGame } from '../../../src/site/features/levels/JvGameSections';
 import {
   buildGameView,
   gameDescription,
   gameStaticParams,
   gameTitle,
-} from '../../../components/game/game-view';
-import JsonLd from '../../../components/metadata/JsonLd';
-import { BUILD_INSTANT } from '../../../components/layout/build-instant';
-import LastUpdated from '../../../components/layout/LastUpdated';
-import { OG_BASE } from '../../../components/layout/site';
-import { gameJsonLd } from '../../../components/metadata/structured-data';
-import { getBracketPlace } from '../../../components/playoffs/bracket-place';
-import SectionHeader from '../../../components/ui/SectionHeader';
-import ScoreBoard, { GameFacts } from '../../../components/game/ScoreBoard';
-import { getFetchedAt } from '../../../lib/data';
-import { localDateKey } from '../../../lib/format';
+} from '../../../src/site/features/game/game-view';
+import JsonLd from '../../../src/site/metadata/JsonLd';
+import { BUILD_INSTANT } from '../../../src/site/layout/build-instant';
+import LastUpdated from '../../../src/site/layout/LastUpdated';
+import { OG_BASE } from '../../../src/site/metadata/site';
+import { gameJsonLd } from '../../../src/site/features/game/game-json-ld';
+import { getBracketPlace } from '../../../src/site/shared/brackets/bracket-place';
+import SectionHeader from '../../../src/site/ui/SectionHeader';
+import ScoreBoard, { GameFacts } from '../../../src/site/features/game/ScoreBoard';
+import { getFetchedAt } from '../../../src/store/season/snapshot';
+import { localDateKey } from '../../../src/core/dates';
 
 /**
  * `/game/[id]` — the shareable scoreboard (DESIGN §33, §1.1, R-4).
@@ -39,13 +39,13 @@ import { localDateKey } from '../../../lib/format';
  * text previews the score itself. List rows no longer expand, so every off-site link a row used
  * to offer (Directions, Stream, Tickets, the MaxPreps game) is in Details.
  *
- * `id` is the game's slug (`Game.slug`, lib/game-slug.ts): `2026-10-06-santa-catalina-at-greenfield`, the
+ * `id` is the game's slug (`Game.slug`, src/domain/games/game-slug.ts): `2026-10-06-santa-catalina-at-greenfield`, the
  * date and the two sides as the page words the matchup, with `-2` on the second game of a same-day pair. It
  * is stored with the game, so it is stable across rebuilds, and it follows the game: one moved to another
  * day has the new date in its URL. Every segment the game was published at before is an alias
- * (`Game.aliases`, lib/game-urls.ts) and is not a page: a slug it had is a 308 from next.config.ts, and its
+ * (`Game.aliases`, src/domain/games/game-urls.ts) and is not a page: a slug it had is a 308 from next.config.ts, and its
  * contest id, which was the URL before slugs (`/game/<MaxPreps GUID>`, `/game/sblive-<n>`, …), is a 308 from
- * proxy.ts (lib/game-aliases.ts, SPEC §8.1). The OG image's params are exactly these params
+ * proxy.ts (src/store/redirects/games.ts, SPEC §8.1). The OG image's params are exactly these params
  * (`gameStaticParams`).
  *
  * No `searchParams` anywhere, so the route stays fully static (DESIGN decision 7), and
@@ -99,7 +99,7 @@ export default async function GamePage({ params }: PageProps<'/game/[id]'>) {
   if (!model) notFound();
 
   const { game, away, home, display } = model;
-  // A postseason game's place in its bracket (components/playoffs/bracket-place.ts): its round in words, what its
+  // A postseason game's place in its bracket (src/site/shared/brackets/bracket-place.ts): its round in words, what its
   // winner plays next, and the link to its card on /playoffs.
   const place = getBracketPlace(game);
   // The line over the board: the competition, linked to its bracket or its standings, then the round.

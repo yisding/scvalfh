@@ -1,27 +1,27 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { BUILD_INSTANT } from '../../components/layout/build-instant';
-import LastUpdated from '../../components/layout/LastUpdated';
-import PageHeader from '../../components/layout/PageHeader';
-import { leagueChips } from '../../components/layout/league-chips';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
-import KeyDates from '../../components/playoffs/KeyDates';
-import LeagueTournament from '../../components/playoffs/LeagueTournament';
-import LeaguePairings from '../../components/playoffs/LeaguePairings';
-import NoPostseasonCard from '../../components/playoffs/NoPostseasonCard';
-import OutsideTournament from '../../components/playoffs/OutsideTournament';
-import PlayoffBracket from '../../components/playoffs/PlayoffBracket';
-import PlayoffProjection from '../../components/playoffs/PlayoffProjection';
-import SectionPlayoffs from '../../components/playoffs/SectionPlayoffs';
-import TournamentBracket from '../../components/playoffs/TournamentBracket';
-import RoundRobin from '../../components/playoffs/RoundRobin';
-import { ccsRoundRobins } from '../../components/playoffs/round-robin-view';
-import TournamentBrackets from '../../components/playoffs/TournamentBrackets';
-import { tournamentBracketsView, uncoveredBracketGames } from '../../components/playoffs/tournament-brackets-view';
-import UnbracketedResults from '../../components/playoffs/UnbracketedResults';
-import { buildBrackets, ccsDivisionLabels, pendingRounds } from '../../components/playoffs/bracket-model';
-import { buildOutsideTournamentView, type LeagueKeyDate } from '../../components/playoffs/playoff-view';
+import { BUILD_INSTANT } from '../../src/site/layout/build-instant';
+import LastUpdated from '../../src/site/layout/LastUpdated';
+import PageHeader from '../../src/site/layout/PageHeader';
+import { leagueChips } from '../../src/site/prefs/league-chips';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../src/site/metadata/site';
+import KeyDates from '../../src/site/features/playoffs/KeyDates';
+import LeagueTournament from '../../src/site/features/playoffs/LeagueTournament';
+import LeaguePairings from '../../src/site/features/playoffs/LeaguePairings';
+import NoPostseasonCard from '../../src/site/features/playoffs/NoPostseasonCard';
+import OutsideTournament from '../../src/site/features/playoffs/OutsideTournament';
+import PlayoffBracket from '../../src/site/shared/brackets/PlayoffBracket';
+import PlayoffProjection from '../../src/site/features/playoffs/PlayoffProjection';
+import SectionPlayoffs from '../../src/site/features/playoffs/SectionPlayoffs';
+import TournamentBracket from '../../src/site/shared/brackets/OutsideTournamentBracket';
+import RoundRobin from '../../src/site/shared/brackets/RoundRobin';
+import { ccsRoundRobins } from '../../src/site/shared/brackets/round-robin-view';
+import TournamentBrackets from '../../src/site/shared/brackets/PublishedBrackets';
+import { tournamentBracketsView, uncoveredBracketGames } from '../../src/site/shared/brackets/published-brackets-view';
+import UnbracketedResults from '../../src/site/features/playoffs/UnbracketedResults';
+import { buildBrackets, ccsDivisionLabels, pendingRounds } from '../../src/site/shared/brackets/bracket-model';
+import { buildOutsideTournamentView, type LeagueKeyDate } from '../../src/site/features/playoffs/playoff-view';
 import {
   AT_LARGE_PARAGRAPH,
   asOfPhrase,
@@ -30,32 +30,33 @@ import {
   leagueKeyDate,
   postseasonWords,
   sectionPlayoffs,
-} from '../../components/playoffs/playoffs-page-view';
-import { titleSentence, tournamentLeague, tournamentView } from '../../components/playoffs/tournament-league';
-import { tournamentBracketView } from '../../components/playoffs/tournament-bracket-view';
-import { buildUnbracketedResults, unbracketedChampion } from '../../components/playoffs/unbracketed-view';
-import ExternalLink from '../../components/ui/ExternalLink';
-import { spaced } from '../../components/ui/spaced';
-import LeagueHealthNote from '../../components/ui/LeagueHealthNote';
-import ScopeBar from '../../components/prefs/ScopeBar';
-import SectionHeader from '../../components/ui/SectionHeader';
+} from '../../src/site/features/playoffs/playoffs-page-view';
+import { titleSentence, tournamentLeague, tournamentView } from '../../src/site/features/playoffs/tournament-league';
+import { tournamentBracketView } from '../../src/site/shared/brackets/outside-tournament-bracket-view';
+import { buildUnbracketedResults, unbracketedChampion } from '../../src/site/features/playoffs/unbracketed-view';
+import ExternalLink from '../../src/site/ui/ExternalLink';
+import { spaced } from '../../src/site/ui/spaced';
+import LeagueHealthNote from '../../src/site/ui/LeagueHealthNote';
+import ScopeBar from '../../src/site/prefs/ScopeBar';
+import SectionHeader from '../../src/site/ui/SectionHeader';
 import {
   areKeyDatesConfirmed,
   getCcsField,
-  getFetchedAt,
-  getGames,
-  getLastLeagueResultDate,
   getLeagueTournament,
-  getLeagueSummaries,
   getPlayoffs,
   getPlayoffsOrNull,
-  getToday,
+} from '../../src/store/season/postseason';
+import { getFetchedAt, getToday } from '../../src/store/season/snapshot';
+import { getGames, getLastLeagueResultDate } from '../../src/store/season/games';
+import {
+  getLeagueSummaries,
   getTournamentLeagueIds,
   type LeagueSummary,
-} from '../../lib/data';
-import { getCcsSeeds } from '../../lib/postseason/ccs-bracket';
-import { tournamentHeadline } from '../../lib/postseason/postseason';
-import { listWords, plural, shortDate } from '../../lib/format';
+} from '../../src/store/season/leagues';
+import { getCcsSeeds } from '../../src/store/postseason/ccs-bracket';
+import { tournamentHeadline } from '../../src/domain/postseason/league-tournament';
+import { listWords, plural } from '../../src/core/words';
+import { shortDate } from '../../src/core/dates';
 import {
   NO_POSTSEASON_LEAGUE_IDS,
   UNBRACKETED_LEAGUE_IDS,
@@ -63,11 +64,11 @@ import {
   getSection,
   regionOf,
   sectionOf,
-} from '../../lib/leagues';
-import { ordersByRecord } from '../../lib/standings/order';
-import type { LeagueId, RegionId } from '../../lib/types';
-import { ccsFirstDay, ccsLastDay, ccsRoundDays, requireCcs } from '../../lib/league-config/sections';
-import { SPORT } from '../../lib/sports/current';
+} from '../../src/catalog/leagues/leagues';
+import { ordersByRecord } from '../../src/domain/standings/order';
+import type { LeagueId, RegionId } from '../../src/model/ids';
+import { ccsFirstDay, ccsLastDay, ccsRoundDays, requireCcs } from '../../src/catalog/leagues/config/sections';
+import { SPORT } from '../../src/catalog/sports/current';
 
 /**
  * /playoffs — "Are we in, and who do we play?" (SPEC §6.3, §10.7; DESIGN-socal §2.4; refresh spec §5.6): every
@@ -77,15 +78,15 @@ import { SPORT } from '../../lib/sports/current';
  *
  * NorCal (`<div id="norcal" data-region-scope>`), in order:
  *  0. Where MaxPreps publishes the championship whole (`playoffs.brackets`: volleyball), the brackets themselves, one
- *     section per division with every team in it (components/playoffs/TournamentBrackets.tsx): every CIF State
+ *     section per division with every team in it (src/site/shared/brackets/PublishedBrackets.tsx): every CIF State
  *     division's NorCal regional and state final (`#cif-division-iii`), then every CCS division
  *     (`#ccs-open-division`, `#ccs-division-1`). They take the place of item 1. A division played as a round robin
  *     (basketball's Open Division: its MaxPreps bracket is 'Open Division - Pool Play') is its pools' tables and
- *     games instead (components/playoffs/RoundRobin.tsx, `#ccs-open-division-round-robin`), with either layout.
+ *     games instead (src/site/shared/brackets/RoundRobin.tsx, `#ccs-open-division-round-robin`), with either layout.
  *  1. The CCS bracket (`#bracket`), one section per division (`#ccs-division-1`, `#ccs-division-2`, the anchors
- *     its games link to: components/playoffs/bracket-link.ts), each drawn by the site's one bracket drawer
- *     (components/playoffs/Bracket.tsx). `seeded` is "the model has a path to draw" — a bracket game in
- *     `playoffs.games` or a division in the owner seed file (lib/postseason/ccs-bracket.ts getCcsSeeds) — never
+ *     its games link to: src/site/shared/brackets/bracket-link.ts), each drawn by the site's one bracket drawer
+ *     (src/site/shared/brackets/Bracket.tsx). `seeded` is "the model has a path to draw" — a bracket game in
+ *     `playoffs.games` or a division in the owner seed file (src/store/postseason/ccs-bracket.ts getCcsSeeds) — never
  *     `bracketPublished` alone, which says only that the MaxPreps page has a division posted. Under the
  *     brackets: a round with no games posted, a division posted that no game or seed has reached, how CCS
  *     numbers the two divisions (or, while unproven, that our data does not say which division a game is in),
@@ -110,7 +111,7 @@ import { SPORT } from '../../lib/sports/current';
  * (`#sds-bracket`, once the owner has transcribed them into data/field-hockey/sds-brackets-2026.json; nothing on the
  * placeholder), then the Section's rule, sources and round calendar (`#sds-playoffs`, `#sds-round-dates`) and
  * one section per conference (`#city`, `#north-county`, `#metro`: each division's leaders and each team's
- * playoff division), all in components/playoffs/SectionPlayoffs.tsx. No seed is projected: the Section, not a
+ * playoff division), all in src/site/features/playoffs/SectionPlayoffs.tsx. No seed is projected: the Section, not a
  * league table, places teams. Then the Tournament of Champions (`#toc`, its games under `#toc-games`), the
  * postseason the Sunset and the LA independents share, as a section of its own, followed by those leagues'
  * sections (`#sunset`, `#independents`). No SoCal sentence says "at-large", "automatic qualifier" or "seed".
@@ -367,7 +368,7 @@ export default function PlayoffsPage() {
         {/* 2. Bracket-first (spec §5.6): once a game or a seed exists for it (bracket-model.ts; the header comment
             says why not `bracketPublished`), the CCS bracket is the first thing under the league row, one section
             per division when it is proven. `#bracket` wraps them; a division's own id is the anchor its games
-            link to (components/playoffs/bracket-link.ts). Before seeding, one section says so. */}
+            link to (src/site/shared/brackets/bracket-link.ts). Before seeding, one section says so. */}
         {drawsPublished ? (
           <TournamentBrackets
             view={published}
@@ -499,7 +500,7 @@ export default function PlayoffsPage() {
                   )}
                 </div>
               ) : null}
-              {/* Too early for the table to speak (lib/data.ts isPlayoffPictureReady): one sentence, no tables. */}
+              {/* Too early for the table to speak (src/store/season/postseason.ts isPlayoffPictureReady): one sentence, no tables. */}
               {met ? null : pictureNote ? (
                 <p className="sx-empty mt-4">{pictureNote}</p>
               ) : (
@@ -552,7 +553,7 @@ export default function PlayoffsPage() {
 
         {/* 7. One section per unbracketed league (EAL): its result, its games by day, then the rule, its streams
             and its source, never a bracket or a seed. Its id is the EAL tab's target. The link words are
-            today's, byte for byte (tests/ui/eal-views.test.ts): the EAL's rules document is the
+            today's, byte for byte (tests/site/routes/eal-views.test.ts): the EAL's rules document is the
             Northern Section's Guidelines, which `SectionConfig.rulesSource.name` names with its years. */}
         {unbracketedLeagues.map((league) => {
           const ps = getLeague(league.id).postseason;
@@ -564,7 +565,7 @@ export default function PlayoffsPage() {
               <SectionHeader kicker={league.shortName} id={`${league.id}-heading`} meta={ps.name} />
               {champion ? <p className="m-0 mb-3 max-w-prose text-body text-ink">{champion}</p> : null}
               {/* What happened: the Super Regional's games by day as MaxPreps lists them, each day headed by the round
-                  its rows name (lib/postseason/postseason-rounds.ts); from its first day, one sentence while none is listed. */}
+                  its rows name (src/domain/postseason/round-from-venue.ts); from its first day, one sentence while none is listed. */}
               {/* With the day's game schedule in config, the event is drawn as a bracket (each card links its game). */}
               {ps.bracket ? (
                 <TournamentBracket

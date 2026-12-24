@@ -8,8 +8,8 @@
 # Schedule: after the other two refreshes (6:07 and 15:07 UTC: 10:07 PM and 7:07 AM Pacific during standard
 # time, when the season is played), in the basketball season's months. A league night's varsity game tips at
 # 7:00, or 7:45 on a quad day, so the evening run is the latest of the three. The scripts' own guard is the
-# basketball season window (lib/league-config/basketball/sections.ts: Nov 1 – Mar 11 Pacific;
-# lib/pipeline/steps/window.ts), so a run outside it writes nothing.
+# basketball season window (src/catalog/leagues/config/basketball/sections.ts: Nov 1 – Mar 11 Pacific;
+# src/ingest/pipeline/steps/window-step.ts), so a run outside it writes nothing.
 #
 # All three refreshes share the `update-data` concurrency group, so they never push at the same time as each other, and
 # each rebases before it pushes. The festival refresh (update-data-festival.yml) has its own group: in its hours one of

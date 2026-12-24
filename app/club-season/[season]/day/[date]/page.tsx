@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 
-import { DayPage, dayMetadata } from '../../../../../components/club-season/pages/DayPage';
-import { dayParams } from '../../../../../components/club-season/day-view';
+import { DayPage, dayMetadata } from '../../../../../src/site/features/club-season/pages/DayPage';
+import { dayParams } from '../../../../../src/site/features/club-season/day-view';
 
 /**
  * /club-season/<season>/day/<date> — one Pacific day of play of an NCVA season (DESIGN §41.7):
- * components/club-season/pages/DayPage.tsx. One page for every day on which an event of the season has a match with
- * public results, covering every event played that day. Prerendered from the event files only (lib/ncva/ncva.ts);
- * `day` is a reserved word that no event's key can be (lib/ncva/events.ts), so this static segment and the age groups'
+ * src/site/features/club-season/pages/DayPage.tsx. One page for every day on which an event of the season has a match with
+ * public results, covering every event played that day. Prerendered from the event files only (src/store/club-season/ncva.ts);
+ * `day` is a reserved word that no event's key can be (src/domain/club-season/ncva-events.ts), so this static segment and the age groups'
  * `[key]` never meet. Volleyball's alone: every other build has no params.
  */
 export const dynamicParams = false;

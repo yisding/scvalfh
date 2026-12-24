@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { BUILD_INSTANT } from '../../components/layout/build-instant';
-import LastUpdated from '../../components/layout/LastUpdated';
-import PageHeader from '../../components/layout/PageHeader';
-import { leagueChips, leagueHrefs } from '../../components/layout/league-chips';
-import { OG_BASE, ROOT_OG_IMAGE, leaguesBySectionWords } from '../../components/layout/site';
-import ScopeBar from '../../components/prefs/ScopeBar';
-import TeamFinder from '../../components/search/TeamFinder';
-import { buildTeamsByRegion } from '../../components/teams/teams-index-view';
-import SectionHeader from '../../components/ui/SectionHeader';
-import TeamMonogram from '../../components/ui/TeamMonogram';
-import { getCounts, getFetchedAt, getTeamSearchIndex } from '../../lib/data';
-import { recordString } from '../../lib/format';
-import { CLUB_FIND_TEAM_PATH as FIND_TEAM_PATH } from '../../components/club-season/follow/follow-script';
-import { HAS_CLUB_LEAGUE, HAS_RECRUITING, SPORT_AUDIENCE } from '../../lib/sports/current';
+import { BUILD_INSTANT } from '../../src/site/layout/build-instant';
+import LastUpdated from '../../src/site/layout/LastUpdated';
+import PageHeader from '../../src/site/layout/PageHeader';
+import { leagueChips, leagueHrefs } from '../../src/site/prefs/league-chips';
+import { OG_BASE, ROOT_OG_IMAGE, leaguesBySectionWords } from '../../src/site/metadata/site';
+import ScopeBar from '../../src/site/prefs/ScopeBar';
+import TeamFinder from '../../src/site/shared/search/TeamFinder';
+import { buildTeamsByRegion } from '../../src/site/features/teams/teams-index-view';
+import SectionHeader from '../../src/site/ui/SectionHeader';
+import TeamMonogram from '../../src/site/ui/TeamMonogram';
+import { getCounts, getFetchedAt } from '../../src/store/season/snapshot';
+import { getTeamSearchIndex } from '../../src/store/season/teams';
+import { recordString } from '../../src/domain/games/record-words';
+import { CLUB_FIND_TEAM_PATH as FIND_TEAM_PATH } from '../../src/site/features/club-season/follow/follow-script';
+import { HAS_CLUB_LEAGUE, HAS_RECRUITING, SPORT_AUDIENCE } from '../../src/catalog/sports/current';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Teams';

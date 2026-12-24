@@ -8,7 +8,7 @@
 #
 # Schedule: half an hour after each field hockey run (5:30 and 14:30 UTC, 10:30 PM and 7:30 AM Pacific
 # during PDT), in the soccer season's months. The scripts' own guard is the soccer season window
-# (lib/league-config/soccer/sections.ts: Nov 1 – Mar 10 Pacific; lib/pipeline/steps/window.ts), so a run
+# (src/catalog/leagues/config/soccer/sections.ts: Nov 1 – Mar 10 Pacific; src/ingest/pipeline/steps/window-step.ts), so a run
 # outside it writes nothing. UTC is never behind Pacific, so the November and March edges need no extra
 # month: the earliest Pacific-November instant is already November in UTC, and a Pacific Mar 10 evening
 # run is still March in UTC.

@@ -10,38 +10,41 @@
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { isPlaceholderName, isPlaceholderRow } from '../../lib/players/placeholder-name';
-import type { SportId } from '../../lib/sports/current';
-import type { Game } from '../../lib/types';
+import { isPlaceholderName, isPlaceholderRow } from '../../src/domain/names/placeholder-name';
+import type { SportId } from '../../src/catalog/sports/current';
+import type { Game } from '../../src/model/game';
 import { REFRESH_SPORTS } from './sport';
+import { importSeason } from '../support/season';
 
 async function load(sport: SportId) {
   vi.stubEnv('SCVAL_SPORT', sport);
   vi.resetModules();
   return {
-    current: await import('../../lib/sports/current'),
-    leagues: await import('../../lib/leagues'),
-    teams: await import('../../lib/teams'),
+    current: await import('../../src/catalog/sports/current'),
+    leagues: await import('../../src/catalog/leagues/leagues'),
+    teams: await import('../../src/catalog/teams/teams'),
     // Each of these validates its bundled data/<sport>/ file at import.
-    data: await import('../../lib/data'),
-    official: await import('../../lib/official/schema'),
-    playerStats: await import('../../lib/players/player-stats'),
-    jv: await import('../../lib/jv/jv'),
-    jvOfficial: await import('../../lib/jv/jv-official'),
-    jvProfiles: await import('../../lib/jv/jv-profiles'),
-    freshman: await import('../../lib/freshman/freshman'),
-    rosters: await import('../../lib/players/rosters'),
-    captures: await import('../../lib/players/roster-captures'),
-    jvRosters: await import('../../lib/jv/jv-rosters'),
-    clubs: await import('../../lib/players/clubs'),
-    commits: await import('../../lib/players/commits'),
-    schools: await import('../../lib/schools/schools'),
-    clubView: await import('../../components/clubs/club-view'),
-    commitView: await import('../../components/commits/commit-view'),
-    recruitingView: await import('../../components/recruiting/recruiting-view'),
-    bracketsView: await import('../../components/playoffs/tournament-brackets-view'),
-    bracketLink: await import('../../components/playoffs/bracket-link'),
-    copyRules: await import('../../scripts/copy-rules'),
+    data: await importSeason(),
+    official: await import('../../src/ingest/official/official-schema'),
+    playerStats: await import('../../src/store/players/player-stats'),
+    jv: await import('../../src/store/levels/jv'),
+    jvOfficial: await import('../../src/domain/levels/jv-official'),
+    jvProfiles: await import('../../src/store/levels/jv-profiles'),
+    freshman: await import('../../src/store/levels/freshman'),
+    rosters: await import('../../src/store/players/rosters'),
+    captures: await import('../../src/ingest/player-registry/roster-captures'),
+    jvRosters: await import('../../src/store/levels/jv-rosters'),
+    clubs: await import('../../src/store/clubs/clubs'),
+    commits: await import('../../src/store/players/commits'),
+    schools: await import('../../src/catalog/schools/schools'),
+    clubView: await import('../../src/site/features/clubs/club-view'),
+    commitView: await import('../../src/site/features/commits/commit-view'),
+    commitLine: await import('../../src/site/shared/players/commit-line'),
+    clubLines: await import('../../src/site/shared/players/club-lines'),
+    recruitingView: await import('../../src/site/features/recruiting/recruiting-view'),
+    bracketsView: await import('../../src/site/shared/brackets/published-brackets-view'),
+    bracketLink: await import('../../src/site/shared/brackets/bracket-link'),
+    copyRules: await import('../../scripts/checks/lib/copy-rules'),
   };
 }
 
@@ -193,7 +196,7 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
       const league = m.jv.getJvGamesForTeam(team.slug).filter((g) => g.countsFor !== null);
       const expected = fixtures.filter((f) => f.homeSlug === team.slug || f.awaySlug === team.slug).length;
       // A coach may list a league game twice or on a day no slot claims; never fewer than the schedule's. A school
-      // with no JV slot has none: within a scheduled division only a slot's game counts (lib/jv/jv-standings.ts rule 0).
+      // with no JV slot has none: within a scheduled division only a slot's game counts (src/domain/levels/jv-standings.ts rule 0).
       if (expected === 0) expect(league.map((g) => g.contestId), team.slug).toEqual([]);
       else expect(league.length, team.slug).toBeGreaterThanOrEqual(expected);
       expect(league.every((g) => g.countsFor === team.division), team.slug).toBe(true);
@@ -300,7 +303,7 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     // A JV tie joins its person's row on the school's JV squad, and is shown there and on its club's page, marked JV.
     for (const a of file.jvAffiliations) {
       expect(m.clubs.getAffiliatedPlayer(a).level, a.fullName).toBe('jv');
-      const shown = m.clubView.jvPlayerClubGroups(a.teamSlug, a.playerId).flatMap((g) => g.clubs.map((c) => `${g.status} ${c.slug}`));
+      const shown = m.clubLines.jvPlayerClubGroups(a.teamSlug, a.playerId).flatMap((g) => g.clubs.map((c) => `${g.status} ${c.slug}`));
       expect(shown, `${a.teamSlug} / ${a.fullName}`).toContain(`${a.status} ${a.club}`);
     }
     for (const club of new Set(file.jvAffiliations.map((a) => a.club))) {
@@ -311,10 +314,10 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     }
     // A commitment is on its player's row, naming a sport only when it is not this build's.
     for (const c of m.commits.getCommitments()) {
-      const line = m.commitView.playerCommitLine(c.teamSlug, c.playerId);
+      const line = m.commitLine.playerCommitLine(c.teamSlug, c.playerId);
       expect(line, `${c.teamSlug} / ${c.fullName}`).toBeDefined();
-      expect(line!.sport).toBe(c.sport === m.current.SPORT.id ? null : m.commitView.SPORT_WORDS[c.sport]);
-      expect(line!.college.href).toBe(`/commits#${m.commitView.commitAnchor(c)}`);
+      expect(line!.sport).toBe(c.sport === m.current.SPORT.id ? null : m.commitLine.SPORT_WORDS[c.sport]);
+      expect(line!.college.href).toBe(`/commits#${m.commitLine.commitAnchor(c)}`);
     }
     // A commitment of a player only her school's list names is on a row of that list, and /recruiting shows it.
     const schools = m.recruitingView.buildRecruitingView().regions.flatMap((r) => r.leagues.flatMap((l) => l.schools));
@@ -351,7 +354,7 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     // player, not this site naming another build's program. Only that count, and only in the /commits lede, is taken
     // out, so any other use of the word ("this soccer site", or "No. 1 in soccer" in another lede) is still found.
     const sportWords = [
-      ...new Set(m.commits.getCommitsFile().commitments.filter((c) => c.sport !== m.current.SPORT.id).map((c) => m.commitView.SPORT_WORDS[c.sport])),
+      ...new Set(m.commits.getCommitsFile().commitments.filter((c) => c.sport !== m.current.SPORT.id).map((c) => m.commitLine.SPORT_WORDS[c.sport])),
     ];
     const commitsLede = sportWords.reduce(
       (text, w) => text.replace(new RegExp(`\\b\\d+ in ${w}\\b`, 'g'), ' '),

@@ -3,33 +3,28 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
-import LastUpdated from '../../../components/layout/LastUpdated';
-import PageHeader from '../../../components/layout/PageHeader';
-import { BUILD_INSTANT } from '../../../components/layout/build-instant';
-import ScopeBar from '../../../components/prefs/ScopeBar';
-import { leagueChips, leagueHrefs } from '../../../components/layout/league-chips';
-import { OG_BASE } from '../../../components/layout/site';
-import OfficialFixtures from '../../../components/schedule/OfficialFixtures';
-import ScheduleFilters, { ScheduleFiltersFallback } from '../../../components/schedule/ScheduleFilters';
-import ScheduleList from '../../../components/schedule/ScheduleList';
-import TimelineRail from '../../../components/schedule/TimelineRail';
-import { countGames } from '../../../components/schedule/filter-data';
-import { scheduleFilterProps } from '../../../components/schedule/filter-data-server';
-import LeagueHealthNote from '../../../components/ui/LeagueHealthNote';
-import SectionHeader from '../../../components/ui/SectionHeader';
-import {
-  getFetchedAt,
-  getGamesByDate,
-  getLeagueIds,
-  getLeagueSummary,
-  getOfficialFixtures,
-  getTeams,
-  getToday,
-} from '../../../lib/data';
-import { plural } from '../../../lib/format';
-import { isIndependentLeague, standaloneName } from '../../../lib/leagues';
-import { SEASON_DISPLAY } from '../../../lib/season';
-import { SPORT, SPORT_AUDIENCE } from '../../../lib/sports/current';
+import LastUpdated from '../../../src/site/layout/LastUpdated';
+import PageHeader from '../../../src/site/layout/PageHeader';
+import { BUILD_INSTANT } from '../../../src/site/layout/build-instant';
+import ScopeBar from '../../../src/site/prefs/ScopeBar';
+import { leagueChips, leagueHrefs } from '../../../src/site/prefs/league-chips';
+import { OG_BASE } from '../../../src/site/metadata/site';
+import OfficialFixtures from '../../../src/site/features/schedule/OfficialFixtures';
+import ScheduleFilters, { ScheduleFiltersFallback } from '../../../src/site/features/schedule/ScheduleFilters';
+import ScheduleList from '../../../src/site/features/schedule/ScheduleList';
+import TimelineRail from '../../../src/site/features/schedule/TimelineRail';
+import { countGames } from '../../../src/site/shared/game-list/filter-data';
+import { scheduleFilterProps } from '../../../src/site/shared/game-list/filter-data-server';
+import LeagueHealthNote from '../../../src/site/ui/LeagueHealthNote';
+import SectionHeader from '../../../src/site/ui/SectionHeader';
+import { getFetchedAt, getToday } from '../../../src/store/season/snapshot';
+import { getGamesByDate, getOfficialFixtures } from '../../../src/store/season/games';
+import { getLeagueIds, getLeagueSummary } from '../../../src/store/season/leagues';
+import { getTeams } from '../../../src/store/season/teams';
+import { plural } from '../../../src/core/words';
+import { isIndependentLeague, standaloneName } from '../../../src/catalog/leagues/leagues';
+import { SEASON_DISPLAY } from '../../../src/catalog/sports/current-season';
+import { SPORT, SPORT_AUDIENCE } from '../../../src/catalog/sports/current';
 
 
 /**

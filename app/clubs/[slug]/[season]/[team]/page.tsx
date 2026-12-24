@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 
-import { TeamSeasonPage, teamSeasonMetadata } from '../../../../../components/club-season/pages/TeamSeasonPage';
-import { teamParams } from '../../../../../components/club-season/league-view';
+import { TeamSeasonPage, teamSeasonMetadata } from '../../../../../src/site/features/club-season/pages/TeamSeasonPage';
+import { teamParams } from '../../../../../src/site/features/club-season/league-view';
 
 /**
  * /clubs/<club>/<season>/<team> — one club team's season in an NCVA league (DESIGN §41):
- * components/club-season/pages/TeamSeasonPage.tsx. One page per team with a club record in the event file, prerendered
- * from the files (lib/ncva/ncva.ts); anything else is a 404. A team's earlier slug forwards here (next.config.ts).
+ * src/site/features/club-season/pages/TeamSeasonPage.tsx. One page per team with a club record in the event file, prerendered
+ * from the files (src/store/club-season/ncva.ts); anything else is a 404. A team's earlier slug forwards here (next.config.ts).
  * Volleyball's alone: every other build has no params.
  */
 export const dynamicParams = false;

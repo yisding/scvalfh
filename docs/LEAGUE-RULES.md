@@ -11,7 +11,7 @@ Harvard-Westlake and Thousand Oaks) are not a league; the site tables their game
 own 3-1-0 points: see "LA independents" below.
 The leagues differ in the tiebreak chain, in how a tie among three or more teams is worked through, in how a division champion is
 named and in what the postseason looks like. Every rule below is data in `lib/league-config/` (a file per league) with the
-by-law citation beside it; one engine (`lib/standings/engine.ts`) runs them, and `/about#rules-<league>`
+by-law citation beside it; one engine (`src/domain/standings/engine.ts`) runs them, and `/about#rules-<league>`
 prints them on the site. Where the documents say something this site cannot compute (a coin flip,
 a blind draw, a play-in game), the teams **share a place** and the page says which rule decides it.
 It never guesses an order.
@@ -47,8 +47,8 @@ Places use standard competition ranking: two teams sharing 3rd are both 3rd and 
 
 ## How a game's result is read: overtime, shootouts and level scores
 
-Every final carries a recorded result, `Game.result` (`lib/types.ts` GameResult), decided in one place
-(`lib/results/result.ts`) and stored in the snapshot:
+Every final carries a recorded result, `Game.result` (`src/model/game.ts` GameResult), decided in one place
+(`src/domain/results/result.ts`) and stored in the snapshot:
 
 - **winner**: home, away, or nobody (a tie). Every W, L and T on the site is this (`sideOutcome`).
 - **ending**: `regulation`, `overtime`, `shootout`, `forfeit`, or `unstated` (level in play, one side credited
@@ -97,7 +97,7 @@ box for its 0-0 with Poway on Aug 22 is its box for their 1-0 of Sep 12, so that
 
 A level score with the winner marked and a forfeit are never rescored: the other sources' higher scores there
 are the shootout (below) or a convention for a forfeit's nominal score. The site applies these when it loads the
-snapshot, with the player-stats file of the same commit (`lib/data.ts`); a live pipeline run applies them with
+snapshot, with the player-stats file of the same commit (`src/store/season/snapshot.ts`); a live pipeline run applies them with
 the player-stats file on disk, so the stored record can trail a new box score by one run.
 
 **What the site records**, in the order it is decided (`finalizeResults`, the pipeline's step 11c, and again
@@ -105,11 +105,11 @@ when a stored snapshot is loaded):
 
 | A final that is… | Recorded as | Shown as |
 |---|---|---|
-| named in the fixture ledger’s result (lib/fixtures/) (a cited report) | the goals in play, overtime and tally the source gives; MaxPreps' version kept in `provenance.resultCorrection`; `confirmed` | 0–0 `(3–1 SO)`, with the citation |
+| named in the fixture ledger’s result (src/domain/corrections/) (a cited report) | the goals in play, overtime and tally the source gives; MaxPreps' version kept in `provenance.resultCorrection`; `confirmed` | 0–0 `(3–1 SO)`, with the citation |
 | a forfeit | the win and the loss; no goals for or against | `F` |
 | decided on goals | `regulation` or `overtime`; an overtime win is a full win | `OT`, `2 OT`; basketball `3 OT` and up; soccer always `OT` |
 | level, between two teams of a section whose rule ends every level varsity game with a shootout (the EAL; the San Diego Section outside a tournament), marked W and L | the marked side's win | EAL: `SO` (`inferred` from the rule and its box scores). San Diego: see the next three rows |
-| level, marked W and L, in a **postseason** game, a **tournament** game (MaxPreps' contestType 2), or any **basketball** game | the marked side's win (`lib/postseason/level-final.ts`): the game was played to a winner | see the next three rows |
+| level, marked W and L, in a **postseason** game, a **tournament** game (MaxPreps' contestType 2), or any **basketball** game | the marked side's win (`src/domain/postseason/tied-final.ts`): the game was played to a winner | see the next three rows |
 | …and a second source records the level score **plus one goal** for the winner | `shootout`, `confirmed`, no tally | `SO`, "won in a shootout" |
 | …and a second source records the level score **plus a tally** (both sides raised) | `shootout`, `inferred`, the tally stored with its source (`provenance.shootoutSource`) | 1–1 `(3–2 SO)` |
 | …and nothing else, or a second score that may be a tally or another score (2-0 where MaxPreps has 0-0) | `unstated`, `reported` | the level score, no tag, "credited with the win"; the page says what each source has |
@@ -132,7 +132,7 @@ Academy–Rancho Bernardo are confirmed shootouts. Each team's record now equals
 on these games. The CCS's own tie procedure for a playoff game was not read (cifccs.org refused the request for
 its bylaws) [U]; the Saint Francis game's shootout and its 5–2 tally are from MaxPreps' own page for the game.
 
-**Recorded from a better source on 2026-11-13** (the fixture ledger’s result, lib/fixtures/): the shootout tallies MaxPreps'
+**Recorded from a better source on 2026-11-13** (the fixture ledger’s result, src/domain/corrections/): the shootout tallies MaxPreps'
 game pages print and its schedule feed does not carry (Saint Francis 5–2 over Archbishop Mitty in the CCS
 semifinal; Pleasant Valley 3–2 over Chico in the EAL Super Regional final); from the San Diego Section's bracket
 sheet, Olympian 6–0 over Sage Creek (a quarterfinal MaxPreps still lists with no score) and the overtime in
@@ -158,15 +158,15 @@ marked, is the follow-up that would make the corrections unnecessary.
 on the schedule whether or not MaxPreps lists it).
 
 - *A league's own fixture.* An official fixture no source lists is a game on the schedule
-  (`lib/results/fixture-games.ts`, contest id `official:<date>-<away>-at-<home>`): the schedule's date, start
+  (`src/domain/results/fixture-games.ts`, contest id `official:<date>-<away>-at-<home>`): the schedule's date, start
   and host, counted for its division, no score. Before its day it is scheduled; after it, "score not reported",
   never 0-0. It goes the day a source lists the game, which takes over its page: the same URL when the date is
   the same (`/game/<date>-<away>-at-<home>`), a redirect to the new one otherwise (the next run records it in
-  `supersededGames` and the game's `aliases`; `lib/game-urls.ts`). On 2026-11-13 that is one PCAL fixture (Santa Catalina at
+  `supersededGames` and the game's `aliases`; `src/domain/games/game-urls.ts`). On 2026-11-13 that is one PCAL fixture (Santa Catalina at
   Greenfield, Oct 6), 88 girls soccer fixtures and 26 boys basketball fixtures. The PCAL one has had a score since 2026-12-22 (Santa Catalina 2, Greenfield 1, a listing in
   the fixture ledger that names the league's fixture). The site adds them when it reads
   the snapshot; the stored file keeps them as fixtures for the pipeline's matcher.
-- *A game from another official source* (the fixture ledger’s listings, lib/fixtures/, each with its citation). Poway's forfeit to
+- *A game from another official source* (the fixture ledger’s listings, src/domain/corrections/, each with its citation). Poway's forfeit to
   Valley Center on Oct 30 is on the San Diego Section's score listing (cifsshome.org) and on no MaxPreps schedule;
   it counts in the Palomar table, as the pair's second meeting. The Tournament of Champions third-place game,
   Edison 3–2 Newport Harbor in sudden-death overtime (Daily Pilot, Oct 30). And the EAL Super Regional of Oct 31,
@@ -178,14 +178,14 @@ on the schedule whether or not MaxPreps lists it).
   field hockey's own account; Bella Vista over Lassen; Davis over Bella Vista for third, the owner citing Stick
   Together) and with no score: none is published, and none is guessed. A game listed that way carries W and L
   on its sides and no score, so the bracket advances the winner and no record counts the game. The event is
-  drawn as a bracket on /playoffs (`#eal-bracket`, `components/playoffs/tournament-bracket-view.ts`): the first
+  drawn as a bracket on /playoffs (`#eal-bracket`, `src/site/shared/brackets/outside-tournament-bracket-view.ts`): the first
   round, the semifinals and the final, the top two on byes, then the third- and fifth-place games; no seed is
   printed.
-- *A game reported before its day* (the fixture ledger’s listings, lib/fixtures/, with `reportedOn`). An added game normally joins
+- *A game reported before its day* (the fixture ledger’s listings, src/domain/corrections/, with `reportedOn`). An added game normally joins
   only a snapshot stamped on or after its own day; one with `reportedOn` joins every snapshot stamped on or after
   the day it was reported, so it is on the schedule before it is played: scheduled, then "score not reported"
   after its day, until a feed lists the pair that day (an earlier run's `official:` id then maps to the feed's
-  contest in `supersededGames`). Its `jv` gives the JV game, which `lib/jv/jv-added.ts` lists
+  contest in `supersededGames`). Its `jv` gives the JV game, which `src/domain/levels/jv-added.ts` lists
   (`added-jv:<date>-<away>-at-<home>`) until a JV game of the pair is listed within three days of it. Boys
   basketball: Santa Teresa at Cupertino, Tue Nov 24, 2026, varsity 7:00 and JV 5:30, non-league, given by the
   owner on 2026-11-14 with Cupertino's own printable schedule (chs.fuhsd.org, updated 11/11/26) and on neither
@@ -195,11 +195,11 @@ on the schedule whether or not MaxPreps lists it).
   Granite Hills 6-0. The two Hilltop at Granite Hills games on Oct 29 and 30 are both real (East County Sports).
 - *A scrimmage is not a game.* Presentation at Willow Glen, Aug 31, is excluded.
 - *Where a final is played.* A Section round with one named site is at that site, a neutral one, whoever a feed
-  lists as host: the San Diego Section's three finals are at La Jolla High School (`lib/postseason/round-site.ts`).
+  lists as host: the San Diego Section's three finals are at La Jolla High School (`src/domain/postseason/round-site.ts`).
 - *Where a playoff game is filed.* A San Diego Section playoff game is listed under the Section's playoffs on a
   day page, never under a conference, even when both teams are in one (Canyon Hills v Bishop's, the Open final).
 
-To record a result from a better source, give the game's fixture in the ledger (`lib/fixtures/<sport>.ts`,
+To record a result from a better source, give the game's fixture in the ledger (`src/domain/corrections/<sport>.ts`,
 docs/DATA-SOURCES.md §4.1) a `result`: both teams' goals in play, the overtime periods, the tally (or null) and the
 citation. A game with no fixture yet gets one: its day, host and visitor, and `sources.maxpreps`, its MaxPreps
 contest. The next load applies it and recomputes the two teams' records.
@@ -214,7 +214,7 @@ post of the game, `reported`). The Open final, Bishop's v Canyon Hills, carries 
 (2026-11-15) was withdrawn on 2026-11-16 as wrong, and the game is MaxPreps' alone.
 
 **Overtime.** An overtime record the rule cannot give is shown without its overtime tag and explained on the
-game page (`overtimeDoubtOf`, `components/ui/describe-game.ts`). That applies to a regular-season game between
+game page (`overtimeDoubtOf`, `src/site/shared/games/describe-game.ts`). That applies to a regular-season game between
 two teams of a section that plays one sudden-victory period and then a shootout: more than one period recorded
 (Pleasant Valley 1, Chico 0, Sep 2: three), or one period and more than a goal between the sides (Corning 2,
 Bella Vista 0, Oct 5). Either may be a shootout win stored as goals. Everywhere else MaxPreps' count stands. A
@@ -259,12 +259,12 @@ On **Fri Oct 30** the four De Anza places meet the four El Camino places (#1 v #
 schools played two of the four a day early: #1 St. Ignatius at Mitty and #3 Palo Alto at Valley
 Christian (MaxPreps' venue field reads "SCVAL Crossover Game", and it marks the game a playoff) are
 Thu Oct 29, #2 Saint Francis at Los Gatos and the #4 play-in Fri Oct 30. So each pairing in
-`lib/league-config/scval.ts` keeps the schedule's `date` (Oct 30) and carries a `window` (Oct 29–30): a De Anza–El
-Camino game dated inside it is the crossover (`lib/classify.ts` rule 1, ahead of MaxPreps' playoff
+`src/catalog/leagues/config/field-hockey/scval.ts` keeps the schedule's `date` (Oct 30) and carries a `window` (Oct 29–30): a De Anza–El
+Camino game dated inside it is the crossover (`src/domain/games/classify.ts` rule 1, ahead of MaxPreps' playoff
 flag), the pairing card takes the game's own date, and a seat two level teams spanned (Mitty and
 Los Gatos, co-leaders of El Camino) narrows to the one the league paired. The CCS
 championship follows (entries due Nov 2, quarterfinals Nov 7, semifinals Nov 11, final Nov 14).
-The site's words (2026-10-29/30, `lib/postseason/postseason-outcomes.ts`, `components/playoffs/team-postseason-line.ts`): a crossover card reads "For CCS
+The site's words (2026-10-29/30, `src/domain/postseason/play-in-outcomes.ts`, `src/site/features/playoffs/team-postseason-line.ts`): a crossover card reads "For CCS
 seeding, not qualification."; only a team with an automatic berth, the play-in or at-large consideration gets the
 crossover sentence on its team line, and 6th and lower read "No automatic berth; at-large berths are the CCS
 committee’s call."; once the play-in is final its winner reads "Won the play-in" ("Won the 4th-place play-in: an
@@ -321,7 +321,7 @@ label is "Division co-champions".
 
 BVAL's by-laws do not say whom it submits for at-large berths. The site never writes "eliminated";
 places off the ladder read "No automatic berth". Once the play-in is final (2026-10-30,
-`lib/postseason/postseason-outcomes.ts`) its winner reads "Won the play-in" ("Won the play-in: BVAL’s fourth automatic CCS
+`src/domain/postseason/play-in-outcomes.ts`) its winner reads "Won the play-in" ("Won the play-in: BVAL’s fourth automatic CCS
 berth.") and its loser "Lost the play-in" ("Lost the play-in; no automatic berth remains, and at-large berths
 are the CCS committee’s call."), and the play-in card adds "Winner: <team> — BVAL’s 4th automatic CCS berth".
 
@@ -456,17 +456,17 @@ lowest-ranked remaining seed at #1, the highest-ranked remaining of seeds 3-6 at
 Miller Ave, Mill Valley (the play-off sheet; the schools' HomeCampus calendars name the turf "Tam Turf at
 Bruce Grant Field/Sam Chapman Stadium") and moved to Redwood High School, 395 Doherty Dr, Larkspur, CA
 94939: the MCAL's playoffs page has "Championship Game at Redwood" and "Moved to Redwood High School" (read
-Nov 15, 2026), and MaxPreps still lists Tamalpais as host, so the fixture ledger’s host (lib/fixtures/) puts the game at
+Nov 15, 2026), and MaxPreps still lists Tamalpais as host, so the fixture ledger’s host (src/domain/corrections/) puts the game at
 Redwood and `finalSite` is Redwood; admission is adults $10, students, children and
 seniors $5, pre-sale on GoFan, no booster passes or student body cards, lifetime MCAL, NCS and CIF
 passes honored (the 2026 play-off sheet and the General Rules admission table); the General Rules add
 that a playoff game at a higher seed's site "should not be considered" a home contest. The bracket
-prints the venue, a Directions link and the admission line under the final (`finalSite`, lib/league-config/mcal.ts),
+prints the venue, a Directions link and the admission line under the final (`finalSite`, src/catalog/leagues/config/field-hockey/mcal.ts),
 and a finalist's Next card gets the Directions pill from the same address, since MaxPreps gives none.
 Tournament games tied after two
 overtimes go to a shootout (Handbook §9), and MaxPreps records the shootout tally as the score of a
 regulation game: a one-goal result MaxPreps does not mark as overtime carries the shootout caveat
-(`mayHideShootout`, lib/postseason/postseason.ts), an overtime goal (decider OT) carries none, and a result the
+(`mayHideShootout`, src/domain/postseason/league-tournament.ts), an overtime goal (decider OT) carries none, and a result the
 config sources in `resultNotes` prints that sentence instead. 2026: Tamalpais 3-1 Marin Catholic
 (Wed Oct 28 semifinal) was 0-0 after two overtimes and a 3-1 shootout (Marin Independent Journal,
 Oct 28, 2026); the two overtime wins (Marin Catholic 2-1 Lick-Wilmerding, Redwood 1-0 at
@@ -476,7 +476,7 @@ its note says that instead of the caveat. The title rule's source is the MCAL Ge
 Pennants 1–3 (`https://www.mcalsports.org/Gen_rules/GeneralRules.pdf`): "If the winner of the playoffs
 is different than the regular season winner, they will also be awarded a pennant."
 Once the tournament is under way the site reads its results: each team's line says it is in the final, lost in a
-round, or is the champion or runner-up (`tournamentOutcome`, lib/postseason/postseason.ts: "In the MCAL tournament final",
+round, or is the champion or runner-up (`tournamentOutcome`, src/domain/postseason/league-tournament.ts: "In the MCAL tournament final",
 "Lost in the semifinal", "MCAL tournament champion"; a team lost, it is never "eliminated"), the home card and the
 page lead with the next round's matchups or the champion, and after the final the title rule is applied in words
 (the seed-1 points leader is the regular-season MCAL Champion; a different tournament winner also receives a
@@ -670,7 +670,7 @@ Beach High School [V: Harvard-Westlake Chronicle, Aug 25 2026 ("the Los Angeles 
 (LAFHA) Tournament of Champions"); Bonita's and Huntington Beach's own schedules name the rounds and sites;
 MaxPreps, si.com and the CIF-SS widget carry the games]. No organizer publishes a site, a bracket or seeds,
 so the site lists the games and never a seed. It is `SectionConfig.outsideTournament` (`TOC` in
-`lib/league-config/sections.ts`, window Oct 22–29): every game between two Southern Section teams dated inside the window
+`src/catalog/leagues/config/sections.ts`, window Oct 22–29): every game between two Southern Section teams dated inside the window
 is tagged `outside-tournament` (ahead of MaxPreps' flag, which marks only Huntington Beach's rows as
 playoffs) and counts in no table, so Edison's 3-0 over Great Oak on Oct 22 (round 1) is not a Sunset game.
 Harvard-Westlake won the 2025 edition, 4-0 over Newport Harbor on Oct 25, 2025 [V: Chronicle, Nov 15 2025].
@@ -731,7 +731,7 @@ classification `membership`: a game counts for a division when both sides are it
 contestType 2 or 4, and it is dated inside league play, whatever MaxPreps' flag says. A game MaxPreps flags
 between two divisions of one conference (Mission Bay's five against City Eastern teams [V]) counts in
 neither table. Two stray Palomar rows are excluded in
-The fixture ledger’s rejected and duplicate rows (lib/fixtures/): Poway v Fallbrook on Oct 9 with no time, a third MaxPreps row for a
+The fixture ledger’s rejected and duplicate rows (src/domain/corrections/): Poway v Fallbrook on Oct 9 with no time, a third MaxPreps row for a
 pair that already has both of its Palomar meetings on the schedule (Sep 15, `67865f1e`; Oct 13,
 `0b3cfb7d`), and Mission Vista v Fallbrook on Oct 30 with no time, duplicating Oct 29 (the same home
 side). League play starts at each division's first game between two members
@@ -767,7 +767,7 @@ decided it (`SectionConfig.shootout.inference: 'unverified'`; the EAL's 'verifie
 box score's "SO Win" column). How each source encodes a shootout in general is [U]. The rule is a varsity rule: the same procedures say "JV—No overtime", and the officials'
 association's game format says of JV and frosh games "Teams tied at the end of regulation, game over"
 [V], so a level JV final stays a tie, and the JV pipeline (`pnpm fetch-jv`, `level: 'jv'` in
-`lib/pipeline/normalize.ts`) never reads one as a shootout win, whatever MaxPreps flags.
+`src/ingest/sources/maxpreps-games.ts`) never reads one as a shootout win, whatever MaxPreps flags.
 
 **Chain** (multi-team procedure: `partition-restart`):
 
@@ -812,7 +812,7 @@ by the Section" (badge "By selection"; the historical label until 2026-10-29 was
 `data/field-hockey/sds-brackets-2026.json` (the three divisions' sizes, places, a play-in if any and the round dates, which
 default to the officials' calendar and follow the sheet where it differs; the 2025 sheet put Division II's play-in on
 Mon Nov 3 and its first round on Thu Nov 5) and runs `pnpm test` before committing it. The schema
-(`lib/postseason/sds-brackets-schema.ts`) refuses a school outside the San Diego registry or listed twice, a field size other
+(`src/domain/postseason/sds-brackets-schema.ts`) refuses a school outside the San Diego registry or listed twice, a field size other
 than Open 8 / Division I 12 / Division II 12, a play-in on an 8-team field, rounds outside Nov 2–14, and an Open
 Division school the Divisions sheet does not put in Division I. The site then draws those brackets on `/playoffs`
 with MaxPreps' results joined to them, places as bare numerals and never the word "seed" (the pairings are the

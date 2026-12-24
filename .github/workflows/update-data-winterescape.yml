@@ -1,7 +1,7 @@
 # The NFHCA Winter Escape Showcase at the Boombah Sports Complex, Sanford, Fla. (Jan 15-17, 2027; an Open 11v11
 # division and 7v7 divisions for U10, U12 and U14; /tournaments/winter-escape/2027, DESIGN §54, §57): `pnpm fetch-festival --event
 # winterescape` reads the tournament's TourneyMachine pages into data/field-hockey/winterescape.json
-# (scripts/fetch-festival.ts, lib/sources/tourneymachine-pages.ts, DATA-SOURCES §1.16i), the event's data tests run on
+# (scripts/refresh/fetch-festival.ts, src/ingest/sources/tourneymachine-pages.ts, DATA-SOURCES §1.16i), the event's data tests run on
 # it, and the file is committed only when its content changed (festivalContentKey: everything but `fetchedAt`). The
 # commit is the deploy: Cloudflare Workers Builds rebuilds the field hockey Worker on a push touching
 # data/field-hockey/. Field hockey's build only; the job writes nothing else.
@@ -12,19 +12,19 @@
 # The source. TourneyMachine's JSON feed answers a 302 to an error page for this tournament, as for the NITQ's, so
 # the job reads its HTML pages: the tournament page and one page per division shown, five requests in all, the Open
 # division's of about 1.1 MB. The showcase divisions (GK/Shooter Showcase, READY2PLAY, UCS) are not fetched
-# (lib/festival/events.ts skipDivisions). The version stamp (TournamentResultsLastUpdated) still answers, so the
+# (src/domain/tournaments/live-events.ts skipDivisions). The version stamp (TournamentResultsLastUpdated) still answers, so the
 # change check below is the others'.
 #
-# Schedule (lib/festival/festival-crons.ts, the festival's rule). Games start on the hour (Fri 10 AM-9 PM ET, Sat
+# Schedule (src/domain/tournaments/event-crons.ts, the festival's rule). Games start on the hour (Fri 10 AM-9 PM ET, Sat
 # 8 AM-9 PM, Sun 8 AM-1 PM: TourneyMachine's slots) and last 55 minutes (the club packet's "55 minute games":
-# lib/festival/events.ts scheduleGameMinutes), so the six runs after each slot make one run every 10 minutes, :07 to
+# src/domain/tournaments/live-events.ts scheduleGameMinutes), so the six runs after each slot make one run every 10 minutes, :07 to
 # :57, from 11:07 AM ET Friday and 9:07 AM ET on the other days until about an hour after the day's last game; one
 # catch-up a day follows its last slot's end by 2 h 15 min. The day's first run is at 14:07 UTC at the earliest, so
 # UTC hour 13, the NCVA refresh's (update-data-ncva.yml keeps it clear of every other workflow), is untouched and
 # the event clears no hour (cronClearHoursUtc is empty). Cron fields are UTC and Florida is on EST (UTC-5), so each
 # evening's runs and the Friday and Saturday catch-ups fall on the next UTC day. The lines below are exactly what
 # `pnpm festival-crons --event winterescape` derived from winterescape.json as first published (2026-12-20); the
-# frozen copy of those slots is tests/fixtures/winterescape/slots-2027.json, and tests/workflows.test.ts holds the
+# frozen copy of those slots is tests/fixtures/winterescape/slots-2027.json, and tests/operations/workflows.test.ts holds the
 # lines to it. The "Schedule drift check" step warns when TourneyMachine moves a slot; paste its lines here.
 #
 # Scheduled workflows run only from the default branch: none of this fires until this file is on main.
@@ -173,20 +173,20 @@ jobs:
 
       # Every event's file through the validating loader (it loads them all) and the clubs maps against them; not the whole suite.
       - name: Test
-        run: pnpm exec vitest run tests/festival-file.test.ts tests/tourneymachine.test.ts tests/festival-clubs.test.ts tests/winterescape-file.test.ts
+        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/winterescape-file.test.ts
 
       # Non-blocking: what the pages' copy says of the event (five games a team in the Open division, the 7v7 placement
-      # games, the names they print) still holds for the file just fetched (tests/ui/winterescape-pages.test.ts, the
+      # games, the names they print) still holds for the file just fetched (tests/site/features/tournaments/winterescape-pages.test.ts, the
       # two describes ci alone would otherwise check: a data commit runs no ci). A warning on the run, never a failure: the scores still commit,
       # and the fix is to the copy.
       - name: Copy check
         continue-on-error: true
         run: |
           set +e -uo pipefail
-          if pnpm exec vitest run tests/ui/winterescape-pages.test.ts -t "the event as the copy describes it|the event’s names as published" > copy-check.log 2>&1; then
+          if pnpm exec vitest run tests/site/features/tournaments/winterescape-pages.test.ts -t "the event as the copy describes it|the event’s names as published" > copy-check.log 2>&1; then
             echo "the pages' copy still holds for this read"
           else
-            echo "::warning::the Winter Escape pages' copy no longer matches the data (games a team, placement games or names changed): see tests/ui/winterescape-pages.test.ts"
+            echo "::warning::the Winter Escape pages' copy no longer matches the data (games a team, placement games or names changed): see tests/site/features/tournaments/winterescape-pages.test.ts"
             tail -40 copy-check.log
           fi
           rm -f copy-check.log

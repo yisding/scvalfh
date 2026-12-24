@@ -2,16 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import ClubEventList from '../../components/club-calendar/ClubEventList';
-import { buildClubCalendarView } from '../../components/club-calendar/calendar-view';
-import { CALENDAR_WORDS } from '../../components/club-calendar/calendar-words';
-import PageHeader from '../../components/layout/PageHeader';
-import { DATA_CORRECTIONS_URL, NAV_LABELS, OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
-import RecruitingTabs from '../../components/recruiting/RecruitingTabs';
-import ExternalLink from '../../components/ui/ExternalLink';
-import SectionHeader from '../../components/ui/SectionHeader';
-import { plural } from '../../components/words/plural';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB } from '../../lib/sports/current';
+import ClubEventList from '../../src/site/features/club-calendar/ClubEventList';
+import { buildClubCalendarView } from '../../src/site/features/club-calendar/calendar-view';
+import { CALENDAR_WORDS } from '../../src/site/features/club-calendar/calendar-words';
+import PageHeader from '../../src/site/layout/PageHeader';
+import { DATA_CORRECTIONS_URL, NAV_LABELS, OG_BASE, ROOT_OG_IMAGE } from '../../src/site/metadata/site';
+import RecruitingTabs from '../../src/site/features/recruiting/RecruitingTabs';
+import ExternalLink from '../../src/site/ui/ExternalLink';
+import SectionHeader from '../../src/site/ui/SectionHeader';
+import { plural } from '../../src/core/words';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB } from '../../src/catalog/sports/current';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Club calendar';
@@ -33,10 +33,10 @@ const PAGE_TITLE = 'Club calendar';
  * It sits under the Clubs tab of the recruiting family's tab row, lit as a club page lights it
  * (`exact={false}`), and is a top-level route rather than /clubs/calendar because /clubs/<slug> is
  * the club pages' family, whose prerendered files are checked against the club slugs exactly
- * (scripts/lib/prerender-expectations.ts). /clubs and every club page with an event link it. Not in
+ * (scripts/checks/lib/prerender-expectations.ts). /clubs and every club page with an event link it. Not in
  * the nav (DESIGN §17.6); in the build with the club season's hub (/club-season, which prints the same list of coming
  * events) its link row leads there too. Field hockey's and volleyball's: another sport's build renders it as a 404. The words
- * that name the sport or its sources come from components/club-calendar/calendar-words.ts. Takes the
+ * that name the sport or its sources come from src/site/features/club-calendar/calendar-words.ts. Takes the
  * root OG card. Nothing on it is a client component.
  */
 export function generateMetadata(): Metadata {

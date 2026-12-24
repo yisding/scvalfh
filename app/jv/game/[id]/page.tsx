@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import ScoreBoard, { GameFacts } from '../../../../components/game/ScoreBoard';
-import { JvGameDetails, JvGameStats, JvSeasonSeries, JvVarsityGame } from '../../../../components/jv/JvGameSections';
-import { buildJvGameView, jvGameDescription, jvGameStaticParams, jvGameTitle } from '../../../../components/jv/jv-game-view';
-import { OG_BASE } from '../../../../components/layout/site';
+import ScoreBoard, { GameFacts } from '../../../../src/site/features/game/ScoreBoard';
+import { JvGameDetails, JvGameStats, JvSeasonSeries, JvVarsityGame } from '../../../../src/site/features/levels/JvGameSections';
+import { buildJvGameView, jvGameDescription, jvGameStaticParams, jvGameTitle } from '../../../../src/site/features/levels/jv-game-view';
+import { OG_BASE } from '../../../../src/site/metadata/site';
 
 /**
  * `/jv/game/[id]` — one JV game's page: what `/game/[id]` is for a varsity game, kept apart from varsity.
@@ -18,7 +18,7 @@ import { OG_BASE } from '../../../../components/layout/site';
  * them on MaxPreps (Game stats, the varsity page's section), beside the Details rail.
  *
  * `id` is the game's slug as a varsity game's would be (`2026-10-06-carmel-at-salinas`, `-2` on a same-day
- * pair's second game: components/jv/jv-game-view.ts, lib/jv/jv.ts). Fully static: `dynamicParams = false`, so a
+ * pair's second game: src/site/features/levels/jv-game-view.ts, src/store/levels/jv.ts). Fully static: `dynamicParams = false`, so a
  * slug that is not a listed JV game 404s.
  */
 

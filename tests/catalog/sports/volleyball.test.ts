@@ -1,0 +1,426 @@
+/**
+ * The volleyball build (SCVAL_SPORT=volleyball; docs/MULTI-SPORT.md): its sport, its leagues and registry, its CCS
+ * block, its official schedules, last season's archive, its tiebreak stages and its stat line, read through the same
+ * modules a volleyball build loads. Like tests/ingest/official/basketball.test.ts, this file sets the switch before importing
+ * anything that reads it; vitest runs each test file in its own module graph, so field hockey's tests never see it.
+ * Nothing here reads a file a refresh writes: what the committed data must hold is tests/refresh/live-data.test.ts's,
+ * and the pages the build has are tests/store/clubs/sport-pages.test.ts's.
+ */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+
+import type { Game } from '../../../src/model/game';
+
+import { REPO } from '../../support/helpers';
+import { importWords, type Words } from '../../support/words';
+import { hittingPercent, totalBlocks } from '../../../src/domain/players/stat-rates';
+import { threeDecimals } from '../../../src/site/shared/players/stat-table';
+
+type Modules = {
+  current: typeof import('../../../src/catalog/sports/current');
+  season: typeof import('../../../src/catalog/sports/current-season');
+  format: Words;
+  leagues: typeof import('../../../src/catalog/leagues/leagues');
+  teams: typeof import('../../../src/catalog/teams/teams');
+  sections: typeof import('../../../src/catalog/leagues/config/sections');
+  official: typeof import('../../../src/ingest/official/official-schema');
+  scvalFixtures: typeof import('../../../scripts/season/build-scval-volleyball-fixtures');
+  bvalFixtures: typeof import('../../../scripts/season/build-bval-winter-fixtures') & typeof import('../../../src/ingest/official/bval-winter-text');
+  statsSchema: typeof import('../../../src/domain/players/player-stats-schema');
+  statsSource: typeof import('../../../src/ingest/sources/maxpreps-player-stats');
+  statsView: typeof import('../../../src/site/features/teams/player-stats-view');
+  history: typeof import('../../../src/store/history/history');
+  order: typeof import('../../../src/domain/standings/order');
+  classify: typeof import('../../../src/domain/games/classify');
+  ccs: typeof import('../../../src/ingest/sources/ccs');
+  positions: typeof import('../../../src/site/words/position-words');
+};
+
+let m: Modules;
+
+beforeAll(async () => {
+  vi.stubEnv('SCVAL_SPORT', 'volleyball');
+  vi.resetModules();
+  m = {
+    current: await import('../../../src/catalog/sports/current'),
+    season: await import('../../../src/catalog/sports/current-season'),
+    format: await importWords(),
+    leagues: await import('../../../src/catalog/leagues/leagues'),
+    teams: await import('../../../src/catalog/teams/teams'),
+    sections: await import('../../../src/catalog/leagues/config/sections'),
+    official: await import('../../../src/ingest/official/official-schema'),
+    scvalFixtures: await import('../../../scripts/season/build-scval-volleyball-fixtures'),
+    bvalFixtures: { ...(await import('../../../scripts/season/build-bval-winter-fixtures')), ...(await import('../../../src/ingest/official/bval-winter-text')) },
+    statsSchema: await import('../../../src/domain/players/player-stats-schema'),
+    statsSource: await import('../../../src/ingest/sources/maxpreps-player-stats'),
+    statsView: await import('../../../src/site/features/teams/player-stats-view'),
+    history: await import('../../../src/store/history/history'),
+    order: await import('../../../src/domain/standings/order'),
+    classify: await import('../../../src/domain/games/classify'),
+    ccs: await import('../../../src/ingest/sources/ccs'),
+    positions: await import('../../../src/site/words/position-words'),
+  };
+});
+
+describe('the volleyball sport switch', () => {
+  it('is girls varsity volleyball, fall 2026, with its data under data/volleyball/', () => {
+    const { SPORT, MAXPREPS_SPORT_SEASON, SPORT_AUDIENCE, DATA_DIR, IS_FIELD_HOCKEY, IS_BASKETBALL, IS_VOLLEYBALL, HAS_RECRUITING } = m.current;
+    expect(SPORT.id).toBe('volleyball');
+    expect(MAXPREPS_SPORT_SEASON?.sportSeasonId).toBe('9f2e0dd1-c299-4f3e-8e0e-744d108b6db7');
+    expect(MAXPREPS_SPORT_SEASON?.allSeasonId).toBe('2059473e-9a9c-400b-b1e2-9a119e64e597');
+    expect(MAXPREPS_SPORT_SEASON?.jvSportSeasonId).toBe('d23401c4-759f-41af-b044-94497d049dd1');
+    expect(MAXPREPS_SPORT_SEASON?.genderSport).toBe('girls,volleyball');
+    expect(SPORT_AUDIENCE).toBe('girls varsity volleyball');
+    expect(DATA_DIR).toBe('data/volleyball');
+    expect([IS_FIELD_HOCKEY, IS_BASKETBALL, IS_VOLLEYBALL, HAS_RECRUITING]).toEqual([false, false, true, true]);
+  });
+
+  it('scores sets, never ends level, has no overtime, and prints a record as W-L', () => {
+    const { SPORT } = m.current;
+    expect(SPORT.scoring).toMatchObject({
+      allowsTies: false, overtime: 'none', tiebreak: null, unit: 'set', forAbbr: 'SW', againstAbbr: 'SL', diffAbbr: 'SD',
+    });
+    // src/catalog/sports/deciders reads the inlined SCVAL_SPORT, not the sport definition: the two must agree.
+    expect(m.format.SPORT_HAS_NO_TIES).toBe(!SPORT.scoring.allowsTies);
+    expect(m.format.SPORT_OVERTIME_IS_SUDDEN_VICTORY).toBe(false);
+    expect(m.format.recordString({ w: 4, l: 1, t: 0 })).toBe('4-1');
+    // A two-set split a tournament records is never hidden.
+    expect(m.format.recordString({ w: 4, l: 1, t: 1 })).toBe('4-1-1');
+  });
+
+  it('derives the season words and source links from the volleyball definition', () => {
+    expect(m.season.SEASON_DISPLAY).toBe('Fall 2026');
+    expect(m.season.BOOTSTRAP_URL).toBe('https://www.maxpreps.com/ca/volleyball/');
+    expect(m.season.CCS_BRACKET_URL).toBe(
+      'https://www.maxpreps.com/tournament/TPozgxV2DkGkNEbD5cAlqA/volleyball-26/2026-central-coast-section-girls-volleyball-championship.htm',
+    );
+    expect(m.season.SOURCE_LINKS.ccsCalendar).toBe('https://cifccs.org/calendar/Girls_Volleyball?print=ical');
+    expect(m.season.maxprepsJvTeamUrl('https://www.maxpreps.com/ca/palo-alto/gunn-titans/volleyball/')).toBe(
+      'https://www.maxpreps.com/ca/palo-alto/gunn-titans/volleyball/jv/',
+    );
+  });
+
+  it('rates a set of margin, capped at three, with no Elo-adjusted scoring model', () => {
+    expect(m.current.SPORT.ratings).toMatchObject({ eloPerUnit: 225, marginCap: 3, adjustedScoring: null });
+    // Fitted on the finished 2026 season (src/catalog/sports/volleyball.ts), so the Elo board adds no caveat.
+    expect(m.current.SPORT.ratings.provisionalNote).toBeNull();
+  });
+});
+
+describe('SCVAL and BVAL girls volleyball', () => {
+  it('covers every CCS league, the AAA and the CCS independents, in two sections and one region', () => {
+    expect(m.leagues.LEAGUE_IDS).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal', 'sccal', 'pcal', 'psal', 'aaa', 'independents']);
+    expect(m.sections.SECTIONS.map((s) => s.id)).toEqual(['ccs', 'sfs']);
+    expect(m.sections.REGIONS.map((r) => r.id)).toEqual(['norcal']);
+    expect(m.teams.TEAMS).toHaveLength(160);
+  });
+
+  it('aligns the 41 schools as the six official schedules do', () => {
+    const slugs = (division: string) => m.teams.teamsInDivision(division).map((t) => t.slug).sort();
+    expect(slugs('de-anza')).toEqual(['cupertino', 'homestead', 'los-altos', 'los-gatos', 'milpitas', 'monta-vista', 'palo-alto']);
+    expect(slugs('el-camino')).toEqual(['fremont', 'gunn', 'lynbrook', 'macdonald', 'mountain-view', 'santa-clara', 'saratoga', 'wilcox']);
+    expect(slugs('mt-hamilton')).toEqual(['branham', 'evergreen-valley', 'leigh', 'leland', 'pioneer', 'westmont']);
+    expect(slugs('santa-teresa')).toEqual(['christopher', 'gilroy', 'piedmont-hills', 'santa-teresa', 'silver-creek', 'sobrato']);
+    expect(slugs('almaden-valley')).toEqual(['del-mar', 'gunderson', 'lincoln', 'live-oak', 'prospect', 'willow-glen']);
+    expect(slugs('west-valley')).toEqual([
+      'andrew-hill', 'independence', 'james-lick', 'mt-pleasant', 'oak-grove', 'overfelt', 'san-jose', 'yerba-buena',
+    ]);
+    expect(m.teams.teamsInLeague('scval').length + m.teams.teamsInLeague('bval').length).toBe(41);
+    for (const team of m.teams.TEAMS) expect(team.external.maxprepsTeamUrl).toMatch(/\/volleyball\/$/);
+  });
+
+  it('aligns the WCAL’s six schools and the WBAL’s 13 as the leagues’ own tables do', () => {
+    const slugs = (division: string) => m.teams.teamsInDivision(division).map((t) => t.slug).sort();
+    expect(slugs('wcal')).toEqual(['mitty', 'riordan', 'sacred-heart-cathedral', 'saint-francis', 'st-ignatius', 'valley-christian']);
+    expect(slugs('foothill')).toEqual([
+      'harker', 'kings-academy', 'menlo', 'mercy-burlingame', 'notre-dame-belmont', 'presentation', 'sacred-heart-prep',
+    ]);
+    expect(slugs('skyline')).toEqual(['castilleja', 'crystal-springs', 'eastside', 'notre-dame-san-jose', 'pinewood', 'priory']);
+    // Each seed is the school's soccer seed on its volleyball page; the paths are MaxPreps' own (team-context,
+    // read 2026-11-14).
+    const pathOf = (slug: string) => m.teams.getTeamBySlug(slug)?.external.maxprepsTeamUrl;
+    expect(m.teams.teamsInLeague('wcal').map((t) => t.external.maxprepsTeamUrl)).toEqual([
+      'https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/volleyball/',
+      'https://www.maxpreps.com/ca/san-francisco/archbishop-riordan-crusaders/volleyball/',
+      'https://www.maxpreps.com/ca/san-francisco/sacred-heart-cathedral-preparatory-fighting-irish/volleyball/',
+      'https://www.maxpreps.com/ca/mountain-view/saint-francis-lancers/volleyball/',
+      'https://www.maxpreps.com/ca/san-francisco/st-ignatius-college-preparatory-wildcats/volleyball/',
+      'https://www.maxpreps.com/ca/san-jose/valley-christian-warriors/volleyball/',
+    ]);
+    expect(pathOf('menlo')).toBe('https://www.maxpreps.com/ca/atherton/menlo-school-knights/volleyball/');
+    expect(pathOf('mercy-burlingame')).toBe('https://www.maxpreps.com/ca/burlingame/mercy-bears/volleyball/');
+    expect(pathOf('castilleja')).toBe('https://www.maxpreps.com/ca/palo-alto/castilleja-gators/volleyball/');
+    const wcal = m.leagues.getLeague('wcal');
+    const wbal = m.leagues.getLeague('wbal');
+    for (const league of [wcal, wbal]) {
+      expect(league.rules.orderBy).toBe('win-pct');
+      expect(league.rules.classification).toBe('membership');
+      // The league publishes a schedule this site does not copy: no page may say it publishes none.
+      for (const d of league.divisions) expect(m.leagues.publishesNoSchedule(d)).toBe(false);
+    }
+    expect(wcal.rules.tiebreaks.default).toEqual(['head-to-head', 'coin-flip']);
+    expect(wbal.rules.tiebreaks.default).toEqual(['head-to-head', 'h2h-goal-diff', 'set-points']);
+    expect(wcal.divisions.map((d) => [d.id, d.gamesPerTeam])).toEqual([['wcal', 10]]);
+    expect(wbal.divisions.map((d) => [d.id, d.gamesPerTeam])).toEqual([['foothill', 12], ['skyline', 10]]);
+    // One WCAL place is marked (its #1 seed: no WCAL document counts automatic berths); the WBAL has four.
+    expect(wcal.postseason.kind === 'ccs-ladder' && wcal.postseason.autoBerths).toBe(1);
+    expect(wbal.postseason.kind === 'ccs-ladder' && wbal.postseason.autoBerths).toBe(4);
+  });
+
+  it('orders SCVAL and BVAL on the league record, each with its own by-laws tiebreak chain', () => {
+    const scval = m.leagues.getLeague('scval').rules;
+    const bval = m.leagues.getLeague('bval').rules;
+    for (const rules of [scval, bval]) {
+      expect(rules.orderBy).toBe('win-pct');
+      expect(rules.points).toEqual({ win: 1, tie: 0, loss: 0 });
+      expect(rules.leagueOvertime).toBe('none');
+      expect(rules.classification).toBe('official-fixtures');
+      expect(m.order.orderHead(rules)).toBe('PCT');
+    }
+    expect(scval.tiebreaks.default).toEqual(['head-to-head', 'h2h-set-ratio', 'set-points']);
+    expect(bval.tiebreaks.default).toEqual(['head-to-head', 'h2h-sets-won', 'record-vs-placed', 'second-meeting']);
+    for (const stage of ['set-points', 'second-meeting'] as const) expect(m.leagues.UNCOMPUTABLE_STAGES.has(stage)).toBe(true);
+  });
+
+  it('gives SCVAL four automatic berths and BVAL six, the last by a play-in at the West Valley champion', () => {
+    const scval = m.leagues.getLeague('scval').postseason;
+    const bval = m.leagues.getLeague('bval').postseason;
+    expect(scval.kind === 'ccs-ladder' && scval.autoBerths).toBe(4);
+    expect(bval.kind === 'ccs-ladder' && bval.autoBerths).toBe(6);
+    if (bval.kind !== 'ccs-ladder') throw new Error('BVAL is a CCS ladder league');
+    expect(bval.pairings).toHaveLength(1);
+    expect(bval.pairings[0]).toMatchObject({
+      date: '2026-10-28', tag: 'bval-play-in', host: 0, isPlayIn: true,
+      seats: [{ division: 'west-valley', place: 1 }, { division: 'santa-teresa', place: 2 }],
+    });
+    expect(m.sections.CCS!.autoQualifiers).toEqual({
+      scval: 4, bval: 6, wcal: 1, wbal: 4, pal: 4, sccal: 2, pcal: 7, psal: 4, atLarge: null, total: null,
+    });
+  });
+
+  it('opens the CCS bracket with a first round and names all six MaxPreps brackets', () => {
+    const { requireCcs, ccsFirstDay, ccsLastDay } = m.sections;
+    expect(ccsFirstDay(requireCcs().keyDates)).toBe('2026-10-31');
+    expect(ccsLastDay(requireCcs().keyDates)).toBe('2026-11-07');
+    expect(requireCcs().ccsDivisions).toEqual([]);
+    expect(requireCcs().tournament?.otherBrackets?.map((b) => b.name)).toEqual(['Open Division', 'Division 3', 'Division 4', 'Division 5']);
+    const page = m.ccs.readTournamentPage(readFileSync(path.join(REPO, 'tests/fixtures/corpus/volleyball-2026-11-14/ccs/bracket.html'), 'utf8'));
+    expect(page.recognised).toBe(true);
+    expect(page.divisions.map((d) => [d.name, d.published])).toEqual([
+      ['Division 1', true], ['Division 2', true], ['Open Division', true], ['Division 3', true], ['Division 4', true], ['Division 5', true],
+    ]);
+  });
+});
+
+describe('the rest of the CCS, the AAA and the CCS independents (2026-12-13)', () => {
+  const slugs = (division: string) => m.teams.teamsInDivision(division).map((t) => t.slug).sort();
+
+  it('aligns each league as its own schedule, or the CCS placement, does', () => {
+    expect(slugs('bay')).toEqual(['aragon', 'burlingame', 'capuchino', 'carlmont', 'half-moon-bay', 'hillsdale', 'menlo-atherton', 'sequoia']);
+    expect(slugs('ocean')).toEqual(['el-camino-ssf', 'jefferson', 'mills', 'san-mateo', 'south-san-francisco', 'terra-nova', 'westmoor', 'woodside']);
+    expect(slugs('sccal')).toEqual(['aptos', 'harbor', 'mt-madonna', 'san-lorenzo-valley', 'santa-cruz', 'scotts-valley', 'soquel']);
+    // Chartwell, in the CCS placement, is dropped from the PCAL's revised schedule.
+    expect(slugs('santa-lucia')).not.toContain('chartwell');
+    expect(['gabilan', 'mission', 'cypress', 'santa-lucia'].map((d) => slugs(d).length)).toEqual([8, 8, 8, 7]);
+    expect(['psal-bay', 'psal-coastal', 'psal-north', 'psal-south'].map((d) => slugs(d).length)).toEqual([6, 6, 6, 6]);
+    expect(slugs('aaa-d1')).toEqual(['balboa-sf', 'galileo', 'ica-sf', 'lincoln-sf', 'lowell', 'mission-sf', 'washington-sf']);
+    // CAL Academy and Sterne have no league match on MaxPreps, so they are not covered (DATA_QUALITY.notCovered).
+    expect(slugs('aaa-d2')).toEqual(['burton', 'kipp-sf', 'marshall-sf', 'oconnell', 'sf-international', 'wallenberg']);
+    expect(slugs('ccs-independents')).toEqual([
+      'apostles-lutheran', 'calvary-christian-sj', 'granada-islamic', 'hillbrook', 'khan-lab', 'rise-university-prep',
+      'silicon-valley-international', 'st-abrahams', 'waldorf-peninsula',
+    ]);
+  });
+
+  it('gives each CCS league its automatic berths, and the AAA its City playoffs', () => {
+    const berths = (id: string) => {
+      const ps = m.leagues.getLeague(id as never).postseason;
+      return ps.kind === 'ccs-ladder' ? ps.autoBerths : null;
+    };
+    expect(['pal', 'sccal', 'pcal', 'psal'].map(berths)).toEqual([4, 2, 7, 4]);
+    const aaa = m.leagues.getLeague('aaa');
+    expect(aaa.sectionId).toBe('sfs');
+    expect(aaa.postseason.kind === 'unbracketed-tournament' && aaa.postseason.qualifiersByDivision).toEqual({ 'aaa-d1': 4, 'aaa-d2': 2 });
+    expect(m.leagues.getLeague('independents').postseason.kind).toBe('no-postseason');
+  });
+});
+
+describe('the official schedules', () => {
+  it('data/volleyball/official/scval-2026.json is the two schedule texts, transcribed: 42 and 56 fixtures, each with its JV match', () => {
+    const built = m.scvalFixtures.buildBundle();
+    expect(m.official.serializeBundle(built)).toBe(readFileSync(path.join(REPO, 'data/volleyball/official/scval-2026.json'), 'utf8'));
+    const by = (division: string) => built.fixtures.filter((f) => f.division === division);
+    expect([by('de-anza').length, by('el-camino').length]).toEqual([42, 56]);
+    for (const f of built.fixtures) {
+      expect(f.time).toBe('18:45');
+      expect(f.jv).toEqual({ date: f.date, time: '17:30' });
+    }
+  });
+
+  it('reads a De Anza column’s bye, and no match for the team on it', () => {
+    const text = readFileSync(path.join(REPO, 'tests/fixtures/official/source/scval-volleyball-girls-de-anza-2026.txt'), 'utf8');
+    const columns = m.scvalFixtures.parseGrid(text);
+    expect(columns).toHaveLength(14);
+    expect(columns[0]).toMatchObject({ head: 'THURSDAY SEPTEMBER 10', dateKey: '2026-09-10', bye: 'CUPERTINO' });
+    for (const c of columns) {
+      expect(c.games).toHaveLength(3);
+      expect(c.games.flatMap((g) => [g.away, g.home])).not.toContain(c.bye);
+    }
+  });
+
+  it('data/volleyball/official/bval-2026.json is the four division texts, transcribed, without the play-in line', () => {
+    const built = m.bvalFixtures.buildBundle();
+    expect(m.official.serializeBundle(built)).toBe(readFileSync(path.join(REPO, 'data/volleyball/official/bval-2026.json'), 'utf8'));
+    const count = (division: string) => built.fixtures.filter((f) => f.division === division).length;
+    expect(['mt-hamilton', 'santa-teresa', 'almaden-valley', 'west-valley'].map(count)).toEqual([30, 30, 30, 56]);
+    expect(built.transcribedOn).toBe('2026-11-14');
+    const text = readFileSync(path.join(REPO, 'tests/fixtures/official/source/bval-volleyball-girls-santa-teresa-2026.txt'), 'utf8');
+    expect(text).toContain('Santa Teresa 2nd Place @ West Valley Division Champion');
+    const parsed = m.bvalFixtures.parseDivisionText('santa-teresa', text, 2026);
+    expect(parsed.games.some((g) => /Place|Champion/.test(`${g.away} ${g.home}`))).toBe(false);
+    expect(parsed.revisedOn).toBe('5/26/26');
+  });
+});
+
+describe('last season’s archive (data/volleyball/history-2025-26.json)', () => {
+  it('holds every league, co-champions where a division had two, and no grade a document does not print', () => {
+    expect(m.history.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(['scval', 'bval', 'wcal', 'wbal', 'aaa']);
+    // The PAL's site refused our requests; the SCCAL, the PCAL and the PSAL publish no standings; the independents had no table.
+    expect(m.history.getUnavailableHistoryLeagues().map((l) => l.id)).toEqual(['pal', 'sccal', 'pcal', 'psal', 'independents']);
+    // The AAA's 2025-26 Division 1 champion, from cifsf.org; CAL Academy and Sterne keep no slug.
+    expect(m.history.getHistoryChampions('aaa').map((c) => c.row.slug)).toEqual(['lincoln-sf', 'mission-sf']);
+    // BVAL's 2025-26 Santa Teresa had co-champions, Lincoln and Pioneer at 13-1 (the league's standings sheet).
+    expect(m.history.getHistoryChampions('bval').map((c) => c.row.slug)).toEqual(['leland', 'lincoln', 'pioneer', 'santa-teresa']);
+    // The El Camino JV document prints one player's year as "7": no grade is stored for her.
+    const jv = m.history.getHistoryAwards('el-camino', 'jv');
+    expect(jv?.firstTeam.find((p) => p.player === 'Kaylan Shab')).toMatchObject({ slug: 'saratoga', year: null });
+  });
+});
+
+describe('classifying a volleyball postseason match', () => {
+  const side = (slug: string) => {
+    const t = m.teams.getTeamBySlug(slug)!;
+    return { teamId: t.id, slug: t.slug, name: t.name, city: t.city, score: 3, result: 'W' as const };
+  };
+  const game = (over: Partial<Game>): Game =>
+    ({
+      contestId: 'c', dateKey: '2026-11-10', status: 'final', contestTypes: { home: 4, away: 4 },
+      home: side('homestead'), away: { ...side('milpitas'), score: 2, result: 'L' }, bracket: null, postseason: null,
+      ...over,
+    }) as unknown as Game;
+  const bracket = (tournament: string) => ({
+    tournamentId: '9929854c-7b21-4e27-a15c-387acee0c6ed', bracketId: null, tournament, name: 'Division II', published: true, matchupId: null, url: null,
+  });
+
+  it('reads a CIF State bracket row as another championship’s game, whatever the CCS window says', () => {
+    const tag = m.classify.postseasonTag(game({ bracket: bracket('2026 CIF State Girls Volleyball Championships') as Game['bracket'] }));
+    expect(tag).toEqual({ kind: 'other', leagueId: 'scval', via: 'maxpreps-bracket' });
+  });
+
+  it('still reads a CCS bracket row, and a cross-division BVAL game on Oct 28, as what each is', () => {
+    const ccs = m.classify.postseasonTag(
+      game({ dateKey: '2026-11-07', bracket: { ...bracket('2026 Central Coast Section Girls Volleyball Championship'), tournamentId: '8333fa4c-7615-410e-a434-46c3e5c025a8' } as Game['bracket'] }),
+    );
+    expect(ccs).toMatchObject({ kind: 'ccs', via: 'maxpreps-bracket' });
+    const playIn = m.classify.postseasonTag(
+      game({ dateKey: '2026-10-28', contestTypes: { home: 1, away: 1 }, home: side('independence'), away: { ...side('sobrato'), score: 0, result: 'L' } }),
+    );
+    expect(playIn).toEqual({ kind: 'bval-play-in', leagueId: 'bval', via: 'config-pairing' });
+  });
+});
+
+describe('a forfeit entered with no score', () => {
+  const forfeit = (homeResult: 'W' | 'L' | null, awayResult: 'W' | 'L' | null, score: [number, number] = [0, 0]) => ({
+    status: 'final' as const, decider: 'FORFEIT' as const, shootout: null,
+    home: { score: score[0], result: homeResult }, away: { score: score[1], result: awayResult },
+  }) as unknown as Parameters<typeof m.format.sideOutcome>[0];
+
+  it('is the win of the side MaxPreps marks, not a tie', () => {
+    expect(m.format.sideOutcome(forfeit('W', 'L'), 'home')).toBe('W');
+    expect(m.format.sideOutcome(forfeit('W', 'L'), 'away')).toBe('L');
+  });
+
+  it('stays level where no winner is marked, and is read off a nominal score where there is one', () => {
+    expect(m.format.sideOutcome(forfeit(null, null), 'home')).toBe('T');
+    expect(m.format.sideOutcome(forfeit('L', 'W', [1, 0]), 'home')).toBe('W');
+  });
+});
+
+describe('the volleyball stat line', () => {
+  const cell = (value: string, href: string | null = null) => ({ value, href, caption: null });
+  const table = (name: string, columns: Array<[string, string]>, rows: string[][]) => ({
+    name,
+    subgroups: [{
+      name: '',
+      stats: {
+        columns: [{ name: 'Jersey' }, { name: 'Name' }, ...columns.map(([n, overallValue]) => ({ name: n, overallValue }))],
+        rows: rows.map(([jersey, player, ...values]) => ({
+          columns: [cell(jersey), cell(player, `https://www.maxpreps.com/athletes/x/?careerid=${player.replace(/\W/g, '').toLowerCase()}`), ...values.map((v) => cell(v))],
+        })),
+      },
+    }],
+  });
+  const rollup = () => ({
+    status: 200,
+    data: {
+      teamId: 't', sportSeasonId: '9f2e0dd1-c299-4f3e-8e0e-744d108b6db7',
+      groups: [
+        table('Attacking', [['MatchGamesPlayed', '80'], ['AttacksKills', '30'], ['KillsPerGame', '1.5'], ['KillPercentage', '30'], ['AttacksAttempts', '100'], ['AttacksErrors', '10'], ['HittingPercentage', '0.200']],
+          [['7', 'A. Player', '40', '20', '0.5', '25', '60', '4', '0.267'], ['9', 'B. Player', '20', '10', '0.5', '25', '40', '6', '0.100']]),
+        table('Blocking', [['MatchGamesPlayed', '80'], ['BlocksSolo', '5'], ['BlocksAssists', '4'], ['TotalBlocks', '7'], ['BlocksPerGame', '0.1'], ['BlocksPerMatch', '0.5'], ['BlocksErrors', '2']],
+          [['7', 'A. Player', '40', '5', '4', '7', '0.2', '1', '2']]),
+      ],
+    },
+  });
+
+  it('reads one line per player from MaxPreps’ groups, the counts only', () => {
+    const page = m.statsSource.parsePlayerStats(rollup())!;
+    expect(page.tracked.field).toEqual(['setsPlayed', 'kills', 'attackErrors', 'attackAttempts', 'soloBlocks', 'blockAssists']);
+    expect(page.tracked.goalkeeping).toEqual([]);
+    expect(page.players).toHaveLength(2);
+    expect(page.players[0].field).toMatchObject({ setsPlayed: 40, kills: 20, attackErrors: 4, attackAttempts: 60, soloBlocks: 5, blockAssists: 4, digs: null });
+    expect(page.players[1].field).toMatchObject({ setsPlayed: 20, kills: 10, soloBlocks: null });
+    expect(page.warnings).toEqual([]);
+  });
+
+  it('throws where two groups disagree on a player’s sets played', () => {
+    const raw = rollup();
+    raw.data.groups[1].subgroups[0].stats.rows[0].columns[2] = cell('39');
+    expect(() => m.statsSource.parsePlayerStats(raw)).toThrow(/setsPlayed is 39 here, 40 in another table/);
+  });
+
+  it('works out a hitting percentage and total blocks as volleyball prints them', () => {
+    expect(threeDecimals(hittingPercent(20, 4, 60)!)).toBe('.267');
+    expect(threeDecimals(hittingPercent(2, 5, 60)!)).toBe('-.050');
+    expect(threeDecimals(1)).toBe('1.000');
+    expect(hittingPercent(3, 1, 0)).toBeNull();
+    expect(totalBlocks(5, 4)).toBe(7);
+    expect(totalBlocks(null, null)).toBeNull();
+  });
+
+  it('builds the team page’s four tables, rates per set, for a team with a full sheet', () => {
+    // A sheet with every volleyball stat tracked, built here: the committed stats are a refresh's to change.
+    const keys = m.statsSchema.FIELD_STAT_KEYS;
+    const every = Object.fromEntries(keys.map((k) => [k, 4]));
+    const team = {
+      slug: 'homestead', teamId: 't', name: 'Homestead', maxprepsTeamId: null, statsUrl: null, status: 'ok', lastUpdated: null,
+      tracked: { field: [...keys], goalkeeping: [] }, totals: { field: every, goalkeeping: {} },
+      players: [{ careerId: 'c1', careerUrl: null, athleteId: null, fullName: 'A. Player', shortName: 'A. Player', jersey: '7', onRoster: false, field: every, goalkeeping: null }],
+      warnings: [], fetchedAt: null, error: null,
+    } as unknown as Parameters<typeof m.statsView.buildPlayerStatsView>[2];
+    const view = m.statsView.buildPlayerStatsView('homestead', [], team, new Map())!;
+    expect(view.tables?.map((t) => t.id)).toEqual(['attacking', 'serving', 'defense', 'passing']);
+    expect(view.tables?.[0].table.columns.map((c) => c.label)).toEqual(['SP', 'K', 'K/S', 'E', 'Hit%']);
+    expect(view.ratesPerSet).toBe(true);
+    expect(view.goalies).toEqual([]);
+  });
+
+  it('names MaxPreps’ volleyball positions, and the all-league documents’ spellings', () => {
+    expect(m.positions.positionWords(['OH', 'DS'])).toBe('Outside hitter / Defensive specialist');
+    expect(m.positions.positionFromText('Lib')).toBe('Libero');
+    expect(m.positions.positionFromText('S/Opp')).toBe('Setter / Opposite');
+    expect(m.positions.positionFromText('Pin')).toBe('Pin');
+  });
+});

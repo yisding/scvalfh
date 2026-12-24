@@ -2,32 +2,32 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Fragment } from 'react';
 
-import LeaderSection from '../../components/leaders/LeaderSection';
-import { buildLeadersView } from '../../components/leaders/leaders-view';
-import { BUILD_INSTANT } from '../../components/layout/build-instant';
-import LastUpdated from '../../components/layout/LastUpdated';
-import PageHeader from '../../components/layout/PageHeader';
-import ScopeBar from '../../components/prefs/ScopeBar';
-import { OG_BASE, ROOT_OG_IMAGE, coveredLeagueWords } from '../../components/layout/site';
-import DivisionTabs from '../../components/standings/DivisionTabs';
-import { capitalized } from '../../components/words/capitalized';
-import { getFetchedAt } from '../../lib/data';
-import { SPORT, SPORT_AUDIENCE, LISTS_PLAYERS } from '../../lib/sports/current';
+import LeaderSection from '../../src/site/features/leaders/LeaderSection';
+import { buildLeadersView } from '../../src/site/features/leaders/leaders-view';
+import { BUILD_INSTANT } from '../../src/site/layout/build-instant';
+import LastUpdated from '../../src/site/layout/LastUpdated';
+import PageHeader from '../../src/site/layout/PageHeader';
+import ScopeBar from '../../src/site/prefs/ScopeBar';
+import { OG_BASE, ROOT_OG_IMAGE, coveredLeagueWords } from '../../src/site/metadata/site';
+import DivisionTabs from '../../src/site/features/standings/DivisionTabs';
+import { capitalized } from '../../src/site/words/capitalized';
+import { getFetchedAt } from '../../src/store/season/snapshot';
+import { SPORT, SPORT_AUDIENCE, LISTS_PLAYERS } from '../../src/catalog/sports/current';
 
 /**
  * `/leaders` (DESIGN §16, §23, §33) — "Who leads the whole site?" Leaderboards across every covered
  * league and the independents: the players with the most points (raw and Elo-adjusted:
- * lib/ratings/adjusted-scoring.ts), goals, assists, saves and clean sheets, and the schools with the best
+ * src/domain/ratings/adjusted-scoring.ts), goals, assists, saves and clean sheets, and the schools with the best
  * records, the most goals per game (raw and Elo-adjusted), the fewest allowed, the most clean
- * sheets and the highest Elo rating (lib/ratings/ratings.ts, DESIGN §20).
+ * sheets and the highest Elo rating (src/domain/ratings/ratings.ts, DESIGN §20).
  *
- * One static page, built by components/leaders/leaders-view.ts from the two files every other page
+ * One static page, built by src/site/features/leaders/leaders-view.ts from the two files every other page
  * reads (data/field-hockey/player-stats.json and data/field-hockey/snapshot.json), so a player's line is the one on their
  * team page and a school's record is the one in its standings row. Under the title, ONE tab row,
  * Teams / Players (anchors; the page's only control). Per region (DESIGN-socal §2.3, §2.4), two
  * sections, `#schools` and then `#players` (SoCal's `#schools-socal`, `#players-socal`, every board
  * id suffixed too, so both regions render on one page without a duplicate id), each carrying
- * `data-region-scope` so the reader's region shows. Each section (components/leaders/LeaderSection.tsx)
+ * `data-region-scope` so the reader's region shows. Each section (src/site/features/leaders/LeaderSection.tsx)
  * is a grid of top-five boards, every board visible at once, each a
  * compact table with all of its columns (a points board's G, A and Pts).
  *

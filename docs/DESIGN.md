@@ -21,7 +21,7 @@
 >   greys (all r ≤ g ≤ b). One accent blue (`--sx-accent` `#1747d1` / `#8fb0ff`) for the selected bar,
 >   focus, "Today", the your-team star and a hovered link. Hue otherwise marks results and state: a solid
 >   green W chip, an outlined red L chip, a green 2px qualification line, `--sx-live` red for Live. §4.1's
->   matrix is superseded by the contrast floors of tests/ui/contrast.test.ts. "No per-league hue" stands.
+>   matrix is superseded by the contrast floors of tests/site/ui/contrast.test.ts. "No per-league hue" stands.
 > - **Type**: text is Public Sans (variable). Figures AND titles are Barlow Semi Condensed 500/600/700
 >   (`--font-num`; `.sx-num` / `font-mono` for figures, a base rule for `h1`, `h2` and the wordmark); this
 >   replaces Geist Mono (§4.2 is reversed). The scale has a gap: 15px group strips, 22px section heads,
@@ -34,7 +34,7 @@
 >   head, else the league row); the long form is in the footer; a bordered notice under the bar appears
 >   only when the data is stale. Region is one segmented switch in the league row at every width, plus a
 >   text button in the footer and the More sheet. The theme follows the device, with one text button
->   ("Dark mode" / "Light mode") in the footer and the More sheet. tests/ui/header-fit.test.ts proves the
+>   ("Dark mode" / "Light mode") in the footer and the More sheet. tests/site/shell/header-fit.test.ts proves the
 >   header row fits for every build. Bar heights (48/64) and sticky offsets are unchanged.
 > - **Phone bar**: five text cells on the page colour, Scores, Standings, Playoffs, Teams, More; each
 >   cell is its word plus an equal share of the spare width.
@@ -52,7 +52,7 @@
 >   Last 5; no Pct beside Pts), 16px Last 5 chips and the labelled qualification line; the full table is
 >   capped at 47rem. Leaders are a grid of top-5 boards; a player row is the name over the school, then the
 >   roster's grade and position on a line of their own (restored 2026-11-16), and links the player's roster
->   row on the team page (`#player-<name>`, components/teams/player-anchors.ts), as the team page's stats
+>   row on the team page (`#player-<name>`, src/site/shared/players/player-anchors.ts), as the team page's stats
 >   tables link each name. GD bars, LEFT/MAX columns, recap sentences and
 >   per-row link trios are gone.
 > - **Logos**: the real files, drawn straight on the page (a corner a quarter of the side, restored
@@ -61,7 +61,7 @@
 > - **Motion**: row hover 120ms, the More sheet 160ms, a live-dot pulse; all under
 >   `prefers-reduced-motion: no-preference`. Nothing else moves.
 > - **Pages**: /teams is a team directory; standings live on /standings. Method prose lives on /about only.
-> Typeface-dependent proofs: tests/ui/text-metrics.ts is Public Sans 12px/500.
+> Typeface-dependent proofs: tests/support/text-metrics.ts is Public Sans 12px/500.
 
 > **Note on this copy.** This is the implementation-ready design record produced during the
 > design stage, kept verbatim below for history. **Sections 1-14 describe the single-league
@@ -103,7 +103,7 @@
 > example below predates the news that Wilcox is not fielding a team this season. The site then
 > had 15 teams (De Anza 7, El Camino 8), and since the multi-league amendment (§15) SCVAL's 15 were
 > 15 of the site's 43 (102 since §24); Wilcox's grid fixtures are dropped at parse time (it is in
-> SCVAL's `withdrawnNames` in `lib/league-config/scval.ts`, which replaced `WITHDRAWN_SCHOOL_NAMES`). The
+> SCVAL's `withdrawnNames` in `src/catalog/leagues/config/field-hockey/scval.ts`, which replaced `WITHDRAWN_SCHOOL_NAMES`). The
 > no-results state itself still applies to any fielded team with nothing reported.
 >
 > One number in it is **not reachable as written**: §13's "`/` under **120 KB** gzipped including
@@ -139,7 +139,7 @@
 > One count in it is **out of date**: §7's and §13's "**four** client modules in the whole app"
 > (`ThemeToggle`, `PinControl`, `MyTeamCard`, `ScheduleFilters`). The count has grown with the
 > multi-league work, so no number is kept here: `git grep -l "^'use client'" app components` and
-> tests/ui/client-boundary.test.ts, which finds every client module itself, are the live
+> tests/architecture/client-boundary.test.ts, which finds every client module itself, are the live
 > inventory. The number mattered beyond bookkeeping — "without a fifth client module" was once
 > written down as the reason the pinned-team highlight had to be an inline script rather than a
 > component, a constraint that had already been spent. What the §13
@@ -1380,7 +1380,7 @@ display face anywhere.
 
 ### 5.1 Shared types — the contract the whole UI is written against
 
-`lib/types.ts`. These are also the Zod schema's output types, so the cron fails loudly rather
+`src/model/`. These are also the Zod schema's output types, so the cron fails loudly rather
 than shipping a fake scoreline (`data-dense`'s best structural idea).
 
 ```ts
@@ -1451,7 +1451,7 @@ export interface Snapshot {
 }
 ```
 
-**Zod invariants that fail the cron rather than the reader** (`lib/snapshot/snapshot-schema.ts`):
+**Zod invariants that fail the cron rather than the reader** (`src/domain/snapshot/snapshot-schema.ts`):
 
 ```ts
 // 1. A final game must have two numbers.
@@ -1631,7 +1631,7 @@ container never gets a nested scrollbar. Desktop: 24px columns, 4px gaps, 200px 
 The recap is auto-generated, not editorial, so it gets no prominence: 13px `--sx-text-2`,
 clamped to 2 lines, below the hairline, and suppressed entirely in dense team-page tables.
 
-It is the site's own sentence (`resultSentence`, components/ui/describe-game.ts), written from
+It is the site's own sentence (`resultSentence`, src/site/shared/games/describe-game.ts), written from
 the score, the venue and the site's own classification, never MaxPreps' recap, which the
 pipeline no longer stores. MaxPreps wrote from the away side, so half its sentences opened on
 the loser, and its "conference" / "non-conference" was its own league flag, which the
@@ -1968,8 +1968,8 @@ client modules in the whole app, counted honestly: `ThemeToggle`, `PinControl`, 
 ### 7.1 `TeamMonogram`
 
 > **Amended 2026-10-13 (§12.4).** The tile is now the school's MaxPreps mascot, self-hosted as
-> square WebPs in `public/mascots/`, written by `pnpm fetch-mascots` (scripts/fetch-mascots.ts):
-> one file per tile size at 1× and at 2× (lib/schools/mascots.ts, 20–128px), each resized from the full
+> square WebPs in `public/mascots/`, written by `pnpm fetch-mascots` (scripts/season/fetch-mascots.ts):
+> one file per tile size at 1× and at 2× (src/catalog/schools/mascots.ts, 20–128px), each resized from the full
 > source and lightly sharpened, so the browser draws it pixel for pixel (`src` 1×, `srcset` 2×)
 > instead of resampling a larger file into a blurred 24px row tile. It is an `<img>` with an empty
 > alt, the same rounded square (`border-radius: 25%`) and a 1px `--sx-border` ring drawn as an
@@ -2019,7 +2019,7 @@ every section on every page. This is the entire brand.
 type StandingsVariant = 'phone' | 'desktop' | 'mini' | 'archive';
 interface StandingsTableProps {
   division: Division;
-  rows: StandingsRow[];            // already sorted & ranked by lib/standings/engine.ts
+  rows: StandingsRow[];            // already sorted & ranked by src/domain/standings/engine.ts
   gdDomain: number;                // max |gd| for THIS division — never global
   variant: StandingsVariant;       // phone 2-line, desktop 13-col, mini top-4, archive final
   caption: string;                 // "De Anza Division league standings through Sep 24"
@@ -2307,7 +2307,7 @@ The browser chrome follows an explicit choice too. The layout's two `theme-color
 the OS (`media`), so for Light or Dark the script, and `applyTheme` on a tap, prepend one
 media-less `<meta id="sx-theme-color">` with that theme's `--sx-bg` (the first matching meta wins);
 System removes it. The two hex values are one exported constant (`THEME_COLOR` in
-components/prefs/theme-script.ts) that the layout and both scripts read; the added meta writes
+src/site/prefs/theme-script.ts) that the layout and both scripts read; the added meta writes
 them in upper case, because React 19 adopts an existing meta with the same name and content (it
 ignores `media`) and then drops it on the next client-side navigation. Rewriting the layout's own
 metas does not hold either: Next re-creates them on every client-side navigation.
@@ -2358,7 +2358,7 @@ each shown before paint only for the remembered league by the league-scope style
 `EmptyState` · `ExternalLink` (adds `↗`, `rel="noopener"`, and a visually-hidden "opens in a
 new tab") · `MissingValue` (an aria-hidden `—` plus visually hidden words such as "not recorded",
 §5.3) · `PlaceMark` (a team's place in the two notations, `T7` in a table and `T-7th` in a pill
-or tile, with an sr-only "tied for 7th", or a dash and "not ranked" before any result; lib/format's
+or tile, with an sr-only "tied for 7th", or a dash and "not ranked" before any result; src/site/words/place-words's
 `placeMark` / `placeWords` are the same notation as strings) · `Arrow` (a link's direction arrow, `→` `←` `↑` `↓`, aria-hidden so the link's name is its
 words alone; never baked into a data string) · `OverviewDivisionBlock` (one division of the
 /standings and /teams overviews: its h4, its `CompactStandingsTable` and its `Full <division>
@@ -2393,7 +2393,7 @@ because a skeleton reads as real data.
 | **Pinned team removed from the snapshot** | `/`, `/teams/[slug]` | `MyTeamCard` catches the unknown slug, clears storage, renders `PinPrompt`, and says *"That team is no longer in the data."* |
 | **`localStorage` unavailable** | `/`, `PinControl`, `ThemeToggle` | Every access is in `try/catch`. Pin falls back to `PinPrompt` with the button hidden; the theme toggle still works for the session and simply doesn't persist. **The page is fully correct without storage.** |
 | **Snapshot stale** (> 36h) | every page | §7.15 — the footer stamp becomes body ink and reads *"Not updated since <date>, so newer scores may be missing. Why?"*; the top bar shows the pill *"Updated N days ago"*, linking to `/about#updates`. Neither shows when `getSitePhase() === 'complete'`. |
-| **Reader's day past the snapshot's** (no refresh landed since: one failed, or never ran, as on 2026-12-02) | `/`, `/schedule` (`/schedule` alone while `/` is the club season's home, §40), the date bar and calendar everywhere, the league schedule's rail | A blocking head script (components/layout/day-behind.ts) compares the reader's clock with the Pacific midnights the build baked in for the next eight days and stamps `<html data-day-behind data-day-ahead="k">` (k days past; 8 is more than a week). `/` and `/schedule` then open on the latest game day up to the reader's (`location.replace`, before first paint), and a click on a link to either (the wordmark, the Scores tab) goes there too; a link that means the snapshot's own day (the date bar, a "Next games" link) carries `data-keep-day` and is left alone. CSS alone moves the date bar's and calendar's "Today" to the cell k days later (`data-ahead-day`), relabels the snapshot's cell with its weekday, turns its "No games today." into "No games on <day>." when no game day has passed since (the snapshot's view then stays on `/`) and hides the league schedule's Today chip. No banner (owner decision, 2026-12-03): the header's 36-hour stale strip stays the one freshness alarm. Server-rendered text never changes, so nothing hydrates differently; without JavaScript the build's own words stand. An open tab relabels at midnight (one timer, and a check whenever it is shown again) but is never redirected. Not when `getSitePhase() === 'complete'`. A refresh that finds no new score on a new Pacific day still commits the snapshot (the update workflows compare `today` as well as `contentHash`), so a working refresh always moves the day. |
+| **Reader's day past the snapshot's** (no refresh landed since: one failed, or never ran, as on 2026-12-02) | `/`, `/schedule` (`/schedule` alone while `/` is the club season's home, §40), the date bar and calendar everywhere, the league schedule's rail | A blocking head script (src/site/features/schedule/day-behind.ts) compares the reader's clock with the Pacific midnights the build baked in for the next eight days and stamps `<html data-day-behind data-day-ahead="k">` (k days past; 8 is more than a week). `/` and `/schedule` then open on the latest game day up to the reader's (`location.replace`, before first paint), and a click on a link to either (the wordmark, the Scores tab) goes there too; a link that means the snapshot's own day (the date bar, a "Next games" link) carries `data-keep-day` and is left alone. CSS alone moves the date bar's and calendar's "Today" to the cell k days later (`data-ahead-day`), relabels the snapshot's cell with its weekday, turns its "No games today." into "No games on <day>." when no game day has passed since (the snapshot's view then stays on `/`) and hides the league schedule's Today chip. No banner (owner decision, 2026-12-03): the header's 36-hour stale strip stays the one freshness alarm. Server-rendered text never changes, so nothing hydrates differently; without JavaScript the build's own words stand. An open tab relabels at midnight (one timer, and a check whenever it is shown again) but is never redirected. Not when `getSitePhase() === 'complete'`. A refresh that finds no new score on a new Pacific day still commits the snapshot (the update workflows compare `today` as well as `contentHash`), so a working refresh always moves the day. |
 | **A standings disagreement with MaxPreps** | `/standings`, `/about#cross-check` | A `⚑` on the row and a footnote: *"Fremont: we compute 1-4-0, MaxPreps shows 2-4-0 (MaxPreps ↗). We show our computation."* §9. |
 
 ---
@@ -2529,7 +2529,7 @@ source at all** — not "0-0-0", not last place: *absent*. Official 2026-27 memb
 eight. Any design that derives its rows from the feed array silently drops a school from the
 league, which is the worst bug this site could ship.
 
-**Resolution:** `lib/teams.ts` holds a hand-maintained membership constant. `lib/standings/engine.ts`
+**Resolution:** `src/catalog/teams/teams.ts` holds a hand-maintained membership constant. `src/domain/standings/engine.ts`
 **left-joins** it against the feed, so the table always has 16 rows across two divisions and a
 missing school lands in the designed no-results state (§8) rather than vanishing. A Zod
 invariant asserts `snapshot.teams.length === 16` and CI asserts it again.
@@ -2565,7 +2565,7 @@ mark at all: Los Altos and Valley Christian are both 2-1-1, separated by 9 goals
 > hotlinked and no page makes a third-party request; every tile is the same size and inset; the
 > requests are same-origin, under 1 KB on average for a row tile and lazy below the fold; and each logo sits on its own
 > white square with the hairline ring, which reads on the dark theme too. `Team.mascotUrl` stays
-> null in the snapshot. tests/mascots.test.ts fails for a registry team without its tiles.
+> null in the snapshot. tests/catalog/schools/mascots.test.ts fails for a registry team without its tiles.
 > A school whose MaxPreps mascot does not hold up as a tile (too small, or squeezed out of
 > proportion) takes the same mark from a better source instead (`SOURCE_OVERRIDES` in the script):
 > the school's own site for Monta Vista (a 68×68 MaxPreps gif), Lassen, Mira Mesa, Redwood and
@@ -2627,7 +2627,7 @@ explicit constant, never derived by string munging (`mitty` ≠ `archbishop-mitt
 under `/ca/san-francisco/`, not a Santa Clara city path).
 
 ```ts
-// lib/teams.ts — the membership constant. THIS is the league, not the feed.
+// src/catalog/teams/teams.ts — the membership constant. THIS is the league, not the feed.
 export const TEAMS = [
   // site slug          display              short          abbr  division     maxpreps slug
   ['cupertino',         'Cupertino',         'Cupertino',   'CU', 'de-anza',   'cupertino'],
@@ -2696,7 +2696,7 @@ chips · `MarginStrip`'s outline/`?`-tick/`H-A-N` treatment · slug map and abbr
 (all *data-dense*).
 
 *Later (2026-10):* `ScoreCell` was retired once no route rendered it. The never-0-0 owner is
-`describeGame` (components/ui/describe-game.ts) over `renderScore`, and every score glyph goes through
+`describeGame` (src/site/shared/games/describe-game.ts) over `renderScore`, and every score glyph goes through
 `ScoreGlyph` (§7.4). R-19 and the line above are kept as the record of what was adopted.
 
 *Later (2026-10):* the server-side pin channel (`highlightSlug` on `StandingsTable`,
@@ -2711,8 +2711,8 @@ know the pin, so no caller ever passed it. A pinned row is marked only by `[data
 Nothing in a later step can be correct before the step above it. Each step ends in something
 verifiable.
 
-**1 — Data contract.** `lib/teams.ts` (the 16-team membership constant + slug/abbr map, with
-the build-time uniqueness assert) and `lib/snapshot/snapshot-schema.ts` (the Zod schema and all five
+**1 — Data contract.** `src/catalog/teams/teams.ts` (the 16-team membership constant + slug/abbr map, with
+the build-time uniqueness assert) and `src/domain/snapshot/snapshot-schema.ts` (the Zod schema and all five
 invariants of §5.1, the left-join against the feed, the cross-check step, and the recap
 cleanup of §5.8). *Done when:* the schema **rejects** a final game with a null score, a
 non-final carrying a score, and a feed that yields fewer than 16 teams — and the cross-check
@@ -2805,7 +2805,7 @@ unchanged.
 
 | Earlier decision | Now | Why |
 |---|---|---|
-| §1.2 "No search. 16 teams, 10 pages; `/teams` beats a search box." | A zero-network team finder (`lib/search.ts`, `components/search/TeamFinder.tsx`) over a pre-serialized 43-team index: it filters the server-rendered list on `/teams` and pins a team from the home page. Results are ordinary links or buttons in DOM order with a polite live region; no combobox. Without JavaScript the full grouped list is the page. | 43 schools across four leagues is too many to scan; "find my school" is the first task of every visitor. |
+| §1.2 "No search. 16 teams, 10 pages; `/teams` beats a search box." | A zero-network team finder (`src/catalog/teams/team-search.ts`, `src/site/shared/search/TeamFinder.tsx`) over a pre-serialized 43-team index: it filters the server-rendered list on `/teams` and pins a team from the home page. Results are ordinary links or buttons in DOM order with a polite live region; no combobox. Without JavaScript the full grouped list is the page. | 43 schools across four leagues is too many to scan; "find my school" is the first task of every visitor. |
 | §1.2 "No division sub-routes." | `/standings/[league]` and `/schedule/[league]` (4 pages each) and `/playoffs/[league]` (leagues with their own tournament: MCAL). `/standings` stays an all-league page of compact tables whose `#de-anza` and `#el-camino` anchors still resolve with no JavaScript; `/schedule` becomes a light index that keeps `#YYYY-MM-DD` anchors. | One 500-game schedule page would break the "every list page stays fast" budget; a shared "/standings/bval" link should preview BVAL. |
 | §3.1's wireframe labels the fifth phone tab "CCS" (decision 3 above already calls it Playoffs) | "Playoffs" (still 5 tabs: 78 px each at 390 px, 64 px at 320 px, where the label measures about 47-52 px). | MCAL is in the North Coast Section, which has no field hockey championship, so "CCS" would be false for a quarter of the teams. |
 | §3.1 / §7.12 the 15-tile team picker on the home page | The finder plus per-league team lists inside each league panel (and four league cards on a first visit). | A 43-tile picker does not fit a phone fold; each league's tiles are server-rendered in its own panel. |
@@ -2898,7 +2898,7 @@ after 2; MCAL 7 rows with a
 "Tournament line" after 6. The line is a labelled separator row, never only a rule (WCAG 1.3.1).
 MCAL's postseason card has no berth meter and no CCS date: NCS pages describe no CCS concept.
 
-**Fold targets** (phone, measured in a real browser by `scripts/a11y-axe.mjs`, which prints the
+**Fold targets** (phone, measured in a real browser by `scripts/checks/a11y-axe.mjs`, which prints the
 measured values in CI; this section states the targets, never a measurement):
 
 - pinned team, 390 x 664: the whole pinned card is above the fold;
@@ -2948,7 +2948,7 @@ BVAL's co-champion label appears only after the league's regular phase.
 - "Co-champions" appears only after that league's regular phase.
 - Branding: `NorCal High School Field Hockey` (header wordmark `NorCal HS Field Hockey`, `NorCal HS FH`
   below 1280px; no FH badge), with a scope note naming exactly the
-  four leagues. `scripts/assert-copy.ts` scans the built HTML for the rules above.
+  four leagues. `scripts/checks/assert-copy.ts` scans the built HTML for the rules above.
 
 ### 15.9 si.com and the source line
 
@@ -2961,10 +2961,10 @@ On a game row the † is StatusLabel's SourceMark, a sans footnote mark, not a `
 
 ### 15.10 Budgets
 
-Fail CI (`scripts/assert-budgets.ts`), against baselines captured from `main` before the change:
+Fail CI (`scripts/checks/assert-budgets.ts`), against baselines captured from `main` before the change:
 `data/field-hockey/snapshot.json` at most 1.6 MB raw (warn above 1.2 MB); `/` HTML gzip and RSC gzip each at
 most 2.2 x baseline (2.0 x until 2026-10-03; see §16.4); first-load client JS for `/`, `/schedule/<league>`, `/teams` and
-`/standings/<league>` each at most baseline + 20 KB (24 KB since the dependency update of 2026-11-10: `scripts/assert-budgets.ts`; this catches the config, registry or zod
+`/standings/<league>` each at most baseline + 20 KB (24 KB since the dependency update of 2026-11-10: `scripts/checks/assert-budgets.ts`; this catches the config, registry or zod
 leaking into the browser: the client boundary forbids it); `/standings` (overview) at most 1.0 x its
 baseline gzip; each `/standings/<league>` and `/schedule/<league>` at most 1.25 x; the `/schedule`
 index at most 0.5 x; `/teams` at most 3.0 x; `/playoffs` at most 2.0 x; the Cloudflare Worker at
@@ -2990,9 +2990,9 @@ else stands: static rendering, "today" from the snapshot, no new hue (§6.4, §1
 |---|---|---|
 | `/leaders` | "Who leads the whole site?" `#players` (most points, assists, saves, clean sheets) and `#schools` (best record, best league record, most goals per game, fewest goals allowed per game, most clean sheets); each board has its own anchor (`#most-points`, `#best-record`, …) | 1 |
 
-The page is built by `components/leaders/leaders-view.ts` from the two files every other page reads,
+The page is built by `src/site/features/leaders/leaders-view.ts` from the two files every other page reads,
 so a player's line is the one on their team page and a school's record is the one in its standings row.
-Each board is one table (`components/leaders/LeaderBoardTable.tsx`): place, name (the player's team
+Each board is one table (`src/site/features/leaders/LeaderBoardTable.tsx`): place, name (the player's team
 and league on a second line, then the grade and position the team page's roster gives, or the
 school's league), and at most three numeric columns, so a 320px phone needs no scroller. The column a board ranks on is bold. Boards sit one per row on a phone and
 two per row from 1024px. It has no OG card of its own (`ROOT_OG_IMAGE`, like `/schedule`).
@@ -3010,7 +3010,7 @@ opens to 25th.)
   equal rate over the same number of games. (Superseded by §23: a board lists every row tied for
   its last place, however many, and no line counts a tie instead.)
 - **Player boards rank only what coaches enter.** A stat a team does not track is null for its
-  players (lib/players/player-stats-schema.ts) and never ranks as a 0; a 0 never makes a board. The heading
+  players (src/domain/players/player-stats-schema.ts) and never ranks as a 0; a 0 never makes a board. The heading
   meta says how many teams a board covers ("From 11 teams"), the note under it names the shorter of
   the two lists (the teams that do enter the stat, or the teams with stats that do not), the section
   names every team with no stats at all, and every team whose totals are behind its finals, by the
@@ -3035,7 +3035,7 @@ heading links to `/leaders#players`. Eight links needed room in the 64px bar, me
 with the widest stamp ("Updated Nov 30 12:48 PM") forced in: the nav capsules' side padding is 8px
 below 1024px (it was 10px, which put the theme toggle 21px into the right gutter at 768); the stamp
 returns at 944px (59rem) instead of 896, leaving about 29px; and its weekday waits for 1280, since at
-1024 it left about 3px. `components/layout/SiteHeader.tsx` records the numbers. (Superseded by
+1024 it left about 3px. `src/site/shell/SiteHeader.tsx` records the numbers. (Superseded by
 §18: Leaders is now a phone tab, the desktop nav is back to seven links, and the header spacing is
 back to what it was.)
 
@@ -3101,7 +3101,7 @@ empty state says what was and was not found (§8).
   shape for every club whatever the source wrote: the team's own name, then its league, then the
   birth years when the source gives them, as "Juventus ECNL G2010", "ECNL RL G2008/09", "Quicksilver
   Green GA", with no club name or age group (U17);
-  `components/words/club-team-words.ts`; and where a tie cites a league roster, the team is one of
+  `src/site/words/club-team-words.ts`; and where a tie cites a league roster, the team is one of
   that roster's, the one the league marks the player First Team on, not an older profile's "ECNL":
   data/soccer/clubs.json's notes, since 2026-11-25); the status (§17.3);
   and the source links. The list's lede says recall is partial, as the empty state does. In "Teams
@@ -3136,12 +3136,12 @@ The players are minors, so the pages are narrower than the data:
   decision, in the volleyball build alone: a club team's season page lists the team's whole NCVA league
   roster by name, §43. The rule holds on every other page of every build.)
 - **A source's verbatim quote, an affiliation's `basis` and its `confidence` are never rendered.**
-  They are not in the view types (`components/clubs/club-view.ts`), and `scripts/assert-copy.ts`
+  They are not in the view types (`src/site/features/clubs/club-view.ts`), and `scripts/checks/assert-copy.ts`
   fails the build on any page whose text, entities decoded and RSC payload included, contains a
   basis, a whole fragment of a quote of 40 or more letters and digits, or an excerpt of one that long
   in which at least 20 letters and digits are not public names (schools, clubs, colleges, cities,
-  rostered players: `scripts/public-terms.ts`), so a truncated quote is caught too while a school
-  printed beside its city is not (`affiliationLeaks`, also run by `tests/ui/club-view.test.ts` over
+  rostered players: `scripts/checks/lib/public-terms.ts`), so a truncated quote is caught too while a school
+  printed beside its city is not (`affiliationLeaks`, also run by `tests/site/features/clubs/club-view.test.ts` over
   the rendered routes). Both can name people who are not on the rosters. The one thing excused is a coincidence: a page not built from the clubs file that prints
   and cites the very document a quote copies (`/history/2025-26` prints the SCVAL all-league PDF,
   which four quotes cite) is not leaking it.
@@ -3204,7 +3204,7 @@ carries `sx-action`. Each section is a `<section aria-labelledby>` with a `Secti
 heading level is skipped. Regions follow the fixed order of §17.1 and, within a region, the clubs
 with the most tied players come first, then by name: a reader meets the clubs that answer the
 question first, and the first club page in the sitemap is the longest (`/clubs/sf-hawks`).
-`scripts/a11y-axe.mjs` checks `/clubs`, that page and the first club page with no tied player
+`scripts/checks/a11y-axe.mjs` checks `/clubs`, that page and the first club page with no tied player
 (`/clubs/pac-heights`) in both themes at both widths. Nothing on these pages is a client component.
 
 ### 17.6 Not built, and deviations
@@ -3260,12 +3260,12 @@ Every other build's club pages and `/clubs` are byte for byte what they were.
 - **Players by team.** When the club's players are grouped (below), each team's players follow its line, name and
   school only ("Amelie Bellemans (Castilleja), …", "(Monta Vista, JV)" for a JV player), each name linking her row on
   the school's team page (`#player-…`, `#jv-roster`); the grade, the status words and the sources are on the team's
-  page. The list is the team page's own (`teamSeasonPlayers`, components/club-season/league-view.ts, the union over the
+  page. The list is the team page's own (`teamSeasonPlayers`, src/site/features/club-season/league-view.ts, the union over the
   season's events): the same players by the same function, a player under every team whose league roster her listing
   cites, a team of each season. It is the tracked
   players only, and is not the team's roster: the team's own page lists that, every player the NCVA's league roster
   names, since 2026-12-13 (§43).
-- **The rule** (lib/players/club-team-groups.ts, `groupByTeam`; the plan's "one rule for every build"): a club's players
+- **The rule** (src/domain/clubs/club-team-groups.ts, `groupByTeam`; the plan's "one rule for every build"): a club's players
   are grouped by team when at least two thirds of its rows with a current listing are on a team (all its rows when none
   is current); otherwise the teams show their counts only and the players are listed as before. Grouped, the players'
   section keeps its h2 and count, says how many are listed under their team above, and lists the rest under an h3 "No
@@ -3289,11 +3289,11 @@ Every other build's club pages and `/clubs` are byte for byte what they were.
   and many hold a coach's first name ("Red Rock 18 Katie - Redwood City"), as on the team pages.
 - **Gates.** `assert:prerender` holds every club page of a club with a team in a file to the stamp and a link to each
   of its teams (`checkLeaguePages`); smoke and axe sample the club with the most teams and a club with teams and no
-  tracked player (`scripts/lib/club-season-samples.ts`); `assert:budgets` has volleyball lines for `/clubs` and the
-  largest club page; tests/club-team-groups.test.ts holds the rule, tests/ui/club-page-league.test.ts renders every
+  tracked player (`scripts/checks/lib/club-season-samples.ts`); `assert:budgets` has volleyball lines for `/clubs` and the
+  largest club page; tests/domain/clubs/club-team-groups.test.ts holds the rule, tests/site/features/club-season/club-page-league.test.ts renders every
   club page (headings, the copy rule, no player in metadata, links only to pages made, each team's players its page's,
   places and next days against the file and the team page, each row printed once, each club's own /clubs entry), and
-  tests/ui/club-page-league-events.test.ts renders copies of the file with a round hidden, the event's flag off, two
+  tests/site/routes/club-page-league-events.test.ts renders copies of the file with a round hidden, the event's flag off, two
   events in one season, and age groups of one oldest age.
 
 ### 17.8 The school's players by club team (volleyball, 2026-12-12)
@@ -3307,7 +3307,7 @@ plan puts the summary "above the footnote"; the legend is the list's key, so the
 with no team page": the clubs of players whose current tie has no team with a page on this site, each linking the club's
 page. Those words are true of every player under them: such a tie may name a team in its own free-text field (never
 matched by name) or cite a roster of a season with no file, so "no team named" would be untrue of most. The rule is
-`summarizeClubTeams` (`lib/players/club-team-summary.ts`, pure), read from the rows' own club lines, so its counts are the
+`summarizeClubTeams` (`src/domain/clubs/club-team-summary.ts`, pure), read from the rows' own club lines, so its counts are the
 rows' links by construction:
 
 - a player counts once on every line she is on; on two teams she is on both lines, and on two clubs' lines she is on
@@ -3324,8 +3324,8 @@ rows' links by construction:
 The switch is `clubTeamGroups`, the grouping's own (`HAS_CLUB_TEAM_GROUPS`; a build with the event files and the switch
 off renders neither the links nor the summary), so soccer and basketball take both when they turn it on and feed it
 teams. In the other builds the roster, JV roster and `/recruiting` render byte for byte as before: the new markup sits in
-a fragment with the element that was already there (the legend; the club's own nowrap span). Gates: tests/club-team-summary.test.ts
-holds the rule; tests/ui/school-club-teams.test.ts renders every volleyball school page and `/recruiting`.
+a fragment with the element that was already there (the legend; the club's own nowrap span). Gates: tests/domain/clubs/club-team-summary.test.ts
+holds the rule; tests/site/shared/players/school-club-teams.test.ts renders every volleyball school page and `/recruiting`.
 
 ## 18. Teams and standings amendment (2026-10)
 
@@ -3410,7 +3410,7 @@ Every team gets an Elo rating: on its own page, and the ten highest on `/leaders
 wins where §1-§19 disagree. Everything else stands: static rendering, "today" from the snapshot,
 no new hue (§6.4, §15.5) and no new chart (decision 8: the rating is a card and a table). It is the
 first number on the site that comes from a model, so it keeps §19.2: computed from the snapshot's
-results by a documented model (`lib/ratings/ratings.ts`; README "How Elo ratings are computed"), read as
+results by a documented model (`src/domain/ratings/ratings.ts`; README "How Elo ratings are computed"), read as
 an estimate, linked to its method, and never a status: it orders no table, berth or seed.
 
 ### 20.1 The rating
@@ -3496,10 +3496,10 @@ what "Committed", "Signed" and the "as of" date mean, and that recall is partial
   and shown under the roster's own spelling; JV rows and graduates are out. A commitment list or a
   news story names many more people; none of them appears.
 - **A source's quote, a commitment's `basis` and its `confidence` are never rendered.** They are not
-  in the view types (`components/commits/commit-view.ts`), and `scripts/assert-copy.ts` fails the
+  in the view types (`src/site/features/commits/commit-view.ts`), and `scripts/checks/assert-copy.ts` fails the
   build on any page that shows a basis, a quote fragment or an excerpt of one (`commitmentLeaks` in
-  `scripts/copy-rules.ts`, the clubs rule with the same thresholds, public names and `printsItself`
-  excuse), also run by `tests/ui/commit-view.test.ts` over /commits, the team pages and /about.
+  `scripts/checks/lib/copy-rules.ts`, the clubs rule with the same thresholds, public names and `printsItself`
+  excuse), also run by `tests/site/features/commits/commit-view.test.ts` over /commits, the team pages and /about.
 - **Metadata names no player**, and **link labels are never read from a URL path** beyond the
   page-type tests (`/athlete/`, `/athletes/`, `/athletic-scholarships/`).
 - **Social media only from an official account** (revised 2026-10-12): a post by a college's
@@ -3592,7 +3592,7 @@ state a reader rarely wants together. `/commits` now takes the `/recruiting` pat
 - **The `RegionSwitcher`** (the §24.3 pattern) sits under the page header, and each region's
   commitments sit in one `<div id="norcal|socal" data-region-scope>`, so a reader sees their own half;
   without JavaScript both render, NorCal first. A commitment's region is its school's league's
-  (`commitRegion`, `components/commits/commit-view.ts`).
+  (`commitRegion`, `src/site/features/commits/commit-view.ts`).
 - **Each block** opens with the region's count sentence, the lede's counts for that half ("Southern
   California: 12 players from 7 schools have committed to 10 colleges. Of them, …"; with none, "no
   public page we found shows a commitment by a player here yet", and nothing else), then one h2 per
@@ -3622,7 +3622,7 @@ sourced one, dated 2026-10-04 unless it says otherwise.
 |---|---|---|
 | 43 teams, four leagues, two sections (§15; six MaxPreps league tables) | **49 teams, five leagues, three sections** (CCS, NCS and the Northern Section, `ns`); seven MaxPreps league tables. The EAL is last in `LEAGUES`, so every existing order stays put. | The EAL's six teams. Red Bluff, still a 0-0-0 row in MaxPreps' EAL table, is not fielding a varsity team in 2026 and is left out as Wilcox and York are. |
 | Every league has an official schedule that decides which games are league games | The EAL has none: `official.mode: 'none'`. Its league games are the games MaxPreps marks as league games, as for SCVAL. "League result missing" is defined without fixtures: a game MaxPreps counts for the division, dated before today, with no counted result (a postponed one reads as postponed). | The Section's Guidelines are the only EAL document and they contain no schedule or standings; the Section's field hockey page has empty panels and there is no league website. The one grid found, on the EAL/SRL umpires' site, equalled MaxPreps' 30 league games, but it is not an official document, so it is never called official, linked or bundled. |
-| A varsity league game may end in a tie (§15, the four leagues) | An EAL game ends on 1 v 1s. MaxPreps records a 1 v 1 win as a level score with a W flag for one team and an L flag for the other, so the game gets decider `SO`, no stored tally, and the flags decide the result everywhere (`sideOutcome` in `lib/format.ts` is the one W/L/T helper). Snapshot invariant 4 is now one-directional: shootout data exists only when the decider is `SO`, and an `SO` game may carry no tally. | Guidelines §VII.E.4: a varsity game gets one 10-minute sudden-victory period, then 1 v 1s until there is a winner. Chico 1, Davis 1 (2026-09-28) is the one such game so far; MaxPreps' standings count it as a Chico win. Goals stay as recorded, so it adds a goal for and a goal against to each side. |
+| A varsity league game may end in a tie (§15, the four leagues) | An EAL game ends on 1 v 1s. MaxPreps records a 1 v 1 win as a level score with a W flag for one team and an L flag for the other, so the game gets decider `SO`, no stored tally, and the flags decide the result everywhere (`sideOutcome` in `src/domain/games/score.ts` is the one W/L/T helper). Snapshot invariant 4 is now one-directional: shootout data exists only when the decider is `SO`, and an `SO` game may carry no tally. | Guidelines §VII.E.4: a varsity game gets one 10-minute sudden-victory period, then 1 v 1s until there is a winner. Chico 1, Davis 1 (2026-09-28) is the one such game so far; MaxPreps' standings count it as a Chico win. Goals stay as recorded, so it adds a goal for and a goal against to each side. |
 | Two postseason kinds: a CCS ladder and a league tournament with a bracket | Three: `'unbracketed-tournament'` states the rule and the dates, ranks nothing into a bracket and draws none. | The Super Regional's format and seeding are the coaches' to set and no bracket is published (Guidelines §IV). |
 | Every division draws a ladder line | `ladderLine` may be null. The EAL has none: all six teams sit inside the top six. | Six teams, six qualifiers. A line would sit after the last row. |
 | MaxPreps' table has the registry's teams, less any it leaves out | It may also hold rows that are known not to be members: `maxprepsExtraRows` (EAL: Red Bluff). The rule is `maxprepsTeamCount + maxprepsMissing.length − extra rows = expectedTeams` (7 + 0 − 1 = 6). | Red Bluff's row would otherwise raise an unknown-school warning on every run. |
@@ -3657,7 +3657,7 @@ five cards the last one spans both columns (`min-[390px]:col-span-2`, applied wh
 odd), so the grid reads 2 + 2 + 1, never an orphan half-card.
 
 Measured on the home page with no stored league, identical on `next start` and `vinext start`
-(`scripts/a11y-axe.mjs`, 2026-10-04; wrapping is accepted):
+(`scripts/checks/a11y-axe.mjs`, 2026-10-04; wrapping is accepted):
 
 | Viewport | Switcher | Cards | Wholly above the fold |
 |---|---|---|---|
@@ -3668,7 +3668,7 @@ Measured on the home page with no stored league, identical on `next start` and `
 When the switcher wraps, the Northern Section's list (EAL) moves to row 2 on its own. The hairline
 in front of a section is drawn by that section's list (a `::before` on its `<ul>`), not as a
 separate flex item, so it moves with the list and starts row 2. It is never left at the end of
-row 1 (`tests/ui/league-switcher.test.ts`). Row positions and heights do not change.
+row 1 (`tests/site/prefs/league-switcher.test.ts`). Row positions and heights do not change.
 
 The §15.6 fold targets, read from the same run: with a team pinned (Tamalpais) at 390 × 664 the
 My-team slot ends at 604 px against a fold of 608 px, so that target is met. With a team pinned at
@@ -3699,10 +3699,10 @@ applied**: no seeding projection, no seeded bracket and no seed word anywhere fo
 §15.8's "no CCS concept inside an MCAL page's `<main>`" becomes: no CCS concept (no "automatic
 qualifier", "at-large", "CCS Division", "CCS picture", "holds N of 16", bare "CCS" outside the allowed
 MCAL link) inside any non-CCS league's page and the `/playoffs` EAL card. No division label appears on
-EAL pages. Five more rules (`scripts/copy-rules.ts`, run by `scripts/assert-copy.ts` over the visible
+EAL pages. Five more rules (`scripts/checks/lib/copy-rules.ts`, run by `scripts/checks/assert-copy.ts` over the visible
 text of every built page and over its `<title>`, description metas and `title`, `aria-label` and `alt`
 attributes (`attributeText`: what a link preview prints and assistive technology reads), and by
-`tests/ui/copy-honesty.test.ts` over every view model, which also runs a second pass over the EAL
+`tests/site/words/copy-honesty.test.ts` over every view model, which also runs a second pass over the EAL
 corpus):
 
 1. **The umpire grid is never "official".** A sentence that mentions an umpire and "official" fails.
@@ -3773,7 +3773,7 @@ The `dist/server/prerendered-routes` folder is 163,011,433 bytes (537 `.html`, 5
   fetched in this run", as BVAL, PCAL and MCAL are under the `scval` corpus. A new corpus,
   `tests/fixtures/corpus/eal-2026-10-04` (19 files: the manifest, 1 bootstrap, the league meta and standings, 6
   schedules, 7 si.com scoreboards, 2 si.com team-games pages), was captured live and replays with no
-  missing resource; it drives `tests/pipeline/eal.test.ts`, the EAL view tests and the second
+  missing resource; it drives `tests/ingest/pipeline/eal.test.ts`, the EAL view tests and the second
   copy-honesty pass.
 - **History 2025-26: `unavailable`** (`data/field-hockey/history-2025-26.json`, `leagues.eal`, checked 2026-10-04).
   The EAL published no 2025-26 final standings of its own, the Section's field hockey page and Playoff
@@ -3858,7 +3858,7 @@ from 13 pages to 16.
   own site" is now `clubSiteKey`: the host, or on a shared host the host plus the site's path
   segments (two on `sites.google.com`, one on `leagues.teamlinkt.com`). Davis High's Google Site and
   other TeamLinkt leagues are therefore never labelled a club's own site
-  (`components/clubs/club-view.ts`, `components/commits/commit-view.ts`).
+  (`src/site/features/clubs/club-view.ts`, `src/site/features/commits/commit-view.ts`).
 - **Sitemap dates.** `/clubs` and every club page carry `getClubsLastChecked()`, as `/commits` does:
   the file's `capturedAt`, or a later record's `checkedOn` (2026-10-04).
 - **Not built.** The Sacramento Hockey Academy (a 2025 club on one Davis player's NCSA profile) was
@@ -3871,7 +3871,7 @@ section wins where §16 and §20 disagree. Everything else stands: the boards ar
 2, 4 as §16.2 says, and the page ships no client component.
 
 - **Schools first.** `#schools` comes before `#players`, and the jump links follow ("Schools",
-  "Players"). The intro names the schools first. `scripts/assert-copy.ts` fails the build when the
+  "Players"). The intro names the schools first. `scripts/checks/assert-copy.ts` fails the build when the
   Players section comes first, since the check that every team without player stats is named reads
   from `#players` to the end of `<main>`.
 - **The Elo board is the last school board.** Best record, best league record, most goals per game,
@@ -3968,7 +3968,7 @@ The snapshot has 99 teams, 871 games and 64 game days. The sitemap lists **1,080
 - 871 `/game/`, 64 `/scores/` and 99 `/teams/` pages
 - 16 `/clubs/` pages
 
-After `pnpm build:vinext`, `scripts/assert-vinext-prerender.ts` reports 2,143 prerendered routes. That is those 1,080 pages plus their OG images and the metadata routes, and the sitemap matches the prerendered pages exactly.
+After `pnpm build:vinext`, `scripts/checks/assert-vinext-prerender.ts` reports 2,143 prerendered routes. That is those 1,080 pages plus their OG images and the metadata routes, and the sitemap matches the prerendered pages exactly.
 
 ### 24.3 The region toggle
 
@@ -3996,8 +3996,8 @@ layout never shifts. With JavaScript, `league-scope-css.ts` hides the other regi
 `[data-region-scope]` blocks. A deep link to an anchor inside a hidden region opens it (`:has(:target)`,
 plus `:target` on the wrapper itself). On `/teams`, a search shows both regions' lists.
 
-**The control.** `RegionSwitcher` lives in `components/prefs/LeagueSwitcher.tsx`, with its state in
-`components/prefs/use-league.ts`. There is no new client module and no header toggle.
+**The control.** `RegionSwitcher` lives in `src/site/prefs/LeagueSwitcher.tsx`, with its state in
+`src/site/prefs/use-league.ts`. There is no new client module and no header toggle.
 
 - Markup: `<div role="group" aria-label="Region">` around two `aria-pressed` buttons, "NorCal" and "SoCal".
 - Style: a segmented control at `min-h-11 min-w-11`, `sx-js-only`, disabled until hydrated.
@@ -4017,7 +4017,7 @@ odd-count column span is computed per region. League cards are now h4. The statu
 region's teams ("49 NorCal teams", "50 SoCal teams"). A Southern California league card shows the
 short form "1st, at least a play-in" because the full rung label is too wide for the 288 px card line.
 
-**Measured** (2026-10-06, Chromium 141 through `scripts/a11y-axe.mjs` and a Playwright probe
+**Measured** (2026-10-06, Chromium 141 through `scripts/checks/a11y-axe.mjs` and a Playwright probe
 against `next start` of this build; the stamp that day read "Updated Oct 5 8:19 PM", 137 px on a
 phone and 166 px with its weekday, narrower than the widest stamp §22.3 and SiteHeader.tsx were
 measured with):
@@ -4037,7 +4037,7 @@ sit above it), so that target is missed; the two Latest-rows targets are missed 
 
 The header: the wordmark is unchanged ("NorCal HS FH" below 1280 px, "NorCal HS Field Hockey" from
 1280 px; §24.1), so the widths measured in Chromium on 2026-10-04 and recorded in
-`components/layout/SiteHeader.tsx` stand, as do §22.3's measurements; the region row and the fold
+`src/site/shell/SiteHeader.tsx` stand, as do §22.3's measurements; the region row and the fold
 figures above are this build's. The home-page keyboard probe passed: Tab to "SoCal", Enter stamps
 `data-region="socal"`, renders the SoCal blocks, hides the NorCal ones and keeps focus on the
 button. axe-core 4.13 found 0 serious or critical violations over 176 page loads (the install is
@@ -4058,9 +4058,9 @@ README "Known limitations").
 
 ### 24.5 Copy rules
 
-§22.5 is extended for Southern California. The new rules live in `scripts/copy-rules.ts`. They run in
-`scripts/assert-copy.ts` over every built page's visible and attribute text, and in
-`tests/ui/copy-honesty.test.ts` over the view models.
+§22.5 is extended for Southern California. The new rules live in `scripts/checks/lib/copy-rules.ts`. They run in
+`scripts/checks/assert-copy.ts` over every built page's visible and attribute text, and in
+`tests/site/words/copy-honesty.test.ts` over the view models.
 
 1. **Never "Sunset League"**, except in a sentence that also says "all-sports" (`SUNSET_LEAGUE_CLAIM`).
    The rule is case-sensitive, so "Sunset league games" (MaxPreps' flag) passes.
@@ -4160,7 +4160,7 @@ addition there will cross it.
 
 - **Snapshot.** `data/field-hockey/snapshot.json` is 2,009,846 bytes against the new caps of 3,200,000 (warn
   2,400,000; 63% used). It has 165 source rows against a cap of 280 (59%). Both caps were raised
-  from 1.6 MB / 1.2 MB and 140 sources (`lib/pipeline/steps/assemble.ts`).
+  from 1.6 MB / 1.2 MB and 140 sources (`src/ingest/pipeline/steps/assemble-step.ts`).
 - **Home team views.** The serialized views are 107,545 bytes for 99 teams (52,868 NorCal, 54,577
   SoCal). The budget in `tests/ui/home-weight.test.ts` is 118 KiB = 120,832 (89% used). On the
   offline corpus they are 65,819.
@@ -4176,7 +4176,7 @@ addition there will cross it.
   over 236 files, and §22.6 recorded 1805.5 KB. The old line was baseline + 600 KB = 2,040,051, so
   the allowance became **baseline + 1000 KB = 2,449,651 (92% used)**: the measurement plus about
   10%, rounded to 100 KB. Of the +328,401 bytes, 323,888 are the nine bundled data files: 728,330
-  bytes gzip -9 against 404,442. The breakdown is in `scripts/assert-budgets.ts`.
+  bytes gzip -9 against 404,442. The breakdown is in `scripts/checks/assert-budgets.ts`.
 - **Cloudflare's own limit.** Its Workers limits page (developers.cloudflare.com/workers/platform/limits/,
   read 2026-10-06) sets 64 MiB uncompressed on both the Free and Paid plans, and says there is no
   compressed size limit. The Worker's 8.0 MiB raw is 13% of that.
@@ -4195,8 +4195,8 @@ addition there will cross it.
   Keeping each sport's Worker to its own configs would take that growth back out; it is not done yet.
 
   **2026-12-15.** It is done, and next/og is out too (README, "What the Worker ships"): the build puts a stub in
-  place of next/og once the prerender has drawn every image (`scripts/lib/worker-prerender-only.ts`) and folds
-  `bySport` so each Worker holds only its own sport's registry and league configs (`scripts/lib/fold-by-sport.ts`).
+  place of next/og once the prerender has drawn every image (`scripts/bundler/worker-prerender-only.ts`) and folds
+  `bySport` so each Worker holds only its own sport's registry and league configs (`scripts/bundler/fold-by-sport.ts`).
   Measured before → after, gzip -9 KB: field hockey 3,073.4 → 2,102.3, soccer 2,972.6 → 1,991.4, basketball
   3,295.6 → 2,310.2, volleyball 3,700.2 → 2,707.6, the VAL's 1,966.7 → 984.3. By the same rule the lines came down
   to **baseline + 1000 KB** (field hockey, 87.9% used), **+ 800 KB** (soccer, 90.8%), **+ 1200 KB** (basketball,
@@ -4215,7 +4215,7 @@ addition there will cross it.
 - **Corpus.** `tests/fixtures/corpus/socal-2026-10-06` (8.2 MB) was captured live with `--leagues
   sunset,city,north-county,metro --no-official --no-ccs --no-vnn`. That was 65 MaxPreps requests
   (1 + 2 × 7 + 50) and 78 source rows, all ok. Its manifest id is `capture-2026-10-05`, the run's
-  Pacific day. `tests/pipeline/socal.test.ts` replays it and pins:
+  Pacific day. `tests/ingest/pipeline/socal.test.ts` replays it and pins:
   - Valley's skip;
   - the membership counts per division (Patrick Henry's 10 games count, though MaxPreps flags none);
   - every division a full double round robin except Metro Mesa, which has 19 of 20 meetings (Bonita
@@ -4294,9 +4294,9 @@ disagree.
 
 | Earlier decision | Now | Why |
 |---|---|---|
-| The three appear only as opponents (24.1 scope note, 24.8) | **A group, not a league**: `LeagueId` `'independents'` (name "Southern Section independents", short name "Independent", section `ss`), after Metro in `LEAGUES`, with one division `independents` (3 teams, `gamesPerTeam` null, `maxprepsLeagueId` null, `official.mode` 'none'). Its registry is `lib/registry/independents.ts`, transcribed from `tests/fixtures/seeds/registry-seed-ss.json`. | They have a 2026 varsity schedule and the Southern Section rules, but no league. Shown only as opponents, their 37 games were invisible except from the other side. |
-| Three classifications (`contest-type`, `official-fixtures`, `membership`) | A fourth, **`independent`**: `lib/classify.ts` returns null for every game of the group, so `countsFor` is always null; `DivisionHealth.classification` and the snapshot schema take the value. | A game between two independents (Harvard-Westlake 5, Glendora 0 on Sep 8) is not a league game: they share no league. |
-| "Nine leagues" is `LEAGUES.length` | **`LEAGUES_WITH_TABLES`** (9; renamed `LEAGUES_PROPER` in §24.10) and **`INDEPENDENT_LEAGUES`** (1) in `lib/leagues.ts`; every count of leagues uses the first and names the independents apart: "nine leagues and the Southern Section's three independents", "all four SoCal leagues and three independents", `coveredLeagueWords()`, `independentsWords()`. The site never prints "ten leagues" (a `leaders-view-live` test checks). | They are not a league, and a tenth "league" with no games would be a false count. |
+| The three appear only as opponents (24.1 scope note, 24.8) | **A group, not a league**: `LeagueId` `'independents'` (name "Southern Section independents", short name "Independent", section `ss`), after Metro in `LEAGUES`, with one division `independents` (3 teams, `gamesPerTeam` null, `maxprepsLeagueId` null, `official.mode` 'none'). Its registry is `src/catalog/teams/registry/field-hockey/independents.ts`, transcribed from `tests/fixtures/seeds/registry-seed-ss.json`. | They have a 2026 varsity schedule and the Southern Section rules, but no league. Shown only as opponents, their 37 games were invisible except from the other side. |
+| Three classifications (`contest-type`, `official-fixtures`, `membership`) | A fourth, **`independent`**: `src/domain/games/classify.ts` returns null for every game of the group, so `countsFor` is always null; `DivisionHealth.classification` and the snapshot schema take the value. | A game between two independents (Harvard-Westlake 5, Glendora 0 on Sep 8) is not a league game: they share no league. |
+| "Nine leagues" is `LEAGUES.length` | **`LEAGUES_WITH_TABLES`** (9; renamed `LEAGUES_PROPER` in §24.10) and **`INDEPENDENT_LEAGUES`** (1) in `src/catalog/leagues/leagues.ts`; every count of leagues uses the first and names the independents apart: "nine leagues and the Southern Section's three independents", "all four SoCal leagues and three independents", `coveredLeagueWords()`, `independentsWords()`. The site never prints "ten leagues" (a `leaders-view-live` test checks). | They are not a league, and a tenth "league" with no games would be a false count. |
 | Scope note: "Teams outside these nine leagues, including … Glendora, Harvard-Westlake and Thousand Oaks, appear only as opponents." | "Covers the CIF Central Coast Section (SCVAL, BVAL, PCAL), the North Coast Section’s MCAL, the Northern Section’s EAL, the Southern Section’s Sunset field hockey league and the San Diego Section’s City, North and Metro conferences, plus the Southern Section’s three independents (Glendora, Harvard-Westlake and Thousand Oaks), which play no league games. Other teams appear only as opponents." `SITE_DESCRIPTION` says "… for the 53 Southern California teams in Sunset (Southern Section), City, North and Metro (San Diego Section) and three Southern Section independents." | The old note's exception is now covered. |
 | North County's short name "North County" | **"North"** (owner decision, 2026-10-06: "North County" made the chip too wide). The name ("North County Conference") and search are unchanged: search keys are the short name and the name, so "North County" still finds it. Where the short name would stand alone as a control's target or a sentence's subject, a new `LeagueConfig.standaloneName` is used through `standaloneName(id)`: "Jump to North County ↓", "Show North County here", "(North County publishes no schedule)". Every other league's is its short name, except the independents' ("Jump to the independents ↓", "Show the independents here"). The scope note's noun is the shared last word: "City, North and Metro conferences". | "Jump to North ↓", alone on a pill, reads as a direction; "Show Independent here" names nothing. In a list ("City, North and Metro"), a label ("North · Palomar") or a row tag ("Poway · North") the context makes it the league. |
 | A league not fetched reads "<SHORT> was not fetched in this run." | For a group: "The Southern Section independents were not fetched in this run." Every league's sentence is unchanged. | "Independent was not fetched" names nothing. |
@@ -4310,7 +4310,7 @@ lists the same 1,093 URLs. The MaxPreps sweep is 1 + 2 × 14 + 102 = **131 reque
 the three, so only their schedules are read.
 
 **Where a table would be** (`IndependentGroupView` from `independentGroupView` in
-`components/standings/standings-view.ts`, drawn by `components/standings/IndependentGroup.tsx`): the
+`src/site/features/standings/standings-view.ts`, drawn by `components/standings/IndependentGroup.tsx`): the
 group's note, the official note of its division, and its three team links, each `[data-team-slug]` with
 the hidden "Your team." note and, on `/teams`, the finder's `data-team-tile` hook. No place, PTS, GP,
 ladder line, caption or legend.
@@ -4355,7 +4355,7 @@ of 49.2, `/leaders` 66.2 of 74.4, `/playoffs` 37.2 of 42.2, `/standings/independ
 slugs and one more league) from 2,816 to **3,072 B**.
 
 **Not built.** No league table, standings, ladder, co-leaders or champion for the independents, ever.
-No enrichment sweep for them (stubs, as for the other 50 SoCal teams). `scripts/discover-season.ts`
+No enrichment sweep for them (stubs, as for the other 50 SoCal teams). `scripts/season/discover-season.ts`
 probes each of the three and asks a human to check that each is still its league's only field hockey
 team; it does not decide that itself.
 
@@ -4378,7 +4378,7 @@ and Thousand Oaks, and each other, home and away (all ten pairs of the five meet
 Chaminade–Thousand Oaks three times). The one MaxPreps league flag between the two and a Sunset team is
 Bonita at Great Oak, Aug 27. So the site lists them with the independents, says on every surface that
 MaxPreps and si.com list them in the Sunset, and skips their MaxPreps Sunset rows as the Sunset's
-`maxprepsExtraRows` (a registry team of another division may be one; `lib/teams.ts`).
+`maxprepsExtraRows` (a registry team of another division may be one; `src/catalog/teams/teams.ts`).
 
 **The group gets a table.** The five are still not a league, and nothing calls them one: a new
 `LeagueConfig.independents: true` flag carries the group identity (`isIndependentLeague`,
@@ -4402,7 +4402,7 @@ Bonita's two games with Chaminade), and orders them by this site's 3-1-0 points.
 |---|---|
 | Sunset: ten teams, Aug 18 first league date, MaxPreps table five of ten | Eight teams (Chaparral, Edison, Fountain Valley, Great Oak, Huntington Beach, Marina, Newport Harbor, Temecula Valley), `leaguePlay.first` Aug 25 (Chaparral–Temecula Valley), MaxPreps table three of eight plus the two extra rows, `miniRows` 8; the knownCause says Great Oak's Aug 27 win over Bonita, which MaxPreps counts, is not counted here. The overtime citation names only Fountain Valley 1-1 Marina. |
 | Independents: three, `classification: 'independent'`, no table | Five, `independents: true`, `classification: 'membership'`, `leaguePlay` Sep 8 to Oct 31, `expectedTeams` 5, `maxprepsMissing` all five, `miniRows` 5, cities "Glendora, La Verne, Studio City, Thousand Oaks and West Hills", a `membershipNote` under the heading. |
-| Copy: "play no league games", "no league table", "<SHORT> games" links to the schedule | The scope note: "plus the Southern Section’s five independents (Bonita, Chaminade, Glendora, Harvard-Westlake and Thousand Oaks), schools in no field hockey league". Standings links read "Independents standings" (`standingsLabel` in `lib/leagues.ts`: "Independent standings" would read as "unofficial standings"); the overview and /teams count the independents' table ("Every division in SCVAL, …, Metro and the independents"); the preseason notice for the group reads "The first game between two of the independents is …". |
+| Copy: "play no league games", "no league table", "<SHORT> games" links to the schedule | The scope note: "plus the Southern Section’s five independents (Bonita, Chaminade, Glendora, Harvard-Westlake and Thousand Oaks), schools in no field hockey league". Standings links read "Independents standings" (`standingsLabel` in `src/catalog/leagues/leagues.ts`: "Independent standings" would read as "unofficial standings"); the overview and /teams count the independents' table ("Every division in SCVAL, …, Metro and the independents"); the preseason notice for the group reads "The first game between two of the independents is …". |
 | Standings notes: "League games are every game between two division members on MaxPreps’ schedules (<league> publishes no schedule)" | For the group, the Notes source line is the division's own note (why the five are grouped, what the table counts); captions read "Southern Section independents standings", never "Independent league standings"; the home mini table's kicker is "Table", not "League table"; the standings page's title is "Independents standings". |
 | Leaders: the league-record board left the independents out because they had no league record | Still left out: their table is not a league record (the board's scope stays "all four SoCal leagues"); every other SoCal board says "and five independents". (Superseded by §29: the code never left them out, and the owner wants them on the board.) |
 | The region OG cards listed no independents row; `/history/2025-26` said "had no league table to publish" | The SoCal column of the root and `/standings` OG cards gets an "Independents" row (its division label: the short name is an adjective) with the table's leader clause; the history page and `/about` say "The Southern Section independents are this site’s grouping, so no table of them was published." |
@@ -4454,7 +4454,7 @@ committed flag-based snapshot: `readPrevious` caught the validation error and ra
 existing final as newly added: "SCVAL +50 finals"). The regenerated file was complete, so nothing was lost,
 but a transient feed failure during such a run would have dropped a league's published data. `loadSnapshot`
 now has a third upgrade beside v1 → v2 and "league added" (`needsReclassification` / `reclassify`,
-lib/snapshot/snapshot-migrate.ts): when a v2 file's games no longer classify as written (a rule changed, or a team moved
+src/domain/snapshot/snapshot-migrate.ts): when a v2 file's games no longer classify as written (a rule changed, or a team moved
 between divisions, as Bonita and Chaminade did in §24.10; since 2026-10-29 also a `postseason` tag that differs
 from the config's, as the SCVAL crossovers played Oct 29 did before their pairings had a window), every game is re-resolved and reclassified under the
 current config and the affected divisions' standings rows, cross-check rows, health counts, season windows and
@@ -4490,7 +4490,7 @@ checker and, separately, by a refuter, and only what both kept is in the files.
   `elsewhere` to `san-diego` (every HTC California season trains in La Jolla or Chula Vista), so no club
   is `elsewhere` now and its heading does not render; its page gains the region label "San Diego".
   `/clubs/[slug]` goes from 16 pages to 28.
-- **`/clubs` and the region toggle.** `CLUB_REGION_SITE_REGION` (`lib/players/clubs-schema.ts`) gives each club
+- **`/clubs` and the region toggle.** `CLUB_REGION_SITE_REGION` (`src/domain/clubs/clubs-schema.ts`) gives each club
   region its half of the site; each region's section carries that `data-region-scope`, under a
   `RegionSwitcher` row below the page header (the §24.3 pattern), so a reader sees their own half's
   clubs; `elsewhere` would show under both. Without JavaScript every section renders, NorCal's first.
@@ -4526,10 +4526,10 @@ exists, so the site never prints a seed (copy rule 5 already bans a seed word on
 
 **Model.** `SectionConfig.outsideTournament: OutsideTournamentConfig | null` (`TOC` on the Southern Section,
 null elsewhere): name, short name, organizer, a date window, the rounds by date with the schools' labels, the
-eight entrants by slug (lib/teams.ts asserts each is a Southern Section team in a no-postseason league), the
+eight entrants by slug (src/catalog/teams/teams.ts asserts each is a Southern Section team in a no-postseason league), the
 final's site, a note and the sources. A new postseason tag kind, `outside-tournament` (via
 `outside-tournament-window`), goes on every game between two registry teams of that section's no-postseason
-leagues dated inside the window (lib/classify.ts rule 1b, ahead of MaxPreps' contestType, which marks only
+leagues dated inside the window (src/domain/games/classify.ts rule 1b, ahead of MaxPreps' contestType, which marks only
 Huntington Beach's rows). The membership classifier already leaves a tagged game out of every table, so
 Edison's round-1 win over Great Oak no longer counts as a Sunset game (Edison 9-1, 27 points, not 10-1, 30).
 
@@ -4588,7 +4588,7 @@ tournament winner "also receives a pennant" (General Rules, Pennants 3). The sta
 labels remain while the picture is only projected from the table; the optional play-in clause drops once its day
 has passed.
 
-**The honesty line is the accessor's.** `TeamPostseasonLine.caveat` (components/playoffs/team-postseason-line.ts) replaces the component's
+**The honesty line is the accessor's.** `TeamPostseasonLine.caveat` (src/site/features/playoffs/team-postseason-line.ts) replaces the component's
 unconditional "Projected from the table today; nothing here is official.": a CCS ladder prints it, a league
 tournament prints it while its picture is still read from the table and "From the results as posted; nothing
 here is official." once a tournament result is in, and the EAL (every team is in the six), a San Diego league (the
@@ -4639,7 +4639,7 @@ Corning, …", "eight Southern Section schools"), and the page has no section he
 
 A player row is a row of `buildRosterView` (varsity only, the roster's spelling) with at
 least one of a commitment, a club or a profile, and its three lines are drawn by the roster's own
-components (`Commitment`, `Clubs`, `Profiles`, exported from `components/teams/TeamRoster.tsx`), so the
+components (`Commitment`, `Clubs`, `Profiles`, exported from `src/site/features/teams/TeamRoster.tsx`), so the
 two pages can never word a player apart. The facts (grade, position, height) are plain text: the †
 for a value from another source is explained on the team page, which each school's heading links.
 The privacy posture of §17.2 and §21.2 holds unchanged: nothing a data file keeps but never renders
@@ -4661,9 +4661,9 @@ the latest of the clubs file, the commitments file and the roster overlay.
 
 ### 25.3a JV players' recruiting profiles (2026-11-06)
 
-The JV players' own recruiting pages (`data/player-accounts.json` since 2026-11-26, filed by person; shown by `lib/jv/jv-profiles.ts`) are
+The JV players' own recruiting pages (`data/player-accounts.json` since 2026-11-26, filed by person; shown by `src/store/levels/jv-profiles.ts`) are
 linked by the varsity rule and drawn by the same `Profiles` line: on the team page, under the JV
-roster row's facts (`components/jv/TeamJvRoster.tsx`), with a footnote naming the platforms, the day
+roster row's facts (`src/site/features/levels/TeamJvRoster.tsx`), with a footnote naming the platforms, the day
 they were looked for and that recall is partial; on `/recruiting`, after the school's varsity rows,
 each a row of the JV roster view whose facts lead with "JV" ("JV · Sophomore"). A JV row has profile
 links only: the clubs and commitments are researched and joined on the varsity rows. The school's
@@ -4723,7 +4723,7 @@ unaffected.
 
 - **Typeface.** Geist is the create-next-app default and reads as such. A face with more character
   (a variable grotesque with a width axis, condensed for headings and figures) would do the most
-  for the site's identity, but `tests/ui/text-metrics.ts` is calibrated to Geist's advances and the
+  for the site's identity, but `tests/support/text-metrics.ts` is calibrated to Geist's advances and the
   tab-label and pin-label tests depend on it, so a swap must re-measure those tables.
 - **The phone "See something missing?" bar** takes 44px of every page's fold (§1.3 budgets the
   chrome at 100px) and repeats the header's and footer's report links.
@@ -4789,7 +4789,7 @@ The owner asked for two more rankings: Elo-adjusted points for players and Elo-a
 teams. This section wins where §16, §20 and §23 disagree. Everything else stands: the boards are
 tables ranked 1, 2, 2, 4, once per region with suffixed ids (§24), and the page ships no client
 component. Like the Elo rating (§19.2, §20), both are estimates from a documented model
-(`lib/ratings/adjusted-scoring.ts`; README "Elo-adjusted goals and points"), never a status.
+(`src/domain/ratings/adjusted-scoring.ts`; README "Elo-adjusted goals and points"), never a status.
 
 - **The model.** A Poisson attack-defense model anchored on Elo (Maher 1982; Dixon-Coles 1997;
   shrinkage as Baio-Blangiardo 2010): log expected goals = μ + h·host + a·s_team + u_team −
@@ -4859,7 +4859,7 @@ component (every change below is zero-JavaScript HTML).
   midseason. It is now a closed disclosure, "19 teams’ totals lag the scores", over a list ("Archie
   Williams: 5 games since Mon Sep 28"), most games behind first. The teams with no stats and the
   carried-forward note stay open.
-- **Code.** `components/leaders/leaders-view.ts` only assembles a region now. The boards live in
+- **Code.** `src/site/features/leaders/leaders-view.ts` only assembles a region now. The boards live in
   `school-boards.ts`, `player-boards.ts` and `elo-board.ts` (which the team pages read their place
   from), the shared ranking in `ranking.ts`, the region words and id suffix in `scope.ts`, the view
   types in `types.ts`, and a section's markup in `LeaderSection.tsx`. A column key is the closed
@@ -4882,7 +4882,7 @@ leagues" (§24.9).
   "League games only, as the standings count them; the independents’ table counts their games
   against each other." NorCal's note is unchanged.
 - **Code.** `BoardScope.leaguesOnly`, which existed only for that caption, is gone; `BoardScope`
-  carries the region's independents count for the note instead (`components/leaders/scope.ts`).
+  carries the region's independents count for the note instead (`src/site/words/league-words.ts`).
 
 ## 30. Text-width amendment (2026-10)
 
@@ -5011,7 +5011,7 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
 ### 31.2 The CCS ladder leagues: the crossover window, the play-ins and the dated card
 
 - **The SCVAL crossover reads a two-day window** (`PairingConfig.window`, Oct 29–30): the schools moved #1 and #3
-  to Thu Oct 29, so a De Anza–El Camino game dated inside the window is the crossover (`lib/classify.ts` rule 1),
+  to Thu Oct 29, so a De Anza–El Camino game dated inside the window is the crossover (`src/domain/games/classify.ts` rule 1),
   the pairing card prints the game's own date, and a seat two level teams spanned narrows to the team the league
   paired. The pairing purpose is `crossover (for CCS seeding, not qualification)` (historical: until 2026-10-29 "helps CCS ordering"):
   the card reads "For CCS seeding, not qualification." and the key-dates detail "Crossover (for CCS seeding, not
@@ -5019,7 +5019,7 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
 - **Who gets the crossover sentence.** Only a team whose ladder status is an automatic berth, the play-in or
   at-large consideration; SCVAL 6th and lower ('out') read "No automatic berth; at-large berths are the CCS
   committee’s call." (§32.4) (Cupertino, 7th, no longer reads that it plays a crossover).
-- **Play-in and crossover results** (`lib/postseason/postseason-outcomes.ts ccsOutcomeFor`, from the pairing's matched,
+- **Play-in and crossover results** (`src/domain/postseason/play-in-outcomes.ts ccsOutcomeFor`, from the pairing's matched,
   final game): the winner's label "Won the play-in" with "Won the 4th-place play-in: an automatic CCS qualifier."
   (SCVAL) or "Won the play-in: BVAL’s fourth automatic CCS berth."; the loser's "Lost the play-in" with "Lost the
   play-in; SCVAL submits the loser for at-large consideration." (Article VII §2) or "Lost the play-in; no
@@ -5050,17 +5050,17 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
 - **Data.** A MaxPreps row whose `contest.tournamentId` is a real GUID gets `Game.bracket` (division name,
   published flag, tournament, matchup, canonical URL); rule 1c tags a game in the CCS championship `ccs` via
   `maxpreps-bracket`; MaxPreps' playoff flag makes a CCS game only from Nov 7; `playoffs.games` is derived
-  (`lib/postseason/ccs-bracket.ts`): tagged `ccs` and dated from the quarterfinals, or marked published. The MaxPreps
+  (`src/store/postseason/ccs-bracket.ts`): tagged `ccs` and dated from the quarterfinals, or marked published. The MaxPreps
   tournament page is read per division and positively (`playoffs.divisionsPublished`); a page it does not
   recognise carries the previous state. DATA-SOURCES §1.4 has the fields, the 2025 evidence and the rules.
 - **The seed file.** `data/field-hockey/ccs-bracket-2026.json` holds the sixteen seeds the owner copies from the published
   MaxPreps page after the Mon Nov 2 meeting: `{ "season", "retrievedOn", "source": { "label", "url" },
   "divisions": [ { "name": "Division 1", "seeds": [ { "seed": 1, "slug": "…" }, … 8 ] }, { "name": "Division 2", … } ]
   }`, each division numbered 1-8 as MaxPreps and CCS print them (the committee's 9-16 is Division 2's grouping,
-  never a printed number). `lib/postseason/ccs-bracket-schema.ts` refuses anything else (eight seeds a division, 1..8 once
+  never a printed number). `src/domain/postseason/ccs-bracket-schema.ts` refuses anything else (eight seeds a division, 1..8 once
   each, CCS-league registry slugs, none twice, `retrievedOn` and `source` once filled). Until it is filled
   `getCcsSeeds()` is null and the bracket prints no seed. **Run `pnpm test` before committing a bracket file.**
-- **The model** (`components/playoffs/bracket-model.ts buildBrackets(playoffs, seeds)`, rewritten 2026-10-30 and
+- **The model** (`src/site/shared/brackets/bracket-model.ts buildBrackets(playoffs, seeds)`, rewritten 2026-10-30 and
   held to the 2025 championship rebuilt on 2026's dates, `tests/fixtures/ccs/bracket-2025.ts`):
   - a game's division is proven, never guessed: the feed's `bracket.name`, else the seed file holding a side, else
     the connected component it shares with a proven game; paths are one per proven division, `CCS Division 1` and
@@ -5088,7 +5088,7 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
   (43,224); by §24.6's rule the line moved to 3.3 × (62,017 B, 88%). Measured on the rendered page body (no
   layout), the full 2025-shaped bracket adds about 3.8 KB gzip and the San Diego bracket (§31.5) about 4.2 KB, so
   with both files filled `/playoffs` lands near the new line: the PR that fills a file re-measures
-  (`scripts/assert-budgets.ts`). On 2026-11-03 the line moved to 4.0 × (75,172 B), §24.6. Later that day, with the
+  (`scripts/checks/assert-budgets.ts`). On 2026-11-03 the line moved to 4.0 × (75,172 B), §24.6. Later that day, with the
   CCS seeds and the San Diego brackets filled and the MCAL tournament drawn in its `#mcal` section, the page measured
   83,957 B (111.7 %), so 5.1 × (95,844 B, 88%).
 
@@ -5099,7 +5099,7 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
   sentence instead (the Oct 28 Tamalpais 3–1 Marin Catholic semifinal: 0–0 after two overtimes, a 3–1 shootout,
   Marin IJ; and the Oct 30 final, Redwood 2–1, decided in regulation, Redwood Bark). The overtime citation is the Handbook §9; the title rule's is the General Rules, Pennants 1–3.
 - **The final's venue.** `finalSite` holds Redwood High School, 395 Doherty Dr, Larkspur, CA 94939 (the final was
-  moved there from Tamalpais, per the MCAL's playoffs page; the fixture ledger’s host (lib/fixtures/) makes the game itself
+  moved there from Tamalpais, per the MCAL's playoffs page; the fixture ledger’s host (src/domain/corrections/) makes the game itself
   Tamalpais at Redwood, since MaxPreps still lists Tamalpais as host), and the
   admission line (adults $10; students, children and seniors $5; pre-sale on GoFan; no booster passes or student
   body cards; lifetime MCAL, NCS and CIF passes honored); the bracket prints the venue sentence, a Directions link
@@ -5139,11 +5139,11 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
   "name", "date", "time"?, "site"? } ], "seeds": [ { "seed": n, "slug" } ], "playIn"?: { "date", "forSeed": 11 |
   12, "home", "away" } }` plus `retrievedOn` and `source { label, url }`. The round dates live in the file (they
   default to the officials' calendar; in 2025 the Division II play-in was Mon Nov 3 and its first round Thu Nov 5).
-  `lib/postseason/sds-brackets-schema.ts` refuses a field size the config does not give, a place out of order, a school
+  `src/domain/postseason/sds-brackets-schema.ts` refuses a field size the config does not give, a place out of order, a school
   outside the San Diego registry or in two places, a play-in on an 8-team field, rounds out of order or outside
   Nov 2–14, and an Open Division school that the Divisions sheet does not put in Division I. **Run `pnpm test`
   before committing a bracket file.** The "seed" in the file's keys is never printed.
-- **The builder** (`lib/postseason/sds-bracket.ts buildSdsBrackets`, `getSdsBrackets()` null on the placeholder): the
+- **The builder** (`src/store/season/sds-brackets.ts buildSdsBrackets`, `getSdsBrackets()` null on the placeholder): the
   Section's fixed template (12 teams: 8v9, 5v12, 6v11, 7v10, then 1, 4, 3 and 2 against those winners; 8 teams:
   1v8, 4v5, 3v6, 2v7), each card joined to the `section-playoffs` game between the teams that can stand in its two
   places, dated from the day before its round to the day before the next (the Section moves single games by a
@@ -5155,10 +5155,10 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
   ("8 teams", "12 teams"). Cards print bare numerals ("Bishop’s (2) beat Mission Bay (7) 4–1.", "Torrey Pines (1)
   plays Canyon Crest Academy (8), Thu Nov 5."), "no score was posted" for an inferred winner, never "seed", never
   "eliminat…", never a champion's name. A joined card is one link to its game page.
-- **One drawer for both brackets.** `components/history/HistoryBracket.tsx` now exports `BracketView` over a
-  shared `BracketDivisionView` (`components/history/bracket-view.ts`: TBD sides, winner or none, score or none,
+- **One drawer for both brackets.** `src/site/features/history/HistoryBracket.tsx` now exports `BracketView` over a
+  shared `BracketDivisionView` (`src/site/features/history/bracket-view.ts`: TBD sides, winner or none, score or none,
   status, time, site, href); `/history/2025-26` maps its archive into it and renders byte-identically, and the
-  live San Diego bracket maps `LiveBracketDivision` into it (`components/playoffs/sds-bracket-view.ts`).
+  live San Diego bracket maps `LiveBracketDivision` into it (`src/site/shared/brackets/sds-bracket-view.ts`).
 - **The projection caveat** prints only where something is projected (`TeamPostseasonLine.caveat`): a CCS ladder,
   an MCAL picture still read from the table; none for the EAL, a San Diego league or the Sunset.
 
@@ -5166,10 +5166,10 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
 
 The Super Regional card and lines name the NFHS Network's listing (Pleasant Valley High School, Chico, Sat Oct
 31; streams 8:30 AM and 1:30 PM PT; config `site`, `streams`), with the Guidelines' free admission, and the card
-has a "How to watch" row. Under it, the results list (`components/playoffs/UnbracketedResults.tsx` over
+has a "How to watch" row. Under it, the results list (`src/site/features/playoffs/UnbracketedResults.tsx` over
 `buildUnbracketedResults`): the league's `league-postseason` games by day (`#eal-results-<date>`), each day
 headed by the rounds its rows' locations name ("Semifinals and final", since 2025's were on one day;
-`lib/postseason/postseason-rounds.ts roundFromLocation`), each game a `GameList` row with its chips, directions, stream and
+`src/domain/postseason/round-from-venue.ts roundFromLocation`), each game a `GameList` row with its chips, directions, stream and
 tickets. With no game yet, from the first tournament day: "No Super Regional game is on MaxPreps yet; in 2025 the
 results were entered the day after." A game page's kicker reads "EAL Super Regional semifinal" when the row's
 location names the round. No pairing, bracket or seed is drawn (§22.4, §22.8).
@@ -5180,7 +5180,7 @@ A league's group counts its two kinds apart: "MCAL · 1 postseason game", "SCVAL
 game", the league clause dropped at zero. A postseason game no league owns (a San Diego playoff game across
 conferences, a CCS game across leagues, a Tournament of Champions game) is filed in an event group named by its
 chip, after the league groups and before Non-league, in the order CCS, San Diego Section playoffs, Tournament of
-Champions (`components/schedule/day-summary.ts`; ids `postseason-<slug>`, `-socal` in the SoCal block).
+Champions (`src/site/features/schedule/day-summary.ts`; ids `postseason-<slug>`, `-socal` in the SoCal block).
 
 ### 31.8 Not built
 
@@ -5224,7 +5224,7 @@ games and the tables; once it exists the bracket.
 - **Every league has a section headed `<SHORT> — <name>`**, MCAL's (`#mcal`: the tournament's champion or next
   round, that the North Coast Section holds no championship, and `MCAL tournament: bracket and seeds →`) and the
   EAL's (`#eal`, a `<section>` now, its rule, streams, results and Guidelines unchanged) included. Every league chip
-  and jump link lands on its section (`#mcal` too, with a down arrow). `scripts/assert-copy.ts` holds `#mcal` to the
+  and jump link lands on its section (`#mcal` too, with a down arrow). `scripts/checks/assert-copy.ts` holds `#mcal` to the
   non-CCS bans.
 
 ### 32.3 Order, and what was cut
@@ -5263,7 +5263,7 @@ NorCal: board → This week → CCS playoffs (intro) → Bracket → SCVAL, BVAL
   badge `No AQ`); the divider after the automatic places reads **"Automatic-berth line"**. Kept: "Automatic
   qualifier", "At-large consideration", "Play-in game Oct 30", "Hosts the play-in Oct 31", "Play-in host",
   "Tournament line". Never "eliminat…".
-- **A crossover-day game is named by its pairing** (`lib/postseason/postseason-round-label.ts pairingRoundOf`): the SCVAL #4 v
+- **A crossover-day game is named by its pairing** (`src/store/season/postseason-round-label.ts pairingRoundOf`): the SCVAL #4 v
   #4 game is "SCVAL play-in" on its game page, its chip, `/scores` and the home card; the others "SCVAL crossover".
 - **A matchup card reads as its game** once MaxPreps lists it: visitor first, then `at` the home side (`vs` at a
   neutral site), so the card, its screen-reader sentence and its own link agree ("Santa Clara at Los Altos"); "(host)"
@@ -5318,7 +5318,7 @@ calendar"). Nothing refreshes either. Everything in §1-§32 still stands.
   clubs, not recruiting.
 - **A top-level route.** `/club-calendar`, not `/clubs/calendar`: `/clubs/<slug>` is the club pages'
   family, whose prerendered files are checked against the club slugs exactly
-  (`scripts/lib/prerender-expectations.ts`), and a static sibling of `[slug]` would also take a name a
+  (`scripts/checks/lib/prerender-expectations.ts`), and a static sibling of `[slug]` would also take a name a
   future club could need. The More tab is lit on it, as on /clubs (`MORE_ROUTES`).
 - **Links in, not nav** (§17.6 holds): `/clubs` links it under its tabs; every club page with an event
   has a "Tournaments and leagues" section (the events it hosts or its own pages list: those coming up
@@ -5358,7 +5358,7 @@ January event "coming up" until August. The page prints the day instead, and eve
 own dates. That matters more in the volleyball build, which keeps deploying through the club season: an event stays
 "coming up" until a person re-reads the file and moves its `capturedAt`. The page's three sport-specific phrases
 (the sport's name, "fields" or "sites", and where the list was read from) come from
-`components/club-calendar/calendar-words.ts` (2026-12-06), so volleyball's page names no other sport. Volleyball's
+`src/site/features/club-calendar/calendar-words.ts` (2026-12-06), so volleyball's page names no other sport. Volleyball's
 club season hub (`/club-season`, §40) prints the same list of coming events.
 
 ### 34.3 Layout and accessibility
@@ -5368,7 +5368,7 @@ Lists, not tables (§10.8), one column (an entry is too long for `sx-auto` colum
 event names h3, no level skipped. Every external link's accessible name leads with the event or
 resource ("Cal Cup: Fixtures and results"), so a link list never holds a column of bare "Event page"
 links. Per-row internal links carry `prefetch={false}`. Nothing on the page is a client component.
-`scripts/a11y-axe.mjs` checks it in both themes at both widths. It takes the root OG card.
+`scripts/checks/a11y-axe.mjs` checks it in both themes at both widths. It takes the root OG card.
 
 ### 34.4 Not built
 
@@ -5390,9 +5390,9 @@ except where this section says otherwise (§35.4 times, §35.7 the freshness pol
 ### 35.1 Data
 
 - **One committed file, refreshed by a job.** `data/field-hockey/festival.json` is TourneyMachine's public results
-  feed trimmed and normalized by `lib/sources/tourneymachine.ts` (`normalizeFestival`, a pure function over the
-  raw JSON) and written by `scripts/fetch-festival.ts` (`pnpm fetch-festival`); its schema and joins are
-  `lib/festival/festival-schema.ts`, its loader `lib/festival/festival.ts` (docs/DATA-SOURCES.md). Pages read only
+  feed trimmed and normalized by `src/ingest/sources/tourneymachine.ts` (`normalizeFestival`, a pure function over the
+  raw JSON) and written by `scripts/refresh/fetch-festival.ts` (`pnpm fetch-festival`); its schema and joins are
+  `src/domain/tournaments/event-file-schema.ts`, its loader `src/store/tournaments/live-event-files.ts` (docs/DATA-SOURCES.md). Pages read only
   the committed file: the browser never calls TourneyMachine, and `lib/sources` stays out of app/ and components/.
 - **What is kept.** The tournament (name, dates, venue, the venue's time zone and UTC offset, links to
   TourneyMachine's results and USA Field Hockey's event page), the fields, each division (key, slug, the feed's
@@ -5402,7 +5402,7 @@ except where this section says otherwise (§35.4 times, §35.7 the freshness pol
   its bracket). **Dropped on purpose:** the team colours (random on every request: every run would commit), the
   video fields and the blank city/state fields.
 - **Team names as printed.** A team's name and a resolved bracket side are the feed's own words with two changes
-  (`displayTeamName` in lib/festival/festival-names.ts; owner decisions, 2026-11-26): every age token's `u` is
+  (`displayTeamName` in src/domain/tournaments/event-names.ts; owner decisions, 2026-11-26): every age token's `u` is
   capitalised ("Atlanta FHC u10" → "Atlanta FHC U10"), so a division's teams read alike; and a short list of words
   is written as the site writes them: capitals that are not acronyms ("ROB SHORT ACADEMY U19" → "Rob Short Academy
   U19", "IFHCK ICE" → "IFHCK Ice", "IFHCK SPIRIT" → "IFHCK Spirit") and "Norcal" → "NorCal" ("NorCal Wolves U16").
@@ -5460,7 +5460,7 @@ club except the adult teams "Stars" and "Stripes".
   how a team was matched to its club: the sourcing stays in the clubs' `evidence` (national-clubs.json since §56; docs/DATA-SOURCES.md).
 - **Profile on every club and team page** (owner ask, 2026-11-26). A club page and each of its team pages print
   the same hometown (in the header line), one-sentence description (at most 25 words, curated or inherited from the
-  site club) and "Club website" link (`clubProfile` in components/festival/club-view.ts); a test holds every team
+  site club) and "Club website" link (`clubProfile` in src/site/features/tournaments/event/event-club-view.ts); a test holds every team
   page to its club page. Each field appears only with a quoted source. Still empty on 2026-11-26: Excelsior and
   Weston (no source says which club sends the team; the owner placed both on 2026-11-28: Jamaica and Weston, Fla.), Stars and Stripes (no source says who they are), and the
   descriptions of Beastie (Maryland, from USA Field Hockey's Club Finder) and FireStyx (Fleetwood, Pa.).
@@ -5468,7 +5468,7 @@ club except the adult teams "Stars" and "Stripes".
 ### 35.3 Routes
 
 All prerendered from the file (`dynamicParams = false`), all on the root OG card, all in the sitemap, all gated
-on `HAS_FESTIVAL` (`SPORT_FEATURES.festival` in lib/sports/current.ts; every other build renders them as 404s,
+on `HAS_FESTIVAL` (`SPORT_FEATURES.festival` in src/catalog/sports/current.ts; every other build renders them as 404s,
 has no params for them and lists none):
 
 | Route | What |
@@ -5483,11 +5483,11 @@ has no params for them and lists none):
 Division slugs are `u10`, `u12`, `u14-coed`, `u14-7v7`, `u14-11v11`, `u16`, `u19` and `adult`; a team's slug is
 its division's slug and its name without age tokens (`u16-san-francisco-hawks`). The static `schedule`, `clubs`
 and `teams` segments outrank `[division]`, and the schema refuses those three words as division slugs. The
-registries hold the family exactly: `scripts/lib/prerender-expectations.ts` lists the three fixed pages and the
+registries hold the family exactly: `scripts/checks/lib/prerender-expectations.ts` lists the three fixed pages and the
 three families (the fixed `festival/schedule` and `festival/clubs` pages sit in the division pages' folder and are
-not counted as divisions), `scripts/smoke-server.sh` checks the sitemap's counts and the 404s,
-`scripts/a11y-axe.mjs` runs the fixed pages, a page of each family and a run with a followed team, and
-`scripts/assert-budgets.ts` holds their HTML and first-load JS (§35.8).
+not counted as divisions), `scripts/checks/smoke-server.sh` checks the sitemap's counts and the 404s,
+`scripts/checks/a11y-axe.mjs` runs the fixed pages, a page of each family and a run with a followed team, and
+`scripts/checks/assert-budgets.ts` holds their HTML and first-load JS (§35.8).
 
 **Surfacing** (§17.6's "links in, not nav" holds for the header and the four tabs): a "Festival" row in the phone
 bar's More sheet (the More tab is lit on every festival page), a section head on `/` ("National Hockey Festival",
@@ -5547,7 +5547,7 @@ A slot is a distinct start time; games last 55 minutes (two 25-minute halves and
 after each slot ends (:07, :17, :27, :37, :47 and :57 past the next hour, clear of the :00 rush on GitHub's
 scheduler; six an hour since 2026-11-27, up from three), plus one catch-up
 per day 2 h 15 min after the day's last slot. The cron lines are derived from the file's slots
-(`lib/festival/festival-crons.ts`). tests/workflows.test.ts holds the derivation to the YAML on a frozen copy of the
+(`src/domain/tournaments/event-crons.ts`). tests/operations/workflows.test.ts holds the derivation to the YAML on a frozen copy of the
 slots as first published (`tests/fixtures/festival/slots-2026.json`), never on the live file: the whole suite also
 gates field hockey's own Saturday refresh and ci, and a slot TourneyMachine moves must not fail any of
 them. Drift is reported instead: after its tests, the refresh job compares `pnpm festival-crons` with its own cron
@@ -5578,7 +5578,7 @@ after the check that finds it; score entry itself lags the games by 10–30 minu
   deploy, which changes the bytes and the build id. While a festival tab is visible, a small client component GETs one small festival
   page, `/festival/clubs`, with `cache: 'no-store'` every three minutes (and once when a hidden tab comes back),
   reads its stamp and compares it with its own page's; when they differ it shows "New scores are in. Reload" and
-  stops (components/festival/freshness-poll.ts). It does not poll at all without a stamp of its own, stops when a
+  stops (src/site/features/tournaments/event/freshness-poll.ts). It does not poll at all without a stamp of its own, stops when a
   response carries none (it cannot tell), pauses while the tab is hidden and never runs once every game is final.
   It asks only our own static origin, and it is the only polling on the site (§6.7 otherwise holds: no refetch).
 
@@ -5630,16 +5630,16 @@ this section says otherwise.
 
 ### 37.1 One code path, two events
 
-- **The events.** `lib/festival/events.ts` lists each event's facts: URL base, titles, TourneyMachine id, the
+- **The events.** `src/domain/tournaments/live-events.ts` lists each event's facts: URL base, titles, TourneyMachine id, the
   organizer's page and rules document, data file names, refresh workflow and commit prefix, the game length it states
   (55 minutes for both) and its tiebreak (`tiebreak`: USA Field Hockey's, or Shooting Star's club packet), and the feed's quirks
   (`skipDivisions`, `crossoverGames`, `defaultFormat`, `siteNames`). Every loader getter, view builder and page takes
   the event (`festival` by default, so every §35 call is unchanged).
-- **The pages.** The six page bodies live in `components/festival/pages/` and take the event; `app/festival/**` and
+- **The pages.** The six page bodies live in `src/site/features/tournaments/event/pages/` and take the event; `app/festival/**` and
   `app/shootingstar/**` are thin route files around them, and both layouts render
-  `components/festival/pages/EventLayout.tsx`. A §35 page's markup and copy are unchanged; Shooting Star's differ only
+  `src/site/features/tournaments/event/pages/EventLayout.tsx`. A §35 page's markup and copy are unchanged; Shooting Star's differ only
   where its data or its sources do (§37.3).
-- **The data.** `data/field-hockey/shootingstar.json` (the same schema, `lib/festival/festival-schema.ts`, with three
+- **The data.** `data/field-hockey/shootingstar.json` (the same schema, `src/domain/tournaments/event-file-schema.ts`, with three
   optional additions: a field's `site`, the tournament's `venues` and the `crossover` game kind) and
   `data/field-hockey/shootingstar-clubs.json` (the clubs schema unchanged; since 2026-12-20 the `shootingstar` event of
   `data/field-hockey/national-clubs.json`, §56). docs/DATA-SOURCES.md §1.16a.
@@ -5682,10 +5682,10 @@ Star club names would link both ways ("At Shooting Star Thanksgiving"); none doe
 ### 37.4 Following and freshness
 
 Shooting Star keeps its own follow list: storage key `scvalfh.shootingStarTeams`, `<html data-star-follow>`, restamp
-global `__sxStar` (components/festival/follow-script.ts `FOLLOW_CONFIG`), stamped by the same root head script after
+global `__sxStar` (src/site/features/tournaments/event/event-follow-script.ts `FOLLOW_CONFIG`), stamped by the same root head script after
 the festival's. Separate because both events have `u16-…` slugs and each event's stale-slug cleanup would otherwise
 drop the other's follows. The head script is one ES5 loop over both events' configs (`festivalHeadScript`), 779 B on
-2026-11-28 against 1,190 B for two copies; tests/ui/festival-follow.test.ts runs it as the layout ships it, with a
+2026-11-28 against 1,190 B for two copies; tests/site/features/tournaments/festival-follow.test.ts runs it as the layout ships it, with a
 cap of 896 B. It is the sixth stored thing (§10.12), field hockey's alone. The freshness poll asks
 `/shootingstar/clubs` for Shooting Star pages.
 
@@ -5693,14 +5693,14 @@ cap of 896 B. It is the sixth stored thing (§10.12), field hockey's alone. The 
 
 `.github/workflows/update-data-shootingstar.yml` is §35.6's job for this event: its own concurrency group, window
 Nov 27–29 Eastern, `pnpm fetch-festival --event shootingstar`, the festival tests plus
-`tests/shootingstar-file.test.ts`, the drift check against `pnpm festival-crons --event shootingstar`, commits
+`tests/data/shootingstar-file.test.ts`, the drift check against `pnpm festival-crons --event shootingstar`, commits
 "data: refresh shootingstar …", beside the festival's. Cron lines derived from
 the slots as first published (frozen: `tests/fixtures/shootingstar/slots-2026.json`). It fires only once on `main`.
 
 ### 37.6 The copy gate
 
 The event has a club called "SOMD Eliminators". Its team and club names and slugs are proper nouns, so
-`scripts/assert-copy.ts` cuts exactly those strings (`EVENT_NAMES`, every event team or club name or slug holding
+`scripts/checks/assert-copy.ts` cuts exactly those strings (`EVENT_NAMES`, every event team or club name or slug holding
 "eliminat") before its /eliminat/i check; this site's own words are still held to it.
 
 ### 37.7 Gates and budgets
@@ -5720,14 +5720,14 @@ the festival's (474–477 KB, the same client modules):
 | Largest club (NorthEast Elite) | 45,397 | 60,222 (0.5 ×) |
 | Largest team | 27,644 | 36,133 (0.3 ×) |
 
-The Worker's gzip line moved from `baseline + 1600 KB` to `baseline + 1900 KB` (scripts/assert-budgets.ts): the two
+The Worker's gzip line moved from `baseline + 1600 KB` to `baseline + 1900 KB` (scripts/checks/assert-budgets.ts): the two
 bundled event files and the ~400 more paths took ci's measure to 3,054,797 B, 99.7 % of the old line. The new line
 is the repo's rule for it (the measure plus about 10 %, rounded to 100 KB), 91 % used.
 
 ### 37.8 Clubs by win rate (2026-11-28)
 
 Owner ask: the clubs list of both events can be ordered A–Z (as written, the default and the no-JS order) or by win
-rate, with an option row above the list (components/festival/ClubSort.tsx, `.sx-seg` with `aria-pressed`, as "Only my
+rate, with an option row above the list (src/site/features/tournaments/event/ClubSort.tsx, `.sx-seg` with `aria-pressed`, as "Only my
 teams"). Win rate is the club's teams' pool records added up, ties as half a win: (W + ½T) ÷ games played, printed
 beside the record ("4-1-1 in pool games · 75% win rate"). Highest first, then more games played, then A–Z; a club
 with no game played last. Each group is ordered on its own (the festival's California groups stay first). A third
@@ -5748,13 +5748,13 @@ to show. Owner decision, same day: ship a pre-event page for each now, and build
 
 ### 38.1 One page each
 
-- **The events.** `lib/festival/upcoming-events.ts` lists each event's facts: URL base, title, organizer and its page,
+- **The events.** `src/domain/tournaments/upcoming-events.ts` lists each event's facts: URL base, title, organizer and its page,
   dates, venue and town, the divisions as the organizer lists them, the format (games guaranteed and the like), game
   hours where posted, where the schedule will appear, last year's TourneyMachine results where the id is known, the
   club-calendar entry (data/field-hockey/club-events.json) where there is one, and `sources`, each with a verbatim
-  quote that backs what is printed. Pure and import-free, like `lib/festival/events.ts`.
+  quote that backs what is printed. Pure and import-free, like `src/domain/tournaments/live-events.ts`.
 - **The page.** `/winterescape` and `/sunshine`, thin route files around
-  `components/festival/pages/UpcomingEventPage.tsx`. Its status line comes first and says "Schedule not posted yet."
+  `src/site/features/tournaments/event/pages/UpcomingEventPage.tsx`. Its status line comes first and says "Schedule not posted yet."
   The sections follow, each an h2: Schedule (where it will appear and what this page will then carry, the venue and
   organizer, last year's results, the organizer's list of college coaches), Divisions, Format, Game hours (Eastern,
   as posted, with what the organizer says about them; Sunshine only until 2026-12-12, §38.4), the clubs entered,
@@ -5765,7 +5765,7 @@ to show. Owner decision, same day: ship a pre-event page for each now, and build
   them), the sitemap (stamped with `checkedOn`, weekly), the prerender expectations' fixed pages, smoke's sitemap check
   and the axe route list; another sport's build skips both routes (`HAS_FESTIVAL`). No home notice: §35.3's window
   opens a week before the first day, and the notice is the feed's.
-- **Tests.** tests/ui/upcoming-events.test.ts: the registry's links and quotes (the printed divisions are in the
+- **Tests.** tests/domain/tournaments/upcoming-events.test.ts: the registry's links and quotes (the printed divisions are in the
   quotes), the club-calendar join, the pages' status-first order and facts, no game, pool or tab
   markup, metadata, More sheet, sitemap and prerender expectations; the soccer, volleyball and basketball tests hold
   the routes skipped there.
@@ -5778,9 +5778,9 @@ states them yet (Sunshine's regulation links are placeholders), and last year's 
 
 ### 38.3 When a schedule is posted
 
-The event joins `lib/festival/events.ts` as Shooting Star did (§37.1): its TourneyMachine id and quirks (read the
+The event joins `src/domain/tournaments/live-events.ts` as Shooting Star did (§37.1): its TourneyMachine id and quirks (read the
 feed first, as DATA-SOURCES §1.16a did), `data/field-hockey/<event>.json` and `<event>-clubs.json`, its follow config
-(components/festival/follow-script.ts), layout, the five other route files, the refresh workflow and its frozen
+(src/site/features/tournaments/event/event-follow-script.ts), layout, the five other route files, the refresh workflow and its frozen
 slots, and the gates' registries (prerender, smoke, axe, budgets, copy). Its `/base` page then renders `HubPage` in
 place of `UpcomingEventPage`, so the URL stays, and its entry here goes.
 
@@ -5811,7 +5811,7 @@ schedule was posted (DATA-SOURCES §1.16b), so both pages stay pre-event pages; 
 
 Owner ask, 2026-12-20: "Create a PR for the Winter Escape update." TourneyMachine has the Winter Escape's schedule
 (posted 2026-12-17, linked from Performance Sport Events' page), so §38.3 happens: `/winterescape` is an event of
-`lib/festival/events.ts` (§54), its registry entry here is gone, and `UPCOMING_EVENT_IDS` is `['sunshine']`. What the
+`src/domain/tournaments/live-events.ts` (§54), its registry entry here is gone, and `UPCOMING_EVENT_IDS` is `['sunshine']`. What the
 pre-event page said that the hub still says is in its "About these results": the organizers, the venue, the Open
 division's classes and five games, no pool winners, the Saturday showcase break, the college coaches' list. The
 Sunshine Showcase's schedule was not posted on 2026-12-20; its page is unchanged.
@@ -5827,7 +5827,7 @@ restores R-12 (§1.2, §5.2 row 7) and reverses §33's live board.
 - **Nothing is marked live.** The live board (`components/schedule/LiveBoard.tsx`, `.sx-liveboard`, `.sx-livegame*`),
   the "Live" status of a game row, the game page's board and a bracket cell (`.sx-live`, its pulse), the date bar's
   "2 live" count, and the tokens `--sx-live` and `--sx-band-live` are deleted. A row has three states: final,
-  upcoming, off (`components/game-row/summary.tsx` `rowState`).
+  upcoming, off (`src/site/shared/games/summary.tsx` `rowState`).
 - **A game in progress at the last refresh** keeps `status: 'live'` in the snapshot (the source's fact: the cross-checks
   and the standings' missing-game list read it) and renders as a game still to play: its start time in the status
   slot, no score, in the day's list like any other. The next refresh brings its final.
@@ -5843,19 +5843,19 @@ Their feed is re-read every 10 minutes while games are played (§35.6), so "Live
 are true then, and only then. The pages are static, and a refresh commits only when the feed changed, so neither the
 build nor the file's `fetchedAt` can say whether the refreshes are still running; the reader's clock can.
 
-- **The windows.** `lib/festival/festival-crons.ts` `shortRefreshWindows`: one per unbroken run of slot refreshes (a
+- **The windows.** `src/domain/tournaments/event-crons.ts` `shortRefreshWindows`: one per unbroken run of slot refreshes (a
   day of the event), from its first scheduled run to 20 minutes after its last (GitHub's lateness plus one interval).
   The day's catch-up run is not one.
-- **The clock.** `components/festival/FestivalLiveWindow.tsx` (client, rendered by the event's layout only when the
+- **The clock.** `src/site/features/tournaments/event/FestivalLiveWindow.tsx` (client, rendered by the event's layout only when the
   file has a game in progress) stamps `<html data-fest-live>` while the reader's clock is inside a window, at each
-  edge and whenever the tab is shown again; `components/festival/live-window.ts` is the import-free logic.
+  edge and whenever the tab is shown again; `src/site/features/tournaments/event/live-window.ts` is the import-free logic.
 - **The words.** Every live word and in-progress score carries `data-fest-live-only`, hidden without the stamp; a
   team's "Now" sits beside a `data-fest-live-off` "Next", and a team's row gives its start time in place of the score
-  so far (`components/festival/LiveWords.tsx`; the schedule row, the team list, the finals box, the team card, the
+  so far (`src/site/features/tournaments/event/LiveWords.tsx`; the schedule row, the team list, the finals box, the team card, the
   team and club pages). Without JavaScript, between an event's days and after it, such a game reads as one still to
   play.
 - **Now.** Both 2026 events are over and every game in both files is final (295 and 730), so no page carries a live
-  word or the clock; tests/ui/festival-live.test.ts holds that, and the gating on edited copies of the file.
+  word or the clock; tests/site/features/tournaments/festival-live.test.ts holds that, and the gating on edited copies of the file.
 
 ## 40. The club season's home on the volleyball build (2026-12-06)
 
@@ -5868,11 +5868,11 @@ volleyball build", "The home page and the high school season"). This section is 
 
 ### 40.1 The switch
 
-- **`SPORT_HOME`** (lib/sports/current.ts): `'scores'` in every build, `'club-season'` in volleyball's. It decides what
-  `/` renders and everything that follows from that, and nothing else. lib/home.ts spells it out once for every
+- **`SPORT_HOME`** (src/catalog/sports/current.ts): `'scores'` in every build, `'club-season'` in volleyball's. It decides what
+  `/` renders and everything that follows from that, and nothing else. src/catalog/sports/home.ts spells it out once for every
   server module (`HOME_IS_SCORES`, `HOME_IS_CLUB_SEASON`, `HOME_PAGE_PATH`, `canonicalPath`, `TODAY_SCORES_PATH`,
   `scoresDayHref`, `homeExact`); a client module (NavLink, MoreMenu) gets what it needs as a prop, because it may not
-  import lib/sports/current.ts (tests/ui/client-boundary.test.ts). lib/home.ts throws in a build whose home is the club
+  import src/catalog/sports/current.ts (tests/architecture/client-boundary.test.ts). src/catalog/sports/home.ts throws in a build whose home is the club
   season and which has no hub.
 - **`clubHub`** (`SPORT_FEATURES`, `HAS_CLUB_HUB`; volleyball's alone) says the page `/club-season` exists. It is a flag
   of its own because the hub keeps its address after August, when `SPORT_HOME` goes back to `'scores'`; it is not
@@ -5883,14 +5883,14 @@ volleyball build", "The home page and the high school season"). This section is 
   sitemap and linked from `/club-calendar`'s link row ("Club season", wherever `HAS_CLUB_HUB`), so no link to it
   breaks.
 - **The August undo** is the word in current.ts and one test line, volleyball's entry of `COMMITTED_HOME` in
-  tests/home-switch.test.ts (README, "Rolling a build to a new season", step 2). Every other test of the switch forces
-  it (tests/home-build.ts `stubBuild(sport, home)`, a `vi.doMock` of lib/sports/current.ts) and runs for both values,
-  so both states stay tested whichever is committed. tests/sitemap-club-home.test.ts and its fixture are the 2026-27
+  tests/site/prefs/home-switch.test.ts (README, "Rolling a build to a new season", step 2). Every other test of the switch forces
+  it (tests/support/home-build.ts `stubBuild(sport, home)`, a `vi.doMock` of src/catalog/sports/current.ts) and runs for both values,
+  so both states stay tested whichever is committed. tests/site/shell/sitemap-club-home.test.ts and its fixture are the 2026-27
   season's and are deleted at the rollover (40.5).
 
 ### 40.2 The hub
 
-- **One body at two addresses.** components/club-season/pages/ClubSeasonPage.tsx, rendered by app/club-season/page.tsx
+- **One body at two addresses.** src/site/features/club-season/pages/ClubSeasonPage.tsx, rendered by app/club-season/page.tsx
   and, while the club season is home, by app/page.tsx. The page `/` renders is canonically `/` at both its addresses,
   as `/schedule` is canonically `/` in a build whose home is Scores: while the club season is home `/club-season`'s
   canonical and og:url are `/`; after August they are `/club-season` (`canonicalPath`). `/` keeps its WebSite JSON-LD
@@ -5910,25 +5910,25 @@ volleyball build", "The home page and the high school season"). This section is 
   header's order. It is the page's first `<section>` and carries `data-first`: after the hidden h1 it is not
   `:first-child`, and without it the block would start 40px down instead of 20px. At 390×664 it ends near 200px; the
   phone bar's top edge is at 611px.
-- **The calendar** is /club-calendar's view (components/club-calendar/calendar-view.ts): the events not over on the
+- **The calendar** is /club-calendar's view (src/site/features/club-calendar/calendar-view.ts): the events not over on the
   day the list was read, never on the build's clock (§34.2); the section head prints that day and links
   /club-calendar, which alone keeps the earlier events, where fixtures are posted and how the list is made.
 - **"Local clubs"** are the clubs of the build's clubs.json with a record in the local areas (`LOCAL_REGIONS`, moved
-  to lib/players/clubs-schema.ts beside `CLUB_REGIONS`): 65 in six areas on 2026-12-06. It is not the league's list,
+  to src/domain/clubs/clubs-schema.ts beside `CLUB_REGIONS`): 65 in six areas on 2026-12-06. It is not the league's list,
   which arrives with the league's feed (pull request 5b), and the page does not call them the league's clubs.
-- **Nothing on it is a client component** (components/club-season/** holds no `'use client'`).
+- **Nothing on it is a client component** (src/site/features/club-season/** holds no `'use client'`).
 
 ### 40.3 The score view while the hub is home
 
 - **`/schedule` is today's score view** at its own address: canonical and og:url `/schedule`, the h1 "Scores, <day>",
   and the first-visit "Find your team" block, which moves with the score view (app/schedule/page.tsx passes it as
   ScoreDay's `before` only where `/` is not the score view).
-- **The links that meant today** go through `scoresDayHref` (lib/home.ts): the date bar's Today cell and its step
-  arrows (components/schedule/DayNav.tsx), the "Next games" links of ScoreDay.tsx and ScoresRegionBlock.tsx (two
+- **The links that meant today** go through `scoresDayHref` (src/catalog/sports/home.ts): the date bar's Today cell and its step
+  arrows (src/site/features/schedule/DayNav.tsx), the "Next games" links of ScoreDay.tsx and ScoresRegionBlock.tsx (two
   sites) and `/standings/<league>`'s link to the next game day. The 404 page's "Scores" reads the same module's
   `TODAY_SCORES_PATH`, the same address. Each points at `/` where home is Scores and at `/schedule` here.
 - **What read `/` as Scores.** NavLink's `SECTION_EXACT` is gone: the server bars pass `exact={['/']}` to the link
-  whose page the home page is (`homeExact`). The stale-day head script (components/layout/day-behind.ts, §8) acts on
+  whose page the home page is (`homeExact`). The stale-day head script (src/site/features/schedule/day-behind.ts, §8) acts on
   `/schedule` alone (`dayAheadScript(…, homeIsScores)`; byte-for-byte as before where it is `true`); the volleyball
   build emits none while its season is complete. /about's Privacy paragraph says the league choice is seen "on the
   scores pages", not "on the home page".
@@ -5936,7 +5936,7 @@ volleyball build", "The home page and the high school season"). This section is 
   - the error page's "Scores" link is `/schedule` in every build (it was `/`; the same view, canonically `/` there),
     because app/error.tsx is a client module with no props and cannot read the switch;
   - nothing else: their `/schedule` keeps its weight. app/schedule/page.tsx imports the first-visit block
-    (components/home/ScheduleFindYourTeam) with `await import()` only inside a branch folded on the literal
+    (src/site/features/home/ScheduleFindYourTeam) with `await import()` only inside a branch folded on the literal
     `process.env.SCVAL_SPORT === 'volleyball'`, because Next counts a client module a route's server modules import
     statically as that route's, rendered or not: a static import cost field hockey's `/schedule` +9,517 B of
     first-load JS for a block it never renders. Field hockey, built at 2026-12-06T12:00:00Z: `/schedule` first-load
@@ -5945,16 +5945,16 @@ volleyball build", "The home page and the high school season"). This section is 
   (the block and its search index; 43.9 KB gzip of its 70.6 KB line); `/` 492,144 → 481,661 B of first-load JS and
   44.2 → 20.7 KB of HTML gzip (the hub); `/club-season` 481,661 B of first-load JS, the same page's.
 - **`/` carries only the page it renders.** app/page.tsx imports the score view and its blocks
-  (components/home/HomeScoreDay.tsx) with `await import()` only inside a branch on the literal
+  (src/site/features/home/HomeScoreDay.tsx) with `await import()` only inside a branch on the literal
   `process.env.SCVAL_HOME`, which next.config.ts's `env` and vite.config.ts's `define` inline from SPORT_HOME
-  (lib/sports/current.ts SPORT_HOMES). With the static import the volleyball build's `/` weighed 492,358 B, `/schedule`'s
+  (src/catalog/sports/current.ts SPORT_HOMES). With the static import the volleyball build's `/` weighed 492,358 B, `/schedule`'s
   weight, for a "Find your team" chunk it never renders (10,697 B; found driving the built site, 2026-12-06). Field
-  hockey's `/` keeps the block: 493,145 B at 2026-12-06T12:00:00Z (`/about` 482,448 B). tests/home-switch.test.ts
+  hockey's `/` keeps the block: 493,145 B at 2026-12-06T12:00:00Z (`/about` 482,448 B). tests/site/prefs/home-switch.test.ts
   holds the import.
 
 ### 40.4 Chrome
 
-- **The header** gains "Club season" as its seventh and last link (after JV; tests/ui/tab-labels.test.ts needs the
+- **The header** gains "Club season" as its seventh and last link (after JV; tests/site/shell/tab-labels.test.ts needs the
   first four to be the phone bar's tabs), while the club season is home. Scores, Standings, Playoffs, Teams, Leaders
   and JV are unchanged and point where they pointed. The wordmark still leads to `/`, so to the club season. The
   footer's index is unchanged: the plan adds the club season to the header and the More sheet only.
@@ -5969,29 +5969,29 @@ volleyball build", "The home page and the high school season"). This section is 
   overflow the row by 70.59px at 768 and 26.59px at 1024. A header with more than six links carries `data-tight` and
   is tighter from 768 to 1279: at 768 link padding 5px and nav margin 12px (712.59 of 720px); at 1024 link padding
   10px and an 11rem search field (942.59 of 976px); from 1280 the normal padding and a 13rem field (1002.59 of
-  1136px). tests/ui/header-fit.test.ts proves the three sums. No other build carries `data-tight`.
+  1136px). tests/site/shell/header-fit.test.ts proves the three sums. No other build carries `data-tight`.
 
 ### 40.5 Gates and tests
 
-- tests/home-switch.test.ts: lib/home.ts's helpers for both homes; each build's committed home (`COMMITTED_HOME`);
+- tests/site/prefs/home-switch.test.ts: src/catalog/sports/home.ts's helpers for both homes; each build's committed home (`COMMITTED_HOME`);
   the volleyball build's `/schedule` (canonical, first-visit block, Today cell) and /about's sentence with the home
-  forced each way; no hand-built today link left in app/ or components/. tests/home-build.ts is the helper that
+  forced each way; no hand-built today link left in app/ or components/. tests/support/home-build.ts is the helper that
   forces it.
-- tests/ui/club-season.test.ts: the hub at both addresses with the home forced each way (outline, first block, one
+- tests/site/features/club-season/club-season.test.ts: the hub at both addresses with the home forced each way (outline, first block, one
   link per local club, metadata, no client component), volleyball's /club-calendar and its copy rule, field
-  hockey's /club-calendar reading as before, and `/club-season` a 404 in another build. tests/ui/club-season-nav.test.ts:
+  hockey's /club-calendar reading as before, and `/club-season` a 404 in another build. tests/site/shell/club-season-nav.test.ts:
   the header, the phone bar, the More sheet's order and the footer with the home forced each way.
-  tests/ui/day-behind.test.ts, tests/ui/page-metadata.test.ts (field hockey's `/schedule` keeps canonical `/`),
-  tests/sport-pages.test.ts, tests/club-events-file.test.ts and tests/ui/header-fit.test.ts gained their cases.
-- tests/sitemap-club-home.test.ts holds every address of the volleyball build's sitemap from before the switch
+  tests/site/features/schedule/day-behind.test.ts, tests/site/routes/page-metadata.test.ts (field hockey's `/schedule` keeps canonical `/`),
+  tests/store/clubs/sport-pages.test.ts, tests/data/club-events-file.test.ts and tests/site/shell/header-fit.test.ts gained their cases.
+- tests/site/shell/sitemap-club-home.test.ts holds every address of the volleyball build's sitemap from before the switch
   (tests/fixtures/volleyball/sitemap-before-club-home.json, 1,960 addresses at 660f7a2) but `/` to a prerendered page
   of the same kind, by the prerender gates' own lists. It lasts until the build rolls to 2027-28, when that season's
   days, games and archive address leave the build; it is deleted then with its fixture.
 - `assert:budgets` gains first-load JS rows for `/schedule` (every build: `standings` + 24 KB where home is Scores,
   `index` + 24 KB where it is the club season) and `/club-season` (`standings` + 24 KB, volleyball); the `/` lines
   weigh the hub in volleyball. No multiplier moved.
-- The smoke run reads which page is canonically `/` from lib/home.ts (`HOME_PAGE_PATH`) and whether the hub exists
-  from lib/sports/current.ts (`HAS_CLUB_HUB`); the axe run aims its
+- The smoke run reads which page is canonically `/` from src/catalog/sports/home.ts (`HOME_PAGE_PATH`) and whether the hub exists
+  from src/catalog/sports/current.ts (`HAS_CLUB_HUB`); the axe run aims its
   score-view probes at `SCVAL_A11Y_SCORE_VIEW` (default `/`; `/schedule` for volleyball). Field hockey's runs were
   unchanged by this section. (Corrected 2026-12-12: this said field hockey's runs were the only ones CI makes; CI
   has run both on the volleyball build too since item 5a, §41.5.)
@@ -6041,7 +6041,7 @@ blocks (§41.9); §41.10 has its measurements.
   record of the clubs file: one check (`teamPath` with `clubHasRecord`, i.e. `getClub`) decides it for every producer
   of a team address (the params and so the sitemap, every link, the redirects, the prerender gate and the smoke
   samples); any other team is plain text wherever it is named. That the slugs are good is the data's to hold: item
-  4's check fails the suite when a tied team's club has no record, and tests/ncva-club-season-data.test.ts fails it
+  4's check fails the suite when a tied team's club has no record, and tests/data/ncva-club-season-data.test.ts fails it
   for any team of any event file whose `clubSlug` has none (all 48 of the 2026 file have one). When two teams of one
   club and season share a name, in any event of the season, the title and h1 add the code (or the row id of a team
   without one). A team's `formerSlugs` are permanent redirects to its page (next.config.ts `redirects()`,
@@ -6077,7 +6077,7 @@ address. A round whose results are not public has no page; the age group page li
   points earned there. It is the same table laid out by the stylesheet, so nothing is in the HTML twice and the
   page weighs what it did (§41.2; a second copy of the rounds for the phone was tried and added 10 KB gzip to the
   14s' page, a quarter of it). It stays a table to a screen reader, each round cell under its own column head
-  (tests/ui/club-league-names.test.ts).
+  (tests/site/features/club-season/club-league-names.test.ts).
 - **Every number is the file's.** Standings in the NCVA's order, with place, finish and league score as given
   (fractions as given; no tiebreak is recomputed), where the NCVA gives league points; in an age group where it gives
   none, by each team's last finish, with that order's places (§41.12). For each round with a column, each team's finish and, when any
@@ -6124,7 +6124,7 @@ names, with the tracked players below in the place of their roster rows. What fo
 made, unchanged; only "It is never called the team's roster" no longer holds.
 
 A team page's last section was "Players from tracked high school rosters": the players whose club tie (§17.2) cites
-one of the team's league-roster rows, from `joinClubTeams(...).playersOf` (`lib/players/club-teams.ts`, item 4), each
+one of the team's league-roster rows, from `joinClubTeams(...).playersOf` (`src/domain/clubs/club-teams.ts`, item 4), each
 with the roster's spelling, school, grade, JV where she is on a JV list (for a team in two events of a season, the
 union over them, each player once), "Listed with <club>" when the tie's club
 differs, the tie's status and sources, and a link to her row on the school's team page. It was never called the team's
@@ -6140,7 +6140,7 @@ status nor its sources to an older team's page.
 ### 41.5 Weight, the Worker and the gates
 
 - **Server components only** (item 5b adds one client leaf, the team page's Follow button, §41.8); the pages read the loader at build
-  time (`components/club-season/league-view.ts`); none imports a data file. Their first-load JS is the hub's.
+  time (`src/site/features/club-season/league-view.ts`); none imports a data file. Their first-load JS is the hub's.
 - **No new CSS.** Every class the pages use was already in the shared stylesheet, so the other builds' CSS, and
   so their pages, are byte for byte what they were. A bracket's columns stack on a phone and sit two to a row from
   1024px, the festival's placement bracket's layout (§35); a first draft with one row of all columns added three
@@ -6149,7 +6149,7 @@ status nor its sources to an older team's page.
   found 41 links under 24px on one round page).
 - **The Worker** holds no part of the event file: `assert-vinext-prerender.ts --cloudflare` scans the bundle for the
   file's `fetchedAt`, its source and every match and pool label, read by their shape (`LABEL_SHAPE`, which every
-  label of every committed file has: tests/ncva-club-season-data.test.ts), and logs the number it searched for.
+  label of every committed file has: tests/data/ncva-club-season-data.test.ts), and logs the number it searched for.
 - **`assert:prerender`** expects every age group, round and team page (`leagueFamilies`) and checks that a prerendered
   page holds its data (`checkLeaguePages`): the stamp and every standings row on an age group page, the first scored
   match's points on a round page, and for each event of a team page the match count and the first scored match's
@@ -6161,18 +6161,18 @@ status nor its sources to an older team's page.
   rounds, groups, pools) as proper nouns, only those the volleyball rule would hit (none in the 2026 file), and holds
   the league's team names, clubs and slugs on the festival's footing in the elimination-word rule (`EVENT_NAMES`;
   none holds the word today).
-- **Smoke and axe** (`scripts/smoke-server.sh`, `scripts/a11y-axe.mjs`) learned the other builds: the sitemap's named
+- **Smoke and axe** (`scripts/checks/smoke-server.sh`, `scripts/checks/a11y-axe.mjs`) learned the other builds: the sitemap's named
   paths, anchors and club counts come from the build's own data, and the field hockey probes (the regions, la jolla,
-  the festival) run in field hockey's build only. `scripts/lib/club-season-samples.ts` names the league pages both
+  the festival) run in field hockey's build only. `scripts/checks/lib/club-season-samples.ts` names the league pages both
   sample: an age group (the one with the most standings lines over every event, at its own event's address), a
   round of it, a team with players, one with none, one with three rows. Smoke alone also follows each former slug's
   redirect (the committed file has none) and asks for the addresses that must be 404s; axe reads the samples only.
   CI's sport job runs both against the volleyball Worker under `workerd` (its timeout raised from 20 to 30 minutes).
-- **Tests.** tests/ncva-club-season.test.ts (every pure function, on an in-memory file), tests/ncva-club-season-data.test.ts
+- **Tests.** tests/domain/club-season/ncva-club-season.test.ts (every pure function, on an in-memory file), tests/data/ncva-club-season-data.test.ts
   (invariants over every committed file, no counts, and over the archive reshaped to a first snapshot and to a league
-  seeded directly), tests/ui/club-league.test.ts (every page rendered: one h1, no skipped level, the copy rule, the
+  seeded directly), tests/site/features/club-season/club-league.test.ts (every page rendered: one h1, no skipped level, the copy rule, the
   stamp, no player named in metadata, links only to pages made, none in other builds), and
-  tests/ui/club-league-states.test.ts (the pages and the gates over the file reshaped to states a new season passes
+  tests/site/features/club-season/club-league-states.test.ts (the pages and the gates over the file reshaped to states a new season passes
   through: a round's or an event's results held back, two events in one season, colliding names, a stale club slug).
 
 ### 41.6 Measured (2026-12-12)
@@ -6208,7 +6208,7 @@ age groups' pages hold the full lists" (Requirements, `assert:budgets`), and the
   gate's day check uses too. The first version counted any `clubSlug` (`clubSlug !== null`), so a team whose club slug
   had no record (the event file and the clubs file can drift; no team of the committed files is in that state) was
   "local" on the day page with no page to link (the second review of item 5b). A match of a hidden round is on no page; a day whose every match is hidden has no page
-  (`dayIndex`, lib/ncva/club-day.ts). A day listed in `event.dates` with no match gets no page either: the hub names
+  (`dayIndex`, src/domain/club-season/club-day.ts). A day listed in `event.dates` with no match gets no page either: the hub names
   it, as text with no link (the archived file lists Feb 28 and Mar 1 with no match). The 2026 file has 20 days with
   matches; the local matches are 178 of 212 on the first (Jan 10), 535 of 593 on the busiest (May 9), 427 of 476 on the
   last (May 10) and 522 of 594 on the day with most matches in all (Feb 7), so the page cannot hold the whole day, and
@@ -6216,12 +6216,12 @@ age groups' pages hold the full lists" (Requirements, `assert:budgets`), and the
 - **Which day.** A match's day is the Pacific date of its start instant, never the UTC date: a match at 11:59 PM PST on
   Mar 13 is Mar 13, one at 12:00 AM PST is Mar 14, and Mar 14, 2027 is 23 hours long. Within a day, matches are in the
   order of the instant (`byInstant`: start, then court, then the label in reading order, so match 2 comes before match
-  10), so the fall-back hour's two 1:30 AMs are in the order played. tests/ncva-club-day.test.ts holds both changes.
+  10), so the fall-back hour's two 1:30 AMs are in the order played. tests/domain/club-season/ncva-club-day.test.ts holds both changes.
 - **Grouping.** Age group (the file's order), then site (alphabetical by name), then time. The court is a column of
   the match row. Each age group heading says how many of the day's matches it holds and links the age group's page.
 - **Two events on one day.** One page per season and day, one section per event (its title, "535 of 593 matches", the
   note and the age groups under it). The stamp is the oldest `fetchedAt` among the events, so no score is older than
-  the stamp says. The page is built from `dayViewOf(entries, season, day)`, which tests/ui/club-hub.test.ts gives two
+  the stamp says. The page is built from `dayViewOf(entries, season, day)`, which tests/site/features/club-season/club-hub.test.ts gives two
   in-memory events; the archived season has one, so no committed page shows it.
 - **Says what it lists.** Each event's section carries: "This page lists the matches of the local clubs’ teams, the
   teams that have a page on this site; the other N matches of the day are not listed here. Every match of an age group
@@ -6233,8 +6233,8 @@ age groups' pages hold the full lists" (Requirements, `assert:budgets`), and the
   age group with a public match on a day has a local one too, so no page changed). N counts the matches of rounds with public
   results only, and nothing is said of the others: no sentence, number or mark says that a hidden round plays that day
   (the review of item 5b found the first version's "Not shown: N matches of rounds whose results the NCVA has not made
-  public" gave away a hidden round's schedule; it is gone, and tests/ui/club-hub.test.ts holds a day with a hidden
-  round to the page without it). tests/ncva-club-day-data.test.ts recounts N for every day of the committed file from
+  public" gave away a hidden round's schedule; it is gone, and tests/site/features/club-season/club-hub.test.ts holds a day with a hidden
+  round to the page without it). tests/data/ncva-club-day-data.test.ts recounts N for every day of the committed file from
   the JSON alone.
 - **Links.** A team name goes to its season page, a match's "Qualifier Round 1 · Pool 3 · match 2" to its pool or
   bracket on the round page, the age group heading to its page; previous and next day join the season's days. The
@@ -6282,7 +6282,7 @@ count."
   mark each other. The script is 504 B in the page (487 B of script; 491 B before the season went into the entry) and
   ships on every volleyball page; with storage blocked
   the page is unmarked. It takes the place of the festival's script in the head (a build with both would lose one, so
-  `app/layout.tsx` throws at build time for such a build, and tests/ui/club-follow.test.ts holds that no sport has
+  `app/layout.tsx` throws at build time for such a build, and tests/site/features/club-season/club-follow.test.ts holds that no sport has
   both).
 - **No layout shift, no hydration mismatch, a no-JS state.** The cards of a day page's "Teams you follow" and of the
   followed teams' page are in the HTML for every reader, `hidden`; a rule shows a followed team's. A day page's rows
@@ -6301,7 +6301,7 @@ count."
   follow this one, unfollow another from its page; Your teams lists them.", with "Your teams" a link to the followed
   teams' page, which also drops the entries of teams the build no longer has (the first version's sentence pointed
   nowhere, and pruning happens only there). A refused write is said in a `role="status"` line beside the control. Its
-  markup is `FollowTeamView` (no hook), so tests/ui/club-follow.test.ts renders every state. A build with no club
+  markup is `FollowTeamView` (no hook), so tests/site/features/club-season/club-follow.test.ts renders every state. A build with no club
   league has no chunk: the import sits in a branch the compiler folds on `process.env.SCVAL_SPORT`.
 - **A followed former slug still finds the team.** Every rule is over `aliasesOf(season, team)` (the entries of its
   slug, then of its `formerSlugs`, all in its season), taken from the team's record in every event of the season, since
@@ -6309,7 +6309,7 @@ count."
   played that day until the pull request's review of item 5b). The generated CSS has a selector per alias, `isFollowing` finds
   the team under any, following it again writes the current entry in place of the former one, and unfollowing removes
   all of them. The 2026 file has no
-  former slug; tests/ui/club-follow.test.ts and club-hub.test.ts use one.
+  former slug; tests/site/features/club-season/club-follow.test.ts and club-hub.test.ts use one.
 - **The followed teams' page** (`/club-season/your-teams`, the reviewer's decision after item 5b's first version put
   the 422 cards on the hub, §41.9). One address, not one a season, because a browser keeps one list of entries across
   seasons: a reader has one page to open, with each card naming its season when the build has several. It carries a
@@ -6324,7 +6324,7 @@ count."
   off the cards, so it needs no `:has()` and no sibling order: every entry of those selectors has a card on the page.
   Before it, such a list hid the empty state and revealed no card, so the page showed a heading and nothing else until
   `PruneFollows` ran, and for good when the browser refused the write. `noindex` in its metadata
-  (robots `index: false, follow: false`), no sitemap entry (scripts/assert-vinext-prerender.ts exempts it from "every
+  (robots `index: false, follow: false`), no sitemap entry (scripts/checks/assert-vinext-prerender.ts exempts it from "every
   prerendered page is listed" and fails if the sitemap lists it), `generateStaticParams` none and no params, so
   `dynamicParams` has nothing to say; it is a fixed page of the volleyball build, in the prerender expectations, the
   smoke samples (which check the `noindex` and the missing sitemap entry), the axe samples (with a followed team) and
@@ -6349,7 +6349,7 @@ count."
   A very old cached copy of the page, open beside a newer build's list, would drop a team the old copy has no card for.
 - **Scope.** A follow is of one team in one season. A new season's team is another record, and its entry another
   season's even where its code is the same, so last season's entry finds last season's team only: its card on the
-  followed teams' page, never this season's card, marks or "Following" (tests/ui/club-hub.test.ts holds it over two
+  followed teams' page, never this season's card, marks or "Following" (tests/site/features/club-season/club-hub.test.ts holds it over two
   in-memory seasons whose teams share their codes).
 - **What the plan does not fix.** It fixes the entry (the slug; the season beside it is the second review's) and the
   count; the control's place (the team page
@@ -6374,7 +6374,7 @@ The plan: "the league's standings, its next day of play and last season's final 
   time-relative sentence therefore says "when the scores were read" or names a date: "When the scores were read, the
   league was between days of play", "Next day of play when read", "Most recent day of play when read"; a league's "First
   day of play" and "Last day of play" are true whenever read. No sentence says "now", "yet", "ahead" or "today"
-  (tests/ui/club-hub.test.ts runs every state's words against that list).
+  (tests/site/features/club-season/club-hub.test.ts runs every state's words against that list).
 - **States** are measured against the day the file was read (the Pacific date of `fetchedAt`), never the build's
   clock, so a rebuild moves no league (`leagueState`). No result shown (with its reason: the event's flag is off, "the
   NCVA had not made this league's results public"; the flag is on and every round withheld, "no round's results were
@@ -6398,7 +6398,7 @@ The plan: "the league's standings, its next day of play and last season's final 
   read", not "First day of play" (a withheld round may have played earlier). The first version told the state only when
   some day held withheld matches alone: a withheld round's match on a day that also had a shown one left the league
   "finished" with "Final standings" (and its age groups' standings withheld), and the words differed with the layout
-  (the second review of item 5b). tests/ui/club-hub.test.ts builds one league with the withheld match on a shown day,
+  (the second review of item 5b). tests/site/features/club-season/club-hub.test.ts builds one league with the withheld match on a shown day,
   on a day of its own before and after, and with none, and holds the four blocks and their day pages equal at three
   reads. No state carries a
   "Live" mark. A day listed by the source with no match (Feb 28 and Mar 1 in the archive) is never linked and is named
@@ -6432,15 +6432,15 @@ The plan: "the league's standings, its next day of play and last season's final 
   and a day only of a shown match, so a hidden round, an event with its flag off or a team with no match gives no day.
   A card is about 450 B. A card is made only for a team whose `teamPath` is not null (a `clubSlug` with no record in the
   clubs file has no team page; the first version made a card with no link for it).
-- **Tests.** tests/ncva-club-day.test.ts (every pure function, both DST changes, all states), tests/ncva-club-day-data.test.ts
-  (invariants of every committed file, and the day pages' counts and age group links recounted from the JSON), tests/ui/club-hub.test.ts
+- **Tests.** tests/domain/club-season/ncva-club-day.test.ts (every pure function, both DST changes, all states), tests/data/ncva-club-day-data.test.ts
+  (invariants of every committed file, and the day pages' counts and age group links recounted from the JSON), tests/site/features/club-season/club-hub.test.ts
   (blocks per state and their words, two events on one day, a followed former slug, the hub block without cards and its
   stylesheet, a withheld round in four layouts, two seasons whose teams share a code, a club slug with no record, a day with no local match, a former slug of
   another event on a day page, two files read on different days on the followed teams' page, the /about sentence, the
-  sitemap), tests/ui/club-withheld.test.ts (a copy of the committed file with results withheld: no day, standing, place
-  or "finished"), tests/ui/club-follow.test.ts (the head script run in `node:vm`, the list rules, the pruning and its
+  sitemap), tests/site/features/club-season/club-withheld.test.ts (a copy of the committed file with results withheld: no day, standing, place
+  or "finished"), tests/site/features/club-season/club-follow.test.ts (the head script run in `node:vm`, the list rules, the pruning and its
   gating, a follow stored in another tab before the pruning writes, the CSS, the Follow control's every state rendered)
-  and tests/ui/club-league.test.ts, which renders every page, the followed teams' page and each day page, like the others
+  and tests/site/features/club-season/club-league.test.ts, which renders every page, the followed teams' page and each day page, like the others
   (one h1, no skipped level, the copy rule, the stamp, no "Live").
 
 ### 41.10 Measured, item 5b (2026-12-12)
@@ -6495,7 +6495,7 @@ first round's pools, which were filled in a zig-zag of seeds (Pool 1 holds seeds
 and so on). Its "place 2" in the 18s was Lakas 18 Power, 24th in all three rounds, and the winner of the final brackets,
 UVA 18 Matt, was its 13th. Printed as given, that order read as a ranking and was none.
 
-- **The rule** (`orderStandings`, lib/ncva/club-season.ts). Where any line carries a league point (a non-zero total
+- **The rule** (`orderStandings`, src/domain/club-season/club-season.ts). Where any line carries a league point (a non-zero total
   or a round's score, the test the Score column already used), the lines keep the NCVA's order and places. Where none
   does, the lines are ordered by each team's finish in the last round it has one in. An age group's finishes are on one
   scale: the 18 Championship's Round 3 places its four Championship brackets 1 to 36 and its Challenger brackets 37 to
@@ -6513,7 +6513,7 @@ UVA 18 Matt, was its 13th. Printed as given, that order read as a ranking and wa
   says the same, and the team page's line reads "Place 1 of 55, by finish in the last round played".
 - **The 2026 result.** 18 Championship: UVA 18 Matt, Academy West 18 National, Vision 18 Blue. 17 Championship:
   Vision 17 Gold, Absolute 17 Black, VVA 17-Wiechmann. In both, the places run 1 to the last with no gap or tie
-  (tests/ncva-club-season-data.test.ts).
+  (tests/data/ncva-club-season-data.test.ts).
 
 ## 42. Launch: the NCVA league's refresh and the club season's scope text (2026-12-12)
 
@@ -6526,14 +6526,14 @@ operator's page.
 
 ### 42.1 A registered event with no file
 
-- `lib/ncva/events.ts` holds `power-league` `current` (event 2585, `NCVA_SLOT_AGES.current`: 14s to 18s) beside the
+- `src/domain/club-season/ncva-events.ts` holds `power-league` `current` (event 2585, `NCVA_SLOT_AGES.current`: 14s to 18s) beside the
   archive entry (2136). Its file, `ncva-power-league-2026-27.json`, is named by `seasonFileNames` as every event file is,
   and is **not committed**: a file written before the results are public would be empty or, worse, hold results the NCVA
   has not published.
 - **A current entry may have no file; an archive one may not** (`ncvaFileMayBeAbsent`). The loader skips a missing
   current file, so the hub, the league pages, the sitemap and the join show the archive alone, exactly as before the
   entry; a missing archive file, or a missing `data/volleyball/`, still throws at build time. The tests that walk the
-  registry (`tests/ncva-file.test.ts`, `tests/season-names.test.ts`) allow the one and still fail the other.
+  registry (`tests/data/ncva-file.test.ts`, `tests/architecture/season-names.test.ts`) allow the one and still fail the other.
 - **The fetch reads the current entries by default** (no `--event`), never an archive one: the finished league does
   not change, and re-reading its 286 pages twice a day would cost TM2Sign requests and the run five minutes for nothing.
   `--event power-league --season archive` still reads it by hand; `--rejoin` with no `--event` re-joins every file.
@@ -6552,7 +6552,7 @@ operator's page.
   started up to 4 h 40 min late; its 13:20 run and every one after read nothing until a person turns the registry and the
   date over for the next league, and each says so: a `::warning` ("NCVA league window passed") and a paragraph in the
   run's summary, so a forgotten turnover is seen (corrected after review). A malformed clock fails the job rather than
-  reading. `tests/workflows.test.ts` runs the step for every firing
+  reading. `tests/operations/workflows.test.ts` runs the step for every firing
   from Dec 12, 2026 to Jun 1, 2028, and takes the last day from event 2585's captured `event_dates`.
 - **The default branch only.** The `window` job's condition is `github.event_name == 'schedule' || github.ref_name ==
   github.event.repository.default_branch`: a schedule fires only on the default branch, and a manual run (no inputs) on
@@ -6570,7 +6570,7 @@ operator's page.
 
 ### 42.3 What a run commits, and who hears of it
 
-- **One decision script**, `scripts/ncva-refresh.sh`, from the fetch's `--status` file (ids, outcomes and counts;
+- **One decision script**, `scripts/refresh/ncva-refresh.sh`, from the fetch's `--status` file (ids, outcomes and counts;
   JSON), its exit code and `git status`, never from its log, which holds the source's names: `failed`, `refused`,
   `private`, `no-age-groups`, `unchanged`, `written`, `flag-off`, `withdrawn` or `held`. Each event file is decided from
   the status; the exit code must be the one the status calls for (1 with a refusal, else 3 with a flag turned off, else
@@ -6587,7 +6587,7 @@ operator's page.
   the file says when its facts last changed. Every page that words something relative to the file's time ("as of", a
   round "in progress", a day "today") must stay true for as long as no fact changes: it may say what was so at that time,
   never what a reader should take to be so now.
-- **The gate** (`scripts/ncva-gate.sh`) is the whole suite (`pnpm test`) and then the volleyball Worker with ci's four
+- **The gate** (`scripts/refresh/ncva-gate.sh`) is the whole suite (`pnpm test`) and then the volleyball Worker with ci's four
   checks, under ci's commands and env (`SCVAL_SPORT=volleyball`: `pnpm build:cloudflare`, `assert:vinext --cloudflare`,
   `assert:budgets --vinext`, `assert:copy --vinext`, `assert:text-runs --vinext`), on exactly the tree to be committed,
   and nothing more: it does not run the typecheck, the lint, smoke or axe, so it is not all that ci would have caught (the gate's build was `next build` until 2026-12-14). A failure or a timeout holds the file. After a rebase that moved the base, the push runs the same gate
@@ -6601,7 +6601,7 @@ operator's page.
   (docs/MULTI-SPORT.md item 8, for the owner to confirm).
 - **What the NCVA withdraws leaves the site on the next build, and only the withdrawal skips the gate** (narrowed in the
   second review). An event file `written` with a flag turned off is a withdrawal; the fetch also writes its withdrawal
-  alone (`withdrawalOnly` in `scripts/lib/ncva-event.ts`: the committed file with only the flags that turned off turned
+  alone (`withdrawalOnly` in `src/ingest/ncva/ncva-event.ts`: the committed file with only the flags that turned off turned
   off and `withholdResults`, the one rule that shapes every file under its flags, applied; a flag turned on stays off
   there, and the time stays the committed file's). A whole read the gate passes is committed (`flag-off`). Otherwise
   every other event file is put back, the withdrawal alone is gated and reported, and it is committed whatever that
@@ -6614,14 +6614,14 @@ operator's page.
   flag is a strict boolean in the source's schema, so a failed, empty, cut, 5xx or unparsable answer fails the read and
   is never a withdrawal. The data tests run
   over the archive reshaped to its event flag off, to one round hidden and to an early file with its event flag off
-  (`tests/ncva-club-season-data.test.ts`), so a page assertion that fails on such a file fails in ci first.
+  (`tests/data/ncva-club-season-data.test.ts`), so a page assertion that fails on such a file fails in ci first.
 - **The retried push** is festival's: pull with rebase, three tries, a failed rebase undone, a wait between tries, never
-  a force; `scripts/ncva-push.sh`. A rebase that dropped the commit because the branch already held it counts as
+  a force; `scripts/refresh/ncva-push.sh`. A rebase that dropped the commit because the branch already held it counts as
   pushed. A rebase that conflicts (a person committed the event file during the run) is not retried: nothing is pushed,
   the branch's file stands and the next run reads again on top of it (`conflict`).
 - **Green with an issue, red only when nobody would otherwise hear.** A failed or refused fetch, a held file, a flag
   turned off in this run, a flag on with no age group and a push held or conflicted all end the run green and open (or
-  edit, or reopen) the one issue, "NCVA league refresh" (`scripts/ncva-refresh-issue.sh`). A round that was never public
+  edit, or reopen) the one issue, "NCVA league refresh" (`scripts/refresh/ncva-refresh-issue.sh`). A round that was never public
   opens nothing; the summary lists it. Only an issue the workflow's own identity opened is written (`gh` gives the bot's
   login as `app/github-actions`; `github-actions` and `github-actions[bot]` are taken too), and every `gh` call names the
   repository (`GH_REPO`). The issue's kind is the last marker in its body (`<!--` in the fenced reason is broken first):
@@ -6634,12 +6634,12 @@ operator's page.
   went out past any of them that failed, unless a re-gate after the rebase passed on the tree pushed. The run ends red when the decision step did not finish, the
   commit failed, the push failed three times, or the issue could not be written.
 - **Untrusted text.** The fetch log and the reason go to the summary and the issue only through
-  `scripts/fenced-block.sh`; every log printed to the run's log (the fetch's, the suite's, the build's) is between
+  `scripts/refresh/fenced-block.sh`; every log printed to the run's log (the fetch's, the suite's, the build's) is between
   `::stop-commands::<token>` and `::<token>::`, a token read from `/dev/urandom` each time, so no line of the source can
   act as a workflow command; the fetch strips control characters and line breaks from every name it logs and prints no
-  workflow command. The run's one annotation is a `::warning` that `scripts/ncva-refresh.sh` prints after the fetch's
+  workflow command. The run's one annotation is a `::warning` that `scripts/refresh/ncva-refresh.sh` prints after the fetch's
   stopped log, built from the status: event ids and counts, each checked as digits (an annotation printed inside the
-  stopped log would never be processed). `runCli`'s `FAILED: <message>` line (`scripts/cli.ts`) carries the source's text
+  stopped log would never be processed). `runCli`'s `FAILED: <message>` line (`scripts/lib/cli.ts`) carries the source's text
   unsanitized and is safe only because the log is printed inside the stop-commands block and fenced in the issue. The
   commit message is the Pacific day (five hours before the instant the `window` job judged, never the commit step's own
   clock, so the night read is dated the league day it follows after daylight time starts, however long the gate took), "a fact of the file changed" and the counts ("data: refresh NCVA <day> · a fact of the file changed · power-league 2026-27: <scored> of <matches> matches
@@ -6650,7 +6650,7 @@ operator's page.
 
 The plan: "The NCVA, USA Volleyball and TM2Sign join the 'Unofficial, not affiliated' text; the scope note
 (`SITE_SCOPE_NOTE`), the site description and /about say the site also follows the club season." On the volleyball
-build (`HAS_CLUB_LEAGUE`), from `components/layout/site.ts`:
+build (`HAS_CLUB_LEAGUE`), from `src/site/metadata/site.ts`:
 
 | Where | Volleyball build |
 |---|---|
@@ -6663,7 +6663,7 @@ build (`HAS_CLUB_LEAGUE`), from `components/layout/site.ts`:
 - The bodies are one list (`CLUB_SEASON_BODIES`), empty on every other build. `DisclaimerProse` and
   `NotAffiliatedSection` render their old JSX unchanged when the list is empty and a club variant when it is not, so
   every other build's markup is byte for byte what it was (a rewritten JSX shifts React's text-node markers even where
-  the words agree); `tests/ui/club-scope-text.test.ts` pins every other build's five texts, as strings and as
+  the words agree); `tests/site/features/about/club-scope-text.test.ts` pins every other build's five texts, as strings and as
   `renderToString` markup, against `tests/fixtures/club-scope-text-before.json` (taken before this item), and the volleyball
   wording.
 - Every volleyball text holds whatever the month: the description promises no cadence ("Built from", not "Rebuilt twice
@@ -6695,7 +6695,7 @@ league's rosters, which was "never rendered", is now read by the build.
 - **Every player the NCVA's league roster of the team names**, by the two names the roster gives, as it spells them
   (spaces collapsed; no recasing: the names are the source's, as a team's name is, §17.7), with her jersey number on
   that roster (since the same day's second decision, §43.5), and nothing else: no link, no school, no grade, no class,
-  no position. The kept copy holds none of those for a player (`tests/league-rosters.test.ts` holds it to the two
+  no position. The kept copy holds none of those for a player (`tests/store/clubs/league-rosters.test.ts` holds it to the two
   names and the number).
 - **A player whose high school is known** is shown as the page always showed her: by her high school roster's
   spelling, with the school (its face and name, linking her row on the school's team page), JV, the grade and her
@@ -6735,18 +6735,18 @@ league's rosters, which was "never rendered", is now read by the build.
 ### 43.2 Where the roster comes from
 
 - **The kept copy**, `data/volleyball/club-rosters.json` (`pnpm fetch-club-rosters:volleyball`, DATA-SOURCES §1.17),
-  read by one module, `lib/players/league-rosters.ts`, at build time with `node:fs`, never imported, exactly as the
-  event files are (§41.5, `lib/ncva/ncva.ts`): the 1.8 MB file is in no bundle and no Worker, and the reader gives
+  read by one module, `src/store/clubs/league-rosters.ts`, at build time with `node:fs`, never imported, exactly as the
+  event files are (§41.5, `src/store/club-season/ncva.ts`): the 1.8 MB file is in no bundle and no Worker, and the reader gives
   nothing outside the volleyball build or on the Worker. It parses only what the page prints or needs to find a
   roster: a team's league and address, its players' two names and number, the rows of the same roster, and the day a carried
-  roster was last listed. No other module of a build names the file (`tests/moved-club-ties.test.ts`, "the kept
+  roster was last listed. No other module of a build names the file (`tests/scripts/moved-club-ties.test.ts`, "the kept
   roster copy reaches a build through one reader only").
 - **The key** is the tie join's: a kept team is a team row of the event's feed (the row id in its roster's address),
   and a team of an event file keeps every row id it is entered under, so any of its rows finds its roster, in the
   club season the copy's league is for (`leagues[].clubSeason`). A team in two events of a season has the union.
 - **What the fetch keeps for the pages** (changed with this decision). It kept only the age groups that can hold a
   player in high school this season; it now also keeps any age group the league's event file keeps
-  (`lib/ncva/events.ts` `ages`, by the event's id): the 2026 league's 18s, 53 teams, 52 listing players, 618
+  (`src/domain/club-season/ncva-events.ts` `ages`, by the event's id): the 2026 league's 18s, 53 teams, 52 listing players, 618
   players. They were kept with no class (`classYears: []`), never compared; later the same day (owner's decision)
   they took the classes of 2027 and 2028, the players who played up on them, since their own classes have
   graduated (README, "Club rosters in the other sports"). And the row that
@@ -6776,14 +6776,14 @@ league's rosters, which was "never rendered", is now read by the build.
 - The copy is refreshed by the weekly roster check (`update-club-rosters-volleyball.yml`, mid December to February),
   whose commit now changes the team pages' rosters; a push to `main` that changes `data/volleyball/` already builds
   the volleyball Worker (the build watch paths). That workflow's gate is the whole suite, not the build: the suite
-  renders every team page with its roster from the committed files (`tests/ui/club-team-roster.test.ts`,
-  `tests/ui/club-league.test.ts`, which also runs the volleyball copy rule over each page), and the build's own
+  renders every team page with its roster from the committed files (`tests/site/features/club-season/club-team-roster.test.ts`,
+  `tests/site/features/club-season/club-league.test.ts`, which also runs the volleyball copy rule over each page), and the build's own
   checks (budgets, `assert:copy`, `assert:text-runs`) run on the next pull request or push that starts ci. Not
   added: the build as a gate of the weekly commit (the NCVA refresh has one, §42.3).
-- `tests/league-rosters.test.ts` holds the reader; `tests/ui/club-team-roster.test.ts` every team page's roster
+- `tests/store/clubs/league-rosters.test.ts` holds the reader; `tests/site/features/club-season/club-team-roster.test.ts` every team page's roster
   (each roster player once, a tracked player in her row's place, a number and a name alone for any other, the count, the stamp
   and the empty states, the club page's lists unchanged) and the merge on rosters built in memory;
-  `tests/fetch-club-rosters-ncva.test.ts` the fetch's new rows.
+  `tests/scripts/fetch-club-rosters-ncva.test.ts` the fetch's new rows.
 - The team page grows by its roster: a dozen short list items. Its weight line and the gates' samples are unchanged.
 
 ### 43.5 Jersey numbers, and a tracked player's high school position (2026-12-13, the second decision)
@@ -6816,9 +6816,9 @@ jersey number too."
 - **Not done.** A club position for every player. The sources that have one are each club's own roster page and
   SportsRecruits team pages: one source a club, uneven, and joined to a league roster by name alone for some 4,500
   players on no tracked roster. Not looked into further.
-- **Tests.** `tests/tm2sign.test.ts` (the roster read), `tests/fetch-club-rosters-ncva.test.ts` (a kept player is
-  two names and a number, by the roster's own), `tests/league-rosters.test.ts` (the reader, and the committed copy's
-  player keys), `tests/ui/club-team-roster.test.ts` (each page's numbers are its roster's, a tracked player's her
+- **Tests.** `tests/ingest/sources/tm2sign.test.ts` (the roster read), `tests/scripts/fetch-club-rosters-ncva.test.ts` (a kept player is
+  two names and a number, by the roster's own), `tests/store/clubs/league-rosters.test.ts` (the reader, and the committed copy's
+  player keys), `tests/site/features/club-season/club-team-roster.test.ts` (each page's numbers are its roster's, a tracked player's her
   row's; her school position among her facts; the merge in memory).
 
 ### 43.6 Jersey order, no evidence on the roster, recruiting pages and commitments (2026-12-13, the third decision)
@@ -6851,7 +6851,7 @@ to see recruiting pages and commits."
     league players: Academy, City Beach, Lakas, Marin and SF Elite (464 players listed). The other clubs publish no
     list there. Fusion has one but no team on the kept league rosters; SF Elite's second list names none of its
     league players; three lists are same-named clubs in other states.
-  - *The rule* (`lib/players/club-recruiting.ts`): the list is the team's club's; it names the player exactly as the
+  - *The rule* (`src/store/clubs/club-recruiting.ts`): the list is the team's club's; it names the player exactly as the
     league roster does (case, accents and punctuation aside); it has no other player of that name; and her class is
     one the team's age group admits (no older than its oldest age allows, at most two classes younger than its
     youngest: playing up, never down). A tracked player's row is never looked up there.
@@ -6867,15 +6867,15 @@ to see recruiting pages and commits."
     college's name as the profile writes it, plain text: a player of no tracked roster has no row on /commits.
 - **The note** above the list says what a recruiting page and a commitment are when any row shows one ("A recruiting
   page is the player’s own public profile, and a commitment is one a public page reports.").
-- **Tests.** `tests/ui/club-team-roster.test.ts` (every page: jersey order; no status and no "Sources:"; a tracked
+- **Tests.** `tests/site/features/club-season/club-team-roster.test.ts` (every page: jersey order; no status and no "Sources:"; a tracked
   row's pages and commitment are her school roster's; any other row's are the rule's and nothing else; the merge in
-  memory), `tests/club-recruiting.test.ts` (the rule, the contract, the committed file held to what a read would
-  keep today, the one reader), `tests/sportsrecruits-club.test.ts` (the list, the profile line, the selection).
+  memory), `tests/store/clubs/club-recruiting.test.ts` (the rule, the contract, the committed file held to what a read would
+  keep today, the one reader), `tests/ingest/sources/sportsrecruits-club.test.ts` (the list, the profile line, the selection).
 
 ### 43.7 Names typed in capitals or with none (2026-12-13)
 
 The owner: "I also see a number of players' names with all caps or all lower case. Use the same rules we use for
-normalizing names on club players' names." The rule is `lib/sources/person-name.ts` (`recaseNameParts`, by which a
+normalizing names on club players' names." The rule is `src/domain/names/confirmed-spellings.ts` (`recaseNameParts`, by which a
 MaxPreps roster's names are read): the roster read (`normalizeRoster`) now applies it, so the kept copy holds the
 recased names, and the copy was rewritten by the same function without a new read (235 of 8,490 players: "MURIEL
 HARRIS" is "Muriel Harris", "hannah wu" is "Hannah Wu", "Adalynn Mckinney" is "Adalynn McKinney"). A compare reads
@@ -6916,11 +6916,11 @@ owner's word. Those 18s team pages show a school for each of them. With those ti
 
 "For the club tournaments, get last year's results, rosters, etc., and make them easy to navigate", including the
 small Northern California events (UC Davis 11v11 and the like), not only the ones with pages of their own. Field
-hockey only (`lib/sports/current.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SOURCES §1.16c has every source.
+hockey only (`src/catalog/sports/current.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SOURCES §1.16c has every source.
 
 ### 44.1 What "last year's results" holds
 
-- **One file per finished edition**, `data/field-hockey/past-results/<id>.json` (`lib/past-results/schema.ts`):
+- **One file per finished edition**, `data/field-hockey/past-results/<id>.json` (`src/domain/tournaments/past-results-schema.ts`):
   divisions, each with its teams, the source's pool tables in its order, every game (number, day, time, field, stage,
   sides, score, winner) and the final places a source states. Nothing is computed that the source does not print: a
   table is the organizer's, a place is the organizer's (or one a report states), and a division with only a champion
@@ -6970,8 +6970,8 @@ hockey only (`lib/sports/current.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SO
 
 The edition files are read with node:fs while the pages prerender and never imported (as the NCVA files, §41), so
 the Worker carries none of their 3 MB; on the Worker the loader gives nothing and every page is served prerendered.
-`tests/past-results-file.test.ts` fails on an import of one. TourneyMachine editions are captured by
-`pnpm fetch-past-results` (`scripts/lib/past-results-editions.ts` lists them, with sources, club ties, placements a
+`tests/data/past-results-file.test.ts` fails on an import of one. TourneyMachine editions are captured by
+`pnpm fetch-past-results` (`src/ingest/tournament-captures/past-results-editions.ts` lists them, with sources, club ties, placements a
 report gives and the non-competition divisions it skips); the hand-read editions were written from the organizers'
 pages, as DATA-SOURCES §1.16c says.
 
@@ -7000,10 +7000,10 @@ players on the tracked rosters are named" (as §43 did for volleyball's NCVA tea
 
 ### 45.2 The data
 
-`lib/past-results/schema.ts`: a division gains `age` (`PAST_AGES`) and `rosters` (`[{ team, url, players: [{ name,
+`src/domain/tournaments/past-results-schema.ts`: a division gains `age` (`PAST_AGES`) and `rosters` (`[{ team, url, players: [{ name,
 number }] }]`, strict); the file check refuses a roster in a division whose age is not in `ROSTER_AGES`, or with no age
 given, or naming a team twice. Each roster links the page it is printed on (an Altius team page, Roseville's page, the
-league's sheet, the report). `tests/past-results-file.test.ts` checks that no player key appears outside a roster and
+league's sheet, the report). `tests/data/past-results-file.test.ts` checks that no player key appears outside a roster and
 that a U12 roster or an extra field is refused.
 
 What was found and added (722 players):
@@ -7042,7 +7042,7 @@ time is still about the read (§41.9). The other builds' pages are unchanged: ev
   search field over every team with a page (422 on the 2025-26 file) by team name, club and age group ("Vision 15").
   Every word of the query has to begin a word of the name or the facts line, so "15" is the 15s and not a team
   numbered 115; accents and punctuation are read as typed without them (`matchTeams`, pure,
-  tests/ui/club-friendly.test.ts). At most 20 results are drawn; a wider match says how many there are and asks for
+  tests/site/features/club-season/club-friendly.test.ts). At most 20 results are drawn; a wider match says how many there are and asks for
   the club or the age.
 - **It adds no data to any page.** The page already ships a hidden card per team (§41.8); the finder reads the cards
   from the page at the first keystroke (the name, the address, the facts line, now marked `data-club-facts`, and the
@@ -7102,7 +7102,7 @@ from 10,925. The other builds' lists are as they were.
 ### 46.6 Not built
 
 - **A "Club" tab on the phone bar.** Six words do not fit a 320 px phone at the label's large-text cap
-  (tests/ui/tab-labels.test.ts), so a club tab would have to replace a high school tab; that is the owner's to
+  (tests/site/shell/tab-labels.test.ts), so a club tab would have to replace a high school tab; that is the owner's to
   decide. The club season stays the More sheet's first row and the wordmark's target (§40.4).
 - **A followed team's card on the hub.** The cards for 422 teams were moved off the hub for weight (§41.9); the hub
   links "Your teams" and the finder instead.
@@ -7130,14 +7130,14 @@ and replaces README's "Players on club rosters alone are not people here" for vo
   (a 15s player of 2025-26 on the club's 16s of 2026-27), unless one season lists the name on two teams, or two rows'
   age groups admit no class in common: then each team's row is a person of its own (her identifier names the roster).
   Rows of two clubs are joined only by hand (`alsoOn` in `data/volleyball/club-people.json`, from a page naming both).
-- **The record** is the registry's (`lib/players/registry-schema.ts`): a level `club` (`PLAYER_LEVELS`), a stint a
+- **The record** is the registry's (`src/ingest/player-registry/registry-schema.ts`): a level `club` (`PLAYER_LEVELS`), a stint a
   club season on a club (its `team` is the club's slug, its season the registry's "25-26"), observations of the new
   source `club-roster` (the roster's address, the name as it gives it, the jersey number), an identifier of kind
   `club-roster` (sport, club, name key, and the roster when the name was split), and a class year only where her own
   pages give one (a league roster gives none). `counts.clubOnly` counts them.
-- **Built after the school registry and appended to it** (`lib/players/club-people.ts`,
-  `lib/players/registry-file.ts` `buildSettledRegistry`): the school resolver never reads a club stint or a club
-  identifier (`withoutClubPeople` in `lib/players/registry-build.ts` strips them from the previous file), so nothing
+- **Built after the school registry and appended to it** (`src/ingest/player-registry/club-people.ts`,
+  `src/ingest/player-registry/registry-file.ts` `buildSettledRegistry`): the school resolver never reads a club stint or a club
+  identifier (`withoutClubPeople` in `src/ingest/player-registry/registry-build.ts` strips them from the previous file), so nothing
   about the school players changed. Ids are kept from build to build by identifier, minted as the resolver mints them
   otherwise (never a school player's), and a club person whose every row a new club tie cites hands her id to that
   school player as a former id (her pages follow her). One no roster lists any more keeps her record, its stints
@@ -7152,9 +7152,9 @@ and replaces README's "Players on club rosters alone are not people here" for vo
 - **Her recruiting pages**: `data/player-accounts.json`, as a school player's, with `linkedBy` naming the round
   `{ build: 'volleyball', list: 'club' }`. A new platform, **Prep Dig** (`prepdig`, the volleyball site of PrepSoccer's
   and Prep Hoops' network), linked only where the page reads "Player Claimed: This player is currently claimed", at
-  the site's own player address, as a volleyball page (`lib/players/rosters-schema.ts`, `accounts-schema.ts`). Its
+  the site's own player address, as a volleyball page (`src/domain/players/rosters-schema.ts`, `accounts-schema.ts`). Its
   label is "Prep Dig profile".
-- **What her pages say of her**: `data/volleyball/club-people.json` (`lib/players/club-people-schema.ts`): her high
+- **What her pages say of her**: `data/volleyball/club-people.json` (`src/ingest/player-registry/club-people-schema.ts`): her high
   school as her pages name it (name, city, state, and `team` when it is a school of the volleyball build), the college
   her page says she has committed to, the rows of another club that are hers (`alsoOn`), each with the pages it rests
   on, what each states (school, class, club), a confidence and a basis. Research, kept keyed by the build. A middle
@@ -7163,9 +7163,9 @@ and replaces README's "Players on club rosters alone are not people here" for vo
   aside in the file's `toMove`, with a warning, for a person to move what it holds (a commitment to
   `data/commitments.json`, the sources to the tie's in `clubs.json`) and delete: research is never dropped on its own,
   and the build never fails on it, which would hold back a refresh's rosters (the owner's rule of 2026-12-01 and
-  2026-12-14 that refreshes are never blocked; `scripts/refresh-player-registry.sh` commits the file with them).
+  2026-12-14 that refreshes are never blocked; `scripts/refresh/refresh-player-registry.sh` commits the file with them).
 - **What the pages read**: `data/volleyball/club-player-index.json`, written by `pnpm build-players`
-  (`lib/players/club-player-index-build.ts`), read at build time by `lib/players/club-player-index.ts` (never imported,
+  (`src/ingest/player-registry/club-player-index-build.ts`), read at build time by `src/store/clubs/club-player-index.ts` (never imported,
   nothing of it on the Worker): a roster's address and a name key → the person; per person with something to show,
   her school as a tuple, her commitment, her class as her pages give it and her pages. The roster's "High school:"
   line ends with her class ("Class of 2028") where her pages give one: no school roster of this site lists her to
@@ -7213,10 +7213,10 @@ and replaces README's "Players on club rosters alone are not people here" for vo
 
 ### 47.5 Tests
 
-`tests/club-people.test.ts` (the rules, the build of people and ids, the file's contract, the index),
-`tests/players-registry.test.ts` (every club-people record is a club person's under her official name; the index is
-what the build writes), `tests/ui/club-team-roster.test.ts` (each row's school, pages and commitment are the index's,
-then the club list's; the school line's markup; the merge in memory), `tests/player-accounts.test.ts` (Prep Dig).
+`tests/ingest/player-registry/club-people.test.ts` (the rules, the build of people and ids, the file's contract, the index),
+`tests/ingest/player-registry/players-registry.test.ts` (every club-people record is a club person's under her official name; the index is
+what the build writes), `tests/site/features/club-season/club-team-roster.test.ts` (each row's school, pages and commitment are the index's,
+then the club list's; the school line's markup; the merge in memory), `tests/domain/players/player-accounts.test.ts` (Prep Dig).
 
 ## 48. One name for each player, part by part, shown the same everywhere (2026-12-14)
 
@@ -7233,7 +7233,7 @@ Every player of `data/players.json` has `nameParts` — `first`, `middle` (or nu
 for a one-word name) and `nickname` (or null) — and her `name` is the parts without the nickname. Neither is any
 source's spelling: the sources' spellings are what the parts are read from, and every one stays in `names` /
 `aliases` with its kind (a misspelling is kind `spelling`), so nothing a source said is lost and nothing it got wrong
-is shown. The rule, in `lib/players/name-parts.ts`:
+is shown. The rule, in `src/domain/names/name-parts.ts`:
 
 1. A person's decision (`data/player-identity.json` `names[].parts`) is the name, part for part: for a first name of
    two words ("Mary Kate"), a last name of two no source gives apart, a nickname no source gives.
@@ -7244,7 +7244,7 @@ is shown. The rule, in `lib/players/name-parts.ts`:
    surname, Pin as a middle name — the owner chose the first (2026-12-14): last name `Pin Gamecho` for both, which
    shows both names, claims neither is the legal one, and reads the sisters alike. Matching is the same whichever:
    every spelling stays one of their names, and a last name with one of two surnames left out is another form of it.
-2. Otherwise the parts are read off the official spelling (`lib/players/official-name.ts`, unchanged: the fullest
+2. Otherwise the parts are read off the official spelling (`src/domain/names/official-name.ts`, unchanged: the fullest
    spelling of the most sources). A nickname the spelling carries in parentheses or quotes is taken out into
    `nickname` ("Elizabeth (Ellie) Suarez" is `Elizabeth` / `Suarez` / `Ellie`, and her name is "Elizabeth Suarez");
    an aside that is no nickname is no part of the name ("Ava Bella (ah-Va) Spencer", a pronunciation). 44 players'
@@ -7260,17 +7260,17 @@ is shown. The rule, in `lib/players/name-parts.ts`:
    form ("Maddy" beside "Maddie") is a spelling, not a nickname.
 
 An observation's `lastName` is left out of what makes two builds' statements the same (`said` in
-`lib/players/registry-build.ts`), so the first build that recorded it moved no player to a new id.
+`src/ingest/player-registry/registry-build.ts`), so the first build that recorded it moved no player to a new id.
 
 ### 48.2 Shown the same everywhere
 
 Every page shows 'First Middle "Nickname" Last' — straight double quotes, never parentheses — and every join still
 goes by `name`. The build writes the shown name onto each roster line (`data/<sport>/team-rosters.json` `shownName`,
 with `firstName` / `lastName` from the parts), and the pages read it from there: the team roster and JV roster
-(`MergedPlayer.shownName`), and through `shownNameOf` (`lib/players/rosters.ts`) the team stat tables, the game box
+(`MergedPlayer.shownName`), and through `shownNameOf` (`src/store/players/rosters.ts`) the team stat tables, the game box
 scores, the leaderboards, the commitments, a club's player list, a club team's roster and the all-league history
 lines of a tracked school. A name no registry row stands behind (a club league roster's row of no tracked player)
-has any nickname it carries written in quotes (`lib/players/name-display.ts`); parentheses that hold no nickname
+has any nickname it carries written in quotes (`src/domain/names/nickname-quotes.ts`); parentheses that hold no nickname
 stay as typed.
 
 ## 49. National Indoor Tournament Qualifier (2026-12-18)
@@ -7287,8 +7287,8 @@ section says otherwise. It is built the day before play starts, with no game pla
 ### 49.1 The pages source
 
 TourneyMachine's JSON feed answers a 302 for this tournament (DATA-SOURCES §1.16d), so the event reads the HTML pages
-instead (`source: 'pages'` in `lib/festival/events.ts`): `lib/sources/tourneymachine-pages.ts` turns the tournament page
-and its two division pages (parsed by `lib/sources/tourneymachine-html.ts`, which also reads the bracket drawing's game
+instead (`source: 'pages'` in `src/domain/tournaments/live-events.ts`): `src/ingest/sources/tourneymachine-pages.ts` turns the tournament page
+and its two division pages (parsed by `src/ingest/sources/tourneymachine-html.ts`, which also reads the bracket drawing's game
 boxes) into the same `FestivalFile`. What the pages lack the event supplies or the normalizer derives:
 
 - **Venue.** None on the pages: the event's `venue` (the Legacy Center's address from USA Field Hockey's page). The
@@ -7306,8 +7306,8 @@ boxes) into the same `FestivalFile`. What the pages lack the event supplies or t
 Every "B" game is fed from pool places: paired pools meet by place (Pool A v Pool F: 1st v 1st, 2nd v 3rd both ways,
 4th v 4th; B v E; C v D), as TourneyMachine draws them. They are the schema's `placement` games, so the bracket,
 placement path and "If 1st in Pool E" lines are §35's; only the words differ. `placementWord: 'crossovers'`
-(`placementNouns` in `lib/festival/events.ts`) makes the section, nav, link and metadata words "Crossovers", each game
-"1st v 1st crossover", and the division's summary `crossoversSummary` (components/festival/division-view.ts). Nothing
+(`placementNouns` in `src/domain/tournaments/live-events.ts`) makes the section, nav, link and metadata words "Crossovers", each game
+"1st v 1st crossover", and the division's summary `crossoversSummary` (src/site/features/tournaments/event/division-view.ts). Nothing
 says champion or finals: USA Field Hockey takes "the top 12 teams" to the NIT across all the qualifiers, and no source
 says how a qualifier's results count, so the pages do not guess. (Superseded for who qualifies by §49.7: USA
 Field Hockey's lists show 12 per age group per site.) The home notice's "finals" line is the festival's only
@@ -7334,8 +7334,8 @@ under its 896 B line.
 
 ### 49.5 Refresh
 
-`.github/workflows/update-data-nitq.yml`, §37.5's job with `--event nitq`, the NITQ tests (`tests/nitq-file.test.ts`)
-and copy check (`tests/ui/nitq-pages.test.ts`). Games start every 30 minutes and are scheduled as 27 (`scheduleGameMinutes`),
+`.github/workflows/update-data-nitq.yml`, §37.5's job with `--event nitq`, the NITQ tests (`tests/data/nitq-file.test.ts`)
+and copy check (`tests/site/routes/nitq-pages.test.ts`). Games start every 30 minutes and are scheduled as 27 (`scheduleGameMinutes`),
 so the derived runs are every 10 minutes through each day. The derivation's first runs fall in UTC hour 13, which the
 NCVA refresh keeps clear of every other workflow, so the event lists it in `cronClearHoursUtc` and
 `festivalCrons(slots, clearHoursUtc)` leaves those runs out; the 9:09 AM ET run reads the first games. The job fires
@@ -7373,8 +7373,8 @@ which teams have qualified."
 the 2026 NIT's page before it name 12 teams per age group per site. At every site run in this event's format (six pools,
 then 1st v 1st, 2nd v 3rd both ways and 4th v 4th crossovers) the 12 were exactly each pool's winner and the winner of
 each 2nd v 3rd crossover: Collegeville's U-16 and U-19 (December 12-13, 2026) and Ithaca's (December 2025), checked
-name by name against the captures in `data/field-hockey/ranking-results/`. So `components/festival/qualify-view.ts`
-reads the crossovers that way, for an event with `qualifying` (lib/festival/events.ts; the NITQ alone):
+name by name against the captures in `data/field-hockey/ranking-results/`. So `src/site/features/tournaments/event/qualify-view.ts`
+reads the crossovers that way, for an event with `qualifying` (src/domain/tournaments/live-events.ts; the NITQ alone):
 
 - a side of a 1st v 1st crossover is in as soon as it plays (named, or alone at 1st of a finished pool);
 - a 2nd v 3rd crossover's winner is in and its loser out; a level one went to a shoot-out TourneyMachine does not post,
@@ -7402,12 +7402,12 @@ Owner ask, 2026-12-20: "So I want the NITQ page to continue to track the qualifi
 what the best way to display that would be. Don't be afraid to change anything existing."
 
 **Shape.** The 2026-27 season is fourteen qualifiers on six weekends, Dec 12 to Jan 18 (USA Field Hockey's "2026-27
-NITQ Host Locations" table, `NITQ_SEASON` in `lib/festival/nitq-season.ts`), each its own TourneyMachine tournament, up
+NITQ Host Locations" table, `NITQ_SEASON` in `src/domain/tournaments/nitq-season.ts`), each its own TourneyMachine tournament, up
 to four on one weekend. A family fan follows a team through one site, but the question the season asks is "who has
 gone on to the NIT so far", across sites. So:
 
-- **`/nitq` is the season hub** (`components/festival/pages/NitqSeasonPage.tsx`, view
-  `components/festival/nitq-season-view.ts`): a status line ("Weekend 2 of 6 · 2 of 14 sites played · 68 of 324 NIT
+- **`/nitq` is the season hub** (`src/site/features/tournaments/event/pages/NitqSeasonPage.tsx`, view
+  `src/site/features/tournaments/event/nitq-season-view.ts`): a status line ("Weekend 2 of 6 · 2 of 14 sites played · 68 of 324 NIT
   places decided"); the weekend under way, else the last one played ("This weekend" / "Last weekend"), then "Next",
   each site a card with its venue, dates, status line, how many of each age group it has sent on, and links to its
   results and schedule; "Qualified for the NIT", per age group (with the NIT's own dates) per site, every team that has
@@ -7415,16 +7415,16 @@ gone on to the NIT so far", across sites. So:
   California teams under the site they played; all fourteen sites in date order, those with no posted schedule
   unlinked; About. What has started and finished is the files' game statuses, never the clock (§35).
 - **Each site is a festival-family tournament** at `/nitq/<site>` (`app/nitq/[site]/…`: hub, schedule, divisions,
-  clubs, club, team), keyed `nitq/<slug>` (`FestivalKey` in `lib/festival/festival.ts`). Its facts are the NITQ's with
-  its own base, title ("Indoor Qualifier: Ithaca"), tournament and venue (`nitqSiteEvent`, `lib/festival/events.ts`),
+  clubs, club, team), keyed `nitq/<slug>` (`FestivalKey` in `src/store/tournaments/live-event-files.ts`). Its facts are the NITQ's with
+  its own base, title ("Indoor Qualifier: Ithaca"), tournament and venue (`nitqSiteEvent`, `src/domain/tournaments/live-events.ts`),
   so §49.1 to §49.7 hold per site. Its chrome adds an "All sites" tab to `/nitq`. Only sites with a file get pages
   (`dynamicParams = false`), so a site appears when its schedule is posted, with no code change.
 - **Old URLs** (`/nitq/schedule`, `/nitq/clubs/…`, `/nitq/teams/…`, `/nitq/u16`, `/nitq/u19`), which were Brighton's,
   redirect permanently to Brighton's (`nitqLegacyRedirects`, next.config.ts).
 
 **Data.** `data/field-hockey/nitq.json` is now `{ sites: { <slug>: FestivalFile } }` (`NitqSeasonFileSchema`,
-`lib/festival/nitq-schema.ts`: each key a registry site, its first day the registry's, no tournament twice).
-`scripts/fetch-nitq.ts` (`pnpm fetch-nitq`) reads each site playing within a fortnight of today: a site new to the file
+`src/domain/tournaments/nitq-schema.ts`: each key a registry site, its first day the registry's, no tournament twice).
+`scripts/refresh/fetch-nitq.ts` (`pnpm fetch-nitq`) reads each site playing within a fortnight of today: a site new to the file
 is found in TourneyMachine's search (customer USA Field Hockey, the site's first day and town), then read from its
 HTML pages as §49.1, the venue named by the registry or else by the tournament's title ("2026 Ithaca College NITQ").
 A site that cannot be read keeps its committed entry and fails the run after the rest are written. `fetch-festival`
@@ -7433,17 +7433,17 @@ refuses `--event nitq`. Team slugs are made unique across the season at load (a 
 `nitq` event of `data/field-hockey/national-clubs.json`, §56).
 
 **USA Field Hockey's lists.** `data/field-hockey/nitq-qualified.json` (`NitqOfficialFileSchema`) is its "NIT Qualified
-Teams" page, read by `pnpm fetch-nitq --official` (`lib/sources/usafh-nit-qualified.ts`; DATA-SOURCES §1.16j): per site
+Teams" page, read by `pnpm fetch-nitq --official` (`src/ingest/sources/usafh-nit-qualified.ts`; DATA-SOURCES §1.16j): per site
 and age group, the heading, the tournament its Results link opens, and the names as printed. A list is tied to a site
 by that tournament and to teams by their words (`nitqNameWords`: lower case, no "U16"/"U19", no punctuation, sorted);
 a name no team has is read as a misspelling when exactly one team the list has not otherwise named is one letter
 from it (Ithaca's U-19 list of 2026-12-21 printed "Sure Orange" for Surge Orange; never a digit); when every name hits exactly one team, the list overrides §49.7's reading for that division (`withOfficial`,
-`components/festival/qualify-view.ts`) and the marks say "Official". `tests/nitq-qualify.test.ts` holds the rule to
+`src/site/features/tournaments/event/qualify-view.ts`) and the marks say "Official". `tests/site/features/tournaments/nitq-qualify.test.ts` holds the rule to
 every list committed, so a site played to another format shows in the refresh's copy check.
 
 **Following.** One list for the season (`scvalfh.nitqTeams`, `<html data-nitq-follow>`). Each site's layout ships its
 own teams' marks; the season hub ships marks for the teams it names. A site hub's "Your teams" empty state is hidden
-per followed slug (`emptyBySlug`, `components/festival/follow-css.ts`), not by the attribute alone, since a team
+per followed slug (`emptyBySlug`, `src/site/features/tournaments/event/event-follow-css.ts`), not by the attribute alone, since a team
 followed at another site is not one of this site's. No page-load sync runs for the NITQ (shipping every slug would
 cost more than the stamp it would correct).
 
@@ -7472,16 +7472,16 @@ data for a game-by-game national club rating, and **the site prints none of them
 edition stays in the /club-results archive (§44), where it was.
 
 - **One file per TourneyMachine tournament**, `data/field-hockey/ranking-results/<id>.json`, in the archive's shape
-  (`lib/past-results/schema.ts`): 21 files, 27 divisions (U-14, U-16 and U-19 of each region), 522 games, every one
+  (`src/domain/tournaments/past-results-schema.ts`): 21 files, 27 divisions (U-14, U-16 and U-19 of each region), 522 games, every one
   with a score. Most regions played each age group on its own weekend, often at its own venue, and an edition has one
   set of dates and one place, so Region 3's U-14 is `rcc-region-3-u14-2026`; Regions 7 and 8S played U-14 and U-19
   together (`rcc-region-7-u14-u19-2026`), Regions 9 and 10 all three (`rcc-region-9-2026`). `series` is the region
   (`rcc-region-3`), shared by its tournaments.
 - *2026-12-20*: since §58 the site prints each file as a tournament edition, its teams tied to no club.
-- **Captured by the archive's script**, from its own list: `scripts/lib/ranking-results-editions.ts` (each division's
+- **Captured by the archive's script**, from its own list: `src/ingest/tournament-captures/ranking-results-editions.ts` (each division's
   USA Field Hockey quotes, final standings and qualifiers) and `pnpm fetch-past-results --set ranking`, which writes to
   the ranking folder. `scripts/lib/ranking-results.ts` reads the folder for scripts and tests; no module under `app/`,
-  `components/` or `lib/` names it (`tests/ranking-results-file.test.ts`), so the Worker and the pages carry none of it.
+  `components/` or `lib/` names it (`tests/data/ranking-results-file.test.ts`), so the Worker and the pages carry none of it.
 - **Places are USA Field Hockey's "Final Standings"**, in TourneyMachine's spelling of each team, and they can differ
   from a round robin's table order (Region 10 U-14: Lone Star 4th, Aim 5th, though the table prints Aim first). Two
   divisions list two teams first (Region 6 U-19, whose final was 0–0, and Region 8N U-14): their first two places are
@@ -7643,15 +7643,15 @@ together? If it's a lot we can rank the joint team instead of the individual tea
 scripts and data; **no page shows it** (§51.8 item 1 is still open), and the season it rates today is provisional until
 the Sunshine Showcase (52.6).
 
-- `data/field-hockey/club-rating/club-identity.json`: the club identity file (52.1), contract `lib/club-rating/schema.ts`.
+- `data/field-hockey/club-rating/club-identity.json`: the club identity file (52.1), contract `src/ingest/club-rating/rating-schema.ts`.
   Since 2026-12-20 it is part of the national club registry, `data/field-hockey/national-clubs.json`, contract
-  `lib/national-clubs/schema.ts` (§56).
-- `scripts/lib/club-rating/`: `events.ts` (the events rated, by hand), `games.ts` (their games), `identity.ts` (team →
+  `src/domain/tournaments/national-clubs-schema.ts` (§56).
+- `src/ingest/club-rating/`: `events.ts` (the events rated, by hand), `games.ts` (their games), `identity.ts` (team →
   club), `model.ts` (the fit, the prior, the resampling), `build.ts` (a season's rating and the §51.7 checks).
 - `pnpm build-club-rating [--season 2025-26] [--check]` writes `data/field-hockey/club-rating/<season>.json`: each age
   group's top 10 with rank ranges, the clubs whose range reaches into the top 10, and the sides behind each club. *Since
   §73, every ranked club.*
-- `tests/club-rating-model.test.ts` (the rules, on made-up games) and `tests/club-rating-file.test.ts` (the identity
+- `tests/ingest/club-rating/club-rating-model.test.ts` (the rules, on made-up games) and `tests/data/club-rating-file.test.ts` (the identity
   file against every rated game, the checks, and this season's file against a rebuild).
 
 ### 52.1 The identity file
@@ -7710,7 +7710,7 @@ Flipping `together` to false ranks a squad's clubs apart again, the squad on its
 
 ### 52.3 What is rated
 
-`scripts/lib/club-rating/events.ts` lists each event and each division it rates, by the name the file prints, and its
+`src/ingest/club-rating/events.ts` lists each event and each division it rates, by the name the file prints, and its
 age group; an event or division not listed is not read. 2025-26: Shooting Star 2025, Festival 2025, Sunshine 2026, the
 21 regional files of §50 and Region 11's, Cal Cup 2026 (U-16 and U-19 11v11) and the NCC: 2,162 games. 2026-27 so far:
 Festival 2026 and Shooting Star 2026, read from the live files (`festival.json`, `shootingstar.json`), which must hold
@@ -7777,7 +7777,7 @@ rebuilt here: USA Field Hockey's table is not in the repo).
 - So `2026-27.json` is built, tested and marked `championships: false`; it is not for publishing.
 
 **After Sunshine 2027** (January 22–24): capture it into the archive (`fetch-past-results`, a new entry beside
-`sunshine-showcase-2026` in `scripts/lib/past-results-editions.ts`), add it to `RATED_EVENTS`, tie its new team names
+`sunshine-showcase-2026` in `src/ingest/tournament-captures/past-results-editions.ts`), add it to `RATED_EVENTS`, tie its new team names
 (the test lists them), run `pnpm build-club-rating`, and read every top-10 club's flags and sides before anything is
 shown. The Winter Escape 2027's open division is added the same way (§68.2).
 
@@ -7790,7 +7790,7 @@ model in four ways and replaces its checks with a stricter test; **no page shows
 ### 53.1 The forward-chain test
 
 §52.5's checks each made one cut (February 1, or the season's start); too coarse to tell two models apart. `pnpm
-build-club-rating --check` (`checkRating` in `scripts/lib/club-rating/build.ts`) now predicts **every event of a
+build-club-rating --check` (`checkRating` in `src/ingest/club-rating/build.ts`) now predicts **every event of a
 season from the season's games dated before its first day**, with the season's priors, never from its own or later
 games, and reports each season, kind of event (championship, showcase, indoor) and age group: the share of decisive
 games whose winner the rating picked (a level prediction of a decisive game is a miss) and the root-mean-square error
@@ -7858,7 +7858,7 @@ showcases alone; confirmed once 2024-25 was captured (§53.8) and 2025-26 had a 
 
 Every indoor team is tied by hand as §52.1's are, in `data/field-hockey/club-rating/club-identity.json` (since
 2026-12-20 `data/field-hockey/national-clubs.json`, §56; renamed from
-`clubs.json`: `scripts/refresh-player-registry.sh` commits every `data/*/clubs.json` git finds, and git's `*` crosses
+`clubs.json`: `scripts/refresh/refresh-player-registry.sh` commits every `data/*/clubs.json` git finds, and git's `*` crosses
 folders). Added: the indoor-only clubs USA Field Hockey ranks (Hereford, Stealth, Majestx, Richmond Panthers United)
 and others it does not (CNY, Capital District Stampede, Recon, Norlanco Stix, Stateline, TGT, Long Island); prefixes for
 "Next Level (PA)", "MJK" (Mid-Jersey Knights), "PGH Venom", "SOMD" and others; and `teams` entries for names a prefix
@@ -7869,13 +7869,13 @@ two teams of one club is one of the club's games.
 
 ### 53.7 Adding a qualifier, and what is still to collect
 
-- **2026-27's qualifiers** are on TourneyMachine: once one has finished, add a line to `scripts/lib/nitq-editions.ts`
+- **2026-27's qualifiers** are on TourneyMachine: once one has finished, add a line to `src/ingest/tournament-captures/nitq-editions.ts`
   (its TourneyMachine id, dates, venue and its row of USA Field Hockey's host table), then `pnpm fetch-past-results
   --set ranking --edition nitq-<site>-<NIT year>` (a qualifier is named for the NIT it leads to: December 2026's are
   2027's), tie its new team names (the test lists them) and `pnpm
   build-club-rating`. The rating reads every qualifier listed.
 - **2025-26's** were not on TourneyMachine: `pnpm fetch-nitq-sheets` reads USA Field Hockey's PDF sheets
-  (`scripts/lib/nitq-sheets.ts`), one per site and age group, listed in `NITQ_SHEET_SITES` with the aliases a sheet's
+  (`src/ingest/tournament-captures/nitq-sheets.ts`), one per site and age group, listed in `NITQ_SHEET_SITES` with the aliases a sheet's
   crossovers need ("NL Blue" for "Next Level u16 Blue"). Most of 2025-26's sites turned out to be on TourneyMachine
   after all (§53.8); Meadowbrook alone posted sheets, and The Training Center's results are nowhere to be found.
 - **2024-25**: captured (§53.8), but for the 2024 Shooting Star, two 2025 regional brackets and Region 5's U-19 sheet.
@@ -7891,7 +7891,7 @@ What changed?", then "Ok let's wait for the 24-25 data and see where we are." 80
 77.8% of 2025-26's championship winners in a scratch harness, with "about three in four to four in five" as the likely
 ceiling (§53.1).
 
-**Captured** (DATA-SOURCES §1.16h, `scripts/lib/rating-history-editions.ts`, `scripts/lib/nitq-editions.ts`), all as
+**Captured** (DATA-SOURCES §1.16h, `src/ingest/tournament-captures/rating-history-editions.ts`, `src/ingest/tournament-captures/nitq-editions.ts`), all as
 rating inputs only: the 2024 National Hockey Festival, the 2025 Sunshine Showcase, the 2025 National Indoor
 Tournament (U-14, U-16, U-19), 17 TourneyMachine tournaments of the 2025 Regional Club Championships, the 2025 NCC, 14
 of 2024-25's 14 qualifier sites (ten on TourneyMachine, four as sheets) and 13 more of 2025-26's (on TourneyMachine: the
@@ -7940,11 +7940,11 @@ Wolves (a NorCal Impact team).
 
 ### 54.1 What the pages source learned
 
-`lib/sources/tourneymachine-pages.ts` and `lib/sources/tourneymachine.ts` (DATA-SOURCES §1.16i):
+`src/ingest/sources/tourneymachine-pages.ts` and `src/ingest/sources/tourneymachine.ts` (DATA-SOURCES §1.16i):
 
 - **Divisions left out.** The tournament page lists three showcases beside the four divisions (GK/Shooter Showcase,
   READY2PLAY, UCS): sessions for individual players. `skipDivisions` now applies to the pages source too, and
-  `scripts/fetch-festival.ts` does not fetch their pages. A division's key is still its place in the page's full list
+  `scripts/refresh/fetch-festival.ts` does not fetch their pages. A division's key is still its place in the page's full list
   (Open 2, U10 4, U12 5, U14 6). A division added or removed before another would move that key; nothing outside one
   read depends on it (URLs use slugs, and the committed file's games are matched by division slug and game number).
 - **"OPEN Division".** No age in the name: `divisionLabels` gives it slug `open` and short "Open", after the aged
@@ -7972,7 +7972,7 @@ Wolves (a NorCal Impact team).
 - A game's label is what feeds it: "1st v 4th", "Winners of B1 and B2", "Losers of B1 and B2", "1st v U12 5th Place"
   (`finalLabel`). A fed side reads "Winner of B1" until TourneyMachine names the team; the pages do not read the
   feeder's score ahead of it.
-- The division's summary (`placementSummary`, components/festival/division-view.ts) says the pairings in words, pool
+- The division's summary (`placementSummary`, src/site/features/tournaments/event/division-view.ts) says the pairings in words, pool
   by pool as TourneyMachine has them (U12: "Pool A: 1st v 4th and 2nd v 3rd. Pool B: 1st v 2nd and 3rd v 4th. Then
   B21 (winners of B1 and B2) and B22 (losers of B1 and B2)."; U14: Pools B and C by place, "Pool A has no placement
   games"; U10's P11 with TourneyMachine's words for its other side), then the packet's sentence.
@@ -8032,7 +8032,7 @@ Next Level is the Maryland club and is not carried: USA Field Hockey lists "Next
 ### 54.5 Refresh
 
 `.github/workflows/update-data-winterescape.yml`, §49.5's job with `--event winterescape`, the event's tests
-(`tests/winterescape-file.test.ts`) and copy check (`tests/ui/winterescape-pages.test.ts`), window Jan 15–17 Eastern.
+(`tests/data/winterescape-file.test.ts`) and copy check (`tests/site/features/tournaments/winterescape-pages.test.ts`), window Jan 15–17 Eastern.
 Games start on the hour and are scheduled as 55 minutes, so the derived runs are every 10 minutes (:07 to :57) from
 the first slot's end until about an hour after the day's last, with one catch-up a day. The earliest run is 14:07
 UTC, so UTC hour 13 (the NCVA refresh's) is untouched and `cronClearHoursUtc` is empty. Five page reads a refresh,
@@ -8071,7 +8071,7 @@ Owner asks, 2026-12-20: "Should we add the NIF OC to our club rankings algorithm
 the forward-chain test, but it fills a thin 2026-27 and is USA Field Hockey's own event): "Ok let's add both the NIF and
 the NIF OC." USA Field Hockey's National Indoor Festivals, February's in Virginia Beach (NIF) and since December 2025
 a second in Ocean City, Md. (NIF OC), are now rating inputs, captured like the qualifiers (DATA-SOURCES §1.16k,
-`scripts/lib/nif-editions.ts`). §51.1 had left out "indoor events other than USA Field Hockey's"; the festivals are
+`src/ingest/tournament-captures/nif-editions.ts`). §51.1 had left out "indoor events other than USA Field Hockey's"; the festivals are
 USA Field Hockey's, and they were missing only because nobody had captured them. No page shows the rating still.
 (`data/field-hockey/club-events.json` leaves the festivals out of the NorCal club calendar for its own reason, no
 Northern California club lists them; that stays.)
@@ -8119,7 +8119,7 @@ championship winners: almost all of it from the 2026 NIF, played two months befo
 2025 NIF OC alone moved nothing. A festival is where clubs bring their second and third teams ("HTC 3", "Hammers Blue
 2"); its own games are the hardest the rating predicts (about half their winners), and at full weight they move a
 club's program, which its championship side shares (§53.3). So festivals are a role of their own, `festival`, with
-`festivalWeight` (`scripts/lib/club-rating/model.ts`), and the check reports them apart.
+`festivalWeight` (`src/ingest/club-rating/model.ts`), and the check reports them apart.
 
 | Festival games' weight | 2024-25 championships | 2025-26 championships | 2025-26 showcases | 2026-27 showcases | Every outdoor game |
 |---|---|---|---|---|---|
@@ -8132,7 +8132,7 @@ club's program, which its championship side shares (§53.3). So festivals are a 
 Winners picked (margin error in goals), measured on 2026-12-21 with all four festivals and the SFH split (55.2). "Every
 outdoor game" pools the championship and showcase lines of all three seasons. "Not rated" and 0 differ only in which games the check can predict: at 0 a
 club the festivals alone had shown counts as known, so its later games are predicted too. 0.25 is within a fifth of a
-point of leaving the festivals out on every outdoor line, and keeps their games in the fit. `tests/club-rating-forecast.test.ts` holds the
+point of leaving the festivals out on every outdoor line, and keeps their games in the fit. `tests/ingest/club-rating/club-rating-forecast.test.ts` holds the
 championships within half a point and a hundredth of a goal of leaving them out (the winners over both seasons together
 since §68.5).
 
@@ -8146,9 +8146,9 @@ games are predicted at 56% (2024-25), 51% (2025-26) and 54% (2026-27, the NIF OC
 
 ### 55.5 Adding a festival
 
-Once one has finished: a line in `scripts/lib/nif-editions.ts` (its TourneyMachine id, from USA Field Hockey's event
+Once one has finished: a line in `src/ingest/tournament-captures/nif-editions.ts` (its TourneyMachine id, from USA Field Hockey's event
 page; its girls' divisions, U-14 only where TourneyMachine names it girls), `pnpm fetch-past-results --set ranking
---edition <id>`, its new team names tied (`tests/club-rating-file.test.ts` lists them), `pnpm build-club-rating` for
+--edition <id>`, its new team names tied (`tests/data/club-rating-file.test.ts` lists them), `pnpm build-club-rating` for
 each season it changes, and the rated-game count in that test.
 
 ## 56. One national club registry (2026-12-20)
@@ -8177,22 +8177,22 @@ California clubs with players and club ties, `/clubs`) is not part of it; a regi
   club otherwise (an extra prefix, or the name, region, website or description its pages printed); and `teams`, a team
   name tied to one of its clubs or to none.
 
-The contract is `lib/national-clubs/schema.ts`, the read rules `lib/national-clubs/registry.ts` (an event's view of its
+The contract is `src/domain/tournaments/national-clubs-schema.ts`, the read rules `src/domain/tournaments/national-club-registry.ts` (an event's view of its
 clubs, `eventClubs`; `tieTeam`; `rootClub`; `findNationalClub`, which also takes an old slug), and the bundled file is
-`lib/national-clubs/national-clubs.ts`, which checks every `siteClub` against `clubs.json` at import. None of them reads
-the filesystem. The tests are `tests/national-clubs.test.ts`.
+`src/store/tournaments/national-clubs.ts`, which checks every `siteClub` against `clubs.json` at import. None of them reads
+the filesystem. The tests are `tests/store/tournaments/national-clubs.test.ts`.
 
 ### 56.2 One rule ties a team to a club
 
-`lib/national-clubs/match.ts` is the one rule both sides use: an exact `teams` entry, else the longest prefix the name
+`src/domain/tournaments/national-club-match.ts` is the one rule both sides use: an exact `teams` entry, else the longest prefix the name
 starts with at a word boundary, after lower case and a leading age token are taken off, else no club. It is the
 rating's old rule, which also takes off TourneyMachine's '*' and reads "U 16" and "16U" as age tokens; every team of
 the four tournaments resolves as it did under the pages' old rule.
 
-- **At an event** (`lib/festival/festival.ts` `resolveFestivalClubs`) a team is tried against the event's own clubs
+- **At an event** (`src/store/tournaments/live-event-files.ts` `resolveFestivalClubs`) a team is tried against the event's own clubs
   only: their prefixes, the event's extra prefixes (which win over another listed club's), and the event's `teams`. A
   team none ties takes an automatic club of its own name, as in §35.2.
-- **For the rating** (`scripts/lib/club-rating/identity.ts`) a team is tried against every club and the registry's
+- **For the rating** (`src/ingest/club-rating/identity.ts`) a team is tried against every club and the registry's
   `teams`; a program's team counts for its parent, and a joint squad ranked together takes its members' teams (§51.3).
 
 An event lists its clubs because a prefix that is right for the rating can be wrong at an event that was researched
@@ -8261,7 +8261,7 @@ registry. No page's content changed, beyond a breadcrumb at the top of each edit
 
 ### 57.1 The registry
 
-`lib/tournaments/registry.ts` is pure (it reads `NITQ_SEASON` alone) and safe for any module. A tournament is a
+`src/domain/tournaments/editions.ts` is pure (it reads `NITQ_SEASON` alone) and safe for any module. A tournament is a
 **series** (the National Hockey Festival, Shooting Star Thanksgiving, the NFHCA Winter Escape Showcase, the Sunshine
 Showcase, the NITQ season and each NITQ site) with **editions**, one a year. An edition's address is
 `/tournaments/<series>/<edition>`:
@@ -8279,11 +8279,11 @@ Each edition carries its state, its club calendar id (`calendarId`), its archive
 name and the edition, `national-hockey-festival-2026`, since the archive files name the festival's series that way),
 the series' short address (`shortPath`, `/festival`), the address its pages had before (`legacyPath`) and, for an NITQ
 site, the season it belongs to (`parentPath`). The registry finds an edition from a festival key, an upcoming id, a
-calendar id, an archive id, a short address or the route's params. `lib/festival/events.ts` and
-`lib/festival/upcoming-events.ts` take each event's `base` from it, so every page, link, follow card and feed that
+calendar id, an archive id, a short address or the route's params. `src/domain/tournaments/live-events.ts` and
+`src/domain/tournaments/upcoming-events.ts` take each event's `base` from it, so every page, link, follow card and feed that
 built its paths from `base` moved with it.
 
-`lib/tournaments/tournaments.ts` is the server side: which editions have pages in this build (`editionHasPages`: a live
+`src/store/tournaments/tournaments.ts` is the server side: which editions have pages in this build (`editionHasPages`: a live
 event once its data file is committed, an announced one while its id is known, the season always, and none outside
 field hockey), and the params each route prerenders.
 
@@ -8311,11 +8311,11 @@ route folders and `components/festival/pages/nitq-routes.ts` are gone.
 
 ### 57.3 The redirects
 
-`lib/tournaments/redirects.ts`, in field hockey's build alone, in this order (the first match wins):
+`src/domain/tournaments/redirects.ts`, in field hockey's build alone, in this order (the first match wins):
 
 1. **Renamed club slugs** (`clubRenameRedirects`): a `{ from, to }` pair sends the old club page, at its old address
    and (for Brighton) the single-site address, to the new club page in one hop. `next.config.ts` passes
-   `tournamentClubRenames()` (`lib/tournaments/tournaments.ts`): each curated club's former slugs in the club registry
+   `tournamentClubRenames()` (`src/store/tournaments/tournaments.ts`): each curated club's former slugs in the club registry
    (§56), per edition whose pages have the club, 75 pairs today. A former slug that is another club's slug at an
    edition keeps its page. No rule's source is under `/tournaments`: an old slug never had an address there.
 2. **The single-site NITQ addresses** of Dec 18-20, 2026 (`/nitq/schedule`, `/nitq/clubs/…`, `/nitq/teams/…`, `/nitq/u16`,
@@ -8326,7 +8326,7 @@ route folders and `components/festival/pages/nitq-routes.ts` are gone.
    Star and the Winter Escape, and for each NITQ site its old hub (`/nitq/brighton`) and its pages under it.
 
 That is 42 rules with fourteen sites, 63 in `next.config.ts` in all on 2026-12-20, against Vercel's 1,024 a config;
-`tests/tournaments-redirects.test.ts` runs `next.config.ts`' whole list through Next's own matcher, checks each old
+`tests/domain/tournaments/tournaments-redirects.test.ts` runs `next.config.ts`' whole list through Next's own matcher, checks each old
 address reaches its page in one hop, checks the order, and fails past 200 tournament rules or 900 in all. No moved
 route had an Open Graph image of its own (each takes the root card), so there is no image to redirect. The follow
 lists' localStorage keys (`scvalfh.festivalTeams` and the rest) did not change, so a reader's followed teams carry over.
@@ -8336,26 +8336,26 @@ lists' localStorage keys (`scvalfh.festivalTeams` and the rest) did not change, 
 A past edition's `next.href` (`data/field-hockey/past-results/*.json`) keeps the series' short address (`/festival`).
 It is the join key: a hub finds last year's results with `pastEditionForPage(edition.shortPath)`, and the archive's
 "This year's event page" link resolves it through the registry (`editionOfShortPath`) to the edition's address, so
-it never costs a redirect. §58.4 changed the hub's direction: it finds last year through its series. The data files were not rewritten; `tests/tournaments-registry.test.ts` holds every
+it never costs a redirect. §58.4 changed the hub's direction: it finds last year through its series. The data files were not rewritten; `tests/domain/tournaments/tournaments-registry.test.ts` holds every
 `next.href` to a short address the registry knows.
 
 ### 57.5 Surfacing, and adding an event
 
 The More sheet has one "Tournaments" row (beside "Club results", gone since §58) for the five. The home page's notices, the club
 pages' event links, the freshness poll (`/tournaments/festival/2026/clubs`, a literal in the client leaf, which
-`tests/ui/festival-freshness.test.ts` holds to the registry), the sitemap and the gates follow the registry. The club
+`tests/site/features/tournaments/festival-freshness.test.ts` holds to the registry), the sitemap and the gates follow the registry. The club
 calendar now links an entry that is an edition with pages here to it ("Tournament page on this site").
 
-The gates derive from the registry where they can import it (`scripts/lib/prerender-expectations.ts`,
-`scripts/assert-budgets.ts`, the smoke script's facts). To add a live event now:
+The gates derive from the registry where they can import it (`scripts/checks/lib/prerender-expectations.ts`,
+`scripts/checks/assert-budgets.ts`, the smoke script's facts). To add a live event now:
 
-- its edition in `lib/tournaments/registry.ts` (series, edition, `festivalKey`, `calendarId`, short and old addresses);
-- its entry in `lib/festival/events.ts`, its data file, its `events` block in `data/field-hockey/national-clubs.json`
-  (§56), and its lines in `lib/festival/festival.ts`' file and clubs maps;
+- its edition in `src/domain/tournaments/editions.ts` (series, edition, `festivalKey`, `calendarId`, short and old addresses);
+- its entry in `src/domain/tournaments/live-events.ts`, its data file, its `events` block in `data/field-hockey/national-clubs.json`
+  (§56), and its lines in `src/store/tournaments/live-event-files.ts`' file and clubs maps;
 - `EventLayout`'s own-event maps (`OwnEvent`, slugs and stylesheet) and the follow script's config (`FOLLOW_CONFIG`);
-- its refresh workflow (`.github/workflows/update-data-<event>.yml`) and `tests/workflows.test.ts`;
-- its HTML budget lines in `scripts/assert-budgets.ts` (the size multiples are per event);
-- its literal addresses in `scripts/a11y-axe.mjs` and `scripts/smoke-server.sh`, which cannot import TypeScript.
+- its refresh workflow (`.github/workflows/update-data-<event>.yml`) and `tests/operations/workflows.test.ts`;
+- its HTML budget lines in `scripts/checks/assert-budgets.ts` (the size multiples are per event);
+- its literal addresses in `scripts/checks/a11y-axe.mjs` and `scripts/checks/smoke-server.sh`, which cannot import TypeScript.
 
 An announced event turning live (§38.5) changes its edition's `state` and gains the above; its address stays.
 
@@ -8372,13 +8372,13 @@ Each file of `data/field-hockey/past-results/` (16) and `data/field-hockey/ranki
 `/tournaments/<series>/<edition>`: its file's `series`, and its id without the series and a dash
 (`cal-cup-2026` is `/tournaments/cal-cup/2026`; `rcc-region-3-u14-2026` is `/tournaments/rcc-region-3/u14-2026`). The
 archive's series `national-hockey-festival` is the URL series `festival`
-(`lib/tournaments/registry.ts` `archiveAddress`). A live edition wins an address both have: the 2027 qualifiers at
+(`src/domain/tournaments/editions.ts` `archiveAddress`). A live edition wins an address both have: the 2027 qualifiers at
 Brighton, Collegeville and Ithaca are live editions, so their ranking files have no page of their own. That leaves 92
 archived editions (16 past, 76 ranking-only) with 213 division pages.
 
-`lib/tournaments/registry.ts` stays pure. `lib/tournaments/archive.ts`, beside `tournaments.ts`, is the archive's side:
+`src/domain/tournaments/editions.ts` stays pure. `src/store/tournaments/archive.ts`, beside `tournaments.ts`, is the archive's side:
 it reads both folders with node:fs at build time (`getPastEditions`, and `getRankingEditions` in
-`lib/past-results/ranking-results.ts`, moved from `scripts/lib/`), never imports a file, and gives nothing on the Worker
+`src/store/tournaments/ranking-results.ts`, moved from `scripts/lib/`), never imports a file, and gives nothing on the Worker
 or outside field hockey (`HAS_CLUB_RESULTS`). An archived edition has state `archive`, kind `event`, its set (`past` or
 `ranking`), a label (`2026`, `2026 (U-14)`) and its file. Two files at one address fail the build.
 
@@ -8387,12 +8387,12 @@ Regional Club Championship, Region 8S (U-14 and U-19)" is "Regional Club Champio
 from the same file. A qualifier site is "Indoor Qualifier: <city>", under the NITQ season. Four names are set by hand,
 where the editions' own names differ by age group or say nothing of the place: the NIT's Richmond, U-14 and U-16
 weekends and the Virginia Beach National Indoor Festival. Forty-two series have an archived edition: 17 of the
-registry's and 25 of the archive's alone. `tests/tournaments-archive.test.ts` holds every name.
+registry's and 25 of the archive's alone. `tests/store/tournaments/tournaments-archive.test.ts` holds every name.
 
 ### 58.2 The pages
 
 `[edition]/page.tsx` and `[division]/page.tsx` dispatch an archived edition to `ArchiveEditionPage` and
-`ArchiveDivisionPage` (`components/past-results/pages/`, the old `/club-results` bodies). The schedule, clubs, club and
+`ArchiveDivisionPage` (`src/site/features/tournaments/archive/pages/`, the old `/club-results` bodies). The schedule, clubs, club and
 team routes stay live-only, and no archived division is named `schedule`, `clubs` or `teams` (the test reads all 219).
 The header is a live edition's: the breadcrumb, then a tab row of the Overview and each division (`.sx-tabs`). Nothing
 new is computed: no follow cards, no schedule page, no status line. The edition page adds "Other years", the series'
@@ -8417,13 +8417,13 @@ they are. An "On this page" row links each section and the club calendar. The Mo
 ### 58.4 Last year's link
 
 §57.4 is simpler now. A live or announced edition finds last year's results through its own series
-(`lastArchiveEdition` in `lib/tournaments/tournaments.ts`: the newest archived edition of the series), so every NITQ
+(`lastArchiveEdition` in `src/store/tournaments/tournaments.ts`: the newest archived edition of the series), so every NITQ
 site's hub links its 2026 qualifier too. The archive's "This year's event page" link still resolves `next.href`
 through `editionOfShortPath`, as §57.4 says.
 
 ### 58.5 The redirects
 
-`lib/tournaments/redirects.ts` `clubResultsRedirects` adds, last, all 308s in field hockey's build alone:
+`src/domain/tournaments/redirects.ts` `clubResultsRedirects` adds, last, all 308s in field hockey's build alone:
 `/club-results` to `/tournaments`, and for each past edition `/club-results/<id>` and `/club-results/<id>/:division` to
 its edition and division pages here, one hop each. `next.config.ts` reads the past files' ids and series at config time
 (`readPastEditionKeys`). That is 33 rules, 176 in `next.config.ts` in all on 2026-12-20. The ranking-only editions had
@@ -8432,24 +8432,24 @@ and lands on the same card of the index.
 
 ### 58.6 The gates
 
-- `scripts/lib/prerender-expectations.ts` reads both folders from the repository root (the gate runs from a scratch
+- `scripts/checks/lib/prerender-expectations.ts` reads both folders from the repository root (the gate runs from a scratch
   directory) and counts the archived editions and their divisions among the tournament families; `club-results` is out
   of the fixed pages.
-- `scripts/smoke-server.sh` counts the archive's divisions among the sitemap's `/tournaments` pages, fetches a past
+- `scripts/checks/smoke-server.sh` counts the archive's divisions among the sitemap's `/tournaments` pages, fetches a past
   edition and division, the festival's 2025 edition and a ranking-only edition and division, checks three of the 308s,
   and 404s for an unknown year, an unknown division, an archived edition's `schedule` and `clubs`, and an unknown
   `/club-results` id.
-- `scripts/a11y-axe.mjs` samples an archive-only series page, a past edition and division and a ranking-only edition
+- `scripts/checks/a11y-axe.mjs` samples an archive-only series page, a past edition and division and a ranking-only edition
   and division.
-- `scripts/assert-budgets.ts` moves the three `/club-results` lines to the index and the largest archived edition and
+- `scripts/checks/assert-budgets.ts` moves the three `/club-results` lines to the index and the largest archived edition and
   past division, and adds a line for the largest ranking-only division. Measured on 2026-12-21 against `schedule`'s
   117.6 KB, by §24.6's rule: the index 40.7 KB (0.4 ×), the Cal Cup's edition page 27.3 KB (0.3 ×), the NIT's 2026
   U-14 Wave 2 64.0 KB (0.7 ×), the NIT's 2025 U-14 Wave 2, the largest ranking-only division, 57.7 KB (0.6 ×).
-- `scripts/assert-copy.ts` cuts the ranking files' team names, as the past files', before its "eliminat" check. It
+- `scripts/checks/assert-copy.ts` cuts the ranking files' team names, as the past files', before its "eliminat" check. It
   first joins the seams of Next's streamed payload, which split "SOMD Eliminators" across two chunks on the National
   Indoor Festival's U19 page.
-- `tests/ranking-results-file.test.ts` now holds that no module imports a ranking file and that only
-  `lib/past-results/ranking-results.ts` reads the folder.
+- `tests/data/ranking-results-file.test.ts` now holds that no module imports a ranking file and that only
+  `src/store/tournaments/ranking-results.ts` reads the folder.
 
 ## 59. Every tournament for a club: /national-clubs (2026-12-20)
 
@@ -8467,9 +8467,9 @@ build has no such route, and `/national-clubs` is its 404.
 | `/national-clubs/[club]` | "Where has this club played, and how did each team do?" | 225 |
 
 Both are static. `[club]` has `generateStaticParams` over the pages and `dynamicParams = false`, so
-`/national-clubs/nope` is the root 404. The code is `lib/national-clubs/directory.ts` (which team is whose, and which
-club has a page), `lib/national-clubs/archive.ts` (the archived editions, the tournaments family's),
-`components/national-clubs/national-club-view.ts` (the view models) and `components/national-clubs/NationalClubsPages.tsx`.
+`/national-clubs/nope` is the root 404. The code is `src/store/tournaments/national-club-directory.ts` (which team is whose, and which
+club has a page), `src/store/tournaments/national-club-archive.ts` (the archived editions, the tournaments family's),
+`src/site/features/tournaments/clubs/national-club-view.ts` (the view models) and `src/site/features/tournaments/clubs/NationalClubsPages.tsx`.
 The route files are thin.
 
 - **The index.** California's clubs first, then one section per state A to Z (by its full name; a country such as
@@ -8486,14 +8486,14 @@ The route files are thin.
   qualify status ("Qualified", "Did not qualify for the NIT"). A team links its own page at a live edition, or its row
   on the archived division's page (`#t-<key>`).
 - **Nothing is computed that the source pages do not print.** A live team's record, place and qualify status are the
-  event pages' own (`components/festival/qualify-view.ts` `cardOf`); an archived team's record and finish are the
-  archive pages' own (`components/past-results/past-results-view.ts` `teamRecord`, `finishWords`). There is no total,
-  no rating and no ranking. No page names a player: `tests/ui/national-clubs.test.ts` checks every page's text
+  event pages' own (`src/site/features/tournaments/event/qualify-view.ts` `cardOf`); an archived team's record and finish are the
+  archive pages' own (`src/site/features/tournaments/archive/past-results-view.ts` `teamRecord`, `finishWords`). There is no total,
+  no rating and no ranking. No page names a player: `tests/site/features/tournaments/national-clubs-pages.test.ts` checks every page's text
   against every roster name the site holds.
 
 ### 59.2 Which team is whose
 
-- **At a live edition** a team is the club's when the event's own resolution (`lib/festival/festival.ts`, §56.2)
+- **At a live edition** a team is the club's when the event's own resolution (`src/store/tournaments/live-event-files.ts`, §56.2)
   gives it a curated club. A team that took an automatic club of its own name belongs to no national club.
 - **In the archive** (`data/field-hockey/past-results/*.json`, `data/field-hockey/ranking-results/*.json`) a team is
   tied by `tieTeam(file, name)` with no event, and only in an edition and division the club rating reads. Everywhere
@@ -8512,11 +8512,11 @@ team is listed twice.
 The rating's list of events and divisions moved from `scripts/` to `lib/club-rating/` (`rated-events.ts`,
 `nitq-editions.ts`, `nif-editions.ts`, `history-editions.ts`, with the capture types in `capture-config.ts`), so the
 site and the rating read one list. `isRatedArchiveDivision(id, division)` is the site's question. The old modules under
-`scripts/lib/` re-export the new ones, and both rating files rebuild byte for byte (`tests/club-rating-file.test.ts`).
-The site still never imports `scripts/`. `lib/national-clubs/archive.ts` reads no file itself: its list is the
-tournaments family's archive (`lib/tournaments/archive.ts`, §58), so it holds nothing on the Worker or in another
-sport's build, and `lib/past-results/ranking-results.ts` stays the one module that reads `ranking-results/`
-(`tests/ranking-results-file.test.ts`).
+`scripts/lib/` re-export the new ones, and both rating files rebuild byte for byte (`tests/data/club-rating-file.test.ts`).
+The site still never imports `scripts/`. `src/store/tournaments/national-club-archive.ts` reads no file itself: its list is the
+tournaments family's archive (`src/store/tournaments/archive.ts`, §58), so it holds nothing on the Worker or in another
+sport's build, and `src/store/tournaments/ranking-results.ts` stays the one module that reads `ranking-results/`
+(`tests/data/ranking-results-file.test.ts`).
 
 ### 59.4 Joint squads, and the links with /clubs
 
@@ -8551,15 +8551,15 @@ sport's build, and `lib/past-results/ranking-results.ts` stays the one module th
 - **Links in.** The More sheet's "National clubs" row, after "Tournaments". A curated club's page at a live event
   ("Every tournament for SF Hawks"), and one line on each event's Clubs page. The link rows of `/tournaments` and
   `/clubs`, and each `/clubs/<slug>` with a national page. The sitemap lists the index and every club page.
-- **Gates.** `scripts/lib/prerender-expectations.ts` expects one page per club from the input (the events' files and
-  the archive read from the repository), `scripts/assert-prerender.ts` prints the count, `scripts/smoke-server.sh`
-  checks the sitemap's count and the 404s, `scripts/a11y-axe.mjs` runs the index, AGH, RUSH Devils and HTC CA, and
-  `scripts/assert-budgets.ts` holds the index and the largest club page (NATIONAL_INDEX, NATIONAL_CLUB).
+- **Gates.** `scripts/checks/lib/prerender-expectations.ts` expects one page per club from the input (the events' files and
+  the archive read from the repository), `scripts/checks/assert-prerender.ts` prints the count, `scripts/checks/smoke-server.sh`
+  checks the sitemap's count and the 404s, `scripts/checks/a11y-axe.mjs` runs the index, AGH, RUSH Devils and HTC CA, and
+  `scripts/checks/assert-budgets.ts` holds the index and the largest club page (NATIONAL_INDEX, NATIONAL_CLUB).
 - **The page cache.** With §58's 253 pages and these 222, `dist/server/prerendered-routes` went from 820,824,780 to
   979,885,283 bytes (measured 2026-12-21 after `pnpm build:vinext`), so by the rule in `next.config.ts` (at least 2 ×
   the folder, rounded up to a multiple of 128 MB) `cacheMaxMemorySize` is now **1,920 MB**, from 1,664 MB (1.78 ×).
 - **The archive's addresses.** An archived edition links `/tournaments/<series>/<edition>` and its division page
-  below it (§58). `archiveEditionPath` and `archiveDivisionPath` in `lib/national-clubs/archive.ts` take them from the
+  below it (§58). `archiveEditionPath` and `archiveDivisionPath` in `src/store/tournaments/national-club-archive.ts` take them from the
   registry's `archiveAddress`, the same function the archive's pages and redirects use.
 
 ## 60. The national club rating: a club's depth (2026-12-21)
@@ -8603,7 +8603,7 @@ stands above the average grows with how many teams the club has.
 > is 3.
 
 - **Depth**: for a club and age group, the most teams it fielded at one event of the season, championships apart
-  (`depth` in `scripts/lib/club-rating/model.ts`; WC Eagles' U-16 is 11, from the 2026 U-16 NIT). Teams at one event,
+  (`depth` in `src/ingest/club-rating/model.ts`; WC Eagles' U-16 is 11, from the 2026 U-16 NIT). Teams at one event,
   never events attended: a club that goes to six events with one team has a depth of 1.
 - **The championship side's prior**: its deviation is pulled, with the same one game's weight, not toward 0 but toward
   `depthSpread` × the expected largest of `depth` standard normal draws (`expectedBest`: 0 for one team, 0.56 for two,
@@ -8633,7 +8633,7 @@ Winners picked, then margin error in goals. The margin error is the measure to r
 some 600 decisive games, so a share of winners is good to about 1.7 points either way, and no change of a point is
 evidence by itself (2024-25's U-19 fell 3.8 points, 7 games, while its margin error fell from 2.29 to 2.27). The margin
 error falls in both seasons and in each of their six age groups.
-`tests/club-rating-file.test.ts` holds the championships to more winners and a tenth of a goal less error with depth
+`tests/data/club-rating-file.test.ts` holds the championships to more winners and a tenth of a goal less error with depth
 than without, in both seasons.
 
 Since this section the check also caps a predicted margin at `cap`, as the result is capped: a nine-goal forecast of a
@@ -8668,7 +8668,7 @@ side was there at all: with neither it nor depth, the rating loses three points.
 | 2026-27 U-19 | 13.4 → 5.4 | 4 → 7 | 7 |
 
 Ranges are about half as wide, and about half of each top 10 changed. WC Eagles stays first at every age in 2025-26
-(`tests/club-rating-file.test.ts`), and in 2026-27 is 7th at U-19, from 20th (§52.6). Elevate/SURGE's one Shooting Star
+(`tests/data/club-rating-file.test.ts`), and in 2026-27 is 7th at U-19, from 20th (§52.6). Elevate/SURGE's one Shooting Star
 team (§52.4 met it once already) leaves 2026-27's U-14 top 10. 2026-27 is still provisional until the Sunshine Showcase (§52.6): it has
 no championship side yet, so every club there rates effect plus lift.
 
@@ -8764,7 +8764,7 @@ The gain is indoors, where a club's teams meet the same field at qualifier after
 3,505 decisive games (about four times what chance moves a share that size) and a tenth of a goal, in each of the three
 seasons. Championship margins improve a little in both seasons, because a club's effect is no longer moved by which of
 its named teams an event happened to draw. Showcases are level: few outdoor teams have an earlier outdoor event that
-season to be known from. `tests/club-rating-file.test.ts` holds the indoor gain (two points, 0.05 goals) and the
+season to be known from. `tests/data/club-rating-file.test.ts` holds the indoor gain (two points, 0.05 goals) and the
 championships no worse.
 
 `lambdaTeam` at 0.5, 1, 2 and 4: indoor winners 66.5%, 66.2%, 65.8% and 64.4%; 0.5 costs 2024-25's showcases 0.07 goals,
@@ -8867,7 +8867,7 @@ The lists also showed a **wrong tie**: "Typhoon" at Collegeville's 2025 U-19 qua
 which was assigned to North Lake alone. It is Norlanco Stix's second team there, so the bare prefix "typhoon" is gone.
 
 **A word any club could use is tied only where it was checked.** Such an entry lists its `events`, and
-`tests/club-rating-file.test.ts` fails when the name turns up at another one, until someone checks whose it is there.
+`tests/data/club-rating-file.test.ts` fails when the name turns up at another one, until someone checks whose it is there.
 
 > §69.3 (2026-12-22) ties the Strikers, STYX, Rise and Bulldogs names below, from USA Field Hockey's older rankings.
 
@@ -8935,7 +8935,7 @@ exact draw from the model's posterior, not an approximation of it. `strengthVar`
 rating misses in both together measures the strength's uncertainty alone. Measured against what the model says:
 championships 0.77 and 0.93 to 0.96 (2024-25 and 2025-26), showcases 1.9 to 2.0 and 2.4 to 2.7 (2025-26 on), indoor
 1.7 to 2.6 and 1.9 to 2.2. So 1 is about right, a little wide outdoors and a little narrow indoors.
-`tests/club-rating-model.test.ts` holds the draws to the variance `forecastGames` computes another way.
+`tests/ingest/club-rating/club-rating-model.test.ts` holds the draws to the variance `forecastGames` computes another way.
 
 **Limits.** Mid-championship (June 15) the ranges hold 92% and 96%: by then most of the season is in both sides of the
 comparison, so it says only that they are not too narrow. A final range has nothing later to be tested against. Depth
@@ -9216,7 +9216,7 @@ file of `ranking-results/` does (§58).
 ### 68.1 The Cape Ann Winter Classic
 
 Cape Ann's indoor tournament in Fitchburg, Mass., December 19-20, 2026: 40 teams, 80 games at U-14, U-16 and U-19, rated as
-`indoor`. Tournaments run by clubs or by the coaches' association are listed in `lib/club-rating/club-event-editions.ts`.
+`indoor`. Tournaments run by clubs or by the coaches' association are listed in `src/domain/club-rating/club-event-editions.ts`.
 
 ### 68.2 An open division's team is half its club's U-16 and half its U-19
 
@@ -9245,7 +9245,7 @@ The differences are small, but half and half is best or within 0.003 of it in ev
 championship games be forecast (clubs first seen at the Winter Escape).
 
 **After the 2027 edition** (January 15-17; the file already refreshes itself, §54), move this entry from `UPCOMING_EVENTS`
-(`lib/club-rating/upcoming-events.ts`, §72.3) to `RATED_EVENTS` and rebuild.
+(`src/ingest/club-rating/forecast-events.ts`, §72.3) to `RATED_EVENTS` and rebuild.
 Not before: the file changes while it is played, and the rating's own files would no longer match it.
 
 ```ts
@@ -9264,7 +9264,7 @@ Not before: the file changes while it is played, and the rating's own files woul
 The Junior Premier Indoor League (JPIL: U-16 and U-19, December to February) and Outdoor League (JPOL: 11v11, April to June)
 are the largest club competitions the rating did not read: 1,138 games since December 2024, 1,035 of them with a score. `pnpm
 fetch-jph-results` reads them from AltiusLive, one edition per season (`jpil-2027`), one division per competition
-(`lib/club-rating/jph-editions.ts`).
+(`src/domain/club-rating/jph-editions.ts`).
 
 - **Roles.** JPIL is `indoor` and JPOL a `showcase`. A club may enter Elite and its region's league with two teams, so neither
   is a championship side; reading JPOL 2026 as a championship took the margin error at the events after it from 2.10 to 2.39.
@@ -9310,7 +9310,7 @@ does Shooting Star's Nor'easter and the Winter Escape) are in New England, one o
 - **Santa Jam** is small: five U-14 teams and three in an "Open U16/U19", which would be an `open` division (§68.2). Four names need
   a club: Billerica Blaze U14, Londonderry, STYX - HS (Maine Styx?) and Eagles House Team. Its U-10 and U-12 are too young.
 
-After each: read its divisions' format, then add it to `lib/club-rating/club-event-editions.ts`.
+After each: read its divisions' format, then add it to `src/domain/club-rating/club-event-editions.ts`.
 
 *Outdoor 11v11 events the rating has never read:*
 
@@ -9354,7 +9354,7 @@ The forward-chain test (§53.1) over the games it could already forecast, before
 to two standard errors, and the 2025-26 championships are level. The seven fewer winners in 2024-25 are eleven lost and four gained,
 in games forecast nearly level (by a fifth of a goal on average).
 
-Those near-level games also moved one test. `tests/club-rating-forecast.test.ts` held the winners lost to counting the National
+Those near-level games also moved one test. `tests/ingest/club-rating/club-rating-forecast.test.ts` held the winners lost to counting the National
 Indoor Festivals (§55.3) under half a point in each season; half a point of one season is three games. The new
 games make it four in 2024-25 (432 against 436 of 598) and two the other way in 2025-26 (532 against 530 of 685), so it now holds it
 over both seasons' 1,283 decided games together, and the margin error in each season as before.
@@ -9483,7 +9483,7 @@ variance already assumed. That is a small gain of its own (0.046 squared goals a
 
 ### 70.2 What is rated, and how
 
-A division of an event can now be of another kind than the event (`kinds` in `lib/club-rating/rated-events.ts`):
+A division of an event can now be of another kind than the event (`kinds` in `src/domain/club-rating/rated-events.ts`):
 
 | Kind | What | Weight | Divisions |
 |---|---|---|---|
@@ -9620,7 +9620,7 @@ Owner ask, 2026-12-23, after "Are there any tournaments that our club ratings do
 
 §53.8 left out the 2025 Region 5 U-19 championship (April 26-27, 2025, Spring City, Pa.) because USA Field Hockey posted it only as a PDF. It
 is the qualifiers' kind of sheet (§53), so `pnpm fetch-nitq-sheets --edition rcc-region-5-u19-2025` now reads it: 8 clubs, 20 games,
-all scored, rated as a `championship`. Its entry is `HISTORY_SHEET_EDITIONS` in `lib/club-rating/history-editions.ts`.
+all scored, rated as a `championship`. Its entry is `HISTORY_SHEET_EDITIONS` in `src/domain/club-rating/history-editions.ts`.
 
 - **Two days on one page.** The games below "DAY TWO BEGINS" take the sheet's `dayTwo`; a sheet with a second day and an entry
   without one, or the reverse, stops the capture.
@@ -9687,7 +9687,7 @@ club-forecasts` now writes what the rating says of each game before its day to
 constants and the games it knew. A game is frozen once, only before its own day (UTC), and never changed; the contract
 refuses anything else, and the commit dates it.
 
-The routine, for an event in `lib/club-rating/upcoming-events.ts`:
+The routine, for an event in `src/ingest/club-rating/forecast-events.ts`:
 
 1. **A day or two before**: capture the newest results, `pnpm club-forecasts`, commit and merge before the first game. Run it
    again on later evenings for games whose teams have become known.

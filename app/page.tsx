@@ -1,30 +1,30 @@
 import type { Metadata } from 'next';
 
-import { ClubSeasonPage, clubSeasonMetadata } from '../components/club-season/pages/ClubSeasonPage';
-import { OG_BASE, SITE_NAME, leaguesBySectionWords } from '../components/layout/site';
-import JsonLd from '../components/metadata/JsonLd';
-import { websiteJsonLd } from '../components/metadata/structured-data';
-import { HOME_IS_CLUB_SEASON } from '../lib/home';
-import { SPORT_AUDIENCE } from '../lib/sports/current';
-import { TEAMS } from '../lib/teams';
+import { ClubSeasonPage, clubSeasonMetadata } from '../src/site/features/club-season/pages/ClubSeasonPage';
+import { OG_BASE, SITE_NAME, leaguesBySectionWords } from '../src/site/metadata/site';
+import JsonLd from '../src/site/metadata/JsonLd';
+import { websiteJsonLd } from '../src/site/metadata/structured-data';
+import { HOME_IS_CLUB_SEASON } from '../src/catalog/sports/home';
+import { SPORT_AUDIENCE } from '../src/catalog/sports/current';
+import { TEAMS } from '../src/catalog/teams/teams';
 
 /**
- * `/` is this build's home (lib/sports/current.ts SPORT_HOME, lib/home.ts): the Scores page in every build but
+ * `/` is this build's home (src/catalog/sports/current.ts SPORT_HOME, src/catalog/sports/home.ts): the Scores page in every build but
  * volleyball's, where from December to the August rollover it is the club season's hub, the page of /club-season
- * (components/club-season/pages/ClubSeasonPage.tsx, DESIGN §40). The rest of this comment is the Scores case.
+ * (src/site/features/club-season/pages/ClubSeasonPage.tsx, DESIGN §40). The rest of this comment is the Scores case.
  *
  * `/` is the Scores page (DESIGN §33, "Home is Scores"): the score day view opened on today's
  * Pacific date, the same view `/schedule` and `/scores/[date]` print
- * (components/schedule/ScoreDay.tsx). There is no separate home layout. `home` tells the view this is
+ * (src/site/features/schedule/ScoreDay.tsx). There is no separate home layout. `home` tells the view this is
  * `/`: the visually hidden h1 starts with the site name.
  *
- * The one thing this page adds (components/home/HomeScoreDay.tsx) is the first-visit block, "Find your team", which the view prints at
+ * The one thing this page adds (src/site/features/home/HomeScoreDay.tsx) is the first-visit block, "Find your team", which the view prints at
  * the top of its main column; the scope stylesheet shows it only while no league is remembered. Above it, in field
- * hockey's build, a section head pointing to the 2026 NCFH.net Awards on Stick Together (components/home/AwardsNotice.tsx)
+ * hockey's build, a section head pointing to the 2026 NCFH.net Awards on Stick Together (src/site/features/home/AwardsNotice.tsx)
  * and, only around each event's dates, one pointing to the National Hockey Festival's results and one to Shooting Star
- * Thanksgiving's (components/home/FestivalNotice.tsx, DESIGN §35.8, §37).
+ * Thanksgiving's (src/site/features/home/FestivalNotice.tsx, DESIGN §35.8, §37).
  *
- * Imports are relative, never `@/` (README, "Local development"): tests/ui/schedule-view.test.ts and others render
+ * Imports are relative, never `@/` (README, "Local development"): tests/site/features/schedule/schedule-view.test.ts and others render
  * pages with `react-dom/server` under Vitest, which has no path alias.
  *
  * Static: "today" is the snapshot's own Pacific day (`getToday()`), never `Date.now()`, and there is
@@ -38,7 +38,7 @@ const SCORES_METADATA: Metadata = {
   openGraph: { ...OG_BASE, title: SITE_NAME, url: '/' },
 };
 
-/** Static, as tests/ui/page-metadata.test.ts reads it: the hub's own metadata at `/` while it is home. */
+/** Static, as tests/site/routes/page-metadata.test.ts reads it: the hub's own metadata at `/` while it is home. */
 export const metadata: Metadata = HOME_IS_CLUB_SEASON ? clubSeasonMetadata('/') : SCORES_METADATA;
 
 export default async function Home() {
@@ -55,9 +55,9 @@ export default async function Home() {
   // `process.env.SCVAL_HOME`, which next.config.ts and vite.config.ts inline from SPORT_HOME: Next counts a client
   // module that a route's server modules import statically as that route's, rendered or not, so a static import put
   // "Find your team" in `/`'s first load where `/` is the club season's hub (+10,697 B in volleyball, 2026-12-06). Unset
-  // under Vitest, where the branch is reached whenever the hub is not home (tests/home-switch.test.ts holds the import).
+  // under Vitest, where the branch is reached whenever the hub is not home (tests/site/prefs/home-switch.test.ts holds the import).
   if (process.env.SCVAL_HOME !== 'club-season') {
-    const { default: HomeScoreDay } = await import('../components/home/HomeScoreDay');
+    const { default: HomeScoreDay } = await import('../src/site/features/home/HomeScoreDay');
     return (
       <>
         <JsonLd data={websiteJsonLd()} />

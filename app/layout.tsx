@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Barlow_Semi_Condensed, Public_Sans } from 'next/font/google';
-import { OG_BASE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SITE_WORDMARK } from '../components/layout/site';
-import { THEME_COLOR } from '../components/prefs/theme-script';
+import { OG_BASE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SITE_WORDMARK } from '../src/site/metadata/site';
+import { THEME_COLOR } from '../src/site/prefs/theme-script';
 
 import './globals.css';
 
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   // The fallback for metadata that declares no `openGraph` of its own (a `generateMetadata` that
   // answers an unknown param); every page, the 404 included, replaces it whole and states its own
-  // og:title (components/layout/site.ts OG_BASE).
+  // og:title (src/site/metadata/site.ts OG_BASE).
   openGraph: { ...OG_BASE },
   twitter: { card: 'summary_large_image' },
   // No `robots` here on purpose. `index, follow` is what a crawler assumes when the tag is absent,
@@ -69,7 +69,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Matches --sx-band (the header) in each mode, so a phone's browser bar continues it. These follow
   // the OS; an explicit Light/Dark choice prepends a media-less meta that outranks them
-  // (components/prefs/theme-script.ts), from the same THEME_COLOR pair.
+  // (src/site/prefs/theme-script.ts), from the same THEME_COLOR pair.
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: THEME_COLOR.light },
     { media: '(prefers-color-scheme: dark)', color: THEME_COLOR.dark },
@@ -77,10 +77,10 @@ export const viewport: Viewport = {
 };
 
 /**
- * The document itself is components/layout/RootShell.tsx. The Worker loads this file when it starts and that one imports
+ * The document itself is src/site/shell/RootShell.tsx. The Worker loads this file when it starts and that one imports
  * the season's data, so it is imported only when a page is rendered (README "Cloudflare Workers", "Start-up").
  */
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
-  const { default: RootShell } = await import('../components/layout/RootShell');
+  const { default: RootShell } = await import('../src/site/shell/RootShell');
   return <RootShell fontVariables={[publicSans.variable, barlowSemiCondensed.variable].join(' ')}>{children}</RootShell>;
 }

@@ -2,22 +2,24 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import JvSchedule from '../../../components/jv/JvSchedule';
-import { buildLeagueJvScheduleView } from '../../../components/jv/jv-view';
-import { BUILD_INSTANT } from '../../../components/layout/build-instant';
-import LastUpdated from '../../../components/layout/LastUpdated';
-import { leagueChips, leagueHrefs } from '../../../components/layout/league-chips';
-import PageHeader from '../../../components/layout/PageHeader';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../../components/layout/site';
-import ScopeBar from '../../../components/prefs/ScopeBar';
-import EmptyState from '../../../components/ui/EmptyState';
-import { getFetchedAt, getGameDates } from '../../../lib/data';
-import { monthDay, plural } from '../../../lib/format';
-import { regionIdSuffix } from '../../../components/leaders/scope';
-import { LEAGUE_IDS, getLeague, regionOf, standaloneName } from '../../../lib/leagues';
-import { SEASON_DISPLAY } from '../../../lib/season';
-import { GENDER_NAME, SPORT } from '../../../lib/sports/current';
-import { SECOND_LEVEL } from '../../../components/words/level-words';
+import JvSchedule from '../../../src/site/features/levels/JvSchedule';
+import { buildLeagueJvScheduleView } from '../../../src/site/features/levels/jv-view';
+import { BUILD_INSTANT } from '../../../src/site/layout/build-instant';
+import LastUpdated from '../../../src/site/layout/LastUpdated';
+import { leagueChips, leagueHrefs } from '../../../src/site/prefs/league-chips';
+import PageHeader from '../../../src/site/layout/PageHeader';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../../src/site/metadata/site';
+import ScopeBar from '../../../src/site/prefs/ScopeBar';
+import EmptyState from '../../../src/site/ui/EmptyState';
+import { getFetchedAt } from '../../../src/store/season/snapshot';
+import { getGameDates } from '../../../src/store/season/games';
+import { monthDay } from '../../../src/core/dates';
+import { plural } from '../../../src/core/words';
+import { regionIdSuffix } from '../../../src/site/words/league-words';
+import { LEAGUE_IDS, getLeague, regionOf, standaloneName } from '../../../src/catalog/leagues/leagues';
+import { SEASON_DISPLAY } from '../../../src/catalog/sports/current-season';
+import { GENDER_NAME, SPORT } from '../../../src/catalog/sports/current';
+import { SECOND_LEVEL } from '../../../src/site/words/level-words';
 
 /**
  * `/jv/<league>` — "When does our JV play, and how did it go?" Every JV game with a side in the league, by
@@ -27,7 +29,7 @@ import { SECOND_LEVEL } from '../../../components/words/level-words';
  * with a varsity game; a team page lists one school's JV games. This page is the league's JV calendar,
  * including the dates only JV teams play (SCVAL basketball's Monday JV round before the last varsity night).
  * Where the league's own schedule sets the JV round, a game MaxPreps does not list yet is listed from the
- * schedule and noted "League schedule" (lib/jv/jv-official.ts).
+ * schedule and noted "League schedule" (src/domain/levels/jv-official.ts).
  *
  * One static page per league, nothing derived from `Date.now()`: "today" is the JV file's own date.
  */

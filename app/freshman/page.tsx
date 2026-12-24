@@ -2,18 +2,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { FreshmanLeagueGames, FreshmanTeamIndex } from '../../components/freshman/FreshmanGames';
-import { buildLeagueFreshmanHubView, buildLeagueFreshmanTeams, freshmanLeagues } from '../../components/freshman/freshman-view';
-import { BUILD_INSTANT } from '../../components/layout/build-instant';
-import LastUpdated from '../../components/layout/LastUpdated';
-import PageHeader from '../../components/layout/PageHeader';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
-import EmptyState from '../../components/ui/EmptyState';
-import SectionHeader from '../../components/ui/SectionHeader';
-import { getFreshmanFetchedAt, hasFreshmanLevel } from '../../lib/freshman/freshman';
-import { LEAGUE_IDS, getLeague } from '../../lib/leagues';
-import { GENDER_NAME, SPORT } from '../../lib/sports/current';
-import { FRESHMAN_LEVEL, SECOND_LEVEL } from '../../components/words/level-words';
+import { FreshmanLeagueGames, FreshmanTeamIndex } from '../../src/site/features/levels/FreshmanGames';
+import { buildLeagueFreshmanHubView, buildLeagueFreshmanTeams, freshmanLeagues } from '../../src/site/features/levels/freshman-view';
+import { BUILD_INSTANT } from '../../src/site/layout/build-instant';
+import LastUpdated from '../../src/site/layout/LastUpdated';
+import PageHeader from '../../src/site/layout/PageHeader';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../src/site/metadata/site';
+import EmptyState from '../../src/site/ui/EmptyState';
+import SectionHeader from '../../src/site/ui/SectionHeader';
+import { getFreshmanFetchedAt, hasFreshmanLevel } from '../../src/store/levels/freshman';
+import { LEAGUE_IDS, getLeague } from '../../src/catalog/leagues/leagues';
+import { GENDER_NAME, SPORT } from '../../src/catalog/sports/current';
+import { FRESHMAN_LEVEL, SECOND_LEVEL } from '../../src/site/words/level-words';
 
 /**
  * `/freshman` — "When does our freshman team play, and how did it do?" The freshman hub (girls soccer and boys

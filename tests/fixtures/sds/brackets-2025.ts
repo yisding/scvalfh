@@ -1,6 +1,6 @@
 /**
  * Last season's San Diego Section brackets in this season's file shape, and last season's MaxPreps rows as
- * games, so tests can run lib/postseason/sds-bracket.ts against a bracket that was really played (plan final-07,
+ * games, so tests can run src/domain/postseason/sds-bracket.ts against a bracket that was really played (plan final-07,
  * 2026-10-29). Nothing on the site reads this module.
  *
  * - `seedsFromHistory('sds')` turns the 2025 brackets in data/field-hockey/history-brackets-2025-26.json (transcribed from
@@ -9,26 +9,27 @@
  *   Mon Nov 3) and the round dates as the sheet had them. It is checked against 2025's playoffs window,
  *   Nov 2–15 (the 2025 finals were Sat Nov 15).
  * - `sdsGames2025()` rebuilds the 26 San Diego playoff rows of data/field-hockey/prior-season.json (every final between two
- *   San Diego teams on or after Nov 2, 2025) with tests/game-builder.ts `game()` on their own dates, tagged
- *   `section-playoffs` as the pipeline tags them now (lib/classify.ts keys the window on 2026's dates, so the
+ *   San Diego teams on or after Nov 2, 2025) with tests/support/game-builder.ts `game()` on their own dates, tagged
+ *   `section-playoffs` as the pipeline tags them now (src/domain/games/classify.ts keys the window on 2026's dates, so the
  *   tag is passed). MaxPreps has 26 of the 30 bracket games: no row for the play-in, for Bonita Vista v
  *   Westview and Rancho Buena Vista v Helix (Division II first round) or for Rancho Buena Vista v Olympian
  *   (Division II quarterfinal).
  */
 
-import { getHistoryBrackets } from '../../../lib/history/history';
-import type { SectionBracketDivision } from '../../../lib/history/history-brackets-schema';
-import { LEAGUE_IDS, getLeague } from '../../../lib/leagues';
-import { getPriorSeason } from '../../../lib/history/prior-season';
+import { getHistoryBrackets } from '../../../src/store/history/history';
+import type { SectionBracketDivision } from '../../../src/domain/history/history-brackets-schema';
+import { LEAGUE_IDS, getLeague } from '../../../src/catalog/leagues/leagues';
+import { getPriorSeason } from '../../../src/store/history/prior-season';
 import {
   sdsBracketsSchema,
   type SdsBracketsDivision,
   type SdsBracketsFile,
   type SdsDivisionId,
-} from '../../../lib/postseason/sds-brackets-schema';
-import { teamsInLeague } from '../../../lib/teams';
-import type { Game, TeamSlug } from '../../../lib/types';
-import { game } from '../../game-builder';
+} from '../../../src/domain/postseason/sds-brackets-schema';
+import { teamsInLeague } from '../../../src/catalog/teams/teams';
+import type { Game } from '../../../src/model/game';
+import type { TeamSlug } from '../../../src/model/ids';
+import { game } from '../../support/game-builder';
 
 /** The 2025 playoffs, inclusive: play-ins from Mon Nov 3, finals Sat Nov 15 (window opens Nov 2, as in 2026). */
 export const SDS_2025_WINDOW = { first: '2025-11-02', last: '2025-11-15' } as const;

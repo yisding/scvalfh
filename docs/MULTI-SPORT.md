@@ -14,15 +14,15 @@ A sport is chosen at build time. Each sport is a separate build and deploy of th
 own origin (a subdomain such as `soccer.` is a hosting choice on top of this). We chose this over a
 `/[sport]/…` route prefix for these reasons:
 
-- Every route is prerendered. `scripts/assert-prerender.ts` checks exact counts derived from one
+- Every route is prerendered. `scripts/checks/assert-prerender.ts` checks exact counts derived from one
   snapshot and one league config, and a prefix would turn every route family into sport × league.
-- `scripts/assert-budgets.ts` holds each page to its Stage-0 weight. The Worker bundles its data, so
+- `scripts/checks/assert-budgets.ts` holds each page to its Stage-0 weight. The Worker bundles its data, so
   every sport in one Worker would put every sport's snapshot in it. The root layout's blocking head
   script also embeds a slug→league map that would then hold every sport's teams.
 - Preferences live in `localStorage`: `scvalfh.league`, `scvalfh.region`, `scvalfh.theme` and the
   pinned team's slug. The same school slug (`cupertino`) names a different team in each sport, so one
   origin would mix them up.
-- The copy-honesty rules in `scripts/copy-rules.ts` state league facts that are true for field hockey
+- The copy-honesty rules in `scripts/checks/lib/copy-rules.ts` state league facts that are true for field hockey
   and may be false for another sport (for example "EAL school", Red Bluff, the Sunset "field hockey
   league"), so they are per sport by nature.
 
@@ -33,8 +33,8 @@ field hockey's and, since 2026-12-06, volleyball's, `HAS_CLUB_CALENDAR`; `/club-
 volleyball's alone, `HAS_CLUB_HUB`).
 (`/jv` and `/history/2025-26` are every build's now.) A page that shows one school across several
 sports would need links between origins: since 2026-11-16 the footer links every other sport's site and a team
-page links the same school's page on each other site that covers it (`lib/sports/sites.ts`,
-`lib/schools/other-sports.ts`; README, "Links between the sport sites").
+page links the same school's page on each other site that covers it (`src/catalog/sports/sites.ts`,
+`src/catalog/schools/other-sports.ts`; README, "Links between the sport sites").
 
 ## The seam: `lib/sports/`
 
@@ -46,7 +46,7 @@ page links the same school's page on each other site that covers it (`lib/sports
 | `val-soccer.ts` | The VAL's middle school season. It reuses `SOCCER`; what differs is the season, which is read from the league's own site. |
 | `league-site.ts` | The URL of a level's schedule page on a league's own TeamSideline site, shared by the pipeline and the About page. |
 | `sites.ts` | The five sport sites and their production origins, for the links from one site to the others. |
-| `current.ts` | `SPORT_ID`, `SPORT` and `SPORT_SEASON`, the build's one switch point; `bySport`, the way every per-sport choice is made; `SPORT_FEATURES`, the pages a sport has beyond every build's (`HAS_RECRUITING`, `HAS_CLUB_CALENDAR`, `HAS_FESTIVAL`, `HAS_CLUB_HUB`); `SPORT_HOME`, what `/` is (`'scores'`, or volleyball's `'club-season'` from December 2026 to its August rollover), which `lib/home.ts` spells out for every server module (DESIGN §40); `DATA_DIR` (`data/<sport>`); and the derived words `GENDER_NAME` ('Girls'), `PROGRAM_WORDS` ('girls varsity') and `SPORT_AUDIENCE` ('girls varsity field hockey'). |
+| `current.ts` | `SPORT_ID`, `SPORT` and `SPORT_SEASON`, the build's one switch point; `bySport`, the way every per-sport choice is made; `SPORT_FEATURES`, the pages a sport has beyond every build's (`HAS_RECRUITING`, `HAS_CLUB_CALENDAR`, `HAS_FESTIVAL`, `HAS_CLUB_HUB`); `SPORT_HOME`, what `/` is (`'scores'`, or volleyball's `'club-season'` from December 2026 to its August rollover), which `src/catalog/sports/home.ts` spells out for every server module (DESIGN §40); `DATA_DIR` (`data/<sport>`); and the derived words `GENDER_NAME` ('Girls'), `PROGRAM_WORDS` ('girls varsity') and `SPORT_AUDIENCE` ('girls varsity field hockey'). |
 
 **Choosing among sports.** A value that differs by sport is `bySport({ 'field-hockey': …, soccer: …, basketball: …,
 volleyball: … })`. The record must name every `SportId`, so adding a sport to `SPORT_IDS` is a type error at each
@@ -61,7 +61,7 @@ shipped in every other sport's Worker (about 700 KB of it, until 2026-12-06). A 
 calendar's, field hockey's and volleyball's since 2026-12-06) tests field hockey's literal first and then the
 other's, `… === 'field-hockey' ? load(fieldHockey) : process.env.SCVAL_SPORT === 'volleyball' ? load(volleyball) :
 EMPTY`, each branch a call, so the bundler folds it and the test does not read it as a chain that must name every
-sport (`lib/players/club-events.ts`). `tests/sport-choices.test.ts`
+sport (`src/store/clubs/club-events.ts`). `tests/architecture/sport-choices.test.ts`
 holds the rules: no multi-way `IS_*` chain anywhere, every data chain names every sport, each branch its own
 file, and every module that imports a field hockey data file chooses on the literal. Every sport's data is under `data/<sport>/` (field hockey's moved from `data/` on 2026-11-18); `data/` itself
 holds only those folders and the files kept by person across sports (`data/players.json`,
@@ -69,41 +69,41 @@ holds only those folders and the files kept by person across sports (`data/playe
 
 `shape.ts`, `field-hockey.ts` and `current.ts` are leaves, importing nothing but each other and the other sports'
 definitions. They are on the client-safe allowlist in
-`tests/ui/client-boundary.test.ts`, but `current.ts` cannot be reached from a client module in practice: it imports
+`tests/architecture/client-boundary.test.ts`, but `current.ts` cannot be reached from a client module in practice: it imports
 the other sports' definitions, which are not on the list, so a client module gets a per-build fact as a prop (NavLink's
-and MoreMenu's `exact`, 2026-12-06). `lib/season.ts` derives its constants from the switch, keeping
+and MoreMenu's `exact`, 2026-12-06). `src/catalog/sports/current-season.ts` derives its constants from the switch, keeping
 their names and values. So do:
 
-- the fetchers: `lib/teams.ts`, `lib/leagues.ts`, and in `lib/sources/` the files `sblive.ts`,
+- the fetchers: `src/catalog/teams/teams.ts`, `src/catalog/leagues/leagues.ts`, and in `lib/sources/` the files `sblive.ts`,
   `cifss.ts`, `ccs.ts`, `vnn-ics.ts` and `http.ts`
-- `scripts/fetch-prior-season.ts`
-- the rating constants: `lib/ratings/ratings.ts` and `adjusted-scoring.ts`
-- the player-stat lines: `lib/players/player-stats-schema.ts` and `note-stats.ts`
-- the site's sport words in `components/layout/site.ts`, `components/metadata/*`, the page
+- `scripts/season/fetch-prior-season.ts`
+- the rating constants: `src/domain/ratings/ratings.ts` and `adjusted-scoring.ts`
+- the player-stat lines: `src/domain/players/player-stats-schema.ts` and `note-stats.ts`
+- the site's sport words in `src/site/metadata/site.ts`, `components/metadata/*`, the page
   descriptions and titles under `app/`, and the team, game and day views
 
-`tests/sports.test.ts` pins each moved value to the literal it replaced. The built pages are
+`tests/catalog/sports/sports.test.ts` pins each moved value to the literal it replaced. The built pages are
 byte-identical to the build before the seam.
 
 ## What is already cross-sport (keep)
 
 - **Schools.** A team id is MaxPreps' school id, so it is the same in every sport. A school's name,
-  short name, abbreviation, mascot, city, colors, address (`lib/schools/table`), mascot tile, venue,
+  short name, abbreviation, mascot, city, colors, address (`src/catalog/schools/table`), mascot tile, venue,
   si.com school id and VNN site id carry nothing sport-specific. The sport is chosen by the MaxPreps
   `sportSeasonId`. A si.com TEAM id is per sport (Homestead, si.com school 11004 in all three: field hockey
   458667, girls soccer 364703, boys basketball 155793), so each sport's registry records its own.
 - **Regions and sections.** `REGIONS` is fully generic. A section's id, names, region and MaxPreps
   section id are generic too.
-- **The domain types.** These are in `lib/types.ts`: ids, `Team`, `Game` and its sides, status,
+- **The domain types.** These are in `src/model/`: ids, `Team`, `Game` and its sides, status,
   provenance and venue, `Standing`, `TiebreakInfo`, the health and cross-check rows.
 - **The engines.**
-  - The standings accumulation and stage interpreter in `lib/standings/engine.ts`. A league's points rule is
+  - The standings accumulation and stage interpreter in `src/domain/standings/engine.ts`. A league's points rule is
     already config (`LeagueRules.points`).
   - The season-phase and window logic.
-  - The least-squares rating fit in `lib/ratings/ratings.ts`. Its model is generic; only its constants
+  - The least-squares rating fit in `src/domain/ratings/ratings.ts`. Its model is generic; only its constants
     are tuned to field hockey.
-  - The date, time, place, streak and plural helpers in `lib/format.ts`.
-  - `lib/game-id.ts`, `lib/schema-primitives.ts` and `lib/stable-json.ts`.
+  - The date, time, place, streak and plural helpers in `src/core/dates.ts`.
+  - `src/domain/games/game-id.ts`, `src/core/schema-primitives.ts` and `src/core/stable-json.ts`.
 - **The pipeline machinery.** In `lib/pipeline/`: `contract.ts`, `ledger.ts`, the transports, the
   corpus manifest, `read.ts` and the step order in `run.ts`. The MaxPreps clients already take a
   `sportSeasonId`.
@@ -113,7 +113,7 @@ byte-identical to the build before the seam.
   - In `components/ui/`: the form strip, monograms, score glyph, result, status and place chips,
     tags, empty states and berth meter.
   - The bracket drawing, the schedule lists, day navigation and timeline rail.
-  - All of `components/prefs/`, and the top and bottom navigation.
+  - All of `src/site/prefs/`, and the top and bottom navigation.
 
 ## What is field hockey's (to separate, sport by sport)
 
@@ -136,22 +136,22 @@ byte-identical to the build before the seam.
     kicks (shaped like 'SO', named differently).
   - Done (2026-11-13): `Sport.scoring.overtime` ('sudden-victory', 'two-halves', 'until-decided') and
     `Sport.scoring.tiebreak` (words and tag: 'a shootout' / 'SO', 'penalty kicks' / 'PK', none for
-    basketball), mirrored in `lib/format.ts` for client modules. The stored decider stays 'SO' in every
+    basketball), mirrored in `src/core/words.ts` for client modules. The stored decider stays 'SO' in every
     sport. A level final marked W and L in a game that must have a winner (any postseason game; any
-    basketball game) is the marked side's win (`lib/postseason/level-final.ts`). Soccer's overtime is never
+    basketball game) is the marked side's win (`src/domain/postseason/tied-final.ts`). Soccer's overtime is never
     counted ('OT'), basketball's always is ('3 OT'), and a coach's overtime note is believed on any score
     in both. docs/LEAGUE-RULES.md, "How a game's result is read", has the table.
-  - Done (2026-11-13): `Game.result` and `lib/results/result.ts` are every sport's: the recorded winner, ending
+  - Done (2026-11-13): `Game.result` and `src/domain/results/result.ts` are every sport's: the recorded winner, ending
     and certainty of each final, the reading of a second source's score, and cited corrections
-    (the fixture ledger’s result, lib/fixtures/, one list per sport).
+    (the fixture ledger’s result, src/domain/corrections/, one list per sport).
 - **Goal vocabulary.**
   - The `h2h-goal-diff`, `h2h-goals-against` and `division-goals-against` tiebreak stages.
-  - The GF/GA/GD columns, legend and "no goal differential" in `components/standings/standings-table/`.
+  - The GF/GA/GD columns, legend and "no goal differential" in `src/site/features/standings/standings-table/`.
   - `GoalDiffBar`, the goal-margin strips, and the leaders' goals-per-game boards.
   - The stored keys `gf`/`ga`/`gd` are really for/against and can stay; only their labels change.
-- **Ratings.** The Elo-adjusted scoring model (`lib/ratings/adjusted-scoring.ts`) is a Poisson goal
+- **Ratings.** The Elo-adjusted scoring model (`src/domain/ratings/adjusted-scoring.ts`) is a Poisson goal
   model, which fits low scores only. Basketball needs a margin model (fitted 2026-12-03 to a cap of 40 and
-  30 Elo per point, `lib/sports/basketball.ts`), and a Gaussian or offense/defense rating in place of Poisson, so the model must
+  30 Elo per point, `src/catalog/sports/basketball.ts`), and a Gaussian or offense/defense rating in place of Poisson, so the model must
   become optional per sport.
 - **Player stats.** The field and goalkeeper lines, the game-note regexes (goal, assist, save, hat
   trick) and the positions F/M/D/G. Basketball has points, rebounds, assists, steals, blocks and
@@ -173,7 +173,7 @@ with each other sport's beside them, and a school that plays several sports is s
 rename in step 3 is done, as `holdsChampionship`, by an upgrade on load and no schema version: 2026-12-06.)
 
 1. **The sport seam (done).** Sport identifiers, words, rating constants and stat lines are read from
-   `lib/sports/current.ts`. No output changed.
+   `src/catalog/sports/current.ts`. No output changed.
 2. **Schools apart from teams.**
    - Split `Seed` into a sport-agnostic `School` (in `lib/schools/`) and a per-sport team entry:
      league, division, coverage, si.com team, sport aliases.
@@ -185,13 +185,13 @@ rename in step 3 is done, as `holdsChampionship`, by an upgrade on load and no s
      instances under `lib/sports/field-hockey/`.
    - Split `SectionConfig` into a generic section and a per-sport overlay.
    - Rename `holdsFieldHockeyChampionship`. Done as `holdsChampionship`, without a `schemaVersion` bump: a file
-     under the old name is renamed on load (`renameChampionshipFlag`, `lib/snapshot/snapshot-migrate.ts`), and
+     under the old name is renamed on load (`renameChampionshipFlag`, `src/domain/snapshot/snapshot-migrate.ts`), and
      each sport's next refresh writes the new one.
 4. **Per-sport data.**
    - Put each new sport's files under `data/<sport>/` behind a static import map
      (`lib/sports/<sport>/bundled.ts`), because a Worker has no filesystem.
    - Add `--sport` to the pipeline's `RunArgs` and carry the definition on `RunContext`.
-   - Make `update-data.yml`, `tests/workflows.test.ts` and the assert scripts take the sport.
+   - Make `update-data.yml`, `tests/operations/workflows.test.ts` and the assert scripts take the sport.
    - Field hockey's files moved from `data/*` to `data/field-hockey/` on 2026-11-18, so every sport's data is under `data/<sport>/`.
 5. **Rules that vary by sport.**
    - Add `allowsTies`, the decider kinds and their words, and the record format (W-L-T or W-L) to
@@ -201,7 +201,7 @@ rename in step 3 is done, as `holdsChampionship`, by an upgrade on load and no s
    - Hold the golden files (`tests/golden/`) for field hockey to byte equality throughout.
 6. **The second sport.** Soccer first (SCVAL girls soccer is built: see above): its rules are closest to field hockey's (ties, 3-1-0, goal
    difference, goalkeepers). Then basketball. Each needs its own `SportSeason` read by
-   `scripts/discover-season.ts`, league configs with citations, a registry and copy rules.
+   `scripts/season/discover-season.ts`, league configs with citations, a registry and copy rules.
 
 ## Girls soccer: SCVAL (2026-11-06)
 
@@ -211,19 +211,19 @@ prerendered page has the same text and markup as before (compared page by page, 
 aside), and the field hockey tests, golden files and asserts pass as they were.
 
 - **The switch.** `SCVAL_SPORT` (unset or `field-hockey`, or `soccer`), read once in
-  `lib/sports/current.ts` (`SPORT_ID`, `IS_FIELD_HOCKEY`, `DATA_DIR`, `HAS_HISTORY`, `HAS_RECRUITING`, `HAS_CLUB_CALENDAR`).
+  `src/catalog/sports/current.ts` (`SPORT_ID`, `IS_FIELD_HOCKEY`, `DATA_DIR`, `HAS_HISTORY`, `HAS_RECRUITING`, `HAS_CLUB_CALENDAR`).
   `next.config.ts` (`env`) and `vite.config.ts` (`define`) inline it, so the browser, the prerender and a
   Worker agree.
-- **The sport.** `lib/sports/soccer.ts` (`SOCCER`, `SOCCER_GIRLS_SEASON`), its MaxPreps ids read live.
+- **The sport.** `src/catalog/sports/soccer.ts` (`SOCCER`, `SOCCER_GIRLS_SEASON`), its MaxPreps ids read live.
   `SportSeason` gained `hubPath` (the girls' hub is `/ca/soccer/girls/`; `/ca/soccer/` is the boys') and
   `hubSportSeasonId` (the hub's ssid is not the team season's, so the bootstrap step accepts exactly the one
   observed). The rating constants are field hockey's, not refitted.
-- **The league and registry.** `lib/league-config/soccer/scval.ts` (from the SCVAL Soccer By-Laws and the
-  two 2026-27 girls schedules) and `lib/registry/soccer/scval.ts` (15 seeds; MaxPreps keeps Fremont in no
-  league, so El Camino's table has seven rows and `maxprepsMissing: ['fremont']`). `lib/leagues.ts`,
-  `lib/teams.ts`, `lib/league-config/sections.ts` (`SECTIONS`, `REGIONS`, `CCS`) and `data-quality.ts`
+- **The league and registry.** `src/catalog/leagues/config/soccer/scval.ts` (from the SCVAL Soccer By-Laws and the
+  two 2026-27 girls schedules) and `src/catalog/teams/registry/soccer/scval.ts` (15 seeds; MaxPreps keeps Fremont in no
+  league, so El Camino's table has seven rows and `maxprepsMissing: ['fremont']`). `src/catalog/leagues/leagues.ts`,
+  `src/catalog/teams/teams.ts`, `src/catalog/leagues/config/sections.ts` (`SECTIONS`, `REGIONS`, `CCS`) and `data-quality.ts`
   pick the sport's entries.
-- **The CCS block.** `lib/league-config/soccer/sections.ts`, from the CCS 2026-27 Playoff Calendar, the
+- **The CCS block.** `src/catalog/leagues/config/soccer/sections.ts`, from the CCS 2026-27 Playoff Calendar, the
   Soccer Committee report of March 11, 2026 and the 2026-27 league alignments. Division 1 plays its
   semifinals and final a day before Divisions 2-5, so `CcsKeyDates` gained optional `semifinalsLast` /
   `finalsLast`, and `ccsRoundDays()` / `ccsLastDay()` print a round's days. What none of those documents
@@ -232,7 +232,7 @@ aside), and the field hockey tests, golden files and asserts pass as they were.
   in `CcsConfig`, the snapshot schema and every reader.
 - **Data.** Under `data/soccer/`: the snapshot, JV, rosters, player stats and last season's games come
   from the usual fetchers (README, "Girls soccer"); the official fixtures are transcribed; the 2025-26
-  archive (`history-2025-26.json`) is built by `scripts/build-history.ts` from SCVAL's standings
+  archive (`history-2025-26.json`) is built by `scripts/season/build-history.ts` from SCVAL's standings
   PDF and a hand transcription of its all-league PDFs (`official/scval-all-league-2025-26.json`), and BVAL's
   standings sheet (added 2026-11-16), and
   validated like field hockey's; clubs, commits and the bracket files (the 2025 history brackets included: a
@@ -253,7 +253,7 @@ Not done yet, for the owner to decide or schedule:
   `SCVAL_SPORT`: `scvalfh`, `scvalfh-soccer`, `scvalfh-basketball`), built and deployed by Cloudflare Workers
   Builds on every push to `main` (README, "Cloudflare Workers"), and ci's `soccer` and `basketball` jobs build
   and package it. Not done: the
-  smoke and axe passes on the soccer build (`scripts/smoke-server.sh` and `scripts/a11y-axe.mjs` name field
+  smoke and axe passes on the soccer build (`scripts/checks/smoke-server.sh` and `scripts/checks/a11y-axe.mjs` name field
   hockey's leagues and regions).
 - **The CCS Soccer Bylaws' allocation and hosting rule**, read by a person, to fill the nulls above, and
   MaxPreps' 2027 CCS tournament page once it exists.
@@ -265,23 +265,23 @@ The owner asked for a boys basketball site covering SCVAL, "the same as the othe
 data as possible. It is the third build (`SCVAL_SPORT=basketball`), switched module by module like soccer;
 where soccer could reuse field hockey's rules, basketball could not, so parts of step 5 landed with it.
 
-- **The sport.** `lib/sports/basketball.ts` (`BASKETBALL`, `BASKETBALL_BOYS_SEASON`), ids read live from the
+- **The sport.** `src/catalog/sports/basketball.ts` (`BASKETBALL`, `BASKETBALL_BOYS_SEASON`), ids read live from the
   boys hub (`maxpreps.com/ca/basketball/`), Gunn's and Los Altos' season lists and both leagues. `current.ts`
   gained `IS_BASKETBALL`, and every `IS_FIELD_HOCKEY ? field hockey's : soccer's` data switch became
   three-way; `DATA_DIR` is `data/<sport>` for every sport but field hockey.
 - **Step 5, partly.** `Sport.scoring` (`allowsTies`, the unit a team scores and the three column heads) is
-  read by `components/words/score-words.ts`; `lib/format.ts` prints a record W-L for a sport with no ties
+  read by `src/site/words/score-words.ts`; `src/catalog/sports/deciders.ts` prints a record W-L for a sport with no ties
   (from the inlined `SCVAL_SPORT`, so the leaf still loads no sport definition). `LeagueRules.orderBy` gained
-  `'win-pct'` (`lib/standings/order.ts` is the one place that knows the order column is PTS or PCT), the
+  `'win-pct'` (`src/domain/standings/order.ts` is the one place that knows the order column is PTS or PCT), the
   engine two tiebreak stages (`record-vs-placed`, the uncomputable `coaches-vote`) and `leagueOvertime`
   `'until-decided'`. `Sport.ratings.adjustedScoring` is nullable and null for basketball.
-- **The league and registry.** `lib/league-config/basketball/scval.ts` (the SCVAL Basketball By-Laws and the
-  two 2026-27 boys schedules) and `lib/registry/basketball/scval.ts` (the same 15 schools as soccer, in
+- **The league and registry.** `src/catalog/leagues/config/basketball/scval.ts` (the SCVAL Basketball By-Laws and the
+  two 2026-27 boys schedules) and `src/catalog/teams/registry/basketball/scval.ts` (the same 15 schools as soccer, in
   basketball's own divisions; MaxPreps' two tables hold all 15).
-- **The official schedule and the JV schedule.** `scripts/build-scval-basketball-fixtures.ts` writes the
-  bundle from the schedules' text; each fixture carries its JV game (`jv`), which `lib/jv/jv-official.ts`
+- **The official schedule and the JV schedule.** `scripts/season/build-scval-basketball-fixtures.ts` writes the
+  bundle from the schedules' text; each fixture carries its JV game (`jv`), which `src/domain/levels/jv-official.ts`
   turns into a listed JV game wherever MaxPreps has none (README, "JV games from the league's own schedule").
-- **The CCS block.** `lib/league-config/basketball/sections.ts`, from the CCS 2026-27 Playoff Calendar and the
+- **The CCS block.** `src/catalog/leagues/config/basketball/sections.ts`, from the CCS 2026-27 Playoff Calendar and the
   CCS basketball calendar feed. `CcsKeyDates.firstRound` and `ccsFirstDay()` carry a bracket that opens
   before the quarterfinals.
 - **Data.** Under `data/basketball/`, from the usual fetchers; the roster parser accepts the Weight column
@@ -294,13 +294,13 @@ where soccer could reuse field hockey's rules, basketball could not, so parts of
 **BVAL (2026-11-13).** The owner asked for BVAL in both winter builds, so the ratings count SCVAL's games
 against BVAL schools. Each sport has `lib/league-config/<sport>/bval.ts` and `lib/registry/<sport>/bval.ts`,
 `LEAGUES` lists both leagues, the CCS block allocates BVAL's six automatic berths, and the BVAL schedules are
-bundled by `scripts/build-bval-winter-fixtures.ts` (README, "BVAL in the winter builds"). The registries hold 41
+bundled by `scripts/season/build-bval-winter-fixtures.ts` (README, "BVAL in the winter builds"). The registries hold 41
 teams each. /history/2025-26 shows BVAL's 2025-26 final standings from its sheets (owner, 2026-11-16; README,
 "BVAL in the winter builds"), in the 2025-26 divisions, which `seasonAlignment` lets differ from 2026-27's.
 
 **WCAL and WBAL, soccer only (2026-11-14).** The owner asked for the West Catholic and West Bay leagues on the
-soccer site. `lib/league-config/soccer/{wcal,wbal}.ts` and `lib/registry/soccer/{wcal,wbal}.ts` add 19 teams (60 in
-the soccer registry; basketball stays at 41, so `lib/teams.ts` counts each sport's own), the CCS block allocates the
+soccer site. `src/catalog/leagues/config/soccer/{wcal,wbal}.ts` and `src/catalog/teams/registry/soccer/{wcal,wbal}.ts` add 19 teams (60 in
+the soccer registry; basketball stays at 41, so `src/catalog/teams/teams.ts` counts each sport's own), the CCS block allocates the
 WCAL's two berths and the WBAL's four, and league games are read by membership, since neither league's schedule is
 a document that holds still (README, "WCAL and WBAL in the soccer build"). /history/2025-26 has both leagues' 2025-26
 final standings and all-league teams from their own documents, transcribed 2026-11-16 (README, "WCAL and WBAL last
@@ -308,10 +308,10 @@ season").
 
 **PAL and SCCAL in both winter builds; WCAL and WBAL in basketball (2026-11-21).** The owner asked for the Peninsula
 Athletic League and the Santa Cruz Coast Athletic League on both winter sites, and the WCAL and the WBAL on the
-basketball site too. `lib/league-config/{soccer,basketball}/{pal,sccal}.ts`, `lib/league-config/basketball/{wcal,wbal}.ts`
+basketball site too. `src/catalog/leagues/config/{socce,basketbal}/{pal,sccal}.ts`, `src/catalog/leagues/config/basketball/{wcal,wbal}.ts`
 and their registries add 22 soccer teams (82) and 38 basketball teams (79); a basketball seed for a school the soccer
 registry holds is that soccer seed on its basketball page (`lib/registry/basketball/from-soccer.ts`, replaced on 2026-12-06 by
-the school table, `lib/schools/table`). Every new league
+the school table, `src/catalog/schools/table`). Every new league
 is read by membership. /history/2025-26 marks the new leagues unavailable until their documents are transcribed
 (README, "PAL and SCCAL in the winter builds").
 
@@ -320,21 +320,21 @@ The PAL's 2025-26 standings (both sports) and the WCAL's and the WBAL's boys bas
 
 **PCAL and PSAL in both winter builds: every CCS league (2026-11-25).** The owner asked for the Pacific Coast Athletic
 League and the Private School Athletic League on both winter sites, so each covers every league of the CCS.
-`lib/league-config/{soccer,basketball}/{pcal,psal}.ts` and their registries add 41 soccer teams (123) and 54 basketball
+`src/catalog/leagues/config/{socce,basketbal}/{pcal,psal}.ts` and their registries add 41 soccer teams (123) and 54 basketball
 teams (133), each league read by membership from its own 2026-27 schedules. Neither league publishes standings, so
 /history/2025-26 marks both unavailable; a team page on any site now links the same school on every site whose
 registry holds it, field hockey's PCAL schools included (README, "PCAL and PSAL in the winter builds").
 
 **The AAA and the CCS independents (2026-12-07).** The owner asked for the San Francisco Section's one league, the
 Academic Athletic Association, on both winter sites, and for the CCS's associate members, which are in no league, on
-the basketball site. `lib/league-config/{soccer,basketball}/aaa.ts` and their registries add 13 soccer teams (136) and
-17 basketball teams. `lib/league-config/basketball/independents.ts` adds eight more (158), a group like field
+the basketball site. `src/catalog/leagues/config/soccer/aaa.ts, src/catalog/leagues/config/basketball/aaa.ts` and their registries add 13 soccer teams (136) and
+17 basketball teams. `src/catalog/leagues/config/basketball/independents.ts` adds eight more (158), a group like field
 hockey's LA independents. The AAA is the first league of a second section (`sfs`). Its playoff field takes a fixed
 number from each division, which the unbracketed postseason kind now records (`qualifiersByDivision`). Its 2025-26
 standings come from cifsf.org (README, "AAA and CCS independents in the winter builds").
 
 **Soccer's CCS independents (2026-12-15).** The owner asked for Oakwood and Luis Valdez Leadership Academy on the
-soccer site: CCS schools in leagues for other sports, but in no girls soccer league. `lib/league-config/soccer/independents.ts`
+soccer site: CCS schools in leagues for other sports, but in no girls soccer league. `src/catalog/leagues/config/soccer/independents.ts`
 groups the two as the CCS independents, as the basketball build groups its associate members (138 teams). They play the
 build's teams often, so the ratings now count those games (README, "CCS independents in the soccer build").
 
@@ -348,8 +348,8 @@ basketball build. MaxPreps' freshman season is read since 2026-11-25, in this bu
 Milpitas and Wilcox) have their tiles in `public/mascots/`, fetched with `SCVAL_SPORT=soccer pnpm fetch-mascots
 --only <slug>`; `NO_MASCOT_TILE`, which drew their initials while MaxPreps' image host answered 403, is gone.
 Gunn's and Milpitas' are MaxPreps'; the other three are `SOURCE_OVERRIDES` (README, "School mascots"),
-Wilcox's a file in `scripts/mascot-sources/`, the owner's choice of logo.
-`tests/mascots.test.ts` holds every sport's registry to its tiles from the one field hockey test run.
+Wilcox's a file in `scripts/season/mascot-sources/`, the owner's choice of logo.
+`tests/catalog/schools/mascots.test.ts` holds every sport's registry to its tiles from the one field hockey test run.
 
 ## Girls volleyball: SCVAL and BVAL (2026-11-14)
 
@@ -357,31 +357,31 @@ The owner asked for a volleyball site "like basketball and soccer", SCVAL and BV
 build (`SCVAL_SPORT=volleyball`), switched module by module like the other two, and the first of them made
 with its season already played, so the postseason code ran on real results the day it was built.
 
-- **The sport.** `lib/sports/volleyball.ts` (`VOLLEYBALL`, `VOLLEYBALL_GIRLS_SEASON`), ids read from the hub
+- **The sport.** `src/catalog/sports/volleyball.ts` (`VOLLEYBALL`, `VOLLEYBALL_GIRLS_SEASON`), ids read from the hub
   (`maxpreps.com/ca/volleyball/`, the girls'), team contexts and the six leagues. `current.ts` gained
   `IS_VOLLEYBALL`; every data switch is four-way. `Sport.scoring.overtime` gained `'none'` and
   `Sport.stats.model` `'volleyball'`.
-- **The score is sets.** `gf` / `ga` hold sets won and lost, labelled SW / SL / SD. `lib/format.ts` reads a
+- **The score is sets.** `gf` / `ga` hold sets won and lost, labelled SW / SL / SD. `src/catalog/sports/deciders.ts` reads a
   volleyball build as a sport with no ties and no sudden-victory overtime.
-- **The leagues and registry.** `lib/league-config/volleyball/{scval,bval,sections}.ts` and
-  `lib/registry/volleyball/{scval,bval}.ts` (the same 41 schools as basketball, in volleyball's divisions).
+- **The leagues and registry.** `src/catalog/leagues/config/volleyball/{scval,bval,sections}.ts` and
+  `src/catalog/teams/registry/volleyball/{scval,bval}.ts` (the same 41 schools as basketball, in volleyball's divisions).
   The engine gained four tiebreak stages: `h2h-sets-won` and `h2h-set-ratio` (computed) and `set-points` and
   `second-meeting` (uncomputable terminals).
-- **The official schedules.** `scripts/build-scval-volleyball-fixtures.ts` (the grid's bye cells are read and
-  checked) and `scripts/build-bval-winter-fixtures.ts`, which now knows a third sport and passes over the
+- **The official schedules.** `scripts/season/build-scval-volleyball-fixtures.ts` (the grid's bye cells are read and
+  checked) and `scripts/season/build-bval-winter-fixtures.ts`, which now knows a third sport and passes over the
   play-in line of two BVAL documents.
 - **The CCS block.** `CcsConfig.tournament` gained `otherBrackets`, so the tournament page is recognised and
   read as published where the championship has an Open Division and Divisions 3-5 as well; a build with no
-  named divisions stores no `divisionsPublished`. `lib/classify.ts` rule 1d keeps CIF State bracket games out
+  named divisions stores no `divisionsPublished`. `src/domain/games/classify.ts` rule 1d keeps CIF State bracket games out
   of the CCS.
 - **The brackets, one per division (2026-11-14).** MaxPreps' tournament pages are server HTML that carries a
   whole bracket (every matchup, seed, result, and the ids that join one game to the next), so a build that names
-  no CCS division of its own (`CCS.ccsDivisions` empty) reads them whole: `lib/sources/maxpreps-tournament.ts`
-  parses a page, step 09 (`lib/pipeline/steps/secondary.ts` `stepBrackets`) stores every CCS division from the
+  no CCS division of its own (`CCS.ccsDivisions` empty) reads them whole: `src/ingest/sources/maxpreps-tournament.ts`
+  parses a page, step 09 (`src/ingest/pipeline/steps/secondary-step.ts` `stepBrackets`) stores every CCS division from the
   tournament page the bracket poll already reads, and one page per CIF State division a team of ours plays in
   (the `bracket.url` of its games; resource `tournament-bracket`, corpus path `maxpreps/tournament/<bracket id>`),
   as `playoffs.brackets`, each bracket carried from the previous snapshot when its page was not read. /playoffs
-  draws one bracket per division (`components/playoffs/tournament-brackets-view.ts`, `TournamentBrackets.tsx`):
+  draws one bracket per division (`src/site/shared/brackets/published-brackets-view.ts`, `TournamentBrackets.tsx`):
   the CIF State divisions first, each as the NorCal regional and the state final, then the CCS's Open Division and
   Divisions 1-5. Since 2026-11-29 every division is drawn, ours in it or not, and step 09 reads every CIF State
   division from the championship's division list (resource `tournament-divisions`; README "Every CCS division and
@@ -405,12 +405,12 @@ volleyball like we did for field hockey". The volleyball build now has /clubs, /
 (README, "Girls volleyball: recruiting"; DATA-SOURCES §1.11). What made the pages every recruiting build's:
 
 - A profile or a commitment in the build's own sport names no sport, whichever build it is
-  (`lib/players/rosters-schema.ts` and `components/commits/commit-view.ts` compare with `SPORT_ID`, where they
+  (`src/domain/players/rosters-schema.ts` and `src/site/features/commits/commit-view.ts` compare with `SPORT_ID`, where they
   compared with `'field-hockey'`).
-- `lib/players/clubs.ts` validates the file in every recruiting build; `SEARCHED_REGIONS` is per sport (volleyball:
+- `src/store/clubs/clubs.ts` validates the file in every recruiting build; `SEARCHED_REGIONS` is per sport (volleyball:
   the Peninsula and the South Bay).
 - /about#recruiting takes its sport words, and the few sentences about where the research looked, from the sport
-  (`components/about/sections/RecruitingSection.tsx`).
+  (`src/site/features/about/sections/RecruitingSection.tsx`).
 - The copy rules: the tied-game pattern of a sport with no ties leaves a player's tie to a club
   (`CLUB_TIE_WORDS`), and a club's own description is data, so a club that also runs a boys' program is not the
   site naming another build's program.
@@ -428,17 +428,17 @@ research found MaxPreps' winter rosters a season behind on grades, to "accept th
 now". What made that possible:
 
 - `SPORT_FEATURES` turns `recruiting` on for soccer and basketball. A file no round has filled (no `notes`, no
-  records) is a placeholder (`isResearched` in `lib/schema-primitives.ts`): its pages name no searched area and
-  print no research date, and a clubs file may hold no club (`lib/players/clubs-schema.ts`). `SEARCHED_REGIONS` is a
+  records) is a placeholder (`isResearched` in `src/core/schema-primitives.ts`): its pages name no searched area and
+  print no research date, and a clubs file may hold no club (`src/domain/clubs/clubs-schema.ts`). `SEARCHED_REGIONS` is a
   `bySport` choice (soccer: San Francisco, the Peninsula and the South Bay; basketball: none, since no directory
   lists the boys' travel programs), and so are the /about recruiting section's sport words.
 - The copy rules read a player's commitment in another sport (a basketball player's football commitment) as data
-  about the player, not the site naming another build's program (`scripts/assert-copy.ts`); basketball, with no
-  tied games, takes volleyball's exception for a player's tie to a club (`scripts/copy-rules.ts`).
+  about the player, not the site naming another build's program (`scripts/checks/assert-copy.ts`); basketball, with no
+  tied games, takes volleyball's exception for a player's tie to a club (`scripts/checks/lib/copy-rules.ts`).
 - Last season's commitments: the four players of `data/soccer/prior-commits.json` on a 2026-27 roster were copied by
   hand into `data/soccer/commits.json` as ordinary commitments; the prior-commits files stay as the 2026-11-18
-  record, and `tests/prior-commits.test.ts` no longer forbids pages naming them.
-- `COLLEGE_DIVISIONS` gained `njcaa` and `cccaa` in every sport's `commits.json` (`lib/players/commits-schema.ts`),
+  record, and `tests/ingest/player-registry/prior-commits.test.ts` no longer forbids pages naming them.
+- `COLLEGE_DIVISIONS` gained `njcaa` and `cccaa` in every sport's `commits.json` (`src/domain/players/commits-schema.ts`),
   worded "NJCAA" and "CCCAA" on /commits ("a CCCAA program").
 - Since 2026-11-26 what is known about a player beyond one roster row is filed under her registry id, once for every
   build: her recruiting pages in `data/player-accounts.json`, her college commitment in `data/commitments.json`, and
@@ -446,9 +446,9 @@ now". What made that possible:
   through `data/<sport>/team-rosters.json` and `data/<sport>/player-index.json`, which `pnpm build-players` writes, so a two-sport player's pages and
   commitment show on both builds' rosters from one record (README, "The player registry").
 - Stale grades: a grade conflict in the roster overlay may be marked `rosterBehind` (`other` exactly `kept` + 1),
-  and may cite a recruiting profile or a scouting site (`CONFLICT_KINDS`, `lib/players/rosters-schema.ts`). Profiles,
+  and may cite a recruiting profile or a scouting site (`CONFLICT_KINDS`, `src/domain/players/rosters-schema.ts`). Profiles,
   club ties and commitments check a stated class year through one function, `classYearAgrees`
-  (`lib/players/rosters.ts`, called by `lib/players/roster-join.ts`), which accepts the corrected class on a marked
+  (`src/store/players/rosters.ts`, called by `src/store/players/roster-join.ts`), which accepts the corrected class on a marked
   row. Until 2026-12-05 the roster kept MaxPreps' grade and said MaxPreps shows last season's; since then every
   page shows the corrected grade, marked as from the cited page, and the roster prints MaxPreps' own as the
   disagreement (README, "The rosters the pages read"). 109 basketball rows and 2 soccer rows carry the marker.
@@ -458,19 +458,19 @@ now". What made that possible:
   cited page's value in place of the list's.
 
 **WCAL and WBAL (2026-11-14).** The owner asked for the two leagues on the volleyball site too.
-`lib/league-config/volleyball/{wcal,wbal}.ts` and `lib/registry/volleyball/{wcal,wbal}.ts` add the same 19 schools
+`src/catalog/leagues/config/volleyball/{wcal,wbal}.ts` and `src/catalog/teams/registry/volleyball/{wcal,wbal}.ts` add the same 19 schools
 as soccer, in volleyball's own WBAL divisions (60 teams); league matches are read by membership, the corpus was
 recaptured with all four leagues, and a second recruiting round (2026-11-14) covered the new schools (README, "WCAL
 and WBAL in the volleyball build", "Girls volleyball: recruiting").
 
 **The rest of the CCS and the AAA (2026-12-13).** The owner asked for volleyball across all of the CCS and the AAA,
-"like basketball and soccer", independents included. `lib/league-config/volleyball/{pal,sccal,pcal,psal,aaa,independents}.ts`
+"like basketball and soccer", independents included. `src/catalog/leagues/config/volleyball/{pal,sccal,pcal,psal,aaa,independents}.ts`
 and their registries add 100 teams (160 in all), the `sfs` section joins `VOLLEYBALL_SECTIONS`, and four schools join
-`lib/schools/table/ccs.ts`. The season was over, so the data was fetched once with `--force`. Last season's standings
+`src/catalog/schools/table/ccs.ts`. The season was over, so the data was fetched once with `--force`. Last season's standings
 come from the AAA's own table; the other new leagues publish none that a script can read. Their recruiting sweep and the
 PAL's own volleyball documents (its site refuses scripts) are not done (README, "The rest of the CCS and the AAA in the
 volleyball build"). The volleyball Worker grew with the data, 2,859,357 B to 3,669,357 B gzip, so its line in
-`scripts/assert-budgets.ts` moved from baseline + 1700 KB to + 2500 KB (92 % used), by the rule of every earlier move.
+`scripts/checks/assert-budgets.ts` moved from baseline + 1700 KB to + 2500 KB (92 % used), by the rule of every earlier move.
 
 Not done yet: a refit of the rating constants on finished seasons; the CCS Volleyball Bylaws' allocation;
 BVAL's 2025-26 standings; "match" for "game" in the site's own copy; the
@@ -492,7 +492,7 @@ DESIGN §35 (`/festival`), §17 (clubs) and §39 (live indicators: none on the s
 tournament pages).
 
 **What it is.** A club-season section in the volleyball build only, behind a new `clubLeague` flag in
-`SPORT_FEATURES` (`lib/sports/current.ts`; not `clubSeason`, which `club-rosters.json`'s `leagues[]` already uses
+`SPORT_FEATURES` (`src/catalog/sports/current.ts`; not `clubSeason`, which `club-rosters.json`'s `leagues[]` already uses
 for a league's school year), starting with the NCVA Girls Power League (TM2Sign event 2585, Jan 9 –
 May 23, 2027, 28 days of play). It is built like `/festival`: an event registry, one committed JSON file per event,
 thin route files round shared page bodies, a refresh workflow that runs twice a day, and every 10 to 15 minutes
@@ -577,8 +577,8 @@ high school team to her club team and back. The join already exists in the data 
 
 - *The key is the league's own team id.* A tie made from a league roster cites that roster's address
   (`…/scheduler-teams/<id>/roster`, source kind `league-roster`), and `<id>` is the team's row id in the event's
-  feed. A helper reads the id (`lib/players/tm2-roster-address.ts`, a leaf the pages may load, which `rosterSource` in
-  `lib/players/club-rosters.ts` and the weekly check also call); the event file keeps every row id of each team (a team of the 17s or 18s has two
+  feed. A helper reads the id (`src/domain/clubs/tm2-roster-address.ts`, a leaf the pages may load, which `rosterSource` in
+  `src/ingest/club-rosters/club-rosters.ts` and the weekly check also call); the event file keeps every row id of each team (a team of the 17s or 18s has two
   or three in one league, §1.18); the build joins the two into `playerId → club teams` and
   `club team → playerIds`. The free-text `clubTeam` ("Vision 17 Blue") is never matched by name: the same name is
   another team a season later.
@@ -594,7 +594,7 @@ high school team to her club team and back. The join already exists in the data 
   (today it links `/clubs/<slug>` only). Later, on a school's team page, a block of its players by club team.
 - *Club to school.* On a club team's page, "Players from tracked high school rosters" (the heading
   `/clubs/<slug>` uses): the roster's spelling of the name, school and grade, linking the row's anchor on the
-  school's team page (`#player-…`, `components/teams/player-anchors.ts`). The club's page in the event counts
+  school's team page (`#player-…`, `src/site/shared/players/player-anchors.ts`). The club's page in the event counts
   them by team.
 - *What stays as it is.* Only players on a tracked roster are named, by `/clubs/<slug>`'s rule for varsity and JV
   rows; the list is never called the team's roster, and a page's title and description name no player. The pages
@@ -668,7 +668,7 @@ read from its site, and the league's) and two lists of its players. Instead, one
   under "No team named". That groups every club with a current tie in soccer (37) and volleyball (32), and 34 of
   basketball's 35. In field hockey it groups 5 of the 12, Rush (15 players, all with a team) and Myto (12 of 13)
   the largest, and leaves SF Hawks (20 of 41), HTC (14 of 27) and NorCal Impact (8 of 28) as they are. The soccer
-  wording of a team (`components/words/club-team-words.ts`) already gives one shape to group on.
+  wording of a team (`src/site/words/club-team-words.ts`) already gives one shape to group on.
 - *The same grouping from the school's side.* A school's team page keeps the club line on each roster row (DESIGN
   §17.4) and gains one summary above the roster's footnote: its players by club and team ("Vision 17 Blue 3 ·
   MVVC G 16 Red 2"), each linking the club's page, or the team's where there is one. In every build with the
@@ -680,7 +680,7 @@ read from its site, and the league's) and two lists of its players. Instead, one
 **The home page and the high school season (owner, 2026-12-06).** `/` is the score day view today (DESIGN, "Home
 is Scores"). In the volleyball build it becomes the club season's home in the first pull request:
 
-- *One switch.* A per-build `SPORT_HOME` in `lib/sports/current.ts`: `'scores'` in every build but volleyball's,
+- *One switch.* A per-build `SPORT_HOME` in `src/catalog/sports/current.ts`: `'scores'` in every build but volleyball's,
   `'club-season'` there until the season rollover in August sets it back (README, "Rolling a build to a new
   season", gains the step). Every rule below reads it, so the switch and its undoing are one line each.
 - *The club home.* `/` renders the club season's hub, whose own address is `/club-season`, as `/` and `/schedule`
@@ -701,17 +701,17 @@ is Scores"). In the volleyball build it becomes the club season's home in the fi
   the switch (committed as a fixture) and holds every address on it but `/` to a prerendered page of the same
   kind after it.
 - *Links that meant "today's scores" stop pointing at `/`.* The date bar's Today cell
-  (`components/schedule/DayNav.tsx`), the "next games" links in `ScoreDay.tsx` and `ScoresRegionBlock.tsx`, and
+  (`src/site/features/schedule/DayNav.tsx`), the "next games" links in `ScoreDay.tsx` and `ScoresRegionBlock.tsx`, and
   `/standings/<league>`'s link to the next game day point at `/` when the day is today. Through one helper they
   point at `/schedule` while `/` is the club home. `/schedule`'s canonical and Open Graph address, `/` today,
   become `/schedule`.
 - *What reads `/` as Scores stops doing so.* `NavLink`'s `SECTION_EXACT` (the Scores item lit on `/`) and the
-  stale-day head script (`components/layout/day-behind.ts`, which replaces `/`, and a click on a link to `/`,
+  stale-day head script (`src/site/features/schedule/day-behind.ts`, which replaces `/`, and a click on a link to `/`,
   with a later `/scores/<date>`) act on `/schedule` only. The first-visit "Find your team" block moves with the
   score view to `/schedule`.
 - *The other builds keep "Home is Scores".* Soccer's, basketball's and the VAL's seasons are under way, and
   field hockey has no club league here.
-- *Gates.* `tests/ui/page-metadata.test.ts`, `assert:budgets`' entry for `/`, the prerender expectations, the
+- *Gates.* `tests/site/routes/page-metadata.test.ts`, `assert:budgets`' entry for `/`, the prerender expectations, the
   smoke and axe samples of `/`, and DESIGN's "Home is Scores", which gains the volleyball exception.
 
 **Reviewed after pull requests 1 and 2 (2026-12-06).** The plan holds: its order, its decisions and the event
@@ -744,10 +744,10 @@ December"). What the review changed:
     1. *Finish the watch paths* (pull request #300, merged on 2026-12-06, then the dashboard). Every Worker builds on everything (`*`)
        but `docs/*`, `tests/*`, `.github/*`, the root's Markdown (`README.md`, `AGENTS.md`, `CLAUDE.md`) and the
        other four sports' whole data folders: each build renders only its own sport's copy of a data file, chosen by
-       the literal `process.env.SCVAL_SPORT` the build replaces (17 modules, `lib/players/player-index.ts` and its
+       the literal `process.env.SCVAL_SPORT` the build replaces (17 modules, `src/store/players/player-index.ts` and its
        siblings). So no NCVA-only exclusion is needed: the volleyball folder is out of the other four Workers whole.
-       The shared files at `data/` itself stay in. `scripts/build-watch-paths.ts` is the record
-       (`pnpm -s watch-paths` prints the lines to paste), and `tests/build-watch-paths.test.ts` holds it to the code.
+       The shared files at `data/` itself stay in. `scripts/bundler/build-watch-paths.ts` is the record
+       (`pnpm -s watch-paths` prints the lines to paste), and `tests/operations/build-watch-paths.test.ts` holds it to the code.
        It walks the build's imports from app/, components/, proxy.ts, cloudflare.config.ts and the two configs. It
        fails on any import of an excluded path, whether it names the file or a folder whose index it loads. It also
        fails on any use of a sport's data that a build other than that sport's would evaluate, which it checks by
@@ -757,7 +757,7 @@ December"). What the review changed:
          rebuilds, never what it bundles;
        - only a refresh that writes just `data/<sport>/` (scores, schedules) builds one Worker. The weekly roster
          refresh writes `data/players.json`, the person-filed files and every sport's rosters
-         (`scripts/refresh-player-registry.sh`), so it builds all five, as it should; since 2026-12-20 so does a
+         (`scripts/refresh/refresh-player-registry.sh`), so it builds all five, as it should; since 2026-12-20 so does a
          stats refresh that changes the registry (it is rebuilt over the stats too): one whose stats name a player
          the registry did not have, or give one a new name or jersey number;
        - the paths live only in Cloudflare (Workers & Pages → the Worker → Settings → Build → Build watch paths, or
@@ -794,7 +794,7 @@ December"). What the review changed:
     in a pull request of its own after the launch (8b). With 3 the tournaments spend no build minute, and 1 and 2
     still keep the repository's history and the Workers' version list shorter.
 - *The event files would be bundled into the Worker, and the volleyball Worker's size is not checked.* Festival's
-  and Shooting Star's files went into their Worker, and the Worker line in `scripts/assert-budgets.ts` was raised
+  and Shooting Star's files went into their Worker, and the Worker line in `scripts/checks/assert-budgets.ts` was raised
   twice for them. In ci's volleyball job `assert:budgets` runs before `build:cloudflare`, so that Worker is never
   measured. Pull request 2's `normalizeMatches` gives about 500 bytes a match: about 4.4 MB raw for the 2026
   league's 8,896 matches. The file keeps the 14s to 18s only (the age groups the plan follows; their opponents are
@@ -853,7 +853,7 @@ decisions stand. What this review changed or pinned down:
   the source.
 - *2b's report.* The weekly run commits the refreshed `club-rosters.json` (the kept copy is what the comparison
   reads, and a tie cites it), prints both reports in the run's summary, and keeps one issue, edited in place and
-  closed when both reports are empty, as the held-back issues are (`scripts/held-back-issues.sh`). It writes no
+  closed when both reports are empty, as the held-back issues are (`scripts/refresh/held-back-issues.sh`). It writes no
   tie.
 - *A tournament before 8b.* The Golden State Challenge (Jan 16–18) is a week after the league's first day, and 8b
   waits on the owner. The frequent lines need 8b; until it is in place a tournament is read twice a day like the
@@ -886,7 +886,7 @@ decisions stand. What this review changed or pinned down:
   slot's ages). 20 current ties in `clubs.json` (20
   players of the class of 2030, this fall's freshmen) cite a 13s row of event 2136, and a file of the 14s to 18s
   could never join them to last season's team (item 4). Last season's 13s are this season's freshmen, so an
-  `archive` entry keeps the 13s to 18s and a `current` entry the 14s to 18s (`NCVA_SLOT_AGES`, lib/ncva/events.ts);
+  `archive` entry keeps the 13s to 18s and a `current` entry the 14s to 18s (`NCVA_SLOT_AGES`, src/domain/club-season/ncva-events.ts);
   "Age groups" above stands for the current season.
 
 **Open for the owner (2026-12-06).** Pull request #300 is merged (2026-12-06): paste `pnpm -s watch-paths` into each Worker's build
@@ -903,14 +903,14 @@ requests under "Ready to build".
 1. *The home page (this week; 1).* `/` becomes the club season's home, with the club calendar and the way to the
    high school season ("The home page and the high school season" above). It needs nothing from the fetcher.
    (Done, 2026-12-06; its departures are under "Ready to build", item 1.)
-2. *Foundations (to mid December; 2, 2b, 3 and 4).* `lib/sources/tm2sign.ts` (addresses and a pure `normalize`,
-   build-only) and `scripts/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sent Node's
+2. *Foundations (to mid December; 2, 2b, 3 and 4).* `src/ingest/sources/tm2sign.ts` (addresses and a pure `normalize`,
+   build-only) and `scripts/refresh/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sent Node's
    default User-Agent; it is moved over). The weekly roster fetch and comparison, from mid December to February
    ("Decided" above), so the 2027 teams gain their players. `lib/ncva/`: the event registry, the zod schema with
    its invariants, the loader (an empty file outside the volleyball build). A trimmed fixture captured from event
    2136. The join of ties to teams, on the 2026 league, where 492 players already have one.
    (The source and the roster fetch's move are done, 2026-12-06; their departures are under "Ready to build",
-   item 2. `scripts/fetch-ncva.ts`, `lib/ncva/` and the fixture are done, 2026-12-12, under item 3; the weekly roster
+   item 2. `scripts/refresh/fetch-ncva.ts`, `lib/ncva/` and the fixture are done, 2026-12-12, under item 3; the weekly roster
    check is done under item 2b and the join under item 4, both 2026-12-12.)
 3. *Pages (to Jan 2; 5a, 5b, 6 and 7).* An age group's page (season standings, then each
    round's groups, pools and brackets, a bracket drawn from the matches' tracking labels, §1.18); a team's page
@@ -963,8 +963,8 @@ requests under "Ready to build".
     teams. If the source gives it a code mid-season, the code's page takes over and the old slug forwards to it.
   - *Season names.* A club season is named as the build's school season is: the 2027 league is the volleyball
     build's 2026-27 (`seasonSpan`) and the finished 2026 league its archived 2025-26 (`archiveSeason`,
-    `lib/sports/seasons.ts`), and `<season>` in `/clubs/<slug>/<season>/<team>` is computed from them, never
-    written out. `tests/season-names.test.ts` (#297) treats a data file whose name ends in a year
+    `src/catalog/sports/all-seasons.ts`), and `<season>` in `/clubs/<slug>/<season>/<team>` is computed from them, never
+    written out. `tests/architecture/season-names.test.ts` (#297) treats a data file whose name ends in a year
     (`-\d{4}(-\d{2})?.json`) and is imported by a page as a season file: it may be imported only by the modules
     the test lists, under the name `seasonFileNames` computes, with no other season's copy beside it. A name
     like `ncva-power-2026.json` or `ncva-2585.json` (an event id is four digits too) fails it. So an event's
@@ -979,7 +979,7 @@ requests under "Ready to build".
   - No player is named from a club roster alone: only one already tied on a tracked roster ("Players between school
     and club"). No coach, official or staff member is named at all (DESIGN §17.2).
   - The volleyball copy rules ban "boys", the other sports' names and tie words (`NO_TIES_SPORT_CLAIMS`). Team and
-    club names need the exemption festival's get (`EVENT_NAMES` in `scripts/assert-copy.ts`). No match read ended
+    club names need the exemption festival's get (`EVENT_NAMES` in `scripts/checks/assert-copy.ts`). No match read ended
     one set each (§1.18, "Sets"); the schema still keeps `is_split`, and if one appears the page prints the sets
     ("1-1") with no word for it.
   - The NCVA, USA Volleyball and TM2Sign join the "Unofficial, not affiliated" text; the scope note
@@ -992,7 +992,7 @@ requests under "Ready to build".
     (13:20 and 07:20 UTC, "Reviewed after pull requests 1 and 2" above), each run a whole-event read, which also
     finds a newly posted round or a moved match. A tournament adds its frequent lines on its listed days (every 10
     to 15 minutes in a fixed window), printed by a script from the event's `event_dates` and held to it by
-    `tests/workflows.test.ts`, as festival's are, with a warning when a match falls outside them. Until an event's
+    `tests/operations/workflows.test.ts`, as festival's are, with a warning when a match falls outside them. Until an event's
     flag first turns on the job writes nothing for it, so the workflow can land before the NCVA turns the 2027
     results on, and its first run after that is the one that publishes them.
   - *A tournament's day: the day's matches by `filter[date]`* (under ten requests) on each frequent run, and one
@@ -1022,10 +1022,10 @@ requests under "Ready to build".
   - The event files stay out of the Worker (every page is prerendered), and the volleyball build's Worker is
     measured in ci against a line of its own.
 - *Gates.*
-  - `assert:prerender` (an entry per route family in `scripts/lib/prerender-expectations.ts`), the sitemap, the
+  - `assert:prerender` (an entry per route family in `scripts/checks/lib/prerender-expectations.ts`), the sitemap, the
     smoke and axe samples (run on the volleyball build in ci since 5a, 2026-12-12; this said they ran on field
     hockey's only, true until then),
-    `tests/data-boundary.test.ts` and `tests/build-only-boundary.test.ts`.
+    `tests/architecture/data-boundary.test.ts` and `tests/architecture/build-only-boundary.test.ts`.
   - `assert:budgets`: a day's 400 matches will not fit a schedule page, so a day's page shows the local teams'
     matches and the age groups' pages hold the full lists.
   - /about's Privacy section counts what the browser stores; a follow list for the club season changes the count.
@@ -1054,7 +1054,7 @@ tests and green on its own:
    `clubHub` (`HAS_CLUB_HUB`), so `SPORT_HOME` decides only what `/` renders and the hub stays a page, linked from
    `/club-calendar`, after August; the hub is canonically `/` while it is home, as `/schedule` is where home is
    Scores; the header is tighter from 768 to 1279px for the seventh link (`data-tight`); the helper
-   (`scoresDayHref`, `lib/home.ts`) also serves the date bar's step arrows, the 404 page's "Scores" link reads the
+   (`scoresDayHref`, `src/catalog/sports/home.ts`) also serves the date bar's step arrows, the 404 page's "Scores" link reads the
    same module's `TODAY_SCORES_PATH`, and the error page's "Scores" link is `/schedule` in every build, because that
    client page cannot read the switch; /about's Privacy
    sentence on where the league choice is seen follows the switch; the hub's "Local clubs" are the clubs with a
@@ -1062,19 +1062,19 @@ tests and green on its own:
    follow the switch, but CI runs them on field hockey's build only; `/schedule` imports the first-visit block
    with `await import()` inside a branch folded on the literal `process.env.SCVAL_SPORT === 'volleyball'`, so the
    other four builds' `/schedule` keeps its weight (field hockey's first-load JS 483,414 → 483,628 B; held by
-   `tests/home-switch.test.ts`, which walks the page's static imports, since the new `/schedule` budget row's line
+   `tests/site/prefs/home-switch.test.ts`, which walks the page's static imports, since the new `/schedule` budget row's line
    is above the leak's weight); the sitemap test and its fixture last until the build rolls to
-   2027-28, and every other test of the switch forces it (`tests/home-build.ts`), so the undo is the word and one
+   2027-28, and every other test of the switch forces it (`tests/support/home-build.ts`), so the undo is the word and one
    test line (README, "Rolling a build to a new season", step 2). The calendar file left out the Girls 18s Sierra
    National Qualifier (TM2Sign 2584), a girls' event not then on the list under "Events" (added the same day, on
    the owner's decision), and links no registration or results page.
-2. *The source.* `lib/sources/tm2sign.ts` (addresses, paging, a pure `normalize`), and the roster fetch moved onto
+2. *The source.* `src/ingest/sources/tm2sign.ts` (addresses, paging, a pure `normalize`), and the roster fetch moved onto
    `HttpClient` and `POLITE_USER_AGENT`. No page changes. **Done, 2026-12-06** (DATA-SOURCES §1.18 and §1.17),
    with these departures: the roster script keeps its name and `.mjs` (its path is in the `builtBy` line it
    writes) and is run with `tsx` as the volleyball build, whose site `POLITE_USER_AGENT` names, and its entry
    refuses another build; it keeps its one unpaged team list per league, which the source answers whole, and reads
    it page by page only if that changes, so its requests are the same 1,187 and
-   `tests/fetch-club-rosters-ncva.test.ts` holds its file to the bytes the script wrote before the move, from
+   `tests/scripts/fetch-club-rosters-ncva.test.ts` holds its file to the bytes the script wrote before the move, from
    made-up answers in `tests/fixtures/tm2sign/`; it still reads a team listed twice once by `club_team_id`, within
    one event: `normalize` drops that id and nothing joins on it, and reading by USAV code instead would keep 588
    rosters of the 2026 league, not the committed 591: four of the committed rows would go (three second rows of
@@ -1089,8 +1089,8 @@ tests and green on its own:
    replace the script's (any 4xx but a 429 fails at once where every failure was retried; a 429, a 5xx, a timeout
    or a dropped connection gets three tries, about 1 s and then 2 s apart or the server's Retry-After (seconds only, capped at 30 s before the same ±20 % jitter, so at most about 36 s), a 15 s
    timeout, starts a second apart, a retry's too: the client's gate spaces only each address's first try, so
-   `lib/sources/tm2sign.ts`'s `pacedFetch` wraps the fetch it is handed and spaces every attempt, and
-   `lib/sources/http.ts` is not changed); paging as corrected in §1.18 (only matches stop at 100 unpaged; the source's
+   `src/ingest/sources/tm2sign.ts`'s `pacedFetch` wraps the fetch it is handed and spaces every attempt, and
+   `src/ingest/sources/http.ts` is not changed); paging as corrected in §1.18 (only matches stop at 100 unpaged; the source's
    next-page address drops the filters; groups too come 20 to a page); no match of more than three sets exists in
    events 2136, 2147 or 2164, so that fixture is a 3-0 in three sets (the Premier League's 824778) and sets four
    and five are tested on an edited copy; a team row has no age-group field, so `normalize` gives its age group's
@@ -1124,35 +1124,35 @@ tests and green on its own:
    carries `carriedForward`, so a team newly carried is a change and one carried again with the same days is not. A
    commit by the check never turns the suite red: the copy records the citations it no longer backs in a new
    `staleCitations` list (`ClubRostersFileSchema`; written by `pnpm moved-club-ties:volleyball --write`, which the
-   workflow runs right after the fetch; omitted when empty), `tests/club-rosters-file.test.ts` holds every citation of
+   workflow runs right after the fetch; omitted when empty), `tests/data/club-rosters-file.test.ts` holds every citation of
    a kept roster to be backed by the copy (player listed under her name as the tie gives it, club the tie's, the team's
    name and age group the tie's quote gives) or stored in the list, kind for kind, and the gate before the commit is
    the whole suite, `pnpm test`, on the tree to be committed. What refuses a copy regardless of the ties is only about
    the file alone: its contract, season, classes, address form, and a clubs map naming a club the copy no longer holds
    (which the fetch no longer writes: it drops such an entry, and prints the new club names no record is mapped to, for
-   a person to add by hand). A copy is committed only when its content key differs (`lib/players/club-rosters-change.ts`:
+   a person to add by hand). A copy is committed only when its content key differs (`src/ingest/club-rosters/club-rosters-change.ts`:
    everything but `fetchedAt` and the notes' dates; the plan left "changed" to the fetch's stamp), and a league for which
    more than a tenth of the teams it listed are not listed now (absent, or carried as `gone`) is refused as a short
-   answer, which the plan did not ask for. The moved-ties report (`lib/players/moved-ties.ts`,
+   answer, which the plan did not ask for. The moved-ties report (`src/ingest/club-rosters/moved-ties.ts`,
    `pnpm moved-club-ties:volleyball`) reads the ties of players on this season's rosters (the pages' affiliations, 509
    citations of a kept roster on 2026-12-12: 505 by current ties, 4 by past ones, all backed), not every membership, and
    tells a season the copy does not keep by the source's `sourceDate` against the copy's `clubSeason`, since a TM2Sign
    address names no event; it gives where she is now from her club's teams, else from the league's teams of her exact
-   name, which the plan did not ask for. The issue is `scripts/roster-check-issue.sh`, a mirror of
-   `scripts/held-back-issues.sh` for one title with two reports, not a call of it; and a copy held back ends the run
+   name, which the plan did not ask for. The issue is `scripts/refresh/roster-check-issue.sh`, a mirror of
+   `scripts/refresh/held-back-issues.sh` for one title with two reports, not a call of it; and a copy held back ends the run
    green, as the held-back refreshes do (red only for a push that fails, a report that crashed or an issue that could
-   not be written). The file is in no build (`tests/moved-club-ties.test.ts` walks the build's imports), so the weekly
+   not be written). The file is in no build (`tests/scripts/moved-club-ties.test.ts` walks the build's imports), so the weekly
    commit rebuilds the volleyball Worker and changes no page.
    **Corrected after three reviews, 2026-12-12.** The first version could commit a copy that turned `pnpm test` red on
    `main`: its gate ran one test file, and other tests read the live copy and counted today's state. What changed: one rule
-   decides whether the copy backs a citation (`checkCitations` in `lib/players/moved-ties.ts`), and the file test asks that
+   decides whether the copy backs a citation (`checkCitations` in `src/ingest/club-rosters/moved-ties.ts`), and the file test asks that
    rule and requires each problem it finds to be stored, kind for kind; a citation with two problems stores both. The rule
    asks for her name exactly as the tie gives it, and a row that is only another form of her name is a new finding,
    `name-differs` (set the tie's `rosterName`, or it is another player). Ties of every status are checked, and a past tie's
    finding is stored and shown in a short section of its own that opens nothing. A `sourceDate` skips a citation only when it
    is a club season the copy does not keep. What does not depend on the copy is checked on every citation, stored or not.
-   Every expectation the suite has of the live copy is in `tests/club-rosters-expectations.ts`, invariants only, and
-   `tests/moved-club-ties.test.ts` holds copies built the way the run builds them to the same list. The gate is the whole
+   Every expectation the suite has of the live copy is in `tests/support/club-rosters-expectations.ts`, invariants only, and
+   `tests/scripts/moved-club-ties.test.ts` holds copies built the way the run builds them to the same list. The gate is the whole
    suite on the tree to be committed, and again after a rebase that moved the base (the stored list written again, the
    commit amended); a red suite holds the copy and names the failed tests. The short-answer refusal counts the teams the
    source no longer lists, carried as `gone` or absent, because the carry kept the team count from moving; rosters newly
@@ -1178,10 +1178,10 @@ tests and green on its own:
    checked; the three commands refuse a flag they do not know; `--write` reads the ties before the pages' drift filter,
    the list the file test reads; a base entry kept for a tie the change edits fails `ci`, which compares with the merge
    commit's first parent; a fence is sized from the text kept.
-3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts` (the whole-event read only;
+3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/refresh/fetch-ncva.ts` (the whole-event read only;
    the day read comes with the first tournament), a trimmed fixture from event
    2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 13s to 18s (the 13s added in the plan's review of 2026-12-12: "Reviewed before the rest is built") committed as `data/volleyball/ncva-power-league-2025-26.json`, with `seasonFileNames` and
-   `tests/season-names.test.ts` taught the new kind ("Season names" above), and the volleyball job in ci measuring
+   `tests/architecture/season-names.test.ts` taught the new kind ("Season names" above), and the volleyball job in ci measuring
    its Worker against a line of its own. Tests: the schema's invariants (every
    match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the
    exceptions to "a code is a team" (§1.18): a code on two rows of one division with two `club_team_id`s is two
@@ -1208,12 +1208,12 @@ tests and green on its own:
    the Next build the file was only in the routes' `.nft.json` traces, in no server chunk; the Worker's bundle held
    none of five strings of the file, while its prerendered pages held the counts; in workerd the listed age group
    answered 200 with them and an unlisted one 404 (500 at first: vinext's Worker calls `generateStaticParams` for a
-   path not prerendered, which is why the loader gives no events there). `tests/ncva-file.test.ts` keeps any
+   path not prerendered, which is why the loader gives no events there). `tests/data/ncva-file.test.ts` keeps any
    `ncva-*.json` import out of `app/`, `components/`, `lib/`, `scripts/` and `proxy.ts`, a computed `import()` of a
    name in `data/volleyball/` and an `import.meta.glob` over `data/` with it. The Worker's line is
-   baseline + 1700 KB (volleyball's Worker 2,859,357 B gzip over 347 files; scripts/assert-budgets.ts); with the 13s
+   baseline + 1700 KB (volleyball's Worker 2,859,357 B gzip over 347 files; scripts/checks/assert-budgets.ts); with the 13s
    the file bundled would cross it (about 3,208,076 B, against 3,166,451), but the test is what holds it out. The two
-   exceptions became one rule, read with `teamClubSlots` (`lib/sources/tm2sign.ts`, which `normalize` still
+   exceptions became one rule, read with `teamClubSlots` (`src/ingest/sources/tm2sign.ts`, which `normalize` still
    leaves out): two rows of one code in one age group are two teams only when both carry a `club_team_id` and the
    two differ, each then a team by its row id (`power-league-<row id>`), as a code-less row is; otherwise one team
    holds every row. In the file: TuoCo's `G14TUCVBNC` is two teams (257024, 18 matches; 257026, 13); the five 18s
@@ -1246,14 +1246,14 @@ tests and green on its own:
    (`tests/fixtures/tm2sign/whole-read-2136-2026-12-12T0615Z.json`) is the first read's capture cut to 25 answers,
    its envelopes' counts rewritten to the rows kept; its 13s answers are empty, so its 13s team rows have no match.
 4. *The join.* Ties to teams by cited row id, with the check above.
-   **Done, 2026-12-12** (README, "Girls volleyball"), with these departures: the join is `lib/players/club-teams.ts`
+   **Done, 2026-12-12** (README, "Girls volleyball"), with these departures: the join is `src/domain/clubs/club-teams.ts`
    (`joinClubTeams(entries, ties)`, pure, with the file's teams and the ties handed to it; it sits beside the ties and the
    kept-roster code, where the pages' other club code is, and `lib/ncva/` stays the file's registry, schema and loader), and
    the pages hand it `ncvaEvents()` and `getVarsityClubAffiliations()` with `getJvClubAffiliations()`, the ties
    `/clubs/<slug>` names players by. The helper that reads a row id out of a roster address is not beside `rosterSource`:
-   `club-rosters.ts` is the comparison, 800 lines no page loads, and `lib/sources/tm2sign.ts`, where `rosterTeamId` was, is
-   build-only (`tests/build-only-boundary.test.ts`), so the one reader is now a leaf with no import,
-   `lib/players/tm2-roster-address.ts`; `moved-ties.ts` and `rosterSource` (which had `TM2_TEAM`, now gone) call it, and
+   `club-rosters.ts` is the comparison, 800 lines no page loads, and `src/ingest/sources/tm2sign.ts`, where `rosterTeamId` was, is
+   build-only (`tests/architecture/build-only-boundary.test.ts`), so the one reader is now a leaf with no import,
+   `src/domain/clubs/tm2-roster-address.ts`; `moved-ties.ts` and `rosterSource` (which had `TM2_TEAM`, now gone) call it, and
    `tm2sign.ts` re-exports it. The event is told by the tie's `sourceDate`, which a `league-roster` source gives as the
    league's club season ("2025-26"; every committed one has it): a row id is looked up in the files of that season, in all
    files when a source gives none. The result per player is her `ClubTeamLink`s (the event's key, the season, the team's
@@ -1269,12 +1269,12 @@ tests and green on its own:
    ties (20 players, class of 2030) cite last season's 13s rows, which are this season's freshmen, and could never resolve
    with the 14s to 18s alone. That departs from "Age groups: 14s to 18s" (owner, 2026-12-06) for the archive season only,
    and the owner can reverse it by changing that entry's ages (the 20 ties then link nothing and the check fails until a person
-   says what to do). The check is `tests/club-teams.test.ts`, written for the file with the 13s. Every citation of a season that has a file
+   says what to do). The check is `tests/domain/clubs/club-teams.test.ts`, written for the file with the 13s. Every citation of a season that has a file
    must resolve to a team of it at the tie's club (the tie's club slug is the team's `clubSlug`), with no exemption for an age
    group, and the test reads the ties and the event files only, never the kept roster copy, which a weekly bot re-commits
    without running the suite. A row of event 2136 missing from the file is caught by the source's season, which the file
    alone cannot tell from a 2027 row. Every league-roster source's `sourceDate` is held to the club-season form
-   (`YYYY-YY`, the second year the first plus one; `lib/players/clubs-schema.ts`, `isClubSeason`, now also a load rule of
+   (`YYYY-YY`, the second year the first plus one; `src/domain/clubs/clubs-schema.ts`, `isClubSeason`, now also a load rule of
    `AffiliationSourceSchema`: no sport's committed data used another form, soccer's and basketball's are `2025-26`,
    `2026-27` or null), so a typo cannot read as a season with no file, and a citation with no file must be of a season
    with none. A player has one link per team of an event and season (the strongest status, that tie's club, the lowest row
@@ -1294,7 +1294,7 @@ tests and green on its own:
    `noEvent` 37 + `notInFile` 0, `disagree` 0, `currentPlayers` 469 and `teams` 147.
 
    ```
-   pnpm -s exec tsx -e "import fs from 'node:fs'; import { readNcvaEvents } from './lib/ncva/ncva'; import { joinClubTeams } from './lib/players/club-teams'; const m = JSON.parse(fs.readFileSync('data/volleyball/clubs.json', 'utf8')).memberships; const j = joinClubTeams(readNcvaEvents('.'), m); const n = (k: string) => j.citations.filter((c) => c.result.kind === k).length; const cur = j.citations.filter((c) => c.status === 'current' && c.result.kind === 'team'); console.log({ citations: j.citations.length, team: n('team'), noEvent: n('no-event'), notInFile: n('not-in-file'), disagree: j.citations.filter((c) => c.result.kind === 'team' && !c.result.clubAgrees).length, currentPlayers: new Set(cur.map((c) => c.playerId)).size, teams: j.tiedTeams.length })"
+   pnpm -s exec tsx -e "import fs from 'node:fs'; import { readNcvaEvents } from './src/store/club-season/ncva'; import { joinClubTeams } from './src/domain/clubs/club-teams'; const m = JSON.parse(fs.readFileSync('data/volleyball/clubs.json', 'utf8')).memberships; const j = joinClubTeams(readNcvaEvents('.'), m); const n = (k: string) => j.citations.filter((c) => c.result.kind === k).length; const cur = j.citations.filter((c) => c.status === 'current' && c.result.kind === 'team'); console.log({ citations: j.citations.length, team: n('team'), noEvent: n('no-event'), notInFile: n('not-in-file'), disagree: j.citations.filter((c) => c.result.kind === 'team' && !c.result.clubAgrees).length, currentPlayers: new Set(cur.map((c) => c.playerId)).size, teams: j.tiedTeams.length })"
    ```
 5. *The club season's pages*, behind `clubLeague`, in two pull requests (split on 2026-12-06), each with its
    prerender expectations, sitemap entries, copy-rule exemptions and budgets:
@@ -1317,7 +1317,7 @@ tests and green on its own:
    - CI's sport job's timeout is raised from 20 to 30 minutes for the volleyball Worker's smoke and axe steps.
    - The smoke and axe scripts' branches for builds other than field hockey were run on the volleyball build only.
      The local axe run used axe-core 4.14 with the system Chrome; CI pins 4.13.
-   - The join (`lib/players/club-teams.ts`), the fetch script and the schema are unchanged.
+   - The join (`src/domain/clubs/club-teams.ts`), the fetch script and the schema are unchanged.
 
    Measured on 2026-12-12 at `SCVAL_BUILD_AT=2026-12-12T12:00:00Z`, against the commit before:
    - Volleyball: `assert:prerender` 1,971 → 2,444 pages (7 age groups, 44 rounds, 422 team seasons; all 473 hold their
@@ -1387,7 +1387,7 @@ tests and green on its own:
    departures, each the builder's own decision for the owner to confirm unless it says otherwise:
    - One page for every day of a season, not one per event: when two events play on one day, the page has a section
      for each. The archived season has one event, so the committed pages show one section; two events on one day are
-     held by `tests/ui/club-hub.test.ts` on files built in memory.
+     held by `tests/site/features/club-season/club-hub.test.ts` on files built in memory.
    - A day listed in `event.dates` with no match has no page: the 2026 file lists 22 days and 20 have matches (Feb 28
      and Mar 1 have none). The hub's block names them in a sentence.
    - A day page lists the matches with a team that has a club record in either seat; the others' count is stated on
@@ -1395,7 +1395,7 @@ tests and green on its own:
      holds 427 of 476, and Feb 7 522 of 594); the page says where the rest are (the age groups' pages and their
      rounds'). Within a day: age group, site by name, time.
    - The follow list is the festival's pattern with modules of its own (`scvalfh.clubTeams`, `data-club-follow`,
-     `components/club-season/follow/`), so no festival file changed. Its control is on the team page only. The day
+     `src/site/features/club-season/follow/`), so no festival file changed. Its control is on the team page only. The day
      page's "Teams you follow" and stars are in the HTML, hidden, and shown by CSS for a followed team. The limit is 40,
      the festival's. A head script (491 B) is on every volleyball page.
    - /about counts five stored things in volleyball's build (field hockey's six and the other builds' four are
@@ -1411,7 +1411,7 @@ tests and green on its own:
      build's clock. No state shows "Live".
    - `hubLeagues` moved from `league-view.ts` to the new `hub-view.ts`; `TeamSeasonPage` is async (it imports the
      Follow button inside a branch the compiler folds, so other builds get no chunk); `TeamRef` gained `slug`.
-     `components/prefs/local-store.ts` changed by its header comment only.
+     `src/site/prefs/local-store.ts` changed by its header comment only.
    - Budgets: a new line for the day page, 0.9 × `schedule` (the rule's 0.889, rounded up; the largest day is 88 % of
      it, a thin headroom), and one for the followed teams' page, 0.5 ×. No existing line moved.
 
@@ -1479,7 +1479,7 @@ tests and green on its own:
    - Builder: the followed teams' page imported its pruning piece, a client component, statically; it now imports it in
      a branch folded on `SCVAL_SPORT`, as the team page does its Follow control. The route is what the hub is in the other
      builds: a static page that calls `notFound()`.
-   - Builder: the comments in `components/prefs/local-store.ts` and the Privacy section said only a team page's Follow
+   - Builder: the comments in `src/site/prefs/local-store.ts` and the Privacy section said only a team page's Follow
      control writes the list; the pruning piece writes it too. /about now says, in volleyball's build, that opening "Your
      teams" removes the teams that no longer have a page here.
    - Builder: a card called the day the file was read "Next day of play when read"; the read may be in the middle of it,
@@ -1547,10 +1547,10 @@ tests and green on its own:
    **Done, 2026-12-12** (DESIGN §17.7; README, "Girls volleyball"), with these departures:
    - The switch is a flag of its own, `clubTeamGroups` (`SPORT_FEATURES`, `HAS_CLUB_TEAM_GROUPS`), on in volleyball's
      build only, so soccer and basketball turn it on in one line, and item 7's summary can follow it. The rule is
-     `groupByTeam` (`lib/players/club-team-groups.ts`), pure over the page's rows and each team's list of rows, with no
+     `groupByTeam` (`src/domain/clubs/club-team-groups.ts`), pure over the page's rows and each team's list of rows, with no
      event file; volleyball feeds it each team's `teamSeasonPlayers`, the list the team's page prints, so the two pages
-     list the same players by one function. `lib/players/club-teams.ts` is unchanged; of
-     `components/club-season/league-view.ts` only `teamTitle` is exported, so the club page names a team as its page does.
+     list the same players by one function. `src/domain/clubs/club-teams.ts` is unchanged; of
+     `src/site/features/club-season/league-view.ts` only `teamTitle` is exported, so the club page names a team as its page does.
    - The two-thirds share is counted over the rows with a current listing (all rows when none is current), as the
      plan's table counts. A club that falls short shows its teams with their counts and its players as before. On the
      2025-26 file it groups 24 clubs, not the table's 32: the table counted teams as the ties name them, and a club page's
@@ -1652,14 +1652,14 @@ tests and green on its own:
      the coaches under "Players by club team". The summary is a `section` with `aria-labelledby`, so nothing but the
      summary is under its heading.
    - A team is worded as its page titles it: the rule (the code, or the row id, added when a club-mate of the season has
-     the name, in any event of the season) is one function, `teamTitleAmong` (lib/ncva/club-season.ts), which the
-     team's page (`teamTitle`, components/club-season/league-view.ts) and `school-club-teams.ts` both call; it is in
+     the name, in any event of the season) is one function, `teamTitleAmong` (src/domain/club-season/club-season.ts), which the
+     team's page (`teamTitle`, src/site/features/club-season/league-view.ts) and `school-club-teams.ts` both call; it is in
      `lib` because `school-club-teams.ts` cannot import the page's view module (that imports it). None of the 386
      linked teams is a twin today.
    - One link per team a season, whatever the event (the key is the page's address); tested with two events of one season.
    - `/recruiting` has no summary (the plan asks for the summary on the team page); its rows carry the links.
    - Item 6's join cache in `league-view.ts` is private and `league-view` imports `club-view`, which now imports the
-     links, so `components/clubs/school-club-teams.ts` builds its own join over the same ties: two joins in a build, each
+     links, so `src/site/shared/players/school-club-teams.ts` builds its own join over the same ties: two joins in a build, each
      a few milliseconds.
 
    Measured on 2026-12-12 on the tree as committed (805 memberships), `SCVAL_BUILD_AT=2026-12-12T12:00:00Z`:
@@ -1681,10 +1681,10 @@ tests and green on its own:
    **Corrected after review, 2026-12-12.**
    - "No team named" was untrue of 70 of the 71 players under it (they name a team in their tie, 17 cite a 2026-27 roster):
      the group is now "Clubs with no team page", true of every player under it; the note's quotation of the plan is
-     corrected. (tests/club-team-summary.test.ts, "puts a current tie with no team under “Clubs with no team page”".)
+     corrected. (tests/domain/clubs/club-team-summary.test.ts, "puts a current tie with no team under “Clubs with no team page”".)
    - The club link's hover title (the tie's free-text team) is dropped beside a team link, which says its own season; 153
      varsity ties' free-text team differed from the linked team's name. Kept where there is no team link.
-     (tests/ui/school-club-teams.test.ts, "reads each club line…"; mutant `hover-title-kept`.)
+     (tests/site/shared/players/school-club-teams.test.ts, "reads each club line…"; mutant `hover-title-kept`.)
    - Four surviving mutants are killed: the accessible name is now computed (aria-hidden dropped, sr-only kept), a tie with
      two seasons' teams is tested for order, the summary's own use of the switch is tested with the links forced on, and the
      text around each team link (brackets, commas, the dot between groups) is held to a string built from the groups.
@@ -1750,7 +1750,7 @@ tests and green on its own:
      with its reason.
    - The description promises no cadence and the scope note no "in full"; the footer's list has one "or"; /about gives
      the marks to "schools and clubs" on volleyball. Every other build's text and markup is byte for byte what it was
-     before this item, pinned by `tests/ui/club-scope-text.test.ts`.
+     before this item, pinned by `tests/site/features/about/club-scope-text.test.ts`.
    - A rebase conflict (a person committed the event file during the run) is not retried: nothing is pushed, with the
      reason. The `window` job has no permissions, and past the window each run warns and says so in its summary. The
      commit message says "a fact of the file changed" (the content key holds facts no page shows), and the file's time
@@ -1767,7 +1767,7 @@ tests and green on its own:
      it, so another event's refusal no longer drops a withdrawal; a non-boolean flag still fails the read.
    - The issue writes only an issue the workflow's own identity opened (`gh` 2.89 prints the bot's login as
      `app/github-actions`; `github-actions` and `github-actions[bot]` are taken too), reads the last kind marker, and
-     breaks `<!--` in the reason before fencing it. `scripts/roster-check-issue.sh` got the same author filter.
+     breaks `<!--` in the reason before fencing it. `scripts/refresh/roster-check-issue.sh` got the same author filter.
    - A clear run marks a closed issue `clear` (an edit, no comment), so a kind that recurs after a clear run reopens it;
      a person's close still holds while the same kind repeats with no clear run between.
    - The push runs `pnpm install --frozen-lockfile` before its gate when the rebase changed `package.json` or
@@ -1778,7 +1778,7 @@ tests and green on its own:
      withdrawal, which goes out alone with no further gate. The refresh step's timeout is 120 minutes (the fetch and two
      gates) and the push step's 65 (one install and one gate); the test ties them to that worst case. This replaces the
      first list's "the step and job timeouts fit two gates".
-   - The fetch prints no workflow command; `scripts/ncva-refresh.sh` prints the one `::warning` for a flag turned off
+   - The fetch prints no workflow command; `scripts/refresh/ncva-refresh.sh` prints the one `::warning` for a flag turned off
      after the fetch's stopped log, from the status, ids and counts checked as digits. This replaces the first list's
      "its `::warning` names flags by id only" (that line was printed inside the stopped block and never processed).
      `runCli`'s `FAILED:` line carries source text and is safe only inside that block and the issue's fence.
@@ -1847,7 +1847,7 @@ tests and green on its own:
      yet. Before, a link whose target was not there was compared by its own path, so these passed and the file was then
      written inside the folder: a link outside the folder pointing into it, a link to the folder itself while the run
      had not made it yet, and a chain of links ending in it. A path through more than 40 links (a loop) is refused.
-   - The axe pass lays out every date group before it measures (`scripts/a11y-axe.mjs`). ci's volleyball job failed once
+   - The axe pass lays out every date group before it measures (`scripts/checks/a11y-axe.mjs`). ci's volleyball job failed once
      on this item's pull request on `/schedule/scval`, a page it does not touch: axe measured the rows of date groups
      the browser had not laid out (`content-visibility: auto`) and read two links as overlapping. It showed about one
      load in twenty with the CPU slowed six times, and none of 96 with the groups laid out. The pages are unchanged.
@@ -1863,23 +1863,23 @@ The owner asked for a middle school soccer site covering the Valley Athletic Lea
 both levels, with MaxPreps no longer forced to be the primary source. It is the fifth build (`SCVAL_SPORT=val-soccer`),
 and the first whose games are not MaxPreps': none of the VAL's eleven middle schools is on MaxPreps.
 
-- **The primary source is the build's choice.** `SportSeason` is a union on `primary` (`lib/sports/shape.ts`): a
+- **The primary source is the build's choice.** `SportSeason` is a union on `primary` (`src/catalog/sports/shape.ts`): a
   `MaxprepsSportSeason` carries MaxPreps' season ids, a `TeamsidelineSportSeason` the league site's origin and its
-  two levels' page ids. `lib/season.ts` derives the MaxPreps constants only for a MaxPreps season (`''` otherwise,
-  read by no step that runs). The pipeline's first stage is `primary` (renamed from `maxpreps`): `lib/pipeline/primary.ts`
-  runs MaxPreps' steps 02-06 unchanged, or `lib/pipeline/steps/teamsideline.ts`, which keeps one `teamsideline`
-  claim a game (`lib/claims/types.ts`) and starts the view from them. Every later stage reads what `primary` published,
+  two levels' page ids. `src/catalog/sports/current-season.ts` derives the MaxPreps constants only for a MaxPreps season (`''` otherwise,
+  read by no step that runs). The pipeline's first stage is `primary` (renamed from `maxpreps`): `src/ingest/pipeline/primary.ts`
+  runs MaxPreps' steps 02-06 unchanged, or `src/ingest/pipeline/steps/teamsideline-step.ts`, which keeps one `teamsideline`
+  claim a game (`src/ingest/claims/types.ts`) and starts the view from them. Every later stage reads what `primary` published,
   whatever the source. The high school builds' pipeline output is unchanged (the pipeline, claims and golden suites).
-- **The sport is soccer itself** (`lib/sports/val-soccer.ts` reuses `SOCCER`); what differs is league-shaped:
-  `lib/league-config/val-soccer/{val,sections}.ts` and `lib/registry/val-soccer/val.ts`.
+- **The sport is soccer itself** (`src/catalog/sports/val-soccer.ts` reuses `SOCCER`); what differs is league-shaped:
+  `src/catalog/leagues/config/val-soccer/{val,sections}.ts` and `src/catalog/teams/registry/val-soccer/val.ts`.
 - **Config that was high-school-only became optional.** A section may be `none` (no CIF section, `maxprepsSectionId`
   null); `CCS` and the snapshot's `playoffs` are null in a build with no CCS block (`requireCcs()` for code that runs only
   for a CCS league); a division may meet once (`meetings: 1`); a league tournament may have a fixed bracket
   (`semifinals: 'fixed'`), no play-in (`lastSpot: null`), no fixed final site (`finalSite: null`) and its own shootout note.
-- **Levels and players.** `components/words/level-words.ts` names the two levels ('JV'/'varsity' in every high school
+- **Levels and players.** `src/site/words/level-words.ts` names the two levels ('JV'/'varsity' in every high school
   build, '6th/7th'/'7th/8th' here); `SPORT_LISTS_PLAYERS` keeps every player surface (rosters, stats, player boards, the
   cross-sport registry) out of the build.
-- **Pages.** /about is `components/about/LeagueSiteAbout.tsx`; /playoffs shows the league's own tournament; recruiting,
+- **Pages.** /about is `src/site/features/about/LeagueSiteAbout.tsx`; /playoffs shows the league's own tournament; recruiting,
   clubs and the club calendar are off; /history/2025-26 marks the league unavailable (it publishes no past standings).
 - **Deploy.** `update-data-val-soccer.yml` (Nov 21 - Feb 11), ci's `val-soccer` job, the deploy gate's matrix
   (`SITE_URL_VAL_SOCCER`), `scripts/vercel-ignore-build.sh` and the Worker name `scvalfh-val-soccer`, served at
@@ -1890,15 +1890,15 @@ on this build.
 
 ## Guards that must keep passing
 
-- `tests/golden.test.ts` and `tests/golden-pipeline.test.ts`. They are byte equality on the standings
+- `tests/domain/snapshot/golden.test.ts` and `tests/domain/standings/golden-pipeline.test.ts`. They are byte equality on the standings
   copy and the pipeline output: fix the engine, never the golden.
-- `tests/ui/client-boundary.test.ts` and `tests/build-only-boundary.test.ts`. A sport module a client
+- `tests/architecture/client-boundary.test.ts` and `tests/architecture/build-only-boundary.test.ts`. A sport module a client
   can reach must stay a leaf.
-- `tests/legacy-imports.test.ts`. No deleted `lib/season` name may come back.
-- `tests/sport-choices.test.ts`. Every choice among sports names every sport ("Choosing among sports" above).
-- `tests/maxpreps-client.test.ts` and the si.com corpus fixtures, which hold exact URLs.
+- `tests/architecture/legacy-imports.test.ts`. No deleted `src/catalog/sports/current-season` name may come back.
+- `tests/architecture/sport-choices.test.ts`. Every choice among sports names every sport ("Choosing among sports" above).
+- `tests/ingest/sources/maxpreps-client.test.ts` and the si.com corpus fixtures, which hold exact URLs.
 - `pnpm assert:prerender`, `assert:budgets` and `assert:copy` on the built site.
 - First-load JS. Turbopack keeps a whole `as const` sport object once any of its fields is read,
-  so client modules must not reach `lib/sports/` through a hot leaf. `lib/format` takes `TIME_ZONE`
-  from `lib/time-zone.ts`, not from `lib/season.ts`, for this reason. Reaching the sport definition
-  through `lib/format` put `/teams` 190 B over its budget.
+  so client modules must not reach `lib/sports/` through a hot leaf. `src/catalog/sports/deciders` takes `TIME_ZONE`
+  from `src/core/time-zone.ts`, not from `src/catalog/sports/current-season.ts`, for this reason. Reaching the sport definition
+  through `src/catalog/sports/deciders` put `/teams` 190 B over its budget.

@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import ClubList from '../../components/clubs/ClubList';
-import { buildClubsIndexView, trackedRostersWords } from '../../components/clubs/club-view';
-import { clubIndexLeagueLines, leagueClubsNote } from '../../components/clubs/club-league-view';
-import PageHeader from '../../components/layout/PageHeader';
-import ScopeBar from '../../components/prefs/ScopeBar';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
-import RecruitingTabs from '../../components/recruiting/RecruitingTabs';
-import SectionHeader from '../../components/ui/SectionHeader';
-import { getRosters } from '../../lib/players/rosters';
+import ClubList from '../../src/site/features/clubs/ClubList';
+import { buildClubsIndexView, trackedRostersWords } from '../../src/site/features/clubs/club-view';
+import { clubIndexLeagueLines, leagueClubsNote } from '../../src/site/features/club-season/club-league-view';
+import PageHeader from '../../src/site/layout/PageHeader';
+import ScopeBar from '../../src/site/prefs/ScopeBar';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../src/site/metadata/site';
+import RecruitingTabs from '../../src/site/features/recruiting/RecruitingTabs';
+import SectionHeader from '../../src/site/ui/SectionHeader';
+import { getRosters } from '../../src/store/players/rosters';
 import { notFound } from 'next/navigation';
-import { CLUB_FIND_TEAM_PATH as FIND_TEAM_PATH } from '../../components/club-season/follow/follow-script';
-import { NATIONAL_CLUBS_PATH } from '../../lib/national-clubs/directory';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_LEAGUE, HAS_NATIONAL_CLUBS, HAS_RECRUITING, SPORT } from '../../lib/sports/current';
+import { CLUB_FIND_TEAM_PATH as FIND_TEAM_PATH } from '../../src/site/features/club-season/follow/follow-script';
+import { NATIONAL_CLUBS_PATH } from '../../src/store/tournaments/national-club-directory';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_LEAGUE, HAS_NATIONAL_CLUBS, HAS_RECRUITING, SPORT } from '../../src/catalog/sports/current';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Club teams';
@@ -29,17 +29,17 @@ const PAGE_TITLE = 'Club teams';
  * players on the tracked varsity rosters a public page ties to it, current and earlier stated
  * apart, and from which schools.
  *
- * Under the title, the recruiting family's one tab row (components/recruiting/RecruitingTabs.tsx).
+ * Under the title, the recruiting family's one tab row (src/site/features/recruiting/RecruitingTabs.tsx).
  * Heading outline: the h1, then one h2 per region that has a club (San Francisco, the Peninsula,
  * the South Bay, the East Bay, Marin, the Central Coast, the Sacramento area, the North State,
  * Ventura County, Los Angeles, Orange County, the Inland Empire, San Diego, then the rest:
- * lib/players/clubs-schema.ts CLUB_REGIONS). Within a region, the clubs with the most tied players
- * come first (DESIGN §17.5, lib/players/clubs.ts), and the clubs with none are one line of names
- * (components/clubs/ClubList.tsx). How players are matched is said once, on /about
+ * src/domain/clubs/clubs-schema.ts CLUB_REGIONS). Within a region, the clubs with the most tied players
+ * come first (DESIGN §17.5, src/store/clubs/clubs.ts), and the clubs with none are one line of names
+ * (src/site/features/clubs/ClubList.tsx). How players are matched is said once, on /about
  * (`/about#clubs-matched`), which the last line links.
  *
  * Regions (DESIGN §24.12): each region's section carries its half of the site's `data-region-scope`
- * (lib/players/clubs-schema.ts CLUB_REGION_SITE_REGION), so a reader sees the clubs of their own
+ * (src/domain/clubs/clubs-schema.ts CLUB_REGION_SITE_REGION), so a reader sees the clubs of their own
  * half; `elsewhere` shows under both, and without JavaScript every section renders, NorCal's first.
  * Under the tabs, the region switch (`ScopeBar` with no league row and no stamp, as on /leaders).
  *
@@ -47,7 +47,7 @@ const PAGE_TITLE = 'Club teams';
  * tournaments and leagues.
  *
  * In volleyball's build (DESIGN §17.7; docs/MULTI-SPORT.md, "One club page", item 6) each club gains its teams
- * in the NCVA league (components/clubs/club-league-view.ts), and one line per event after the regions counts the
+ * in the NCVA league (src/site/features/club-season/club-league-view.ts), and one line per event after the regions counts the
  * league's clubs with no record here, which are not listed.
  *
  * The page is not in the nav; /teams, every team page's roster and /about link it. It takes the
@@ -61,11 +61,11 @@ export const metadata: Metadata = {
 };
 
 export default function ClubsPage() {
-  // Every high school build's (club teams): the VAL's middle school build renders this route as a 404 (lib/sports/current.ts HAS_RECRUITING).
+  // Every high school build's (club teams): the VAL's middle school build renders this route as a 404 (src/catalog/sports/current.ts HAS_RECRUITING).
   if (!HAS_RECRUITING) notFound();
   const view = buildClubsIndexView();
   // Volleyball's build: each club's teams in the NCVA league, and one line per event counting the clubs with no record
-  // (components/clubs/club-league-view.ts; [] and nothing added in every other build).
+  // (src/site/features/club-season/club-league-view.ts; [] and nothing added in every other build).
   const notes = leagueClubsNote();
   const matchedRow = (
     <ul className="sx-linkrow mt-6">
@@ -134,7 +134,7 @@ export default function ClubsPage() {
         </ul>
       ) : null}
 
-      {/* A build whose clubs file holds no club yet (lib/schema-primitives.ts isResearched): one plain line, as /commits has. */}
+      {/* A build whose clubs file holds no club yet (src/core/schema-primitives.ts isResearched): one plain line, as /commits has. */}
       {view.clubCount === 0 ? <p className="sx-empty mt-4">No club is listed yet.</p> : null}
 
       {view.regions.map((region, i) => (

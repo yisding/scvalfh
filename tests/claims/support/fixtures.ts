@@ -1,5 +1,5 @@
 /**
- * What the claims tests (and tests/pipeline/carry.test.ts) share: the real official and si.com steps, a run read
+ * What the claims tests (and tests/ingest/pipeline/carry.test.ts) share: the real official and si.com steps, a run read
  * back as the next run reads it, and the two overlays several files run the corpora with (the San Diego bracket
  * sheet's tabs on a playoff day, and the feed row that gives an si.com rule-2 game its MaxPreps contest).
  */
@@ -7,14 +7,15 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { claimsFileText, parseClaimsText } from '../../../lib/claims/file';
-import type { ClaimsFile } from '../../../lib/claims/types';
-import type { PipelineSteps } from '../../../lib/pipeline/contract';
-import { stepOfficial } from '../../../lib/pipeline/steps/official';
-import { stepSblive } from '../../../lib/pipeline/steps/sblive';
-import { loadSnapshot } from '../../../lib/snapshot/snapshot-load';
-import type { Game, Snapshot } from '../../../lib/types';
-import { REPO, corpusDir } from '../../helpers';
+import { claimsFileText, parseClaimsText } from '../../../src/ingest/claims/file';
+import type { ClaimsFile } from '../../../src/ingest/claims/types';
+import type { PipelineSteps } from '../../../src/ingest/pipeline/contract';
+import { stepOfficial } from '../../../src/ingest/pipeline/steps/official-step';
+import { stepSblive } from '../../../src/ingest/pipeline/steps/sblive-step';
+import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
+import type { Game } from '../../../src/model/game';
+import type { Snapshot } from '../../../src/model/snapshot';
+import { REPO, corpusDir } from '../../support/helpers';
 import { writeTempVariant } from '../../pipeline/support/run-corpus';
 
 /** The real official and si.com steps (the corpus runner's default is a pair of no-op steps). */

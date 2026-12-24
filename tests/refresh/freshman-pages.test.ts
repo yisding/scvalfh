@@ -1,5 +1,5 @@
 /**
- * The freshman pages' view models (components/freshman/freshman-view.ts) over the committed freshman file of each
+ * The freshman pages' view models (src/site/features/levels/freshman-view.ts) over the committed freshman file of each
  * sport this run checks (./sport.ts): a team page's section, a day page's block, the /freshman hub,
  * /freshman/<league> and a freshman game's page. Every list is the freshman file's games, never a varsity or JV one,
  * and carries no league chip. Held for any number of games, none included; a build without the level has no freshman
@@ -7,17 +7,17 @@
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import type { SportId } from '../../lib/sports/current';
+import type { SportId } from '../../src/catalog/sports/current';
 import { REFRESH_SPORTS } from './sport';
 
 async function load(sport: SportId) {
   vi.stubEnv('SCVAL_SPORT', sport);
   vi.resetModules();
   return {
-    view: await import('../../components/freshman/freshman-view'),
-    fr: await import('../../lib/freshman/freshman'),
-    leagues: await import('../../lib/leagues'),
-    teams: await import('../../lib/teams'),
+    view: await import('../../src/site/features/levels/freshman-view'),
+    fr: await import('../../src/store/levels/freshman'),
+    leagues: await import('../../src/catalog/leagues/leagues'),
+    teams: await import('../../src/catalog/teams/teams'),
   };
 }
 

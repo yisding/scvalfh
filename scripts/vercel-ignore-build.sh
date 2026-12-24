@@ -4,7 +4,7 @@
 # (SCVAL_SPORT=basketball), the girls volleyball site (SCVAL_SPORT=volleyball) and the VAL's middle school soccer
 # site (SCVAL_SPORT=val-soccer). Every push to main reaches every project; this skips a build whose changes since
 # the project's last deployment are all ANOTHER sport's data files, which its build never reads
-# (lib/sports/current.ts DATA_DIR):
+# (src/catalog/sports/current.ts DATA_DIR):
 #
 #   each sport skips a change only under data/ outside its own data/<sport>/ (the other sports' refreshes):
 #   field hockey skips one only under data/soccer/, data/basketball/, data/volleyball/ or data/val-soccer/, and

@@ -1,31 +1,31 @@
 import type { Metadata } from 'next';
 
-import { BUILD_INSTANT } from '../../components/layout/build-instant';
-import LastUpdated from '../../components/layout/LastUpdated';
-import { leagueChips, leagueHrefs } from '../../components/layout/league-chips';
-import PageHeader from '../../components/layout/PageHeader';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
-import { JvLeagueGames, JvTeamIndex } from '../../components/jv/JvHub';
-import JvStandings from '../../components/jv/JvStandings';
-import { buildJvTablesView } from '../../components/jv/jv-standings-view';
-import { buildLeagueJvHubView, buildLeagueJvTeams } from '../../components/jv/jv-view';
-import ScopeBar from '../../components/prefs/ScopeBar';
-import SectionHeader from '../../components/ui/SectionHeader';
-import { getFetchedAt } from '../../lib/data';
-import { listWords } from '../../lib/format';
-import { LEAGUES, LEAGUES_PROPER, regionOf } from '../../lib/leagues';
-import { GENDER_NAME, HAS_MAXPREPS, SPORT } from '../../lib/sports/current';
-import { FRESHMAN_LEVEL, MAIN_LEVEL, SECOND_LEVEL } from '../../components/words/level-words';
-import { hasFreshmanLevel } from '../../lib/freshman/freshman';
+import { BUILD_INSTANT } from '../../src/site/layout/build-instant';
+import LastUpdated from '../../src/site/layout/LastUpdated';
+import { leagueChips, leagueHrefs } from '../../src/site/prefs/league-chips';
+import PageHeader from '../../src/site/layout/PageHeader';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../src/site/metadata/site';
+import { JvLeagueGames, JvTeamIndex } from '../../src/site/features/levels/JvHub';
+import JvStandings from '../../src/site/features/levels/JvStandings';
+import { buildJvTablesView } from '../../src/site/features/levels/jv-standings-view';
+import { buildLeagueJvHubView, buildLeagueJvTeams } from '../../src/site/features/levels/jv-view';
+import ScopeBar from '../../src/site/prefs/ScopeBar';
+import SectionHeader from '../../src/site/ui/SectionHeader';
+import { getFetchedAt } from '../../src/store/season/snapshot';
+import { listWords } from '../../src/core/words';
+import { LEAGUES, LEAGUES_PROPER, regionOf } from '../../src/catalog/leagues/leagues';
+import { GENDER_NAME, HAS_MAXPREPS, SPORT } from '../../src/catalog/sports/current';
+import { FRESHMAN_LEVEL, MAIN_LEVEL, SECOND_LEVEL } from '../../src/site/words/level-words';
+import { hasFreshmanLevel } from '../../src/store/levels/freshman';
 import Link from 'next/link';
 
 /**
  * `/jv` — "Where does our JV stand, how did it do, and when does it play?" The JV hub: every league's JV
- * tables, computed (lib/jv/jv-standings.ts) and unofficial, one section per league (`#scval`, …), one block per
+ * tables, computed (src/domain/levels/jv-standings.ts) and unofficial, one section per league (`#scval`, …), one block per
  * division (`#de-anza`, …); under them the league's latest JV results and next JV games
- * (components/jv/JvHub.tsx), a link to its whole JV season (`/jv/<league>`), and every school's JV team. Each
+ * (src/site/features/levels/JvHub.tsx), a link to its whole JV season (`/jv/<league>`), and every school's JV team. Each
  * league's section carries its region's `data-region-scope` (DESIGN-socal §2.4), so the reader's region
- * shows; a deep link into the other region opens it (components/prefs/league-scope-css.ts).
+ * shows; a deep link into the other region opens it (src/site/prefs/league-scope-css.ts).
  *
  * Its own page rather than a section of `/standings/<league>`: those pages carry the varsity tables
  * at their weight budget, and the JV tables are a different kind of claim (no league publishes one

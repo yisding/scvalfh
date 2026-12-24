@@ -2,26 +2,28 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import PageHeader from '../../../components/layout/PageHeader';
-import { OG_BASE } from '../../../components/layout/site';
-import LeagueTournament from '../../../components/playoffs/LeagueTournament';
+import PageHeader from '../../../src/site/layout/PageHeader';
+import { OG_BASE } from '../../../src/site/metadata/site';
+import LeagueTournament from '../../../src/site/features/playoffs/LeagueTournament';
 import {
   titleSentence,
   tournamentLeague,
   tournamentStaticParams,
   tournamentView,
-} from '../../../components/playoffs/tournament-league';
-import ExternalLink from '../../../components/ui/ExternalLink';
-import { spaced } from '../../../components/ui/spaced';
-import LeagueHealthNote from '../../../components/ui/LeagueHealthNote';
-import SectionHeader from '../../../components/ui/SectionHeader';
-import TeamMonogram from '../../../components/ui/TeamMonogram';
-import { getLeagueTournament, getSections, getTeamBySlug } from '../../../lib/data';
-import type { LeagueSummary } from '../../../lib/data';
-import { shortDate } from '../../../lib/format';
-import type { LeagueConfig, TournamentConfig } from '../../../lib/league-config/shape';
-import { CCS_LEAGUE_IDS, getLeague } from '../../../lib/leagues';
-import { tournamentHeadline } from '../../../lib/postseason/postseason';
+} from '../../../src/site/features/playoffs/tournament-league';
+import ExternalLink from '../../../src/site/ui/ExternalLink';
+import { spaced } from '../../../src/site/ui/spaced';
+import LeagueHealthNote from '../../../src/site/ui/LeagueHealthNote';
+import SectionHeader from '../../../src/site/ui/SectionHeader';
+import TeamMonogram from '../../../src/site/ui/TeamMonogram';
+import { getLeagueTournament } from '../../../src/store/season/postseason';
+import { getSections } from '../../../src/store/season/leagues';
+import type { LeagueSummary } from '../../../src/store/season/leagues';
+import { getTeamBySlug } from '../../../src/catalog/teams/teams';
+import { shortDate } from '../../../src/core/dates';
+import type { LeagueConfig, TournamentConfig } from '../../../src/catalog/leagues/config/shape';
+import { CCS_LEAGUE_IDS, getLeague } from '../../../src/catalog/leagues/leagues';
+import { tournamentHeadline } from '../../../src/domain/postseason/league-tournament';
 
 /**
  * /playoffs/<league> — a league's own tournament (SPEC §6.2, §6.3, §10.7): "MCAL tournament — who
@@ -54,7 +56,7 @@ function roundDate(ps: TournamentConfig, round: string): string | null {
 /**
  * 'Marin County Athletic League · 6 teams · Quarterfinals Mon Oct 26 · Final Fri Oct 30' while the picture is
  * projected; once the tournament is under way, the next round's matchups ('… · Final Fri Oct 30, 4 PM PT at
- * Tamalpais: 3 Redwood at 1 Tamalpais') and, after the final, the champion (lib/postseason/postseason.ts tournamentHeadline).
+ * Tamalpais: 3 Redwood at 1 Tamalpais') and, after the final, the champion (src/domain/postseason/league-tournament.ts tournamentHeadline).
  */
 function headerMeta(summary: LeagueSummary, ps: TournamentConfig, config: LeagueConfig, opts: { live?: boolean } = {}): string {
   const headline = tournamentHeadline(getLeagueTournament(summary.id), config);

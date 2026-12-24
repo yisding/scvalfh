@@ -1,7 +1,7 @@
 # JV captures (PCAL, 2026-10-05)
 
 What `pnpm fetch-jv --capture` saved for the seven PCAL schools on 2026-10-05, the input of
-`tests/jv.test.ts` (`pnpm fetch-jv --fixtures tests/fixtures/jv --leagues pcal`):
+`tests/store/levels/jv.test.ts` (`pnpm fetch-jv --fixtures tests/fixtures/jv --leagues pcal`):
 
 - `jv-sched-<slug>.json`: MaxPreps' `schedule-calculated/v1` answer for the school with the JV
   season id (`JV_SPORT_SEASON_ID`), byte for byte.

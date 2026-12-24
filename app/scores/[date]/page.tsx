@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import ScoreDay from '../../../components/schedule/ScoreDay';
-import { dayDescription } from '../../../components/schedule/day-summary';
-import { OG_BASE } from '../../../components/layout/site';
-import { getGameDates, getGames } from '../../../lib/data';
-import { longDate, parseLocal, shortDate } from '../../../lib/format';
-import { capitalized } from '../../../components/words/capitalized';
-import { SPORT } from '../../../lib/sports/current';
+import ScoreDay from '../../../src/site/features/schedule/ScoreDay';
+import { dayDescription } from '../../../src/site/features/schedule/day-summary';
+import { OG_BASE } from '../../../src/site/metadata/site';
+import { getGameDates, getGames } from '../../../src/store/season/games';
+import { longDate, parseLocal, shortDate } from '../../../src/core/dates';
+import { capitalized } from '../../../src/site/words/capitalized';
+import { SPORT } from '../../../src/catalog/sports/current';
 
 /**
- * `/scores/[date]` — one day's scores (DESIGN §33): the Scores page (components/schedule/ScoreDay.tsx)
+ * `/scores/[date]` — one day's scores (DESIGN §33): the Scores page (src/site/features/schedule/ScoreDay.tsx)
  * for that date. `/schedule` is the same view for today's Pacific date, and so is `/` where home is Scores
- * (lib/home.ts).
+ * (src/catalog/sports/home.ts).
  *
  * One prerendered page per date that actually has a contest (one per game date in the snapshot).
  * Unknown dates `notFound()` rather than rendering an empty day, because an empty day and a day with

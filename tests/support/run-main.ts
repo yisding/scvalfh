@@ -1,6 +1,6 @@
 /**
  * Runs a script's exported `main(argv)` in the test's own process and returns what it printed, in the shape
- * tests/helpers.ts `runScript` returns for a spawned run. Every data script exports `main` for this (scripts/cli.ts):
+ * tests/support/helpers.ts `runScript` returns for a spawned run. Every data script exports `main` for this (scripts/lib/cli.ts):
  * it decides its exit code by returning it and never calls process.exit, so a test of what a run writes need not pay
  * for a tsx process each time. A thrown error ends as `runCli` ends it: a `FAILED: <message>` line and status 1.
  *
@@ -12,7 +12,7 @@ import { format } from 'node:util';
 
 import { vi } from 'vitest';
 
-import type { CliRun } from '../helpers';
+import type { CliRun } from './helpers';
 
 export async function runMain(
   main: (argv: readonly string[]) => Promise<number> | number,

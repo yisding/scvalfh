@@ -13,8 +13,8 @@
 # Nov 20-21 played, the one run left is Sat Nov 28). In season it ran twice a day, at 6:20 and 14:20 UTC (11:20
 # PM and 7:20 AM Pacific during daylight time; a league night's varsity match starts at 6:45 or 7:00 and can run
 # five sets, so the evening run was an hour later than field hockey's), and a new season restores those crons.
-# The scripts' own guard is the volleyball season window (lib/league-config/volleyball/sections.ts: Aug 1 –
-# Dec 1 Pacific; lib/pipeline/steps/window.ts), so a run outside it writes nothing. December is out of the
+# The scripts' own guard is the volleyball season window (src/catalog/leagues/config/volleyball/sections.ts: Aug 1 –
+# Dec 1 Pacific; src/ingest/pipeline/steps/window-step.ts), so a run outside it writes nothing. December is out of the
 # cron's months: no Saturday is left in the window by then (Dec 5 is after Dec 1).
 #
 # All four refreshes share the `update-data` concurrency group, so they never push at the same time as each other, and

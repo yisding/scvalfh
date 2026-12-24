@@ -1,24 +1,25 @@
 /**
- * The game-note credits (lib/players/note-stats.ts) over each sport's committed snapshot, rosters and player stats
+ * The game-note credits (src/domain/players/note-stats.ts) over each sport's committed snapshot, rosters and player stats
  * this run checks (./sport.ts): what the site adds to MaxPreps' numbers from a coach's note is read at request time,
  * so every refresh has to leave the three files in a state the guards hold on. Held for any number of credits, none
- * included; the rules themselves are tested on synthetic games in tests/note-stats.test.ts.
+ * included; the rules themselves are tested on synthetic games in tests/domain/players/note-stats.test.ts.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import type { SportId } from '../../lib/sports/current';
-import type { TeamSlug } from '../../lib/types';
+import type { SportId } from '../../src/catalog/sports/current';
+import type { TeamSlug } from '../../src/model/ids';
 import { REFRESH_SPORTS } from './sport';
+import { importSeason } from '../support/season';
 
 async function load(sport: SportId) {
   vi.stubEnv('SCVAL_SPORT', sport);
   vi.resetModules();
   return {
-    data: await import('../../lib/data'),
-    notes: await import('../../lib/players/note-stats'),
-    stats: await import('../../lib/players/player-stats'),
-    rosters: await import('../../lib/players/rosters'),
-    statsView: await import('../../components/teams/player-stats-view'),
+    data: await importSeason(),
+    notes: await import('../../src/domain/players/note-stats'),
+    stats: await import('../../src/store/players/player-stats'),
+    rosters: await import('../../src/store/players/rosters'),
+    statsView: await import('../../src/site/features/teams/player-stats-view'),
   };
 }
 

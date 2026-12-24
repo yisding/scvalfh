@@ -3,7 +3,7 @@
  * 2026-12-12: "If clubs or teams empty their rosters maybe in preparation for the new season keep what we know about
  * their players and maintain ties for now").
  *
- * Shared by the club-roster fetches (scripts/fetch-club-rosters*.mjs). After a fetch has read its source, each team of
+ * Shared by the club-roster fetches (scripts/by-hand/fetch-club-rosters*.mjs). After a fetch has read its source, each team of
  * the file it replaces is looked for among the teams just read: by its page, or on TM2Sign and The Passport, whose
  * team ids last from event to event, by the same id (a Passport team is read at the latest event it played, so a team
  * that moved to a later event is found there, not carried). Then:

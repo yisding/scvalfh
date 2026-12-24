@@ -8,15 +8,15 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import type { ClaimsFile } from '../../../lib/claims/types';
-import type { FixtureLedger } from '../../../lib/fixtures/shape';
-import type { PipelineResult, PipelineSteps, RunArgs, Transport } from '../../../lib/pipeline/contract';
-import { loadCorpus } from '../../../lib/pipeline/corpus';
-import { SILENT_SINK, type PipelineContext } from '../../../lib/pipeline/ledger';
-import { createPipelineContext, parseRunArgs, runPipeline } from '../../../lib/pipeline/run';
-import { FixtureTransport } from '../../../lib/pipeline/transport';
-import type { Snapshot } from '../../../lib/types';
-import { REPO, corpusDir, variantDir, type CorpusName } from '../../helpers';
+import type { ClaimsFile } from '../../../src/ingest/claims/types';
+import type { FixtureLedger } from '../../../src/domain/corrections/shape';
+import type { PipelineResult, PipelineSteps, RunArgs, Transport } from '../../../src/ingest/pipeline/contract';
+import { loadCorpus } from '../../../src/ingest/pipeline/corpus';
+import { SILENT_SINK, type PipelineContext } from '../../../src/ingest/pipeline/ledger';
+import { createPipelineContext, parseRunArgs, runPipeline } from '../../../src/ingest/pipeline/run';
+import { FixtureTransport } from '../../../src/ingest/pipeline/transport';
+import type { Snapshot } from '../../../src/model/snapshot';
+import { REPO, corpusDir, variantDir, type CorpusName } from '../../support/helpers';
 import { NOOP_STEPS } from './noop-steps';
 
 export interface RunCorpusOptions {
@@ -24,7 +24,7 @@ export interface RunCorpusOptions {
   /** Variant names (tests/fixtures/corpus/variants/) or directories. */
   variants?: readonly string[];
   previous?: Snapshot | null;
-  /** The claims file beside `previous`; left out, the run seeds its claims from `previous` (lib/claims/from-snapshot.ts). */
+  /** The claims file beside `previous`; left out, the run seeds its claims from `previous` (src/ingest/claims/from-snapshot.ts). */
   claims?: ClaimsFile | null;
   fetchedAt?: string;
   /** More CLI flags (`--leagues`, `--accept-regression`, `--force` …). */
@@ -32,7 +32,7 @@ export interface RunCorpusOptions {
   steps?: PipelineSteps;
   /** Wrap the fixture transport (latency, failure injection). */
   wrap?: (t: Transport) => Transport;
-  /** The fixture ledger the run's editor reads (lib/claims/editor.ts); left out, the sport's own. */
+  /** The fixture ledger the run's editor reads (src/ingest/claims/editor.ts); left out, the sport's own. */
   ledger?: FixtureLedger;
 }
 

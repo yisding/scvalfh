@@ -1,50 +1,54 @@
-import { SCORE_UNIT } from '../../../components/words/score-words';
-import { leagueOfDivision } from '../../../lib/leagues';
-import { orderValueShort, ordersByRecord } from '../../../lib/standings/order';
+import { SCORE_UNIT } from '../../../src/site/words/score-words';
+import { leagueOfDivision } from '../../../src/catalog/leagues/leagues';
+import { orderValueShort, ordersByRecord } from '../../../src/domain/standings/order';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import TeamElo from '../../../components/teams/TeamElo';
-import TeamElsewhere from '../../../components/teams/TeamElsewhere';
-import TeamGameLog from '../../../components/teams/TeamGameLog';
-import TeamIdentity from '../../../components/teams/TeamIdentity';
-import TeamJvGames from '../../../components/jv/TeamJvGames';
-import TeamJvRoster from '../../../components/jv/TeamJvRoster';
-import { TeamFreshmanGames } from '../../../components/freshman/FreshmanGames';
-import TeamNextGame from '../../../components/teams/TeamNextGame';
-import TeamOfficialFixtures from '../../../components/teams/TeamOfficialFixtures';
-import TeamOtherSports from '../../../components/teams/TeamOtherSports';
-import TeamPlayerStats from '../../../components/teams/TeamPlayerStats';
-import TeamPlayoffLine from '../../../components/teams/TeamPlayoffLine';
-import TeamRoster from '../../../components/teams/TeamRoster';
-import TeamSchool from '../../../components/teams/TeamSchool';
-import TeamSplits from '../../../components/teams/TeamSplits';
-import TeamUnbeaten from '../../../components/teams/TeamUnbeaten';
-import { buildPlayerStatsView } from '../../../components/teams/player-stats-view';
-import { buildRosterView } from '../../../components/teams/roster-view';
+import TeamElo from '../../../src/site/features/teams/TeamElo';
+import TeamElsewhere from '../../../src/site/features/teams/TeamElsewhere';
+import TeamGameLog from '../../../src/site/features/teams/TeamGameLog';
+import TeamIdentity from '../../../src/site/features/teams/TeamIdentity';
+import TeamJvGames from '../../../src/site/features/levels/TeamJvGames';
+import TeamJvRoster from '../../../src/site/features/levels/TeamJvRoster';
+import { TeamFreshmanGames } from '../../../src/site/features/levels/FreshmanGames';
+import TeamNextGame from '../../../src/site/features/teams/TeamNextGame';
+import TeamOfficialFixtures from '../../../src/site/features/teams/TeamOfficialFixtures';
+import TeamOtherSports from '../../../src/site/features/teams/TeamOtherSports';
+import TeamPlayerStats from '../../../src/site/features/teams/TeamPlayerStats';
+import TeamPlayoffLine from '../../../src/site/features/teams/TeamPlayoffLine';
+import TeamRoster from '../../../src/site/features/teams/TeamRoster';
+import TeamSchool from '../../../src/site/features/teams/TeamSchool';
+import TeamSplits from '../../../src/site/features/teams/TeamSplits';
+import TeamUnbeaten from '../../../src/site/features/teams/TeamUnbeaten';
+import { buildPlayerStatsView } from '../../../src/site/features/teams/player-stats-view';
+import { buildRosterView } from '../../../src/site/features/teams/roster-view';
 import {
   buildTeamPageParts,
   postseasonDescription,
   postseasonKicker,
   rosterExtras,
-} from '../../../components/teams/team-page-view';
-import { buildTeamPageView } from '../../../components/teams/team-view';
-import { regionIdSuffix } from '../../../components/leaders/scope';
-import { buildOverviewDivision } from '../../../components/standings/standings-view';
-import StandingsTable from '../../../components/standings/standings-table/StandingsTable';
-import { gameKind } from '../../../components/ui/describe-game';
-import LeagueHealthNote from '../../../components/ui/LeagueHealthNote';
-import { plural } from '../../../components/words/plural';
-import SectionHeader from '../../../components/ui/SectionHeader';
-import JsonLd from '../../../components/metadata/JsonLd';
-import { OG_BASE } from '../../../components/layout/site';
-import { teamJsonLd } from '../../../components/metadata/structured-data';
-import { getLastLeagueResultDate, getStandings, getTeamSlugs, getTeams, isPlayoffPictureReady } from '../../../lib/data';
-import { byDateThenId, recordString } from '../../../lib/format';
-import { getLeague, regionOf } from '../../../lib/leagues';
-import { HAS_RECRUITING, SPORT, SPORT_AUDIENCE, LISTS_PLAYERS } from '../../../lib/sports/current';
-import { FRESHMAN_LEVEL, SECOND_LEVEL } from '../../../components/words/level-words';
+} from '../../../src/site/features/teams/team-page-view';
+import { buildTeamPageView } from '../../../src/site/features/teams/team-view';
+import { regionIdSuffix } from '../../../src/site/words/league-words';
+import { buildOverviewDivision } from '../../../src/site/features/standings/standings-view';
+import StandingsTable from '../../../src/site/features/standings/standings-table/StandingsTable';
+import { gameKind } from '../../../src/site/shared/games/describe-game';
+import LeagueHealthNote from '../../../src/site/ui/LeagueHealthNote';
+import SectionHeader from '../../../src/site/ui/SectionHeader';
+import JsonLd from '../../../src/site/metadata/JsonLd';
+import { OG_BASE } from '../../../src/site/metadata/site';
+import { teamJsonLd } from '../../../src/site/metadata/structured-data';
+import { getLastLeagueResultDate } from '../../../src/store/season/games';
+import { getStandings } from '../../../src/store/season/standings';
+import { getTeamSlugs, getTeams } from '../../../src/store/season/teams';
+import { isPlayoffPictureReady } from '../../../src/store/season/postseason';
+import { byDateThenId } from '../../../src/domain/games/game-order';
+import { recordString } from '../../../src/domain/games/record-words';
+import { plural } from '../../../src/core/words';
+import { getLeague, regionOf } from '../../../src/catalog/leagues/leagues';
+import { HAS_RECRUITING, SPORT, SPORT_AUDIENCE, LISTS_PLAYERS } from '../../../src/catalog/sports/current';
+import { FRESHMAN_LEVEL, SECOND_LEVEL } from '../../../src/site/words/level-words';
 
 /**
  * /teams/[slug] — "How is MY team doing?" (DESIGN §33).
@@ -129,7 +133,7 @@ export default async function TeamPage({ params }: PageProps<'/teams/[slug]'>) {
   if (!view) notFound();
 
   const { team, leagueLog, nonLeagueLog, officialFixtures } = view;
-  // Last season's row, the roster, JV and player-stats views (components/teams/team-page-view.ts).
+  // Last season's row, the roster, JV and player-stats views (src/site/features/teams/team-page-view.ts).
   const parts = buildTeamPageParts(view);
   const { roster, jv, jvStanding, jvRoster, freshman, freshmanRoster, playerStats, rosterCount } = parts;
 

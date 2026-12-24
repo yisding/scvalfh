@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 
-import { ClubsPage, clubsMetadata } from '../../../../../components/festival/pages/ClubsPage';
-import { festivalKeyOfParams, liveEditionParams } from '../../../../../lib/tournaments/tournaments';
+import { ClubsPage, clubsMetadata } from '../../../../../src/site/features/tournaments/event/pages/ClubsPage';
+import { festivalKeyOfParams, liveEditionParams } from '../../../../../src/store/tournaments/tournaments';
 
 /**
  * /tournaments/[series]/[edition]/clubs — every club with a team at a live-family edition, California clubs first
- * (DESIGN §35, §57.2). The page is components/festival/pages/ClubsPage.tsx. Takes the root OG card.
+ * (DESIGN §35, §57.2). The page is src/site/features/tournaments/event/pages/ClubsPage.tsx. Takes the root OG card.
  */
 export const dynamicParams = false;
 

@@ -1,30 +1,30 @@
 /**
  * The stages and rules as functions over a whole game list, for the tests that call them that way. The pipeline
- * decides over its view and applies each decision to one game (lib/claims/resolve.ts); each function here composes
+ * decides over its view and applies each decision to one game (src/ingest/claims/resolve.ts); each function here composes
  * the same decide and apply functions over a list, in the order the step takes them, so a test of a rule calls it with
  * a game list and reads the games it returns.
  */
 
-import { classifyGames } from '../../lib/classify';
-import { applyBackfillDecision, decideBackfill, type BackfillInput, type BackfillResult } from '../../lib/crosscheck/backfill';
-import { applyReconcile, decideReconcile, type ReconcileOptions, type ReconcileResult } from '../../lib/crosscheck/crosscheck';
-import { applyOfficialDecision, type OfficialDecision } from '../../lib/official/match';
-import type { PipelineContext } from '../../lib/pipeline/ledger';
-import type { RunContext, SecondaryStepResult } from '../../lib/pipeline/contract';
-import { logClassification } from '../../lib/pipeline/steps/classify';
-import { stepCcsBrackets, stepVnn } from '../../lib/pipeline/steps/secondary';
-import { stepSdsSheet } from '../../lib/pipeline/steps/sds-sheet';
-import { settleLevelFinal } from '../../lib/postseason/level-final';
+import { classifyGames } from '../../src/domain/games/classify';
+import { applyBackfillDecision, decideBackfill, type BackfillInput, type BackfillResult } from '../../src/ingest/crosscheck/backfill';
+import { applyReconcile, decideReconcile, type ReconcileOptions, type ReconcileResult } from '../../src/ingest/crosscheck/sblive-crosscheck';
+import { applyOfficialDecision, type OfficialDecision } from '../../src/ingest/official/match';
+import type { PipelineContext } from '../../src/ingest/pipeline/ledger';
+import type { RunContext, SecondaryStepResult } from '../../src/ingest/pipeline/contract';
+import { logClassification } from '../../src/ingest/pipeline/steps/classify-step';
+import { stepCcsBrackets, stepVnn } from '../../src/ingest/pipeline/steps/secondary-step';
+import { stepSdsSheet } from '../../src/ingest/pipeline/steps/sds-sheet-step';
+import { settleLevelFinal } from '../../src/domain/postseason/tied-final';
 import {
   applySdsSheetDecision,
   decideSdsSheet,
   isCifsdsContest,
   type SdsSheetApplyInput,
-} from '../../lib/postseason/sds-sheet-results';
-import type { ResultCorrections } from '../../lib/fixtures/ledger';
-import { finalizeResult } from '../../lib/results/result';
-import type { BoxEvidence } from '../../lib/results/box-evidence';
-import type { SbliveGame } from '../../lib/sources/sblive';
+} from '../../src/ingest/crosscheck/sds-sheet-results';
+import type { ResultCorrections } from '../../src/domain/corrections/ledger';
+import { finalizeResult } from '../../src/domain/results/result';
+import type { BoxEvidence } from '../../src/domain/results/box-evidence';
+import type { SbliveGame } from '../../src/ingest/sources/sblive';
 import {
   applyVnnCarry,
   applyVnnDecision,
@@ -33,9 +33,11 @@ import {
   vnnPublishedOf,
   type VnnEvent,
   type VnnPublished,
-} from '../../lib/sources/vnn-ics';
-import type { SbliveStageDecisions } from '../../lib/claims/sources/sblive';
-import type { CifssConflictRow, ContestId, DivisionId, Game, TeamSlug } from '../../lib/types';
+} from '../../src/ingest/sources/vnn-ics';
+import type { SbliveStageDecisions } from '../../src/ingest/claims/sources/sblive-claims';
+import type { CifssConflictRow } from '../../src/model/run-report';
+import type { ContestId, DivisionId, TeamSlug } from '../../src/model/ids';
+import type { Game } from '../../src/model/game';
 
 /** Each contest's official decisions, in the order the step took them. */
 type OfficialDecisionMap = ReadonlyMap<ContestId, readonly OfficialDecision[]>;
@@ -66,7 +68,7 @@ export interface FinalizeOptions {
   /** The cifss cross-check's conflict rows of the run (or of the stored file). */
   cifssConflicts?: readonly Pick<CifssConflictRow, 'contestId' | 'cifss' | 'cifssUrl'>[];
   corrections?: ResultCorrections;
-  /** The box scores of the season (lib/results/box-evidence.ts); undefined leaves each game's box evidence as stored. */
+  /** The box scores of the season (src/domain/results/box-evidence.ts); undefined leaves each game's box evidence as stored. */
   box?: BoxEvidence;
 }
 
@@ -164,7 +166,7 @@ export function applyVnnEvents(
  * that did not never takes its school's data down with it.
  *
  * Only ever FILLS A HOLE — a value this run produced always wins. `publishedOf` is what each game showed the last
- * time it was published (lib/claims/sources/vnn.ts reads it from the stored claims).
+ * time it was published (src/ingest/claims/sources/vnn-claims.ts reads it from the stored claims).
  */
 export function carryVnnPublished(
   missing: readonly TeamSlug[],
@@ -196,7 +198,7 @@ export function carryVnnForward(
 
 /**
  * Step 09 over a game list: the school calendars, CCS and the bracket sheet, each part over the games the part
- * before it left. The run calls the parts itself (lib/pipeline/run.ts), each over the view the stage before
+ * before it left. The run calls the parts itself (src/ingest/pipeline/run.ts), each over the view the stage before
  * resolved, in this order.
  */
 export async function stepSecondary(ctx: PipelineContext, games: readonly Game[]): Promise<SecondaryStepResult> {
@@ -208,7 +210,7 @@ export async function stepSecondary(ctx: PipelineContext, games: readonly Game[]
 
 /**
  * The game list through the si.com stage: the stage's input with each game's decisions, then the rule-2 games. The
- * run resolves the same per fixture over its view (lib/claims/resolve.ts), the rule-2 games entering it at the end;
+ * run resolves the same per fixture over its view (src/ingest/claims/resolve.ts), the rule-2 games entering it at the end;
  * this is the stage over a plain list.
  */
 export function resolveSbliveStage(games: readonly Game[], d: SbliveStageDecisions): Game[] {
@@ -218,7 +220,7 @@ export function resolveSbliveStage(games: readonly Game[], d: SbliveStageDecisio
 
 /**
  * The game list through the official stage: the stage's input, each game with its contest's decisions. The run
- * resolves the same per fixture over its view (lib/claims/resolve.ts); this is the stage over a plain list.
+ * resolves the same per fixture over its view (src/ingest/claims/resolve.ts); this is the stage over a plain list.
  */
 export function resolveOfficialStage(games: readonly Game[], decisions: OfficialDecisionMap): Game[] {
   return games.map((g) => (decisions.get(g.contestId) ?? []).reduce((x, d) => applyOfficialDecision(x, d), g));

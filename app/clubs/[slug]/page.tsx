@@ -2,32 +2,33 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import ClubPlayers from '../../../components/clubs/ClubPlayers';
-import ClubPrograms from '../../../components/clubs/ClubPrograms';
-import ClubSources from '../../../components/clubs/ClubSources';
-import ClubTeams from '../../../components/clubs/ClubTeams';
-import { clubLeagueDescription, clubLeagueView, withoutTeamRows } from '../../../components/clubs/club-league-view';
-import { buildClubPageView, rostersWords } from '../../../components/clubs/club-view';
-import { clubEventLines } from '../../../components/club-calendar/calendar-view';
-import PageHeader from '../../../components/layout/PageHeader';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../../components/layout/site';
-import ExternalLink from '../../../components/ui/ExternalLink';
-import { plural } from '../../../components/words/plural';
-import RecruitingTabs from '../../../components/recruiting/RecruitingTabs';
-import SectionHeader from '../../../components/ui/SectionHeader';
-import { FESTIVAL_EVENTS, festivalClubs, festivalInfo, nitqSites } from '../../../lib/festival/festival';
-import { clubDisplayName, getClub, getClubAffiliations, getClubJvAffiliations, getClubSlugs } from '../../../lib/players/clubs';
-import { HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../lib/sports/current';
-import { nationalClubPath, nationalPagesOfSiteClub, nationalSquadsOfSiteClub, siteClubsOfSquad } from '../../../lib/national-clubs/directory';
-import { buildClubResults } from '../../../components/past-results/past-results-view';
-import TeamTieLinks from '../../../components/past-results/TeamTieLinks';
-import { pastTeamsForClub } from '../../../lib/past-results/past-results';
-import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
+import ClubPlayers from '../../../src/site/features/clubs/ClubPlayers';
+import ClubPrograms from '../../../src/site/features/clubs/ClubPrograms';
+import ClubSources from '../../../src/site/features/clubs/ClubSources';
+import ClubTeams from '../../../src/site/features/club-season/ClubTeams';
+import { clubLeagueDescription, clubLeagueView, withoutTeamRows } from '../../../src/site/features/club-season/club-league-view';
+import { buildClubPageView, rostersWords } from '../../../src/site/features/clubs/club-view';
+import { clubEventLines } from '../../../src/site/features/club-calendar/calendar-view';
+import PageHeader from '../../../src/site/layout/PageHeader';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../../src/site/metadata/site';
+import ExternalLink from '../../../src/site/ui/ExternalLink';
+import { plural } from '../../../src/core/words';
+import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
+import RecruitingTabs from '../../../src/site/features/recruiting/RecruitingTabs';
+import SectionHeader from '../../../src/site/ui/SectionHeader';
+import { festivalClubs, festivalInfo, nitqSites } from '../../../src/store/tournaments/live-event-files';
+import { clubDisplayName, getClub, getClubAffiliations, getClubJvAffiliations, getClubSlugs } from '../../../src/store/clubs/clubs';
+import { HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../src/catalog/sports/current';
+import { nationalClubPath, nationalPagesOfSiteClub, nationalSquadsOfSiteClub, siteClubsOfSquad } from '../../../src/store/tournaments/national-club-directory';
+import { buildClubResults } from '../../../src/site/features/tournaments/archive/past-results-view';
+import TeamTieLinks from '../../../src/site/features/tournaments/archive/TeamTieLinks';
+import { pastTeamsForClub } from '../../../src/store/tournaments/past-results';
+import { getClubInstagram, instagramUrl } from '../../../src/store/links/instagram';
 
 /**
  * /clubs/[slug] — "Who here plays for this club, and how do we know?" (DESIGN §17.1, SPEC §1.1j2).
  *
- * One static page per club in data/field-hockey/clubs.json, in lib/players/clubs.ts' display order. A club no tracked
+ * One static page per club in data/field-hockey/clubs.json, in src/store/clubs/clubs.ts' display order. A club no tracked
  * player is tied to still gets its page, with an honest empty state (DESIGN §8): what the club is,
  * what it runs and where that was read are true whether or not a public page names a player here.
  *
@@ -40,14 +41,14 @@ import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
  *
  * Privacy (DESIGN §17.2). Only players already on the tracked varsity rosters are named, each by
  * the roster's own spelling. A source's verbatim quote, an affiliation's basis and its confidence
- * are never rendered (they are not in the view, components/clubs/club-view.ts), and the metadata
+ * are never rendered (they are not in the view, src/site/features/clubs/club-view.ts), and the metadata
  * names no player at all: a title or description travels further than the page. The club record
  * itself names no individual.
  *
  * The club's teams in the league (volleyball's build, DESIGN §17.7; docs/MULTI-SPORT.md, "One club page", item
  * 6): after the club's links and before its players, one section per season of the NCVA event files, each team linking
- * its season page with its place, next day of play and its tracked players (components/clubs/ClubTeams.tsx). When the
- * club's players are grouped by team (lib/players/club-team-groups.ts), a player whose listing cites a team's league
+ * its season page with its place, next day of play and its tracked players (src/site/features/club-season/ClubTeams.tsx). When the
+ * club's players are grouped by team (src/domain/clubs/club-team-groups.ts), a player whose listing cites a team's league
  * roster is listed under that team, and the players' section keeps the rest under "No team page". In every other build
  * `clubLeagueView` is null and the page is what it was.
  *

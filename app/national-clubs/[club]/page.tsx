@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 
-import { NationalClubPage, nationalClubMetadata, nationalClubStaticParams } from '../../../components/national-clubs/NationalClubsPages';
+import { NationalClubPage, nationalClubMetadata, nationalClubStaticParams } from '../../../src/site/features/tournaments/clubs/NationalClubsPages';
 
 /**
  * /national-clubs/[club] — one club of the national club registry: its tournaments on this site, newest first by
  * season, each team with its division, record and finish (DESIGN §59). One static page per club with a team here;
- * anything else is a 404. The page is components/national-clubs/NationalClubsPages.tsx. Takes the root OG card.
+ * anything else is a 404. The page is src/site/features/tournaments/clubs/NationalClubsPages.tsx. Takes the root OG card.
  */
 export const dynamicParams = false;
 

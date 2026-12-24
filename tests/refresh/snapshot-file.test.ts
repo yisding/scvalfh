@@ -5,7 +5,7 @@
  * Every other suite builds its own snapshot, so nothing else looks at the file the site renders and the cron
  * commits. A refresh fetches, runs this, then commits.
  *
- * `loadSnapshot` already holds the file to its schema and to the config (lib/snapshot/snapshot-invariants.ts): a
+ * `loadSnapshot` already holds the file to its schema and to the config (src/domain/snapshot/snapshot-invariants.ts): a
  * test here that repeated one of those rules could not fail. What is here is what the loader does not check: the
  * meta file beside the snapshot, the counts it does not recount, and that each cross-check report agrees with the
  * games it reports on. Structural only: no name, count or date of a season, and a file from before the first game
@@ -17,13 +17,14 @@ import path from 'node:path';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { LEAGUES } from '../../lib/leagues';
-import { SNAPSHOT_MAX_BYTES, SOURCES_MAX, budgetLabel } from '../../lib/pipeline/steps/assemble';
-import { snapshotContentHash } from '../../lib/snapshot/snapshot-hash';
-import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
-import { DATA_DIR } from '../../lib/sports/current';
-import type { Game, Snapshot } from '../../lib/types';
-import { REPO } from '../helpers';
+import { LEAGUES } from '../../src/catalog/leagues/leagues';
+import { SNAPSHOT_MAX_BYTES, SOURCES_MAX, budgetLabel } from '../../src/ingest/pipeline/steps/assemble-step';
+import { snapshotContentHash } from '../../src/domain/snapshot/content-hash';
+import { loadSnapshot } from '../../src/domain/snapshot/snapshot-load';
+import { DATA_DIR } from '../../src/catalog/sports/current';
+import type { Game } from '../../src/model/game';
+import type { Snapshot } from '../../src/model/snapshot';
+import { REPO } from '../support/helpers';
 import { buildIs } from './sport';
 
 const SNAPSHOT_PATH = path.join(REPO, DATA_DIR, 'snapshot.json');
@@ -42,7 +43,7 @@ describe.skipIf(!existsSync(SNAPSHOT_PATH))(`the committed ${DATA_DIR}/snapshot.
     gameOf = (contestId) => byId.get(contestId);
   });
 
-  /** MaxPreps' score as a cross-check saw it: the published one, unless the recorded result is another (lib/results/result.ts), and then the game keeps MaxPreps' version beside it. */
+  /** MaxPreps' score as a cross-check saw it: the published one, unless the recorded result is another (src/domain/results/result.ts), and then the game keeps MaxPreps' version beside it. */
   const maxprepsScoreOf = (game: Game | undefined) => {
     const p = game?.provenance;
     const mp = p?.adjudicated?.maxpreps ?? p?.resultCorrection?.maxpreps ?? { home: game?.home.score, away: game?.away.score };
@@ -54,7 +55,7 @@ describe.skipIf(!existsSync(SNAPSHOT_PATH))(`the committed ${DATA_DIR}/snapshot.
     expect(Array.isArray(snapshot.games)).toBe(true);
   });
 
-  // Field hockey's file is bundled into the Worker, and a build over the budget fails (scripts/assert-budgets.ts):
+  // Field hockey's file is bundled into the Worker, and a build over the budget fails (scripts/checks/assert-budgets.ts):
   // a refresh must not commit one.
   it.skipIf(!buildIs('field-hockey'))(`stays within the ${budgetLabel(SNAPSHOT_MAX_BYTES)} and ${SOURCES_MAX}-source-row budgets`, () => {
     expect(statSync(SNAPSHOT_PATH).size).toBeLessThanOrEqual(SNAPSHOT_MAX_BYTES);
@@ -102,7 +103,7 @@ describe.skipIf(!existsSync(SNAPSHOT_PATH))(`the committed ${DATA_DIR}/snapshot.
       for (const row of x.cifssOnlyScored) {
         const game = gameOf(row.contestId);
         expect(game, row.contestId).toBeDefined();
-        // Unscored on MaxPreps: it stays unscored here unless a cited correction scores it (the fixture ledger’s result, lib/fixtures/).
+        // Unscored on MaxPreps: it stays unscored here unless a cited correction scores it (the fixture ledger’s result, src/domain/corrections/).
         if (!game?.provenance.resultCorrection) expect(game?.home.score ?? game?.away.score ?? null, row.contestId).toBeNull();
         else expect(game.provenance.resultCorrection.maxpreps, row.contestId).toBeNull();
       }

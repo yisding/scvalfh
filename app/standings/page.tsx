@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { BUILD_INSTANT } from '../../components/layout/build-instant';
-import LastUpdated from '../../components/layout/LastUpdated';
-import PageHeader from '../../components/layout/PageHeader';
-import { leagueChips, leagueHrefs } from '../../components/layout/league-chips';
-import { OG_BASE } from '../../components/layout/site';
-import ScopeBar from '../../components/prefs/ScopeBar';
-import OverviewDivisionBlock from '../../components/standings/OverviewDivisionBlock';
-import { buildStandingsOverviewView } from '../../components/standings/standings-page-view';
-import { leaderClause } from '../../components/standings/standings-view';
-import SectionHeader from '../../components/ui/SectionHeader';
-import { shortDate } from '../../lib/format';
-import { LEAGUES_PROPER, isIndependentLeague } from '../../lib/leagues';
-import { ordersByRecord } from '../../lib/standings/order';
+import { BUILD_INSTANT } from '../../src/site/layout/build-instant';
+import LastUpdated from '../../src/site/layout/LastUpdated';
+import PageHeader from '../../src/site/layout/PageHeader';
+import { leagueChips, leagueHrefs } from '../../src/site/prefs/league-chips';
+import { OG_BASE } from '../../src/site/metadata/site';
+import ScopeBar from '../../src/site/prefs/ScopeBar';
+import OverviewDivisionBlock from '../../src/site/features/standings/OverviewDivisionBlock';
+import { buildStandingsOverviewView } from '../../src/site/features/standings/standings-page-view';
+import { leaderClause } from '../../src/site/features/standings/standings-view';
+import SectionHeader from '../../src/site/ui/SectionHeader';
+import { shortDate } from '../../src/core/dates';
+import { LEAGUES_PROPER, isIndependentLeague } from '../../src/catalog/leagues/leagues';
+import { ordersByRecord } from '../../src/domain/standings/order';
 
 /** Every league of this build orders its table on its league record (basketball), not on points. */
 const BY_RECORD = LEAGUES_PROPER.length > 0 && LEAGUES_PROPER.every((l) => ordersByRecord(l.rules));
@@ -33,7 +33,7 @@ const ORDERED_ON = BY_RECORD ? 'league record' : 'points (3 a win, 1 a tie)';
  * elements here, as are `#ccs`/`#ncs`/`#ns`/`#ss`/`#sds` (an empty marker at the top of each section's
  * first league), every league id and every division id, and `#norcal`/`#socal` (the region wrappers,
  * DESIGN-socal §2.4: a deep link into the hidden region opens it,
- * components/prefs/league-scope-css.ts). A single-division league whose division id equals its
+ * src/site/prefs/league-scope-css.ts). A single-division league whose division id equals its
  * league id (PCAL, EAL) has ONE element carrying the id; every id on the page is unique.
  *
  * Heading outline: h1, then each league an h2 (its short name, with "Full standings" to the league's

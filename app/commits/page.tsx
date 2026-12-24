@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import CollegeList from '../../components/commits/CollegeList';
-import CommitList from '../../components/commits/CommitList';
-import { buildCommitsView } from '../../components/commits/commit-view';
-import PageHeader from '../../components/layout/PageHeader';
-import ScopeBar from '../../components/prefs/ScopeBar';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
-import { plural } from '../../components/words/plural';
-import RecruitingTabs from '../../components/recruiting/RecruitingTabs';
-import SectionHeader from '../../components/ui/SectionHeader';
-import { getRosters } from '../../lib/players/rosters';
+import CollegeList from '../../src/site/features/commits/CollegeList';
+import CommitList from '../../src/site/features/commits/CommitList';
+import { buildCommitsView } from '../../src/site/features/commits/commit-view';
+import PageHeader from '../../src/site/layout/PageHeader';
+import ScopeBar from '../../src/site/prefs/ScopeBar';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../src/site/metadata/site';
+import { plural } from '../../src/core/words';
+import RecruitingTabs from '../../src/site/features/recruiting/RecruitingTabs';
+import SectionHeader from '../../src/site/ui/SectionHeader';
+import { getRosters } from '../../src/store/players/rosters';
 import { notFound } from 'next/navigation';
-import { HAS_RECRUITING, SPORT } from '../../lib/sports/current';
+import { HAS_RECRUITING, SPORT } from '../../src/catalog/sports/current';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'College commitments';
@@ -23,7 +23,7 @@ const PAGE_TITLE = 'College commitments';
  * The commitments of data/commitments.json: players on the tracked varsity rosters that a public page
  * says have committed to (or signed with) a college team, in field hockey or any other sport.
  *
- * Under the title, the recruiting family's one tab row (components/recruiting/RecruitingTabs.tsx).
+ * Under the title, the recruiting family's one tab row (src/site/features/recruiting/RecruitingTabs.tsx).
  *
  * Regions (DESIGN §21.8): each region's commitments sit in one `<div id="norcal|socal"
  * data-region-scope>`, so a reader sees their own half; without JavaScript both render, NorCal
@@ -35,7 +35,7 @@ const PAGE_TITLE = 'College commitments';
  * per college, `#norcal-college-<slug>`). How commitments are matched is said once, on /about
  * (`/about#commits-matched`), which the last line links.
  * A team page's commitment line links the player's row (`#<team slug>-<athleteId>`,
- * components/commits/commit-view.ts commitAnchor), which opens its block when that region is hidden
+ * src/site/shared/players/commit-line.ts commitAnchor), which opens its block when that region is hidden
  * (`:has(:target)`). A region with no commitment shows only its sentence. With no commitment in the
  * file, one plain line stands where the regions would be.
  *
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export default function CommitsPage() {
-  // Every high school build's (college commitments): the VAL's middle school build renders this route as a 404 (lib/sports/current.ts HAS_RECRUITING).
+  // Every high school build's (college commitments): the VAL's middle school build renders this route as a 404 (src/catalog/sports/current.ts HAS_RECRUITING).
   if (!HAS_RECRUITING) notFound();
   const view = buildCommitsView();
 

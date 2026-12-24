@@ -1,23 +1,24 @@
 /**
- * The JV pages' view models (components/jv/jv-view.ts, jv-standings-view.ts) over the committed JV file of each
- * sport this run checks (./sport.ts): what /jv and /jv/<league> print must add up to the games lib/jv/jv.ts serves,
+ * The JV pages' view models (src/site/features/levels/jv-view.ts, jv-standings-view.ts) over the committed JV file of each
+ * sport this run checks (./sport.ts): what /jv and /jv/<league> print must add up to the games src/store/levels/jv.ts serves,
  * whatever day the file was read.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import type { SportId } from '../../lib/sports/current';
+import type { SportId } from '../../src/catalog/sports/current';
 import { REFRESH_SPORTS } from './sport';
+import { importWords } from '../support/words';
 
 async function load(sport: SportId) {
   vi.stubEnv('SCVAL_SPORT', sport);
   vi.resetModules();
   return {
-    format: await import('../../lib/format'),
-    leagues: await import('../../lib/leagues'),
-    teams: await import('../../lib/teams'),
-    jv: await import('../../lib/jv/jv'),
-    view: await import('../../components/jv/jv-view'),
-    tables: await import('../../components/jv/jv-standings-view'),
+    format: await importWords(),
+    leagues: await import('../../src/catalog/leagues/leagues'),
+    teams: await import('../../src/catalog/teams/teams'),
+    jv: await import('../../src/store/levels/jv'),
+    view: await import('../../src/site/features/levels/jv-view'),
+    tables: await import('../../src/site/features/levels/jv-standings-view'),
   };
 }
 

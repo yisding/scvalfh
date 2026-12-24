@@ -1,11 +1,11 @@
 # The 2026 National Hockey Festival's results (USA Field Hockey, Nov 26-28, Paradise Coast Sports Complex, Naples,
 # Fla.; /tournaments/festival/2026, DESIGN §35, §57): `pnpm fetch-festival` reads TourneyMachine's feed into data/field-hockey/festival.json
-# (scripts/fetch-festival.ts, DATA-SOURCES §1.16), the festival data tests run on it, and the file is committed only
+# (scripts/refresh/fetch-festival.ts, DATA-SOURCES §1.16), the festival data tests run on it, and the file is committed only
 # when its content changed (festivalContentKey: everything but `fetchedAt`). The commit is the deploy: Cloudflare
 # Workers Builds rebuilds the field hockey Worker on a push touching data/field-hockey/ (about 2½ minutes), and the
 # page shows the new scores. Field hockey's build only; the job writes nothing else.
 #
-# Schedule (owner decision, 2026-11-26; lib/festival/festival-crons.ts). Games start on the hour (Thu 8 AM-4 PM ET,
+# Schedule (owner decision, 2026-11-26; src/domain/tournaments/event-crons.ts). Games start on the hour (Thu 8 AM-4 PM ET,
 # Fri 8 AM-6 PM, Sat 8 AM-2 PM) and last 55 minutes (two 25-minute halves and a 5-minute half time, or four 12-minute
 # quarters: "The format is 55-minute games"), so a slot ends at :55. Each slot's end is followed by six runs, 12,
 # 22, 32, 42, 52 and 62 minutes after it: :07, :17, :27, :37, :47 and :57 past the next hour (owner decision,
@@ -17,7 +17,7 @@
 # catch-up a day follows its last slot by 2 h 15 min, for the scores entered after the fields close. Cron fields
 # are UTC and Naples is on EST (UTC-5) all three days, so Friday's 6 PM slot's runs (00:07-00:47 UTC Nov 28) and
 # the Thursday and Friday catch-ups (7:10 PM and 9:10 PM ET) fall on the next UTC day. The lines below are exactly
-# what `pnpm festival-crons` derived from festival.json as first published; tests/workflows.test.ts holds them to the
+# what `pnpm festival-crons` derived from festival.json as first published; tests/operations/workflows.test.ts holds them to the
 # derivation over a frozen copy of those slots (tests/fixtures/festival/slots-2026.json), never the live file: the
 # whole suite also gates field hockey's Saturday refresh (update-data.yml) and ci, and a slot
 # TourneyMachine moves must fail none of them. Drift is reported instead: the "Schedule drift check" step below
@@ -189,7 +189,7 @@ jobs:
 
       # The festival file through its validating loader and the clubs map against it; not the whole suite.
       - name: Test
-        run: pnpm exec vitest run tests/festival-file.test.ts tests/tourneymachine.test.ts tests/festival-clubs.test.ts
+        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine.test.ts tests/store/tournaments/festival-clubs.test.ts
 
       # Non-blocking: TourneyMachine moved or added a slot when the cron lines the fetched file derives differ from
       # this file's. A warning on the run, never a failure (the scores still commit); the fix is to paste the lines

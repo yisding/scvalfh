@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import PageHeader from '../../components/layout/PageHeader';
-import ScopeBar from '../../components/prefs/ScopeBar';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
-import RecruitingList from '../../components/recruiting/RecruitingList';
-import RecruitingTabs from '../../components/recruiting/RecruitingTabs';
-import { buildRecruitingView } from '../../components/recruiting/recruiting-view';
-import SectionHeader from '../../components/ui/SectionHeader';
-import { getRosters } from '../../lib/players/rosters';
+import PageHeader from '../../src/site/layout/PageHeader';
+import ScopeBar from '../../src/site/prefs/ScopeBar';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../src/site/metadata/site';
+import RecruitingList from '../../src/site/features/recruiting/RecruitingList';
+import RecruitingTabs from '../../src/site/features/recruiting/RecruitingTabs';
+import { buildRecruitingView } from '../../src/site/features/recruiting/recruiting-view';
+import SectionHeader from '../../src/site/ui/SectionHeader';
+import { getRosters } from '../../src/store/players/rosters';
 import { notFound } from 'next/navigation';
-import { HAS_RECRUITING } from '../../lib/sports/current';
+import { HAS_RECRUITING } from '../../src/catalog/sports/current';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Recruiting';
@@ -21,10 +21,10 @@ const PAGE_TITLE = 'Recruiting';
  * Every school's recruiting data on one page: the players' own recruiting profiles, the youth clubs
  * a public page ties them to and the colleges a public page says they have committed to. Each team
  * page's roster shows the same three lines for its own players; this page gathers them, built from
- * the same rows (components/recruiting/recruiting-view.ts), so the two never disagree. /clubs and
+ * the same rows (src/site/features/recruiting/recruiting-view.ts), so the two never disagree. /clubs and
  * /commits stay the pages that cite the club and commitment sources, and the lines link them.
  *
- * Under the title, the recruiting family's one tab row (components/recruiting/RecruitingTabs.tsx).
+ * Under the title, the recruiting family's one tab row (src/site/features/recruiting/RecruitingTabs.tsx).
  *
  * Regions (DESIGN-socal §2.4): each region's leagues sit in one `<div id="norcal|socal"
  * data-region-scope>`, so a reader sees their own half; without JavaScript both render, NorCal
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export default function RecruitingPage() {
-  // Every high school build's (recruiting): the VAL's middle school build renders this route as a 404 (lib/sports/current.ts HAS_RECRUITING).
+  // Every high school build's (recruiting): the VAL's middle school build renders this route as a 404 (src/catalog/sports/current.ts HAS_RECRUITING).
   if (!HAS_RECRUITING) notFound();
   const view = buildRecruitingView();
 

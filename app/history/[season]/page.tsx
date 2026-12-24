@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import AvailableLeague from '../../../components/history/AvailableLeague';
-import PublishedBracketsBlock from '../../../components/history/PublishedBracketsBlock';
-import SectionBracketBlock from '../../../components/history/SectionBracketBlock';
-import TournamentBracketBlock from '../../../components/history/TournamentBracketBlock';
-import UnavailableLeague from '../../../components/history/UnavailableLeague';
+import AvailableLeague from '../../../src/site/features/history/AvailableLeague';
+import PublishedBracketsBlock from '../../../src/site/features/history/PublishedBracketsBlock';
+import SectionBracketBlock from '../../../src/site/features/history/SectionBracketBlock';
+import TournamentBracketBlock from '../../../src/site/features/history/TournamentBracketBlock';
+import UnavailableLeague from '../../../src/site/features/history/UnavailableLeague';
 import {
   AVAILABLE,
   BRACKETS,
@@ -19,14 +19,14 @@ import {
   TOURNAMENTS,
   UNAVAILABLE_SUBJECT,
   leagueShortName,
-} from '../../../components/history/history-page-view';
-import PageHeader from '../../../components/layout/PageHeader';
-import { leagueChips } from '../../../components/layout/league-chips';
-import ScopeBar from '../../../components/prefs/ScopeBar';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../../components/layout/site';
-import { listWords } from '../../../lib/format';
-import { ARCHIVE_PATH, ARCHIVE_SEASON } from '../../../lib/season';
-import { SPORT, SPORT_SEASON } from '../../../lib/sports/current';
+} from '../../../src/site/features/history/history-page-view';
+import PageHeader from '../../../src/site/layout/PageHeader';
+import { leagueChips } from '../../../src/site/prefs/league-chips';
+import ScopeBar from '../../../src/site/prefs/ScopeBar';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../../src/site/metadata/site';
+import { listWords } from '../../../src/core/words';
+import { ARCHIVE_PATH, ARCHIVE_SEASON } from '../../../src/catalog/sports/current-season';
+import { SPORT, SPORT_SEASON } from '../../../src/catalog/sports/current';
 
 /**
  * `/history/[season]`, today `/history/2025-26` (DESIGN §1.1, §3.9; SPEC §10.8; refresh spec §5.6) — last season's final standings: the
@@ -39,7 +39,7 @@ import { SPORT, SPORT_SEASON } from '../../../lib/sports/current';
  * "Champion"), JV standings, all-league awards. A league we found no official 2025-26 final standings for
  * says "No standings available", with the reason, any official document it did publish (MCAL's all-league
  * team) and what was checked (data/field-hockey/history-2025-26.json), and shows no table in its place. Everything is
- * built once by `scripts/build-history.ts`. The page opens on the 2025 postseason, before any league: each
+ * built once by `scripts/season/build-history.ts`. The page opens on the 2025 postseason, before any league: each
  * section's playoff bracket (`#ccs` in NorCal, `#sds` in SoCal: data/field-hockey/history-brackets-2025-26.json,
  * transcribed from the sections' own pages), so SoCal, where no league published standings, still has last
  * season's results, and the unavailable leagues' sections point to it; then the 2025 Tournament of Champions
@@ -57,7 +57,7 @@ import { SPORT, SPORT_SEASON } from '../../../lib/sports/current';
  * (data/<sport>/history-brackets-2025-26.json `published`) and drawn as /playoffs draws the current season's. A
  * one-league archive draws no league row (a row of one tab goes nowhere).
  *
- * The leagues, divisions and notes all come from `data/field-hockey/history-2025-26.json` and lib/leagues.ts, never from
+ * The leagues, divisions and notes all come from `data/field-hockey/history-2025-26.json` and src/catalog/leagues/leagues.ts, never from
  * a literal list, so a league cannot be dropped or invented here. The title has no sentence under it: what
  * the page covers is the metadata description's, and provenance sits in each league's source note.
  */
@@ -82,8 +82,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Static: the one archived season (lib/season.ts ARCHIVE_SEASON, the season object's `archive`), and a 404 for any
- * other. The page reads no param: the archive it renders is the build's, whose file lib/history/history.ts holds
+ * Static: the one archived season (src/catalog/sports/current-season.ts ARCHIVE_SEASON, the season object's `archive`), and a 404 for any
+ * other. The page reads no param: the archive it renders is the build's, whose file src/store/history/history.ts holds
  * to that season.
  */
 export const dynamicParams = false;

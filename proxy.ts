@@ -3,8 +3,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 /**
  * Old game URLs. Before slugs a game's page was `/game/<its contest id>`: a MaxPreps GUID, or `sblive-<n>`,
  * `cifsds-<away>-at-<home>`, `official-<date>-<away>-at-<home>` for a game MaxPreps did not list. Each is a
- * permanent (308) redirect to the game's page now, `/game/<slug>` (lib/game-slug.ts), and its OG image to that
- * page's; the table is the snapshot's aliases (lib/game-aliases.ts legacyGameTarget). A GUID, `sblive-` or
+ * permanent (308) redirect to the game's page now, `/game/<slug>` (src/domain/games/game-slug.ts), and its OG image to that
+ * page's; the table is the snapshot's aliases (src/store/redirects/games.ts legacyGameTarget). A GUID, `sblive-` or
  * `cifsds-` id that was never a game here falls through to the 404 it always got. An `official-` id the table
  * does not have is sent to the same segment without its prefix, where a schedule-only game's page is (those are
  * not stored, so no table can list them); if nothing is there, that is the 404.
@@ -21,7 +21,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   const [, , param, ...rest] = request.nextUrl.pathname.split('/');
   const card = rest.length === 1 && rest[0] === 'opengraph-image';
   if (rest.length > 0 && !card) return NextResponse.next();
-  const { legacyGameTarget } = await import('./lib/game-aliases');
+  const { legacyGameTarget } = await import('./src/store/redirects/games');
   const slug = legacyGameTarget(param ?? '');
   if (slug === undefined) return NextResponse.next();
   const url = request.nextUrl.clone();
@@ -30,7 +30,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 }
 
 /**
- * The four legacy shapes (lib/game-urls.ts isLegacyGameParam, which tests/game-urls.test.ts holds this pattern to),
+ * The four legacy shapes (src/domain/games/game-urls.ts isLegacyGameParam, which tests/domain/games/game-urls.test.ts holds this pattern to),
  * and anything under them. A literal: Next reads the matcher statically at build time.
  */
 export const config = {

@@ -2,18 +2,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { FreshmanSchedule } from '../../../components/freshman/FreshmanGames';
-import { buildLeagueFreshmanScheduleView } from '../../../components/freshman/freshman-view';
-import PageHeader from '../../../components/layout/PageHeader';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../../components/layout/site';
-import EmptyState from '../../../components/ui/EmptyState';
-import { getGameDates } from '../../../lib/data';
-import { monthDay, plural } from '../../../lib/format';
-import { hasFreshmanLevel } from '../../../lib/freshman/freshman';
-import { LEAGUE_IDS, getLeague, standaloneName } from '../../../lib/leagues';
-import { SEASON_DISPLAY } from '../../../lib/season';
-import { GENDER_NAME, SPORT } from '../../../lib/sports/current';
-import { FRESHMAN_LEVEL } from '../../../components/words/level-words';
+import { FreshmanSchedule } from '../../../src/site/features/levels/FreshmanGames';
+import { buildLeagueFreshmanScheduleView } from '../../../src/site/features/levels/freshman-view';
+import PageHeader from '../../../src/site/layout/PageHeader';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../../src/site/metadata/site';
+import EmptyState from '../../../src/site/ui/EmptyState';
+import { getGameDates } from '../../../src/store/season/games';
+import { monthDay } from '../../../src/core/dates';
+import { plural } from '../../../src/core/words';
+import { hasFreshmanLevel } from '../../../src/store/levels/freshman';
+import { LEAGUE_IDS, getLeague, standaloneName } from '../../../src/catalog/leagues/leagues';
+import { SEASON_DISPLAY } from '../../../src/catalog/sports/current-season';
+import { GENDER_NAME, SPORT } from '../../../src/catalog/sports/current';
+import { FRESHMAN_LEVEL } from '../../../src/site/words/level-words';
 
 /**
  * `/freshman/<league>` — every freshman game with a side in the league, by date, the whole season on one page, as

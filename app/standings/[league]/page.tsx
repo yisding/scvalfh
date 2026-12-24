@@ -1,27 +1,30 @@
 import type { Metadata } from 'next';
-import { SECOND_LEVEL } from '../../../components/words/level-words';
+import { SECOND_LEVEL } from '../../../src/site/words/level-words';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { BUILD_INSTANT } from '../../../components/layout/build-instant';
-import LastUpdated from '../../../components/layout/LastUpdated';
-import PageHeader from '../../../components/layout/PageHeader';
-import { leagueChips, leagueHrefs } from '../../../components/layout/league-chips';
-import { OG_BASE } from '../../../components/layout/site';
-import ScopeBar from '../../../components/prefs/ScopeBar';
-import GameList from '../../../components/schedule/GameList';
-import DivisionStandings from '../../../components/standings/DivisionStandings';
-import DivisionTabs from '../../../components/standings/DivisionTabs';
-import { buildStandingsPageView } from '../../../components/standings/standings-page-view';
-import { leaderClause, orderedOnWords } from '../../../components/standings/standings-view';
-import ExternalLink from '../../../components/ui/ExternalLink';
-import { getLeagueIds, getLeagueSummary, getToday, getUpcoming } from '../../../lib/data';
-import { longDate, plural, shortDate } from '../../../lib/format';
-import { hasHistory } from '../../../lib/history/history';
-import { scoresDayHref } from '../../../lib/home';
-import { getLeague, leagueSportWords, standingsLabel } from '../../../lib/leagues';
-import { SPORT } from '../../../lib/sports/current';
-import { ARCHIVE_PATH, ARCHIVE_SEASON } from '../../../lib/season';
+import { BUILD_INSTANT } from '../../../src/site/layout/build-instant';
+import LastUpdated from '../../../src/site/layout/LastUpdated';
+import PageHeader from '../../../src/site/layout/PageHeader';
+import { leagueChips, leagueHrefs } from '../../../src/site/prefs/league-chips';
+import { OG_BASE } from '../../../src/site/metadata/site';
+import ScopeBar from '../../../src/site/prefs/ScopeBar';
+import GameList from '../../../src/site/shared/game-list/GameList';
+import DivisionStandings from '../../../src/site/features/standings/DivisionStandings';
+import DivisionTabs from '../../../src/site/features/standings/DivisionTabs';
+import { buildStandingsPageView } from '../../../src/site/features/standings/standings-page-view';
+import { leaderClause, orderedOnWords } from '../../../src/site/features/standings/standings-view';
+import ExternalLink from '../../../src/site/ui/ExternalLink';
+import { getLeagueIds, getLeagueSummary } from '../../../src/store/season/leagues';
+import { getToday } from '../../../src/store/season/snapshot';
+import { getUpcoming } from '../../../src/store/season/games';
+import { longDate, shortDate } from '../../../src/core/dates';
+import { plural } from '../../../src/core/words';
+import { hasHistory } from '../../../src/store/history/history';
+import { scoresDayHref } from '../../../src/catalog/sports/home';
+import { getLeague, leagueSportWords, standingsLabel } from '../../../src/catalog/leagues/leagues';
+import { SPORT } from '../../../src/catalog/sports/current';
+import { ARCHIVE_PATH, ARCHIVE_SEASON } from '../../../src/catalog/sports/current-season';
 
 /**
  * /standings/<league> — "Where do WE stand?" (SPEC §8.1, §10.3; DESIGN §33): one league's full
@@ -162,7 +165,7 @@ export default async function LeagueStandingsPage({ params }: PageProps<'/standi
                   <Link
                     href={scoresDayHref(nextDate, getToday())}
                     prefetch={false}
-                    // Today's address here means the snapshot's day, not the reader's (components/layout/day-behind.ts).
+                    // Today's address here means the snapshot's day, not the reader's (src/site/features/schedule/day-behind.ts).
                     data-keep-day=""
                     // A 36px target with a mouse, 44px on touch (the strip grows with it).
                     className="inline-flex min-h-9 items-center pointer-coarse:min-h-11"

@@ -8,7 +8,7 @@ import { bindings, defineConfig, defineWorker } from 'cf/config';
  * - entrypoint: vinext's Worker fetch handler (server/app-router-entry.js).
  * - compatibilityDate: pinned to the workerd release the plugin bundles (1.20260926.1), not the
  *   day `vinext init` ran; a date past the runtime's is refused or downgraded with a warning.
- * - nodejs_compat: node:fs/node:crypto imports (lib/data.ts keeps node:fs for its Node-only
+ * - nodejs_compat: node:fs/node:crypto imports (src/store/season/snapshot.ts keeps node:fs for its Node-only
  *   SCVAL_SNAPSHOT override) and process.env.
  * - assets: Workers Static Assets serves /_next/static/** directly (vinext writes a `_headers` file
  *   giving it the immutable Cache-Control). Every page URL misses (notFoundHandling 'none'), so it
@@ -17,9 +17,9 @@ import { bindings, defineConfig, defineWorker } from 'cf/config';
  * - No vars: SITE_URL and SCVAL_BUILD_AT are inlined at build time (vite.config.ts). Never set
  *   SCVAL_SNAPSHOT or SCVAL_HISTORY here: a Worker has no filesystem to read them from.
  * - No accountId: a deploy takes it from CLOUDFLARE_ACCOUNT_ID (README "Cloudflare Workers").
- * - name: one Worker per sport, as each sport is its own build (lib/sports/current.ts). Field hockey
+ * - name: one Worker per sport, as each sport is its own build (src/catalog/sports/current.ts). Field hockey
  *   keeps the original name, so its Worker and workers.dev URL are unchanged; SCVAL_SPORT picks the
- *   others, and an unknown sport throws here as lib/sports/current.ts does.
+ *   others, and an unknown sport throws here as src/catalog/sports/current.ts does.
  */
 const WORKER_NAMES: Record<string, string> = {
   'field-hockey': 'scvalfh',

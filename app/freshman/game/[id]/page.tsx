@@ -2,15 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import ScoreBoard, { GameFacts } from '../../../../components/game/ScoreBoard';
-import { FreshmanGameDetails, FreshmanSeasonSeries } from '../../../../components/freshman/FreshmanGameSections';
+import ScoreBoard, { GameFacts } from '../../../../src/site/features/game/ScoreBoard';
+import { FreshmanGameDetails, FreshmanSeasonSeries } from '../../../../src/site/features/levels/FreshmanGameSections';
 import {
   buildFreshmanGameView,
   freshmanGameDescription,
   freshmanGameStaticParams,
   freshmanGameTitle,
-} from '../../../../components/freshman/freshman-view';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../../../components/layout/site';
+} from '../../../../src/site/features/levels/freshman-view';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../../../src/site/metadata/site';
 
 /**
  * `/freshman/game/[id]` — one freshman game's page: what `/jv/game/[id]` is for a JV game, kept apart from varsity
@@ -20,7 +20,7 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../../../components/layout/site';
  * level counts in no table), then the two teams' freshman season series beside the Details rail. It takes the root
  * OG card: the level has no card of its own.
  *
- * `id` is the game's slug as a varsity game's would be (lib/freshman/freshman.ts). Fully static: `dynamicParams =
+ * `id` is the game's slug as a varsity game's would be (src/store/levels/freshman.ts). Fully static: `dynamicParams =
  * false`, so a slug that is not a listed freshman game 404s, and a build without the level has no page here.
  */
 

@@ -1,14 +1,14 @@
 # The Valley Athletic League's middle school girls soccer site's data refresh (SCVAL_SPORT=val-soccer;
 # docs/MULTI-SPORT.md): update-data-soccer.yml's job for data/val-soccer/, narrowed to what this build reads. Its
-# primary source is the league's own TeamSideline site (lib/pipeline/primary.ts), not MaxPreps: the snapshot is the
+# primary source is the league's own TeamSideline site (src/ingest/pipeline/primary.ts), not MaxPreps: the snapshot is the
 # 7th/8th grade schedule page (one request), and the JV file the 6th/7th grade page (one more). MaxPreps, si.com and
 # cifsshome.org carry none of these schools, and the build lists no players, so there is no stats, roster or player
 # registry step. It tests them, and commits data/val-soccer/snapshot.json, its meta and claims files and
 # data/val-soccer/jv.json only where the CONTENT changed (the same contentHash rule as update-data.yml).
 #
 # Schedule: an hour after each soccer run (6:30 and 15:30 UTC, 10:30 PM and 7:30 AM Pacific during PST), in the
-# season's months. The scripts' own guard is the season window (lib/league-config/val-soccer/sections.ts: Nov 21 -
-# Feb 11 Pacific; lib/pipeline/steps/window.ts), so a run outside it writes nothing.
+# season's months. The scripts' own guard is the season window (src/catalog/leagues/config/val-soccer/sections.ts: Nov 21 -
+# Feb 11 Pacific; src/ingest/pipeline/steps/window-step.ts), so a run outside it writes nothing.
 #
 # It shares the `update-data` concurrency group with the other refreshes, so they never push at the same time as each
 # other, and it rebases before it pushes. The festival refresh (update-data-festival.yml) has its own group: in its
@@ -48,7 +48,7 @@ jobs:
 
     env:
       SCVAL_SPORT: val-soccer
-      # Where the Test step says why it held a file back (scripts/held-back-issues.sh files it).
+      # Where the Test step says why it held a file back (scripts/refresh/held-back-issues.sh files it).
       HELD_BACK_DIR: /tmp/held-back
 
     steps:
@@ -82,7 +82,7 @@ jobs:
           [ -n "$FORCE" ] && args+=(--force)
           pnpm fetch-data "${args[@]}"
 
-      # Never fatal: the 6th/7th grade page (scripts/fetch-jv.ts); a failure keeps the previous file's games.
+      # Never fatal: the 6th/7th grade page (scripts/refresh/fetch-jv.ts); a failure keeps the previous file's games.
       - name: Fetch JV games
         id: jv
         continue-on-error: true
@@ -133,7 +133,7 @@ jobs:
             const next = read("data/val-soccer/snapshot.meta.json");
             const prev = read(process.argv[1]);
             // A new Pacific day (`today`, the day of `fetchedAt`) is a change too, even when no score moved: the site
-            // "today" is the day of the snapshot (lib/data.ts getToday), so dropping it would leave the home page on
+            // "today" is the day of the snapshot (src/store/season/snapshot.ts getToday), so dropping it would leave the home page on
             // yesterday until some score changed. At most one such commit a day.
             const changed = !next?.contentHash || !prev?.contentHash || next.contentHash !== prev.contentHash
               || next.today !== prev.today;
@@ -185,7 +185,7 @@ jobs:
 
       # Never fatal, and never failing the run (a failed run pushes nothing, so nothing deploys). A file group this
       # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
-      # accept it unchanged, closes it (scripts/held-back-issues.sh). A refresh that keeps serving an old copy is never
+      # accept it unchanged, closes it (scripts/refresh/held-back-issues.sh). A refresh that keeps serving an old copy is never
       # silent.
       - name: Held-back issues
         if: always() && steps.commit.outcome == 'success'
@@ -197,7 +197,7 @@ jobs:
           HELD_JV: ${{ steps.test.outputs.restored == 'true' }}
           COMMITTED_JV: ${{ steps.commit.outputs.jv == 'true' && steps.push.outcome == 'success' }}
           TRIED_JV: ${{ steps.jv.outcome == 'success' && steps.commit.outputs.jv != 'true' }}
-        run: scripts/held-back-issues.sh val-soccer jv
+        run: scripts/refresh/held-back-issues.sh val-soccer jv
 
       - name: Summary
         if: always()
