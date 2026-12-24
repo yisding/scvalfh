@@ -59,10 +59,12 @@ describe('the 2025 CCS bracket', () => {
     }
   });
 
-  it('says a game level after overtime was won in a shootout (the Division 2 semifinal), and every other game was won outright', () => {
-    const [shootout, ...rest] = sentences(ccs, 'division-2').filter((x) => !/ beat .+ \d+-\d+\.$/.test(x));
-    expect(shootout).toBe('Willow Glen and Stevenson drew 1-1; Willow Glen won the shootout 2-1.');
-    expect(rest).toEqual([]);
+  it('says the games level after overtime were won in a shootout (both Division 2 semifinals), and every other game was won outright', () => {
+    const shootouts = sentences(ccs, 'division-2').filter((x) => !/ beat .+ \d+-\d+\.$/.test(x));
+    expect(shootouts.sort()).toEqual([
+      'Valley Christian and Los Altos drew 0-0; Valley Christian won the shootout 4-2.',
+      'Willow Glen and Stevenson drew 1-1; Willow Glen won the shootout 2-1.',
+    ]);
     for (const x of sentences(ccs, 'division-1')) expect(x).toMatch(/^.+ beat .+ \d+-\d+\.$/);
   });
 

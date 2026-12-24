@@ -43,10 +43,11 @@ export function JvSection({ jv }: { jv: AboutJv }) {
           <Link href="/jv" prefetch={false}>
             JV page
           </Link>
-          , and every JV game has its own page. A JV score on MaxPreps that matches the same day&rsquo;s
-          varsity score exactly is not trusted (some coaches enter the varsity result on the JV row):
-          si.com&rsquo;s or the school&rsquo;s score is shown instead, or &ldquo;score not reported&rdquo;
-          {getJvCopiedScores().size > 0 ? ` (${plural(getJvCopiedScores().size, 'game', 'games')} today)` : ''}. A JV game
+          , and every JV game has its own page. Some coaches enter the varsity
+          result on the JV row, so a JV score on MaxPreps that matches the same day&rsquo;s varsity score exactly
+          is checked{getJvCopiedScores().size > 0 ? ` (${plural(getJvCopiedScores().size, 'game', 'games')} today)` : ''}:
+          si.com&rsquo;s or the school&rsquo;s score is shown where there is one. Otherwise MaxPreps&rsquo; is shown if
+          many JV games end with that score, and &ldquo;score not reported&rdquo; if few do. A JV game
           counts for a JV table when its varsity counterpart (the same two schools within three days)
           counts, or when it matches a fixture on the league&rsquo;s official schedule. One with no
           varsity counterpart is not counted and is named under its table (today{' '}

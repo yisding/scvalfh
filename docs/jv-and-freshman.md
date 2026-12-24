@@ -191,15 +191,24 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   (dates, hosts, the neutral Menlo game at Monta Vista, the JV-only and varsity-only days, the 5/7, 4/6 and 4/6:15
   start times) already matched.
 - **JV scores that are the varsity score** (`src/domain/levels/jv-copied-scores.ts`, after the corrections and before the
-  merge): a MaxPreps JV final scored exactly like the same day's varsity final of the same two schools loses its
-  score, so si.com's JV page or a school's own site fills it where it has the game, and otherwise it reads "score
-  not reported" and counts in no JV table; a note beside it says what MaxPreps had and what is shown. Some coaches'
-  JV rows carry the varsity result: Santa Clara's own JV results and si.com have Los Gatos at Santa Clara, Sep 15,
-  12-0 where MaxPreps' JV row has the varsity 7-2. Over the 2026-11-21 files: 30 field hockey JV finals (2 now
-  si.com's different score, Canyon Hills 5-0 over Great Oak where MaxPreps had the varsity 9-0, and La Jolla 3-0 at
-  Cathedral Catholic for the varsity 1-0; 16 the same score from si.com; 12 not shown, with no other source) and
-  volleyball's KIPP San Jose Collegiate at Andrew Hill, Oct 16, a "0-0" like its varsity row. No JV table's status
-  changed; the EAL's is at 17 of 28 reported.
+  merge): a MaxPreps JV final scored exactly like the same day's varsity final of the same two schools may be the
+  varsity result entered on the JV row. It loses its score before the merge, so si.com's JV page or a school's own site
+  fills it where it has the game. Where neither does, MaxPreps' score is shown again if at least 3% of its other JV
+  finals ended with it, and otherwise the game reads "score not reported" and counts in no JV table; a note beside it
+  says which. Two kinds of match are never touched: a forfeit, and a score one side's own JV box score adds up to.
+  - **Why 3%** (measured 2026-12-24): of the 451 field hockey and soccer JV finals beside a varsity final, 39 had its
+    score, and chance alone gives about 25. The rest is 3-4% of the rows, so a match is likelier chance than a copy
+    once JV games end with that score at least that often. si.com, where it has the game, agrees: 17 of 19 such common
+    scores are the JV game's, and 3 of 7 rarer ones. In basketball a match is all but impossible by chance, and MaxPreps
+    itself has since corrected one (Andrew Hill at More, Dec 7: the varsity 75-53, then 58-33).
+  - **Known copies**: Los Gatos at Santa Clara, Sep 15 (12-0 in Santa Clara's own JV results and on si.com; MaxPreps had
+    the varsity 7-2), and Canyon Hills over Great Oak, Sep 2 (5-0 on si.com and 5 goals in Canyon Hills' JV box score;
+    MaxPreps has the varsity 9-0).
+  - **Before**, every match with no second source was withheld, double forfeits included. Of the 20 such games on
+    2026-12-24, 15 are shown now: 8 common scores (7 field hockey, 1 soccer), 4 field hockey scores with a JV box score
+    behind them, and 3 volleyball double forfeits. Five are not: Lassen 1-7 Pleasant Valley (field hockey), South San
+    Francisco 0-8 Mills (soccer), Andrew Hill 49-55 Overfelt and Sacred Heart Prep 39-55 Los Gatos (basketball), and
+    Scotts Valley 0-3 Pacific Grove (volleyball, where JV matches are best of three).
 - **Level finals in a sport with no ties** (`src/domain/levels/tied-scores.ts`, after the corrections and before the copied
   scores; also on the freshman level, `src/store/levels/freshman.ts`). In basketball and volleyball (`Sport.scoring.allowsTies`
   false) a MaxPreps JV or freshman final level on the scoreboard, whatever its W/L/T flags, is no result: it loses its

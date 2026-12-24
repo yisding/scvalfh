@@ -24,7 +24,7 @@ import { localDateKey } from '../../core/dates';
 import { withCrossLevelNames } from '../../domain/games/cross-level';
 import { LEDGER_VIEW } from '../../domain/corrections/ledger';
 import { JV_CORRECTIONS, applyJvCorrections, type JvCorrectionResult } from '../../domain/levels/jv-corrections';
-import { jvCopiedScoreNote, withholdCopiedScores, type JvCopiedScore } from '../../domain/levels/jv-copied-scores';
+import { jvCopiedScoreNote, restoreCommonScores, withholdCopiedScores, type JvCopiedScore } from '../../domain/levels/jv-copied-scores';
 import { levelGames } from '../../domain/levels/level-games';
 import { withholdLevelScores, type LevelScore } from '../../domain/levels/tied-scores';
 import { mergeJv, type JvMergeResult } from '../../domain/levels/jv-merge';
@@ -41,6 +41,7 @@ import {
   type JvDivisionTable,
 } from '../../domain/levels/jv-standings';
 import type { BoxScore } from '../../domain/players/player-stats-schema';
+import { boxEvidenceFrom } from '../../domain/results/box-evidence';
 import type { GameStatsEntry } from '../players/player-stats';
 import { SPORT } from '../../catalog/sports/current';
 import type { ContestId, DivisionId, LeagueId, TeamSlug } from '../../model/ids';
@@ -58,9 +59,14 @@ const corrections: JvCorrectionResult = applyJvCorrections(file.games);
 // score here, as a copied score does below, so the sources merged after fill it where they have the game
 // (src/domain/levels/tied-scores.ts).
 const level = withholdLevelScores(corrections.games, SPORT.scoring.allowsTies);
-// A MaxPreps JV final scored exactly like the same day's varsity game loses its score here, so the sources merged
-// below fill it where they have the game (src/domain/levels/jv-copied-scores.ts).
-const copied = withholdCopiedScores(level.games, getSnapshot().games);
+// A MaxPreps JV final scored exactly like the same day's varsity game loses its score here, unless the JV team's own
+// box score adds up to it, so the sources merged below fill it where they have the game
+// (src/domain/levels/jv-copied-scores.ts).
+const copied = withholdCopiedScores(
+  level.games,
+  getSnapshot().games,
+  boxEvidenceFrom({ teams: file.teams.map((t) => ({ slug: t.slug, games: t.boxScores ?? [] })) }),
+);
 const merged: JvMergeResult = mergeJv({
   games: copied.games,
   sblive: file.sblive,
@@ -73,11 +79,13 @@ const schoolSites: JvSchoolSiteMergeResult = mergeJvSchoolSites({
   today: localDateKey(file.fetchedAt),
   fetchedAt: file.fetchedAt,
 });
+// No source below brings a score: a withheld one that many JV games end with is MaxPreps' again.
+const scored: Game[] = restoreCommonScores(schoolSites.games, copied.withheld);
 const SCHOOL_SITE_DIFFERS = new Map(schoolSites.differs.map((d) => [d.contestId, d.note]));
 // The league's own JV schedule, where its document has one: lists a JV game no source has yet (src/domain/levels/jv-official.ts).
 const JV_SLOTS: readonly JvSlot[] = jvSlotsOf(getSnapshot().games, getOfficialFixtures());
 const official: JvOfficialMergeResult = mergeJvOfficial({
-  games: schoolSites.games,
+  games: scored,
   slots: JV_SLOTS,
   fetchedAt: file.fetchedAt,
 });
@@ -139,12 +147,15 @@ export function getJvSchoolSiteDiffersNote(contestId: ContestId): string | null 
   return SCHOOL_SITE_DIFFERS.get(contestId) ?? null;
 }
 
-/** The MaxPreps JV finals scored exactly like their varsity game, withheld before the merge (src/domain/levels/jv-copied-scores.ts). */
+/**
+ * The MaxPreps JV finals scored exactly like their varsity game, withheld before the merge; a common score no source
+ * filled is shown again (src/domain/levels/jv-copied-scores.ts).
+ */
 export function getJvCopiedScores(): ReadonlyMap<ContestId, JvCopiedScore> {
   return copied.withheld;
 }
 
-/** The sentence beside a JV game whose MaxPreps score was its varsity game's: what MaxPreps had and what is shown. */
+/** The sentence beside a JV game whose MaxPreps score is its varsity game's: what MaxPreps had and what is shown. */
 export function getJvCopiedScoreNote(game: Game): string | null {
   const entry = copied.withheld.get(game.contestId);
   return entry ? jvCopiedScoreNote(game, entry) : null;

@@ -166,20 +166,28 @@ export async function main(argv: readonly string[]): Promise<number> {
     return 1;
   }
 
-  const { games: maxprepsGames, excluded, conflicts } = priorGamesFromFeeds(feeds);
+  const { games: maxprepsGames, excluded, forfeits, unsettledShootouts, conflicts } = priorGamesFromFeeds(feeds);
   if (conflicts.length > 0) {
     console.error(`fetch-prior-season: nothing written:\n  ${conflicts.join('\n  ')}`);
     return 1;
   }
 
+  if (unsettledShootouts.length > 0) {
+    console.log(
+      `fetch-prior-season: ${unsettledShootouts.length} final(s) with a tally in MaxPreps' shootout column and a score that is not level, kept as scored ` +
+        `(PRIOR_SHOOTOUTS in src/ingest/sources/maxpreps/prior-season.ts lists the known ones):\n  ${unsettledShootouts.join('\n  ')}`,
+    );
+  }
+
   let games = maxprepsGames;
   const officialDir = path.resolve(import.meta.dirname, '../..', DATA_DIR, 'official');
   for (const official of existsSync(officialDir) ? readOfficialPriorResults(officialDir, season) : []) {
-    const merged = withOfficialResults(games, official, TEAMS);
+    const merged = withOfficialResults(games, official, TEAMS, forfeits);
     games = merged.games;
     console.log(
-      `fetch-prior-season: ${official.publisher} (${official.league}): ${merged.added} result(s) added, ${official.shootouts.length} shootout(s) levelled` +
-        (merged.alreadyThere.length ? `; now on MaxPreps, not added: ${merged.alreadyThere.join(', ')}` : ''),
+      `fetch-prior-season: ${official.publisher} (${official.league}): ${merged.added} result(s) added` +
+        (merged.alreadyThere.length ? `; now on MaxPreps, not added: ${merged.alreadyThere.join(', ')}` : '') +
+        (merged.forfeited.length ? `; a forfeit on MaxPreps, not added: ${merged.forfeited.join(', ')}` : ''),
     );
   }
 

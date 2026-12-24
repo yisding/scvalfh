@@ -396,7 +396,12 @@ its aliases never collide with San Jose's Lincoln.
     (`data/soccer/official/aaa-results-2025-26.json`), which `pnpm fetch-prior-season` adds. Only those 3 games link the
     AAA to the other leagues last season, so where the AAA as a whole sits on the scale is rough until this season's
     games against them add up. The same file lists what was left out and why (forfeits, and a score two sources
-    disagree on). Boys basketball's prior-season file still has no AAA game.
+    disagree on).
+  - The boys basketball games of 2025-26 seed the AAA's 17 teams and the 8 CCS independents that joined with them, since
+    2026-12-24. MaxPreps has nearly all of them: of 1,617 finals in `data/basketball/prior-season.json`, 212 came with
+    those teams and 2 come from cifsf.org (`data/basketball/official/aaa-results-2025-26.json`). Replaying 2026-27 through
+    2026-12-23 day by day, the ratings miss the margin by 14.9 points where they missed by 15.7, and by 16.6 where they
+    missed by 19.9 in the 78 games with one of those teams.
   - The CCS independents' 2025-26 card is unavailable: MaxPreps listed seven of them as "Freelance" and Chesterton
     in no league (`ccsIndependentsNoTable` in `src/ingest/history/other-sports.ts`).
 

@@ -24,7 +24,9 @@ at once, at every build, starting from last season's:
   (`data/field-hockey/prior-season.json`: every 2025-26 final between two of the 102 teams, 935 of them, from
   MaxPreps: 412 between NorCal teams, 512 between Southern California teams and 11 between the
   regions; 40 involve an independent. One MaxPreps row, a no-time duplicate of Helix's Oct 18 win
-  over Patrick Henry, is left out by name: `PRIOR_EXCLUDED_CONTEST_IDS`), carried over in full. That start counts for one game: it decides the first weeks and
+  over Patrick Henry, is left out by name: `PRIOR_EXCLUDED_CONTEST_IDS`), carried over in full. A shootout MaxPreps stored as a win in
+  play is set to the level score it was played to (`PRIOR_SHOOTOUTS`: seven field hockey games and two girls soccer
+  games of 2025-26). That start counts for one game: it decides the first weeks and
   fades as the season's own results come in. A team with no result yet this season is shown at its
   start, as "preseason".
 - **How well it predicts.** (Measured over the 43 teams of the four leagues covered on 2026-10-02,

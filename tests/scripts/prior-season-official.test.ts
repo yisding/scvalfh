@@ -28,8 +28,9 @@ const committed = SPORT_IDS.flatMap((sport) => {
 });
 
 describe('the committed results files', () => {
-  it('include the AAA girls soccer results of 2025-26', () => {
-    expect(committed.map((c) => `${c.sport} ${c.file.league} ${c.file.season}`)).toContain('soccer aaa 2025-26');
+  it('include the AAA girls soccer and boys basketball results of 2025-26', () => {
+    const files = committed.map((c) => `${c.sport} ${c.file.league} ${c.file.season}`);
+    expect(files).toEqual(expect.arrayContaining(['soccer aaa 2025-26', 'basketball aaa 2025-26']));
   });
 
   for (const { sport, file, prior } of committed) {
@@ -47,12 +48,6 @@ describe('the committed results files', () => {
         }
         for (const r of file.leftOut) expect(on(r), `${r.date} ${r.away} at ${r.home}`).toEqual([]);
       });
-
-      it('has each shootout level in the prior-season file', () => {
-        for (const s of file.shootouts) {
-          expect(on(s)).toMatchObject([{ contestId: s.contestId, homeScore: s.score, awayScore: s.score }]);
-        }
-      });
     });
   }
 });
@@ -64,7 +59,7 @@ describe('withOfficialResults', () => {
   });
   const file = (over: Partial<OfficialPriorResults>): OfficialPriorResults => ({
     season: '2025-26', sport: 'Girls Soccer', league: 'x', publisher: 'pub.org', retrievedOn: '2026-12-24', url: 'https://pub.org/',
-    transcription: 't', notes: [], results: [], shootouts: [], leftOut: [], ...over,
+    transcription: 't', notes: [], results: [], leftOut: [], ...over,
   });
   const games = [game('m1', '2026-01-10', 'a', 'b', 5, 3), game('m2', '2026-01-20', 'b', 'c', 1, 0)];
 
@@ -77,14 +72,17 @@ describe('withOfficialResults', () => {
 
   it('keeps MaxPreps’ row where it has the game by now, whichever side it calls the host', () => {
     const r = withOfficialResults(games, file({ results: [{ id: '7', date: '2026-01-20', away: 'b', awayScore: 9, home: 'c', homeScore: 0 }] }), teams);
-    expect(r).toEqual({ games, added: 0, alreadyThere: ['2026-01-20 b at c'] });
+    expect(r).toEqual({ games, added: 0, alreadyThere: ['2026-01-20 b at c'], forfeited: [] });
   });
 
-  it('levels a shootout, and stops when its contest is not there', () => {
-    const shootout = { contestId: 'm1', date: '2026-01-10', home: 'a', away: 'b', score: 0, site: 'neutral' as const };
-    const r = withOfficialResults(games, file({ shootouts: [shootout] }), teams);
-    expect(r.games).toEqual([{ ...games[0], homeScore: 0, awayScore: 0, site: 'neutral' }, games[1]]);
-    expect(() => withOfficialResults(games, file({ shootouts: [{ ...shootout, contestId: 'gone' }] }), teams)).toThrow(/no 2026-01-10 b at a/);
+  it('does not add a result MaxPreps has as a forfeit, whichever side it calls the host', () => {
+    const results = [{ id: '7', date: '2026-01-15', away: 'c', awayScore: 0, home: 'a', homeScore: 3 }];
+    const forfeits = [{ date: '2026-01-15', homeSlug: 'c', awaySlug: 'a' }];
+    expect(withOfficialResults(games, file({ results }), teams, forfeits)).toEqual({
+      games, added: 0, alreadyThere: [], forfeited: ['2026-01-15 c at a'],
+    });
+    // A forfeit on another day is another game.
+    expect(withOfficialResults(games, file({ results }), teams, [{ ...forfeits[0], date: '2026-01-16' }]).added).toBe(1);
   });
 
   it('stops at a school that is not a registry team', () => {
