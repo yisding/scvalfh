@@ -648,7 +648,7 @@ describe('copies the weekly run could commit pass every expectation the suite ha
 describe('the kept roster copy reaches a build through one reader only', () => {
   const entries = [
     ...modulesUnder(SITE_ROOTS),
-    ...['proxy.ts', 'cloudflare.config.ts', 'next.config.ts', 'vite.config.ts'].map((f) => path.join(REPO, f)),
+    ...['proxy.ts', 'cloudflare.config.ts', 'next.config.ts', 'scripts/bundler/print-redirects.ts', 'vite.config.ts'].map((f) => path.join(REPO, f)),
   ];
   const reached = new Set<string>();
   for (const stack = [...entries]; stack.length > 0; ) {

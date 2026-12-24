@@ -14,7 +14,7 @@ import type { SbliveStageDecisions } from '../claims/sources/sblive-claims';
 import type { ClaimStore } from '../claims/store';
 import type { ClaimsFile, StageTrace } from '../claims/types';
 import type { OfficialDecision } from '../official/match';
-import type { CifssSectionKey } from '../sources/cifss';
+import type { CifssSectionKey } from '../../catalog/sports/shape';
 import type { RawResponse } from '../sources/http';
 import type { SbliveGame } from '../sources/sblive/games';
 

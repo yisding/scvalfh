@@ -37,8 +37,8 @@ jobs:
       sport: volleyball
       force: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
       # No si.com page and no school calendar (both field hockey's sources). --no-cifss: a season of girls
-      # volleyball is more than cifsshome.org's 60-page cap in every Section the cross-check reads (240 pages a
-      # run, and a report that is never complete), so the listing is not read.
+      # volleyball is more than cifsshome.org's 60-page cap in both Sections the cross-check would read (a
+      # report that is never complete), so the listing is not read.
       fetch_args: --no-sblive --no-vnn --no-cifss
       # MaxPreps' JV feeds only: the volleyball build reads no si.com page.
       jv_args: --no-sblive

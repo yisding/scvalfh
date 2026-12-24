@@ -34,6 +34,7 @@
 import bundled from '../../../data/commitments.json';
 import { SPORT_ID } from '../../catalog/sports/current';
 import { getTeamBySlug } from '../../catalog/teams/teams';
+import { compareNames } from '../../core/name-order';
 import { validateData } from '../../core/schema-primitives';
 import { classOf, effectiveClassOf } from '../../domain/players/class-years';
 import type {
@@ -190,7 +191,7 @@ const ORDERED: readonly Commitment[] = [...file.commitments]
 
 /** Colleges in display order: alphabetical by display name ("Stanford", "UC Davis"), then by slug. */
 const byCollegeName = (a: College, b: College): number =>
-  collegeDisplayName(a).localeCompare(collegeDisplayName(b), 'en', { sensitivity: 'base' }) || a.slug.localeCompare(b.slug);
+  compareNames(collegeDisplayName(a), collegeDisplayName(b)) || a.slug.localeCompare(b.slug);
 
 const COLLEGES_ORDERED: readonly College[] = [...file.colleges].sort(byCollegeName);
 

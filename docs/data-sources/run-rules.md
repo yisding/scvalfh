@@ -32,7 +32,7 @@ and shares no abort scope with the pipeline.
 | si.com | up to 15 + up to 30 + up to 8 | statewide scoreboards for dates in the trailing 14 days that have a game; league scoreboards only for a day the statewide page cut short (§1.2 caveat 10, newest day first, `SBLIVE_LEAGUE_SCOREBOARD_CAP`); targeted team-games pages only for backfill candidates the scoreboards did not cover (§5.2 rule 8) |
 | VNN | 2 | the Palo Alto and Los Gatos calendars |
 | cifccs.org + MaxPreps HTML | 2 | only from `CCS.pollFrom` (Oct 25) |
-| cifsshome.org | ~45, growing through the season | every page of six Section listings, Aug 1 through the run's date (§1.2a); 1-2 runs a day, ≥500 ms spacing |
+| cifsshome.org | ~45, growing through the season | every page of six Section listings (two in the winter builds), season start through the run's date (§1.2a); 1-2 runs a day, ≥500 ms spacing |
 
 `--sblive-full` (all 102 si.com team pages) is a manual flag, never the cron default. The final
 log line prints the counts per host, e.g. `requests maxpreps:131 sblive:… official:…`. The live run of

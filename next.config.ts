@@ -1,19 +1,8 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
 import type { NextConfig } from 'next';
 
-import { awardsRedirects } from './src/store/redirects/awards';
-import { getGames } from './src/store/season/games';
-import { renamedGameRedirects } from './src/store/redirects/games';
-import { renamedJvGameRedirects } from './src/store/redirects/jv-games';
-import { getJvGameBySlug } from './src/store/levels/jv';
-import { renamedTeamRedirects } from './src/store/redirects/teams';
-import { formerSlugRedirects } from './src/domain/club-season/addresses';
-import { ncvaEvents } from './src/store/club-season/ncva';
-import { readPastEditionKeys } from './src/store/tournaments/past-results';
-import { getClub } from './src/store/clubs/clubs';
-import { getTeamBySlug } from './src/catalog/teams/teams';
-import { tournamentRedirects } from './src/domain/tournaments/redirects';
-import { tournamentClubRenames } from './src/store/tournaments/tournaments';
-import { IS_FIELD_HOCKEY } from './src/catalog/sports/current';
 import { SPORT_HOME } from './src/catalog/sports/home-switch';
 
 /**
@@ -59,28 +48,16 @@ const nextConfig: NextConfig = {
   cacheMaxMemorySize: 1920 * 1024 * 1024,
 
   /**
-   * The addresses that moved, worked out at build time from the same files the pages read, so a data commit's deploy
-   * brings the new ones; vinext bakes them into its server entry, so the Worker has them too. In order:
-   *  - a game whose slug changed, being moved or having a side renamed: each alias (src/domain/games/game-urls.ts) is a
-   *    308 to its page, as is its OG image. The older `/game/<id>` addresses are more than the 1,024 redirects a config
-   *    may carry on Vercel, so proxy.ts answers those;
-   *  - a team, and a JV game, whose slug changed (listed by hand: the JV file keeps no slug history);
-   *  - field hockey: the awards draft's address, a 307 to the published post;
-   *  - volleyball: a club team whose slug changed during an NCVA league (`formerSlugs`, DESIGN §41);
-   *  - field hockey: the tournaments' short addresses, a 307 to the current edition, and their old ones, a 308 (DESIGN
-   *    §57.3, §58.5).
-   * tests/domain/tournaments/tournaments-redirects.test.ts holds the total under Vercel's limit, and
-   * scripts/checks/smoke-server.sh checks both kinds of game address on all three servers.
+   * The addresses that moved. scripts/bundler/print-redirects.ts makes the list, in a process of its own that ends with
+   * it: the list needs the games, the teams and the archive, and every process of a build loads this file. Imported
+   * here, that data would stay in the main process and in each page worker for the whole build. vinext bakes the list
+   * into its server entry, so the Worker has it too.
    */
   async redirects() {
-    return [
-      ...renamedGameRedirects(getGames()),
-      ...renamedTeamRedirects((slug) => getTeamBySlug(slug) !== undefined),
-      ...renamedJvGameRedirects((slug) => getJvGameBySlug(slug) !== undefined),
-      ...awardsRedirects(),
-      ...formerSlugRedirects(ncvaEvents(), (slug) => getClub(slug) !== undefined),
-      ...tournamentRedirects(IS_FIELD_HOCKEY, tournamentClubRenames(), IS_FIELD_HOCKEY ? readPastEditionKeys(process.cwd()) : []),
-    ];
+    const print = ['--import', 'tsx', 'scripts/bundler/print-redirects.ts'];
+    const here = { cwd: import.meta.dirname, maxBuffer: 16 * 1024 * 1024 };
+    const { stdout } = await promisify(execFile)(process.execPath, print, here);
+    return JSON.parse(stdout) as Awaited<ReturnType<NonNullable<NextConfig['redirects']>>>;
   },
 
   /**

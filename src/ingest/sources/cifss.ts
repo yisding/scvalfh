@@ -21,6 +21,7 @@
 
 import { SEASON_CALENDAR_YEAR } from '../../catalog/sports/current-season';
 import { SPORT } from '../../catalog/sports/current';
+import type { CifssSectionKey } from '../../catalog/sports/shape';
 import { getTeamBySlug } from '../../catalog/teams/teams';
 import { normalizeTeamKey } from '../../catalog/teams/team-keys';
 import { resolveTeam } from '../../catalog/teams/resolve-team';
@@ -39,7 +40,10 @@ export const CIFSS_YEAR = Number(SEASON_CALENDAR_YEAR);
 /** The first date of the season window read (no field hockey game is played before it). */
 export const CIFSS_SEASON_FROM = `${SEASON_CALENDAR_YEAR}-${SPORT.cifss.seasonFrom}`;
 
-/** The Sections our teams play in, as the widget names and numbers them. */
+/**
+ * The Sections a school of ours is in, whatever the sport, as the widget names and numbers them. A name's Section is
+ * read against this whole list; a refresh reads the listings of CIFSS_SECTIONS_READ alone.
+ */
 export const CIFSS_SECTIONS = [
   { key: 'ccs', sectionId: 4, name: 'Central Coast Section' },
   { key: 'ncs', sectionId: 7, name: 'North Coast Section' },
@@ -47,9 +51,10 @@ export const CIFSS_SECTIONS = [
   { key: 'sjs', sectionId: 5, name: 'SAC-Joaquin Section' },
   { key: 'ss', sectionId: 1, name: 'Southern Section' },
   { key: 'sds', sectionId: 3, name: 'San Diego Section' },
-] as const;
+] as const satisfies readonly { key: CifssSectionKey; sectionId: number; name: string }[];
 
-export type CifssSectionKey = (typeof CIFSS_SECTIONS)[number]['key'];
+/** The Sections whose listings this build's refresh reads (`Sport.cifss.sections`), in CIFSS_SECTIONS order. */
+export const CIFSS_SECTIONS_READ = CIFSS_SECTIONS.filter((s) => (SPORT.cifss.sections as readonly CifssSectionKey[]).includes(s.key));
 
 /**
  * Our teams whose CIF Section is not the registry's `section` (the Section of the league they play

@@ -3,6 +3,7 @@
  * club (DESIGN §35, §56). src/store/tournaments/live-event-files.ts resolves every event of the build once.
  */
 
+import { compareNames } from '../../core/name-order';
 import type { FestivalFile } from './event-file-schema';
 import { automaticClubName, displayTeamName, slugify, uniqueSlug } from './event-names';
 import type { EventClub, EventClubs } from './national-club-registry';
@@ -115,7 +116,7 @@ export function resolveFestivalClubs(festival: FestivalFile, clubs: FestivalClub
   }
   const all = [...out.values()];
   return {
-    clubs: all.filter((c) => c.teamIds.length > 0).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) || a.slug.localeCompare(b.slug)),
+    clubs: all.filter((c) => c.teamIds.length > 0).sort((a, b) => compareNames(a.name, b.name) || a.slug.localeCompare(b.slug)),
     clubOfTeam,
     unmatched: all.filter((c) => c.curated && c.teamIds.length === 0).map((c) => c.slug),
   };

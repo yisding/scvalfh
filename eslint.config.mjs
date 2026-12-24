@@ -35,9 +35,29 @@ const importLayers = {
   },
 };
 
+/* A formatter or a collator holds memory the garbage collector does not count: 200 MB a process, one made per call. */
+const ONE_COLLATOR = {
+  files: ["app/**", "src/**"],
+  ignores: ["src/ingest/**"], // the refresh scripts' alone, never in a build
+  rules: {
+    "no-restricted-syntax": [
+      "error",
+      {
+        selector: "CallExpression[callee.property.name='localeCompare'][arguments.length>2]",
+        message: "Options make localeCompare build a collator per call: share one Intl.Collator (src/core/name-order.ts).",
+      },
+      {
+        selector: ":function NewExpression[callee.object.name='Intl']:not(AssignmentExpression > NewExpression)",
+        message: "Make an Intl object once, for the module or at the first call, never per call (src/core/dates.ts).",
+      },
+    ],
+  },
+};
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  ONE_COLLATOR,
   {
     files: ["**/*.{ts,tsx,mts,mjs}"],
     plugins: { architecture: { rules: { layers: importLayers } } },
