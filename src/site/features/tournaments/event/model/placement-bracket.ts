@@ -136,7 +136,7 @@ export function bracketColumns(m: EventModel, divisionKey: number): BracketColum
 }
 
 /**
- * A qualifier's crossovers in columns by what they decide (DESIGN §71.4): the games between pool winners, both sides of
+ * A qualifier's crossovers in columns by what they decide (DESIGN §74.4): the games between pool winners, both sides of
  * which have already qualified; the 2nd v 3rd games, whose winners do; and the rest. Within one, in the drawing's order.
  */
 export function crossoverColumns(m: EventModel, divisionKey: number): BracketColumnModel[] {

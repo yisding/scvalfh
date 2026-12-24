@@ -68,7 +68,7 @@ export function seriesName(slug: string): string {
   return (tournamentSeries(slug) ?? builtSeriesOf(slug))?.name ?? slug;
 }
 
-/** An edition as its pages are titled: 'National Club Championship 2026', 'NIT Qualifier, Brighton, 2025–26' (DESIGN §71.2). */
+/** An edition as its pages are titled: 'National Club Championship 2026', 'NIT Qualifier, Brighton, 2025–26' (DESIGN §74.2). */
 export function editionHeading(e: Pick<TournamentEdition, 'series' | 'edition'>): string {
   return editionTitle(seriesName(e.series), editionYears(e.series, e.edition));
 }
@@ -121,7 +121,7 @@ export function liveEditionParams<T extends object>(each: (key: FestivalKey) => 
 
 /**
  * The clubs whose page at a live event had another slug than their one page now (src/domain/tournaments/redirects.ts
- * clubPageRedirects, DESIGN §71.1): a club made from a team's name, which has no page; a program, whose page is its
+ * clubPageRedirects, DESIGN §74.1): a club made from a team's name, which has no page; a program, whose page is its
  * club's; and a registry club's former slug (`aliases`, DESIGN §56) at the event's older address, unless another club
  * there has that slug.
  */

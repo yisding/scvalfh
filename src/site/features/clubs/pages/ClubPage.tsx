@@ -30,7 +30,7 @@ import ClubSources from '../ClubSources';
  * Source order is reading order: identity, the way back to /clubs (which is not in the nav: a breadcrumb in field
  * hockey's build, the recruiting family's tabs with "Clubs" lit in the others), what the club is and its links, the
  * players from the tracked rosters, the club's teams and programs, the events it hosts or is said to enter (§34), then
- * where all of it comes from. A club with a page of its tournaments (/national-clubs, §71.1) has the row of two tabs that
+ * where all of it comes from. A club with a page of its tournaments (/national-clubs, §74.1) has the row of two tabs that
  * page has, and everything about them is there.
  *
  * Privacy (DESIGN §17.2). Only players already on the tracked varsity rosters are named, each by the roster's own

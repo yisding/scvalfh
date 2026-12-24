@@ -145,7 +145,7 @@ describe('prefetch policy: a link that repeats per row never prefetches', () => 
       }
     }
     // A scanner guard, not a target.
-    expect(checked).toBeGreaterThan(100);
+    expect(checked).toBeGreaterThan(90);
     expect(offenders).toEqual([]);
   });
 

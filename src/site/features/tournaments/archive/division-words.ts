@@ -1,6 +1,6 @@
 /**
  * An archived division's name as the pages print it. A file keeps the name its source prints ('U-14 Girls 11v11', 'Girls
- * U-14', 'U14 7v7 GIRLS Team Division'); every page writes ages as the live events do, 'U14' (DESIGN §71.1).
+ * U-14', 'U14 7v7 GIRLS Team Division'); every page writes ages as the live events do, 'U14' (DESIGN §74.1).
  */
 export function divisionWords(name: string): string {
   return name

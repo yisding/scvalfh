@@ -1,5 +1,5 @@
 /**
- * An archived division (DESIGN §44, §71.2): how it was won, the bracket, every team's finish with its games, the games
+ * An archived division (DESIGN §44, §74.2): how it was won, the bracket, every team's finish with its games, the games
  * for the lower places, and each pool's table with its own games. A game is printed once, under what it decided, and
  * again only inside its teams' folded runs; a division with no pool and no bracket lists its games by day.
  *

@@ -1,7 +1,7 @@
 /**
  * How a team did at a live-family event, in the words an archived team's finish has (../archive/team-results.ts
  * teamFinish): its place in its pool, then each game after the pools, '1st in Pool A, lost 1st v 1st'. A club's page
- * lists the two side by side (DESIGN §71.1). No place is a title: no source names a champion at these events.
+ * lists the two side by side (DESIGN §74.1). No place is a title: no source names a champion at these events.
  */
 import { ordinal } from '../../../../core/words';
 import type { FestivalGame } from '../../../../domain/tournaments/event-file-schema';

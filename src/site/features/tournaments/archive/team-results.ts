@@ -1,6 +1,6 @@
 /**
  * How an archived team did, as its edition's source states it or its games add up to (DESIGN §44): its record over
- * every game with a score, a level one a tie whoever won its shoot-out (§71.5, as a live team's); and its finish.
+ * every game with a score, a level one a tie whoever won its shoot-out (§74.5, as a live team's); and its finish.
  *
  * A finish is the best thing known, in this order: a place the source states ("Champion"); a place its last game was
  * for and settled ("18th place", which a source's list can leave out); the round it went out in; the places it played

@@ -82,7 +82,7 @@ function daysBetween(a: string, b: string): number {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
 }
 
-/** The event as its pages title it, its edition's name and years (DESIGN §71.2). */
+/** The event as its pages title it, its edition's name and years (DESIGN §74.2). */
 export function eventHeading(m: Pick<EventModel, 'base' | 'event'>): string {
   const [series, edition] = m.base.split('/').slice(-2) as [string, string];
   return editionTitle(m.event.title, editionYears(series, edition));

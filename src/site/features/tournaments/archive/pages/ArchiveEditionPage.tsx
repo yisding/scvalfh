@@ -20,7 +20,7 @@ import { buildEditionView, type EditionDivisionRow } from '../edition-view';
 import { editionHeading } from '../../../../../store/tournaments/tournaments';
 
 /**
- * An archived edition's page, /tournaments/<series>/<edition> (DESIGN §44, §58, §71.2): who won each division, the
+ * An archived edition's page, /tournaments/<series>/<edition> (DESIGN §44, §58, §74.2): who won each division, the
  * California teams and how they finished, then where the results come from. An edition of one division is that
  * division's page (DivisionBody.tsx), with the year's other age groups as its tabs. Rendered by
  * app/tournaments/[series]/[edition]/page.tsx for an archive edition, of data/field-hockey/past-results or

@@ -1,5 +1,5 @@
 /**
- * The stars and bold names of followed teams on a club's page (DESIGN §35, §71.1). The page lists the teams of several
+ * The stars and bold names of followed teams on a club's page (DESIGN §35, §74.1). The page lists the teams of several
  * live events, which keep separate follow lists and repeat each other's slugs, so each event's rules reach only its own
  * blocks (`data-fest-event`).
  */

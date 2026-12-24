@@ -38,7 +38,7 @@ export interface TeamCardModel {
 }
 
 /**
- * A team's record at the event: every final game, those after its pool among them, a level one a tie (DESIGN §71.5).
+ * A team's record at the event: every final game, those after its pool among them, a level one a tie (DESIGN §74.5).
  * TourneyMachine's own record, which the pool tables print, counts the pool's games alone.
  */
 export function gameRecord(m: EventModel, teamId: string): string | null {

@@ -25,7 +25,7 @@ import { statusLine } from '../event/event-hub-view';
 import { eventModel } from '../event/model/build-model';
 
 /**
- * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2, §58, §71.6: what is on,
+ * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2, §58, §74.6: what is on,
  * what is coming, and every tournament with results here as one line, its years the links.
  *
  * Where an edition stands is read from its file's game statuses, as the hub's status line is (../event/

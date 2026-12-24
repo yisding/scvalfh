@@ -2,7 +2,7 @@ import ResultChip from '../../../shared/games/ResultChip';
 import type { RunGameModel } from './division-view';
 
 /**
- * One team's games at an archived division, in the order it played them (DESIGN §71.2): what each was, the result, the
+ * One team's games at an archived division, in the order it played them (DESIGN §74.2): what each was, the result, the
  * score with the team's own goals first, and the opponent. How the champion won, and what opens under every other team.
  */
 export function TeamRun({ games }: { games: readonly RunGameModel[] }) {

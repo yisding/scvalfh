@@ -33,7 +33,7 @@ import { eventModel } from '../model/build-model';
  * are games to play, the reader's: "Your teams", every team's card shipped hidden and shown by the followed-team
  * stylesheet (the hub's own sheet, `cards`), with an empty state for no follows or no JS; the California teams, Northern
  * then Southern; the latest slot with a result and the next slot; the age groups. Once every game is final, the results
- * by age group come first (DESIGN §71.6). An NITQ site's hub (DESIGN §49.8) starts its tab row with "All sites" and has
+ * by age group come first (DESIGN §74.6). An NITQ site's hub (DESIGN §49.8) starts its tab row with "All sites" and has
  * "Qualified for the NIT" under the status line. Every club is on the Clubs tab.
  *
  * Heading outline: h1 → (an NITQ site's: h2 Qualified for the NIT → h3 per division) → h2 Your teams (→ h3 per card) →

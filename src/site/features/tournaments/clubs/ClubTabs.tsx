@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 /**
- * The two halves of a California club that is on this site twice (DESIGN §71.1): "Tournaments" is its page at
+ * The two halves of a California club that is on this site twice (DESIGN §74.1): "Tournaments" is its page at
  * /national-clubs, what every club has; "Players" its page at /clubs, the rostered players tied to it, its programs and
  * their sources. The same row heads both, so they read as one club.
  */

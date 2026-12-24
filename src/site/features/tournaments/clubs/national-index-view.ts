@@ -1,5 +1,5 @@
 /**
- * The view of /national-clubs (DESIGN §59, §71.3): every club of the national club registry with a team at a tournament
+ * The view of /national-clubs (DESIGN §59, §74.3): every club of the national club registry with a team at a tournament
  * this site has pages for, California's first, then by state, each with its town and the words a search finds it by.
  *
  * The builder takes the pages and the names as parameters, so the tests feed it their own.

@@ -21,7 +21,7 @@ import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_FESTIVAL } from '../../../../catal
  * and national events of the build's data/<sport>/club-events.json, as their organizers' own pages listed them on the
  * file's `capturedAt` day, which the header prints.
  *
- * It heads with the tournaments' tab row in field hockey's build (DESIGN §71.6) and, in the others, sits under the Clubs
+ * It heads with the tournaments' tab row in field hockey's build (DESIGN §74.6) and, in the others, sits under the Clubs
  * tab of the recruiting family's, lit as a club page lights it (`exact={false}`). It is a top-level route rather than /clubs/calendar because /clubs/<slug> is the club pages' family, whose prerendered
  * files are checked against the club slugs exactly (scripts/checks/lib/prerender/fixed-pages.ts). Not in the nav
  * (DESIGN §17.6); with a club season's hub, its link row leads there too. Field hockey's and volleyball's: another

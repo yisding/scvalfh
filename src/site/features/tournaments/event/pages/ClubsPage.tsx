@@ -19,7 +19,7 @@ import { eventModel } from '../model/build-model';
  * /tournaments/<series>/<edition>/clubs: every club with a team at a live event (DESIGN §35, §37): California's first
  * (Northern, then Southern, by this site's club region), then every other club A–Z. Each row: the club, its region
  * where known, its teams by division and their pool records added up. A name leads to the club's one page (DESIGN
- * §71.1).
+ * §74.1).
  *
  * A club is the event's own name for it, matched to TourneyMachine's team names by hand
  * (data/field-hockey/national-clubs.json); a team no curated club matches gets a club named from the team. Heading

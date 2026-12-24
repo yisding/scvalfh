@@ -1,6 +1,6 @@
 /**
  * The games between pool winners at a qualifier (src/site/features/tournaments/event/model/crossover-results.ts, DESIGN
- * §71.4): who won, by how much, and nobody where the shoot-out is not posted.
+ * §74.4): who won, by how much, and nobody where the shoot-out is not posted.
  */
 import { describe, expect, it } from 'vitest';
 

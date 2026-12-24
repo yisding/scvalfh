@@ -13,7 +13,7 @@ import { divisionWords } from '../division-words';
 import { underWay } from '../edition-view';
 
 /**
- * What an archived division's page says, in the order a reader asks it (DESIGN §71.2): who won and how, the bracket,
+ * What an archived division's page says, in the order a reader asks it (DESIGN §74.2): who won and how, the bracket,
  * where every team finished with its games, the games for the lower places, the pools, each table over its own games,
  * then the published rosters. An edition of one division prints it on the edition's own page.
  *

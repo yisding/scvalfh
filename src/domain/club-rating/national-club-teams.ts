@@ -172,7 +172,7 @@ export function squadSiteClubs(file: NationalClubsFile, teams: readonly National
 }
 
 /**
- * The /clubs club each registry club is, by registry slug (DESIGN §71.1): its `siteClub`, else the one club the
+ * The /clubs club each registry club is, by registry slug (DESIGN §74.1): its `siteClub`, else the one club the
  * archive's hand-checked ties (`club`, DESIGN §44.1) name for the teams the registry ties to it. Two registry clubs of
  * one /clubs club, or two /clubs clubs named for one registry club, stop the build: a club has one page. A program takes
  * no part: its page is its parent's.

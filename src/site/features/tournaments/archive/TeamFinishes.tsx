@@ -5,7 +5,7 @@ import TeamRun from './TeamRun';
 import type { TeamRowView } from './division-view';
 
 /**
- * Every team of an archived division in the order it finished (DESIGN §71.2): its place, its name linked to its club,
+ * Every team of an archived division in the order it finished (DESIGN §74.2): its place, its name linked to its club,
  * its record over every game, and its games folded under it. The row's id is the target of a club page's link, which
  * opens the games. The champion's are at the top of the page ("How WC Eagles won"), so its row links there.
  */

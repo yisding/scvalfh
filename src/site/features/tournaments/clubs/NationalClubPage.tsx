@@ -18,12 +18,12 @@ import SectionHeader from '../../../ui/SectionHeader';
 import TournamentCrumbs from '../crumbs/TournamentCrumbs';
 import ClubNextSection from './ClubNextSection';
 import ClubTabs from './ClubTabs';
-import ClubTeamRows from './ClubTeamRows';
+import ClubTeamRows from '../event/ClubTeamRows';
 import { buildNationalClubView, type ClubEventView, type ClubLinkModel, type NationalClubView } from './club-page-view';
 import { clubFollowCss } from './club-follow-css';
 
 /**
- * /national-clubs/<club>: a club's one tournament page (DESIGN §59, §71.1, §71.3), and where every club and archived team
+ * /national-clubs/<club>: a club's one tournament page (DESIGN §59, §74.1, §74.3), and where every club and archived team
  * name at a tournament leads, opened at that tournament (`#ncc-2026`). What its teams play next, the titles they have won,
  * then every tournament by season, the newest open and the others folded.
  *

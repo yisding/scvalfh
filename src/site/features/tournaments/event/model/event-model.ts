@@ -59,7 +59,7 @@ export const divisionHref = (slug: string, base: string) => `${base}/${slug}`;
 export const teamHref = (slug: string, base: string) => `${base}/teams/${slug}`;
 
 /**
- * A club's one tournament page, at this event (DESIGN §71.1); null for a club made from a team name, which has none and
+ * A club's one tournament page, at this event (DESIGN §74.1); null for a club made from a team name, which has none and
  * prints as plain text.
  */
 export const clubHref = (club: Pick<FestivalClub, 'page'>, base: string): string | null =>

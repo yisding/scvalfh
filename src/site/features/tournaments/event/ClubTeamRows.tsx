@@ -1,9 +1,9 @@
 import Link from 'next/link';
 
-import type { ClubTeamRow } from './club-team-rows';
+import type { ClubTeamRow } from './team-row';
 
 /**
- * A club's teams at one tournament (DESIGN §71.1), the same rows for a live event and an archived one: the name, linked
+ * A club's teams at one tournament (DESIGN §74.1), the same rows for a live event and an archived one: the name, linked
  * to the team's games, its record at the right, and under them its age group and how it did.
  */
 export function ClubTeamRows({ teams }: { teams: readonly ClubTeamRow[] }) {
@@ -46,7 +46,7 @@ export function ClubTeamRows({ teams }: { teams: readonly ClubTeamRow[] }) {
   );
 }
 
-/** A live event's team name with the star a follower sees (../event/event-follow-css.ts); any other name as it is. */
+/** A live event's team name with the star a follower sees (./event-follow-css.ts); any other name as it is. */
 export function FollowedName({ slug, children }: { slug: string | null; children: React.ReactNode }) {
   if (slug === null) return <span className="min-w-0">{children}</span>;
   return (

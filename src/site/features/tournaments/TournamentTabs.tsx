@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 /**
- * The tab row of the three pages that lead to every tournament page (DESIGN §71.6): the tournaments, the clubs that play
+ * The tab row of the three pages that lead to every tournament page (DESIGN §74.6): the tournaments, the clubs that play
  * them, and the club calendar. Field hockey's alone.
  */
 const TABS = [

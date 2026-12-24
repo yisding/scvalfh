@@ -7,7 +7,7 @@ import type { SideModel } from './model/sides';
 import type { QualifiedDivisionModel } from './qualify-view';
 
 /**
- * One age group's qualified teams at one NITQ site (DESIGN §49.7, §71.4), the same on the season's page and the site's:
+ * One age group's qualified teams at one NITQ site (DESIGN §49.7, §74.4), the same on the season's page and the site's:
  * the pool winners as the games they played each other, the winner first and in bold ("**Pinnacle Sky** 5–3 Texas
  * Pride Red"), then the winners of the 2nd v 3rd crossovers. A site with no 1st v 1st game lists its teams alone.
  *

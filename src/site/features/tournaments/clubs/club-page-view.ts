@@ -1,5 +1,5 @@
 /**
- * A club's tournament page, /national-clubs/<club> (DESIGN §59, §71.1, §71.3): what its teams play next, the titles it has
+ * A club's tournament page, /national-clubs/<club> (DESIGN §59, §74.1, §74.3): what its teams play next, the titles it has
  * won, then every tournament on this site it entered, by season, with each team's record and how it did. One page for
  * every club, in California or not.
  *
@@ -25,7 +25,8 @@ import { underWay } from '../archive/edition-view';
 import { clubProfile, type ClubProfileModel } from '../event/club-profile';
 import { siteClubInfo } from '../event/site-clubs';
 import { clubNext, eventOver, type ClubNext } from './club-next';
-import { clubTeamRows, clubTitles, type ClubTeamRow, type ClubTitle } from './club-team-rows';
+import type { ClubTeamRow } from '../event/team-row';
+import { clubTeamRows, clubTitles, type ClubTitle } from './club-team-rows';
 import { stateName } from './states';
 
 export interface ClubEventView {

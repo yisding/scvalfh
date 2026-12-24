@@ -6,7 +6,7 @@ import PageHeader from '../../../../layout/PageHeader';
 import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import ExternalLink from '../../../../ui/ExternalLink';
 import SectionHeader from '../../../../ui/SectionHeader';
-import ClubTeamRows from '../../clubs/ClubTeamRows';
+import ClubTeamRows from '../ClubTeamRows';
 import { FESTIVAL_EVENTS } from '../../../../../domain/tournaments/live-events';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import QualifiedTeams from '../QualifiedTeams';
@@ -14,7 +14,7 @@ import { buildEventFollowCss } from '../event-follow-css';
 import { buildNitqSeasonView, type NitqSiteCardModel, type NitqWeekendModel } from '../nitq-season-view';
 
 /**
- * The National Indoor Tournament Qualifier season's page (DESIGN §49.8, §71.4). USA Field Hockey's regional qualifiers
+ * The National Indoor Tournament Qualifier season's page (DESIGN §49.8, §74.4). USA Field Hockey's regional qualifiers
  * each send 12 U16 and 12 U19 teams to the NIT; the reader's question changes each weekend (how is this weekend going?)
  * and grows across the season (who is in?). So: the status line; the weekend being played, or the next one; the
  * California teams at any site; "Qualified for the NIT", by age group and then by site, the latest first, each headed by

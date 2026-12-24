@@ -1,5 +1,5 @@
 /**
- * What each game of an archived division is called (DESIGN §71.2): a knockout round and the places a game was for, as
+ * What each game of an archived division is called (DESIGN §74.2): a knockout round and the places a game was for, as
  * src/domain/tournaments/knockout.ts works them out; a crossover by the pool places that met ("1st v 1st"); else what
  * the source prints. TourneyMachine's own label for all of them is a number ("B43"), which says nothing.
  */

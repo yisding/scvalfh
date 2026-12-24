@@ -11,7 +11,7 @@
  *  - field hockey: the awards draft's address, a 307 to the published post;
  *  - volleyball: a club team whose slug changed during an NCVA league (`formerSlugs`, DESIGN §41);
  *  - field hockey: the tournaments' short addresses, a 307 to the current edition, and their old ones, a 308 (DESIGN
- *    §57.3, §58.5); a club's page at one event and an archived edition's only division, a 308 (§71.1, §71.2).
+ *    §57.3, §58.5); a club's page at one event and an archived edition's only division, a 308 (§74.1, §74.2).
  * tests/domain/tournaments/tournaments-redirects.test.ts holds the total under Vercel's limit, and
  * scripts/checks/smoke-server.sh checks both kinds of game address on all three servers.
  */

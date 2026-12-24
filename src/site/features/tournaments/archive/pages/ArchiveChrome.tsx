@@ -19,7 +19,7 @@ const ages = (e: ArchiveEdition) => /\(([^)]+)\)$/.exec(e.label)?.[1] ?? e.label
 
 /**
  * An edition's tabs. A region that ran its championship as one tournament per age group has an edition of one division
- * for each (DESIGN §71.2): their tabs are the year's age groups, as a one-tournament region's are. `year` is that
+ * for each (DESIGN §74.2): their tabs are the year's age groups, as a one-tournament region's are. `year` is that
  * year's editions of the series, this one among them.
  */
 export function archiveTabs(edition: ArchiveEdition, year: readonly ArchiveEdition[]): ArchiveTab[] {

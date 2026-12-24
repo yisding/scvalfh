@@ -7,10 +7,10 @@ import { type EventModel } from './model/event-model';
 import { opponentWords } from './model/sides';
 import { statusLine } from './event-hub-view';
 import { cardOf, qualifiedByDivision, type QualifiedDivisionModel } from './qualify-view';
-import { liveTeamRow, type ClubTeamRow } from '../clubs/club-team-rows';
+import { liveTeamRow, type ClubTeamRow } from './team-row';
 
 /**
- * The NITQ season's page (DESIGN §49.8, §71.4): where the season stands, the weekend being played or the next one, the
+ * The NITQ season's page (DESIGN §49.8, §74.4): where the season stands, the weekend being played or the next one, the
  * California teams wherever they play, every team that has gone on to the NIT so far by age group and site, and every
  * site of the season with its status. Each site's own pages are a live event's.
  *

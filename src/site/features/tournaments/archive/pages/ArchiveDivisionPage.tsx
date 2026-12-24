@@ -13,7 +13,7 @@ import { divisionWords } from '../division-words';
 import { editionHeading } from '../../../../../store/tournaments/tournaments';
 
 /**
- * One division of an archived edition, /tournaments/<series>/<edition>/<division> (DESIGN §44, §58, §71.2), under the
+ * One division of an archived edition, /tournaments/<series>/<edition>/<division> (DESIGN §44, §58, §74.2), under the
  * edition's tabs: DivisionBody.tsx has what it says and its heading outline. Rendered by
  * app/tournaments/[series]/[edition]/[division]/page.tsx for an archive edition of two divisions or more. Field
  * hockey's alone. Takes the root OG card.

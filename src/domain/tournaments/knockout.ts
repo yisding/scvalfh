@@ -1,5 +1,5 @@
 /**
- * What each knockout game of a finished division was, worked out from the results (DESIGN §71): the championship's
+ * What each knockout game of a finished division was, worked out from the results (DESIGN §74): the championship's
  * bracket, and the place every other knockout game was played for. TourneyMachine names no round ("Bracket · B43"), so
  * a page that only repeats its numbers cannot say why the champion is the champion.
  *

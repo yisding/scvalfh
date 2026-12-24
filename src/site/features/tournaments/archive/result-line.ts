@@ -1,10 +1,10 @@
-/** One archived game as a line of text: the winner first, the score, and what else there is to say (DESIGN §71.2). */
+/** One archived game as a line of text: the winner first, the score, and what else there is to say (DESIGN §74.2). */
 import { EN_DASH } from '../../../../core/words';
 import { shortDate } from '../../../../core/dates';
 import type { PastGame } from '../../../../domain/tournaments/past-results-schema';
 import { isForfeit, isLevel } from './team-results';
 
-/** A team's name as every archived page prints it: linked to its club's page where it has a club (DESIGN §71.1). */
+/** A team's name as every archived page prints it: linked to its club's page where it has a club (DESIGN §74.1). */
 export interface TeamNameModel {
   name: string;
   href: string | null;

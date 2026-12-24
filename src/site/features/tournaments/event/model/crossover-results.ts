@@ -1,5 +1,5 @@
 /**
- * A division's crossovers as results, the winner first (DESIGN §71.4): the games between pool winners (1st v 1st), whose
+ * A division's crossovers as results, the winner first (DESIGN §74.4): the games between pool winners (1st v 1st), whose
  * two sides have already qualified, so that each decides only who won it, and the game a 2nd or 3rd qualified by. A level
  * one went to a shoot-out TourneyMachine does not post, so it names no winner.
  * tests/site/features/tournaments/nitq-crossover-results.test.ts holds it.

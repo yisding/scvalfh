@@ -27,7 +27,7 @@ import { eventModel } from '../model/build-model';
 /**
  * /tournaments/<series>/<edition>/teams/<team>: one team at a live event (DESIGN §35, §37): its record, points and pool
  * place, its next game, every game it plays with result chips, its pool table with the team marked, and where its final
- * pool place sends it. The line under its name leads to its division and its club's one page (DESIGN §71.1); under the
+ * pool place sends it. The line under its name leads to its division and its club's one page (DESIGN §74.1); under the
  * header, the club's hometown, description and website, as on that page (../club-profile.ts).
  *
  * One static page per team of the event's file (`<division>-<name>` slugs: team names repeat across divisions). Heading

@@ -5,7 +5,7 @@ import { useEffect, useId, useState, useSyncExternalStore } from 'react';
 import { clubWords, findsClub } from './club-find';
 
 /**
- * Find a club on /national-clubs by its name, its town or a short name its teams play under (DESIGN §71.3). It hides the
+ * Find a club on /national-clubs by its name, its town or a short name its teams play under (DESIGN §74.3). It hides the
  * rows of the page's own list that do not match (`[data-club-row]`, whose attribute holds the words its text lacks) and
  * the states left with none (`[data-club-group]`), so results stay ordinary links in their order. It starts from the
  * address's `?q=`, which the team search on /teams links to. No network and no URL writes; without JavaScript the page is

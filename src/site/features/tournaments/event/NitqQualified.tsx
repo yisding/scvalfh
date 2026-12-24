@@ -6,7 +6,7 @@ import QualifiedTeams from './QualifiedTeams';
 import type { QualifiedDivisionModel } from './qualify-view';
 
 /**
- * "Qualified for the NIT" on a qualifier's page (DESIGN §49.7, §71.4): who has gone on to the National Indoor Tournament
+ * "Qualified for the NIT" on a qualifier's page (DESIGN §49.7, §74.4): who has gone on to the National Indoor Tournament
  * from there, by age group, the games between pool winners first. Before a place is decided, one line on how a team gets
  * there. Once USA Field Hockey posts the site's list, the teams are that list's ("Official").
  */

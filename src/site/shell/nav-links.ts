@@ -30,7 +30,7 @@ const JV: SiteLink = { href: '/jv', label: NAV_LABELS.jv };
 const HISTORY: SiteLink = { href: ARCHIVE_PATH, label: NAV_LABELS.history };
 const ABOUT: SiteLink = { href: '/about', label: NAV_LABELS.about };
 const CLUB_SEASON: SiteLink = { href: '/club-season', label: NAV_LABELS.clubSeason };
-/** The club tournaments and the clubs in them, from every state (DESIGN §57, §59, §71.6): field hockey's. */
+/** The club tournaments and the clubs in them, from every state (DESIGN §57, §59, §74.6): field hockey's. */
 const TOURNAMENTS: readonly SiteLink[] = HAS_FESTIVAL ? [{ href: '/tournaments', label: NAV_LABELS.tournaments }] : [];
 const NATIONAL_CLUBS: readonly SiteLink[] = HAS_NATIONAL_CLUBS ? [{ href: '/national-clubs', label: NAV_LABELS.nationalClubs }] : [];
 
@@ -53,7 +53,7 @@ function topLink(link: Omit<TopLink, 'exact'>): TopLink {
 
 /**
  * The header nav (DESIGN §33). Six sections, and a seventh, last, in two builds: field hockey's "Tournaments" (DESIGN
- * §71.6), and "Club season" where that is the home (volleyball's from December to its August rollover,
+ * §74.6), and "Club season" where that is the home (volleyball's from December to its August rollover,
  * src/catalog/sports/home.ts; DESIGN §40). The wordmark is
  * the home link, so there is no "Home": the home page lights the link whose page it is (`exact`, NavLink), Scores where
  * home is the score view, Club season where it is the club season's hub. tests/site/shell/header-fit.test.ts has a

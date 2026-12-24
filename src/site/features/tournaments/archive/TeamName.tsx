@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { TeamNameModel } from './result-line';
 
 /**
- * A team's name on an archived page (DESIGN §71.1): a link to its club's one page, plain text where the team is tied to
+ * A team's name on an archived page (DESIGN §74.1): a link to its club's one page, plain text where the team is tied to
  * no club; a California club's is bold. An archived team has no page of its own, so the club's is where its name leads.
  * `prefetch={false}`: a page holds hundreds.
  */

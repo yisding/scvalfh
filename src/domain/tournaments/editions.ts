@@ -111,7 +111,7 @@ export function editionYears(series: string, edition: string): string {
  */
 export const editionTitle = (seriesName: string, years: string): string => `${seriesName}${seriesName.includes(',') ? ',' : ''} ${years}`;
 
-/** An edition's anchor on a club's page, from its address: '/tournaments/ncc/2026' is 'ncc-2026' (DESIGN §71.1). */
+/** An edition's anchor on a club's page, from its address: '/tournaments/ncc/2026' is 'ncc-2026' (DESIGN §74.1). */
 export const editionAnchor = (path: string): string => path.slice(TOURNAMENTS_PATH.length + 1).replace('/', '-');
 
 const nitqSeasonPath = editionPath('nitq', NITQ_SEASON_EDITION);

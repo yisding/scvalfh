@@ -1,5 +1,5 @@
 /**
- * The tournament pages' old and short addresses (DESIGN §57.3, §71.1, §71.2), as next.config.ts `redirects()` rules, field
+ * The tournament pages' old and short addresses (DESIGN §57.3, §74.1, §74.2), as next.config.ts `redirects()` rules, field
  * hockey's build alone (`enabled`, as the other sport-specific rules are). A short address ('/festival') is a TEMPORARY
  * redirect (307) to the series' current edition, so next year's can take the name. Every other rule is PERMANENT (308),
  * in one hop, in this order:
@@ -76,7 +76,7 @@ const liveEvents = (): TournamentEdition[] => TOURNAMENT_EDITIONS.filter((e) => 
 const olderBases = (e: TournamentEdition): string[] => [...(e.legacyPath ? [e.legacyPath] : []), ...(e.festivalKey === NITQ_SINGLE_SITE_KEY ? [NITQ_SINGLE_SITE] : [])];
 
 /**
- * A club's page at one event (DESIGN §71.1), to its one page opened at that event. next.config.ts passes the moves
+ * A club's page at one event (DESIGN §74.1), to its one page opened at that event. next.config.ts passes the moves
  * src/store/tournaments/tournaments.ts clubPageMoves finds; every other club kept its slug, so a rule per address does.
  */
 export function clubPageRedirects(moves: readonly ClubPageMove[]): TournamentRedirect[] {
@@ -124,7 +124,7 @@ export interface ArchiveEditionKey {
   ended: boolean;
 }
 
-/** The page an archived edition's only division had, to the edition's own (DESIGN §71.2). */
+/** The page an archived edition's only division had, to the edition's own (DESIGN §74.2). */
 export function onlyDivisionRedirects(editions: readonly ArchiveEditionKey[]): TournamentRedirect[] {
   return editions.flatMap((e) => {
     const at = archiveAddress(e);

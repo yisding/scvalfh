@@ -1,5 +1,5 @@
 /**
- * Where a team's name leads on an archived page (DESIGN §71.1): the one tournament page of the club it plays for,
+ * Where a team's name leads on an archived page (DESIGN §74.1): the one tournament page of the club it plays for,
  * /national-clubs/<club>, opened at the event. A program's page is its parent's; a joint squad has its own.
  *
  * Server-only, as src/store/tournaments/national-club-directory.ts is, whose ties these are.

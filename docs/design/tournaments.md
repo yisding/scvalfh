@@ -1,4 +1,4 @@
-# Design: club events and tournaments (§34, §35, §37, §38, §44, §49, §54, §57-§59)
+# Design: club events and tournaments (§34, §35, §37, §38, §44, §49, §54, §57-§59, §74)
 
 ## 34. Club calendar amendment (2026-11)
 
@@ -18,7 +18,7 @@ volleyball's (the NCVA's girls' events, read from ncva.com and TM2Sign's public 
   family, whose prerendered files are checked against the club slugs exactly
   (`scripts/checks/lib/prerender/`), and a static sibling of `[slug]` would also take a name a
   future club could need. The More tab is lit on it, as on /clubs (`MORE_ROUTES`).
-- **Links in, not nav** (§17.6 holds): `/clubs` links it under its tabs; every club page with an event
+- **Links in, not nav** (§17.6 holds; *revised by §74.6: field hockey's calendar takes the tournaments' tab row*): `/clubs` links it under its tabs; every club page with an event
   has a "Tournaments and leagues" section (the events it hosts or its own pages list: those coming up
   in calendar order, then those with no dates posted, then those already over, latest first; each
   "Hosts", "On its schedule", "Hosted" or "Played", linking `/club-calendar#<event id>`), with a "Club
@@ -164,6 +164,8 @@ club except the adult teams "Stars" and "Stripes".
   descriptions of Beastie (Maryland, from USA Field Hockey's Club Finder) and FireStyx (Fleetwood, Pa.).
 
 ### 35.3 Routes
+
+*Revised by §57 (the addresses) and §74: an event has no club pages (§74.1), and Tournaments is a header link (§74.6).*
 
 All prerendered from the file (`dynamicParams = false`), all on the root OG card, all in the sitemap, all gated
 on `HAS_FESTIVAL` (`SPORT_FEATURES.festival` in src/catalog/sports/features.ts; every other build renders them as 404s,
@@ -554,6 +556,8 @@ hockey only (`src/catalog/sports/features.ts` `clubResults`, `HAS_CLUB_RESULTS`)
 
 ### 44.3 Where a reader meets it
 
+*Superseded by §74.1: a club's results are on its one page under `/national-clubs`.*
+
 - A club's page: "Last season's results" (`#last-season`), each team with its event, division, record and finish.
 - The club calendar: an entry's own results ("Results") or its last edition's ("Last year's results"), first in its
   link row.
@@ -602,7 +606,7 @@ Every "B" game is fed from pool places: paired pools meet by place (Pool A v Poo
 4th v 4th; B v E; C v D), as TourneyMachine draws them. They are the schema's `placement` games, so the bracket,
 placement path and "If 1st in Pool E" lines are §35's; only the words differ. `placementWord: 'crossovers'`
 (`placementNouns` in `src/domain/tournaments/live-events.ts`) makes the section, nav, link and metadata words "Crossovers", each game
-"1st v 1st crossover", and the division's summary `crossoversSummary` (src/site/features/tournaments/event/division-view.ts). Nothing
+"1st v 1st crossover", and the division's summary `CROSSOVERS_SUMMARY` (src/site/features/tournaments/event/division-view.ts). Nothing
 says champion or finals: USA Field Hockey takes "the top 12 teams" to the NIT across all the qualifiers, and no source
 says how a qualifier's results count, so the pages do not guess. (Superseded for who qualifies by §49.7: USA
 Field Hockey's lists show 12 per age group per site.) The home notice's "finals" line is the festival's only
@@ -677,7 +681,7 @@ reads the crossovers that way, for an event with `qualifying` (src/domain/tourna
 - a side of a 4th v 4th crossover is out; and once a division's 12 places are taken, so is every team left (U-19's one
   pool of four has no 4th v 4th crossover).
 
-**Where it shows.** A "Qualified for the NIT" section right under the hub's status line (each age group's teams, pool
+**Where it shows.** (Revised by §74.4: a division page has no such section, its crossovers say it.) A "Qualified for the NIT" section right under the hub's status line (each age group's teams, pool
 winners first, each with how: "1st in Pool A", "Won 2nd v 3rd crossover, 4–1 v FDL U19 White"; how many of its 12
 places are decided; USA Field Hockey's list linked, and the rule said in words), the same for one age group on its
 division page (`#qualified`, in its "On this page" row), a line on every team card ("Qualified for the NIT · …" in the
@@ -690,6 +694,8 @@ Collegeville's, from a file built by hand out of its capture in `ranking-results
 every site is its own set of pages, that weekend is a site like any other.
 
 ### 49.8 The season, weekend by weekend (2026-12-20)
+
+*The season page's order and its "Last weekend" are revised by §74.4.*
 
 *The addresses below are as built; since §57 the hub is `/tournaments/nitq/2026-27` and a site's pages `/tournaments/nitq-<site>/2027`.*
 
@@ -958,11 +964,13 @@ route folders and `components/festival/pages/nitq-routes.ts` (gone) went with th
 
 ### 57.3 The redirects
 
+*Revised by §74.1: a club's old address at an event, renamed or not, is a 308 to its page under `/national-clubs`.*
+
 `src/domain/tournaments/redirects.ts`, in field hockey's build alone, in this order (the first match wins):
 
 1. **Renamed club slugs** (`clubRenameRedirects`): a `{ from, to }` pair sends the old club page, at its old address
    and (for Brighton) the single-site address, to the new club page in one hop. `next.config.ts` passes
-   `tournamentClubRenames()` (`src/store/tournaments/tournaments.ts`): each curated club's former slugs in the club registry
+   `tournamentClubRenames()` (since §74.1 `clubPageMoves()` in `src/store/tournaments/tournaments.ts`): each curated club's former slugs in the club registry
    (§56), per edition whose pages have the club, 75 pairs today. A former slug that is another club's slug at an
    edition keeps its page. No rule's source is under `/tournaments`: an old slug never had an address there.
 2. **The single-site NITQ addresses** of Dec 18-20, 2026 (`/nitq/schedule`, `/nitq/clubs/…`, `/nitq/teams/…`, `/nitq/u16`,
@@ -987,6 +995,8 @@ it never costs a redirect. §58.4 changed the hub's direction: it finds last yea
 `next.href` to a short address the registry knows.
 
 ### 57.5 Surfacing, and adding an event
+
+*Revised by §74.6: Tournaments is also a header and footer link in field hockey's build.*
 
 The More sheet has one "Tournaments" row (beside "Club results", gone since §58) for the five. The home page's notices, the club
 pages' event links, the freshness poll (`/tournaments/festival/2026/clubs`, a literal in the client leaf, which
@@ -1039,6 +1049,8 @@ registry's and 25 of the archive's alone. `tests/store/tournaments/tournaments-a
 
 ### 58.2 The pages
 
+*Superseded by §74.2: the editions of one division have no division page, and an archived page says who won and how.*
+
 `[edition]/page.tsx` and `[division]/page.tsx` dispatch an archived edition to `ArchiveEditionPage` and
 `ArchiveDivisionPage` (`src/site/features/tournaments/archive/pages/`, the old `/club-results` bodies). The schedule, clubs, club and
 team routes stay live-only, and no archived division is named `schedule`, `clubs` or `teams` (the test reads all 219).
@@ -1054,6 +1066,8 @@ A series page lists every edition, live and archived, newest first, each archive
 champions.
 
 ### 58.3 The index
+
+*Superseded by §74.6.*
 
 `/tournaments` keeps its live and coming editions first, then takes over the old hub: "Last season" (`#last-season`,
 each past edition a card by region, `#norcal`, `#socal`, `#national`, each card anchored at its file id), "By club"
@@ -1108,6 +1122,8 @@ tournament it played here. Field hockey only (`SPORT_FEATURES.nationalClubs`, `H
 build has no such route, and `/national-clubs` is its 404.
 
 ### 59.1 The routes
+
+*The index and the club's page are as §74.3 now has them; the page's order below is superseded.*
 
 | URL | Answers | Pages |
 |---|---|---|
@@ -1168,6 +1184,8 @@ sport's build, and `src/store/tournaments/ranking-results.ts` stays the one modu
 
 ### 59.4 Joint squads, and the links with /clubs
 
+*Revised by §74.1: `/clubs/htc` links HTC CA alone, a /clubs club has at most one national page, and the two are two tabs.*
+
 - **A joint squad** (`joint` in the registry: RUSH Devils, Alpha/Empower) has a page of its own, which says whose joint
   squad it is and links each member club's page. Each member's page lists the squad's teams too, each labelled "Joint
   squad with" the other club, as the archive labels a joint team (§51.3, `TeamTieLinks`).
@@ -1196,7 +1214,7 @@ sport's build, and `src/store/tournaments/ranking-results.ts` stays the one modu
 
 ### 59.5 Surfacing and gates
 
-- **Links in.** The More sheet's "National clubs" row, after "Tournaments". A curated club's page at a live event
+- **Links in.** (Revised by §74.1 and §74.6.) The More sheet's "National clubs" row, after "Tournaments". A curated club's page at a live event
   ("Every tournament for SF Hawks"), and one line on each event's Clubs page. The link rows of `/tournaments` and
   `/clubs`, and each `/clubs/<slug>` with a national page. The sitemap lists the index and every club page.
 - **Gates.** `scripts/checks/lib/prerender/` expects one page per club from the input (the events' files and
@@ -1209,3 +1227,114 @@ sport's build, and `src/store/tournaments/ranking-results.ts` stays the one modu
 - **The archive's addresses.** An archived edition links `/tournaments/<series>/<edition>` and its division page
   below it (§58). `archiveEditionPath` and `archiveDivisionPath` in `src/domain/tournaments/archive-editions.ts` take them from the
   registry's `archiveAddress`, the same function the archive's pages and redirects use.
+
+## 74. One page per club, and results that say how they were won (2026-12-24)
+
+Owner ask, 2026-12-23: redesign the tournaments and the national clubs "from a parent or student or coach's
+perspective", since "festival clubs still have their own pages rather than being unified", "it's hard to tell why WC
+Eagles won the NCCs. There should be some kind of bracket and better explanations. Also, the clubs in the NCC don't link
+to the club pages", and "in the NITQ we don't show who won the 1st vs 1st crossover games on the main page. Aim for ease
+of use, consistency, and elimination of redundancy." It wins over §35.3, §44.3, §57.5, §58.2, §58.3, §59.1 and §59.4
+where they differ. Three rules run through it: a club has one page, a game prints once and under what it decided, and a
+page says only what its source states.
+
+### 74.1 One page for each club
+
+- **`/national-clubs/<club>` is the club's one tournament page.** An event has no page for a club:
+  `/tournaments/<series>/<edition>/clubs/<club>` is gone, and every old address of one is a 308 to the club's page at
+  the event's anchor (`#festival-2026`; `clubPageRedirects`, `src/domain/tournaments/redirects.ts`). A program's leads to
+  its parent's. Fitchburg's clubs had automatic names until its teams were tied by hand, so a table there says which club
+  each was. A club still tied to no registry club leads to its event's Clubs tab.
+- **A club's name is a link to that page, everywhere**: a live event's Clubs tab and team pages, and every archived
+  page, opened at the event (`src/store/tournaments/club-pages.ts`). A name tied to no club is plain text. In a live
+  event's games and tables a team's name leads to the team's page, which names its club.
+- **`/clubs/<slug>` is for players, programs and sources.** Its results and per-event links are gone. When the club has a
+  national page the two show one tab row, "Tournaments" and "Players" (`src/site/features/tournaments/clubs/ClubTabs.tsx`),
+  and "Leagues and play days" keeps the calendar's entries that are not tournaments. They stay two addresses because the
+  owner keeps `/clubs` for club ties (§59) and that route is every sport's.
+- **HTC is two clubs.** HTC CA, HTC's California program, is `/clubs/htc`'s; HTC of Madison, Conn. (`htc-fhc`) has its own
+  page and no `/clubs` one.
+- **A club's results are its registry ties and the archive's hand ties** (`club` and `joint` in
+  `data/field-hockey/past-results/`), so the U8 to U12, boys' and adult teams the rating leaves out are on its page.
+- **One naming.** An edition is its series' name and its year ("National Club Championship 2026", "NIT Qualifier,
+  Brighton, 2025–26"); the organizer's own title is in the page's About section alone. Ages are "U14"
+  (`src/site/features/tournaments/archive/division-words.ts`). "California teams" is the one heading for them.
+- **The refresh warns** of a team no club claims whose name a registry club elsewhere would match. It never ties one by
+  itself: "Ambush" at the Winter Escape is not Charlotte Ambush.
+
+### 74.2 Archived results
+
+- **An edition's page** leads with who won: one line per division ("WC Eagles won, 7–0 v Texas Pride"), its age linking
+  the division, then the California teams with record and finish, then About. A division whose source names no champion
+  says so with its pools and teams.
+- **An edition of one division has no division page.** The edition's page is it, and the old address redirects.
+- **A division's page**, in order: the result in a sentence, "How <the winner> won" (its games in order, each round
+  named), "How it worked" (only when the pools and the bracket fit the sentence), the bracket, the games for lower places
+  (folded), the final places with each team's run to unfold, the pools each with its games, games between pools, rosters
+  and sources.
+- **A bracket is worked out from the results** (`src/domain/tournaments/knockout.ts`): the files hold games by day, not by
+  round. The page says so. It is drawn only where the games make a tree and the event plays for a title: never for the
+  Festival, a qualifier or another event of one game for a place, whose last games are not finals (`playsForTitle`).
+- **"Champion" and "won" need a source that states first place.** A tree with no stated champion prints its last game and
+  "The source names no champion."
+- **A level knockout game names who went through only when a later round or a stated place proves it.** TourneyMachine's
+  shoot-out mark is on the first side of every level game, so it proves nothing and is not read (DATA-SOURCES names it).
+- **A team's row opens at its anchor** (`#t-<team>`), on load and from a link on the page
+  (`src/site/ui/OpenAtHash.tsx`), since the row may be inside a fold.
+
+### 74.3 A club's page and the list of clubs
+
+- **The page**: the club and where it is from; **Next**; **Titles**; then its seasons, the newest with results open and
+  the others folded.
+- **Next** holds every event ahead, soonest first: a live event's games by time for the soonest (Eastern first, §35.4),
+  one line a team for the later ones; the NIT its teams have qualified for, from the qualifiers' results; and the club
+  calendar's tournaments that the club's own page lists, with the day those dates were read. "Ahead" is judged by the
+  newest day in the data files (`src/store/tournaments/data-day.ts`), never the reader's clock. Once a game of the soonest
+  event is final its teams' records follow the schedule, and once all are, the event moves to its season.
+- **Titles** are championships a source states, by tournament and year.
+- **A team's row** is its name, age, record and finish, and leads to its games: its page at a live event, its row on an
+  archived one. The same row is used on the season page and the live events' California lists.
+- **Following stays per event.** Events reuse a team's slug, so the marks are scoped to each event's part of the page
+  (`src/site/features/tournaments/clubs/club-follow-css.ts`).
+- **The list of clubs** starts with a box that finds a club by name, town or a short name its teams play under
+  (`src/site/features/tournaments/clubs/club-find.ts`), and reads `?q=`. When the team search on `/teams` finds nothing in
+  field hockey's build, it offers the same search there.
+
+### 74.4 The qualifiers
+
+- **Every site's 1st v 1st results are on the season's page**, winner first, newest site first, and never folded: both
+  sides had qualified, and it is the one game that ranks them. Winning a 2nd v 3rd crossover qualified a team too; those of
+  the older sites are folded.
+- **The season's page**, in order: where the season stands; this weekend, or the next; the California teams; who qualified,
+  by age group; all sites; About. "Last weekend" is gone, since its results lead the list of who qualified.
+- **A division's page groups the crossovers by what they decide**: "1st v 1st · both already qualified", "2nd v 3rd ·
+  winner qualifies", "4th v 4th". They come first once played, the winner marked "Qualified" where the game decided it, so
+  the page needs no list of its own of who did.
+- **Before a site plays**, its page has one line on how a team qualifies.
+
+### 74.5 One rule for a record
+
+A record is every game with a score, a level one as a tie. It is the same on a team's page, its club's, an event's lists
+and an archived division's places. Pool records are in the pool tables, and order the Clubs tab by win rate (§37.8). A
+shoot-out's winner counts only where the source prints it.
+
+### 74.6 The index, the calendar and the way in
+
+- **`/tournaments`**: what is on or was just played; what is coming, from the site's own events and the club calendar's
+  tournaments, with the day those dates were read; then every tournament with results as one line under California,
+  National or clubs' own, its name the series' page, its years the editions, and who won the newest when three divisions
+  or fewer say. The nine regions outside California are one row. The events with no published results are folded. No team
+  is listed: a club's page has them. Year links keep the old hub's anchors (`#cal-cup-2026`).
+- **`/tournaments/nitq`** lists every site's past seasons.
+- **One tab row**, Tournaments, National clubs and Calendar (`src/site/features/tournaments/TournamentTabs.tsx`), heads the
+  three. The calendar's "Earlier" keeps, folded, only the events with no results on this site.
+- **An event's hub** changes its order once every game is final: results by age group first, then the California teams, the
+  reader's teams and About. While it is ahead or on, the reader's teams lead, then California's, the latest results, what
+  is next and the age groups. The list of clubs is the Clubs tab's alone.
+- **Tournaments is a header link** in field hockey's build, its seventh (the row is drawn tight, §40), and Tournaments and
+  National clubs are in the footer. This revises "links in, not nav" (§17.6, §57.5): a family that follows a club
+  all winter had no way in but the More sheet. The phone bar keeps its four tabs. Other sports' navigation is unchanged.
+
+### 74.7 Gates
+
+GATES_PLACEHOLDER

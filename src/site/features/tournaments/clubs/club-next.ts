@@ -1,5 +1,5 @@
 /**
- * What a club's page lists as Next (DESIGN §71.3), soonest first:
+ * What a club's page lists as Next (DESIGN §74.3), soonest first:
  *
  * - each live event with a game of the club's still to play: the soonest one's schedule, a line per team for the rest;
  * - the National Indoor Tournament its teams have qualified for, from the qualifiers' results
@@ -31,7 +31,7 @@ import { opponentWords, playingTeamIds } from '../event/model/sides';
 import { teamGame, type TeamGameModel } from '../event/model/team-games';
 import { cardOf, qualifyOf } from '../event/qualify-view';
 import { liveWindowsOf } from '../event/live-windows-of';
-import type { ClubTeamRow } from './club-team-rows';
+import type { ClubTeamRow } from '../event/team-row';
 
 /** Kinds of calendar entry that are tournaments a club takes teams to. */
 export const TOURNAMENT_KINDS: ReadonlySet<ClubEventKind> = new Set(['tournament', 'indoor-tournament', 'showcase', 'national-event']);

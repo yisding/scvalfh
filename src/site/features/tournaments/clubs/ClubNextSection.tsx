@@ -9,11 +9,11 @@ import FollowClubButton from '../event/FollowClubButton';
 import TeamGameList from '../event/TeamGameList';
 import type { DayModel } from '../event/model/game-rows';
 import type { TeamGameModel } from '../event/model/team-games';
-import ClubTeamRows, { FollowedName } from './ClubTeamRows';
+import ClubTeamRows, { FollowedName } from '../event/ClubTeamRows';
 import { nextCounts, type ClubNext, type NextEvent, type NextTeam } from './club-next';
 
 /**
- * What the club plays next (DESIGN §71.3): the soonest tournament's games by start time, the first day with one to play
+ * What the club plays next (DESIGN §74.3): the soonest tournament's games by start time, the first day with one to play
  * open and the others folded, then a line for each tournament after it.
  *
  * Heading outline, under the page's h1: h2 Next → h3 per tournament → h4 per start time (→ h4 Results so far).

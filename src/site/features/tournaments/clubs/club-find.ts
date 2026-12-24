@@ -1,5 +1,5 @@
 /**
- * Finding a club by any name its teams play under (DESIGN §71.3): 'FDL' finds Fer De Lance. Pure, for the /national-clubs
+ * Finding a club by any name its teams play under (DESIGN §74.3): 'FDL' finds Fer De Lance. Pure, for the /national-clubs
  * list on the server and its search box in the browser (FindClub.tsx).
  */
 

@@ -21,7 +21,7 @@ import { eventModel } from '../model/build-model';
 /**
  * /tournaments/<series>/<edition>/<division>: one division of a live event (DESIGN §35, §37): its pools in
  * TourneyMachine's order, its placement games laid out as TourneyMachine draws them (a qualifier's by what they decide,
- * DESIGN §71.4), first once one has been played, and every game by day and time slot.
+ * DESIGN §74.4), first once one has been played, and every game by day and time slot.
  *
  * One static page per division of the event's file; the static siblings (schedule, clubs, teams) take precedence, and
  * the schema refuses those words as division slugs. Another sport's build has no params and `dynamicParams = false`

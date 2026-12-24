@@ -2,7 +2,7 @@ import TeamName from './TeamName';
 import type { ResultLineModel } from './result-line';
 
 /**
- * Archived games as lines (DESIGN §71.2): the winner first and in bold, the score, the other side; then what the game
+ * Archived games as lines (DESIGN §74.2): the winner first and in bold, the score, the other side; then what the game
  * was, where no heading says it, a shoot-out or a forfeit, and the day, time and field. Read aloud in the order drawn.
  */
 export function ResultLines({ games }: { games: readonly ResultLineModel[] }) {

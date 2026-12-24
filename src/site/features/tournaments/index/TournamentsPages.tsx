@@ -15,7 +15,7 @@ import TournamentCrumbs from '../crumbs/TournamentCrumbs';
 import { buildSeriesView, buildTournamentsIndex, type EditionSummary, type SeriesRow } from './tournaments-view';
 
 /**
- * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2, §58, §71.6. The index:
+ * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2, §58, §74.6. The index:
  * what is on or was just played, what is coming, then every tournament with results here as one line, its years the
  * links; the events whose last edition published no results are folded. Field hockey's alone: another sport's build
  * renders both as 404s. Take the root OG card.

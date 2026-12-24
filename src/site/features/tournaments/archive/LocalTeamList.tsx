@@ -4,7 +4,7 @@ import type { LocalTeamRow } from './club-ties';
 import TeamTieLinks from './TeamTieLinks';
 
 /**
- * The California teams at one edition (DESIGN §44, §71.2): each team's name linked to its games on the division page,
+ * The California teams at one edition (DESIGN §44, §74.2): each team's name linked to its games on the division page,
  * then the division, record and finish, and its club where the name does not say it (a joint squad's clubs each,
  * "Joint squad of RUSH and VCRD", DESIGN §51.3). A list, not a table: each entry wraps
  * whole at 320px, as the club calendar's entries do. Every link carries `prefetch={false}` (a list).

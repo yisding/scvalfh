@@ -127,7 +127,7 @@ export function isArchiveEdition(e: TournamentEdition): e is ArchiveEdition {
 /**
  * Whether an archived edition played for a title. The National Hockey Festival and the Indoor Tournament Qualifiers do
  * not: each team has one game after its pool, against the team at its place in another pool, so no game there is a
- * final and no bracket is drawn, whatever shape four of their games happen to make (DESIGN §71.2).
+ * final and no bracket is drawn, whatever shape four of their games happen to make (DESIGN §74.2).
  */
 export function playsForTitle(e: Pick<PastEdition, 'series'>): boolean {
   return e.series !== 'national-hockey-festival' && !/^nitq(-|$)/.test(e.series);
@@ -143,7 +143,7 @@ export function archiveEditionPath(e: Pick<PastEdition, 'id' | 'series'>): strin
 
 /**
  * An archived division's address; a team's row on it is `#t-<team key>`. An edition's only division is on the edition's
- * own page (DESIGN §71.2).
+ * own page (DESIGN §74.2).
  */
 export function archiveDivisionPath(e: Pick<PastEdition, 'id' | 'series' | 'divisions'>, d: Pick<PastDivision, 'slug'>): string {
   return e.divisions.length === 1 ? archiveEditionPath(e) : `${archiveEditionPath(e)}/${d.slug}`;

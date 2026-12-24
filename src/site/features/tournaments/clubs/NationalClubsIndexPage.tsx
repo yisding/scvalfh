@@ -15,7 +15,7 @@ import FindClub from './FindClub';
 import { buildNationalIndex } from './national-index-view';
 
 /**
- * /national-clubs (DESIGN §59, §71.3): every club with a team at the tournaments this site has pages for, from California
+ * /national-clubs (DESIGN §59, §74.3): every club with a team at the tournaments this site has pages for, from California
  * and across the country, with a box to find one. Each leads to the club's one tournament page
  * (NationalClubPage.tsx).
  *
