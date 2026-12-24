@@ -2050,6 +2050,14 @@ Gotchas, all **[V]**:
   duplicate. Fountain Valley's and El Capitan's games at the same event exist only as such Oct 17 rows,
   so they are kept under that date. No newspaper or tournament page reported any of these scores, and
   si.com repeats MaxPreps.
+- **Results MaxPreps lacks** (soccer, read 2026-12-24): `data/soccer/official/aaa-results-2025-26.json` holds 16 AAA
+  girls soccer games of 2025-26 from cifsf.org, which `scripts/lib/prior-season-official.ts` adds under
+  `cifsf-<row id>`. The page (`https://www.cifsf.org/schedules-and-scores/`) draws its rows from `POST
+  /wp-json/sports/v1/schedules-and-scores` with `year=2025&level_id=1&sport_id=25`, which answers with HTML table rows
+  and ignores `page`. It lists the visitor first and does not mark forfeits: two of its 3-0 finals are forfeits on
+  MaxPreps. The two sources agree on every other score but blowouts of five goals or more, which the rating's cap
+  makes equal, and the City Championship (Feb 28), 0-0 there and on si.com. MaxPreps has it 5-3, with the 5 and 3 also
+  in `b7`, the column that holds the shootout tally of its other level finals.
 - Cost: one `team-context/v1` read (about 0.55 MB) and 102 schedule reads (about 150 KB each; 99 before the independents joined, 43 when
   measured), through the primary client's budget, once a season. The 2024-25 season (`c388901e-…`, 354
   games) was read the same way to test the starting point and is not kept.

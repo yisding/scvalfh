@@ -26,9 +26,12 @@
  * disagree stops the run with exit 1 and writes nothing, because a partial season would skew every
  * starting rating. Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with
  * NODE_USE_ENV_PROXY=1 (Node 22.21+).
+ *
+ * Last, the results a league published and MaxPreps lacks are added from
+ * `data/<sport>/official/<league>-results-<season>.json` (scripts/lib/prior-season-official.ts).
  */
 
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { z } from 'zod';
@@ -47,6 +50,7 @@ import { MaxPrepsClient, type ScheduleRow } from '../lib/sources/maxpreps';
 import { TEAMS } from '../lib/teams';
 import type { TeamSlug } from '../lib/types';
 import { runCliIfMain } from './cli';
+import { readOfficialPriorResults, withOfficialResults } from './lib/prior-season-official';
 import { requireMaxpreps } from './lib/require-maxpreps';
 
 const USAGE =
@@ -176,10 +180,21 @@ export async function main(argv: readonly string[]): Promise<number> {
     return 1;
   }
 
-  const { games, excluded, conflicts } = priorGamesFromFeeds(feeds);
+  const { games: maxprepsGames, excluded, conflicts } = priorGamesFromFeeds(feeds);
   if (conflicts.length > 0) {
     console.error(`fetch-prior-season: nothing written:\n  ${conflicts.join('\n  ')}`);
     return 1;
+  }
+
+  let games = maxprepsGames;
+  const officialDir = path.resolve(import.meta.dirname, '..', DATA_DIR, 'official');
+  for (const official of existsSync(officialDir) ? readOfficialPriorResults(officialDir, season) : []) {
+    const merged = withOfficialResults(games, official, TEAMS);
+    games = merged.games;
+    console.log(
+      `fetch-prior-season: ${official.publisher} (${official.league}): ${merged.added} result(s) added, ${official.shootouts.length} shootout(s) levelled` +
+        (merged.alreadyThere.length ? `; now on MaxPreps, not added: ${merged.alreadyThere.join(', ')}` : ''),
+    );
   }
 
   const file = PriorSeasonSchema.parse({

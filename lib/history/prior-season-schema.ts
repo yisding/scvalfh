@@ -15,7 +15,8 @@
  * no forfeit (a forfeit has no goals, as in the standings), and the site from MaxPreps'
  * homeAwayType (2 on either side is neutral). A contest whose two feeds disagree on the score or
  * the host is reported, never guessed. A contest named in `PRIOR_EXCLUDED_CONTEST_IDS` (a MaxPreps
- * duplicate of another game the feeds already carry) is left out and counted, with its reason there.
+ * duplicate of another game the feeds already carry) is left out and counted, with its reason there. The script then
+ * adds the results a league published and MaxPreps lacks (scripts/lib/prior-season-official.ts).
  */
 
 import { z } from 'zod';
@@ -57,6 +58,7 @@ export const PriorSeasonSchema = z
     }),
     games: z.array(
       z.object({
+        /** MaxPreps' contest id, or "cifsf-<row id>" for a result read from the league's own site. */
         contestId: z.string().min(1),
         /** YYYY-MM-DD, local. */
         date: dateKey,

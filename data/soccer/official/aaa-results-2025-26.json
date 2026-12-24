@@ -1,0 +1,48 @@
+{
+  "season": "2025-26",
+  "sport": "Girls Soccer",
+  "league": "aaa",
+  "publisher": "cifsf.org",
+  "retrievedOn": "2026-12-24",
+  "url": "https://www.cifsf.org/schedules-and-scores/",
+  "transcription": "Read 2026-12-24 from the rows behind cifsf.org's Schedules and Scores page (POST https://www.cifsf.org/wp-json/sports/v1/schedules-and-scores, year=2025, level_id=1, sport_id=25) and matched to MaxPreps' 2025-26 schedules by date and pair.",
+  "notes": [
+    "results: the games between two teams of this build that cifsf.org has a score for and MaxPreps does not. scripts/fetch-prior-season.ts adds them to data/soccer/prior-season.json, under the id cifsf-<row id>.",
+    "The page lists the visitor first: its second team is MaxPreps' host in 44 of the 47 games both have with a host.",
+    "Washington at ICA on Feb 6 has a score but no Final on cifsf.org; si.com has the same 6-0 as a final.",
+    "shootouts: a game MaxPreps scores by its penalty shootout. The rating counts a shootout as the level game it settled. The City Championship is 0-0 on cifsf.org and si.com, and MaxPreps holds its 5-3 in the shootout column (b7) with no goals by half.",
+    "leftOut: scored on cifsf.org, missing from MaxPreps' counted finals, and not used, each with why. The rating leaves out forfeits, and cifsf.org does not mark them.",
+    "\"The Academy\" is the team Ruth Asawa SOTA fields from 2026-27 (aaa-2025-26.json, notes)."
+  ],
+  "results": [
+    {"id": "3531958", "date": "2026-01-07", "away": "oconnell", "awayScore": 1, "home": "marshall-sf", "homeScore": 4},
+    {"id": "3531959", "date": "2026-01-07", "away": "city-arts-leadership", "awayScore": 5, "home": "sf-international", "homeScore": 0},
+    {"id": "3531899", "date": "2026-01-12", "away": "mission-sf", "awayScore": 0, "home": "washington-sf", "homeScore": 3},
+    {"id": "3531906", "date": "2026-01-16", "away": "ica-sf", "awayScore": 5, "home": "mission-sf", "homeScore": 2},
+    {"id": "3531978", "date": "2026-01-16", "away": "sf-international", "awayScore": 0, "home": "oconnell", "homeScore": 8},
+    {"id": "3531911", "date": "2026-01-21", "away": "ica-sf", "awayScore": 0, "home": "washington-sf", "homeScore": 7},
+    {"id": "3531984", "date": "2026-01-21", "away": "city-arts-leadership", "awayScore": 2, "home": "marshall-sf", "homeScore": 0},
+    {"id": "3531985", "date": "2026-01-23", "away": "oconnell", "awayScore": 0, "home": "city-arts-leadership", "homeScore": 0},
+    {"id": "3531998", "date": "2026-01-30", "away": "sf-international", "awayScore": 0, "home": "city-arts-leadership", "homeScore": 4},
+    {"id": "3532001", "date": "2026-01-30", "away": "marshall-sf", "awayScore": 2, "home": "oconnell", "homeScore": 1},
+    {"id": "3531933", "date": "2026-02-04", "away": "ica-sf", "awayScore": 0, "home": "mission-sf", "homeScore": 5},
+    {"id": "3531940", "date": "2026-02-06", "away": "washington-sf", "awayScore": 6, "home": "ica-sf", "homeScore": 0},
+    {"id": "3532012", "date": "2026-02-06", "away": "sf-international", "awayScore": 2, "home": "marshall-sf", "homeScore": 1},
+    {"id": "3783078", "date": "2026-02-20", "away": "ica-sf", "awayScore": 3, "home": "mission-sf", "homeScore": 2},
+    {"id": "3783089", "date": "2026-02-24", "away": "ica-sf", "awayScore": 0, "home": "washington-sf", "homeScore": 3},
+    {"id": "3783094", "date": "2026-02-26", "away": "washington-sf", "awayScore": 0, "home": "lowell", "homeScore": 3}
+  ],
+  "shootouts": [
+    {"contestId": "6a1f1d74-92a2-4fe2-8f3e-323052d0d8f4", "date": "2026-02-28", "home": "lowell", "away": "lincoln-sf", "score": 0, "site": "neutral"}
+  ],
+  "leftOut": [
+    {"id": "3531897", "date": "2026-01-12", "away": "ica-sf", "awayScore": 0, "home": "lowell", "homeScore": 3, "why": "a forfeit on MaxPreps (3-0)"},
+    {"id": "3531971", "date": "2026-01-12", "away": "marshall-sf", "awayScore": 5, "home": "sf-international", "homeScore": 0, "why": "si.com has 5-2, so the score is in doubt"},
+    {"id": "3531973", "date": "2026-01-16", "away": "ruth-asawa-sota", "awayScore": 0, "home": "burton", "homeScore": 3, "why": "a forfeit on MaxPreps (3-0)"},
+    {"id": "3531980", "date": "2026-01-21", "away": "sf-international", "awayScore": 1, "home": "ruth-asawa-sota", "homeScore": 0, "why": "may be a forfeit: every result The Academy has after its Jan 16 forfeit is 3-0 or 1-0, and MaxPreps has a score for none of them"},
+    {"id": "3531992", "date": "2026-01-28", "away": "city-arts-leadership", "awayScore": 3, "home": "ruth-asawa-sota", "homeScore": 0, "why": "may be a forfeit: every result The Academy has after its Jan 16 forfeit is 3-0 or 1-0, and MaxPreps has a score for none of them"},
+    {"id": "3531999", "date": "2026-01-30", "away": "galileo", "awayScore": 3, "home": "ruth-asawa-sota", "homeScore": 0, "why": "may be a forfeit: every result The Academy has after its Jan 16 forfeit is 3-0 or 1-0, and MaxPreps has a score for none of them"},
+    {"id": "3532004", "date": "2026-02-04", "away": "marshall-sf", "awayScore": 3, "home": "ruth-asawa-sota", "homeScore": 0, "why": "may be a forfeit: every result The Academy has after its Jan 16 forfeit is 3-0 or 1-0, and MaxPreps has a score for none of them"},
+    {"id": "3532013", "date": "2026-02-06", "away": "ruth-asawa-sota", "awayScore": 0, "home": "oconnell", "homeScore": 3, "why": "may be a forfeit: every result The Academy has after its Jan 16 forfeit is 3-0 or 1-0, and MaxPreps has a score for none of them"}
+  ]
+}
