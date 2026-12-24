@@ -86,7 +86,7 @@ const words = (html: string) => textOf(html).replace(/\s+/g, ' ').replace(/ \(op
 /** The `<li>` of the player named `name`. */
 const rowHtml = (html: string, name: string) =>
   new RegExp(`<li[^>]*>(?:(?!</li>)[\\s\\S])*?${name}(?:(?!</li>)[\\s\\S])*</li>`).exec(html)![0];
-const linkTag = (html: string, href: string) => html.match(new RegExp(`<a\\b[^>]*href="${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`))?.[0];
+const linkTag = (html: string, href: string) => html.match(/<a\b[^>]*>/g)?.find((tag) => tag.includes(`href="${href}"`));
 
 describe('roster-view', () => {
   it('builds no view for a slug that is no team', () => {

@@ -22,16 +22,23 @@ const freePort = () =>
   });
 
 describe('scripts/checks/wait-for-server.sh', () => {
+  /** A step's shell in a directory of its own, with the script under test as "$WAIT". */
+  const step = (script: string) =>
+    runShell(script, { cwd: scratchDir(), env: { WAIT: path.join(REPO, 'scripts/checks/wait-for-server.sh') } });
+
   /** Starts a command as a CI step does and waits for it, stopping it afterwards. */
   const startAndWait = (port: number, command: string, seconds: number) =>
-    runShell(`${command} > server.log 2>&1 &\npid=$!\nstatus=0\nbash "${path.join(REPO, 'scripts/checks/wait-for-server.sh')}" next ${port} $pid server.log ${seconds} || status=$?\nkill $pid 2>/dev/null || true\nexit $status`, { cwd: scratchDir() });
+    step(
+      `${command} > server.log 2>&1 &\npid=$!\nstatus=0\nbash "$WAIT" next ${port} $pid server.log ${seconds} || status=$?\n` +
+        `kill $pid 2>/dev/null || true\nexit $status`,
+    );
 
   it('ends as soon as the server answers 200, and leaves it running', async () => {
     const port = await freePort();
     const server = `node -e 'setTimeout(() => require("node:http").createServer((q, r) => r.end("ok")).listen(${port}, "127.0.0.1"), 300)'`;
-    const r = runShell(
-      `${server} > server.log 2>&1 &\npid=$!\nbash "${path.join(REPO, 'scripts/checks/wait-for-server.sh')}" next ${port} $pid server.log 30\nkill -0 $pid && echo "still running"\nkill $pid`,
-      { cwd: scratchDir() },
+    const r = step(
+      `${server} > server.log 2>&1 &\npid=$!\nbash "$WAIT" next ${port} $pid server.log 30\n` +
+        `kill -0 $pid && echo "still running"\nkill $pid`,
     );
     expect(r.stdout, r.stderr).toBe(`next up on :${port}\nstill running\n`);
     expect(r.status).toBe(0);

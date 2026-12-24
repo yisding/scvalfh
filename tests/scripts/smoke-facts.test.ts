@@ -23,7 +23,7 @@ function factsOf(sport: string): string[] {
 
 describe('smoke-facts', () => {
   it('names line 1’s fields as smoke-server.sh reads them, in order', () => {
-    const names = /^read -r ((?:[^<]|\n)+?) <<< "\$\(sed -n 1p <<< "\$facts"\)"$/m.exec(SMOKE)![1]!;
+    const names = /^read -r ([^<]+) <<< "\$\(sed -n 1p <<< "\$facts"\)"$/m.exec(SMOKE)![1]!;
     expect(names.replaceAll('\\\n', ' ').split(/\s+/)).toEqual([...COUNT_FIELDS]);
   });
 

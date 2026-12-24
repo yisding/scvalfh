@@ -42,9 +42,7 @@ describe('the footer', () => {
 
   it('carries the long stamp, linked to how updates work, and the time zone', () => {
     expect(text).toContain(`Updated ${formatStamp(getFetchedAt())}. All times Pacific.`);
-    expect(html).toMatch(
-      new RegExp(`<span class="sx-stamp"><a href="/about#updates">Updated <time dateTime="${getFetchedAt().replace(/[.+]/g, '\\$&')}">`),
-    );
+    expect(html).toContain(`<span class="sx-stamp"><a href="/about#updates">Updated <time dateTime="${getFetchedAt()}">`);
   });
 
   it('indexes the site in the header’s own words, then History, About and the corrections thread', () => {

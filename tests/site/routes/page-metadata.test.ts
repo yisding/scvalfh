@@ -157,7 +157,7 @@ describe('the league list in the site descriptions (src/site/metadata/site.ts le
     let last = -1;
     for (const region of REGIONS) {
       const count = TEAMS.filter((t) => regionOf(t.league) === region.id).length;
-      const clause = new RegExp(`the ${count} [^,.]* teams in ${leaguesBySectionWords('short', region.id).replace(/[()]/g, '\\$&')}`);
+      const clause = new RegExp(`the ${count} [^,.]* teams in ${leaguesBySectionWords('short', region.id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
       const at = SITE_DESCRIPTION.search(clause);
       // NorCal first, then SoCal: REGIONS' order.
       expect(at, `src/site/metadata/site.ts SITE_DESCRIPTION: ${region.id}`).toBeGreaterThan(last);

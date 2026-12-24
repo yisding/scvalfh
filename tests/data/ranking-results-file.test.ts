@@ -66,7 +66,7 @@ describe('the files', () => {
       ).toBe(true);
       expect(e.capturedOn >= (e.end ?? e.start), e.id).toBe(true);
       expect(
-        e.sources.map((s) => s.url).filter((u) => u.includes('usafieldhockey.com')),
+        e.sources.map((s) => new URL(s.url).hostname).filter((host) => /^(www\.)?usafieldhockey\.com$/.test(host)),
         e.id,
       ).toHaveLength(2);
     }
