@@ -1,39 +1,24 @@
 #!/usr/bin/env tsx
 /**
- * Read a tournament of src/domain/tournaments/live-events.ts from TourneyMachine into data/field-hockey/<event>.json: the 2026
- * National Hockey Festival (festival.json, /festival, DESIGN §35; DATA-SOURCES §1.16) by default, Shooting Star
- * Thanksgiving 2026 with `--event shootingstar` (shootingstar.json, /shootingstar, DESIGN §37; DATA-SOURCES §1.16a):
- * divisions, pools, standings, every game with its field, time and score, and the placement games with the pool
- * places that feed them.
+ * Read a tournament of src/domain/tournaments/live-events.ts from TourneyMachine into data/field-hockey/<event>.json: divisions,
+ * pools, standings, every game, and the placement games with the pool places that feed them (DESIGN §35, §37, §54).
  *
- *   pnpm fetch-festival                       check, and read the feed when it changed
- *   pnpm fetch-festival --event shootingstar  the same for Shooting Star Thanksgiving
- *   pnpm fetch-festival --event winterescape  the NFHCA Winter Escape Showcase, Sanford (DESIGN §54), read from
- *                                             TourneyMachine's HTML pages: its JSON feed is closed
- *                                             (src/ingest/sources/tourneymachine-pages.ts, DATA-SOURCES §1.16d, §1.16i).
- *                                             The NITQ's sites are read by scripts/refresh/fetch-nitq.ts (DESIGN §49.8).
+ *   pnpm fetch-festival                       the National Hockey Festival: check, and read the feed when it changed
+ *   pnpm fetch-festival --event shootingstar  Shooting Star Thanksgiving
+ *   pnpm fetch-festival --event winterescape  the Winter Escape Showcase, read from HTML pages: its JSON feed is closed
+ *                                             (src/ingest/sources/tourneymachine-pages.ts)
  *   pnpm fetch-festival --force               read the feed even when its version is the committed one
  *   pnpm fetch-festival --dry-run             fetch and report, write nothing
  *   pnpm fetch-festival --out <path>          write somewhere else
  *   pnpm fetch-festival --fetched-at <iso>    stamp the file with this time (tests)
  *   pnpm fetch-festival --capture <dir>       also save the raw bodies (tests/fixtures/tourneymachine)
  *
- * Run by .github/workflows/update-data-festival.yml after every game slot during the event. Cost: one ~30-byte read
- * of TournamentResultsLastUpdated, the version string TourneyMachine's own web app polls; when it equals the
- * committed file's `sourceVersion` the run stops there ("unchanged upstream"). Otherwise one ~275 KB read of the
- * whole tournament, through src/ingest/sources/http.ts (descriptive User-Agent, 15 s timeout, retries on 429/5xx only).
- * Cloudflare caches the whole feed (max-age 30; a copy was seen served at age 82) and the endpoint refuses any extra
- * query parameter, so a read can be older than the version just checked. Stored under that version, the older
- * content would never be read again (every later run would find the version unchanged), so a read whose
- * Last-Modified is before the version's own time keeps the committed `sourceVersion`, and the next run reads again.
+ * The version string TourneyMachine's own web app polls is read first, and the run stops there when it is the committed file's.
+ * A feed older than that version (Cloudflare serves copies) keeps the committed `sourceVersion`, so the next run reads again.
+ * The file is written only when something but `fetchedAt` changed; a feed that cannot be read faithfully fails the run (exit 1)
+ * and leaves the committed file. Field hockey's alone: another build says so and stops (exit 0).
  *
- * The normalized file (src/ingest/sources/tourneymachine.ts) is held to src/domain/tournaments/event-file-schema.ts and written only
- * when its content key (everything but `fetchedAt`) differs from the committed file's, so a run that finds nothing
- * new leaves nothing to commit. A feed the normalizer cannot read faithfully fails the run (exit 1) and the
- * committed file stays as it was.
- *
- * Field hockey's alone: another sport's build has no festival, so the script says so and stops (exit 0).
- * Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
+ * Node's fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -54,6 +39,7 @@ import {
   tournamentResultsUrl,
 } from '../../src/ingest/sources/tourneymachine';
 import { runCliIfMain } from '../lib/cli';
+import { asPath, readFlags, type FlagTable } from '../lib/flags';
 import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine-pages';
 import { parseTmTournamentPage, tmDivisionPageUrl, tmTournamentPageUrl } from '../../src/ingest/sources/tourneymachine-html';
 import { prepareCapture, saveCapture, validateAssembled, writeIfChanged } from '../../src/ingest/team-files/team-file';
@@ -72,37 +58,25 @@ interface Args {
 }
 
 /** The command line (see USAGE). */
+const FLAGS: FlagTable<Args> = {
+  '--event': { to: 'event', read: asEvent },
+  '--out': { to: 'out', read: asPath },
+  '--force': { to: 'force', is: true },
+  '--dry-run': { to: 'dryRun', is: true },
+  '--fetched-at': { to: 'fetchedAt', read: parseFetchedAtFlag },
+  '--capture': { to: 'capture', read: asPath },
+  '--help': { to: 'help', is: true },
+};
+
+/** The NITQ is a season of tournaments, read from their HTML pages by scripts/refresh/fetch-nitq.ts (DESIGN §49.8). */
+function asEvent(id: string): FestivalEventInfo {
+  if (id === 'nitq') throw new Error(`the NITQ's sites are read by pnpm fetch-nitq, not fetch-festival\n${USAGE}`);
+  return festivalEvent(id);
+}
+
 function parseArgs(argv: readonly string[]): Args {
-  const args: Args = {
-    event: festivalEvent('festival'),
-    out: '',
-    force: false,
-    dryRun: false,
-    fetchedAt: null,
-    capture: null,
-    help: false,
-  };
-  for (let i = 0; i < argv.length; i++) {
-    const flag = argv[i];
-    const value = () => {
-      const v = argv[++i];
-      if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
-      return v;
-    };
-    if (flag === '--event') {
-      const id = value();
-      // The NITQ is a season of tournaments, read from their HTML pages by scripts/refresh/fetch-nitq.ts (DESIGN §49.8).
-      if (id === 'nitq') throw new Error(`the NITQ's sites are read by pnpm fetch-nitq, not fetch-festival\n${USAGE}`);
-      args.event = festivalEvent(id);
-    }
-    else if (flag === '--out') args.out = path.resolve(value());
-    else if (flag === '--force') args.force = true;
-    else if (flag === '--dry-run') args.dryRun = true;
-    else if (flag === '--fetched-at') args.fetchedAt = parseFetchedAtFlag(value());
-    else if (flag === '--capture') args.capture = path.resolve(value());
-    else if (flag === '--help') args.help = true;
-    else throw new Error(`unknown flag ${flag}\n${USAGE}`);
-  }
+  const defaults: Args = { event: festivalEvent('festival'), out: '', force: false, dryRun: false, fetchedAt: null, capture: null, help: false };
+  const args = readFlags(argv, defaults, FLAGS, USAGE);
   if (!args.out) args.out = path.resolve(import.meta.dirname, '..', '..', 'data', 'field-hockey', `${args.event.dataName}.json`);
   return args;
 }

@@ -1,49 +1,22 @@
 #!/usr/bin/env tsx
 /**
- * Download every registry school's MaxPreps mascot and write it to public/mascots/ as the square
- * WebP tiles `TeamMonogram` draws (DESIGN §12.4): `<slug>-<px>.webp` for every px in
- * src/catalog/schools/mascots.ts' MASCOT_FILE_SIZES, i.e. each tile size (20–64px) at 1× and 2×, so the browser
- * shows each file pixel for pixel. Each size is resized from the full source, then lightly
- * sharpened, since a downscale to 20–48px softens every edge.
+ * Download every registry school's MaxPreps mascot and write it to public/mascots/ as the square WebP tiles `TeamMonogram`
+ * draws (DESIGN §12.4): `<slug>-<px>.webp` for every size of src/catalog/schools/mascots.ts MASCOT_FILE_SIZES. The files are
+ * committed and serve every sport's build. Run it when a team joins the registry
+ * (tests/catalog/schools/mascots.test.ts fails until its tiles exist) or a school changes its logo.
  *
- *   pnpm fetch-mascots                 every team
- *   pnpm fetch-mascots --only <slug>   one team (repeatable)
+ *   pnpm fetch-mascots                 every team of this build's registry
+ *   pnpm fetch-mascots --only <slug>   one team (repeatable); a school only another sport has needs that sport's SCVAL_SPORT
  *   pnpm fetch-mascots --dry-run       fetch and process, write nothing
  *
- * The teams are this build's registry: a school only the soccer and basketball registries hold (Gunn, Mountain
- * View, MacDonald, Milpitas, Wilcox, the fourteen BVAL schools field hockey does not have, the fourteen WCAL
- * and WBAL schools only the soccer registry holds, the PAL's sixteen and the SCCAL's six, the PCAL's and the PSAL's
- * schools field hockey does not have, and the WCAL's Bellarmine and Serra and the PCAL's and PSAL's basketball-only
- * schools, only the basketball registry's) is fetched with
- * `SCVAL_SPORT=soccer pnpm fetch-mascots --only <slug>` (one `--only` per slug; `SCVAL_SPORT=basketball` for a
- * basketball-only school, `SCVAL_SPORT=volleyball` for a volleyball-only one: Luis Valdez, Mt. Madonna, St. Abraham's
- * and Waldorf).
- * One public/mascots/ serves every sport's build.
+ * A logo is flattened onto white, trimmed and re-centred with an even inset, so the tile's rounded corners never clip it; one on
+ * a solid colour block or a full-bleed square is drawn to the edge (`framing`). The white stays: a logo drawn for a white page
+ * loses its outline on a dark one. A school MaxPreps has no mascot for fails the run rather than getting a placeholder; one
+ * whose mascot is too small or blurred takes the same mark from SOURCE_OVERRIDES, or from a file in
+ * scripts/season/mascot-sources/ where the logo has no lasting address. A JV slot team with no registry row (src/domain/levels/
+ * jv-teams.ts JV_OUTSIDE_TEAMS) is drawn from the logo it names.
  *
- * Self-hosted, never hotlinked: the site makes no third-party image request. The files are
- * committed, so a page never depends on MaxPreps being up. Run it when a team joins the registry
- * (tests/catalog/schools/mascots.test.ts fails until its tiles exist) or a school changes its logo; the twice-daily
- * cron never runs it.
- *
- * The source URL is MaxPreps' own: `image.maxpreps.io/school-mascot/{a}/{b}/{c}/{id}.gif`, where
- * `id` is the registry's MaxPreps GUID and `a b c` are its first three characters — the exact
- * address the standings and schedule feeds publish as `schoolMascotUrl` / `mascotUrl`, without its
- * size query (see `mascotUrl`). A school MaxPreps has no mascot for answers 404, which fails the run
- * rather than writing a placeholder. A school whose MaxPreps mascot is too small or blurred to draw
- * well takes the same mark from SOURCE_OVERRIDES instead, each entry naming its source and why. A logo
- * with no address that lasts (Wilcox's, from a Google Doc) is a file in scripts/season/mascot-sources/.
- *
- * Every MaxPreps gif is an opaque logo on white (an override with transparency is flattened onto
- * white the same way). The tile keeps the white (a logo drawn for a white page loses its outline on
- * a dark one), trims the white margin around the art, and re-centres it with an even inset so the
- * tile's rounded corners never clip it. A logo on a solid colour block (Leigh, Del Mar, Westview)
- * or a full-bleed square (Bishop's, Canyon Crest) is drawn to the edge instead; see `framing`.
- *
- * A JV slot team (src/domain/levels/jv-teams.ts JV_OUTSIDE_TEAMS: York, which plays Santa Catalina's PCAL JV games)
- * has no registry row or MaxPreps mascot; its tiles (`<mascot>-<px>.webp`) are drawn the same way from
- * the logo it names (`--only york`).
- *
- * Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
+ * Node's fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

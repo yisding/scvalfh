@@ -11,7 +11,7 @@
  * with no `main`: they print their own `FAIL <problem>` lines and exit 1 themselves. The plain-node
  * .mjs scripts (a11y-axe, typecheck-scope) cannot import a .ts module; a11y-axe's exit 2 ('not run:
  * dependencies missing') is deliberate. scripts/refresh/fetch-club-rosters-ncva.mjs is the one .mjs run with
- * tsx: it imports lib/sources and ends as the .ts scripts do, and keeps its name because the file it
+ * tsx: it imports src/ingest/sources and ends as the .ts scripts do, and keeps its name because the file it
  * writes names it.
  *
  * Every such script ends with `runCliIfMain(import.meta.url, main)` and exports `main`: it runs

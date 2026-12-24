@@ -1,13 +1,12 @@
 #!/usr/bin/env tsx
 /**
- * Read who was on each registry team's MaxPreps stat sheet LAST season into data/field-hockey/prior-players.json
- * (src/ingest/player-registry/prior-players-schema.ts): the names, numbers and classes the player registry
- * (scripts/refresh/build-players.ts) uses to follow a player from one season into the next.
+ * Read who was on each registry team's MaxPreps stat sheet LAST season into data/<sport>/prior-players.json
+ * (src/ingest/player-registry/prior-players-schema.ts), by which the player registry follows a player from one season into the
+ * next. Run once a season, after fetch-prior-season: the season id comes from its file.
  *
- *   pnpm fetch-prior-players                     the season before src/catalog/sports/current-season.ts' (26-27 → 25-26)
+ *   pnpm fetch-prior-players                     the season before the build's
  *   pnpm fetch-prior-players --year 24-25        another MaxPreps season year (with --ssid)
- *   pnpm fetch-prior-players --ssid <id>         that season's varsity sportSeasonId; the default is
- *                                                the one data/field-hockey/prior-season.json was built from
+ *   pnpm fetch-prior-players --ssid <id>         that season's varsity sportSeasonId, taken on trust: nothing checks it is --year's
  *   pnpm fetch-prior-players --fixtures <dir>    offline: read stats-<slug>.json captures
  *   pnpm fetch-prior-players --capture <dir>     live, and save each body as <dir>/stats-<slug>.json
  *   pnpm fetch-prior-players --refresh           ask again for teams already read
@@ -15,22 +14,10 @@
  *   pnpm fetch-prior-players --dry-run           read and report, write nothing
  *   pnpm fetch-prior-players --fetched-at <iso>  pin the stamp
  *
- * Run once a season, like fetch-prior-season (and after it: the season id comes from its file). The
- * sport is this build's (SCVAL_SPORT). Cost: one rollup read per registry team through the MaxPreps
- * client's own budget; a team with no stats that season answers MaxPreps' 400 "No data was found",
- * which is status 'none', not a failure.
- *
- * Last season is over, so a team once read never changes: a later run asks only for the teams not
- * yet read (error or pending) unless --refresh, and a team whose read fails keeps what an earlier
- * run read. MaxPreps' edge answers some of these calls with an empty 403 when they come quickly;
- * the client does not retry a 403, so run it again later rather than faster. The process exits 1
- * while any team is unread, and still writes what it read; a run that read nothing writes nothing.
- * --ssid is taken on trust: the script checks each answer is for the id it asked for, not that the
- * id is --year's.
- *
- * Why the stat sheets and not the roster pages: no roster page of a past season was ever captured,
- * and the page for one cannot be read from every network this runs on. The sheet lists only the
- * players a coach entered a line for; the file says so, and claims nothing more.
+ * Last season is over, so a later run asks only for the teams not yet read, and a team whose read fails keeps what an earlier
+ * run read. MaxPreps answers some of these calls with an empty 403 when they come quickly, which is not retried: run it again
+ * later. It exits 1 while any team is unread, and still writes what it read. A sheet lists only the players a coach entered a
+ * line for; no roster page of a past season can be read.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -52,6 +39,7 @@ import { DATA_DIR, SPORT_ID } from '../../src/catalog/sports/current';
 import { stableStringify } from '../../src/core/stable-json';
 import { TEAMS } from '../../src/catalog/teams/teams';
 import { runCliIfMain } from '../lib/cli';
+import { asPath, asText, readFlags, type FlagTable } from '../lib/flags';
 import { requireMaxpreps } from '../../src/ingest/team-files/require-maxpreps';
 import { BUILT_BY } from '../../src/ingest/pipeline/built-by';
 
@@ -71,8 +59,20 @@ interface Args {
   help: boolean;
 }
 
+const FLAGS: FlagTable<Args> = {
+  '--year': { to: 'year', read: asText },
+  '--ssid': { to: 'ssid', read: asText },
+  '--fixtures': { to: 'fixtures', read: asPath },
+  '--capture': { to: 'capture', read: asPath },
+  '--refresh': { to: 'refresh', is: true },
+  '--out': { to: 'out', read: asPath },
+  '--dry-run': { to: 'dryRun', is: true },
+  '--fetched-at': { to: 'fetchedAt', read: parseFetchedAtFlag },
+  '--help': { to: 'help', is: true },
+};
+
 function parseArgs(argv: readonly string[]): Args {
-  const args: Args = {
+  const defaults: Args = {
     year: previousMaxprepsYear(SEASON_YEAR),
     ssid: null,
     fixtures: null,
@@ -83,25 +83,7 @@ function parseArgs(argv: readonly string[]): Args {
     fetchedAt: null,
     help: false,
   };
-  for (let i = 0; i < argv.length; i += 1) {
-    const flag = argv[i];
-    const value = () => {
-      const v = argv[i + 1];
-      if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
-      i += 1;
-      return v;
-    };
-    if (flag === '--year') args.year = value();
-    else if (flag === '--ssid') args.ssid = value();
-    else if (flag === '--fixtures') args.fixtures = path.resolve(value());
-    else if (flag === '--capture') args.capture = path.resolve(value());
-    else if (flag === '--refresh') args.refresh = true;
-    else if (flag === '--out') args.out = path.resolve(value());
-    else if (flag === '--dry-run') args.dryRun = true;
-    else if (flag === '--fetched-at') args.fetchedAt = parseFetchedAtFlag(value(), flag);
-    else if (flag === '--help') args.help = true;
-    else throw new Error(`unknown flag ${flag}\n${USAGE}`);
-  }
+  const args = readFlags(argv, defaults, FLAGS, USAGE);
   if (!args.help && !/^\d{2}-\d{2}$/.test(args.year)) throw new Error(`--year must look like 25-26\n${USAGE}`);
   if (args.fixtures && args.capture) throw new Error('--capture records live answers; it cannot be combined with --fixtures');
   return args;

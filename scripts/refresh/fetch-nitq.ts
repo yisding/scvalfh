@@ -1,11 +1,10 @@
 #!/usr/bin/env tsx
 /**
  * Read the National Indoor Tournament Qualifier season (DESIGN §49.8; DATA-SOURCES §1.16d, §1.16j) into
- * data/field-hockey/nitq.json, every site read so far by its slug in src/domain/tournaments/nitq-season.ts, and, with
- * `--official`, USA Field Hockey's own lists of the qualified teams into data/field-hockey/nitq-qualified.json.
+ * data/field-hockey/nitq.json, every site of src/domain/tournaments/nitq-season.ts read so far, and, with `--official`, USA Field
+ * Hockey's own lists of the qualified teams into data/field-hockey/nitq-qualified.json. Field hockey's alone.
  *
- *   pnpm fetch-nitq                    the sites in their refresh window today (Eastern): 14 days before their first
- *                                      day through the day after their last (nitqSiteActive)
+ *   pnpm fetch-nitq                    the sites in their refresh window today, Eastern (nitqSiteActive)
  *   pnpm fetch-nitq --site brighton    one site (repeatable), whatever the date
  *   pnpm fetch-nitq --all              every site of the season
  *   pnpm fetch-nitq --official         also read USA Field Hockey's "NIT Qualified Teams" page
@@ -15,19 +14,10 @@
  *   pnpm fetch-nitq --fetched-at <iso> stamp what is read with this time (tests)
  *   pnpm fetch-nitq --out <path> --official-out <path>   write somewhere else
  *
- * A site's TourneyMachine tournament is the committed file's once read. Until then the run looks it up in
- * TourneyMachine's search (one request: `Tournaments/Search?query=NITQ`), as the tournament whose customer is USA
- * Field Hockey, whose first day is the site's and whose town is the site's (DATA-SOURCES §1.16d). A site not posted
- * yet is skipped and said so. For each site with a tournament, the run is scripts/refresh/fetch-festival.ts's for a pages
- * event: the ~30-byte version stamp first, and only when it moved (or with --force) the tournament page and one page
- * per division, normalized by src/ingest/sources/tourneymachine-pages.ts. The venue is the host table's when it names one,
- * else the tournament title's ("2026 Ithaca College NITQ" → Ithaca College, in the site's town).
- *
- * A site that cannot be read or normalized keeps its committed entry and makes the run exit 1, after the others are
- * written: one qualifier's bad page must not stop a weekend's other sites. Each file is written only when its
- * content (everything but `fetchedAt`) changed, so a quiet run leaves nothing to commit.
- *
- * Field hockey's alone. Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
+ * A site's tournament is looked up in TourneyMachine's search until one is found: USA Field Hockey's, on the site's first day
+ * and in its town. From then on it is read as fetch-festival reads a pages event, the version stamp first. A site that cannot be
+ * read keeps its committed entry and makes the run exit 1 after the others are written. A file is written only when something
+ * but `fetchedAt` changed. Node's fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -46,6 +36,7 @@ import { parseTmTournamentPage, tmDivisionPageUrl, tmTournamentPageUrl } from '.
 import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine-pages';
 import { parseNitQualified } from '../../src/ingest/sources/usafh-nit-qualified';
 import { runCliIfMain } from '../lib/cli';
+import { asPath, readFlags, type FlagTable } from '../lib/flags';
 import { validateAssembled, writeIfChanged } from '../../src/ingest/team-files/team-file';
 
 const USAGE =
@@ -69,46 +60,47 @@ interface Args {
   help: boolean;
 }
 
-function parseArgs(argv: readonly string[]): Args {
-  const args: Args = {
-    sites: [],
-    all: false,
-    official: false,
-    force: false,
-    dryRun: false,
-    today: null,
-    fetchedAt: null,
-    out: path.join(DATA, 'nitq.json'),
-    officialOut: path.join(DATA, 'nitq-qualified.json'),
-    help: false,
-  };
-  for (let i = 0; i < argv.length; i++) {
-    const flag = argv[i];
-    const value = () => {
-      const v = argv[++i];
-      if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
-      return v;
-    };
-    if (flag === '--site') {
-      const slug = value();
-      if (!nitqSite(slug)) throw new Error(`unknown site ${slug}: expected one of ${NITQ_SEASON.sites.map((s) => s.slug).join(', ')}`);
-      args.sites.push(slug);
-    } else if (flag === '--all') args.all = true;
-    else if (flag === '--official') args.official = true;
-    else if (flag === '--force') args.force = true;
-    else if (flag === '--dry-run') args.dryRun = true;
-    else if (flag === '--today') {
-      const v = value();
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error(`--today: not a date: ${v}`);
-      args.today = v;
-    } else if (flag === '--fetched-at') args.fetchedAt = parseFetchedAtFlag(value());
-    else if (flag === '--out') args.out = path.resolve(value());
-    else if (flag === '--official-out') args.officialOut = path.resolve(value());
-    else if (flag === '--help') args.help = true;
-    else throw new Error(`unknown flag ${flag}\n${USAGE}`);
-  }
-  return args;
+const FLAGS: FlagTable<Args> = {
+  '--site': { to: 'sites', read: (slug, _flag, args) => [...args.sites, asSite(slug)] },
+  '--all': { to: 'all', is: true },
+  '--official': { to: 'official', is: true },
+  '--force': { to: 'force', is: true },
+  '--dry-run': { to: 'dryRun', is: true },
+  '--today': { to: 'today', read: asDay },
+  '--fetched-at': { to: 'fetchedAt', read: parseFetchedAtFlag },
+  '--out': { to: 'out', read: asPath },
+  '--official-out': { to: 'officialOut', read: asPath },
+  '--help': { to: 'help', is: true },
+};
+
+function asSite(slug: string): string {
+  if (!nitqSite(slug)) throw new Error(`unknown site ${slug}: expected one of ${NITQ_SEASON.sites.map((s) => s.slug).join(', ')}`);
+  return slug;
 }
+
+function asDay(value: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error(`--today: not a date: ${value}`);
+  return value;
+}
+
+const parseArgs = (argv: readonly string[]): Args =>
+  readFlags<Args>(
+    argv,
+    {
+      sites: [],
+      all: false,
+      official: false,
+      force: false,
+      dryRun: false,
+      today: null,
+      fetchedAt: null,
+      out: path.join(DATA, 'nitq.json'),
+      officialOut: path.join(DATA, 'nitq-qualified.json'),
+      help: false,
+    },
+    FLAGS,
+    USAGE,
+  );
 
 /** Today in the Eastern zone every NITQ site plays in. */
 function easternToday(now: Date = new Date()): string {

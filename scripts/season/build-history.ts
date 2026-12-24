@@ -1,45 +1,21 @@
 #!/usr/bin/env tsx
 /**
- * Build data/field-hockey/history-2025-26.json: one entry per league. With SCVAL_SPORT=soccer, basketball or volleyball, build
- * data/<sport>/history-2025-26.json instead: SCVAL from its standings PDF and the hand transcription of the sport's
- * all-league PDFs (src/ingest/history/scval-documents.ts; `--from tests/fixtures/<sport>/scval-history` rebuilds it
- * offline), BVAL from its 2025-26 standings sheet for the sport (src/ingest/history/bval-sheet.ts;
- * `--bval-from tests/fixtures/<sport>/bval-history --retrieved-on 2026-11-16` offline), the WCAL and the WBAL from their
- * own documents in the soccer, basketball and volleyball builds, and the PAL from its own in the soccer and basketball
- * builds (src/ingest/history/league-documents.ts); the SCCAL, the PCAL and the PSAL publish no standings and are
- * 'unavailable' (sccalNoStandings, pcalNoStandings, psalNoStandings). The AAA (soccer and basketball, added 2026-12-07;
- * volleyball, 2026-12-13) is built from cifsf.org's standings page like the PAL; the CCS independents (basketball,
- * volleyball and, since 2026-12-15, soccer) are 'unavailable' (ccsIndependentsNoTable). In the volleyball build the PAL is 'unavailable' too
- * (palVolleyballUnread): its site refused our requests, so its volleyball standings were not read.
+ * Build data/<sport>/history-2025-26.json, last season's final standings and all-league teams, one entry per league, from the
+ * leagues' own documents (DATA-SOURCES; src/ingest/history/). A league that published none we could read is `unavailable`,
+ * with the reason. Run once a season, by hand: the documents come out once a year, and the committed file is the only place
+ * last season's standings exist (MaxPreps' league pages always serve the current table).
  *
- *   SCVAL  the two official scval.com end-of-season PDFs (standings, all-league)
- *   BVAL   the official BVAL standings Google Sheet and the two all-league documents, as linked
- *          from bval.org/standings and bval.org/all-league
- *   PCAL, MCAL, EAL  'unavailable', with the reason (below): we found no official 2025-26 final standings
- *   Sunset, City, North County, Metro  'unavailable' likewise (DESIGN-socal §2.2)
- *   LA independents  'unavailable': this site's grouping, so no 2025-26 table of it was published (DESIGN §24.10)
- *
- *   pnpm build-history
- *   pnpm build-history --from tests/fixtures/scval \
- *     --bval-from tests/fixtures/bval --retrieved-on 2026-10-03          # fully offline, from fixtures
+ *   pnpm build-history                      field hockey; SCVAL_SPORT=<sport> for another
+ *   pnpm build-history --from <dir>         read SCVAL's documents from saved files (tests/fixtures/scval, or
+ *                                           tests/fixtures/<sport>/scval-history)
+ *   pnpm build-history --bval-from <dir> --retrieved-on YYYY-MM-DD
+ *                                           the same for BVAL's; only who saved them knows the day they were read
+ *   pnpm build-history --out <path>         write somewhere else
  *   pnpm build-history --dry-run
- *   pnpm build-history --out <path>                                     # write somewhere else
  *
- * --retrieved-on is the day the BVAL documents were read. A live run defaults it to today; with
- * --bval-from it is required (YYYY-MM-DD), because only the person who saved the fixtures knows it.
- *
- * Nothing is written unless the assembled file passes src/domain/history/history-schema.ts' schema and the build
- * found no problem (an unresolved school, a missing block): it exits 1 instead.
- *
- * Run once per season, by hand — NOT from the cron. These documents are published once a year and
- * the file they produce is committed, because prior-season standings exist nowhere else: MaxPreps'
- * league URL year segment is cosmetic and always serves the current table (SPEC §1.1h).
- *
- * The output is deliberately record-only. No points column and no recomputed ranking: the PDF has no
- * game-level data, so its "SCHOOL by finish" order is the only ordering that can be published
- * honestly, and the 3-points-a-win system is only ASSUMED for 2025-26 (BYLAWS-ADDENDUM note 6).
- * BVAL's sheet adds an overall record, kept as published; its JV records (one JV place in the whole
- * sheet) are not a standings table and are not stored.
+ * Nothing is written, and the run exits 1, unless the file passes src/domain/history/history-schema.ts and no problem was found
+ * (an unresolved school, a missing block). The output is record-only: the documents have no game-level data, so their finish
+ * order is the only ordering that can be published honestly, and no points column is worked out.
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -72,6 +48,7 @@ import { isCalendarDate } from '../../src/core/schema-primitives';
 import { bySport, DATA_DIR, IS_FIELD_HOCKEY, IS_VOLLEYBALL, SPORT_ID } from '../../src/catalog/sports/current';
 import { stableStringify } from '../../src/core/stable-json';
 import { runCliIfMain } from '../lib/cli';
+import { asPath, asText, readFlags, type FlagTable } from '../lib/flags';
 import { buildBvalSheetHistory, bvalJvNote } from '../../src/ingest/history/bval-sheet';
 import { buildLeagueDocumentsHistory, readLeagueTranscription } from '../../src/ingest/history/league-documents';
 import { buildScvalDocumentsHistory, transcriptionPath, type Transcription } from '../../src/ingest/history/scval-documents';
@@ -85,37 +62,27 @@ interface Args {
   dryRun: boolean;
 }
 
+type Flags = Omit<Args, 'retrievedOn'> & { retrievedOn: string | null };
+
+const FLAGS: FlagTable<Flags> = {
+  '--from': { to: 'from', read: asPath },
+  '--bval-from': { to: 'bvalFrom', read: asPath },
+  '--retrieved-on': { to: 'retrievedOn', read: asText },
+  '--out': { to: 'out', read: asPath },
+  '--dry-run': { to: 'dryRun', is: true },
+};
+
 function parseArgs(argv: readonly string[]): Args {
-  const out: Omit<Args, 'retrievedOn'> & { retrievedOn: string | null } = {
-    from: null,
-    bvalFrom: null,
-    retrievedOn: null,
-    out: path.join(process.cwd(), DATA_DIR, 'history-2025-26.json'),
-    dryRun: false,
-  };
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    const next = () => {
-      const v = argv[i + 1];
-      if (v === undefined || v.startsWith('--')) throw new Error(`${arg} needs a value`);
-      i += 1;
-      return v;
-    };
-    if (arg === '--from') out.from = path.resolve(next());
-    else if (arg === '--bval-from') out.bvalFrom = path.resolve(next());
-    else if (arg === '--retrieved-on') out.retrievedOn = next();
-    else if (arg === '--out') out.out = path.resolve(next());
-    else if (arg === '--dry-run') out.dryRun = true;
-    else throw new Error(`unknown flag: ${arg}`);
-  }
-  if (out.retrievedOn !== null && !isCalendarDate(out.retrievedOn)) {
-    throw new Error(`--retrieved-on must be a date written YYYY-MM-DD, got "${out.retrievedOn}"`);
+  const defaults: Flags = { from: null, bvalFrom: null, retrievedOn: null, out: path.join(process.cwd(), DATA_DIR, 'history-2025-26.json'), dryRun: false };
+  const { retrievedOn, ...args } = readFlags(argv, defaults, FLAGS);
+  if (retrievedOn !== null && !isCalendarDate(retrievedOn)) {
+    throw new Error(`--retrieved-on must be a date written YYYY-MM-DD, got "${retrievedOn}"`);
   }
   // Offline, the documents were read whenever the fixtures were saved; today would be a guess.
-  if (out.bvalFrom && out.retrievedOn === null) {
+  if (args.bvalFrom && retrievedOn === null) {
     throw new Error('--bval-from needs --retrieved-on YYYY-MM-DD: the day those BVAL files were read');
   }
-  return { ...out, retrievedOn: out.retrievedOn ?? new Date().toISOString().slice(0, 10) };
+  return { ...args, retrievedOn: retrievedOn ?? new Date().toISOString().slice(0, 10) };
 }
 
 function pick<T extends { division: string; level: string }>(

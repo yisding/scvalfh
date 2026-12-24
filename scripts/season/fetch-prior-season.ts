@@ -1,31 +1,19 @@
 #!/usr/bin/env tsx
 /**
- * Read last season's results into data/field-hockey/prior-season.json (DESIGN §20.1): every final between two
- * registry teams, from each team's MaxPreps schedule for that season. The Elo rating starts each
- * team from the rating these games give it (src/domain/ratings/ratings.ts); nothing else reads them.
+ * Read last season's results into data/<sport>/prior-season.json (DESIGN §20.1): every final between two registry teams, from
+ * each team's MaxPreps schedule for that season. The Elo rating starts each team from the rating these games give it. Run once
+ * a season, at the next-season bootstrap (README).
  *
- *   pnpm fetch-prior-season                    the season before src/catalog/sports/current-season.ts' (26-27 → 25-26)
+ *   pnpm fetch-prior-season                    the season before the build's
  *   pnpm fetch-prior-season --year 24-25       another MaxPreps season year
  *   pnpm fetch-prior-season --ssid <id>        skip the season-id lookup (with --year)
  *   pnpm fetch-prior-season --out <path>       write somewhere else
  *   pnpm fetch-prior-season --dry-run          fetch and report, write nothing
  *
- * Run once a season, at the next-season bootstrap (README): last season is over, so the file never
- * changes in between and the twice-daily cron never runs this. Cost: one team-context read (about
- * 0.5-0.7 MB, to find the season's id) and 102 schedule reads (about 150 KB each), through the
- * MaxPreps client's own budget (at most 3 at a time, 500 ms between starts, retries on 429/5xx).
- *
- * The season id: MaxPreps' URL year segment is cosmetic (DATA-SOURCES §1.1h), but the ghost API's
- * schedule read honours a `sportSeasonId`, and each team's `team-context/v1` lists every season
- * it has played under `schoolSportSeasonsData` (Girls · Field Hockey · Varsity · <year>), which is
- * where the id comes from.
- *
- * All or nothing: a team's feed that fails, does not parse or contains no row for that team, a live
- * row dated outside the season (MaxPreps serving another season; a deleted one is listed and
- * counted as deleted, see main), or a contest whose two feeds
- * disagree stops the run with exit 1 and writes nothing, because a partial season would skew every
- * starting rating. Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with
- * NODE_USE_ENV_PROXY=1 (Node 22.21+).
+ * The season id comes from a team's `team-context/v1`, which lists every season it has played: the year in a MaxPreps address is
+ * cosmetic (DATA-SOURCES §1.1h). All or nothing: a feed that fails or holds no row of its team, a live row dated outside the
+ * season, or a contest whose two feeds disagree stops the run with exit 1 and writes nothing, because a partial season would
+ * skew every starting rating. Node's fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
  */
 
 import { writeFileSync } from 'node:fs';
@@ -47,6 +35,7 @@ import { MaxPrepsClient, type ScheduleRow } from '../../src/ingest/sources/maxpr
 import { TEAMS } from '../../src/catalog/teams/teams';
 import type { TeamSlug } from '../../src/model/ids';
 import { runCliIfMain } from '../lib/cli';
+import { asPath, asText, readFlags, type FlagTable } from '../lib/flags';
 import { requireMaxpreps } from '../../src/ingest/team-files/require-maxpreps';
 
 const USAGE =
@@ -61,28 +50,23 @@ interface Args {
 }
 
 /** The command line (see USAGE); the season defaults to the one before src/catalog/sports/current-season.ts'. */
+const FLAGS: FlagTable<Args> = {
+  '--year': { to: 'year', read: asText },
+  '--ssid': { to: 'ssid', read: asText },
+  '--out': { to: 'out', read: asPath },
+  '--dry-run': { to: 'dryRun', is: true },
+  '--help': { to: 'help', is: true },
+};
+
 function parseArgs(argv: readonly string[]): Args {
-  const args: Args = {
+  const defaults: Args = {
     year: previousMaxprepsYear(SEASON_YEAR),
     ssid: null,
     out: path.resolve(import.meta.dirname, '..', '..', DATA_DIR, 'prior-season.json'),
     dryRun: false,
     help: false,
   };
-  for (let i = 0; i < argv.length; i++) {
-    const flag = argv[i];
-    const value = () => {
-      const v = argv[++i];
-      if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
-      return v;
-    };
-    if (flag === '--year') args.year = value();
-    else if (flag === '--ssid') args.ssid = value();
-    else if (flag === '--out') args.out = path.resolve(value());
-    else if (flag === '--dry-run') args.dryRun = true;
-    else if (flag === '--help') args.help = true;
-    else throw new Error(`unknown flag ${flag}\n${USAGE}`);
-  }
+  const args = readFlags(argv, defaults, FLAGS, USAGE);
   if (!args.help && !/^\d{2}-\d{2}$/.test(args.year)) throw new Error(`--year must look like 25-26\n${USAGE}`);
   return args;
 }
