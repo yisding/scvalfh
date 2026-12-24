@@ -51,13 +51,11 @@ import {
   RULES_REQUIRE_CLAIM,
   SEED_CLAIM,
   SUNSET_SCHOOL_CLAIM,
-  attributeText,
-  elementById,
   nonMemberSectionClaims,
   sunsetLeagueClaims,
   umpireOfficialClaims,
-  visibleText,
-} from '../../../scripts/checks/lib/copy-rules';
+} from '../../../scripts/checks/lib/copy/league-claims';
+import { attributeText, elementById, visibleText } from '../../../scripts/checks/lib/built-html';
 import { EAL_CORPUS, corpusSnapshotPath } from '../../support/helpers';
 import { importSeason, type Season } from '../../support/season';
 

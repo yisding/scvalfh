@@ -55,7 +55,7 @@ interface SchoolPage {
 }
 
 describe('the school’s side of the club teams in the volleyball build', () => {
-  let rules: typeof import('../../../../scripts/checks/lib/copy-rules');
+  let rules: typeof import('../../../../scripts/checks/lib/copy/other-sport-words');
   let join: import('../../../../src/domain/clubs/club-teams').ClubTeamJoin;
   let madeTeamPages: Set<string>;
   let teamName: Map<string, string>;
@@ -66,7 +66,7 @@ describe('the school’s side of the club teams in the volleyball build', () => 
 
   beforeAll(async () => {
     stubBuild('volleyball');
-    rules = await import('../../../../scripts/checks/lib/copy-rules');
+    rules = await import('../../../../scripts/checks/lib/copy/other-sport-words');
     const seasonView = await import('../../../../src/site/features/club-season/league-view');
     const teamPage = await import('../../../../app/teams/[slug]/page');
     const recruitingPage = await import('../../../../app/recruiting/page');

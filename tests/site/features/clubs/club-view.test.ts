@@ -55,7 +55,7 @@ import {
 } from '../../../../src/domain/clubs/clubs-schema';
 import { getEnrichedTeamRoster, getRosters } from '../../../../src/store/players/rosters';
 import { getTeamBySlug } from '../../../../src/catalog/teams/teams';
-import { affiliationLeaks } from '../../../../scripts/checks/lib/copy-rules';
+import { affiliationLeaks } from '../../../../scripts/checks/lib/copy/private-quotes';
 import { PUBLIC_TERMS } from '../../../../scripts/checks/lib/public-terms';
 import { textOf } from '../../../support/html-text';
 

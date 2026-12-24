@@ -22,7 +22,7 @@ import { gradeWord } from '../../../src/site/words/grade-word';
 import { getAllEnrichedRosters, getAllJvSquads } from '../../../src/store/players/rosters';
 import { SPORT } from '../../../src/catalog/sports/current';
 import { TEAMS, getTeamBySlug } from '../../../src/catalog/teams/teams';
-import type { ArchiveLine } from './copy-rules';
+import type { ArchiveLine } from './copy/private-quotes';
 import type { TeamSlug } from '../../../src/model/ids';
 
 const terms = new Set<string>([SPORT.name, ...Object.values(SPORT_WORDS)]);

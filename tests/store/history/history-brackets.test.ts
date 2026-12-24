@@ -37,7 +37,7 @@ import {
 import { TOC } from '../../../src/catalog/leagues/config/sections';
 import { getPriorSeason } from '../../../src/store/history/prior-season';
 import { teamsInLeague } from '../../../src/catalog/teams/teams';
-import { SEED_CLAIM } from '../../../scripts/checks/lib/copy-rules';
+import { SEED_CLAIM } from '../../../scripts/checks/lib/copy/league-claims';
 import { REPO } from '../../support/helpers';
 
 const raw = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'history-brackets-2025-26.json'), 'utf8')) as HistoryBrackets;

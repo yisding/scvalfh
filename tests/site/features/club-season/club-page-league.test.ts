@@ -45,7 +45,7 @@ interface ClubRendered {
 }
 
 describe('the club pages with their league teams in the volleyball build', () => {
-  let rules: typeof import('../../../../scripts/checks/lib/copy-rules');
+  let rules: typeof import('../../../../scripts/checks/lib/built-html') & typeof import('../../../../scripts/checks/lib/copy/other-sport-words');
   let properNouns: string[];
   let ownWords: (text: string) => string;
   let teamPlayersOf: (slug: string, season: string, teamSlug: string) => { key: string; name: string; school: { href: string } }[];
@@ -61,7 +61,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
 
   beforeAll(async () => {
     stubBuild('volleyball');
-    rules = await import('../../../../scripts/checks/lib/copy-rules');
+    rules = { ...(await import('../../../../scripts/checks/lib/built-html')), ...(await import('../../../../scripts/checks/lib/copy/other-sport-words')) };
     const page = await import('../../../../app/clubs/[slug]/page');
     const index = await import('../../../../app/clubs/page');
     const { buildClubPageView } = await import('../../../../src/site/features/clubs/club-view');

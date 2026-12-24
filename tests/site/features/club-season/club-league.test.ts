@@ -53,7 +53,7 @@ function headingLevels(html: string): number[] {
 
 describe('the NCVA league pages in the volleyball build', () => {
   let view: View;
-  let rules: typeof import('../../../../scripts/checks/lib/copy-rules');
+  let rules: typeof import('../../../../scripts/checks/lib/built-html') & typeof import('../../../../scripts/checks/lib/copy/other-sport-words');
   let properNouns: string[];
   /** A page's text with every team's and club's name taken out: a name is the club's ('Live Wire 16', 'Coach Matt'). */
   let ownWords: (text: string) => string;
@@ -64,7 +64,7 @@ describe('the NCVA league pages in the volleyball build', () => {
   beforeAll(async () => {
     stubBuild('volleyball');
     view = await import('../../../../src/site/features/club-season/league-view');
-    rules = await import('../../../../scripts/checks/lib/copy-rules');
+    rules = { ...(await import('../../../../scripts/checks/lib/built-html')), ...(await import('../../../../scripts/checks/lib/copy/other-sport-words')) };
     const age = await import('../../../../src/site/features/club-season/pages/AgeGroupPage');
     const round = await import('../../../../src/site/features/club-season/pages/RoundPage');
     const team = await import('../../../../src/site/features/club-season/pages/TeamSeasonPage');

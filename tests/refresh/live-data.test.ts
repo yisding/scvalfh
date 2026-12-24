@@ -44,7 +44,7 @@ async function load(sport: SportId) {
     recruitingView: await import('../../src/site/features/recruiting/recruiting-view'),
     bracketsView: await import('../../src/site/shared/brackets/published-brackets-view'),
     bracketLink: await import('../../src/site/shared/brackets/bracket-link'),
-    copyRules: await import('../../scripts/checks/lib/copy-rules'),
+    copyRules: await import('../../scripts/checks/lib/copy/other-sport-words'),
   };
 }
 

@@ -21,7 +21,8 @@ import { positionFromText } from '../../../../src/site/words/position-words';
 import { getAvailableHistoryLeagues } from '../../../../src/store/history/history';
 import { type HistoryAwards } from '../../../../src/domain/history/history-schema';
 import { getTeamBySlug } from '../../../../src/catalog/teams/teams';
-import { SEED_CLAIM, sectionById } from '../../../../scripts/checks/lib/copy-rules';
+import { SEED_CLAIM } from '../../../../scripts/checks/lib/copy/league-claims';
+import { sectionById } from '../../../../scripts/checks/lib/built-html';
 import { textOf } from '../../../support/html-text';
 
 const blocks: Array<{ leagueId: string; division: string; awards: HistoryAwards }> = getAvailableHistoryLeagues()

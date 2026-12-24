@@ -31,7 +31,7 @@ describe.each(['club-season', 'scores'] as const)('/club-calendar in the volleyb
   let html: string;
   let meta: ReturnType<typeof import('../../../../app/club-calendar/page').generateMetadata>;
   let file: ReturnType<typeof import('../../../../src/store/clubs/club-events').getClubEventsFile>;
-  let rules: typeof import('../../../../scripts/checks/lib/copy-rules');
+  let rules: typeof import('../../../../scripts/checks/lib/built-html') & typeof import('../../../../scripts/checks/lib/copy/other-sport-words');
   let checkedOn: string;
 
   beforeAll(async () => {
@@ -39,7 +39,7 @@ describe.each(['club-season', 'scores'] as const)('/club-calendar in the volleyb
     const page = await import('../../../../app/club-calendar/page');
     const events = await import('../../../../src/store/clubs/club-events');
     const view = await import('../../../../src/site/features/club-calendar/calendar-view');
-    rules = await import('../../../../scripts/checks/lib/copy-rules');
+    rules = { ...(await import('../../../../scripts/checks/lib/built-html')), ...(await import('../../../../scripts/checks/lib/copy/other-sport-words')) };
     html = renderToStaticMarkup(createElement(page.default));
     meta = page.generateMetadata();
     file = events.getClubEventsFile();
@@ -131,7 +131,7 @@ describe.each(['club-season', 'scores'] as const)('the club season’s hub in th
   let file: ReturnType<typeof import('../../../../src/store/clubs/club-events').getClubEventsFile>;
   let clubs: typeof import('../../../../src/store/clubs/clubs');
   let siteName: string;
-  let rules: typeof import('../../../../scripts/checks/lib/copy-rules');
+  let rules: typeof import('../../../../scripts/checks/lib/built-html') & typeof import('../../../../scripts/checks/lib/copy/other-sport-words');
   let meta: import('next').Metadata;
 
   beforeAll(async () => {
@@ -142,7 +142,7 @@ describe.each(['club-season', 'scores'] as const)('the club season’s hub in th
     file = (await import('../../../../src/store/clubs/club-events')).getClubEventsFile();
     clubs = await import('../../../../src/store/clubs/clubs');
     siteName = (await import('../../../../src/site/metadata/site')).SITE_NAME;
-    rules = await import('../../../../scripts/checks/lib/copy-rules');
+    rules = { ...(await import('../../../../scripts/checks/lib/built-html')), ...(await import('../../../../scripts/checks/lib/copy/other-sport-words')) };
     hub = renderToStaticMarkup(createElement(pageModule.ClubSeasonPage));
     routed = renderToStaticMarkup(createElement(route.default));
     view = viewModule.buildClubSeasonView();

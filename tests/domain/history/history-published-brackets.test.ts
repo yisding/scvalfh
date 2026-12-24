@@ -18,7 +18,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { OtherHistoryBracketsSchema } from '../../../src/domain/history/history-brackets-schema';
 import { publishedChampion } from '../../../src/site/features/history/published-bracket-view';
 import type { TournamentBracket } from '../../../src/model/postseason';
-import { sectionById } from '../../../scripts/checks/lib/copy-rules';
+import { sectionById } from '../../../scripts/checks/lib/built-html';
 import { REPO } from '../../support/helpers';
 import { textOf } from '../../support/html-text';
 

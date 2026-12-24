@@ -62,7 +62,7 @@ import { REGIONS } from '../../../../src/catalog/leagues/config/sections';
 import { regionOf } from '../../../../src/catalog/leagues/leagues';
 import { getRosters } from '../../../../src/store/players/rosters';
 import { TEAMS, getTeamBySlug } from '../../../../src/catalog/teams/teams';
-import { commitmentLeaks } from '../../../../scripts/checks/lib/copy-rules';
+import { commitmentLeaks } from '../../../../scripts/checks/lib/copy/private-quotes';
 import { PUBLIC_TERMS } from '../../../../scripts/checks/lib/public-terms';
 import { textOf } from '../../../support/html-text';
 

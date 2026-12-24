@@ -22,7 +22,8 @@ import { sdsBracketIntro, sdsBracketView } from '../../../../src/site/shared/bra
 import { gameHref } from '../../../../src/domain/games/game-id';
 import { buildSdsBrackets } from '../../../../src/domain/postseason/sds-bracket';
 import type { Snapshot } from '../../../../src/model/snapshot';
-import { SEED_CLAIM, attributeText, elementById, visibleText } from '../../../../scripts/checks/lib/copy-rules';
+import { SEED_CLAIM } from '../../../../scripts/checks/lib/copy/league-claims';
+import { attributeText, elementById, visibleText } from '../../../../scripts/checks/lib/built-html';
 import { sdsGames2025, seedsFromHistory } from '../../../fixtures/sds/brackets-2025';
 import { corpusSnapshotPath, writeTempSnapshot } from '../../../support/helpers';
 import { textOf } from '../../../support/html-text';
