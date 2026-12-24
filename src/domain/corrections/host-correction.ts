@@ -1,10 +1,11 @@
 /**
  * The corrections ledger's host on a game (./ledger.ts LEDGER_VIEW.hosts): a contest played at the other school than
- * MaxPreps lists, or at neither (a tournament game at a third school's field). The two sides are swapped, so the school
- * that hosted is `home` everywhere the site reads a host: the "at" on the game page, the address, the bracket, the home
- * edge in the ratings. A neutral site keeps MaxPreps' sides and sets `site`: the game reads "vs", has no host's
- * address, and counts in neither side's home or away record. MaxPreps' host and the citation are kept in
- * `provenance.hostCorrection`, which the game page prints.
+ * MaxPreps lists, at one of the two where MaxPreps has a neutral site, or at neither (a tournament game at a third
+ * school's field). The school that hosted is `home`, its sides swapped where they have to be, everywhere the site reads
+ * a host: the "at" on the game page, the address, the bracket, the home edge in the ratings. A neutral site keeps
+ * MaxPreps' sides and sets `site`: the game reads "vs", has no host's address, and counts in neither side's home or
+ * away record. What MaxPreps has and the citation are kept in `provenance.hostCorrection`, whose citation the game
+ * page prints.
  *
  * Applied twice, to the same effect: when the pipeline resolves a MaxPreps contest
  * (src/ingest/sources/maxpreps/games.ts, src/ingest/claims/resolve.ts), before anything reads the game, and when a
@@ -71,10 +72,11 @@ export function swapSides(game: Game): Game {
 }
 
 /**
- * `game` hosted by the school its fixture names: the sides swapped when MaxPreps lists the other school as host,
- * with MaxPreps' host and the citation recorded. The same object when the ledger cites no host for the contest,
- * when the named school is already home, or when it is neither side (src/domain/corrections/ledger.ts `ledgerProblems`
- * reports that; tests/domain/corrections/host-correction.test.ts checks each against the committed snapshot).
+ * `game` hosted by the school its fixture names: the sides swapped when MaxPreps lists the other school first, and the
+ * site that school's where MaxPreps has a neutral one, with MaxPreps' version and the citation recorded. The same
+ * object when the ledger cites no host for the contest, when the named school already hosts, or when it is neither side
+ * (src/domain/corrections/ledger.ts `ledgerProblems` reports that; tests/domain/corrections/host-correction.test.ts
+ * checks each against the committed snapshot).
  */
 export function applyHostCorrection(game: Game, overrides: HostCorrections = LEDGER_VIEW.hosts): Game {
   const o = overrides[game.contestId];
@@ -86,23 +88,31 @@ export function applyHostCorrection(game: Game, overrides: HostCorrections = LED
       provenance: { ...game.provenance, hostCorrection: { maxprepsHome: o.home, neutral: true, source: o.source, url: o.url } },
     };
   }
-  if (!o || game.home.slug === o.home || game.away.slug !== o.home || !game.home.slug) return game;
-  const swapped = swapSides(game);
+  if (!o || !game.home.slug) return game;
+  const listedFirst = game.home.slug === o.home;
+  if (listedFirst ? game.site !== 'neutral' : game.away.slug !== o.home) return game;
+  const hosted: Game = listedFirst ? { ...game, site: 'home' } : swapSides(game);
+  const wasNeutral = game.site === 'neutral' ? { maxprepsNeutral: true as const } : {};
   return {
-    ...swapped,
-    provenance: { ...swapped.provenance, hostCorrection: { maxprepsHome: game.home.slug, source: o.source, url: o.url } },
+    ...hosted,
+    provenance: { ...hosted.provenance, hostCorrection: { maxprepsHome: game.home.slug, ...wasNeutral, source: o.source, url: o.url } },
   };
 }
 
 /**
- * A host-corrected game as MaxPreps lists it: the sides swapped back (or a neutral site back at MaxPreps' host) and
- * `provenance.hostCorrection` gone; the same
- * object when no host correction was applied. Used to seed the claims of a stored game
- * (src/ingest/claims/from-snapshot.ts).
+ * A host-corrected game as MaxPreps lists it: the sides swapped back where they were swapped, the site MaxPreps gives
+ * (its host's, or a neutral one) and `provenance.hostCorrection` gone; the same object when no host correction was
+ * applied. Used to seed the claims of a stored game (src/ingest/claims/from-snapshot.ts).
  */
 export function unswapHost(game: Game): Game {
   if (!game.provenance.hostCorrection) return game;
   const { hostCorrection: applied, ...provenance } = game.provenance;
-  if (applied.neutral) return { ...game, site: 'home', provenance };
-  return swapSides({ ...game, provenance });
+  const listed = sidesWereSwapped(game) ? swapSides({ ...game, provenance }) : { ...game, provenance };
+  return { ...listed, site: applied.maxprepsNeutral ? 'neutral' : 'home' };
+}
+
+/** Whether the ledger's host swapped the two sides of `game`: not at a neutral site, nor where MaxPreps lists the host first. */
+export function sidesWereSwapped(game: Game): boolean {
+  const applied = game.provenance.hostCorrection;
+  return applied !== undefined && !applied.neutral && applied.maxprepsHome !== game.home.slug;
 }

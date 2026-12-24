@@ -29,6 +29,11 @@ export const PRIOR_EXCLUDED_CONTEST_IDS: Readonly<Record<string, string>> = {
   // Oct 17 rows, so those are kept.
   '553a83bc-936f-4613-83ad-ddf008222f1f':
     'Helix 3-0 Patrick Henry, Oct 17 with no time: a duplicate of the Oct 18 11:20 AM game (1bd0e53f)',
+  // Girls volleyball, Priory's tournament of Sat 2025-09-27: both rows were created on Sep 29, three seconds apart
+  // (14:15:55 and 14:15:58), for the same 11:30 AM start, with the same three set scores. No other pair of either
+  // school's rows that day shares a time and an opponent.
+  '817ec1d2-7d6c-47ef-b736-0f258b87cf17':
+    'Mount Madonna 2-1 Priory, Sep 27, 11:30 AM: a second row for the same match (4ffee3a0), created three seconds after it, with the same set scores (25-18, 7-25, 15-10)',
 };
 
 export interface PriorShootout {
@@ -213,6 +218,15 @@ export function priorGamesFromFeeds(
     games.delete(id);
     return `contest ${id} (${g.date}, ${g.homeSlug} v ${g.awaySlug}): the two feeds disagree on the score or the host, so it is left out`;
   });
+  // A sport with no ties has no level final: the score was entered before the end (a volleyball match with two of its sets
+  // in), so it says who won no more than a blank one does.
+  if (!SPORT.scoring.allowsTies) {
+    for (const [id, g] of games) {
+      if (g.homeScore !== g.awayScore) continue;
+      games.delete(id);
+      excluded.unscored += 1;
+    }
+  }
   return {
     games: [...games.values()].sort((x, y) => x.date.localeCompare(y.date) || x.contestId.localeCompare(y.contestId)),
     excluded,

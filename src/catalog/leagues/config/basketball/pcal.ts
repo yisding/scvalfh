@@ -33,7 +33,7 @@ const PCAL_BYLAWS = `${PDF}PCAL-By-Laws.Final_.Rev-May-2025-2.pdf`;
 const RULES = 'PCAL Sports Rules – Basketball (Mar 2024)';
 const BYLAWS = 'PCAL By-Laws (rev. May 2025)';
 const note = (division: string, dates: string) =>
-  `The PCAL publishes its ${division} boys basketball schedule as a PDF on pcalathletics.org, and this site does not copy it. A league game here is a game between two ${division} teams ${dates}, the dates of the schedule’s double round robin.`;
+  `The PCAL publishes its ${division} boys basketball schedule as a PDF on pcalathletics.org, and this site does not copy it. A league game here is a game between two ${division} teams ${dates}, the dates of the schedule’s double round robin, or one of its games the schools moved outside them.`;
 const COMPUTED = 'This table is computed from the PCAL’s own 2026-27 schedule.';
 
 export const PCAL_BASKETBALL_LEAGUE: LeagueConfig = {
@@ -121,7 +121,16 @@ export const PCAL_BASKETBALL_LEAGUE: LeagueConfig = {
     points: { win: 1, tie: 0, loss: 0 }, orderBy: 'win-pct', orderScope: 'table', gamesWord: 'division',
     // A game between two members of one division inside its league play counts; members also meet in preseason
     // tournaments, which MaxPreps types 2 (tournament). The league holds no tournament (§1.7).
-    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2027-02-17', leagueGameOverrides: [],
+    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2027-02-17',
+    // Games of the schedules that MaxPreps dates outside their division's days (each still by Tue Feb 16, the CCS's last
+    // league day). It types each a league game on both sides and has no other row of that leg.
+    leagueGameOverrides: [
+      '5c0eeb59-1f97-402d-8cb2-36acac0acd4f', // Santa Lucia: Pacific Collegiate at Kirby, on the schedule Jan 28, played Dec 17
+      '39f09ede-0b86-436c-89fb-703f767b2a1d', // Santa Lucia: York at Monterey Bay Academy, on the schedule Jan 20, listed Feb 16
+      '48e09e75-12b2-4bf5-8946-80b7c5d7e91b', // Gabilan: Pacific Grove at Palma, on the schedule Jan 4, listed Jan 2
+      'df9bad6a-f808-4896-b522-c8f9beccd1d2', // Gabilan: Pacific Grove at Salinas, on the schedule Feb 11, listed Feb 12
+      '43bf8d1d-aca3-49bf-910f-3c30515ac22d', // Mission: Marina at St. Francis, on the schedule Feb 12, listed Feb 15
+    ],
     matcher: 'two-phase',
     // BYLAWS §23.3 (RULES §1.9 sends every tie for a berth there): head-to-head, then the record against the teams
     // placed above (from the champion down), then against those placed below, in order of finish — which is

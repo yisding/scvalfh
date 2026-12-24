@@ -536,6 +536,22 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
       },
     },
 
+    // San Pasqual entered its Aug 22 tournament draw against Bonita Vista (Sep 18); Bonita of La Verne had entered the
+    // same 0-0 draw the day after it was played, beside its other game of the day (La Costa Canyon, 1:00 PM). The
+    // Section's power-rankings details (cifsdshome.org, school_id 726 San Pasqual and 629 Bonita Vista, read 2026-12-24)
+    // list one 0-0 draw for San Pasqual that afternoon and no game at all for Bonita Vista on Aug 22.
+    {
+      dateKey: '2026-08-22',
+      home: 'bonita',
+      away: 'san-pasqual',
+      sources: {
+        maxpreps: 'abebe6cd-c3d3-4909-9b40-6f236232f306',
+        maxprepsDuplicates: {
+          'e421585f-3ac7-4d82-bb2b-d7d32fda699c': 'Bonita Vista vs San Pasqual, Aug 22: a second MaxPreps row for San Pasqual’s 0-0 tournament draw with Bonita of La Verne (abebe6cd), entered against the wrong Bonita; the CIF-SDS details list no Aug 22 game for Bonita Vista',
+        },
+      },
+    },
+
     // ------------------------------------------------------------ a game no feed lists
     // SCVAL De Anza schools, Tue Oct 13 at Homestead: a third, non-league meeting of Cupertino and Homestead (their
     // league games are Sep 11, 5-5, and Oct 5, 1-1). Homestead varsity field hockey's Instagram (posted Oct 14):

@@ -25,7 +25,7 @@ const PSAL_SOCCER_SCHEDULE = 'https://docs.google.com/spreadsheets/d/159rS7mxIO3
 const PSAL_CONSTITUTION = 'https://docs.google.com/document/d/1MIpTtsVq3pCI8JnFN3hhHrTyVpNEhE3irPqsdII64SM/edit';
 const CONSTITUTION = 'PSAL Constitution';
 const note = (division: string) =>
-  `The PSAL keeps its ${division} girls soccer schedule in a Google Sheet it edits through the season, so this site does not copy it. A league game here is a game between two ${division} teams from January 6 to February 12, 2027, the dates of the schedule’s double round robin.`;
+  `The PSAL keeps its ${division} girls soccer schedule in a Google Sheet it edits through the season, so this site does not copy it. A league game here is a game between two ${division} teams from January 6 to February 12, 2027, the dates of the schedule’s double round robin, or one of its games the schools moved outside them.`;
 
 export const PSAL_SOCCER_LEAGUE: LeagueConfig = {
   id: 'psal', sectionId: 'ccs',
@@ -75,7 +75,15 @@ export const PSAL_SOCCER_LEAGUE: LeagueConfig = {
     points: { win: 3, tie: 1, loss: 0 }, orderBy: 'points', orderScope: 'table', gamesWord: 'division',
     // A game between two members of one division inside its league play counts. The postseason opens with the
     // schedule's play-in days (Feb 15-17): Bay #2 hosts the Central champion for the PSAL's second berth (§1409).
-    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2027-02-15', leagueGameOverrides: [],
+    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2027-02-15',
+    // Games of the schedule played before their division's first day. MaxPreps types each a league game on both sides
+    // and has no other row of that leg.
+    leagueGameOverrides: [
+      '0d6a2ae5-40cc-4df5-a7a4-4fa4cb54df80', // Bay: Latino College Prep at KIPP San Jose, on the schedule Jan 27, played Dec 3
+      '80babd98-4d02-447f-ab45-67615a024f1d', // Central: KIPP Esperanza at ACE Charter, on the schedule Feb 2, played Dec 4
+      '655c2f24-41f6-4e65-8afc-9888df3453b2', // Central: ACE Charter at KIPP Navigate, on the schedule Feb 4, played Dec 18
+      '8eeddcb4-436b-4a56-a82c-5541cd32deb1', // Central: ACE Charter at Cindy Avitia, on the schedule Feb 8, listed Dec 3 with no score
+    ],
     matcher: 'two-phase',
     // §406.B: head-to-head, then a play-in game if time permits, then head-to-head goal difference and the later
     // steps, each capped at ±3 a game. The play-in and the capped steps are not computed, so a tie that reaches them

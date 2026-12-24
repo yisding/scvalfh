@@ -242,6 +242,13 @@ describe('each thing a run merges into a MaxPreps game, undone', () => {
   it('a ledger host and day: MaxPreps’ sides and day come back, dateUtc and isDateTba reconstructed', () => {
     const swapped = applyHostCorrection(base, { [base.contestId]: { home: base.away.slug!, source: 'a source', url: null } });
     expect(expectBack(swapped).game).toEqual(clean.game);
+    // A host for a contest MaxPreps has at a neutral site, listed first or second: the neutral site comes back.
+    const neutral: Game = { ...base, site: 'neutral' };
+    for (const home of [base.home.slug!, base.away.slug!]) {
+      const hosted = applyHostCorrection(neutral, { [base.contestId]: { home, source: 'a source', url: null } });
+      expect(hosted.site).toBe('home');
+      expect(expectBack(hosted).game).toEqual(seeded(neutral).game);
+    }
     const moved = applyDateCorrection(base, { dateKey: '2026-09-30', source: 'a source' });
     const c = expectBack(moved, ['dateUtc', 'isDateTba']);
     expect(c.game).toEqual(clean.game);

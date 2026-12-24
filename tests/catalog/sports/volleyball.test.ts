@@ -40,6 +40,8 @@ type Modules = {
   ccs: typeof import('../../../src/ingest/sources/ccs');
   positions: typeof import('../../../src/site/words/position-words');
   ledger: typeof import('../../../src/domain/corrections/ledger');
+  prior: typeof import('../../../src/ingest/sources/maxpreps/prior-season');
+  payload: typeof import('../../../src/ingest/sources/maxpreps/payload');
 };
 
 let m: Modules;
@@ -67,6 +69,8 @@ beforeAll(async () => {
     ccs: await import('../../../src/ingest/sources/ccs'),
     positions: await import('../../../src/site/words/position-words'),
     ledger: await import('../../../src/domain/corrections/ledger'),
+    prior: await import('../../../src/ingest/sources/maxpreps/prior-season'),
+    payload: await import('../../../src/ingest/sources/maxpreps/payload'),
   };
 });
 
@@ -435,9 +439,11 @@ describe('the volleyball stat line', () => {
 describe('the volleyball corrections ledger', () => {
   /** One side of a MaxPreps schedule row: the sets it won, and its points in each. */
   type Side = { teamId: string; contestId: string; score: number | null; b1: number | null; b2: number | null; b3: number | null };
-  type Contest = { date: string; createdOn: string; teams: Side[] };
+  type Contest = { date: string; createdOn: string; location: string | null; teams: Side[] };
   const schedule = (slug: string): Contest[] =>
     (JSON.parse(readFileSync(path.join(REPO, `tests/fixtures/corpus/volleyball-2026-11-14/maxpreps/schedule/${slug}.json`), 'utf8')) as { data: Array<{ contest: Contest }> }).data.map((r) => r.contest);
+  const contest = (slug: string, id: string): Contest => schedule(slug).find((c) => c.teams.some((t) => t.contestId === id))!;
+  const slugOf = (t: Side) => m.teams.TEAMS.find((team) => team.id === t.teamId)?.slug ?? null;
   const sides = (c: Contest) => c.teams.map(({ teamId, score, b1, b2, b3 }) => ({ teamId, score, sets: [b1, b2, b3] })).sort((a, b) => a.teamId.localeCompare(b.teamId));
 
   // MaxPreps' own rows, as captured on 2026-11-14: what each entry says of its two contests.
@@ -456,5 +462,111 @@ describe('the volleyball corrections ledger', () => {
     // The King's Academy's two carry one result; Balboa's second was never given one.
     if (sameScore) expect(sides(b)).toEqual(sides(a));
     else expect(b.teams.map((t) => t.score)).toEqual([null, null]);
+  });
+
+  it('files a row entered against another school of the name under the match it repeats', () => {
+    const [mercy, kingCity] = ['fa4f493b-8bed-426f-a776-6ce07227925f', 'b60c83d7-aeae-4964-bc06-2fc592106c95'];
+    expect(m.ledger.LEDGER_VIEW.duplicates[mercy]).toBe('65e1dbe1-509e-4ddc-a944-a08abdcc71e0');
+    expect(m.ledger.LEDGER_VIEW.duplicates[kingCity]).toBe('0a4d6b3a-3683-4695-be3a-ea4c9fd17567');
+    // Leigh's two rows as captured: one start and one set of scores, and only one of the two against a registry team.
+    const [kept, second] = ['65e1dbe1-509e-4ddc-a944-a08abdcc71e0', mercy].map((id) => contest('leigh', id));
+    expect(second.date).toBe(kept.date);
+    const points = (c: Contest) => sides(c).map((t) => t.sets.join('-')).sort();
+    expect(points(second)).toEqual(points(kept));
+    expect(kept.teams.map(slugOf).sort()).toEqual(['leigh', 'mercy-burlingame']);
+    expect(second.teams.map(slugOf).sort()).toEqual(['leigh', null].sort());
+  });
+
+  it.each([
+    { id: 'fb56c76d-b490-47b8-a27b-fee801642a87', day: '2026-10-20', teams: ['gonzales', 'king-city'], cites: /PCAL’s 2026 Mission Division schedule/ },
+    { id: 'aea858ac-d5dd-4247-8fe1-94900b29e68c', day: '2026-08-29', teams: ['lincoln', 'santa-clara'], cites: /the day it was entered/ },
+    { id: '748ee9e6-0ce5-4b6d-a3ff-e0c0ed717d0d', day: '2026-08-29', teams: ['santa-rosa', 'westmoor'], cites: /NorCal Tournament at Rancho Cotate/ },
+  ])('$teams.0 and $teams.1: the day they played, not MaxPreps’', ({ id, day, teams, cites }) => {
+    const f = m.ledger.LEDGER_VIEW.byContest.get(id)!;
+    expect([f.home, f.away].sort()).toEqual(teams);
+    expect(m.ledger.LEDGER_VIEW.dates[id]).toEqual({ dateKey: day, source: expect.stringMatching(cites) });
+  });
+
+  it('Lincoln made its Santa Clara row among its rows for Aug 29, and only that one has the day it was made', () => {
+    const made = (c: Contest) => Date.parse(`${c.createdOn}Z`);
+    const row = contest('lincoln', 'aea858ac-d5dd-4247-8fe1-94900b29e68c');
+    expect([row.date.slice(0, 10), row.createdOn.slice(0, 10)]).toEqual(['2026-08-31', '2026-08-31']);
+    const near = schedule('lincoln').filter((c) => c !== row && Math.abs(made(c) - made(row)) < 5 * 60_000);
+    expect(near.filter((c) => c.date.startsWith('2026-08-29')).some((c) => made(c) < made(row))).toBe(true);
+    expect(near.filter((c) => c.date.startsWith('2026-08-29')).some((c) => made(c) > made(row))).toBe(true);
+  });
+
+  it.each([
+    // At one of the two schools, where MaxPreps has the other school or a neutral site.
+    { id: 'f8692b39-71af-47e3-8a31-389a1da53995', home: 'mitty', away: 'valley-christian', at: 'host', capture: { school: 'mitty', note: '@Archbishop Mitty' } },
+    { id: '1e7da4b4-8ccf-40e5-ad6c-ef8d61adc614', home: 'saint-francis', away: 'st-ignatius', at: 'host', capture: { school: 'saint-francis', note: '@ Saint Francis HS' } },
+    { id: '89c2e64a-9768-4b2c-94a8-71a849f44d3a', home: 'watsonville', away: 'alisal', at: 'host', capture: null },
+    { id: 'd776b84b-e0dd-45ad-aa28-05cfa16f20bf', home: 'pacific-grove', away: 'carmel', at: 'host', capture: null },
+    // At neither, where MaxPreps has one of the two as host.
+    { id: 'e2ac856f-4a02-44d1-9ad5-ff2dea06d606', home: 'harbor', away: 'santa-cruz', at: 'neutral', capture: null },
+    { id: '0cae09b5-4489-42a9-87a1-b6b2119db69c', home: 'palma', away: 'castilleja', at: 'neutral', capture: { school: 'castilleja', note: '@ Gunn HS' } },
+    { id: 'd2bcb8e3-624e-47e4-a377-61cd78acc9ca', home: 'north', away: 'palma', at: 'neutral', capture: null },
+    { id: '44406603-f5da-4bea-a191-227e1c8a64c5', home: 'el-camino-real', away: 'santa-cruz', at: 'neutral', capture: null },
+    { id: '022bdf85-2df3-4995-984e-7289a6b4f24d', home: 'mitty', away: 'xavier-college-prep', at: 'neutral', capture: { school: 'mitty', note: 'Bishop Gorman (NV) (Las Vegas NV)' } },
+    { id: 'de03bbbb-17df-41aa-b7c1-b8c61e894850', home: 'mitty', away: 'redondo-union', at: 'neutral', capture: null },
+  ])('$away and $home: the cited site ($at)', ({ id, home, away, at, capture }) => {
+    expect(m.ledger.LEDGER_VIEW.byContest.get(id)).toMatchObject({ home, away });
+    const { source, url, ...site } = m.ledger.LEDGER_VIEW.hosts[id];
+    expect(site).toEqual(at === 'neutral' ? { home, neutral: true } : { home });
+    expect(source).toMatch(/MaxPreps/);
+    expect(url).toMatch(/^https:\/\/(?:www\.maxpreps\.com|gofan\.co)\//);
+    // The location note the citation reads, as captured.
+    if (capture) expect(contest(capture.school, id).location).toBe(capture.note);
+  });
+
+  it('rejects the scrimmages MaxPreps’ own notes name, a slot never played and a match of the other Oak Grove', () => {
+    const { rejected } = m.ledger.LEDGER;
+    const scrimmages = Object.entries(rejected).filter(([, why]) => /: a scrimmage \(/.test(why));
+    expect(scrimmages.map(([id]) => id.slice(0, 8)).sort()).toEqual(['22bde033', '26bd5c34', '2c1b909d', '8915986f', 'bcc209ca']);
+    expect(contest('oak-grove', 'bcc209ca-473e-40ab-9693-78e06aa8be34').location).toMatch(/^scrimm+age$/i);
+    expect(rejected['ef9fa0ae-dd53-48a1-b660-37e60bd9c8de']).toMatch(/never updated/);
+    expect(rejected['9829ee6a-f5cd-4515-ac97-618088b6ee82']).toMatch(/Oak Grove of Ojai/);
+  });
+
+  it('gives Mercy Burlingame’s noon match of Sep 12 to Monte Vista Christian, as a reported result', () => {
+    const id = 'c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484';
+    expect(m.ledger.LEDGER.rejected[id]).toMatch(/Monte Vista Christian/);
+    expect(m.ledger.LEDGER_VIEW.listed).toEqual([
+      expect.objectContaining({
+        dateKey: '2026-09-12', time: '12:00', home: 'mercy-burlingame', away: 'monte-vista-christian',
+        goals: { 'mercy-burlingame': 2, 'monte-vista-christian': 1 }, neutral: true, certainty: 'reported',
+      }),
+    ]);
+    // Monta Vista as captured: five matches that day, two of them at noon; the row's score is the listing's.
+    const day = schedule('monta-vista').filter((c) => c.date.startsWith('2026-09-12'));
+    expect(new Set(day.map((c) => c.teams[0].contestId)).size).toBe(5);
+    expect(new Set(day.filter((c) => c.date.endsWith('T12:00:00')).map((c) => c.teams[0].contestId)).size).toBe(2);
+    expect(Object.fromEntries(contest('monta-vista', id).teams.map((t) => [slugOf(t), t.score]))).toEqual({ 'mercy-burlingame': 2, 'monta-vista': 1 });
+  });
+});
+
+describe('last season’s volleyball matches', () => {
+  /** A final of last season between two schools, `sets` each. */
+  const row = (contestId: string, homeSets: number, awaySets: number) => {
+    const side = (slug: string, score: number, homeAwayType: number) => {
+      const t = m.teams.getTeamBySlug(slug)!;
+      return { teamId: t.id, name: t.name, score, result: null, homeAwayType, contestType: 1, isForfeit: false, isTeamTBA: false, isDeleted: false };
+    };
+    return m.payload.ScheduleRowSchema.parse({
+      contest: { contestId, date: '2025-09-10T18:00:00', teams: [side('homestead', homeSets, 0), side('gunn', awaySets, 1)] },
+      calculatedFields: { contestId, contestState: 4, canonicalUrl: null, isDateTba: false, isTimeTba: false, contestDateInGMT: '2025-09-11T01:00:00', teamsCalculated: [] },
+    });
+  };
+
+  it('leave out a level final, a score entered before the end, and count it unscored', () => {
+    const { games, excluded } = m.prior.priorGamesFromFeeds(new Map([['homestead', [row('won', 3, 1), row('level', 1, 1)]], ['gunn', [row('level', 1, 1)]]]));
+    expect(games.map((g) => g.contestId)).toEqual(['won']);
+    expect(excluded).toMatchObject({ unscored: 1, excludedByConfig: 0 });
+  });
+});
+
+describe('the volleyball registry', () => {
+  it('links no si.com page: a school’s id there names one sport’s team, and the site reads si.com for no match', () => {
+    expect(m.teams.TEAMS.filter((t) => t.external.sbliveTeamId || t.external.sbliveGamesUrl).map((t) => t.slug)).toEqual([]);
   });
 });

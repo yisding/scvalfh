@@ -1,14 +1,16 @@
 /**
  * The fixture ledger’s hosts (src/domain/corrections/host-correction.ts): a contest played at the school MaxPreps lists
- * as the visitor has its sides swapped, in the pipeline and in the snapshot loader, with MaxPreps' host kept.
+ * as the visitor has its sides swapped, one MaxPreps has at a neutral site goes to the school that hosted, and one played
+ * at neither goes to a neutral site, in the pipeline and in the snapshot loader, with MaxPreps' version kept.
  */
 
 import { describe, expect, it } from 'vitest';
 
 import { LEDGER_VIEW, type HostCorrection } from '../../../src/domain/corrections/ledger';
-import { applyHostCorrection, swapSides, unswapHost } from '../../../src/domain/corrections/host-correction';
+import { applyHostCorrection, sidesWereSwapped, swapSides, unswapHost } from '../../../src/domain/corrections/host-correction';
 import { schoolAddress } from '../../../src/catalog/schools/schools';
 import { gameAddress } from '../../../src/store/season/venue';
+import { GameSchema } from '../../../src/domain/snapshot/schema/game';
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';
@@ -64,6 +66,38 @@ describe('applyHostCorrection', () => {
     expect(applyHostCorrection(once, overrides)).toBe(once);
     expect(applyHostCorrection(listed, {})).toBe(listed);
     expect(applyHostCorrection(listed, { [FINAL]: { home: 'marin-catholic', source: 'x', url: null } })).toBe(listed);
+  });
+});
+
+describe('applyHostCorrection: a host for a game MaxPreps has at a neutral site', () => {
+  const ID = '00000000-0000-4000-8000-00000000a002';
+  const neutral: Game = { ...game({ home: 'tamalpais', away: 'redwood', hs: 1, as: 2, date: '2026-10-30', status: 'final', league: false }), contestId: ID, site: 'neutral' };
+  const at = (home: string) => ({ [ID]: { home, source: 'Played there', url: null } });
+
+  it('puts the game at the school listed first, sides unchanged, and keeps MaxPreps’ neutral site', () => {
+    const g = applyHostCorrection(neutral, at('tamalpais'));
+    expect([g.home.slug, g.away.slug, g.home.score, g.away.score, g.site]).toEqual(['tamalpais', 'redwood', 1, 2, 'home']);
+    expect(g.provenance.hostCorrection).toEqual({ maxprepsHome: 'tamalpais', maxprepsNeutral: true, source: 'Played there', url: null });
+    expect(gameAddress(neutral)).toBeNull();
+    expect(gameAddress(g)?.address).toEqual(schoolAddress('tamalpais'));
+  });
+
+  it('swaps the sides for the school listed second, and keeps MaxPreps’ neutral site', () => {
+    const g = applyHostCorrection(neutral, at('redwood'));
+    expect([g.home.slug, g.away.slug, g.home.score, g.away.score, g.site]).toEqual(['redwood', 'tamalpais', 2, 1, 'home']);
+    expect(g.provenance.hostCorrection).toEqual({ maxprepsHome: 'tamalpais', maxprepsNeutral: true, source: 'Played there', url: null });
+  });
+
+  it.each(['tamalpais', 'redwood'])('at %s: changes nothing a second time, and unswapHost gives MaxPreps’ version back', (home) => {
+    const once = applyHostCorrection(neutral, at(home));
+    expect(applyHostCorrection(once, at(home))).toBe(once);
+    expect(unswapHost(once)).toEqual(neutral);
+    expect(sidesWereSwapped(once)).toBe(home === 'redwood');
+  });
+
+  it('keeps MaxPreps’ neutral site through the stored file’s schema', () => {
+    const stored = JSON.parse(JSON.stringify(applyHostCorrection(neutral, at('redwood')))) as unknown;
+    expect(GameSchema.parse(stored).provenance.hostCorrection).toMatchObject({ maxprepsNeutral: true });
   });
 });
 

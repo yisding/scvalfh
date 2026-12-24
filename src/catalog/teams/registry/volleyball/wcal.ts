@@ -19,14 +19,10 @@
 import { teamSeeds, type Seed } from '../seed';
 
 export const WCAL_VOLLEYBALL_SEEDS: readonly Seed[] = teamSeeds('volleyball', 'wcal', [
-  { school: 'mitty', division: 'wcal', sblive: '400413-archbishop-mitty-monarchs' },
-  { school: 'riordan', division: 'wcal', sblive: '496907-archbishop-riordan-crusaders' },
-  {
-    school: 'sacred-heart-cathedral',
-    division: 'wcal',
-    sblive: '354479-sacred-heart-cathedral-preparatory-fightin-irish',
-  },
-  { school: 'saint-francis', division: 'wcal', sblive: '359171-saint-francis-lancers' },
-  { school: 'st-ignatius', division: 'wcal', sblive: '354485-st-ignatius-wildcats' },
-  { school: 'valley-christian', division: 'wcal', sblive: '354754-valley-christian-warriors' },
+  { school: 'mitty', division: 'wcal' },
+  { school: 'riordan', division: 'wcal' },
+  { school: 'sacred-heart-cathedral', division: 'wcal' },
+  { school: 'saint-francis', division: 'wcal' },
+  { school: 'st-ignatius', division: 'wcal' },
+  { school: 'valley-christian', division: 'wcal' },
 ]);

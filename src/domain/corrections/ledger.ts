@@ -28,8 +28,8 @@ export { EMPTY_LEDGER, LEDGER } from './sport-ledger';
 /** A fixture's day where its MaxPreps contest is dated otherwise, and the citation. */
 export interface DateCorrection { dateKey: string; source: string }
 /**
- * A fixture's host where its MaxPreps contest lists the other school, and the citation; with `neutral`, the game
- * was played at neither school and `home` is the side MaxPreps lists as host.
+ * A fixture's host where its MaxPreps contest lists the other school or a neutral site, and the citation; with
+ * `neutral`, the game was played at neither school and `home` is the side MaxPreps lists as host.
  */
 export interface HostCorrection extends FixtureCitation { home: TeamSlug; neutral?: true }
 /** The day and host of a fixture linked to a league fixture that the league's document dates or places otherwise. */
@@ -71,8 +71,8 @@ export interface LedgerView {
    */
   dates: DateCorrections;
   /**
-   * The host of a fixture whose MaxPreps contest lists the other school, or a neutral site where it lists either, by
-   * contest.
+   * The host of a fixture whose MaxPreps contest lists the other school or a neutral site, or a neutral site where it
+   * lists either school, by contest.
    * Pipeline: src/ingest/claims/resolve.ts resolveMaxprepsClaim (applyHostCorrection).
    * Default: ./host-correction.ts, for normalizeGames and a stored file.
    */

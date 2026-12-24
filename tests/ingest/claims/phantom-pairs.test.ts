@@ -1,5 +1,6 @@
 /**
- * src/ingest/claims/phantom-pairs.ts: one league game listed as two contests, and which of them is kept.
+ * src/ingest/claims/phantom-pairs.ts: one league game listed as two contests, and which of them is kept; and a pair's two
+ * matches at one tournament, which both are.
  */
 
 import { readFileSync, readdirSync } from 'node:fs';
@@ -8,7 +9,12 @@ import { describe, expect, it } from 'vitest';
 
 import { normalizeGames } from '../../../src/ingest/sources/maxpreps/games';
 import { applyExclusions, type Exclusions } from '../../../src/ingest/claims/exclusions';
+import { EMPTY_LEDGER } from '../../../src/domain/corrections/ledger';
+import { ledgerEditor } from '../../../src/ingest/claims/editor';
 import { dedupePhantomPairs } from '../../../src/ingest/claims/phantom-pairs';
+import { collectMaxprepsClaims, matchMaxpreps } from '../../../src/ingest/claims/sources/maxpreps-claims';
+import { ClaimStore } from '../../../src/ingest/claims/store';
+import type { FeedRead } from '../../../src/ingest/claims/types';
 import { ScheduleResponseSchema, type ScheduleRow } from '../../../src/ingest/sources/maxpreps/payload';
 import type { Game } from '../../../src/model/game';
 import { corpusDir } from '../../support/helpers';
@@ -138,5 +144,75 @@ describe('dedupePhantomPairs (DATA-SOURCES §5.4)', () => {
     const res = dedupePhantomPairs(input);
     expect(res.dropped).toEqual([]);
     expect(res.games).toEqual(input);
+  });
+});
+
+describe('two matches of one pair at one tournament', () => {
+  const template = corpusRows.find((r) => {
+    const g = corpus.games.find((x) => x.contestId === r.contest.contestId);
+    return g?.leagueDivision === 'mt-hamilton' && g.status === 'final';
+  })!;
+  const [FIRST, SECOND] = ['cccccccc-0000-4000-8000-000000000001', 'cccccccc-0000-4000-8000-000000000002'];
+
+  /** A tournament row of the template's two schools: its start and the score by period, `[one side's, the other's]`. */
+  function row(contestId: string, time: string, periods: [number[], number[]] | null, contestType = 2): ScheduleRow {
+    const r = structuredClone(template);
+    const at = `${r.contest.date.slice(0, 10)}T${time}:00`;
+    r.contest.contestId = contestId;
+    r.contest.date = at;
+    r.contest.location = 'Fall Classic';
+    r.contest.teams = r.contest.teams.map((t, i) => {
+      const side: Record<string, unknown> = { ...t, contestId, contestType, homeAwayType: 2, score: i === 0 ? 1 : 2, result: i === 0 ? 'L' : 'W' };
+      for (let n = 1; n <= 30; n++) side[`b${n}`] = periods?.[i][n - 1] ?? null;
+      return side as typeof t;
+    });
+    return r;
+  }
+  const MORNING: [number[], number[]] = [[20, 25, 8], [25, 22, 15]];
+  const LATER: [number[], number[]] = [[25, 17, 10], [18, 25, 15]];
+
+  const teamIds = template.contest.teams.map((t) => t.teamId!);
+  const feedsRead = (status: FeedRead['status']) => new Map(teamIds.map((teamId, i) => [`feed-${i}`, { teamId, status }]));
+  const editor = ledgerEditor(FETCHED_AT, EMPTY_LEDGER).view;
+  /** The contests a run publishes from `rows`, and those it drops as phantoms. */
+  function match(rows: ScheduleRow[], store = ClaimStore.fromFile(null), status: FeedRead['status'] = 'ok') {
+    const { claims: fresh, periodScores } = collectMaxprepsClaims(rows, FETCHED_AT);
+    const m = matchMaxpreps({ store, fresh, periodScores, editor, feeds: feedsRead(status), deletedThisRun: new Set(), tbaDropped: [], normDropped: [], lastRun: null });
+    return { kept: m.games.map((g) => g.contestId), dropped: m.dropped.map((d) => [d.contestId, d.reason]) };
+  }
+
+  it('keeps both, whose final scores are the same, by their starts and set scores', () => {
+    expect(match([row(FIRST, '08:00', MORNING), row(SECOND, '14:00', LATER)])).toEqual({ kept: [FIRST, SECOND], dropped: [] });
+  });
+
+  it.each([
+    ['the same set scores', row(SECOND, '14:00', MORNING)],
+    ['no set scores on one', row(SECOND, '14:00', null)],
+    ['one start', row(SECOND, '08:00', LATER)],
+    ['a league row beside the tournament one', row(SECOND, '14:00', LATER, 0)],
+  ])('keeps one of two rows with %s', (_what, second) => {
+    const { kept, dropped } = match([row(FIRST, '08:00', MORNING), second]);
+    expect(kept).toHaveLength(1);
+    expect(dropped).toEqual([[kept[0] === FIRST ? SECOND : FIRST, 'phantom-duplicate']]);
+  });
+
+  it('still drops a third row that repeats one of the two', () => {
+    const THIRD = 'cccccccc-0000-4000-8000-000000000003';
+    const { kept, dropped } = match([row(FIRST, '08:00', MORNING), row(SECOND, '14:00', LATER), row(THIRD, '09:00', MORNING)]);
+    expect(kept).toHaveLength(2);
+    expect(kept).toContain(SECOND);
+    expect(dropped).toHaveLength(1);
+  });
+
+  it('carries both when neither team’s feed is read', () => {
+    const store = ClaimStore.fromFile(null);
+    match([row(FIRST, '08:00', MORNING), row(SECOND, '14:00', LATER)], store);
+    expect(match([], store, 'failed')).toEqual({ kept: [FIRST, SECOND], dropped: [] });
+  });
+
+  it('is never the rule’s own guess: with no word on the two, it keeps one', () => {
+    const { games } = normalizeGames([row(FIRST, '08:00', MORNING), row(SECOND, '14:00', LATER)], { fetchedAt: FETCHED_AT });
+    expect(dedupePhantomPairs(games).games).toHaveLength(1);
+    expect(dedupePhantomPairs(games, { playedTwice: () => true }).games).toHaveLength(2);
   });
 });

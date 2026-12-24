@@ -34,7 +34,7 @@ const PSAL_VOLLEYBALL_PLAYOFFS = 'https://docs.google.com/document/d/1N5-_OuRBJo
 const CONSTITUTION = 'PSAL Constitution';
 const GUIDE = 'PSAL VB Playoffs Guide 2026';
 const note = (division: string, dates: string) =>
-  `The PSAL keeps its ${division} girls volleyball schedule in a Google Sheet, so this site does not copy it. A league match here is a match between two ${division} teams ${dates}, the dates of the schedule’s double round robin; the PSAL tournament that follows is not league play.`;
+  `The PSAL keeps its ${division} girls volleyball schedule in a Google Sheet, so this site does not copy it. A league match here is a match between two ${division} teams ${dates}, the dates of the schedule’s double round robin, or one of its matches the schools moved outside them; the PSAL tournament that follows is not league play.`;
 const ONE_MORE = (team: string) =>
   `MaxPreps’ table counts one match more than the PSAL’s schedule (${team} shows eleven league matches of ten), so its league records here can differ from ours. This table is computed from the PSAL’s own 2026 schedule.`;
 
@@ -112,7 +112,16 @@ export const PSAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
     // A match between two members of one division inside its league play counts; members also meet in tournaments,
     // which MaxPreps types 2 (tournament). The PSAL tournament opens on Mon Oct 26 ("No league games are allowed after
     // October 23", the league's 2026-27 calendar).
-    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2026-10-23', leagueGameOverrides: [],
+    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2026-10-23',
+    // Matches of the schedule played outside their division's days. MaxPreps types each a league match on both sides
+    // and has no other row of that leg; with them every Bay, Coastal and South team has its ten.
+    leagueGameOverrides: [
+      'd44930fd-769f-47ff-b614-a4f2ef05040c', // Bay: Design Tech at Thomas More, on the schedule Oct 1, played Oct 23
+      'a593c52c-a923-4746-9bdb-7ff79d8b60a9', // Coastal: KIPP San Jose at Kehillah, on the schedule Sep 15, played Sep 14
+      '9706520d-bda3-4a65-85f4-f4d1da3e7e9d', // South: ACE Charter at Cristo Rey San Jose, on the schedule Sep 22, played Sep 21
+      'df4f3c9f-9ab4-44ab-9b7d-84820ee13ced', // South: Latino College Prep at North Valley Baptist, on the schedule Oct 20, played Sep 10
+      '1a6ac890-69d5-4907-8b30-fde6d970c7c0', // South: Summit Tahoma at Latino College Prep, on the schedule Oct 6, played Sep 15
+    ],
     matcher: 'two-phase',
     // §406: head-to-head, then a play-in game if time permits, the second-round record, head-to-head against the
     // next-highest finisher, the second-round winner and a drawing. Only the first is computed.
