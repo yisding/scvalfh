@@ -94,7 +94,7 @@ export const CLUB_RESULTS_PATH = '/club-results';
  * each past-results edition its old page and its divisions' ('/club-results/cal-cup-2026', '/club-results/cal-cup-2026/
  * u14-girls') to the edition's address under /tournaments. One pair per edition: an edition's series is not its id's
  * text ('national-hockey-festival-2025' is /tournaments/festival/2025), so no one pattern serves them all.
- * lib/redirects.ts passes the files' ids and series, read in Node at config time
+ * scripts/print-redirects.ts passes the files' ids and series, read in Node at config time
  * (lib/past-results/past-results.ts readPastEditionKeys).
  */
 export function clubResultsRedirects(enabled: boolean, editions: ReadonlyArray<{ id: string; series: string }>): TournamentRedirect[] {
@@ -111,7 +111,7 @@ export function clubResultsRedirects(enabled: boolean, editions: ReadonlyArray<{
   ];
 }
 
-/** Every tournament redirect, in the order lib/redirects.ts must list them. */
+/** Every tournament redirect, in the order scripts/print-redirects.ts must list them. */
 export function tournamentRedirects(
   enabled: boolean,
   clubRenames: readonly ClubSlugRename[] = [],

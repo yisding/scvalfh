@@ -3,7 +3,6 @@ import { promisify } from 'node:util';
 
 import type { NextConfig } from 'next';
 
-import type { Redirect } from './lib/redirects';
 import { SPORT_HOME } from './lib/sports/current';
 
 /**
@@ -128,14 +127,14 @@ const nextConfig: NextConfig = {
    * the four icon routes, all built from the same snapshot and all wanting the same freshness.
    */
   /**
-   * The list is lib/redirects.ts, printed by a process of its own (scripts/print-redirects.ts) that ends with it. Making
+   * The list is scripts/print-redirects.ts', run in a process of its own that ends with it. Making
    * the list reads the games, the teams and the archive, and every process of a build loads this file: imported here,
    * that data stayed in the main process and in each page worker for the whole build.
    */
   async redirects() {
     const print = ['--import', 'tsx', 'scripts/print-redirects.ts'];
     const { stdout } = await promisify(execFile)(process.execPath, print, { maxBuffer: 16 * 1024 * 1024 });
-    return JSON.parse(stdout) as Redirect[];
+    return JSON.parse(stdout) as Awaited<ReturnType<NonNullable<NextConfig['redirects']>>>;
   },
 
   async headers() {
