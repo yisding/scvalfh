@@ -173,7 +173,7 @@ jobs:
 
       # Every event's file through the validating loader (it loads them all) and the clubs maps against them; not the whole suite.
       - name: Test
-        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/winterescape-file.test.ts
+        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/ingest/sources/tourneymachine/feed-version.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/winterescape-file.test.ts
 
       # Non-blocking: what the pages' copy says of the event (five games a team in the Open division, the 7v7 placement
       # games, the names they print) still holds for the file just fetched (tests/site/features/tournaments/winterescape-pages.test.ts, the
