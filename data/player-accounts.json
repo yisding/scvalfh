@@ -1947,6 +1947,27 @@
       ]
     },
     {
+      "playerId": "p02de3d772f",
+      "name": "Drea Chung",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29666767",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her Hudl profile names no club; its class of 2028 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2028. On Sand City Volleyball Club's league roster (2025-26 SAND 16-Gold). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p02df85e843",
       "name": "Leena Mehta",
       "accounts": [
@@ -5244,6 +5265,27 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        }
+      ]
+    },
+    {
+      "playerId": "p07729c177c",
+      "name": "Skyla Heng",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27615797",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her Hudl profile names no club; its class of 2028 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2028. On Morgan Hill Volleyball Club's league roster (2026-27 MORGAN HILL 18 ELITE). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -13937,7 +13979,8 @@
             }
           ],
           "classOf": 2028,
-          "note": "On Los Altos High School's own volleyball team on Hudl (Los Altos High School - Girls JV Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+          "note": "On Los Altos High School's own volleyball team on Hudl (Los Altos High School - Girls JV Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter.",
+          "primary": true
         },
         {
           "platform": "maxpreps",
@@ -13950,6 +13993,21 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25353135",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her Hudl profile names her club (16 Red; Encore 15 White; Encore Volleyball); class of 2028. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 16 Red). Found by the 2026-12-14 follow-up (Hudl athlete search, keeping a name with a middle name or one letter off) and read twice, 2026-12-14."
         }
       ]
     },
@@ -14947,27 +15005,6 @@
           ],
           "classOf": 2027,
           "note": "On Woodside High School's own girls soccer team on Hudl (WHS Girls Varsity Soccer, 2024 - Present); class of 2027 agrees with the roster. The page names the player Jill Scott, another form of the row's name. Found by the 2026-12-22 Hudl team-roster sweep and read twice."
-        }
-      ]
-    },
-    {
-      "playerId": "p14bd1b6a36",
-      "name": "Ana Sofia Garcia-Cruz",
-      "accounts": [
-        {
-          "platform": "prepdig",
-          "url": "https://prepdig.com/player/ana-sofia-garcia-cruz/",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2028,
-          "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names her club (SF TREMORS 15 WOLVERINES); class of 2028. On SF Tremors' league roster (2025-26 SF TREMORS 16 WOLVERINES). Found by a web search in the 2026-12-14 round of the top 25 teams of each age group and read twice, 2026-12-14."
         }
       ]
     },
@@ -26698,6 +26735,36 @@
           ],
           "classOf": 2027,
           "note": "On Archbishop Riordan High School's own volleyball team on Hudl (Archbishop Riordan High School - Girls' Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/alliel_schaumkel",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Her SportsRecruits volleyball profile names no club; its class of 2027 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2027. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 18 Gold). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "prepdig",
+          "url": "https://prepdig.com/player/alliel-schaumkel/",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names no club; its class of 2027 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2027. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 18 Gold). Found by the 2026-12-14 club round (a Prep Dig address probe by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -29723,42 +29790,6 @@
           ],
           "classOf": 2028,
           "note": "On Sacred Heart Prep's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Sacred Heart Prep  Boys Varsity Basketball (2026 - Present); Sacred Heart Prep  Sacred Heart JV Boys Basketball (2025 - Present); Sacred Heart Prep  Boys Freshman Basketball (2024 - Present). Name on the page: Benjamin Yick. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
-        }
-      ]
-    },
-    {
-      "playerId": "p283232405a",
-      "name": "Lyndon Farwell",
-      "accounts": [
-        {
-          "platform": "prepdig",
-          "url": "https://prepdig.com/player/lyndon-farwell/",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names her club (Vision Volleyball Club); class of 2029. On Vision Volleyball Club's league roster (2025-26 Vision 15 Blue). Found by the 2026-12-14 club round (a Prep Dig address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/21119272",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her Hudl profile names her club (15 Blue 25-26; 16Blue; Vision 13 Blue; Vision 14 Blue; Vision Volleyball Club); class of 2029. On Vision Volleyball Club's league roster (2025-26 Vision 15 Blue). Found by the 2026-12-14 follow-up (Hudl athlete search, keeping a name with a middle name or one letter off) and read twice, 2026-12-14."
         }
       ]
     },
@@ -78674,27 +78705,6 @@
       ]
     },
     {
-      "playerId": "p6d699dc833",
-      "name": "Lily Phung",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29250086",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her Hudl profile names her club (Stingray 15 Black; Stingray Volleyball Club); class of 2029. On Stingray Volleyball Club's league roster (2025-26 Stingray 15 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p6d789e3bc1",
       "name": "Katherine Rosen",
       "accounts": [
@@ -79608,42 +79618,6 @@
           ],
           "classOf": 2026,
           "note": "Her Hudl profile names her club (NorCal 16-2 Blue; NorCal Volleyball Club); class of 2026. On NorCal Volleyball Club's league roster (2025-26 NorCal 18-2 Blue). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "p6eac1d2fc0",
-      "name": "Alliel Schaumkel",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/alliel_schaumkel",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2027,
-          "note": "Her SportsRecruits volleyball profile names no club; its class of 2027 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2027. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 18 Gold). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "prepdig",
-          "url": "https://prepdig.com/player/alliel-schaumkel/",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2027,
-          "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names no club; its class of 2027 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2027. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 18 Gold). Found by the 2026-12-14 club round (a Prep Dig address probe by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -94376,27 +94350,6 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
-        }
-      ]
-    },
-    {
-      "playerId": "p841c75516c",
-      "name": "Skyla Heng",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/27615797",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2028,
-          "note": "Her Hudl profile names no club; its class of 2028 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2028. On Morgan Hill Volleyball Club's league roster (2026-27 MORGAN HILL 18 ELITE). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -120765,6 +120718,36 @@
           ],
           "classOf": 2029,
           "note": null
+        },
+        {
+          "platform": "prepdig",
+          "url": "https://prepdig.com/player/lyndon-farwell/",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names her club (Vision Volleyball Club); class of 2029. On Vision Volleyball Club's league roster (2025-26 Vision 15 Blue). Found by the 2026-12-14 club round (a Prep Dig address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21119272",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her Hudl profile names her club (15 Blue 25-26; 16Blue; Vision 13 Blue; Vision 14 Blue; Vision Volleyball Club); class of 2029. On Vision Volleyball Club's league roster (2025-26 Vision 15 Blue). Found by the 2026-12-14 follow-up (Hudl athlete search, keeping a name with a middle name or one letter off) and read twice, 2026-12-14."
         }
       ]
     },
@@ -127937,42 +127920,6 @@
       ]
     },
     {
-      "playerId": "pb368e3c159",
-      "name": "Mileena Lapuz",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/mileena_lapuz3",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2027,
-          "note": "Her SportsRecruits volleyball profile names her club (17-1 Rachael; SF Elite Volleyball Club); class of 2027. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 17 Rachael). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/26693203",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": null,
-          "note": "Her Hudl profile names her club (17 Rachael; SF Elite Volleyball Club); no class year. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 17 Rachael). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "pb36aedc4ae",
       "name": "Ella Posard",
       "accounts": [
@@ -130336,27 +130283,6 @@
           ],
           "classOf": 2029,
           "note": "Prep Hoops player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Archbishop Riordan (its school link leads to the team page titled \"Archbishop Riordan High School Basketball | San Francisco, CA | Prep Hoops\"); class of 2029 agrees with the roster. The page writes 'Judah Van Ewijk', the row's 'Van Ewjik' with two letters in the other order (no other Riordan row is near it). Found by the 2026-12-13 Prep Hoops round (each school's team page and each row's name) and read twice, 2026-12-13."
-        }
-      ]
-    },
-    {
-      "playerId": "pb826ba4349",
-      "name": "Jiayin Zhu",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/25374081",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (25-26 Panda 14-1; 26/27 Panda 15-1; Panda Volleyball; Vision 13 White; Vision Volleyball Club); class of 2030. On Panda Volleyball Club's league roster (2025-26 Panda 14-1). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -135612,27 +135538,6 @@
       ]
     },
     {
-      "playerId": "pbf9ec68717",
-      "name": "Gabrielle Castaillac",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/18985715",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": null,
-          "note": "Her Hudl profile names her club (Encore 13 Navy; Encore 14 Red; Encore Volleyball); no class year. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 16 Red). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "pbfa0444fca",
       "name": "Diana Neumann",
       "accounts": [
@@ -137324,6 +137229,21 @@
           ],
           "classOf": 2028,
           "note": "NCSA volleyball profile naming Abraham Lincoln High School; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (headless browser, school lists and name lookups) and read twice."
+        },
+        {
+          "platform": "prepdig",
+          "url": "https://prepdig.com/player/ana-sofia-garcia-cruz/",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names her club (SF TREMORS 15 WOLVERINES); class of 2028. On SF Tremors' league roster (2025-26 SF TREMORS 16 WOLVERINES). Found by a web search in the 2026-12-14 round of the top 25 teams of each age group and read twice, 2026-12-14."
         }
       ]
     },
@@ -140910,27 +140830,6 @@
           ],
           "classOf": 2027,
           "note": "On Notre Dame High School's own volleyball team on Hudl (Notre Dame High School - Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
-        }
-      ]
-    },
-    {
-      "playerId": "pc67fc2d839",
-      "name": "Andrea Chung",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29666767",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2028,
-          "note": "Her Hudl profile names no club; its class of 2028 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2028. On Sand City Volleyball Club's league roster (2025-26 SAND 16-Gold). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -154697,27 +154596,6 @@
       ]
     },
     {
-      "playerId": "pdb36492caf",
-      "name": "Elyse Cabalu",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/25353135",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2028,
-          "note": "Her Hudl profile names her club (16 Red; Encore 15 White; Encore Volleyball); class of 2028. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 16 Red). Found by the 2026-12-14 follow-up (Hudl athlete search, keeping a name with a middle name or one letter off) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "pdb3c0a2fc5",
       "name": "Madison Hinchman",
       "accounts": [
@@ -160770,7 +160648,8 @@
             }
           ],
           "classOf": 2027,
-          "note": "On Sacred Heart Cathedral High School's own volleyball team on Hudl (Sacred Heart Cathedral High School - Girls Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+          "note": "On Sacred Heart Cathedral High School's own volleyball team on Hudl (Sacred Heart Cathedral High School - Girls Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly.",
+          "primary": true
         },
         {
           "platform": "maxpreps",
@@ -160783,6 +160662,36 @@
           ],
           "classOf": 2027,
           "note": null
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/mileena_lapuz3",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Her SportsRecruits volleyball profile names her club (17-1 Rachael; SF Elite Volleyball Club); class of 2027. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 17 Rachael). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26693203",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her Hudl profile names her club (17 Rachael; SF Elite Volleyball Club); no class year. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 17 Rachael). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -164390,7 +164299,8 @@
             }
           ],
           "classOf": 2028,
-          "note": "On Sacred Heart Prep 's own volleyball team on Hudl (Sacred Heart Prep - Girls Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+          "note": "On Sacred Heart Prep 's own volleyball team on Hudl (Sacred Heart Prep - Girls Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly.",
+          "primary": true
         },
         {
           "platform": "maxpreps",
@@ -164403,6 +164313,21 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/18985715",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her Hudl profile names her club (Encore 13 Navy; Encore 14 Red; Encore Volleyball); no class year. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 16 Red). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -173848,6 +173773,27 @@
       ]
     },
     {
+      "playerId": "pf6faf1ede0",
+      "name": "Lillian Phung",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29250086",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her Hudl profile names her club (Stingray 15 Black; Stingray Volleyball Club); class of 2029. On Stingray Volleyball Club's league roster (2025-26 Stingray 15 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "pf6fcaaef0e",
       "name": "Phoebe Oseguera",
       "accounts": [
@@ -174506,6 +174452,27 @@
           ],
           "classOf": 2028,
           "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf ECNL G2009/10); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Lynn Byun”; Midfielder, class of 2028; club: Bay Area Surf; high school: N/A; region: Northern California & Hawaii; college: Arizona State. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        }
+      ]
+    },
+    {
+      "playerId": "pf7e3fb197c",
+      "name": "Jessica Zhu",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25374081",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (25-26 Panda 14-1; 26/27 Panda 15-1; Panda Volleyball; Vision 13 White; Vision Volleyball Club); class of 2030. On Panda Volleyball Club's league roster (2025-26 Panda 14-1). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },

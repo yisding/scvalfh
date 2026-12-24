@@ -33,7 +33,8 @@
     "Round of 2026-12-18, the six other-form matches (owner's decision, by name): the round of 2026-12-16 had read all six as other players. Washington's Yingting Yu is the 'Daisy Yu' of Slainte 15-WHITE (2025-26): the owner cited her MaxPreps career page, and Washington's MaxPreps roster names her 'Yingting \"Daisy\" Yu'; a new tie, medium, current for 2025-26, rosterName 'Daisy Yu' (the live roster re-read the same day still lists her). The other five are ruled out in notSame: Bella Liang (Mills JV; Red Rock's 'Isabella Liang' is Saint Francis' class of 2028), Emely Mendoza (SF Christian; Diablo 16-1 Black's 'Emily Mendoza'), Isla Chung (Summit Shasta; Academy North 16 HP-1's 'Isla Chang'), Naomi Nielson (Mid-Peninsula; ITVC 16 Margaret's 'Naomi Wilson') and Ashley Luna (Cristo Rey San Jose JV; Academy West 14 HP-3's 'Ashley Lung'). pnpm compare-club-rosters:volleyball then lists no other-form match clubs.json does not cite; the four exact-name matches on Main Beach 15 Elite Gino wait for its roster to list players again.",
     "Round of 2026-12-22 (README, the 2026-12-22 round): three new ties for two players and three changed. New: Sydney Elliott (Harbor) at Sand City (high, status unknown: the player's NCSA page dates it 2027); Holly Hamman (Harbor) at Sand Santa Cruz and, earlier, Main Beach (medium, from the league rosters, which spell the name Hamann). Changed: Cecile Novembre (Harbor) at Vision is high and dated 2026-12-18 (the Santa Cruz Sentinel names the school and the club); Evie Malone (Willow Glen) at Fusion is medium, since MaxPreps changed the roster grade and the page's class is now one year off; Chloe Schantz's (Santa Cruz) class at Main Beach now agrees. Not tied: Main Beach 15 Elite's live roster was empty that day.",
     "2026-12-24, a check of every club person against the school rosters: 23 club people are players of this season's school lists, most on the JV lists the schools' own sites gave after the round of 2026-12-14. The name and the school are the same and the class year agrees or is not given; one (X Team) rests on the name and class alone. Their league-roster rows are ties of the school players now (24, 2 high and 22 medium), and their records in club-people.json are gone. Four more such pairs are left as club people, since the school player has no volleyball row this season and a tie would show nowhere: Homestead (class of 2026), Valley Christian and Los Gatos (field hockey) and Terra Nova (soccer). The same day 13 ties of 2025-26 were set to past, because a tie of the same player to another club is current for 2026-27 (the rule of 2026-11-28).",
-    "Second round of 2026-12-24 (docs/research/club-rosters.md, the 2026-12-24 round): the 2026-27 season on the clubs' own pages, the players' Hudl, SportsRecruits and Passport pages and TM2Sign, each read that day. 46 new ties (23 high, 23 medium), 39 ties moved to the player's 2026-27 team, and 36 ties of 2025-26 set to past, because a tie of the same player to another club is current for 2026-27 (the rule of 2026-11-28). Eleven of the new ties are of players a club person was a second record of (St. Ignatius, San Mateo and Riordan); those records are gone. pbeebd39a49 (St. Ignatius) is not the Red Rock player of a like name (notSame) and is on SF Elite's list. Not tied, since the page gives no class year and no school: p7b5a0ab3a5 at Academy, pc4e2c94801 at SF Elite and p3e458726fc at Academy. p8fca92c337 at Academy waits for the owner: the page shows the name, the club and the team alone."
+    "Second round of 2026-12-24 (docs/research/club-rosters.md, the 2026-12-24 round): the 2026-27 season on the clubs' own pages, the players' Hudl, SportsRecruits and Passport pages and TM2Sign, each read that day. 46 new ties (23 high, 23 medium), 39 ties moved to the player's 2026-27 team, and 36 ties of 2025-26 set to past, because a tie of the same player to another club is current for 2026-27 (the rule of 2026-11-28). Eleven of the new ties are of players a club person was a second record of (St. Ignatius, San Mateo and Riordan); those records are gone. pbeebd39a49 (St. Ignatius) is not the Red Rock player of a like name (notSame) and is on SF Elite's list. Not tied, since the page gives no class year and no school: p7b5a0ab3a5 at Academy, pc4e2c94801 at SF Elite and p3e458726fc at Academy. p8fca92c337 at Academy waits for the owner: the page shows the name, the club and the team alone.",
+    "2026-12-24, club people who are players of the school lists under another form of the name: 24 more joined, beside the 23 above. 17 of the school players had a tie to the club already, which now cites the league-roster row as well; seven have a new tie, medium (Leland, Monterey, Los Altos, Riordan, Sacred Heart Cathedral, Santa Teresa and Silver Creek JV). Each pair rests on a recruiting page or a school list that gives both names or the team's own number, or on a club row the tie already cited; the pairs the name rules read as two names are in ONE_PLAYER_NAMES (src/ingest/player-registry/name-forms.ts). Two of the rows (Branham, Sobrato) were left out by the earlier rounds as common names: the player's Hudl page has the row's team and number. Not joined, for the owner: p7882c19c62 (Lowell) and p63bdbadd34, whose class, positions and number agree but whose first names no source equates; p06ab7f4f1e and p48958f9b1d, and p8c1b8891bd and p1c2d16d848 (Soledad), class of 2029 on an 18s team, which its age group does not admit."
   ],
   "clubs": [
     {
@@ -6818,9 +6819,9 @@
       "playerId": "pa9033745cd",
       "name": "Lulu Farwell",
       "club": "vision-volleyball-club",
-      "clubTeam": "Vision 15u",
+      "clubTeam": "16Blue",
       "status": "current",
-      "asOf": "2026-10-25",
+      "asOf": "2026-27",
       "confidence": "high",
       "sources": [
         {
@@ -6830,9 +6831,26 @@
           "statedSchool": "Los Gatos (CA)",
           "statedClassYear": 2029,
           "sourceDate": "2026-10-25"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248396/roster",
+          "kind": "league-roster",
+          "quote": "Vision 15 Blue (15s) | Farwell, Lyndon",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Lyndon Farwell"
+        },
+        {
+          "url": "https://www.hudl.com/profile/21119272",
+          "kind": "hudl",
+          "quote": "16Blue / Vision Volleyball Club / Volleyball / 2026 - Present",
+          "statedSchool": "Los Gatos High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
         }
       ],
-      "basis": "The club-teams block (careerClubTeamsData) of her own MaxPreps career page, the page her Los Gatos (CA) roster row links, lists this club; the quote is the entry's fields as embedded in the page (read 2026-11-13, and again on the /bio/ page the same day, agreeing). Status current: the entry is marked year joined 2026 or later, or was last modified in 2026."
+      "basis": "The club-teams block (careerClubTeamsData) of her own MaxPreps career page, the page her Los Gatos (CA) roster row links, lists this club; the quote is the entry's fields as embedded in the page (read 2026-11-13, and again on the /bio/ page the same day, agreeing). Status current: the entry is marked year joined 2026 or later, or was last modified in 2026. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Lyndon Farwell' on Vision 15 Blue: the Hudl profile is headed with both first names, names Los Gatos High School and the class of 2029, and has her as #11 on 15 Blue 25-26, the row's number, and on 16Blue since. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one. The tie reads her 2026-27 team, which the Hudl profile lists as \"2026 - Present\"."
     },
     {
       "playerId": "pb651401f2d",
@@ -7844,9 +7862,9 @@
       "playerId": "p9db0d27574",
       "name": "Dani Friend",
       "club": "academy-volleyball",
-      "clubTeam": "16 National North",
-      "status": "unknown",
-      "asOf": "2025",
+      "clubTeam": "Academy North 16 National",
+      "status": "current",
+      "asOf": "2025-26",
       "confidence": "high",
       "sources": [
         {
@@ -7864,9 +7882,18 @@
           "statedSchool": "Palo Alto",
           "statedClassYear": 2028,
           "sourceDate": "2024-08-06"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/249702/roster",
+          "kind": "league-roster",
+          "quote": "Academy North 16 National (16s) | Friend, Jordana",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Jordana Friend"
         }
       ],
-      "basis": "Her Hudl profile is on Palo Alto High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). 4 entries for this club on the page; the latest is quoted. Prep Dig player page reached by address probe (first-last). It names the player, the sport (club volleyball) and the club, and its school link https://prepdig.com/team/ca/palo-alto/ resolves to Prep Dig's team page titled \"Palo Alto High School Volleyball | Palo Alto, CA | Prep Dig\", i.e. the roster school in Palo Alto; the stated class 2028 equals the roster's classOf. The page text says the profile was created on 2024-08-06 (HTML datePublished 2024-08-06T19:08:10+00:00, dateModified 2024-12-21T06:43:00+00:00); it gives no club season, so status follows the creation date only."
+      "basis": "Her Hudl profile is on Palo Alto High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). 4 entries for this club on the page; the latest is quoted. Prep Dig player page reached by address probe (first-last). It names the player, the sport (club volleyball) and the club, and its school link https://prepdig.com/team/ca/palo-alto/ resolves to Prep Dig's team page titled \"Palo Alto High School Volleyball | Palo Alto, CA | Prep Dig\", i.e. the roster school in Palo Alto; the stated class 2028 equals the roster's classOf. The page text says the profile was created on 2024-08-06 (HTML datePublished 2024-08-06T19:08:10+00:00, dateModified 2024-12-21T06:43:00+00:00); it gives no club season, so status follows the creation date only. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Jordana Friend' on Academy North 16 National: her Hudl profile has her as #22 on 16 National North in 2025, the row's team and number. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie); the team shown is the roster's."
     },
     {
       "playerId": "p4047027473",
@@ -9440,9 +9467,18 @@
           "statedSchool": "Mountain View High School",
           "statedClassYear": 2028,
           "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248399/roster",
+          "kind": "league-roster",
+          "quote": "Vision 16 Blue (16s) | Lai, Alessandra",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Alessandra Lai"
         }
       ],
-      "basis": "The club's roster page lists her name on 16 BLUE with no school; her Hudl profile (the page lists Mountain View High School's own volleyball team, so it names the school and the sport, class of 2028) lists the club team '16 Blue 25-26' of 'Vision Volleyball Club' for 2025 (the quote is the page's description line, preceded by its school team entry where the description names the club instead, then the club team entry's name, organization, sport and years joined with ' / '). Together the pages name the player, the club and her high school. The roster is the club's '2026 Team Rosters' page, i.e. the 2025-26 club season; its 2026-27 rosters are not posted. Nothing read suggests she has left, so status is current as of 2025-26. Her Hudl profile is on Mountain View High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). One entry for this club on the page."
+      "basis": "The club's roster page lists her name on 16 BLUE with no school; her Hudl profile (the page lists Mountain View High School's own volleyball team, so it names the school and the sport, class of 2028) lists the club team '16 Blue 25-26' of 'Vision Volleyball Club' for 2025 (the quote is the page's description line, preceded by its school team entry where the description names the club instead, then the club team entry's name, organization, sport and years joined with ' / '). Together the pages name the player, the club and her high school. The roster is the club's '2026 Team Rosters' page, i.e. the 2025-26 club season; its 2026-27 rosters are not posted. Nothing read suggests she has left, so status is current as of 2025-26. Her Hudl profile is on Mountain View High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). One entry for this club on the page. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Alessandra Lai' on Vision 16 Blue: the club's own 2026 list has \"13 Allie Lai\" on 16 BLUE and her Hudl profile #13 on 16 Blue 25-26, the row's team and number. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one."
     },
     {
       "playerId": "pf5dd9b6455",
@@ -10828,9 +10864,9 @@
       "playerId": "p9d896accee",
       "name": "Sophia Liu",
       "club": "mountain-view-volleyball-club",
-      "clubTeam": "Girls 17 White",
-      "status": "unknown",
-      "asOf": "2025",
+      "clubTeam": "MVVC G 17 White",
+      "status": "current",
+      "asOf": "2025-26",
       "confidence": "high",
       "sources": [
         {
@@ -10840,9 +10876,17 @@
           "statedSchool": "Branham High School",
           "statedClassYear": 2027,
           "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246377/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 17 White (17s) | Liu, Sophia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
         }
       ],
-      "basis": "Her Hudl profile is on Branham High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). One entry for this club on the page."
+      "basis": "Her Hudl profile is on Branham High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). One entry for this club on the page. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists her on MVVC G 17 White: her Hudl profile has her as #13 on the club's Girls 17 White in 2025, the row's team and number, which tells her from another player of a common name. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie); the team shown is the roster's."
     },
     {
       "playerId": "p9d896accee",
@@ -11581,9 +11625,9 @@
       "playerId": "p47b9eb4e20",
       "name": "Lauren Parubrub",
       "club": "mountain-view-volleyball-club",
-      "clubTeam": "Girls 16 Black",
-      "status": "unknown",
-      "asOf": "2025",
+      "clubTeam": "MVVC G 16 Black",
+      "status": "current",
+      "asOf": "2025-26",
       "confidence": "high",
       "sources": [
         {
@@ -11593,9 +11637,18 @@
           "statedSchool": "Pioneer High School",
           "statedClassYear": 2029,
           "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246372/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 16 Black (16s) | Thompson-Parubrub, Lauren",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Lauren Thompson-Parubrub"
         }
       ],
-      "basis": "Her Hudl profile is on Pioneer High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). 2 entries for this club on the page; the latest is quoted."
+      "basis": "Her Hudl profile is on Pioneer High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). 2 entries for this club on the page; the latest is quoted. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Lauren Thompson-Parubrub' on MVVC G 16 Black: her Hudl profile has her as #3 on the club's Girls 16 Black in 2025, the row's team and number; the club gives her surname whole. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie); the team shown is the roster's."
     },
     {
       "playerId": "p0c71a069b3",
@@ -12548,9 +12601,17 @@
           "statedSchool": "Ann Sobrato High School",
           "statedClassYear": 2030,
           "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248398/roster",
+          "kind": "league-roster",
+          "quote": "Vision 15 White (15s) | Gonzalez, Emily",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
         }
       ],
-      "basis": "The club's roster page lists her name on 15 WHITE with no school; her Hudl profile (the page lists Ann Sobrato High School's own volleyball team, so it names the school and the sport, class of 2030) lists the club team '15 White 25-26' of 'Vision Volleyball Club' for 2025 (the quote is the page's description line, preceded by its school team entry where the description names the club instead, then the club team entry's name, organization, sport and years joined with ' / '). Together the pages name the player, the club and her high school. The roster is the club's '2026 Team Rosters' page, i.e. the 2025-26 club season; its 2026-27 rosters are not posted. Nothing read suggests she has left, so status is current as of 2025-26. Her Hudl profile is on Ann Sobrato High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). 2 entries for this club on the page; the latest is quoted."
+      "basis": "The club's roster page lists her name on 15 WHITE with no school; her Hudl profile (the page lists Ann Sobrato High School's own volleyball team, so it names the school and the sport, class of 2030) lists the club team '15 White 25-26' of 'Vision Volleyball Club' for 2025 (the quote is the page's description line, preceded by its school team entry where the description names the club instead, then the club team entry's name, organization, sport and years joined with ' / '). Together the pages name the player, the club and her high school. The roster is the club's '2026 Team Rosters' page, i.e. the 2025-26 club season; its 2026-27 rosters are not posted. Nothing read suggests she has left, so status is current as of 2025-26. Her Hudl profile is on Ann Sobrato High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). 2 entries for this club on the page; the latest is quoted. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists her on Vision 15 White: the club's own 2026 list has \"6 Emily Gonzalez\" on 15 WHITE and her Hudl profile #6 on 15 White 25-26, the row's team and number, which tells her from another player of a common name (a 9th grader now, she played up a class). Until that day the row was a second person here; she is one now, and the record's id is a former id of this one."
     },
     {
       "playerId": "p85bf61d101",
@@ -15487,9 +15548,18 @@
           "statedSchool": "Sacred Heart Prep ",
           "statedClassYear": 2028,
           "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/249038/roster",
+          "kind": "league-roster",
+          "quote": "ENCORE 16 Red (16s) | Castaillac, Gabrielle",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Gabrielle Castaillac"
         }
       ],
-      "basis": "Her Hudl profile (on her school's own volleyball team) lists the club in its team list; the club-teams block of her own MaxPreps career page (the page her roster row links) lists the club. Found in the 2026-11-14 round and read twice; current as of 2026-08-31."
+      "basis": "Her Hudl profile (on her school's own volleyball team) lists the club in its team list; the club-teams block of her own MaxPreps career page (the page her roster row links) lists the club. Found in the 2026-11-14 round and read twice; current as of 2026-08-31. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Gabrielle Castaillac' on ENCORE 16 Red: her Hudl profile has her as #6 on 16 Red in 2025, the row's team and number. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one."
     },
     {
       "playerId": "pa0b21542ba",
@@ -17222,8 +17292,8 @@
       "name": "Jasi Lemoge",
       "club": "norstar-volleyball",
       "clubTeam": "NorStar 16-1",
-      "status": "unknown",
-      "asOf": null,
+      "status": "past",
+      "asOf": "2025-26",
       "confidence": "high",
       "sources": [
         {
@@ -17233,9 +17303,26 @@
           "statedSchool": "Saint Francis",
           "statedClassYear": 2028,
           "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247790/roster",
+          "kind": "league-roster",
+          "quote": "NorStar 16-1 (16s) | Lemoge, Jaslynn",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Jaslynn Lemoge"
+        },
+        {
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/mountain-view/saint-francis-high-school/jaslynn-lemoge",
+          "kind": "ncsa",
+          "quote": "Jaslynn Lemoge '28 ... Saint Francis High School (Mountain View) ... Mountain View, CA ... 2025 NorStar Volleyball Club (15-1)",
+          "statedSchool": "Saint Francis High School (Mountain View)",
+          "statedClassYear": 2028,
+          "sourceDate": null
         }
       ],
-      "basis": "Prep Dig or PrepVolleyball names her school and her club. Found in the 2026-11-14 round and read twice; no source gives a 2026 club season, so the status is unknown."
+      "basis": "Prep Dig or PrepVolleyball names her school and her club. Found in the 2026-11-14 round and read twice; no source gives a 2026 club season, so the status is unknown. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Jaslynn Lemoge' on NorStar 16-1: her NCSA page under that name gives Saint Francis High School (Mountain View), the class of 2028 and this club. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one. It reads past, 2025-26, because the 2026-27 tie to Club 415 is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "pf57c8e0f76",
@@ -29188,9 +29275,9 @@
       "playerId": "p8247aacacd",
       "name": "Emie Aiken",
       "club": "mountain-view-volleyball-club",
-      "clubTeam": "Girls 16 White",
-      "status": "unknown",
-      "asOf": "2025",
+      "clubTeam": "MVVC G 16 White",
+      "status": "current",
+      "asOf": "2025-26",
       "confidence": "high",
       "sources": [
         {
@@ -29200,9 +29287,26 @@
           "statedSchool": "Woodside High School",
           "statedClassYear": 2028,
           "sourceDate": "2025"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246374/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 16 White (16s) | Aiken, Emerson",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Emerson Aiken"
+        },
+        {
+          "url": "https://www.maxpreps.com/ca/woodside/woodside-wildcats/athletes/emerson-aiken/?careerid=du5sgnm6tfkj3",
+          "kind": "maxpreps-career",
+          "quote": "Woodside volleyball roster, 2025-26 varsity (So.): Emerson Aiken",
+          "statedSchool": "Woodside",
+          "statedClassYear": 2028,
+          "sourceDate": null
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Emerson Aiken' on MVVC G 16 White: her Hudl profile has her as #3 on the club's Girls 16 White in 2025, the row's number, and MaxPreps' 2025-26 Woodside roster has the row's first name and her grade. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie); the team shown is the roster's."
     },
     {
       "playerId": "p8247aacacd",
@@ -29228,9 +29332,9 @@
       "playerId": "p841ab7796f",
       "name": "Mady Reed",
       "club": "main-beach-volleyball-club",
-      "clubTeam": "Main Beach 16 Elite",
-      "status": "unknown",
-      "asOf": "2024",
+      "clubTeam": "Main Beach 17 Elite",
+      "status": "current",
+      "asOf": "2025-26",
       "confidence": "high",
       "sources": [
         {
@@ -29248,9 +29352,18 @@
           "statedSchool": "Aptos",
           "statedClassYear": 2027,
           "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/254670/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 17 Elite (17s) | Reed, Madison",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Madison Reed"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list; her Prep Dig player page says she attends the school and plays club volleyball for the club. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list; her Prep Dig player page says she attends the school and plays club volleyball for the club. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Madison Reed' on Main Beach 17 Elite: the long form of her first name, in the club her Hudl and Prep Dig pages name and an age group that admits her class of 2027; no other tracked school has a player of either name. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie); the team shown is the roster's."
     },
     {
       "playerId": "peb35d8022b",
@@ -30345,9 +30458,9 @@
       "playerId": "p12782ad235",
       "name": "Gabi Tight",
       "club": "sand-city-volleyball-club",
-      "clubTeam": "Monterey Girls 16 Black",
-      "status": "unknown",
-      "asOf": "2025",
+      "clubTeam": "SAND 16-Black",
+      "status": "current",
+      "asOf": "2025-26",
       "confidence": "high",
       "sources": [
         {
@@ -30365,9 +30478,18 @@
           "statedSchool": "Stevenson (Pebble Beach, CA)",
           "statedClassYear": null,
           "sourceDate": "2025-10-12"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246348/roster",
+          "kind": "league-roster",
+          "quote": "SAND 16-Black (16s) | Tight, Gabriela",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Gabriela Tight"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list; her MaxPreps career page, linked from the school's roster row, lists the club in its club teams. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list; her MaxPreps career page, linked from the school's roster row, lists the club in its club teams. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Gabriela Tight' on SAND 16-Black: her Hudl profile has her as #15 on Monterey Girls 16 Black in 2025, the row's team and number. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie); the team shown is the roster's."
     },
     {
       "playerId": "p07433aff7d",
@@ -30901,7 +31023,7 @@
       "playerId": "pc172cc0255",
       "name": "Ana S Garcia Cruz",
       "club": "sf-tremors",
-      "clubTeam": null,
+      "clubTeam": "SF TREMORS 16 WOLVERINES",
       "status": "current",
       "asOf": "2025-26",
       "confidence": "high",
@@ -30913,9 +31035,26 @@
           "statedSchool": "Abraham Lincoln High School",
           "statedClassYear": 2028,
           "sourceDate": "2026"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247888/roster",
+          "kind": "league-roster",
+          "quote": "SF TREMORS 16 WOLVERINES (16s) | Garcia-Cruz, Ana Sofia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Ana Sofia Garcia-Cruz"
+        },
+        {
+          "url": "https://prepdig.com/player/ana-sofia-garcia-cruz/",
+          "kind": "other",
+          "quote": "Ana Sofia Garcia-Cruz Outside Hitter 2028 Class ... Abraham Lincoln School SF TREMORS 15 WOLVERINES Club ... HS Abraham Lincoln | CA",
+          "statedSchool": "Abraham Lincoln",
+          "statedClassYear": 2028,
+          "sourceDate": null
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her NCSA profile, which names her school, lists the club in its dated Club Information. Each page was read twice and the entries agree; the page gives the club season, so the status is current."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her NCSA profile, which names her school, lists the club in its dated Club Information. Each page was read twice and the entries agree; the page gives the club season, so the status is current. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Ana Sofia Garcia-Cruz' on SF TREMORS 16 WOLVERINES: the school's list shortens the second first name and leaves the hyphen out; both her NCSA page and her Prep Dig page have the row's spelling, Abraham Lincoln and the class of 2028. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one."
     },
     {
       "playerId": "pf0663617d2",
@@ -33034,9 +33173,9 @@
       "playerId": "pebba239e1e",
       "name": "Hailey Toatelegese",
       "club": "x-team-volleyball",
-      "clubTeam": "X TEAM 15",
+      "clubTeam": "X TEAM 16 - Centurions",
       "status": "current",
-      "asOf": "2025-26",
+      "asOf": "2026-27",
       "confidence": "medium",
       "sources": [
         {
@@ -33046,9 +33185,17 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster",
+          "kind": "league-roster",
+          "quote": "X TEAM 16 - Centurions (16s) | Toatelegese, Hailey",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): X TEAM 15 (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): X TEAM 15 (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-24: the 2027 NCVA Girls Power League (the 2026-27 club season) lists her on X TEAM 16 - Centurions: the club she played for the season before, under the same name. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one. Status current, 2026-27: the 2026-27 league roster is this season's, and the team shown is its."
     },
     {
       "playerId": "p624c30ae6e",
@@ -39347,9 +39494,9 @@
       "playerId": "pfe228b27c0",
       "name": "Alexis Choi",
       "club": "x-team-volleyball",
-      "clubTeam": "X TEAM 15",
+      "clubTeam": "X TEAM 16 - Centurions",
       "status": "current",
-      "asOf": "2025-26",
+      "asOf": "2026-27",
       "confidence": "medium",
       "sources": [
         {
@@ -39359,9 +39506,17 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster",
+          "kind": "league-roster",
+          "quote": "X TEAM 16 - Centurions (16s) | Choi, Alexis",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
         }
       ],
-      "basis": "Found 2026-12-14 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): X TEAM 15 (15s) lists a player of this name; its age group's own classes (2028 and 2029) are older than hers: her class of 2030 is one class younger, a player who played up on it, which the age group admits (up to two classes younger; the owner's decision of 2026-12-14, after Washington's Samira Zamora Espinoza, the class of 2028 on SF Tremors' 2025-26 17s). No other tracked school has a player of the name and no other club's roster that season lists one (rules 3 and 4). Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Added on the owner's decision of 2026-12-14. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+      "basis": "Found 2026-12-14 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): X TEAM 15 (15s) lists a player of this name; its age group's own classes (2028 and 2029) are older than hers: her class of 2030 is one class younger, a player who played up on it, which the age group admits (up to two classes younger; the owner's decision of 2026-12-14, after Washington's Samira Zamora Espinoza, the class of 2028 on SF Tremors' 2025-26 17s). No other tracked school has a player of the name and no other club's roster that season lists one (rules 3 and 4). Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Added on the owner's decision of 2026-12-14. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie). 2026-12-24: the 2027 NCVA Girls Power League (the 2026-27 club season) lists her on X TEAM 16 - Centurions: the club she played for the season before, under the same name. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one. Status current, 2026-27: the 2026-27 league roster is this season's, and the team shown is its."
     },
     {
       "playerId": "p30abc5b96a",
@@ -41415,9 +41570,18 @@
           "statedClassYear": null,
           "sourceDate": "2026-27",
           "rosterName": "Giuliana Hernandez"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247053/roster",
+          "kind": "league-roster",
+          "quote": "Apex 17 (17s) | Hernandez, Giuliana",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Giuliana Hernandez"
         }
       ],
-      "basis": "Found 2026-12-16 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16): 2027 NCVA Girls Power League (the 2026-27 club season): Apex 18 (18s; the classes of 2027 its age group admits) lists 'Giuliana Hernandez', another form of the row's name (the owner's rule of 2026-11-28 on other forms of a name); her class of 2028 is 1 year younger, a player playing up (the comparison's playing-up rule). The club is in San Jose, within reach of Pioneer (San Jose). No other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested club round of 2026-12-16."
+      "basis": "Found 2026-12-16 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16): 2027 NCVA Girls Power League (the 2026-27 club season): Apex 18 (18s; the classes of 2027 its age group admits) lists 'Giuliana Hernandez', another form of the row's name (the owner's rule of 2026-11-28 on other forms of a name); her class of 2028 is 1 year younger, a player playing up (the comparison's playing-up rule). The club is in San Jose, within reach of Pioneer (San Jose). No other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested club round of 2026-12-16. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Giuliana Hernandez' on Apex 17: the name the 2026-27 roster cited above has her under, and #19, her number at Pioneer. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one."
     },
     {
       "playerId": "p9ef1972e41",
@@ -41436,9 +41600,18 @@
           "statedClassYear": null,
           "sourceDate": "2026-27",
           "rosterName": "Isabella Clawson"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248755/roster",
+          "kind": "league-roster",
+          "quote": "IMUA 16 Sonia (16s) | Clawson, Isabella",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Isabella Clawson"
         }
       ],
-      "basis": "Found 2026-12-16 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16): 2027 NCVA Girls Power League (the 2026-27 club season): IMUA 16 National Carlos (16s; the classes of 2028 and 2029 its age group admits) lists 'Isabella Clawson', another form of the row's name (the owner's rule of 2026-11-28 on other forms of a name); her class of 2028 is one of them. The club is in Marina, within reach of Monterey (Monterey). No other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested club round of 2026-12-16."
+      "basis": "Found 2026-12-16 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16): 2027 NCVA Girls Power League (the 2026-27 club season): IMUA 16 National Carlos (16s; the classes of 2028 and 2029 its age group admits) lists 'Isabella Clawson', another form of the row's name (the owner's rule of 2026-11-28 on other forms of a name); her class of 2028 is one of them. The club is in Marina, within reach of Monterey (Monterey). No other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested club round of 2026-12-16. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Isabella Clawson' on IMUA 16 Sonia: the name the 2026-27 roster cited above has her under, and #16, her number at Monterey. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one."
     },
     {
       "playerId": "p06ab7f4f1e",
@@ -41619,9 +41792,18 @@
           "statedClassYear": null,
           "sourceDate": "2026-27",
           "rosterName": "Selena Becerra Pacheco"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248750/roster",
+          "kind": "league-roster",
+          "quote": "IMUA 15 Felipe (15s) | Becerra Pacheco, Selena",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Selena Becerra Pacheco"
         }
       ],
-      "basis": "Found 2026-12-16 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16): 2027 NCVA Girls Power League (the 2026-27 club season): IMUA 16 Felipe (16s; the classes of 2028 and 2029 its age group admits) lists 'Selena Becerra Pacheco', another form of the row's name (the owner's rule of 2026-11-28 on other forms of a name); her class of 2029 is one of them. The club is in Marina, within reach of Palma (Salinas). No other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested club round of 2026-12-16."
+      "basis": "Found 2026-12-16 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16): 2027 NCVA Girls Power League (the 2026-27 club season): IMUA 16 Felipe (16s; the classes of 2028 and 2029 its age group admits) lists 'Selena Becerra Pacheco', another form of the row's name (the owner's rule of 2026-11-28 on other forms of a name); her class of 2029 is one of them. The club is in Marina, within reach of Palma (Salinas). No other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested club round of 2026-12-16. 2026-12-24: the 2026 NCVA Girls Power League (the 2025-26 club season) lists 'Selena Becerra Pacheco' on IMUA 15 Felipe: the name the 2026-27 roster cited above has her under, and #5, her number at Palma. Until that day the row was a second person here; she is one now, and the record's id is a former id of this one."
     },
     {
       "playerId": "pa684603146",
@@ -43960,6 +44142,240 @@
         }
       ],
       "basis": "The player's own SportsRecruits page names Monta Vista High School and the class of 2029 and lists the club, with no team and no season, so the status is unknown. The page is under the English first name MaxPreps' JV roster gives beside the one the school's list has. Read 2026-12-24."
+    },
+    {
+      "playerId": "pf7e3fb197c",
+      "name": "Jessica Zhu",
+      "club": "panda-volleyball-club",
+      "clubTeam": "26/27 Panda 15-1",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248742/roster",
+          "kind": "league-roster",
+          "quote": "Panda 14-1 (14s) | Zhu, Jiayin",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Jiayin Zhu"
+        },
+        {
+          "url": "https://www.hudl.com/profile/25374081",
+          "kind": "hudl",
+          "quote": "26/27 Panda 15-1 / Panda Volleyball / Volleyball / 2026 - Present",
+          "statedSchool": "Leland High School",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Until this tie the player was two people here: this one (26-27 varsity volleyball) and a club person (data/volleyball/club-people.json, pb826ba4349, from the 2026-12-14 club round), whom the 2026 NCVA Girls Power League (the 2025-26 club season) lists on Panda 14-1. Her Hudl profile, under the first name the club has, names Leland's varsity (2026, #6) and the class of 2030, and lists this club's 25-26 Panda 14-1 (#8, as the roster has her) and 26/27 Panda 15-1. MaxPreps' #6 there, a 9th grader, is Jessica Zhu, and the school's own list has the Hudl profile's name in her place. Status current, 2026-27: the profile lists the team as \"2026 - Present\". That record is now this one's (its id a former id). Medium confidence: the page and the club have one first name, MaxPreps another. Tied 2026-12-24."
+    },
+    {
+      "playerId": "p02de3d772f",
+      "name": "Drea Chung",
+      "club": "sand-city-volleyball-club",
+      "clubTeam": "SAND 16-Gold",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246349/roster",
+          "kind": "league-roster",
+          "quote": "SAND 16-Gold (16s) | Chung, Andrea",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Andrea Chung"
+        },
+        {
+          "url": "https://www.hudl.com/profile/29666767",
+          "kind": "hudl",
+          "quote": "Womens Varsity Volleyball / Monterey High School / Volleyball / 2026 - Present",
+          "statedSchool": "Monterey High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Until this tie the player was two people here: this one (26-27 varsity volleyball) and a club person (data/volleyball/club-people.json, pc67fc2d839, from the 2026-12-14 club round), whom the 2026 NCVA Girls Power League (the 2025-26 club season) lists on SAND 16-Gold. Her Hudl profile, under the name the club has, names Monterey's varsity (2026, #2) and the class of 2028: the school's #2, an 11th grader, is Drea Chung, a short form of the name. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie). That record is now this one's (its id a former id). Medium confidence: no page names the club beside the school. Tied 2026-12-24."
+    },
+    {
+      "playerId": "p13618ac30c",
+      "name": "Ella Cabalu",
+      "club": "encore-volleyball-club",
+      "clubTeam": "ENCORE 16 Red",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/249038/roster",
+          "kind": "league-roster",
+          "quote": "ENCORE 16 Red (16s) | Cabalu, Elyse",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Elyse Cabalu"
+        },
+        {
+          "url": "https://www.hudl.com/profile/25353135",
+          "kind": "hudl",
+          "quote": "16 Red / Encore Volleyball / Volleyball / 2025",
+          "statedSchool": "Los Altos High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.maxpreps.com/ca/los-altos/los-altos-eagles/athletes/elyse-cabalu/?careerid=73qrtnejff833",
+          "kind": "maxpreps-career",
+          "quote": "Los Altos volleyball roster, 2024-25 JV (Fr.): Elyse Cabalu",
+          "statedSchool": "Los Altos",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Until this tie the player was two people here: this one (26-27 varsity volleyball) and a club person (data/volleyball/club-people.json, pdb36492caf, from the 2026-12-14 club round), whom the 2026 NCVA Girls Power League (the 2025-26 club season) lists on ENCORE 16 Red. Her Hudl profile, headed with both first names, names Los Altos' varsity (2026, #12, the row's number) and the class of 2028, and lists this club's 16 Red of 2025 (#18, as the roster has her). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie). That record is now this one's (its id a former id). Medium confidence: the club and the school have different first names. Tied 2026-12-24."
+    },
+    {
+      "playerId": "p2446d26626",
+      "name": "Ella Schaumkel",
+      "club": "sf-elite-volleyball-club",
+      "clubTeam": "SF Elite 18 Gold",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/254602/roster",
+          "kind": "league-roster",
+          "quote": "SF Elite 18 Gold (18s) | Schaumkel, Alliel",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Alliel Schaumkel"
+        },
+        {
+          "url": "https://www.maxpreps.com/ca/san-francisco/archbishop-riordan-crusaders/athletes/alliel-schaumkel/?careerid=p9j499oo6tdvf",
+          "kind": "maxpreps-career",
+          "quote": "Archbishop Riordan volleyball roster, 2025-26 varsity (Jr.): Alliel Schaumkel",
+          "statedSchool": "Archbishop Riordan",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://prepdig.com/player/alliel-schaumkel/",
+          "kind": "other",
+          "quote": "Alliel Schaumkel is a 6'0\" Right-Side Hitter/Outside Hitter in the 2027 class. Schaumkel attends Archbishop Riordan in California. Schaumkel's Player Profile was created on January 28, 2026.",
+          "statedSchool": "Archbishop Riordan",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Until this tie the player was two people here: this one (26-27 varsity volleyball) and a club person (data/volleyball/club-people.json, p6eac1d2fc0, from the 2026-12-14 club round), whom the 2026 NCVA Girls Power League (the 2025-26 club season) lists on SF Elite 18 Gold. MaxPreps' 2025-26 Riordan roster and the school's own 2026 roster have the club's first name at #25; her Hudl profile (23819760) has Ella Schaumkel at #25 on Riordan's varsity from 2024 on, class of 2027. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie). That record is now this one's (its id a former id). Medium confidence: no page names the club beside the school. Tied 2026-12-24."
+    },
+    {
+      "playerId": "pe421ad3e73",
+      "name": "Mymy Lapuz",
+      "club": "sf-elite-volleyball-club",
+      "clubTeam": "SF Elite 17 Rachael",
+      "status": "past",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246145/roster",
+          "kind": "league-roster",
+          "quote": "SF Elite 17 Rachael (17s) | Lapuz, Mileena",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Mileena Lapuz"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/mileena_lapuz3",
+          "kind": "sportsrecruits",
+          "quote": "SF Elite Volleyball Club / Sacred Heart Cathedral Preparatory / 2027",
+          "statedSchool": "Sacred Heart Cathedral Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.hudl.com/profile/26693203",
+          "kind": "hudl",
+          "quote": "17 Rachael / SF Elite Volleyball Club / Volleyball / 2025",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Until this tie the player was two people here: this one (26-27 varsity volleyball) and a club person (data/volleyball/club-people.json, pb368e3c159, from the 2026-12-14 club round), whom the 2026 NCVA Girls Power League (the 2025-26 club season) lists on SF Elite 17 Rachael. Her SportsRecruits page, under the name the club has, names Sacred Heart Cathedral and the class of 2027; her Hudl profile of that name lists this team in 2025 and Club 415's 18 National since, the team the school's player gives on her own MaxPreps career page. Status past, 2025-26: the 2026-27 tie to Club 415 is current (the rule of 2026-11-28). That record is now this one's (its id a former id). Medium confidence: the club and the school have different first names. Tied 2026-12-24."
+    },
+    {
+      "playerId": "pf6faf1ede0",
+      "name": "Lillian Phung",
+      "club": "stingray-volleyball-club",
+      "clubTeam": "Stingray 15 Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/257021/roster",
+          "kind": "league-roster",
+          "quote": "Stingray 15 Black (15s) | Phung, Lily",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Lily Phung"
+        },
+        {
+          "url": "https://www.hudl.com/profile/29250086",
+          "kind": "hudl",
+          "quote": "Stingray 15 Black / Stingray Volleyball Club / Volleyball / 2025",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.maxpreps.com/ca/san-jose/santa-teresa-saints/athletes/lily-phung/?careerid=sldl9u29c7ep9",
+          "kind": "maxpreps-career",
+          "quote": "Santa Teresa volleyball roster, 2025-26 varsity (Fr.): Lily Phung",
+          "statedSchool": "Santa Teresa",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Until this tie the player was two people here: this one (26-27 varsity volleyball) and a club person (data/volleyball/club-people.json, p6d699dc833, from the 2026-12-14 club round), whom the 2026 NCVA Girls Power League (the 2025-26 club season) lists on Stingray 15 Black. MaxPreps' 2025-26 Santa Teresa varsity has one player of the surname, Lily, a freshman, and the 2026-27 varsity one, Lillian, the long form of the name. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie). That record is now this one's (its id a former id). Medium confidence: no page names the club beside the school. Tied 2026-12-24."
+    },
+    {
+      "playerId": "p07729c177c",
+      "name": "Skyla Heng",
+      "club": "morgan-hill-volleyball-club",
+      "clubTeam": "MORGAN HILL 18 ELITE",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/276340/roster",
+          "kind": "league-roster",
+          "quote": "MORGAN HILL 18 ELITE (18s) | Heng, Skyla",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.hudl.com/profile/27615797",
+          "kind": "hudl",
+          "quote": "Womens Junior Varsity Volleyball / Silver Creek High School / Volleyball / 2025 - Present",
+          "statedSchool": "Silver Creek High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Until this tie the player was two people here: this one (26-27 JV volleyball) and a club person (data/volleyball/club-people.json, p841c75516c, from the 2026-12-14 club round), whom the 2027 NCVA Girls Power League (the 2026-27 club season) lists on MORGAN HILL 18 ELITE. MaxPreps has her last name alone on Silver Creek's JV (#1, grade 11); her Hudl profile, which gives the whole name, names that JV, #1 and the class of 2028 (data/player-identity.json). Status current, 2026-27: the 2026-27 league roster is this season's. That record is now this one's (its id a former id). Medium confidence: no page names the club beside the school. Tied 2026-12-24."
     }
   ],
   "notSame": [
