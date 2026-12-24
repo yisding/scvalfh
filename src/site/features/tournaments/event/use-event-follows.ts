@@ -6,14 +6,14 @@ import { UNAVAILABLE, notifyStore, readStored, useIsHydrated, useStoredValue, wr
 import { FEST_FOLLOW_MAX, FOLLOW_CONFIG, parseFollows, type FollowEventId } from './event-follow-script';
 
 /**
- * The followed festival teams (DESIGN §35), the client half: read through the site's one storage layer
+ * The followed teams of a live event (DESIGN §35), the client half: read through the site's one storage layer
  * (src/site/prefs/local-store.ts: try/catch everywhere, `storage` events from other tabs), written storage
  * FIRST — when that throws nothing else happens and the caller says so in words, as usePinnedTeam does — then
  * `<html data-fest-follow>` is restamped (the stylesheet's only input) and every subscriber re-reads.
  *
  * `ready` is false during SSR and the hydrating render, so a control never shows a guessed state.
  */
-export interface FestivalFollows {
+export interface EventFollows {
   follows: readonly string[];
   ready: boolean;
   /** false when localStorage threw. */
@@ -50,7 +50,7 @@ export function writeFollows(list: readonly string[], event: FollowEventId): boo
 }
 
 /** The followed teams of one event (each event keeps its own list, follow-script.ts). */
-export function useFestivalFollows(event: FollowEventId): FestivalFollows {
+export function useEventFollows(event: FollowEventId): EventFollows {
   const ready = useIsHydrated();
   const key = FOLLOW_CONFIG[event].key;
   const raw = useStoredValue(key);

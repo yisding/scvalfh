@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import type { PoolTableModel } from './event-model';
+import type { PoolTableModel } from './model/pools';
 
 /**
  * A pool's table (DESIGN §35 §6), in the markup of the site's compact standings table (`.sx-tablewrap` /
@@ -14,7 +14,7 @@ import type { PoolTableModel } from './event-model';
  *
  * A followed team is bold with the star (`data-fest-team`); the page's own team(s) are bold as `.sx-self`.
  */
-export function FestivalPoolTable({ pool, showClub = true }: { pool: PoolTableModel; showClub?: boolean }) {
+export function EventPoolTable({ pool, showClub = true }: { pool: PoolTableModel; showClub?: boolean }) {
   return (
     <div className="sx-tablewrap">
       <table className="sx-table">
@@ -114,4 +114,4 @@ function Abbr({ short, long }: { short: string; long: string }) {
   );
 }
 
-export default FestivalPoolTable;
+export default EventPoolTable;

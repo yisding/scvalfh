@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import FestivalChrome from '../FestivalChrome';
-import FestivalGameList from '../FestivalGameList';
-import FestivalPoolTable from '../FestivalPoolTable';
+import EventChrome from '../EventChrome';
+import EventGameList from '../EventGameList';
+import EventPoolTable from '../EventPoolTable';
 import NitqQualified from '../NitqQualified';
 import PlacementBracket from '../PlacementBracket';
 import { buildDivisionView } from '../division-view';
@@ -20,20 +20,16 @@ import {
   type FestivalKey,
 } from '../../../../../store/tournaments/live-event-files';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/current';
-import { festivalModel } from '../event-model';
+import { eventModel } from '../model/build-model';
 import { qualifiedByDivision } from '../qualify-view';
 
 /**
- * Shared by every event (DESIGN §37): app/festival/[division]/page.tsx and its /shootingstar twin render this with their
- * event; what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
- * two sites, no California teams) or its rules do (its club packet's tiebreak order and 8-goal difference cap).
+ * /tournaments/<series>/<edition>/<division>: one division of a live event (DESIGN §35, §37): its pools in
+ * TourneyMachine's order, its placement games laid out as TourneyMachine draws them, and every game by day and time slot.
  *
- * /festival/[division] — one division of the National Hockey Festival (DESIGN §35): its pools in TourneyMachine's
- * order, its Saturday placement games laid out as TourneyMachine draws them, and every game by day and time slot.
- *
- * One static page per division of data/field-hockey/festival.json; the static siblings (schedule, clubs, teams)
- * take precedence, and the schema refuses those words as division slugs. Another sport's build has no params and
- * `dynamicParams = false` makes every segment a 404.
+ * One static page per division of the event's file; the static siblings (schedule, clubs, teams) take precedence, and
+ * the schema refuses those words as division slugs. Another sport's build has no params and `dynamicParams = false`
+ * makes every segment a 404.
  *
  * Heading outline: h1 (the division's feed name) → h2 Pools (→ h3 per pool strip) → h2 Finals (→ h3 per
  * column) → h2 Schedule (→ h3 per day → slot strips). Takes the root OG card.
@@ -44,7 +40,7 @@ export function divisionStaticParams(event: FestivalKey): { division: string }[]
 }
 
 export function divisionMetadata(event: FestivalKey, division: string): Metadata {
-  const view = HAS_FESTIVAL ? buildDivisionView(division, festivalModel(event)) : null;
+  const view = HAS_FESTIVAL ? buildDivisionView(division, eventModel(event)) : null;
   // No notFound() here: the page itself 404s (the club page's pattern).
   if (!view) return { title: 'Division not found' };
   const info = festivalInfo(event);
@@ -59,7 +55,7 @@ export function divisionMetadata(event: FestivalKey, division: string): Metadata
 }
 
 export function DivisionPage({ event, division }: { event: FestivalKey; division: string }) {
-  const m = festivalModel(event);
+  const m = eventModel(event);
   const view = HAS_FESTIVAL ? buildDivisionView(division, m) : null;
   if (!view) notFound();
   // The NITQ's: this age group's teams gone on to the NIT (DESIGN §49.7).
@@ -67,7 +63,7 @@ export function DivisionPage({ event, division }: { event: FestivalKey; division
 
   return (
     <div className="pb-section-lg">
-      <FestivalChrome
+      <EventChrome
         event={event}
         title={view.name}
         current={view.slug}
@@ -110,7 +106,7 @@ export function DivisionPage({ event, division }: { event: FestivalKey; division
         {view.pools.map((pool) => (
           <div key={pool.id} className="mt-4">
             <SectionHeader strip id={pool.anchor} kicker={pool.name} meta={pool.status} />
-            <FestivalPoolTable pool={pool} />
+            <EventPoolTable pool={pool} />
           </div>
         ))}
         {m.event.tiebreak === 'usafh' ? (
@@ -171,7 +167,7 @@ export function DivisionPage({ event, division }: { event: FestivalKey; division
             {day.slots.map((slot) => (
               <div key={slot.id} className="mt-3">
                 <SectionHeader strip as="h4" kicker={slot.clocks} meta={plural(slot.rows.length, 'game')} />
-                <FestivalGameList games={slot.rows} />
+                <EventGameList games={slot.rows} />
               </div>
             ))}
           </div>

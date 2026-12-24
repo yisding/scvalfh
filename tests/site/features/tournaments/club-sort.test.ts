@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { buildClubIndexView, byTeams, byWinRate, winRateOf, type ClubRowModel } from '../../../../src/site/features/tournaments/event/club-index-view';
-import { festivalModel } from '../../../../src/site/features/tournaments/event/event-model';
+import { eventModel } from '../../../../src/site/features/tournaments/event/model/build-model';
 import { festivalRoutes } from '../../../support/tournament-routes';
 
 // Both events' club indexes, at /tournaments/<series>/<edition>/clubs (DESIGN §57), through the real route files.
@@ -47,7 +47,7 @@ describe.each([
   ['festival', FESTIVAL_CLUBS],
   ['shootingstar', STAR_CLUBS],
 ] as const)('the %s clubs list', (event, html) => {
-  const view = buildClubIndexView(festivalModel(event));
+  const view = buildClubIndexView(eventModel(event));
 
   it('offers the A–Z, Win rate and Teams orders', () => {
     expect(html).toContain('aria-label="Order of the clubs"');

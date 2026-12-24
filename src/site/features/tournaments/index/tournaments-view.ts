@@ -14,7 +14,7 @@ import { builtEditions, builtSeriesOf, registryEditions, seriesName } from '../.
 import type { HubView } from '../archive/past-results-view';
 import { buildHubView, editionCard, playedGames, underWay } from '../archive/past-results-view';
 import { eventDates, eventPlace, statusLine } from '../event/event-hub-view';
-import { festivalModel } from '../event/event-model';
+import { eventModel } from '../event/model/build-model';
 
 /**
  * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2, §58: each edition with
@@ -91,7 +91,7 @@ function phaseOf(statuses: readonly string[]): EditionPhase {
 }
 
 function liveSummary(e: TournamentEdition, key: FestivalKey): EditionSummary {
-  const m = festivalModel(key);
+  const m = eventModel(key);
   const { tournament, games } = m.file;
   return {
     path: e.path,

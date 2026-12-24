@@ -9,7 +9,7 @@ import vm from 'node:vm';
 
 import { describe, expect, it } from 'vitest';
 
-import { buildFestivalFollowCss } from '../../../../src/site/features/tournaments/event/event-follow-css';
+import { buildEventFollowCss } from '../../../../src/site/features/tournaments/event/event-follow-css';
 import {
   FEST_FOLLOW_ATTR,
   FEST_FOLLOW_KEY,
@@ -17,10 +17,10 @@ import {
   FEST_FOLLOW_RESTAMP,
   FEST_OVER_ATTR,
   FOLLOW_CONFIG,
-  festivalHeadScript,
+  eventFollowHeadScript,
   parseFollows,
 } from '../../../../src/site/features/tournaments/event/event-follow-script';
-import { festivalNoticeCloses } from '../../../../src/site/features/home/FestivalNotice';
+import { eventNoticeCloses } from '../../../../src/site/features/home/EventNotice';
 import { festivalTeamSlugs, getFestival } from '../../../../src/store/tournaments/live-event-files';
 import { nitqSeasonSpan } from '../../../../src/domain/tournaments/nitq-season';
 import { REPO } from '../../../support/helpers';
@@ -40,11 +40,11 @@ class FakeHtml {
  * close, then Shooting Star Thanksgiving's (DESIGN §37), the National Indoor Tournament Qualifier season's (DESIGN §49.8)
  * and the NFHCA Winter Escape Showcase's (DESIGN §54), from the committed files.
  */
-const CLOSES = festivalNoticeCloses(getFestival().tournament);
-const STAR_CLOSES = festivalNoticeCloses(getFestival('shootingstar').tournament);
-const NITQ_CLOSES = festivalNoticeCloses(nitqSeasonSpan());
-const WES_CLOSES = festivalNoticeCloses(getFestival('winterescape').tournament);
-const HEAD_SCRIPT = festivalHeadScript(CLOSES, [
+const CLOSES = eventNoticeCloses(getFestival().tournament);
+const STAR_CLOSES = eventNoticeCloses(getFestival('shootingstar').tournament);
+const NITQ_CLOSES = eventNoticeCloses(nitqSeasonSpan());
+const WES_CLOSES = eventNoticeCloses(getFestival('winterescape').tournament);
+const HEAD_SCRIPT = eventFollowHeadScript(CLOSES, [
   { event: 'shootingstar', closesMs: STAR_CLOSES },
   { event: 'nitq', closesMs: NITQ_CLOSES },
   { event: 'winterescape', closesMs: WES_CLOSES },
@@ -81,7 +81,7 @@ function run(
 }
 
 describe('the head script', () => {
-  // Measured 489 B on 2026-11-26, and 591 B with the notice's close stamp (festivalHeadScript). With Shooting
+  // Measured 489 B on 2026-11-26, and 591 B with the notice's close stamp (eventFollowHeadScript). With Shooting
   // Star's list (DESIGN §37) it is one loop over both events' configs, 779 B on 2026-11-28 (two copies would have
   // been 1,190 B); the line is that measure × 1.12 rounded up to 128 B. It runs on every page of the field hockey
   // site, before first paint, so it stays small: no slug list, no known-slug check (the client's). The National Indoor
@@ -136,10 +136,10 @@ describe('the head script', () => {
 
   it('has nothing that could close the <script>', () => {
     expect(HEAD_SCRIPT).not.toContain('<');
-    expect(() => festivalHeadScript(Number.NaN)).toThrow(/not an instant/);
+    expect(() => eventFollowHeadScript(Number.NaN)).toThrow(/not an instant/);
   });
 
-  // The home page's notice (src/site/features/home/FestivalNotice.tsx) is static, and field hockey has no scheduled build
+  // The home page's notice (src/site/features/home/EventNotice.tsx) is static, and field hockey has no scheduled build
   // after the festival, so the reader's clock takes it down: 2026-12-02T05:00Z, the end of Dec 1 at the venue.
   it('stamps data-fest-over once the reader’s clock reaches the notice’s close, and only then', () => {
     expect(CLOSES).toBe(Date.parse('2026-12-02T05:00:00Z'));
@@ -157,8 +157,8 @@ describe('the head script', () => {
     expect(layout).toContain(
       '{HAS_FESTIVAL ? (\n          <script dangerouslySetInnerHTML={{ __html: FEST_HEAD_SCRIPT }} />\n        ) : HAS_CLUB_LEAGUE ? (\n          <script dangerouslySetInnerHTML={{ __html: CLUB_HEAD_SCRIPT }} />\n        ) : null}',
     );
-    expect(layout).toContain('const FEST_HEAD_SCRIPT = HAS_FESTIVAL\n  ? festivalHeadScript(festivalNoticeCloses(getFestival().tournament), [');
-    expect(layout).toContain("{ event: 'shootingstar', closesMs: festivalNoticeCloses(getFestival('shootingstar').tournament) },");
+    expect(layout).toContain('const FEST_HEAD_SCRIPT = HAS_FESTIVAL\n  ? eventFollowHeadScript(eventNoticeCloses(getFestival().tournament), [');
+    expect(layout).toContain("{ event: 'shootingstar', closesMs: eventNoticeCloses(getFestival('shootingstar').tournament) },");
     expect(css).toContain('html[data-star-over] [data-star-notice] { display: none; }');
   });
 
@@ -198,8 +198,8 @@ describe('the head script', () => {
 
 describe('the followed-team stylesheet', () => {
   const slugs = festivalTeamSlugs();
-  const marks = buildFestivalFollowCss(slugs, { event: 'festival' });
-  const cards = buildFestivalFollowCss(slugs, { marks: false, cards: true, event: 'festival' });
+  const marks = buildEventFollowCss(slugs, { event: 'festival' });
+  const cards = buildEventFollowCss(slugs, { marks: false, cards: true, event: 'festival' });
 
   it('is one @layer base block (it must beat preflight’s important [hidden] rule in that layer)', () => {
     for (const css of [marks, cards]) {
@@ -225,8 +225,8 @@ describe('the followed-team stylesheet', () => {
   });
 
   it('refuses a slug that is not a CSS identifier', () => {
-    expect(() => buildFestivalFollowCss(['ok', 'u16"]{x}'], { event: 'festival' })).toThrow(/not a CSS identifier/);
-    expect(() => buildFestivalFollowCss(['9-lives'], { event: 'festival' })).toThrow(/not a CSS identifier/);
+    expect(() => buildEventFollowCss(['ok', 'u16"]{x}'], { event: 'festival' })).toThrow(/not a CSS identifier/);
+    expect(() => buildEventFollowCss(['9-lives'], { event: 'festival' })).toThrow(/not a CSS identifier/);
   });
 
   // 118 teams: 9,239 B for the marks and 9,173 B for the cards on 2026-11-26 (1,255 and 1,214 B gzip), about 78 B

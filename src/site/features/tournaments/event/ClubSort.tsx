@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 /**
- * The clubs list's order (DESIGN §35, §37; owner asks, 2026-11-28): A–Z, as the server writes it, by win rate, or by
+ * The clubs list's order (DESIGN §35, §37): A–Z, as the server writes it, by win rate, or by
  * number of teams. The server prints every club row (`[data-fest-club]`) in A–Z order with its place in the win-rate
  * and team-count orders of its group (`data-win-rank`, `data-teams-rank`; club-index-view.ts byWinRate, byTeams), so
  * this only moves rows inside their own list

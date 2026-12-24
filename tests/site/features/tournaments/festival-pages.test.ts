@@ -12,10 +12,14 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import FestivalPoolTable from '../../../../src/site/features/tournaments/event/FestivalPoolTable';
+import EventPoolTable from '../../../../src/site/features/tournaments/event/EventPoolTable';
 import PlacementBracket from '../../../../src/site/features/tournaments/event/PlacementBracket';
 import { buildDivisionView } from '../../../../src/site/features/tournaments/event/division-view';
-import { buildFestivalModel, festivalModel, poolTable } from '../../../../src/site/features/tournaments/event/event-model';
+import {
+  buildEventModel,
+  eventModel,
+} from '../../../../src/site/features/tournaments/event/model/build-model';
+import { poolTable } from '../../../../src/site/features/tournaments/event/model/pools';
 import {
   festivalClubSlugs,
   festivalDivisionSlugs,
@@ -208,7 +212,7 @@ describe('team names in matches (owner ask, 2026-11-26: tapping a name opens the
         g.score = [1, 0];
       }
     }
-    const view = buildDivisionView('u19', buildFestivalModel(file, resolveFestivalClubs(file, getFestivalClubsFile())))!;
+    const view = buildDivisionView('u19', buildEventModel(file, resolveFestivalClubs(file, getFestivalClubsFile())))!;
     const html = render(createElement(PlacementBracket, { columns: view.bracket!, label: 'U19 finals' }));
     const now = html.match(/Now: <a [^>]*>/g) ?? [];
     expect(now.length).toBeGreaterThan(0);
@@ -266,12 +270,12 @@ describe('a pool table with a full tie', () => {
   // DESIGN §35.5: teams level on points, wins, goal difference and goals for share a rank (TourneyMachine lists them
   // alphabetically); the table prints it "=1", read as "tied 1".
   it('prints the shared rank as "=1", and a plain rank for a team alone at its place', () => {
-    const base = poolTable(festivalModel('festival'), FILE.divisions[0].pools[0].id);
+    const base = poolTable(eventModel('festival'), FILE.divisions[0].pools[0].id);
     const pool = {
       ...base,
       rows: base.rows.map((r, i) => ({ ...r, rank: i < 2 ? 1 : i + 1, tied: i < 2 })),
     };
-    const html = render(createElement(FestivalPoolTable, { pool }));
+    const html = render(createElement(EventPoolTable, { pool }));
     const cells = [...html.matchAll(/<td class="sx-num sx-col-rank">(.*?)<\/td>/g)].map((m) => m[1]);
     const tied = '<span aria-hidden="true">=1</span><span class="sr-only"> tied 1</span>';
     expect(cells.slice(0, 3)).toEqual([tied, tied, '3']);

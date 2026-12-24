@@ -7,7 +7,7 @@ import { IS_FIELD_HOCKEY } from '../../../catalog/sports/current';
  * drafted here at /draft/awards and now lives only on Stick Together, so this is the site's one link to it (the
  * draft's old address redirects there: src/site/features/home/awards.ts).
  *
- * The same face as the festival notice (src/site/features/home/FestivalNotice.tsx): a section head with the heading, where
+ * The same face as the festival notice (src/site/features/home/EventNotice.tsx): a section head with the heading, where
  * and when beside it, and one link at the right. A heading row, not a filled banner: navy is the band's alone and the
  * tint is for group strips (tests/architecture/design-rules.test.ts). The link is off-site, so it carries ExternalLink's arrow
  * and opens in a new tab.
@@ -17,7 +17,7 @@ import { IS_FIELD_HOCKEY } from '../../../catalog/sports/current';
 
 /**
  * Whether the notice is on `/`. It is the first of the home page's notices, so it alone takes the first-section
- * spacing (`data-first`); the festival notices under it (FestivalNotice.tsx) read this and keep the regular spacing.
+ * spacing (`data-first`); the festival notices under it (EventNotice.tsx) read this and keep the regular spacing.
  */
 export const AWARDS_NOTICE_SHOWN = IS_FIELD_HOCKEY;
 

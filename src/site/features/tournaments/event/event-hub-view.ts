@@ -4,24 +4,22 @@ import { FESTIVAL_EVENTS } from '../../../../domain/tournaments/live-events';
 import { festivalResultsStamp } from '../../../../domain/tournaments/results-stamp';
 import {
   byDayAndSlot,
-  clubHref,
-  divisionHref,
   finalsOf,
   gameRow,
   latestAndNext,
   type DayModel,
-  type FestivalModel,
   type GameRowModel,
   type SlotModel,
-  type TeamCardModel,
-} from './event-model';
+} from './model/game-rows';
+import { clubHref, divisionHref, type EventModel } from './model/event-model';
+import { type TeamCardModel } from './model/team-card';
 import { clockET, dayKeyET, dayLabelET, stampWords } from './event-time';
 import { cardOf } from './qualify-view';
 import { siteClubInfo, squadSiteClubs, type SiteClubLookup, type SquadLookup } from './site-clubs';
 import type { TeamTie } from '../archive/past-results-view';
 
 /**
- * /festival, the hub (DESIGN §35 §6): where the event stands, the reader's followed teams, the California teams,
+ * An event's own page (DESIGN §35 §6): where the event stands, the reader's followed teams, the California teams,
  * the latest results and the next slot, then a way into every division and club. Everything from the file's
  * statuses; nothing from the clock.
  */
@@ -113,7 +111,7 @@ const AP_STATE: Record<string, string> = { FL: 'Fla.', CA: 'Calif.', VA: 'Va.' }
  * Where the event is played: 'Naples, Fla.'; with more than one complex their towns, one state named once
  * ('Glen Allen and Midlothian, Va.').
  */
-export function eventPlace(tournament: FestivalModel['file']['tournament']): string {
+export function eventPlace(tournament: EventModel['file']['tournament']): string {
   const venues = tournament.venues ?? [tournament.venue];
   const state = (s: string) => AP_STATE[s] ?? s;
   const states = [...new Set(venues.map((v) => v.state))];
@@ -127,7 +125,7 @@ function daysBetween(a: string, b: string): number {
 }
 
 /** The status line, from the data. */
-export function statusLine(m: FestivalModel): { text: string; complete: boolean } {
+export function statusLine(m: EventModel): { text: string; complete: boolean } {
   const { games, tournament } = m.file;
   const finals = finalsOf(games);
   if (games.length > 0 && finals === games.length) return { text: 'Final results', complete: true };
@@ -141,7 +139,7 @@ export function statusLine(m: FestivalModel): { text: string; complete: boolean 
   return { text: `Day ${day} of ${days} · ${finals} of ${plural(games.length, 'game')} final`, complete: false };
 }
 
-export function divisionRows(m: FestivalModel): DivisionRowModel[] {
+export function divisionRows(m: EventModel): DivisionRowModel[] {
   return m.file.divisions.map((d) => {
     const games = m.file.games.filter((g) => g.divisionKey === d.key);
     const teams = m.file.teams.filter((t) => t.divisionKey === d.key).length;
@@ -163,7 +161,7 @@ export function divisionRows(m: FestivalModel): DivisionRowModel[] {
 }
 
 /** The California clubs' teams, Northern then Southern: by this site's club region where it has the club, else the curated flag. */
-export function californiaGroups(m: FestivalModel, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): CaliforniaGroupModel[] {
+export function californiaGroups(m: EventModel, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): CaliforniaGroupModel[] {
   const groups: CaliforniaGroupModel[] = [
     { id: 'norcal', heading: 'Northern California', clubs: [] },
     { id: 'socal', heading: 'Southern California', clubs: [] },
@@ -176,7 +174,7 @@ export function californiaGroups(m: FestivalModel, site: SiteClubLookup = siteCl
   return groups.filter((g) => g.clubs.length > 0);
 }
 
-function californiaClub(m: FestivalModel, club: FestivalClub, info: ReturnType<SiteClubLookup>, squad: TeamTie | null): CaliforniaClubModel {
+function californiaClub(m: EventModel, club: FestivalClub, info: ReturnType<SiteClubLookup>, squad: TeamTie | null): CaliforniaClubModel {
   return {
     slug: club.slug,
     name: club.name,
@@ -188,7 +186,7 @@ function californiaClub(m: FestivalModel, club: FestivalClub, info: ReturnType<S
   };
 }
 
-export function buildHubView(m: FestivalModel, site: SiteClubLookup = siteClubInfo): HubViewModel {
+export function buildHubView(m: EventModel, site: SiteClubLookup = siteClubInfo): HubViewModel {
   const { tournament, games, teams, fetchedAt } = m.file;
   const { text, complete } = statusLine(m);
   const { latest, next } = latestAndNext(m.file);
@@ -223,8 +221,8 @@ export function buildHubView(m: FestivalModel, site: SiteClubLookup = siteClubIn
   };
 }
 
-/** The chrome every festival page shares: the event's name, where and when, and how fresh its scores are. */
-export interface FestivalChromeModel {
+/** The chrome every page of an event shares: the event's name, where and when, and how fresh its scores are. */
+export interface EventChromeModel {
   name: string;
   place: string;
   dates: string;
@@ -238,7 +236,7 @@ export interface FestivalChromeModel {
   tabs: { id: string; href: string; label: string }[];
 }
 
-export function buildChrome(m: FestivalModel): FestivalChromeModel {
+export function buildChrome(m: EventModel): EventChromeModel {
   const { tournament, fetchedAt } = m.file;
   return {
     name: tournament.name,

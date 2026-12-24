@@ -3,7 +3,7 @@ import { FOLLOW_CONFIG, type FollowEventId } from './event-follow-script';
 /**
  * The followed teams, the CSS half (DESIGN §35; the pattern of src/site/prefs/league-scope-css.ts). The head
  * script stamps `<html data-fest-follow="slug slug">` before first paint (src/site/features/tournaments/event/event-follow-script.ts);
- * the festival layout renders this sheet, so a followed team is marked in the first paint of every festival
+ * the event's layout renders this sheet, so a followed team is marked in the first paint of every event
  * page and after every client-side navigation, with no React and no hydration.
  *
  * Markup hooks, all in the `data-fest-*` namespace so the site's pinned-team rules (`data-team-slug`) never
@@ -26,7 +26,7 @@ import { FOLLOW_CONFIG, type FollowEventId } from './event-follow-script';
  */
 const IDENT = /^[a-z][a-z0-9-]*$/;
 
-export interface FestivalFollowCssOptions {
+export interface EventFollowCssOptions {
   /** The stars and bold names (default true): the layout's sheet. */
   marks?: boolean;
   /** The "Your teams" cards and their empty state: the hub's own sheet (no other page carries them). */
@@ -40,7 +40,7 @@ export interface FestivalFollowCssOptions {
   emptyBySlug?: boolean;
 }
 
-export function buildFestivalFollowCss(slugs: readonly string[], opts: FestivalFollowCssOptions): string {
+export function buildEventFollowCss(slugs: readonly string[], opts: EventFollowCssOptions): string {
   for (const slug of slugs) {
     if (!IDENT.test(slug)) throw new Error(`follow-css: "${slug}" is not a CSS identifier`);
   }

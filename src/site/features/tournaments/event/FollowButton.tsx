@@ -3,10 +3,10 @@
 import { useState } from 'react';
 
 import { FEST_FOLLOW_MAX, type FollowEventId } from './event-follow-script';
-import { useFestivalFollows } from './use-event-follows';
+import { useEventFollows } from './use-event-follows';
 
 /**
- * Follow one festival team (DESIGN §35), in PinControl's conventions (DESIGN §7.12): the control says the STATE
+ * Follow one team of a live event (DESIGN §35), in PinControl's conventions (DESIGN §7.12): the control says the STATE
  * and offers the ACTION as two different things, so it never reads as a pressed or a disabled button, and it
  * has no `aria-pressed`:
  *  - not followed: one bordered button, "Follow" (its name goes on: "— <team>, saved in this browser only");
@@ -25,7 +25,7 @@ export interface FollowButtonProps {
 }
 
 export function FollowButton({ slug, name, event, className }: FollowButtonProps) {
-  const { follows, ready, available, full, set } = useFestivalFollows(event);
+  const { follows, ready, available, full, set } = useEventFollows(event);
   // A write the browser refused (storage that reads but will not save): said beside the control, which keeps its state.
   const [failed, setFailed] = useState(false);
   const save = (on: boolean) => setFailed(!set([slug], on));

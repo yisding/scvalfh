@@ -11,9 +11,9 @@ import { HAS_FESTIVAL } from '../../../../../catalog/sports/current';
 import type { TournamentEdition } from '../../../../../domain/tournaments/editions';
 import TournamentCrumbs from '../../crumbs/TournamentCrumbs';
 import { editionCrumbs } from '../../crumbs/edition-crumbs';
-import FestivalFollowSync from '../FestivalFollowSync';
-import FestivalLiveWindow from '../FestivalLiveWindow';
-import { buildFestivalFollowCss } from '../event-follow-css';
+import EventFollowSync from '../EventFollowSync';
+import EventLiveWindow from '../EventLiveWindow';
+import { buildEventFollowCss } from '../event-follow-css';
 
 /**
  * Every page of an event (DESIGN §35, §37), as EditionLayout below renders it for the festival family's events: the
@@ -25,10 +25,10 @@ import { buildFestivalFollowCss } from '../event-follow-css';
  * these, so no other route's HTML or first-load JS grows. Another sport's build renders the pages as 404s and this
  * adds nothing.
  *
- * Below the 48rem breakpoint the site's bottom chrome is hidden (owner ask, 2026-11-26): the fixed tab bar
+ * Below the 48rem breakpoint the site's bottom chrome is hidden (an owner decision): the fixed tab bar
  * (Scores, Standings, Playoffs, Teams, More) and the footer's index read as the event's own sections on a phone.
  * The body and scroll padding that cleared the tab bar go with it. Both stay in the HTML; the header's wordmark
- * still leads back to the site, and the event's pages credit their source in FestivalChrome's
+ * still leads back to the site, and the event's pages credit their source in EventChrome's
  * "Scores as of …, from TourneyMachine" line. Unlayered, so it outranks globals.css's layered rules.
  */
 const FOOTER_CSS =
@@ -43,13 +43,13 @@ const SLUGS: Record<OwnEvent, string[]> = {
   winterescape: festivalTeamSlugs('winterescape'),
 };
 const CSS: Record<OwnEvent, string> = {
-  festival: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.festival, { event: 'festival' })}${FOOTER_CSS}` : '',
-  shootingstar: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.shootingstar, { event: 'shootingstar' })}${FOOTER_CSS}` : '',
-  winterescape: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.winterescape, { event: 'winterescape' })}${FOOTER_CSS}` : '',
+  festival: HAS_FESTIVAL ? `${buildEventFollowCss(SLUGS.festival, { event: 'festival' })}${FOOTER_CSS}` : '',
+  shootingstar: HAS_FESTIVAL ? `${buildEventFollowCss(SLUGS.shootingstar, { event: 'shootingstar' })}${FOOTER_CSS}` : '',
+  winterescape: HAS_FESTIVAL ? `${buildEventFollowCss(SLUGS.winterescape, { event: 'winterescape' })}${FOOTER_CSS}` : '',
 };
 
 /**
- * A tournament's short-refresh windows as FestivalLiveWindow takes them ('start-end,start-end', ms), or null when no
+ * A tournament's short-refresh windows as EventLiveWindow takes them ('start-end,start-end', ms), or null when no
  * game in the file is in progress: then no page has a live word to show, and none carries the clock.
  */
 export function liveWindowsOf(key: FestivalKey): string | null {
@@ -66,8 +66,8 @@ export function EventLayout({ event, children }: { event: OwnEvent; children: Re
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS[event] }} />
-      <FestivalFollowSync knownSlugs={SLUGS[event]} event={event} />
-      {liveWindows !== null ? <FestivalLiveWindow windows={liveWindows} /> : null}
+      <EventFollowSync knownSlugs={SLUGS[event]} event={event} />
+      {liveWindows !== null ? <EventLiveWindow windows={liveWindows} /> : null}
       {children}
     </>
   );
@@ -96,8 +96,8 @@ export function NitqSiteLayout({ site, children }: { site: string; children: Rea
   const liveWindows = liveWindowsOf(key);
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: buildFestivalFollowCss(festivalTeamSlugs(key), { event: 'nitq' }) }} />
-      {liveWindows !== null ? <FestivalLiveWindow windows={liveWindows} /> : null}
+      <style dangerouslySetInnerHTML={{ __html: buildEventFollowCss(festivalTeamSlugs(key), { event: 'nitq' }) }} />
+      {liveWindows !== null ? <EventLiveWindow windows={liveWindows} /> : null}
       {children}
     </>
   );

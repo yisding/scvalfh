@@ -1,6 +1,6 @@
 /**
  * How the rest of the site leads to the National Hockey Festival's pages (DESIGN §35.8): the home page's notice
- * (src/site/features/home/FestivalNotice.tsx: a section head with where and when and one link to the festival's pages at
+ * (src/site/features/home/EventNotice.tsx: a section head with where and when and one link to the festival's pages at
  * /tournaments/festival/2026, shown only while the build instant is within a week before the first day and three days
  * after the last), the More sheet's Tournaments row (DESIGN §57), and the link from each /clubs/<slug> page whose club
  * is at the festival (the festival's clubs in national-clubs.json, `siteClub`).
@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 
 import ClubPage from '../../../app/clubs/[slug]/page';
 import PrivacySection from '../../../src/site/features/about/sections/PrivacySection';
-import FestivalNotice, { festivalDates, festivalNoticeMeta, festivalNoticeShown } from '../../../src/site/features/home/FestivalNotice';
+import EventNotice, { festivalDates, eventNoticeMeta, eventNoticeShown } from '../../../src/site/features/home/EventNotice';
 import { MORE_LINKS } from '../../../src/site/shell/BottomTabBar';
 import { festivalClubs, getFestival } from '../../../src/store/tournaments/live-event-files';
 import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
@@ -23,22 +23,22 @@ const BASE = FESTIVAL_EVENTS.festival.base;
 
 describe('the festival notice on /', () => {
   it('says where and when from the festival file', () => {
-    expect(festivalNoticeMeta(tournament)).toBe('Naples, Fla. · Nov 26–28');
+    expect(eventNoticeMeta(tournament)).toBe('Naples, Fla. · Nov 26–28');
     expect(festivalDates('2026-11-30', '2026-12-02')).toBe('Nov 30–Dec 2');
     expect(festivalDates('2026-11-26', '2026-11-26')).toBe('Nov 26');
   });
 
   it('is up from the venue’s midnight a week before the first day to the end of the third day after the last', () => {
     // 2026-11-19T00:00 Eastern is 05:00Z; 2026-12-01 ends at 2026-12-02T05:00Z.
-    expect(festivalNoticeShown('2026-11-19T04:59:59Z', tournament)).toBe(false);
-    expect(festivalNoticeShown('2026-11-19T05:00:00Z', tournament)).toBe(true);
-    expect(festivalNoticeShown('2026-11-26T15:00:00Z', tournament)).toBe(true);
-    expect(festivalNoticeShown('2026-12-02T04:59:59Z', tournament)).toBe(true);
-    expect(festivalNoticeShown('2026-12-02T05:00:00Z', tournament)).toBe(false);
+    expect(eventNoticeShown('2026-11-19T04:59:59Z', tournament)).toBe(false);
+    expect(eventNoticeShown('2026-11-19T05:00:00Z', tournament)).toBe(true);
+    expect(eventNoticeShown('2026-11-26T15:00:00Z', tournament)).toBe(true);
+    expect(eventNoticeShown('2026-12-02T04:59:59Z', tournament)).toBe(true);
+    expect(eventNoticeShown('2026-12-02T05:00:00Z', tournament)).toBe(false);
   });
 
   it('renders a section head with one link to the festival’s pages during the event, and nothing outside its window', () => {
-    const html = renderToStaticMarkup(createElement(FestivalNotice, { now: '2026-11-26T15:00:00Z', event: 'festival' }));
+    const html = renderToStaticMarkup(createElement(EventNotice, { now: '2026-11-26T15:00:00Z', event: 'festival' }));
     // Field hockey's build: the awards notice (src/site/features/home/AwardsNotice.tsx) is above it and takes data-first.
     expect(html).toMatch(/^<section class="sx-section" data-festival-notice="">/);
     expect(html).toMatch(/<h2[^>]*>National Hockey Festival<\/h2>/);
@@ -46,7 +46,7 @@ describe('the festival notice on /', () => {
     expect(html).toContain(`href="${BASE}"`);
     expect(textOf(html)).toContain('Results and brackets');
     expect(html).not.toMatch(/sx-band|bg-/);
-    expect(renderToStaticMarkup(createElement(FestivalNotice, { now: '2027-01-01T00:00:00Z', event: 'festival' }))).toBe('');
+    expect(renderToStaticMarkup(createElement(EventNotice, { now: '2027-01-01T00:00:00Z', event: 'festival' }))).toBe('');
   });
 });
 

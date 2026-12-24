@@ -5,9 +5,9 @@ import { useEffect, useState } from 'react';
 import { pollFreshness } from './freshness-poll';
 
 /**
- * "New scores are in" (DESIGN §35.7). The festival pages are static and a refresh is a redeploy, so a page left
+ * "New scores are in" (DESIGN §35.7). The event pages are static and a refresh is a redeploy, so a page left
  * open at the fields goes stale. While the tab is visible this asks OUR OWN origin, every 3 minutes, for one small
- * festival page and compares the scores stamp it carries (`data-fest-stamp`, the committed file's `fetchedAt`) with
+ * page of the event and compares the scores stamp it carries (`data-fest-stamp`, the committed file's `fetchedAt`) with
  * this page's own, `stamp`; when they differ, one line offers a reload (src/site/features/tournaments/event/freshness-poll.ts says
  * why a stamp and not the ETag: ncfh.net sends none). It never reloads by itself (a reader may be mid-scroll),
  * never calls TourneyMachine, stops while the tab is hidden and after the first change, and does nothing once every
@@ -16,7 +16,7 @@ import { pollFreshness } from './freshness-poll';
  * The line sits in a polite live region, so the news is announced once. Without JS there is nothing: the
  * freshness stamp beside it says how old the scores are.
  */
-export function FestivalFreshness({ complete, stamp, url }: { complete: boolean; stamp: string; url?: string }) {
+export function EventFreshness({ complete, stamp, url }: { complete: boolean; stamp: string; url?: string }) {
   const [changed, setChanged] = useState(false);
 
   useEffect(() => {
@@ -53,4 +53,4 @@ export function FestivalFreshness({ complete, stamp, url }: { complete: boolean;
   );
 }
 
-export default FestivalFreshness;
+export default EventFreshness;

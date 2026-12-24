@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
-import type { GameRowModel, SideModel } from './event-model';
+import type { GameRowModel } from './model/game-rows';
+import type { SideModel } from './model/sides';
 import { FEST_LIVE_ONLY } from './live-window';
 
 /**
@@ -19,7 +20,7 @@ import { FEST_LIVE_ONLY } from './live-window';
  * not a link, and on a touch screen the names stay tappable (`.sx-fest-games`), unlike the site's other game rows,
  * where a tap opens the game.
  */
-export function FestivalGameList({ games, id }: { games: readonly GameRowModel[]; id?: string }) {
+export function EventGameList({ games, id }: { games: readonly GameRowModel[]; id?: string }) {
   return (
     <div className="sx-gamelist sx-fest-games" id={id}>
       <ul className="sx-games">
@@ -97,4 +98,4 @@ function Side({ side, at, live }: { side: SideModel; at: 'away' | 'home'; live: 
   );
 }
 
-export default FestivalGameList;
+export default EventGameList;

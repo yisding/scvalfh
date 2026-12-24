@@ -12,7 +12,7 @@
  * them with this build's.
  */
 
-import { festivalModel } from '../event/event-model';
+import { eventModel } from '../event/model/build-model';
 import { cardOf } from '../event/qualify-view';
 import { siteClubInfo, type SiteClubLookup } from '../event/site-clubs';
 import { editionWhen, finishWords, recordWords, teamAnchor, teamRecord, type ClubLink } from '../archive/past-results-view';
@@ -178,7 +178,7 @@ export interface NationalViewDeps {
 }
 
 function liveRow(t: Extract<NationalTeam['team'], { kind: 'live' }>): Omit<NationalTeamRow, 'program' | 'squad'> {
-  const m = festivalModel(t.edition.festivalKey);
+  const m = eventModel(t.edition.festivalKey);
   const card = cardOf(m, t.teamId);
   const team = m.teamById.get(t.teamId)!;
   return {
@@ -224,7 +224,7 @@ function editionHead(t: NationalTeam['team']): Omit<NationalEditionView, 'teams'
 /** The order of a team within its edition: its division's place in the file, then its name. */
 function teamOrder(t: NationalTeam['team']): [number, string] {
   if (t.kind === 'archive') return [t.edition.divisions.indexOf(t.division), t.division.teams.find((x) => x.key === t.teamKey)!.name];
-  const m = festivalModel(t.edition.festivalKey);
+  const m = eventModel(t.edition.festivalKey);
   const team = m.teamById.get(t.teamId)!;
   return [m.file.divisions.findIndex((d) => d.key === team.divisionKey), team.name];
 }

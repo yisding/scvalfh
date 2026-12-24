@@ -1,5 +1,5 @@
 /**
- * When a tournament page may call a game "Live" (owner decision, 2026-12-03): only while the event's short refreshes
+ * When a tournament page may call a game "Live": only while the event's short refreshes
  * are running. In an import-free leaf, so the server components share the attribute names and a test drives the
  * clock without a browser.
  *
@@ -7,7 +7,7 @@
  * (src/domain/tournaments/event-crons.ts), so a game it has in progress is in progress, give or take those minutes. Outside
  * those hours nothing re-reads it until the next day, or ever once the event is over, and the last build would go on
  * calling that game live. So the live words ship hidden, each beside the words that stand without them, and
- * src/site/features/tournaments/event/FestivalLiveWindow.tsx stamps `<html data-fest-live>` while the reader's clock is inside one of
+ * src/site/features/tournaments/event/EventLiveWindow.tsx stamps `<html data-fest-live>` while the reader's clock is inside one of
  * the event's refresh windows (shortRefreshWindows); app/globals.css shows one or the other. Without JavaScript, and
  * before or after the windows, no game is live: it reads as a game still to play.
  *

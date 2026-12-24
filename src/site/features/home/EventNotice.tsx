@@ -23,12 +23,12 @@ import { HAS_FESTIVAL } from '../../../catalog/sports/current';
  * heading and the link keeps its line.
  *
  * Shown only in field hockey's build (HAS_FESTIVAL) and only while the build instant falls between a week before the
- * first day and three days after the last (festivalNoticeShown): the page is static, so the build decides whether it
+ * first day and three days after the last (eventNoticeShown): the page is static, so the build decides whether it
  * is rendered. Taking it down cannot wait for a build: field hockey's last scheduled refresh of the season is the
  * festival's last day (update-data.yml, Saturdays to November; the festival job ends Nov 28), and the other sports'
  * refreshes do not rebuild its Worker, so a page built inside the window would keep the notice until the next code
  * push. So the root layout's festival head script also stamps `<html data-fest-over>` once the reader's clock reaches
- * festivalNoticeCloses (embedded at build time; follow-script.ts festivalHeadScript), and app/globals.css hides
+ * eventNoticeCloses (embedded at build time; follow-script.ts eventFollowHeadScript), and app/globals.css hides
  * `[data-festival-notice]` under it, before first paint. Without JS it stays until the next build.
  */
 
@@ -45,17 +45,17 @@ const AP_STATE: Readonly<Record<string, string>> = { FL: 'Fla.', VA: 'Va.' };
  * Whether `instant` (ISO UTC) falls inside the notice's window: from the venue's midnight NOTICE_DAYS_BEFORE days
  * before `startDate` to the end of the venue's day NOTICE_DAYS_AFTER days after `endDate`.
  */
-export function festivalNoticeShown(
+export function eventNoticeShown(
   instant: string,
   tournament: Pick<FestivalTournament, 'startDate' | 'endDate' | 'utcOffset'>,
 ): boolean {
   const opens = Date.parse(`${tournament.startDate}T00:00:00${tournament.utcOffset}`) - NOTICE_DAYS_BEFORE * DAY_MS;
   const at = Date.parse(instant);
-  return at >= opens && at < festivalNoticeCloses(tournament);
+  return at >= opens && at < eventNoticeCloses(tournament);
 }
 
 /** The instant (ms) the notice comes down: the end of the venue's day NOTICE_DAYS_AFTER days after `endDate`. */
-export function festivalNoticeCloses(tournament: Pick<FestivalTournament, 'endDate' | 'utcOffset'>): number {
+export function eventNoticeCloses(tournament: Pick<FestivalTournament, 'endDate' | 'utcOffset'>): number {
   return Date.parse(`${tournament.endDate}T00:00:00${tournament.utcOffset}`) + (NOTICE_DAYS_AFTER + 1) * DAY_MS;
 }
 
@@ -70,7 +70,7 @@ export function festivalDates(startDate: string, endDate: string): string {
  * "Naples, Fla. · Nov 26–28"; with more than one complex their towns, one state named once ("Glen Allen and
  * Midlothian, Va. · Nov 27–29").
  */
-export function festivalNoticeMeta(tournament: Pick<FestivalTournament, 'startDate' | 'endDate' | 'venue' | 'venues'>): string {
+export function eventNoticeMeta(tournament: Pick<FestivalTournament, 'startDate' | 'endDate' | 'venue' | 'venues'>): string {
   const venues = tournament.venues ?? [tournament.venue];
   const states = [...new Set(venues.map((v) => v.state))];
   const place =
@@ -99,21 +99,21 @@ export function noticeSpan(event: FestivalEventId): Pick<FestivalTournament, 'st
   return event === 'nitq' ? nitqSeasonSpan() : getFestival(event).tournament;
 }
 
-export function FestivalNotice({ now = BUILD_INSTANT, event }: { now?: string; event: FestivalEventId }) {
+export function EventNotice({ now = BUILD_INSTANT, event }: { now?: string; event: FestivalEventId }) {
   if (!HAS_FESTIVAL) return null;
   const span = noticeSpan(event);
-  if (!festivalNoticeShown(now, span)) return null;
+  if (!eventNoticeShown(now, span)) return null;
   const info = FESTIVAL_EVENTS[event];
   const hook = { [FOLLOW_CONFIG[event].noticeAttr]: '' };
   // "Brackets" only where the placement games are finals: the NITQ's crossovers decide no title (DESIGN §49).
   const finals = event !== 'nitq' && info.placementWord === 'finals' && getFestival(event).games.some((g) => g.kind === 'placement');
   // First when no event before it in the registry's order shows its notice now.
   const earlier = FESTIVAL_EVENT_IDS.slice(0, FESTIVAL_EVENT_IDS.indexOf(event));
-  const first = !AWARDS_NOTICE_SHOWN && earlier.every((e) => !festivalNoticeShown(now, noticeSpan(e)));
+  const first = !AWARDS_NOTICE_SHOWN && earlier.every((e) => !eventNoticeShown(now, noticeSpan(e)));
   const meta =
     event === 'nitq'
       ? `${NITQ_SEASON.sites.length} sites · ${festivalDates(span.startDate, span.endDate)}`
-      : festivalNoticeMeta(getFestival(event).tournament);
+      : eventNoticeMeta(getFestival(event).tournament);
   const label = event === 'nitq' ? 'Results and qualified teams' : finals ? 'Results and brackets' : 'Results and pool tables';
   return (
     <section className="sx-section" data-first={first ? '' : undefined} {...hook}>
@@ -122,4 +122,4 @@ export function FestivalNotice({ now = BUILD_INSTANT, event }: { now?: string; e
   );
 }
 
-export default FestivalNotice;
+export default EventNotice;

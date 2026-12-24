@@ -1,5 +1,5 @@
 /**
- * "New scores are in" (DESIGN §35.7; src/site/features/tournaments/event/freshness-poll.ts, FestivalFreshness.tsx): ncfh.net sends no
+ * "New scores are in" (DESIGN §35.7; src/site/features/tournaments/event/freshness-poll.ts, EventFreshness.tsx): ncfh.net sends no
  * ETag or Last-Modified, so the poll compares the scores stamp every festival page prints (`data-fest-stamp`, the
  * committed file's fetchedAt) instead. Here: the stamp is on the rendered pages, including the one polled, and the
  * poll, driven with a fake fetch, clock and tab, asks the right page, says so once on a change and otherwise keeps

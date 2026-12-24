@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
-import type { BracketColumnModel, PlacementGameModel, SideModel } from './event-model';
+import type { BracketColumnModel, PlacementGameModel } from './model/placement-bracket';
+import type { SideModel } from './model/sides';
 import { FEST_LIVE_ONLY } from './live-window';
 
 /**

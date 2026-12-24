@@ -1,5 +1,5 @@
 /**
- * The /festival view builders (components/festival/*-view.ts, festival-model.ts; DESIGN §35) over the committed
+ * A live event's view builders (src/site/features/tournaments/event/*-view.ts and model/; DESIGN §35) over the committed
  * data/field-hockey/festival.json and the festival's clubs in national-clubs.json, and over copies of the file edited in memory: what a
  * pool table ranks, who fills a placement game's side at each stage of its source pool, how a level placement
  * game reads, which slot is "latest" and which "up next" (from statuses, never the clock), how clubs group, and
@@ -16,23 +16,24 @@ import { buildClubView } from '../../../../src/site/features/tournaments/event/e
 import { buildDivisionView } from '../../../../src/site/features/tournaments/event/division-view';
 import {
   SHOOTOUT_WORDS,
+  playingTeamIds,
+  sidesOf,
+} from '../../../../src/site/features/tournaments/event/model/sides';
+import {
   bracketColumns,
-  buildFestivalModel,
   columnTitle,
   finalLabel,
-  festivalModel,
-  gameRow,
-  latestAndNext,
-  placeOf,
-  placementPath,
-  playingTeamIds,
-  poolTable,
-  sidesOf,
-  teamCard,
-  teamGame,
-  teamGames,
-  type FestivalModel,
-} from '../../../../src/site/features/tournaments/event/event-model';
+} from '../../../../src/site/features/tournaments/event/model/placement-bracket';
+import {
+  buildEventModel,
+  eventModel,
+} from '../../../../src/site/features/tournaments/event/model/build-model';
+import { gameRow, latestAndNext } from '../../../../src/site/features/tournaments/event/model/game-rows';
+import { placeOf, poolTable } from '../../../../src/site/features/tournaments/event/model/pools';
+import { placementPath } from '../../../../src/site/features/tournaments/event/model/placement-path';
+import { teamCard } from '../../../../src/site/features/tournaments/event/model/team-card';
+import { teamGame, teamGames } from '../../../../src/site/features/tournaments/event/model/team-games';
+import { type EventModel } from '../../../../src/site/features/tournaments/event/model/event-model';
 import { bothClocks, clockET, clockPT, dayLabelET, slotHeading, stampWords, whenET } from '../../../../src/site/features/tournaments/event/event-time';
 import { buildHubView, californiaGroups, eventDates, statusLine } from '../../../../src/site/features/tournaments/event/event-hub-view';
 import { buildScheduleView } from '../../../../src/site/features/tournaments/event/schedule-view';
@@ -50,16 +51,16 @@ import { type FestivalFile, type FestivalGame } from '../../../../src/domain/tou
 const FESTIVAL_BASE = FESTIVAL_EVENTS.festival.base;
 
 const FILE = getFestival();
-const M = festivalModel('festival');
+const M = eventModel('festival');
 
 /** A deep copy of the committed file, edited by `edit`, as a model (the clubs resolved again on it). */
-function edited(edit: (file: FestivalFile) => void): FestivalModel {
+function edited(edit: (file: FestivalFile) => void): EventModel {
   const file = structuredClone(FILE) as FestivalFile;
   // Start every edit from unfilled placement sides, as the bracket reads before the event staff fill them, so a
   // refresh that fills them never changes what these cases test. An edit that names a team still does.
   for (const g of file.games) if (g.kind === 'placement') for (const side of g.sides) side.teamId = null;
   edit(file);
-  return buildFestivalModel(file, resolveFestivalClubs(file, getFestivalClubsFile()));
+  return buildEventModel(file, resolveFestivalClubs(file, getFestivalClubsFile()));
 }
 
 function finalize(g: FestivalGame, score: [number, number] = [1, 0]): void {

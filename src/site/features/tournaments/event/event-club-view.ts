@@ -1,30 +1,22 @@
 import type { FestivalClub } from '../../../../store/tournaments/live-event-files';
 import type { FestivalGame } from '../../../../domain/tournaments/event-file-schema';
 import { listWords, plural } from '../../../../core/words';
-import {
-  byDayAndSlot,
-  clubHref,
-  placementPath,
-  playingTeamIds,
-  poolTable,
-  teamGame,
-  teamGames,
-  type DayModel,
-  type FestivalModel,
-  type PlacementPathModel,
-  type PoolTableModel,
-  type TeamCardModel,
-  type TeamGameModel,
-} from './event-model';
+import { byDayAndSlot, type DayModel } from './model/game-rows';
+import { clubHref, type EventModel } from './model/event-model';
+import { placementPath, type PlacementPathModel } from './model/placement-path';
+import { playingTeamIds } from './model/sides';
+import { poolTable, type PoolTableModel } from './model/pools';
+import { teamGame, teamGames, type TeamGameModel } from './model/team-games';
+import { type TeamCardModel } from './model/team-card';
 import { nationalClubInstagramUrl } from '../../../../store/links/instagram';
 import { cardOf } from './qualify-view';
 import { siteClubInfo, type SiteClubInfo, type SiteClubLookup } from './site-clubs';
 
 /**
- * /festival/clubs/[club] (DESIGN §35 §6): everything a parent following one club needs. The club's teams in one
+ * A club's page at an event (DESIGN §35 §6): everything a parent following one club needs. The club's teams in one
  * summary table; every game of every one of them merged by day and time (one club often has teams on three
  * fields at once); then each team's own section: its games, its pool table with the team marked, and its
- * Saturday placement path.
+ * placement path.
  */
 export interface ClubTeamSectionModel {
   card: TeamCardModel;
@@ -58,7 +50,7 @@ export interface ClubViewModel {
   curated: boolean;
   site: { name: string; href: string } | null;
   /**
-   * The other festival clubs that are the same club on this site (spec §3: USA Field Hockey lists HTC's East Coast
+   * The event's other clubs that are the same club on this site (spec §3: USA Field Hockey lists HTC's East Coast
    * U16 team and its California U19 team as two clubs, "HTC" and "HTC CA", and so does national-clubs.json). Each
    * page links the other, California first, with the divisions so a reader can tell them apart.
    */
@@ -74,7 +66,7 @@ export interface ClubViewModel {
   finals: number;
 }
 
-/** What a festival page says about a club: hometown, one-sentence description, website and Instagram account. */
+/** What an event's page says about a club: hometown, one-sentence description, website and Instagram account. */
 export interface ClubProfileModel {
   /** 'San Francisco, Calif.', or null when nothing confirms one. */
   region: string | null;
@@ -84,8 +76,8 @@ export interface ClubProfileModel {
 }
 
 /**
- * A club's profile, shared by its club page and each of its team pages (owner ask, 2026-11-26): the curated
- * festival entry's own fields first (national-clubs.json, each with evidence), then the club's page on this site
+ * A club's profile, shared by its club page and each of its team pages: the curated
+ * event entry's own fields first (national-clubs.json, each with evidence), then the club's page on this site
  * (data/field-hockey/clubs.json) for a site club.
  */
 export function clubProfile(club: FestivalClub, info: SiteClubInfo | null): ClubProfileModel {
@@ -98,15 +90,15 @@ export function clubProfile(club: FestivalClub, info: SiteClubInfo | null): Club
 }
 
 /** The divisions of a club's teams, in team order, each once: ['U12', 'U16']. */
-function divisionsOf(m: FestivalModel, teamIds: readonly string[]): string[] {
+function divisionsOf(m: EventModel, teamIds: readonly string[]): string[] {
   return [...new Set(teamIds.map((id) => m.divisionByKey.get(m.teamById.get(id)!.divisionKey)!.short))];
 }
 
 /**
- * The other festival clubs that are the same club on this site (HTC and HTC CA), California first, each with its
- * divisions so a reader can tell them apart. Shared by a club's page and its /festival/clubs row.
+ * The event's other clubs that are the same club on this site (HTC and HTC CA), California first, each with its
+ * divisions so a reader can tell them apart. Shared by a club's page and its row on the clubs page.
  */
-export function siblingClubs(m: FestivalModel, club: FestivalClub): ClubSiblingModel[] {
+export function siblingClubs(m: EventModel, club: FestivalClub): ClubSiblingModel[] {
   if (!club.siteClub) return [];
   return m.clubs
     .filter((c) => c.slug !== club.slug && c.siteClub === club.siteClub)
@@ -114,7 +106,7 @@ export function siblingClubs(m: FestivalModel, club: FestivalClub): ClubSiblingM
     .map((c) => ({ slug: c.slug, name: c.name, href: clubHref(c.slug, m.base), divisions: listWords(divisionsOf(m, c.teamIds)) }));
 }
 
-export function buildClubView(slug: string, m: FestivalModel, site: SiteClubLookup = siteClubInfo): ClubViewModel | null {
+export function buildClubView(slug: string, m: EventModel, site: SiteClubLookup = siteClubInfo): ClubViewModel | null {
   const club = m.clubBySlug.get(slug);
   if (!club) return null;
   const info = club.siteClub ? site(club.siteClub) : null;

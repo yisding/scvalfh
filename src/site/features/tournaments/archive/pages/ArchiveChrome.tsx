@@ -6,7 +6,7 @@ import { divisionHref } from '../past-results-view';
 
 /**
  * The head of an archived edition's pages (DESIGN §58.2): the page's title and one meta line, then the edition's tab
- * row, Overview and one tab per division, as a live edition's FestivalChrome draws it (`.sx-tabs`, scrolling sideways on
+ * row, Overview and one tab per division, as a live edition's EventChrome draws it (`.sx-tabs`, scrolling sideways on
  * a phone). The breadcrumb above it is the edition layout's (src/site/features/tournaments/event/pages/EventLayout.tsx EditionLayout).
  * No freshness line, follow mark or live word: a finished edition's results do not change.
  *

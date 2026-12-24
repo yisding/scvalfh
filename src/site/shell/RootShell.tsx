@@ -7,8 +7,8 @@ import { BUILD_INSTANT } from '../layout/build-instant';
 import { DISCLOSURE_SCRIPT } from './disclosure-script';
 import { aheadMidnights, aheadTargets, dayAheadScript } from '../features/schedule/day-behind';
 import { clubFollowHeadScript } from '../features/club-season/follow/follow-script';
-import { festivalHeadScript } from '../features/tournaments/event/event-follow-script';
-import { festivalNoticeCloses } from '../features/home/FestivalNotice';
+import { eventFollowHeadScript } from '../features/tournaments/event/event-follow-script';
+import { eventNoticeCloses } from '../features/home/EventNotice';
 import { nitqSeasonSpan } from '../../domain/tournaments/nitq-season';
 import { buildLeagueScopeCss } from '../prefs/league-scope-css';
 import { buildPrefsScript } from '../prefs/prefs-script';
@@ -50,13 +50,13 @@ const PREFS_SCRIPT = buildPrefsScript({
 const SCOPE_CSS = buildLeagueScopeCss(LEAGUE_IDS);
 /** The festival head script, with the instant the home page's notice comes down baked in (field hockey only). */
 const FEST_HEAD_SCRIPT = HAS_FESTIVAL
-  ? festivalHeadScript(festivalNoticeCloses(getFestival().tournament), [
+  ? eventFollowHeadScript(eventNoticeCloses(getFestival().tournament), [
       // Shooting Star Thanksgiving's follows (data-star-follow) and its notice's over-stamp (DESIGN §37).
-      { event: 'shootingstar', closesMs: festivalNoticeCloses(getFestival('shootingstar').tournament) },
+      { event: 'shootingstar', closesMs: eventNoticeCloses(getFestival('shootingstar').tournament) },
       // The National Indoor Tournament Qualifier season's (data-nitq-follow, data-nitq-over; DESIGN §49.8).
-      { event: 'nitq', closesMs: festivalNoticeCloses(nitqSeasonSpan()) },
+      { event: 'nitq', closesMs: eventNoticeCloses(nitqSeasonSpan()) },
       // The NFHCA Winter Escape Showcase's (data-wes-follow, data-wes-over; DESIGN §54).
-      { event: 'winterescape', closesMs: festivalNoticeCloses(getFestival('winterescape').tournament) },
+      { event: 'winterescape', closesMs: eventNoticeCloses(getFestival('winterescape').tournament) },
     ])
   : '';
 
@@ -100,7 +100,7 @@ export default function RootShell({ children, fontVariables }: { children: React
             paint, so /festival's stylesheet marks them in the first paint and after every client-side
             navigation; see src/site/features/tournaments/event/event-follow-script.ts. It also stamps data-fest-over once the
             reader's clock is past the home page notice's window, which hides the notice without a rebuild
-            (src/site/features/home/FestivalNotice.tsx). Field hockey's build only. */}
+            (src/site/features/home/EventNotice.tsx). Field hockey's build only. */}
         {/* The followed club teams (DESIGN §41.8), the volleyball build's: stamps data-club-follow on <html> before
             first paint, so the hub's and the day pages' stylesheets reveal and mark them in the first paint and after
             every client-side navigation (src/site/features/club-season/follow/follow-script.ts). It takes the festival's

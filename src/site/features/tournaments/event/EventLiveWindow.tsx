@@ -10,7 +10,7 @@ import { FEST_LIVE_ATTR, watchLiveWindows, type LiveWindow } from './live-window
  * the event's layout, and only when the file has a game in progress. `windows` is the list as one string
  * ('start-end,start-end', ms), so the effect runs once per list. Renders nothing.
  */
-export function FestivalLiveWindow({ windows }: { windows: string }) {
+export function EventLiveWindow({ windows }: { windows: string }) {
   useEffect(() => {
     const list: LiveWindow[] = windows
       .split(',')
@@ -36,4 +36,4 @@ export function FestivalLiveWindow({ windows }: { windows: string }) {
   return null;
 }
 
-export default FestivalLiveWindow;
+export default EventLiveWindow;

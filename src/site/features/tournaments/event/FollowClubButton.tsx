@@ -4,10 +4,10 @@ import { useState } from 'react';
 
 import { plural } from '../../../../core/words';
 import { FEST_FOLLOW_MAX, type FollowEventId } from './event-follow-script';
-import { useFestivalFollows } from './use-event-follows';
+import { useEventFollows } from './use-event-follows';
 
 /**
- * Follow every team of one festival club at once (DESIGN §35), in FollowButton's conventions: the state in words
+ * Follow every team of one of the event's clubs at once (DESIGN §35), in FollowButton's conventions: the state in words
  * ("Following all 7 teams") and the action as a separate text button. A club whose teams would take the list past
  * FEST_FOLLOW_MAX says so instead of following some of them.
  */
@@ -21,7 +21,7 @@ export interface FollowClubButtonProps {
 }
 
 export function FollowClubButton({ slugs, name, event, className }: FollowClubButtonProps) {
-  const { follows, ready, available, set } = useFestivalFollows(event);
+  const { follows, ready, available, set } = useEventFollows(event);
   // A write the browser refused (storage that reads but will not save): said beside the control, which keeps its state.
   const [failed, setFailed] = useState(false);
   const save = (on: boolean) => setFailed(!set(slugs, on));

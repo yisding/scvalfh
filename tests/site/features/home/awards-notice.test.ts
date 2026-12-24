@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import AwardsNotice from '../../../../src/site/features/home/AwardsNotice';
 import { AWARDS_DRAFT_PATH, AWARDS_URL } from '../../../../src/site/features/home/awards';
 import { SPORT_IDS } from '../../../../src/catalog/sports/current';
-import FestivalNotice from '../../../../src/site/features/home/FestivalNotice';
+import EventNotice from '../../../../src/site/features/home/EventNotice';
 import { REPO } from '../../../support/helpers';
 import { textOf } from '../../../support/html-text';
 
@@ -37,7 +37,7 @@ describe('the awards notice on /', () => {
 
   it('alone takes the first-section spacing: the festival notices under it keep the regular spacing', () => {
     for (const event of ['festival', 'shootingstar'] as const) {
-      const html = renderToStaticMarkup(createElement(FestivalNotice, { now: '2026-11-26T15:00:00Z', event }));
+      const html = renderToStaticMarkup(createElement(EventNotice, { now: '2026-11-26T15:00:00Z', event }));
       expect(html, event).toMatch(/^<section class="sx-section"/);
       expect(html, event).not.toContain('data-first');
     }

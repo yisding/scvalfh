@@ -1,22 +1,16 @@
-import {
-  divisionHref,
-  placementPath,
-  poolTable,
-  teamGames,
-  type FestivalModel,
-  type PlacementPathModel,
-  type PoolTableModel,
-  type TeamCardModel,
-  type TeamGameModel,
-} from './event-model';
+import { divisionHref, type EventModel } from './model/event-model';
+import { placementPath, type PlacementPathModel } from './model/placement-path';
+import { poolTable, type PoolTableModel } from './model/pools';
+import { teamGames, type TeamGameModel } from './model/team-games';
+import { type TeamCardModel } from './model/team-card';
 import { clubProfile, type ClubProfileModel } from './event-club-view';
 import { cardOf } from './qualify-view';
 import { siteClubInfo, type SiteClubLookup } from './site-clubs';
 
 /**
- * /festival/teams/[team] (DESIGN §35 §6): one team's record and place, every game it plays (pool games, and a
+ * A team's page at an event (DESIGN §35 §6): its record and place, every game it plays (pool games, and a
  * placement game once TourneyMachine names it or its finished pool puts it alone at the place: gamesOfTeam), its
- * pool table with the team marked, and where each final pool place sends it on Saturday.
+ * pool table with the team marked, and where each final pool place sends it.
  */
 export interface TeamViewModel {
   card: TeamCardModel;
@@ -28,11 +22,11 @@ export interface TeamViewModel {
   path: PlacementPathModel;
   /** TourneyMachine's results page (the feed has no per-team page). */
   resultsUrl: string;
-  /** The team's club: its hometown, description and website, as on the club's own festival page. */
+  /** The team's club: its hometown, description and website, as on the club's own page at the event. */
   club: ClubProfileModel;
 }
 
-export function buildTeamView(slug: string, m: FestivalModel, site: SiteClubLookup = siteClubInfo): TeamViewModel | null {
+export function buildTeamView(slug: string, m: EventModel, site: SiteClubLookup = siteClubInfo): TeamViewModel | null {
   const team = m.teamBySlug.get(slug);
   if (!team) return null;
   const division = m.divisionByKey.get(team.divisionKey)!;

@@ -1,5 +1,5 @@
 /**
- * "Live" on the tournament pages (src/site/features/tournaments/event/live-window.ts, LiveWords.tsx, FestivalLiveWindow.tsx; owner
+ * "Live" on the tournament pages (src/site/features/tournaments/event/live-window.ts, LiveWords.tsx, EventLiveWindow.tsx; owner
  * decision 2026-12-03): a game the feed has in progress is called live only while the event's 10-minute refreshes are
  * running (src/domain/tournaments/event-crons.ts shortRefreshWindows), by the reader's clock. Here: the clock, driven with a
  * fake browser; that every live word and in-progress score ships hidden behind `data-fest-live-only`, beside the words
@@ -13,11 +13,16 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import FestivalGameList from '../../../../src/site/features/tournaments/event/FestivalGameList';
+import EventGameList from '../../../../src/site/features/tournaments/event/EventGameList';
 import { NowOrNext } from '../../../../src/site/features/tournaments/event/LiveWords';
 import { PlacementBox } from '../../../../src/site/features/tournaments/event/PlacementBracket';
 import TeamGameList from '../../../../src/site/features/tournaments/event/TeamGameList';
-import { buildFestivalModel, gameRow, placementGame, teamCard, teamGame, type FestivalModel } from '../../../../src/site/features/tournaments/event/event-model';
+import { buildEventModel } from '../../../../src/site/features/tournaments/event/model/build-model';
+import { gameRow } from '../../../../src/site/features/tournaments/event/model/game-rows';
+import { placementGame } from '../../../../src/site/features/tournaments/event/model/placement-bracket';
+import { teamCard } from '../../../../src/site/features/tournaments/event/model/team-card';
+import { teamGame } from '../../../../src/site/features/tournaments/event/model/team-games';
+import { type EventModel } from '../../../../src/site/features/tournaments/event/model/event-model';
 import {
   FEST_LIVE_ATTR,
   LIVE_RECHECK_MS,
@@ -46,10 +51,10 @@ const FILE = getFestival();
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
 
 /** A copy of the committed file, edited, as a model. */
-function edited(edit: (file: FestivalFile) => void): FestivalModel {
+function edited(edit: (file: FestivalFile) => void): EventModel {
   const file = structuredClone(FILE) as FestivalFile;
   edit(file);
-  return buildFestivalModel(file, resolveFestivalClubs(file, getFestivalClubsFile()));
+  return buildEventModel(file, resolveFestivalClubs(file, getFestivalClubsFile()));
 }
 
 /** The text a reader gets with the live words hidden (no stamp on `<html>`) or shown (stamped). */
@@ -176,13 +181,13 @@ describe('a game in progress on the pages', () => {
   const teamId = livePool.sides[0].teamId!;
 
   it('a schedule row: "Live" and the score so far are live-only; without them it is a game still to play', () => {
-    const html = render(createElement(FestivalGameList, { games: [gameRow(m, livePool)] }));
+    const html = render(createElement(EventGameList, { games: [gameRow(m, livePool)] }));
     expect(html).toContain('<small data-fest-live-only="">Live</small>');
     expect(html.match(/class="sx-num sx-game-score"[^>]*data-fest-live-only=""/g)).toHaveLength(2);
     expect(shown(html, true)).toContain('Live');
     expect(shown(html, false)).not.toMatch(/Live|Final/);
     // A final's status and scores are never gated.
-    const done = render(createElement(FestivalGameList, { games: [gameRow(m, FILE.games.find((g) => g.status === 'final' && g.key !== pool.key)!)] }));
+    const done = render(createElement(EventGameList, { games: [gameRow(m, FILE.games.find((g) => g.status === 'final' && g.key !== pool.key)!)] }));
     expect(done).toContain('<small>Final</small>');
     expect(done).not.toContain('data-fest-live');
   });

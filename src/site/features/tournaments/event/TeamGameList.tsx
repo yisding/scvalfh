@@ -1,7 +1,8 @@
 import Link from 'next/link';
 
 import ResultChip from '../../../shared/games/ResultChip';
-import type { SideModel, TeamGameModel } from './event-model';
+import type { SideModel } from './model/sides';
+import type { TeamGameModel } from './model/team-games';
 import { LiveOnly } from './LiveWords';
 import { FEST_LIVE_OFF } from './live-window';
 
