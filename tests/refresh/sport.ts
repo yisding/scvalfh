@@ -5,7 +5,8 @@
  * hold, its pages render. No names, no counts, no dates of one season; a test of fixed logic or of one day's state
  * belongs with the fixtures (tests/fixtures), where no refresh can fail it.
  *
- * A full run (ci.yml's `pnpm test`, no SCVAL_SPORT) checks every sport's files; a refresh checks its own.
+ * A full run (ci.yml's `pnpm test`, no SCVAL_SPORT) checks every sport's files, and renders field hockey's pages; a
+ * refresh checks and renders its own. ci.yml's job for each other sport runs the directory as that sport's refresh does.
  */
 import { SPORT_IDS, type SportId } from '../../src/catalog/sports/current';
 

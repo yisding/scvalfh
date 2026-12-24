@@ -93,9 +93,13 @@ describe('the roster view of every team (src/site/features/teams/roster-view.ts)
         if (row.jersey) expect(row.jersey.elsewhere, `${slug} / ${row.name}`).toBe(p.provenance.jersey !== 'list');
         expect(row.nameElsewhere, `${slug} / ${row.name}`).toBe(p.provenance.name !== null && p.provenance.name !== 'list');
       }
-      // A list put together here has no one page behind it: each name is marked, and links the page that places her.
+      // A list put together here has no one page behind it: each name is marked, and links the page that places her. Not
+      // so an official name that page spells otherwise (`listedAs`): it is the registry's own word, and cites a page
+      // only where another spells it so (`from.name`, src/domain/players/team-rosters-schema.ts).
       if (view.record === 'school' && view.otherRosters.status === 'listed' && view.otherRosters.assembledHere === true) {
-        for (const row of view.rows) expect(row.nameElsewhere, `${slug} / ${row.name}`).toBe(true);
+        for (const row of view.rows) {
+          if (byKey.get(row.key)!.listedAs === null) expect(row.nameElsewhere, `${slug} / ${row.name}`).toBe(true);
+        }
       }
       expect(view.hasElsewhere, slug).toBe(view.rows.some((r) => r.nameElsewhere || r.jersey?.elsewhere || r.facts.some((f) => f.elsewhere)));
 
