@@ -35,8 +35,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { restoreBuild, stubBuild } from '../../../support/home-build';
 import { renderAsync } from '../../../support/render-async';
 import { indexClubPlayers } from '../../../../src/domain/clubs/club-player-index';
+import { leagueViews, type LeagueViews } from '../../../support/club-league-views';
 
-type View = typeof import('../../../../src/site/features/club-season/league-view');
 type Rosters = typeof import('../../../../src/store/clubs/league-rosters');
 type Recruiting = typeof import('../../../../src/store/clubs/club-recruiting');
 type People = typeof import('../../../../src/store/clubs/club-player-index');
@@ -69,7 +69,7 @@ const textOf = (markup: string): string =>
     .trim();
 
 describe('a club team’s roster in the volleyball build', () => {
-  let view: View;
+  let view: LeagueViews;
   let rosters: Rosters;
   let recruiting: Recruiting;
   let people: People;
@@ -79,11 +79,11 @@ describe('a club team’s roster in the volleyball build', () => {
   let nameKey: (name: string) => string;
   /** A tracked row's position on her high school roster, in the school team page's words; null where it has none. */
   let positionOf: (key: string) => string | null;
-  const pages: { path: string; html: string; team: NonNullable<ReturnType<View['buildTeamView']>>; rowIds: number[]; season: string }[] = [];
+  const pages: { path: string; html: string; team: NonNullable<ReturnType<LeagueViews['buildTeamView']>>; rowIds: number[]; season: string }[] = [];
 
   beforeAll(async () => {
     stubBuild('volleyball');
-    view = await import('../../../../src/site/features/club-season/league-view');
+    view = await leagueViews();
     rosters = await import('../../../../src/store/clubs/league-rosters');
     recruiting = await import('../../../../src/store/clubs/club-recruiting');
     people = await import('../../../../src/store/clubs/club-player-index');
@@ -553,7 +553,7 @@ describe('a club team’s roster in another build', () => {
   afterAll(restoreBuild);
 
   it('reads no roster and no recruiting file, and makes no team page', async () => {
-    const view = await import('../../../../src/site/features/club-season/league-view');
+    const view = await leagueViews();
     const { leagueRosters } = await import('../../../../src/store/clubs/league-rosters');
     const { clubRecruiting } = await import('../../../../src/store/clubs/club-recruiting');
     expect(view.teamParams()).toEqual([]);

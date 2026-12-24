@@ -7,7 +7,7 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
 import { LeagueBracket, LeagueHead, MatchList, PoolTable } from '../league/LeagueParts';
-import { buildRoundView } from '../league-view';
+import { buildRoundView } from '../league/round-view';
 
 /**
  * /club-season/<season>/<key>/<age group>/<round> — one round of an age group of an NCVA league (DESIGN §41): its

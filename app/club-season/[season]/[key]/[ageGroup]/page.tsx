@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { AgeGroupPage, ageGroupMetadata } from '../../../../../src/site/features/club-season/pages/AgeGroupPage';
-import { ageGroupParams } from '../../../../../src/site/features/club-season/league-view';
+import { ageGroupParams } from '../../../../../src/site/features/club-season/league/entries';
 
 /**
  * /club-season/<season>/<key>/<age group> — one age group of an NCVA league (DESIGN §41): src/site/features/club-season/pages/

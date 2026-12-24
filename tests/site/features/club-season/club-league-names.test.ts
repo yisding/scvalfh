@@ -23,6 +23,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { restoreBuild, stubBuild } from '../../../support/home-build';
 import { REPO } from '../../../support/helpers';
+import { leagueViews, type LeagueViews } from '../../../support/club-league-views';
 
 const CSS = readFileSync(path.join(REPO, 'app/globals.css'), 'utf8');
 
@@ -34,19 +35,18 @@ function rule(selector: string): string {
 }
 
 describe('a club team’s name on a phone', () => {
-  type View = typeof import('../../../../src/site/features/club-season/league-view');
-  let view: View;
+  let view: LeagueViews;
   const ageGroups: { path: string; html: string; columns: number; teams: number; hasScore: boolean }[] = [];
   let roundHtml = '';
   let dayHtml = '';
 
   beforeAll(async () => {
     stubBuild('volleyball');
-    view = await import('../../../../src/site/features/club-season/league-view');
+    view = await leagueViews();
     const age = await import('../../../../src/site/features/club-season/pages/AgeGroupPage');
     const round = await import('../../../../src/site/features/club-season/pages/RoundPage');
     const day = await import('../../../../src/site/features/club-season/pages/DayPage');
-    const dayView = await import('../../../../src/site/features/club-season/day-view');
+    const dayView = await import('../../../../src/site/features/club-season/league/day-view');
     for (const p of view.ageGroupParams()) {
       const v = view.buildAgeGroupView(p.season, p.key, p.ageGroup)!;
       if (v.standings.length === 0) continue;

@@ -1,40 +1,26 @@
 /**
- * A day of play's page as words and links (`/club-season/<season>/day/<date>`; DESIGN §41.7; docs/MULTI-SPORT.md, "Ready
- * to build", item 5b): the matches of the local clubs' teams on one Pacific day, by event, age group and site, with the
- * counting in src/domain/club-season/club-day.ts. This module chooses every word the page prints and every link it carries, so
- * tests/ui/club-day.test.ts can read them over the real file.
+ * A day of play's page (`/club-season/<season>/day/<date>`; DESIGN §41.7) as words and links: the matches of the local
+ * clubs' teams on one Pacific day, by event, age group and site. The counting is src/domain/club-season/club-day.ts. One
+ * page covers every event of the season played that day.
  *
- * One page covers every event of the season played that day: today the Power League alone, later a league day and a
- * tournament on one date. The page is read at build time through src/store/club-season/ncva.ts, only inside a render,
- * `generateStaticParams` or `generateMetadata`; outside the volleyball build and on the Worker the entries are [], so the
- * params are [] and the view null (the route 404s).
+ * A day can hold 600 matches or more, past what a page may weigh (docs/MULTI-SPORT.md, "Requirements", Gates), so the page
+ * lists the matches with a team that has a page here (`clubHasRecord`) and says so, with the count it leaves out and the
+ * age groups' pages that hold every match. Teams only: no player, coach, official or work assignment. Outside the
+ * volleyball build the params are [] and the view null, so the route 404s.
  *
- * What it shows and what it does not. A day holds 600 matches or more in the 2026 file, which is past what a page may
- * weigh (docs/MULTI-SPORT.md, "Requirements", Gates), so a day's page lists the matches with a team that has a page on
- * this site (a club record: `clubHasRecord`, the check of every team address) and says so, with the count it leaves out and the age groups' pages that hold every match.
- * Teams only: no player, coach, official or work assignment, and a team's name is a link wherever it has a page.
+ * Held by tests/site/features/club-season/club-hub.test.ts and tests/data/ncva-club-day-data.test.ts.
  */
-import { ageGroupPath, ageGroupTitle, dayPath, leagueOf, matchNumber, pointsWords, seatSourceWords } from '../../../domain/club-season/club-season';
-import { dayIndex, dayTeams, groupDay, type DayMatch } from '../../../domain/club-season/club-day';
-import type { NcvaTeam } from '../../../domain/club-season/ncva-event-schema';
-import type { NcvaEventEntry } from '../../../domain/club-season/ncva-event-files';
-import { aliasesOf, followEntry } from './follow/follow-script';
-import type { ClubFollowTeam } from './follow/follow-css';
-import {
-  clubHasRecord,
-  courtOf,
-  dayHeading,
-  eventWords,
-  leagueEntries,
-  poolAnchor,
-  roundPath,
-  startTime,
-  stampLine,
-  teamInSeason,
-  teamRef,
-  teamTitle,
-  type MatchSideView,
-} from './league-view';
+import { plural } from '../../../../core/words';
+import { ageGroupPath, ageGroupTitle, dayPath, leagueOf, matchNumber, pointsWords } from '../../../../domain/club-season/club-season';
+import { dayIndex, dayTeams, groupDay, type DayMatch } from '../../../../domain/club-season/club-day';
+import type { NcvaTeam } from '../../../../domain/club-season/ncva-event-schema';
+import type { NcvaEventEntry } from '../../../../domain/club-season/ncva-event-files';
+import { aliasesOf, followEntry } from '../follow/follow-script';
+import type { ClubFollowTeam } from '../follow/follow-css';
+import { clubHasRecord, leagueEntries, teamInSeason, teamTitle } from './entries';
+import { courtOf, sideView, type MatchSideView } from './match-rows';
+import { dayHeading, eventWords, startTime, stampLine } from './league-words';
+import { poolAnchor, roundPath } from './links';
 
 // ---------------------------------------------------------------- addresses
 
@@ -136,20 +122,12 @@ export interface DayView {
   canonical: string;
 }
 
-const countWords = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-
 function rowView(entry: NcvaEventEntry, ei: number, dm: DayMatch, anchors: ReadonlySet<number>): DayMatchRow {
   const league = leagueOf(entry.file);
   const { match, pool, round } = dm;
   const ag = league.ageGroups.find((a) => a.ageGroup.id === dm.ageGroup.id)!;
   const lr = ag.rounds.find((r) => r.round.id === round.id)!;
   const n = matchNumber(match, pool);
-  const side = (seat: typeof match.one): MatchSideView => ({
-    team: seat.team === null ? null : teamRef(league, entry.season, seat.team),
-    slot: seat.from === null ? null : seatSourceWords(league, seat.from, pool),
-    sets: seat.sets,
-    result: match.winner === null || seat.team === null ? null : match.winner === seat.team ? 'won' : 'lost',
-  });
   return {
     key: String(match.id),
     anchor: anchors.has(match.id) ? `m${ei}-${match.id}` : null,
@@ -158,7 +136,7 @@ function rowView(entry: NcvaEventEntry, ei: number, dm: DayMatch, anchors: Reado
     court: courtOf(league, match.courtId).court,
     where: [round.name, pool.name, n === null ? null : `match ${n}`].filter((x): x is string => x !== null).join(' · '),
     whereHref: `${roundPath(entry.season, entry.info.key, ag, lr)}#${poolAnchor(pool)}`,
-    sides: [side(match.one), side(match.two)],
+    sides: [sideView(league, entry.season, match.one, match.winner, pool), sideView(league, entry.season, match.two, match.winner, pool)],
     points: match.points.length > 0 ? pointsWords(match.points) : null,
     status: match.one.sets === null ? 'No result posted' : null,
   };
@@ -209,19 +187,18 @@ export function dayViewOf(seasonEvents: readonly NcvaEventEntry[], season: strin
     const anchors = new Set(record.local.map((m) => m.match.id).filter((id) => firstIds.has(`${ei}:${id}`)));
     const groups = groupDay(league, record.local);
     // The links lead to every match the page leaves out, so they are of the age groups of the day's shown matches, local
-    // or not (`record.shown`: a match of a withheld round is in none of them, so no link depends on where one falls). The
-    // first version took them from the local groups alone: an age group with no local team's match got no link though
-    // its matches were counted among the others, and a day with no local match got none at all.
+    // or not (`record.shown`: a match of a withheld round is in none of them, so no link depends on where one falls).
+    // Not of the local groups alone: an age group with no local team's match has its matches counted among the others.
     const links = groupDay(league, record.shown).map((g) => ({ name: ageGroupTitle(g.ageGroup), href: ageGroupPath(season, entry.info.key, league.ageGroups.find((a) => a.ageGroup.id === g.ageGroup.id)!) }));
     const rest = record.shown.length - record.local.length;
     return {
       key: `${entry.info.key}-${entry.season}`,
       title: eventWords(entry),
-      counts: `${record.local.length} of ${countWords(record.shown.length, 'match', 'matches')}`,
+      counts: `${record.local.length} of ${plural(record.shown.length, 'match', 'matches')}`,
       note:
         record.local.length === 0
           ? 'No match of a team with a page on this site. Every match of an age group is on its page and its rounds’ pages.'
-          : `This page lists the matches of the local clubs’ teams, the teams that have a page on this site${rest > 0 ? `; the other ${countWords(rest, 'match', 'matches')} of the day are not listed here` : ''}. Every match of an age group is on its page and its rounds’ pages.`,
+          : `This page lists the matches of the local clubs’ teams, the teams that have a page on this site${rest > 0 ? `; the other ${plural(rest, 'match', 'matches')} of the day are not listed here` : ''}. Every match of an age group is on its page and its rounds’ pages.`,
       ageGroupLinks: links,
       ageGroups: groups.map((g) => ({
         key: String(g.ageGroup.id),
@@ -252,7 +229,7 @@ export function dayViewOf(seasonEvents: readonly NcvaEventEntry[], season: strin
     }));
 
   // A team is followed under any slug it had in any event of the season (a former slug can be one event's alone), as on
-  // its own page and the followed teams' page; the first version took the aliases of the first event it played that day.
+  // its own page and the followed teams' page, not only those of the event it plays that day.
   const follow = [...cards].map(([k, c]) => {
     const entry = followEntry(season, c.team.slug);
     return { entry, aliases: [...new Set([entry, ...inSeason.get(k)!.flatMap((f) => aliasesOf(season, f.team))])] };
@@ -269,7 +246,7 @@ export function dayViewOf(seasonEvents: readonly NcvaEventEntry[], season: strin
     day,
     heading,
     title,
-    description: `${heading}: ${countWords(matchCount, 'match', 'matches')} of local clubs’ teams in the ${names.join(' and the ')}, by age group and site, with the court, the time and the sets. The age groups’ pages hold every match. Unofficial.`,
+    description: `${heading}: ${plural(matchCount, 'match', 'matches')} of local clubs’ teams in the ${names.join(' and the ')}, by age group and site, with the court, the time and the sets. The age groups’ pages hold every match. Unofficial.`,
     stamp,
     events,
     teams,

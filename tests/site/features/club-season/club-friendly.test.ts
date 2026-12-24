@@ -17,6 +17,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { FIND_LIMIT, matchTeams, normalizeTeamText, type FoundTeam } from '../../../../src/site/features/club-season/follow/FindClubTeam';
 import { restoreBuild, stubBuild } from '../../../support/home-build';
 import { renderAsync } from '../../../support/render-async';
+import { leagueViews, type LeagueViews } from '../../../support/club-league-views';
 
 const team = (name: string, facts: string): FoundTeam => ({
   entry: `2025-26/${normalizeTeamText(name).replace(/ /g, '')}`,
@@ -60,12 +61,12 @@ describe('the team finder’s matcher', () => {
 });
 
 describe('the club pages’ reading aids in the volleyball build', () => {
-  let view: typeof import('../../../../src/site/features/club-season/league-view');
+  let view: LeagueViews;
   let parts: typeof import('../../../../src/site/features/club-season/league/LeagueParts');
 
   beforeAll(async () => {
     stubBuild('volleyball');
-    view = await import('../../../../src/site/features/club-season/league-view');
+    view = await leagueViews();
     parts = await import('../../../../src/site/features/club-season/league/LeagueParts');
   });
 
@@ -114,7 +115,7 @@ describe('the club pages’ reading aids in the volleyball build', () => {
   }, 120_000);
 
   it('links each age group’s matches of a day on the page itself', async () => {
-    const dayView = await import('../../../../src/site/features/club-season/day-view');
+    const dayView = await import('../../../../src/site/features/club-season/league/day-view');
     const { DayPage } = await import('../../../../src/site/features/club-season/pages/DayPage');
     let several = 0;
     for (const p of dayView.dayParams().slice(0, 4)) {

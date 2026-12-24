@@ -16,6 +16,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { restoreBuild, stubBuild } from '../../support/home-build';
 import { loadNcvaEvent } from '../../../src/domain/club-season/ncva-event-schema';
+import { leagueViews } from '../../support/club-league-views';
 
 type Raw = any; // eslint-disable-line @typescript-eslint/no-explicit-any -- a JSON copy, parsed by the schema below
 const REAL: Raw = JSON.parse(readFileSync('data/volleyball/ncva-power-league-2025-26.json', 'utf8'));
@@ -59,7 +60,7 @@ async function load(make: (real: import('../../../src/domain/club-season/ncva-ev
   }));
   return {
     lv: await import('../../../src/site/features/club-season/club-league-view'),
-    sv: await import('../../../src/site/features/club-season/league-view'),
+    sv: await leagueViews(),
     page: await import('../../../app/clubs/[slug]/page'),
     index: await import('../../../app/clubs/page'),
   };

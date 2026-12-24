@@ -4,9 +4,9 @@
  * the build's NCVA event files the tie's league rosters cite, each as the link a roster row's club line prints.
  *
  * Read from the join (src/domain/clubs/club-teams.ts `joinClubTeams`), over the ties the pages list (varsity and JV, as
- * src/site/features/club-season/league-view.ts feeds it) and `clubs.json`, never `club-rosters.json`. A link is given only when
+ * src/site/features/club-season/league/team-players.ts feeds it) and `clubs.json`, never `club-rosters.json`. A link is given only when
  * the team's page exists: the cited team has a club record in its event file and that club is the tie's
- * (`clubAgrees`), so `teamPath` gives an address, and `teamParams` (src/site/features/club-season/league-view.ts) lists it. A
+ * (`clubAgrees`), so `teamPath` gives an address, and `teamParams` (src/site/features/club-season/league/entries.ts) lists it. A
  * tie with no such team has no link, and its club line is what it was.
  *
  * The tie is looked up through the join's citations (one per league-roster source of a tie), not `byPlayer`: `byPlayer`
@@ -17,8 +17,8 @@
  * event files themselves: `ncvaEvents()` is [] outside the volleyball build, so no other build links a team. Read at
  * build time inside a render, never at a module's top.
  *
- * This module is a leaf of src/site/features/club-season/league-view.ts on purpose: it imports no page module, because
- * league-view imports club-view (which imports this). It keeps its own join, over the same inputs, so the cache is not
+ * This module is a leaf of src/site/features/club-season/league/team-players.ts on purpose: it imports no page module, because
+ * team-players imports club-view (which imports this). It keeps its own join, over the same inputs, so the cache is not
  * shared; the join over ~540 ties is milliseconds.
  */
 import { getClub, getJvClubAffiliations, getVarsityClubAffiliations } from '../../../store/clubs/clubs';

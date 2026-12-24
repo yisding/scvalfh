@@ -37,8 +37,8 @@ import { REPO } from '../../../support/helpers';
 import { renderAsync } from '../../../support/render-async';
 import { NCVA_EVENTS } from '../../../../src/domain/club-season/ncva-events';
 import { loadNcvaEvent } from '../../../../src/domain/club-season/ncva-event-schema';
+import { leagueViews, type LeagueViews } from '../../../support/club-league-views';
 
-type View = typeof import('../../../../src/site/features/club-season/league-view');
 
 interface Rendered {
   path: string;
@@ -52,7 +52,7 @@ function headingLevels(html: string): number[] {
 }
 
 describe('the NCVA league pages in the volleyball build', () => {
-  let view: View;
+  let view: LeagueViews;
   let rules: typeof import('../../../../scripts/checks/lib/copy-rules');
   let properNouns: string[];
   /** A page's text with every team's and club's name taken out: a name is the club's ('Live Wire 16', 'Coach Matt'). */
@@ -63,13 +63,13 @@ describe('the NCVA league pages in the volleyball build', () => {
 
   beforeAll(async () => {
     stubBuild('volleyball');
-    view = await import('../../../../src/site/features/club-season/league-view');
+    view = await leagueViews();
     rules = await import('../../../../scripts/checks/lib/copy-rules');
     const age = await import('../../../../src/site/features/club-season/pages/AgeGroupPage');
     const round = await import('../../../../src/site/features/club-season/pages/RoundPage');
     const team = await import('../../../../src/site/features/club-season/pages/TeamSeasonPage');
     const day = await import('../../../../src/site/features/club-season/pages/DayPage');
-    const dayView = await import('../../../../src/site/features/club-season/day-view');
+    const dayView = await import('../../../../src/site/features/club-season/league/day-view');
     const { ncvaEvents } = await import('../../../../src/store/club-season/ncva');
     // The gate's own exemption (scripts/checks/assert-copy.ts ncvaProperNouns): a team or club name the rule would hit.
     // And its other one, since a tracked player's row prints what her school's roster does (DESIGN §43.6): her own
@@ -215,7 +215,7 @@ describe('the NCVA league pages in the volleyball build', () => {
   });
 
   it('says each match’s day on a round played on more than one day, and no day on a one-day round', () => {
-    const matchesOf = (round: NonNullable<ReturnType<View['buildRoundView']>>) =>
+    const matchesOf = (round: NonNullable<ReturnType<LeagueViews['buildRoundView']>>) =>
       round.groups.flatMap((g) => g.pools.flatMap((p) => (p.kind === 'bracket' ? p.columns.flat() : p.matches)));
     const pacific = (iso: string) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric' }).format(new Date(iso));
     let multi = 0;
@@ -364,7 +364,7 @@ async function withEntries(make: (ncva: Ncva) => Entry[]) {
   }));
   return {
     list,
-    view: await import('../../../../src/site/features/club-season/league-view'),
+    view: await leagueViews(),
     round: await import('../../../../src/site/features/club-season/pages/RoundPage'),
     team: await import('../../../../src/site/features/club-season/pages/TeamSeasonPage'),
     age: await import('../../../../src/site/features/club-season/pages/AgeGroupPage'),
@@ -476,11 +476,11 @@ describe.each(['field-hockey', 'soccer'] as const)('the NCVA league pages in the
 
   it('are not made', async () => {
     stubBuild(sport);
-    const view = await import('../../../../src/site/features/club-season/league-view');
+    const view = await leagueViews();
     expect(view.ageGroupParams()).toEqual([]);
     expect(view.roundParams()).toEqual([]);
     expect(view.teamParams()).toEqual([]);
-    expect((await import('../../../../src/site/features/club-season/hub-view')).hubLeagues()).toEqual([]);
-    expect((await import('../../../../src/site/features/club-season/day-view')).dayParams()).toEqual([]);
+    expect((await import('../../../../src/site/features/club-season/league/hub-view')).hubLeagues()).toEqual([]);
+    expect((await import('../../../../src/site/features/club-season/league/day-view')).dayParams()).toEqual([]);
   });
 });

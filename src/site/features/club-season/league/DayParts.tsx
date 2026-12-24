@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
-import type { DayMatchRow } from '../day-view';
-import type { MatchSideView } from '../league-view';
+import type { DayMatchRow } from './day-view';
+import type { MatchSideView } from './match-rows';
 
 /**
  * The parts of a day of play's page (DESIGN §41.7) that the round pages' match list (LeagueParts.tsx) does not have: a

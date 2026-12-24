@@ -71,7 +71,7 @@ const cache = new WeakMap<LeagueIndex, Map<ClubCheck, DayIndex>>();
 
 /**
  * The file's days, built on the first call for that index and club check and kept for the process. `isClub` says which
- * teams are local (`teamPath`'s check: src/site/features/club-season/league-view.ts `clubHasRecord` on the pages).
+ * teams are local (`teamPath`'s check: src/site/features/club-season/league/entries.ts `clubHasRecord` on the pages).
  */
 export function dayIndex(league: LeagueIndex, isClub: ClubCheck): DayIndex {
   const byCheck = cache.get(league) ?? cache.set(league, new Map()).get(league)!;

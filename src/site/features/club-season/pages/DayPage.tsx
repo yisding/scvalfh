@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
-import { buildDayView } from '../day-view';
+import { buildDayView } from '../league/day-view';
 import { buildClubFollowCss } from '../follow/follow-css';
 import { DayMatchList } from '../league/DayParts';
 import { LeagueHead } from '../league/LeagueParts';

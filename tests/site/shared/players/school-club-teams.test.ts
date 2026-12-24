@@ -67,7 +67,7 @@ describe('the school’s side of the club teams in the volleyball build', () => 
   beforeAll(async () => {
     stubBuild('volleyball');
     rules = await import('../../../../scripts/checks/lib/copy-rules');
-    const seasonView = await import('../../../../src/site/features/club-season/league-view');
+    const { teamParams } = await import('../../../../src/site/features/club-season/league/entries');
     const teamPage = await import('../../../../app/teams/[slug]/page');
     const recruitingPage = await import('../../../../app/recruiting/page');
     const { buildRosterView } = await import('../../../../src/site/features/teams/roster-view');
@@ -81,7 +81,7 @@ describe('the school’s side of the club teams in the volleyball build', () => 
 
     ties = { varsity: clubs.getVarsityClubAffiliations(), jv: clubs.getJvClubAffiliations() };
     join = joinClubTeams(ncvaEvents(), [...ties.varsity, ...ties.jv]);
-    madeTeamPages = new Set(seasonView.teamParams().map((p) => `/clubs/${p.slug}/${p.season}/${p.team}`));
+    madeTeamPages = new Set(teamParams().map((p) => `/clubs/${p.slug}/${p.season}/${p.team}`));
     // The page's own title rule: the code (or row id) is added when a club-mate of the season has the same name.
     teamName = new Map(
       ncvaEvents().flatMap((e) =>

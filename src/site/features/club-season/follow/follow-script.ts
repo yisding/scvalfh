@@ -15,7 +15,7 @@
  * (src/domain/club-season/ncva-event-schema.ts), and a team given a code mid-season keeps its earlier slugs as `formerSlugs`, so a list that holds
  * one still finds the team (`aliasesOf`, `isFollowing`). A club gives its code to another group of players the next
  * season, so the slug alone would name two teams: the season in the entry keeps last season's follow on last season's
- * team (the second review of item 5b; the first version stored the bare slug). An entry of any other form (a bare slug
+ * team. An entry of any other form (a bare slug
  * included) is dropped where it is read, and the next write leaves it out.
  *
  * The head script copies the list onto `<html data-club-follow="2025-26/slug …">` synchronously, before first paint,

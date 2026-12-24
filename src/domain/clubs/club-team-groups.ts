@@ -7,7 +7,7 @@
  * A pure function of what the caller hands it, with no data file and no event file: the club's listed ties (one per
  * row the page lists, by the row's key and the tie's status) and the club's teams, each with the keys of the rows its
  * own list holds. So any build can feed it its own teams: volleyball's are the NCVA league's (a team's list is
- * `teamSeasonPlayers`, src/site/features/club-season/league-view.ts, the list its season page prints), and soccer and basketball
+ * `teamSeasonPlayers`, src/site/features/club-season/league/team-players.ts, the list its season page prints), and soccer and basketball
  * will feed theirs in a pull request of their own. Only a build whose `clubTeamGroups` switch is on calls it
  * (src/catalog/sports/current.ts).
  *

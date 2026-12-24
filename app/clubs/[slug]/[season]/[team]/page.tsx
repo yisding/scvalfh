@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { TeamSeasonPage, teamSeasonMetadata } from '../../../../../src/site/features/club-season/pages/TeamSeasonPage';
-import { teamParams } from '../../../../../src/site/features/club-season/league-view';
+import { teamParams } from '../../../../../src/site/features/club-season/league/entries';
 
 /**
  * /clubs/<club>/<season>/<team> — one club team's season in an NCVA league (DESIGN §41):

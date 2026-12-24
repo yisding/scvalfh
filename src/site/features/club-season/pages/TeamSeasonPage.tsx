@@ -12,7 +12,9 @@ import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
 import { FactLine, LeagueHead, TeamName } from '../league/LeagueParts';
 import { Profiles } from '../../../shared/players/RecruitingLines';
-import { buildTeamView, type TeamCommitView, type TeamEventView, type TeamPlayerView, type TeamRowSchoolView, type TeamView } from '../league-view';
+import { buildTeamView, type TeamEventView, type TeamView } from '../league/team-season-view';
+import { type TeamCommitView, type TeamPlayerView } from '../league/team-players';
+import { type TeamRowSchoolView } from '../league/team-season-roster';
 
 /**
  * /clubs/<club>/<season>/<team> — one club team's season in an NCVA league (DESIGN §41): its standing in each age group
@@ -21,15 +23,13 @@ import { buildTeamView, type TeamCommitView, type TeamEventView, type TeamPlayer
  * each with her high school where a club link on this site's tracked rosters cites the team. One page per team with a
  * club record in the event file; a team without one has no page and is plain text wherever it is named.
  *
- * Privacy (DESIGN §43, which replaces §17.2's "only tracked rows are named" and §41.4's "never called the team's
- * roster" on this page; owner decision, 2026-12-13): a player of the league roster is her two names as the NCVA
+ * Privacy (DESIGN §43, an owner decision, which on this page replaces §17.2's "only tracked rows are named" and §41.4's
+ * "never called the team's roster"): a player of the league roster is her two names as the NCVA
  * publishes them and her jersey number there (no birth date, no class; the kept copy holds none); a tracked player is
  * her row of this site, by its own spelling, with what the school's team page already shows (school, grade, position:
- * her school roster's, §43.5; her recruiting pages and commitment, §43.6). Since §43.6 (the owner's third decision
- * of the day) a player of no tracked roster also shows her own public SportsRecruits profile and the college it says
+ * her school roster's, §43.5; her recruiting pages and commitment, §43.6). A player of no tracked roster also shows her own public SportsRecruits profile and the college it says
  * she has committed to, where her club's public player list names her (src/store/clubs/club-recruiting.ts), and the
- * evidence of a school link (its status and sources) is left to the club's page. Since §47 (owner decision,
- * 2026-12-14) such a player is a person of the registry (a club person, src/ingest/player-registry/club-people.ts) and her row also
+ * evidence of a school link (its status and sources) is left to the club's page. Such a player is a person of the registry (a club person, src/ingest/player-registry/club-people.ts; §47) and her row also
  * shows the high school her own recruiting pages name, a school this site covers linking its page and any other by
  * name and town, with her recruiting pages, one a site (src/store/clubs/club-player-index.ts). The
  * title and description name no player. No coach, official or staff member and no work assignment is shown.

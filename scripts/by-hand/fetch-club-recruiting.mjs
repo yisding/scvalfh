@@ -42,7 +42,7 @@ const USAGE = 'usage: pnpm fetch-club-recruiting:volleyball [--dry-run]';
 /**
  * The teams of each club with a record on the kept league rosters, by the club's slug: what `selectListed` compares a
  * list with. A team's classes are its kept division's ("18s"), which can be narrower than the page's, read from every
- * age group the team entered (an 18s team also in an 18/17 league: src/site/features/club-season/league-view.ts
+ * age group the team entered (an 18s team also in an 18/17 league: src/site/features/club-season/league/league-view.ts
  * `seasonRoster`); the fetch is the stricter of the two, so the page never shows a player the fetch would not keep.
  * @param {{ leagues: { id: string, clubSeason?: string }[], clubSlugs: Record<string, string>, teams: { league: string, division: string, clubId: string | number, url: string, players: { firstName: string, lastName: string }[] }[] }} copy
  * @returns {Map<string, import('../../src/ingest/sources/sportsrecruits-club').RosterTeam[]>}

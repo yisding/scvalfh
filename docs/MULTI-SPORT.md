@@ -1409,7 +1409,7 @@ tests and green on its own:
      section exists while the archive is the only league.
    - The hub's league state is measured against the day the file was read (`fetchedAt`'s Pacific date), not the
      build's clock. No state shows "Live".
-   - `hubLeagues` moved from `league-view.ts` to the new `hub-view.ts`; `TeamSeasonPage` is async (it imports the
+   - `hubLeagues` is in `hub-view.ts`; `TeamSeasonPage` is async (it imports the
      Follow button inside a branch the compiler folds, so other builds get no chunk); `TeamRef` gained `slug`.
      `src/site/prefs/local-store.ts` changed by its header comment only.
    - Budgets: a new line for the day page, 0.9 × `schedule` (the rule's 0.889, rounded up; the largest day is 88 % of
@@ -1550,7 +1550,7 @@ tests and green on its own:
      `groupByTeam` (`src/domain/clubs/club-team-groups.ts`), pure over the page's rows and each team's list of rows, with no
      event file; volleyball feeds it each team's `teamSeasonPlayers`, the list the team's page prints, so the two pages
      list the same players by one function. `src/domain/clubs/club-teams.ts` is unchanged; of
-     `src/site/features/club-season/league-view.ts` only `teamTitle` is exported, so the club page names a team as its page does.
+     `src/site/features/club-season/league/entries.ts` only `teamTitle` is exported, so the club page names a team as its page does.
    - The two-thirds share is counted over the rows with a current listing (all rows when none is current), as the
      plan's table counts. A club that falls short shows its teams with their counts and its players as before. On the
      2025-26 file it groups 24 clubs, not the table's 32: the table counted teams as the ties name them, and a club page's
@@ -1653,12 +1653,12 @@ tests and green on its own:
      summary is under its heading.
    - A team is worded as its page titles it: the rule (the code, or the row id, added when a club-mate of the season has
      the name, in any event of the season) is one function, `teamTitleAmong` (src/domain/club-season/club-season.ts), which the
-     team's page (`teamTitle`, src/site/features/club-season/league-view.ts) and `school-club-teams.ts` both call; it is in
+     team's page (`teamTitle`, src/site/features/club-season/league/entries.ts) and `school-club-teams.ts` both call; it is in
      `lib` because `school-club-teams.ts` cannot import the page's view module (that imports it). None of the 386
      linked teams is a twin today.
    - One link per team a season, whatever the event (the key is the page's address); tested with two events of one season.
    - `/recruiting` has no summary (the plan asks for the summary on the team page); its rows carry the links.
-   - Item 6's join cache in `league-view.ts` is private and `league-view` imports `club-view`, which now imports the
+   - Item 6's join cache in `team-players.ts` is private and `team-players` imports `club-view`, which now imports the
      links, so `src/site/shared/players/school-club-teams.ts` builds its own join over the same ties: two joins in a build, each
      a few milliseconds.
 

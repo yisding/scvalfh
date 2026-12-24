@@ -44,7 +44,7 @@ import {
   type NcvaMatch,
   type NcvaSeat,
 } from '../../../src/domain/club-season/ncva-event-schema';
-import { startTime } from '../../../src/site/features/club-season/league-view';
+import { startTime } from '../../../src/site/features/club-season/league/league-words';
 
 // ---------------------------------------------------------------- a file built in memory
 

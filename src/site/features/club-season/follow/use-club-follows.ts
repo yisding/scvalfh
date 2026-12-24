@@ -12,7 +12,7 @@ import { CLUB_FOLLOW_ATTR, CLUB_FOLLOW_KEY, CLUB_FOLLOW_MAX, CLUB_FOLLOW_RESTAMP
  * data-club-follow>` is restamped (the stylesheet's only input) and every subscriber re-reads.
  *
  * `ready` is false during SSR and the hydrating render, so a control never shows a guessed state. A write stores the
- * parsed list, so an entry of another form (a bare slug, the first version's) is left out of it.
+ * parsed list, so an entry of another form (a bare slug) is left out of it.
  */
 export interface ClubFollows {
   follows: readonly string[];
@@ -48,8 +48,7 @@ function stamp(list: readonly string[]): void {
 
 /**
  * Read the stored list now, change it and write the result: what a write that rewrites the list uses, so an entry another
- * tab stored after this tab last rendered is in the list `change` sees (the first version of the pruning wrote back the
- * list as rendered, dropping such an entry: the pull request's review of item 5b). Exported for tests/site/features/club-season/club-follow.test.ts.
+ * tab stored after this tab last rendered is in the list `change` sees and is not dropped. Exported for tests/site/features/club-season/club-follow.test.ts.
  */
 export function updateFollows(change: (stored: readonly string[]) => readonly string[] | null): boolean {
   const stored = readStored(CLUB_FOLLOW_KEY);

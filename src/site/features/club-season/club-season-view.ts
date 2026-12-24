@@ -1,15 +1,13 @@
 /**
- * /club-season, the club season's hub (DESIGN §40; docs/MULTI-SPORT.md, "The home page and the high school season",
- * owner, 2026-12-06), as data: the way to the high school season, the season's calendar and the local clubs. Pure
- * apart from the files it reads, so tests/site/features/club-season/club-season.test.ts can assert it over the real files; every word the
- * hub prints about the season is chosen here or in src/site/features/club-calendar/calendar-view.ts, whose view it reuses.
+ * /club-season, the club season's hub (DESIGN §40; docs/MULTI-SPORT.md, "The home page and the high school season"), as
+ * data: the way to the high school season, the season's calendar and the local clubs. The league's own blocks are
+ * league/hub-view.ts. Every word the hub prints about the season is chosen here or in
+ * src/site/features/club-calendar/calendar-view.ts, whose view it reuses.
  *
- * Before the league's pages land (pull request 5 of the plan) the hub holds only what the build already has: the
- * build's data/<sport>/club-events.json, the clubs of clubs.json, and the high school season's pages.
- *
- * "Local clubs" are the clubs with a record in clubs.json that are based in LOCAL_REGIONS (src/domain/clubs/clubs-schema.ts),
- * by area in CLUB_REGIONS order, each area in /clubs' order. They are not called the league's clubs: which clubs
- * play the league is the league's own list, which arrives with its feed.
+ * "Local clubs" are the clubs with a record in clubs.json that are based in LOCAL_REGIONS
+ * (src/domain/clubs/clubs-schema.ts), by area in CLUB_REGIONS order, each area in /clubs' order. They are not called the
+ * league's clubs: which clubs play the league is the league's own list. Held by
+ * tests/site/features/club-season/club-season.test.ts.
  */
 import { buildClubCalendarView, type ClubCalendarView } from '../club-calendar/calendar-view';
 import { REGION_WORDS } from '../clubs/club-view';

@@ -2,7 +2,10 @@ import { Fragment } from 'react';
 import Link from 'next/link';
 
 import PageHeader from '../../../layout/PageHeader';
-import type { BracketView, MatchSideView, MatchView, PoolView, StandingColumn, StandingRowView, TeamRef } from '../league-view';
+import type { BracketView, PoolView } from './round-view';
+import type { MatchSideView, MatchView } from './match-rows';
+import type { StandingColumn, StandingRowView } from './age-group-view';
+import type { TeamRef } from './links';
 
 /**
  * The parts of the NCVA league's pages (DESIGN §41): the head with the source line, a team's name (a link only when the

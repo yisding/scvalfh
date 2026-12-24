@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { buildClubFollowCss } from '../follow/follow-css';
-import { YOUR_TEAMS_PATH, yourTeamsView } from '../hub-view';
+import { CLUB_YOUR_TEAMS_PATH } from '../follow/follow-script';
+import { yourTeamsView } from '../league/your-teams-view';
 import { LeagueHead } from '../league/LeagueParts';
 import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
@@ -30,7 +31,7 @@ export function yourTeamsMetadata(): Metadata {
     title,
     description: 'The club volleyball teams you follow, saved in this browser only.',
     robots: { index: false, follow: false },
-    alternates: { canonical: YOUR_TEAMS_PATH },
+    alternates: { canonical: CLUB_YOUR_TEAMS_PATH },
   };
 }
 

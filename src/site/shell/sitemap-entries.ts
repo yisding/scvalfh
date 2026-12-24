@@ -42,8 +42,13 @@ import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_RECRUITING } from '../../catalog/s
 import { getNationalClubPages, NATIONAL_CLUBS_PATH, nationalClubPath, type NationalTeam } from '../../store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../store/tournaments/national-clubs';
 // ---- end national clubs
-import { dayParams } from '../features/club-season/day-view';
-import { ageGroupParams, leagueEntries, roundParams, teamParams } from '../features/club-season/league-view';
+import { dayParams } from '../features/club-season/league/day-view';
+import {
+  ageGroupParams,
+  leagueEntries,
+  roundParams,
+  teamParams,
+} from '../features/club-season/league/entries';
 import { ARCHIVE_PATH } from '../../catalog/sports/current-season';
 
 /**

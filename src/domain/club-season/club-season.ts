@@ -3,7 +3,7 @@
  * page, a round's page and a club team's season page show, worked out from one event file. Pure: every function takes
  * the file (or a piece of it) as a parameter and reads nothing, so tests/domain/club-season/ncva-club-season.test.ts feeds files built in
  * memory and tests/data/ncva-club-season-data.test.ts the committed one. The pages reach the file through src/store/club-season/ncva.ts
- * (read at build time, never imported) and the words through src/site/features/club-season/league-view.ts.
+ * (read at build time, never imported) and the words through src/site/features/club-season/league.
  *
  * What is counted and what is only shown as given:
  *   - Standings: the NCVA's own lines (`standings`), each finish and league score as given (441.75 stays 441.75). Where

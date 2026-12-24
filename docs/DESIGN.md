@@ -3260,7 +3260,7 @@ Every other build's club pages and `/clubs` are byte for byte what they were.
 - **Players by team.** When the club's players are grouped (below), each team's players follow its line, name and
   school only ("Amelie Bellemans (Castilleja), …", "(Monta Vista, JV)" for a JV player), each name linking her row on
   the school's team page (`#player-…`, `#jv-roster`); the grade, the status words and the sources are on the team's
-  page. The list is the team page's own (`teamSeasonPlayers`, src/site/features/club-season/league-view.ts, the union over the
+  page. The list is the team page's own (`teamSeasonPlayers`, src/site/features/club-season/league/team-players.ts, the union over the
   season's events): the same players by the same function, a player under every team whose league roster her listing
   cites, a team of each season. It is the tracked
   players only, and is not the team's roster: the team's own page lists that, every player the NCVA's league roster
@@ -6140,7 +6140,7 @@ status nor its sources to an older team's page.
 ### 41.5 Weight, the Worker and the gates
 
 - **Server components only** (item 5b adds one client leaf, the team page's Follow button, §41.8); the pages read the loader at build
-  time (`src/site/features/club-season/league-view.ts`); none imports a data file. Their first-load JS is the hub's.
+  time (`src/site/features/club-season/league`); none imports a data file. Their first-load JS is the hub's.
 - **No new CSS.** Every class the pages use was already in the shared stylesheet, so the other builds' CSS, and
   so their pages, are byte for byte what they were. A bracket's columns stack on a phone and sit two to a row from
   1024px, the festival's placement bracket's layout (§35); a first draft with one row of all columns added three

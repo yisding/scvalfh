@@ -25,6 +25,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { restoreBuild, stubBuild } from '../../../support/home-build';
+import { leagueViews } from '../../../support/club-league-views';
 
 function headingLevels(html: string): number[] {
   return [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
@@ -50,7 +51,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
   let ownWords: (text: string) => string;
   let teamPlayersOf: (slug: string, season: string, teamSlug: string) => { key: string; name: string; school: { href: string } }[];
   let entries: readonly import('../../../../src/domain/club-season/ncva-event-files').NcvaEventEntry[];
-  let buildTeamView: typeof import('../../../../src/site/features/club-season/league-view').buildTeamView;
+  let buildTeamView: typeof import('../../../../src/site/features/club-season/league/team-season-view').buildTeamView;
   let clubLeagueView: typeof import('../../../../src/site/features/club-season/club-league-view').clubLeagueView;
   let leagueOf: typeof import('../../../../src/domain/club-season/club-season').leagueOf;
   let madeTeamPages: Set<string>;
@@ -66,7 +67,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
     const index = await import('../../../../app/clubs/page');
     const { buildClubPageView } = await import('../../../../src/site/features/clubs/club-view');
     const leagueView = await import('../../../../src/site/features/club-season/club-league-view');
-    const seasonView = await import('../../../../src/site/features/club-season/league-view');
+    const seasonView = await leagueViews();
     const { getClubSlugs } = await import('../../../../src/store/clubs/clubs');
     const { ncvaEvents } = await import('../../../../src/store/club-season/ncva');
     ({ leagueOf } = await import('../../../../src/domain/club-season/club-season'));
