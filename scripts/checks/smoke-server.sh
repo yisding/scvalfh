@@ -1,71 +1,19 @@
 #!/usr/bin/env bash
 #
-# The response contract every deploy of this site answers, checked over HTTP on one URL of every
-# kind against a server you started yourself. All three deploys are held to it: `next start`, the
-# vinext Node server and the vinext Cloudflare Worker (in workerd, through `vite preview`).
-# Exits non-zero after listing every mismatch, and every request that fails or times out.
+# The response contract every deploy of this site answers, checked over HTTP on one URL of every kind against a server
+# you started yourself. Lists every mismatch, and every request that fails or times out, then exits 1 if there was one.
 #
 #   pnpm build && pnpm exec next start -p 3117 &
 #   bash scripts/checks/smoke-server.sh http://127.0.0.1:3117 next
-#
 #   pnpm build:vinext && pnpm exec vinext start --port 3118 &
 #   bash scripts/checks/smoke-server.sh http://127.0.0.1:3118 node
-#
 #   pnpm build:cloudflare && pnpm exec vite preview --mode cloudflare --port 3119 --host 127.0.0.1 &
 #   bash scripts/checks/smoke-server.sh http://127.0.0.1:3119 workers
 #
-# What it checks: the sitemap lists the fixed pages, a few per-league pages by name, and EXACTLY
-# the snapshot's count of every generateStaticParams family (game, scores, teams, standings,
-# schedule, playoffs; a game is at its slug, and every alias of it, its old id URL included, is no
-# page but a 308 to that slug, with its OG image, and is kept out of the sitemap), and data/field-hockey/clubs.json's count of /clubs/<slug> (DESIGN §17; no
-# OG card of its own, so none is fetched), and in the field hockey build the tournaments' pages (DESIGN §57, §58: exactly
-# the count src/domain/tournaments/editions.ts, the events' files and the archive's files give of /tournaments, its series,
-# editions, each live edition's schedule, clubs, divisions, club and team pages and each archived edition's divisions;
-# the root OG card, so none is fetched) and their short and old addresses' redirects (/festival a 307 to its edition,
-# /festival/schedule and Brighton's single-site /nitq/u16 308s, /club-results and an archived edition's old page and
-# division 308s), and /club-season in the build that has it (DESIGN §40), and in the
-# volleyball build the NCVA league's pages (DESIGN §41): exactly the event files' count of age group, round, day of play
-# and club team season pages, a sample of each holding its own content (scripts/checks/lib/club-season-samples.ts: an age group, a
-# round, a day of play, a team with players from the tracked rosters, one with none, one entered under three rows), each former
-# team slug a 308 to its team's page, and an unknown age group, round, season, club or team a 404 (in every other
-# build the family is all 404s); the old anchors resolve without JavaScript (in field hockey's build: /standings
-# #de-anza #el-camino and the other section/league/division ids, the two region wrappers #norcal
-# #socal and the Southern California sections, leagues and divisions (DESIGN-socal §2.4) and the Southern
-# Section independents' block #independents (DESIGN §24.9), /standings/scval,
-# /standings/bval, /playoffs #scval #bval #pcal #eal (the EAL's Super Regional card) #key-dates and
-# the SoCal cards #sunset #city #north-county #metro #independents, a /schedule row per game day; in another sport's
-# build, each of its leagues' ids on /standings and /playoffs); every page the sitemap
-# lists answers 200 with its own content (a <main>, one <h1>
-# and the canonical URL of that path, the bare origin for the page / renders) and the next.config headers() cache rule, as do the metadata
-# routes and Route Handlers, whose images must be real PNGs of the declared size; hashed assets keep
-# the immutable cache (a stylesheet, a script chunk and a font; a missing one is a no-store 404);
-# the manifest names the site and its icons and robots.txt allows everything; an unknown URL, or an unknown param in
-# any dynamic family (/standings/nope, /schedule/nope, /playoffs/nope, /playoffs/scval,
-# /playoffs/eal, /playoffs/sunset, /playoffs/city and /playoffs/independents — leagues or a group, but not
-# tournament leagues —
-# /playoffs/ccs, /teams/nope, /clubs/nope, /tournaments/nope, /tournaments/festival/2026/nope, /national-clubs/nope, …), is a no-store 404 with the root not-found page (its
-# OG card, where the family has one, an empty 404, /playoffs/scval/opengraph-image,
-# /playoffs/eal/opengraph-image and /playoffs/sunset/opengraph-image included),
-# rendered with the same SITE_URL and build instant as the prerendered pages and marked noindex; pages carry an ETag
-# and answer a revalidation with 304; HEAD, POST and a trailing slash get the framework's answers;
-# poweredByHeader stays off; and the patch's two internal headers (x-vinext-prerender-page-cache-control,
-# x-vinext-cached-not-found-page) never leave the server (checked on every response above, 304s included).
-#
-# The target names the deploy, for the few checks that differ by design:
-# - next/node: hashed CSS goes out gzipped (`next start` compresses; vinext's Node target serves
-#   its build-time precompressed copy). Not workers: workerd preview compresses nothing, and in
-#   production Cloudflare's edge does it, after the Worker.
-# - next/node: a bare If-None-Match gets a 304. Not workers under `vite preview`, which adds
-#   `Cache-Control: no-cache` to it (see the revalidation checks at the end).
-# - node/workers: /icon-192 and /icon-512 must be a cache HIT, served from the build rather than
-#   rendered per request with satori/resvg. Next has no such header contract for Route Handlers.
-# - node/workers: a page's RSC payload, what vinext's client router fetches on navigation, is served
-#   from the build with the page's cache rule. vinext asks for it as Next does, the page's URL with
-#   `RSC: 1` and a `_rsc` hash of the router-state headers; a request without the hash is a 307 to
-#   the URL that has it, which is how this script learns that URL. Next's own flight requests are
-#   not made here.
-# - workers: the raw static-cache files the Worker reads through its ASSETS binding are not public.
-#   (Build metadata, /.vite/ and vinext's client-entry manifest, is a 404 on all three.)
+# In order: the sitemap's exact counts and every page it lists; old addresses' redirects; anchors; images, manifest and
+# robots.txt; hashed assets; the 404s; the framework's own answers; revalidation. Each block says what it holds and why.
+# The target names the deploy, for the few checks that differ by design: each `[ "$target" …` below says how.
+# What a server is held to comes from scripts/checks/lib/smoke-facts.ts and lib/club-season-samples.ts, never from it.
 
 set -euo pipefail
 
@@ -193,49 +141,11 @@ stale=$(grep -c 'so newer scores may be missing' "$tmp/b" || true)
 [ -n "$origin" ] || fail / "no canonical URL naming the site origin"
 [[ "$og" == "<meta property=\"og:image\" content=\"$origin/"* ]] || fail / "og:image '${og#*content=\"}' is not an absolute URL on $origin"
 
-# The counts every family must have, from the snapshot this tree holds as src/store/season/snapshot.ts loads it (the
-# one the server was built from), never from the server: games, distinct game dates, teams, leagues,
-# league-tournament leagues, the clubs of data/field-hockey/clubs.json (every club has a page, one with no tied player
-# included), the tournaments' page count, the first live edition's address and an NITQ site's (lib/tournaments: 0 and
-# 'none' in a build without them, HAS_FESTIVAL), the own address of the page /
-# renders and whether the build has /club-season (src/catalog/sports/home.ts HOME_PAGE_PATH; src/catalog/sports/current.ts HAS_CLUB_HUB), and each old URL segment of a game as `<segment> <the game's slug>`: every alias (`Game.aliases`,
-# src/domain/games/game-urls.ts: a slug it had, and the id it was published at before slugs, a MaxPreps GUID or sblive-N,
-# cifsds-A-at-B, official-D-A-at-B), and for a schedule-only game (not stored, so nothing lists an alias for it)
-# its `official-` id segment where its slug is that id without the prefix, which is where proxy.ts sends it. A
-# game first listed since slugs has no alias, and its id was never a URL.
-facts=$(node_modules/.bin/tsx -e '
-  import fs from "node:fs";
-  import { getSnapshot } from "./src/store/season/snapshot";
-  import { gameIdToParam as param } from "./src/domain/games/game-id";
-  import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from "./src/store/tournaments/live-event-files";
-  import { builtEditions, builtSeries, liveEditions } from "./src/store/tournaments/tournaments";
-  import { archiveDivisionParams } from "./src/store/tournaments/archive";
-  import { HOME_PAGE_PATH } from "./src/catalog/sports/home";
-  import { DATA_DIR, HAS_CLUB_HUB } from "./src/catalog/sports/current";
-  // The snapshot as the site loads it: src/store/season/snapshot.ts adds a game for each official fixture and each
-  // configured game the feeds lack, and every one of them has a page.
-  const s = getSnapshot();
-  const clubs = JSON.parse(fs.readFileSync(DATA_DIR + "/clubs.json", "utf8")).clubs;
-  console.log([s.games.length, new Set(s.games.map((g) => g.dateKey)).size, s.teams.length, s.season.leagues.length,
-    s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").length, clubs.length,
-    // The index, each series and edition, for each live edition its schedule, club index, divisions, clubs and teams,
-    // and the divisions of each archived edition (DESIGN §58).
-    (builtEditions().length > 0 ? 1 : 0) + builtSeries().length + builtEditions().length +
-      liveEditions().reduce((n, e) => n + 2 + festivalDivisionSlugs(e.festivalKey).length + festivalClubSlugs(e.festivalKey).length + festivalTeamSlugs(e.festivalKey).length, 0) +
-      (builtEditions().length > 0 ? archiveDivisionParams().length : 0),
-    liveEditions()[0]?.path ?? "none", liveEditions().find((e) => e.festivalKey.startsWith("nitq/"))?.path ?? "none",
-    HOME_PAGE_PATH, HAS_CLUB_HUB ? 1 : 0].join(" "));
-  console.log(s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").map((l) => l.id).join(" "));
-  console.log(s.season.leagues.map((l) => l.id).join(" "));
-  const old = new Map<string, string>();
-  for (const g of s.games) {
-    const official = g.contestId === "official:" + g.slug ? [param(g.contestId)] : [];
-    for (const segment of [...official, ...(g.aliases ?? [])]) old.set(segment, g.slug!);
-  }
-  for (const g of s.games) old.delete(g.slug!);
-  for (const [segment, slug] of old) console.log(segment + " " + slug);')
+# The counts every family must have and each old game URL's slug, from the files this tree holds, never from the server:
+# scripts/checks/lib/smoke-facts.ts names the fields and says what each line is.
+facts=$(node_modules/.bin/tsx scripts/checks/lib/smoke-facts.ts)
 read -r n_games n_dates n_teams n_leagues n_tournaments n_clubs n_tournament_pages live_edition nitq_edition \
-  home_page has_hub <<< "$(sed -n 1p <<< "$facts")"
+  home_page has_hub n_national <<< "$(sed -n 1p <<< "$facts")"
 league_ids=$(sed -n 3p <<< "$facts")
 aliases=$(sed -n '4,$p' <<< "$facts")
 sport=${SCVAL_SPORT:-field-hockey}
@@ -302,12 +212,7 @@ n=$(grep -cE '^/tournaments(/|$)' <<< "$paths" || true)
 [ "$n" = "$n_tournament_pages" ] || fail /sitemap.xml "lists $n /tournaments pages, expected $n_tournament_pages (from lib/tournaments, the events' files and the archive's)"
 families+=" $n /tournaments/"
 # ---- national clubs (DESIGN §59): the index and one page per registry club with a tied team, exactly the count
-# lib/national-clubs gives from the events' files and the archive; none in a build without them.
-n_national=$(node_modules/.bin/tsx -e '
-  import { readNationalArchive } from "./src/store/tournaments/national-club-archive";
-  import { nationalTeamsAndPages } from "./src/store/tournaments/national-club-directory";
-  import { HAS_NATIONAL_CLUBS } from "./src/catalog/sports/current";
-  console.log(HAS_NATIONAL_CLUBS ? nationalTeamsAndPages(readNationalArchive(".")).pages.length : 0);')
+# src/store/tournaments/national-club-directory.ts gives from the events' files and the archive; none in a build without them.
 if [ "$n_national" != 0 ]; then
   grep -qxF /national-clubs <<< "$paths" || fail /sitemap.xml "does not list /national-clubs"
   n=$(grep -cE '^/national-clubs/[^/]+$' <<< "$paths" || true)
@@ -507,6 +412,10 @@ grep -qxF "Sitemap: $origin/sitemap.xml" "$tmp/b" || fail /robots.txt "no 'Sitem
 grep -qxF 'User-Agent: *' "$tmp/b" || grep -qxF 'User-agent: *' "$tmp/b" || fail /robots.txt "no 'User-agent: *' line"
 grep -qxF 'Allow: /' "$tmp/b" || fail /robots.txt "no 'Allow: /' line"
 
+# A page's RSC payload, what vinext's client router fetches on navigation, comes from the build with the page's cache
+# rule. vinext asks for it as Next does, at the page's URL with `RSC: 1` and a `_rsc` hash of the router-state headers; a
+# request without the hash is a 307 to the URL that has it, which is how the script learns that URL. Next's own flight
+# requests are not made here.
 if [ "$target" != next ]; then
   expect /standings 307 '' '' -H 'RSC: 1'
   rsc=$(header location)
@@ -526,6 +435,8 @@ js=$(grep -oE '/_next/static/[^"]+\.js' "$tmp/b" | sed -n 1p || true)
 font=$(grep -oE '/_next/static/[^"]+\.woff2' "$tmp/b" | sed -n 1p || true)
 if [ -z "$css" ]; then fail / "no /_next/static stylesheet in the HTML"; else
   expect "$css" 200 text/css "$immutable" -H 'Accept-Encoding: gzip'
+  # `next start` compresses, and vinext's Node target serves its build-time copy. workerd preview compresses nothing: in
+  # production Cloudflare's edge does it, after the Worker.
   if [ "$target" != workers ]; then
     [ "$(header content-encoding)" = gzip ] || fail "$css" "content-encoding '$(header content-encoding)', expected gzip"
   fi
