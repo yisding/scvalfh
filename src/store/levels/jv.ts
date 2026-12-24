@@ -54,9 +54,17 @@ import { SPORT } from '../../catalog/sports/current';
 import type { ContestId, DivisionId, LeagueId, TeamSlug } from '../../model/ids';
 import type { Game } from '../../model/game';
 
+/** `<slug>|<contest id>` of each box score that was another game's and is left out (src/domain/players/box-score-fixes.ts). */
+const MISFILED = new Set<string>();
+
 function load(): JvFile {
   const read = validateData('jv', JvFileSchema, readOverride('src/store/levels/jv.ts', 'SCVAL_JV', bundledJv));
-  return { ...read, teams: withJvBoxScoreFixes(read.teams) };
+  const teams = read.teams.map((t) => {
+    const { team, misfiled } = withJvBoxScoreFixes(t);
+    for (const contestId of misfiled) MISFILED.add(`${t.slug}|${contestId}`);
+    return team;
+  });
+  return { ...read, teams };
 }
 
 // ---------------------------------------------------------------- the merge, source by source
@@ -255,7 +263,7 @@ export function getJvGameStatsEntry(contestId: ContestId, slug: TeamSlug): GameS
   if (box) return { box, unread: false, credits: [] };
   const team = JV.team(slug);
   const unread = team?.stats?.status !== 'ok' || (team.unreadBoxScores ?? []).includes(contestId);
-  return { box, unread, credits: [] };
+  return { box, unread, ...(MISFILED.has(`${slug}|${contestId}`) ? { misfiled: true as const } : {}), credits: [] };
 }
 
 /** One school's JV entry (its two sources' status and pages); undefined only for a non-registry slug. */

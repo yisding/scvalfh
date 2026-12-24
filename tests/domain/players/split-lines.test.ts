@@ -1,6 +1,6 @@
 /**
  * A player MaxPreps holds two records of, and the roster one row, has one stat line (src/domain/players/split-lines.ts).
- * Built players: Ana is records `a1` (the roster row's own) and `a2`.
+ * Built players: Ana is records `a1` (the roster row's own) and `a2`, which MaxPreps spells Anna.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -17,17 +17,18 @@ const season = () =>
     tracked: { field: ['gamesPlayed', 'goals', 'assists'], goalkeeping: [] },
     totals: { field: { gamesPlayed: 6, goals: 9, assists: 2 }, goalkeeping: {} },
     players: [
-      statLine('Ana', '20', { gamesPlayed: 3, goals: 4 }, null, { athleteId: 'a2', careerId: 'c2' }),
+      statLine('Anna', '20', { gamesPlayed: 3, goals: 4 }, null, { athleteId: 'a2', careerId: 'c2' }),
       statLine('Bea', '2', { gamesPlayed: 6, goals: 3, assists: 2 }, null, { athleteId: 'b1', careerId: 'c3' }),
       statLine('Ana', '1', { gamesPlayed: 4, goals: 2, assists: 0 }, null, { athleteId: 'a1', careerId: 'c1' }),
     ],
     games: [
       boxScore('both', [
-        { name: 'Ana', jersey: '20', field: { goals: 1 }, goalkeeping: null },
+        { name: 'Anna', jersey: '20', field: { goals: 1 }, goalkeeping: null },
         { name: 'Bea', jersey: '2', field: { goals: 1, assists: 1 }, goalkeeping: null },
         { name: 'Ana', jersey: '1', field: { goals: 2, assists: 0 }, goalkeeping: null },
       ]),
-      boxScore('one', [{ name: 'Ana', jersey: '20', field: { goals: 3 }, goalkeeping: null }]),
+      boxScore('one', [{ name: 'Anna', jersey: '20', field: { goals: 3 }, goalkeeping: null }]),
+      boxScore('neither', [{ name: 'Bea', jersey: '2', field: { goals: 1, assists: 1 }, goalkeeping: null }]),
     ],
   });
 
@@ -47,14 +48,15 @@ describe('withoutSplitLines', () => {
     expect(t, 'the argument is not changed').toEqual(stored);
   });
 
-  it('adds up the player’s lines in a box score that lists both, and leaves one that lists one', () => {
+  it('adds up the player’s lines in a box score that lists both, and names the line of one that lists one as the row does', () => {
     const t = season();
     const after = withoutSplitLines(t, rowOf);
     expect(after.games![0].players).toEqual([
       { name: 'Ana', jersey: '1', field: { goals: 3, assists: 0 }, goalkeeping: null },
       { name: 'Bea', jersey: '2', field: { goals: 1, assists: 1 }, goalkeeping: null },
     ]);
-    expect(after.games![1]).toBe(t.games![1]);
+    expect(after.games![1].players).toEqual([{ name: 'Ana', jersey: '1', field: { goals: 3 }, goalkeeping: null }]);
+    expect(after.games![2]).toBe(t.games![2]);
   });
 
   it('keeps the first line where neither record is the row’s own, and a stat neither tracks null', () => {

@@ -39,16 +39,18 @@
  * (`rowKey`) differs from the one the stored box score was read against, so a run reads the games a
  * coach entered or edited since the last run, not every game (`--all-box-scores` reads them all,
  * about 850 calls). A box score an older version of the reader read (`reader`) is read again too, up to
- * OUTDATED_PER_RUN of them a run (src/ingest/team-files/box-scores.ts). A failed table or box score call never fails the team: the previous box scores
- * are kept, with a warning (a table that lists no game counts as failed), and a box score kept after
- * its own read failed is read again on the next run. After a `pnpm fetch-rosters` that renamed or
+ * OUTDATED_PER_RUN of them a run (src/ingest/team-files/box-scores.ts). A failed table or box score call fails the team
+ * only where a box score comes off its season (below). Otherwise the previous box scores are kept, with a warning (a table
+ * that lists no game counts as failed), and a box score kept after its own read failed is read again on the next run. After a `pnpm fetch-rosters` that renamed or
  * added players, run with `--all-box-scores`: a kept box score keeps the names it was read with. A
  * score the coach changed without changing any of the game's team totals (a goal moved from one
  * player to another) is not noticed until something in the row moves. A final the corrections ledger
  * says MaxPreps lists twice gets the second contest's box score too: the site takes it back off the
  * season totals, which count both (src/domain/players/duplicate-games.ts). When either of the two cannot be
  * read, the team keeps its last read whole. So does the box score of a contest the ledger rejects as no game: the
- * snapshot does not list it, and the season totals count it all the same.
+ * snapshot does not list it, and the season totals count it all the same. And a kept box score that may be older than
+ * the season totals just read keeps the team's last read whole when a correction takes it off them, one of
+ * src/domain/corrections/box-scores.ts' too: the coach may have put the game right in both (`refuseOlder`).
  *
  * Game notes (src/domain/players/note-stats.ts). For a team a game note on one of its finals in data/field-hockey/snapshot.json
  * credits with goals, assists or saves (teamsCreditedByNotes), the same per-game table's totals are
@@ -94,6 +96,7 @@ import { OUTDATED_PER_RUN, isOutdated, readBoxScores, readGameRows } from '../..
 import type { BoxScoreSource } from '../../src/ingest/team-files/box-scores';
 import { INDEPENDENT_LEAGUES, LEAGUES_PROPER } from '../../src/catalog/leagues/leagues';
 import { seasonWindowBounds } from '../../src/catalog/leagues/league-rules';
+import { listedBoxScore } from '../../src/domain/players/box-score-fixes';
 import { UNCOUNTED_CONTESTS, unreadDuplicate } from '../../src/domain/players/duplicate-games';
 import { teamsCreditedByNotes } from '../../src/domain/players/note-stats';
 import { inSeasonWindow } from '../../src/ingest/pipeline/steps/window-step';
@@ -262,9 +265,20 @@ async function readPage(slug: string, maxprepsTeamId: string, { client, fixtures
 }
 
 /**
+ * Fails the team when one of `older`, the kept box scores that may be older than the season totals just read, is one the
+ * site takes off those totals: a game MaxPreps lists twice, a contest that is no game, or another game's box score. Once
+ * the coach has put the game right the totals no longer hold it, and it would come off them all the same.
+ */
+function refuseOlder(slug: string, older: readonly BoxScore[]): void {
+  const taken = older.find((g) => g.contestId in LEDGER_VIEW.duplicates || UNCOUNTED_CONTESTS.has(g.contestId))?.contestId ?? listedBoxScore(slug, older);
+  if (taken !== undefined) throw new Error(`box score ${taken} may be older than the season totals, and the site takes it off them`);
+}
+
+/**
  * What the team's per-game table gives: its box scores and, for a team with game notes, its per-game totals. Neither fails
  * the team, except a box score its season totals cannot be corrected without: one of a game MaxPreps lists twice
- * (`unreadDuplicate`), or of a contest that is no game (`UNCOUNTED_CONTESTS`). Totals not read are left out, never carried: they may predate what the coach has entered since.
+ * (`unreadDuplicate`), of a contest that is no game (`UNCOUNTED_CONTESTS`), or an older one than they are (`refuseOlder`).
+ * Totals not read are left out, never carried: they may predate what the coach has entered since.
  */
 async function readGames(slug: string, maxprepsTeamId: string, inputs: Inputs, warnings: string[]): Promise<{ gameTotals?: GameRow['total'][]; games: BoxScore[] }> {
   const { source, finals, noted } = inputs;
@@ -287,6 +301,8 @@ async function readGames(slug: string, maxprepsTeamId: string, inputs: Inputs, w
     if (uncounted !== undefined) {
       throw new Error(`box score ${uncounted} not read: its contest is no game, and the season totals count it`);
     }
+    const rowKeys = new Map(table.rows.map((r) => [r.total.contestId, r.rowKey]));
+    refuseOlder(slug, box.games.filter((g) => rowKeys.get(g.contestId) !== g.rowKey));
     return { ...totals, games: box.games };
   }
   if (noted.has(slug) && !('rows' in read)) {
@@ -294,6 +310,7 @@ async function readGames(slug: string, maxprepsTeamId: string, inputs: Inputs, w
   }
   // Offline, a team with no capture simply has no box scores; live, a failed table keeps the previous ones.
   if ('missing' in table && table.missing) return { ...totals, games: [] };
+  refuseOlder(slug, prior);
   warnings.push(`box scores: per-game table not read (${table.error})` + (prior.length ? '; the previous box scores are kept' : ''));
   return { ...totals, games: [...prior] };
 }

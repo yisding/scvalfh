@@ -1,14 +1,14 @@
 /** Basketball's stat tables on the team page (`Sport.stats.model` 'basketball'), most points first. */
 
-import { FIELD_GOALS, FREE_THROWS, THREE_POINTERS, shootingPercent, type Attempted } from '../../../../domain/players/stat-rates';
+import { FIELD_GOALS, FREE_THROWS, THREE_POINTERS, overAttemptedGames, shootingPercent, type Attempted } from '../../../../domain/players/stat-rates';
 import { byTotals, perAppearance, totalOf, type LineColumn, type LineModel } from './line-tables';
 
 const rate = (key: string) => perAppearance(key, 'gamesPlayed');
 
-const pct = (of: Attempted): Pick<LineColumn, 'needs' | 'value' | 'of' | 'derived'> => ({
+const pct = (of: Attempted): Pick<LineColumn, 'needs' | 'value' | 'over' | 'derived'> => ({
   needs: [...of.made, of.attempts],
   value: (f) => shootingPercent(f[of.made[0]], f[of.attempts]),
-  of,
+  over: (p, team) => overAttemptedGames(p, team, of),
   derived: true,
 });
 

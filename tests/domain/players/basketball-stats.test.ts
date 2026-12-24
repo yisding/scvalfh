@@ -275,6 +275,27 @@ describe("the team page's basketball tables", () => {
     expect(html).toContain('a percentage leaves out games whose coach entered makes without attempts');
   });
 
+  it('works a rate out over the games the season counts the stat of, and says a game is left out', () => {
+    const team = paloAlto();
+    const [game] = team.games!;
+    const cedar = team.players.find((p) => p.shortName === 'C. Cedar')!;
+    expect(game.players.some((l) => l.name === cedar.fullName), 'in the game').toBe(true);
+    const absent = team.players.find((p) => !game.players.some((l) => l.name === p.fullName) && (p.field?.rebounds ?? 0) > 0)!;
+    const without = { ...team, games: [{ ...game, uncounted: ['rebounds'] }] };
+    const cells = (of: TeamPlayerStats, player: TeamPlayerStats['players'][number]) => {
+      const { columns, rows } = m.lines.lineTables(of, m.lines.BASKETBALL_LINE).find((t) => t.id === 'rebounds')!.table;
+      const { values } = rows.find((r) => r.key === player.careerId)!;
+      return Object.fromEntries(columns.map((c, i) => [c.label, values[i]]));
+    };
+    const { gamesPlayed, rebounds } = cedar.field!;
+    expect(cells(team, cedar).RPG).toBeCloseTo(rebounds! / gamesPlayed!);
+    expect(cells(without, cedar)).toEqual({ ...cells(team, cedar), RPG: rebounds! / (gamesPlayed! - 1) });
+    expect(cells(without, absent)).toEqual(cells(team, absent));
+    const html = (of: TeamPlayerStats) => renderToStaticMarkup(createElement(m.section, { view: m.teamView.buildPlayerStatsView('palo-alto', [], of)! }));
+    expect(html(without)).toContain('that game is not in their averages');
+    expect(html(team)).not.toContain('averages');
+  });
+
   it('builds the section from them, with no goal-sport block and no game-note marks', () => {
     const view = m.teamView.buildPlayerStatsView('palo-alto', [staged.game], paloAlto())!;
     expect(view.tables?.map((t) => t.kicker)).toEqual(['Scoring', 'Shooting', 'Rebounds and assists', 'Defense and more']);
@@ -391,6 +412,21 @@ describe('the basketball leader boards', () => {
     expect(board('most-steals').rows[0].cells.map((c) => c.text)).toEqual(['26', '53']);
     expect(board('most-three-pointers').rows[0].cells.map((c) => c.text)).toEqual(['22', '69', '42.6']);
     expect(ppg.note).toMatch(/at least half as many games/);
+  });
+
+  it('ranks a rate over the games the season counts the stat of, and says why it is not the total over the games beside it', () => {
+    const { snapshot } = staged;
+    const stats = built.teams.map((t) => (t.slug === 'palo-alto' ? { ...t, games: t.games!.map((g) => ({ ...g, uncounted: ['rebounds'] })) } : t));
+    const [region] = m.leaders.buildLeadersView({ teams: snapshot.teams, stats, standings: snapshot.standings, games: snapshot.games, prior: null }).regions;
+    const [before, after] = [view().regions[0], region].map((r) => r.players.find((b) => b.id === 'rebounds-per-game')!);
+    const inGame = new Set(paloAlto().games![0].players.map((l) => l.name));
+    const row = after.rows.find((r) => inGame.has(r.name))!;
+    const [games, total, rate] = row.cells.map((c) => Number(c.text));
+    expect(rate).toBeCloseTo(total / (games - 1), 1);
+    expect(before.rows.find((r) => r.key === row.key)!.cells.map((c) => Number(c.text)).slice(0, 2)).toEqual([games, total]);
+    const aside = 'A game of Palo Alto’s has another game’s rebounds on MaxPreps, so it is in the games played and not in the rebounds per game.';
+    expect([before.note.includes(aside), after.note.endsWith(` ${aside}`)]).toEqual([false, true]);
+    expect(region.players.find((b) => b.id === 'points-per-game')).toEqual(view().regions[0].players.find((b) => b.id === 'points-per-game'));
   });
 
   it('says so when no team has entered anything', () => {

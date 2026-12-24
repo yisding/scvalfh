@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { BoxScoreFix } from '../../../src/domain/corrections/box-scores';
 import type { JvTeam } from '../../../src/domain/levels/level-file-schema';
-import { withBoxScoreFixes, withJvBoxScoreFixes } from '../../../src/domain/players/box-score-fixes';
+import { listedBoxScore, withBoxScoreFixes, withJvBoxScoreFixes } from '../../../src/domain/players/box-score-fixes';
 import { TeamPlayerStatsSchema, type BoxScore, type TeamPlayerStats } from '../../../src/domain/players/player-stats-schema';
 import { boxScore, statLine, teamStats } from '../../support/player-stats-builder';
 
@@ -71,6 +71,8 @@ describe('a box score that is another game’s', () => {
     const box = team.games!.find((g) => g.contestId === 'wrong')!;
     expect(box.tracked.field).toEqual(['goals']);
     expect(box.players).toEqual([{ name: 'Ana', jersey: '1', field: { goals: 4 }, goalkeeping: null }]);
+    expect(box.uncounted, 'what a rate leaves the game out of').toEqual(['assists']);
+    expect(team.games!.filter((g) => g.contestId !== 'wrong').every((g) => g.uncounted === undefined)).toBe(true);
     expect(TeamPlayerStatsSchema.safeParse(team).success).toBe(true);
   });
 });
@@ -138,17 +140,33 @@ describe('an entry', () => {
     expect(ids(team)).toEqual(['right', 'other']);
     expect(team.players).toBe(behind.players);
     expect(team.totals).toBe(behind.totals);
+    const some = withBoxScoreFixes(behind, [entry({ copyOf: 'right', stats: ['goals'] })]).team.games!.find((g) => g.contestId === 'wrong')!;
+    expect([some.tracked.field, some.uncounted], 'a rate stays over the games the season has').toEqual([['assists'], undefined]);
+  });
+
+  it('is found among a team’s box scores while it holds', () => {
+    const { games } = season(RIGHT.players);
+    expect(listedBoxScore('palo-alto', games!, [entry({ copyOf: 'right' })])).toBe('wrong');
+    for (const fix of [entry({ copyOf: 'right', rowKey: 'corrected' }), entry({ copyOf: 'right', team: 'los-altos' }), entry({ copyOf: 'right', level: 'jv' })]) {
+      expect(listedBoxScore('palo-alto', games!, [fix])).toBeUndefined();
+    }
   });
 });
 
 describe('withJvBoxScoreFixes', () => {
-  it('applies a JV entry to that school’s JV box scores, and leaves every other school the same object', () => {
+  it('applies a JV entry to that school’s JV box scores, names the game left with none, and leaves every other school the same object', () => {
     const jv = (slug: string, boxScores?: BoxScore[]) => ({ slug, ...(boxScores ? { boxScores } : {}) }) as unknown as JvTeam;
-    const teams = [jv('palo-alto', season(RIGHT.players).games), jv('los-altos', season(RIGHT.players).games), jv('gunn')];
-    const out = withJvBoxScoreFixes(teams, [entry({ level: 'jv', includes: ['right'] }), entry({ team: 'gunn', level: 'jv', copyOf: 'right' })]);
-    expect(out[0].boxScores!.map((b) => b.contestId)).toEqual(['right', 'other']);
-    expect(out[1]).toBe(teams[1]);
-    expect(out[2]).toBe(teams[2]);
-    expect(withJvBoxScoreFixes(teams, [entry({ copyOf: 'right' })])[0], 'a varsity entry').toBe(teams[0]);
+    const fixes = [entry({ level: 'jv', includes: ['right'] }), entry({ team: 'gunn', level: 'jv', copyOf: 'right' })];
+    const { team, misfiled } = withJvBoxScoreFixes(jv('palo-alto', season(RIGHT.players).games), fixes);
+    expect(team.boxScores!.map((b) => b.contestId)).toEqual(['right', 'other']);
+    expect(misfiled).toEqual(['wrong']);
+    const more = withJvBoxScoreFixes(jv('palo-alto', season([...RIGHT.players, { name: 'Bea', jersey: '2', field: { goals: 1 }, goalkeeping: null }]).games), fixes);
+    expect([more.team.boxScores!.length, more.misfiled]).toEqual([3, []]);
+    for (const other of [jv('los-altos', season(RIGHT.players).games), jv('gunn')]) {
+      const same = withJvBoxScoreFixes(other, fixes);
+      expect([same.team === other, same.misfiled]).toEqual([true, []]);
+    }
+    const varsity = jv('palo-alto', season(RIGHT.players).games);
+    expect(withJvBoxScoreFixes(varsity, [entry({ copyOf: 'right' })]).team, 'a varsity entry').toBe(varsity);
   });
 });

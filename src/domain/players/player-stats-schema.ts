@@ -256,10 +256,17 @@ export const PlayerStatsFileSchema = PlayerStatsPartialSchema.refine(
 );
 
 export type GameTotal = z.infer<typeof GameTotalSchema>;
-export type BoxScore = z.infer<typeof BoxScoreSchema>;
+export type BoxScore = z.infer<typeof BoxScoreSchema> & {
+  /**
+   * The stats whose counts in this game the season's lines leave out, being another game's
+   * (src/domain/players/box-score-fixes.ts): a rate of one is over a game fewer. Set as the site loads the file, which
+   * never holds it.
+   */
+  uncounted?: readonly string[];
+};
 export type BoxScoreLine = z.infer<typeof BoxScoreLineSchema>;
 export type PlayerStatLine = z.infer<typeof PlayerStatLineSchema>;
-export type TeamPlayerStats = z.infer<typeof TeamPlayerStatsSchema>;
+export type TeamPlayerStats = Omit<z.infer<typeof TeamPlayerStatsSchema>, 'games'> & { games?: BoxScore[] };
 export type PlayerStatsCounts = z.infer<typeof PlayerStatsCountsSchema>;
 export type PlayerStatsFile = z.infer<typeof PlayerStatsFileSchema>;
 

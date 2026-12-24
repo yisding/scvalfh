@@ -1,7 +1,9 @@
 /**
  * One stat line for one player. MaxPreps can hold two records of a player (a new number, a second career page), each
  * with its own part of the season, and the roster says they are one: its row holds both athlete ids
- * (src/domain/players/roster-row.ts). Their season lines are added up, and so are their lines in a box score.
+ * (src/domain/players/roster-row.ts). Their season lines are added up, and so are their lines in a box score, each of
+ * which has the kept record's name and number, whichever record the coach entered the game under: a line is matched to
+ * its season line by those.
  *
  * A player is in a game once: games played is the sum less one for each box score that lists more than one of the
  * records. (The parser, which has no box scores, takes the larger of two records of one career instead:
@@ -52,18 +54,22 @@ export function withoutSplitLines(
     const first = new Map<number, number>();
     for (const line of box.players) {
       const kept = keptFor.get(lineOf(team.players, line));
-      const at = kept === undefined ? undefined : first.get(kept);
-      if (kept === undefined || at === undefined) {
-        if (kept !== undefined) first.set(kept, players.length);
+      if (kept === undefined) {
         players.push(line);
         continue;
       }
       const { fullName: name, jersey } = team.players[kept];
+      const at = first.get(kept);
+      if (at === undefined) {
+        first.set(kept, players.length);
+        players.push({ ...line, name, jersey });
+        continue;
+      }
       const other = players[at];
       players[at] = { name, jersey, field: sum([other.field, line.field]), goalkeeping: sum([other.goalkeeping, line.goalkeeping]) } as BoxScoreLine;
       again.set(kept, (again.get(kept) ?? 0) + 1);
     }
-    return players.length === box.players.length ? box : { ...box, players };
+    return first.size === 0 ? box : { ...box, players };
   });
 
   const players = team.players.flatMap((p, i): PlayerStatLine[] => {

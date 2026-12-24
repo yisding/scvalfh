@@ -43,8 +43,9 @@ read with the season rollup's rules. Each stored box score keeps a digest of the
 (`rowKey`) and the version of the reader that read it (`reader`, absent for version 1), and is read again only when the
 row changes or the reader has (below), so a run reads the games coaches entered or
 edited since the last one: about 170 calls and 30 seconds on 2026-10-24, against about 850 calls and
-seven minutes to read all 846 box scores (`--all-box-scores`). A failed table or box score call never
-fails the team: the stored box scores are kept (a table that lists no game counts as failed), and one
+seven minutes to read all 846 box scores (`--all-box-scores`). A failed table or box score call
+fails the team only where a stored box score comes off its season (below). Otherwise the stored box
+scores are kept (a table that lists no game counts as failed), and one
 kept after its own read failed is read again on the next run. A kept box score keeps the names it
 was read with, so after a `pnpm fetch-rosters` that renamed or added players, run
 `pnpm fetch-player-stats --all-box-scores`.
@@ -74,6 +75,11 @@ score, so it corrects a season once the stats have been read with the entry in t
 the players the box score lists and those in every game: it lists only players with a stat, and MaxPreps does not say who
 else it counted in it, so a Harvard-Westlake player with no stat that day may show one game too many.
 
+The team also keeps its last read whole when a stored box score that comes off its season, for this or a reason below,
+may be older than the season totals just read: the per-game table was not read, or the game's row has moved and its box
+score was not read. The coach may have put the game right, and it would come off totals that no longer hold it
+(`refuseOlder` in `scripts/refresh/fetch-player-stats.ts`).
+
 - **A contest that is no game** (the ledger's `rejected`: a scrimmage). The script reads its box score though the snapshot
   does not list the contest, and the same module takes it off the season, a game played with it. A rejected row for a match
   that was played, only not against the school MaxPreps names, stays in: `REJECTED_BUT_PLAYED` in
@@ -82,19 +88,26 @@ else it counted in it, so a Harvard-Westlake player with no stat that day may sh
   shows it: a second copy of another game's box score, whole or in the stats named, or another game's added on top of the
   game's own. `src/domain/players/box-score-fixes.ts` takes the other game's part off the season and off the game's page,
   and a page with nothing left says the stats entered are another game's, not that none were. The games played stay, since
-  the game was played. An entry holds while the box score's `rowKey` is the one it names, so it ends when the coach
-  corrects the game. On 2026-12-24: 14 volleyball matches of 11 schools and one JV match, a basketball game of Priory's in
-  all but its points and shooting, and Westview's field hockey game of Aug 22.
+  the game was played, but where only some stats came off, a per-game rate of one is over the games that still count it
+  (`overCountedGames` in `src/domain/players/stat-rates.ts`), and the team page and `/leaders` say so. An entry holds while
+  the box score's `rowKey` is the one it names, so it ends when the coach corrects the game. On 2026-12-24: 15 volleyball
+  matches of 12 schools and one JV match, a basketball game of Priory's in all but its points, makes, field goal attempts
+  and free throw attempts, and Westview's field hockey game of Aug 22.
 - **A game the players' lines leave out.** MaxPreps can publish team totals that count every box score beside player lines
   that are one game behind. Where one box score, and no other, is exactly what every player is short by, it is added to
   the lines (`withMissedGame` in `src/domain/players/duplicate-games.ts`: Del Mar's volleyball season). Where the totals
   are behind too, the season is an older read and is left.
 - **A player with two MaxPreps records** whom the roster holds as one has one line, the two added up, in the season and in
-  each box score (`src/domain/players/split-lines.ts`).
+  each box score, under the one name and number (`src/domain/players/split-lines.ts`).
+- **A box-score line under the sheet's short form** ("A. Smith", where the read joined it to nobody) gets the name of the
+  roster player with that initial and last name, or of the only player on its number where the initial is theirs and the
+  last name a letter from theirs (`src/domain/players/short-lines.ts`).
 
-**What the site works out.** A percentage is made over attempted, and some coaches enter a game's makes and nobody's
-attempts. Such a game is left out of it (`overAttemptedGames` in `src/domain/players/stat-rates.ts`), and a percentage of
-counts that cannot go together (more made than attempted, more kills and errors than attempts) is a dash. The
+**What the site works out.** A percentage is made over attempted, and some coaches enter what a player made in a game and
+not the attempts. A game whose line has more made than attempted (in volleyball, more kills and errors than attempts) is
+left out of that player's percentage (`overAttemptedGames` in `src/domain/players/stat-rates.ts`). The box scores say
+which games those are, so where the season has makes that no box score has and too few attempts to go with them, or fewer
+makes than the box scores hold, the percentage is a dash, as is one of any counts that cannot go together. The
 game-winning goals column is left out for a team whose players hold more of them than it has played games.
 
 The same file feeds the player boards on `/leaders` (`src/site/features/leaders/player-boards.ts`): most
