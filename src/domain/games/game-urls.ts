@@ -245,10 +245,11 @@ export function withLegacyGameUrls<T extends UrlGame>(games: readonly T[], super
 }
 
 /**
- * `games` after the load dropped the rows in `dropped` (src/domain/snapshot/migrations/recorded-results.ts): a game that
- * one of them was a second row of (`duplicates`, the corrections ledger's: second contest → the one kept) takes its slug
- * and aliases, so its page redirects to the game's. Only segments no game here has. The next pipeline run keeps them,
- * as aliases the game had.
+ * `games` after the rows in `dropped` left them: a game that one of them was a second row of (`duplicates`, the
+ * corrections ledger's: second contest → the one kept) takes its slug and aliases, so its page redirects to the game's.
+ * Only segments no game here has. Both readers of a stored file that still has such a row call it
+ * (src/domain/snapshot/migrations/recorded-results.ts and src/store/redirects/games.ts), and the next pipeline run keeps
+ * the aliases, as ones the game had.
  */
 export function withDuplicateUrls<T extends UrlGame>(games: readonly T[], dropped: readonly UrlGame[], duplicates: Readonly<Record<string, string>>): T[] {
   const taken = new Set(games.flatMap((g) => [g.slug, ...(g.aliases ?? [])]));

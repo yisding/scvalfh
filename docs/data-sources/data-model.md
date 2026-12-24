@@ -60,7 +60,7 @@ file whose games no longer classify under the current rules or registry (a `coun
 
 Every source is wrong now and then, so no source is the record of a game. Where a person has had to say what a
 game was, it is said once, in the fixture ledger (`src/domain/corrections/`: `shape.ts` the types, one file per sport,
-`ledger.ts` the checks and the merge): one `CanonicalFixture` per game, stating its day, host and visitor, and under
+`sport-ledger.ts` this build's, `ledger.ts` the checks and the merge): one `CanonicalFixture` per game, stating its day, host and visitor, and under
 `sources` which row of which source is that game. A game with no fixture is published as the sources have it. The
 pipeline reads the ledger as one source among the others, the editor's: one claim per fixture, rebuilt from the
 ledger every run (§4.2).

@@ -17,27 +17,13 @@ import { DATA_QUALITY } from '../../catalog/leagues/config/data-quality';
 import { findDivision, getSection, leagueOfDivision } from '../../catalog/leagues/leagues';
 import { SECTIONS } from '../../catalog/leagues/config/sections';
 import { isCalendarDate } from '../../core/schema-primitives';
-import { bySport } from '../../catalog/sports/current';
 import { getTeamBySlug } from '../../catalog/teams/teams';
 import type { AddedGame, Game, ResultCorrection } from '../../model/game';
 import type { ContestId, TeamSlug } from '../../model/ids';
-import { BASKETBALL_LEDGER } from './basketball';
-import { FIELD_HOCKEY_LEDGER } from './field-hockey';
-import { SOCCER_LEDGER } from './soccer';
 import type { CanonicalFixture, FixtureCitation, FixtureLedger } from './shape';
-import { VOLLEYBALL_LEDGER } from './volleyball';
+import { LEDGER, duplicateContests } from './sport-ledger';
 
-/** A ledger with nothing in it: the VAL's, so far, and what a test passes to read a source as it is. */
-export const EMPTY_LEDGER: FixtureLedger = { fixtures: [], rejected: {} };
-
-/** This build's sport's ledger (src/catalog/sports/current.ts). */
-export const LEDGER: FixtureLedger = bySport<FixtureLedger>({
-  'field-hockey': FIELD_HOCKEY_LEDGER,
-  soccer: SOCCER_LEDGER,
-  basketball: BASKETBALL_LEDGER,
-  volleyball: VOLLEYBALL_LEDGER,
-  'val-soccer': EMPTY_LEDGER,
-});
+export { EMPTY_LEDGER, LEDGER } from './sport-ledger';
 
 /** A fixture's day where its MaxPreps contest is dated otherwise, and the citation. */
 export interface DateCorrection { dateKey: string; source: string }
@@ -122,7 +108,6 @@ export function fixtureKey(f: Pick<CanonicalFixture, 'dateKey' | 'home' | 'away'
 export function ledgerView(ledger: FixtureLedger): LedgerView {
   const byContest = new Map<ContestId, CanonicalFixture>();
   const rejected: Record<ContestId, string> = { ...ledger.rejected };
-  const duplicates: Record<ContestId, ContestId> = {};
   const dates: Record<ContestId, DateCorrection> = {};
   const hosts: Record<ContestId, HostCorrection> = {};
   const results: Record<ContestId, ResultCorrection> = {};
@@ -136,13 +121,12 @@ export function ledgerView(ledger: FixtureLedger): LedgerView {
       if (f.host) hosts[id] = { home: f.home, source: f.host.source, url: f.host.url };
       if (f.neutral) hosts[id] = { home: f.home, neutral: true, source: f.neutral.source, url: f.neutral.url };
       if (f.result) results[id] = f.result;
-      for (const second of Object.keys(f.sources.maxprepsDuplicates ?? {})) duplicates[second] = id;
     }
     Object.assign(rejected, f.sources.maxprepsDuplicates ?? {});
     if (f.listing) listed.push({ dateKey: f.dateKey, home: f.home, away: f.away, ...f.listing, ...(f.sources.official !== undefined ? { official: f.sources.official } : {}) });
     if (f.sources.official !== undefined && f.date) moves[f.sources.official] = { dateKey: f.dateKey, home: f.home, source: f.date.source };
   }
-  return { byContest, rejected, duplicates, dates, hosts, results, listed, moves };
+  return { byContest, rejected, duplicates: duplicateContests(ledger), dates, hosts, results, listed, moves };
 }
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

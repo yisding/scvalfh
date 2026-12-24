@@ -121,24 +121,26 @@ const LEDGER_READERS = [
   'src/ingest/crosscheck/backfill/fixture-moves.ts',
   'src/ingest/sources/maxpreps/games.ts',
 ];
-const LEDGER_FILE = path.join(ROOT, 'src', 'domain', 'corrections', 'ledger.ts');
+/** ledger.ts, and the module it takes LEDGER from. */
+const LEDGER_FILES = ['ledger.ts', 'sport-ledger.ts'].map((name) => path.join(ROOT, 'src', 'domain', 'corrections', name));
 
-/** Whether `file` imports one of the ledger's values from src/domain/corrections/ledger.ts (not a type, not a helper). */
+/** Whether `file` imports one of the ledger's values from one of LEDGER_FILES (not a type, not a helper). */
 function readsLedger(file: string): boolean {
   const src = readFileSync(file, 'utf8');
   const importsLedger = runtimeImports(src).some((spec) => {
     const base = specifierBase(spec, file, ROOT);
-    return base !== null && resolveFile(base) === LEDGER_FILE;
+    const target = base === null ? null : resolveFile(base);
+    return target !== null && LEDGER_FILES.includes(target);
   });
   if (!importsLedger) return false;
-  const clauses = [...stripComments(src).matchAll(/import\s+\{([^}]*)\}\s*from\s*['"][^'"]*\/ledger['"]/g)].map((m) => m[1]);
+  const clauses = [...stripComments(src).matchAll(/import\s+\{([^}]*)\}\s*from\s*['"][^'"]*\/(?:sport-)?ledger['"]/g)].map((m) => m[1]);
   return clauses.some((c) => c.split(',').map((n) => n.trim()).some((n) => ['LEDGER_VIEW', 'EXCLUSIONS', 'LEDGER'].includes(n)));
 }
 
 describe('the ledger boundary: no new pipeline module reads LEDGER_VIEW, EXCLUSIONS or LEDGER', () => {
   it('the modules that read them are exactly the frozen list', () => {
     const readers = modulesUnder(PIPELINE_DIRS)
-      .filter((f) => f !== LEDGER_FILE)
+      .filter((f) => !LEDGER_FILES.includes(f))
       .filter(readsLedger)
       .map((f) => repoPath(f, ROOT))
       .sort();
