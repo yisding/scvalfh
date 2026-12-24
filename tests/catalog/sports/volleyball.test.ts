@@ -26,8 +26,8 @@ type Modules = {
   teams: typeof import('../../../src/catalog/teams/teams');
   sections: typeof import('../../../src/catalog/leagues/config/sections');
   official: typeof import('../../../src/ingest/official/official-schema');
-  scvalFixtures: typeof import('../../../scripts/season/build-scval-volleyball-fixtures');
-  bvalFixtures: typeof import('../../../scripts/season/build-bval-winter-fixtures') & typeof import('../../../src/ingest/official/bval-winter-text');
+  scvalFixtures: typeof import('../../../src/ingest/official/transcribe/scval-volleyball');
+  bvalFixtures: typeof import('../../../src/ingest/official/transcribe/bval-winter') & typeof import('../../../src/ingest/official/bval-winter-text');
   statsSchema: typeof import('../../../src/domain/players/player-stats-schema');
   statsSource: typeof import('../../../src/ingest/sources/maxpreps-player-stats');
   statsView: typeof import('../../../src/site/features/teams/player-stats-view');
@@ -51,8 +51,8 @@ beforeAll(async () => {
     teams: await import('../../../src/catalog/teams/teams'),
     sections: await import('../../../src/catalog/leagues/config/sections'),
     official: await import('../../../src/ingest/official/official-schema'),
-    scvalFixtures: await import('../../../scripts/season/build-scval-volleyball-fixtures'),
-    bvalFixtures: { ...(await import('../../../scripts/season/build-bval-winter-fixtures')), ...(await import('../../../src/ingest/official/bval-winter-text')) },
+    scvalFixtures: await import('../../../src/ingest/official/transcribe/scval-volleyball'),
+    bvalFixtures: { ...(await import('../../../src/ingest/official/transcribe/bval-winter')), ...(await import('../../../src/ingest/official/bval-winter-text')) },
     statsSchema: await import('../../../src/domain/players/player-stats-schema'),
     statsSource: await import('../../../src/ingest/sources/maxpreps-player-stats'),
     statsView: await import('../../../src/site/features/teams/player-stats-view'),
@@ -271,7 +271,7 @@ describe('the official schedules', () => {
   });
 
   it('data/volleyball/official/bval-2026.json is the four division texts, transcribed, without the play-in line', () => {
-    const built = m.bvalFixtures.buildBundle();
+    const built = m.bvalFixtures.buildBundle('volleyball');
     expect(m.official.serializeBundle(built)).toBe(readFileSync(path.join(REPO, 'data/volleyball/official/bval-2026.json'), 'utf8'));
     const count = (division: string) => built.fixtures.filter((f) => f.division === division).length;
     expect(['mt-hamilton', 'santa-teresa', 'almaden-valley', 'west-valley'].map(count)).toEqual([30, 30, 30, 56]);
