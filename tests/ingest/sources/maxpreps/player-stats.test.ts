@@ -23,7 +23,7 @@ import {
   pendingPlayerStats,
 } from '../../../../src/ingest/sources/maxpreps/player-stats';
 import type { PlayerStatsPage } from '../../../../src/ingest/sources/maxpreps/player-stats';
-import { joinToRoster } from '../../../../src/ingest/sources/maxpreps/player-stats-roster';
+import { isSharedFormLine, joinToRoster, type RosterJoinPlayer } from '../../../../src/ingest/sources/maxpreps/player-stats-roster';
 import { reconcileTotals } from '../../../../src/ingest/sources/maxpreps/player-stats-records';
 import {
   FIELD_STAT_KEYS,
@@ -187,12 +187,53 @@ describe("joinToRoster: MaxPreps' \"Player #N\" stand-in", () => {
     const line = (careerId: string, shortName: string, jersey: string) =>
       ({ careerId, careerUrl: null, shortName, jersey, field: null, goalkeeping: null }) as unknown as PlayerStatsPage['players'][number];
     const page = { players: [line('c1', 'A. Lee', '3'), line('c4', 'Player #4', '4')] } as unknown as PlayerStatsPage;
-    const { lines, warnings } = joinToRoster(page, [{ careerId: 'c1', athleteId: 'a1', fullName: 'Ava Lee' }]);
+    const { lines, warnings } = joinToRoster(page, [{ careerId: 'c1', athleteId: 'a1', fullName: 'Ava Lee', jersey: '3' }]);
     expect(lines.map((l) => [l.fullName, l.onRoster, l.athleteId])).toEqual([
       ['Ava Lee', true, 'a1'],
       ['Player #4', false, null],
     ]);
     expect(warnings).toEqual(["Player #4 has stats but names nobody (MaxPreps' placeholder for a number not on the roster)"]);
+  });
+});
+
+describe('joinToRoster: a career id MaxPreps gives several of the team’s rows', () => {
+  const row = (fullName: string, jersey: string | null, careerId = 'c1'): RosterJoinPlayer => ({ careerId, athleteId: `a-${fullName}-${jersey}`, fullName, jersey });
+  const sheet = (shortName: string, jersey: string | null, careerUrl: string | null = null) =>
+    ({ careerId: 'c1', careerUrl, shortName, jersey, field: null, goalkeeping: null }) as unknown as PlayerStatsPage['players'][number];
+  const joined = (line: ReturnType<typeof sheet>, roster: RosterJoinPlayer[]) => {
+    const { lines, warnings } = joinToRoster({ players: [line] } as unknown as PlayerStatsPage, roster);
+    return [lines[0].fullName, lines[0].athleteId, warnings.length];
+  };
+  const [lee, ortiz] = [row('Ava Lee', '3'), row('Bea Ortiz', '9')];
+
+  it('is the row whose name the sheet shortens or links, whatever the order of the roster', () => {
+    for (const roster of [[lee, ortiz], [ortiz, lee]]) {
+      expect(joined(sheet('A. Lee', '3'), roster)).toEqual(['Ava Lee', lee.athleteId, 0]);
+      expect(joined(sheet('B. Ortiz', '3'), roster)).toEqual(['Bea Ortiz', ortiz.athleteId, 0]);
+      expect(joined(sheet('Ortiz', null, 'https://example.org/athletes/bea-ortiz/?careerid=c1'), roster)).toEqual(['Bea Ortiz', ortiz.athleteId, 0]);
+    }
+  });
+
+  it('else the row on the sheet’s number, else none', () => {
+    expect(joined(sheet('C. Park', '9'), [lee, ortiz])).toEqual(['Bea Ortiz', ortiz.athleteId, 0]);
+    expect(joined(sheet('C. Park', '4'), [lee, ortiz])).toEqual(['C. Park', null, 1]);
+    expect(joined(sheet('C. Park', null), [row('Ava Lee', null), row('Bea Ortiz', null)])).toEqual(['C. Park', null, 1]);
+  });
+
+  it('the last of the rows that fit, and of rows that all spell one name', () => {
+    expect(joined(sheet('A. Lee', '3'), [lee, ortiz, row('Ava Lee', '30')])).toEqual(['Ava Lee', 'a-Ava Lee-30', 0]);
+    expect(joined(sheet('Whoever', '8'), [lee, row('Ava Lee', '30')])).toEqual(['Ava Lee', 'a-Ava Lee-30', 0]);
+  });
+
+  it('is nobody under MaxPreps’ form text, the number of one of the players notwithstanding', () => {
+    for (const form of ['P. Name', "P. Name B's", 'Player Name']) {
+      expect(joined(sheet(form, '9'), [lee, ortiz])).toEqual([form, null, 1]);
+      expect(isSharedFormLine(sheet(form, '9'), [lee, ortiz])).toBe(true);
+    }
+    // A career id of one player is that player's, whatever the sheet writes.
+    expect(joined(sheet('P. Name', '9'), [lee, row('Bea Ortiz', '9', 'c2')])).toEqual(['Ava Lee', lee.athleteId, 0]);
+    expect(isSharedFormLine(sheet('P. Name', '9'), [lee, row('Bea Ortiz', '9', 'c2')])).toBe(false);
+    expect(isSharedFormLine(sheet('A. Lee', '3'), [lee, ortiz])).toBe(false);
   });
 });
 

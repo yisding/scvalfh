@@ -191,7 +191,11 @@ each said:
   MaxPreps JV final of the school's whose row there has a count above zero, its box score
   (`team-contest-player-stats/v1`, which answers with the JV season id), read exactly as the varsity box scores in
   `player-stats.json` are (`src/ingest/team-files/box-scores.ts`, shared with `fetch-player-stats`): read again only when
-  the row's digest or the reader changes, lines named from `jv-rosters.json` then `rosters.json` on the career id. One more
+  the row's digest or the reader changes, lines named from `jv-rosters.json` then `rosters.json` on the career id, and on
+  the name and number too where MaxPreps gives one career id to several players
+  (`src/ingest/sources/maxpreps/player-stats-roster.ts`). A line under MaxPreps' form text ("P. Name") whose career id is
+  several players' is nobody's and is not kept: Riordan's basketball JV had six box scores of one such line each, removed on
+  2026-12-24. One more
   call per school a run, plus one per new or edited game (about 120 field hockey box scores on a first read). A
   failure never fails the school or the run: a table that cannot be read keeps the previous box scores (`stats`
   `carried-forward`), and a final whose box score could not be read and has none kept is in `unreadBoxScores`,

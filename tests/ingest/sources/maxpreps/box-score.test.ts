@@ -109,6 +109,16 @@ describe('a box score', () => {
     }
   });
 
+  it('leaves out a line under MaxPreps’ form text that several of the roster’s players share, and is none when no line is left', () => {
+    const [first] = page.players;
+    const form = { ...first, careerId: 'shared', shortName: 'P. Name' };
+    const roster = ['Ava Lee', 'Bea Ortiz'].map((fullName, i) => ({ careerId: 'shared', athleteId: `a${i}`, fullName, jersey: String(i) }));
+    const kept = toBoxScore({ ...page, players: [form, ...page.players.slice(1)] }, roster, DAVIS_GAME, 'abc')!;
+    expect(kept.players).toHaveLength(page.players.length - 1);
+    expect(kept.players.map((p) => p.name)).not.toContain('P. Name');
+    expect(toBoxScore({ ...page, players: [form] }, roster, DAVIS_GAME, 'abc')).toBeNull();
+  });
+
   it("reads MaxPreps' no-data answer as no box score", () => {
     expect(parsePlayerStats({ status: 400, message: 'No data was found for this request.', data: null })).toBeNull();
   });

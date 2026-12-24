@@ -7,7 +7,8 @@ and every team page has a Player stats section.
 MaxPreps — games, goals, assists, points, and where the coach tracks them shots, shots on goal,
 game-winning goals, steals, minutes and goalkeeping — built by `pnpm fetch-player-stats` from the
 JSON behind each team's MaxPreps `/stats/` page and joined to `data/field-hockey/rosters.json` on the career id
-in each row's player link. A stat is kept only where the team tracks it (its team total is above
+in each row's player link (where MaxPreps gives one id to several of a team's players, the name the sheet shortens settles
+which, then the number, else the line is joined to nobody). A stat is kept only where the team tracks it (its team total is above
 zero and at least one player holds some of it), so a 0 is a real zero and an untracked stat is null; per-game and percentage columns are
 dropped. Where MaxPreps leaves the total blank or 0 above a column with numbers in it, the players' own numbers give it.
 On 2026-10-03, 28 of the 43 teams had published stats (312 players, 41 goalkeepers: SCVAL 10 of

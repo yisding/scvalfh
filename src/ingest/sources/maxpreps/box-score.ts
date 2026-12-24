@@ -18,7 +18,7 @@
 import type { BoxScore, BoxScoreLine } from '../../../domain/players/player-stats-schema';
 import { MaxPrepsError } from './error';
 import { parsePlayerStats, type PlayerStatsPage } from './player-stats';
-import { joinToRoster, type RosterJoinPlayer } from './player-stats-roster';
+import { isSharedFormLine, joinToRoster, type RosterJoinPlayer } from './player-stats-roster';
 import { boxScoreUrl, type MaxPrepsClient } from './requests';
 
 /**
@@ -32,7 +32,8 @@ export const BOX_SCORE_READER = 2;
  * A parsed box score → what data/field-hockey/player-stats.json keeps: each line joined to the roster for its
  * name, and only the numbers the player has (a stat with no number for the player is left out
  * rather than stored as null). The game's team totals are not kept (src/domain/players/player-stats-schema.ts says
- * why).
+ * why). A line under MaxPreps' form text ("Player Name") that several of the roster's players share is nobody's and is
+ * left out; null when no line is left.
  */
 export function toBoxScore(
   page: PlayerStatsPage,
@@ -40,7 +41,7 @@ export function toBoxScore(
   contestId: string,
   rowKey: string,
 ): BoxScore | null {
-  const { lines, warnings } = joinToRoster(page, roster);
+  const { lines, warnings } = joinToRoster({ ...page, players: page.players.filter((p) => !isSharedFormLine(p, roster)) }, roster);
   const compact = (stats: Record<string, number | null> | null) =>
     stats ? Object.fromEntries(Object.entries(stats).filter(([, v]) => v !== null)) : null;
   const players: BoxScoreLine[] = lines.map((l) => ({

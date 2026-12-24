@@ -38,7 +38,7 @@ function jvRosterPlayers(): (slug: string) => RosterJoinPlayer[] {
   };
   const varsity = read('rosters.json');
   const jv = read('jv-rosters.json');
-  // joinToRoster keys on the career id and the last row wins, so the JV roster's spelling is the one kept.
+  // Of the rows a line's career id and name both fit, joinToRoster takes the last, so the JV roster's spelling is the one kept.
   return (slug) => [...(varsity.find((t) => t.slug === slug)?.players ?? []), ...(jv.find((t) => t.slug === slug)?.players ?? [])];
 }
 
