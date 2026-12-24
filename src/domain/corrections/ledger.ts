@@ -25,8 +25,9 @@ import { BASKETBALL_LEDGER } from './basketball';
 import { FIELD_HOCKEY_LEDGER } from './field-hockey';
 import { SOCCER_LEDGER } from './soccer';
 import type { CanonicalFixture, FixtureCitation, FixtureLedger } from './shape';
+import { VOLLEYBALL_LEDGER } from './volleyball';
 
-/** A ledger with nothing in it: volleyball's, so far, and what a test passes to read a source as it is. */
+/** A ledger with nothing in it: the VAL's, so far, and what a test passes to read a source as it is. */
 export const EMPTY_LEDGER: FixtureLedger = { fixtures: [], rejected: {} };
 
 /** This build's sport's ledger (src/catalog/sports/current.ts). */
@@ -34,7 +35,7 @@ export const LEDGER: FixtureLedger = bySport<FixtureLedger>({
   'field-hockey': FIELD_HOCKEY_LEDGER,
   soccer: SOCCER_LEDGER,
   basketball: BASKETBALL_LEDGER,
-  volleyball: EMPTY_LEDGER,
+  volleyball: VOLLEYBALL_LEDGER,
   'val-soccer': EMPTY_LEDGER,
 });
 
@@ -70,6 +71,12 @@ export interface LedgerView {
    * Default: EXCLUSIONS below, for a stored file (src/domain/snapshot/migrations/recorded-results.ts).
    */
   rejected: Readonly<Record<ContestId, string>>;
+  /**
+   * The contest a fixture keeps, by each of its duplicate rows (which `rejected` drops).
+   * Not the pipeline's. scripts/refresh/fetch-player-stats.ts reads a duplicate's box score by it, and
+   * src/domain/players/duplicate-games.ts takes that box score back off the season's stats.
+   */
+  duplicates: Readonly<Record<ContestId, ContestId>>;
   /**
    * The day of a fixture whose MaxPreps contest is dated otherwise, by contest.
    * Pipeline: src/ingest/claims/resolve.ts resolveMaxprepsClaim (applyDateCorrection).
@@ -114,6 +121,7 @@ export function fixtureKey(f: Pick<CanonicalFixture, 'dateKey' | 'home' | 'away'
 export function ledgerView(ledger: FixtureLedger): LedgerView {
   const byContest = new Map<ContestId, CanonicalFixture>();
   const rejected: Record<ContestId, string> = { ...ledger.rejected };
+  const duplicates: Record<ContestId, ContestId> = {};
   const dates: Record<ContestId, DateCorrection> = {};
   const hosts: Record<ContestId, HostCorrection> = {};
   const results: Record<ContestId, ResultCorrection> = {};
@@ -127,12 +135,13 @@ export function ledgerView(ledger: FixtureLedger): LedgerView {
       if (f.host) hosts[id] = { home: f.home, source: f.host.source, url: f.host.url };
       if (f.neutral) hosts[id] = { home: f.home, neutral: true, source: f.neutral.source, url: f.neutral.url };
       if (f.result) results[id] = f.result;
+      for (const second of Object.keys(f.sources.maxprepsDuplicates ?? {})) duplicates[second] = id;
     }
     Object.assign(rejected, f.sources.maxprepsDuplicates ?? {});
     if (f.listing) listed.push({ dateKey: f.dateKey, home: f.home, away: f.away, ...f.listing, ...(f.sources.official !== undefined ? { official: f.sources.official } : {}) });
     if (f.sources.official !== undefined && f.date) moves[f.sources.official] = { dateKey: f.dateKey, home: f.home, source: f.date.source };
   }
-  return { byContest, rejected, dates, hosts, results, listed, moves };
+  return { byContest, rejected, duplicates, dates, hosts, results, listed, moves };
 }
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

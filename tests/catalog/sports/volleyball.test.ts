@@ -39,6 +39,7 @@ type Modules = {
   classify: typeof import('../../../src/domain/games/classify');
   ccs: typeof import('../../../src/ingest/sources/ccs');
   positions: typeof import('../../../src/site/words/position-words');
+  ledger: typeof import('../../../src/domain/corrections/ledger');
 };
 
 let m: Modules;
@@ -65,6 +66,7 @@ beforeAll(async () => {
     classify: await import('../../../src/domain/games/classify'),
     ccs: await import('../../../src/ingest/sources/ccs'),
     positions: await import('../../../src/site/words/position-words'),
+    ledger: await import('../../../src/domain/corrections/ledger'),
   };
 });
 
@@ -427,5 +429,32 @@ describe('the volleyball stat line', () => {
     expect(m.positions.positionFromText('Lib')).toBe('Libero');
     expect(m.positions.positionFromText('S/Opp')).toBe('Setter / Opposite');
     expect(m.positions.positionFromText('Pin')).toBe('Pin');
+  });
+});
+
+describe('the volleyball corrections ledger', () => {
+  /** One side of a MaxPreps schedule row: the sets it won, and its points in each. */
+  type Side = { teamId: string; contestId: string; score: number | null; b1: number | null; b2: number | null; b3: number | null };
+  type Contest = { date: string; createdOn: string; teams: Side[] };
+  const schedule = (slug: string): Contest[] =>
+    (JSON.parse(readFileSync(path.join(REPO, `tests/fixtures/corpus/volleyball-2026-11-14/maxpreps/schedule/${slug}.json`), 'utf8')) as { data: Array<{ contest: Contest }> }).data.map((r) => r.contest);
+  const sides = (c: Contest) => c.teams.map(({ teamId, score, b1, b2, b3 }) => ({ teamId, score, sets: [b1, b2, b3] })).sort((a, b) => a.teamId.localeCompare(b.teamId));
+
+  // MaxPreps' own rows, as captured on 2026-11-14: what each entry says of its two contests.
+  it.each([
+    { school: 'kings-academy', day: '2026-10-10', second: '2423c119-7295-4e4f-886e-791f8e820a63', kept: '7fd40b6f-bc53-4c82-a00a-be2efae4fec5', seconds: 3, sameScore: true },
+    { school: 'sacred-heart-cathedral', day: '2026-09-26', second: '030db3d8-cf56-47ac-afad-122c35db544d', kept: '8da7ad2a-a753-4397-afe7-1f0bd64bc466', seconds: 7, sameScore: false },
+  ])('$school on $day: two rows for one match, made seconds apart', ({ school, day, second, kept, seconds, sameScore }) => {
+    expect(m.ledger.LEDGER_VIEW.duplicates[second]).toBe(kept);
+    expect(m.ledger.LEDGER_VIEW.byContest.get(kept)).toMatchObject({ dateKey: day, home: school });
+    const rows = schedule(school);
+    const [a, b] = [kept, second].map((id) => rows.find((c) => c.teams.some((t) => t.contestId === id))!);
+    expect(b.date).toBe(a.date);
+    expect(a.date.slice(0, 10)).toBe(day);
+    expect(b.teams.map((t) => t.teamId).sort()).toEqual(a.teams.map((t) => t.teamId).sort());
+    expect((Date.parse(`${b.createdOn}Z`) - Date.parse(`${a.createdOn}Z`)) / 1000).toBe(seconds);
+    // The King's Academy's two carry one result; Balboa's second was never given one.
+    if (sameScore) expect(sides(b)).toEqual(sides(a));
+    else expect(b.teams.map((t) => t.score)).toEqual([null, null]);
   });
 });
