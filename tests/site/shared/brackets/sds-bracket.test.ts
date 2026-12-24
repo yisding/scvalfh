@@ -5,7 +5,7 @@
  *
  * Run against last season: the 2025 brackets in this season's file shape and the 26 San Diego playoff rows MaxPreps
  * posted (tests/fixtures/sds/brackets-2025.ts). The copy rules are checked on what renders: no seed word at all (the
- * Section's places print as bare numerals; scripts/checks/lib/copy-rules.ts SEED_CLAIM covers every San Diego surface), no
+ * Section's places print as bare numerals; scripts/checks/lib/copy/league-claims.ts SEED_CLAIM covers every San Diego surface), no
  * "eliminat", no champion named, no CCS word. The page is rendered with src/domain/postseason/sds-bracket mocked to the 2025 file,
  * the way tests/site/features/playoffs/playoffs-page.test.ts mocks src/store/postseason/ccs-bracket. The committed file itself
  * (data/field-hockey/sds-brackets-2026.json) is tests/data/sds-brackets-file.test.ts.
@@ -22,7 +22,8 @@ import { sdsBracketIntro, sdsBracketView } from '../../../../src/site/shared/bra
 import { gameHref } from '../../../../src/domain/games/game-id';
 import { buildSdsBrackets } from '../../../../src/domain/postseason/sds-bracket';
 import type { Snapshot } from '../../../../src/model/snapshot';
-import { SEED_CLAIM, attributeText, elementById, visibleText } from '../../../../scripts/checks/lib/copy-rules';
+import { SEED_CLAIM } from '../../../../scripts/checks/lib/copy/league-claims';
+import { attributeText, elementById, visibleText } from '../../../../scripts/checks/lib/built-html';
 import { sdsGames2025, seedsFromHistory } from '../../../fixtures/sds/brackets-2025';
 import { corpusSnapshotPath, writeTempSnapshot } from '../../../support/helpers';
 import { textOf } from '../../../support/html-text';

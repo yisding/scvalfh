@@ -1,0 +1,28 @@
+# What a job needs before it can run a script of this repo: pnpm, Node and the locked dependencies. Every job that
+# installs calls this, in a step named "Install dependencies" (tests/operations/workflows/every-workflow.test.ts), after
+# a checkout of its own: a local action is read from the checkout, and the ref and depth differ from job to job.
+#
+# pnpm comes BEFORE setup-node: `cache: pnpm` resolves the store path by running pnpm, and the corepack shims
+# installed for the runner's default Node are not guaranteed to still be on PATH once setup-node switches to the
+# .nvmrc Node. action-setup reads packageManager from package.json, so the repo pins the pnpm version.
+name: Install dependencies
+description: Sets up the pinned pnpm and Node and installs the locked dependencies, in a job that has checked the repository out.
+
+runs:
+  using: composite
+  steps:
+    - name: Set up pnpm
+      uses: pnpm/action-setup@v6
+
+    # .nvmrc is the version this repo is developed and tested on, so a CI-only Node difference cannot be the reason a
+    # build or a snapshot fails.
+    - name: Set up Node
+      uses: actions/setup-node@v7
+      with:
+        node-version-file: '.nvmrc'
+        cache: pnpm
+
+    # Applies the patches of pnpm-workspace.yaml too (docs/operations/vinext-patch.md).
+    - name: Install from the lockfile
+      shell: bash
+      run: pnpm install --frozen-lockfile

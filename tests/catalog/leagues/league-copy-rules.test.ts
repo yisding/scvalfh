@@ -21,7 +21,7 @@ import {
   getLeague,
   getSection,
 } from '../../../src/catalog/leagues/leagues';
-import { SEED_CLAIM, umpireOfficialClaims } from '../../../scripts/checks/lib/copy-rules';
+import { SEED_CLAIM, umpireOfficialClaims } from '../../../scripts/checks/lib/copy/league-claims';
 
 /** Every string a league could render (Gabilan check). */
 function renderedStrings(l: LeagueConfig): string[] {

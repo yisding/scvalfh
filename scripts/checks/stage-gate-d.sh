@@ -84,14 +84,7 @@ start() {
   setsid "$@" > "$LOG_DIR/$name.log" 2>&1 &
   local pid=$!
   pgids+=("$pid")
-  for _ in $(seq 1 90); do
-    if curl -fsS -o /dev/null --max-time 5 "http://127.0.0.1:$port/"; then echo "$name up on :$port"; return 0; fi
-    if ! kill -0 "$pid" 2>/dev/null; then break; fi
-    sleep 1
-  done
-  echo "$name did not come up on :$port; its log:" >&2
-  cat "$LOG_DIR/$name.log" >&2
-  return 1
+  bash scripts/checks/wait-for-server.sh "$name" "$port" "$pid" "$LOG_DIR/$name.log"
 }
 
 # stop — kill the most recently started server's process group and wait until its port is free.
@@ -178,12 +171,7 @@ step "4. pnpm build:cloudflare"
 SITE_URL=https://scvalfh.example.invalid pnpm build:cloudflare
 pnpm exec tsx scripts/checks/assert-vinext-prerender.ts --cloudflare
 pnpm exec tsx scripts/checks/assert-budgets.ts --worker-only
-# As ci.yml's cloudflare job: the Build Output config is there, and nothing that can hold a secret
-# is: the plugin reads .dev.vars and .env* for local runs only, and all of .cloudflare/output is
-# uploaded with the Worker.
-test -f .cloudflare/output/v0/config.json || { echo "no Build Output config in .cloudflare/output" >&2; exit 1; }
-leaked=$(find .cloudflare/output \( -name '.dev.vars*' -o -name '.env*' \) -print)
-if [ -n "$leaked" ]; then echo "env files in the Worker output:" >&2; echo "$leaked" >&2; exit 1; fi
+bash scripts/checks/assert-worker-output.sh
 step "4. vite preview --mode cloudflare --port 3119"
 start workers 3119 pnpm exec vite preview --mode cloudflare --port 3119 --strictPort --host 127.0.0.1
 # The first 404 in the fresh isolate: rendered on request (the not-found page), so this is the

@@ -31,7 +31,7 @@ import type { LeagueId, TeamSlug } from '../../model/ids';
  * play-in was Mon Nov 3 and its first round Thu Nov 5, a day later than the calendar pattern).
  *
  * Copy: nothing in this file is printed as a "seed". The numbers are the Section's places, printed bare
- * ("Torrey Pines (1)"); the word itself stays banned on San Diego surfaces (scripts/checks/lib/copy-rules.ts SEED_CLAIM).
+ * ("Torrey Pines (1)"); the word itself stays banned on San Diego surfaces (scripts/checks/lib/copy/league-claims.ts SEED_CLAIM).
  */
 
 /** The three division ids, in the order the file lists them (the config's `divisions` order). */

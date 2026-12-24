@@ -6,7 +6,7 @@
  * The page makes promises a test can hold it to:
  *   - privacy: only players on the tracked varsity rosters are named, by the roster's spelling, and
  *     nothing the data file keeps but never renders (a quote, a basis, a confidence) reaches a
- *     page — checked with scripts/checks/lib/copy-rules.ts `commitmentLeaks`, the rule assert-copy applies to
+ *     page — checked with scripts/checks/lib/copy/private-quotes.ts `commitmentLeaks`, the rule assert-copy applies to
  *     the build; no title or description names a player;
  *   - honesty: "Signed" only where the file says signed, a date only "as of", and every row links
  *     the pages it rests on, labelled by kind and host, never by path;
@@ -62,7 +62,7 @@ import { REGIONS } from '../../../../src/catalog/leagues/config/sections';
 import { regionOf } from '../../../../src/catalog/leagues/leagues';
 import { getRosters } from '../../../../src/store/players/rosters';
 import { TEAMS, getTeamBySlug } from '../../../../src/catalog/teams/teams';
-import { commitmentLeaks } from '../../../../scripts/checks/lib/copy-rules';
+import { commitmentLeaks } from '../../../../scripts/checks/lib/copy/private-quotes';
 import { PUBLIC_TERMS } from '../../../../scripts/checks/lib/public-terms';
 import { textOf } from '../../../support/html-text';
 

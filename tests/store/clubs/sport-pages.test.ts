@@ -16,7 +16,11 @@ async function load(sport: string) {
     clubs: await import('../../../src/store/clubs/clubs'),
     clubsSchema: await import('../../../src/domain/clubs/clubs-schema'),
     commitView: await import('../../../src/site/features/commits/commit-view'),
-    expectations: await import('../../../scripts/checks/lib/prerender-expectations'),
+    expectations: {
+      ...(await import('../../../scripts/checks/lib/prerender/fixed-pages')),
+      ...(await import('../../../scripts/checks/lib/prerender/expected-families')),
+      ...(await import('../../../scripts/checks/lib/prerender/family-checker')),
+    },
   };
 }
 

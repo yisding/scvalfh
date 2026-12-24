@@ -4,7 +4,7 @@
  * event file.
  *
  *   - one h1 a page; no heading level skipped;
- *   - the volleyball copy rule (scripts/checks/lib/copy-rules.ts) over what each page shows and its title and description, with
+ *   - the volleyball copy rule (scripts/checks/lib/copy/other-sport-words.ts) over what each page shows and its title and description, with
  *     the league's proper nouns the gate itself exempts;
  *   - the stamp on every page, and no "Live";
  *   - a team page's title and description name no player of its roster (every player the league roster names, DESIGN
@@ -18,7 +18,7 @@
  *   - a round hidden that a later public round's seats name: no place or outcome of it on any page;
  *   - the event's flag off: every team page says its matches and standing are not shown, and promises none, and
  *   - one season with two events holding the same teams: one page a team, an h2 per event, the players once.
- *     with the event's flag off, the prerender gate (scripts/checks/lib/prerender-expectations.ts) holds a team page to the
+ *     with the event's flag off, the prerender gate (scripts/checks/lib/prerender/club-season-pages.ts) holds a team page to the
  *     not-shown note, not to a count it does not print.
  *
  * More states of the file, the pull request's review's, are tests/site/features/club-season/club-league-states.test.ts (a file of their own,
@@ -28,6 +28,7 @@
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -37,7 +38,8 @@ import { REPO } from '../../../support/helpers';
 import { renderAsync } from '../../../support/render-async';
 import { NCVA_EVENTS } from '../../../../src/domain/club-season/ncva-events';
 import { loadNcvaEvent } from '../../../../src/domain/club-season/ncva-event-schema';
-import { leagueViews, type LeagueViews } from '../../../support/club-league-views';
+import { leagueViews } from '../../../support/club-league-views';
+import type { LeagueViews } from '../../../support/club-league-views';
 
 
 interface Rendered {
@@ -53,7 +55,7 @@ function headingLevels(html: string): number[] {
 
 describe('the NCVA league pages in the volleyball build', () => {
   let view: LeagueViews;
-  let rules: typeof import('../../../../scripts/checks/lib/copy-rules');
+  let rules: typeof import('../../../../scripts/checks/lib/built-html') & typeof import('../../../../scripts/checks/lib/copy/other-sport-words');
   let properNouns: string[];
   /** A page's text with every team's and club's name taken out: a name is the club's ('Live Wire 16', 'Coach Matt'). */
   let ownWords: (text: string) => string;
@@ -64,14 +66,14 @@ describe('the NCVA league pages in the volleyball build', () => {
   beforeAll(async () => {
     stubBuild('volleyball');
     view = await leagueViews();
-    rules = await import('../../../../scripts/checks/lib/copy-rules');
+    rules = { ...(await import('../../../../scripts/checks/lib/built-html')), ...(await import('../../../../scripts/checks/lib/copy/other-sport-words')) };
     const age = await import('../../../../src/site/features/club-season/pages/AgeGroupPage');
     const round = await import('../../../../src/site/features/club-season/pages/RoundPage');
     const team = await import('../../../../src/site/features/club-season/pages/TeamSeasonPage');
     const day = await import('../../../../src/site/features/club-season/pages/DayPage');
     const dayView = await import('../../../../src/site/features/club-season/league/day-view');
     const { ncvaEvents } = await import('../../../../src/store/club-season/ncva');
-    // The gate's own exemption (scripts/checks/assert-copy.ts ncvaProperNouns): a team or club name the rule would hit.
+    // The gate's own exemption (scripts/checks/lib/copy/printed-names.ts ncvaNames): a team or club name the rule would hit.
     // And its other one, since a tracked player's row prints what her school's roster does (DESIGN §43.6): her own
     // profile in another sport ("SportsRecruits basketball profile") is a fact about her, not this site's copy.
     const { everyAccount } = await import('../../../../src/store/players/player-index');
@@ -419,7 +421,7 @@ describe('the event’s flag off', () => {
     const { view, team, list } = await withEntries(() => [
       { info: NCVA_EVENTS[0], season: '2025-26', fileName: 'x.json', file: loadNcvaEvent('off', hideAsFetched(rawFile(), new Set(), true)) },
     ]);
-    const { checkLeaguePages } = await import('../../../../scripts/checks/lib/prerender-expectations');
+    const { checkLeaguePages } = await import('../../../../scripts/checks/lib/prerender/club-season-pages');
     expect(view.roundParams()).toEqual([]);
     const params = view.teamParams();
     expect(params.length).toBeGreaterThan(0);

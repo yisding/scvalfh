@@ -95,7 +95,7 @@ export const PAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       overtime: 'PAL Volleyball Bylaws §13.2.1: a varsity match is the best of five sets, so no match ends level',
       coChampions: 'PAL Volleyball Bylaws §8.1.1.1 and PAL Constitution Article XI: teams level for first share the division title',
       stages: {
-        // Volleyball has no tied match, so the copy never says "tie" (scripts/checks/lib/copy-rules.ts).
+        // Volleyball has no tied match, so the copy never says "tie" (scripts/checks/lib/copy/other-sport-words.ts).
         'no-rule': 'PAL Volleyball Bylaws §9 separates teams level only for automatic CCS qualification; this table does not calculate that order',
       },
     },

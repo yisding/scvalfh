@@ -1,6 +1,6 @@
 /**
  * The National Hockey Festival refresh's schedule (.github/workflows/update-data-festival.yml), derived from the game
- * slots of data/field-hockey/festival.json: the cron lines that workflow must carry. tests/operations/workflows.test.ts holds the
+ * slots of data/field-hockey/festival.json: the cron lines that workflow must carry. tests/operations/workflows/update-data-tournament.test.ts holds the
  * workflow's crons to `festivalCrons` over a frozen copy of the slots as first published
  * (tests/fixtures/festival/slots-2026.json), never the live file, so a moved slot fails no gate; the refresh job's
  * "Schedule drift check" step compares `pnpm festival-crons` with the workflow and warns, and its lines are the ones

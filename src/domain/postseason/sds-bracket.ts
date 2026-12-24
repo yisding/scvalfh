@@ -6,7 +6,7 @@
  *
  * The block below the imports has the template, the games and how a game joins its card. The only words this module
  * writes are a not-yet-known place ("Winner of 8 v 9", "Winner of the play-in"). Places print as bare numerals; the
- * word "seed" is banned on San Diego surfaces (scripts/checks/lib/copy-rules.ts SEED_CLAIM), and no champion is named
+ * word "seed" is banned on San Diego surfaces (scripts/checks/lib/copy/league-claims.ts SEED_CLAIM), and no champion is named
  * here (DESIGN §24.5). Rendering is src/site/shared/brackets/'s.
  */
 

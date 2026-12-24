@@ -134,14 +134,14 @@ describe('the archive\'s address', () => {
     const named = (file: string): string[] =>
       [...SOURCES.find((s) => s.file === file)!.text.matchAll(ARCHIVE_URL)].map((m) => m[1]);
     // The axe run visits the archive page, and no other season's.
-    expect(named('scripts/checks/a11y-axe.mjs').length).toBeGreaterThan(0);
-    expect(named('scripts/checks/a11y-axe.mjs').filter((season) => !archives.has(season))).toEqual([]);
+    expect(named('scripts/checks/lib/a11y/routes.mjs').length).toBeGreaterThan(0);
+    expect(named('scripts/checks/lib/a11y/routes.mjs').filter((season) => !archives.has(season))).toEqual([]);
     // The smoke test fetches the archive page, and asks for one season that was never archived to see a 404.
     const smoke = named('scripts/checks/smoke-server.sh');
     expect(smoke.filter((season) => archives.has(season))).toHaveLength(1);
     expect(smoke.filter((season) => !archives.has(season))).toEqual(['2024-25']);
     // No other script that cannot import the constant names the address.
-    const others = SOURCES.filter(({ file }) => /\.(mjs|sh)$/.test(file) && !['scripts/checks/a11y-axe.mjs', 'scripts/checks/smoke-server.sh'].includes(file))
+    const others = SOURCES.filter(({ file }) => /\.(mjs|sh)$/.test(file) && !['scripts/checks/lib/a11y/routes.mjs', 'scripts/checks/smoke-server.sh'].includes(file))
       .filter(({ text }) => [...text.matchAll(ARCHIVE_URL)].length > 0)
       .map(({ file }) => file);
     expect(others).toEqual([]);

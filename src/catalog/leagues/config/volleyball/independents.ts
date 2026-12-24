@@ -90,7 +90,7 @@ export const CCS_INDEPENDENTS_VOLLEYBALL: LeagueConfig = {
       overtime: 'National Federation rules: a varsity match is the best of five sets, so no match ends level',
       coChampions: 'no league names a champion; teams level at the top are shown level',
       stages: {
-        // Volleyball has no tied match, so the copy never says "tie" (scripts/checks/lib/copy-rules.ts).
+        // Volleyball has no tied match, so the copy never says "tie" (scripts/checks/lib/copy/other-sport-words.ts).
         'no-rule': 'No league exists, so no rule separates teams level in the table, and they are left level',
       },
     },

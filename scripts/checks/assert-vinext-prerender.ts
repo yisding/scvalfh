@@ -1,54 +1,16 @@
 /**
- * The vinext counterpart of CI's "Assert every route is static" (the `next build` check): every
- * route of a vinext build was prerendered, so the server answers from the build and never renders
- * a page, metadata route or Route Handler on demand. Collects every problem and prints each as a
- * `FAIL …` line before exiting 1, as scripts/checks/assert-prerender.ts does; prints
- * `assert-vinext-prerender: ok` otherwise.
- *
- * Run it from the repo root after a build:
+ * Every route of a vinext build is prerendered, so the server answers from the build and renders nothing on demand: the
+ * same exact page sets as assert-prerender.ts (lib/prerender/), and the prerendered sitemap lists exactly those pages.
  *
  *   pnpm build:vinext && pnpm assert:vinext                    # Node target
  *   pnpm build:cloudflare && pnpm assert:vinext --cloudflare   # Workers target
  *
- * Both targets record each route in dist/server/vinext-prerender.json and write the pages (.html,
- * .rsc) and the metadata routes and Route Handlers (.route) under dist/server/prerendered-routes:
- * `vinext start` seeds its cache from there, and the Workers build stages its prerender there
- * before packaging it. A skipped or errored route, or one with a revalidate lifetime, would be
- * rendered on demand by the server instead.
+ * Both targets record each route in dist/server/vinext-prerender.json and write its files under
+ * dist/server/prerendered-routes. A route skipped, errored or with a revalidate lifetime would render on demand.
  *
- * The page families are EXACT, derived from the build's input, never from its output (the built
- * sitemap would make the check circular), by scripts/checks/lib/prerender-expectations.ts, which
- * scripts/checks/assert-prerender.ts uses too: the snapshot as src/store/season/snapshot.ts loads it (data/field-hockey/snapshot.json or
- * SCVAL_SNAPSHOT), cross-checked against src/catalog/leagues/leagues.ts and the team registry, gives
- * `standings/<id>` and `schedule/<id>` for each league, `playoffs/<id>` for each league
- * tournament, `game/<slug>` for every game (`Game.slug`, src/domain/games/game-slug.ts; an alias is no page,
- * next.config.ts and proxy.ts redirect it), `scores/<date>` for every distinct game
- * date and `teams/<slug>` for the registry's teams; data/field-hockey/clubs.json (DESIGN §17, SPEC §1.1j2,
- * through src/store/clubs/clubs.ts) gives `clubs/<slug>` for exactly its slugs, with no OG card (they take the
- * root one); `clubs` and `commits` (DESIGN §21) are fixed pages with the root card.
- * Every team page has its Roster and Player stats sections (`id="roster"`, `id="player-stats"`), or neither in a
- * build that lists no players, as scripts/checks/assert-prerender.ts checks the `next build`. No prerendered path may
- * contain ':'. Every family with an image has
- * OG/page parity BY NAME (`game/X.html` ⇔ `game/X/opengraph-image.route`, and the same for
- * standings, schedule, playoffs, teams, scores), never by count. The prerendered sitemap must list
- * exactly the prerendered pages, and never a redirected alias (SPEC §8.1, §12.3); the clubs pages are in it, so that check covers them too.
- *
- * `--cloudflare` also checks what the Worker actually ships, because a Worker has no filesystem to
- * seed a cache from: staticAssetsAdapter() (vite.config.ts) copies each prerendered file into the
- * Workers Static Assets output under /_vinext/static-cache/ and lists it in index.json, and the
- * Worker reads only what is listed. So every staged file must be listed, kind for kind (a Route
- * Handler body left out was rendered per request, see patches/@vinext__cloudflare@1.3.4.patch),
- * and every listed file must be there beside index.json, and nothing unlisted (a listed file that
- * is missing is a payload the Worker renders on request); `_headers` must hold a /_next/static/*
- * rule giving it the immutable Cache-Control (no Node server sets it on Workers); no .br/.gz/.zst
- * copy may ship, since precompress is the Node target's option and those files would be public
- * assets with no Content-Type; and nothing else may sit at the top level of the upload, where
- * Static Assets serves it before the Worker runs: only `_headers`, `_next/`, `_vinext/` and
- * `mascots/` (Vite's copy of public/mascots/, the self-hosted mascot tiles, DESIGN §12.4: exactly
- * the repo's .webp files and nothing else), plus what `.assetsignore` keeps out (vinext lists
- * `.vite` and its client-entry manifest there). And the Worker bundle ships next/og as the
- * prerender-only stub, with none of its WebAssembly (scripts/bundler/worker-prerender-only.ts): the
- * listing above is what lets it, since every image the Worker answers is a listed `.route` body.
+ * `--cloudflare` also checks what the Worker ships, as a Worker has no filesystem to seed a cache from: every prerendered
+ * file is packaged in Workers Static Assets and listed, and nothing else is there. Prints each problem as a `FAIL …` line
+ * and exits 1, or prints `assert-vinext-prerender: ok`.
  */
 
 import fs from 'node:fs';
@@ -61,8 +23,13 @@ import { HAS_CLUB_LEAGUE, LISTS_PLAYERS } from '../../src/catalog/sports/feature
 import { ncvaEvents } from '../../src/store/club-season/ncva';
 import { LABEL_SHAPE } from '../../src/domain/club-season/club-season';
 import { markedTeams, otherSportsTeamsIn } from '../bundler/fold-by-sport';
-import { imageRoutes, strippedProblems, unrenderedImageProblems } from '../bundler/worker-prerender-only';
-import { FIXED_PAGES, NOINDEX_PAGES, checkLeaguePages, expectedFamilies, makeFamilyChecker, sample, SKIPPED_ROUTES } from './lib/prerender-expectations';
+import { strippedProblems } from '../bundler/worker-prerender-only';
+import { imageRoutes, unrenderedImageProblems } from '../bundler/image-routes';
+import { FIXED_PAGES, NOINDEX_PAGES, SKIPPED_ROUTES } from './lib/prerender/fixed-pages';
+import { checkLeaguePages } from './lib/prerender/club-season-pages';
+import { expectedFamilies } from './lib/prerender/expected-families';
+import { makeFamilyChecker } from './lib/prerender/family-checker';
+import { sample } from './lib/prerender/name-lists';
 
 interface PrerenderRoute {
   route: string;

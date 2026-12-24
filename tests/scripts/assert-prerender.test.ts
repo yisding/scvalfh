@@ -3,7 +3,7 @@
  * its vinext twin (scripts/checks/assert-vinext-prerender.ts).
  *
  * One tree is built for the whole file, holding exactly what the build prerenders: the fixed pages and each family's
- * params as scripts/checks/lib/prerender-expectations.ts derives them (FIXED_PAGES, expectedFamilies) for the finished 2026
+ * params as scripts/checks/lib/prerender/ derives them (FIXED_PAGES, expectedFamilies) for the finished 2026
  * field hockey season (tests/fixtures/field-hockey-2026-final, which the script reads through SCVAL_SNAPSHOT too) and
  * the committed clubs, JV and festival files. Each case changes a few files in it, runs the script, and puts them back.
  *
@@ -17,7 +17,7 @@ import path from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import type { ExpectedFamilies } from '../../scripts/checks/lib/prerender-expectations';
+import type { ExpectedFamilies } from '../../scripts/checks/lib/prerender/expected-families';
 import { FINAL_2026_SNAPSHOT, runScript, stubFinal2026Snapshot } from '../support/helpers';
 
 const OK_META = JSON.stringify({ status: 200, headers: { 'content-type': 'image/png' } });
@@ -34,7 +34,8 @@ let expected: ExpectedFamilies;
 
 beforeAll(async () => {
   const { getSnapshot } = await import('../../src/store/season/snapshot');
-  const { FIXED_PAGES, expectedFamilies } = await import('../../scripts/checks/lib/prerender-expectations');
+  const { FIXED_PAGES } = await import('../../scripts/checks/lib/prerender/fixed-pages');
+  const { expectedFamilies } = await import('../../scripts/checks/lib/prerender/expected-families');
   expected = expectedFamilies(getSnapshot(), (msg) => {
     throw new Error(`tests/scripts/assert-prerender.test.ts: ${msg}`);
   });

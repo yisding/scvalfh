@@ -8,7 +8,7 @@ import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { elementById } from '../../../scripts/checks/lib/copy-rules';
+import { elementById } from '../../../scripts/checks/lib/built-html';
 
 async function render(sport: string): Promise<string> {
   vi.stubEnv('SCVAL_SPORT', sport);

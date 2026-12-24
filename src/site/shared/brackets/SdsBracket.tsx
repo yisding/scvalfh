@@ -19,7 +19,7 @@ import { sdsBracketIntro, sdsBracketView } from './sds-bracket-view';
  * size beside it) drawn by the shared drawer (BracketView.tsx →
  * src/site/shared/brackets/Bracket.tsx), then one line under the last: where the brackets come from, the day
  * they were read, the sheet's link. The words are src/site/shared/brackets/sds-bracket-view.ts's: bare
- * numerals, never a seed word (scripts/checks/lib/copy-rules.ts SEED_CLAIM covers every San Diego surface), no
+ * numerals, never a seed word (scripts/checks/lib/copy/league-claims.ts SEED_CLAIM covers every San Diego surface), no
  * "eliminat", no champion named, no CCS word. A server component: it reads the registry and must stay
  * out of any client bundle (tests/architecture/client-boundary.test.ts).
  */

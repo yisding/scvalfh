@@ -21,7 +21,7 @@
  *     "Marin County Division", "EAL Division");
  *  6. "co-champion(s)" only once that league is past its regular phase (a config rule quoted in a
  *     builder's string, "a tie for first means co-champions", states the rule and is not checked);
- *  7. the EAL claims of scripts/checks/lib/copy-rules.ts (DESIGN §22.5), in every view: the umpires' grid is
+ *  7. the EAL claims of scripts/checks/lib/copy/league-claims.ts (DESIGN §22.5), in every view: the umpires' grid is
  *     never official, Davis and Bella Vista are never Northern Section schools, Red Bluff is only
  *     "not fielding a varsity team in 2026", never "EAL school(s)"; and no seed word in a view of an
  *     unbracketed league (EAL), whose seeding is quoted, never applied;
@@ -52,13 +52,11 @@ import {
   RULES_REQUIRE_CLAIM,
   SEED_CLAIM,
   SUNSET_SCHOOL_CLAIM,
-  attributeText,
-  elementById,
   nonMemberSectionClaims,
   sunsetLeagueClaims,
   umpireOfficialClaims,
-  visibleText,
-} from '../../../scripts/checks/lib/copy-rules';
+} from '../../../scripts/checks/lib/copy/league-claims';
+import { attributeText, elementById, visibleText } from '../../../scripts/checks/lib/built-html';
 import { EAL_CORPUS, corpusSnapshotPath } from '../../support/helpers';
 import { importSeason, type Season } from '../../support/season';
 

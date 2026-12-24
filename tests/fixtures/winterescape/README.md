@@ -21,4 +21,4 @@ before committing one:
 - `last-updated.json`: `TournamentResultsLastUpdated.aspx`, read with them.
 
 They are the input of `tests/ingest/sources/tourneymachine/winterescape.test.ts`. `slots-2027.json` is the frozen copy of the event's time
-slots as first published, which `tests/operations/workflows.test.ts` holds the workflow's cron lines to.
+slots as first published, which `tests/operations/workflows/update-data-tournament.test.ts` holds the workflow's cron lines to.

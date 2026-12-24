@@ -1,31 +1,19 @@
 /**
  * Prerender-only code out of the Cloudflare Worker (README "Cloudflare Workers", "What the Worker ships").
  *
- * `pnpm build:cloudflare` prerenders every route by running the Worker bundle itself in Node, and then ships that same
- * bundle. Some of it is needed only by the prerender. The OG images and icons are drawn by next/og (@vercel/og's
- * `index.edge.js`: satori, plus the resvg, harfbuzz and yoga WebAssembly modules), about 950 KB of gzip in every sport's
- * Worker, and every image it draws is a `.route` body in the static cache that the Worker answers from. An unknown
- * param reaches its OG route at run time, but each one calls `notFound()` before it builds an image. So once the
- * prerender has run, the Worker never constructs an `ImageResponse`.
- *
- * After the prerender and the static cache's packaging, `stripPrerenderOnly` puts a stub in place of the
- * `index.edge.js` chunk: an `ImageResponse` that throws if it is ever constructed. It also deletes that chunk's
- * `.wasm` modules and their lines in the Build Output's `worker.config.json`. An image the static cache somehow left
- * out would then answer 500 with a message naming this file, where it used to render. The prerender checks
- * (scripts/checks/assert-vinext-prerender.ts --cloudflare: every staged `.route` is listed in the static cache and present)
- * and the smoke's image checks (scripts/checks/smoke-server.sh: each metadata route a real PNG of its size, unknown
- * params an empty 404) cover that. Every step is checked here: if the chunk cannot be found by its source in
- * Vite's manifest, is imported statically, exports anything but `ImageResponse`, or one of its `.wasm` files is
- * still referenced by another file of the bundle, the build fails rather than ship a Worker that might load what
- * was taken out.
- *
- * `stripAfterPrerender()` runs it from vite.config.ts in the `cloudflare` mode, by wrapping the static cache adapter:
- * vinext calls the adapter's `finalizePrerenderOutput` after the prerender in both `pnpm build:cloudflare` and
- * `pnpm deploy:cloudflare` (whose deploy step runs the prerender itself, after the Vite build has returned).
+ * `pnpm build:cloudflare` prerenders every route by running the Worker bundle in Node, then ships that bundle. next/og and
+ * its WebAssembly, about 950 KB of gzip, are needed for the first half alone: every image is a `.route` body in the static
+ * cache, and a route asked for an unknown param calls `notFound()` before it builds one. So `stripPrerenderOnly` puts a stub
+ * in place of that chunk, an `ImageResponse` that throws, and deletes its `.wasm` modules and their lines in
+ * worker.config.json. It fails the build, changing nothing, when the chunk is not what it expects, or anything else still
+ * refers to what it takes out. Tests: tests/scripts/worker-prerender-only.test.ts; on a built Worker,
+ * scripts/checks/assert-vinext-prerender.ts --cloudflare and the image checks of scripts/checks/smoke-server.sh.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { filesUnder, toPosix } from './files-under';
+import { cachedImageCount, failedImagePrerenders } from './image-routes';
 
 /** The next/og runtime: its source path, as Vite's manifest records it. */
 const OG_ENGINE_SOURCE = /(^|\/)@vercel\/og\/dist\/index\.edge\.js$/;
@@ -60,15 +48,17 @@ export interface StripReport {
   rawBytes: number;
 }
 
-function toPosix(p: string): string {
-  return p.split(path.sep).join('/');
-}
+const manifestOf = (bundleDir: string): string => path.join(bundleDir, '.vite', 'manifest.json');
+const readManifest = (manifestPath: string) => JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as Record<string, ManifestChunk>;
 
-/** Every file under `dir`, relative and with `/` separators. */
-function filesUnder(dir: string): string[] {
-  return (fs.readdirSync(dir, { recursive: true }) as string[])
-    .filter((rel) => fs.statSync(path.join(dir, rel)).isFile())
-    .map(toPosix);
+/** The next/og chunks of a bundle's manifest, by manifest key: one, in every Worker so far. */
+const ogEngines = (manifest: Record<string, ManifestChunk>): Array<[string, ManifestChunk]> =>
+  Object.entries(manifest).filter(([key, c]) => OG_ENGINE_SOURCE.test(toPosix(c.src ?? key)) && c.file.endsWith('.js'));
+
+/** Whether a chunk of a bundle is the stub. */
+function isStub(bundleDir: string, chunk: ManifestChunk): boolean {
+  const p = path.join(bundleDir, chunk.file);
+  return fs.existsSync(p) && fs.readFileSync(p, 'utf8') === OG_ENGINE_STUB;
 }
 
 /**
@@ -101,11 +91,11 @@ export function wasmImports(code: string): string[] {
  * Throws, changing nothing, when any precondition in this file's comment does not hold.
  */
 export function stripPrerenderOnly(bundleDir: string, workerConfigPath: string): StripReport {
-  const manifestPath = path.join(bundleDir, '.vite', 'manifest.json');
+  const manifestPath = manifestOf(bundleDir);
   if (!fs.existsSync(manifestPath)) throw new Error(`worker-prerender-only: no Vite manifest at ${manifestPath}`);
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as Record<string, ManifestChunk>;
+  const manifest = readManifest(manifestPath);
 
-  const engines = Object.entries(manifest).filter(([key, c]) => OG_ENGINE_SOURCE.test(toPosix(c.src ?? key)) && c.file.endsWith('.js'));
+  const engines = ogEngines(manifest);
   if (engines.length !== 1) {
     throw new Error(`worker-prerender-only: expected one @vercel/og index.edge.js chunk in ${manifestPath}, found ${engines.length}`);
   }
@@ -162,14 +152,13 @@ export function stripPrerenderOnly(bundleDir: string, workerConfigPath: string):
  */
 export function strippedProblems(bundleDir: string, workerConfigPath: string): string[] {
   const problems: string[] = [];
-  const manifestPath = path.join(bundleDir, '.vite', 'manifest.json');
+  const manifestPath = manifestOf(bundleDir);
   if (!fs.existsSync(manifestPath)) return [`no Vite manifest at ${manifestPath}`];
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as Record<string, ManifestChunk>;
-  const engines = Object.entries(manifest).filter(([key, c]) => OG_ENGINE_SOURCE.test(toPosix(c.src ?? key)) && c.file.endsWith('.js'));
+  const manifest = readManifest(manifestPath);
+  const engines = ogEngines(manifest);
   if (engines.length !== 1) problems.push(`expected one @vercel/og index.edge.js chunk in the Vite manifest, found ${engines.length}`);
   for (const [, c] of engines) {
-    const p = path.join(bundleDir, c.file);
-    if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== OG_ENGINE_STUB) problems.push(`${c.file} is not the prerender-only stub: the Worker ships next/og`);
+    if (!isStub(bundleDir, c)) problems.push(`${c.file} is not the prerender-only stub: the Worker ships next/og`);
   }
   for (const rel of filesUnder(bundleDir)) if (rel.endsWith('.wasm')) problems.push(`${rel} ships in the Worker`);
   if (!fs.existsSync(workerConfigPath)) return [...problems, `no worker.config.json at ${workerConfigPath}`];
@@ -182,14 +171,6 @@ export function strippedProblems(bundleDir: string, workerConfigPath: string): s
 
 /** The vinext cache adapter step this file runs after (`staticAssetsAdapter().output.finalizePrerenderOutput`). */
 type FinalizePrerenderOutput = (output: { root: string; clientOutDir: string }) => void | Promise<void>;
-
-/** How many `image/png` Route Handler bodies the static cache index under `clientOutDir` lists (0 when there is none). */
-export function cachedImageCount(clientOutDir: string): number {
-  const indexPath = path.join(clientOutDir, '_vinext', 'static-cache', 'index.json');
-  if (!fs.existsSync(indexPath)) return 0;
-  const index = JSON.parse(fs.readFileSync(indexPath, 'utf8')) as Record<string, { kind?: string; headers?: Record<string, string> }>;
-  return Object.values(index).filter((e) => e.kind === 'route' && e.headers?.['content-type'] === 'image/png').length;
-}
 
 /**
  * Strips the Worker whose Static Assets directory is `clientOutDir`: the Build Output puts `bundle/` and
@@ -226,30 +207,9 @@ function workerBesideAssets(clientOutDir: string): { bundleDir: string; workerCo
 
 /** Whether the bundle's next/og chunk is already the stub: a Worker this file has stripped. */
 export function isStripped(bundleDir: string): boolean {
-  const manifestPath = path.join(bundleDir, '.vite', 'manifest.json');
+  const manifestPath = manifestOf(bundleDir);
   if (!fs.existsSync(manifestPath)) return false;
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as Record<string, ManifestChunk>;
-  return Object.entries(manifest).some(([key, c]) => {
-    if (!OG_ENGINE_SOURCE.test(toPosix(c.src ?? key))) return false;
-    const p = path.join(bundleDir, c.file);
-    return fs.existsSync(p) && fs.readFileSync(p, 'utf8') === OG_ENGINE_STUB;
-  });
-}
-
-/**
- * The prerender's records (dist/server/vinext-prerender.json under `root`) of an image route that did not render, one
- * line each. A route the build skips for want of params (`empty-static-params`) has nothing to draw and is not one.
- */
-export function failedImagePrerenders(root: string): string[] {
-  const recordPath = path.join(root, 'dist', 'server', 'vinext-prerender.json');
-  if (!fs.existsSync(recordPath)) return [`no prerender record at ${recordPath}`];
-  const { routes } = JSON.parse(fs.readFileSync(recordPath, 'utf8')) as {
-    routes: Array<{ route: string; path?: string; status: string; reason?: string }>;
-  };
-  const images = new Set(imageRoutes(path.join(root, 'app')).map((i) => i.route));
-  return routes
-    .filter((r) => images.has(r.route) && r.status !== 'rendered' && r.reason !== 'empty-static-params')
-    .map((r) => `${r.path ?? r.route} (${r.status}${r.reason ? `: ${r.reason}` : ''})`);
+  return Object.entries(readManifest(manifestPath)).some(([key, c]) => OG_ENGINE_SOURCE.test(toPosix(c.src ?? key)) && isStub(bundleDir, c));
 }
 
 /**
@@ -285,56 +245,4 @@ export function stripAfterPrerender<A extends { output: { finalizePrerenderOutpu
       },
     },
   };
-}
-
-/** An image the app draws with next/og: its route as vinext's prerender records it, and the page route it belongs to. */
-export interface ImageRoute {
-  /** The source file, relative to the app directory. */
-  file: string;
-  /** vinext's route pattern in dist/server/vinext-prerender.json (`/teams/[slug]/opengraph-image`, `/icon-192`). */
-  route: string;
-  /** The page route it hangs off (`/teams/:slug`), which a build may skip outright (SKIPPED_ROUTES). */
-  page: string;
-}
-
-const IMAGE_METADATA = /^(opengraph-image|twitter-image|icon|apple-icon)\.(tsx|ts|jsx|js)$/;
-const ROUTE_HANDLER = /^route\.(tsx|ts|jsx|js)$/;
-/** A Route Handler that draws an image: it imports next/og, or the components that wrap it (src/site/metadata). */
-const DRAWS_IMAGE = /from\s*['"](next\/og|[^'"]*site\/metadata\/[^'"]*)['"]/;
-
-/**
- * Every image the app under `appDir` draws: its image metadata files (opengraph-image, twitter-image, icon,
- * apple-icon, in code) and the Route Handlers that draw one. Route groups and parallel-route slots are not URL
- * segments; vinext records a metadata route with its params in brackets and a Route Handler with `:param`.
- */
-export function imageRoutes(appDir: string): ImageRoute[] {
-  const out: ImageRoute[] = [];
-  for (const rel of filesUnder(appDir).sort()) {
-    const base = path.posix.basename(rel);
-    const segments = path.posix.dirname(rel).split('/').filter((s) => s !== '.' && !/^\(.*\)$/.test(s) && !s.startsWith('@'));
-    // vinext's pattern for a segment: `[id]` is `:id`, `[...slug]` `:slug+`, `[[...slug]]` `:slug*`.
-    const page = '/' + segments.map((s) => s.replace(/^\[\[\.\.\.(.+)\]\]$/, ':$1*').replace(/^\[\.\.\.(.+)\]$/, ':$1+').replace(/^\[([^.[\]]+)\]$/, ':$1')).join('/');
-    if (IMAGE_METADATA.test(base)) {
-      out.push({ file: rel, route: '/' + [...segments, base.replace(/\.[^.]+$/, '')].join('/'), page });
-    } else if (ROUTE_HANDLER.test(base) && DRAWS_IMAGE.test(fs.readFileSync(path.join(appDir, rel), 'utf8'))) {
-      out.push({ file: rel, route: page, page });
-    }
-  }
-  return out;
-}
-
-/**
- * The Worker cannot draw an image (the stub throws), so every image route must have been drawn by the prerender: at
- * least one rendered record of it in dist/server/vinext-prerender.json, unless the build skips the page it belongs to
- * (a page with no params or a 404 there, `skipped`). One line per image route that has none.
- */
-export function unrenderedImageProblems(
-  images: readonly ImageRoute[],
-  records: ReadonlyArray<{ route: string; status: string }>,
-  skipped: readonly string[],
-): string[] {
-  const rendered = new Set(records.filter((r) => r.status === 'rendered').map((r) => r.route));
-  return images
-    .filter((img) => !rendered.has(img.route) && !skipped.includes(img.page))
-    .map((img) => `${img.route} (app/${img.file}) has no prerendered image, and the Worker cannot draw one`);
 }

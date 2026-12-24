@@ -1,73 +1,29 @@
 /**
- * Every route of the `next build` is prerendered, with EXACT page counts (SPEC §12.3, §8.1).
+ * Every route of the `next build` is prerendered, with EXACT page sets (SPEC §12.3, §8.1).
  *
  *   pnpm build && pnpm assert:prerender
  *
- * The expected set is derived from the inputs of the build, never from its output: the snapshot
- * (`data/field-hockey/snapshot.json`, or `SCVAL_SNAPSHOT`, read through src/store/season/snapshot.ts' getSnapshot as the build
- * reads it, so a file written before a league was added is checked as the build rendered it,
- * upgraded), the league config (`src/catalog/leagues/leagues.ts`) and the clubs file (`data/field-hockey/clubs.json`, through
- * src/store/clubs/clubs.ts). So a family that came back short, or long, or a page that lost its
- * generateStaticParams (it would render on demand instead), fails here by name:
+ * The expected pages come from the build's input (lib/prerender/), never from its output, so a family that came back short
+ * or long, or a page that lost its generateStaticParams, fails here by name. Each family with an image has a card per page
+ * BY NAME, never by count, so one missing card and one extra cannot cancel out. Every team page has its Roster and Player
+ * stats sections, every NCVA page its data, and no path has a ':' (a raw contest id leaking into a URL).
  *
- *  - fixed pages: index, about, standings, schedule, playoffs, teams, leaders, history/2025-26, clubs,
- *    commits (DESIGN §21: one page from data/commitments.json, with the root OG card), and the pages one sport's
- *    build alone has (scripts/checks/lib/prerender-expectations.ts FIXED_PAGES: club-calendar where HAS_CLUB_CALENDAR,
- *    club-season, the club season's hub, where HAS_CLUB_HUB);
- *  - `standings/<id>.html` and `schedule/<id>.html` for each league id (nine since the Southern
- *    California amendment), `playoffs/<id>.html` for each league-tournament league (still MCAL only:
- *    the EAL, the Sunset and the three San Diego leagues have no page of their own, only a card,
- *    `id="<league>"`, on /playoffs);
- *  - `game/*.html` = every game, at its slug (`Game.slug`, src/domain/games/game-slug.ts), and no page for an alias
- *    (`Game.aliases`: next.config.ts and proxy.ts redirect those, src/store/redirects/games.ts);
- *  - `scores/*.html` = the distinct game dates, `teams/*.html` = the registry slugs (102 since the
- *    LA independents joined, 99 with the Southern California amendment; the snapshot's team
- *    slugs must equal TEAMS, in order);
- *  - the tournaments (field hockey only, DESIGN §57, §58): `tournaments/<series>.html` and
- *    `tournaments/<series>/<edition>.html` for every series and edition with pages (src/domain/tournaments/editions.ts and
- *    the archive's files, src/store/tournaments/archive.ts), for each live-family edition its schedule, club index and
- *    division pages (`…/<edition>/<page>.html`, the division slugs of its file), `…/clubs/<club>.html` = its clubs
- *    and `…/teams/<team>.html` = its teams, and for each archived edition its division pages, all on the root OG
- *    card;
- *  - `clubs/*.html` = the slugs of data/field-hockey/clubs.json, by name (DESIGN §17, SPEC §1.1j2). They come
- *    from `getClubSlugs()`, which reads the file through the bundled import src/store/clubs/clubs.ts validates
- *    at load, not from the working directory: tests/scripts/assert-prerender.test.ts runs this script with its cwd
- *    in a temporary tree. A club with no tied player still has a page, so every slug counts. There
- *    is no clubs OG card (the pages take the root one), so no parity check either;
- *  - every `teams/<slug>.html` carries both a Roster (`id="roster"`) and a Player stats
- *    (`id="player-stats"`) section: every registry team, in every league (a missing one means a team
- *    page went back to showing them for SCVAL only);
- *  - the NCVA league's pages (volleyball only, DESIGN §41): `club-season/<season>/<key>/<age group>.html` for every
- *    age group of every event file, `…/<age group>/<round>.html` for every round with public results,
- *    `club-season/<season>/day/<date>.html` for every day with a match of such a round (worked out from the matches)
- *    and `clubs/<club>/<season>/<team>.html` for every team with a club record, each family exact by path; and each page
- *    holds its data (checkLeaguePages: a known set score, a match count, the standings rows), so a build whose loader
- *    read nothing fails here;
- *  - no prerendered path contains ':' (a raw `sblive:` id leaking into a URL);
- *  - OG/page parity BY NAME per family with an image: `game/X.html` ⇔ `game/X/opengraph-image`,
- *    and the same for `standings/<id>`, `schedule/<id>`, `playoffs/<id>`, `teams/<slug>` and
- *    `scores/<date>` — never by count, so one missing card and one extra card cannot cancel out.
- *
- * The fixed pages, the families' params and the cross-checks are scripts/checks/lib/prerender-expectations.ts,
- * shared with the vinext gate (scripts/checks/assert-vinext-prerender.ts), so the two cannot drift apart.
- *
- * `next build` writes a prerendered page as `<path>.html` (+ `.rsc`, `.meta`) and a prerendered
- * metadata route as `<path>.body` (+ `.meta`) under `.next/server/app`.
- *
- * `next start` writes there too: `dynamicParams = false` does not reach a metadata route, so an
- * unknown param's card (`/standings/nope/opengraph-image`, which the smoke script and any crawler
- * request) is rendered on demand, answers 404, and is persisted as `<family>/nope/opengraph-image`
- * `.body` (0 bytes) + `.meta` (`"status":404`). Those entries are not part of the build: they are
- * left out here (see `notBuilt`), so this assertion holds on a `.next` that has served traffic.
+ * `next build` writes a page as `<path>.html` and a metadata route as `<path>.body` under .next/server/app. `next start`
+ * writes there too: an unknown param's card is rendered on demand, answers 404 and is kept (0 bytes, `"status":404`).
+ * Those are no part of the build and are left out (`notBuilt`), so this holds on a build that has served traffic.
  */
 
-import { LISTS_PLAYERS, HAS_CLUB_LEAGUE } from '../../src/catalog/sports/features';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
+import { LISTS_PLAYERS, HAS_CLUB_LEAGUE } from '../../src/catalog/sports/features';
 import { getSnapshot } from '../../src/store/season/snapshot';
 import { ncvaEvents } from '../../src/store/club-season/ncva';
-import { FIXED_PAGES, checkLeaguePages, expectedFamilies, makeFamilyChecker, sample } from './lib/prerender-expectations';
+import { FIXED_PAGES } from './lib/prerender/fixed-pages';
+import { checkLeaguePages } from './lib/prerender/club-season-pages';
+import { expectedFamilies } from './lib/prerender/expected-families';
+import { makeFamilyChecker } from './lib/prerender/family-checker';
+import { sample } from './lib/prerender/name-lists';
 
 const APP = '.next/server/app';
 

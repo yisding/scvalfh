@@ -172,7 +172,7 @@ describe('scripts/refresh/ncva-refresh-issue.sh', () => {
     expect(r.body).toContain('club X <!- - ncva-kind: clear --> Y');
   });
 
-  it('a round that was never public opens nothing: it is in the run\'s summary only (review S1)', () => {
+  it('a round that was never public opens nothing: it is in the run\'s summary only', () => {
     expect(run({ STATE: 'unchanged', HIDDEN: 'round 12345' }).calls).toEqual([]);
     expect(run({ STATE: 'written', PUSH: 'pushed', COMMIT: 'success', HIDDEN: 'event 2585' }).calls).toEqual([]);
     // And it does not keep an open issue open.
@@ -209,7 +209,7 @@ describe('scripts/refresh/ncva-refresh-issue.sh', () => {
     expect(r.body.trim().endsWith(`<!-- ncva-kind: ${kind} -->`)).toBe(true);
   });
 
-  it('edits an open issue of the same kind without a comment; another kind (worse, or new) gets a comment, which notifies (review S1)', () => {
+  it('edits an open issue of the same kind without a comment; another kind (worse, or new) gets a comment, which notifies', () => {
     const same = run({ STATE: 'no-age-groups' }, { issues: openAs('no-age-groups') });
     expect(same.calls).toEqual([expect.stringMatching(EDIT)]);
     for (const [from, env] of [

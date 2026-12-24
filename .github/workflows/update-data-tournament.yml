@@ -1,0 +1,250 @@
+# The refresh of one TourneyMachine event of field hockey's build, as a reusable workflow: update-data-festival.yml,
+# update-data-shootingstar.yml and update-data-winterescape.yml call it. It reads the event into
+# data/field-hockey/<event>.json, runs the event's data tests on it, and commits the file only when its content
+# changed. Red means the feed could not be read, a test refused the file or the push failed three times; the
+# committed file stays. The NITQ (update-data-nitq.yml) is many tournaments and a job of its own.
+#
+# The caller holds the crons, the manual input, the permissions and the concurrency group (a second group here would
+# queue the job behind its own run). Every input reaches a script through env, never interpolated into it.
+# Why it works as it does: docs/operations/refreshes.md, "The TourneyMachine events".
+
+name: update-data-tournament
+
+on:
+  workflow_call:
+    inputs:
+      event:
+        description: 'The event as pnpm fetch-festival --event names it: its data file, its commits and its caller are named after it'
+        type: string
+        required: true
+      label:
+        description: 'The event in a sentence, with its article if it has one: "the festival", "Shooting Star"'
+        type: string
+        required: true
+      tournament_id:
+        description: 'TourneyMachine''s id of the event (src/domain/tournaments/live-events.ts tournamentId)'
+        type: string
+        required: true
+      first_day:
+        description: 'The first day of the event, YYYY-MM-DD, Eastern'
+        type: string
+        required: true
+      last_day:
+        description: 'The last day of the event, YYYY-MM-DD, Eastern'
+        type: string
+        required: true
+      test_files:
+        description: 'The test files the new data must pass before it is committed, space-separated'
+        type: string
+        required: true
+      copy_test:
+        description: 'The test file that holds the pages'' words to the data, for a warning; empty when there is none'
+        type: string
+        default: ''
+      force:
+        description: 'Run outside the event''s days, and read the whole feed even when its version is the committed one'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  # In the event's dates, and did TourneyMachine's version stamp move? Nothing is checked out or installed.
+  window:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      in_window: ${{ steps.check.outputs.in_window }}
+      changed: ${{ steps.upstream.outputs.changed }}
+    env:
+      EVENT: ${{ inputs.event }}
+      LABEL: ${{ inputs.label }}
+    steps:
+      - name: Tournament window
+        id: check
+        env:
+          FEST_START: ${{ inputs.first_day }}
+          FEST_END: ${{ inputs.last_day }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: |
+          set -euo pipefail
+          today="$(TZ=America/New_York date +%F)"
+          if [ -n "$FORCE" ]; then
+            echo "forced: running on ${today}, whatever the window"
+            in_window=true
+          elif [[ ! "$today" < "$FEST_START" && ! "$today" > "$FEST_END" ]]; then
+            echo "tournament day: ${today} is inside ${FEST_START} … ${FEST_END} Eastern"
+            in_window=true
+          else
+            echo "not a tournament day: ${today} is outside ${FEST_START} … ${FEST_END} Eastern. Nothing installed, fetched or written."
+            in_window=false
+          fi
+          echo "in_window=${in_window}" >> "$GITHUB_OUTPUT"
+          echo "### update-data-${EVENT}: ${today} Eastern, tournament day: \`${in_window}\`" >> "$GITHUB_STEP_SUMMARY"
+
+      # changed=false only when both stamps were read and are equal; anything else refreshes. The step cannot fail
+      # the job (continue-on-error), and an empty output also refreshes (`refresh` tests != 'false').
+      - name: Upstream change check
+        id: upstream
+        if: steps.check.outputs.in_window == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAST_UPDATED_URL: https://tourneymachine.com/Public/Service/JSON/TournamentResultsLastUpdated.aspx?IDTournament=${{ inputs.tournament_id }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: |
+          # Not -e (GitHub's default): a failed read must reach the `changed=true` below, not end the step.
+          set +e -uo pipefail
+          changed=true
+          if [ -n "$FORCE" ]; then
+            echo "forced: reading the whole feed whatever its version"
+          else
+            ua="scvalfh/1.0 (NorCal girls field hockey scoreboard; unofficial fan site; +${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}; ${LABEL#the } change check)"
+            # A JSON string ("v6_11\/26\/2026 3:26:47 PM"); jq decodes it.
+            upstream=$(curl -fsS --max-time 20 --retry 2 -A "$ua" "$LAST_UPDATED_URL" | jq -er 'strings') || upstream=''
+            # The branch's tip, as the refresh job checks it out, not the commit this run was queued at.
+            committed=$(gh api "repos/${GITHUB_REPOSITORY}/contents/data/field-hockey/${EVENT}.json?ref=${GITHUB_REF_NAME}" \
+              -H 'Accept: application/vnd.github.raw' | jq -er '.sourceVersion | strings') || committed=''
+            if [ -z "$upstream" ]; then
+              echo "::warning::could not read TourneyMachine's version stamp; refreshing anyway"
+            elif [ -z "$committed" ]; then
+              echo "::warning::could not read the committed ${EVENT}.json's sourceVersion; refreshing anyway"
+            elif [ "$upstream" = "$committed" ]; then
+              echo "unchanged upstream: ${upstream} is the committed version. Nothing installed, fetched or written."
+              changed=false
+            else
+              echo "changed upstream: ${committed} → ${upstream}"
+            fi
+          fi
+          echo "changed=${changed}" >> "$GITHUB_OUTPUT"
+          echo "- changed upstream: \`${changed}\`" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
+  refresh:
+    needs: window
+    if: needs.window.outputs.in_window == 'true' && needs.window.outputs.changed != 'false'
+    runs-on: ubuntu-latest
+    # The read (one feed, or a page a division), the install and the test files: a few minutes on a slow day.
+    timeout-minutes: 10
+    env:
+      EVENT: ${{ inputs.event }}
+      LABEL: ${{ inputs.label }}
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          # The branch's tip, not the commit the run was queued at: a run queued behind another of the same event must
+          # start from that run's commit, or its own would conflict with it on the rebase.
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - name: Install dependencies
+        uses: ./.github/actions/setup
+
+      # Exit 1 only when the feed cannot be read or normalized faithfully; the committed file stays as it was.
+      - name: Fetch the tournament
+        timeout-minutes: 3
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: |
+          set -euo pipefail
+          args=(--event "$EVENT")
+          [ -n "$FORCE" ] && args+=(--force)
+          pnpm fetch-festival "${args[@]}"
+
+      # The event files through their validating loader and the clubs maps against them; not the whole suite.
+      - name: Test
+        env:
+          TEST_FILES: ${{ inputs.test_files }}
+        run: |
+          # Unquoted: one argument a file.
+          pnpm exec vitest run $TEST_FILES
+
+      # Non-blocking: what the pages' copy says of the event still holds for the file just fetched. The two describes
+      # named here are the ones ci alone would otherwise check, and a data commit runs no ci. A warning on the run, never
+      # a failure: the scores still commit, and the fix is to the copy.
+      - name: Copy check
+        if: inputs.copy_test != ''
+        continue-on-error: true
+        env:
+          COPY_TEST: ${{ inputs.copy_test }}
+        run: |
+          set +e -uo pipefail
+          if pnpm exec vitest run "$COPY_TEST" -t "the event as the copy describes it|the event’s names as published" > copy-check.log 2>&1; then
+            echo "the pages' copy still holds for this read"
+          else
+            echo "::warning::the ${LABEL#the } pages' copy no longer matches the data: see ${COPY_TEST}"
+            tail -40 copy-check.log
+          fi
+          rm -f copy-check.log
+          exit 0
+
+      # Non-blocking: TourneyMachine moved or added a slot when the cron lines the fetched file derives differ from the
+      # caller's. A warning on the run, never a failure (the scores still commit); the fix is to paste the lines it
+      # prints under the caller's `schedule:`. The suite checks the derivation on frozen slots only.
+      - name: Schedule drift check
+        continue-on-error: true
+        run: |
+          # Not -e: a failed derivation is a warning like the rest, not a failed step.
+          set +e -uo pipefail
+          derived=$(pnpm -s festival-crons --event "$EVENT" | grep -E "^ *- cron: " | sed 's/^ *//')
+          scheduled=$(grep -E "^ *- cron: " ".github/workflows/update-data-${EVENT}.yml" | sed 's/^ *//')
+          if [ -z "$derived" ]; then
+            echo "::warning::could not derive ${LABEL}'s cron lines (pnpm festival-crons --event ${EVENT}); schedule not checked"
+          elif [ "$derived" != "$scheduled" ]; then
+            echo "::warning::${LABEL}'s slots moved: paste these under schedule: in update-data-${EVENT}.yml%0A${derived//$'\n'/%0A}"
+          else
+            echo "the cron lines match ${LABEL}'s slots"
+          fi
+          exit 0
+
+      - name: Commit the data that changed
+        id: commit
+        run: |
+          set -euo pipefail
+          # fetch-festival writes the file only when its content key changed, so a quiet diff is no change.
+          if git diff --quiet -- "data/field-hockey/${EVENT}.json"; then
+            echo "nothing to commit: the tournament's content is the committed one"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          DAY=$(TZ=America/New_York date +%F)
+          SUMMARY=$(node -e '
+            const f = require(`./data/field-hockey/${process.env.EVENT}.json`);
+            const finals = f.games.filter((g) => g.status === "final").length;
+            process.stdout.write(`${finals} of ${f.games.length} games final`);
+          ')
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "data/field-hockey/${EVENT}.json"
+          git commit -m "data: refresh ${EVENT} ${DAY} · ${SUMMARY}"
+          echo "summary=${SUMMARY}" >> "$GITHUB_OUTPUT"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Rebase-then-push, three tries: another refresh can push between the pull and the push (its own group does
+      # not wait for this one). A failed rebase is undone before the next try.
+      - name: Push
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          set -uo pipefail
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::could not push the ${LABEL#the } commit after three tries"
+          exit 1
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### update-data-${EVENT}"
+            echo ""
+            echo "- committed: \`${{ steps.commit.outputs.changed || 'false' }}\`"
+            echo "- games: ${{ steps.commit.outputs.summary || 'unchanged' }}"
+          } >> "$GITHUB_STEP_SUMMARY"

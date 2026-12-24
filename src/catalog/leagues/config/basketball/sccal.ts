@@ -22,7 +22,7 @@ const SCCAL_SCHEDULES = 'https://sccal.org/sports-schedules/';
 const SCCAL_BYLAWS_PAGE = 'https://sccal.org/constitution-and-sport-by-laws/';
 const SCCAL_BASKETBALL_SCHEDULE = 'https://sccal.org/wp-content/uploads/pdf/2026-2027-SCCAL-Boys-Girls-Basketball.pdf';
 const SCCAL_BASKETBALL_BYLAWS = 'https://sccal.org/wp-content/uploads/pdf/ARTICLE-XXXII-BG-Basketball.pdf';
-// The article is titled “Boys & Girls Basketball”; the site names no other program (scripts/checks/lib/copy-rules.ts).
+// The article is titled “Boys & Girls Basketball”; the site names no other program (scripts/checks/lib/copy/other-sport-words.ts).
 const BYLAWS = 'SCCAL Article XXXII – Basketball';
 const POLICY = 'SCCAL Policy Section, Automatic Qualifiers to CCS';
 const TOURNAMENT = 'SCCAL Policy Section, End-of-Season SCCAL Tournaments Format';

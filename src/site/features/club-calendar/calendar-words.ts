@@ -3,7 +3,7 @@
  * what moves besides dates ("dates and fields change"), and what the events were read from ("How this list is
  * made"). Null in a build without the page (src/catalog/sports/current.ts HAS_CLUB_CALENDAR). Volleyball's name only the
  * NCVA's pages and TM2Sign, which are all its file was read from (data/volleyball/club-events.json, DATA-SOURCES
- * §1.18), and none of the words its copy rule bans (scripts/checks/lib/copy-rules.ts NO_TIES_SPORT_CLAIMS).
+ * §1.18), and none of the words its copy rule bans (scripts/checks/lib/copy/other-sport-words.ts NO_TIES_SPORT_CLAIMS).
  */
 import { bySport } from '../../../catalog/sports/current';
 

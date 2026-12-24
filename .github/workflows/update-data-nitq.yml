@@ -1,39 +1,11 @@
-# USA Field Hockey's 2026-27 National Indoor Tournament Qualifiers (/tournaments/nitq/2026-27, DESIGN §49.8, §57): fourteen regional sites, Dec 12
-# to Jan 18, each its own TourneyMachine tournament. `pnpm fetch-nitq` reads every site in its refresh window (14 days
-# before its first day through the day after its last; src/domain/tournaments/nitq-season.ts nitqSiteActive) into
-# data/field-hockey/nitq.json, finding a newly posted site in TourneyMachine's search, and with `--official` reads USA
-# Field Hockey's "NIT Qualified Teams" page into data/field-hockey/nitq-qualified.json (scripts/refresh/fetch-nitq.ts,
-# DATA-SOURCES §1.16d, §1.16j). The season's data tests run on what it wrote, and the files are committed only when
-# their content changed. The commit is the deploy: Cloudflare Workers Builds rebuilds the field hockey Worker on a push
-# touching data/field-hockey/. Field hockey's build only; the job writes nothing else.
+# USA Field Hockey's 2026-27 National Indoor Tournament Qualifiers (/tournaments/nitq/2026-27): fourteen sites, Dec 12 to
+# Jan 18. `pnpm fetch-nitq` reads every site in its window into data/field-hockey/nitq.json and, once a day, USA Field
+# Hockey's list of qualified teams into data/field-hockey/nitq-qualified.json; each is committed only when it changed.
 #
-# The single-site job before it (Brighton, Dec 19-20) followed update-data-shootingstar.yml, whose header and
-# update-data-festival.yml's explain the shared choices (the branch's tip, the rebase-then-push, the concurrency group).
-# What differs is the schedule and the change check, because the sites are posted through the season.
-#
-# Schedule. Not derived from slots (src/domain/tournaments/event-crons.ts): a site's slots are unknown until USA Field Hockey
-# posts it, often a few days before. Instead:
-# - every game day of the season (the host table's: Dec 19-20 and 27, Jan 2-3, 9-10 and 16-18), every 10 minutes from
-#   :09 past 14 UTC (9:09 AM ET, after the first 8 AM games end at 8:27) to :59 past 1 UTC (8:59 PM ET, after the last
-#   evening games). UTC hour 13 is the NCVA refresh's (update-data-ncva.yml keeps it clear of every other workflow), as
-#   it was the single-site job's (src/domain/tournaments/live-events.ts cronClearHoursUtc).
-# - one run every day of December and January at 11:17 UTC (6:17 AM ET), the "daily" run: it reads every site in its
-#   window whatever its version (a newly posted schedule, a site's late corrections) and USA Field Hockey's lists.
-# Cron fields are UTC and every site is on Eastern Standard Time (UTC-5), so a game day's evening runs fall on the next
-# UTC day. Scheduled workflows run only from the default branch.
-#
-# The window: SEASON_FIRST … SEASON_LAST, the first site's refresh window opening to the last's closing (Eastern), so a
-# later December or January fires nothing but the window job. tests/operations/workflows.test.ts holds them, and the game days, to
-# src/domain/tournaments/nitq-season.ts. A manual run with `force` skips the window and the change check.
-#
-# The change check (game-day runs only): the committed file's sites playing today or yesterday, each one's ~30-byte
-# TourneyMachine version stamp against its committed `sourceVersion`. Unchanged everywhere, or no site playing, and
-# the run stops before checkout. The daily run and a forced one always refresh.
-#
-# A site that cannot be read keeps its committed entry; the others are still committed, and the job then fails, so
-# the run is red and says which.
-#
-# The commit message starts "data: refresh nitq". Its own concurrency group, update-data-nitq; its push is retried.
+# Every 10 minutes on the host table's game days, 9:09 AM to 8:59 PM ET, and daily at 6:17 AM ET. The crons, the game days
+# and SEASON_FIRST … SEASON_LAST follow src/domain/tournaments/nitq-season.ts
+# (tests/operations/workflows/update-data-nitq.test.ts). A site that cannot be read keeps its committed entry, the others
+# are committed, and the run ends red. The reasoning: docs/operations/refreshes.md, "The indoor qualifiers (NITQ)".
 
 name: update-data-nitq
 
@@ -155,18 +127,8 @@ jobs:
           ref: ${{ github.ref_name }}
           fetch-depth: 2
 
-      # pnpm BEFORE setup-node (see update-data.yml).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       # Exit 1 when a site (or USA Field Hockey's page) could not be read; what was read is still written, and the
       # last step fails the job after the commit.

@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import type { Game } from '../../../../src/model/game';
-import { SEED_CLAIM } from '../../../../scripts/checks/lib/copy-rules';
+import { SEED_CLAIM } from '../../../../scripts/checks/lib/copy/league-claims';
 import { stubFinal2026Snapshot } from '../../../support/helpers';
 import { importSeason } from '../../../support/season';
 

@@ -21,7 +21,7 @@ import { winnerOf } from '../../../src/domain/postseason/game-winner';
 import { SDS_BRACKETS_FILE } from '../../../src/store/postseason/sds-brackets-file';
 import { withSdsFinalLinks } from '../../../src/domain/postseason/sds-final-links';
 import type { Game } from '../../../src/model/game';
-import { SEED_CLAIM } from '../../../scripts/checks/lib/copy-rules';
+import { SEED_CLAIM } from '../../../scripts/checks/lib/copy/league-claims';
 import { sdsGames2025, sdsPlayIn2025, seedsFromHistory } from '../../fixtures/sds/brackets-2025';
 import { game } from '../../support/game-builder';
 import { stubFinal2026Snapshot } from '../../support/helpers';

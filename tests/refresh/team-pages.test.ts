@@ -26,7 +26,7 @@ import { getEnrichedTeamRoster } from '../../src/store/players/rosters';
 import { type MergedPlayer } from '../../src/domain/players/roster-row';
 import { HAS_RECRUITING, LISTS_PLAYERS } from '../../src/catalog/sports/features';
 import { TEAMS, teamsInLeague } from '../../src/catalog/teams/teams';
-import { SCVAL_ONLY_CLAIM } from '../../scripts/checks/lib/copy-rules';
+import { SCVAL_ONLY_CLAIM } from '../../scripts/checks/lib/copy/league-claims';
 
 const views: Array<{ slug: string; view: RosterView }> = TEAMS.map((t) => ({ slug: t.slug, view: buildRosterView(t.slug)! }));
 const mergedOf = (slug: string) => getEnrichedTeamRoster(slug as never)!;

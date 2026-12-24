@@ -21,8 +21,8 @@ import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB } from '../../../../catalog/sports/feat
  *
  * It sits under the Clubs tab of the recruiting family's tab row, lit as a club page lights it (`exact={false}`), and is
  * a top-level route rather than /clubs/calendar because /clubs/<slug> is the club pages' family, whose prerendered files
- * are checked against the club slugs exactly (scripts/checks/lib/prerender-expectations.ts). Not in the nav (DESIGN
- * §17.6). Field hockey's and volleyball's: another sport's build renders it as a 404. The words that name the sport or
+ * are checked against the club slugs exactly (scripts/checks/lib/prerender/fixed-pages.ts). Not in the nav (DESIGN
+ * §17.6); with a club season's hub, its link row leads there too. Field hockey's and volleyball's: another sport's build renders it as a 404. The words that name the sport or
  * its sources come from ../calendar-words.ts. Takes the root OG card; nothing on it is a client component.
  *
  * Heading outline: the h1, then "Under way", one h2 per month with an event coming up (each event an h3), "Dates not
@@ -30,29 +30,6 @@ import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB } from '../../../../catalog/sports/feat
  */
 const PAGE_TITLE = 'Club calendar';
 
-/**
- * /club-calendar — "When and where do Northern California club teams play?" (DESIGN §34).
- *
- * The tournaments, league days and national events of the build's data/<sport>/club-events.json, as their
- * organizers' own pages listed them on the file's `capturedAt` day, which the header prints. It is the club
- * season's page: the high school season ends in November, and the club tournaments run from
- * December to July (field hockey's) or January to May (volleyball's, the NCVA's girls' events).
- *
- * Heading outline: the h1, then "Under way" (a league part-way through its season on the day the
- * list was read), one h2 per month with an event coming up after that day (each event an h3), then "Dates not announced yet" (recurring events whose next
- * dates were not posted), "Where club fixtures are posted" (the standing pages: calendars and
- * tournament sites), "Earlier in 2026" (events over by that day, latest first: their results
- * pages), and "How this list is made".
- *
- * It sits under the Clubs tab of the recruiting family's tab row, lit as a club page lights it
- * (`exact={false}`), and is a top-level route rather than /clubs/calendar because /clubs/<slug> is
- * the club pages' family, whose prerendered files are checked against the club slugs exactly
- * (scripts/checks/lib/prerender-expectations.ts). /clubs and every club page with an event link it. Not in
- * the nav (DESIGN §17.6); in the build with the club season's hub (/club-season, which prints the same list of coming
- * events) its link row leads there too. Field hockey's and volleyball's: another sport's build renders it as a 404. The words
- * that name the sport or its sources come from src/site/features/club-calendar/calendar-words.ts. Takes the
- * root OG card. Nothing on it is a client component.
- */
 export function clubCalendarMetadata(): Metadata {
   if (!HAS_CLUB_CALENDAR || !CALENDAR_WORDS) return { title: 'Page not found' };
   const view = buildClubCalendarView();

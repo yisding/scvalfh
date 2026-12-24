@@ -46,7 +46,7 @@ interface ClubRendered {
 }
 
 describe('the club pages with their league teams in the volleyball build', () => {
-  let rules: typeof import('../../../../scripts/checks/lib/copy-rules');
+  let rules: typeof import('../../../../scripts/checks/lib/built-html') & typeof import('../../../../scripts/checks/lib/copy/other-sport-words');
   let properNouns: string[];
   let ownWords: (text: string) => string;
   let teamPlayersOf: (slug: string, season: string, teamSlug: string) => { key: string; name: string; school: { href: string } }[];
@@ -62,7 +62,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
 
   beforeAll(async () => {
     stubBuild('volleyball');
-    rules = await import('../../../../scripts/checks/lib/copy-rules');
+    rules = { ...(await import('../../../../scripts/checks/lib/built-html')), ...(await import('../../../../scripts/checks/lib/copy/other-sport-words')) };
     const page = await import('../../../../app/clubs/[slug]/page');
     const index = await import('../../../../app/clubs/page');
     const { buildClubPageView } = await import('../../../../src/site/features/clubs/club-view');
@@ -72,7 +72,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
     const { ncvaEvents } = await import('../../../../src/store/club-season/ncva');
     ({ leagueOf } = await import('../../../../src/domain/club-season/club-season'));
 
-    // The gate's own exemptions (scripts/checks/assert-copy.ts PROPER_NOUNS): a league team's or club's name, and what a club's
+    // The gate's own exemptions (scripts/checks/lib/copy/printed-names.ts printedNames): a league team's or club's name, and what a club's
     // own site says of itself (its description, programs and pages: a club that also runs a boys' program).
     const { getClubsFile } = await import('../../../../src/store/clubs/clubs');
     properNouns = [

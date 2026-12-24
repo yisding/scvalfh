@@ -1,6 +1,6 @@
 /**
  * src/domain/tournaments/event-crons.ts: the festival refresh's cron lines from the game slots (spec §5). Slots built in
- * memory, so these hold the rule itself; tests/operations/workflows.test.ts holds the workflow to the lines for the festival's
+ * memory, so these hold the rule itself; tests/operations/workflows/update-data-tournament.test.ts holds the workflow to the lines for the festival's
  * slots as first published (tests/fixtures/festival/slots-2026.json, frozen).
  */
 

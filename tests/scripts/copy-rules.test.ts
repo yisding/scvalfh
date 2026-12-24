@@ -1,5 +1,5 @@
 /**
- * scripts/checks/lib/copy-rules.ts: the rules scripts/checks/assert-copy.ts holds every built page to — nothing
+ * scripts/checks/lib/copy/ and built-html.ts: the rules scripts/checks/assert-copy.ts holds every built page to — nothing
  * claims rosters or player stats are SCVAL-only now that they cover every league, no page shows
  * what data/field-hockey/clubs.json or data/commitments.json keeps but never renders (a record's basis, a source's
  * quote), and the five EAL claims no page makes (the umpires' grid called official, Davis or Bella
@@ -14,8 +14,6 @@ import { getHistoryLeagues } from '../../src/store/history/history';
 import { getLeague } from '../../src/catalog/leagues/leagues';
 import {
   EAL_SCHOOL_CLAIM,
-  LEAK_MIN_FRAGMENT,
-  LEAK_MIN_PRIVATE,
   RED_BLUFF_STATUS_CLAIM,
   RULES_REQUIRE_CLAIM,
   SCVAL_ONLY_CLAIM,
@@ -23,21 +21,27 @@ import {
   SUNSET_LEAGUE_CLAIM,
   SUNSET_SCHOOL_CLAIM,
   UMPIRE_OFFICIAL_CLAIM,
-  affiliationLeaks,
-  attributeText,
-  commitmentLeaks,
-  elementById,
-  historyPageProblems,
-  mainElement,
-  noTiesSportClaims,
   nonMemberSectionClaims,
-  restates,
-  sectionById,
   sunsetLeagueClaims,
   umpireOfficialClaims,
+} from '../../scripts/checks/lib/copy/league-claims';
+import { LEAK_MIN_FRAGMENT } from '../../scripts/checks/lib/copy/quote-search';
+import {
+  LEAK_MIN_PRIVATE,
+  affiliationLeaks,
+  commitmentLeaks,
+  restates,
+} from '../../scripts/checks/lib/copy/private-quotes';
+import {
+  attributeText,
+  elementById,
+  mainElement,
+  sectionById,
   visibleText,
   withoutLink,
-} from '../../scripts/checks/lib/copy-rules';
+} from '../../scripts/checks/lib/built-html';
+import { historyPageProblems } from '../../scripts/checks/lib/copy/history-page';
+import { noTiesSportClaims } from '../../scripts/checks/lib/copy/other-sport-words';
 
 describe('SCVAL_ONLY_CLAIM', () => {
   it.each([

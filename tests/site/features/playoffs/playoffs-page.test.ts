@@ -16,7 +16,7 @@ import { gameHref } from '../../../../src/domain/games/game-id';
 import type { Snapshot } from '../../../../src/model/snapshot';
 import { ccsGames2025, ccsSeeds2025 } from '../../../fixtures/ccs/bracket-2025';
 import { corpusSnapshotPath, writeTempSnapshot } from '../../../support/helpers';
-import { elementById } from '../../../../scripts/checks/lib/copy-rules';
+import { elementById } from '../../../../scripts/checks/lib/built-html';
 import { textOf } from '../../../support/html-text';
 
 const PAGE = 'app/playoffs/page.tsx';

@@ -39,7 +39,7 @@ import { getCommitsFile } from '../../../../src/store/players/commits';
 import { getTeamsGrouped } from '../../../../src/store/season/leagues';
 import { getLeague } from '../../../../src/catalog/leagues/leagues';
 import { TEAMS } from '../../../../src/catalog/teams/teams';
-import { affiliationLeaks, commitmentLeaks } from '../../../../scripts/checks/lib/copy-rules';
+import { affiliationLeaks, commitmentLeaks } from '../../../../scripts/checks/lib/copy/private-quotes';
 import { PUBLIC_TERMS } from '../../../../scripts/checks/lib/public-terms';
 import { textOf } from '../../../support/html-text';
 
