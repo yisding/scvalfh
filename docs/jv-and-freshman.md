@@ -1,6 +1,6 @@
 # JV and freshman games
 
-### JV games
+## JV games
 
 Every team page has a "JV games" section (`#jv`) and every day page a JV block after the varsity
 games; `/jv` is the JV hub and `/jv/<league>` a league's whole JV season by date (see "The JV pages"
@@ -9,7 +9,7 @@ record, form strip, leader board, Elo rating or postseason picture reads them; t
 of their own on `/jv` (see "JV standings" below), and a team page's JV header names the team's JV
 place when its table is shown and links it.
 
-#### The JV pages
+### The JV pages
 
 Added 2026-11-10 for every sport's build, because a JV parent had three places to look and no way to see a
 league's JV week at once:
@@ -28,7 +28,7 @@ league's JV week at once:
 - **A JV table lists its teams before any league game is played**, unranked and without a record
   (`JvTableView.preseason`), instead of an empty box; it ranks them once the 60% rule below is met.
 
-#### JV game pages
+### JV game pages
 
 Added 2026-11-21. Every listed JV game (after every merge layer below, so a game listed from a league's
 schedule or a school's own site has one too) has a page, `/jv/game/<slug>` (`app/jv/game/[id]/page.tsx` and its
@@ -58,7 +58,7 @@ game has, and kept apart from varsity the same way:
   basketball and 4 soccer had a JV per-game table on MaxPreps. See "JV box scores" below.
 - **No form strip, no bracket, no rating**: the JV feeds carry none of them.
 
-#### Games between two levels
+### Games between two levels
 
 MaxPreps files a game between one school's varsity and a team that is not a varsity team (a JV, frosh-soph or club
 side), or one school's JV and a team that is not a JV team, against a placeholder team of its own, never against the
@@ -79,7 +79,7 @@ Nov 17 against "Non JV Opponent" was its Milpitas scrimmage and is left out, see
 "Tournament Opponent" (`b6e1f3f8-…`) is a different placeholder, an unset tournament slot, and stays a ghost
 (`src/catalog/leagues/config/data-quality.ts`).
 
-#### JV games from the league's own schedule
+### JV games from the league's own schedule
 
 Coaches enter JV schedules on MaxPreps far less completely than varsity ones: on 2026-11-10 the 15 SCVAL
 boys basketball JV feeds held 9 to 24 games each, where a JV team plays 12 or 14 league games alone. Where a
@@ -105,7 +105,7 @@ A fifth JV layer, `src/domain/levels/jv-added.ts` (`mergeJvAdded`), lists the JV
 it: today the JV game of Santa Teresa at Cupertino, Tue Nov 24 at 5:30, from Cupertino's own schedule, given by the owner on 2026-11-14 (see
 docs/LEAGUE-RULES.md, "A game reported before its day").
 
-#### JV standings
+### JV standings
 
 `src/domain/levels/jv-standings.ts` builds one JV table per division, in three steps, and `/jv` prints them, one
 section per league (`app/jv/page.tsx`, `src/site/features/levels/JvStandings.tsx`, built by
@@ -265,7 +265,7 @@ pnpm fetch-jv --all-box-scores                  # live, reading every JV box sco
 pnpm fetch-jv --fixtures tests/fixtures/jv-stats --leagues scval --no-sblive   # offline, Monta Vista's JV box scores
 ```
 
-### Freshman games
+## Freshman games
 
 Added 2026-11-25 for girls soccer and boys basketball (owner decision): the freshman level is the third level, after
 varsity and the JV. Coaches enter freshman schedules on MaxPreps under a season of their own, so

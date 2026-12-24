@@ -1,6 +1,6 @@
 # Runbook: the scheduled refreshes
 
-### The cron
+## The cron
 
 `.github/workflows/update-data.yml` runs `pnpm fetch-data` on a schedule, **only in season**: twice
 a day through the season (cron `0 14 * 8-11 *` and `0 5 * 8-11 *` — 7:00 AM and 10:00 PM Pacific
@@ -42,7 +42,7 @@ For this to work on a deployed copy of this repo:
 3. Connect your host (see "Deploy notes") to redeploy automatically on push to `main` — most
    static hosts do this without any extra configuration once the repo is linked.
 
-### The festival refresh
+## The festival refresh
 
 `.github/workflows/update-data-festival.yml` keeps `/tournaments/festival/2026` (the 2026 National Hockey Festival, Nov 26-28, Naples,
 Fla.) current while games are on: `pnpm fetch-festival` reads TourneyMachine into `data/field-hockey/festival.json`,
@@ -65,7 +65,7 @@ with `force` runs outside the dates and reads the whole feed whatever its versio
 default branch.
 
 
-### The Shooting Star refresh
+## The Shooting Star refresh
 
 `.github/workflows/update-data-shootingstar.yml` does the same for `/tournaments/shootingstar/2026` (Shooting Star Thanksgiving 2026,
 Nov 27-29, Glen Allen and Midlothian, Va.): `pnpm fetch-festival --event shootingstar` writes
@@ -90,7 +90,7 @@ winterescape …` only on a content change. Its crons are `pnpm festival-crons -
 first published (`tests/fixtures/winterescape/slots-2027.json`): every 10 minutes from the first game's end to about an
 hour after the day's last (DESIGN §54.5).
 
-### The weekly volleyball roster check
+## The weekly volleyball roster check
 
 `.github/workflows/update-club-rosters-volleyball.yml` (2026-12-12; docs/MULTI-SPORT.md, club volleyball, item 2b) re-reads
 the NCVA Girls Power League's rosters while the 2027 league's fill, and tells a person what the new copy turned up. It runs
@@ -207,11 +207,11 @@ group (`update-club-rosters-volleyball`), `contents: write` and `issues: write`,
 The file is under `data/volleyball/`, so a commit of it builds the volleyball Worker and no other; no page imports or
 reads it, so the site it builds is the one already live.
 
-### The NCVA league refresh
+## The NCVA league refresh
 
 `.github/workflows/update-data-ncva.yml` (2026-12-12; docs/MULTI-SPORT.md, club volleyball, item 8; DESIGN §42) keeps the
 volleyball build's club season current: twice a day it reads the 2027 NCVA Girls Power League (TM2Sign event 2585,
-Jan 9 – May 23, 2027) whole with `pnpm fetch-ncva`, and commits `data/volleyball/ncva-power-league-2026-27.json` only
+Jan 9 – May 23, 2027) whole with `pnpm fetch-ncva`, and commits `data/volleyball/ncva-<key>-<season>.json` (`ncva-power-league-2026-27.json` for this one) only
 when a fact of the file changed (`ncvaContentKey`: everything the file holds but the read's time, so a fact no page shows,
 such as a court or a label, counts too). The commit is the deploy: it is under `data/volleyball/`, so Workers Builds
 rebuilds the volleyball Worker and no other. The file's "as of" time (`fetchedAt`) is the time of the last read that
@@ -302,7 +302,7 @@ check one, from the repository's root on an up-to-date `main`:
 
 ```sh
 pnpm fetch-ncva --dry-run --capture /tmp/ncva-2585.json   # what the read would write; nothing written (about 5 minutes)
-pnpm fetch-ncva                                          # writes data/volleyball/ncva-power-league-2026-27.json
+pnpm fetch-ncva                                          # writes data/volleyball/ncva-<key>-<season>.json
 pnpm test                                                # the gate's first half
 SCVAL_SPORT=volleyball pnpm build:cloudflare             # its second, the Worker, then each of these with SCVAL_SPORT=volleyball:
                                                          # pnpm assert:vinext --cloudflare, assert:budgets --vinext,
@@ -346,7 +346,7 @@ fetch-ncva --event power-league --season archive`, and the plain `pnpm fetch-ncv
 dates (it reads the last `event_dates` entry from the captured event 2585 record) and the event-2585 fixture its refresh
 tests run on.
 
-### Self-hosting the cron
+## Self-hosting the cron
 
 If you're not using GitHub Actions, run the same commands (`fetch-player-stats` and `fetch-jv` are
 optional, hence `|| true`) from any scheduler that can reach the internet on your host, twice a day

@@ -1,7 +1,5 @@
 # Girls volleyball
 
-### Girls volleyball
-
 `SCVAL_SPORT=volleyball` builds the SCVAL and BVAL girls volleyball site from `data/volleyball/` (added
 2026-11-14, with the 2026 season's league play finished and the CCS finals played). Every command takes it:
 
@@ -334,7 +332,7 @@ with its season already played, so the postseason code ran on real results the d
 
 **Recruiting (2026-11-13).** The owner asked for "a search for recruiting pages, commits, and clubs for
 volleyball like we did for field hockey". The volleyball build now has /clubs, /clubs/[slug], /commits and
-/recruiting (`HAS_RECRUITING`), from `data/volleyball/{clubs,commits,rosters-enrichment,jv-profiles,instagram}.json`
+/recruiting (`HAS_RECRUITING`), from `data/volleyball/{clubs,rosters-enrichment,instagram}.json`
 (README, "Girls volleyball: recruiting"; DATA-SOURCES §1.11). What made the pages every recruiting build's:
 
 - A profile or a commitment in the build's own sport names no sport, whichever build it is
@@ -354,7 +352,7 @@ volleyball like we did for field hockey". The volleyball build now has /clubs, /
 **Recruiting, winter builds (2026-11-21).** The owner asked to "run the recruiting pages search for both soccer and
 basketball". The soccer and basketball builds now have /clubs, /clubs/[slug], /commits and /recruiting
 (`HAS_RECRUITING` is every high school build's; `val-soccer`, which lists no players, stays without them), from
-`data/{soccer,basketball}/{clubs,commits,rosters-enrichment,jv-profiles}.json` (README, "Girls soccer and boys
+`data/{soccer,basketball}/{clubs,rosters-enrichment}.json` (README, "Girls soccer and boys
 basketball: recruiting"; DATA-SOURCES §1.15). The owner also asked that last season's soccer commitments of players
 now on a roster be shown with no label of their own, that the two-year colleges' levels be added, and, when the
 research found MaxPreps' winter rosters a season behind on grades, to "accept the players with outdated grades for
@@ -369,7 +367,7 @@ now". What made that possible:
   about the player, not the site naming another build's program (`scripts/checks/assert-copy.ts`); basketball, with no
   tied games, takes volleyball's exception for a player's tie to a club (`scripts/checks/lib/copy-rules.ts`).
 - Last season's commitments: the four players of `data/soccer/prior-commits.json` on a 2026-27 roster were copied by
-  hand into `data/soccer/commits.json` as ordinary commitments; the prior-commits files stay as the 2026-11-18
+  hand into `data/soccer/commits.json` (gone) as ordinary commitments; the prior-commits files stay as the 2026-11-18
   record, and `tests/ingest/player-registry/prior-commits.test.ts` no longer forbids pages naming them.
 - `COLLEGE_DIVISIONS` gained `njcaa` and `cccaa` in every sport's `commits.json` (`src/domain/players/commits-schema.ts`),
   worded "NJCAA" and "CCCAA" on /commits ("a CCCAA program").

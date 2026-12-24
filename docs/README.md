@@ -5,7 +5,7 @@
 - `docs/DATA-SOURCES.md` — every upstream endpoint, JSON path, enum and known gotcha, condensed
   from the build-time research spec.
 - `docs/MULTI-SPORT.md` — extending the site to other sports: one sport per build, what is
-  shared across sports and what is field hockey's, and the order of work after the `lib/sports/` seam.
+  shared across sports and what is field hockey's, and the order of work after the `src/catalog/sports/` seam.
 - `docs/LEAGUE-RULES.md` — per league: points, order, tiebreak chain with citations, how
   multi-team ties are resolved, co-champions, the postseason, official sources and known data gaps.
 - `docs/BYLAWS-2026-27.md` — the verified SCVAL by-laws excerpt that governs standings, points,

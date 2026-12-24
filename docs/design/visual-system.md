@@ -872,7 +872,7 @@ Rules this pass set, so later work keeps them:
   team monogram and the pinned row's "Your team." note like the compact table, and its names wrap
   to two lines rather than truncating.
 - **Grid lists (§10.8).** A short last row is finished by aria-hidden filler cells
-  (`components/ui/GridRowFiller.tsx`) with the same `border-t border-divider` hairline, shown only
+  (`components/ui/GridRowFiller.tsx` (gone)) with the same `border-t border-divider` hairline, shown only
   where the count leaves the row short. No container gap rules, no new elevation, no hue.
 - **Separators.** In a dotted or comma list the dot or comma sits inside the nowrap span of the
   item before it, then a plain space, so no line starts with one. A no-break space after an
@@ -983,7 +983,7 @@ restores R-12 (§1.2, §5.2 row 7) and reverses §33's live board.
 
 ### 39.1 The season sites
 
-- **Nothing is marked live.** The live board (`components/schedule/LiveBoard.tsx`, `.sx-liveboard`, `.sx-livegame*`),
+- **Nothing is marked live.** The live board (`components/schedule/LiveBoard.tsx` (gone), `.sx-liveboard`, `.sx-livegame*`),
   the "Live" status of a game row, the game page's board and a bracket cell (`.sx-live`, its pulse), the date bar's
   "2 live" count, and the tokens `--sx-live` and `--sx-band-live` are deleted. A row has three states: final,
   upcoming, off (`src/site/shared/games/summary.tsx` `rowState`).

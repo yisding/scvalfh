@@ -17,7 +17,7 @@ below, are 2026-10-04; the Southern California captures, and every Sunset and Sa
 
 See also `docs/LEAGUE-RULES.md` (each league's points, tiebreak chain, postseason and the by-law
 citations), `docs/BYLAWS-2026-27.md` (the verified SCVAL by-laws, which override anything below
-that touches SCVAL ordering) and `lib/league-config/` (every league constant as shipped; the season
+that touches SCVAL ordering) and `src/catalog/leagues/config/` (every league constant as shipped; the season
 ids are in `src/catalog/sports/field-hockey.ts`, exported through `src/catalog/sports/current-season.ts`).
 
 
@@ -529,7 +529,7 @@ and issue above. Re-transcribing (below) is still how the bundled copy catches u
    validates each division as a double round robin before writing anything.
 4. **Review the diff** of `data/field-hockey/official/*.json` (`git diff`): only the fixtures that really moved
    may change.
-5. Update `bundledSha256` and `revisedOn` for that division in its `lib/league-config/<league>.ts` (the sha256 of the
+5. Update `bundledSha256` and `revisedOn` for that division in its `src/catalog/leagues/config/<sport>/<league>.ts` (the sha256 of the
    new document's bytes: `sha256sum <file>`); for MCAL's changes cell update
    `officialChanges.sha256` to the hash of the cell text. Update the matching
    `official/revision/<division>.txt` (or `official/changes/mcal.txt`) in the test corpus so the

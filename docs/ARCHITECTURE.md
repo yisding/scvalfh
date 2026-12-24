@@ -8,7 +8,7 @@ components/<feature>/  one folder per area of the site; React components (Pascal
                        the view models that decide what they show (kebab-case .ts, mostly *-view.ts)
 components/{ui,game-row,layout,metadata,prefs,words}/   shared across features (below)
 lib/                   data, config and engines; no React
-lib/sports/            the sport this build covers (current.ts) and its definition: ids, words,
+src/catalog/sports/            the sport this build covers (current.ts) and its definition: ids, words,
                        rating constants, stat lines (docs/MULTI-SPORT.md)
 src/catalog/sports/home.ts            what `/` is in this build (SPORT_HOME), spelled out for every server module (DESIGN §40)
 data/                  the committed JSON the site is built from: data/<sport>/ per sport, and the
@@ -16,7 +16,7 @@ data/                  the committed JSON the site is built from: data/<sport>/ 
                        player-accounts.json, commitments.json)
 scripts/               the data refresh, the build assertions and dev tools
                        (.ts run with tsx, .mjs with plain node, but for fetch-club-rosters-ncva.mjs, which
-                       imports lib/sources and so runs with tsx)
+                       imports src/ingest/sources and so runs with tsx)
 ```
 
 Imports run `app/` → `components/` → `lib/`, never back up: nothing in `lib/` imports a component,
@@ -79,7 +79,7 @@ shrink, never grow).
 
 `eslint.config.mjs` adds the direct-import layer rules as lint errors (`no-restricted-imports`), so
 they show in the editor: `lib/` never imports `components/`, `app/`, `scripts/` or `tests/` (nor
-uses the `@/` alias); `lib/sources/` never imports `lib/pipeline/` or `lib/crosscheck/`;
-`lib/crosscheck/` and `lib/official/` never import `lib/pipeline/`; `app/` and `components/` never
+uses the `@/` alias); `src/ingest/sources/` never imports `src/ingest/pipeline/` or `src/ingest/crosscheck/`;
+`src/ingest/crosscheck/` and `src/ingest/official/` never import `src/ingest/pipeline/`; `app/` and `components/` never
 import `scripts/`, `tests/` or a build-only `lib/` folder (but for `src/domain/results/cifss-notes`);
 and `scripts/` never imports `tests/`. `tests/architecture/lint-boundaries.test.ts` checks that each zone fires.

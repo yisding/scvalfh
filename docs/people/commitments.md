@@ -1,9 +1,7 @@
 # College commitments
 
-### College commitments
-
 `data/commitments.json` (one file for every build since 2026-11-26; field hockey's research was
-`data/field-hockey/commits.json`) holds which players a public page says have committed to play a sport in college
+`data/field-hockey/commits.json` (gone)) holds which players a public page says have committed to play a sport in college
 (their own sport, or any other), and those colleges. A commitment (`commitments`, filed by the person's registry id,
 one per person, shown on her varsity row in every build she is on) has
 the college, the `sport`, a `status` (`committed`, or `signed` only where a source says so), `asOf` (the earliest date a kept
@@ -61,18 +59,18 @@ linking the player's row there. The gates know the
 page: `assert:prerender`, `assert-vinext-prerender.ts` and `smoke-server.sh` expect it among the
 fixed pages, and `a11y-axe.mjs` checks it.
 
-### Soccer and basketball: last season's commitments
+## Soccer and basketball: last season's commitments
 
 `data/soccer/prior-commits.json` and `data/basketball/prior-commits.json` hold which of the 2025-26 varsity
 juniors (class of 2027) and sophomores (class of 2028) a public page says have committed to, or signed with, a
 college team, in their own sport or any other, as researched on 2026-11-18. They stay as that research's record;
 no page reads them. On 2026-11-21 the four players of the soccer file who are on a 2026-27 roster, Allison Park
 (Leland), Kailani Bock (Leland), Isabella Cain (Los Gatos) and Brooke Neschleba (Los Altos), were copied by hand
-into `data/soccer/commits.json` as ordinary commitments, with no label of their own (owner decision), and re-read
+into `data/soccer/commits.json` (gone) as ordinary commitments, with no label of their own (owner decision), and re-read
 that day (Park's is signed now: Illinois' release of 2026-11-11 could be read); /commits and the rosters show them
 from there (from `data/commitments.json` since 2026-11-26, which holds every build's commitments). The other four, Saara Lahtela, Teagan Kaefer, Abby Nelson and Avery Edson, are on no 2026-27 roster
 MaxPreps listed on 2026-11-21 and are not shown. The basketball file holds none. `tests/ingest/player-registry/prior-commits.test.ts` no
-longer fails when something under `app/` or `components/` names the files. Last season's seniors are not included.
+longer fails when something under `app/` or `src/site/` names the files. Last season's seniors are not included.
 
 They follow `data/commitments.json`'s rules ("College commitments") and reuse its source, college and program shapes
 (`src/ingest/player-registry/prior-commits-schema.ts`), with these differences:

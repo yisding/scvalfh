@@ -1,7 +1,5 @@
 # Player stats
 
-### Player stats
-
 All nine leagues and the five independents, like the rosters it joins to: `fetch-player-stats` iterates the 102-team registry,
 and every team page has a Player stats section.
 

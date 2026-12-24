@@ -21,7 +21,7 @@ with a shootout tally kept apart: a postseason or tournament game MaxPreps lists
 marked the winner counts as that side's win, and a second source's score that is the level score with a
 shootout added gives the tally (docs/LEAGUE-RULES.md, "How a game's result is read", has every case in all
 three sports). They differ in the tiebreak chain, in how a tie among three or more
-teams is worked through and in the postseason, so every rule is data in `lib/league-config/` (with the
+teams is worked through and in the postseason, so every rule is data in `src/catalog/leagues/config/` (with the
 by-law citation next to it) and one engine in `src/domain/standings/engine.ts` runs them. Only games that count
 toward a division table count: a team's non-league and postseason games never do. The full rules,
 with citations, are in `docs/LEAGUE-RULES.md`; the site prints them on `/about#rules-<league>`.

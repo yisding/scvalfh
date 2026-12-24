@@ -272,7 +272,7 @@ holds the rule; tests/site/shared/players/school-club-teams.test.ts renders ever
 The site gained college commitments: which players on the tracked varsity rosters (43 then, 49 with
 the EAL) a public page says have committed to play a sport in college, and where. It began with
 field hockey only and took in every sport on 2026-10-04 (§21.7). The data is `data/commitments.json` (until
-2026-11-26 `data/field-hockey/commits.json`; one file for every build since, each commitment under its person),
+2026-11-26 `data/field-hockey/commits.json` (gone); one file for every build since, each commitment under its person),
 research done by hand and checked twice (`docs/DATA-SOURCES.md` §1.1j3, README "College
 commitments"); nothing refreshes it. It follows the clubs amendment (§17) wherever the two could
 differ: the same matching rule, the same privacy posture, the same row and list layout. This section
@@ -314,7 +314,7 @@ what "Committed", "Signed" and the "as of" date mean, and that recall is partial
 
 ### 21.2 Privacy posture
 
-§17.2 applies unchanged, with `data/field-hockey/commits.json` for `data/field-hockey/clubs.json`:
+§17.2 applies unchanged, with `data/commitments.json` for `data/field-hockey/clubs.json`:
 
 - **Only rows on the tracked varsity rosters are named**, joined on team slug + MaxPreps athleteId
   and shown under the roster's own spelling; JV rows and graduates are out. A commitment list or a

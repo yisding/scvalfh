@@ -98,7 +98,7 @@ and a (day, pair) are each in the ledger once; every fact is cited; a result nam
 it states is reported in the run log and not applied.
 
 Who reads the ledger. The pipeline reads it once, as the editor's claims (`src/ingest/claims/editor.ts`, the one module under
-`lib/claims/` that imports `LEDGER`), and hands the slices of those claims (`EditorView`: `ledgerView` of them) to every
+`src/ingest/claims/` that imports `LEDGER`), and hands the slices of those claims (`EditorView`: `ledgerView` of them) to every
 rule it calls: the rejected and duplicate rows to `matchMaxpreps`, the days and hosts to `resolveMaxprepsClaim`, the
 result corrections to `finalizeResult`, the listings and `ledgerProblems` to the results step, the moves to the
 official and si.com steps and to assembly. The rule modules' parameters still default to `LEDGER_VIEW` (and
@@ -116,10 +116,10 @@ schools search reports as not covered. JV games have their own corrections (`src
 
 The pipeline does not edit a list of games. Every source's rows are kept as **claims**, one per row, each on the
 **fixture** (our own record of one game) it is about, and the games a run publishes are folded from those claims
-stage by stage (`lib/claims/`). `data/field-hockey/snapshot.json` is that fold, the derived and published output, and its schema is
+stage by stage (`src/ingest/claims/`). `data/field-hockey/snapshot.json` is that fold, the derived and published output, and its schema is
 unchanged. The claims are the pipeline's own working state: the site and the snapshot loader never read them, and
-nothing under `lib/claims/` loads `src/store/season/snapshot.ts` (`tests/ingest/claims/boundary.test.ts`; no module of `app/`, `components/`,
-`src/store/season/snapshot.ts`, `snapshot-load.ts` or `snapshot-migrate.ts` reaches `lib/claims/` or names `claims.json`).
+nothing under `src/ingest/claims/` loads `src/store/season/snapshot.ts` (`tests/ingest/claims/boundary.test.ts`; no module of `app/`, `src/site/`,
+`src/store/season/snapshot.ts`, `snapshot-load.ts` or `snapshot-migrate.ts` reaches `src/ingest/claims/` or names `claims.json`).
 
 **The file.** Each sport has a claims file beside its snapshot: `data/field-hockey/claims.json`, `data/soccer/claims.json`,
 `data/basketball/claims.json`, `data/volleyball/claims.json`. A run writes it with the snapshot and its meta file
@@ -311,7 +311,7 @@ call the rules through the list forms in `tests/support/list-steps.ts` (used onl
 run given only a claims file publishes the games written with it (caveat 5); `carry-fold.test.ts` that every MaxPreps
 game of a snapshot is its fixture's claims folded; `frozen.test.ts` that a frozen league keeps its MaxPreps claims;
 `supersede.test.ts` that a contest taking over another source's game joins its fixture; `empty-editor.test.ts` the
-ledger boundary of §4.1; `boundary.test.ts` that the site and the snapshot loader do not reach `lib/claims/`; and
+ledger boundary of §4.1; `boundary.test.ts` that the site and the snapshot loader do not reach `src/ingest/claims/`; and
 `tests/refresh/claims-committed.test.ts`, which every refresh runs, that each committed claims file parses, is written as the pipeline writes it and is for its sport,
 and, when its `fetchedAt` is its snapshot's, gives every MaxPreps game of the snapshot a claim.
 

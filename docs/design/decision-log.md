@@ -87,7 +87,7 @@
 > page's roster were added from `data/field-hockey/clubs.json` (researched 2026-10-03); §17 ("Clubs amendment
 > (2026-10)") records what they answer, the privacy rules they keep and how they are laid out, and
 > §1.1 lists the two routes. `/commits` and a commitment line on team rosters followed, from
-> `data/field-hockey/commits.json`; §21 records them, and §1.1 lists the route.
+> `data/field-hockey/commits.json` (gone); §21 records them, and §1.1 lists the route.
 >
 > **The postseason fortnight (§31, 2026-10-29/30).** "This week in the postseason" on `/playoffs` and the
 > home page, the CCS bracket drawn from MaxPreps' feeds with seeds from an owner file, the San Diego

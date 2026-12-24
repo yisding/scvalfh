@@ -16,7 +16,7 @@ The product test is §0's parent on the turf: who plays whom, when, where, how t
 result was, who goes on, and what it means for my team. Every rule of §15.8, §22.5 and §24.5 stands: no
 "eliminat…", no seed word on an EAL, San Diego or Sunset surface (SEED_CLAIM; "seeding meeting" and bare numerals
 pass), no CCS word outside the CCS surfaces, "EAL teams", whole sentences as single text nodes, every league fact
-in `lib/league-config/`, today from `getToday()`, `prefetch={false}` and `sx-action` on standalone links, server
+in `src/catalog/leagues/config/`, today from `getToday()`, `prefetch={false}` and `sx-action` on standalone links, server
 components only.
 
 ### 31.1 "This week in the postseason", on `/playoffs` and the home page
@@ -24,9 +24,9 @@ components only.
 One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and `#this-week-socal` first in
 `#socal`; on the home page `#this-week` and `#this-week-socal` above the latest results, each in a
 `data-scope="none"` wrapper inside its region's `data-region-scope`, so a league switch never hides it
-(`components/home/HomeThisWeek.tsx`). Kicker "This week in the postseason", meta the window's dates.
+(`components/home/HomeThisWeek.tsx` (gone)). Kicker "This week in the postseason", meta the window's dates.
 
-- **Window and rows** (`components/playoffs/this-week.ts buildThisWeek`, pure): from two days before today to
+- **Window and rows** (`buildThisWeek`, pure, in `components/playoffs/this-week.ts` (gone)): from two days before today to
   seven after. A game row is any game with a postseason tag other than `other` and a registry side in the
   region; a final prints its score sentence with no time, an unplayed game `<time or "Time TBA"> · <away>
   <at|vs> <home>`. An event row comes from config when no game stands for it yet: NorCal's pairing MaxPreps does
@@ -41,7 +41,7 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
   (`Tournament of Champions`, `San Diego Section playoffs`). `#1 v #1` is a seat, not a seed claim.
 - **Caps**: 12 rows a region on `/playoffs`, 8 on the home page (`HOME_THIS_WEEK_CAP`); past the cap the oldest
   results go first, and a last row `+N more on the schedule` links `/schedule`. An empty window renders nothing
-  (§8: no empty strip). Both pages build their inputs in one place, `components/playoffs/this-week-inputs.ts`,
+  (§8: no empty strip). Both pages build their inputs in one place, `components/playoffs/this-week-inputs.ts` (gone),
   so the two strips cannot disagree; each page chooses only the cap. `/playoffs`'s sitemap date is the
   snapshot's `fetchedAt`, so the strip changes no content date.
 
@@ -248,7 +248,7 @@ games and the tables; once it exists the bracket.
 
 ### 32.2 `/playoffs`: the board and one section per league
 
-- **"Where every league stands"** (`#board-norcal`, `#board-socal`; `components/playoffs/board-view.ts`,
+- **"Where every league stands"** (`#board-norcal`, `#board-socal`; `components/playoffs/board-view.ts` (gone),
   `PostseasonBoard.tsx`) is each region's first block: one row per league, in the order its sections follow. A row
   is the league's name (a link to its section), its postseason in a phrase from config (`CCS championship · 7 of 16
   berths`, `MCAL tournament · 6 teams`, `Super Regional, Oct 30–31 · the top six qualify`, `San Diego Section

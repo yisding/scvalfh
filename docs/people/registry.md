@@ -1,12 +1,10 @@
 # The player registry
 
-## The player registry
-
 `data/players.json` holds one record per person across all four sports and every season the repository
 has seen (4,992 on 2026-11-14, once girls volleyball was added, and 5,044 with its schools' own JV lists): an id that never changes, every spelling of the name, a graduation year, and one *stint* per
 team, season, sport and level (varsity, JV or a freshman team), each with what every source said about it
 and where the sources disagree. It is internal. No page reads it, and a test fails if anything under
-`app/` or `components/` imports it. It does name about 770 players of 2025-26 who appear nowhere else in
+`app/` or `src/site/` imports it. It does name about 770 players of 2025-26 who appear nowhere else in
 the repository.
 `docs/DATA-SOURCES.md` §1.1 (m) has the rules; `src/ingest/player-registry/registry-schema.ts` is the contract.
 

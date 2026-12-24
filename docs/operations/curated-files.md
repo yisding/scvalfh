@@ -1,6 +1,6 @@
 # Files kept by hand or captured once
 
-### Last season's club results
+## Last season's club results
 
 The archived editions' pages (DESIGN §44, §58: `/tournaments/<series>/<edition>` and the index's Last season, which
 replaced `/club-results`) are built from `data/field-hockey/past-results/<id>.json`, one file per finished edition,
@@ -30,10 +30,10 @@ pnpm fetch-past-results --set ranking --capture /tmp/tm-rcc   # all 21; --editio
 `tests/data/ranking-results-file.test.ts` checks every file against the list and USA Field Hockey's pages (DATA-SOURCES
 §1.16e), and that no module imports a file of the folder and the site reads it through `src/store/tournaments/ranking-results.ts`
 alone. The same folder holds the 2024-25 season (the 2024 Festival,
-the 2025 Sunshine Showcase, NIT, regionals and NCC: `src/ingest/tournament-captures/rating-history-editions.ts`, DATA-SOURCES §1.16h) and
-the indoor qualifiers of 2024-25 to 2026-27 (`src/ingest/tournament-captures/nitq-editions.ts`, §1.16g), captured the same way, the
+the 2025 Sunshine Showcase, NIT, regionals and NCC: `src/domain/club-rating/history-editions.ts`, DATA-SOURCES §1.16h) and
+the indoor qualifiers of 2024-25 to 2026-27 (`src/domain/club-rating/nitq-editions.ts`, §1.16g), captured the same way, the
 qualifiers and the one regional posted as PDF sheets by `pnpm fetch-nitq-sheets` (DESIGN §71), and the National Indoor Festivals of Virginia Beach and
-Ocean City (`src/ingest/tournament-captures/nif-editions.ts`, §1.16k; DESIGN §55), checked by `tests/data/nif-results-file.test.ts`; and since DESIGN
+Ocean City (`src/domain/club-rating/nif-editions.ts`, §1.16k; DESIGN §55), checked by `tests/data/nif-results-file.test.ts`; and since DESIGN
 §68, the 2025 Winter Escape and clubs' own tournaments (`src/domain/club-rating/club-event-editions.ts`) and Junior Premier
 Hockey's leagues (`src/domain/club-rating/jph-editions.ts`), read by `pnpm fetch-jph-results`: run it with `--edition jpil-2027`, then
 `pnpm build-club-rating`, after each playing day until Feb 13, 2027. **Events still to capture: DESIGN §68.4.**
@@ -65,7 +65,7 @@ them, a name and a shirt number each, and only in a division whose `age` is U14 
 U14). The file check refuses a roster in a U12 or younger division, or in one with no age given; never add a grade,
 school, position or contact.
 
-### Corpus and capture
+## Corpus and capture
 
 `tests/fixtures/corpus/all-2026-10-02/` is a recorded copy of one real run: every MaxPreps
 response for all four leagues, the si.com pages that matter, the SCVAL PDF texts and the official
@@ -91,7 +91,7 @@ To make a new corpus, run `pnpm fetch-data --capture tests/fixtures/corpus/<name
 workstation; it is a normal live run that also writes each response and the manifest. Capturing
 is the only reason to run a live fetch by hand.
 
-### Official fixtures
+## Official fixtures
 
 The EAL and the four Southern California leagues publish none, so they have no bundled file. BVAL, PCAL and MCAL publish their schedules as
 documents, so their league fixtures are bundled in
@@ -104,7 +104,7 @@ difference, or a BVAL document that does not read, is published as one warning, 
 an issue, and the bundled fixtures are still used until someone re-transcribes them (the runbook is in
 `docs/DATA-SOURCES.md`).
 
-### Postseason bracket files
+## Postseason bracket files
 
 Two small JSON files are the switches for the brackets the sections publish and no feed carries in a form the
 pipeline reads (2026-10-29/30; DESIGN §31.3, §31.5). Both were committed as placeholders

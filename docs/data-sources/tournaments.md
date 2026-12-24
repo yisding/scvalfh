@@ -514,7 +514,7 @@ dozen-odd sites a season; 12 per age group from each site go to the NIT) are kep
 
 - **2026-27: TourneyMachine**, one tournament per site ("2026 Ursinus College NITQ"), found by TourneyMachine's search
   (`api.tourneymachine.com/v2/Tournaments/Search?query=NITQ`, current and coming tournaments only) and listed in
-  `src/ingest/tournament-captures/nitq-editions.ts` with the dates USA Field Hockey's season page states
+  `src/domain/club-rating/nitq-editions.ts` with the dates USA Field Hockey's season page states
   (`usafieldhockey.com/events/2026/december/12/2026-27-nitq`, its host table). Captured by `pnpm fetch-past-results
   --set ranking` once the site has finished: Collegeville (December 12-13), Brighton and Ithaca (December 19-20).
   Brighton's is also the live /nitq page (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating. (Collegeville's capture fed the /nitq
@@ -549,7 +549,7 @@ dozen-odd sites a season; 12 per age group from each site go to the NIT) are kep
 ### 1.16h THE 2024-25 SEASON — TourneyMachine's pages, for the club rating (`data/field-hockey/ranking-results/`)
 
 Read 2026-12-20 for DESIGN §53.8, so that 2025-26 is rated with a prior. Listed in
-`src/ingest/tournament-captures/rating-history-editions.ts` and captured by `pnpm fetch-past-results --set ranking`, each with only
+`src/domain/club-rating/history-editions.ts` and captured by `pnpm fetch-past-results --set ranking`, each with only
 TourneyMachine's page as its source: the rating reads games, not placements.
 
 - **Ids from USA Field Hockey's event pages**: the 2024 Festival (`…/events/2024/november/29/festival`,
@@ -703,7 +703,7 @@ and tables as read are `tests/fixtures/nitq/usafh-qualified.html`.
 Read 2026-12-20 for DESIGN §55. USA Field Hockey's National Indoor Festival (NIF) is its indoor event for club teams
 that is neither a qualifier nor a championship: each pool crowns a pool winner ("After three days of competition and
 plenty of fun, 21 Pool Winners were crowned", the 2026 recap). It is held each February in Virginia Beach and, since
-December 2025, a second time in Ocean City, Md. ("NIF OC"). Listed in `src/ingest/tournament-captures/nif-editions.ts` and captured by
+December 2025, a second time in Ocean City, Md. ("NIF OC"). Listed in `src/domain/club-rating/nif-editions.ts` and captured by
 `pnpm fetch-past-results --set ranking`, every division kept; the rating reads U-14 and older, a U-14 that co-ed teams play in as a kind of its own (DESIGN §70).
 
 | Edition | USA Field Hockey's page | TourneyMachine | Dates (TourneyMachine) | Divisions on TourneyMachine | Rated |

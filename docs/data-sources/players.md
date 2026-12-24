@@ -39,7 +39,7 @@ first-name-and-initial list; the overlay note says how); Westmont added Kaylee T
 Savannah Murdoch; Tamalpais dropped Layla Goldstein, renamed Margaret "maggie" Maher to Maggie Maher
 and swapped Tashi Perkins' and Lauren Townsend's numbers (11 and 20). Nothing else changed in either
 league. The 21 added rows were swept the same day for school sources, recruiting profiles, clubs and
-commitments (see the overlay's, `data/field-hockey/clubs.json`'s and `data/field-hockey/commits.json`'s notes): two NCSA profiles
+commitments (see the overlay's, `data/field-hockey/clubs.json`'s and `data/field-hockey/commits.json`'s (gone) notes): two NCSA profiles
 (Kaylee and Lexi True), one club tie (Kaylee True to Fly FHC), no commitment, and a grade conflict for
 Julia Foulke, whom MaxPreps' 2026-27 roster calls a senior while the school's list and MaxPreps' own
 earlier rosters put her in the class of 2028 (MaxPreps kept, as the overlay rule says). A read of the
@@ -310,7 +310,7 @@ were; since then a profile in any other sport is linked too, with its `sport` (a
 profile has none), and the roster names that sport in the link ("SportsRecruits lacrosse
 profile"). A player has at most one profile per platform in each sport.
 
-*JV players' profiles* (since 2026-11-06; in `data/field-hockey/jv-profiles.json` until 2026-11-26, filed by person in
+*JV players' profiles* (since 2026-11-06; in `data/field-hockey/jv-profiles.json` (gone) until 2026-11-26, filed by person in
 `data/player-accounts.json` since, with this round's record in its `jvResearch`) are shown by `src/store/levels/jv-profiles.ts`, by the
 same rule, joined on team slug + the name the team page's JV list gives (§1.7) and checked at load: the player
 is on that list and not on the varsity roster, a stated class year agrees with the list's grade, no page is
@@ -451,7 +451,7 @@ so other JV players may have club ties no page here records. Beatrix Monk's tie 
 2026-11-16 with her row (below), leaving three ties for two players.
 
 **(j3) College commitments** — `data/commitments.json` since 2026-11-26, one file for every build, each
-commitment under the person's registry id (field hockey's research was `data/field-hockey/commits.json`, kept as its
+commitment under the person's registry id (field hockey's research was `data/field-hockey/commits.json` (gone), kept as its
 round in `rounds`; `src/domain/players/commits-schema.ts`, read by `src/store/players/commits.ts`; shown on `/commits` and in a
 commitment line on each committed player's team page roster, DESIGN §21). A build shows the commitments of the
 people on its varsity rows this season (`data/<sport>/player-index.json`), so a two-sport player's is on both
@@ -706,7 +706,7 @@ by the player registry (m). No page reads it. **[V] 2026-11-14.**
 **(m) The player registry** — `data/players.json` (`src/ingest/player-registry/registry-schema.ts`), built by
 `pnpm build-players` (`scripts/refresh/build-players.ts`; the rules are `src/ingest/player-registry/registry-build.ts`, the reading
 of each file `src/ingest/player-registry/registry-sources.ts`). One record per person across every sport that lists players and
-every season the repository holds. **Internal: no page reads it**, nothing under `app/` or `components/` may import
+every season the repository holds. **Internal: no page reads it**, nothing under `app/` or `src/site/` may import
 it (`tests/architecture/registry-internal.test.ts`), and it is read from disk, never bundled. (The `playerId` values in the roster
 overlays, the files filed by person and each sport's player index do travel in the server bundle; no page prints
 one, and the 2026-11-14 build's HTML and RSC payloads contain none.)

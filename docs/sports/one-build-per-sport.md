@@ -4,7 +4,7 @@
 
 The owner wants the site to cover more California high school sports, with basketball and soccer first.
 This note records how the code divides between sports (an audit of every layer, 2026-11-04) and the
-order of work. The first step, the sport seam in `lib/sports/`, has landed, and so have a soccer
+order of work. The first step, the sport seam in `src/catalog/sports/`, has landed, and so have a soccer
 build, SCVAL girls soccer, 2026-27 ("Girls soccer: SCVAL" below), and a basketball build, SCVAL boys
 basketball, 2026-27 ("Boys basketball: SCVAL" below), and a volleyball build, girls
 volleyball across the CCS and the AAA, 2026 ("Girls volleyball: SCVAL and BVAL" below), and a middle school build read from a league's own site,
@@ -38,7 +38,7 @@ sports would need links between origins: since 2026-11-16 the footer links every
 page links the same school's page on each other site that covers it (`src/catalog/sports/sites.ts`,
 `src/catalog/schools/other-sports.ts`; README, "Links between the sport sites").
 
-## The seam: `lib/sports/`
+## The seam: `src/catalog/sports/`
 
 | File | What it holds |
 |---|---|
@@ -76,12 +76,12 @@ the other sports' definitions, which are not on the list, so a client module get
 and MoreMenu's `exact`, 2026-12-06). `src/catalog/sports/current-season.ts` derives its constants from the switch, keeping
 their names and values. So do:
 
-- the fetchers: `src/catalog/teams/teams.ts`, `src/catalog/leagues/leagues.ts`, and in `lib/sources/` the files `sblive.ts`,
+- the fetchers: `src/catalog/teams/teams.ts`, `src/catalog/leagues/leagues.ts`, and in `src/ingest/sources/` the files `sblive.ts`,
   `cifss.ts`, `ccs.ts`, `vnn-ics.ts` and `http.ts`
 - `scripts/season/fetch-prior-season.ts`
 - the rating constants: `src/domain/ratings/ratings.ts` and `adjusted-scoring.ts`
 - the player-stat lines: `src/domain/players/player-stats-schema.ts` and `note-stats.ts`
-- the site's sport words in `src/site/metadata/site.ts`, `components/metadata/*`, the page
+- the site's sport words in `src/site/metadata/site.ts`, `src/site/metadata/*`, the page
   descriptions and titles under `app/`, and the team, game and day views
 
 `tests/catalog/sports/sports.test.ts` pins each moved value to the literal it replaced. The built pages are
@@ -106,23 +106,23 @@ byte-identical to the build before the seam.
     are tuned to field hockey.
   - The date, time, place, streak and plural helpers in `src/core/dates.ts`.
   - `src/domain/games/game-id.ts`, `src/core/schema-primitives.ts` and `src/core/stable-json.ts`.
-- **The pipeline machinery.** In `lib/pipeline/`: `contract.ts`, `ledger.ts`, the transports, the
+- **The pipeline machinery.** In `src/ingest/pipeline/`: `contract.ts`, `ledger.ts`, the transports, the
   corpus manifest, `read.ts` and the step order in `run.ts`. The MaxPreps clients already take a
   `sportSeasonId`.
 - **The postseason shapes.** The `PostseasonConfig` kinds (ladder, league tournament, unbracketed,
   none, section playoffs), the live-bracket types and the round labels.
 - **The UI primitives.**
-  - In `components/ui/`: the form strip, monograms, score glyph, result, status and place chips,
+  - In `src/site/ui/`: the form strip, monograms, score glyph, result, status and place chips,
     tags, empty states and berth meter.
   - The bracket drawing, the schedule lists, day navigation and timeline rail.
   - All of `src/site/prefs/`, and the top and bottom navigation.
 
 ## What is field hockey's (to separate, sport by sport)
 
-- **League membership.** Each registry seed (`lib/registry/*.ts`) ties a school to one field hockey
+- **League membership.** Each registry seed (`src/catalog/teams/registry/*.ts`) ties a school to one field hockey
   league and division, along with its `/field-hockey/` MaxPreps path, si.com team id and slug, and some
   aliases. SCVAL's field hockey divisions are not its basketball divisions.
-- **Every league and postseason fact in `lib/league-config/`.**
+- **Every league and postseason fact in `src/catalog/leagues/config/`.**
   - Divisions and MaxPreps league ids, games per team and league-play dates.
   - Official documents, tiebreak chains and citations, ladders, berths and pairings.
   - The CCS block (16 teams, D1/D2, key dates), the Tournament of Champions, the San Diego Open/D1/D2
@@ -177,21 +177,21 @@ rename in step 3 is done, as `holdsChampionship`, by an upgrade on load and no s
 1. **The sport seam (done).** Sport identifiers, words, rating constants and stat lines are read from
    `src/catalog/sports/current.ts`. No output changed.
 2. **Schools apart from teams.**
-   - Split `Seed` into a sport-agnostic `School` (in `lib/schools/`) and a per-sport team entry:
+   - Split `Seed` into a sport-agnostic `School` (in `src/catalog/schools/`) and a per-sport team entry:
      league, division, coverage, si.com team, sport aliases.
    - `toTeam` joins the two into today's `Team`, so the snapshot does not change.
    - Store the MaxPreps school path and append `SPORT.maxpreps.slug` in `toTeam`.
    - Edit all 102 seeds and the seed fixtures (`tests/fixtures/seeds/*.json`) in the same PR.
 3. **Per-sport folders.**
-   - Move `lib/league-config/` (minus the generic section fields), `lib/registry/` and the postseason
-     instances under `lib/sports/field-hockey/`.
+   - Move `src/catalog/leagues/config/` (minus the generic section fields), `src/catalog/teams/registry/` and the postseason
+     instances under `src/catalog/sports/field-hockey/`.
    - Split `SectionConfig` into a generic section and a per-sport overlay.
    - Rename `holdsFieldHockeyChampionship`. Done as `holdsChampionship`, without a `schemaVersion` bump: a file
      under the old name is renamed on load (`renameChampionshipFlag`, `src/domain/snapshot/snapshot-migrate.ts`), and
      each sport's next refresh writes the new one.
 4. **Per-sport data.**
    - Put each new sport's files under `data/<sport>/` behind a static import map
-     (`lib/sports/<sport>/bundled.ts`), because a Worker has no filesystem.
+     (`src/catalog/sports/<sport>/bundled.ts`), because a Worker has no filesystem.
    - Add `--sport` to the pipeline's `RunArgs` and carry the definition on `RunContext`.
    - Make `update-data.yml`, `tests/operations/workflows.test.ts` and the assert scripts take the sport.
    - Field hockey's files moved from `data/*` to `data/field-hockey/` on 2026-11-18, so every sport's data is under `data/<sport>/`.
@@ -233,6 +233,6 @@ volleyball page to its own sport's words.
 - `tests/ingest/sources/maxpreps-client.test.ts` and the si.com corpus fixtures, which hold exact URLs.
 - `pnpm assert:prerender`, `assert:budgets` and `assert:copy` on the built site.
 - First-load JS. Turbopack keeps a whole `as const` sport object once any of its fields is read,
-  so client modules must not reach `lib/sports/` through a hot leaf. `src/catalog/sports/deciders` takes `TIME_ZONE`
+  so client modules must not reach `src/catalog/sports/` through a hot leaf. `src/catalog/sports/deciders` takes `TIME_ZONE`
   from `src/core/time-zone.ts`, not from `src/catalog/sports/current-season.ts`, for this reason. Reaching the sport definition
   through `src/catalog/sports/deciders` put `/teams` 190 B over its budget.

@@ -270,7 +270,7 @@ December"). What the review changed:
        siblings). So no NCVA-only exclusion is needed: the volleyball folder is out of the other four Workers whole.
        The shared files at `data/` itself stay in. `scripts/bundler/build-watch-paths.ts` is the record
        (`pnpm -s watch-paths` prints the lines to paste), and `tests/operations/build-watch-paths.test.ts` holds it to the code.
-       It walks the build's imports from app/, components/, proxy.ts, cloudflare.config.ts and the two configs. It
+       It walks the build's imports from app/, src/, proxy.ts, cloudflare.config.ts and the two configs. It
        fails on any import of an excluded path, whether it names the file or a folder whose index it loads. It also
        fails on any use of a sport's data that a build other than that sport's would evaluate, which it checks by
        parsing the `SCVAL_SPORT` conditions around each use, not by looking for the text. Learned in the review:
@@ -428,11 +428,11 @@ requests under "Ready to build".
 2. *Foundations (to mid December; 2, 2b, 3 and 4).* `src/ingest/sources/tm2sign.ts` (addresses and a pure `normalize`,
    build-only) and `scripts/refresh/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sent Node's
    default User-Agent; it is moved over). The weekly roster fetch and comparison, from mid December to February
-   ("Decided" above), so the 2027 teams gain their players. `lib/ncva/`: the event registry, the zod schema with
+   ("Decided" above), so the 2027 teams gain their players. `src/domain/club-season/`: the event registry, the zod schema with
    its invariants, the loader (an empty file outside the volleyball build). A trimmed fixture captured from event
    2136. The join of ties to teams, on the 2026 league, where 492 players already have one.
    (The source and the roster fetch's move are done, 2026-12-06; their departures are under "Ready to build",
-   item 2. `scripts/refresh/fetch-ncva.ts`, `lib/ncva/` and the fixture are done, 2026-12-12, under item 3; the weekly roster
+   item 2. `scripts/refresh/fetch-ncva.ts`, `src/domain/club-season/` and the fixture are done, 2026-12-12, under item 3; the weekly roster
    check is done under item 2b and the join under item 4, both 2026-12-12.)
 3. *Pages (to Jan 2; 5a, 5b, 6 and 7).* An age group's page (season standings, then each
    round's groups, pools and brackets, a bracket drawn from the matches' tracking labels, §1.18); a team's page
@@ -492,7 +492,7 @@ requests under "Ready to build".
     like `ncva-power-2026.json` or `ncva-2585.json` (an event id is four digits too) fails it. So an event's
     file is `ncva-<event>-<season>.json`, `<event>` being the event's key in the registry, the same word its
     addresses carry (the league's `ncva-power-league-2026-27.json` and `ncva-power-league-2025-26.json`; the
-    Premier League's key is `premier-league`), `seasonFileNames` gives volleyball's, `lib/ncva/`'s loader joins the test's
+    Premier League's key is `premier-league`), `seasonFileNames` gives volleyball's, `src/domain/club-season/`'s loader joins the test's
     importers, and the test's list of season-file kinds gains each `ncva-<event>`. Rolling the build to a new
     season then rolls the event files with it.
   - The feed gives a court's site by name only; a small sourced table gives each site its city.
@@ -700,7 +700,7 @@ tests and green on its own:
    checked; the three commands refuse a flag they do not know; `--write` reads the ties before the pages' drift filter,
    the list the file test reads; a base entry kept for a tie the change edits fails `ci`, which compares with the merge
    commit's first parent; a fence is sized from the text kept.
-3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/refresh/fetch-ncva.ts` (the whole-event read only;
+3. *The event file.* `src/domain/club-season/` (registry, schema, loader), `scripts/refresh/fetch-ncva.ts` (the whole-event read only;
    the day read comes with the first tournament), a trimmed fixture from event
    2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 13s to 18s (the 13s added in the plan's review of 2026-12-12: "Reviewed before the rest is built") committed as `data/volleyball/ncva-power-league-2025-26.json`, with `seasonFileNames` and
    `tests/architecture/season-names.test.ts` taught the new kind ("Season names" above), and the volleyball job in ci measuring
@@ -731,7 +731,7 @@ tests and green on its own:
    none of five strings of the file, while its prerendered pages held the counts; in workerd the listed age group
    answered 200 with them and an unlisted one 404 (500 at first: vinext's Worker calls `generateStaticParams` for a
    path not prerendered, which is why the loader gives no events there). `tests/data/ncva-file.test.ts` keeps any
-   `ncva-*.json` import out of `app/`, `components/`, `lib/`, `scripts/` and `proxy.ts`, a computed `import()` of a
+   `ncva-*.json` import out of `app/`, `src/`, `scripts/` and `proxy.ts`, a computed `import()` of a
    name in `data/volleyball/` and an `import.meta.glob` over `data/` with it. The Worker's line is
    baseline + 1700 KB (volleyball's Worker 2,859,357 B gzip over 347 files; scripts/checks/assert-budgets.ts); with the 13s
    the file bundled would cross it (about 3,208,076 B, against 3,166,451), but the test is what holds it out. The two
@@ -770,7 +770,7 @@ tests and green on its own:
 4. *The join.* Ties to teams by cited row id, with the check above.
    **Done, 2026-12-12** (README, "Girls volleyball"), with these departures: the join is `src/domain/clubs/club-teams.ts`
    (`joinClubTeams(entries, ties)`, pure, with the file's teams and the ties handed to it; it sits beside the ties and the
-   kept-roster code, where the pages' other club code is, and `lib/ncva/` stays the file's registry, schema and loader), and
+   kept-roster code, where the pages' other club code is, and `src/domain/club-season/` stays the file's registry, schema and loader), and
    the pages hand it `ncvaEvents()` and `getVarsityClubAffiliations()` with `getJvClubAffiliations()`, the ties
    `/clubs/<slug>` names players by. The helper that reads a row id out of a roster address is not beside `rosterSource`:
    `club-rosters.ts` is the comparison, 800 lines no page loads, and `src/ingest/sources/tm2sign.ts`, where `rosterTeamId` was, is

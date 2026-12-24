@@ -126,7 +126,7 @@ citation, the card shows the two rungs' badges plus "(tied)" instead (e.g. "Toda
 route (tied)"; `HomeTeamView.postseasonShort`, set only for those ties). The full sentence ("If the
 season ended today: <label>" / "Final place: <label>") remains the line's accessible text and its
 `title`, and lives in full on the team page (`postseasonCardLine` in
-`components/home/home-types.ts` picks the visible form).
+`components/home/home-types.ts` (gone) picks the visible form).
 
 ### 15.7 GP, LEFT, MAX and the missing-results line
 
@@ -703,7 +703,7 @@ addition there will cross it.
   2,400,000; 63% used). It has 165 source rows against a cap of 280 (59%). Both caps were raised
   from 1.6 MB / 1.2 MB and 140 sources (`src/ingest/pipeline/steps/assemble-step.ts`).
 - **Home team views.** The serialized views are 107,545 bytes for 99 teams (52,868 NorCal, 54,577
-  SoCal). The budget in `tests/ui/home-weight.test.ts` is 118 KiB = 120,832 (89% used). On the
+  SoCal). The budget in `tests/ui/home-weight.test.ts` (gone) is 118 KiB = 120,832 (89% used). On the
   offline corpus they are 65,819.
 - **Prefs script.** It is 2,454 bytes against a line of 2,816 (87% used). The design had proposed
   3,072.
@@ -851,7 +851,7 @@ lists the same 1,093 URLs. The MaxPreps sweep is 1 + 2 × 14 + 102 = **131 reque
 the three, so only their schedules are read.
 
 **Where a table would be** (`IndependentGroupView` from `independentGroupView` in
-`src/site/features/standings/standings-view.ts`, drawn by `components/standings/IndependentGroup.tsx`): the
+`src/site/features/standings/standings-view.ts`, drawn by `components/standings/IndependentGroup.tsx` (gone)): the
 group's note, the official note of its division, and its three team links, each `[data-team-slug]` with
 the hidden "Your team." note and, on `/teams`, the finder's `data-team-tile` hook. No place, PTS, GP,
 ladder line, caption or legend.
@@ -1038,7 +1038,7 @@ checker and, separately, by a refuter, and only what both kept is in the files.
   The first section of each half takes the first section's top margin. The lede, the count line and
   `#how-matched` stay site-wide (the lede now reads "148 players from 48 schools are tied to 15 of these
   28 clubs, the most to SF Hawks (32) and HTC (30)").
-- **Commitments** (`data/field-hockey/commits.json`): twelve, ten in field hockey and two in lacrosse, at seven
+- **Commitments** (`data/commitments.json`): twelve, ten in field hockey and two in lacrosse, at seven
   schools, to eight new colleges (Richmond, Johns Hopkins, Michigan, Michigan State, Muhlenberg,
   Harvard, Oregon, Columbia) and a new field hockey program at Cal. Sami Lee's (Columbia) is on the
   revised nickname rule. `/commits` was not region-scoped then: one list by

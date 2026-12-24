@@ -1,6 +1,6 @@
 # Instagram accounts, Hudl links and mascots
 
-### Instagram accounts
+## Instagram accounts
 
 `data/field-hockey/instagram.json` holds the official Instagram account of each team's field hockey program and of each
 club in `data/field-hockey/clubs.json`, where one was found; the team page's Elsewhere row and the club page's link
@@ -48,7 +48,7 @@ link only the school's or the athletics department's account, and a profile that
 school it is ("Fremont Girls Soccer", "MVHS Girls Volleyball") is left out unless a page of the school's
 links it, the profile links the school's own page, or the site's owner confirms it (its note says so).
 
-### Hudl TV broadcasts
+## Hudl TV broadcasts
 
 `data/field-hockey/hudl-streams.json` (and its siblings under `data/soccer/`, `data/basketball/` and `data/volleyball/`)
 holds the Hudl TV broadcast of a game where a covered school streams it on Hudl's fan site, keyed by contest
@@ -61,7 +61,7 @@ data jobs rewrites it. `src/store/season/hudl-streams.ts` validates it at import
 fan.hudl.com watch page) and adds each link to its game where `src/store/season/snapshot.ts` reads the snapshot, so a refresh
 keeps them; a record whose game has left the snapshot is ignored (`tests/data/hudl-streams-file.test.ts`).
 
-### Hudl team pages
+## Hudl team pages
 
 `data/field-hockey/hudl-teams.json` (and its siblings under `data/soccer/`, `data/basketball/`, `data/volleyball/` and
 `data/val-soccer/`) holds each team's own page on Hudl's fan site, where its school has one: the varsity team of the
@@ -76,7 +76,7 @@ research, written by a script run by hand; no data job rewrites it. `src/store/l
 (registry teams only, each once; every link a fan.hudl.com team page whose ids are the record's; no Hudl team twice;
 `tests/data/hudl-teams-file.test.ts`).
 
-### School mascots
+## School mascots
 
 Every team's tile is its MaxPreps mascot, self-hosted in `public/mascots/` (a square WebP per
 school for every tile size at 1× and 2×, 20–128px, so none is resampled by the browser; DESIGN §12.4),

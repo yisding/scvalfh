@@ -1,6 +1,6 @@
 # Last season's tables and brackets
 
-### Last season's standings in the soccer and basketball builds
+## Last season's standings in the soccer and basketball builds
 
 `SCVAL_SPORT=soccer pnpm build-history` (or `basketball`, or `volleyball`) writes `data/<sport>/history-2025-26.json`:
 SCVAL's entry, BVAL's marked unavailable (above), and in the soccer and volleyball builds the WCAL's and the WBAL's
@@ -17,7 +17,7 @@ SCVAL's entry, BVAL's marked unavailable (above), and in the soccer and volleyba
   a third team, which the schema's optional `thirdTeam` holds), and the De Anza girls soccer PDF's text comes
   out of pdftotext with letters split from their words, so no parser reads them.
 
-### PAL, WCAL and WBAL last season in the winter builds
+## PAL, WCAL and WBAL last season in the winter builds
 
 Transcribed on 2026-11-21 into `data/{soccer,basketball}/official/pal-2025-26.json` and
 `data/basketball/official/{wcal,wbal}-2025-26.json`, and built by `src/ingest/history/league-documents.ts`, as the
@@ -34,7 +34,7 @@ soccer and volleyball WCAL and WBAL archives are (`tests/store/history/history-l
 - **WBAL boys basketball**: hs.wbalsports.org/2025-2026/bbstb.html, one varsity and one JV table; a blank place takes
   the one above it, and the JV table's two blank places below 4th (Crystal and Harker, both 1-5) are both 5th.
 
-### WCAL and WBAL last season
+## WCAL and WBAL last season
 
 The soccer and volleyball builds' `data/<sport>/history-2025-26.json` has the WCAL's and the WBAL's 2025-26 final
 standings, varsity and JV, and their all-league teams, from each league's own documents, transcribed on 2026-11-16
@@ -64,7 +64,7 @@ downloaded for them, and `tests/ingest/history/history-other-sports.test.ts` reb
 - **Volleyball records are W-L with t 0**, as SCVAL's are: a match cannot end level, so the schema lets a sport
   with no ties store a two-part record without a ties field (a soccer record must have one).
 
-### Last season's CCS and CIF State brackets in the soccer, basketball and volleyball builds
+## Last season's CCS and CIF State brackets in the soccer, basketball and volleyball builds
 
 `data/<sport>/history-brackets-2025-26.json` holds `published` (added 2026-11-16): the 2025-26 CCS championship,
 every division, and every CIF State division (added 2026-11-29: the ones no team of ours played in too), read whole from MaxPreps' tournament pages
@@ -81,7 +81,7 @@ ours. The 2025 girls volleyball pages print no round headers, so each round's na
 tree and its day from the games' own dates in last season's schedules (or, where no team of ours played that
 round, the same round's day in the other divisions); the `notes` say which. Nothing refreshes the file.
 
-### Every CCS division and NorCal regional
+## Every CCS division and NorCal regional
 
 Owner decision, 2026-11-29: the postseason pages of the soccer, basketball and volleyball builds, this season's
 (/playoffs) and last season's (/history/2025-26), draw every CCS division and every CIF State division's NorCal

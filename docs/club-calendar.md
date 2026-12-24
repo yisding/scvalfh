@@ -1,7 +1,5 @@
 # The club calendar
 
-### Club calendar
-
 Two builds have a club calendar (`HAS_CLUB_CALENDAR`), each from its own file: field hockey's
 `data/field-hockey/club-events.json` and, since 2026-12-06, volleyball's `data/volleyball/club-events.json` (below).
 The loader (`src/store/clubs/club-events.ts`) folds the build's literal, so each file stays out of every other Worker.

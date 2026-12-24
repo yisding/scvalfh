@@ -1,7 +1,5 @@
 # Boys basketball
 
-### Boys basketball
-
 `SCVAL_SPORT=basketball` builds the boys basketball site (SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL) from
 `data/basketball/`. Every command takes it:
 
@@ -101,7 +99,7 @@ where soccer could reuse field hockey's rules, basketball could not, so parts of
   to create (README, "Deploy notes").
 
 **BVAL (2026-11-13).** The owner asked for BVAL in both winter builds, so the ratings count SCVAL's games
-against BVAL schools. Each sport has `lib/league-config/<sport>/bval.ts` and `lib/registry/<sport>/bval.ts`,
+against BVAL schools. Each sport has `src/catalog/leagues/config/<sport>/bval.ts` and `src/catalog/teams/registry/<sport>/bval.ts`,
 `LEAGUES` lists both leagues, the CCS block allocates BVAL's six automatic berths, and the BVAL schedules are
 bundled by `scripts/season/build-bval-winter-fixtures.ts` (README, "BVAL in the winter builds"). The registries hold 41
 teams each. /history/2025-26 shows BVAL's 2025-26 final standings from its sheets (owner, 2026-11-16; README,
@@ -117,9 +115,9 @@ season").
 
 **PAL and SCCAL in both winter builds; WCAL and WBAL in basketball (2026-11-21).** The owner asked for the Peninsula
 Athletic League and the Santa Cruz Coast Athletic League on both winter sites, and the WCAL and the WBAL on the
-basketball site too. `src/catalog/leagues/config/{socce,basketbal}/{pal,sccal}.ts`, `src/catalog/leagues/config/basketball/{wcal,wbal}.ts`
+basketball site too. `src/catalog/leagues/config/{soccer,basketball}/{pal,sccal}.ts`, `src/catalog/leagues/config/basketball/{wcal,wbal}.ts`
 and their registries add 22 soccer teams (82) and 38 basketball teams (79); a basketball seed for a school the soccer
-registry holds is that soccer seed on its basketball page (`lib/registry/basketball/from-soccer.ts`, replaced on 2026-12-06 by
+registry holds is that soccer seed on its basketball page (`src/catalog/teams/registry/basketball/from-soccer.ts` (gone), replaced on 2026-12-06 by
 the school table, `src/catalog/schools/table`). Every new league
 is read by membership. /history/2025-26 marks the new leagues unavailable until their documents are transcribed
 (README, "PAL and SCCAL in the winter builds").
@@ -129,7 +127,7 @@ The PAL's 2025-26 standings (both sports) and the WCAL's and the WBAL's boys bas
 
 **PCAL and PSAL in both winter builds: every CCS league (2026-11-25).** The owner asked for the Pacific Coast Athletic
 League and the Private School Athletic League on both winter sites, so each covers every league of the CCS.
-`src/catalog/leagues/config/{socce,basketbal}/{pcal,psal}.ts` and their registries add 41 soccer teams (123) and 54 basketball
+`src/catalog/leagues/config/{soccer,basketball}/{pcal,psal}.ts` and their registries add 41 soccer teams (123) and 54 basketball
 teams (133), each league read by membership from its own 2026-27 schedules. Neither league publishes standings, so
 /history/2025-26 marks both unavailable; a team page on any site now links the same school on every site whose
 registry holds it, field hockey's PCAL schools included (README, "PCAL and PSAL in the winter builds").

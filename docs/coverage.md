@@ -102,7 +102,7 @@ Sunset are single-division leagues, so the site shows no division picker and no 
 them. A San Diego conference is a league here and the Section's leagues are its divisions (the
 Section's 2026-27 League Alignment; the division names are ours). Every league fact (ids, MaxPreps
 ids, rules, tiebreak chains with their citations, postseason ladders, official sources,
-data-quality lists) lives in `lib/league-config/`: one file per league, named as its registry file, beside
+data-quality lists) lives in `src/catalog/leagues/config/`: one file per league, named as its registry file, beside
 `sections.ts` (the regions, the sections and the CCS block), `sds.ts` (what the San Diego leagues share),
 `data-quality.ts` and `shape.ts` (the types). What this site records of a single game (a row that is no game,
 another day or host than MaxPreps has, a result from a better source, a game no feed lists) is one fixture in

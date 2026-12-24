@@ -17,8 +17,8 @@ edition stays in the /club-results archive (§44), where it was.
 - *2026-12-20*: since §58 the site prints each file as a tournament edition, its teams tied to no club.
 - **Captured by the archive's script**, from its own list: `src/ingest/tournament-captures/ranking-results-editions.ts` (each division's
   USA Field Hockey quotes, final standings and qualifiers) and `pnpm fetch-past-results --set ranking`, which writes to
-  the ranking folder. `scripts/lib/ranking-results.ts` reads the folder for scripts and tests; no module under `app/`,
-  `components/` or `lib/` names it (`tests/data/ranking-results-file.test.ts`), so the Worker and the pages carry none of it.
+  the ranking folder. `src/store/tournaments/ranking-results.ts` reads the folder for scripts and tests; no module under `app/`
+  or `src/` but that reader names it (`tests/data/ranking-results-file.test.ts`), so the Worker and the pages carry none of it.
 - **Places are USA Field Hockey's "Final Standings"**, in TourneyMachine's spelling of each team, and they can differ
   from a round robin's table order (Region 10 U-14: Lone Star 4th, Aim 5th, though the table prints Aim first). Two
   divisions list two teams first (Region 6 U-19, whose final was 0–0, and Region 8N U-14): their first two places are
@@ -180,7 +180,7 @@ together? If it's a lot we can rank the joint team instead of the individual tea
 scripts and data; **no page shows it** (§51.8 item 1 is still open), and the season it rates today is provisional until
 the Sunshine Showcase (52.6).
 
-- `data/field-hockey/club-rating/club-identity.json`: the club identity file (52.1), contract `src/ingest/club-rating/rating-schema.ts`.
+- `data/field-hockey/club-rating/club-identity.json` (gone): the club identity file (52.1), contract `src/ingest/club-rating/rating-schema.ts`.
   Since 2026-12-20 it is part of the national club registry, `data/field-hockey/national-clubs.json`, contract
   `src/domain/tournaments/national-clubs-schema.ts` (§56).
 - `src/ingest/club-rating/`: `events.ts` (the events rated, by hand), `games.ts` (their games), `identity.ts` (team →
@@ -247,7 +247,7 @@ Flipping `together` to false ranks a squad's clubs apart again, the squad on its
 
 ### 52.3 What is rated
 
-`src/ingest/club-rating/events.ts` lists each event and each division it rates, by the name the file prints, and its
+`src/domain/club-rating/rated-events.ts` lists each event and each division it rates, by the name the file prints, and its
 age group; an event or division not listed is not read. 2025-26: Shooting Star 2025, Festival 2025, Sunshine 2026, the
 21 regional files of §50 and Region 11's, Cal Cup 2026 (U-16 and U-19 11v11) and the NCC: 2,162 games. 2026-27 so far:
 Festival 2026 and Shooting Star 2026, read from the live files (`festival.json`, `shootingstar.json`), which must hold
@@ -393,7 +393,7 @@ showcases alone; confirmed once 2024-25 was captured (§53.8) and 2025-26 had a 
 
 ### 53.6 The indoor teams' clubs
 
-Every indoor team is tied by hand as §52.1's are, in `data/field-hockey/club-rating/club-identity.json` (since
+Every indoor team is tied by hand as §52.1's are, in `data/field-hockey/club-rating/club-identity.json` (gone) (since
 2026-12-20 `data/field-hockey/national-clubs.json`, §56; renamed from
 `clubs.json`: `scripts/refresh/refresh-player-registry.sh` commits every `data/*/clubs.json` git finds, and git's `*` crosses
 folders). Added: the indoor-only clubs USA Field Hockey ranks (Hereford, Stealth, Majestx, Richmond Panthers United)
@@ -406,7 +406,7 @@ two teams of one club is one of the club's games.
 
 ### 53.7 Adding a qualifier, and what is still to collect
 
-- **2026-27's qualifiers** are on TourneyMachine: once one has finished, add a line to `src/ingest/tournament-captures/nitq-editions.ts`
+- **2026-27's qualifiers** are on TourneyMachine: once one has finished, add a line to `src/domain/club-rating/nitq-editions.ts`
   (its TourneyMachine id, dates, venue and its row of USA Field Hockey's host table), then `pnpm fetch-past-results
   --set ranking --edition nitq-<site>-<NIT year>` (a qualifier is named for the NIT it leads to: December 2026's are
   2027's), tie its new team names (the test lists them) and `pnpm
@@ -428,7 +428,7 @@ What changed?", then "Ok let's wait for the 24-25 data and see where we are." 80
 77.8% of 2025-26's championship winners in a scratch harness, with "about three in four to four in five" as the likely
 ceiling (§53.1).
 
-**Captured** (DATA-SOURCES §1.16h, `src/ingest/tournament-captures/rating-history-editions.ts`, `src/ingest/tournament-captures/nitq-editions.ts`), all as
+**Captured** (DATA-SOURCES §1.16h, `src/domain/club-rating/history-editions.ts`, `src/domain/club-rating/nitq-editions.ts`), all as
 rating inputs only: the 2024 National Hockey Festival, the 2025 Sunshine Showcase, the 2025 National Indoor
 Tournament (U-14, U-16, U-19), 17 TourneyMachine tournaments of the 2025 Regional Club Championships, the 2025 NCC, 14
 of 2024-25's 14 qualifier sites (ten on TourneyMachine, four as sheets) and 13 more of 2025-26's (on TourneyMachine: the
@@ -469,7 +469,7 @@ Owner asks, 2026-12-20: "Should we add the NIF OC to our club rankings algorithm
 the forward-chain test, but it fills a thin 2026-27 and is USA Field Hockey's own event): "Ok let's add both the NIF and
 the NIF OC." USA Field Hockey's National Indoor Festivals, February's in Virginia Beach (NIF) and since December 2025
 a second in Ocean City, Md. (NIF OC), are now rating inputs, captured like the qualifiers (DATA-SOURCES §1.16k,
-`src/ingest/tournament-captures/nif-editions.ts`). §51.1 had left out "indoor events other than USA Field Hockey's"; the festivals are
+`src/domain/club-rating/nif-editions.ts`). §51.1 had left out "indoor events other than USA Field Hockey's"; the festivals are
 USA Field Hockey's, and they were missing only because nobody had captured them. No page shows the rating still.
 (`data/field-hockey/club-events.json` leaves the festivals out of the NorCal club calendar for its own reason, no
 Northern California club lists them; that stays.)
@@ -544,7 +544,7 @@ games are predicted at 56% (2024-25), 51% (2025-26) and 54% (2026-27, the NIF OC
 
 ### 55.5 Adding a festival
 
-Once one has finished: a line in `src/ingest/tournament-captures/nif-editions.ts` (its TourneyMachine id, from USA Field Hockey's event
+Once one has finished: a line in `src/domain/club-rating/nif-editions.ts` (its TourneyMachine id, from USA Field Hockey's event
 page; its girls' divisions, U-14 only where TourneyMachine names it girls), `pnpm fetch-past-results --set ranking
 --edition <id>`, its new team names tied (`tests/data/club-rating-file.test.ts` lists them), `pnpm build-club-rating` for
 each season it changes, and the rated-game count in that test.

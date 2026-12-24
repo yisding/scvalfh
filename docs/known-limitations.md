@@ -6,7 +6,7 @@
   De Anza grid still lists it, but it is not in the team registry, its 14 grid fixtures are
   dropped when the PDF is parsed, and De Anza is shown as 7 teams. York plays JV field hockey only
   (PCAL's grid slot `CAT/YOR` is Santa Catalina), so it has no varsity results. Both are in the
-  `withdrawnNames` of their league in `lib/league-config/` (`scval.ts`, `pcal.ts`), and the team search says so. Red Bluff is not
+  `withdrawnNames` of their league in `src/catalog/leagues/config/` (`scval.ts`, `pcal.ts`), and the team search says so. Red Bluff is not
   fielding a varsity team in 2026 either (MaxPreps' EAL table still lists it as a 0-0-0 row; a JV
   game of its own exists, so the site says only "not fielding a varsity team in 2026").
   In Southern California, Madison, Santana, Castle Park, Chula Vista, Montgomery and Sweetwater have a

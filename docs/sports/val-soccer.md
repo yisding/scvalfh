@@ -1,7 +1,5 @@
 # Middle school girls soccer: the VAL
 
-### Middle school girls soccer: the VAL
-
 `SCVAL_SPORT=val-soccer` builds the Valley Athletic League's girls soccer site from `data/val-soccer/` (owner request,
 2026-11-21). Its primary source is the league's own TeamSideline site (`src/catalog/sports/val-soccer.ts`: `primary:
 'teamsideline'`), so `fetch-data` reads two pages and nothing else:
@@ -39,7 +37,7 @@ How it differs from the high school builds:
   schools, so each tile is the logo on the school's own site (`SOURCE_OVERRIDES` in scripts/season/fetch-mascots.ts, read
   2026-11-28; `SCVAL_SPORT=val-soccer pnpm fetch-mascots --only <slug>`). Sunnyvale Middle School's is the Spartan
   helmet cropped from its "sms spartans" lockup; Lawson's site has only a 191×74 "Lawson Lightning" wordmark. Until
-  then the tiles were the schools' initials (`scripts/build-initials-tiles.ts`, removed with its last school).
+  then the tiles were the schools' initials (`scripts/build-initials-tiles.ts` (gone), removed with its last school).
 
 The offline corpus is `tests/fixtures/corpus/val-soccer-2026-11-21/`, and the parser's fixtures are three captured
 pages under `tests/fixtures/teamsideline/`. `update-data-val-soccer.yml` refreshes the data twice a day from Nov 21 to

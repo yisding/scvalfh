@@ -1,6 +1,6 @@
 # Kept copies of club rosters
 
-### Girls soccer: club rosters
+## Girls soccer: club rosters
 
 `data/soccer/club-rosters.json` is a kept copy of the public team rosters of the three Northern California girls
 leagues ECNL runs: ECNL Girls Northern Cal and the ECNL Regional League's two conferences here, NorCal (NorCal
@@ -92,7 +92,7 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   or JV, cites a team page the kept copy does not have, or one whose roster no longer lists the player with that class
   year (on a GA team, with a class year the team's birth years admit), so re-check those ties after a refetch.
 
-### Club rosters in the other sports
+## Club rosters in the other sports
 
 Girls soccer's kept copy of its leagues' club rosters ("Girls soccer: club rosters", above) has one for each of the
 other three recruiting builds since 2026-11-27, in the same file shape (`ClubRostersFileSchema`,

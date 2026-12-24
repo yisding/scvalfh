@@ -4,7 +4,7 @@
 
 MaxPreps' season ids are **never hardcoded into more than one place** — they live in
 `FIELD_HOCKEY_GIRLS_SEASON` in `src/catalog/sports/field-hockey.ts` (`src/catalog/sports/current-season.ts` derives its constants from
-it, and `tests/catalog/sports/sports.test.ts` pins each value), and the MaxPreps league ids (and every other league fact) in `lib/league-config/`; both
+it, and `tests/catalog/sports/sports.test.ts` pins each value), and the MaxPreps league ids (and every other league fact) in `src/catalog/leagues/config/`; both
 are re-asserted on every `fetch-data` run. The season ids are global, but **MaxPreps' league ids change
 every season**: the nine leagues have 15 divisions and 14 MaxPreps league ids, because the San Diego
 Section's Valley division has no MaxPreps table (`maxprepsLeagueId: null`); the independents' group
@@ -22,10 +22,10 @@ pnpm discover-season --help                   # usage; makes no request
 independents (each sits alone in its own all-sports league, so the script lists their leagues and asks
 for a check by hand that each is still its league's only field hockey team), asserts they agree with
 `leagues/{id}/v1`, reports whether a member of a null-table division (Valley) now carries a league,
-and prints a diff against the season constants and `lib/league-config/` plus a
+and prints a diff against the season constants and `src/catalog/leagues/config/` plus a
 ready-to-paste constants block. **It never writes a file** — a human reviews the diff and edits
 `FIELD_HOCKEY_GIRLS_SEASON` in `src/catalog/sports/field-hockey.ts` (and the values `tests/catalog/sports/sports.test.ts` pins)
-and `lib/league-config/`, because a wrong season id would silently publish last
+and `src/catalog/leagues/config/`, because a wrong season id would silently publish last
 year's table under this year's URL. The official schedules, by-laws and fixture files are
 re-transcribed by hand each season (see `docs/DATA-SOURCES.md`). So are the JV season id
 (`jvSportSeasonId` in `src/catalog/sports/field-hockey.ts`, which `discover-season` does not print) and the
@@ -94,7 +94,7 @@ object, and `src/catalog/sports/all-seasons.ts` computes what is named after a s
    is written.
 6. **The archive**, when the finished season's standings are published: `scripts/season/build-history.ts` and its inputs
    (`src/ingest/sources/scval-pdf.ts` `SCVAL_HISTORY_PDFS`, `src/ingest/sources/bval-sheet.ts` `BVAL_SEASON_SHEETS`,
-   `scripts/lib/history-*.ts`) name the season they read and need that season's documents. Write
+   `src/ingest/history/*.ts`) name the season they read and need that season's documents. Write
    `data/<sport>/history-<season>.json` and `history-brackets-<season>.json`, delete the old pair, change the
    sport's imports in `src/store/history/history.ts`, and set the season object's `archive`. The page is
    `app/history/[season]/`, so its address follows `archive` (`/history/2026-27`), and every link to it reads
@@ -107,7 +107,7 @@ object, and `src/catalog/sports/all-seasons.ts` computes what is named after a s
    key), and the new current event by the plain `pnpm fetch-ncva` once its results are public (until then it writes
    nothing). Nothing imports them, and step 3's test lists the names `seasonFileNames` computes.
 7. **The season's dates and league facts**: each section's `seasonWindow` and key dates and each league's config
-   (`lib/league-config/**`; MaxPreps' league ids change every season), and the refresh workflow's months and, for
+   (`src/catalog/leagues/config/**`; MaxPreps' league ids change every season), and the refresh workflow's months and, for
    field hockey, `SEASON_START` / `SEASON_END` in `.github/workflows/update-data.yml`, which
    `tests/operations/workflows.test.ts` holds to the config's window. The fixture ledgers (`src/domain/corrections/`) hold one season's
    games and are checked against the window as they load, so empty them with the window.
@@ -122,7 +122,7 @@ object, and `src/catalog/sports/all-seasons.ts` computes what is named after a s
 
 What the test in step 3 does not find, because it is a season's own research and not a name: the JV season id and
 the tournament page's path in the season object, the CCS bracket ids in `src/catalog/leagues/config/sections.ts`, the
-festival and upcoming-event configs (`lib/festival/`), the club-roster scripts' season constants (the fetch's
+festival and upcoming-event configs (`src/domain/tournaments/`), the club-roster scripts' season constants (the fetch's
 `LEAGUES`, and so the weekly roster check's December dates, which fire on whatever weekday they fall until the league
 list is rolled), and volleyball's home page switch and the sitemap fixture of step 2. **Rolling volleyball's `LEAGUES`**
 drops a league whose teams the committed copy lists, so the weekly roster check refuses every refresh after it as short

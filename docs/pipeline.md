@@ -6,12 +6,12 @@
 MaxPreps ghost API    ──┐
 si.com (SBLive)       ──┤
 scval.com PDFs (live) ──┼──► scripts/refresh/fetch-data.ts ──► data/field-hockey/snapshot.json ──► next build ──► static site
-data/field-hockey/official/*.json  ──┤     (lib/pipeline/*)         data/field-hockey/snapshot.meta.json   or vite build (vinext)
+data/field-hockey/official/*.json  ──┤     (src/ingest/pipeline/*)         data/field-hockey/snapshot.meta.json   or vite build (vinext)
 cifccs.org / VNN .ics ──┤                              data/field-hockey/claims.json (read by the next run only)
 cifsshome.org         ──┘  (cross-check only)
 ```
 
-1. **`scripts/refresh/fetch-data.ts`** is the cron entry point, a thin CLI over `lib/pipeline/` (see
+1. **`scripts/refresh/fetch-data.ts`** is the cron entry point, a thin CLI over `src/ingest/pipeline/` (see
    `docs/DATA-SOURCES.md` for every endpoint, JSON path and gotcha). It runs a **131-request
    MaxPreps sweep**: 1 bootstrap, 14 league metadata checks, 14 standings tables and 102 team
    schedules, at most 3 at a time and at least 500 ms apart. There are 15 divisions, but North
@@ -53,7 +53,7 @@ cifsshome.org         ──┘  (cross-check only)
    timestamps, a per-league summary: what the update-data workflow uses for its commit message and
    job summary) and **`data/field-hockey/claims.json`**, the claims file beside them. The pipeline keeps what
    each source says about a game as claims, one per source row, on fixtures of its own
-   (`lib/claims/`), and the snapshot's games are folded from them, stage by stage. The claims file
+   (`src/ingest/claims/`), and the snapshot's games are folded from them, stage by stage. The claims file
    is the next run's starting point: a MaxPreps feed or another source that is not read is carried
    from it, while what is about the previous run itself (a frozen league, league health, the carried
    reports, slugs and content dates) is still read from the previous snapshot. The site, the
@@ -73,7 +73,7 @@ cifsshome.org         ──┘  (cross-check only)
 ## 5. Cron fetch plan
 
 **Core sweep — 131 MaxPreps requests, run by `scripts/refresh/fetch-data.ts` (a thin CLI over
-`lib/pipeline/`) from `.github/workflows/update-data.yml`:** 1 bootstrap page + 14 league-metadata
+`src/ingest/pipeline/`) from `.github/workflows/update-data.yml`:** 1 bootstrap page + 14 league-metadata
 assertions + 14 league standings + 102 per-team schedule pulls (one per registry team, so Prospect,
 Patrick Henry and every other team a MaxPreps table omits is fetched anyway) = every game, including
 non-league fixtures, because the schedule feed is per-team, not per-league. The formula is 1 + 2 ×

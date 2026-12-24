@@ -13,7 +13,7 @@ TEAM_LEVEL         = "Varsity"
 
 Defined once in `src/catalog/sports/field-hockey.ts` (`FIELD_HOCKEY_GIRLS_SEASON`) and re-exported under these
 names by `src/catalog/sports/current-season.ts`; re-asserted on every fetch run (§5), never hardcoded elsewhere (bar the
-values `tests/catalog/sports/sports.test.ts` pins). Everything that differs by league lives in `lib/league-config/`.
+values `tests/catalog/sports/sports.test.ts` pins). Everything that differs by league lives in `src/catalog/leagues/config/`.
 
 **Sections** (MaxPreps section ids, asserted against every league's metadata):
 

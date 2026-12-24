@@ -92,7 +92,7 @@ except where this section says otherwise (§35.4 times, §35.7 the freshness pol
   feed trimmed and normalized by `src/ingest/sources/tourneymachine.ts` (`normalizeFestival`, a pure function over the
   raw JSON) and written by `scripts/refresh/fetch-festival.ts` (`pnpm fetch-festival`); its schema and joins are
   `src/domain/tournaments/event-file-schema.ts`, its loader `src/store/tournaments/live-event-files.ts` (docs/DATA-SOURCES.md). Pages read only
-  the committed file: the browser never calls TourneyMachine, and `lib/sources` stays out of app/ and components/.
+  the committed file: the browser never calls TourneyMachine, and `src/ingest/sources` stays out of `app/` and `src/site/`.
 - **What is kept.** The tournament (name, dates, venue, the venue's time zone and UTC offset, links to
   TourneyMachine's results and USA Field Hockey's event page), the fields, each division (key, slug, the feed's
   name, a short label, format, pools with their teams in TourneyMachine's order, §35.5), each team (its pool record
@@ -136,7 +136,7 @@ except where this section says otherwise (§35.4 times, §35.7 the freshness pol
 
 ### 35.2 Clubs
 
-TourneyMachine has teams, not clubs. `data/field-hockey/festival-clubs.json` (since 2026-12-20 the `festival` event of
+TourneyMachine has teams, not clubs. `data/field-hockey/festival-clubs.json` (gone) (since 2026-12-20 the `festival` event of
 `data/field-hockey/national-clubs.json`, §56) is a curated map, checked by hand on
 2026-11-26 against USA Field Hockey's participating-clubs page: each club's display name (as that page lists it),
 the lower-case name prefixes its teams start with, and, only with a quoted source, its region, whether it is a
@@ -322,13 +322,13 @@ this section says otherwise.
   (55 minutes for both) and its tiebreak (`tiebreak`: USA Field Hockey's, or Shooting Star's club packet), and the feed's quirks
   (`skipDivisions`, `crossoverGames`, `defaultFormat`, `siteNames`). Every loader getter, view builder and page takes
   the event (`festival` by default, so every §35 call is unchanged).
-- **The pages.** The six page bodies live in `src/site/features/tournaments/event/pages/` and take the event; `app/festival/**` and
-  `app/shootingstar/**` are thin route files around them, and both layouts render
+- **The pages.** The six page bodies live in `src/site/features/tournaments/event/pages/` and take the event; the routes under
+  `app/tournaments/[series]/[edition]/` are thin files around them, and both layouts render
   `src/site/features/tournaments/event/pages/EventLayout.tsx`. A §35 page's markup and copy are unchanged; Shooting Star's differ only
   where its data or its sources do (§37.3).
 - **The data.** `data/field-hockey/shootingstar.json` (the same schema, `src/domain/tournaments/event-file-schema.ts`, with three
   optional additions: a field's `site`, the tournament's `venues` and the `crossover` game kind) and
-  `data/field-hockey/shootingstar-clubs.json` (the clubs schema unchanged; since 2026-12-20 the `shootingstar` event of
+  `data/field-hockey/shootingstar-clubs.json` (gone) (the clubs schema unchanged; since 2026-12-20 the `shootingstar` event of
   `data/field-hockey/national-clubs.json`, §56). docs/DATA-SOURCES.md §1.16a.
 
 ### 37.2 Routes and surfacing
@@ -709,7 +709,7 @@ gone on to the NIT so far", across sites. So:
   gone on, linked to its team page at its site, the site marked "Official" once USA Field Hockey lists it; the
   California teams under the site they played; all fourteen sites in date order, those with no posted schedule
   unlinked; About. What has started and finished is the files' game statuses, never the clock (§35).
-- **Each site is a festival-family tournament** at `/nitq/<site>` (`app/nitq/[site]/…`: hub, schedule, divisions,
+- **Each site is a festival-family tournament** at `/nitq/<site>` (`app/nitq/[site]/` (gone): hub, schedule, divisions,
   clubs, club, team), keyed `nitq/<slug>` (`FestivalKey` in `src/store/tournaments/live-event-files.ts`). Its facts are the NITQ's with
   its own base, title ("Indoor Qualifier: Ithaca"), tournament and venue (`nitqSiteEvent`, `src/domain/tournaments/live-events.ts`),
   so §49.1 to §49.7 hold per site. Its chrome adds an "All sites" tab to `/nitq`. Only sites with a file get pages
@@ -846,7 +846,7 @@ only 7v7 games are listed in it.
 ### 54.4 Routes, surfacing, following
 
 The six routes under `/winterescape` (divisions `u10`, `u12`, `u14`, `open`), prerendered and in every registry as
-§37.2; `app/winterescape/page.tsx` renders `HubPage` where it rendered `UpcomingEventPage`, so the URL holds. The More
+§37.2; `app/winterescape/page.tsx` (gone) renders `HubPage` where it rendered `UpcomingEventPage`, so the URL holds. The More
 sheet's "Winter Escape" row stays. A home notice ("NFHCA Winter Escape Showcase", "Sanford, Fla. · Jan 15–17", "Results
 and pool tables") comes after the other three, with its own over-stamp (`<html data-wes-over>`). The hub's California
 section lists NorCal Wolves under Northern California and HTC CA, Myto and RUSH Devils under Southern California; the
@@ -855,7 +855,7 @@ first). RUSH Devils is a joint squad (§51.3), so it links no site club. Follows
 `<html data-wes-follow>`, restamp `__sxWes`. The head script with the fourth row is 950 B, over its 896 B line; the
 line is re-set by its own rule (measure × 1.12, rounded up to 128 B) to 1,088 B.
 
-Clubs (`data/field-hockey/winterescape-clubs.json`, since 2026-12-20 the `winterescape` event of
+Clubs (`data/field-hockey/winterescape-clubs.json` (gone), since 2026-12-20 the `winterescape` event of
 `data/field-hockey/national-clubs.json`, §56): 75 curated, 68 of them carried from the other events' files with
 their evidence where the match prefix fits these team names (the organizer and the name strings are Shooting Star's);
 Myto, RUSH Devils, Next Level (PA) and Pine Tree Premier are new, with quotes (DATA-SOURCES §1.16i). Shooting Star's
@@ -953,7 +953,7 @@ to the hub of §35. The static segments `schedule`, `clubs` and `teams` outrank 
 division slug clear of them. The index lists the editions under way or just played (latest first), then those coming
 (soonest first), each with a status line from its own data, never the reader's clock, and links to last season's
 results (`/club-results`, on this index since §58) and the club calendar. An NITQ site is listed on the season's hub, not the index. The old
-route folders and `components/festival/pages/nitq-routes.ts` are gone.
+route folders and `components/festival/pages/nitq-routes.ts` (gone) went with them.
 
 ### 57.3 The redirects
 
@@ -1155,7 +1155,7 @@ team is listed twice.
 
 ### 59.3 One definition of "rated"
 
-The rating's list of events and divisions moved from `scripts/` to `lib/club-rating/` (`rated-events.ts`,
+The rating's list of events and divisions moved from `scripts/` to `src/domain/club-rating/` (`rated-events.ts`,
 `nitq-editions.ts`, `nif-editions.ts`, `history-editions.ts`, with the capture types in `capture-config.ts`), so the
 site and the rating read one list. `isRatedArchiveDivision(id, division)` is the site's question. The old modules under
 `scripts/lib/` re-export the new ones, and both rating files rebuild byte for byte (`tests/data/club-rating-file.test.ts`).

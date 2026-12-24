@@ -118,7 +118,7 @@ volleyball build", "The home page and the high school season"). This section is 
 
 - tests/site/prefs/home-switch.test.ts: src/catalog/sports/home.ts's helpers for both homes; each build's committed home (`COMMITTED_HOME`);
   the volleyball build's `/schedule` (canonical, first-visit block, Today cell) and /about's sentence with the home
-  forced each way; no hand-built today link left in app/ or components/. tests/support/home-build.ts is the helper that
+  forced each way; no hand-built today link left in app/ or src/site/. tests/support/home-build.ts is the helper that
   forces it.
 - tests/site/features/club-season/club-season.test.ts: the hub at both addresses with the home forced each way (outline, first block, one
   link per local club, metadata, no client component), volleyball's /club-calendar and its copy rule, field
@@ -154,7 +154,7 @@ the smoke and axe passes had not run in CI on the volleyball build. Both are now
 
 ## 41. The NCVA league's pages on the volleyball build (2026-12-12)
 
-docs/MULTI-SPORT.md, "Ready to build", item 5a. The first pages that show an NCVA event file (`lib/ncva/`, DATA-SOURCES
+docs/MULTI-SPORT.md, "Ready to build", item 5a. The first pages that show an NCVA event file (`src/domain/club-season/`, DATA-SOURCES
 §1.18), built on the archived 2026 Power League (event 2136, `data/volleyball/ncva-power-league-2025-26.json`,
 every round public and played). Item 5b adds the day page (§41.7), the follow list (§41.8) and the hub's league
 blocks (§41.9); §41.10 has its measurements.

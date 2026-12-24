@@ -1,7 +1,5 @@
 # Clubs
 
-### Clubs
-
 `data/field-hockey/clubs.json` holds the youth field hockey clubs around the 43 schools swept on 2026-10-03, plus any other club a
 rostered player is tied to, plus three clubs met near the EAL teams' schools on 2026-10-04 (D-City in Davis and
 Roseville FHC, in the Sacramento area, and Chico Hotshots, in the North State; neither area was searched for every

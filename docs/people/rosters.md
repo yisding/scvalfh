@@ -1,7 +1,5 @@
 # Rosters
 
-### Rosters
-
 `data/field-hockey/rosters.json` holds every team's player list — name, jersey number, grade, position(s),
 height and captain flag, whatever the coach entered on MaxPreps — built by `pnpm fetch-rosters`
 from the 102 MaxPreps roster pages (every registry team, all nine leagues and the five independents; one entry per team) and
@@ -202,7 +200,7 @@ pnpm fetch-rosters --dry-run                            # parse and report, writ
 pnpm fetch-rosters --level jv                           # the 102 MaxPreps JV roster pages → data/field-hockey/jv-rosters.json
 ```
 
-#### JV rosters
+## JV rosters
 
 A team page lists the school's JV roster in a "JV roster" section (`#jv-roster`) after its varsity
 roster, where one was found: 48 schools on 2026-11-06 (`src/store/levels/jv-rosters.ts`, shown by
