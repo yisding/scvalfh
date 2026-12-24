@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 import { listWords } from '../../../core/words';
 import { spaced } from '../../ui/spaced';
-import type { ClubIndexRow } from './club-view';
+import type { ClubIndexRow } from './clubs-index-view';
 
 /**
  * One region's clubs on /clubs (DESIGN §33): the clubs a public page ties a tracked player to, each

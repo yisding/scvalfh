@@ -27,7 +27,7 @@ import { importWords } from '../../../support/words';
 
 type Data = Season;
 type Leagues = typeof import('../../../../src/catalog/leagues/leagues');
-type View = typeof import('../../../../src/site/features/teams/team-view');
+type View = typeof import('../../../../src/site/features/teams/team-view') & typeof import('../../../../src/site/features/teams/league-copy') & typeof import('../../../../src/site/features/teams/next-card');
 type Schedule = typeof import('../../../../src/site/features/teams/team-schedule');
 type Headlines = typeof import('../../../../src/site/features/teams/team-headlines');
 type Line = typeof import('../../../../src/site/features/playoffs/team-postseason-line');
@@ -49,7 +49,11 @@ async function loadModules() {
   const d = await importSeason();
   const pl = await import('../../../../src/site/features/playoffs/team-postseason-line');
   const l = await import('../../../../src/catalog/leagues/leagues');
-  const v = await import('../../../../src/site/features/teams/team-view');
+  const v = {
+    ...(await import('../../../../src/site/features/teams/team-view')),
+    ...(await import('../../../../src/site/features/teams/league-copy')),
+    ...(await import('../../../../src/site/features/teams/next-card')),
+  };
   const ts = await import('../../../../src/site/features/teams/team-schedule');
   const th = await import('../../../../src/site/features/teams/team-headlines');
   const teamPage = await import('../../../../app/teams/[slug]/page');
@@ -1018,7 +1022,7 @@ describe('"Who we haven’t beaten" official-only fixtures (src/site/features/te
   it('says "next <date>" for a future fixture and "N unreported" only for a past one', async () => {
     const { TeamUnbeaten } = await import('../../../../src/site/features/teams/TeamUnbeaten');
     const base = view.buildTeamPageView('carmel')!;
-    const opponent = (slug: string, extra: Partial<import('../../../../src/site/features/teams/team-view').UnbeatenOpponent>) => {
+    const opponent = (slug: string, extra: Partial<import('../../../../src/site/features/teams/unbeaten').UnbeatenOpponent>) => {
       const t = data.getTeamBySlug(slug)!;
       return {
         slug: t.slug,

@@ -1,7 +1,7 @@
 /**
  * The shared bracket model (plan final-08, 2026-10-30): a division as rounds of cards, which BracketView.tsx turns
  * into the one drawer's rounds (Bracket.tsx). Every bracket that is not the CCS's own maps into it: the San Diego
- * Section's live brackets (sds-bracket-view.ts), an event's bracket (tournament-bracket-view.ts) and the 2025
+ * Section's live brackets (sds-bracket-view.ts), an event's bracket (outside-tournament-bracket-view.ts) and the 2025
  * archive (src/site/features/history/bracket-view.ts historyBracketView). It lives here, with the drawer, so the archive
  * depends on /playoffs' components and never the other way round.
  */

@@ -39,9 +39,9 @@ import { sideShortName } from './list-steps';
 
 /** The sentence beside a MaxPreps JV final si.com, or a school's own site, reports differently, or null. */
 export function jvDiffersNote(game: Game): string | null {
-  // A MaxPreps level final in a sport with no ties (src/domain/levels/tied-scores.ts): what it was and what is shown.
-  const level = getJvLevelScoreNote(game);
-  if (level) return level;
+  // A MaxPreps final tied in a sport with no ties (src/domain/levels/tied-scores.ts): what it was and what is shown.
+  const tied = getJvLevelScoreNote(game);
+  if (tied) return tied;
   // A MaxPreps score that was the varsity game's (src/domain/levels/jv-copied-scores.ts): what it was and what is shown.
   const copied = getJvCopiedScoreNote(game);
   if (copied) return copied;

@@ -1,6 +1,6 @@
 /**
  * A level below varsity as its pages read it: where its games come from, the words and addresses it goes by, and what
- * a game of it counts for. The lists (level-list-view.ts, LevelGameList.tsx, LevelHub.tsx, LevelCalendar.tsx) and the
+ * a game of it counts for. The lists (level-list-view.ts, LevelGameList.tsx, LevelHubParts.tsx, LevelCalendar.tsx) and the
  * game page (level-game-view.ts, pages/LevelGamePage.tsx) are written once over a Level; jv.ts and freshman.ts each
  * fill one in, and what only the JV has stays in files named for it.
  *

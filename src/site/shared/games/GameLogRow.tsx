@@ -11,7 +11,8 @@ import ResultChip from './ResultChip';
 import { SourceMark, postseasonChipText, statusCase } from './StatusLabel';
 import TeamMonogram from '../../ui/TeamMonogram';
 import { WIDE_SCORES } from '../../words/score-words';
-import { clockText, describeGame, gameKind, perspectiveIsHome } from './describe-game';
+import { clockText, describeGame, perspectiveIsHome } from './describe-game';
+import { gameKind } from './game-kind';
 
 import type { GameBaseProps } from './props';
 

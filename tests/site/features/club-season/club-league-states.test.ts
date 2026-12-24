@@ -286,7 +286,7 @@ describe('a player whose ties at two clubs both cite the team', () => {
     const second = { ...first, club: other, status: 'past' as const, sources: [...first.sources, { ...first.sources[0], kind: 'club-site', url: extraUrl }] };
     vi.doMock('../../../../src/store/clubs/clubs', async () => ({ ...actual, getVarsityClubAffiliations: () => [...ties, second] }));
     const view = await import('../../../../src/site/features/club-season/league-view');
-    const { statusWords } = await import('../../../../src/site/features/clubs/club-view');
+    const { statusWords } = await import('../../../../src/site/shared/clubs/tie-words');
     const row = rosterTeamId(first.sources.find((s) => s.kind === 'league-roster' && rosterTeamId(s.url) !== null)!.url)!;
     const entry = view.leagueEntries().find((e) => e.file.teams.some((t) => t.rows.some((r) => r.id === row)))!;
     const t = entry.file.teams.find((x) => x.rows.some((r) => r.id === row))!;
@@ -318,7 +318,7 @@ describe('a player whose ties at two clubs both cite the team', () => {
     };
     vi.doMock('../../../../src/store/clubs/clubs', async () => ({ ...actual, getVarsityClubAffiliations: () => [second, ...ties] }));
     const view = await import('../../../../src/site/features/club-season/league-view');
-    const { statusWords } = await import('../../../../src/site/features/clubs/club-view');
+    const { statusWords } = await import('../../../../src/site/shared/clubs/tie-words');
     const row = rosterTeamId(cited.url)!;
     const entry = view.leagueEntries().find((e) => e.file.teams.some((t) => t.rows.some((r) => r.id === row)))!;
     const t = entry.file.teams.find((x) => x.rows.some((r) => r.id === row))!;

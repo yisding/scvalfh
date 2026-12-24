@@ -17,13 +17,15 @@ import { describe, expect, it } from 'vitest';
 import {
   describeCancelled,
   describeGame,
+  signedMargin,
+} from '../../../../src/site/shared/games/describe-game';
+import {
   gameKind,
   gameKindLabel,
   otherLeagueSuffix,
-  overtimeInDoubt,
   postseasonTagOf,
-  signedMargin,
-} from '../../../../src/site/shared/games/describe-game';
+} from '../../../../src/site/shared/games/game-kind';
+import { overtimeInDoubt } from '../../../../src/site/shared/games/how-decided';
 import { GameChips, postseasonChipText } from '../../../../src/site/shared/games/StatusLabel';
 import { TOC } from '../../../../src/catalog/leagues/config/sections';
 import { EN_DASH } from '../../../../src/core/words';
@@ -165,7 +167,7 @@ describe('§5.2 row 4b — an EAL 1 v 1 win (decider SO, no tally stored)', () =
     expect([d.home.glyph, d.away.glyph]).toEqual(['1', '1']);
     expect([d.home.chip, d.away.chip], 'src/site/shared/games/describe-game.ts chips').toEqual(['W', 'L']);
     expect([d.home.weight, d.away.weight]).toEqual(['winner', 'loser']);
-    expect(d.deciderTag, 'src/site/shared/games/describe-game.ts deciderTagFor').toBe('SO');
+    expect(d.deciderTag, 'src/site/shared/games/how-decided.ts deciderTagFor').toBe('SO');
     expect(d.shootoutText).toBeNull();
     expect(d.sentence).toBe('Chico 1, Davis 1, final; Chico won on 1 v 1s.');
     expect(describeGame(eal('W'), 'davis').perspectiveOutcome).toBe('L');
@@ -217,8 +219,8 @@ describe('§5.2 row 4b — an EAL 1 v 1 win (decider SO, no tally stored)', () =
       away: { teamId: 'eastlake-id', slug: 'eastlake', name: 'Eastlake', score: 0, result: 'W' },
     });
     const d = describeGame(sds);
-    expect(d.deciderTag, 'src/site/shared/games/describe-game.ts deciderTagFor').toBeNull();
-    expect(d.shootoutLabel, 'src/site/shared/games/describe-game.ts shootoutLabelFor').toBeNull();
+    expect(d.deciderTag, 'src/site/shared/games/how-decided.ts deciderTagFor').toBeNull();
+    expect(d.shootoutLabel, 'src/site/shared/games/how-decided.ts shootoutLabelFor').toBeNull();
     expect([d.home.chip, d.away.chip]).toEqual(['L', 'W']);
     expect(d.sentence).toBe(`Clairemont 0, Eastlake 0, final; Eastlake credited with the win (MaxPreps lists 0${EN_DASH}0 with no tally).`);
     expect(describeGame(eal('W')).deciderTag, 'the EAL tag, unchanged').toBe('SO');
@@ -235,7 +237,7 @@ describe('§5.2 row 4b — an EAL 1 v 1 win (decider SO, no tally stored)', () =
     const d = describeGame(
       final(2, 1, { countsFor: null, postseason: { kind: 'league-postseason', leagueId: 'eal', via: 'contest-type-4' } }),
     );
-    expect(d.postseasonTag, 'src/site/shared/games/describe-game.ts postseasonTagOf').toBe('EAL Super Regional');
+    expect(d.postseasonTag, 'src/site/shared/games/game-kind.ts postseasonTagOf').toBe('EAL Super Regional');
     expect(d.isNonLeague).toBe(false);
   });
 });
@@ -257,7 +259,7 @@ describe('§5.2 row 4c — an overtime count the league’s rules cannot produce
 
   it('drops the tag and the overtime words in a shootout league', () => {
     const g = threeOt('eal');
-    expect(overtimeInDoubt(g), 'src/site/shared/games/describe-game.ts overtimeInDoubt').toBe(true);
+    expect(overtimeInDoubt(g), 'src/site/shared/games/how-decided.ts overtimeInDoubt').toBe(true);
     const d = describeGame(g);
     expect(d.deciderTag).toBeNull();
     expect(d.sentence).toBe('Chico 0, Pleasant Valley 1, final.');
@@ -266,7 +268,7 @@ describe('§5.2 row 4c — an overtime count the league’s rules cannot produce
 
   it('is keyed on the section, as normalize keys SO: an uncounted game between two EAL teams is in doubt too', () => {
     // The section's rule covers every varsity game between its teams, not only the ones a table counts.
-    expect(overtimeInDoubt(threeOt(null)), 'src/site/shared/games/describe-game.ts overtimeInDoubt').toBe(true);
+    expect(overtimeInDoubt(threeOt(null)), 'src/site/shared/games/how-decided.ts overtimeInDoubt').toBe(true);
     expect(describeGame(threeOt(null)).deciderTag).toBeNull();
   });
 
@@ -517,9 +519,9 @@ describe('rendered rows and the scoreboard (GameRow, ScoreBoard: UI pass, league
 
   it('a side outside the registry carries NON_MEMBER_NOTE on the scoreboard, counted from the registry', async () => {
     const { ScoreBoard } = await import('../../../../src/site/features/game/ScoreBoard');
-    const { NON_MEMBER_NOTE } = await import('../../../../src/site/shared/games/summary');
+    const { NON_MEMBER_NOTE } = await import('../../../../src/site/shared/games/row-parts');
     const { TEAMS } = await import('../../../../src/catalog/teams/teams');
-    expect(NON_MEMBER_NOTE, 'src/site/shared/games/summary.tsx NON_MEMBER_NOTE').toBe(
+    expect(NON_MEMBER_NOTE, 'src/site/shared/games/row-parts.tsx NON_MEMBER_NOTE').toBe(
       `Not one of the ${TEAMS.length} teams this site follows`,
     );
     const html = renderToStaticMarkup(createElement(ScoreBoard, { game: nonMember() }));

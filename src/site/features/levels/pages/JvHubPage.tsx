@@ -19,7 +19,7 @@ import { buildJvTablesView } from '../jv-standings-view';
 import { buildLeagueJvHubView, buildLeagueJvTeams } from '../jv-view';
 import JvStandings from '../JvStandings';
 import { LevelFootnote } from '../LevelFootnote';
-import { LevelCalendarLink, LevelHubGames, LevelTeamIndex } from '../LevelHub';
+import { LevelCalendarLink, LevelHubGames, LevelTeamIndex } from '../LevelHubParts';
 
 /**
  * /jv — "Where does our JV stand, how did it do, and when does it play?" The JV hub: every league's JV tables,

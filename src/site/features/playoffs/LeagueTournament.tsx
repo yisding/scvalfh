@@ -4,7 +4,7 @@ import { placeWords } from '../../words/place-words';
 import { plural } from '../../../core/words';
 import { shortDate } from '../../../core/dates';
 import { gameHref } from '../../../domain/games/game-id';
-import { rowState } from '../../shared/games/summary';
+import { rowState } from '../../shared/games/row-parts';
 import { describeGame } from '../../shared/games/describe-game';
 import ExternalLink from '../../ui/ExternalLink';
 import { TeamRowLink } from '../../ui/PinNote';

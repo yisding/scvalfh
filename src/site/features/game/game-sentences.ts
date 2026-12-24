@@ -8,7 +8,8 @@ import { SPORT, SPORT_AUDIENCE } from '../../../catalog/sports/current';
 import { SEASON_DISPLAY } from '../../../catalog/sports/current-season';
 import { dateWithYear, timeOfDayPT } from '../../../core/dates';
 import { matchupJoiner } from '../../../domain/games/score';
-import { gameContextNoun, resultSentence } from '../../shared/games/describe-game';
+import { gameContextNoun } from '../../shared/games/game-kind';
+import { resultSentence } from '../../shared/games/result-sentence';
 import { capitalized } from '../../words/capitalized';
 import type { GameModel } from './game-view';
 

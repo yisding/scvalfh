@@ -427,7 +427,7 @@ describe('Southern California games (corpus copy with synthetic SoCal games, DES
     // this game. (A team page's "Earlier:" line is src/site/features/teams/team-view.ts, pinned with it.)
     const model = C.m.buildGameViewOf(shootoutWin.contestId)!;
     expect(model.game.decider).toBe('SO');
-    expect(model.display.deciderTag, 'src/site/shared/games/describe-game.ts deciderTagFor').toBeNull();
+    expect(model.display.deciderTag, 'src/site/shared/games/how-decided.ts deciderTagFor').toBeNull();
     expect(model.display.shootoutLabel, 'src/site/shared/games/describe-game.ts shootoutLabel').toBeNull();
     expect([model.display.home.chip, model.display.away.chip]).toEqual(['L', 'W']);
     expect(model.display.sentence, 'src/site/shared/games/describe-game.ts sentence').toBe(
@@ -486,7 +486,7 @@ describe('Southern California games (corpus copy with synthetic SoCal games, DES
       detail: 'San Diego Section playoffs game — it does not count in the league table.',
       classificationNote: null,
     });
-    expect(model.display.postseasonTag, 'src/site/shared/games/describe-game.ts postseasonTagOf').toBe('San Diego Section playoffs');
+    expect(model.display.postseasonTag, 'src/site/shared/games/game-kind.ts postseasonTagOf').toBe('San Diego Section playoffs');
   });
 
   it('a Tournament of Champions game: the event’s name, its organizer, not a CIF event, counted nowhere', () => {
@@ -497,7 +497,7 @@ describe('Southern California games (corpus copy with synthetic SoCal games, DES
       'Tournament of Champions game (Los Angeles Field Hockey Association, not a CIF event) — it does not count in any league table.',
     ]);
     expect(model.countsAs.label).toBe('Tournament of Champions game');
-    expect(model.display.postseasonTag, 'src/site/shared/games/describe-game.ts postseasonTagOf').toBe('Tournament of Champions');
+    expect(model.display.postseasonTag, 'src/site/shared/games/game-kind.ts postseasonTagOf').toBe('Tournament of Champions');
   });
 
   it('a game MaxPreps flags between two City divisions: non-league, with the classifier’s note', () => {

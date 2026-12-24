@@ -28,8 +28,6 @@ export function TeamElsewhere({
   team: Team;
   /** The division's own official schedule and the league's short name; a league that publishes none (the EAL) has no link. */
   officialSchedule?: { href: string; leagueShort: string } | null;
-  /** @deprecated The page has one column and a rail; ignored. */
-  logOutweighs?: boolean;
 } & Pick<TeamPageParts, 'sblive' | 'history' | 'historySize' | 'historyScope' | 'historyTied'>) {
   const hudl = getTeamHudl(team.slug);
   const instagram = getTeamInstagram(team.slug);

@@ -1,8 +1,8 @@
 import { ALLOWS_TIES } from '../../../words/score-words';
 import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
-import type { BackfillRowView } from '../about-view';
-import { shootoutTeamsWho, type ShootoutSection } from '../about-view';
+import type { BackfillRowView } from '../views/last-run';
+import { shootoutTeamsWho, type ShootoutSection } from '../views/shootouts';
 import BackfillTable from '../BackfillTable';
 
 /**

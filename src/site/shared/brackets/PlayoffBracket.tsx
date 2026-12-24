@@ -4,7 +4,7 @@ import { SPORT_TIEBREAK_TAG, SPORT_TIEBREAK_WORDS } from '../../../catalog/sport
 import { shortDate } from '../../../core/dates';
 import { gameHref } from '../../../domain/games/game-id';
 import ExternalLink from '../../ui/ExternalLink';
-import { rowState, statusWords } from '../games/summary';
+import { rowState, statusWords } from '../games/row-parts';
 import { describeGame, type SideView } from '../games/describe-game';
 
 import Bracket, { type BracketRoundModel, type TieLineModel, type TieModel } from './Bracket';

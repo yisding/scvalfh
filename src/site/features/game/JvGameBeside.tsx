@@ -9,7 +9,7 @@ import { SECOND_LEVEL } from '../../words/level-words';
  * jvVarsityTwins), as a sentence and a link to its page. Nothing when there is none, or when two JV games sit beside
  * it (neither is the one).
  */
-export default function VarsityJvGame({ contestId, dateKey, className }: { contestId: string; dateKey: string; className?: string }) {
+export default function JvGameBeside({ contestId, dateKey, className }: { contestId: string; dateKey: string; className?: string }) {
   const jv = getJvGameForVarsity(contestId);
   const href = jv ? jvGameHref(jv) : undefined;
   if (!jv || !href) return null;

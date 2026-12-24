@@ -11,7 +11,8 @@ import { getLeague, getSection, isIndependentLeague } from '../../../../catalog/
 import { SDS_BRACKET_SHEET_URL } from '../../../../catalog/leagues/config/sections';
 import { ARCHIVE_PATH, SOURCE_LINKS } from '../../../../catalog/sports/current-season';
 import { SPORT } from '../../../../catalog/sports/current';
-import { isQuotedLeague, leagueRef, rulesDocument, type AboutSources } from '../about-view';
+import { isQuotedLeague, leagueRef, rulesDocument } from '../views/about-leagues';
+import { type AboutSources } from '../views/sources';
 import { officialSourceLabel } from '../LeagueHealthCard';
 
 /**

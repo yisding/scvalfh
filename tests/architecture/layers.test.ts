@@ -1,7 +1,7 @@
 /**
  * The shape of src/ (architecture.config.mjs, docs/ARCHITECTURE.md): every import in the repo points down the list of
- * layers, and no two folders import each other. Type imports count, because a type names a dependency as much as a
- * value does. Both rules read the real import graph; a failure prints the edges to cut.
+ * layers, no two folders import each other, and inside src/site no two modules do. Type imports count, because a type
+ * names a dependency as much as a value does. Every rule reads the real import graph; a failure prints the edges to cut.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -89,6 +89,23 @@ describe('the layers of src/', () => {
     expect(graph.size).toBeGreaterThan(40);
     const rings = cycles(graph).map((ring) => ring.flatMap((a) => ring.flatMap((b) => between.get(`${a} → ${b}`) ?? [])));
     expect(rings).toEqual([]);
+  });
+
+  /** Modules whose ring is known and still to be cut: a file leaves this list in the change that cuts it. */
+  const RING_LEFT = ['src/site/features/tournaments/event/qualify-view.ts'];
+
+  it('no two modules of src/site import each other, directly or in a ring', () => {
+    mustExist(RING_LEFT);
+    const graph = new Map<string, Set<string>>();
+    for (const [from, to] of edges) {
+      if (from === to || !from.startsWith('src/site/') || !to.startsWith('src/site/')) continue;
+      if (!graph.has(from)) graph.set(from, new Set());
+      graph.get(from)!.add(to);
+    }
+    expect(graph.size).toBeGreaterThan(300);
+    const rings = cycles(graph);
+    expect(rings.filter((ring) => !ring.some((file) => RING_LEFT.includes(file)))).toEqual([]);
+    expect(RING_LEFT.filter((file) => !rings.some((ring) => ring.includes(file))), 'no ring any more: take it off the list').toEqual([]);
   });
 
   it('finds a ring when there is one', () => {

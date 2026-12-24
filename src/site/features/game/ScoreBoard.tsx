@@ -6,7 +6,7 @@ import { gameAddress } from '../../../store/season/venue';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { Game } from '../../../model/game';
 
-import { NON_MEMBER_NOTE, lostAttr, rowState, wonAttr } from '../../shared/games/summary';
+import { NON_MEMBER_NOTE, lostAttr, rowState, wonAttr } from '../../shared/games/row-parts';
 import GhostMonogram from '../../ui/GhostMonogram';
 import StatusLabel from '../../shared/games/StatusLabel';
 import TeamMonogram from '../../ui/TeamMonogram';
@@ -111,7 +111,7 @@ function BoardSide({
   );
 }
 
-/** The status line's words: `Final, overtime`, `Postponed`; a start time for a game still to play (never "Live": summary.tsx rowState). */
+/** The status line's words: `Final, overtime`, `Postponed`; a start time for a game still to play (never "Live": row-parts.tsx rowState). */
 function BoardStatus({ game, display }: { game: Game; display: GameDisplay }) {
   if (statusLabelIsTime(game, display.statusLabel)) {
     return <span className="sx-num">{game.isTimeTba ? 'Time TBA' : timeOfDayPT(game.dateLocal)}</span>;

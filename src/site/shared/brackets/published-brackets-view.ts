@@ -16,8 +16,8 @@ import { isPoolGame } from './round-robin-view';
 
 /**
  * The published brackets of `playoffs.brackets` (src/model/postseason.ts TournamentBracket: MaxPreps' tournament pages read
- * whole by src/ingest/sources/maxpreps-tournament.ts) as the rounds the site's one drawer draws (components/playoffs/
- * Bracket.tsx), one bracket per division (2026-11-14). Pure, so tests/site/shared/brackets/published-brackets-view.test.ts reads
+ * whole by src/ingest/sources/maxpreps-tournament.ts) as the rounds the site's one drawer draws (Bracket.tsx
+ * beside it), one bracket per division (2026-11-14). Pure, so tests/site/shared/brackets/published-brackets-view.test.ts reads
  * every word it prints.
  *
  * WHICH BRACKETS. Every division the pages give (2026-11-29, owner decision: "all CCS divisions and NorCal State

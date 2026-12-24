@@ -8,7 +8,7 @@
  * - school-boards.ts: records, goals per game (raw and Elo-adjusted), goals allowed, clean sheets;
  * - player-boards.ts: points (raw and Elo-adjusted), assists, saves, clean sheets;
  * - elo-board.ts: the Elo board, which the team pages read their place from too;
- * - ranking.ts: shared places and the qualifying minimum; scope.ts: the words for a region's leagues.
+ * - ranking.ts: shared places and the qualifying minimum.
  *
  * Per region. Each region gets its own boards, minimums and notes (`RegionLeadersView`): a NorCal board
  * ranks NorCal teams and players, a SoCal board SoCal ones, and each board's ids carry the region's suffix
@@ -152,4 +152,18 @@ export function buildLeadersView(sources?: LeaderSources): LeadersView {
     return buildRegion({ region, teams: regionTeams, stats, standings, games, rosters, elo, adjusted });
   });
   return { regions, crossRegion, teamCount: teams.length, resultsThrough: lastFinal(games) };
+}
+
+/**
+ * The page's one tab row. Each region's tabs go to its own suffixed anchors (DESIGN-socal §2.4): `#schools`/`#players`
+ * for NorCal and `#schools-socal`/`#players-socal` for SoCal; the scope stylesheet shows the reader's pair. With
+ * JavaScript off all four show, so each carries its region in sr-only text ('Teams, Southern California'): the same
+ * visible words go to different boards. A build that lists no players (the VAL's middle schools) has the Teams boards
+ * alone.
+ */
+export function leaderTabs(view: LeadersView): Array<{ href: string; label: string; region: RegionId; srSuffix: string }> {
+  return view.regions.flatMap((region) => [
+    { href: `#${region.schoolsId}`, label: 'Teams', region: region.region, srSuffix: `, ${region.name}` },
+    ...(LISTS_PLAYERS ? [{ href: `#${region.playersId}`, label: 'Players', region: region.region, srSuffix: `, ${region.name}` }] : []),
+  ]);
 }

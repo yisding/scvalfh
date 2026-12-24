@@ -27,16 +27,12 @@ import ClubsPage, { metadata as clubsMetadata } from '../../../../app/clubs/page
 import TeamPage from '../../../../app/teams/[slug]/page';
 import TeamLevelRoster from '../../../../src/site/features/levels/TeamLevelRoster';
 import { buildTeamJvRosterView } from '../../../../src/site/features/levels/level-roster-view';
-import {
-  REGION_WORDS,
-  buildClubPageView,
-  buildClubsIndexView,
-  countLine,
-  sourceLabel,
-  sourceName,
-  statusWords,
-  type ClubPageView,
-} from '../../../../src/site/features/clubs/club-view';
+import { buildClubPageView } from '../../../../src/site/features/clubs/club-view';
+import { type ClubPageView } from '../../../../src/site/shared/clubs/club-page';
+import { REGION_WORDS } from '../../../../src/site/shared/clubs/region-words';
+import { buildClubsIndexView, countLine } from '../../../../src/site/features/clubs/clubs-index-view';
+import { sourceLabel, sourceName } from '../../../../src/site/shared/clubs/source-words';
+import { statusWords } from '../../../../src/site/shared/clubs/tie-words';
 import {
   clubDisplayName,
   getAffiliatedPlayer,

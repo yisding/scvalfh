@@ -23,10 +23,12 @@ import { finalizeResults } from '../../../support/list-steps';
 // stub: no module here reads the committed snapshot.
 stubFinal2026Snapshot();
 let describeGame: typeof import('../../../../src/site/shared/games/describe-game').describeGame;
-let resultSentence: typeof import('../../../../src/site/shared/games/describe-game').resultSentence;
-let tiebreakRuleOf: typeof import('../../../../src/site/shared/games/describe-game').tiebreakRuleOf;
+let resultSentence: typeof import('../../../../src/site/shared/games/result-sentence').resultSentence;
+let tiebreakRuleOf: typeof import('../../../../src/site/shared/games/how-decided').tiebreakRuleOf;
 beforeAll(async () => {
-  ({ describeGame, resultSentence, tiebreakRuleOf } = await import('../../../../src/site/shared/games/describe-game'));
+  ({ describeGame } = await import('../../../../src/site/shared/games/describe-game'));
+  ({ resultSentence } = await import('../../../../src/site/shared/games/result-sentence'));
+  ({ tiebreakRuleOf } = await import('../../../../src/site/shared/games/how-decided'));
 });
 
 const CIFSS_URL = 'https://www.cifsshome.org/widget/schedule-score?section_id=3';

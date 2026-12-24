@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import { describeGame, type GameDisplay, type SideView } from '../../shared/games/describe-game';
-import { GameStatus, SideCrest, lostAttr, rowState, wonAttr } from '../../shared/games/summary';
+import { GameStatus, SideCrest, lostAttr, rowState, wonAttr } from '../../shared/games/row-parts';
 import YourTeamStar from '../../ui/YourTeamStar';
 import { WIDE_SCORES } from '../../words/score-words';
 import { LEAGUE_SCHEDULE_TAG, type Level, type LevelRow } from './level';

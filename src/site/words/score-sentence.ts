@@ -26,7 +26,7 @@ const GENERIC_SHOOTOUT_WORDS = SPORT_TIEBREAK_WORDS;
  * no section gets the generic 'won in a shootout', true of every 'SO' game. With `shootoutInference`
  * 'unverified' (the San Diego Section) it names no shootout: '<home> 0, <away> 0, final; <winner>
  * credited with the win (MaxPreps lists 0–0 with no tally).' The same words serve a level playoff final outside a
- * shootout section (src/site/shared/games/describe-game.ts `tiebreakRuleOf`). `quietOvertime` drops " after overtime"
+ * shootout section (src/site/shared/games/how-decided.ts `tiebreakRuleOf`). `quietOvertime` drops " after overtime"
  * (the view sets it when MaxPreps' overtime count cannot be right for the league).
  */
 export function scoreSentence(

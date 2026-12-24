@@ -15,7 +15,7 @@ import SectionHeader from '../../../ui/SectionHeader';
 import { FRESHMAN_LEVEL, SECOND_LEVEL } from '../../../words/level-words';
 import { FRESHMAN } from '../freshman';
 import { buildLeagueFreshmanHubView, buildLeagueFreshmanTeams, freshmanLeagues } from '../freshman-view';
-import { LevelCalendarLink, LevelHubGames, LevelTeamIndex } from '../LevelHub';
+import { LevelCalendarLink, LevelHubGames, LevelTeamIndex } from '../LevelHubParts';
 
 /**
  * /freshman — "When does our freshman team play, and how did it do?" The freshman hub (girls soccer and boys

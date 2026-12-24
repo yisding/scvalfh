@@ -88,7 +88,7 @@ describe('the club pages’ reading aids in the volleyball build', () => {
 
   it('counts a team’s matches won and lost, and names a one-site day’s site once', async () => {
     const { TeamSeasonPage } = await import('../../../../src/site/features/club-season/pages/TeamSeasonPage');
-    const { rostersWords } = await import('../../../../src/site/features/clubs/club-view');
+    const { rostersWords } = await import('../../../../src/site/shared/clubs/tie-words');
     let checked = 0;
     for (const p of view.teamParams().slice(0, 40)) {
       const v = view.buildTeamView(p.slug, p.season, p.team, rostersWords());

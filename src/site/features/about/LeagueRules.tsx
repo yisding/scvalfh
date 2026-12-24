@@ -7,7 +7,7 @@ import { shortDate } from '../../../core/dates';
 import type { LeagueConfig } from '../../../catalog/leagues/config/shape';
 import { statusLegend } from '../../../domain/standings/ladder';
 import type { TiebreakStage } from '../../../model/standings';
-import { isQuotedLeague } from './about-view';
+import { isQuotedLeague } from './views/about-leagues';
 
 /**
  * One league's rules block on /about (`#rules-<league>`, under its h3): SCVAL's by-laws quoted verbatim

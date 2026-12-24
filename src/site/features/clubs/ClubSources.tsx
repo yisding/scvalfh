@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import ExternalLink from '../../ui/ExternalLink';
-import type { ClubHostLink, ClubPageView } from './club-view';
+import type { ClubHostLink, ClubPageView } from '../../shared/clubs/club-page';
 
 /**
  * A club page's "Where this comes from" (DESIGN §33): the club's own roster pages, then the pages

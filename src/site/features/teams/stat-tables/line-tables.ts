@@ -7,8 +7,14 @@
 import type { PlayerStatLine, TeamPlayerStats } from '../../../../domain/players/player-stats-schema';
 import { perGameRate } from '../../../../domain/players/stat-rates';
 import { shownNameOf } from '../../../../store/players/rosters';
-import type { StatColumn, StatRow, StatTable } from '../../../shared/players/stat-table';
-import { oneDecimal, statText, threeDecimals } from '../../../shared/players/stat-table';
+import {
+  type StatColumn,
+  type StatRow,
+  type StatTable,
+  oneDecimal,
+  statText,
+  threeDecimals,
+} from '../../../shared/players/stat-table';
 
 /** One of a team's stat tables, with its heading and its screen-reader caption. */
 export interface NamedStatTable {

@@ -17,7 +17,7 @@ import type { TournamentBracketView, TournamentBracketsView, TournamentTie, Tour
  * Above the first bracket, a jump to each (a dozen brackets are many screens). Under the last, where the brackets
  * come from. A server component.
  */
-export interface TournamentBracketsProps {
+export interface PublishedBracketsProps {
   view: TournamentBracketsView;
   /** The wrapper's id: `bracket` on /playoffs; the archive draws two (`ccs-brackets`, `cif-brackets`). */
   id?: string;
@@ -74,7 +74,7 @@ export function tournamentRounds(bracket: TournamentBracketView): BracketRoundMo
   }));
 }
 
-export function TournamentBrackets({ view, id = 'bracket', navLabel = 'Brackets', readOn, extra, children }: TournamentBracketsProps) {
+export function PublishedBrackets({ view, id = 'bracket', navLabel = 'Brackets', readOn, extra, children }: PublishedBracketsProps) {
   const { brackets } = view;
   if (brackets.length === 0) return null;
   // One source link per event: its first bracket's page.
@@ -120,4 +120,4 @@ export function TournamentBrackets({ view, id = 'bracket', navLabel = 'Brackets'
   );
 }
 
-export default TournamentBrackets;
+export default PublishedBrackets;

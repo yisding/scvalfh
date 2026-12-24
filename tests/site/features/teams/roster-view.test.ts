@@ -18,11 +18,11 @@ import type { RosterClubGroup } from '../../../../src/site/shared/players/club-l
 import TeamRoster from '../../../../src/site/features/teams/TeamRoster';
 import {
   buildRosterView,
-  conflictLine,
-  seasonPage,
   type RosterRow,
   type RosterView,
 } from '../../../../src/site/features/teams/roster-view';
+import { conflictLine } from '../../../../src/site/features/teams/roster-conflicts';
+import { seasonPage } from '../../../../src/site/features/teams/roster-pages';
 import { profileLabel } from '../../../../src/site/shared/players/profile-links';
 import { classOf, getRosters, type MergedPlayer, type RowConflict } from '../../../../src/store/players/rosters';
 import { decodeEntities, stripTags, textOf } from '../../../support/html-text';

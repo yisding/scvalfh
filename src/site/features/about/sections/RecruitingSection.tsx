@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { buildClubsIndexView } from '../../clubs/club-view';
+import { buildClubsIndexView } from '../../clubs/clubs-index-view';
 import { buildCommitsView } from '../../commits/commit-view';
 import { buildRecruitingView } from '../../recruiting/recruiting-view';
 import SectionHeader from '../../../ui/SectionHeader';

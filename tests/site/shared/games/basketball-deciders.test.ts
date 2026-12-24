@@ -13,7 +13,9 @@ import { importWords, type Words } from '../../../support/words';
 interface Modules {
   current: typeof import('../../../../src/catalog/sports/current');
   format: Words;
-  describe: typeof import('../../../../src/site/shared/games/describe-game');
+  describe: typeof import('../../../../src/site/shared/games/describe-game') &
+    typeof import('../../../../src/site/shared/games/how-decided') &
+    typeof import('../../../../src/site/shared/games/result-sentence');
   level: typeof import('../../../../src/domain/postseason/tied-final');
   normalize: typeof import('../../../../src/ingest/sources/maxpreps-games');
   teams: typeof import('../../../../src/catalog/teams/teams');
@@ -29,7 +31,11 @@ beforeAll(async () => {
   m = {
     current: await import('../../../../src/catalog/sports/current'),
     format: await importWords(),
-    describe: await import('../../../../src/site/shared/games/describe-game'),
+    describe: {
+      ...(await import('../../../../src/site/shared/games/describe-game')),
+      ...(await import('../../../../src/site/shared/games/how-decided')),
+      ...(await import('../../../../src/site/shared/games/result-sentence')),
+    },
     level: await import('../../../../src/domain/postseason/tied-final'),
     normalize: await import('../../../../src/ingest/sources/maxpreps-games'),
     teams: await import('../../../../src/catalog/teams/teams'),

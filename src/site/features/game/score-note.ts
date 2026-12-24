@@ -17,12 +17,8 @@ import { sideOutcome } from '../../../domain/games/score';
 import { otherScores, resolveResult } from '../../../domain/results/result';
 import { shootoutRuleSectionOf } from '../../../domain/results/section-rule';
 import type { Game, GameResult } from '../../../model/game';
-import {
-  type GameDisplay,
-  overtimeDoubtOf,
-  shootoutCitationParts,
-  shootoutGroupName,
-} from '../../shared/games/describe-game';
+import { type GameDisplay } from '../../shared/games/describe-game';
+import { overtimeDoubtOf, shootoutCitationParts, shootoutGroupName } from '../../shared/games/how-decided';
 import { capitalized } from '../../words/capitalized';
 import { SCORE_UNITS } from '../../words/score-words';
 import type { GameSideModel } from './game-sides';

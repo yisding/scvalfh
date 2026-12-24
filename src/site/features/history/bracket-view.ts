@@ -19,7 +19,7 @@ import type { BracketCardView, BracketDivisionView, BracketSideView } from '../.
  * (src/site/shared/brackets/bracket-division-view.ts BracketDivisionView, drawn by src/site/shared/brackets/BracketView.tsx):
  * this archive maps into it with historyBracketView (every game final, no game page, so no `href`, and the very
  * words and markup it printed before), and the live brackets on /playoffs map into it from their own sources
- * (src/site/shared/brackets/sds-bracket-view.ts, tournament-bracket-view.ts). One bracket drawer, several sources.
+ * (src/site/shared/brackets/sds-bracket-view.ts, outside-tournament-bracket-view.ts). One bracket drawer, several sources.
  */
 
 export const sideName = (side: HistoryBracketSide): string => historySchoolName(side.slug, side.name);

@@ -28,7 +28,7 @@ import { importSeason, type Season } from '../../../support/season';
 
 type Data = Season;
 type Leagues = typeof import('../../../../src/catalog/leagues/leagues');
-type View = typeof import('../../../../src/site/features/teams/team-view');
+type View = typeof import('../../../../src/site/features/teams/team-view') & typeof import('../../../../src/site/features/teams/league-copy') & typeof import('../../../../src/site/features/teams/next-card');
 type TeamsIndexView = typeof import('../../../../src/site/features/teams/teams-index-view');
 type Headlines = typeof import('../../../../src/site/features/teams/team-headlines');
 type Line = typeof import('../../../../src/site/features/playoffs/team-postseason-line');
@@ -65,7 +65,11 @@ async function load(snapshotPath: string): Promise<Loaded> {
   const d = await importSeason();
   const pl = await import('../../../../src/site/features/playoffs/team-postseason-line');
   const l = await import('../../../../src/catalog/leagues/leagues');
-  const v = await import('../../../../src/site/features/teams/team-view');
+  const v = {
+    ...(await import('../../../../src/site/features/teams/team-view')),
+    ...(await import('../../../../src/site/features/teams/league-copy')),
+    ...(await import('../../../../src/site/features/teams/next-card')),
+  };
   const ti = await import('../../../../src/site/features/teams/teams-index-view');
   const th = await import('../../../../src/site/features/teams/team-headlines');
   const gm = { ...(await import('../../../../src/site/features/game/game-view')), ...(await import('../../../../src/site/features/game/game-sentences')) };

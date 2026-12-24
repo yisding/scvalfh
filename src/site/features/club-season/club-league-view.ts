@@ -25,7 +25,7 @@
  */
 import { dateWithYear } from '../../../core/dates';
 import { plural } from '../../../core/words';
-import type { ClubPageView } from '../clubs/club-view';
+import type { ClubPageView } from '../../shared/clubs/club-page';
 import { groupByTeam, type GroupingTie } from '../../../domain/clubs/club-team-groups';
 import { ageGroupPath, ageGroupTitle, leagueOf, teamPath, teamSeason, type LeagueAgeGroup } from '../../../domain/club-season/club-season';
 import { pacificDay, type NcvaTeam } from '../../../domain/club-season/ncva-event-schema';
@@ -190,7 +190,7 @@ function seasonTeams(entries: readonly NcvaEventEntry[], slug: string): { slug: 
 /**
  * The club's teams in the league and its players grouped by them, or null when the build shows no league (every build
  * but volleyball's) or the club has no team in any event file. `ties` are the rows the page lists (their keys are
- * src/site/features/clubs/club-view.ts `ClubPlayerRow.key`, as a team page's `TeamPlayerView.key`) with their ties' status.
+ * src/site/shared/clubs/club-page.ts `ClubPlayerRow.key`, as a team page's `TeamPlayerView.key`) with their ties' status.
  * One section a season, each team once in it however many of the season's events it is in, as it has one page.
  */
 export function clubLeagueView(slug: string, ties: readonly GroupingTie[], now: string = BUILD_INSTANT): ClubLeagueView | null {

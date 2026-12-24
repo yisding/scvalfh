@@ -1,9 +1,8 @@
 /**
- * The page data for /history/2025-26 (app/history/[season]/page.tsx), read once, at module load, from
- * src/store/history/history.ts (data/field-hockey/history-2025-26.json, data/field-hockey/history-brackets-2025-26.json) and src/catalog/leagues/leagues.ts:
- * the season, the leagues and brackets in page order, and the sentences the page's header and its metadata
- * both print. The page hands the season to its components (src/site/features/history/AvailableLeague.tsx and its
- * siblings) as a prop.
+ * The page data for /history/[season] (src/site/features/history/pages/HistoryPage.tsx), read once, at module load, from
+ * src/store/history/history.ts (data/<sport>/history-<season>.json and history-brackets-<season>.json) and
+ * src/catalog/leagues/leagues.ts: the season, the leagues and brackets in page order, and the sentences the page and its
+ * metadata print. The page hands the season to its components (AvailableLeague.tsx and its siblings) as a prop.
  *
  * Kept apart from history-view.ts, which scripts/checks/lib/public-terms.ts imports: this module reads the data the
  * moment it loads.
@@ -20,6 +19,8 @@ import {
   getUnavailableHistoryLeagues,
   historyGroupsSentence,
 } from '../../../store/history/history';
+import { leagueChips } from '../../prefs/league-chips';
+import type { LeagueSwitcherProps } from '../../prefs/LeagueSwitcher';
 import { roundRobinView } from '../../shared/brackets/round-robin-view';
 import { ccsSchoolIds } from '../../shared/brackets/published-brackets-view';
 import { TOC } from '../../../catalog/leagues/config/sections';
@@ -81,3 +82,13 @@ export const UNAVAILABLE_SUBJECT = UNAVAILABLE_LEAGUES.length
   : null;
 /** "The LA independents are this site’s grouping, so no table of them was published.", or null with no such group. */
 export const GROUPS_SENTENCE = historyGroupsSentence();
+
+/**
+ * The league row: every league of the archive, each tab an anchor to its section; the lists are region-scoped
+ * (DESIGN-socal §2.4), so a reader sees their region's leagues. A one-league archive draws no row (ScopeBar drops it).
+ */
+export function historyLeagueRow(): LeagueSwitcherProps {
+  const ids = new Set<string>(HISTORY_LEAGUES.map((l) => l.id));
+  const chips = leagueChips().filter((chip) => ids.has(chip.id));
+  return { mode: 'anchor', label: 'Leagues', leagues: chips, hrefs: Object.fromEntries(chips.map((chip) => [chip.id, `#${chip.id}`])) };
+}

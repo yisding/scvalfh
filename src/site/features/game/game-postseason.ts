@@ -11,7 +11,7 @@ import { withLocationRound } from '../../../domain/postseason/round-from-venue';
 import type { Game } from '../../../model/game';
 import type { TournamentGame } from '../../../model/postseason';
 import { getLeagueTournament } from '../../../store/season/postseason';
-import { postseasonTagOf } from '../../shared/games/describe-game';
+import { postseasonTagOf } from '../../shared/games/game-kind';
 import type { CountsAs } from './counts-as';
 
 /** A league tournament's round as a label word ('MCAL semifinal'); /playoffs' "This week" strip says it the same way. */

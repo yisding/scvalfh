@@ -1,6 +1,6 @@
 import { ALLOWS_TIES, RECORD_NOUN_WORDS, SCORE_UNITS } from '../../../words/score-words';
 import SectionHeader from '../../../ui/SectionHeader';
-import type { ShootoutSection } from '../about-view';
+import type { ShootoutSection } from '../views/shootouts';
 
 /**
  * /about#conventions: how a score is shown, with one item per section whose level games end in a

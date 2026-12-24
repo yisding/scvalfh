@@ -38,7 +38,7 @@ export type Outcome = 'W' | 'L' | 'T';
  * and any game of a sport that cannot end level (src/domain/postseason/tied-final.ts, applied once the postseason tag
  * is known). So 'SO' means "level on the scoreboard, won by the marked side"; what broke the tie is the
  * section's rule or the sport's tiebreak (soccer's penalty kicks), and the view words it
- * (src/site/shared/games/describe-game.ts tiebreakRuleOf). A regular-season CCS, NCS or Southern Section game never
+ * (src/site/shared/games/how-decided.ts tiebreakRuleOf). A regular-season CCS, NCS or Southern Section game never
  * produces it. `otPeriods` stays as recorded on an 'SO' game.
  */
 export type Decider = 'REG' | 'OT' | '2OT' | 'SO' | 'FORFEIT';

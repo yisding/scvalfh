@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { placeWords } from '../../words/place-words';
 import { plural } from '../../../core/words';
 import { FACT_ROW } from './TeamSplits';
-import type { TeamEloView } from './team-view';
+import type { TeamEloView } from './team-elo';
 
 /**
  * The team's Elo rating (DESIGN §33): a rail section, `#elo` (the /leaders board links it), of two

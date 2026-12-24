@@ -21,7 +21,7 @@
  * `sideOutcome` (src/domain/games/score.ts), the one derivation of every W, L and T, gives the marked side the win, and the
  * sentence in `provenance.resultConflict` that called the flags a contradiction is dropped: they are the
  * result. The score, the overtime count and everything else stay as recorded. No source this site reads says
- * HOW the tie was broken, so the copy says only that MaxPreps credits the win (src/site/shared/games/describe-game.ts
+ * HOW the tie was broken, so the copy says only that MaxPreps credits the win (src/site/shared/games/how-decided.ts
  * `tiebreakRuleOf`: inference 'unverified').
  *
  *  - a tournament game (MaxPreps' contestType 2 on either row): Huntington Beach 0, Hockaday 0 (Aug 21) and

@@ -1,4 +1,4 @@
-import { REGION_WORDS } from '../../clubs/club-view';
+import { REGION_WORDS } from '../../../shared/clubs/region-words';
 import { clubDisplayName, getClub } from '../../../../store/clubs/clubs';
 import { CLUB_REGION_SITE_REGION } from '../../../../domain/clubs/clubs-schema';
 import { siteClubsOfSquad } from '../../../../store/tournaments/national-club-directory';

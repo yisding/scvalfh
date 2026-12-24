@@ -16,10 +16,10 @@ import {
   shootoutNote,
   venueWords,
   wonAttr,
-} from './summary';
+} from './row-parts';
 
 /**
- * The ONE game row (DESIGN §33), in src/site/shared/games/ with its pieces in summary.tsx.
+ * The ONE game row (DESIGN §33), in src/site/shared/games/ with its pieces in row-parts.tsx.
  * `GameLogRow` is the team-perspective log line.
  *
  * One DOM, one shape, one size, in every list and every state. Three columns (`.sx-game-grid`,
@@ -30,7 +30,7 @@ import {
  *               | note (a shootout, the competition, the venue, one link)
  *
  * - The STATUS SLOT is always rendered and always first: a start time, `Final`,
- *   `Postponed` (summary.tsx `GameStatus`). "Final" is printed on every final.
+ *   `Postponed` (row-parts.tsx `GameStatus`). "Final" is printed on every final.
  * - Away first, home second, always.
  * - Nothing but a score is ever in the score column, so the scores are one vertical line down a
  *   list whatever mix of states it holds. A game with no score (upcoming, postponed, cancelled,
@@ -51,7 +51,7 @@ import {
  * `.sx-pin-note`, so the reader's team gets the star. A side it does not follow gets a ghost
  * monogram titled NON_MEMBER_NOTE (DESIGN §8) and a name that is not a link.
  *
- * SERVER-ONLY: summary.tsx reads src/catalog/teams/teams and src/store/season.
+ * SERVER-ONLY: row-parts.tsx reads src/catalog/teams/teams and src/store/season.
  */
 export type GameRowProps = GameBaseProps &
   GameViewOptions & {

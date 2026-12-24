@@ -6,7 +6,7 @@ import type { DivisionId, TeamSlug } from '../../../model/ids';
 import type { OfficialFixture } from '../../../model/game';
 import ExternalLink from '../../ui/ExternalLink';
 import { GAME_LOG_ROW_GRID } from '../../shared/games/GameLogRow';
-import { NON_MEMBER_NOTE } from '../../shared/games/summary';
+import { NON_MEMBER_NOTE } from '../../shared/games/row-parts';
 import GhostMonogram from '../../ui/GhostMonogram';
 import TeamMonogram from '../../ui/TeamMonogram';
 import { fixtureOpponent } from './team-schedule';

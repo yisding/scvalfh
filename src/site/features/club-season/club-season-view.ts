@@ -12,7 +12,7 @@
  * play the league is the league's own list, which arrives with its feed.
  */
 import { buildClubCalendarView, type ClubCalendarView } from '../club-calendar/calendar-view';
-import { REGION_WORDS } from '../clubs/club-view';
+import { REGION_WORDS } from '../../shared/clubs/region-words';
 import { NAV_LABELS } from '../../metadata/site';
 import { getSitePhase } from '../../../store/season/phase';
 import { clubDisplayName, getClubs } from '../../../store/clubs/clubs';

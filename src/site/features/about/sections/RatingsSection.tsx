@@ -7,7 +7,7 @@ import SectionHeader from '../../../ui/SectionHeader';
  * /about#ratings: how the Elo rating and the figures built on it are worked out (DESIGN §20, §33).
  * /leaders and each team page's Rating section link here; neither repeats the method.
  *
- * The sentences are the boards' own (`LeaderBoard.note` and `.method`, components/leaders/), read
+ * The sentences are the boards' own (`LeaderBoard.note` and `.method`, src/site/features/leaders/), read
  * from the view /leaders is built from, so the number a board ranks on and the words that explain
  * it cannot drift apart. One block per board that has a method, from the first region's boards: the
  * fit is one fit over every team, and the cross-region sentence is part of the Elo board's method.

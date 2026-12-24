@@ -7,7 +7,7 @@ import { isTbdSide, type BracketCardView, type BracketDivisionView, type Bracket
 /**
  * A `BracketDivisionView` (bracket-division-view.ts) drawn by the site's one bracket drawer (Bracket.tsx): round
  * columns joined by connectors from 1024px, one round at a time below that; the winner's line bold, the other grey.
- * The San Diego Section's live brackets (SdsBracket.tsx), an event's bracket (TournamentBracket.tsx) and a division
+ * The San Diego Section's live brackets (SdsBracket.tsx), an event's bracket (OutsideTournamentBracket.tsx) and a division
  * of the 2025 archive (src/site/features/history/HistoryBracket.tsx) are all drawn through it.
  *
  * A card is one of three things: decided (each line its goals, or the missing-score dash when no score was

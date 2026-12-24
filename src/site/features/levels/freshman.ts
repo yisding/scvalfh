@@ -30,7 +30,7 @@ import type { Level, LevelRow } from './level';
 export const FRESHMAN_COUNTS_NOTE =
   'A freshman game counts in no varsity or JV record, table or rating, and the site keeps no freshman tables.';
 
-/** The one note a row can carry: a level final withheld in a sport with no ties (src/domain/levels/tied-scores.ts). */
+/** The one note a row can carry: a tied final withheld in a sport with no ties (src/domain/levels/tied-scores.ts). */
 function freshmanRow(game: Game): LevelRow {
   return {
     game,
@@ -43,8 +43,8 @@ function freshmanRow(game: Game): LevelRow {
 }
 
 function freshmanNotes(game: Game, crossLevel: string | null): string[] {
-  const levelScore = getFreshmanLevelScoreNote(game);
-  return [...(crossLevel ? [crossLevel] : []), ...(levelScore ? [levelScore] : []), FRESHMAN_COUNTS_NOTE];
+  const tiedNote = getFreshmanLevelScoreNote(game);
+  return [...(crossLevel ? [crossLevel] : []), ...(tiedNote ? [tiedNote] : []), FRESHMAN_COUNTS_NOTE];
 }
 
 export const FRESHMAN: Level = {

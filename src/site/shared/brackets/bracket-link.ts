@@ -26,8 +26,8 @@
  * No label carries a seed word (SEED_CLAIM) or a CCS word on a non-CCS game (assert-copy forbidCcs): only a 'ccs'
  * game's link says CCS.
  *
- * Reads src/store/season/ once and memoizes the index for the build, like the other *-inputs modules; it imports nothing from
- * components/ui or src/site/features/game, so GameRow and the game page may call it without a cycle.
+ * Reads src/store/season/ once and memoizes the index for the build; it imports nothing from src/site/shared/games or
+ * src/site/features/game, so GameRow and the game page may call it without a cycle.
  */
 
 import { getCcsSeeds } from '../../../store/postseason/ccs-bracket';
@@ -66,7 +66,7 @@ function buildIndex(): Map<ContestId, BracketLink> {
   // tournament's games are indexed below like every league's.
   const playoffs = getPlayoffsOrNull();
   if (playoffs !== null) {
-    // The paths /playoffs draws: the CCS games no stored bracket holds (tournament-brackets-view.ts).
+    // The paths /playoffs draws: the CCS games no stored bracket holds (published-brackets-view.ts).
     for (const path of buildBrackets({ ...playoffs, games: uncoveredBracketGames(playoffs) }, getCcsSeeds())) {
       for (const round of path.rounds) {
         for (const card of round.cards) {
@@ -128,7 +128,7 @@ function buildIndex(): Map<ContestId, BracketLink> {
   return out;
 }
 
-/** The section's outside tournament a game belongs to, from its registry sides (describe-game.ts does the same). */
+/** The section's outside tournament a game belongs to, from its registry sides (game-kind.ts beside describe-game.ts does the same). */
 function outsideEvent(game: Pick<Game, 'home' | 'away'>) {
   for (const side of [game.home, game.away]) {
     const team = side.slug ? getTeamBySlug(side.slug) : undefined;
@@ -164,7 +164,7 @@ export function getBracketLink(game: Pick<Game, 'contestId' | 'postseason' | 'da
       if (!tag.leagueId) return null;
       const ps = getLeague(tag.leagueId).postseason;
       if (ps.kind !== 'unbracketed-tournament') return null;
-      // With the day's game schedule in config the event is drawn as a bracket (TournamentBracket, `#<league>-bracket`).
+      // With the day's game schedule in config the event is drawn as a bracket (OutsideTournamentBracket, `#<league>-bracket`).
       if (ps.bracket) return { href: `/playoffs#${tag.leagueId}-bracket`, label: `${ps.name} bracket` };
       return { href: `/playoffs#${tag.leagueId}-results-${game.dateKey}`, label: `${ps.name} results` };
     }

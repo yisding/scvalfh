@@ -9,7 +9,7 @@ import BracketRounds from './BracketRounds';
 /**
  * The one bracket drawer (spec §5.6): the CCS bracket (PlayoffBracket), a league's own tournament
  * (LeagueTournament), and through BracketView.tsx the San Diego Section's brackets (SdsBracket), an event's
- * (TournamentBracket) and the 2025 archive (src/site/features/history/HistoryBracket.tsx) each turn their own model
+ * (OutsideTournamentBracket) and the 2025 archive (src/site/features/history/HistoryBracket.tsx) each turn their own model
  * into `BracketRoundModel[]` and draw it here, so they all look the same.
  *
  * A round is an h3 ("Quarterfinals, Sat Nov 7") over its cells. A cell (`.sx-tie`) is a square

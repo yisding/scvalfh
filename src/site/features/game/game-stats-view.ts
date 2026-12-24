@@ -45,7 +45,7 @@ import { SHOOTOUT_NOTE } from '../../../domain/postseason/league-tournament';
 import { SPORT } from '../../../catalog/sports/current';
 import type { TeamSlug } from '../../../model/ids';
 import type { StatColumn, StatRow, StatTable } from '../../shared/players/stat-table';
-import { overtimeInDoubt } from '../../shared/games/describe-game';
+import { overtimeInDoubt } from '../../shared/games/how-decided';
 import type { GameModel } from './game-view';
 
 /** The field stats a box score can show, in column order. */

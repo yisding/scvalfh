@@ -56,7 +56,7 @@ import { dayGroups, dayRegions, gamesOfLeague } from './day-summary';
  * keeps the snapshot's day with dated words, by CSS.
  *
  * No game is marked live: the data is refreshed once or twice a day, so a game the source had in progress at the
- * last refresh is a row like any other still to play, with its start time (src/site/shared/games/summary.tsx rowState).
+ * last refresh is a row like any other still to play, with its start time (src/site/shared/games/row-parts.tsx rowState).
  *
  * Static: "today" is the snapshot's own Pacific day (`getToday()`), never `Date.now()`, and nothing
  * here reads search params. The reader's pin and league live in the browser: the scope stylesheet and
