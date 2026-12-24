@@ -59,7 +59,7 @@ export interface CanonicalFixture {
    * invented: the game reads "time TBA". `source` names the source, what it says, and what MaxPreps says.
    */
   date?: { source: string };
-  /** Cited where `home` is the school MaxPreps lists as the visitor. */
+  /** Cited where `home` is the school MaxPreps lists as the visitor, or where MaxPreps has the game at a neutral site. */
   host?: FixtureCitation;
   /**
    * Cited where the game was played at neither school though MaxPreps lists a host (a tournament game at a third

@@ -72,7 +72,8 @@ ledger every run (§4.2).
 | `sources.official` | the league fixture that is this game, played on another day or at the other school | looks for si.com's score and lists the game on the ledger's day, at its host |
 | `sources.official` with a `listing` | the league fixture the listed game is, on the league's own day or another | gives the game the fixture's stamp, so it counts as the league's own and the fixture is no longer missing |
 | `date` (a citation) | the fixture's day is not the one MaxPreps gives | publishes the fixture's day, time TBA; MaxPreps' date is kept in `provenance.dateCorrection` |
-| `host` (a citation) | the fixture's host is the school MaxPreps lists as visitor | swaps the sides; MaxPreps' host is kept in `provenance.hostCorrection` |
+| `host` (a citation) | the fixture's host is the school MaxPreps lists as visitor, or either school where MaxPreps has a neutral site | swaps the sides where the host is listed second and puts the game at its school; what MaxPreps has is kept in `provenance.hostCorrection` |
+| `neutral` (a citation) | the game was played at neither school, and MaxPreps lists one of them as host | publishes it at a neutral site, MaxPreps' sides unchanged; MaxPreps' host is kept in `provenance.hostCorrection` |
 | `result` (cited) | the goals in play, overtime and tally a better source records, or the winner alone | publishes it; MaxPreps' result is kept in `provenance.resultCorrection` (or `reportedWinner`) |
 | `listing` (cited) | the game is on no feed: the source's own account of it | puts it on the schedule (`official:<date>-<away>-at-<home>`) until a feed lists the pair that day |
 
