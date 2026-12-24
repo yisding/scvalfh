@@ -1239,7 +1239,7 @@
           "sport": "beach-volleyball",
           "division": "ncaa-d1",
           "conference": "West Coast Conference",
-          "url": "https://lmulions.com/sports/beach-volleyball"
+          "url": "https://lmulions.com/sports/womens-beach-volleyball"
         },
         {
           "sport": "soccer",
@@ -1250,8 +1250,8 @@
       ],
       "sources": [
         {
-          "url": "https://lmulions.com/sports/beach-volleyball",
-          "what": "Loyola Marymount University Athletics' beach volleyball page (HTTP 200, read 2026-11-22). Embedded Sidearm metadata reads school_division DI and school_conference West Coast; both are the school's values, and the beach team's own conference was not read from a schedule."
+          "url": "https://lmulions.com/sports/womens-beach-volleyball",
+          "what": "Loyola Marymount University Athletics' beach volleyball page, which moved here (HTTP 200, read 2026-12-24). At its old address on 2026-11-22 the embedded Sidearm metadata read school_division DI and school_conference West Coast; both are the school's values, and the beach team's own conference was not read from a schedule."
         },
         {
           "url": "https://lmulions.com/sports/womens-soccer/schedule/2026",

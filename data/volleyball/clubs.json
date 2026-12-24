@@ -1895,17 +1895,12 @@
       "city": "East Palo Alto",
       "region": "peninsula",
       "youth": true,
-      "description": "A club founded and led by Keba Phipps, a two-time Olympian, with small-group open gyms in place of conventional tryouts and training through its Keba Training Academy. Its site names no home city; the open gyms it lists are at addresses in East Palo Alto, Redwood City and Palo Alto.",
+      "description": "An East Palo Alto club founded and led by Keba Phipps, a two-time Olympian, with clinics, small-group training and open gyms, which it also uses to choose its teams in place of large tryouts.",
       "founded": null,
       "programs": [
         {
-          "name": "Small-group open gyms (12U, 13/14U, 15U/16U)",
-          "detail": "Groups of 12-16 players in place of large tryouts; 15U/16U in July, 12U-14U from September 11 to October 6 at East Palo Alto, Redwood City and Palo Alto addresses",
-          "source": "https://www.legacyonevolleyballclub.com/page/show/9128820-small-group-open-gym"
-        },
-        {
-          "name": "Keba Training Academy (semi-private and small-group training, camps and clinics)",
-          "detail": "Open to athletes regardless of club affiliation",
+          "name": "Clinics, small-group training and open gyms",
+          "detail": "Open gyms are also how the club evaluates athletes and selects its teams; dates, places and fees are on its registration site",
           "source": "https://www.legacyonevolleyballclub.com/training"
         }
       ],
@@ -1916,19 +1911,15 @@
           "what": "Home page: founded and led by Keba Phipps; training, open gyms, tryouts"
         },
         {
-          "url": "https://www.legacyonevolleyballclub.com/page/show/9128820-small-group-open-gym",
-          "what": "Small Group Open Gym page: age groups, dates and addresses"
-        },
-        {
           "url": "https://www.legacyonevolleyballclub.com/training",
-          "what": "Keba Training Academy page"
+          "what": "Training page: clinics, small-group training and open gyms"
         },
         {
           "url": "https://www.hudl.com/profile/25239491",
           "what": "Hudl profile listing '2025-2026 Legacy One - 15-1 / Legacy One Volleyball Club'; Hudl's location for that team is Sunnyvale, California"
         }
       ],
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-12-24"
     },
     {
       "slug": "north-coast-volleyball-club",
@@ -2693,14 +2684,6 @@
           "what": "Coaches 2024-25 (coach biographies, no player names)"
         },
         {
-          "url": "https://ncva.com/downloads/2025_NCVA_GPL_Points_15.pdf",
-          "what": "NCVA Girls Power League points, 15s: 'Rage Westside 15- Kimmy' (G15RAGWS1NC) and 'Rage Westside 15- Walker' (G15RAGWS2NC)"
-        },
-        {
-          "url": "https://ncva.com/downloads/2025_NCVA_GPL_Points_18.pdf",
-          "what": "NCVA Girls Power League points, 18s: 'Rage Westside 18-Michelle' (G18RAGWS1NC); club code RAGWS, separate from Ripon's RAGE (RIPOR)"
-        },
-        {
           "url": "https://www.smdailyjournal.com/sports/local/volleyball-all-the-rage-at-ndb/article_0ef55080-8696-11e9-bb70-4332334c7691.html",
           "what": "San Mateo Daily Journal, 2019: the club then in its second season, run out of Moore Pavilion at Notre Dame Belmont"
         }
@@ -2774,10 +2757,6 @@
         {
           "url": "https://www.sfjuniors.com/page/show/8170367-our-staff",
           "what": "Staff biographies"
-        },
-        {
-          "url": "https://ncva.com/downloads/2025_NCVA_GPL_Points_15.pdf",
-          "what": "NCVA Girls Power League points: SF Juniors teams (club code SFJRS) in the 13s to 17s tables, e.g. 'SF Juniors 15 Black' (G15SFJRS1NC)"
         }
       ],
       "checkedOn": "2026-11-14"
@@ -2844,10 +2823,6 @@
         {
           "url": "https://kamikazevbc.com/",
           "what": "Older club site (contact form only); same domain as the club's email address"
-        },
-        {
-          "url": "https://ncva.com/downloads/2025_NCVA_GPL_Points_14.pdf",
-          "what": "NCVA Girls Power League points: 'Kamikaze 14 Andoni' (G14KAMIK1NC); also 'Kamikaze 16 Andoni' (G16KAMIK1NC) in the 16s table"
         }
       ],
       "checkedOn": "2026-11-14"
@@ -3617,7 +3592,7 @@
       "city": "San Francisco",
       "region": "san-francisco",
       "youth": true,
-      "description": "A San Francisco club registered in the NCVA 2027 Girls Power League as COV Team FB with one 12s team; a 2023 NCVA seeding list shows the same club code under the name COV Frisco Bay. The website given in the NCVA list no longer shows a club site, so nothing more could be read from the club itself.",
+      "description": "A San Francisco club registered in the NCVA 2027 Girls Power League as COV Team FB with one 12s team. The website given in the NCVA list no longer shows a club site, so nothing more could be read from the club itself.",
       "founded": null,
       "programs": [],
       "rosterPages": [],
@@ -3625,10 +3600,6 @@
         {
           "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
           "what": "NCVA 2027 Girls Power League registration list: club name, registered city and teams"
-        },
-        {
-          "url": "https://ncva.com/downloads/2023_gplq_seeding_11.pdf",
-          "what": "NCVA 2023 Girls Power League qualifier seeding, 11s: team 'COV Frisco Bay 11-1' (G11FRISC1NC), club name 'COV Frisco Bay'"
         },
         {
           "url": "https://rankings.usclubrankings.com/vb/rankings/2022%2013%20National%20Ranking/teams/frisco-bay-vbc-13-1",
