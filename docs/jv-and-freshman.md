@@ -41,7 +41,8 @@ game has, and kept apart from varsity the same way:
   no slugs, so a JV game has no aliases: one moved to another day is at its new date's URL and the old one 404s
   unless `src/store/redirects/jv-games.ts` says where it leads. A game given the other school as its host has a redirect
   without an entry there: its old address is worked out from the correction (`rehostedSlugs` in
-  `src/domain/levels/level-hosts.ts`). The freshman level's addresses work the same way.
+  `src/domain/levels/level-hosts.ts`). So has a row against "Non JV Opponent" that repeats a named game (`copySlugs` in
+  `src/domain/levels/level-rows.ts`). The freshman level's addresses work the same way, but for such rows, which it lists.
   A JV page is under `/jv/game/`, so a JV game and the varsity game of the same pair and day never share a URL.
 - **The records under the names** are each JV team's record over its listed JV finals, after this game on a
   final and going in otherwise (the team page's JV header counts the same rows). York, in Santa Catalina's

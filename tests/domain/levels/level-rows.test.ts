@@ -10,6 +10,7 @@ import {
   LATEST_START,
   UNSET_OPPONENT_IDS,
   withholdImplausibleStarts,
+  copySlugs,
   withoutPlaceholderCopies,
   withoutUnsetGames,
 } from '../../../src/domain/levels/level-rows';
@@ -87,5 +88,19 @@ describe('withoutPlaceholderCopies', () => {
     // Two placeholder rows at one start name no opponent between them.
     const pair = [at(START, NON_JV), at(START, NON_JV)];
     expect(withoutPlaceholderCopies(pair).listed).toEqual(pair);
+  });
+});
+
+describe('copySlugs', () => {
+  const START = '2026-09-10T17:00:00';
+  const named = at(START);
+  const { dropped } = withoutPlaceholderCopies([at(START, NON_JV), named]);
+
+  it('leads the address of a second copy to the game it repeats', () => {
+    expect(copySlugs(dropped, (id) => (id === named.contestId ? 'the-game' : undefined))).toEqual({ [`2026-09-10-non-jv-team-at-${HOME}`]: 'the-game' });
+  });
+
+  it('gives none to a copy whose game has no page', () => {
+    expect(copySlugs(dropped, () => undefined)).toEqual({});
   });
 });

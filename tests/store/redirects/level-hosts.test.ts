@@ -1,6 +1,6 @@
 /**
- * src/store/redirects/jv-games.ts over the JV and freshman games given another host (src/domain/levels/level-hosts.ts)
- * and the renamed ones: every old address leads to a page and none is a page, in each sport's build. Each build is
+ * src/store/redirects/jv-games.ts over the JV and freshman games given another host (src/domain/levels/level-hosts.ts),
+ * the JV rows left out as second copies (src/domain/levels/level-rows.ts) and the renamed ones: every old address leads to a page and none is a page, in each sport's build. Each build is
  * imported with its own SCVAL_SPORT.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -21,12 +21,12 @@ describe.each(['field-hockey', 'soccer', 'basketball', 'volleyball'] as const sa
     const jv = await import('../../../src/store/levels/jv');
     const freshman = await import('../../../src/store/levels/freshman');
     const levels = [
-      { path: '/jv/game/', bySlug: jv.getJvGameBySlug, rehosted: jv.getJvRehostedSlugs(), redirects: aliases.renamedJvGameRedirects },
-      { path: '/freshman/game/', bySlug: freshman.getFreshmanGameBySlug, rehosted: freshman.getFreshmanRehostedSlugs(), redirects: aliases.renamedFreshmanGameRedirects },
+      { path: '/jv/game/', bySlug: jv.getJvGameBySlug, rehosted: jv.getJvRehostedSlugs(), copies: jv.getJvCopySlugs(), redirects: aliases.renamedJvGameRedirects },
+      { path: '/freshman/game/', bySlug: freshman.getFreshmanGameBySlug, rehosted: freshman.getFreshmanRehostedSlugs(), copies: {}, redirects: aliases.renamedFreshmanGameRedirects },
     ];
-    for (const { path, bySlug, rehosted, redirects } of levels) {
+    for (const { path, bySlug, rehosted, copies, redirects } of levels) {
       const isGame = (slug: string) => bySlug(slug) !== undefined;
-      const pages = redirects(isGame, rehosted).filter((r) => !r.source.endsWith('/opengraph-image'));
+      const pages = redirects(isGame, rehosted, copies).filter((r) => !r.source.endsWith('/opengraph-image'));
       expect(new Set(pages.map((r) => r.source)).size).toBe(pages.length);
       for (const { source, destination } of pages) {
         expect(isGame(destination.slice(path.length)), destination).toBe(true);
@@ -36,6 +36,13 @@ describe.each(['field-hockey', 'soccer', 'basketball', 'volleyball'] as const sa
       for (const [old, slug] of Object.entries(rehosted)) {
         expect(old.slice(0, 11), old).toBe(slug.slice(0, 11));
         expect(old.slice(11).split(/-at-|-vs-/)[1].replace(/-\d+$/, ''), old).toBe(slug.slice(11).split(/-at-|-vs-/)[0]);
+      }
+      // A second copy keeps its day and the school that entered it.
+      for (const [old, slug] of Object.entries(copies)) {
+        expect(old.slice(0, 11), old).toBe(slug.slice(0, 11));
+        const own = old.slice(11).split(/-at-|-vs-/).filter((side) => side !== 'non-jv-team');
+        expect(own, old).toHaveLength(1);
+        expect(slug.slice(11).split(/-at-|-vs-/), old).toContain(own[0]);
       }
     }
   });

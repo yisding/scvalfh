@@ -6,12 +6,13 @@
  *   - `withoutUnsetGames`: a row with no opponent or no date yet is not listed;
  *   - `withholdImplausibleStarts`: a start no school game has is not shown; the game keeps its day;
  *   - `withoutPlaceholderCopies`: a JV row against "Non JV Opponent" that repeats a JV game with a named opponent is not
- *     listed.
+ *     listed, and `copySlugs` sends its address to the game it repeats.
  *
  * Pure: no I/O.
  */
 
-import { NON_JV_OPPONENT_ID } from '../games/cross-level';
+import { NON_JV_OPPONENT_ID, withCrossLevelNames } from '../games/cross-level';
+import { baseGameSlug } from '../games/game-slug';
 import type { Game } from '../../model/game';
 import type { ContestId } from '../../model/ids';
 
@@ -108,4 +109,20 @@ export function withoutPlaceholderCopies(games: readonly Game[]): { listed: Game
     else listed.push(g);
   }
   return { listed, dropped };
+}
+
+/**
+ * The address each second copy would have, and that of the game it repeats, for the redirects
+ * (src/store/redirects/jv-games.ts).
+ */
+export function copySlugs(
+  dropped: ReadonlyArray<UnlistedGame & { copyOf: ContestId }>,
+  slugOf: (contestId: ContestId) => string | undefined,
+): Record<string, string> {
+  const moved: Record<string, string> = {};
+  for (const { game, copyOf } of dropped) {
+    const slug = slugOf(copyOf);
+    if (slug !== undefined) moved[baseGameSlug(withCrossLevelNames([game])[0])] = slug;
+  }
+  return moved;
 }

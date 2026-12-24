@@ -8,7 +8,8 @@
  *
  * A game listed at the wrong school has its two sides the other way round in its old address. Those are not written
  * here: they are worked out from the entries that give the games their host (src/domain/levels/level-hosts.ts
- * `rehostedSlugs`).
+ * `rehostedSlugs`). Nor are those of the rows against "Non JV Opponent" that repeat a named game
+ * (src/domain/levels/level-rows.ts `copySlugs`).
  *
  * Volleyball, 2026-12-13: the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents joined the
  * registry, so a side that was an outside school (MaxPreps' "KIPP San Jose Collegiate", "Washington" of San Francisco,
@@ -23,6 +24,10 @@
  * Field hockey and soccer, 2026-12-24: a game MaxPreps files as a school's JV's that its freshman team played names that
  * side "Non-JV team" (src/domain/levels/jv-corrections.ts), and Fremont at Andrew Hill is the pair's only JV game of its
  * day, its second copy left out.
+ *
+ * Field hockey, soccer and basketball, 2026-12-24: a row that is another's second copy, or was left over when a game
+ * moved, is not listed (jv-corrections.ts), and its address leads to the game. Christopher at Pioneer of Feb 5 is neither
+ * and leads to the pair's game at Pioneer.
  *
  * Volleyball, 2026-12-24: four addresses of rows that are no longer listed, on that sitemap too. Lynbrook at Saratoga of
  * Sep 23 is the match the two played on Aug 31. The other three are left over from a schedule since redrawn
@@ -40,11 +45,17 @@ export const RENAMED_JV_GAMES: Readonly<Record<string, string>> = bySport<Readon
     '2026-09-29-saint-francis-at-monta-vista': '2026-09-29-non-jv-team-at-monta-vista',
     '2026-10-07-lynbrook-at-saint-francis': '2026-10-07-lynbrook-at-non-jv-team',
     '2026-10-13-saint-francis-at-palo-alto': '2026-10-13-non-jv-team-at-palo-alto',
+    '2026-09-25-great-oak-at-edison': '2026-09-24-edison-at-great-oak',
+    '2026-10-09-stevenson-at-hollister': '2026-10-07-stevenson-at-hollister',
   },
   soccer: {
     '2026-11-30-woodside-at-aragon': '2026-11-30-non-jv-team-at-aragon',
     '2026-12-01-fremont-at-andrew-hill-2': '2026-12-01-fremont-at-andrew-hill',
     '2026-12-12-aragon-at-woodside': '2026-12-12-aragon-at-non-jv-team',
+    '2026-12-08-mitty-at-non-jv-team': '2026-12-08-mitty-at-saint-francis',
+    '2026-12-12-sacred-heart-prep-at-aptos': '2026-12-12-sacred-heart-cathedral-at-aptos',
+    '2026-12-19-fremont-at-harbor-2': '2026-12-19-fremont-at-harbor',
+    '2027-01-30-evergreen-valley-at-live-oak': '2027-02-01-evergreen-valley-at-live-oak',
     '2026-12-01-york-at-gonzales': '2026-12-01-santa-catalina-at-gonzales',
     '2026-12-04-seaside-at-york': '2026-12-04-seaside-at-santa-catalina',
     '2026-12-07-york-at-greenfield': '2026-12-07-santa-catalina-at-greenfield',
@@ -55,8 +66,17 @@ export const RENAMED_JV_GAMES: Readonly<Record<string, string>> = bySport<Readon
     '2027-02-12-soledad-at-york': '2027-02-12-soledad-at-santa-catalina',
   },
   basketball: {
-    // Moved to its league date (src/domain/levels/jv-corrections.ts dateMoves).
     '2027-02-03-north-salinas-at-soledad': '2027-02-02-north-salinas-at-soledad',
+    '2026-12-10-live-oak-at-westmont': '2026-12-10-westmont-vs-live-oak',
+    '2026-12-17-gonzales-at-soledad': '2026-12-18-soledad-at-gonzales',
+    '2027-01-13-st-francis-watsonville-at-monte-vista-christian': '2027-01-12-st-francis-watsonville-at-monte-vista-christian',
+    '2027-02-04-monte-vista-christian-at-st-francis-watsonville': '2027-02-03-monte-vista-christian-at-st-francis-watsonville',
+    '2027-02-05-christopher-at-pioneer': '2027-01-13-christopher-at-pioneer',
+    '2027-02-05-saint-francis-at-mitty': '2027-02-02-saint-francis-at-mitty',
+    '2027-02-05-serra-at-bellarmine-2': '2027-02-05-serra-at-bellarmine',
+    '2027-02-10-north-salinas-at-monta-vista': '2027-02-10-north-salinas-at-monte-vista-christian',
+    '2027-02-11-st-francis-watsonville-at-alisal': '2027-02-10-st-francis-watsonville-at-alisal',
+    '2027-02-16-sacred-heart-prep-at-menlo': '2027-02-12-sacred-heart-prep-at-menlo',
   },
   volleyball: {
     '2026-08-27-basis-independent-silicon-valley-at-notre-dame-san-jose': '2026-08-27-basis-silicon-valley-at-notre-dame-san-jose',
@@ -140,9 +160,9 @@ function levelRedirects(gamePath: string, moves: readonly Moves[], isGame: (slug
     ]);
 }
 
-/** The JV's redirects; `rehosted` is src/store/levels/jv.ts `getJvRehostedSlugs`. */
-export function renamedJvGameRedirects(isJvGame: (slug: string) => boolean, rehosted: Moves = {}): GameRedirect[] {
-  return levelRedirects('/jv/game', [RENAMED_JV_GAMES, rehosted], isJvGame);
+/** The JV's redirects; `rehosted` and `copies` are src/store/levels/jv.ts `getJvRehostedSlugs` and `getJvCopySlugs`. */
+export function renamedJvGameRedirects(isJvGame: (slug: string) => boolean, rehosted: Moves = {}, copies: Moves = {}): GameRedirect[] {
+  return levelRedirects('/jv/game', [RENAMED_JV_GAMES, rehosted, copies], isJvGame);
 }
 
 /** The freshman level's redirects; `rehosted` is src/store/levels/freshman.ts `getFreshmanRehostedSlugs`. */

@@ -29,7 +29,7 @@ import { jvCopiedScoreNote, restoreCommonScores, withholdCopiedScores, type JvCo
 import { levelGames } from '../../domain/levels/level-games';
 import { rehostedSlugs } from '../../domain/levels/level-hosts';
 import { jvLineNamer } from '../../domain/levels/jv-box-names';
-import { withholdImplausibleStarts, withoutPlaceholderCopies, withoutUnsetGames, type UnlistedGame } from '../../domain/levels/level-rows';
+import { copySlugs, withholdImplausibleStarts, withoutPlaceholderCopies, withoutUnsetGames, type UnlistedGame } from '../../domain/levels/level-rows';
 import { withholdLevelScores, type LevelScore } from '../../domain/levels/tied-scores';
 import { withWorkingLinks } from '../../domain/links/broken-links';
 import { mergeJv, type JvMergeResult } from '../../domain/levels/jv-merge';
@@ -220,6 +220,11 @@ export function getJvPartScoreNote(game: Game): string | null {
 /** The address each game listed at the wrong school had → the one it has now (src/store/redirects/jv-games.ts). */
 export function getJvRehostedSlugs(): Readonly<Record<string, string>> {
   return rehostedSlugs(games, JV.slugOf, JV_CORRECTIONS.hostFixes ?? {});
+}
+
+/** The address of each second copy that is not listed, and that of the game it repeats (src/domain/levels/level-rows.ts). */
+export function getJvCopySlugs(): Readonly<Record<string, string>> {
+  return copySlugs(copies.dropped, JV.slugOf);
 }
 
 // ---------------------------------------------------------------- the games, as the pages ask for them
