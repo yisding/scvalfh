@@ -10,7 +10,8 @@
       "CCS: the CIF Central Coast Section 2026 Girls' Soccer Championships (tournament ba4fb1a4-13d8-4669-9d3e-dfe36c6c2341), Divisions I-V; the tournament's list page names no other division (no Open Division).",
       "CIF State: the 2026 CIF State Girls Soccer Championships (tournament c84f3b42-1d74-4412-bd27-3d0a3fe51738), the three divisions a team of ours played in: I, II and IV.",
       "A level game MaxPreps marks a winner of was decided on penalty kicks; the page gives the level score and the winner, not the tally.",
-      "CIF State, added 2026-11-29: Division III, Division V, the divisions no team of ours played in, found from the championship's division list (MaxPreps' /tournament/select.aspx?ssid=<sport season>&tournamentid=<tournament>) and read the same way; every division's NorCal regional is drawn."
+      "CIF State, added 2026-11-29: Division III, Division V, the divisions no team of ours played in, found from the championship's division list (MaxPreps' /tournament/select.aspx?ssid=<sport season>&tournamentid=<tournament>) and read the same way; every division's NorCal regional is drawn.",
+      "Archbishop Mitty v Los Altos (CCS Division I quarterfinal, Feb 21) is 4-3 on the page, which is its shootout: the game was 0-0 through overtime (The Talon, Los Altos High School, https://lahstalon.org/girls-soccer-caps-successful-season-with-ccs-d1-championships-run/, read 2026-12-24), and 0-0 is stored."
     ],
     "brackets": [
       {
@@ -35,14 +36,14 @@
                 "teamId": "0279f2de-d5ce-484d-b210-2286ded42058",
                 "name": "Los Altos",
                 "seed": 6,
-                "score": 3,
+                "score": 0,
                 "from": null
               },
               {
                 "teamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969",
                 "name": "Archbishop Mitty",
                 "seed": 3,
-                "score": 4,
+                "score": 0,
                 "from": null
               }
             ]

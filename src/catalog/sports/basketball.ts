@@ -36,8 +36,8 @@ export const BASKETBALL = {
   ccs: { code: null, calendar: 'Basketball' },
   /**
    * The scale and the cap are fitted on one season, unseeded; the start's weight and carryover are not fitted.
-   * Fitted 2026-12-03: 2025-26 (the 1,403 finals between these 133 teams in data/basketball/prior-season.json)
-   * replayed day by day, each day predicted from the games before it only, unseeded, the 1,240 games after the
+   * Fitted 2026-12-03: 2025-26 (the 1,403 finals between the 133 teams the registry then held, of the finals now
+   * in data/basketball/prior-season.json) replayed day by day, each day predicted from the games before it only, unseeded, the 1,240 games after the
    * first 10%. The first rule of thumb (25 Elo points per point, a cap of 20) was checked on 2026-11-10 against
    * the 114 finals of the 15 SCVAL teams, when the registry held no others.
    * - Cap. With 133 teams a blowout between leagues of different strength says something: the Brier score at

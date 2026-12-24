@@ -276,6 +276,11 @@
   them (no MaxPreps score for any past BVAL or PCAL JV league game on 2026-10-05), si.com only partly
   fills that, and nothing says authoritatively which schools field a JV team. A day page exists only
   for a date with a varsity game, so a JV-only date is on the team pages alone.
+- A JV score equal to its varsity game's is judged by how common the score is
+  ([JV and freshman games](jv-and-freshman.md)), so a copied 1-0 or 2-0 with no second source is shown. MaxPreps' period
+  scores could tell more games apart, but the JV file does not store them: read by hand on 2026-12-24, two girls soccer
+  JV games whose score is si.com's (North Monterey County at Everett Alvarez, Dec 7; Del Mar at Milpitas, Dec 18) have
+  halves on MaxPreps' JV row that are not the varsity game's, so MaxPreps' score may be the right one there.
 - Rosters and player stats cover all 102 teams (§1.1j, §1.1k): the 43 teams of the four earlier leagues
   were read live on 2026-10-03 and the six EAL teams on 2026-10-04 (every page parsed, no team failed;
   Corning has no roster and no stats at MaxPreps), and all 99 again on 2026-10-05 Pacific (`fetchedAt`

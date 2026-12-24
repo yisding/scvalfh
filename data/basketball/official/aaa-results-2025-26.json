@@ -1,0 +1,28 @@
+{
+  "season": "2025-26",
+  "sport": "Boys Basketball",
+  "league": "aaa",
+  "publisher": "cifsf.org",
+  "retrievedOn": "2026-12-24",
+  "url": "https://www.cifsf.org/schedules-and-scores/",
+  "transcription": "Read 2026-12-24 from the rows behind cifsf.org's Schedules and Scores page (POST https://www.cifsf.org/wp-json/sports/v1/schedules-and-scores, year=2025, level_id=1, sport_id=3) and matched to MaxPreps' 2025-26 schedules by date and pair.",
+  "notes": [
+    "results: the games between two teams of this build that cifsf.org has a score for and MaxPreps does not. scripts/season/fetch-prior-season.ts adds them to data/basketball/prior-season.json, under the id cifsf-<row id>. Both fit the teams' official league records (aaa-2025-26.json): June Jordan's second win, and SF International's 0-14.",
+    "The page lists the visitor first: its second team is MaxPreps' host in 124 of the 127 games both have with a host.",
+    "Of the 133 games both have a score for, 121 agree. The other 12 have the same winner, 10 of them within 4 points a side; MaxPreps' score is used.",
+    "leftOut: scored on cifsf.org, missing from MaxPreps' counted finals on that date, and not used, each with why. The rating leaves out forfeits, and cifsf.org does not mark them.",
+    "\"The Academy\" is the team Ruth Asawa SOTA fields from 2026-27 (aaa-2025-26.json, notes)."
+  ],
+  "results": [
+    {"id": "3585633", "date": "2026-01-07", "away": "june-jordan", "awayScore": 46, "home": "ruth-asawa-sota", "homeScore": 44},
+    {"id": "3585709", "date": "2026-02-04", "away": "city-arts-leadership", "awayScore": 73, "home": "sf-international", "homeScore": 32}
+  ],
+  "leftOut": [
+    {"id": "3643404", "date": "2025-12-02", "away": "oconnell", "awayScore": 0, "home": "oceana", "homeScore": 0, "why": "0-0 final, so no score was entered; MaxPreps has no such game"},
+    {"id": "3585602", "date": "2025-12-09", "away": "marshall-sf", "awayScore": 2, "home": "june-jordan", "homeScore": 0, "why": "a forfeit on MaxPreps (2-0)"},
+    {"id": "3585481", "date": "2026-01-06", "away": "balboa-sf", "awayScore": 27, "home": "lincoln-sf", "homeScore": 68, "why": "on MaxPreps on Jan 5, with the same score"},
+    {"id": "3585667", "date": "2026-01-20", "away": "sf-international", "awayScore": 0, "home": "oconnell", "homeScore": 0, "why": "a forfeit on MaxPreps (0-0)"},
+    {"id": "3417009", "date": "2026-01-29", "away": "lincoln-sf", "awayScore": 57, "home": "kipp-sf", "homeScore": 49, "why": "a second row of the Jan 28 game, which MaxPreps has 57-49"},
+    {"id": "3585707", "date": "2026-02-04", "away": "marshall-sf", "awayScore": 64, "home": "oconnell", "homeScore": 59, "why": "on MaxPreps on Feb 5, with the same score"}
+  ]
+}

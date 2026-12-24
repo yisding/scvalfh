@@ -167,14 +167,26 @@ lazily, one request per game, never in the scheduled run).
   duplicate. Fountain Valley's and El Capitan's games at the same event exist only as such Oct 17 rows,
   so they are kept under that date. No newspaper or tournament page reported any of these scores, and
   si.com repeats MaxPreps.
-- **Results MaxPreps lacks** (soccer, read 2026-12-24): `data/soccer/official/aaa-results-2025-26.json` holds 16 AAA
-  girls soccer games of 2025-26 from cifsf.org, which `scripts/season/lib/prior-season-official.ts` adds under
-  `cifsf-<row id>`. The page (`https://www.cifsf.org/schedules-and-scores/`) draws its rows from `POST
-  /wp-json/sports/v1/schedules-and-scores` with `year=2025&level_id=1&sport_id=25`, which answers with HTML table rows
-  and ignores `page`. It lists the visitor first and does not mark forfeits: two of its 3-0 finals are forfeits on
-  MaxPreps. The two sources agree on every other score but blowouts of five goals or more, which the rating's cap
-  makes equal, and the City Championship (Feb 28), 0-0 there and on si.com. MaxPreps has it 5-3, with the 5 and 3 also
-  in `b7`, the column that holds the shootout tally of its other level finals.
+- **Results MaxPreps lacks** (soccer and basketball, read 2026-12-24): `data/soccer/official/aaa-results-2025-26.json`
+  holds 16 AAA girls soccer games of 2025-26 from cifsf.org and `data/basketball/official/aaa-results-2025-26.json` 2
+  boys basketball games, which `scripts/season/lib/prior-season-official.ts` adds under `cifsf-<row id>`, unless MaxPreps
+  has the game by then, as a final or as a forfeit. The page (`https://www.cifsf.org/schedules-and-scores/`) draws its rows from `POST
+  /wp-json/sports/v1/schedules-and-scores` with `year=2025&level_id=1` and `sport_id=25` (girls soccer) or `sport_id=3` (boys basketball), which answers with HTML table rows
+  and ignores `page`. It lists the visitor first and does not mark forfeits: two of its 3-0 soccer finals are forfeits on
+  MaxPreps. In soccer the two sources agree on every other score but blowouts of five goals or more, which the rating's cap
+  makes equal, and the City Championship (Feb 28), 0-0 there and on si.com and 5-3 on MaxPreps (its shootout, below). In
+  basketball they agree on 121 of 133, with the same winner in the other 12.
+- **Shootouts stored as wins** (`PRIOR_SHOOTOUTS` in `src/ingest/sources/maxpreps/prior-season.ts`, read 2026-12-24).
+  MaxPreps keeps a shootout's tally in `b7` of each side, a field the feed carries and the schema does not name, beside a
+  level score marked W and L. Some coaches enter the tally as the score instead, and San Diego's procedure adds one goal
+  to the winner's. All 1,171 girls soccer and 953 field hockey finals in the 2025-26 feeds were read for a tally beside
+  a score that is not level. Nine are listed, each with its evidence, and set to the score they were played to: in
+  soccer Archbishop Mitty 4-3 Los Altos (CCS quarterfinal, Feb 21) and the AAA City Championship; in field hockey the
+  MCAL final, Valley Christian–Los Altos (CCS semifinal) and five regular-season games. One is left as MaxPreps has it,
+  because its tally may be an overtime goal: Mission Hills 1-0 Sage Creek, Oct 3, 2025. `pnpm fetch-prior-season` prints
+  such a game when it is not on the list. No 2026-27 soccer final had a tally by 2026-12-24. The 2026 field hockey games
+  are in the fixture ledger; five one-goal finals there have a tally of a single goal and nothing else that says shootout,
+  and stand as MaxPreps has them.
 - Cost: one `team-context/v1` read (about 0.55 MB) and 102 schedule reads (about 150 KB each; 99 before the independents joined, 43 when
   measured), through the primary client's budget, once a season. The 2024-25 season (`c388901e-…`, 354
   games) was read the same way to test the starting point and is not kept.
@@ -439,7 +451,9 @@ redirects.
     Gatos 3-0 Saint Francis at Los Altos HS; Valley Christian 1-0 Willow Glen at Gilroy HS) match the
     CCS Field Hockey History PDF (`/ccs_sports/sport_history/CCS_Field_Hockey_History.pdf`, CloudFront
     indirection as §1.4), which gives the sites. Willow Glen v Stevenson (D2 semifinal) is 1-1 with a
-    "(W)" for Willow Glen; the shootout, 2-1, is the box score the bracket links.
+    "(W)" for Willow Glen; the shootout, 2-1, is the box score the bracket links. The other D2 semifinal, Valley Christian
+    2-1 Los Altos on the bracket, was 0-0 after two overtimes and won in a shootout, 4-2, by Los Altos' school paper
+    (read 2026-12-24).
   - **San Diego Section** — the Section's "2025 Championship Brackets" Google Sheet (the same sheet the
     City, North County and Metro cards link): Open Division (8), Division I (12, seeds 1-4 with byes)
     and Division II (12, an 11th-seed play-in, Helix Charter 2-1 Granite Hills). Read through the xlsx

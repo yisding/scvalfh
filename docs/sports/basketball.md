@@ -39,7 +39,7 @@ What is basketball's own (each from a document read 2026-11-10, cited in
   at-large count are `null`: the CCS Basketball Bylaws were not read (cifccs.org answers scripts with 405).
 - **JV**: see [JV games from the league's own schedule](../jv-and-freshman.md#jv-games-from-the-leagues-own-schedule).
 - **Ratings**: 30 Elo points per point of margin, margins capped at 40, fitted on 2025-26 (a day-by-day replay
-  of its 1,403 finals between the 133 teams, 2026-12-03: Brier 0.1448 against 0.1531 at the earlier 25 and 20).
+  of its 1,403 finals between the 133 teams of 2026-12-03, before the AAA and its independents joined: Brier 0.1448 against 0.1531 at the earlier 25 and 20).
   How much of last season a team carries over is not fitted yet (it needs about 200 of this season's finals),
   so the Elo board still says to read a rating to the nearest 50 (`provisionalNote`). The Elo-adjusted scoring
   boards are not built (`Sport.ratings.adjustedScoring: null`: that model is a Poisson fit of goals).

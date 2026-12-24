@@ -125,7 +125,7 @@ export const JV: Level = {
       return { label, detail, sentence: detail };
     },
     notes: jvNotes,
-    // The varsity game's score (jv-copied-scores.ts), or a level final in a sport with no ties (tied-scores.ts).
+    // A rare score that is the varsity game's (jv-copied-scores.ts), or a level final in a sport with no ties (tied-scores.ts).
     scoreWithheld: (game) => (getJvCopiedScores().has(game.contestId) || getJvLevelScores().has(game.contestId)) && game.status !== 'final',
   },
 };

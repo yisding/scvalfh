@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T06:21:38.005Z",
+  "fetchedAt": "2026-12-24T15:13:49.404Z",
   "fixtures": [
     {
       "claims": {
@@ -591,72 +591,6 @@
       "published": [
         {
           "contestId": "c94cbe12-05ad-490b-abde-17907d98153d"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Saratoga",
-              "name": "Prospect",
-              "result": null,
-              "score": null,
-              "slug": "prospect",
-              "teamId": "24d74484-a18f-450e-9f4a-ccbd5299bf1f"
-            },
-            "contestId": "7640f42e-d185-481b-ab1f-5dc54c9d2f16",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-11-18",
-            "dateLocal": "2026-11-18T19:15:00",
-            "dateUtc": "2026-11-19T03:15:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "San Jose",
-              "name": "Silver Creek",
-              "result": null,
-              "score": null,
-              "slug": "silver-creek",
-              "teamId": "30d65e43-1478-45b5-90de-fd69689344f8"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-11-29T19:34:26",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "score-pending",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/prospect-saratoga-vs-silver-creek-san-jose/11-18-2026/?c=7640f42e-d185-481b-ab1f-5dc54c9d2f16",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": "Silver Creek High School"
-            }
-          },
-          "ref": "7640f42e-d185-481b-ab1f-5dc54c9d2f16"
-        }
-      },
-      "id": "2026-11-18-prospect-at-silver-creek",
-      "published": [
-        {
-          "contestId": "7640f42e-d185-481b-ab1f-5dc54c9d2f16"
         }
       ]
     },
@@ -9092,8 +9026,8 @@
             },
             "contestId": "36c35b0d-0b22-4df5-90e2-9dab829bceb5",
             "contestTypes": {
-              "away": 1,
-              "home": 1
+              "away": 2,
+              "home": 2
             },
             "countsFor": null,
             "dateKey": "2026-12-02",
@@ -9118,7 +9052,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T07:27:20",
+              "maxprepsModifiedOn": "2026-12-24T08:18:32",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -9880,6 +9814,72 @@
       "published": [
         {
           "contestId": "9332b881-03c5-41f2-a1e0-3412a43a45e9"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Cupertino",
+              "name": "Cupertino",
+              "result": "L",
+              "score": 41,
+              "slug": "cupertino",
+              "teamId": "97ffffbe-54ba-4c25-86bb-41332627f64e"
+            },
+            "contestId": "3844888d-1068-4a78-b93b-edadaf050af5",
+            "contestTypes": {
+              "away": 2,
+              "home": 2
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-03",
+            "dateLocal": "2026-12-03T19:00:00",
+            "dateUtc": "2026-12-04T03:00:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "Saratoga",
+              "name": "Prospect",
+              "result": "W",
+              "score": 56,
+              "slug": "prospect",
+              "teamId": "24d74484-a18f-450e-9f4a-ccbd5299bf1f"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-24T08:04:31",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/cupertino-vs-prospect-saratoga/12-3-2026/?c=3844888d-1068-4a78-b93b-edadaf050af5",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "3844888d-1068-4a78-b93b-edadaf050af5"
+        }
+      },
+      "id": "2026-12-03-cupertino-at-prospect",
+      "published": [
+        {
+          "contestId": "3844888d-1068-4a78-b93b-edadaf050af5"
         }
       ]
     },
@@ -23288,8 +23288,8 @@
             "away": {
               "city": "Saratoga",
               "name": "Prospect",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 59,
               "slug": "prospect",
               "teamId": "24d74484-a18f-450e-9f4a-ccbd5299bf1f"
             },
@@ -23302,13 +23302,13 @@
             "dateKey": "2026-12-09",
             "dateLocal": "2026-12-09T18:30:00",
             "dateUtc": "2026-12-10T02:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "Mt. Pleasant",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 32,
               "slug": "mt-pleasant",
               "teamId": "1c9b4d85-17ea-4aa4-8665-0fb4da2d465d"
             },
@@ -23321,13 +23321,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T17:05:11",
+              "maxprepsModifiedOn": "2026-12-24T08:06:14",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/mt-pleasant-san-jose-vs-prospect-saratoga/12-9-2026/?c=5fd4cd53-85bf-480e-ac11-3bb6349bfa4c",
@@ -27634,6 +27634,72 @@
       "published": [
         {
           "contestId": "f53fff6d-b2a2-476a-9a7a-c02ddbaa6b14"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Jose",
+              "name": "Independence",
+              "result": "L",
+              "score": 46,
+              "slug": "independence",
+              "teamId": "177cef60-d6fd-4dd6-ace9-59ff72a4e0e6"
+            },
+            "contestId": "a8900b5f-c252-49a2-9be3-a9babecc899e",
+            "contestTypes": {
+              "away": 2,
+              "home": 2
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-11",
+            "dateLocal": "2026-12-11T19:00:00",
+            "dateUtc": "2026-12-12T03:00:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "Saratoga",
+              "name": "Prospect",
+              "result": "W",
+              "score": 47,
+              "slug": "prospect",
+              "teamId": "24d74484-a18f-450e-9f4a-ccbd5299bf1f"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-24T08:07:23",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/independence-san-jose-vs-prospect-saratoga/12-11-2026/?c=a8900b5f-c252-49a2-9be3-a9babecc899e",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "a8900b5f-c252-49a2-9be3-a9babecc899e"
+        }
+      },
+      "id": "2026-12-11-independence-at-prospect",
+      "published": [
+        {
+          "contestId": "a8900b5f-c252-49a2-9be3-a9babecc899e"
         }
       ]
     },
@@ -37121,7 +37187,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-24T06:21:38.005Z",
+          "builtAt": "2026-12-24T15:13:49.404Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -38387,8 +38453,8 @@
             "away": {
               "city": "Saratoga",
               "name": "Prospect",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 77,
               "slug": "prospect",
               "teamId": "24d74484-a18f-450e-9f4a-ccbd5299bf1f"
             },
@@ -38401,13 +38467,13 @@
             "dateKey": "2026-12-17",
             "dateLocal": "2026-12-17T18:00:00",
             "dateUtc": "2026-12-18T02:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "BASIS Independent Silicon Valley",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 53,
               "slug": "basis-silicon-valley",
               "teamId": "6934218c-981b-42db-97e7-887e6ea8457d"
             },
@@ -38420,13 +38486,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-16T11:08:15",
+              "maxprepsModifiedOn": "2026-12-24T08:08:17",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/basis-independent-silicon-valley-san-jose-vs-prospect-saratoga/12-17-2026/?c=da1a5024-860a-46ef-9e91-469cc0947107",
@@ -46042,7 +46108,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T15:39:11",
+              "maxprepsModifiedOn": "2026-12-24T07:00:07",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -46207,8 +46273,8 @@
             "away": {
               "city": "Belmont",
               "name": "Carlmont",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 45,
               "slug": "carlmont",
               "teamId": "74939af2-b0e3-417e-8e46-2222fbb6d0eb"
             },
@@ -46221,13 +46287,13 @@
             "dateKey": "2026-12-23",
             "dateLocal": "2026-12-23T19:30:00",
             "dateUtc": "2026-12-24T03:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Livermore",
               "name": "Granada",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 75,
               "slug": null,
               "teamId": "524ef116-7796-47e5-ba6a-edfcf6a92ab1"
             },
@@ -46240,13 +46306,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-24T16:42:49",
+              "maxprepsModifiedOn": "2026-12-24T06:30:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7088725?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/carlmont-belmont-vs-granada-livermore/12-23-2026/?c=c18e1913-2b30-48ec-a389-12e40385e873",
@@ -46504,7 +46570,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T04:30:04",
+              "maxprepsModifiedOn": "2026-12-24T13:18:56",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -46814,8 +46880,8 @@
             "away": {
               "city": "Santa Cruz",
               "name": "Santa Cruz",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 49,
               "slug": "santa-cruz",
               "teamId": "1773c871-ed53-4aae-8f45-9fa13cb9836a"
             },
@@ -46828,13 +46894,13 @@
             "dateKey": "2026-12-23",
             "dateLocal": "2026-12-23T17:30:00",
             "dateUtc": "2026-12-24T01:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Half Moon Bay",
               "name": "Half Moon Bay",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 57,
               "slug": "half-moon-bay",
               "teamId": "700a8b1d-c836-44f0-9b24-c255c186d926"
             },
@@ -46847,13 +46913,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-15T23:21:42",
+              "maxprepsModifiedOn": "2026-12-24T08:55:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/half-moon-bay-vs-santa-cruz/12-23-2026/?c=a0bdfc5e-371e-414c-95ca-1042faf00eb1",
@@ -46979,7 +47045,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T04:04:17",
+              "maxprepsModifiedOn": "2026-12-24T08:29:52",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -47002,6 +47068,72 @@
       "published": [
         {
           "contestId": "59ec3d98-ee44-4c71-ab49-3f4b61661553"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Jose",
+              "name": "Del Mar",
+              "result": null,
+              "score": null,
+              "slug": "del-mar",
+              "teamId": "8c56113f-9229-43a2-a56e-4f8443494857"
+            },
+            "contestId": "22ee751d-e568-4f78-84b5-05c2e9340a7d",
+            "contestTypes": {
+              "away": 2,
+              "home": 2
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-24",
+            "dateLocal": "2026-12-24T18:00:00",
+            "dateUtc": "2026-12-25T02:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Saratoga",
+              "name": "Prospect",
+              "result": null,
+              "score": null,
+              "slug": "prospect",
+              "teamId": "24d74484-a18f-450e-9f4a-ccbd5299bf1f"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-24T08:18:43",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/del-mar-san-jose-vs-prospect-saratoga/12-24-2026/?c=22ee751d-e568-4f78-84b5-05c2e9340a7d",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/prospect-high-school-saratoga-ca/gam650510bc5c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "22ee751d-e568-4f78-84b5-05c2e9340a7d"
+        }
+      },
+      "id": "2026-12-24-del-mar-at-prospect",
+      "published": [
+        {
+          "contestId": "22ee751d-e568-4f78-84b5-05c2e9340a7d"
         }
       ]
     },
@@ -56235,6 +56367,72 @@
       "published": [
         {
           "contestId": "2927db3a-4c64-4d70-98a9-95b7b6609878"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Saratoga",
+              "name": "Prospect",
+              "result": null,
+              "score": null,
+              "slug": "prospect",
+              "teamId": "24d74484-a18f-450e-9f4a-ccbd5299bf1f"
+            },
+            "contestId": "a98ac5de-c30c-4adb-b6d8-9a7a247b7dc0",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-06",
+            "dateLocal": "2027-01-06T19:00:00",
+            "dateUtc": "2027-01-07T03:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Jose",
+              "name": "San Jose",
+              "result": null,
+              "score": null,
+              "slug": "san-jose",
+              "teamId": "aede8bb3-d592-4aaf-949a-dd3f8fbe3b62"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-24T00:18:13",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/prospect-saratoga-vs-san-jose/1-6-2027/?c=a98ac5de-c30c-4adb-b6d8-9a7a247b7dc0",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "a98ac5de-c30c-4adb-b6d8-9a7a247b7dc0"
+        }
+      },
+      "id": "2027-01-06-prospect-at-san-jose",
+      "published": [
+        {
+          "contestId": "a98ac5de-c30c-4adb-b6d8-9a7a247b7dc0"
         }
       ]
     },
@@ -66448,7 +66646,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T18:31:10",
+              "maxprepsModifiedOn": "2026-12-24T14:29:23",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -75447,8 +75645,8 @@
             },
             "contestId": "cc0f431f-1ffe-4c7e-8a74-fb91b9a4879b",
             "contestTypes": {
-              "away": 0,
-              "home": 0
+              "away": 1,
+              "home": 1
             },
             "countsFor": null,
             "dateKey": "2027-01-18",
@@ -75466,14 +75664,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": true,
+            "isLeague": false,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "almaden-valley",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-17T22:08:27",
+              "maxprepsModifiedOn": "2026-12-24T08:34:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -75486,7 +75684,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Gilroy High School"
             }
           },
           "ref": "cc0f431f-1ffe-4c7e-8a74-fb91b9a4879b"
@@ -75522,6 +75720,7 @@
               "source": "bval-docx"
             }
           },
+          "leagueFlagNote": "the official BVAL schedule has this as a league game on 2027-01-18; MaxPreps flags it non-league",
           "ref": "almaden-valley:2027-01-18:overfelt@gilroy"
         }
       },
@@ -114094,7 +114293,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T19:59:27",
+              "maxprepsModifiedOn": "2026-12-24T08:32:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -114780,7 +114979,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T03:28:36",
+              "maxprepsModifiedOn": "2026-12-24T13:08:56",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -115572,7 +115771,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T03:30:07",
+              "maxprepsModifiedOn": "2026-12-24T08:34:12",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -118113,7 +118312,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": "https://gofan.co/event/7105947?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7105961?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/half-moon-bay-vs-hillsdale-fighting-knights-san-mateo/2-12-2027/?c=f9806118-254f-4231-af48-5da8adaa05c7",
               "nfhsStream": null
             },

@@ -1,11 +1,11 @@
 /**
- * Last season's results a league published and MaxPreps lacks or has wrong, for scripts/season/fetch-prior-season.ts:
- * `data/<sport>/official/<league>-results-<season>.json`, transcribed by hand from the league's own site. One so far,
- * the AAA's girls soccer (2025-26): its schools report few of their late games to MaxPreps.
+ * Last season's results a league published and MaxPreps lacks, for scripts/season/fetch-prior-season.ts:
+ * `data/<sport>/official/<league>-results-<season>.json`, transcribed by hand from the league's own site. Two so far,
+ * the AAA's girls soccer and boys basketball (2025-26).
  *
- * `results` are added to the MaxPreps games under the id `<publisher>-<row id>` ("cifsf-3531958"); MaxPreps' own row
- * wins where it has one by now. `shootouts` are games MaxPreps scores by the shootout, set to the level score they had
- * (src/domain/ratings/ratings.ts counts a shootout as level). `leftOut` is the record of what was read and not used, and why.
+ * `results` are added to the MaxPreps games under the id `<publisher>-<row id>` ("cifsf-3531958"). MaxPreps' own row
+ * wins where it has one by now, and so does a forfeit it records: the rating leaves forfeits out, and a league's page
+ * may print one as a score. `leftOut` is the record of what was read and not used, and why.
  */
 
 import { readFileSync, readdirSync } from 'node:fs';
@@ -15,6 +15,7 @@ import { z } from 'zod';
 
 import type { PriorGame } from '../../../src/domain/history/prior-season-schema';
 import { dateKey } from '../../../src/core/schema-primitives';
+import type { PriorForfeit } from '../../../src/ingest/sources/maxpreps/prior-season';
 import type { Team } from '../../../src/model/team';
 
 const ResultSchema = z.strictObject({
@@ -37,18 +38,6 @@ export const OfficialPriorResultsSchema = z.strictObject({
   transcription: z.string().min(1),
   notes: z.array(z.string().min(1)),
   results: z.array(ResultSchema),
-  shootouts: z.array(
-    z.strictObject({
-      /** MaxPreps' contest id. */
-      contestId: z.string().min(1),
-      date: dateKey,
-      home: z.string().min(1),
-      away: z.string().min(1),
-      /** Each side's goals before the shootout. */
-      score: z.number().int().min(0),
-      site: z.enum(['home', 'neutral']),
-    }),
-  ),
   leftOut: z.array(ResultSchema.extend({ why: z.string().min(1) })),
 });
 
@@ -68,15 +57,16 @@ export const officialContestId = (file: OfficialPriorResults, id: string): strin
 const pairKey = (date: string, a: string, b: string) => [date, ...[a, b].sort()].join(' ');
 
 /**
- * `games` (MaxPreps') with `file`'s results added and its shootouts levelled, in the file's order (date, then contest
- * id). `alreadyThere` names the results MaxPreps has by now, which are not added. Throws on a school that is not one of
- * `teams` and on a shootout whose contest is not among the games.
+ * `games` (MaxPreps') with `file`'s results added, in the file's order (date, then contest id). `alreadyThere` names the
+ * results MaxPreps has by now and `forfeited` those it has as a forfeit (`forfeits`); neither is added. Throws on a
+ * school that is not one of `teams`.
  */
 export function withOfficialResults(
   games: readonly PriorGame[],
   file: OfficialPriorResults,
   teams: readonly Pick<Team, 'id' | 'slug'>[],
-): { games: PriorGame[]; added: number; alreadyThere: string[] } {
+  forfeits: readonly PriorForfeit[] = [],
+): { games: PriorGame[]; added: number; alreadyThere: string[]; forfeited: string[] } {
   const idOf = new Map<string, string>(teams.map((t) => [t.slug, t.id]));
   const teamId = (slug: string) => {
     const id = idOf.get(slug);
@@ -84,19 +74,18 @@ export function withOfficialResults(
     return id;
   };
   const out = new Map(games.map((g) => [g.contestId, g]));
-  for (const s of file.shootouts) {
-    const g = out.get(s.contestId);
-    if (!g || g.date !== s.date || g.homeSlug !== s.home || g.awaySlug !== s.away) {
-      throw new Error(`${file.league} results ${file.season}: no ${s.date} ${s.away} at ${s.home} with contest id ${s.contestId}`);
-    }
-    out.set(s.contestId, { ...g, homeScore: s.score, awayScore: s.score, site: s.site });
-  }
   const played = new Set(games.map((g) => pairKey(g.date, g.homeSlug, g.awaySlug)));
+  const forfeit = new Set(forfeits.map((g) => pairKey(g.date, g.homeSlug, g.awaySlug)));
   const alreadyThere: string[] = [];
+  const forfeited: string[] = [];
   let added = 0;
   for (const r of file.results) {
     if (played.has(pairKey(r.date, r.home, r.away))) {
       alreadyThere.push(`${r.date} ${r.away} at ${r.home}`);
+      continue;
+    }
+    if (forfeit.has(pairKey(r.date, r.home, r.away))) {
+      forfeited.push(`${r.date} ${r.away} at ${r.home}`);
       continue;
     }
     const contestId = officialContestId(file, r.id);
@@ -117,5 +106,6 @@ export function withOfficialResults(
     games: [...out.values()].sort((x, y) => x.date.localeCompare(y.date) || x.contestId.localeCompare(y.contestId)),
     added,
     alreadyThere,
+    forfeited,
   };
 }
