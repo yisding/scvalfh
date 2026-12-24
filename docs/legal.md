@@ -1,0 +1,54 @@
+# Sources, terms and attribution
+
+What each source allows as far as these documents record it, and what we do. This page is drawn from the
+other documents, not from a fresh reading of anyone's terms, and it is not legal advice.
+
+The sites are unofficial. They are not affiliated with any league, section, club, association, MaxPreps, High School on
+SI or any other source named here.
+
+## What we do
+
+- **Derived records, not copies.** The sites store normalized scores and tables they compute themselves, not pages.
+- **Attribution on every page**, in the footer, and a link from a game, a table and a team to the page it came from.
+- **Few requests.** A refresh runs once or twice a day in season, at most three requests at a time to MaxPreps and at
+  least half a second apart. An event's refresh on a game day first asks only whether anything changed, where the
+  source can say so. A visitor's page view never causes a request to a source.
+- **A refusal is respected where the source names us.** AES (Advanced Event Systems) disallows this crawler by name in
+  its `robots.txt`, and is linked, never read. GoFan disallows everything, and is linked, never read.
+- **Players.** They are minors, so pages show less than the files hold: no quote or evidence kept about a person, and no
+  player who is only on a club's own roster, except on the club team pages DESIGN §43 and §45 decided. The VAL's middle
+  school site names no player (DESIGN §17.2, §21.2).
+- **Corrections and removals.** The About page says where to write. A request to take something down is honored at once.
+
+## 6. Legal / robots posture and attribution
+
+`robots.txt`, as read:
+
+| Source | What it says | Used for |
+|---|---|---|
+| `production.api.maxpreps.com` | allows everything | games, tables, statistics |
+| `www.maxpreps.com` | disallows `/team/`, `/school/` and `/scores/`, among others, from the root. The pages we read (`/ca/<city>/<school>/<sport>/…`) are not under them. No crawl delay | rosters, tournament pages |
+| cifsshome.org | disallows nothing (read 2026-10-07) | the score cross-check |
+| valleyal.org (TeamSideline) | allows every path | the VAL's schedule and scores |
+| tm2sign.com | disallows its app pages, not `/api/public/`, which is what we read | the NCVA's events and rosters |
+| circuitstats.com | allows all crawlers | basketball club rosters |
+| the-passport.com | has none; its pages say `noindex` | basketball club rosters |
+| sportsrecruits.com | disallows `/cms` and `/krumo` only | club player lists |
+| AES | names this crawler under `Disallow: /` | not read |
+| gofan.co | `Disallow: /` | not read |
+| scval.com, cifccs.org, si.com, the VNN calendars, pcalathletics.org, mcalsports.org, cifns.org, fieldhockeyumpires.org, Google Drive | not verified | schedules, scores, calendars |
+
+**A robots policy is not a licence.** MaxPreps (CBS Interactive / Paramount) and SBLive / si.com both restrict
+republishing. The position taken is the list under "What we do". The bundled official fixtures are our own transcription
+of public schedules (dates, pairings and times), not copies of the documents.
+
+**The Southern California rules and dates** come from the CIF Southern Section (the Blue Book 2026-27 field hockey
+excerpt and its sports calendar), the CIF San Diego Section (the Green Book 2026-27, the 2026-27 League Alignment, the
+2026 Divisions sheet and its power rankings) and the San Diego Field Hockey Officials Association (the 2026 overtime
+procedures and the playoff dates). Each is named where the site uses it.
+
+**The attribution text** is code: the footer is `src/site/shell/Attribution.tsx`, and the long form (every source and
+rules link, the scope note and the full "not affiliated" line) is on the About page, from
+`src/site/features/about/site-prose.tsx`. `tests/site/shell/attribution.test.ts` pins its wording. The EAL has its own
+clause because it has no league document: its rules come from the Northern Section. The Southern California leagues
+publish no rules we could find, so each is named under its section's rules.

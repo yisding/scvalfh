@@ -1,5 +1,5 @@
 /**
- * Builds a season's national club rating (DESIGN §52): reads the rated events' games (src/ingest/club-rating/events.ts)
+ * Builds a season's national club rating (DESIGN §52): reads the rated events' games (src/domain/club-rating/rated-events.ts)
  * and the national club registry (data/field-hockey/national-clubs.json, DESIGN §56), and writes
  * data/field-hockey/club-rating/<season>.json, every club of each age group with its rank range (DESIGN §73).
  *

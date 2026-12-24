@@ -199,7 +199,7 @@ describe('missing official results and postponed rows', () => {
 describe('GP, LEFT and MAX', () => {
   it('render from the standing context on the desktop table, GP on the phone row', async () => {
     const html = await renderLeague('mcal');
-    expect(html, 'components/standings/standings-table/DesktopStandingsTable.tsx head').toMatch(/>GP<\/th>/);
+    expect(html, 'the desktop table has its GP column').toMatch(/>GP<\/th>/);
     // DESIGN §33: the one StandingsTable has no LEFT or MAX column; GP still prints played/scheduled.
     expect(html).not.toMatch(/>Left<\/th>/);
     expect(html).not.toMatch(/>Max<\/th>/);
@@ -360,7 +360,7 @@ describe('status chips, rank rule and level reason (UI pass, from config)', () =
     expect(scval, 'src/site/features/standings/StandingsNotes.tsx swap').toContain('MaxPreps lists them the other way round');
     expect(scval).toContain('SCVAL ranks by points (Art. VI §2), and so do we.');
     // DESIGN §33: qualification is in the table (the labelled line); the status band is not drawn.
-    expect(scval, 'components/standings/PlayoffStatusBand.tsx is not rendered').not.toContain('Automatic qualifier');
+    expect(scval, 'no playoff status band').not.toContain('Automatic qualifier');
     expect(scvalHtml, 'src/site/features/standings/standings-table cut line').toMatch(/<tr class="sx-cutline"[^>]*><td colSpan="\d+"><span>Automatic-berth line<\/span>/);
     // One table per division (no phone/desktop twin), each a section headed by its h2.
     expect(scvalHtml.match(/<table/g)).toHaveLength(2);

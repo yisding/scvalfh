@@ -15,7 +15,7 @@ import { getClub } from '../../../../src/store/clubs/clubs';
 import type { ExpectedFamilies } from './expected-families';
 import { sample } from './name-lists';
 
-/** The club check every team address passes (src/site/features/club-season/league-view.ts `clubHasRecord`): a record in the clubs file. */
+/** The club check every team address passes (src/site/features/club-season/league/entries.ts `clubHasRecord`): a record in the clubs file. */
 const clubHasRecord = (slug: string): boolean => getClub(slug) !== undefined;
 
 /**

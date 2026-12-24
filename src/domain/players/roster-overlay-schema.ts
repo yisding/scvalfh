@@ -10,7 +10,7 @@
  *   - TeamFactsFileSchema: per team, what a person found of its roster elsewhere: `otherRosters`, `schoolRoster`,
  *     `listOfRecord`, `listedFills`.
  *
- * It is an overlay, never a replacement (src/ingest/player-registry/team-rosters-build.ts applies it):
+ * It is an overlay, never a replacement (src/ingest/player-registry/team-rosters/ applies it):
  *   1. a value is filled only where MaxPreps has null for that field
  *   2. where a source disagrees with MaxPreps, MaxPreps stays and the disagreement is recorded, unless a person marked
  *      the other page as the right one (`preferred`, `rosterBehind`)
@@ -132,7 +132,7 @@ const GRADE_TEXT = /^(9|1[0-2])$/;
  * place of the list's own value and prints the list's as the note (a number the coach changed and MaxPreps still shows
  * the old one of, a position MaxPreps has wrong). `note` says why, in a sentence. It holds only while the list still
  * shows `kept`: once a refresh changes the list's value the statement is an ordinary disagreement again, and
- * `pnpm roster-drift` says so (src/ingest/player-registry/team-rosters-build.ts). A grade a season behind is
+ * `pnpm roster-drift` says so (src/ingest/player-registry/team-rosters/). A grade a season behind is
  * `rosterBehind`, never `preferred`: it has its own wording and class-year rule.
  */
 export const RosterConflictSchema = z
@@ -181,7 +181,7 @@ export const EnrichedPlayerSchema = z
     fullName: z.string().min(1),
     /** As the source spells it, when that differs (a nickname, say). */
     sourceName: z.string().min(1).nullable(),
-    /** The name of a row MaxPreps names nobody on ("Player #11"); only on such a row (src/ingest/player-registry/team-rosters-build.ts checks). */
+    /** The name of a row MaxPreps names nobody on ("Player #11"); only on such a row (src/ingest/player-registry/team-rosters/ checks). */
     name: EnrichedNameSchema.nullable().optional(),
     /** Only where a school source says which squad a row belongs to (Los Gatos). */
     level: z.enum(['varsity', 'jv']).nullable(),
@@ -274,7 +274,7 @@ export type RosterEnrichment = z.infer<typeof RosterEnrichmentSchema>;
  *   listed       a source publishes the team's whole current varsity list with full names, transcribed as written in
  *                `players`, in the source's order, with whatever of number, grade, position, height and
  *                captaincy it gives. This is the school's own list of the squad
- *                (src/ingest/player-registry/team-rosters-build.ts): the list of record while MaxPreps lists nobody, or where
+ *                (src/ingest/player-registry/team-rosters/): the list of record while MaxPreps lists nobody, or where
  *                a person says so (`listOfRecord`); otherwise it fills what MaxPreps leaves blank and its
  *                disagreements are kept. The build reads it as a school list, the same shape and rules as a
  *                school's JV list in jv-rosters-school-sites.json (src/ingest/player-registry/school-lists.ts)
@@ -386,7 +386,7 @@ export type SchoolRoster = z.infer<typeof SchoolRosterSchema>;
 
 /**
  * A person's choice of the list that says who is on a team's squad, where the rule
- * (src/ingest/player-registry/team-rosters-build.ts: MaxPreps for varsity where it lists anyone; the fuller list for JV) picks the
+ * (src/ingest/player-registry/team-rosters/: MaxPreps for varsity where it lists anyone; the fuller list for JV) picks the
  * worse one: MaxPreps still carries last season's team, a coach entered half of it, the school's page is the one
  * kept up. Per level, with the reason and the day it was decided in `basis`. The other list still fills blanks and
  * its disagreements are still shown. A choice of a list that names nobody is not honoured (`pnpm build-players`

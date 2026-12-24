@@ -2,8 +2,8 @@
 /**
  * Capture USA Field Hockey's National Indoor Tournament Qualifier result sheets (PDFs, src/ingest/tournament-captures/nitq-sheets.ts) into
  * data/field-hockey/ranking-results/<id>.json, as inputs to the national club rating (DESIGN §53, DATA-SOURCES §1.16g).
- * The sites are listed in src/ingest/tournament-captures/nitq-editions.ts (NITQ_SHEET_SITES), with the one Regional Club Championship posted
- * the same way (HISTORY_SHEET_EDITIONS, src/ingest/tournament-captures/rating-history-editions.ts, DESIGN §71); qualifiers run on TourneyMachine are
+ * The sites are listed in src/domain/club-rating/nitq-editions.ts (NITQ_SHEET_SITES), with the one Regional Club Championship posted
+ * the same way (HISTORY_SHEET_EDITIONS, src/domain/club-rating/history-editions.ts, DESIGN §71); qualifiers run on TourneyMachine are
  * captured by `pnpm fetch-past-results --set ranking` instead.
  *
  *   pnpm fetch-nitq-sheets                          every site in the list

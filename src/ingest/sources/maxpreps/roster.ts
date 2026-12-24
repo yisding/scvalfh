@@ -24,7 +24,7 @@ import { checkAgainstTable, jerseyOf } from './roster-table';
 
 export type GradeClass = (typeof GRADE_CLASSES)[number];
 
-/** `classYear` ↔ `formattedClassYear`, as rendered (from src/domain/players/rosters-schema.ts GRADE_CLASSES). A 2026-27 senior is grade 12. */
+/** `classYear` ↔ `formattedClassYear`, as rendered (from src/domain/players/class-years.ts GRADE_CLASSES). A 2026-27 senior is grade 12. */
 export const GRADE_LABELS: Readonly<Record<number, GradeClass>> = Object.fromEntries(
   GRADE_CLASSES.map((label, i) => [i + 9, label]),
 );

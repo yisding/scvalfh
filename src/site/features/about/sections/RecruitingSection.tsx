@@ -32,7 +32,7 @@ interface RecruitingWords {
    * A sentence on a scouting site's page that counts as a profile once the player claims it (soccer's PrepSoccer
    * pages; basketball's Prep Hoops pages; field hockey's rosters show a
    * PrepSoccer page for a player who also plays soccer), or null. Soccer's also
-   * says when a TopDrawerSoccer or SoccerWire page counts (src/domain/players/rosters-schema.ts PROFILE_PLATFORMS).
+   * says when a TopDrawerSoccer or SoccerWire page counts (src/domain/players/player-profile.ts PROFILE_PLATFORMS).
    */
   claimedPage: string | null;
 }

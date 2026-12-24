@@ -159,7 +159,7 @@ describe('data/players.json', () => {
 
     // A MaxPreps career page that is no career of its person any more is roster drift, not a failure here: the row
     // leaves the link out and `pnpm roster-drift` reports it (src/domain/players/row-profiles.ts pagesForRow,
-    // tests/store/players/roster-pages.test.ts). Held as a failure, one player leaving a MaxPreps roster kept every basketball
+    // tests/domain/players/row-profiles.test.ts). Held as a failure, one player leaving a MaxPreps roster kept every basketball
     // roster of the 2026-12-03 refresh from being committed (issue #275).
 
     it('the volleyball club people\'s index is what pnpm build-players writes, and every club-people record is a club person\'s', () => {

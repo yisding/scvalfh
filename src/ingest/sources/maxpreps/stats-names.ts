@@ -10,7 +10,7 @@
  * What it cannot give: the full roster (a player with no line entered is not on the sheet), a position, a height, or
  * the full name as the roster spelled it. The name is rebuilt from the career link's words and the sheet's last name
  * (`nameFromCareerUrl`), which loses an apostrophe or an inner capital; the registry prefers any other source's
- * spelling (src/ingest/player-registry/registry-build.ts). Loud on drift: a table with no Name column, a row that does
+ * spelling (src/ingest/player-registry/build/). Loud on drift: a table with no Name column, a row that does
  * not line up with its columns, or one career under two classes or two short names throws.
  */
 

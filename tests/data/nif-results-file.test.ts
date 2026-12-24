@@ -1,6 +1,6 @@
 /**
  * USA Field Hockey's National Indoor Festivals kept as inputs to the national club rating
- * (data/field-hockey/ranking-results/nif-*.json, src/ingest/tournament-captures/nif-editions.ts, DESIGN §55, DATA-SOURCES §1.16k): every
+ * (data/field-hockey/ranking-results/nif-*.json, src/domain/club-rating/nif-editions.ts, DESIGN §55, DATA-SOURCES §1.16k): every
  * festival listed is captured whole, after it ended, and the rating reads its girls' U-14 (where TourneyMachine names it
  * girls), U-16 and U-19 divisions as festivals, and any other U-14 as one co-ed teams play in (§70).
  */

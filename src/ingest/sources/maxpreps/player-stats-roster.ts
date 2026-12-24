@@ -6,7 +6,7 @@ import { isPlaceholderName } from '../../../domain/names/placeholder-name';
 import type { PlayerStatsPage } from './player-stats';
 import type { StatsSheetPlayer } from './player-stats-records';
 
-/** The roster fields the join reads (a subset of src/domain/players/rosters-schema.ts' RosterPlayer). */
+/** The roster fields the join reads (a subset of src/domain/players/roster-capture-schema.ts' RosterPlayer). */
 export interface RosterJoinPlayer {
   careerId: string | null;
   athleteId: string | null;

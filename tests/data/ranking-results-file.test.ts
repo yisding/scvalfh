@@ -205,7 +205,7 @@ describe('the capture list', () => {
   });
 });
 
-describe('the 2024-25 events (src/ingest/tournament-captures/rating-history-editions.ts)', () => {
+describe('the 2024-25 events (src/domain/club-rating/history-editions.ts)', () => {
   const history = HISTORY_TM_EDITIONS.map((c) => all.find((e) => e.id === c.id)!);
 
   it('are each its TourneyMachine tournament, in the 2024-25 season, read after it ended', () => {

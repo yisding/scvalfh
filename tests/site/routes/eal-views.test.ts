@@ -151,7 +151,7 @@ describe('/standings/eal', () => {
     expect(v.legendNotes[0], 'src/site/features/standings/division/division-view.ts legend').toBe(`${ps.citations.qualification}.`);
     const text = textOf(standingsHtml);
     // DESIGN §33: the status band is not drawn; the page links the league's /playoffs card once, as "Playoffs".
-    expect(text, 'components/standings/PlayoffStatusBand.tsx is not rendered').not.toContain('as things stand');
+    expect(text, 'no playoff status band').not.toContain('as things stand');
     expect(standingsHtml).toContain(`<a class="sx-action" href="/playoffs#${LEAGUE}">Playoffs</a>`);
     expect(standingsHtml, 'no ladder line: no cut-line row').not.toContain('sx-cutline');
     expect(text, 'app/standings/[league]/page.tsx legend').not.toMatch(/2px rule|heavier line/);

@@ -278,7 +278,7 @@ describe('postseason lines per kind (src/site/features/playoffs/team-postseason-
   it('TeamPlayoffLine renders the line and no CCS bracket link for MCAL', async () => {
     const { TeamPlayoffLine } = await import('../../../../src/site/features/teams/TeamPlayoffLine');
     const mcal = renderToStaticMarkup(createElement(TeamPlayoffLine, { view: view.buildTeamPageView('tamalpais')! }));
-    // The arrow is drawn, not spoken (components/ui/Arrow.tsx): the link's name is the words alone.
+    // The arrow is drawn, not spoken: the link's name is the words alone.
     expect(mcal, 'src/site/features/teams/TeamPlayoffLine.tsx MCAL').toMatch(/>MCAL tournament\s*<\/a>/);
     expect(mcal, 'src/site/features/teams/TeamPlayoffLine.tsx MCAL').not.toContain('CCS');
     const scval = renderToStaticMarkup(createElement(TeamPlayoffLine, { view: view.buildTeamPageView('st-ignatius')! }));

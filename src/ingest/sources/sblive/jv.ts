@@ -1,5 +1,5 @@
 /**
- * si.com JV team pages → the scored JV finals data/field-hockey/jv.json keeps (src/domain/levels/jv-schema.ts
+ * si.com JV team pages → the scored JV finals data/field-hockey/jv.json keeps (src/domain/levels/level-file-schema.ts
  * JvSbliveRow).
  *
  * The page is the same `teams/Games` payload as a varsity team's (src/ingest/sources/sblive/games.ts

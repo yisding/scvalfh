@@ -439,7 +439,7 @@ describe('the clubs routes, rendered', () => {
     for (const { slug, view } of views) {
       if (view.groups.length === 0) continue;
       const players = sectionOf(await renderClub(slug), 'players');
-      // The aria-hidden cells that finish a short last row (components/ui/GridRowFiller.tsx) are not rows.
+      // The aria-hidden cells that finish a short last row are not rows.
       const items = [...players.matchAll(/<li\b(?![^>]*aria-hidden)[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
       const rows = view.groups.flatMap((g) => g.rows);
       expect(items, slug).toHaveLength(rows.length);

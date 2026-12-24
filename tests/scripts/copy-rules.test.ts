@@ -318,7 +318,7 @@ describe('withoutLink: the one link a page may say a word in', () => {
   const words = 'CCS playoffs (SCVAL, BVAL, PCAL) →';
 
   it('drops a link whose text reads the words, whatever the arrow\'s markup', () => {
-    // As React renders `{words} <Arrow />` (components/ui/Arrow.tsx): a text separator, then the aria-hidden glyph.
+    // As React renders `{words} <Arrow />`: a text separator, then the aria-hidden glyph.
     const arrow = '<a class="sx-action" href="/playoffs">CCS playoffs (SCVAL, BVAL, PCAL)<!-- --> <span aria-hidden="true">→</span></a>';
     expect(withoutLink(`<p>x</p>${arrow}<p>y</p>`, words)).toBe('<p>x</p><p>y</p>');
     expect(withoutLink('<a href="/playoffs">CCS playoffs (SCVAL, BVAL, PCAL) →</a>', words)).toBe('');

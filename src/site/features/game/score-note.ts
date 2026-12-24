@@ -4,7 +4,7 @@
  * the rules rule out), each its sentences or none.
  *
  * The rule a note cites is the section's (SectionConfig.shootout, keyed on the section as
- * src/ingest/sources/maxpreps-games.ts keys decider 'SO'): the Northern Section's Guidelines for the EAL (a 10-minute
+ * src/ingest/sources/maxpreps/games.ts keys decider 'SO'): the Northern Section's Guidelines for the EAL (a 10-minute
  * sudden-victory period, then 1 v 1s) and the San Diego Field Hockey Officials Association's procedures for the San Diego
  * Section (a 10-minute 7 v 7 sudden-victory period, then 1 v 1 shootouts), whose rule covers a game between two of its
  * conferences too. Goals come from the view's glyphs, never from the score fields.
@@ -118,7 +118,7 @@ function shootoutRuleNotes({ game, isFinal, goals, winner, evidence, established
   // the Section's power rankings have recorded as 2-0 a game MaxPreps has as 0-0 marked W/L, so this note says what
   // MaxPreps lists and why the win counts, then what the other sources record (`disagreement`). "Outside a tournament":
   // the SDFHOA procedures do not cover invitational tournaments (coversTournaments false), and
-  // src/ingest/sources/maxpreps-games.ts reads no 'SO' from a tournament row.
+  // src/ingest/sources/maxpreps/games.ts reads no 'SO' from a tournament row.
   const scope = shootout.coversTournaments ? '' : ' outside a tournament';
   return [
     `MaxPreps lists ${goals} with no tally and marks ${winner} the winner; a level ${group} varsity game${scope} goes to a sudden-victory period and then ${shootout.words} (${source}), so this site counts it as ${winner}\u2019s win.${

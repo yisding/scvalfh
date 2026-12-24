@@ -1,6 +1,6 @@
 /**
  * USA Field Hockey's National Indoor Tournament Qualifiers kept as inputs to the national club rating
- * (data/field-hockey/ranking-results/nitq-*.json, src/ingest/tournament-captures/nitq-editions.ts, DESIGN §53, DATA-SOURCES §1.16g):
+ * (data/field-hockey/ranking-results/nitq-*.json, src/domain/club-rating/nitq-editions.ts, DESIGN §53, DATA-SOURCES §1.16g):
  * every qualifier listed is captured whole, after it ended, with its U-16 and U-19 divisions alone, and the rating
  * reads every one.
  */
