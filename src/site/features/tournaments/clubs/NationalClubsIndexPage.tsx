@@ -4,7 +4,9 @@ import { notFound } from 'next/navigation';
 
 import { HAS_NATIONAL_CLUBS } from '../../../../catalog/sports/features';
 import { plural } from '../../../../core/words';
+import { clubDisplayName } from '../../../../domain/clubs/clubs-schema';
 import { NATIONAL_CLUBS_PATH } from '../../../../domain/club-rating/national-club-teams';
+import { getClubs } from '../../../../store/clubs/clubs';
 import { getNationalClubPages, siteClubsOfNational } from '../../../../store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../../store/tournaments/national-clubs';
 import PageHeader from '../../../layout/PageHeader';
@@ -13,7 +15,7 @@ import SectionHeader from '../../../ui/SectionHeader';
 import TournamentTabs from '../TournamentTabs';
 import { siteClubInfo } from '../event/site-clubs';
 import FindClub from './FindClub';
-import { buildNationalIndex } from './national-index-view';
+import { buildNationalIndex, type SiteClubPlace } from './national-index-view';
 
 /**
  * /national-clubs (DESIGN §59, §74.3): every club with a team at the tournaments this site has pages for, from California
@@ -25,11 +27,8 @@ import { buildNationalIndex } from './national-index-view';
  */
 const TITLE = 'National clubs';
 
-/** The region /clubs gives a club, by its registry slug. */
-const siteRegionOf = (slug: string) => {
-  const site = siteClubsOfNational().get(slug);
-  return site === undefined ? null : (siteClubInfo(site)?.regionLabel ?? null);
-};
+const siteClubs = (): SiteClubPlace[] =>
+  getClubs().map((c) => ({ slug: c.slug, name: clubDisplayName(c), town: c.city, region: siteClubInfo(c.slug)!.regionLabel }));
 
 export function nationalIndexMetadata(): Metadata {
   if (!HAS_NATIONAL_CLUBS) return { title: 'Page not found' };
@@ -45,13 +44,13 @@ export function nationalIndexMetadata(): Metadata {
 
 export function NationalClubsIndexPage() {
   if (!HAS_NATIONAL_CLUBS) notFound();
-  const view = buildNationalIndex(getNationalClubPages(), getNationalClubs().clubs, siteRegionOf);
+  const view = buildNationalIndex(getNationalClubPages(), getNationalClubs().clubs, { clubs: siteClubs(), of: siteClubsOfNational() });
   return (
     <div className="pb-section-lg">
       <PageHeader title={TITLE} meta={<span>{plural(view.clubs, 'club')} at the tournaments</span>}>
         <TournamentTabs current="clubs" />
       </PageHeader>
-      <FindClub />
+      <FindClub elsewhere={view.elsewhere} />
       <nav aria-label="States" data-club-browse="">
         <ul className="sx-linkrow">
           {view.groups.map((g) => (

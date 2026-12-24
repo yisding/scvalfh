@@ -1,7 +1,7 @@
 import SectionHeader from '../../../../ui/SectionHeader';
 import ExternalLink from '../../../../ui/ExternalLink';
 import Bracket from '../../../../shared/brackets/Bracket';
-import { playsForTitle } from '../../../../../domain/tournaments/archive-editions';
+import { playsForTitle, sharesFirst } from '../../../../../domain/tournaments/archive-editions';
 import { dateWithYear } from '../../../../../core/dates';
 import { plural } from '../../../../../core/words';
 import PastPoolTable from '../PastPoolTable';
@@ -9,17 +9,18 @@ import ResultLines, { ResultSentence } from '../ResultLines';
 import TeamFinishes from '../TeamFinishes';
 import TeamName from '../TeamName';
 import TeamRun from '../TeamRun';
-import type { DivisionView } from '../division-view';
-import { divisionWords } from '../division-words';
-import { underWay } from '../edition-view';
+import type { DivisionView, GameGroupView } from '../division-view';
+import { divisionWords, noteWords } from '../division-words';
+import { underWay } from '../under-way';
 
 /**
  * What an archived division's page says, in the order a reader asks it (DESIGN §74.2): who won and how, the bracket,
- * where every team finished with its games, the games for the lower places, the pools, each table over its own games,
- * then the published rosters. An edition of one division prints it on the edition's own page.
+ * where every team finished with its games, the games for the lower places, the pools, each table over its own games, the
+ * games between pools, then the published rosters. An edition of one division prints it on the edition's own page.
  *
- * Heading outline: h2 How <champion> won → h2 Bracket (→ h3 per round) → h2 Final places, or Teams → h2 After the pools
- * (→ h3 per group) → h2 Pools (→ h3 per pool) → h2 Games (→ h3 per day) → h2 Rosters (→ h3 per team).
+ * Heading outline: h2 How <champion> won, or Winner where no game is known → h2 Bracket (→ h3 per round) → h2 After the
+ * pools (→ h3 per group) → h2 Final places, or Teams → h2 Pools (→ h3 per pool) → h2 Games between pools → h2 Games (→ h3
+ * per day) → h2 Rosters (→ h3 per team).
  */
 export function DivisionBody({ view }: { view: DivisionView }) {
   const { edition: e, division: d, outcome, bracket, placing, teams, after } = view;
@@ -28,7 +29,7 @@ export function DivisionBody({ view }: { view: DivisionView }) {
     <>
       {outcome ? (
         <section aria-labelledby="won" id={champion?.anchor} className="sx-section scroll-mt-24">
-          <SectionHeader id="won" kicker={champion ? `How ${champion.team.name} won` : 'The final'} meta={champion?.record} />
+          <SectionHeader id="won" kicker={!champion ? 'The final' : champion.run.length > 0 ? `How ${champion.team.name} won` : 'Winner'} meta={champion?.record} />
           <p className="m-0 max-w-prose text-lead text-ink">
             {outcome.final ? (
               <>
@@ -42,14 +43,15 @@ export function DivisionBody({ view }: { view: DivisionView }) {
                     {' '}
                     The source posts no score for the final, against <TeamName team={outcome.unscoredFinal} />.
                   </>
-                ) : outcome.namesFinal ? null : (
-                  ' The source names no final.'
-                )}
+                ) : outcome.noFinal ? (
+                  ` ${outcome.noFinal}`
+                ) : null}
               </>
             ) : null}{' '}
             {outcome.third ? (
               <span className="block text-body text-ink-2">
-                For 3rd place: <ResultSentence game={outcome.third} />.
+                For 3rd place: <ResultSentence game={outcome.third} />
+                {outcome.third.how ? ` (${outcome.third.how.toLowerCase()})` : null}.
               </span>
             ) : null}
           </p>
@@ -57,14 +59,14 @@ export function DivisionBody({ view }: { view: DivisionView }) {
           {champion ? null : <p className="mt-2 mb-0 max-w-prose text-body text-ink-2">No champion is named: which game was the final is worked out from the results.</p>}
           {champion && champion.run.length > 0 ? (
             <div className="mt-3 max-w-prose">
-              <TeamRun games={champion.run} />
+              <TeamRun games={champion.run} linked />
             </div>
           ) : null}
         </section>
       ) : (
         <NoOutcome view={view} />
       )}
-      {view.california.length > 0 ? (
+      {view.california.length > 0 && d.teams.length > 1 ? (
         <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">
           California teams:{' '}
           {view.california.map((t, i) => (
@@ -77,7 +79,7 @@ export function DivisionBody({ view }: { view: DivisionView }) {
           .
         </p>
       ) : null}
-      {d.note ? <p className="mt-2 mb-0 max-w-prose text-cell text-ink-2">{d.note}</p> : null}
+      {d.note ? <p className="mt-2 mb-0 max-w-prose text-cell text-ink-2">{noteWords(d.note)}</p> : null}
       {e.resultsUrl || view.rosters.length > 0 ? (
         <ul className="sx-linkrow">
           {e.resultsUrl ? (
@@ -107,17 +109,7 @@ export function DivisionBody({ view }: { view: DivisionView }) {
         </section>
       ) : null}
 
-      {after.length > 0 ? (
-        <section aria-labelledby="after" className="sx-section">
-          <SectionHeader id="after" kicker={view.afterHeading} />
-          {after.map((g) => (
-            <div key={g.key} className="mt-3">
-              {g.heading ? <h3 className="m-0 mb-1 text-body font-semibold text-ink">{g.heading}</h3> : null}
-              <ResultLines games={g.games} />
-            </div>
-          ))}
-        </section>
-      ) : null}
+      <GameGroups id="after" heading={view.afterHeading} groups={after} />
 
       {teams ? (
         <section aria-labelledby="teams" className="sx-section">
@@ -165,14 +157,17 @@ export function DivisionBody({ view }: { view: DivisionView }) {
                   <ResultLines games={p.games} />
                 </details>
               ) : null}
+              {p.unlisted ? <p className="mt-1 mb-0 max-w-prose text-cell text-ink-2">The table counts a result the source lists no game for.</p> : null}
             </div>
           ))}
         </section>
       ) : null}
 
+      <GameGroups id="between" heading="Games between pools" groups={view.between} />
+
       {view.days.length > 0 || view.undated.length > 0 ? (
         <section aria-labelledby="games" className="sx-section">
-          <SectionHeader id="games" kicker="Games" meta={plural(view.days.reduce((n, x) => n + x.games.length, view.undated.length), 'game')} />
+          <SectionHeader id="games" kicker={view.unposted ? 'Games with no score posted' : 'Games'} meta={plural(view.days.reduce((n, x) => n + x.games.length, view.undated.length), 'game')} />
           {view.days.map((day) => (
             <div key={day.id} className="mt-4">
               <h3 id={day.id} className="m-0 mb-1 text-body font-semibold text-ink">
@@ -228,14 +223,29 @@ export function DivisionBody({ view }: { view: DivisionView }) {
   );
 }
 
+function GameGroups({ id, heading, groups }: { id: string; heading: string; groups: readonly GameGroupView[] }) {
+  if (groups.length === 0) return null;
+  return (
+    <section aria-labelledby={id} className="sx-section">
+      <SectionHeader id={id} kicker={heading} />
+      {groups.map((g) => (
+        <div key={g.key} className="mt-3">
+          {g.heading ? <h3 className="m-0 mb-1 text-body font-semibold text-ink">{g.heading}</h3> : null}
+          <ResultLines games={g.games} />
+        </div>
+      ))}
+    </section>
+  );
+}
+
 /**
  * In place of who won: how the division was played, that its season is under way, or that no champion is named.
- * An event not played for a title says nothing of one (DESIGN §74.2).
+ * An event not played for a title says nothing of one (DESIGN §74.2), nor a division whose note says who share 1st place.
  */
-function NoOutcome({ view: { edition: e, format } }: { view: DivisionView }) {
+function NoOutcome({ view: { edition: e, division: d, format } }: { view: DivisionView }) {
   const words = [
     ...format,
-    ...(underWay(e) ? [`The season is under way: the scores posted by ${dateWithYear(e.capturedOn)}.`] : playsForTitle(e) ? ['No champion is named.'] : []),
+    ...(underWay(e) ? [`The season is under way: the scores posted by ${dateWithYear(e.capturedOn)}.`] : playsForTitle(e) && !sharesFirst(d) ? ['No champion is named.'] : []),
   ];
   return words.length > 0 ? <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">{words.join(' ')}</p> : null;
 }

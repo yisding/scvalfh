@@ -24,7 +24,7 @@ export function ClubNextSection({ next, club }: { next: ClubNext; club: string }
   return (
     <section aria-labelledby="next" className="sx-section">
       <SectionHeader id="next" kicker="Next" />
-      {next.events.length === 0 && next.undated.length === 0 ? <p className="m-0 text-body text-ink-2">No upcoming event posted.</p> : null}
+      {next.events.length === 0 && next.undated.length === 0 ? <p className="m-0 text-body text-ink-2">No upcoming event found for this club’s teams.</p> : null}
       {next.events.map((e) => (
         <NextBlock key={e.key} event={e} club={club} />
       ))}
@@ -154,7 +154,8 @@ function TeamLines({ teams }: { teams: readonly NextTeam[] }) {
             </Link>
           </FollowedName>{' '}
           <span className="text-cell text-ink-2">
-            ({t.age}) {t.words}
+            {t.age ? `(${t.age}) ` : null}
+            {t.words}
           </span>
         </li>
       ))}

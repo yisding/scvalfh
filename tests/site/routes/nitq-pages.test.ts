@@ -21,7 +21,8 @@ import { generateStaticParams as clubsParamsRoute } from '../../../app/tournamen
 import { generateStaticParams as scheduleParamsRoute } from '../../../app/tournaments/[series]/[edition]/schedule/page';
 import { generateStaticParams as teamParamsRoute } from '../../../app/tournaments/[series]/[edition]/teams/[team]/page';
 import { NationalClubPage, nationalClubStaticParams } from '../../../src/site/features/tournaments/clubs/NationalClubPage';
-import NitqQualified from '../../../src/site/features/tournaments/event/NitqQualified';
+import NitqQualified, { placesRule } from '../../../src/site/features/tournaments/event/NitqQualified';
+import { ageBeside } from '../../../src/site/features/tournaments/event/team-row';
 import { CROSSOVERS_SUMMARY } from '../../../src/site/features/tournaments/event/division-view';
 import { buildEventModel } from '../../../src/site/features/tournaments/event/model/build-model';
 import { buildNitqSeasonView } from '../../../src/site/features/tournaments/event/nitq-season-view';
@@ -229,7 +230,7 @@ describe('metadata', () => {
       expect(meta.openGraph?.url, path).toBe(path);
       expect(meta.openGraph?.images, path).toBeTruthy();
     }
-    expect((await all[0]![1]).title).toBe('National Indoor Tournament Qualifiers');
+    expect((await all[0]![1]).title).toBe('National Indoor Tournament Qualifiers 2026–27');
     expect(String((await all[1]![1]).title)).toContain('Brighton');
   });
 
@@ -255,15 +256,15 @@ describe('the season’s page, /tournaments/nitq/2026-27', () => {
   const blocks = new Map((['U16', 'U19'] as const).flatMap(listed));
 
   it('says where the season stands: the weekend, the sites played, the teams qualified', () => {
-    expect(t).toContain('National Indoor Tournament Qualifiers');
-    expect(t).toContain(`${NITQ_SEASON.season} · 14 sites · Dec 12–Jan 18`);
+    expect(words(/<h1[^>]*>.*?<\/h1>/.exec(season)![0])).toBe('National Indoor Tournament Qualifiers 2026–27');
+    expect(t).toContain('14 sites · Dec 12–Jan 18');
     expect(t).toMatch(/Weekend \d+ of \d+ · \d+ of 14 sites played · \d+ teams qualified so far/);
   });
 
   it('gives no number of places for a site no source gives one for, by name (Fitchburg’s twelve pools an age group)', () => {
     const uncounted = SITES.filter((s) => s.file.divisions.some((d) => !countKnown(s.file, d) && !getNitqOfficial().lists.some((l) => l.tournamentId === s.file.tournament.id && l.age === d.short)));
     expect(view.uncounted).toEqual(uncounted.map((s) => s.site.place));
-    for (const s of uncounted) expect(t).toMatch(new RegExp(`USA Field Hockey has not said how many go on from [^.]*${s.site.city}`));
+    for (const s of uncounted) expect(t).toMatch(new RegExp(`USA Field Hockey has not said how many go on from .*${s.site.place.replaceAll('.', '\\.')}`));
     expect(t).not.toMatch(/of 324|of 168|of 156/);
   });
 
@@ -387,14 +388,14 @@ describe('the season’s page, /tournaments/nitq/2026-27', () => {
           const block = california.split('<h3').find((s) => s.includes(`href="${base}"`)) ?? '';
           const row = block.split('<li').find((r) => r.includes(`href="${base}/teams/${own.slug}"`));
           expect(row, `${site.slug} ${own.slug}`).toBeDefined();
-          if (named(file)) expect(words(`<li${row}`), own.slug).toContain([words(own.name), recordOf(file, id), short].filter(Boolean).join(' '));
+          if (named(file)) expect(words(`<li${row}`), own.slug).toContain([words(own.name), recordOf(file, id), ageBeside(own.name, short)].filter(Boolean).join(' '));
         }
       }
     }
     expect(rowsOf(california).map((r) => r.words)).toEqual(
       expect.arrayContaining([
-        'SF Hawks U16 0-2-2 U16 · 4th in Pool E, level in 4th v 4th · Did not qualify for the NIT',
-        'SF Hawks U19 1-1-1 U19 · 2nd in Pool C, won 2nd v 3rd · Qualified for the NIT',
+        'SF Hawks U16 0-2-2 4th in Pool E, level in the 4th v 4th crossover · Did not qualify for the NIT',
+        'SF Hawks U19 1-1-1 2nd in Pool C, won the 2nd v 3rd crossover · Qualified for the NIT',
       ]),
     );
     // Rows, not the site page's cards.
@@ -568,7 +569,7 @@ describe('a site’s own page', () => {
     const t = words(hub);
     expect(t).toContain('one of USA Field Hockey’s fourteen regional National Indoor Tournament Qualifiers');
     expect(t).toContain('two 12.5-minute halves');
-    expect(t).toContain('Tied — shoot-out');
+    expect(t).toContain('Shoot-out, result not posted');
     expect(t).toContain('only as to come or final');
     expect(hub).toContain(`href="${EVENT.rulesUrl}"`);
     expect(hub).toContain(`href="${EVENT.infoUrl}"`);
@@ -660,7 +661,7 @@ describe('who has qualified for the NIT, on a site’s own page (DESIGN §49.7, 
     const california = words(sectionOf(hub, 'california'));
     expect(california).toContain('Qualified for the NIT · Won 2nd v 3rd crossover');
     expect(california).toContain('Did not qualify for the NIT · 4th in Pool E');
-    expect(words(team)).toContain('NIT Did not qualify · 4th in Pool E');
+    expect(words(team)).toContain('National Indoor Tournament Did not qualify · 4th in Pool E');
   });
 
   it('settles nobody at a site no source gives a number for: Fitchburg with its pools and its crossovers played', () => {
@@ -681,6 +682,21 @@ describe('who has qualified for the NIT, on a site’s own page (DESIGN §49.7, 
     const t = words(render(createElement(NitqQualified, { divisions: [own], listUrl: NITQ_SEASON.qualifiedUrl, season: SEASON_BASE })));
     expect(t).toMatch(/^Crossover results .*USA Field Hockey has not said how many teams go on from this site/);
     expect(t).not.toMatch(/already qualified|Qualified for the NIT|undefined|null/);
+  });
+
+  it('says how many go on by age group: the rule of 12, USA Field Hockey’s number, or that nobody has said', () => {
+    const d = (short: string, over: Partial<Parameters<typeof placesRule>[0][number]> = {}) => ({ short, places: 12, standard: true, morePools: false, ...over });
+    const unsaid = { places: null, standard: false, morePools: true };
+    expect(placesRule([d('U16'), d('U19')])).toBe('12 teams of each age group go on to the National Indoor Tournament in February: each pool’s winner and the winner of each 2nd v 3rd crossover.');
+    expect(placesRule([d('U16', unsaid), d('U19', unsaid)])).toBe(
+      'USA Field Hockey has not said how many teams go on from this site to the National Indoor Tournament. It has more pools than the sites that send 12.',
+    );
+    expect(placesRule([d('U16'), d('U19', { ...unsaid, morePools: false })])).toBe(
+      '12 U16 teams go on to the National Indoor Tournament in February: each pool’s winner and the winner of each 2nd v 3rd crossover. USA Field Hockey has not said how many U19 teams go on from this site to the National Indoor Tournament.',
+    );
+    expect(placesRule([d('U16', { places: 20, standard: false }), d('U19', { places: 18, standard: false })])).toBe(
+      'USA Field Hockey’s list has 20 U16 teams and 18 U19 teams from this site going on to the National Indoor Tournament.',
+    );
   });
 
   it('says of no team that it did not qualify while its 2nd v 3rd crossover is to come', () => {
@@ -729,7 +745,7 @@ describe('a division’s page', () => {
           const won = g.score![i]! > g.score![1 - i]!;
           return `${pool} ${ORDINAL[s.source!.place]}${decides && won ? ' · Qualified' : ''} ${nameOf(file, s.teamId)} ${g.score![i]}`;
         });
-        expect(words(`<div id="${box}`), `${path} ${g.number}`).toContain(`${sides.join(' ')}${own.bold === null ? ' Tied — shoot-out' : ''}`);
+        expect(words(`<div id="${box}`), `${path} ${g.number}`).toContain(`${sides.join(' ')}${own.bold === null ? ' Shoot-out, result not posted' : ''}`);
         expect(box.split(' data-won=""').length - 1, `${path} ${g.number}`).toBe(own.bold === null ? 0 : 1);
       }
     }
@@ -760,8 +776,10 @@ describe('a team’s page', () => {
     const t = words(team);
     const sf = FILE.teams.find((x) => x.slug === 'u16-sf-hawks')!;
     const own = FILE.games.find((g) => g.kind === 'placement' && g.sides.some((x) => x.teamId === sf.id))!;
-    expect(t).toContain(`${own.number} in the crossovers`);
-    expect(t).not.toContain('If 1st in Pool E');
+    expect(own.sides.map((s) => s.source!.place)).toEqual([4, 4]);
+    expect(t).toContain('4th v 4th crossover');
+    // Its games are all there is once it has no game ahead: no section on where its place could send it.
+    expect([...sections(team).keys()]).toEqual(['games', 'pool']);
   });
 });
 

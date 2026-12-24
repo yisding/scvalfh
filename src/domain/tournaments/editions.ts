@@ -19,12 +19,13 @@
  * makes them permanent redirects) and its series' short address while it is the series' current edition (`shortPath`: a
  * temporary redirect, so next year's edition can take the name).
  *
- * Pure and import-free apart from src/domain/tournaments/nitq-season.ts (itself import-free), like
+ * Pure, and imports only src/core and src/domain/tournaments/nitq-season.ts, like
  * src/domain/tournaments/live-events.ts, which takes its `base` from here: next.config.ts, the scripts, the gates and
  * the pages all read the same addresses. Which editions have pages in a build (an NITQ site has none until its schedule
  * is posted) is src/store/tournaments/tournaments.ts' question, which reads the files.
  */
 
+import { dateWithYear } from '../../core/dates';
 import { EN_DASH } from '../../core/words';
 import { NITQ_SEASON, nitqSiteName } from './nitq-season';
 
@@ -97,9 +98,10 @@ export const editionPath = (series: string, edition: string): string => `${TOURN
 export const seriesPath = (series: string): string => `${TOURNAMENTS_PATH}/${series}`;
 /**
  * The year or years an edition is known by: '2026', of 'u14-2026' too; an indoor qualifier's season, '2025–26' for the one that sent its
- * teams to the 2026 tournament, most of whose sites play in December.
+ * teams to the 2026 tournament, most of whose sites play in December; 'Dec 19, 2026' for one known by its day.
  */
 export function editionYears(series: string, edition: string): string {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(edition)) return dateWithYear(edition);
   const year = /\d{4}$/.exec(edition)?.[0];
   if (year === undefined) return edition.replace(/^(\d{4})-(\d{2})$/, `$1${EN_DASH}$2`);
   return /^nitq-/.test(series) ? `${Number(year) - 1}${EN_DASH}${year.slice(2)}` : year;
@@ -109,7 +111,7 @@ export function editionYears(series: string, edition: string): string {
  * An edition's title: its series' name and its years, 'National Club Championship 2026', 'NIT Qualifier, Brighton,
  * 2025–26'. The organizer's own title for it is on its page's About section.
  */
-export const editionTitle = (seriesName: string, years: string): string => `${seriesName}${seriesName.includes(',') ? ',' : ''} ${years}`;
+export const editionTitle = (seriesName: string, years: string): string => `${seriesName}${seriesName.includes(',') || !/^\d/.test(years) ? ',' : ''} ${years}`;
 
 /** An edition's anchor on a club's page, from its address: '/tournaments/ncc/2026' is 'ncc-2026' (DESIGN §74.1). */
 export const editionAnchor = (path: string): string => path.slice(TOURNAMENTS_PATH.length + 1).replace('/', '-');

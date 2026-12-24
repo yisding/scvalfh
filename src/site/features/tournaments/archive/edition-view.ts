@@ -3,27 +3,16 @@
  * divisions. Pure, as every builder of the archive: it takes the edition it reads, so tests feed files built in memory.
  */
 import { plural } from '../../../../core/words';
-import { playsForTitle } from '../../../../domain/tournaments/archive-editions';
-import type { PastDivision, PastEdition, PastGame } from '../../../../domain/tournaments/past-results-schema';
+import { playsForTitle, sharesFirst } from '../../../../domain/tournaments/archive-editions';
+import type { PastDivision, PastEdition } from '../../../../domain/tournaments/past-results-schema';
 import type { NextLink } from './archive-links';
 import { divisionHref, editionWhen, nextLink } from './archive-links';
 import type { LocalTeamRow } from './club-ties';
 import { localTeams } from './club-ties';
-import type { OutcomeView, TeamClubLookup } from './division-view';
-import { divisionOutcome } from './division-view';
+import type { FirstsView, OutcomeView, TeamClubLookup } from './division-view';
+import { divisionFirsts, divisionOutcome } from './division-view';
 import { divisionWords } from './division-words';
-import { isForfeit } from './team-results';
-
-/** Whether a game is over: a score, a winner alone (a forfeit), or a forfeit by both, which has neither (§68.3). */
-const isDecided = (g: Pick<PastGame, 'score' | 'winner' | 'label'>) => g.score !== null || g.winner !== null || isForfeit(g);
-
-/**
- * Whether the file was read before the edition's last day: a league's season captured while it is played (DESIGN
- * §68.3).
- */
-export function underWay(e: Pick<PastEdition, 'start' | 'end' | 'capturedOn' | 'divisions'>): boolean {
-  return e.capturedOn <= (e.end ?? e.start) && e.divisions.some((d) => d.games.some((g) => !isDecided(g)));
-}
+import { isDecided, underWay } from './under-way';
 
 /** Games that are over, forfeits included. */
 export function playedGames(e: Pick<PastEdition, 'divisions'>): number {
@@ -37,8 +26,10 @@ export interface EditionDivisionRow {
   counts: string;
   /** Who won it and the final's line; null where the source names no champion and no game was a final. */
   outcome: Pick<OutcomeView, 'champion' | 'final'> | null;
+  /** In place of a champion where the event has none: its pool winners. */
+  firsts: FirstsView | null;
   /** The event plays for a title, its games are over, and the source names no champion here (DESIGN §74.2). */
-  unnamed: boolean;
+  unnamed: string | null;
 }
 
 export interface EditionView {
@@ -65,9 +56,9 @@ export function buildEditionView(e: PastEdition, clubOf?: TeamClubLookup): Editi
     when: editionWhen(e),
     divisions: e.divisions.map((d) => {
       const outcome = divisionOutcome(e, d, clubOf);
-      return { slug: d.slug, name: divisionWords(d.name), href: divisionHref(e, d), counts: counts(d), outcome, unnamed: over && !outcome?.champion };
+      return { slug: d.slug, name: divisionWords(d.name), href: divisionHref(e, d), counts: counts(d), outcome, firsts: playsForTitle(e) ? null : divisionFirsts(e, d, clubOf), unnamed: !over || outcome?.champion ? null : sharesFirst(d) ? '1st place shared' : 'no champion named' };
     }),
-    california: localTeams(e),
+    california: localTeams(e, clubOf),
     next: nextLink(e),
   };
 }

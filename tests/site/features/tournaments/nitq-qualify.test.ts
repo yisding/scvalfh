@@ -165,6 +165,23 @@ describe('USA Field Hockey’s lists', () => {
     for (const spelled of ['SF Hak', 'SF Hawks 2', 'Hawks']) expect([...statesWith([listOf(spelled)]).values()].some((q) => q.official), spelled).toBe(false);
   });
 
+  it('names one of two teams with the same words by its whole name, and both where it names both', () => {
+    const [a, b] = m.file.teams.filter((t) => t.divisionKey === 1).map((t) => t.id) as [string, string];
+    const model = modelWith((f) => {
+      f.teams.find((t) => t.id === a)!.name = 'Rye FHA';
+      f.teams.find((t) => t.id === b)!.name = 'Rye FHA U16';
+    });
+    const listed = (...teams: string[]) => {
+      const ids = officialIds(model, 1, [{ age: 'U16', heading: 'Legacy Center | December 20', tournamentId: m.file.tournament.id, teams }]);
+      return ids && [...ids].sort();
+    };
+    expect(listed('Rye FHA')).toEqual([a]);
+    expect(listed('Rye FHA U16')).toEqual([b]);
+    expect(listed('Rye FHA', 'Rye FHA U16')).toEqual([a, b].sort());
+    // Neither one's whole name: which it means is not known, and the list is not used.
+    expect(listed('RYE-FHA')).toBeNull();
+  });
+
   it('tie names by their words, whatever the age token and punctuation', () => {
     expect(nitqNameWords('Next Level (PA) Maize')).toBe(nitqNameWords('Next Level PA Maize U16'));
     expect(nitqNameWords('X-Calibur FHC Steel')).toBe(nitqNameWords('X-Calibur FHC Steel U-16'));

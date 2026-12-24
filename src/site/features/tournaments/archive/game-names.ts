@@ -6,7 +6,7 @@
 import { ordinal } from '../../../../core/words';
 import type { KnockoutGame, KnockoutTree } from '../../../../domain/tournaments/knockout';
 import type { PastDivision, PastGame } from '../../../../domain/tournaments/past-results-schema';
-import { isForfeit, placesMet, roundName } from './team-results';
+import { isForfeit, placesMet, poolTitle, roundName } from './team-results';
 
 /** A round as a column's heading: 'Final', 'Semifinals', 'Round of 16'. */
 export function roundHeading(round: number, tree: KnockoutTree | null): string {
@@ -20,12 +20,14 @@ export function spanName([first, last]: readonly [number, number]): string {
 
 function stageWords(g: PastGame): string {
   // A forfeit's label ends in the word ("Pool A, forfeit", or "Forfeit" alone), which every line says beside the game.
-  const label = isForfeit(g) ? g.label!.replace(/,?\s*forfeit$/i, '') || null : g.label;
+  const printed = isForfeit(g) ? g.label!.replace(/,?\s*forfeit$/i, '') || null : g.label;
+  // 'Semi-final 2' and 'Semi Final 1' are the site's 'Semifinal'.
+  const label = printed?.replace(/\b(semi|quarter)[- ]final/gi, (_, round: string) => `${round.charAt(0).toUpperCase()}${round.slice(1).toLowerCase()}final`) ?? null;
   switch (g.stage) {
     case 'pool':
       // The label repeats the pool. A name that does not say it is one ("Bravery") reads as a pool's under the pool's own
       // heading alone.
-      return g.pool && /^pool\b/i.test(g.pool) ? g.pool : 'Pool game';
+      return g.pool && /^pool\b/i.test(poolTitle(g.pool)) ? poolTitle(g.pool) : 'Pool game';
     case 'crossover':
       // The label is usually "Crossover" itself ("Crossover 1" too): "Crossover, Crossover" would say it twice.
       return !label || /^crossover\b/i.test(label) ? (label ?? 'Crossover') : `Crossover, ${label}`;

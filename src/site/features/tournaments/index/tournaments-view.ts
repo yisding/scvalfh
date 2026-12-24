@@ -19,7 +19,8 @@ import { builtEditions, builtSeries, builtSeriesOf, registryEditions, seriesName
 import { datesWithYear } from '../../../words/date-spans';
 import { eventPlace } from '../../../words/event-place';
 import { divisionWords } from '../archive/division-words';
-import { playedGames, underWay } from '../archive/edition-view';
+import { playedGames } from '../archive/edition-view';
+import { underWay } from '../archive/under-way';
 import { calendarTournaments } from '../clubs/club-next';
 import { statusLine } from '../event/event-hub-view';
 import { eventModel } from '../event/model/build-model';
@@ -321,7 +322,7 @@ export function buildSeriesView(slug: string): SeriesView | undefined {
       .map((x) => seriesRow(x.slug, builtEditions().filter((e) => e.series === x.slug && isArchiveEdition(e))))
       .filter((x) => x.editions.length > 0)
       .sort((a, b) => compareNames(a.name, b.name)),
-    parent: parentEdition ? { name: seriesName(parentEdition.series), href: parentEdition.path } : null,
+    parent: parentEdition ? { name: seriesName(parentEdition.series), href: seriesPath(parentEdition.series) } : null,
   };
 }
 

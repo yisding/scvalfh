@@ -28,7 +28,7 @@ import { eventModel } from '../model/build-model';
 export function scheduleMetadata(event: FestivalKey): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
   const info = festivalInfo(event);
-  const PAGE_TITLE = `${info.title} schedule`;
+  const PAGE_TITLE = `${eventHeading(eventModel(event))} schedule`;
   const m = eventModel(event);
   const view = buildScheduleView(m);
   // The site only where there is more than one; "Saturday" only for the festival, whose finals are all on its

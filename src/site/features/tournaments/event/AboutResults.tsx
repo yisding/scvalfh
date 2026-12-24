@@ -37,7 +37,7 @@ function FestivalAbout({ resultsUrl, infoUrl, minutes }: { resultsUrl: string; i
       <p>
         Pool tables are in TourneyMachine’s order: 3 points for a win, 1 for a tie, then matches won, goal
         difference and goals for. Teams still level share a rank (“=1”). TourneyMachine does not post shoot-outs,
-        so a final decided by one shows “Tied — shoot-out”, with no winner.
+        so a final decided by one shows “Shoot-out, result not posted”, with no winner.
       </p>
       <p>
         While games are on, new scores are checked for every 10 minutes. Scores are often entered late, and these
@@ -65,7 +65,7 @@ function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; info
       </p>
       <p className="m-0">
         Each division plays pools, then crossovers between paired pools. TourneyMachine does not post shoot-outs, so a
-        crossover decided by one shows “Tied — shoot-out”, with no winner.
+        crossover decided by one shows “Shoot-out, result not posted”, with no winner.
       </p>
       <p>
         Pool tables are in TourneyMachine’s order. USA Field Hockey’s{' '}

@@ -21,7 +21,7 @@ import { seriesName } from '../../../../store/tournaments/tournaments';
 import { datesWithYear } from '../../../words/date-spans';
 import { eventPlace } from '../../../words/event-place';
 import { editionWhen } from '../archive/archive-links';
-import { underWay } from '../archive/edition-view';
+import { underWay } from '../archive/under-way';
 import { clubProfile, type ClubProfileModel } from '../event/club-profile';
 import { siteClubInfo } from '../event/site-clubs';
 import { clubNext, eventOver, type ClubNext } from './club-next';
@@ -167,7 +167,10 @@ export function buildNationalClubView(page: NationalClubPage, deps: NationalView
   }
 
   const editions = [...byEdition.values()]
-    .filter(([first]) => first!.t.team.kind === 'archive' || eventOver(first!.t.team.edition, deps.day))
+    .filter((list) => {
+      const { team } = list[0]!.t;
+      return team.kind === 'archive' || eventOver(team.edition, list.flatMap((e) => (e.t.team.kind === 'live' ? [e.t.team] : [])), deps.day);
+    })
     .map((list) => ({ entries: list, head: eventHead(list[0]!.t.team), start: teamEditionStart(list[0]!.t.team), season: teamSeason(list[0]!.t.team) }));
   const seasons = [...groupBy(editions, (e) => e.season)]
     .sort((a, b) => b[0].localeCompare(a[0]))

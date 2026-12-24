@@ -4,7 +4,7 @@
  *
  * A finish is the best thing known, in this order: a place the source states ("Champion"); a place its last game was
  * for and settled ("18th place", which a source's list can leave out); the round it went out in; the places it played
- * for; its place in its pool, with the crossover it went on to ("1st in Pool A, won 1st v 1st"). All but the first
+ * for; its place in its pool, with the crossover it went on to ("1st in Pool A, won the 1st v 1st crossover"). All but the first
  * and the last are worked out from the results (src/domain/tournaments/knockout.ts).
  */
 import { ordinal } from '../../../../core/words';
@@ -27,7 +27,7 @@ export function knockoutOf(e: Edition, d: Division): DivisionKnockout {
   let k = read.get(d);
   if (!k) {
     k = readKnockout(d);
-    if (!playsForTitle(e)) k = { tree: null, games: new Map([...k.games].map(([i, x]) => [i, { span: null, round: null, winner: isLevel(d.games[i]!) ? d.games[i]!.winner : x.winner }])) };
+    if (!playsForTitle(e)) k = { tree: null, games: new Map([...k.games].map(([i, x]) => [i, { span: null, round: null, winner: isLevel(d.games[i]!) ? d.games[i]!.winner : x.winner, roundRobin: x.roundRobin }])) };
     read.set(d, k);
   }
   return k;
@@ -71,6 +71,8 @@ export interface PoolPlace {
   tied: boolean;
   /** Its row in the source's order, which a shared rank hides: the order it went on from the pool in. */
   order: number;
+  /** How many teams are in the pool, where it is the division's only one. */
+  only: number | null;
 }
 
 /**
@@ -98,14 +100,19 @@ export function poolPlace(d: Pick<PastDivision, 'pools'>, key: string): PoolPlac
   for (const p of d.pools) {
     if (!isRanking(p.rows)) continue;
     const i = p.rows.findIndex((r) => r.team === key);
-    if (i >= 0) return { pool: p.name, ...poolRanks(p.rows)[i], order: i + 1 };
+    if (i >= 0) return { pool: p.name, ...poolRanks(p.rows)[i], order: i + 1, only: d.pools.length === 1 ? p.rows.length : null };
   }
   return null;
 }
 
-/** '2nd in Pool C', 'tied 2nd in Pool C'. */
-function poolWords(place: PoolPlace): string {
-  return `${place.tied ? 'tied ' : ''}${ordinal(place.rank)} in ${place.pool}`;
+/** A pool's name as a page prints it: 'Pool A' of a source that prints 'A'; any other as the source has it ('Bravery'). */
+export const poolTitle = (name: string): string => (/^[A-Z]{1,2}$/.test(name) ? `Pool ${name}` : name);
+
+/** '2nd in Pool C', 'tied 2nd in Pool C', '1st in Stars Tier 4', '4th in the Berlin pool'; '3rd of 5' in an only pool that is not called one. */
+function poolWords({ tied, rank, pool, only }: PoolPlace): string {
+  const title = poolTitle(pool);
+  const where = /^pool\b|\btier\b/i.test(title) ? `in ${title}` : only !== null ? `of ${only}` : `in the ${title} pool`;
+  return `${tied ? 'tied ' : ''}${ordinal(rank)} ${where}`;
 }
 
 /** '1st v 1st', '2nd v 3rd': the pool places the two sides came from; null where either played in no pool. */
@@ -121,7 +128,7 @@ export interface Finish {
   place: number | null;
   /** Whether the source prints that place. */
   stated: boolean;
-  /** 'Champion', '2nd place', 'Won the final', 'Lost in the semifinals', '1st in Pool A, won 1st v 1st'; null when nothing says. */
+  /** 'Champion', '2nd place', 'Won the final', 'Lost in the semifinals', '1st in Pool A, won the 1st v 1st crossover'; null when nothing says. */
   words: string | null;
   /** Its place in a list of the division's teams: a team out in the quarterfinals comes after the 4th. */
   order: number;
@@ -162,7 +169,7 @@ export function teamFinish(e: Edition, d: Division, key: string): Finish {
     if (span) return { place: null, stated: false, words: `${ordinal(span[0])} to ${ordinal(span[1])} place`, order: span[0] + 0.5 };
     // A team with two games after its pool has no one result to add to its place.
     const met = knockout.length === 1 && d.games[last]!.label === null ? placesMet(d, d.games[last]!) : null;
-    if (met && pool) return { place: null, stated: false, words: `${poolWords(pool)}, ${won === null ? 'level in' : won ? 'won' : 'lost'} ${met}`, order: Infinity };
+    if (met && pool) return { place: null, stated: false, words: `${poolWords(pool)}, ${won === null ? 'level in' : won ? 'won' : 'lost'} the ${met} crossover`, order: Infinity };
   }
   return { place: null, stated: false, words: pool ? poolWords(pool) : null, order: Infinity };
 }

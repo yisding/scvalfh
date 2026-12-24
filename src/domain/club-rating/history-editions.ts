@@ -44,8 +44,6 @@ interface HistoryEvent {
   skipDivisions?: readonly string[];
 }
 
-const NOTE = 'Captured as an input to the national club rating (its 2024-25 season, the prior of 2025-26).';
-
 function edition(e: HistoryEvent): TmEditionConfig {
   return {
     id: e.id,
@@ -62,7 +60,7 @@ function edition(e: HistoryEvent): TmEditionConfig {
     venue: null,
     next: { calendarId: null, href: null },
     sources: [],
-    notes: [NOTE],
+    notes: [],
     clubs: {},
     clubNote: null,
   };
@@ -216,7 +214,7 @@ export const HISTORY_SHEET_EDITIONS: readonly NitqSheetSite[] = [
         quote: 'Region 5 … April 26-27 U-19 The Training Center Spring City, Pa.',
       },
     ],
-    notes: [NOTE, 'Read from USA Field Hockey’s results sheet, which prints each game’s score, not its stage.'],
+    notes: ['Read from USA Field Hockey’s results sheet, which prints each game’s score, not its stage.'],
     outdoor: { heading: 'Regional Club Championship Game-By-Game Results', event: 'the championship' },
     sheets: [
       {

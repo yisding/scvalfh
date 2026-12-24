@@ -1,6 +1,6 @@
 /**
  * The two sides of a game: who plays, who holds the place now, or the slot alone, by how far the source pool has got. A
- * placement game level at the end is "Tied — shoot-out" with no winner where the event's rules send it to one (regs
+ * placement game level at the end is "Shoot-out, result not posted" with no winner where the event's rules send it to one (regs
  * D.4): the feed has no shoot-out field. Held by tests/site/features/tournaments/event-model.test.ts.
  */
 import { ordinal } from '../../../../../core/words';
@@ -101,7 +101,8 @@ export function isShootoutTie(m: EventModel, game: FestivalGame): boolean {
   );
 }
 
-export const SHOOTOUT_WORDS = `Tied ${'—'} shoot-out`;
+/** What a game after the pools that ended level says (regs D.4): TourneyMachine posts no shoot-out's result. */
+export const SHOOTOUT_WORDS = 'Shoot-out, result not posted';
 
 /** The side is the team that plays: TourneyMachine named it, or a final pool table put it alone at the place. */
 export function sidePlays(side: SideModel): boolean {

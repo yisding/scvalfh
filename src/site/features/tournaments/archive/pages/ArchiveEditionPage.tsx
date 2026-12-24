@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Fragment } from 'react';
 
 import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import ExternalLink from '../../../../ui/ExternalLink';
@@ -10,13 +11,14 @@ import { plural } from '../../../../../core/words';
 import { HAS_CLUB_RESULTS } from '../../../../../catalog/sports/features';
 import type { ArchiveEdition } from '../../../../../domain/tournaments/archive-editions';
 import LocalTeamList from '../LocalTeamList';
-import { ResultSentence } from '../ResultLines';
+import ResultLines, { ResultSentence } from '../ResultLines';
 import TeamName from '../TeamName';
 import ArchiveChrome, { archiveTabs, editionAges } from './ArchiveChrome';
 import DivisionBody from './DivisionBody';
-import { buildDivisionView } from '../division-view';
-import { divisionWords } from '../division-words';
-import { buildEditionView, underWay, type EditionDivisionRow } from '../edition-view';
+import { buildDivisionView, type FirstsView } from '../division-view';
+import { divisionWords, noteWords } from '../division-words';
+import { buildEditionView, type EditionDivisionRow } from '../edition-view';
+import { underWay } from '../under-way';
 import { editionHeading } from '../../../../../store/tournaments/tournaments';
 
 /**
@@ -126,9 +128,8 @@ export function ArchiveEditionPage({
                       <Outcome outcome={d.outcome} />
                     </span>
                   ) : null}{' '}
-                  {d.counts || d.unnamed ? (
-                    <span className="block text-cell text-ink-2">{[d.counts, d.unnamed ? 'no champion named' : null].filter(Boolean).join(' · ')}</span>
-                  ) : null}
+                  {d.counts || d.unnamed ? <span className="block text-cell text-ink-2">{[d.counts, d.unnamed].filter(Boolean).join(' · ')}</span> : null}
+                  {d.firsts ? <Firsts firsts={d.firsts} /> : null}
                 </li>
               ))}
             </ul>
@@ -151,10 +152,10 @@ export function ArchiveEditionPage({
           </p>
           {e.notes.map((n) => (
             <p key={n} className="m-0">
-              {n}
+              {noteWords(n)}
             </p>
           ))}
-          {e.clubNote ? <p className="m-0">{e.clubNote}</p> : null}
+          {e.clubNote ? <p className="m-0">{noteWords(e.clubNote)}</p> : null}
           <p className="m-0">The results and the event’s facts are from {e.sources.length === 1 ? 'this page' : 'these pages'}:</p>
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             {e.sources.map((s) => (
@@ -183,6 +184,42 @@ function Outcome({ outcome: { champion, final } }: { outcome: NonNullable<Editio
         <>
           , {final.score ?? 'by forfeit'} v <TeamName team={final.sides[1]} />
         </>
+      ) : null}
+    </>
+  );
+}
+
+/** A division of an indoor festival has up to twenty pools: more winners than these are folded. */
+const POOLS_OPEN_AT_MOST = 6;
+
+/** An event with no champion says who its pool winners beat, and who else won a pool, as a live one's page does. */
+function Firsts({ firsts }: { firsts: FirstsView }) {
+  return (
+    <>
+      {firsts.games.map((g) => (
+        <div key={g.key} className="mt-1">
+          <h3 className="m-0 text-cell font-semibold text-ink">{g.heading}</h3>
+          <ResultLines games={g.games} />
+        </div>
+      ))}
+      {firsts.pools.length > 0 ? (
+        <details className="sx-disclosure" open={firsts.pools.length <= POOLS_OPEN_AT_MOST}>
+          <summary>{plural(firsts.pools.length, firsts.games.length > 0 ? 'other pool winner' : 'pool winner')}</summary>
+          <ul className="m-0 grid list-none grid-cols-1 gap-x-4 p-0 sm:grid-cols-2">
+            {firsts.pools.map((p) => (
+              <li key={p.pool} className="min-w-0 border-t border-hairline py-1.5 text-body">
+                <span className="text-ink-2">{p.pool}:</span>{' '}
+                {p.teams.map((t, i) => (
+                  <Fragment key={i}>
+                    {i > 0 ? ' and ' : null}
+                    <TeamName team={t} />
+                  </Fragment>
+                ))}
+                {p.teams.length > 1 ? <span className="text-ink-2"> (level)</span> : null}
+              </li>
+            ))}
+          </ul>
+        </details>
       ) : null}
     </>
   );

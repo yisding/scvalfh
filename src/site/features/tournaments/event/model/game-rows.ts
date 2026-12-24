@@ -22,7 +22,7 @@ export interface GameRowModel {
   sides: [SideModel, SideModel];
   /** 'Final', 'Live', or '' for a game not started (the slot heading carries its time). */
   statusWords: string;
-  /** 'U16 · Pool K · P9' ('… · River City' at a two-site event), with 'Tied — shoot-out' or 'Exhibition' appended. */
+  /** 'U16 · Pool K · P9' ('… · River City' at a two-site event), with 'Shoot-out, result not posted' or 'Exhibition' appended. */
   note: string;
   /** The teams in it, for `data-fest-game`. */
   teamSlugs: string[];

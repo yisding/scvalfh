@@ -22,7 +22,7 @@ import { buildClubIndexView } from '../../../../src/site/features/tournaments/ev
 import { clubProfile } from '../../../../src/site/features/tournaments/event/club-profile';
 import { liveOutcome } from '../../../../src/site/features/tournaments/event/live-outcome';
 import { cardOf, qualifyStates } from '../../../../src/site/features/tournaments/event/qualify-view';
-import { liveTeamRow } from '../../../../src/site/features/tournaments/event/team-row';
+import { ageBeside, liveTeamRow } from '../../../../src/site/features/tournaments/event/team-row';
 import { buildDivisionView } from '../../../../src/site/features/tournaments/event/division-view';
 import {
   SHOOTOUT_WORDS,
@@ -142,10 +142,10 @@ describe('the clock words (from UTC instants, in the named zones)', () => {
     expect(dayLabelET('2026-11-26T13:00:00Z')).toBe('Thu Nov 26');
     expect(bothClocks('2026-11-26T19:00:00Z')).toBe('2:00 PM ET · 11:00 AM PT');
     expect(slotHeading('2026-11-26T13:00:00Z')).toBe('Thu Nov 26 · 8:00 AM ET · 5:00 AM PT');
-    expect(whenET('2026-11-28T14:00:00Z')).toBe('Sat 9:00 AM ET');
-    expect(stampWords('2026-11-26T20:42:00.000Z')).toBe('Thu 3:42 PM ET · 12:42 PM PT');
+    expect(whenET('2026-11-28T14:00:00Z')).toBe('Sat Nov 28, 9:00 AM ET');
+    expect(stampWords('2026-11-26T20:42:00.000Z')).toBe('Thu Nov 26, 3:42 PM ET · 12:42 PM PT');
     // A late-evening Eastern stamp is still the same Pacific afternoon; the day is the venue's.
-    expect(stampWords('2026-11-27T03:10:00Z')).toBe('Thu 10:10 PM ET · 7:10 PM PT');
+    expect(stampWords('2026-11-27T03:10:00Z')).toBe('Thu Nov 26, 10:10 PM ET · 7:10 PM PT');
     expect(stampWords(FILE.fetchedAt)).not.toMatch(/[  ]/);
   });
 
@@ -298,13 +298,13 @@ describe('a placement game’s sides', () => {
     expect(side.team!.id).toBe(named);
   });
 
-  it('a level placement final is "Tied — shoot-out" with no winner; a decided one has one', () => {
+  it('a level placement final says the shoot-out’s result is not posted, and has no winner; a decided one has one', () => {
     const tied = edited((f) => finalize(f.games.find((g) => g.key === P.key)!, [2, 2]));
     const g = tied.file.games.find((x) => x.key === P.key)!;
     expect(sidesOf(tied, g).map((s) => s.result)).toEqual([null, null]);
     expect(sidesOf(tied, g).map((s) => s.score)).toEqual(['2', '2']);
     expect(gameRow(tied, g).note).toContain(SHOOTOUT_WORDS);
-    expect(SHOOTOUT_WORDS).toBe('Tied — shoot-out');
+    expect(SHOOTOUT_WORDS).toBe('Shoot-out, result not posted');
     const won = edited((f) => finalize(f.games.find((x) => x.key === P.key)!, [3, 1]));
     expect(sidesOf(won, won.file.games.find((x) => x.key === P.key)!).map((s) => s.result)).toEqual(['won', 'lost']);
   });
@@ -395,7 +395,7 @@ describe('a team’s placement path', () => {
     const fed = placement.flatMap((g) => g.sides.filter((s) => s.source?.poolId === SOURCE.poolId).map((s) => s.source!.place));
     expect(path.entries.map((e) => e.place)).toEqual([...new Set(fed)].sort((a, b) => a - b));
     expect(path.entries.flatMap((e) => e.games).length).toBe(fed.length);
-    for (const e of path.entries) for (const g of e.games) expect(g.when).toMatch(/^\w{3} \d{1,2}:\d{2} [AP]M ET$/);
+    for (const e of path.entries) for (const g of e.games) expect(g.when).toMatch(/^\w{3} \w{3} \d{1,2}, \d{1,2}:\d{2} [AP]M ET$/);
   });
 
   it('marks the team’s place now, and the one game it plays once the pool is complete', () => {
@@ -657,7 +657,7 @@ describe('an event on its clubs’ pages (DESIGN §74.3: Next)', () => {
     expect(card.placementAhead).toBe(false);
     const next = festivalNext(m, m.clubOfTeam.get(holder)!)!;
     expect(rowsOf(next).find((r) => r.key === P.key)?.team.id).toBe(holder);
-    expect(next.teams.find((t) => t.slug === card.team.slug)!.words).toMatch(/^Sat 8:00 AM ET v /);
+    expect(next.teams.find((t) => t.slug === card.team.slug)!.words).toMatch(/^Sat Nov 28, 8:00 AM ET v /);
 
     // Played and final, still unfilled: the result is the team's, chip and score from its resolved side.
     const played = edited((f) => {
@@ -842,9 +842,9 @@ describe('how a team did, in words (liveOutcome)', () => {
     expect(final('Pool A', 2, 0)).toBe('1st in Pool A, won the 1st v 2nd final');
     // A crossover decides no place, so it is named by the two that met, whichever side the feed lists first.
     const brighton = (name: string, short: string) => liveOutcome(BRIGHTON, teamNamed(BRIGHTON, name, short));
-    expect(brighton('SF Hawks U19', 'U19')).toBe('2nd in Pool C, won 2nd v 3rd');
-    expect(brighton('FDL U19 White', 'U19')).toBe('3rd in Pool D, lost 2nd v 3rd');
-    expect(brighton('SF Hawks U16', 'U16')).toBe('4th in Pool E, level in 4th v 4th');
+    expect(brighton('SF Hawks U19', 'U19')).toBe('2nd in Pool C, won the 2nd v 3rd crossover');
+    expect(brighton('FDL U19 White', 'U19')).toBe('3rd in Pool D, lost the 2nd v 3rd crossover');
+    expect(brighton('SF Hawks U16', 'U16')).toBe('4th in Pool E, level in the 4th v 4th crossover');
   });
 
   it('is never a title: no source names a champion at a live event', () => {
@@ -877,6 +877,13 @@ describe('how a team did, in words (liveOutcome)', () => {
       expect(teamGames(m, a).filter((g) => g.kind === 'placement').map((g) => g.number).sort()).toEqual(['B1', 'B3']);
       for (const id of [a, b]) expect(liveOutcome(m, id)).not.toMatch(/(won|lost|level in) (Winners|Losers) of/);
     }
+  });
+});
+
+describe('a team’s age group beside its name (ageBeside)', () => {
+  it('is left out where the name says it, however it writes it, and kept where the name says another or less', () => {
+    for (const [name, division] of [['SF Hawks U19', 'U19'], ['X-Calibur U-16 Steel', 'U16'], ['Mayhem 16U', 'U16'], ['Rye FHA u16', 'U16']] as const) expect(ageBeside(name, division), name).toBeNull();
+    for (const [name, division] of [['WC Eagles', 'U16'], ['WC Eagles U16', 'U19'], ['Myto U14', 'U14 7v7'], ['Open Hawks', 'Open'], ['Club 1916', 'U16']] as const) expect(ageBeside(name, division), name).toBe(division);
   });
 });
 
@@ -937,15 +944,15 @@ describe('a team as one line (liveTeamRow, DESIGN §74.3)', () => {
       key: '/tournaments/nitq-brighton/2027/u19-sf-hawks',
       name: 'SF Hawks U19',
       href: '/tournaments/nitq-brighton/2027/teams/u19-sf-hawks',
-      age: 'U19',
+      age: null,
       record: '1-1-1',
-      outcome: '2nd in Pool C, won 2nd v 3rd',
+      outcome: '2nd in Pool C, won the 2nd v 3rd crossover',
       champion: false,
       status: 'Qualified for the NIT',
       then: null,
       slug: 'u19-sf-hawks',
     });
-    expect(row('SF Hawks U16', 'U16')).toMatchObject({ age: 'U16', record: '0-2-2', status: 'Did not qualify for the NIT' });
+    expect(row('SF Hawks U16', 'U16')).toMatchObject({ age: null, record: '0-2-2', status: 'Did not qualify for the NIT' });
   });
 
   it('says nothing of the NIT before it is settled, nor at an event that is no qualifier', () => {

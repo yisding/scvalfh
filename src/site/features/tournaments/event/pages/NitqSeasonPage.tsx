@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { listWords, plural } from '../../../../../core/words';
+import { plural } from '../../../../../core/words';
 import PageHeader from '../../../../layout/PageHeader';
 import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import ExternalLink from '../../../../ui/ExternalLink';
@@ -82,9 +82,7 @@ export function NitqSeasonPage() {
         <p className="mt-0 mb-3 max-w-prose text-body text-ink-2">
           Each site sends 12 teams of each age group to the National Indoor Tournament: each pool’s winner and the winner
           of each 2nd v 3rd crossover.{' '}
-          {view.uncounted.length > 0
-            ? `USA Field Hockey has not said how many go on from ${listWords(view.uncounted)}, which ${view.uncounted.length === 1 ? 'has' : 'have'} more pools. `
-            : ''}
+          {view.exceptions.map((s) => `${s} `)}
           A site is marked Official once USA Field Hockey lists its teams, a day or two after it plays; until then they are
           read from the results.
         </p>
@@ -165,7 +163,7 @@ export function NitqSeasonPage() {
   );
 }
 
-/** The sites table's status words: 'Final · 24 qualified', a site's own status line, or 'Schedule not posted yet'. */
+/** A site's words in the list of every site: 'Final · Official list', else its own status line. */
 function siteStatus(site: NitqSiteCardModel): string {
   if (site.state === 'final') return `Final${site.official ? ' · Official list' : ''}`;
   return site.status;

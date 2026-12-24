@@ -12,11 +12,11 @@ export interface ClubTeamRow {
   name: string;
   /** The team's page at a live event, or its row on the archived division's page. */
   href: string;
-  /** 'U16', 'U14 7v7', 'U12 Mixed'. */
-  age: string;
+  /** 'U16', 'U14 7v7', 'U12 Mixed'; null where the team's own name says it. */
+  age: string | null;
   /** '3-1-0', once it has a scored game. */
   record: string | null;
-  /** 'Champion', '24th place', '1st in Pool A, lost 1st v 1st'; null when nothing says. */
+  /** 'Champion', '24th place', '1st in Pool A, lost the 1st v 1st crossover'; null when nothing says. */
   outcome: string | null;
   /** Whether the outcome is a title. */
   champion: boolean;
@@ -33,6 +33,12 @@ export interface ClubTeamRow {
 /** A row but for the clubs its club page names it with. */
 export type OwnRow = Omit<ClubTeamRow, 'jointWith'>;
 
+/** A division's short name beside a team's, or null where the name has it: 'SF Hawks U16' in U16. */
+export function ageBeside(name: string, division: string): string | null {
+  const years = /^U(\d+)$/.exec(division)?.[1];
+  return years !== undefined && new RegExp(`\\b(U-?${years}|${years}-?U)\\b`, 'i').test(name) ? null : division;
+}
+
 /** A live event's team as a row. */
 export function liveTeamRow(m: EventModel, teamId: string): OwnRow {
   const team = teamRef(m, teamId);
@@ -41,7 +47,7 @@ export function liveTeamRow(m: EventModel, teamId: string): OwnRow {
     key: `${m.base}/${team.slug}`,
     name: team.name,
     href: team.href,
-    age: team.divisionShort,
+    age: ageBeside(team.name, team.divisionShort),
     record: gameRecord(m, teamId),
     outcome: liveOutcome(m, teamId),
     champion: false,

@@ -70,15 +70,17 @@ const tiesOf = (e: PastEdition) =>
   archivedTies(registry, [...nationalArchive(), e]).flatMap((t) => (t.team.kind === 'archive' && t.team.edition === e ? [[t.club, t.team.division.name]] : []));
 
 describe('which team is whose', () => {
-  it('ties an archived team by its name only in a division the rating reads', () => {
+  it('ties an archived team by its name in a division the rating reads, and in a younger one of the same event', () => {
     expect(isRatedArchiveDivision('cal-cup-2026', 'U16 Girls')).toBe(true);
-    // Its 7v7 U-14 too (DESIGN §70), and no boys' or younger division.
+    // Its 7v7 U-14 too (DESIGN §70). The rating reads neither U14 Boys nor U12; a club's page has the
+    // U12 and younger teams by the same rule (DESIGN §74.1).
     expect(isRatedArchiveDivision('cal-cup-2026', 'U14 Girls')).toBe(true);
     expect(isRatedArchiveDivision('cal-cup-2026', 'U14 Boys')).toBe(false);
     expect(isRatedArchiveDivision('cal-cup-2026', 'U12 Mixed')).toBe(false);
     expect(tiesOf(edition('cal-cup-2026', { 'U16 Girls': 'RUSH', 'U14 Girls': 'RUSH', 'U14 Boys': 'RUSH', 'U12 Mixed': 'RUSH' }))).toEqual([
       ['rush', 'U16 Girls'],
       ['rush', 'U14 Girls'],
+      ['rush', 'U12 Mixed'],
     ]);
     // The same name in a file the rating never reads is no one's.
     expect(tiesOf(edition('stanford-6s-2026', { 'U14 Co-Ed': 'RUSH' }))).toEqual([]);
@@ -225,7 +227,7 @@ describe('the pages', () => {
 });
 
 describe('the list of clubs', () => {
-  const view = buildNationalIndex(pages, getNationalClubs().clubs, () => null);
+  const view = buildNationalIndex(pages, getNationalClubs().clubs, { clubs: [], of: new Map() });
 
   it('has California first, then each state A to Z, then the clubs with no state', () => {
     const ids = view.groups.map((g) => g.id);
@@ -251,6 +253,24 @@ describe('the list of clubs', () => {
     // D-City is the Davis club: with its hometown, not among the clubs with no state.
     expect([groupOf('d-city').id, row('d-city').region]).toEqual(['california', 'Davis, Calif.']);
     expect([groupOf('rush-devils').id, row('rush-devils').note]).toEqual(['california', 'Joint squad of RUSH and VCRD']);
+  });
+
+  it('has a club of /clubs with no team at a tournament for the box to find, at its page there, and none that has a row', () => {
+    const place = (slug: string, town: string) => ({ slug, name: `Club ${slug}`, town, region: 'East Bay' });
+    const site = { clubs: [place('zeta', 'Davis'), place('sf-hawks', 'San Francisco'), place('alpha', 'Fremont')], of: new Map([['sf-hawks', 'sf-hawks']]) };
+    const { elsewhere, groups } = buildNationalIndex(pages, getNationalClubs().clubs, site);
+    expect(elsewhere).toEqual([
+      { name: 'Club alpha', href: '/clubs/alpha', town: 'Fremont' },
+      { name: 'Club zeta', href: '/clubs/zeta', town: 'Davis' },
+    ]);
+    // A club with a row is found by its town too.
+    expect(groups.flatMap((g) => g.rows).find((r) => r.slug === 'sf-hawks')!.region).toMatch(/San Francisco/);
+    // Over this site's own clubs: each is a row or among the others, never both.
+    const rowed = new Set(siteClubsOfNational().values());
+    for (const slug of (clubParams() as Array<{ slug: string }>).map((p) => p.slug)) {
+      const national = nationalPageOfSiteClub(slug);
+      expect(national !== undefined && pages.some((p) => p.club.slug === national.slug), slug).toBe(rowed.has(slug) && national !== undefined);
+    }
   });
 
   it('starts with the box, then a way to each state, and links every club’s page and nothing else', async () => {

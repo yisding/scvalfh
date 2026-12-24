@@ -48,13 +48,13 @@ export interface PlacementGameModel {
   /** 'game-b3'. */
   anchor: string;
   status: FestivalGame['status'];
-  /** 'Sat 9:00 AM ET'. */
+  /** 'Sat Nov 28, 9:00 AM ET'. */
   when: string;
   field: string;
   sides: [SideModel, SideModel];
   /** '1st-place final', 'Final: 1st v 2nd' (finalLabel). */
   label: string;
-  /** 'Tied — shoot-out' for a level final. Never "Live": the box says that from `status`. */
+  /** 'Shoot-out, result not posted' for a level final. Never "Live": the box says that from `status`. */
   note: string | null;
 }
 

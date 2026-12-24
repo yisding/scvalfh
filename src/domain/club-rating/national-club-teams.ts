@@ -5,9 +5,10 @@
  * - **A live edition**: the event's own resolution (src/domain/tournaments/event-clubs.ts), curated clubs only. A team
  *   no curated club claims takes an automatic club there, and belongs to no national club.
  * - **An archived edition**: the club the team's own file ties it to by hand, one of this site's clubs (`club`, or
- *   `joint`, §44.1, §51.3), in any division; else the registry's one rule with no event (`tieTeam`), only in a division
- *   the national club rating reads (src/domain/club-rating/rated-events.ts `isRatedArchiveDivision`): there every team
- *   name has been tied or listed by hand (§52.1). Every other archived team stays untied.
+ *   `joint`, §44.1, §51.3), in any division; else the registry's one rule with no event (`tieTeam`), in a division the
+ *   national club rating reads (src/domain/club-rating/rated-events.ts `isRatedArchiveDivision`), where every team name
+ *   has been tied or listed by hand (§52.1), and in the U8 to U12 ones, which the rating leaves out but a club's page does
+ *   not. A team of any other division (boys, adults) stays untied: 'Wolves U21' is not the Washington Wolves'.
  *
  * A team is tied to the club its name names: a club, a program of one (`programOf`) or a joint squad (`joint`). A page
  * is a ROOT club's: a program's teams show on its parent's page, under the program's name; a joint squad has its own
@@ -49,12 +50,15 @@ export interface NationalTeam {
   team: LiveTeamRef | ArchivedTeamRef;
 }
 
-/** The archived teams the registry's rule ties to a club: those of the divisions the rating reads. */
+/** 'U-10 Co-Ed', 'U12 (7v7)', 'U8 Mixed'. */
+const isYoungDivision = (name: string): boolean => /\bU-?(8|9|10|11|12)\b/i.test(name);
+
+/** The archived teams the registry's rule ties to a club: those of the divisions the rating reads, and of the youngest. */
 function ruledTies(file: NationalClubsFile, editions: readonly PastEdition[]): NationalTeam[] {
   const out: NationalTeam[] = [];
   for (const edition of editions) {
     for (const division of edition.divisions) {
-      if (!isRatedArchiveDivision(edition.id, division.name)) continue;
+      if (!isRatedArchiveDivision(edition.id, division.name) && !isYoungDivision(division.name)) continue;
       for (const t of division.teams) {
         const club = tieTeam(file, t.name).club;
         if (club !== null) out.push({ club, team: { kind: 'archive', edition, division, teamKey: t.key } });

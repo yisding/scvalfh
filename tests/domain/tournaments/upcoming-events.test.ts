@@ -174,7 +174,7 @@ describe('the pages', () => {
   it('has its own canonical URL and an unofficial description', async () => {
     const s = await R.hubMetadata();
     expect(s.alternates?.canonical).toBe(BASE);
-    expect(s.title).toBe('Sunshine Showcase');
+    expect(s.title).toBe('Sunshine Showcase 2027');
     expect(s.description).toContain('The schedule is not posted yet');
     expect(s.description).toMatch(/Unofficial\.$/);
   });

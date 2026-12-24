@@ -1,17 +1,36 @@
 import Link from 'next/link';
 
-import { plural } from '../../../../core/words';
+import { listWords, plural } from '../../../../core/words';
 import SectionHeader from '../../../ui/SectionHeader';
 import QualifiedTeams from './QualifiedTeams';
 import type { QualifiedDivisionModel } from './qualify-view';
 
-export const UNPOSTED_COUNT = 'USA Field Hockey has not said how many teams go on from this site to the National Indoor Tournament.';
+/**
+ * How many teams go on, by age group: the rule of 12 where a division plays it (qualify-view.ts readsTwelve), the number on
+ * USA Field Hockey's list where it does not, and that nobody has said before there is one.
+ */
+export function placesRule(divisions: readonly Pick<QualifiedDivisionModel, 'short' | 'places' | 'standard' | 'morePools'>[]): string {
+  const twelve = divisions.filter((d) => d.standard);
+  const listed = divisions.filter((d) => !d.standard && d.places !== null);
+  const open = divisions.filter((d) => !d.standard && d.places === null);
+  const ages = (of: typeof twelve) => (of.length === divisions.length ? '' : `${listWords(of.map((d) => d.short))} `);
+  return [
+    twelve.length === 0
+      ? null
+      : `12 ${ages(twelve) || 'teams of each age group'}${ages(twelve) ? 'teams' : ''} go on to the National Indoor Tournament in February: each pool’s winner and the winner of each 2nd v 3rd crossover.`,
+    listed.length === 0 ? null : `USA Field Hockey’s list has ${listWords(listed.map((d) => `${d.places} ${d.short} teams`))} from this site going on to the National Indoor Tournament.`,
+    open.length === 0 ? null : `USA Field Hockey has not said how many ${ages(open)}teams go on from this site to the National Indoor Tournament.`,
+    open.length === divisions.length && open.every((d) => d.morePools) ? 'It has more pools than the sites that send 12.' : null,
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
 
 /**
  * "Qualified for the NIT" on a qualifier's page (DESIGN §49.7, §74.4): who has gone on to the National Indoor Tournament
  * from there, by age group, the games between pool winners first. Before a place is decided, one line on how a team gets
- * there. Once USA Field Hockey posts the site's list, the teams are that list's ("Official"). A site no source says the
- * number for (qualify-view.ts readsTwelve) has its crossovers' results, and says so.
+ * there. Once USA Field Hockey posts the site's list, the teams are that list's ("Official"). An age group no source says
+ * the number for has its crossovers' results, and the line says so.
  */
 export function NitqQualified({
   divisions,
@@ -23,13 +42,11 @@ export function NitqQualified({
   /** The season page's list of every site's qualified teams. */
   season: string;
 }) {
-  const posted = divisions.every((d) => d.places !== null);
+  const posted = divisions.some((d) => d.places !== null);
   const places = divisions.reduce((n, d) => n + (d.places ?? 0), 0);
   const decided = divisions.reduce((n, d) => n + Math.min(d.teams.length, d.places ?? 0), 0);
-  const official = divisions.length > 0 && divisions.every((d) => d.official);
-  const rule = posted
-    ? '12 teams of each age group go on to the National Indoor Tournament in February: each pool’s winner and the winner of each 2nd v 3rd crossover.'
-    : `${UNPOSTED_COUNT} It has more pools than the sites that send 12.`;
+  const official = divisions.filter((d) => d.places !== null).every((d) => d.official);
+  const rule = placesRule(divisions);
   const everySite = (
     <Link href={season} prefetch={false} className="sx-link">
       Every site’s qualified teams

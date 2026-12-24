@@ -3,7 +3,7 @@ import type { ResultLineModel } from './result-line';
 
 /**
  * Archived games as lines (DESIGN §74.2): the winner first and in bold, the score, the other side; then what the game
- * was, where no heading says it, a shoot-out or a forfeit, and the day, time and field. Read aloud in the order drawn.
+ * was, where no heading says it, a shoot-out, a forfeit or that no score was posted, and the day, time and field. Read aloud in the order drawn.
  */
 export function ResultLines({ games }: { games: readonly ResultLineModel[] }) {
   return (
@@ -19,12 +19,12 @@ export function ResultLines({ games }: { games: readonly ResultLineModel[] }) {
   );
 }
 
-/** 'WC Eagles 7–0 Texas Pride'. */
+/** 'WC Eagles 7–0 Texas Pride': only a winner is bold, so a California team that lost is not. */
 export function ResultSentence({ game: g }: { game: ResultLineModel }) {
   return (
     <>
-      <TeamName team={g.sides[0]} strong={g.decided} /> <span className={g.score ? 'sx-num font-semibold' : 'text-ink-2'}>{g.score ?? 'v'}</span>{' '}
-      <TeamName team={g.sides[1]} />
+      <TeamName team={{ ...g.sides[0], california: false }} strong={g.decided} /> <span className={g.score ? 'sx-num font-semibold' : 'text-ink-2'}>{g.score ?? 'v'}</span>{' '}
+      <TeamName team={{ ...g.sides[1], california: false }} />
     </>
   );
 }

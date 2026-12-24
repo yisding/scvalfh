@@ -32,7 +32,8 @@ import type { FestivalFile, FestivalGame } from '../../../../src/domain/tourname
 import { NITQ_SEASON } from '../../../../src/domain/tournaments/nitq-season';
 import type { PastDivision } from '../../../../src/domain/tournaments/past-results-schema';
 import { FOLLOW_CONFIG, type FollowEventId } from '../../../../src/site/features/tournaments/event/event-follow-script';
-import { calendarTournaments, TOURNAMENT_KINDS, type NextLive } from '../../../../src/site/features/tournaments/clubs/club-next';
+import { TOURNAMENT_KINDS } from '../../../../src/domain/clubs/club-events-schema';
+import { calendarTournaments, type NextLive } from '../../../../src/site/features/tournaments/clubs/club-next';
 import { buildNationalClubView, type NationalClubView, type NationalViewDeps } from '../../../../src/site/features/tournaments/clubs/club-page-view';
 import type { ClubTeamRow } from '../../../../src/site/features/tournaments/event/team-row';
 import { placeWords } from '../../../../src/site/words/event-place';
@@ -218,6 +219,27 @@ describe('Next', () => {
     expect(ahead > 0).toBe(liveEditions().some((e) => !isOver(getFestival(e.festivalKey))));
   });
 
+  it('drops an event once the club’s own games there are final and none is to come, whatever others still play', () => {
+    for (const p of pages) {
+      const v = views.get(p.club.slug)!;
+      const next = new Set(v.next.events.flatMap((e) => (e.kind === 'live' ? [e.key] : [])));
+      const byEvent = new Map<string, typeof entered>();
+      const entered = liveOf(p);
+      for (const t of entered) byEvent.set(t.edition.path, [...(byEvent.get(t.edition.path) ?? []), t]);
+      for (const [path, teams] of byEvent) {
+        const f = getFestival(teams[0]!.edition.festivalKey);
+        const own = f.games.filter((g) => isIn(g, new Set(teams.map((t) => t.teamId))));
+        const open = own.some((g) => g.status !== 'final');
+        if (open && f.tournament.endDate >= day) expect(next.has(path), `${v.slug} ${path}`).toBe(true);
+        // Left in Next with every game it has final: a game its place or a result still puts it in.
+        const feeds = f.games.some((g) => g.kind === 'placement' && g.status !== 'final' && teams.some((t) => f.teams.find((x) => x.id === t.teamId)!.divisionKey === g.divisionKey));
+        if (next.has(path)) expect(open || own.length === 0 || feeds, `${v.slug} ${path}`).toBe(true);
+      }
+    }
+    // Between a site's two age groups: Brighton with one U16 game still to play is over for a club with no team in it.
+    expect(views.get('sf-hawks')!.next.events.map((e) => e.key)).not.toContain('/tournaments/nitq-brighton/2027');
+  });
+
   it('lists the NIT when a qualifier’s results or USA Field Hockey’s list put a team through, and no other time', () => {
     for (const p of pages) {
       for (const [age, nit] of Object.entries(NITQ_SEASON.nit)) {
@@ -260,7 +282,7 @@ describe('Next', () => {
       expect(v.next.undated.map((e) => e.href), v.slug).toEqual(plans.filter((e) => e.start === null).map((e) => `/club-calendar#${e.id}`));
       expect(v.next.datesRead !== null, v.slug).toBe(dated.length + v.next.undated.length > 0);
       const none = v.next.events.length + v.next.undated.length === 0;
-      expect(textOf(html.get(v.slug)!).includes('No upcoming event posted.'), v.slug).toBe(none);
+      expect(textOf(html.get(v.slug)!).includes('No upcoming event found for this club’s teams.'), v.slug).toBe(none);
     }
     for (const kind of ['league', 'play-day', 'pickup', 'pathway'] as const) expect(TOURNAMENT_KINDS.has(kind), kind).toBe(false);
   });
@@ -387,7 +409,7 @@ describe('a team’s row', () => {
       }
       // What the row says is what the page prints.
       const text = textOf(html.get(v.slug)!);
-      for (const r of rowsOf(v)) if (r.record && r.slug === null) expect(text, `${v.slug} ${r.key}`).toContain(`${r.name} ${r.record} ${r.age}`);
+      for (const r of rowsOf(v)) if (r.record && r.slug === null) expect(text, `${v.slug} ${r.key}`).toContain([r.name, r.record, r.age].filter(Boolean).join(' '));
     }
     expect(records).toBeGreaterThan(4000);
   }, 120_000);
@@ -494,7 +516,7 @@ describe('clubs by name', () => {
   it('SF Hawks U19 went 1-1-1 at Brighton on every page but the pool’s table, which counts the pool alone', async () => {
     const team = 'SF Hawks U19';
     for (const path of ['/national-clubs/sf-hawks', '/tournaments/nitq/2026-27']) {
-      expect(textOf(await body(path)), path).toContain(`${team} Following 1-1-1 U19 · 2nd in Pool C, won 2nd v 3rd · Qualified for the NIT`);
+      expect(textOf(await body(path)), path).toContain(`${team} Following 1-1-1 2nd in Pool C, won the 2nd v 3rd crossover · Qualified for the NIT`);
     }
     expect(textOf(await body(BRIGHTON))).toContain('U19 · Pool C · 1-1-1 · 2nd of 3, final');
     const own = textOf(await body(`${BRIGHTON}/teams/u19-sf-hawks`));

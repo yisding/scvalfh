@@ -57,6 +57,14 @@ export interface EventClubs {
   teams?: { name: string; club: string | null }[];
 }
 
+/**
+ * Whether a club is a California one as the registry has it: its state, its flag, or its page among this site's clubs
+ * (all Californian).
+ */
+export function isCaliforniaClub(c: Pick<NationalClub, 'state' | 'california' | 'siteClub'>): boolean {
+  return c.state === 'CA' || c.california === true || c.siteClub !== undefined;
+}
+
 /** The event's clubs, in its own order, with its overrides applied. Throws for an event the file does not have. */
 export function eventClubs(file: NationalClubsFile, event: string): EventClubs {
   const e = file.events[event];
@@ -65,16 +73,20 @@ export function eventClubs(file: NationalClubsFile, event: string): EventClubs {
   const overrides = e.overrides ?? {};
   // An event's own prefix wins over the same prefix of another club it lists.
   const eventPrefixes = new Set(Object.values(overrides).flatMap((o) => o.match ?? []));
-  const clubs = e.clubs.map((slug): EventClub => {
+  const matchOf = (slug: string) => [...bySlug.get(slug)!.match.filter((m) => !eventPrefixes.has(m)), ...(overrides[slug]?.match ?? [])];
+  const programsHere = (slug: string) => e.clubs.filter((x) => bySlug.get(x)!.programOf === slug);
+  // A program's teams are its club's (the club's page has them all): under the club's name, and among its own where the
+  // event has both.
+  const clubs = e.clubs.filter((slug) => !e.clubs.includes(bySlug.get(slug)!.programOf ?? '')).map((slug): EventClub => {
     const c = bySlug.get(slug)!;
     const o = overrides[slug] ?? {};
     return {
       slug,
       page: c.programOf ?? slug,
-      name: c.name,
-      match: [...c.match.filter((m) => !eventPrefixes.has(m)), ...(o.match ?? [])],
+      name: bySlug.get(c.programOf ?? slug)!.name,
+      match: [slug, ...programsHere(slug)].flatMap(matchOf),
       region: c.region ?? null,
-      california: c.california ?? false,
+      california: isCaliforniaClub(c),
       norCal: c.norCal ?? false,
       siteClub: c.siteClub ?? null,
       website: c.website ?? null,

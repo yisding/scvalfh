@@ -223,7 +223,8 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
       const { games, finals } = festivalCounts(file);
       console.log(`fetch-nitq: ${site.slug}: ${file.divisions.length} divisions, ${file.teams.length} teams, ${finals} of ${games} games final`);
       for (const { team, club } of unclaimedTeams(getNationalClubs(), 'nitq', file.teams.map((t) => t.name))) {
-        console.warn(`fetch-nitq: ${site.slug}: no club of the season claims "${team}", which starts as ${club}'s teams do (data/field-hockey/national-clubs.json)`);
+        // An annotation on the run, which a person sees: the team is on no club's page until the club is listed for the season.
+        console.log(`::warning::fetch-nitq: ${site.slug}: no club of the season claims "${team}", which starts as ${club}'s teams do (data/field-hockey/national-clubs.json)`);
       }
     } catch (err) {
       failed++;

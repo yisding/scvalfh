@@ -19,7 +19,7 @@ import { FEST_LIVE_ONLY } from './live-window';
  * it: the team TourneyMachine named; else, when the source pool is complete and one team is alone at that place, that
  * team "from the final pool table"; else, while the pool is under way or the place is tied (a full tie is listed
  * alphabetically: DESIGN §35.5), "Now: <team>" in the secondary grey; else the slot alone. A final's winner is bold; a
- * level final reads "Tied — shoot-out" and names no winner. A game in progress says "Live" and gives its score so far
+ * level final reads "Shoot-out, result not posted" and names no winner. A game in progress says "Live" and gives its score so far
  * only while the event's short refreshes are running (src/site/features/tournaments/event/live-window.ts).
  */
 export function PlacementBracket({ columns, label, through }: { columns: readonly BracketColumnModel[]; label: string; through?: ReadonlySet<string> }) {

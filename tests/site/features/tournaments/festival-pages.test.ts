@@ -450,21 +450,24 @@ describe('a team page', () => {
 });
 
 describe('what a team page says is next', () => {
-  /** The fact beside `label` in the page's summary list. */
-  const fact = (html: string, label: string) => textOf(html.split('<dl')[1]!.split('</dl>')[0]!.split(`>${label}</dt>`)[1]!.split('</dd>')[0]!).trim();
+  /** The fact beside `label` in the page's summary list; null where it has none. */
+  const fact = (html: string, label: string) => {
+    const at = html.split('<dl')[1]!.split('</dl>')[0]!.split(`>${label}</dt>`)[1];
+    return at === undefined ? null : textOf(at.split('</dd>')[0]!).trim();
+  };
   const [beforeNit, afterNit] = ['2027-02-01', '2027-03-01'];
   const nitWords = (age: 'U16' | 'U19') => {
     const { start, end, place } = NITQ_SEASON.nit[age];
     return `National Indoor Tournament, ${dateSpan(start, end)}, ${place}`;
   };
 
-  it('is its next game, by time, field and opponent, and once there is none that no more are scheduled', async () => {
+  it('is its next game, by day, time, field and opponent, and nothing at all once the event is over', async () => {
     const thursday = FILE.games.find((g) => g.sides.some((s) => s.teamId === sfTeam.id))!;
     const opponent = FILE.teams.find((t) => t.id === thursday.sides.find((s) => s.teamId !== sfTeam.id)!.teamId)!.name;
     const field = FILE.fields.find((f) => f.id === thursday.fieldId)!.name;
     const before = await renderAt(AHEAD, () => TeamPage(params({ team: sfTeam.slug })));
-    expect(fact(before, 'Next')).toMatch(new RegExp(`^Thu \\d+:\\d\\d [AP]M ET, ${field} v ${opponent}$`));
-    for (const [slug, html] of TEAM_PAGES) expect(fact(html, 'Next'), slug).toBe('No more games on the schedule');
+    expect(fact(before, 'Next')).toMatch(new RegExp(`^Thu Nov 26, \\d+:\\d\\d [AP]M ET, ${field} v ${opponent}$`));
+    for (const [slug, html] of TEAM_PAGES) expect(fact(html, 'Next'), slug).toBeNull();
   });
 
   it('is the final or placement game its place or a result will put it in, by the event’s own word for one', () => {
@@ -487,11 +490,11 @@ describe('what a team page says is next', () => {
         const html = render(await routes.Team(params({ team: t.slug })));
         const qualified = html.includes('data-nit-qualify="qualified"');
         if (qualified) through += 1;
-        expect(fact(html, 'NIT'), t.slug).toMatch(qualified ? /^Qualified · (1st in Pool [A-Z]|Won 2nd v 3rd crossover, \d+–\d+ v .+)$/ : /^Did not qualify · .+/);
+        expect(fact(html, 'National Indoor Tournament'), t.slug).toMatch(qualified ? /^Qualified · (1st in Pool [A-Z]|Won 2nd v 3rd crossover, \d+–\d+ v .+)$/ : /^Did not qualify · .+/);
         // Until its last day, by the day the files were read.
         const age = d.short as 'U16' | 'U19';
         const nitAhead = qualified && NITQ_SEASON.nit[age].end >= tournamentDataDay();
-        expect(fact(html, 'Next'), t.slug).toBe(nitAhead ? nitWords(age) : 'No more games on the schedule');
+        expect(fact(html, 'Next'), t.slug).toBe(nitAhead ? nitWords(age) : null);
       }
       expect(through, d.short).toBe(12);
     }

@@ -33,9 +33,10 @@ export const CLUB_RESULTS_LEGACY = '/club-results';
  * U19)'. A region's championship was one tournament per age group in some years and one in others.
  */
 export function archiveEditionLabel(file: Pick<PastEdition, 'id' | 'series' | 'name' | 'start'>): string {
+  const at = archiveAddress(file);
   const year = /(\d{4})$/.exec(file.id)?.[1] ?? file.start.slice(0, 4);
   const ages = /\(([^)]+)\)\s*$/.exec(file.name)?.[1]?.replaceAll('U-', 'U');
-  return ages ? `${year} (${ages})` : editionYears(archiveAddress(file).series, year);
+  return ages ? `${year} (${ages})` : editionYears(at.series, /^\d{4}-\d{2}-\d{2}$/.test(at.edition) ? at.edition : year);
 }
 
 /**
@@ -124,14 +125,26 @@ export function isArchiveEdition(e: TournamentEdition): e is ArchiveEdition {
   return e.state === 'archive';
 }
 
+/** A site of USA Field Hockey's National Indoor Tournament Qualifiers. */
+export const isQualifier = (e: Pick<PastEdition, 'series'>): boolean => /^nitq(-|$)/.test(e.series);
+
+/** The events that name each pool's winner and no champion over them (DESIGN §35.5, §37; the indoor festivals' notes). */
+const POOL_WINNER_SERIES: ReadonlySet<string> = new Set(['national-hockey-festival', 'shootingstar', 'nif', 'nif-ocean-city']);
+
+/** Whether a pool's winner is a thing the event itself recognizes. */
+export const crownsPoolWinners = (e: Pick<PastEdition, 'series'>): boolean => POOL_WINNER_SERIES.has(e.series);
+
 /**
- * Whether an archived edition played for a title. The National Hockey Festival and the Indoor Tournament Qualifiers do
- * not: each team has one game after its pool, against the team at its place in another pool, so no game there is a
- * final and no bracket is drawn, whatever shape four of their games happen to make (DESIGN §74.2).
+ * Whether an archived edition played for a title. The events that name pool winners do not, nor the Winter Escape, which
+ * names nobody (§54), nor a qualifier: a team there has at most one game after its pool, against the team at its place in
+ * another pool, so no game is a final and no bracket is drawn, whatever shape four of them happen to make (DESIGN §74.2).
  */
 export function playsForTitle(e: Pick<PastEdition, 'series'>): boolean {
-  return e.series !== 'national-hockey-festival' && !/^nitq(-|$)/.test(e.series);
+  return !crownsPoolWinners(e) && !isQualifier(e) && e.series !== 'winter-escape';
 }
+
+/** Whether a division's source gives two teams 1st place, which its note says (Junior Premier Hockey's, jph-results.ts). */
+export const sharesFirst = (d: Pick<PastDivision, 'note'>): boolean => /shares places: [^;.]+ 1st[;.]/.test(d.note ?? '');
 
 /**
  * An archived edition's address: /tournaments/<series>/<edition>, where src/domain/tournaments/editions.ts puts its

@@ -1,6 +1,6 @@
 /**
  * A team's card: its record, its place, its last result and next game, and whether more games are ahead that the feed
- * has not put it in yet. The hub, the club pages and the clubs list print it.
+ * has not put it in yet. The event's own page and the team's print it, and a club's page reads it for Next.
  */
 import { recordString } from '../../../../../domain/games/record-words';
 import type { QualifyModel } from './qualify-model';

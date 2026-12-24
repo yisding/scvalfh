@@ -9,7 +9,7 @@ import { FEST_LIVE_ONLY } from './live-window';
  * one column on a phone, columns of 21rem from 44rem): the field and the state ("Final"; "Live" and the score so far
  * only while the event's short refreshes are running, src/site/features/tournaments/event/live-window.ts) in the status
  * slot (the slot heading carries the time), the two sides in the feed's order with their scores, the winner bold
- * and the loser grey, and a note line: division, pool or "Placement", game number, and "Tied — shoot-out" for a
+ * and the loser grey, and a note line: division, pool or "Placement", game number, and "Shoot-out, result not posted" for a
  * level placement game, which names no winner.
  *
  * A side of a placement game still open prints its slot ("Pool R 1st") in the secondary grey, with the team that

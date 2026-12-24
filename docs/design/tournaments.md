@@ -158,7 +158,7 @@ club except the adult teams "Stars" and "Stripes".
   how a team was matched to its club: the sourcing stays in the clubs' `evidence` (national-clubs.json since §56; docs/DATA-SOURCES.md).
 - **Profile on every club and team page** (owner ask, 2026-11-26). A club page and each of its team pages print
   the same hometown (in the header line), one-sentence description (at most 25 words, curated or inherited from the
-  site club) and "Club website" link (`clubProfile` in src/site/features/tournaments/event/event-club-view.ts); a test holds every team
+  site club) and "Club website" link (`clubProfile` in src/site/features/tournaments/event/club-profile.ts); a test holds every team
   page to its club page. Each field appears only with a quoted source. Still empty on 2026-11-26: Excelsior and
   Weston (no source says which club sends the team; the owner placed both on 2026-11-28: Jamaica and Weston, Fla.), Stars and Stripes (no source says who they are), and the
   descriptions of Beastie (Maryland, from USA Field Hockey's Club Finder) and FireStyx (Fleetwood, Pa.).
@@ -236,7 +236,7 @@ open ("Tied for 1st now."). A place is settled by the table only when the pool i
 apart from both neighbours. Once settled, the game is the team's everywhere (its page, its card, its club's
 schedule and team section), with its score and result chip, whether or not TourneyMachine fills the side, and a
 team is never shown as its own opponent (in a one-pool division, the slot it holds now prints alone). Placement games tied at full time are decided by a shoot-out and the
-feed has no shoot-out field, so such a game shows "Tied — shoot-out" and no winner is picked. Scores follow the
+feed has no shoot-out field, so such a game shows "Shoot-out, result not posted" and no winner is picked. Scores follow the
 site's score rules (an en dash, never 0, for a missing score). The site is unofficial; the corrections link is the
 site's usual thread.
 
@@ -835,7 +835,7 @@ event staff post.
 
 The packet says nothing of a placement game level at the end either, so `placementTie: 'unstated'` (the other three
 events' rules send one to a shoot-out, `'shoot-out'`): a level final score shows as it is, with no winner and without
-the other events' "Tied — shoot-out" note, and a side that game feeds stays its slot ("Winner of B1") until
+the other events' "Shoot-out, result not posted" note, and a side that game feeds stays its slot ("Winner of B1") until
 TourneyMachine names the team (review of PR #392).
 
 **Between two rounds of placement games** (review of PR #392). U12's B21 and B22 are fed by B1 and B2 (`from`). A
@@ -1133,7 +1133,8 @@ build has no such route, and `/national-clubs` is its 404.
 Both are static. `[club]` has `generateStaticParams` over the pages and `dynamicParams = false`, so
 `/national-clubs/nope` is the root 404. The code is `src/store/tournaments/national-club-directory.ts` (which team is whose, and which
 club has a page), `src/store/tournaments/national-club-archive.ts` (the archived editions, the tournaments family's),
-`src/site/features/tournaments/clubs/national-club-view.ts` (the view models) and `src/site/features/tournaments/clubs/NationalClubsPages.tsx`.
+`src/site/features/tournaments/clubs/club-page-view.ts` and `national-index-view.ts` beside it (the view models), and
+`src/site/features/tournaments/clubs/NationalClubPage.tsx` and `src/site/features/tournaments/clubs/NationalClubsIndexPage.tsx`.
 The route files are thin.
 
 - **The index.** California's clubs first, then one section per state A to Z (by its full name; a country such as
@@ -1160,8 +1161,8 @@ The route files are thin.
 - **At a live edition** a team is the club's when the event's own resolution (`src/store/tournaments/live-event-files.ts`, §56.2)
   gives it a curated club. A team that took an automatic club of its own name belongs to no national club.
 - **In the archive** (`data/field-hockey/past-results/*.json`, `data/field-hockey/ranking-results/*.json`) a team is
-  tied by `tieTeam(file, name)` with no event, and only in an edition and division the club rating reads. Everywhere
-  else in the archive a team is no one's. The registry's prefixes were checked against the rating's events; tried on
+  tied by `tieTeam(file, name)` with no event, and only in an edition and division the club rating reads (*and, by §74.1,
+  in the U8 to U12 divisions and by the archive's hand ties*). Everywhere else in the archive a team is no one's. The registry's prefixes were checked against the rating's events; tried on
   every division of every archived file they would tie teams nobody checked.
 - **Programs fold into their parent.** A team of a program (`programOf`: NorCal Wolves, Omega Blue) is listed on the
   parent's page with "Program: Omega Blue". A program has no page of its own. An alias needs no page or redirect.
@@ -1255,10 +1256,19 @@ page says only what its source states.
 - **HTC is two clubs.** HTC CA, HTC's California program, is `/clubs/htc`'s; HTC of Madison, Conn. (`htc-fhc`) has its own
   page and no `/clubs` one.
 - **A club's results are its registry ties and the archive's hand ties** (`club` and `joint` in
-  `data/field-hockey/past-results/`), so the U8 to U12, boys' and adult teams the rating leaves out are on its page.
+  `data/field-hockey/past-results/`). The registry's rule reads the divisions the rating does and the U8 to U12 ones, whose
+  teams play under the same names (`src/domain/club-rating/national-club-teams.ts`); a boys' or an adult team is on the page
+  only by a hand tie.
+- **Every name a club's teams play under at a qualifier is in the registry**: last seasons' 75 qualifier clubs are on the
+  `nitq` list of `data/field-hockey/national-clubs.json` too, so a team that comes back is tied when its site's schedule
+  goes up. A program is at an event under its parent's name, and under the parent's entry where both are there.
+- **An age beside a team's name is left out where the name says it** (`ageBeside`,
+  `src/site/features/tournaments/event/team-row.ts`): "SF Hawks U16 0-2-2", not "… U16 0-2-2 U16".
 - **One naming.** An edition is its series' name and its year ("National Club Championship 2026", "NIT Qualifier,
   Brighton, 2025–26"); the organizer's own title is in the page's About section alone. Ages are "U14"
   (`src/site/features/tournaments/archive/division-words.ts`). "California teams" is the one heading for them.
+- **One rule for a California club**: `isCaliforniaClub` (`src/domain/tournaments/national-club-registry.ts`), its state, its
+  flag or its `/clubs` page. The list of clubs, a live event's California section and an archived edition's all use it.
 - **The refresh warns** of a team no club claims whose name a registry club elsewhere would match. It never ties one by
   itself: "Ambush" at the Winter Escape is not Charlotte Ambush.
 
@@ -1266,16 +1276,33 @@ page says only what its source states.
 
 - **An edition's page** leads with who won: one line per division ("WC Eagles won, 7–0 v Texas Pride"), its age linking
   the division, then the California teams with record and finish, then About. A division whose source names no champion
-  says "no champion named" with its pools and teams, where the event plays for one.
+  says "no champion named" with its pools and teams, where the event plays for one, and "1st place shared" where its note
+  says two share it.
+- **An event with no champion says who its pool winners beat** (`divisionFirsts`,
+  `src/site/features/tournaments/archive/division-view.ts`): a qualifier's 1st v 1st games, winner first, as a live season's
+  page has them (§74.4), and the other pool winners of an event that names pool winners (`crownsPoolWinners`,
+  `src/domain/tournaments/archive-editions.ts`), folded past six. The Winter Escape names nobody (§54), so nor does its page.
 - **An edition of one division has no division page.** The edition's page is it, and the old address redirects.
 - **A division's page**, in order: "How <the champion> won" (the final in a sentence, how the division was played where
   the pools and the bracket fit the sentence, then the champion's games in order, each round named), the California teams,
   the bracket, the games after the pools that no bracket holds, the final places with each team's run to unfold, the
-  games for lower places (folded), the pools each with its games, the rest of the games, rosters and sources.
+  games for lower places (folded), the pools each with its games, the games between pools, the rest of the games, rosters
+  and sources. With a champion and no game known it is "Winner" and one line.
+- **A champion with no final gets a reason.** Where every two teams met as often as any other, the page says so, and gives
+  both sides' goals when the second team's record is the same; else it says that the source names no final.
+- **Games between two pools have their own section, after the pools.** Some of TourneyMachine's tables count them and some
+  do not, so a game is headed by what its sides' tables show ("Counted in neither pool's table", "Counted in both pools'
+  tables"), and by nothing where the figures do not say. A pool whose table counts more results than the source lists
+  games for says so.
+- **What a record leaves out is beside it**: a forfeit with no score is in no record, so a team's line says "Lost 2 by
+  forfeit". A game of an event that is over with neither score nor winner is "No score posted".
+- **A round robin for places is not a knockout**: a level game among three teams that all meet is a tie, and names no
+  winner from the places its sides ended in.
 - **A bracket is worked out from the results** (`src/domain/tournaments/knockout.ts`): the files hold games by day, not by
   round. The page says so. It is drawn only where the games make a tree and the event plays for a title: never for the
   Festival, a qualifier or another event of one game for a place, whose last games are not finals (`playsForTitle`).
-- **"Champion" and "won" need a source that states first place.** A division with none says "No champion is named.", and
+- **"Champion" and "won" need a source that states first place**, of an event that plays for one: TourneyMachine prints a
+  "champion" of a festival or a showcase too, where its organizer names pool winners. A division with none says "No champion is named.", and
   one whose games make a tree prints its last game as the final, worked out from the results. An event of one game for a
   place says nothing of a champion, since it never had one.
 - **A lower flight has no champion of the division.** The 2025 Sunshine Showcase played several knockouts, split by pool
@@ -1286,7 +1313,10 @@ page says only what its source states.
 - **A level knockout game names who went through only when a later round or a stated place proves it.** TourneyMachine's
   shoot-out mark is on the first side of every level game, so it proves nothing and is not read (DATA-SOURCES names it).
 - **A team's row opens at its anchor** (`#t-<team>`), on load and from a link on the page
-  (`src/site/ui/OpenAtHash.tsx`), since the row may be inside a fold.
+  (`src/site/ui/OpenAtHash.tsx`), since the row may be inside a fold. It is put in view again a frame later: a phone's
+  bracket folds its earlier rounds as the page starts and moves what is under it.
+- **Opponents are links in the champion's run alone.** The folded runs name them in plain text, since the list a run is folded
+  in links every one of them.
 
 ### 74.3 A club's page and the list of clubs
 
@@ -1295,9 +1325,12 @@ page says only what its source states.
 - **Next** holds every event ahead, soonest first: a live event's games by time for the soonest (Eastern first, §35.4),
   one line a team for the later ones; the NIT its teams have qualified for, from the qualifiers' results; and the club
   calendar's tournaments that the club's own page lists, with the day those dates were read. "Ahead" is judged by the
-  newest day in the data files (`src/store/tournaments/data-day.ts`), never the reader's clock. Once a game of the soonest
+  newest day in the data files (`src/store/tournaments/data-day.ts`), never the reader's clock, and by the club's own games:
+  an event is over for a club once its teams' are all final and none is to come, whoever else still plays (`eventOver`,
+  `src/site/features/tournaments/clubs/club-next.ts`). Once a game of the soonest
   event is final its teams' records follow the schedule ("Results so far", at every event under way, as two can share a
-  weekend), and once all are, the event moves to its season.
+  weekend), and once all are, the event moves to its season. With nothing ahead it says that none was found, not that none
+  is posted: these are the sources the site reads.
 - **Titles** are championships a source states, by tournament and year.
 - **A team's row** is its name, age, record and finish, and leads to its games: its page at a live event, its row on an
   archived one (`src/site/features/tournaments/event/ClubTeamRows.tsx`). The qualifiers' season page uses the same row. An
@@ -1306,8 +1339,9 @@ page says only what its source states.
   (`src/site/features/tournaments/clubs/club-follow-css.ts`).
 - **The list of clubs** starts with a box that finds a club by name, town, a short name its teams play under or a program
   of its
-  (`src/site/features/tournaments/clubs/club-find.ts`), and reads `?q=`. When the team search on `/teams` finds nothing in
-  field hockey's build, it offers the same search there.
+  (`src/site/features/tournaments/clubs/club-find.ts`), and reads `?q=`. A club of `/clubs` with no team at these tournaments is
+  found too, and leads to its page there. When the team search on `/teams` or the home page finds nothing in field hockey's
+  build, it offers the same search.
 
 ### 74.4 The qualifiers
 
@@ -1322,9 +1356,16 @@ page says only what its source states.
 - **Before a site plays**, its page has one line on how a team qualifies.
 - **Who goes on is said only where the count is known** (`readsTwelve`, `src/site/features/tournaments/event/qualify-view.ts`).
   USA Field Hockey sends 12 teams of an age group from a site, which is its pool winners and its 2nd v 3rd winners at a
-  site of eight pools. Fitchburg's 2027 site has 12 pools an age group and 1st v 1st crossovers, and no page says how many
+  site of six pools. Fitchburg's 2027 site has 12 pools an age group and 1st v 1st crossovers, and no page says how many
   go on. Its results print, its page says the number is not posted, and nobody is marked "Qualified" until USA Field
   Hockey's list names them. For the same reason the season's page counts who has qualified and gives no total.
+- **The rule is said by age group** (`placesRule`, `src/site/features/tournaments/event/NitqQualified.tsx`): 12 and how, where the
+  format is that one; the number on USA Field Hockey's list, where it is not; and that nobody has said, before there is a
+  list. The season's page says the first once and names the sites it does not fit.
+- **A crossover's result is "won the 2nd v 3rd crossover"**, in every list and on every page. A level one is "Shoot-out,
+  result not posted", the one phrase for it at every live event (`SHOOTOUT_WORDS`,
+  `src/site/features/tournaments/event/model/sides.ts`).
+- **A team's page has no section on where its place could send it once that is settled**: its games say where it went.
 - **"This weekend"** is a weekend with a site whose schedule is posted, through its last day.
 
 ### 74.5 One rule for a record
@@ -1342,7 +1383,12 @@ Clubs tab by win rate (§37.8). A shoot-out's winner counts only where the sourc
   is listed: a club's page has them. Year links keep the old hub's anchors (`#cal-cup-2026`).
 - **`/tournaments/nitq`** lists every site's past seasons.
 - **One tab row**, Tournaments, National clubs and Calendar (`src/site/features/tournaments/TournamentTabs.tsx`), heads the
-  three. The calendar's "Earlier" keeps, folded, only the events with no results on this site.
+  three. The calendar's "Earlier" keeps, folded, only the events with no results on this site, archived or on the event's own
+  pages (`resultsPathOfCalendarEvent`, `src/store/tournaments/tournaments.ts`), and every link to an entry that has left goes
+  to those results.
+- **Every page of an event names the event, its place and its dates** above its tabs, and has the edition's year in its
+  title: a team's page is most often opened from a message. Days are dates ("Sat Nov 28, 9:00 AM ET"), since a page is
+  read weeks later too.
 - **An event's hub** changes its order once every game is final: results by age group first (each final for 1st place,
   and the winners of the pools that feed none where the event's rules recognize them, §35.5, §37), then the California teams, the
   reader's teams and About. While it is ahead or on, the reader's teams lead, then California's, the latest results, what

@@ -138,7 +138,7 @@ export interface FestivalEventInfo {
   /**
    * What the organizer's rules say of a placement game level at the end: 'shoot-out' (USA Field Hockey's regulations
    * D.4 for the festival, its indoor regulations D.b.viii for the NITQ, and Shooting Star's packet), so a level final
-   * score reads "Tied — shoot-out" with no winner, the shoot-out not being posted; 'unstated' where the rules say
+   * score reads "Shoot-out, result not posted" with no winner, the shoot-out not being posted; 'unstated' where the rules say
    * nothing of it (the Winter Escape's club packet), so the row shows the level score and names no way it is settled.
    */
   placementTie: 'shoot-out' | 'unstated';

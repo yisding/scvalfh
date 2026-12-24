@@ -22,6 +22,8 @@ import type { SearchIndex } from '../../../catalog/teams/team-search';
 export interface FindYourTeamProps {
   /** The search index over every team, built by the page on the server. */
   index: SearchIndex;
+  /** The club teams' search, where the build has one: a club's name is no team's here. */
+  clubSearch?: string;
 }
 
 /** Where focus lands once a team is pinned from this block: its league's tab, else `#main`. */
@@ -44,13 +46,13 @@ function focusAfterPin(_slug: string, leagueId: string): void {
   else run();
 }
 
-export function FindYourTeam({ index }: FindYourTeamProps) {
+export function FindYourTeam({ index, clubSearch }: FindYourTeamProps) {
   return (
     <section data-scope="none" aria-labelledby="find-your-team" className="sx-section sx-js-only lg:hidden" data-first="">
       <h2 id="find-your-team" className="sr-only">
         Find your team
       </h2>
-      <TeamFinder index={index} mode="pin" compact placeholder="Find your team" onPin={focusAfterPin} />
+      <TeamFinder index={index} mode="pin" compact placeholder="Find your team" clubSearch={clubSearch} onPin={focusAfterPin} />
     </section>
   );
 }

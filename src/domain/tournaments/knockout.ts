@@ -15,7 +15,8 @@
  *     the championship left out follows it, in the order of their pool places. A name that contradicts a place the
  *     source states is not given.
  *   - **A level game's winner** is the one the source names, else the side that played on in the winners' place, else
- *     the side a stated final place puts higher, else nobody: a shoot-out the source does not post.
+ *     the side a stated final place puts higher, else nobody: a shoot-out the source does not post. Three teams that play
+ *     each other for their places play a round robin, where a level game is a tie.
  *
  * tests/domain/tournaments/knockout.test.ts holds the rules on fixtures and every archived division to its stated places.
  */
@@ -45,6 +46,8 @@ export interface KnockoutGame {
   /** In the championship's bracket, how many rounds before the final: 0 the final, 1 a semifinal. */
   round: number | null;
   winner: 0 | 1 | null;
+  /** One of a group's games for its places, each team against each other: a level one is a tie. */
+  roundRobin: boolean;
 }
 
 export interface DivisionKnockout {
@@ -87,8 +90,16 @@ class Reader {
       .sort((a, b) => (a.g.date ?? '').localeCompare(b.g.date ?? '') || (a.g.time ?? '').localeCompare(b.g.time ?? '') || a.i - b.i);
     for (const { g, i } of order) {
       for (const s of g.sides) this.played.set(s.team!, [...(this.played.get(s.team!) ?? []), i]);
-      this.winners.set(i, statedWinner(g) ?? this.placedWinner(g));
     }
+    for (const { g, i } of order) this.winners.set(i, statedWinner(g) ?? (this.inRoundRobin(i) ? null : this.placedWinner(g)));
+  }
+
+  /** Whether both sides of a game for a place also met one third team in games for places. */
+  inRoundRobin(game: number): boolean {
+    const met = (team: string) =>
+      new Set(this.played.get(team)!.flatMap((i) => (this.d.games[i]!.stage === 'placement' ? this.teams(i).filter((t) => t !== team) : [])));
+    const [a, b] = this.teams(game).map(met);
+    return this.d.games[game]!.stage === 'placement' && [...a!].some((t) => b!.has(t));
   }
 
   private placedWinner(g: PastGame): 0 | 1 | null {
@@ -337,7 +348,7 @@ export function readKnockout(d: KnockoutDivision): DivisionKnockout {
     keepTrue(r);
   }
   const games = new Map<number, KnockoutGame>();
-  for (const [g, winner] of r.winners) games.set(g, { span: r.spans.get(g) ?? null, round: rounds.get(g) ?? null, winner });
+  for (const [g, winner] of r.winners) games.set(g, { span: r.spans.get(g) ?? null, round: rounds.get(g) ?? null, winner, roundRobin: r.inRoundRobin(g) });
   return { tree, games };
 }
 

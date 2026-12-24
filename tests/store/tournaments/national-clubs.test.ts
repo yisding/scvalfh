@@ -156,11 +156,11 @@ describe('tieTeam: one rule for the events and the rating', () => {
     expect(rootClub(raw, 'htc-ca')).toBe('htc-ca');
   });
 
-  it('says one thing of a club at every event: its entry’s name, region, website and description (DESIGN §74.1)', () => {
+  it('says one thing of a club at every event: its entry’s region, website and description, under the name its page has (DESIGN §74.1)', () => {
     for (const event of Object.keys(raw.events)) {
       for (const c of eventClubs(raw, event).clubs) {
         const own = raw.clubs.find((x) => x.slug === c.slug)!;
-        expect([c.name, c.region, c.website, c.description], `${event} ${c.slug}`).toEqual([own.name, own.region ?? null, own.website ?? null, own.description ?? null]);
+        expect([c.name, c.region, c.website, c.description], `${event} ${c.slug}`).toEqual([raw.clubs.find((x) => x.slug === rootClub(raw, c.slug))!.name, own.region ?? null, own.website ?? null, own.description ?? null]);
       }
     }
   });

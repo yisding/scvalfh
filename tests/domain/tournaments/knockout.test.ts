@@ -118,7 +118,7 @@ describe('readKnockout', () => {
       ['16:00', 'a1', 'c1', [1, 0]],
     ]);
     const k = readKnockout(d);
-    expect(k.games.get(4)).toEqual({ span: [5, 8], round: null, winner: 1 });
+    expect(k.games.get(4)).toEqual({ span: [5, 8], round: null, winner: 1, roundRobin: false });
     expect(k.games.get(8)!.span).toEqual([5, 6]);
     expect(k.games.get(9)!.span).toEqual([7, 8]);
     expect(k.games.get(10)!.span).toEqual([3, 4]);
@@ -162,7 +162,26 @@ describe('readKnockout', () => {
     rows[3] = ['10:00', 'a4', 'b4', null];
     expect(readKnockout(division(rows)).games.has(3)).toBe(false);
     rows[3] = ['10:00', 'a4', 'b4', null, { winner: 1 }];
-    expect(readKnockout(division(rows)).games.get(3)).toEqual({ span: [7, 8], round: null, winner: 1 });
+    expect(readKnockout(division(rows)).games.get(3)).toEqual({ span: [7, 8], round: null, winner: 1, roundRobin: false });
+  });
+
+  it('leaves a level game of a round robin for places a tie, whatever places its two sides are given', () => {
+    const placing = { stage: 'placement' as const };
+    const d = division(
+      [
+        ['09:00', 'a1', 'b1', [2, 0], { stage: 'final' }],
+        ['09:00', 'a2', 'b2', [3, 0], placing],
+        ['11:00', 'a2', 'b3', [2, 2], placing],
+        ['13:00', 'b2', 'b3', [0, 1], placing],
+      ],
+      { placements: [{ place: 1, team: 'a1' }, { place: 2, team: 'b1' }, { place: 3, team: 'a2' }, { place: 4, team: 'b3' }, { place: 5, team: 'b2' }] },
+    );
+    const { games } = readKnockout(d);
+    expect(games.get(2)).toMatchObject({ winner: null, roundRobin: true });
+    expect(games.get(1)).toMatchObject({ winner: 0, roundRobin: true });
+    // Two teams that meet once are not one.
+    const once = division(d.games.slice(0, 2).map((g, i): Row => [`${10 + i}:00`, g.sides[0].team!, g.sides[1].team!, [1, 1], { stage: 'placement' }]), { placements: d.placements });
+    expect(readKnockout(once).games.get(1)).toMatchObject({ winner: 0, roundRobin: false });
   });
 });
 

@@ -44,16 +44,16 @@ import { eventModel } from '../model/build-model';
 export function hubMetadata(event: FestivalKey): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
   const info = festivalInfo(event);
-  const PAGE_TITLE = info.title;
   const view = buildHubView(eventModel(event));
+  const title = view.name;
   const what = view.divisions.some((d) => d.hasBracket) ? `Scores, pool tables and ${placementNouns(info).many}` : 'Scores and pool tables';
   const california = view.california.length > 0 ? 'Follow your teams; California teams first.' : 'Follow your teams.';
   const description = `${what} of the ${view.name}, ${view.place}, ${view.dates}: ${plural(view.teams, 'team')}, ${view.finals} of ${plural(view.games, 'game')} final, from TourneyMachine. ${california} Unofficial.`;
   return {
-    title: PAGE_TITLE,
+    title,
     description,
     alternates: { canonical: info.base },
-    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: PAGE_TITLE, description, url: info.base },
+    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url: info.base },
   };
 }
 
@@ -80,7 +80,7 @@ export function HubPage({ event }: { event: FestivalKey }) {
       </p>
       <ul className="m-0 list-none p-0">
         {view.cards.map((card) => (
-          <TeamCard key={card.team.id} card={card} hiddenUntilFollowed />
+          <TeamCard key={card.team.id} card={card} over={over} hiddenUntilFollowed />
         ))}
       </ul>
     </section>
@@ -100,7 +100,7 @@ export function HubPage({ event }: { event: FestivalKey }) {
                 </p>
                 <ul className="m-0 list-none p-0">
                   {club.teams.map((card) => (
-                    <TeamCard key={card.team.id} card={card} as="h4" />
+                    <TeamCard key={card.team.id} card={card} over={over} as="h4" />
                   ))}
                 </ul>
               </div>

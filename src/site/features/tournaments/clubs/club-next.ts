@@ -7,10 +7,10 @@
  * - the dated tournaments and showcases the club calendar says it enters (data/field-hockey/club-events.json), for a
  *   club with a page at /clubs. A league, a play day, a pickup session or a pathway camp is not a tournament.
  *
- * Whether an event is over is the files' question: every game final, or its last day before the newest day anything
- * here was read (src/store/tournaments/data-day.ts). Never the clock's.
+ * Whether an event is over is the files' question: every game final, or the club's own with none to come, or its last day
+ * before the newest day anything here was read (src/store/tournaments/data-day.ts). Never the clock's.
  */
-import { lastDay, type ClubEvent, type ClubEventKind } from '../../../../domain/clubs/club-events-schema';
+import { TOURNAMENT_KINDS, lastDay, type ClubEvent } from '../../../../domain/clubs/club-events-schema';
 import type { NationalTeam } from '../../../../domain/club-rating/national-club-teams';
 import type { LiveEdition } from '../../../../domain/tournaments/event-keys';
 import type { FestivalEventId } from '../../../../domain/tournaments/live-events';
@@ -32,10 +32,7 @@ import { opponentWords, playingTeamIds } from '../event/model/sides';
 import { teamGame, type TeamGameModel } from '../event/model/team-games';
 import { cardOf, qualifyOf } from '../event/qualify-view';
 import { liveWindowsOf } from '../event/live-windows-of';
-import type { ClubTeamRow } from '../event/team-row';
-
-/** Kinds of calendar entry that are tournaments a club takes teams to. */
-export const TOURNAMENT_KINDS: ReadonlySet<ClubEventKind> = new Set(['tournament', 'indoor-tournament', 'showcase', 'national-event']);
+import { ageBeside, type ClubTeamRow } from '../event/team-row';
 
 interface NextHead {
   key: string;
@@ -51,8 +48,9 @@ export interface NextTeam {
   key: string;
   name: string;
   href: string;
-  age: string;
-  /** 'Fri 5:00 PM ET v NJ GRIT, Field 3'; where it qualified, at the NIT. */
+  /** Null where its name says it. */
+  age: string | null;
+  /** 'Fri Jan 15, 5:00 PM ET v NJ GRIT, Field 3'; where it qualified, at the NIT. */
   words: string;
   slug: string;
 }
@@ -93,12 +91,17 @@ export interface ClubNext {
   datesRead: string | null;
 }
 
-/** Whether a live event is over for a club's page. */
-export function eventOver(e: LiveEdition, day: string): boolean {
-  return statusLine(eventModel(e.festivalKey)).complete || getFestival(e.festivalKey).tournament.endDate < day;
-}
-
 type LiveTeam = Extract<NationalTeam['team'], { kind: 'live' }>;
+
+/** Whether a live event is over for a club's page, `teams` the club's there. */
+export function eventOver(e: LiveEdition, teams: readonly Pick<LiveTeam, 'teamId'>[], day: string): boolean {
+  const m = eventModel(e.festivalKey);
+  if (statusLine(m).complete || getFestival(e.festivalKey).tournament.endDate < day) return true;
+  return teams.every((t) => {
+    const { last, next, placementAhead, fedAhead } = cardOf(m, t.teamId);
+    return last !== null && next === null && !placementAhead && fedAhead === null;
+  });
+}
 
 function liveEvent(e: LiveEdition, teams: readonly LiveTeam[]): NextLive {
   const m = eventModel(e.festivalKey);
@@ -126,7 +129,7 @@ function liveEvent(e: LiveEdition, teams: readonly LiveTeam[]): NextLive {
       key: c.team.slug,
       name: c.team.name,
       href: c.team.href,
-      age: c.team.divisionShort,
+      age: ageBeside(c.team.name, c.team.divisionShort),
       words: c.next ? `${c.next.when} v ${opponentWords(c.next.opponent)}, ${c.next.field}` : aheadWords(c),
       slug: c.team.slug,
     })),
@@ -147,7 +150,7 @@ function indoorTournament(teams: readonly LiveTeam[], day: string): NextDated[] 
       if (!m.event.qualifying || qualifyOf(m, t.teamId).state !== 'qualified') return [];
       const { team } = cardOf(m, t.teamId);
       if (team.divisionShort.slice(0, 3) !== age) return [];
-      return [{ key: `${t.edition.path}/${team.slug}`, name: team.name, href: team.href, age, words: `qualified at ${m.file.tournament.venue.city}`, slug: team.slug }];
+      return [{ key: `${t.edition.path}/${team.slug}`, name: team.name, href: team.href, age: ageBeside(team.name, age), words: `qualified at ${m.file.tournament.venue.city}`, slug: team.slug }];
     });
     if (through.length === 0) return [];
     return [{
@@ -205,10 +208,10 @@ function undatedTournaments(site: string): ClubNext['undated'] {
 export function clubNext(teams: readonly NationalTeam[], site: string | null, day: string, datesRead: string): ClubNext {
   const live = teams.flatMap(({ team }) => (team.kind === 'live' ? [team] : []));
   const byEvent = new Map<string, LiveTeam[]>();
-  for (const t of live) if (!eventOver(t.edition, day)) byEvent.set(t.edition.path, [...(byEvent.get(t.edition.path) ?? []), t]);
+  for (const t of live) byEvent.set(t.edition.path, [...(byEvent.get(t.edition.path) ?? []), t]);
   // The NIT is listed from the results that qualify a team for it, not from a club's plan.
   const dated = site === null ? [] : calendarTournaments(getClubEventsFor(site).filter((e) => !NIT_ENTRIES.has(e.id)), day);
-  const events: NextEvent[] = [...[...byEvent.values()].map((list) => liveEvent(list[0]!.edition, list)), ...indoorTournament(live, day), ...dated];
+  const events: NextEvent[] = [...[...byEvent.values()].flatMap((list) => (eventOver(list[0]!.edition, list, day) ? [] : [liveEvent(list[0]!.edition, list)])), ...indoorTournament(live, day), ...dated];
   for (const e of dated) if (/^ncc-/.test(e.key)) e.notes.push('If a team qualifies in the spring.');
   events.sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
   const soonest = events.find((e) => e.kind === 'live');

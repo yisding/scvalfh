@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import ClubName from '../ClubName';
 import ClubSort from '../ClubSort';
+import { ageBeside } from '../team-row';
 import { buildClubIndexView } from '../club-index-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import SectionHeader from '../../../../ui/SectionHeader';
@@ -28,7 +29,7 @@ import { eventModel } from '../model/build-model';
 export function clubsMetadata(event: FestivalKey): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
   const info = festivalInfo(event);
-  const PAGE_TITLE = `${info.title} clubs`;
+  const PAGE_TITLE = `${eventHeading(eventModel(event))} clubs`;
   const view = buildClubIndexView(eventModel(event));
   const first = view.groups.some((g) => g.id !== 'all') ? ', California clubs first,' : ',';
   const description = `The ${plural(view.clubs, 'club')} with teams at the ${eventHeading(eventModel(event))} (${plural(view.teams, 'team')} in all)${first} each with its teams and their records. Unofficial.`;
@@ -89,7 +90,7 @@ export function ClubsPage({ event }: { event: FestivalKey }) {
                           {' Following '}
                         </span>
                       </span>
-                      <span className="text-ink-2"> {team.divisionShort}</span>
+                      {ageBeside(team.name, team.divisionShort) ? <span className="text-ink-2"> {team.divisionShort}</span> : null}
                     </li>
                   ))}
                 </ul>

@@ -45,7 +45,7 @@ function Rows({ rows, places }: { rows: readonly TeamRowView[]; places: boolean 
             ) : null}{' '}
             <span className="min-w-0 flex-1 text-body">
               <TeamName team={t.team} className="inline-flex min-h-6 items-center" />{' '}
-              {t.finish ? <span className="block text-cell text-ink-2">{t.finish}</span> : null}
+              {t.finish || t.forfeits ? <span className="block text-cell text-ink-2">{[t.finish, t.forfeits].filter(Boolean).join(' · ')}</span> : null}
             </span>{' '}
             {t.record ? <span className="sx-num shrink-0 text-ink-2">{t.record}</span> : null}{' '}
             {t.run.length > 0 ? (
@@ -57,21 +57,30 @@ function Rows({ rows, places }: { rows: readonly TeamRowView[]; places: boolean 
                 <TeamRun games={t.run} />
                 {t.roster ? (
                   <p className="m-0">
-                    <a href={t.roster} className="sx-action">
-                      Roster<span className="sr-only"> of {t.team.name}</span>
-                    </a>
+                    <RosterLink href={t.roster} team={t.team.name} />
                   </p>
                 ) : null}
               </details>
             ) : above ? (
-              <a href={`#${t.anchor}`} className="sx-action">
-                How they won
-              </a>
+              <>
+                {t.roster ? <RosterLink href={t.roster} team={t.team.name} /> : null}{' '}
+                <a href={`#${t.anchor}`} className="sx-action">
+                  How they won
+                </a>
+              </>
             ) : null}
           </li>
         );
       })}
     </ol>
+  );
+}
+
+function RosterLink({ href, team }: { href: string; team: string }) {
+  return (
+    <a href={href} className="sx-action">
+      Roster<span className="sr-only"> of {team}</span>
+    </a>
   );
 }
 

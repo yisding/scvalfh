@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 
 import type { ClubTeamRow } from './team-row';
 
@@ -19,30 +20,49 @@ export function ClubTeamRows({ teams }: { teams: readonly ClubTeamRow[] }) {
             </FollowedName>{' '}
             {t.record ? <span className="sx-num shrink-0">{t.record}</span> : null}
           </span>{' '}
-          <span className="block text-cell text-ink-2">
-            {t.age}
-            {t.outcome ? <> · {t.champion ? <strong className="font-semibold text-ink">{t.outcome}</strong> : t.outcome}</> : null}
-            {t.then ? (
-              <>
-                , then{' '}
-                <Link href={t.then.href} prefetch={false} className="sx-link">
-                  {t.then.words}
-                </Link>
-              </>
-            ) : null}
-            {t.status ? ` · ${t.status}` : null}
-            {t.jointWith.map((c, i) => (
-              <span key={c.href}>
-                {i === 0 ? ' · joint squad with ' : ' and '}
-                <Link href={c.href} prefetch={false} className="sx-link">
-                  {c.name}
-                </Link>
-              </span>
-            ))}
-          </span>
+          <Facts of={t} />
         </li>
       ))}
     </ul>
+  );
+}
+
+function Facts({ of: t }: { of: ClubTeamRow }) {
+  const finish = t.outcome ? (
+    <>
+      {t.champion ? <strong className="font-semibold text-ink">{t.outcome}</strong> : t.outcome}
+      {t.then ? (
+        <>
+          , then{' '}
+          <Link href={t.then.href} prefetch={false} className="sx-link">
+            {t.then.words}
+          </Link>
+        </>
+      ) : null}
+    </>
+  ) : null;
+  const joint =
+    t.jointWith.length > 0
+      ? t.jointWith.map((c, i) => (
+          <Fragment key={c.href}>
+            {i === 0 ? 'joint squad with ' : ' and '}
+            <Link href={c.href} prefetch={false} className="sx-link">
+              {c.name}
+            </Link>
+          </Fragment>
+        ))
+      : null;
+  const facts = [t.age, finish, t.status, joint].filter((x) => x !== null);
+  if (facts.length === 0) return null;
+  return (
+    <span className="block text-cell text-ink-2">
+      {facts.map((x, i) => (
+        <Fragment key={i}>
+          {i > 0 ? ' · ' : null}
+          {x}
+        </Fragment>
+      ))}
+    </span>
   );
 }
 

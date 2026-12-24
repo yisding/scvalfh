@@ -10,7 +10,7 @@ import type { TeamTie } from './club-ties';
  */
 export function TeamTieLinks({ tie, className }: { tie: TeamTie; className?: string }) {
   const links = tie.clubs.map((c) => (
-    <Link key={c.slug} href={c.href} prefetch={false} className={className}>
+    <Link key={c.href} href={c.href} prefetch={false} className={className}>
       {c.name}
     </Link>
   ));
@@ -19,7 +19,7 @@ export function TeamTieLinks({ tie, className }: { tie: TeamTie; className?: str
     <span>
       Joint squad of{' '}
       {links.map((link, i) => (
-        <Fragment key={tie.clubs[i].slug}>
+        <Fragment key={tie.clubs[i].href}>
           {i === 0 ? null : i === links.length - 1 ? ' and ' : ', '}
           {link}
         </Fragment>

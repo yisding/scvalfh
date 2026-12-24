@@ -46,7 +46,7 @@ interface Festival {
 }
 
 const NOTE =
-  'A National Indoor Festival: USA Field Hockey’s indoor event for club teams that is not a qualifier or a championship (each pool crowns a pool winner). Captured as an input to the national club rating.';
+  'A National Indoor Festival: USA Field Hockey’s indoor event for club teams that is not a qualifier or a championship (each pool crowns a pool winner).';
 
 const FESTIVALS: readonly Festival[] = [
   {

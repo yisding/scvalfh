@@ -10,7 +10,7 @@ import { compareNames } from '../../../../core/name-order';
 import { nationalClubPath, type NationalTeam } from '../../../../domain/club-rating/national-club-teams';
 import type { NationalClub } from '../../../../domain/tournaments/national-clubs-schema';
 import { eventModel } from '../event/model/build-model';
-import { liveTeamRow, type ClubTeamRow, type OwnRow } from '../event/team-row';
+import { ageBeside, liveTeamRow, type ClubTeamRow, type OwnRow } from '../event/team-row';
 import { teamHref } from '../archive/archive-links';
 import { ageWords, divisionWords } from '../archive/division-words';
 import { recordWords, teamFinish, teamRecord } from '../archive/team-results';
@@ -40,7 +40,7 @@ function archivedRow(t: Archived): OwnRow {
     key: `${edition.id}/${division.slug}/${teamKey}`,
     name: team.name,
     href: teamHref(edition, division, team),
-    age: ageWords(division.name.replace(TIERS, '')),
+    age: ageBeside(team.name, ageWords(division.name.replace(TIERS, ''))),
     record: pools.games + tiers.games > 0 ? recordWords({ w: pools.w + tiers.w, l: pools.l + tiers.l, t: pools.t + tiers.t }) : null,
     outcome: finish.words,
     champion: finish.place === 1 && finish.stated,

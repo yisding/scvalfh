@@ -84,7 +84,7 @@ describe('metadata', () => {
       expect(meta.openGraph?.url, path).toBe(path);
       expect(meta.openGraph?.images, path).toBeTruthy();
     }
-    expect((await all[0][1]).title).toBe('Shooting Star Thanksgiving');
+    expect((await all[0][1]).title).toBe('Shooting Star Thanksgiving 2026');
   });
 
   it('an unknown param gets a not-found title, not a throw', async () => {

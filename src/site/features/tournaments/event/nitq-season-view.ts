@@ -1,8 +1,9 @@
 import { tournamentDataDay } from '../../../../store/tournaments/data-day';
 import { nitqSites, type NitqSiteData } from '../../../../store/tournaments/live-event-files';
+import { editionTitle } from '../../../../domain/tournaments/editions';
 import { NITQ_SEASON, nitqWeekends, type NitqAge, type NitqSite, type NitqWeekend } from '../../../../domain/tournaments/nitq-season';
 import { dateSpan, monthDay } from '../../../../core/dates';
-import { plural } from '../../../../core/words';
+import { listWords, plural } from '../../../../core/words';
 import { eventModel } from './model/build-model';
 import { type EventModel } from './model/event-model';
 import { opponentWords } from './model/sides';
@@ -86,7 +87,7 @@ export interface NitqCaliforniaModel {
 
 export interface NitqSeasonViewModel {
   title: string;
-  /** '2026–27 · 14 sites · Dec 12–Jan 18'. */
+  /** '14 sites · Dec 12–Jan 18'. */
   meta: string;
   /** 'Weekend 2 of 6 · 3 of 14 sites played · 72 teams qualified so far'. */
   status: string;
@@ -97,6 +98,8 @@ export interface NitqSeasonViewModel {
   sites: NitqSiteCardModel[];
   /** Posted sites no source says the number of places for: 'Fitchburg, Mass.'. */
   uncounted: string[];
+  /** What the rule of 12 leaves out: those sites, and one whose number is known from USA Field Hockey's list alone. */
+  exceptions: string[];
   filled: number;
   infoUrl: string;
   qualifiedUrl: string;
@@ -192,14 +195,19 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
     return [{ slug: data.site.slug, place: data.site.place, href: m.base, dates: dateSpan(data.site.startDate, data.site.endDate), status: statusLine(m).text, teams: teamIds.map((id) => californiaRow(m, id)) }];
   });
 
+  // The sites with an age group the rule of 12 does not fit (qualify-view.ts readsTwelve), before and after its list.
+  const others = models.map(({ data, m }) => ({ place: data.site.place, divisions: qualifiedByDivision(m).filter((d) => !d.standard) }));
+  const open = others.map((s) => ({ ...s, divisions: s.divisions.filter((d) => d.places === null) })).filter((s) => s.divisions.length > 0);
+  const listed = others.map((s) => ({ ...s, divisions: s.divisions.filter((d) => d.places !== null) })).filter((s) => s.divisions.length > 0);
+
   const filled = ages.reduce((n, a) => n + a.filled, 0);
   const played = [...cards.values()].filter((c) => c.state === 'final').length;
   const first = NITQ_SEASON.sites[0]!;
   const last = NITQ_SEASON.sites.at(-1)!;
-  const slugs = new Set<string>([...ages.flatMap((a) => a.sites.flatMap((g) => g.teams.map((t) => t.team.slug))), ...california.flatMap((c) => c.teams.flatMap((t) => t.slug ?? []))]);
+  const slugs = new Set<string>([...ages.flatMap((a) => a.sites.flatMap((g) => [...[...g.teams, ...g.others].map((t) => t.team.slug), ...g.winners.flatMap((w) => w.sides.flatMap((s) => s.team?.slug ?? []))])), ...california.flatMap((c) => c.teams.flatMap((t) => t.slug ?? []))]);
   return {
-    title: NITQ_SEASON.title,
-    meta: `${NITQ_SEASON.season} · ${plural(NITQ_SEASON.sites.length, 'site')} · ${dateSpan(first.startDate, last.endDate)}`,
+    title: editionTitle(NITQ_SEASON.title, NITQ_SEASON.season),
+    meta: `${plural(NITQ_SEASON.sites.length, 'site')} · ${dateSpan(first.startDate, last.endDate)}`,
     status: [
       currentWeekend ? `Weekend ${lastBegun + 1} of ${weekends.length}` : `${plural(weekends.length, 'weekend')}, starting ${monthDay(first.startDate)}`,
       `${played} of ${plural(NITQ_SEASON.sites.length, 'site')} played`,
@@ -212,7 +220,13 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
     ages,
     california,
     sites: [...cards.values()],
-    uncounted: models.flatMap(({ data, m }) => (qualifiedByDivision(m).some((d) => d.places === null) ? [data.site.place] : [])),
+    uncounted: open.map((s) => s.place),
+    exceptions: [
+      ...(open.length > 0
+        ? [`USA Field Hockey has not said how many go on from ${listWords(open.map((s) => s.place))}${open.every((s) => s.divisions.every((d) => d.morePools)) ? `, which ${open.length === 1 ? 'has' : 'have'} more pools` : ''}.`]
+        : []),
+      ...listed.map((s) => `Its list has ${listWords(s.divisions.map((d) => `${d.places} ${d.short} teams`))} from ${s.place}.`),
+    ],
     filled,
     infoUrl: NITQ_SEASON.infoUrl,
     qualifiedUrl: NITQ_SEASON.qualifiedUrl,

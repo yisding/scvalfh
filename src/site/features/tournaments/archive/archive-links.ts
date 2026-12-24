@@ -5,6 +5,7 @@
 import { archiveDivisionPath, archiveEditionPath } from '../../../../domain/tournaments/archive-editions';
 import { editionOfShortPath } from '../../../../domain/tournaments/editions';
 import type { PastDivision, PastEdition, PastTeam } from '../../../../domain/tournaments/past-results-schema';
+import { resultsPathOfCalendarEvent } from '../../../../store/tournaments/tournaments';
 import { datesWithYear } from '../../../words/date-spans';
 
 /** An archived edition's page: /tournaments/<series>/<edition> (DESIGN §58). */
@@ -48,6 +49,7 @@ export interface NextLink {
  */
 export function nextLink(e: Pick<PastEdition, 'next'>): NextLink | null {
   if (e.next.href) return { href: editionOfShortPath(e.next.href)?.path ?? e.next.href, label: 'The next one' };
-  if (e.next.calendarId) return { href: `/club-calendar#${e.next.calendarId}`, label: 'The next one, on the club calendar' };
+  // A calendar entry that is over with its results here has left the calendar, and is among the edition's other years.
+  if (e.next.calendarId && resultsPathOfCalendarEvent(e.next.calendarId) === null) return { href: `/club-calendar#${e.next.calendarId}`, label: 'The next one, on the club calendar' };
   return null;
 }

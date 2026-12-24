@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { plural } from '../../../../core/words';
+import { FollowedName } from './ClubTeamRows';
 import type { CrossoverResultModel } from './model/crossover-results';
 import type { TeamRef } from './model/event-model';
 import { sidePlays, type SideModel } from './model/sides';
@@ -42,33 +43,39 @@ export function QualifiedTeams({
           </ul>
         </>
       ) : null}
-      {others.length > 0 && fold ? (
-        <details className="sx-disclosure">
-          <summary>Won a 2nd v 3rd crossover · {plural(others.length, 'team')}</summary>
-          <TeamNames teams={others.map((t) => t.team)} />
-        </details>
-      ) : others.length > 0 ? (
-        <>
-          <p className="mt-3 mb-0 text-cell font-semibold text-ink">Won a 2nd v 3rd crossover</p>
-          {scores ? (
-            <ul className="m-0 list-none p-0">
-              {others.map((t) => (
-                <li key={t.team.id} className={ROW}>
-                  {t.game ? (
-                    <ResultLine game={t.game} />
-                  ) : (
-                    <>
-                      <TeamLink team={t.team} /> <span className="block text-cell text-ink-2">{t.how}</span>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <TeamNames teams={others.map((t) => t.team)} />
-          )}
-        </>
-      ) : null}
+      <Others heading="Won a 2nd v 3rd crossover" teams={others.filter((t) => t.game)} scores={scores} fold={fold} />
+      <Others heading="Also on USA Field Hockey’s list" teams={others.filter((t) => !t.game)} scores={false} fold={fold} />
+    </>
+  );
+}
+
+function Others({ heading, teams, scores, fold }: { heading: string; teams: QualifiedDivisionModel['others']; scores: boolean; fold: boolean }) {
+  if (teams.length === 0) return null;
+  const names = <TeamNames teams={teams.map((t) => t.team)} />;
+  if (fold) {
+    return (
+      <details className="sx-disclosure">
+        <summary>
+          {heading} · {plural(teams.length, 'team')}
+        </summary>
+        {names}
+      </details>
+    );
+  }
+  return (
+    <>
+      <p className="mt-3 mb-0 text-cell font-semibold text-ink">{heading}</p>
+      {scores ? (
+        <ul className="m-0 list-none p-0">
+          {teams.map((t) => (
+            <li key={t.team.id} className={ROW}>
+              <ResultLine game={t.game!} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        names
+      )}
     </>
   );
 }
@@ -101,14 +108,11 @@ function Side({ side }: { side: SideModel }) {
 /** A live event's team, linked to its page, with the star a follower sees. */
 export function TeamLink({ team }: { team: TeamRef }) {
   return (
-    <span data-fest-team={team.slug}>
+    <FollowedName slug={team.slug}>
       <Link href={team.href} prefetch={false} className="sx-link">
         {team.name}
       </Link>
-      <span className="sx-pin-note" hidden>
-        {' Following '}
-      </span>
-    </span>
+    </FollowedName>
   );
 }
 

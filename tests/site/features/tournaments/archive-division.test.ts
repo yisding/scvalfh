@@ -52,6 +52,8 @@ const ownWords = (x: Archived) => textOf(body(x)).split(x.d.note ?? '\0').join('
 
 const level = (g: PastGame) => g.score !== null && g.score[0] === g.score[1];
 const forfeit = (g: PastGame) => /forfeit$/i.test(g.label ?? '');
+/** A game of an event that is over whose source gives neither a score nor a winner. */
+const unposted = (e: PastEdition, g: PastGame) => g.score === null && g.winner === null && !forfeit(g) && e.capturedOn > (e.end ?? e.start);
 const statedChampion = (d: PastDivision) => d.placements.find((p) => p.place === 1)?.team ?? null;
 /** The National Hockey Festival and the Indoor Tournament Qualifiers: one game after the pools, for a place. */
 const untitled = (e: PastEdition) => /^(nitq|national-hockey-festival)-/.test(e.id);
@@ -61,6 +63,7 @@ const teamRows = (v: DivisionView): TeamRowView[] => [...(v.teams?.rows ?? []), 
 const lines = (v: DivisionView): ResultLineModel[] => [
   ...v.pools.flatMap((p) => p.games),
   ...v.after.flatMap((g) => g.games),
+  ...v.between.flatMap((g) => g.games),
   ...(v.placing?.games ?? []),
   ...v.days.flatMap((x) => x.games),
   ...v.undated,
@@ -106,8 +109,8 @@ describe('every game of a division', () => {
   it('of a pool with a table is under it, and no other is', () => {
     expect(
       broken(({ d, view }) =>
-        view.pools.flatMap((p) => {
-          const own = d.games.flatMap((g, i) => (g.stage === 'pool' && g.pool === p.name ? [i] : []));
+        view.pools.flatMap((p, n) => {
+          const own = d.games.flatMap((g, i) => (g.stage === 'pool' && g.pool === d.pools[n]!.name ? [i] : []));
           const listed = p.games.map((g) => Number(g.key)).sort((a, b) => a - b);
           return listed.join() === own.join() ? [] : [p.name];
         }),
@@ -145,10 +148,32 @@ describe('every game of a division', () => {
     ).toEqual([]);
     // One game after the pools for each pair of places: named by the places that met.
     expect(at('nitq-collegeville-2025/u16-girls').view.after.map((g) => g.heading)).toEqual(['1st v 1st', '2nd v 3rd', '4th v 4th']);
-    // Pool play between two pools, which the source counts in neither.
-    const between = at('sunshine-showcase-2026/u14-girls-11v11');
-    expect(between.view.after.map((g) => g.heading)).toEqual(['Between pools, counted in neither table']);
-    expect(between.view.after[0]!.games).toHaveLength(between.d.games.filter((g) => g.stage === 'crossover').length);
+  });
+
+  it('between two pools says whether their tables count it, as their figures say', () => {
+    const tableOf = (d: PastDivision, team: string | null) => d.pools.flatMap((p) => p.rows.map((row) => ({ p, row }))).find(({ row }) => row.team === team);
+    const headings = new Set<string | null>();
+    expect(
+      broken(({ d, view }) =>
+        view.between.flatMap((group) => {
+          headings.add(group.heading);
+          return group.games.flatMap((line) => {
+            const sides = d.games[Number(line.key)]!.sides.map((s) => {
+              const at = tableOf(d, s.team);
+              if (!at || at.row.w === null || at.row.l === null) return 'unknown';
+              const scored = (g: PastGame) => g.score !== null && g.sides.some((x) => x.team === s.team);
+              const inPool = d.games.filter((g) => g.stage === 'pool' && g.pool === at.p.name && scored(g)).length;
+              const n = at.row.w + at.row.l + (at.row.t ?? 0);
+              return n === inPool ? 'not counted' : n > inPool ? 'counted' : 'unknown';
+            });
+            if (group.heading === 'Counted in neither pool’s table') return sides.every((s) => s === 'not counted') ? [] : [`game ${line.key}: ${sides}`];
+            if (group.heading === 'Counted in both pools’ tables') return sides.every((s) => s === 'counted') ? [] : [`game ${line.key}: ${sides}`];
+            return group.heading === null ? [] : [`${group.heading}`];
+          });
+        }),
+      ),
+    ).toEqual([]);
+    expect([...headings]).toEqual(expect.arrayContaining(['Counted in neither pool’s table', 'Counted in both pools’ tables']));
   });
 });
 
@@ -192,7 +217,10 @@ describe('who won', () => {
         const key = statedChampion(x.d);
         if (key) {
           const name = x.d.teams.find((t) => t.key === key)!.name;
-          return text.includes(textOf(`<h2>How ${name.replaceAll('&', '&amp;')} won</h2>`).trim()) ? [] : [`does not say how ${name} won`];
+          const own = name.replaceAll('&', '&amp;');
+          // No game of its own to show: only that it won.
+          const words = x.d.games.length > 0 ? `<h2>How ${own} won</h2>` : `<h2>Winner</h2> <p>${own} won.</p>`;
+          return text.includes(textOf(words).trim()) ? [] : [`does not say how ${name} won`];
         }
         const said = text.replaceAll('No champion is named', '').match(/.{0,30}(\bchampions?\b|\bHow \S.{0,40} won\b).{0,10}/gi);
         return said ?? [];
@@ -252,17 +280,24 @@ describe('who won', () => {
   });
 
   it('denies a final only where the source has none', () => {
+    const seen = new Set<string>();
     expect(
       broken((x) => {
         const text = ownWords(x);
         const finals = x.d.games.filter((g) => g.stage === 'final');
         // A game after the pools with no result posted may be one, but where the event has none: the file cannot say it was not played.
-        const open = untitled(x.e) ? [] : x.d.games.filter((g) => !['pool', 'crossover', 'league'].includes(g.stage) && g.score === null && g.winner === null && !forfeit(g));
-        if (/names no final/.test(text) && finals.length > 0) return [`"names no final", but it names ${finals.map((g) => g.label).join(', ')}`];
-        if (!/No final was played/.test(text)) return [];
+        const open = x.d.games.filter((g) => !['pool', 'crossover', 'league'].includes(g.stage) && g.score === null && g.winner === null && !forfeit(g));
+        const says = /names no final|with no final/.exec(text)?.[0];
+        if (says) seen.add(says);
+        if (says && finals.length > 0) return [`"${says}", but it names ${finals.map((g) => g.label).join(', ')}`];
+        if (says !== 'with no final') return [];
+        // A round robin: every two teams met, each pair as often as any other.
+        const met = new Map<string, number>();
+        for (const g of x.d.games) met.set(g.sides.map((s) => s.team).sort().join(), (met.get(g.sides.map((s) => s.team).sort().join()) ?? 0) + 1);
+        const pairs = (x.d.teams.length * (x.d.teams.length - 1)) / 2;
         return [
-          ...finals.map((g) => `"No final was played", but the source prints ${g.label}`),
-          ...open.map((g) => `"No final was played", but ${g.sides[0].label} v ${g.sides[1].label} has no result posted`),
+          ...open.map((g) => `"${says}", but ${g.sides[0].label} v ${g.sides[1].label} has no result posted`),
+          ...(met.size === pairs && new Set(met.values()).size === 1 ? [] : [`"${says}", but not every two teams met as often`]),
         ];
       }),
     ).toEqual([]);
@@ -360,8 +395,8 @@ describe('an event with no title game (the National Hockey Festival, a qualifier
 describe('a level game', () => {
   it('of a pool is a tie: no shoot-out, and nobody went through', () => {
     expect(
-      broken(({ d, view }) => {
-        const own = new Set(d.games.flatMap((g, i) => (g.stage === 'pool' || g.stage === 'league' ? [`${i}`] : [])));
+      broken(({ e, d, view }) => {
+        const own = new Set(d.games.flatMap((g, i) => ((g.stage === 'pool' || g.stage === 'league') && !unposted(e, g) ? [`${i}`] : [])));
         const said = lines(view).filter((g) => own.has(g.key));
         const listed = runs(view).flatMap((t) => t.run.filter((g) => own.has(g.key)));
         return [
@@ -377,7 +412,7 @@ describe('a level game', () => {
   it('after the pools names a shoot-out’s winner only where the source does, and says when nobody is known to have won', () => {
     const seen = new Set<string | null>();
     expect(
-      broken(({ d, view }) => {
+      broken(({ e, d, view }) => {
         const nameOf = (team: string | null) => d.teams.find((t) => t.key === team)?.name ?? null;
         const cells = (view.bracket ?? []).flatMap((r) => [...r.ties, ...(r.extra ?? []).flatMap((x) => x.ties)]);
         const said = [
@@ -386,11 +421,15 @@ describe('a level game', () => {
         ];
         return said.flatMap(({ key, how, winner }) => {
           const g = d.games[Number(key)]!;
+          if (unposted(e, g)) return how === 'No score posted' && winner === null ? [] : [`game ${key}, no score: ${how}`];
           if (!level(g)) return how === null || how === 'Forfeit' ? [] : [`game ${key}, not level: ${how}`];
           if (g.stage === 'pool' || g.stage === 'league') return [];
           seen.add(how as string | null);
           const named = g.winner === null ? null : g.sides[g.winner].team;
           if (named !== null) return how === 'Won on a shoot-out' && winner === nameOf(named) ? [] : [`game ${key}: ${how}`];
+          // One of a round robin for places, whose every team meets every other: a level one is a tie.
+          const opponents = g.sides.map((s) => d.games.flatMap((x) => (x !== g && x.stage === 'placement' && x.sides.some((y) => y.team === s.team) ? [x.sides.find((y) => y.team !== s.team)!.team] : [])));
+          if (g.stage === 'placement' && opponents[0]!.some((t) => opponents[1]!.includes(t))) return how === null && winner === null ? [] : [`game ${key}: ${how}, ${winner}`];
           if (winner === null) return how === 'Level, no winner posted' || (how === null && !['bracket', 'final', 'placement'].includes(g.stage)) ? [] : [`game ${key}: ${how}`];
           // Nobody posted the winner: a side that played on, or a final place the source states, says who it was.
           const place = (team: string | null) => d.placements.find((p) => p.team === team)?.place;
@@ -434,7 +473,7 @@ describe('the teams', () => {
       broken((x) => {
         const { d, view } = x;
         const rows = teamRows(view);
-        if (!view.teams) return d.games.every((g) => g.stage === 'pool') && d.teams.every((t) => d.pools.some((p) => p.rows.some((r) => r.team === t.key))) ? [] : ['has no list of teams'];
+        if (!view.teams) return d.games.every((g) => g.stage === 'pool') && d.teams.every((t) => d.pools.some((p) => p.rows.some((r) => r.team === t.key)) || (d.teams.length === 1 && t.key === statedChampion(d))) ? [] : ['has no list of teams'];
         const wrong: string[] = [];
         if (rows.map((t) => t.key).sort().join() !== d.teams.map((t) => t.key).sort().join()) wrong.push('leaves a team out');
         for (const t of rows) {
@@ -470,7 +509,7 @@ describe('the teams', () => {
     // Out in a round of the bracket; a pool place with the one game after it; a pool place alone.
     const finish = (id: string, key: string) => teamRows(at(id).view).find((t) => t.key === key)!;
     expect(finish('cal-cup-2025/u19-women', 'htc-ca-burritos')).toMatchObject({ place: null, finish: 'Lost in the semifinals' });
-    expect(finish('national-hockey-festival-2025/u14-co-ed', 'hayward-hawks-u14').finish).toBe('1st in Pool F, won 1st v 2nd');
+    expect(finish('national-hockey-festival-2025/u14-co-ed', 'hayward-hawks-u14').finish).toBe('1st in Pool F, won the 1st v 2nd crossover');
     expect(finish('nit-u14-2026/wave-2', 'sf-hawks-u14-coed').finish).toBe('6th in Pool QQ');
   });
 });
@@ -506,7 +545,7 @@ describe('the words', () => {
     const [a, b] = ['Team a', 'Team b'].map((name) => ({ name, href: null, california: false }));
     const game = { ...at('cal-cup-2026/u14-girls').d.games[0]!, date: '2026-06-26', time: '14:30', field: 'Regional Center - Field 4', label: null, score: [1, 3] as [number, number], winner: 1 as const };
     const venue = sharedVenue([game, { field: 'Regional Center - Field 1' }, { field: null }]);
-    expect(resultLine({ key: '0', label: null, game, winner: 1, knockout: true, venue, name: (side) => (side === 0 ? a! : b!) })).toMatchObject({
+    expect(resultLine({ key: '0', label: null, game, winner: 1, knockout: true, past: true, venue, name: (side) => (side === 0 ? a! : b!) })).toMatchObject({
       sides: [b, a],
       decided: true,
       score: '3–1',
@@ -527,7 +566,7 @@ describe('the National Club Championship 2026, U14 Girls', () => {
     expect(champion).toMatchObject({ team: { name: 'WC Eagles' }, record: '6-0-0' });
     expect(final).toMatchObject({ decided: true, score: '7–0', sides: [{ name: 'WC Eagles' }, { name: 'Texas Pride' }] });
     expect(third).toMatchObject({ decided: true, score: '1–0', sides: [{ name: 'AGH' }, { name: 'Mayhem' }] });
-    expect(champion!.run.map((g) => `${g.label} ${g.chip} ${g.score} ${g.opponent}`)).toEqual([
+    expect(champion!.run.map((g) => `${g.label} ${g.chip} ${g.score} ${g.opponent.name}`)).toEqual([
       'Pool game W 18–0 Charlotte Ambush',
       'Pool game W 10–0 H2O',
       'Round of 16 W 7–0 Spirit of USA',

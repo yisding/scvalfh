@@ -178,7 +178,7 @@ describe('metadata', () => {
       expect(meta.openGraph?.url, path).toBe(path);
       expect(meta.openGraph?.images, path).toBeTruthy();
     }
-    expect((await all[0][1]).title).toBe('NFHCA Winter Escape Showcase');
+    expect((await all[0][1]).title).toBe('NFHCA Winter Escape Showcase 2027');
   });
 
   it('says "placement games" only of a division that has them', async () => {
@@ -269,9 +269,9 @@ describe('the hub', () => {
     expect(divisions).toMatch(/Pools — Open Pool play only\./);
   });
 
-  it('has a California section: NorCal Wolves in the north, HTC CA, Myto and RUSH Devils in the south', () => {
+  it('has a California section: NorCal Impact’s Wolves in the north, HTC CA, Myto and RUSH Devils in the south', () => {
     const section = words(sectionOf(hub, 'california'));
-    expect(section).toMatch(/Northern California 1 team NorCal Wolves/);
+    expect(section).toMatch(/Northern California 1 team NorCal Impact South Bay NorCal Wolves /);
     expect(section).toMatch(/Southern California 4 teams HTC CA/);
     for (const name of ['HTC CA 2', 'Myto', 'RUSH Devils']) expect(section).toContain(name);
     // HTC's East Coast teams are the Connecticut club's, not California's.
@@ -399,11 +399,11 @@ describe('the 7v7 divisions', () => {
     const [first, fourth] = [u12.pools[0].teamIds[0], u12.pools[0].teamIds[3]];
     const then = (model: typeof m, id: string) => placementPath(model, id).entries.flatMap((e) => e.games).find((g) => g.number === 'B1')!.then;
     expect(then(m, first).map((fed) => [fed.number, fed.outcomeWords, fed.when, fed.field, fed.settled])).toEqual([
-      ['B21', 'with a win', 'Sun 10:00 AM ET', 'Field C1', false],
-      ['B22', 'with a loss', 'Sun 10:00 AM ET', 'Field C2', false],
+      ['B21', 'with a win', 'Sun Jan 17, 10:00 AM ET', 'Field C1', false],
+      ['B22', 'with a loss', 'Sun Jan 17, 10:00 AM ET', 'Field C2', false],
     ]);
     expect(words(ahead.u12Team)).toContain(
-      'Then B21 with a win (Sun 10:00 AM ET · Field C1) or B22 with a loss (Sun 10:00 AM ET · Field C2)',
+      'Then B21 with a win (Sun Jan 17, 10:00 AM ET · Field C1) or B22 with a loss (Sun Jan 17, 10:00 AM ET · Field C2)',
     );
     expect(teamCard(m, first).fedAhead).toBeNull();
 

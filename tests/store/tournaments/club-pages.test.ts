@@ -42,7 +42,7 @@ function teamAt(id: string, division: string, team: string) {
 
 describe('archivedTeamClubPage', () => {
   it('leads to the club’s page at the event, by the event’s address and not its file’s id', () => {
-    expect(teamAt('ncc-2026', 'U14 Girls', 'WC Eagles')).toEqual({ name: 'WC Eagles', href: '/national-clubs/wc-eagles#ncc-2026' });
+    expect(teamAt('ncc-2026', 'U14 Girls', 'WC Eagles')).toEqual({ name: 'WC Eagles', href: '/national-clubs/wc-eagles#ncc-2026', california: false });
     // The festival's files are 'national-hockey-festival-…'; its pages are /tournaments/festival/….
     expect(teamAt('national-hockey-festival-2025', 'U-14 Co-Ed', 'Hayward Hawks U14')!.href).toBe('/national-clubs/hayward-hawks#festival-2025');
     for (const r of rows) {
@@ -66,7 +66,7 @@ describe('archivedTeamClubPage', () => {
     expect(linked).toBeGreaterThan(5000);
   });
 
-  it('follows the file’s own tie in every division: the U8 to U12, boys’ and adult teams the rating leaves out too', () => {
+  it('follows the file’s own tie in every division, the boys’ and adult teams the rating leaves out too', () => {
     const tied = rows.filter((r) => r.t.club !== null);
     expect(tied.some((r) => !isRatedArchiveDivision(r.e.id, r.d.name))).toBe(true);
     for (const r of tied) expect(siteClubsOfNational().get(slugOf(link(r)!.href)), r.at).toBe(r.t.club);
@@ -80,7 +80,7 @@ describe('archivedTeamClubPage', () => {
       const squad = clubOf(slugOf(link(r)!.href)).joint!;
       expect(squad.members.map((m) => siteClubsOfNational().get(m)).sort(), r.at).toEqual([...r.t.joint!].sort());
     }
-    expect(teamAt('ncc-2026', 'U16 Girls', 'Rush Devils')).toEqual({ name: 'RUSH Devils', href: '/national-clubs/rush-devils#ncc-2026' });
+    expect(teamAt('ncc-2026', 'U16 Girls', 'Rush Devils')).toEqual({ name: 'RUSH Devils', href: '/national-clubs/rush-devils#ncc-2026', california: true });
   });
 
   it('gives a program’s team its parent’s page', () => {
@@ -89,13 +89,17 @@ describe('archivedTeamClubPage', () => {
     for (const r of programs) expect(slugOf(link(r)!.href), r.at).toBe(rootClub(registry, tieTeam(registry, r.t.name).club!));
   });
 
-  it('ties every team of a division the rating reads that the registry’s rule ties, and no other without a hand tie', () => {
+  it('ties every team the registry’s rule ties, in a division the rating reads or a younger one, and no other without a hand tie', () => {
+    let young = 0;
     for (const r of rows) {
       if (r.t.club !== null || r.t.joint) continue;
-      const club = isRatedArchiveDivision(r.e.id, r.d.name) ? tieTeam(registry, r.t.name).club : null;
+      const rated = isRatedArchiveDivision(r.e.id, r.d.name);
+      const club = rated || /\bU-?(8|9|10|11|12)\b/i.test(r.d.name) ? tieTeam(registry, r.t.name).club : null;
+      if (!rated && club !== null) young += 1;
       const to = link(r);
       expect(to && slugOf(to.href), r.at).toBe(club === null ? null : rootClub(registry, club));
     }
+    expect(young).toBeGreaterThan(100);
     // "Storm" is a name many clubs give a team, and no page says whose this one is.
     expect(teamAt('winter-escape-2026', 'OPEN DIVISION', 'Storm')).toBeNull();
   });
@@ -118,8 +122,8 @@ describe('siteClubTournamentPage', () => {
   const ncc = { id: 'ncc-2026', series: 'ncc' };
 
   it('leads from a /clubs club to its tournament page at the event: HTC to HTC CA’s, a squad’s member to its own', () => {
-    expect(siteClubTournamentPage(ncc, 'htc')).toEqual({ name: 'HTC CA', href: '/national-clubs/htc-ca#ncc-2026' });
-    expect(siteClubTournamentPage(ncc, 'rush')).toEqual({ name: 'RUSH', href: '/national-clubs/rush#ncc-2026' });
+    expect(siteClubTournamentPage(ncc, 'htc')).toEqual({ name: 'HTC CA', href: '/national-clubs/htc-ca#ncc-2026', california: true });
+    expect(siteClubTournamentPage(ncc, 'rush')).toEqual({ name: 'RUSH', href: '/national-clubs/rush#ncc-2026', california: true });
     for (const [national, site] of siteClubsOfNational()) {
       if (getNationalClubPage(national)) expect(slugOf(siteClubTournamentPage(ncc, site)!.href), site).toBe(national);
     }

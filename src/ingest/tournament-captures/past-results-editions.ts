@@ -444,7 +444,7 @@ export const TM_EDITIONS: readonly TmEditionConfig[] = [
       ],
     },
     divisionNotes: {
-      'U16 Girls': 'USA Field Hockey’s list names Aim at both 18th and 20th and leaves Wizards out, so those two places are not given.',
+      'U16 Girls': 'USA Field Hockey’s list names Aim at both 18th and 20th and leaves Wizards out, so those two places are worked out from the results.',
     },
     clubs: { 'SF Hawks': 'sf-hawks', 'HTC CA': 'htc' },
     joint: { 'Rush Devils': RUSH_DEVILS_CLUBS },

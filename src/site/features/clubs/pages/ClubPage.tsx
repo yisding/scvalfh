@@ -15,7 +15,7 @@ import ClubTeams from '../../club-season/ClubTeams';
 import { clubLeagueView, withoutTeamRows } from '../../club-season/club-league-view';
 import RecruitingTabs from '../../recruiting/RecruitingTabs';
 import ClubTabs from '../../tournaments/clubs/ClubTabs';
-import { TOURNAMENT_KINDS } from '../../tournaments/clubs/club-next';
+import { TOURNAMENT_KINDS } from '../../../../domain/clubs/club-events-schema';
 import TournamentCrumbs from '../../tournaments/crumbs/TournamentCrumbs';
 import { buildClubPageView } from '../club-view';
 import ClubPlayers from '../ClubPlayers';

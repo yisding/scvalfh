@@ -12,7 +12,8 @@ import PlacementBracket from '../../../../src/site/features/tournaments/event/Pl
 import { buildDivisionView } from '../../../../src/site/features/tournaments/event/division-view';
 import { divisionRows } from '../../../../src/site/features/tournaments/event/event-hub-view';
 import { buildEventModel, eventModel } from '../../../../src/site/features/tournaments/event/model/build-model';
-import { SHOOTOUT_UNPOSTED, firstPlaceFinals, poolWinnerGames } from '../../../../src/site/features/tournaments/event/model/crossover-results';
+import { firstPlaceFinals, poolWinnerGames } from '../../../../src/site/features/tournaments/event/model/crossover-results';
+import { SHOOTOUT_WORDS } from '../../../../src/site/features/tournaments/event/model/sides';
 import { bracketColumns, crossoverColumns } from '../../../../src/site/features/tournaments/event/model/placement-bracket';
 import { qualifiedByDivision, readsTwelve } from '../../../../src/site/features/tournaments/event/qualify-view';
 import { festivalInfo, getFestival, nitqSites } from '../../../../src/store/tournaments/live-event-files';
@@ -44,7 +45,7 @@ describe('poolWinnerGames', () => {
       f.games.find((g) => g.divisionKey === U16 && g.number === 'B1')!.score = [2, 2];
     });
     const [game] = poolWinnerGames(level, U16);
-    expect(game).toMatchObject({ score: '2–2', note: SHOOTOUT_UNPOSTED });
+    expect(game).toMatchObject({ score: '2–2', note: SHOOTOUT_WORDS });
     expect(game!.sides.map((s) => s.result)).toEqual([null, null]);
   });
 
@@ -183,7 +184,7 @@ describe('firstPlaceFinals: an event’s finals for 1st place', () => {
     }, 'festival');
     const row = (model: typeof festival, slug: string) => divisionRows(model).find((d) => d.slug === slug)!;
     expect(row(edited, 'u19').finals).toHaveLength(1);
-    expect(row(edited, 'u19').finals[0]).toMatchObject({ key: first, score: '1–1', note: SHOOTOUT_UNPOSTED });
+    expect(row(edited, 'u19').finals[0]).toMatchObject({ key: first, score: '1–1', note: SHOOTOUT_WORDS });
     expect(row(edited, 'u19').finals[0]!.sides.map((s) => s.result)).toEqual([null, null]);
     expect([row(edited, 'u19'), row(festival, 'u19'), row(festival, 'u12')].map((d) => d.finalsLabel)).toEqual(['1st-place final', '1st-place finals', 'Final, 1st v 2nd']);
     for (const d of divisionRows(festival)) for (const g of d.finals) expect(g.sides.map((s) => s.result), d.slug).toEqual(['won', 'lost']);

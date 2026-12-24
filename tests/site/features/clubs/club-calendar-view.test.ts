@@ -23,8 +23,9 @@ import { editionOfCalendarId } from '../../../../src/domain/tournaments/editions
 import { builtEditions } from '../../../../src/store/tournaments/tournaments';
 import { nationalPageOfSiteClub } from '../../../../src/store/tournaments/national-club-directory';
 import { pastEditionForCalendarEvent } from '../../../../src/store/tournaments/past-results';
-import { editionHref } from '../../../../src/site/features/tournaments/archive/archive-links';
-import { TOURNAMENT_KINDS } from '../../../../src/site/features/tournaments/clubs/club-next';
+import { editionHref, nextLink } from '../../../../src/site/features/tournaments/archive/archive-links';
+import { archiveEditions } from '../../../../src/store/tournaments/archive';
+import { TOURNAMENT_KINDS } from '../../../../src/domain/clubs/club-events-schema';
 
 const file = getClubEventsFile();
 const html = renderToStaticMarkup(createElement(ClubCalendarPage));
@@ -44,6 +45,13 @@ describe('date words', () => {
   });
 });
 
+/** The page here with an entry's results once it is over: its archived edition's, or the event's own. */
+const resultsPage = (id: string) => {
+  const past = pastEditionForCalendarEvent(id);
+  const edition = editionOfCalendarId(id);
+  return past?.relation === 'this' ? editionHref(past.edition) : edition && edition.state !== 'announced' && builtEditions().includes(edition) ? edition.path : null;
+};
+
 describe('the calendar view', () => {
   const view = buildClubCalendarView();
 
@@ -54,15 +62,18 @@ describe('the calendar view', () => {
     expect(left.length).toBeGreaterThan(0);
     for (const e of left) {
       expect(lastDay(e)! < file.capturedAt, e.id).toBe(true);
-      expect(pastEditionForCalendarEvent(e.id)?.relation, e.id).toBe('this');
+      expect(resultsPage(e.id), e.id).not.toBeNull();
     }
+    // Both kinds of page that hold them: an archived edition, and an event's own.
+    expect(left.some((e) => pastEditionForCalendarEvent(e.id)?.relation === 'this')).toBe(true);
+    expect(left.map((e) => e.id)).toContain('national-hockey-festival-2026');
   });
 
   it('splits on the day the list was read, not the build’s clock', () => {
     for (const e of getClubEvents()) {
       const last = lastDay(e);
       const inEarlier = view.earlier.some((r) => r.id === e.id);
-      expect(inEarlier, e.id).toBe(last !== null && last < file.capturedAt && pastEditionForCalendarEvent(e.id)?.relation !== 'this');
+      expect(inEarlier, e.id).toBe(last !== null && last < file.capturedAt && resultsPage(e.id) === null);
       const inUnderway = view.underway.some((r) => r.id === e.id);
       expect(inUnderway, e.id).toBe(e.start !== null && e.start < file.capturedAt && last! >= file.capturedAt);
     }
@@ -96,7 +107,9 @@ describe('the calendar view', () => {
     expect(withPage.map((e) => eventRow(e).page!.href)).toEqual(
       expect.arrayContaining(['/tournaments/festival/2026', '/tournaments/nitq/2026-27', '/tournaments/sunshine-showcase/2027']),
     );
-    expect(html).toContain('href="/tournaments/festival/2026"');
+    // One over is on its own page alone; one to come is linked from its entry.
+    expect(html).not.toContain('href="/tournaments/festival/2026"');
+    expect(html).toContain('href="/tournaments/sunshine-showcase/2027"');
   });
 });
 
@@ -130,11 +143,17 @@ describe('the links in', () => {
     const anchors = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const slug of getClubSlugs()) {
       for (const l of clubEventLines(slug)) {
-        const past = pastEditionForCalendarEvent(l.id);
         if (l.href.startsWith('/club-calendar#')) expect(anchors.has(l.id), l.href).toBe(true);
-        else expect(l.href, l.id).toBe(past?.relation === 'this' ? editionHref(past.edition) : null);
+        else expect(l.href, l.id).toBe(resultsPage(l.id));
       }
     }
+  });
+
+  it('an archived edition’s “next one” leads to an entry the calendar still has', () => {
+    const anchors = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+    const to = archiveEditions().flatMap(({ file: e }) => (nextLink(e)?.href.startsWith('/club-calendar#') ? [nextLink(e)!.href.split('#')[1]!] : []));
+    expect(to.length).toBeGreaterThan(0);
+    expect(to.filter((id) => !anchors.has(id))).toEqual([]);
   });
 
   it('/clubs links the calendar', () => {

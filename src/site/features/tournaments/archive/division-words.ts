@@ -16,3 +16,6 @@ export function divisionWords(name: string): string {
 
 /** The same beside a team's name in a list, where 'U16 Girls' says no more than 'U16'. */
 export const ageWords = (name: string): string => divisionWords(name).replace(/^(U\d+) Girls$/, '$1');
+
+/** A note of the archive's own, its ages as the pages write them; the quotes from its sources stay as printed. */
+export const noteWords = (note: string): string => note.replace(/\bU-(\d)/g, 'U$1');

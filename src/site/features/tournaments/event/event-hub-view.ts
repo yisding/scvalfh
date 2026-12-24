@@ -218,6 +218,8 @@ export interface EventChromeModel {
   resultsUrl: string;
   complete: boolean;
   tabs: { id: string; href: string; label: string }[];
+  /** The event, its place and its dates, for the head of a page under its own. */
+  facts: string[];
 }
 
 export function buildChrome(m: EventModel): EventChromeModel {
@@ -227,6 +229,7 @@ export function buildChrome(m: EventModel): EventChromeModel {
     resultsStamp: festivalResultsStamp(m.file),
     resultsUrl: tournament.resultsUrl,
     complete: statusLine(m).complete,
+    facts: [eventHeading(m), eventPlace(tournament), datesWithYear(tournament.startDate, tournament.endDate)],
     tabs: [
       // An NITQ site's pages lead back to the season (DESIGN §49.8).
       ...(m.event.site ? [{ id: 'season', href: FESTIVAL_EVENTS.nitq.base, label: 'All sites' }] : []),

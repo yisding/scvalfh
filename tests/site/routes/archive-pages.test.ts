@@ -22,13 +22,14 @@ import EditionRoute, { generateMetadata as editionMetadataRoute, generateStaticP
 import IndexRoute from '../../../app/tournaments/page';
 import SeriesRoute, { generateStaticParams as seriesParams } from '../../../app/tournaments/[series]/page';
 import { FIXED_PAGES } from '../../../scripts/checks/lib/prerender/fixed-pages';
-import type { ArchiveEdition } from '../../../src/domain/tournaments/archive-editions';
+import { playsForTitle, sharesFirst, type ArchiveEdition } from '../../../src/domain/tournaments/archive-editions';
 import { nitqSeasonEdition, seriesPath } from '../../../src/domain/tournaments/editions';
 import type { PastDivision, PastEdition, PastPoolRow } from '../../../src/domain/tournaments/past-results-schema';
 import { eventRow } from '../../../src/site/features/club-calendar/calendar-view';
 import { divisionHref, editionHref, nextLink } from '../../../src/site/features/tournaments/archive/archive-links';
 import { divisionWords } from '../../../src/site/features/tournaments/archive/division-words';
-import { playedGames, underWay } from '../../../src/site/features/tournaments/archive/edition-view';
+import { playedGames } from '../../../src/site/features/tournaments/archive/edition-view';
+import { underWay } from '../../../src/site/features/tournaments/archive/under-way';
 import { finishWords, poolRanks, teamRecord } from '../../../src/site/features/tournaments/archive/team-results';
 import { buildTournamentsIndex } from '../../../src/site/features/tournaments/index/tournaments-view';
 import { MORE_LINKS } from '../../../src/site/shell/nav-links';
@@ -87,6 +88,10 @@ const championsOf = (e: PastEdition) =>
 
 /** An NITQ site's series, and one of the nine regions' outside California: not lines of their own on the index. */
 const isSite = (series: string) => /^nitq-/.test(series);
+/** The teams of an edition whose club's page here is a California club's, or that carry a /clubs club's mark. */
+const californian = (e: PastEdition, d: PastDivision) => d.teams.filter((t) => t.club !== null || t.joint || archivedTeamClubPage(e, d.slug, t.key)?.california);
+/** An edition page's divisions, each with its pool winners' games. */
+const divisionRows = (html: string) => section(html, 'divisions').split('<li class="min-w-0 border-b').slice(1);
 const isRegion = (series: string) => /^rcc-region-/.test(series) && series !== 'rcc-region-11';
 
 describe('the tournaments index', () => {
@@ -210,7 +215,7 @@ describe('a series page', () => {
     }
   });
 
-  it('of the qualifiers lists every site’s past seasons, and a site’s page leads back to the season', async () => {
+  it('of the qualifiers lists every site’s past seasons, and a site’s page leads back to it', async () => {
     const html = await seriesPageOf('nitq');
     const season = nitqSeasonEdition();
     expect(links(section(html, 'editions'))).toContain(season.path);
@@ -223,7 +228,7 @@ describe('a series page', () => {
     expect(links(sites).filter((l) => festivalRoutes('nitq/brighton').base === l)).toEqual([]);
     for (const series of new Set(past.map((e) => e.series))) {
       const crumbs = (await seriesPageOf(series)).split('</nav>')[0]!;
-      expect(links(crumbs), series).toEqual(['/tournaments', season.path]);
+      expect(links(crumbs), series).toEqual(['/tournaments', seriesPath('nitq')]);
     }
   });
 });
@@ -269,14 +274,14 @@ describe('an edition’s page', () => {
   it('leads with who won each division, its age the link, then the California teams, then About', async () => {
     for (const { archiveId, path, file } of all.filter((e) => e.file.divisions.length > 1)) {
       const html = await editionPage(archiveId);
-      const tied = file.divisions.some((d) => d.teams.some((t) => t.club !== null || t.joint));
+      const tied = file.divisions.some((d) => californian(file, d).length > 0);
       expect([...html.matchAll(/<section aria-labelledby="([^"]+)"/g)].map((m) => m[1]), path).toEqual(['divisions', ...(tied ? ['california'] : []), 'about']);
-      const rows = section(html, 'divisions').split('<li').slice(1);
+      const rows = divisionRows(html);
       expect(rows.map((r) => links(r)[0]), path).toEqual(file.divisions.map((d) => `${path}/${d.slug}`));
       file.divisions.forEach((d, i) => {
         const text = textOf(rows[i]!);
         const champion = championsOf(file).find((c) => c.division === d)?.team.name;
-        expect(text.includes(' won'), `${path} ${d.slug}`).toBe(champion !== undefined);
+        if (champion === undefined) expect(text, `${path} ${d.slug}`).not.toMatch(/ won\b/);
         if (champion) expect(text, `${path} ${d.slug}`).toContain(`${divisionWords(d.name)} ${champion} won`);
       });
     }
@@ -287,14 +292,39 @@ describe('an edition’s page', () => {
   });
 
   it('says so of a division whose source names no champion, at an event played for a title', async () => {
-    const silent: string[] = [];
-    for (const { archiveId, path, file } of all.filter((e) => e.file.divisions.length > 1 && !isSite(e.series) && e.series !== 'festival' && !underWay(e.file))) {
-      const rows = section(await editionPage(archiveId), 'divisions').split('<li').slice(1);
+    const wrong: string[] = [];
+    for (const { archiveId, path, file } of all.filter((e) => e.file.divisions.length > 1 && !underWay(e.file))) {
+      const rows = divisionRows(await editionPage(archiveId));
       file.divisions.forEach((d, i) => {
-        if (!championsOf(file).some((c) => c.division === d) && !/no champion/i.test(textOf(rows[i]!))) silent.push(`${path}/${d.slug}`);
+        const named = championsOf(file).some((c) => c.division === d);
+        const says = / · (no champion named|1st place shared)/.exec(textOf(rows[i]!))?.[1];
+        const owed = named || !playsForTitle(file) ? undefined : sharesFirst(d) ? '1st place shared' : 'no champion named';
+        if (says !== owed) wrong.push(`${path}/${d.slug}: ${says}, not ${owed}`);
       });
     }
-    expect(silent).toEqual([]);
+    expect(wrong).toEqual([]);
+    const text = async (id: string, division: string) => textOf(divisionRows(await editionPage(id))[fileOf(id).divisions.findIndex((d) => d.slug === division)]!);
+    // Region 6's U19 final was level, and its organizer lists both sides 1st.
+    expect(textOf(await editionPage('rcc-region-6-u19-2026'))).not.toContain('no champion named');
+    // An event that names pool winners is not short of a champion.
+    expect(await text('national-hockey-festival-2025', 'u16-girls-11v11')).not.toMatch(/champion/i);
+  });
+
+  it('of an event with no champion says who the pool winners beat, and who else won a pool', async () => {
+    const qualifier = divisionRows(await editionPage('nitq-collegeville-2025')).map(textOf);
+    const d = fileOf('nitq-collegeville-2025').divisions[0]!;
+    const winners = d.pools.map((p) => d.teams.find((t) => t.key === p.rows[0]!.team)!.name);
+    const firsts = qualifier[0]!.split('1st v 1st')[1]!;
+    for (const name of winners) expect(firsts).toContain(name);
+    // The festivals' other pool winners, each named beside its pool.
+    const file = fileOf('national-hockey-festival-2025');
+    const rows = divisionRows(await editionPage(file.id));
+    file.divisions.forEach((x, i) => {
+      if (!x.pools.some((p) => p.rows.some((r) => r.w !== null))) return;
+      for (const p of x.pools) expect(textOf(rows[i]!), `${x.slug} ${p.name}`).toContain(x.teams.find((t) => t.key === p.rows[0]!.team)!.name);
+    });
+    // The Winter Escape names nobody (DESIGN §54).
+    expect(textOf(section(await editionPage('winter-escape-2026'), 'divisions'))).not.toMatch(/pool winner/);
   });
 
   it('lists the California clubs’ teams with record and finish, each leading to its games', async () => {
@@ -305,7 +335,7 @@ describe('an edition’s page', () => {
     // Every tied team of every edition, and its games' anchor.
     for (const { archiveId, path, file } of all.filter((e) => e.file.divisions.length > 1)) {
       const listed = links(section(await editionPage(archiveId), 'california')).filter((l) => l.startsWith('/tournaments/'));
-      expect(listed, path).toEqual(file.divisions.flatMap((d) => d.teams.filter((t) => t.club !== null || t.joint).map((t) => `${path}/${d.slug}#t-${t.key}`)));
+      expect(listed, path).toEqual(file.divisions.flatMap((d) => californian(file, d).map((t) => `${path}/${d.slug}#t-${t.key}`)));
       for (const l of listed) {
         const [page, anchor] = l.split('#') as [string, string];
         expect(await divisionPage(archiveId, page.slice(path.length + 1)), l).toContain(` id="${anchor}"`);
@@ -393,6 +423,7 @@ describe('a division’s page', () => {
     const pools = section(await divisionPage(sunshine.id, d.slug), 'pools');
     const tables = pools.split('<table').slice(1);
     expect(tables).toHaveLength(d.pools.length);
+    const marked = new Set(californian(sunshine, d));
     d.pools.forEach((p, i) => {
       const rows = tables[i]!.split('<tbody>')[1]!.split('<tr').slice(1);
       expect(textOf(tables[i]!)).toContain(`U16 Girls ${p.name}`);
@@ -400,7 +431,7 @@ describe('a division’s page', () => {
       p.rows.forEach((r, n) => {
         const t = d.teams.find((x) => x.key === r.team)!;
         expect(textOf(`<tr${rows[n]}`), p.name).toContain(t.name);
-        expect(rows[n]!.includes('sx-self'), t.name).toBe(t.club !== null || t.joint !== undefined);
+        expect(rows[n]!.includes('sx-self'), t.name).toBe(marked.has(t));
       });
     });
     expect(d.teams.some((t) => t.club === 'sf-hawks')).toBe(true);
@@ -430,9 +461,8 @@ describe('a division’s page', () => {
     for (const r of d.rosters!) {
       expect(rosters).toContain(`id="roster-${r.team}"`);
       expect(links(rosters)).toContain(r.url);
-      // The team's own row leads to it; the champion's games are at the top of the page.
-      const champion = d.placements.find((p) => p.place === 1)?.team === r.team;
-      expect(section(html, 'teams').includes(`href="#roster-${r.team}"`), r.team).toBe(!champion);
+      // The team's own row leads to it, the champion's too.
+      expect(section(html, 'teams'), r.team).toContain(`href="#roster-${r.team}"`);
       for (const p of r.players) expect(textOf(rosters)).toContain(p.name);
     }
     expect(rosters.match(/<li class="break-inside-avoid/g)?.length).toBe(d.rosters!.reduce((n, r) => n + r.players.length, 0));
@@ -455,7 +485,7 @@ describe('a division’s page', () => {
     for (const d of stanford.divisions) {
       const html = await divisionPage(stanford.id, d.slug);
       const champion = d.teams.find((t) => t.key === d.placements[0]!.team)!.name;
-      expect(textOf(html)).toContain(`How ${champion} won`);
+      expect(textOf(html)).toContain(`Winner ${champion} won. The source gives no scores.`);
       expect(html).not.toContain('<table');
       expect(section(html, 'games')).toBe('');
     }
@@ -643,10 +673,12 @@ describe('surfacing', () => {
 });
 
 describe('a ranking-only edition (data/field-hockey/ranking-results, DESIGN §58)', () => {
-  it('its page reads right with the sparser fields: no California teams, no next edition, one source in the singular', async () => {
+  it('its page reads right with the sparser fields: California teams by the club registry, no next edition, one source in the singular', async () => {
     const html = await editionPage('ncc-2025');
     const text = textOf(html);
-    expect(html).not.toContain('id="california"');
+    // The file marks no club; the registry says which teams are California clubs'.
+    expect(fileOf('ncc-2025').divisions.flatMap((d) => d.teams).filter((t) => t.club !== null || t.joint)).toEqual([]);
+    expect(links(section(html, 'california')).filter((l) => l.startsWith('/tournaments/ncc/2025/')).length).toBeGreaterThan(0);
     expect(text).not.toContain('The next one');
     expect(text).toContain('The organizer, USA Field Hockey, calls it the 2025 National Club Championships.');
     expect(text).toContain('from this page:');
@@ -752,9 +784,9 @@ describe('the view helpers', () => {
     const words = (key: string) => finishWords({ series: 'nitq-brighton' }, d, key);
     expect(words('a')).toBe('Champion');
     expect(words('d')).toBe('3rd place');
-    expect(words('b')).toBe('tied 2nd in Pool A, won 2nd v 2nd');
-    expect(words('x')).toBe('2nd in Pool B, lost 2nd v 2nd');
-    expect(words('y')).toBe('3rd in Pool B, level in 3rd v 3rd');
+    expect(words('b')).toBe('tied 2nd in Pool A, won the 2nd v 2nd crossover');
+    expect(words('x')).toBe('2nd in Pool B, lost the 2nd v 2nd crossover');
+    expect(words('y')).toBe('3rd in Pool B, level in the 3rd v 3rd crossover');
     expect(words('w')).toBe('1st in Pool B');
     expect(words('z')).toBeNull();
   });

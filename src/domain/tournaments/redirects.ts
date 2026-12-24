@@ -44,6 +44,8 @@ export interface ClubPageMove {
  * club's page has taken over.
  */
 const FITCHBURG_CLUBS: Readonly<Record<string, readonly string[]>> = {
+  // Its Fitchburg page was the St. Louis club's until the registry had both.
+  'aim-athletes': ['aim-fh'],
   agh: ['agh-black', 'agh-elite', 'agh-red', 'agh-white'],
   allegiance: ['allegiance-blue', 'allegiance-orange', 'allegiance-white'],
   'cape-ann': ['cape-ann-fhc-black', 'cape-ann-fhc-white'],

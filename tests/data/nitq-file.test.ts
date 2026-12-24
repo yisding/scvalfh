@@ -163,10 +163,10 @@ describe('data/field-hockey/nitq-qualified.json', () => {
     expect(official.url).toBe(NITQ_SEASON.qualifiedUrl);
   });
 
-  it('lists each site and age group once, and each team once in its list', () => {
+  // Not each team once: two teams of an age group can share a name (Fitchburg's two called Rye FHA).
+  it('lists each site and age group once', () => {
     const seen = new Set<string>();
     for (const list of official.lists) {
-      expect(new Set(list.teams).size, list.heading).toBe(list.teams.length);
       const id = `${list.tournamentId ?? list.heading} ${list.age}`;
       expect(seen.has(id), id).toBe(false);
       seen.add(id);

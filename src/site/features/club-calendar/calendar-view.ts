@@ -23,7 +23,7 @@ import { lastDay } from '../../../domain/clubs/club-events-schema';
 import type { ClubEvent, ClubEventKind } from '../../../domain/clubs/club-events-schema';
 import { pastEditionForCalendarEvent } from '../../../store/tournaments/past-results';
 import { editionOfCalendarId } from '../../../domain/tournaments/editions';
-import { editionHasPages } from '../../../store/tournaments/tournaments';
+import { editionHasPages, resultsPathOfCalendarEvent } from '../../../store/tournaments/tournaments';
 import { calendarDays, calendarSpan } from '../../words/date-spans';
 import { MONTHS_LONG } from '../../words/month-names';
 import { editionHref } from '../tournaments/archive/archive-links';
@@ -206,7 +206,7 @@ export function buildClubCalendarView(): ClubCalendarView {
       continue;
     }
     if (last < today) {
-      if (pastEditionForCalendarEvent(e.id)?.relation !== 'this') earlier.push(e);
+      if (resultsPathOfCalendarEvent(e.id) === null) earlier.push(e);
       continue;
     }
     if (e.start < today) {
@@ -272,12 +272,11 @@ export function clubEventLines(slug: string, keep: (e: ClubEvent) => boolean = (
   return [...ahead, ...undated, ...earlier].map((e) => {
     const hosts = e.hostClub === slug;
     const past = over(e);
-    const results = past ? pastEditionForCalendarEvent(e.id) : undefined;
     return {
       id: e.id,
       name: e.name,
       // An event over with results here is on its own page, not on the calendar.
-      href: results?.relation === 'this' ? editionHref(results.edition) : `/club-calendar#${e.id}`,
+      href: (past ? resultsPathOfCalendarEvent(e.id) : null) ?? `/club-calendar#${e.id}`,
       role: past ? (hosts ? 'Hosted' : 'Played') : hosts ? 'Hosts' : 'On its schedule',
       when: e.start === null ? 'Dates not announced yet' : calendarSpan(e.start, e.end),
     };

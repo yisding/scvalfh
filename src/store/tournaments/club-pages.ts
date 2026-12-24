@@ -8,6 +8,8 @@
 
 import { nationalClubPath } from '../../domain/club-rating/national-club-teams';
 import { archiveAddress, editionAnchor } from '../../domain/tournaments/editions';
+import { isCaliforniaClub } from '../../domain/tournaments/national-club-registry';
+import type { NationalClub } from '../../domain/tournaments/national-clubs-schema';
 import type { PastEdition } from '../../domain/tournaments/past-results-schema';
 import { getNationalClubPage, nationalClubOfArchivedTeam, nationalPageOfSiteClub } from './national-club-directory';
 
@@ -15,12 +17,15 @@ export interface ClubPageLink {
   /** The club's name, as its page is headed. */
   name: string;
   href: string;
+  /** A California club (isCaliforniaClub). */
+  california: boolean;
 }
 
 type Edition = Pick<PastEdition, 'id' | 'series'>;
 
-const pageAt = (e: Edition, club: { slug: string; name: string }): ClubPageLink => ({
+const pageAt = (e: Edition, club: Pick<NationalClub, 'slug' | 'name' | 'state' | 'california' | 'siteClub'>): ClubPageLink => ({
   name: club.name,
+  california: isCaliforniaClub(club),
   href: `${nationalClubPath(club.slug)}#${editionAnchor(archiveAddress(e).path)}`,
 });
 

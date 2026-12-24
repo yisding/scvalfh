@@ -27,8 +27,8 @@ import { eventModel } from '../model/build-model';
  * the schema refuses those words as division slugs. Another sport's build has no params and `dynamicParams = false`
  * makes every segment a 404.
  *
- * Heading outline: h1 (the division's feed name) → h2 Pools (→ h3 per pool strip) → h2 Finals (→ h3 per
- * column) → h2 Schedule (→ h3 per day → slot strips). Takes the root OG card.
+ * Heading outline: h1 (the division's feed name) → h2 Finals (→ h3 per column), after the pools until one is played → h2
+ * Pools (→ h3 per pool strip) → h2 Schedule (→ h3 per day → slot strips). Takes the root OG card.
  */
 
 export function divisionStaticParams(event: FestivalKey): { division: string }[] {
@@ -40,8 +40,8 @@ export function divisionMetadata(event: FestivalKey, division: string): Metadata
   // No notFound() here: the page itself 404s (the club page's pattern).
   if (!view) return { title: 'Division not found' };
   const info = festivalInfo(event);
-  const title = `${view.name} at the ${info.short}`;
-  const description = `${view.name} at the ${eventHeading(eventModel(event))}: ${plural(view.teams, 'team')} in ${plural(view.pools.length, 'pool')}, pool tables, ${view.bracket ? `${placementNouns(info).many}, ` : ''}and every game by time slot, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
+  const title = `${view.name} at the ${eventHeading(eventModel(event))}`;
+  const description = `${title}: ${plural(view.teams, 'team')} in ${plural(view.pools.length, 'pool')}, pool tables, ${view.bracket ? `${placementNouns(info).many}, ` : ''}and every game by time slot, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
   return {
     title,
     description,

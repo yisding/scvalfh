@@ -1,3 +1,5 @@
+import { HAS_NATIONAL_CLUBS } from '../../../catalog/sports/features';
+import { NATIONAL_CLUBS_PATH } from '../../../domain/club-rating/national-club-teams';
 import FindYourTeam from './FindYourTeam';
 import { getTeamSearchIndex } from '../../../store/season/teams';
 
@@ -8,5 +10,5 @@ import { getTeamSearchIndex } from '../../../store/season/teams';
  * load in every build, where the page never renders it (about 9.5 KB uncompressed in field hockey).
  */
 export default function ScheduleFindYourTeam() {
-  return <FindYourTeam index={getTeamSearchIndex()} />;
+  return <FindYourTeam index={getTeamSearchIndex()} clubSearch={HAS_NATIONAL_CLUBS ? NATIONAL_CLUBS_PATH : undefined} />;
 }
