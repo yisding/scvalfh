@@ -144,7 +144,7 @@ describe('sub-lines, kicker and context (src/site/features/game/game-view.ts)', 
 
   it('the kicker names the league (BVAL · Santa Teresa, MCAL, Non-league)', () => {
     const bval = L.m.buildGameViewOf(counted('bval').contestId)!;
-    expect(L.m.gameKicker(bval), 'src/site/features/game/game-view.ts BVAL kicker').toMatch(
+    expect(L.m.gameKicker(bval), 'src/site/features/game/game-sentences.ts BVAL kicker').toMatch(
       /^FINAL( · \S+)? · BVAL · (Mt\. Hamilton|Santa Teresa)$/,
     );
     const mcal = L.m.buildGameViewOf(counted('mcal').contestId)!;
@@ -158,18 +158,18 @@ describe('sub-lines, kicker and context (src/site/features/game/game-view.ts)', 
     const nonLeague = L.d.getGames().find((g) => g.countsFor === null && g.postseason === null)!;
     const nl = L.m.buildGameViewOf(nonLeague.contestId)!;
     expect(nl.contextLabel, 'src/site/features/game/game-view.ts non-league').toBe('Non-league');
-    expect(L.m.gameKicker(nl).endsWith(' · Non-league'), 'src/site/features/game/game-view.ts non-league kicker').toBe(true);
+    expect(L.m.gameKicker(nl).endsWith(' · Non-league'), 'src/site/features/game/game-sentences.ts non-league kicker').toBe(true);
   });
 
   it('the meta description names the league; the head-to-head note cites its own league', () => {
     const mcal = L.m.buildGameViewOf(counted('mcal').contestId)!;
-    expect(L.m.gameDescription(mcal), 'src/site/features/game/game-view.ts MCAL description').toContain(
+    expect(L.m.gameDescription(mcal), 'src/site/features/game/game-sentences.ts MCAL description').toContain(
       'Marin County Athletic League girls varsity field hockey, Fall 2026',
     );
     expect(mcal.series.tiebreakNote, 'src/site/features/game/game-view.ts MCAL h2h').toContain('MCAL Tie-Breaking Criteria (rev. 3/26) step 1');
     const scval = L.m.buildGameViewOf(counted('scval').contestId)!;
     expect(scval.series.tiebreakNote, 'src/site/features/game/game-view.ts SCVAL h2h').toContain('Article VI §3');
-    expect(L.m.gameDescription(scval), 'src/site/features/game/game-view.ts SCVAL description').toContain(
+    expect(L.m.gameDescription(scval), 'src/site/features/game/game-sentences.ts SCVAL description').toContain(
       'Santa Clara Valley Athletic League girls varsity field hockey, Fall 2026',
     );
   });
@@ -189,7 +189,7 @@ describe('si.com source line and the conflict block (src/site/features/game/Game
     expect(text, 'src/site/features/game/GameSources.tsx source line').toContain(`Score via High School on SI (si.com): ${note}.`);
     expect(text, 'src/site/features/game/ScoreBoard.tsx † mark').toContain('† Score via si.com');
     expect(html, 'app/game/[id]/page.tsx').not.toContain('sblive:');
-    expect(L.m.gameDescription(model), 'src/site/features/game/game-view.ts PCAL description').toContain(
+    expect(L.m.gameDescription(model), 'src/site/features/game/game-sentences.ts PCAL description').toContain(
       'Pacific Coast Athletic League girls varsity field hockey, Fall 2026',
     );
   });
@@ -424,7 +424,7 @@ describe('Southern California games (corpus copy with synthetic SoCal games, DES
   it('a San Diego level final MaxPreps marks W/L: the win credited, no SO tag, the rule cited, no shootout asserted', () => {
     // SectionConfig.shootout.inference 'unverified': si.com and the Section's power rankings record
     // Mt. Carmel–Poway (Sep 11) as 2-0 where MaxPreps has 0-0 marked W/L, so no view says a shootout decided
-    // this game. (A team page's "Earlier:" line is src/site/features/teams/team-view.ts, pinned with it.)
+    // this game. (A team page's "Earlier:" line is src/site/features/teams/next-card.ts, pinned with it.)
     const model = C.m.buildGameViewOf(shootoutWin.contestId)!;
     expect(model.game.decider).toBe('SO');
     expect(model.display.deciderTag, 'src/site/shared/games/how-decided.ts deciderTagFor').toBeNull();

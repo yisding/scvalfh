@@ -1,6 +1,6 @@
 /**
- * The freshman pages' view models (src/site/features/levels/freshman-view.ts, level-game-view.ts over freshman.ts) over the committed freshman file of each
- * sport this run checks (./sport.ts): a team page's section, a day page's block, the /freshman hub,
+ * The freshman pages' view models (src/site/features/levels/freshman-view.ts, and level-game-view.ts over freshman.ts)
+ * over the committed freshman file of each sport this run checks (./sport.ts): a team page's section, a day page's block, the /freshman hub,
  * /freshman/<league> and a freshman game's page. Every list is the freshman file's games, never a varsity or JV one,
  * and carries no league chip. Held for any number of games, none included; a build without the level has no freshman
  * views at all.

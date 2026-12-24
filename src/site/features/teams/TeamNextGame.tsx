@@ -10,7 +10,7 @@ import type { TeamLeagueCopy } from './league-copy';
 
 /**
  * The team page's first block, "Next game" (DESIGN §33). Presentational: every string comes from
- * `buildNextCard` in team-view.ts.
+ * `buildNextCard` in next-card.ts.
  *
  * A listed game is ONE full-width game row (`GameList solo`): the start time with the date under it
  * in the status slot, the two teams, and one note line that says what kind of game it is when it is

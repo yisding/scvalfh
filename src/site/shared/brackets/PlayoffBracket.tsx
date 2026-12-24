@@ -50,8 +50,8 @@ function sideLabel(side: SideView): string {
 }
 
 /**
- * 'Palo Alto', 'Willow Glen or Homestead', 'TBD'. A place a game will fill names its two teams (2026-11-03): "Winner of
- * 4 v 5" sent the reader back up the bracket to turn numbers into schools.
+ * 'Palo Alto', 'Willow Glen or Homestead', 'TBD'. A place a game will fill names its two teams: "Winner of
+ * 4 v 5" sends the reader back up the bracket to turn numbers into schools.
  */
 function pairingSideLabel(side: PairingSide): string {
   if (isSeedSide(side)) return side.name;

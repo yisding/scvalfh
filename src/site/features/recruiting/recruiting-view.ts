@@ -1,33 +1,19 @@
 /**
- * The recruiting page (/recruiting), derived from the team rosters' own rows. Pure, so
+ * The recruiting page (/recruiting), derived from the team rosters' own rows: each player's recruiting profiles
+ * (data/player-accounts.json), the youth clubs a public page ties them to (data/<sport>/clubs.json) and the college
+ * commitments a public page reports (data/commitments.json), region → league → school. Pure, so
  * tests/site/features/recruiting/recruiting-view.test.ts can assert it over the real files.
  *
- * One page for every school's recruiting data: the players' own recruiting profiles (the roster
- * overlay, data/field-hockey/rosters-enrichment.json), the youth clubs a public page ties them to
- * (data/field-hockey/clubs.json) and the college commitments a public page reports (data/commitments.json). Each
- * team page already shows the same three lines on its roster; this page gathers them, region →
- * league → school, under the NorCal/SoCal switcher.
- *
- * What it promises, and this module enforces:
- *   - the same rows and the same words as the team pages: every row here is a row of
- *     src/site/features/teams/roster-view.ts buildRosterView (the varsity roster's own spelling; alphabetical, not the roster's order),
- *     so its commitment line, club line and profile links are the ones the school's page shows, with
- *     nothing the data files keep but never render (a quote, a basis, a confidence). For a school MaxPreps lists
- *     nobody for, the rows are those of the school's own list the team page shows (otherRosters `listed`), with
- *     their position as the one fact. After them come
- *     the JV players with a recruiting profile (data/player-accounts.json), each a row of the team page's
- *     JV roster (src/site/features/levels/level-roster-view.ts), its facts led by "JV", and the JV players a public page ties
- *     to a club (data/<sport>/clubs.json memberships, served as jvAffiliations); a JV row has profile links and a club line, never a
- *     commitment, since commitments are researched for the varsity rosters;
- *   - a player is listed only when one of the three exists for them, and a school or league only
- *     when it has a listed player. A school with none is not named or counted anywhere on the page
- *     (no "nothing found" line, no "of 15 schools"): the page is about who is listed, and recall is
- *     partial, so an absence says nothing about a school or its players. For the same reason no
- *     league's membership note is printed: each names or counts all of its league's schools ("Chico,
- *     Corning, …", "eight Southern Section schools"), and this page has no section heading for one
- *     to qualify (DESIGN §22.5 asks for it under a section or league heading listing all six EAL teams);
- *   - no value here is marked †: a row carries its facts as plain text, and the team page, which
- *     each school's heading links, says where each came from.
+ * - The same rows and words as the team pages: every row is one of src/site/features/teams/roster-view.ts buildRosterView
+ *   (alphabetical here), with nothing the data files keep but never render (a quote, a basis, a confidence). For a school
+ *   MaxPreps lists nobody for, the rows are those of the school's own list (otherRosters `listed`), with their position as
+ *   the one fact. After them come the JV players with a profile or a club (levels/level-roster-view.ts), facts led by
+ *   "JV", never with a commitment: commitments are researched for the varsity rosters.
+ * - A player is listed only when one of the three exists for them, and a school or league only when it has a listed
+ *   player. A school with none is not named or counted anywhere: recall is partial, so an absence says nothing about it.
+ *   For the same reason no league's membership note is printed: each names or counts all of its league's schools, and the
+ *   page has no section heading for one to qualify (DESIGN §22.5).
+ * - No value here is marked †: the team page, which each school's heading links, says where each came from.
  */
 
 import { clubsResearched, getClubsFile } from '../../../store/clubs/clubs';

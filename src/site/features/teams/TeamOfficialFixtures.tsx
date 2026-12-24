@@ -26,9 +26,8 @@ import { fixtureOpponent } from './team-schedule';
  * Drawn on the schedule's own row grid (`.sx-logrow`: date, an empty chip cell, the status where a
  * score would be, the opponent), so the two lists read as one schedule, under a group strip.
  *
- * The status is date-aware. Every row used to say "Not reported", including fixtures still weeks
- * away, which read as if a game had been played and lost track of. A fixture before `today`
- * (getToday(), never the clock) says "No result"; one on or after it says "Upcoming".
+ * The status is date-aware: a fixture before `today` (getToday(), never the clock) says "No result"; one on
+ * or after it says "Upcoming", so a game still weeks away never reads as played and lost track of.
  */
 export interface TeamOfficialFixturesProps {
   fixtures: OfficialFixture[];

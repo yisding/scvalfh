@@ -94,7 +94,7 @@ describe('the round label of a CCS league crossover-day game', () => {
 describe('Next for a team seated in a play-in MaxPreps has not listed', () => {
   it('the team page shows the BVAL play-in, not "no more games"', () => {
     const v = teamView.buildTeamPageView(BVAL_VISITOR)!;
-    expect(v.nextCard.kind, 'src/site/features/teams/team-view.ts buildNextCard').toBe('pairing');
+    expect(v.nextCard.kind, 'src/site/features/teams/next-card.ts buildNextCard').toBe('pairing');
     if (v.nextCard.kind !== 'pairing') return;
     expect(v.nextCard.pairing).toMatchObject({
       kindLabel: 'BVAL play-in',

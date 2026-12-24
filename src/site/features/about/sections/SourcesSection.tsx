@@ -17,7 +17,7 @@ import { officialSourceLabel } from '../LeagueHealthCard';
 
 /**
  * /about#sources: where the data comes from. Foundation's two paragraphs first (`SourcesProse`,
- * `ScopeProse`: the text the footer used to carry), then a definition list, one row per source:
+ * `ScopeProse`), then a definition list, one row per source:
  * its name and what we take from it, the sentence, and its links. The three feeds (MaxPreps, si.com,
  * cifsshome.org), one row per league (a group of independents, a league with no schedule document
  * and a league with its own documents each say so their own way), the CCS row, a row per section

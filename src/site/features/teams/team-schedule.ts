@@ -1,8 +1,8 @@
 /**
  * A team's schedule, read for what comes next: the crossover or play-in it is seated in that MaxPreps has not
  * listed yet, its next official-only fixture and that fixture's opponent, a game's result from its side, and the predicates
- * that split its games into played ("Last") and still to come ("Next"). Read by the team page (team-view.ts, next-card.ts). Server-only: it reads the
- * snapshot through src/store/season/postseason.
+ * that split its games into played ("Last") and still to come ("Next"). Read by the team page (team-view.ts,
+ * next-card.ts). Server-only: it reads the snapshot through src/store/season/postseason.
  */
 
 import { getLeaguePairings } from '../../../store/season/postseason';

@@ -1,11 +1,11 @@
 /**
- * Where a postseason game sits on /playoffs (2026-11-03): one link per game to its card in the bracket that holds
+ * Where a postseason game sits on /playoffs: one link per game to its card in the bracket that holds
  * it, so a reader on a game row, a game page, the "This week" strip or a team page can see where things stand.
  * Every surface asks `getBracketLink(game)`; nothing else knows the anchors.
  *
  * The anchors, each drawn once on /playoffs (a card drawn twice, once per breakpoint, cannot be a fragment
  * target: the hidden twin never scrolls, so the CCS links land on the division):
- *   - a CCS game: its division's path, `#ccs-division-1` (app/playoffs/page.tsx; `#bracket-1` while a path's
+ *   - a CCS game: its division's path, `#ccs-division-1` (`#bracket-1` while a path's
  *     division is unproven), 'CCS bracket';
  *   - a pool game of a CCS division played as a round robin (basketball's Open Division): its section,
  *     `#ccs-open-division-round-robin` (src/site/shared/brackets/RoundRobin.tsx), 'CCS round robin';
@@ -128,7 +128,7 @@ function buildIndex(): Map<ContestId, BracketLink> {
   return out;
 }
 
-/** The section's outside tournament a game belongs to, from its registry sides (game-kind.ts beside describe-game.ts does the same). */
+/** The section's outside tournament a game belongs to, from its registry sides (src/site/shared/games/game-kind.ts reads it alike). */
 function outsideEvent(game: Pick<Game, 'home' | 'away'>) {
   for (const side of [game.home, game.away]) {
     const team = side.slug ? getTeamBySlug(side.slug) : undefined;

@@ -160,7 +160,7 @@ function rowFor(team: TeamSlug, p: MergedPlayer, anchor: string | null): RosterR
   return {
     key: p.key,
     anchor,
-    // Her nickname in it, as every roster shows it (src/domain/names/nicknames.ts).
+    // Her nickname in it, as every roster shows it (src/domain/names/name-parts.ts shownName).
     name: p.shownName,
     nameElsewhere: elsewhereSource(p.provenance.name) !== null,
     jersey:

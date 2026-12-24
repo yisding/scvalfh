@@ -27,8 +27,8 @@ function article(noun: string): string {
  *
  * It names the sport, once, inside the first ~60 characters a search result shows: "Canyon Hills 3,
  * Bishop's 2 — field hockey, Sep 29, 2026", "Helix vs Sage Creek field hockey — Oct 17, 2026, 4:00 PM
- * PT". People search a matchup as "<school> <school> field hockey", and the site-name suffix that
- * used to be the only "field hockey" in the title was the part a result cut off.
+ * PT". People search a matchup as "<school> <school> field hockey", and a result cuts off the end of
+ * a title, where the site's name is.
  */
 export function gameTitle(model: GameModel): string {
   const { display, game, away, home } = model;

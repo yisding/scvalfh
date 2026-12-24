@@ -209,12 +209,12 @@ describe('an EAL team page (/teams/davis)', () => {
     );
     expect(later, 'the corpus has the return meeting').toBeDefined();
     const earlier = eal.v.earlierMeeting(chico, davis, later!.dateLocal);
-    expect(earlier?.contestId, 'src/site/features/teams/team-view.ts earlierMeeting').toBe(decided.contestId);
-    expect(earlier?.text, 'src/site/features/teams/team-view.ts earlierMeeting').toBe(
+    expect(earlier?.contestId, 'src/site/features/teams/next-card.ts earlierMeeting').toBe(decided.contestId);
+    expect(earlier?.text, 'src/site/features/teams/next-card.ts earlierMeeting').toBe(
       `Earlier: won 1–1 on 1 v 1s ${decided.home.slug === 'chico' ? 'at home' : 'away'}, Sep 28`,
     );
     const theirs = eal.v.earlierMeeting(davis, chico, later!.dateLocal);
-    expect(theirs?.text, 'src/site/features/teams/team-view.ts earlierMeeting (Davis)').toMatch(/^Earlier: lost 1–1 on 1 v 1s /);
+    expect(theirs?.text, 'src/site/features/teams/next-card.ts earlierMeeting (Davis)').toMatch(/^Earlier: lost 1–1 on 1 v 1s /);
     expect(`${earlier?.text} ${theirs?.text}`).not.toMatch(/ in SO\b/);
   });
 
@@ -288,7 +288,7 @@ describe('the 9/2 Pleasant Valley at Chico game page (MaxPreps: 1-0 in three ove
       eal.d.getTeamBySlug('pleasant-valley')!,
       '2026-10-06',
     );
-    expect(earlier?.text, 'src/site/features/teams/team-view.ts earlierMeeting').toBe('Earlier: lost 0–0 on 1 v 1s at home, Sep 2');
+    expect(earlier?.text, 'src/site/features/teams/next-card.ts earlierMeeting').toBe('Earlier: lost 0–0 on 1 v 1s at home, Sep 2');
   });
 });
 

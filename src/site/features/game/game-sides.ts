@@ -73,8 +73,8 @@ export interface RecordAsOf {
 /**
  * A side's LEAGUE record at this contest's point in the season (G-1).
  *
- * The scoreboard used to print TODAY's standing under both names, so a September final read
- * "7-0-0" for a team that was 2-0-0 that afternoon. The cut is made the way `formBefore` makes
+ * Never today's standing: a September final would read "7-0-0" for a team that was 2-0-0 that
+ * afternoon. The cut is made the way `formBefore` makes
  * it — by position in the team's own league list, so a same-day doubleheader cannot leak — but it
  * is INCLUSIVE of this contest when it is a final: the scoreboard shows the result, so the record
  * beside it already contains it. Anything not yet decided cuts before it ("going in"). A contest

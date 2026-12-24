@@ -8,7 +8,7 @@
  *
  * - CCS and San Diego Section bracket teams read their finish ('CCS Division 1 champion', 'Lost in the CCS
  *   Division 2 semifinal', 'Won the Open Division final'), and a team that went out early ends with how its bracket
- *   ended, never the next round as still to come (src/site/features/teams/team-view.ts bracketAwareLine).
+ *   ended, never the next round as still to come (src/site/features/teams/postseason-line.ts bracketAwareLine).
  * - A CCS or San Diego team in no bracket reads 'Not in the CCS field' / 'Not in the San Diego Section playoffs'
  *   (src/site/features/playoffs/team-postseason-line.ts).
  * - The EAL's Super Regional and the Tournament of Champions read the team's finish off the event's bracket
