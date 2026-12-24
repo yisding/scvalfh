@@ -213,7 +213,7 @@ describe('scripts/refresh/fetch-player-stats.ts and box scores', () => {
     expect((await read(src(9), games)).read, 'read by this reader').toBe(0);
 
     // Stored by the first reader, which wrote no version and here read no player's stats.
-    const older = games.map(({ reader: _, ...g }): BoxScore => ({ ...g, tracked: { field: [], goalkeeping: [] }, players: g.players.map((p) => ({ ...p, field: null, goalkeeping: null })) }));
+    const older = games.map((g): BoxScore => ({ ...g, reader: undefined, tracked: { field: [], goalkeeping: [] }, players: g.players.map((p) => ({ ...p, field: null, goalkeeping: null })) }));
     expect(older.every(isOutdated)).toBe(true);
     const two = src(2);
     const first = await read(two, older);
