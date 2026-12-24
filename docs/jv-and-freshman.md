@@ -211,7 +211,7 @@ score for, and adds a game MaxPreps does not list when MaxPreps has no JV game o
 ±14 days (both marked †, as a varsity backfill is); where the two disagree on a final, MaxPreps'
 score stays and si.com's is noted under the row. A game si.com lists twice with different scores,
 or two si.com games equally near one MaxPreps game, is never used; nor is a si.com row the corrections name
-(`excludedSbliveGameIds`: five on 2026-12-24, a freshman game or another school's game entered as this one's), nor a
+(`excludedSbliveGameIds`: six on 2026-12-24, a freshman game, a scrimmage or another school's game entered as this one's), nor a
 basketball score where neither side has more than two points: si.com carries 2-0 for games MaxPreps scores 31-25 and
 43-33, so it says only who won. On 2026-10-05 si.com filled 7
 scores, added 12 games (mostly PCAL, where MaxPreps had one JV score) and disagreed on 3.

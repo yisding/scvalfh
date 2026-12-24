@@ -284,6 +284,7 @@ const SOCCER_JV_CORRECTIONS: JvCorrections = {
   },
   excludedSbliveGameIds: {
     '5950857': 'Sacred Heart Prep at Aptos, Dec 12, 5-0: Sacred Heart Cathedral at Aptos (dba3e14a), entered against Sacred Heart Prep as MaxPreps’ row 5157cc5a is',
+    '6835805': 'Overfelt at Evergreen Valley, Nov 19, 5-0: the scrimmage MaxPreps dates Nov 23 (338d97e1, above), not a game',
     '6855813': 'Sacred Heart Prep at Menlo-Atherton, Dec 1, 1-1: the two schools’ freshman game (5b648e30)',
     '6856082': 'Carlmont at Mitty, Dec 3: the two schools’ freshman game (81954fe3); Mitty’s JV was at Soquel that day (04820eca)',
     '6860220': 'Mitty at Menlo-Atherton, Dec 8, 3-0: the two schools’ freshman game (594a102d); that day Mitty’s JV was at Saint Francis and Menlo-Atherton’s at Burlingame',
