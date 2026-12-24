@@ -8,6 +8,7 @@ import ExternalLink from '../../../../ui/ExternalLink';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { FESTIVAL_EVENTS } from '../../../../../domain/tournaments/live-events';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
+import QualifiedTeams from '../QualifiedTeams';
 import TeamCard from '../TeamCard';
 import { buildEventFollowCss } from '../event-follow-css';
 import { buildNitqSeasonView, type NitqSiteCardModel, type NitqWeekendModel } from '../nitq-season-view';
@@ -81,20 +82,7 @@ export function NitqSeasonPage() {
                         {site.decided.startsWith('12 of') ? null : ` · ${site.decided} decided`}
                       </span>
                     </h4>
-                    <ul className="m-0 grid list-none grid-cols-1 gap-x-4 p-0 sm:grid-cols-2">
-                      {site.teams.map((team) => (
-                        <li key={team.id} className="min-w-0 border-t border-hairline py-1 text-cell">
-                          <span data-fest-team={team.slug}>
-                            <Link href={team.href} prefetch={false} className="sx-link">
-                              {team.name}
-                            </Link>
-                            <span className="sx-pin-note" hidden>
-                              {' Following '}
-                            </span>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                    <QualifiedTeams division={site} scores={false} />
                   </div>
                 ))
               )}

@@ -181,10 +181,25 @@ describe('the season hub, /tournaments/nitq/2026-27', () => {
     for (const age of view.ages) {
       expect(t).toContain(age.name);
       expect(t).toContain(`NIT ${age.nit}`);
-      for (const g of age.sites) for (const ref of g.teams) expect(season).toContain(`href="${siteBase(g.slug)}/teams/${ref.slug}"`);
+      for (const g of age.sites) for (const { team: ref } of g.teams) expect(season).toContain(`href="${siteBase(g.slug)}/teams/${ref.slug}"`);
     }
     expect(t).toContain('SF Hawks U19');
     expect(season).toContain(`href="${NITQ_SEASON.qualifiedUrl}"`);
+  });
+
+  it('prints each played site’s 1st v 1st games with their scores, and the site’s own page the same', () => {
+    const sites = view.ages.flatMap((a) => a.sites);
+    for (const g of sites) {
+      expect(g.winners.length, g.slug).toBeGreaterThan(0);
+      expect(g.winners.flatMap((w) => w.sides.map((s) => s.team!.id)).length + g.others.length, g.slug).toBe(g.teams.length);
+    }
+    // Collegeville is over: 7–0, 7–0 and 5–4 at U16.
+    for (const page of [t, text(collegeville)]) {
+      expect(page).toContain('Electric Surge Following 7–0 PA United U16 Silver');
+      expect(page).toContain('New Heights U16 Black Following 5–4 MAYHEM Blizzard');
+    }
+    // Ithaca's Pool A v F was level, and the shoot-out's result is not posted: no winner is named.
+    expect(t).toMatch(/NJ GRIT U16 Ruby Following 1–1 Spirit of USA 1 Following Shoot-out, result not posted/);
   });
 
   it('marks a site Official once USA Field Hockey lists it, and names its teams as the list does', () => {
@@ -317,8 +332,8 @@ describe('who has qualified for the NIT (DESIGN §49.7)', () => {
     expect(hub.indexOf('id="qualified"')).toBeLessThan(hub.indexOf('id="your-teams"'));
     expect(t).toContain('Qualified for the NIT 24 of 24 places decided');
     expect(t).toContain('each pool’s winner and the winner of each 2nd v 3rd crossover');
-    expect(t).toMatch(/U16 12 of 12 places decided( · Official)? Texas Pride Red 1st in Pool A/);
-    expect(t).toContain('SF Hawks U19 Won 2nd v 3rd crossover, 4–1 v FDL U19 White');
+    expect(t).toMatch(/U16 12 of 12 places decided( · Official)? 1st v 1st, both already qualified Pinnacle Sky Following 5–3 Texas Pride Red/);
+    expect(t).toMatch(/Won a 2nd v 3rd crossover .*SF Hawks U19 Following 4–1 FDL U19 White/);
     expect(hub).toContain(`href="${NITQ_SEASON.qualifiedUrl}"`);
   });
 

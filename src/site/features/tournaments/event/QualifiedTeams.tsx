@@ -1,0 +1,103 @@
+import Link from 'next/link';
+
+import type { CrossoverResultModel } from './model/crossover-results';
+import type { TeamRef } from './model/event-model';
+import type { SideModel } from './model/sides';
+import type { QualifiedDivisionModel } from './qualify-view';
+
+/**
+ * One age group's qualified teams at one NITQ site (DESIGN §49.7, §71.4), the same on the season's page and the site's:
+ * the pool winners as the games they played each other, the winner first and in bold ("**Pinnacle Sky** 5–3 Texas
+ * Pride Red"), then the winners of the 2nd v 3rd crossovers. A site with no 1st v 1st game lists its teams alone.
+ *
+ * `scores` prints each 2nd v 3rd winner as its game too; the season's page, a list of every site, has the names alone.
+ */
+export function QualifiedTeams({ division, scores }: { division: Pick<QualifiedDivisionModel, 'teams' | 'winners' | 'others'>; scores: boolean }) {
+  const { teams, winners, others } = division;
+  if (winners.length === 0) return <TeamNames teams={teams.map((t) => t.team)} />;
+  return (
+    <>
+      <p className="mt-2 mb-0 text-cell font-semibold text-ink">1st v 1st, both already qualified</p>
+      <ul className="m-0 list-none p-0">
+        {winners.map((g) => (
+          <li key={g.key} className={ROW}>
+            <Result game={g} />
+          </li>
+        ))}
+      </ul>
+      {others.length > 0 ? (
+        <>
+          <p className="mt-3 mb-0 text-cell font-semibold text-ink">Won a 2nd v 3rd crossover</p>
+          {scores ? (
+            <ul className="m-0 list-none p-0">
+              {others.map((t) => (
+                <li key={t.team.id} className={ROW}>
+                  {t.game ? (
+                    <Result game={t.game} />
+                  ) : (
+                    <>
+                      <Name team={t.team} /> <span className="block text-cell text-ink-2">{t.how}</span>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <TeamNames teams={others.map((t) => t.team)} />
+          )}
+        </>
+      ) : null}
+    </>
+  );
+}
+
+const ROW = 'min-w-0 border-t border-hairline py-1.5 text-body';
+
+function Result({ game }: { game: CrossoverResultModel }) {
+  const [a, b] = game.sides;
+  return (
+    <>
+      <Side side={a} />{' '}
+      <span className={game.score ? 'sx-num font-semibold text-ink' : 'text-ink-2'}>{game.score ?? 'v'}</span> <Side side={b} />
+      {game.note || game.when ? <span className="block text-cell text-ink-2">{game.note ?? game.when}</span> : null}
+    </>
+  );
+}
+
+function Side({ side }: { side: SideModel }) {
+  if (side.state !== 'team' && side.state !== 'pool-complete') return <span className="text-ink-2">{side.slot}</span>;
+  return side.result === 'won' ? (
+    <strong className="font-bold">
+      <Name team={side.team!} />
+    </strong>
+  ) : (
+    <Name team={side.team!} />
+  );
+}
+
+function Name({ team }: { team: TeamRef }) {
+  return (
+    <span data-fest-team={team.slug}>
+      <Link href={team.href} prefetch={false} className="sx-link">
+        {team.name}
+      </Link>
+      <span className="sx-pin-note" hidden>
+        {' Following '}
+      </span>
+    </span>
+  );
+}
+
+function TeamNames({ teams }: { teams: readonly TeamRef[] }) {
+  return (
+    <ul className="m-0 grid list-none grid-cols-1 gap-x-4 p-0 sm:grid-cols-2">
+      {teams.map((t) => (
+        <li key={t.id} className={ROW}>
+          <Name team={t} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default QualifiedTeams;

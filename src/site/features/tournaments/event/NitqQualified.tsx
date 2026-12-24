@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import ExternalLink from '../../../ui/ExternalLink';
 import SectionHeader from '../../../ui/SectionHeader';
+import QualifiedTeams from './QualifiedTeams';
 import type { QualifiedDivisionModel } from './qualify-view';
 
 /**
@@ -57,16 +58,7 @@ export function NitqQualified({
             {d.teams.length === 0 ? (
               <p className="sx-empty mt-2">None yet: the crossovers decide them.</p>
             ) : (
-              <ol className="m-0 list-none p-0">
-                {d.teams.map((t) => (
-                  <li key={t.team.id} className="flex flex-wrap items-baseline justify-between gap-x-3 border-t border-hairline py-1.5 first:border-t-0">
-                    <Link href={t.team.href} prefetch={false} className="sx-link font-semibold">
-                      {t.team.name}
-                    </Link>{' '}
-                    <span className="text-cell text-ink-2">{t.how}</span>
-                  </li>
-                ))}
-              </ol>
+              <QualifiedTeams division={d} scores />
             )}
           </div>
         ))}

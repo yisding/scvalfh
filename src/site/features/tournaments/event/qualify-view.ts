@@ -6,6 +6,7 @@ import { isShootoutTie, sidePlays, sidesOf } from './model/sides';
 import { teamCard, type TeamCardModel } from './model/team-card';
 import { teamRef, type EventModel, type TeamRef } from './model/event-model';
 import type { QualifyModel } from './model/qualify-model';
+import { poolWinnerGames, wonCrossover, type CrossoverResultModel } from './model/crossover-results';
 
 /**
  * Which NITQ teams have qualified for the National Indoor Tournament (DESIGN §49.7).
@@ -187,6 +188,10 @@ export interface QualifiedDivisionModel {
   href: string;
   /** In pool order, then the pool's order: each pool's winner, then its 2nd v 3rd winner. */
   teams: QualifiedTeamModel[];
+  /** The games between its pool winners, once one of them has qualified; [] at a site that plays none. */
+  winners: CrossoverResultModel[];
+  /** The teams in none of those games, each with the 2nd v 3rd crossover it won. */
+  others: Array<QualifiedTeamModel & { game: CrossoverResultModel | null }>;
   /** How many places the division sends (12). */
   places: number;
   /** '12 of 12 places decided', '8 of 12 places decided'. */
@@ -212,12 +217,16 @@ export function qualifiedByDivision(m: EventModel): QualifiedDivisionModel[] {
     }
     // A pool's winner first, then the crossover winners: the order USA Field Hockey's rule reads in.
     teams.sort((a, b) => Number(!a.how.startsWith('1st')) - Number(!b.how.startsWith('1st')));
+    const winners = teams.length > 0 ? poolWinnerGames(m, d.key) : [];
+    const met = new Set(winners.flatMap((g) => g.sides.flatMap((s) => (sidePlays(s) ? [s.team!.id] : []))));
     return {
       slug: d.slug,
       short: d.short,
       name: d.name,
       href: `${m.base}/${d.slug}`,
       teams,
+      winners,
+      others: teams.filter((t) => !met.has(t.team.id)).map((t) => ({ ...t, game: wonCrossover(m, t.team.id) })),
       places: rule.perDivision,
       meta: `${Math.min(teams.length, rule.perDivision)} of ${rule.perDivision} places decided`,
       official,

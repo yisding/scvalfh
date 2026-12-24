@@ -3,10 +3,10 @@ import { NITQ_SEASON, nitqPlaces, nitqWeekends, type NitqAge, type NitqSite, typ
 import { dateSpan, monthDay } from '../../../../core/dates';
 import { plural } from '../../../../core/words';
 import { eventModel } from './model/build-model';
-import { type EventModel, type TeamRef } from './model/event-model';
+import { type EventModel } from './model/event-model';
 import { type TeamCardModel } from './model/team-card';
 import { statusLine } from './event-hub-view';
-import { cardOf, qualifiedByDivision } from './qualify-view';
+import { cardOf, qualifiedByDivision, type QualifiedDivisionModel } from './qualify-view';
 
 /**
  * The NITQ season's page (DESIGN §49.8): where the season stands, the weekend being played (or the last one) and the
@@ -47,7 +47,7 @@ export interface NitqWeekendModel {
   sites: NitqSiteCardModel[];
 }
 
-export interface NitqQualifiedSiteModel {
+export interface NitqQualifiedSiteModel extends Pick<QualifiedDivisionModel, 'teams' | 'winners' | 'others'> {
   slug: string;
   place: string;
   /** The age group's division page at the site. */
@@ -57,7 +57,6 @@ export interface NitqQualifiedSiteModel {
   official: boolean;
   /** '12 of 12', '6 of 12'. */
   decided: string;
-  teams: TeamRef[];
 }
 
 export interface NitqAgeModel {
@@ -162,7 +161,9 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
           date: monthDay(day),
           official: d.official,
           decided: `${Math.min(d.teams.length, d.places)} of ${d.places}`,
-          teams: d.teams.map((t) => t.team),
+          teams: d.teams,
+          winners: d.winners,
+          others: d.others,
         });
       }
     }
@@ -182,7 +183,7 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
   const played = [...cards.values()].filter((c) => c.state === 'final').length;
   const first = NITQ_SEASON.sites[0]!;
   const last = NITQ_SEASON.sites.at(-1)!;
-  const slugs = new Set<string>([...ages.flatMap((a) => a.sites.flatMap((g) => g.teams.map((t) => t.slug))), ...california.flatMap((c) => c.cards.map((k) => k.team.slug))]);
+  const slugs = new Set<string>([...ages.flatMap((a) => a.sites.flatMap((g) => g.teams.map((t) => t.team.slug))), ...california.flatMap((c) => c.cards.map((k) => k.team.slug))]);
   return {
     title: NITQ_SEASON.title,
     meta: `${NITQ_SEASON.season} · ${plural(NITQ_SEASON.sites.length, 'site')} · ${dateSpan(first.startDate, last.endDate)}`,
