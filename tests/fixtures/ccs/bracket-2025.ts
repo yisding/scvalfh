@@ -9,8 +9,9 @@
  *   `Game.bracket` the 2025 Los Gatos feed carried (src/ingest/sources/maxpreps/games.ts bracketOf: the CCS tournament id, the
  *   division's bracket id, 'Division 1' / 'Division 2', published) and the tag src/domain/games/classify.ts rule 1c writes
  *   for it. The division of each game is the one data/field-hockey/history-brackets-2025-26.json draws it in. MaxPreps
- *   records the Division 2 semifinal Stevenson v Willow Glen as 1-1 with Willow Glen W (a shootout the feed
- *   does not tally), so that row's result flags are restored from the history file's `winner`; the Division 1
+ *   records the Division 2 semifinal Stevenson v Willow Glen as 1-1 with Willow Glen W (a shootout), and prior-season.json
+ *   has the other, Los Altos v Valley Christian, as the 0-0 its shootout settled, so those rows' result flags are
+ *   restored from the history file's `winner`; the Division 1
  *   final's `site` is 'neutral' (Los Altos HS), the Division 2 final's 'home' (Gilroy HS), as prior-season.json
  *   has them. The finals' `venue.text` is the history file's site in MaxPreps' '@ ' form; the other rows carry
  *   none (prior-season.json keeps no location).
@@ -69,9 +70,10 @@ function finalSites(): Map<string, string> {
   return out;
 }
 
-/** The level 2025 row and the side MaxPreps marks W: the Division 2 semifinal, Willow Glen at Stevenson 1-1. */
+/** The level 2025 rows and the side that won: the Division 2 semifinals, Willow Glen at Stevenson and Valley Christian at Los Altos. */
 const LEVEL_WINNER: Readonly<Record<string, 'home' | 'away'>> = {
   '4e75d107-dbf4-43f9-8f3a-c764da70b9ef': 'away',
+  'b853ce55-8d6e-464c-985a-3da8d36b3d4c': 'away',
 };
 
 export function bracketFor(division: CcsDivisionName): GameBracket {

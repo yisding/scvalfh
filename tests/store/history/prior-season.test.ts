@@ -6,6 +6,9 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { getPriorSeason } from '../../../src/store/history/prior-season';
 import {
   PriorSeasonSchema,
@@ -16,11 +19,15 @@ import {
 } from '../../../src/domain/history/prior-season-schema';
 import {
   PRIOR_EXCLUDED_CONTEST_IDS,
+  PRIOR_SHOOTOUTS,
   priorGamesFromFeeds,
 } from '../../../src/ingest/sources/maxpreps/prior-season';
 import { SEASON_YEAR } from '../../../src/catalog/sports/current-season';
 import { ScheduleRowSchema, type ScheduleRow } from '../../../src/ingest/sources/maxpreps/payload';
+import { SPORT } from '../../../src/catalog/sports/current';
 import { TEAMS, getTeamBySlug } from '../../../src/catalog/teams/teams';
+import { sportDataDir } from '../../../src/ingest/player-registry/registry-file';
+import { REPO } from '../../support/helpers';
 
 describe('data/field-hockey/prior-season.json', () => {
   const file = getPriorSeason();
@@ -51,6 +58,18 @@ describe('data/field-hockey/prior-season.json', () => {
     // Every registry team has at least one final, so every one starts from a prior rating.
     const played = new Set(file.games.flatMap((g) => [g.homeSlug, g.awaySlug]));
     expect(TEAMS.filter((t) => !played.has(t.slug)).map((t) => t.slug)).toEqual([]);
+  });
+});
+
+describe('the shootouts MaxPreps stores as wins', () => {
+  it('are each level, at the score the game was played to, in the sport’s prior-season file', () => {
+    const games = (['field-hockey', 'soccer'] as const).flatMap(
+      (sport) => (JSON.parse(readFileSync(path.join(REPO, sportDataDir(sport), 'prior-season.json'), 'utf8')) as PriorSeason).games,
+    );
+    for (const [id, { level, site, why }] of Object.entries(PRIOR_SHOOTOUTS)) {
+      const found = games.filter((g) => g.contestId === id);
+      expect(found, why).toMatchObject([{ homeScore: level, awayScore: level, ...(site ? { site } : {}) }]);
+    }
   });
 });
 
@@ -135,6 +154,8 @@ interface Side {
   /** 0 home, 1 away, 2 neutral. */
   at: 0 | 1 | 2;
   forfeit?: boolean;
+  /** MaxPreps' shootout column. */
+  b7?: number | null;
 }
 
 /** One schedule row as MaxPreps' schedule-calculated/v1 returns it, parsed by the client's schema. */
@@ -151,6 +172,7 @@ function row(contestId: string, sides: [Side, Side], opts: { state?: number; dat
       isForfeit: s.forfeit ?? false,
       isTeamTBA: false,
       isDeleted: false,
+      ...(s.b7 === undefined ? {} : { b7: s.b7 }),
     };
   });
   return ScheduleRowSchema.parse({
@@ -211,6 +233,29 @@ describe('priorGamesFromFeeds', () => {
     const r = priorGamesFromFeeds(feeds);
     expect(r.games).toEqual([]);
     expect(r.excluded).toEqual({ deleted: 1, notFinal: 1, outsideRegistry: 1, forfeit: 1, unscored: 1, excludedByConfig: 0 });
+    // The forfeit is named once, so no other source's score of it is added.
+    expect(r.forfeits).toEqual([{ date: '2025-09-10', homeSlug: 'fremont', awaySlug: 'saratoga' }]);
+  });
+
+  it('sets a listed shootout to the score it was played to, and names one that is not listed', () => {
+    const shootout = (id: string) => row(id, [{ slug: 'fremont', score: 4, at: 0, b7: 4 }, { slug: 'saratoga', score: 3, at: 1, b7: 3 }]);
+    const level = row('level', [{ slug: 'fremont', score: 1, at: 0, b7: 5 }, { slug: 'saratoga', score: 1, at: 1, b7: 4 }]);
+    // Zeros or nothing in the column are no tally.
+    const inPlay = row('play', [{ slug: 'fremont', score: 2, at: 0, b7: 0 }, { slug: 'saratoga', score: 1, at: 1, b7: 0 }]);
+    const none = row('none', [{ slug: 'fremont', score: 2, at: 0, b7: null }, { slug: 'saratoga', score: 1, at: 1 }]);
+    const feeds = new Map([['fremont', [shootout('known'), shootout('new'), level, inPlay, none]]]);
+    const r = priorGamesFromFeeds(feeds, undefined, {}, { known: { level: 0, site: 'neutral', why: 'a report' } });
+    expect(Object.fromEntries(r.games.map((g) => [g.contestId, [g.homeScore, g.awayScore, g.site]]))).toEqual({
+      known: [0, 0, 'neutral'],
+      new: [4, 3, 'home'],
+      level: [1, 1, 'home'],
+      play: [2, 1, 'home'],
+      none: [2, 1, 'home'],
+    });
+    // Where a game cannot end level, the column is an overtime period (basketball), and is not read.
+    expect(r.unsettledShootouts).toEqual(
+      SPORT.scoring.allowsTies ? ['contest new (2025-09-10, fremont 4-3 saratoga): shootout column 4-3'] : [],
+    );
   });
 
   it('leaves out a contest named as a duplicate, counting it once across both feeds', () => {

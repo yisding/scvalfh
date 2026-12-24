@@ -7,10 +7,10 @@
   "url": "https://www.cifsf.org/schedules-and-scores/",
   "transcription": "Read 2026-12-24 from the rows behind cifsf.org's Schedules and Scores page (POST https://www.cifsf.org/wp-json/sports/v1/schedules-and-scores, year=2025, level_id=1, sport_id=25) and matched to MaxPreps' 2025-26 schedules by date and pair.",
   "notes": [
-    "results: the games between two teams of this build that cifsf.org has a score for and MaxPreps does not. scripts/fetch-prior-season.ts adds them to data/soccer/prior-season.json, under the id cifsf-<row id>.",
+    "results: the games between two teams of this build that cifsf.org has a score for and MaxPreps does not. scripts/season/fetch-prior-season.ts adds them to data/soccer/prior-season.json, under the id cifsf-<row id>.",
     "The page lists the visitor first: its second team is MaxPreps' host in 44 of the 47 games both have with a host.",
     "Washington at ICA on Feb 6 has a score but no Final on cifsf.org; si.com has the same 6-0 as a final.",
-    "shootouts: a game MaxPreps scores by its penalty shootout. The rating counts a shootout as the level game it settled. The City Championship is 0-0 on cifsf.org and si.com, and MaxPreps holds its 5-3 in the shootout column (b7) with no goals by half.",
+    "The City Championship (Feb 28) is 0-0 here and 5-3 on MaxPreps, whose 5-3 is its penalty shootout: PRIOR_SHOOTOUTS in src/ingest/sources/maxpreps/prior-season.ts.",
     "leftOut: scored on cifsf.org, missing from MaxPreps' counted finals, and not used, each with why. The rating leaves out forfeits, and cifsf.org does not mark them.",
     "\"The Academy\" is the team Ruth Asawa SOTA fields from 2026-27 (aaa-2025-26.json, notes)."
   ],
@@ -31,9 +31,6 @@
     {"id": "3783078", "date": "2026-02-20", "away": "ica-sf", "awayScore": 3, "home": "mission-sf", "homeScore": 2},
     {"id": "3783089", "date": "2026-02-24", "away": "ica-sf", "awayScore": 0, "home": "washington-sf", "homeScore": 3},
     {"id": "3783094", "date": "2026-02-26", "away": "washington-sf", "awayScore": 0, "home": "lowell", "homeScore": 3}
-  ],
-  "shootouts": [
-    {"contestId": "6a1f1d74-92a2-4fe2-8f3e-323052d0d8f4", "date": "2026-02-28", "home": "lowell", "away": "lincoln-sf", "score": 0, "site": "neutral"}
   ],
   "leftOut": [
     {"id": "3531897", "date": "2026-01-12", "away": "ica-sf", "awayScore": 0, "home": "lowell", "homeScore": 3, "why": "a forfeit on MaxPreps (3-0)"},

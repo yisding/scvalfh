@@ -3,7 +3,7 @@
   "maxprepsYear": "25-26",
   "sportSeasonId": "b56edee3-747f-4a96-ba0b-23d272921dcd",
   "source": "maxpreps-api",
-  "fetchedAt": "2026-12-24T06:35:16.239Z",
+  "fetchedAt": "2026-12-24T15:04:58.595Z",
   "excluded": {
     "deleted": 165,
     "notFinal": 43,
@@ -1087,7 +1087,7 @@
     {"contestId":"b1c5ee07-f686-4955-b97c-9c3bac90f60d","date":"2026-02-21","homeId":"1806a4eb-3371-4e7c-a755-835229bc515e","homeSlug":"sacred-heart-cathedral","awayId":"dd1fc5bd-c075-4fe3-86dc-70112b7e6217","awaySlug":"pioneer","homeScore":1,"awayScore":0,"site":"home"},
     {"contestId":"b79abb44-1354-4eb0-8896-529f90cf225b","date":"2026-02-21","homeId":"78ab1d8a-38ee-4c32-a9a5-ea05afd088a4","homeSlug":"watsonville","awayId":"783e6de8-bd47-447c-9a87-3923e84f99e0","awaySlug":"everett-alvarez","homeScore":1,"awayScore":0,"site":"home"},
     {"contestId":"bce5dd23-b6fe-43df-bfd4-53823266960c","date":"2026-02-21","homeId":"405614ad-a015-4270-b527-18e899c90824","homeSlug":"monta-vista","awayId":"4c310f02-1ea4-4c58-95a6-cd632c9c055b","awaySlug":"thomas-more","homeScore":5,"awayScore":0,"site":"home"},
-    {"contestId":"c1b0ff28-819d-4491-bae6-b8866552ac1a","date":"2026-02-21","homeId":"0f63870a-34f3-4d5b-9dbf-653c8410f969","homeSlug":"mitty","awayId":"0279f2de-d5ce-484d-b210-2286ded42058","awaySlug":"los-altos","homeScore":4,"awayScore":3,"site":"home"},
+    {"contestId":"c1b0ff28-819d-4491-bae6-b8866552ac1a","date":"2026-02-21","homeId":"0f63870a-34f3-4d5b-9dbf-653c8410f969","homeSlug":"mitty","awayId":"0279f2de-d5ce-484d-b210-2286ded42058","awaySlug":"los-altos","homeScore":0,"awayScore":0,"site":"home"},
     {"contestId":"c2959d7c-9b9d-44db-9a84-a27bed4a9ccc","date":"2026-02-21","homeId":"a35649f4-23d3-4986-bf27-8b517521d021","homeSlug":"woodside","awayId":"a38a628c-c65f-487f-a65e-7264b6804ce0","awaySlug":"palo-alto","homeScore":1,"awayScore":1,"site":"home"},
     {"contestId":"cfef9734-e1c1-4a56-b9ed-f9f08093f38a","date":"2026-02-21","homeId":"de6d3780-e8f6-4a2a-93f2-b5d89499f9b0","homeSlug":"saint-francis","awayId":"74939af2-b0e3-417e-8e46-2222fbb6d0eb","awaySlug":"carlmont","homeScore":2,"awayScore":0,"site":"home"},
     {"contestId":"e076681f-cd4f-4ea9-a517-06c8e369cba0","date":"2026-02-21","homeId":"1dc4836b-4daf-4573-b525-27b474bd5366","homeSlug":"st-ignatius","awayId":"bd6662e8-a2ee-45ca-b0e8-dd03dec005c9","awaySlug":"leigh","homeScore":1,"awayScore":0,"site":"home"},
