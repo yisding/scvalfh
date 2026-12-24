@@ -1130,8 +1130,9 @@
     {
       "slug": "htc",
       "name": "HTC Field Hockey Club",
-      "shortName": "HTC",
+      "shortName": "HTC CA",
       "aliases": [
+        "HTC",
         "HTC Field Hockey",
         "HTC California",
         "HTC-CA",
@@ -1140,10 +1141,10 @@
         "HTC (High Performance )"
       ],
       "website": "https://www.htcfieldhockey.com/",
-      "city": "La Jolla, CA (HTC California)",
+      "city": "La Jolla",
       "region": "san-diego",
       "youth": true,
-      "description": "Club with sites in Connecticut, Massachusetts, New York and California; HTC California trains grades 6-12 (U14, U16, U19) in La Jolla and Chula Vista, plus a tryout-only High Performance group.",
+      "description": "HTC's California program, which trains grades 6-12 (U14, U16, U19) in La Jolla and Chula Vista, plus a tryout-only High Performance group.",
       "founded": 2009,
       "programs": [
         {

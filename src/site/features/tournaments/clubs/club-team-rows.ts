@@ -7,8 +7,9 @@
  * and a live event's are ../event/team-row.ts, which that event's own pages print too.
  */
 import { compareNames } from '../../../../core/name-order';
-import { nationalClubPath, type NationalTeam } from '../../../../domain/club-rating/national-club-teams';
+import type { NationalTeam } from '../../../../domain/club-rating/national-club-teams';
 import type { NationalClub } from '../../../../domain/tournaments/national-clubs-schema';
+import { clubPagePath } from '../../../../store/tournaments/national-club-directory';
 import { eventModel } from '../event/model/build-model';
 import { ageBeside, liveTeamRow, type ClubTeamRow, type OwnRow } from '../event/team-row';
 import { teamHref } from '../archive/archive-links';
@@ -68,7 +69,7 @@ export function clubTeamRows(teams: readonly Entry[], club: string, nameOf: (slu
     .sort((a, b) => a.at[0] - b.at[0] || compareNames(a.at[1], b.at[1]))
     .map(({ t, squad }) => ({
       ...(t.team.kind === 'live' ? liveTeamRow(eventModel(t.team.edition.festivalKey), t.team.teamId) : archivedRow(t.team)),
-      jointWith: (squad?.joint?.members ?? []).filter((m) => m !== club).map((m) => ({ name: nameOf(m), href: nationalClubPath(hasPage(m) ? m : squad!.slug) })),
+      jointWith: (squad?.joint?.members ?? []).filter((m) => m !== club).map((m) => ({ name: nameOf(m), href: clubPagePath(hasPage(m) ? m : squad!.slug) })),
     }));
 }
 

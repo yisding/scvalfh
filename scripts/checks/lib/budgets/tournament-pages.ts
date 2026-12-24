@@ -45,7 +45,11 @@ const NITQ = { season: 0.4, hub: 0.4, schedule: 0.4, clubs: 0.3, division: 0.4, 
  */
 const ARCHIVE = { index: 0.3, edition: 0.3, pastDivision: 0.8, rankingDivision: 0.7 } as const;
 
-/** A club's page (DESIGN §74.3) grows with every season it plays. */
+/**
+ * The two lists of clubs (DESIGN §75.3) and a club's page (§74.3), which grows with every season it plays; one of this
+ * site's clubs, at /clubs, has its players on it too.
+ */
+const CLUBS = { list: 0.2, club: 0.4 } as const;
 const NATIONAL_CLUBS = { index: 0.3, club: 0.4 } as const;
 
 /** An address as a path in the build. */
@@ -112,6 +116,8 @@ function checkArchivePages(pages: PageWeights): void {
 }
 
 function checkNationalClubPages(pages: PageWeights): void {
+  pages.html('/clubs', 'clubs.html', CLUBS.list, 'schedule');
+  pages.largest('/clubs/<club>', htmlIn('clubs'), CLUBS.club, 'schedule', `${path.join(PAGES_DIR, 'clubs')} has no prerendered club pages`, 'clubs');
   pages.html('/national-clubs', 'national-clubs.html', NATIONAL_CLUBS.index, 'schedule');
   const dir = 'national-clubs';
   pages.largest('/national-clubs/<club>', htmlIn(dir), NATIONAL_CLUBS.club, 'schedule', `${path.join(PAGES_DIR, dir)} has no prerendered club pages`, dir);

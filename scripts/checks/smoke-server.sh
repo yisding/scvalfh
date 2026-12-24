@@ -287,9 +287,10 @@ fi
 # The tournaments' short and old addresses (src/domain/tournaments/redirects.ts, DESIGN §57.3, §58.5, §74.1, §74.2), in
 # field hockey's build alone: a series' short address is a 307 to its current edition, an old deep link a 308 to the same
 # page under /tournaments, Brighton's single-site address of Dec 18-20 a 308 straight to Brighton's page now, a club's page
-# at an event a 308 to its one page at that event (by its slug, by one it had before, and one no club has), an edition's
-# only division a 308 to the edition, and the archive's /club-results addresses 308s to the index and the edition's pages
-# (the festival's under its URL series). In the others, the 404 any unknown path is.
+# at an event a 308 to its one page at that event (by its slug, by one it had before, and one no club has), one of this
+# site's clubs' old page at /national-clubs a 308 to its page at /clubs (§75.1), an edition's only division a 308 to the
+# edition, and the archive's /club-results addresses 308s to the index and the edition's pages (the festival's under its
+# URL series). In the others, the 404 any unknown path is.
 if [ "${SCVAL_SPORT:-field-hockey}" = field-hockey ]; then
   while read -r code from to; do
     expect "$from" "$code" '' ''
@@ -304,7 +305,8 @@ if [ "${SCVAL_SPORT:-field-hockey}" = field-hockey ]; then
 308 /nitq/brighton/u16 /tournaments/nitq-brighton/2027/u16
 308 /nitq/u16 /tournaments/nitq-brighton/2027/u16
 308 /tournaments/festival/2026/clubs/wc-eagles /national-clubs/wc-eagles#festival-2026
-308 /festival/clubs/san-francisco-hawks /national-clubs/sf-hawks#festival-2026
+308 /festival/clubs/san-francisco-hawks /clubs/sf-hawks#festival-2026
+308 /national-clubs/htc-ca /clubs/htc
 308 /tournaments/nitq-fitchburg/2027/clubs/agh-black /national-clubs/agh#nitq-fitchburg-2027
 308 /tournaments/festival/2026/clubs/nope /national-clubs/nope#festival-2026
 308 /tournaments/rcc-region-3/u14-2026/u14-girls /tournaments/rcc-region-3/u14-2026

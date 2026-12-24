@@ -1,8 +1,10 @@
 /**
  * /clubs (DESIGN §17): every club, grouped by region, each with its tied players' counts and schools, over
- * src/store/clubs/clubs.ts.
+ * src/store/clubs/clubs.ts. In field hockey's build it is the one list of California's clubs (§75.3), so each has how many
+ * tournaments its teams have played too, and the ones known from the tournaments alone follow the regions.
  */
 
+import { compareNames } from '../../../core/name-order';
 import { listWords, plural } from '../../../core/words';
 import {
   CLUB_REGIONS,
@@ -12,6 +14,7 @@ import {
   type ClubRegion,
   clubDisplayName,
 } from '../../../domain/clubs/clubs-schema';
+import { isCaliforniaClub } from '../../../domain/tournaments/national-club-registry';
 import type { RegionId } from '../../../model/ids';
 import {
   SEARCHED_REGIONS,
@@ -23,6 +26,8 @@ import {
   getVarsityClubAffiliations,
 } from '../../../store/clubs/clubs';
 import { getRosters } from '../../../store/players/rosters';
+import { clubPagePath, getNationalOnlyPages, nationalPageOfSiteClub, tournamentsPlayed } from '../../../store/tournaments/national-club-directory';
+import { getNationalClubs } from '../../../store/tournaments/national-clubs';
 import { capitalized } from '../../words/capitalized';
 import { schoolName } from '../../words/source-hosts';
 import { REGION_WORDS, basedWords } from '../../shared/clubs/region-words';
@@ -41,8 +46,13 @@ export interface ClubIndexRow {
   current: number;
   /** Earlier, or listed without a date that makes them current. */
   other: number;
-  /** "30 current players", "8 players: 2 current, 6 earlier or not known to be current". */
+  /**
+   * "30 current players", "8 players: 2 current, 6 earlier or not known to be current", then the tournaments: "43 current
+   * players · 12 tournaments".
+   */
   countLine: string;
+  /** The tournaments on this site its teams have played or entered: field hockey's; 0 in every other build. */
+  tournaments: number;
   /** The tied players' schools, by registry name, distinct and alphabetical. */
   schools: string[];
   /**
@@ -54,7 +64,8 @@ export interface ClubIndexRow {
 }
 
 export interface ClubRegionGroup {
-  id: ClubRegion;
+  /** The region; 'more-norcal' or 'more-socal' for the clubs known from the tournaments alone. */
+  id: ClubRegion | `more-${RegionId}`;
   /** The site region its section is scoped to (data-region-scope), or null for `elsewhere`, shown under both. */
   siteRegion: RegionId | null;
   heading: string;
@@ -116,6 +127,34 @@ export function countLine(ties: readonly Pick<ClubAffiliation, 'status'>[]): str
   return `${plural(ties.length, 'player')}: ${current} current, ${other} ${otherWords}`;
 }
 
+/** The clubs known from the tournaments alone, by half of the state: their pages are at /national-clubs (DESIGN §75.1). */
+function tournamentOnlyGroups(): ClubRegionGroup[] {
+  const { clubs } = getNationalClubs();
+  const nameOf = (slug: string) => clubs.find((c) => c.slug === slug)?.name ?? slug;
+  const here = getNationalOnlyPages().map((p) => p.club).filter(isCaliforniaClub);
+  return (['norcal', 'socal'] as const).flatMap((half) => {
+    const rows = here
+      .filter((c) => (c.norCal ? 'norcal' : 'socal') === half)
+      .sort((a, b) => compareNames(a.name, b.name))
+      .map((c): ClubIndexRow => {
+        const tournaments = tournamentsPlayed(c.slug);
+        return {
+          slug: c.slug,
+          href: clubPagePath(c.slug),
+          name: c.name,
+          subline: [c.joint ? `Joint squad of ${listWords(c.joint.members.map(nameOf))}` : null, c.region ?? null].filter(Boolean).join(' · ') || null,
+          current: 0,
+          other: 0,
+          countLine: plural(tournaments, 'tournament'),
+          tournaments,
+          schools: [],
+        };
+      });
+    const heading = half === 'norcal' ? 'More Northern California clubs' : 'More Southern California clubs';
+    return rows.length === 0 ? [] : [{ id: `more-${half}` as const, siteRegion: half, heading, meta: plural(rows.length, 'club'), clubs: rows }];
+  });
+}
+
 /** `/clubs`: every club, grouped by region, each with its tied players' counts and schools. */
 export function buildClubsIndexView(): ClubsIndexView {
   const file = getClubsFile();
@@ -125,6 +164,8 @@ export function buildClubsIndexView(): ClubsIndexView {
   const rows: Array<{ club: Club; row: ClubIndexRow }> = clubs.map((club) => {
     const ties = [...getClubAffiliations(club.slug), ...getClubJvAffiliations(club.slug)];
     const current = ties.filter((a) => a.status === 'current').length;
+    const national = nationalPageOfSiteClub(club.slug);
+    const tournaments = national ? tournamentsPlayed(national.slug) : 0;
     return {
       club,
       row: {
@@ -134,7 +175,8 @@ export function buildClubsIndexView(): ClubsIndexView {
         subline: [club.shortName !== null ? club.name : null, club.city].filter(Boolean).join(' · ') || null,
         current,
         other: ties.length - current,
-        countLine: countLine(ties),
+        countLine: [ties.length > 0 || tournaments === 0 ? countLine(ties) : null, tournaments > 0 ? plural(tournaments, 'tournament') : null].filter(Boolean).join(' · '),
+        tournaments,
         schools: [...new Set(ties.map((a) => schoolName(a.teamSlug)))].sort((a, b) => a.localeCompare(b)),
       },
     };
@@ -154,6 +196,7 @@ export function buildClubsIndexView(): ClubsIndexView {
           },
         ];
   });
+  regions.push(...tournamentOnlyGroups());
   const researched = clubsResearched();
   // A placeholder was searched nowhere, so it names no area as searched and holding no club.
   const empty = researched ? SEARCHED_REGIONS.filter((r) => !clubs.some((c) => c.region === r)) : [];
@@ -180,7 +223,7 @@ export function buildClubsIndexView(): ClubsIndexView {
     trackedTeams,
     playerCount,
     schoolCount,
-    clubCount: clubs.length,
+    clubCount: regions.reduce((n, r) => n + r.clubs.length, 0),
     clubsWithPlayers: withPlayers.length,
     currentSeasons: currentSeasons(file.season),
   };

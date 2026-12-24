@@ -19,11 +19,9 @@ import { archiveEditionPath, archiveSeriesOf, isArchiveEdition } from '../../dom
 import type { TournamentEdition, TournamentSeries } from '../../domain/tournaments/editions';
 import { editionByParams, editionOfCalendarId, editionTitle, editionYears, TOURNAMENT_EDITIONS, TOURNAMENT_SERIES, tournamentSeries } from '../../domain/tournaments/editions';
 import type { FestivalKey, LiveEdition } from '../../domain/tournaments/event-keys';
-import type { ClubPageMove } from '../../domain/tournaments/redirects';
 import { UPCOMING_EVENT_IDS } from '../../domain/tournaments/upcoming-events';
 import { archiveEditionAt, archiveEditions } from './archive';
-import { festivalClubs, hasFestival } from './live-event-files';
-import { getNationalClubs } from './national-clubs';
+import { hasFestival } from './live-event-files';
 import { pastEditionForCalendarEvent } from './past-results';
 
 /** Whether a registry edition has pages in this build (an archive edition always does: it is its file's). */
@@ -129,25 +127,4 @@ export function festivalKeyOfParams(series: string, edition: string): FestivalKe
  */
 export function liveEditionParams<T extends object>(each: (key: FestivalKey) => T[]): Array<{ series: string; edition: string } & T> {
   return liveEditions().flatMap((e) => each(e.festivalKey).map((p) => ({ series: e.series, edition: e.edition, ...p })));
-}
-
-/**
- * The clubs whose page at a live event had another slug than their one page now (src/domain/tournaments/redirects.ts
- * clubPageRedirects, DESIGN §74.1): a club made from a team's name, which has no page; a program, whose page is its
- * club's, listed at the event or not; and a registry club's former slug (`aliases`, DESIGN §56) at the event's older address, unless another club
- * there has that slug. Only at the events that had club pages of their own: one posted since has no such address to move.
- */
-const HAD_CLUB_PAGES: ReadonlySet<string> = new Set(['festival', 'shootingstar', 'winterescape', 'nitq/collegeville', 'nitq/brighton', 'nitq/ithaca', 'nitq/downingtown', 'nitq/fitchburg']);
-
-export function clubPageMoves(): ClubPageMove[] {
-  const registry = new Map(getNationalClubs().clubs.map((c) => [c.slug, c]));
-  return liveEditions().filter((e) => HAD_CLUB_PAGES.has(e.festivalKey)).flatMap(({ festivalKey }) => {
-    const clubs = festivalClubs(festivalKey);
-    const taken = new Set(clubs.map((c) => c.slug));
-    return clubs.flatMap((c): ClubPageMove[] => [
-      ...(c.page === c.slug ? [] : [{ festivalKey, from: c.slug, to: c.page }]),
-      ...[...registry.values()].filter((x) => x.programOf === c.page && !taken.has(x.slug)).map((x) => ({ festivalKey, from: x.slug, to: c.page })),
-      ...(registry.get(c.slug)?.aliases ?? []).filter((from) => !taken.has(from)).map((from) => ({ festivalKey, from, to: c.page, olderOnly: true })),
-    ]);
-  });
 }

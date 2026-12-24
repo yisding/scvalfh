@@ -16,8 +16,8 @@ import type {
 } from '../../../../../domain/tournaments/event-file-schema';
 import type { FestivalEventId, FestivalEventInfo } from '../../../../../domain/tournaments/live-events';
 import type { FestivalClub } from '../../../../../domain/tournaments/event-clubs';
-import { nationalClubPath } from '../../../../../domain/club-rating/national-club-teams';
 import { editionAnchor } from '../../../../../domain/tournaments/editions';
+import { clubPagePath } from '../../../../../store/tournaments/national-club-directory';
 
 export interface EventModel {
   /** The event (src/domain/tournaments/live-events.ts): its URL base, names and refresh facts. */
@@ -59,11 +59,11 @@ export const divisionHref = (slug: string, base: string) => `${base}/${slug}`;
 export const teamHref = (slug: string, base: string) => `${base}/teams/${slug}`;
 
 /**
- * A club's one tournament page, at this event (DESIGN §74.1); null for a club made from a team name, which has none and
+ * A club's one page, at this event (DESIGN §74.1, §75.1); null for a club made from a team name, which has none and
  * prints as plain text.
  */
 export const clubHref = (club: Pick<FestivalClub, 'page'>, base: string): string | null =>
-  club.page === null ? null : `${nationalClubPath(club.page)}#${editionAnchor(base)}`;
+  club.page === null ? null : `${clubPagePath(club.page)}#${editionAnchor(base)}`;
 
 /** A placement game's anchor on its division page: 'game-b3' (game numbers are unique within a division). */
 export const gameAnchor = (number: string) => `game-${number.toLowerCase()}`;

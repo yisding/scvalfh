@@ -50,7 +50,6 @@ import { buildScheduleView } from '../../../../src/site/features/tournaments/eve
 import { buildTeamView } from '../../../../src/site/features/tournaments/event/event-team-view';
 import { siteClubInfo, type SiteClubLookup } from '../../../../src/site/features/tournaments/event/site-clubs';
 import { festivalInfo, getFestival, getFestivalClubsFile } from '../../../../src/store/tournaments/live-event-files';
-import { getNationalClubPage } from '../../../../src/store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../../src/store/tournaments/national-clubs';
 import { liveEditions } from '../../../../src/store/tournaments/tournaments';
 import { resolveFestivalClubs } from '../../../../src/domain/tournaments/event-clubs';
@@ -58,6 +57,7 @@ import { type FestivalKey } from '../../../../src/domain/tournaments/event-keys'
 import { FESTIVAL_EVENTS } from '../../../../src/domain/tournaments/live-events';
 import { NITQ_SEASON } from '../../../../src/domain/tournaments/nitq-season';
 import { localToUtc, type FestivalFile, type FestivalGame } from '../../../../src/domain/tournaments/event-file-schema';
+import { clubOfPath } from '../../../support/club-paths';
 
 // The real builder, watched: a club's page reads the committed models, so its tests hand it an edited one (festivalNext).
 vi.mock('../../../../src/site/features/tournaments/event/model/build-model', { spy: true });
@@ -544,16 +544,16 @@ describe('clubs and California', () => {
     expect(names(1)).toEqual(['HTC CA U19']);
     expect([...names(0), ...names(1)]).not.toContain('HTC');
     expect(groups[1].clubs[0].region).toBe('San Diego');
-    expect(groups[1].clubs[0].href).toBe('/national-clubs/htc-ca#festival-2026');
+    expect(groups[1].clubs[0].href).toBe('/clubs/htc#festival-2026');
   });
 
   it('uses the real club registry by default, and leads each club to its one page', () => {
     const hub = buildHubView(M);
     expect(hub.california.find((g) => g.id === 'socal')!.clubs.map((c) => c.slug)).toEqual(['htc-ca']);
     const north = hub.california.find((g) => g.id === 'norcal')!.clubs;
-    expect(north.find((c) => c.slug === 'sf-hawks')!.href).toBe('/national-clubs/sf-hawks#festival-2026');
+    expect(north.find((c) => c.slug === 'sf-hawks')!.href).toBe('/clubs/sf-hawks#festival-2026');
     // A program has no page of its own: its club's lists its teams.
-    expect(north.find((c) => c.slug === 'norcal-wolves')!.href).toBe('/national-clubs/norcal-impact#festival-2026');
+    expect(north.find((c) => c.slug === 'norcal-wolves')!.href).toBe('/clubs/norcal-impact#festival-2026');
   });
 
   it('the festival’s club index lists California first, then every other club, each once, with all its teams', () => {
@@ -570,7 +570,7 @@ describe('clubs and California', () => {
     const htc = rows.find((c) => c.slug === 'htc-fhc')!;
     const ca = rows.find((c) => c.slug === 'htc-ca')!;
     expect([htc.region, htc.href, htc.teams.map((t) => t.name)]).toEqual(['Madison, Conn.', '/national-clubs/htc-fhc#festival-2026', ['HTC']]);
-    expect([ca.region, ca.href, ca.teams.map((t) => t.name)]).toEqual(['San Diego', '/national-clubs/htc-ca#festival-2026', ['HTC CA U19']]);
+    expect([ca.region, ca.href, ca.teams.map((t) => t.name)]).toEqual(['San Diego', '/clubs/htc#festival-2026', ['HTC CA U19']]);
     expect(M.clubBySlug.get('htc-ca')).toMatchObject({ siteClub: 'htc', california: true });
     expect(M.clubBySlug.get('htc-fhc')).toMatchObject({ siteClub: null, california: false });
   });
@@ -584,7 +584,7 @@ describe('clubs and California', () => {
         if (row.href === null) continue;
         const [page, at] = row.href.split('#');
         expect(`#${at}`, `${key} ${row.slug}`).toBe(anchor);
-        expect(getNationalClubPage(page!.replace('/national-clubs/', '')), row.href).toBeTruthy();
+        expect(clubOfPath(page!), row.href).toBeTruthy();
       }
     }
   });
@@ -675,12 +675,14 @@ describe('an event on its clubs’ pages (DESIGN §74.3: Next)', () => {
 });
 
 describe('what a team’s page says of its club (DESIGN §35, §74.1)', () => {
-  it('is one sentence of at most 25 words, curated or inherited from this site’s club page', () => {
-    // The schema caps national-clubs.json's own descriptions; a club without one falls back to its page on this
-    // site (data/field-hockey/clubs.json), which the schema never sees, so the cap is checked on what renders.
+  it('is one sentence: the registry’s of at most 25 words, or the one of the club’s page at /clubs, of at most 40', () => {
+    // The schema caps the registry's; it never sees data/field-hockey/clubs.json's, so the cap is checked on what renders.
+    const own = new Set(M.clubs.filter((c) => c.siteClub !== null).flatMap((c) => c.teamIds));
     for (const t of FILE.teams) {
       const { description } = buildTeamView(t.slug, M)!.club;
-      if (description) expect(description.split(/\s+/).length, t.slug).toBeLessThanOrEqual(25);
+      if (!description) continue;
+      expect(description.split(/\s+/).length, t.slug).toBeLessThanOrEqual(own.has(t.id) ? 40 : 25);
+      expect(description, t.slug).toMatch(/\.$/);
     }
   });
 

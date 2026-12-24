@@ -48,11 +48,12 @@ same change: the drawn brackets add about 8 KB.
 | the NITQ's season hub; the largest of a site's five (DESIGN §49) | 0.4; 0.4, 0.4, 0.3, 0.4, 0.2 × `schedule` |
 | `/tournaments`; largest archived edition, past division, ranking-only division (DESIGN §44, §58, §74) | 0.3; 0.3, 0.8, 0.7 × `schedule` |
 | `/national-clubs`; largest club page (DESIGN §59, §74) | 0.3, 0.4 × `schedule` |
+| `/clubs`; largest `/clubs/<club>` (field hockey, DESIGN §75) | 0.2, 0.4 × `schedule` |
 | largest age group, round, day of play (volleyball, DESIGN §41) | 0.4, 0.7, 0.9 × `schedule` |
 | `/club-season/your-teams`; largest club team season | 0.5, 0.3 × `schedule` |
 | `/clubs`; largest `/clubs/<club>`; `/recruiting` (volleyball, DESIGN §17) | 0.3, 0.4, 2.8 × `schedule` |
 | first-load JS of `/`; of `/schedule/<league>`; of `/teams` and `/teams/<slug>` | `index`, `schedule`, `teams` + 24 KB |
-| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, `/club-season` and the club season's | `standings` + 24 KB |
+| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, field hockey's `/clubs` routes, `/club-season` and the club season's | `standings` + 24 KB |
 | first-load JS of `/schedule` (DESIGN §40) | `standings` + 24 KB where home is Scores, `index` + 24 KB where it is the club season |
 | Worker gzip: field hockey, soccer, basketball, volleyball, the VAL | baseline + 1000, + 800, + 1200, + 1600, − 300 KB |
 | JS the Worker loads at start, uncompressed | 1600 KB |
@@ -290,6 +291,10 @@ in each team's folded run: the largest past division, still the NIT's U14 Wave 2
 the largest ranking-only one, the 2025 NIT's U14 Wave 1, 70.2 KB (0.67, so 0.7). An edition of one division is that
 division's page, and weighed with them. The index of clubs is 30.7 KB (0.3); the largest club page, WC Eagles, 34.3 KB
 with its games ahead (0.33, so 0.4).
+
+California's clubs listed once (DESIGN §75), the same day and baseline: one of this site's clubs has its tournaments on
+its page at `/clubs`, so both routes have a line in field hockey's build. The list is 19.6 KB (0.19, so 0.2) and the
+largest club page, SF Hawks, 34.9 KB (0.33, so 0.4), beside `/national-clubs`' 30.8 and 34.8.
 
 ### The club season (volleyball)
 

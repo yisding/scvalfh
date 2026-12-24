@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { HAS_RECRUITING } from '../../../../catalog/sports/features';
@@ -10,6 +9,7 @@ import ScopeBar from '../../../prefs/ScopeBar';
 import SectionHeader from '../../../ui/SectionHeader';
 import { buildRecruitingView } from '../recruiting-view';
 import RecruitingList from '../RecruitingList';
+import RecruitingFoot from '../RecruitingFoot';
 import RecruitingTabs from '../RecruitingTabs';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
@@ -82,13 +82,7 @@ export function RecruitingPage() {
         </div>
       ))}
 
-      <ul className="sx-linkrow mt-6">
-        <li>
-          <Link href="/about#recruiting" prefetch={false} className="sx-action">
-            How these lists are gathered
-          </Link>
-        </li>
-      </ul>
+      <RecruitingFoot current="recruiting" about="/about#recruiting" label="How these lists are gathered" />
     </div>
   );
 }

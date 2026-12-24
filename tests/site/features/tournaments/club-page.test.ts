@@ -1,8 +1,9 @@
 /**
- * A club's one tournament page, /national-clubs/<club> (src/site/features/tournaments/clubs/, DESIGN §74.1, §74.3,
- * §74.5), over every club: what is Next and what is over is a question for the files, never a clock; a title is a first
- * place its source states; each of a club's teams is on the page once per event, with a record counted here from the
- * files; following is scoped to each event; and every link leads to a page, or an anchor on it, that this build has.
+ * A club's one page, at /clubs/<club> or /national-clubs/<club> (src/site/features/tournaments/clubs/, DESIGN §74.1,
+ * §74.3, §74.5, §75.1), over every club: what is Next and what is over is a question for the files, never a clock; a
+ * title is a first place its source states; each of a club's teams is on the page once per event, with a record counted
+ * here from the files; following is scoped to each event; and every link leads to a page, or an anchor on it, that this
+ * build has.
  * Then a few clubs by name: SF Hawks, WC Eagles, Hayward Hawks and the two HTCs.
  *
  * What is expected is read from the committed files here, so a refresh changes both sides. Which team is whose, the
@@ -15,18 +16,20 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
+import AboutRoute from '../../../../app/about/page';
 import ClubCalendarRoute from '../../../../app/club-calendar/page';
 import ClubsIndexRoute from '../../../../app/clubs/page';
 import ClubRoute, { generateStaticParams as clubParams } from '../../../../app/clubs/[slug]/page';
 import NationalClubRoute, { generateStaticParams as nationalParams } from '../../../../app/national-clubs/[club]/page';
 import NationalIndexRoute from '../../../../app/national-clubs/page';
+import SchoolRoute, { generateStaticParams as schoolParams } from '../../../../app/teams/[slug]/page';
 import EditionRoute, { generateStaticParams as editionParams } from '../../../../app/tournaments/[series]/[edition]/page';
 import DivisionRoute, { generateStaticParams as divisionParams } from '../../../../app/tournaments/[series]/[edition]/[division]/page';
 import EventClubsRoute, { generateStaticParams as eventClubsParams } from '../../../../app/tournaments/[series]/[edition]/clubs/page';
 import TeamRoute, { generateStaticParams as teamParams } from '../../../../app/tournaments/[series]/[edition]/teams/[team]/page';
 import TournamentsRoute from '../../../../app/tournaments/page';
 import { lastDay } from '../../../../src/domain/clubs/club-events-schema';
-import { nationalClubPath, type NationalClubPage, type NationalTeam } from '../../../../src/domain/club-rating/national-club-teams';
+import type { NationalClubPage, NationalTeam } from '../../../../src/domain/club-rating/national-club-teams';
 import { archiveAddress, TOURNAMENT_EDITIONS } from '../../../../src/domain/tournaments/editions';
 import type { FestivalFile, FestivalGame } from '../../../../src/domain/tournaments/event-file-schema';
 import { NITQ_SEASON } from '../../../../src/domain/tournaments/nitq-season';
@@ -41,9 +44,10 @@ import { getClubEventsFile, getClubEventsFor } from '../../../../src/store/clubs
 import { tournamentDataDay } from '../../../../src/store/tournaments/data-day';
 import { getFestival, getNitqOfficial } from '../../../../src/store/tournaments/live-event-files';
 import { nationalArchive } from '../../../../src/store/tournaments/national-club-archive';
-import { getNationalClubPage, getNationalClubPages, hasNationalClubPage, siteClubsOfNational } from '../../../../src/store/tournaments/national-club-directory';
+import { clubPagePath, getNationalClubPage, getNationalClubPages, hasNationalClubPage, siteClubsOfNational } from '../../../../src/store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../../src/store/tournaments/national-clubs';
 import { liveEditions } from '../../../../src/store/tournaments/tournaments';
+import { isClubPath, renderClubPage } from '../../../support/club-paths';
 import { textOf } from '../../../support/html-text';
 import { params } from '../../../support/tournament-routes';
 
@@ -77,6 +81,8 @@ const FAMILIES: readonly Family[] = [
   { path: /^\/tournaments$/, has: only, render: () => createElement(TournamentsRoute) },
   { path: /^\/national-clubs$/, has: only, render: () => createElement(NationalIndexRoute) },
   { path: /^\/clubs$/, has: only, render: () => createElement(ClubsIndexRoute) },
+  { path: /^\/about$/, has: only, render: () => createElement(AboutRoute) },
+  { path: /^\/teams\/([^/]+)$/, has: at(schoolParams), render: ([slug]) => run(SchoolRoute, { slug: slug! }) },
   { path: /^\/club-calendar$/, has: only, render: () => createElement(ClubCalendarRoute) },
   { path: /^\/national-clubs\/([^/]+)$/, has: at(nationalParams), render: ([club]) => run(NationalClubRoute, { club: club! }) },
   { path: /^\/clubs\/([^/]+)$/, has: at(clubParams), render: ([slug]) => run(ClubRoute, { slug: slug! }) },
@@ -119,7 +125,7 @@ const html = new Map<string, string>();
 beforeAll(async () => {
   for (const { club } of pages) {
     views.set(club.slug, viewOf(club.slug));
-    html.set(club.slug, await body(nationalClubPath(club.slug)));
+    html.set(club.slug, await body(clubPagePath(club.slug)));
   }
 }, 300_000);
 
@@ -291,11 +297,10 @@ describe('Next', () => {
 describe('what is over', () => {
   afterEach(() => vi.useRealTimers());
 
-  it('never asks the clock: a page built years later from the same files is the same page', async () => {
+  it('never asks the clock: a page built years later from the same files is the same page', () => {
     vi.useFakeTimers({ now: new Date('2031-05-01T12:00:00Z') });
     for (const slug of ['wc-eagles', 'sf-hawks', 'hayward-hawks', 'rush-devils']) {
-      const later = renderToStaticMarkup(await run(NationalClubRoute, { club: slug }));
-      expect(later === html.get(slug), slug).toBe(true);
+      expect(renderClubPage(slug) === html.get(slug), slug).toBe(true);
     }
   });
 
@@ -486,7 +491,7 @@ describe('the links', () => {
     for (const [slug, h] of html) {
       for (const href of new Set(linksOf(h))) {
         links += 1;
-        const b = await broken(nationalClubPath(slug), href);
+        const b = await broken(clubPagePath(slug), href);
         if (b) found.add(b);
       }
     }
@@ -499,7 +504,7 @@ describe('the links', () => {
     for (const [path, h] of [...rendered]) {
       if (!path.startsWith('/tournaments')) continue;
       for (const href of new Set(linksOf(h))) {
-        if (!href.startsWith('/national-clubs/')) continue;
+        if (!isClubPath(href)) continue;
         const b = await broken(path, href);
         if (b) found.add(b);
         if (path !== '/tournaments') expect(href, path).toContain('#');
@@ -515,7 +520,7 @@ describe('clubs by name', () => {
 
   it('SF Hawks U19 went 1-1-1 at Brighton on every page but the pool’s table, which counts the pool alone', async () => {
     const team = 'SF Hawks U19';
-    for (const path of ['/national-clubs/sf-hawks', '/tournaments/nitq/2026-27']) {
+    for (const path of ['/clubs/sf-hawks', '/tournaments/nitq/2026-27']) {
       expect(textOf(await body(path)), path).toContain(`${team} Following 1-1-1 2nd in Pool C, won the 2nd v 3rd crossover · Qualified for the NIT`);
     }
     expect(textOf(await body(BRIGHTON))).toContain('U19 · Pool C · 1-1-1 · 2nd of 3, final');
@@ -564,7 +569,7 @@ describe('clubs by name', () => {
     ] as const) {
       const joint = rowsOf(views.get(member)!).filter((r) => r.jointWith.length > 0);
       expect(joint.map((r) => r.href).sort(), member).toEqual(rowsOf(squad).map((r) => r.href).sort());
-      for (const r of joint) expect(r.jointWith.map((c) => c.href), r.key).toEqual([nationalClubPath(other)]);
+      for (const r of joint) expect(r.jointWith.map((c) => c.href), r.key).toEqual([clubPagePath(other)]);
     }
     expect(rowsOf(squad).every((r) => r.jointWith.length === 0)).toBe(true);
   });

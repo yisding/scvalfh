@@ -706,7 +706,6 @@
       "region": "Moorpark, Calif.",
       "california": true,
       "siteClub": "bulldogs",
-      "website": "https://www.bulldogshc.com/",
       "evidence": [
         {
           "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351954/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Rankings_-_December_2026.pdf",
@@ -1134,8 +1133,6 @@
       "california": true,
       "norCal": true,
       "siteClub": "d-city",
-      "website": "https://sites.google.com/view/dcityhockeyclub/home",
-      "description": "A Davis nonprofit club for girls and boys, established in 2019, that plays on the UC Davis field hockey field.",
       "evidence": [
         {
           "url": "https://sites.google.com/view/dcityhockeyclub/home",
@@ -2246,7 +2243,6 @@
       "region": "San Diego, Calif.",
       "california": true,
       "siteClub": "htc",
-      "description": "HTC's California program, with club and High Performance training in La Jolla and Chula Vista. HTC of Madison, Conn., has its own page.",
       "evidence": [
         {
           "url": "https://www.htcfieldhockey.com/events/national-hockey-festival-2026-east-coast-teams/",
@@ -2599,7 +2595,6 @@
       "region": "San Marcos, Calif.",
       "california": true,
       "siteClub": "knights-fhc",
-      "website": "https://knightsfieldhockeyclub.com/",
       "evidence": [
         {
           "url": "https://knightsfieldhockeyclub.com/about",
@@ -2678,7 +2673,6 @@
       ],
       "california": true,
       "siteClub": "la-tigers",
-      "website": "https://www.latigershockey.com/",
       "evidence": [
         {
           "url": "https://www.latigershockey.com/",
@@ -2724,7 +2718,6 @@
       "california": true,
       "norCal": true,
       "siteClub": "lightning",
-      "website": "https://www.lightningfieldhockey.org/",
       "evidence": [
         {
           "url": "https://www.lightningfieldhockey.org/",
@@ -3154,8 +3147,6 @@
       "region": "San Diego, Calif.",
       "california": true,
       "siteClub": "myto",
-      "website": "https://mytofieldhockey.com/",
-      "description": "San Diego County nonprofit club offering year-round competitive field hockey in three regions of the county.",
       "evidence": [
         {
           "url": "https://mytofieldhockey.com/",
@@ -3499,7 +3490,6 @@
       "california": true,
       "norCal": true,
       "siteClub": "norcal-impact",
-      "description": "A NorCal Impact team; the Bay Area club trains on weekends in San Jose and on Stanford's varsity turf.",
       "evidence": [
         {
           "url": "https://nfhca.sportsrecruits.com/athlete/isabella_alonzo",
@@ -4694,11 +4684,10 @@
       "match": [
         "san jose fly"
       ],
-      "region": "Bay Area, Calif.",
+      "region": "Los Altos, Calif.",
       "california": true,
       "norCal": true,
       "siteClub": "fly-fhc",
-      "website": "https://sanjoseflyfieldhockey.teamsnapsites.com/",
       "evidence": [
         {
           "url": "https://sanjoseflyfieldhockey.teamsnapsites.com/",
@@ -4776,7 +4765,6 @@
       "california": true,
       "norCal": true,
       "siteClub": "sf-hawks",
-      "description": "A San Francisco youth club with fall, winter and spring seasons and summer camps, in age groups from U06 to U19.",
       "evidence": [
         {
           "url": "https://sfyouthfieldhockey.com/winter-teams/",
@@ -5838,7 +5826,6 @@
       "region": "Los Angeles, Calif.",
       "california": true,
       "siteClub": "wc-riptide",
-      "website": "https://wcriptide.com/",
       "evidence": [
         {
           "url": "https://wcriptide.com/",

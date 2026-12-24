@@ -9,8 +9,9 @@ import { SINGLE_REGION } from './single-region';
  * From 768 the util part sits at the row's end, reading "Updated 3:42 PM  [NorCal|SoCal]". Below 768
  * it is its own 44px line ABOVE the tabs (region first, then that region's leagues), switch at the
  * left and stamp at the right. The order is CSS (`order`, `row-reverse`); the DOM is tabs, switch,
- * stamp. The tabs wrap like text if they must; nothing scrolls sideways. This is the ONLY place the
- * region switch is drawn.
+ * stamp. The tabs wrap like text if they must; nothing scrolls sideways. This is the only place the
+ * region switch is drawn, but for field hockey's /clubs, whose row has the switch between its two lists of clubs too
+ * (src/site/features/tournaments/clubs/ClubLists.tsx).
  *
  * A server component; the two switchers are the client ones. Nothing renders when there is nothing
  * to show: a one-region build with one league, no stamp and no `end`.

@@ -13,7 +13,6 @@ import { datesWithYear } from '../../../../words/date-spans';
 import { UPCOMING_EVENTS, type UpcomingEventId, type UpcomingEventInfo } from '../../../../../domain/tournaments/upcoming-events';
 import { getClubEvents } from '../../../../../store/clubs/club-events';
 import { getClub } from '../../../../../store/clubs/clubs';
-import { nationalClubPath } from '../../../../../domain/club-rating/national-club-teams';
 import { CLUB_REGION_SITE_REGION } from '../../../../../domain/clubs/clubs-schema';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import { editionOfUpcoming } from '../../../../../domain/tournaments/editions';
@@ -52,8 +51,8 @@ export function clubsHeading(siteRegions: ReadonlyArray<RegionId | null>): strin
 }
 
 /**
- * The site's clubs whose own pages say they enter the event, A–Z, each by the name and at the page every tournament here
- * gives it (DESIGN §74.1), else its /clubs one: the club calendar's entrants
+ * The site's clubs whose own pages say they enter the event, A–Z, each by the name every tournament here gives it
+ * (DESIGN §74.1), at its page: the club calendar's entrants
  * (data/field-hockey/club-events.json, Northern California's) and the clubs the registry names itself.
  */
 function enteredClubs(e: UpcomingEventInfo): { clubs: EnteredClub[]; fromCalendar: boolean; fromRegistry: boolean } {
@@ -67,7 +66,7 @@ function enteredClubs(e: UpcomingEventInfo): { clubs: EnteredClub[]; fromCalenda
       return {
         slug,
         name: national?.name ?? club?.name ?? slug,
-        href: national ? nationalClubPath(national.slug) : `/clubs/${slug}`,
+        href: `/clubs/${slug}`,
         siteRegion: club === undefined ? null : CLUB_REGION_SITE_REGION[club.region],
       };
     })

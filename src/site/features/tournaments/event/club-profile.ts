@@ -1,7 +1,8 @@
 /**
- * What a tournament page says about a club: hometown, one-sentence description, website and Instagram account. The
- * registry's own fields first (data/field-hockey/national-clubs.json, each with evidence), then, for a club with a page
- * at /clubs, that page's (data/field-hockey/clubs.json). A club's page and each of its team pages print it (DESIGN §35).
+ * What a tournament page says about a club: hometown, one-sentence description, website and Instagram account, from the
+ * registry (data/field-hockey/national-clubs.json, each with evidence). For a club with a page at /clubs the description
+ * and the website are that page's (data/field-hockey/clubs.json): the registry holds neither (DESIGN §75.2). Each of a
+ * club's team pages prints it, and the page of a club at /national-clubs.
  */
 import type { FestivalClub } from '../../../../domain/tournaments/event-clubs';
 import { nationalClubInstagramUrl } from '../../../../store/links/instagram';

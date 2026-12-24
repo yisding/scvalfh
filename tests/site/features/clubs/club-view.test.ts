@@ -44,7 +44,7 @@ import {
   getClubsFile,
 } from '../../../../src/store/clubs/clubs';
 import {
-  CLUB_REGIONS,
+  CLUB_REGIONS, type ClubRegion,
   clubSiteKey,
   type Club,
   type ClubAffiliation,
@@ -52,8 +52,7 @@ import {
 } from '../../../../src/domain/clubs/clubs-schema';
 import { getEnrichedTeamRoster, getRosters } from '../../../../src/store/players/rosters';
 import { getTeamBySlug } from '../../../../src/catalog/teams/teams';
-import { nationalClubPath } from '../../../../src/domain/club-rating/national-club-teams';
-import { nationalPageOfSiteClub } from '../../../../src/store/tournaments/national-club-directory';
+import { nationalPageOfSiteClub, tournamentsPlayed } from '../../../../src/store/tournaments/national-club-directory';
 import { affiliationLeaks } from '../../../../scripts/checks/lib/copy/private-quotes';
 import { PUBLIC_TERMS } from '../../../../scripts/checks/lib/public-terms';
 import { textOf } from '../../../support/html-text';
@@ -201,12 +200,16 @@ describe('source labels: the kind and the host, never the path', () => {
 
 describe('buildClubsIndexView (/clubs)', () => {
   const index = buildClubsIndexView();
-  const rows = index.regions.flatMap((r) => r.clubs);
+  /** The regions of the clubs file, then the clubs known from the tournaments alone (DESIGN §75.3). */
+  const isRegion = (id: string): id is ClubRegion => (CLUB_REGIONS as readonly string[]).includes(id);
+  const regions = index.regions.flatMap((r) => (isRegion(r.id) ? [{ ...r, id: r.id }] : []));
+  const more = index.regions.filter((r) => !isRegion(r.id));
+  const rows = regions.flatMap((r) => r.clubs);
 
   it('groups the clubs by region, in CLUB_REGIONS order, each club once in display order', () => {
     const withClubs = CLUB_REGIONS.filter((id) => getClubs().some((c) => c.region === id));
-    expect(index.regions.map((r) => r.id)).toEqual(withClubs);
-    for (const r of index.regions) {
+    expect(index.regions.map((r) => r.id)).toEqual([...withClubs, ...more.map((r) => r.id)]);
+    for (const r of regions) {
       expect(r.heading, r.id).toBe(REGION_WORDS[r.id].label);
       expect(r.meta, r.id).toBe(r.clubs.length === 1 ? '1 club' : `${r.clubs.length} clubs`);
       for (const c of r.clubs) expect(club(c.slug).region, c.slug).toBe(r.id);
@@ -233,7 +236,22 @@ describe('buildClubsIndexView (/clubs)', () => {
       expect(r.current, r.slug).toBe(ties.filter((a) => a.status === 'current').length);
       expect(r.href, r.slug).toBe(`/clubs/${r.slug}`);
       expect(r.schools, r.slug).toEqual([...new Set(ties.map((a) => getTeamBySlug(a.teamSlug)!.name))].sort((a, b) => a.localeCompare(b)));
-      expect(r.countLine, r.slug).toBe(countLine(ties));
+      // A club with neither says no player was found; one with tournaments and no player says the tournaments.
+      const national = nationalPageOfSiteClub(r.slug);
+      expect(r.tournaments, r.slug).toBe(national ? tournamentsPlayed(national.slug) : 0);
+      const said = r.tournaments === 1 ? '1 tournament' : `${r.tournaments} tournaments`;
+      expect(r.countLine, r.slug).toBe(r.tournaments === 0 ? countLine(ties) : ties.length === 0 ? said : `${countLine(ties)} · ${said}`);
+    }
+  });
+
+  it('has the California clubs known from the tournaments alone last, by half of the state, at their own pages', () => {
+    expect(more.map((r) => [r.id, r.siteRegion, r.heading])).toEqual([['more-socal', 'socal', 'More Southern California clubs']]);
+    const clubs = more.flatMap((r) => r.clubs);
+    expect(clubs.map((c) => c.slug).sort()).toEqual(['hb-field-hockey', 'rush-devils', 'socal-whipits']);
+    for (const c of clubs) {
+      expect(c.href).toBe(`/national-clubs/${c.slug}`);
+      expect(c.tournaments, c.slug).toBeGreaterThan(0);
+      expect(getClubSlugs()).not.toContain(c.slug);
     }
   });
 
@@ -250,7 +268,7 @@ describe('buildClubsIndexView (/clubs)', () => {
   it('answers the page’s question in its lede, counted from the files', () => {
     const ties = getClubSlugs().flatMap((slug) => [...getClubAffiliations(slug), ...getClubJvAffiliations(slug)]);
     expect(index.trackedTeams).toBe(getRosters().teams.length);
-    expect(index.clubCount).toBe(getClubs().length);
+    expect(index.clubCount).toBe(getClubs().length + more.flatMap((r) => r.clubs).length);
     expect(index.clubsWithPlayers).toBe(rows.filter((r) => r.current + r.other > 0).length);
     expect(index.schoolCount).toBe(new Set(rows.flatMap((r) => r.schools)).size);
     // A player tied to two clubs is one player.
@@ -258,7 +276,7 @@ describe('buildClubsIndexView (/clubs)', () => {
     expect(index.lede).toContain(`this site’s ${getRosters().teams.length} varsity rosters`);
     if (index.clubsWithPlayers > 1) {
       expect(index.lede).toContain(
-        `${index.playerCount} players from ${index.schoolCount} schools are tied to ${index.clubsWithPlayers} of these ${index.clubCount} clubs`,
+        `${index.playerCount} players from ${index.schoolCount} schools are tied to ${index.clubsWithPlayers} of these ${getClubs().length} clubs`,
       );
     }
   });
@@ -413,17 +431,16 @@ describe('the clubs routes, rendered', () => {
       expect(html, slug).toContain('href="/clubs"');
       // How players are matched is said once, on /about: the club's last line links it.
       expect(html, slug).toContain('href="/about#clubs-matched"');
-      // A breadcrumb back to /clubs, and the one tab row a club with a page of its tournaments has (DESIGN §74.1).
+      // A breadcrumb back to /clubs, and the row of jumps of a page with the club's tournaments on it (DESIGN §75.1).
       expect(html, slug).not.toContain('<nav aria-label="Recruiting"');
-      const tournaments = nationalPageOfSiteClub(slug);
-      expect(html.match(/class="sx-tabs"/g) ?? [], slug).toHaveLength(tournaments ? 1 : 0);
-      if (tournaments) expect(html, slug).toContain(`href="${nationalClubPath(tournaments.slug)}"`);
+      expect(html.match(/class="sx-tabs"/g) ?? [], slug).toHaveLength(nationalPageOfSiteClub(slug) ? 1 : 0);
     }
     const index = buildClubsIndexView();
     const html = await renderIndex();
     // One h2 per region with a club; the method is on /about, not a section here.
     expect(headings(html)).toEqual([1, ...index.regions.map(() => 2)]);
     expect(html).toContain('<a class="sx-tab" aria-current="page" href="/clubs">Clubs</a>');
+    expect(html).toMatch(/<h1[^>]*>California clubs<\/h1>/);
     // Each region's section carries its half of the site's scope.
     for (const r of index.regions) expect(html, r.id).toContain(`<section aria-labelledby="${r.id}" data-region-scope="${r.siteRegion}"`);
     expect(html).not.toContain('how-matched');

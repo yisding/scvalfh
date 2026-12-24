@@ -1,9 +1,9 @@
 /**
  * The national clubs (app/national-clubs, DESIGN §59, §74.1, §74.3): which team is whose (the registry's rule in a
  * division the rating reads, a file's own hand tie in any, a live event's curated clubs), one page a club with its
- * programs' and joint squads' teams on it, the list of clubs, the ways in (the other half of a club at /clubs, an
- * event's Clubs tab and team pages, the navigation) and out of the list, no event with a page for a club, no player's
- * name on any page, and no page in another sport's build.
+ * programs' and joint squads' teams on it, at /clubs for this site's own and here for the rest (§75.1), the two lists of
+ * clubs and the switch between them (§75.3), the ways in (an event's Clubs tab and team pages, the navigation), no event
+ * with a page for a club, no player's name on any page here, and no page in another sport's build.
  *
  * What one club's page says is club-page.test.ts; the search box is club-find.test.ts.
  */
@@ -23,14 +23,16 @@ import sitemap from '../../../../app/sitemap';
 import TournamentsRoute from '../../../../app/tournaments/page';
 import { archivedTies, liveTies, nationalClubPages, nationalClubPath, type NationalTeam } from '../../../../src/domain/club-rating/national-club-teams';
 import { isRatedArchiveDivision } from '../../../../src/domain/club-rating/rated-events';
+import { clubDisplayName } from '../../../../src/domain/clubs/clubs-schema';
 import type { LiveEdition } from '../../../../src/domain/tournaments/event-keys';
 import { rootClub, tieTeam } from '../../../../src/domain/tournaments/national-club-registry';
 import type { PastEdition } from '../../../../src/domain/tournaments/past-results-schema';
 import { buildNationalIndex } from '../../../../src/site/features/tournaments/clubs/national-index-view';
 import { FOOTER_LINKS, MORE_LINKS } from '../../../../src/site/shell/nav-links';
+import { getClubs } from '../../../../src/store/clubs/clubs';
 import { festivalClubOfTeam, festivalClubs, getFestival } from '../../../../src/store/tournaments/live-event-files';
 import { nationalArchive } from '../../../../src/store/tournaments/national-club-archive';
-import { getNationalClubPage, getNationalClubPages, nationalPageOfSiteClub, siteClubsOfNational } from '../../../../src/store/tournaments/national-club-directory';
+import { clubPagePath, getNationalClubPage, getNationalClubPages, getNationalOnlyPages, nationalPageOfSiteClub, siteClubsOfNational, tournamentsPlayed } from '../../../../src/store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../../src/store/tournaments/national-clubs';
 import { liveEditions } from '../../../../src/store/tournaments/tournaments';
 import { REPO } from '../../../support/helpers';
@@ -40,9 +42,15 @@ import { festivalRoutes, params } from '../../../support/tournament-routes';
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
 const registry = getNationalClubs();
 const pages = getNationalClubPages();
+/** The clubs whose page is at /national-clubs. */
+const away = getNationalOnlyPages();
 const nameOf = (slug: string) => registry.clubs.find((c) => c.slug === slug)?.name ?? slug;
 const index = render(createElement(NationalIndexRoute));
-const page = async (club: string) => render(await NationalClubRoute(params({ club })));
+const californiaIndex = render(createElement(ClubsIndexRoute));
+const page = async (club: string) => {
+  const own = siteClubsOfNational().get(club);
+  return own === undefined ? render(await NationalClubRoute(params({ club }))) : clubPage(own);
+};
 const clubPage = async (slug: string) => render(await ClubRoute(params({ slug })));
 const linksTo = (html: string, prefix: string) => [...new Set([...html.matchAll(/ href="([^"]+)"/g)].map((m) => m[1]!).filter((h) => h.startsWith(prefix)))];
 
@@ -144,15 +152,54 @@ describe('the pages', () => {
   it('has one page per root club with a tied team, and none for a program', () => {
     const slugs = (nationalParams() as Array<{ club: string }>).map((p) => p.club);
     expect(slugs.length).toBeGreaterThan(150);
-    expect(slugs).toEqual(pages.map((p) => p.club.slug));
+    expect(slugs).toEqual(away.map((p) => p.club.slug));
     expect(new Set(slugs).size).toBe(slugs.length);
-    for (const c of registry.clubs.filter((x) => x.programOf)) expect(slugs).not.toContain(c.slug);
-    for (const s of ['rush', 'vcrd', 'rush-devils', 'htc-ca', 'htc-fhc', 'agh', 'omega']) expect(slugs).toContain(s);
+    for (const c of registry.clubs.filter((x) => x.programOf)) expect(pages.map((p) => p.club.slug)).not.toContain(c.slug);
+    for (const s of ['rush-devils', 'htc-fhc', 'agh', 'omega']) expect(slugs).toContain(s);
     // Every page has a team, so none is an empty page about a name.
     for (const p of pages) expect(p.own.length, p.club.slug).toBeGreaterThan(0);
   });
 
-  it('is headed with the club’s name, under a way back to the list, and counts its tournaments in its description', async () => {
+  it('is at /clubs for a club of this site, with nothing left at /national-clubs, and the other way for the rest', async () => {
+    const own = (clubParams() as Array<{ slug: string }>).map((p) => p.slug);
+    const both = pages.filter((p) => siteClubsOfNational().has(p.club.slug));
+    expect(both.map((p) => p.club.slug)).toEqual(expect.arrayContaining(['rush', 'vcrd', 'htc-ca', 'sf-hawks', 'hayward-hawks']));
+    expect(pages.length).toBe(away.length + both.length);
+    for (const { club } of both) {
+      const site = siteClubsOfNational().get(club.slug)!;
+      expect(own, club.slug).toContain(site);
+      expect(clubPagePath(club.slug)).toBe(`/clubs/${site}`);
+      expect((await nationalMetadata(params({ club: club.slug }))).title, club.slug).toBe('Page not found');
+      const route = await NationalClubRoute(params({ club: club.slug }));
+      expect(() => render(route), club.slug).toThrow('404');
+    }
+    for (const { club } of away) expect(clubPagePath(club.slug)).toBe(nationalClubPath(club.slug));
+  });
+
+  it('has everything about one of this site’s clubs, each part with something in it one jump from the top', async () => {
+    const html = await clubPage('sf-hawks');
+    const row = /<nav aria-label="On this page"[^]*?<\/nav>/.exec(html)![0];
+    expect(textOf(row).trim()).toBe('Next Results Players Programs Sources');
+    for (const { slug } of clubParams() as Array<{ slug: string }>) {
+      const h = await clubPage(slug);
+      const jumps = [...(/<nav aria-label="On this page"[^]*?<\/nav>/.exec(h)?.[0] ?? '').matchAll(/href="#([^"]+)"/g)].map((m) => m[1]!);
+      expect(jumps.length > 0, slug).toBe(nationalPageOfSiteClub(slug) !== undefined);
+      for (const id of jumps) expect(h, `${slug} #${id}`).toContain(` id="${id}"`);
+      // In the order of the page.
+      const order = jumps.map((id) => h.indexOf(` id="${id}"`));
+      expect(order, slug).toEqual([...order].sort((a, b) => a - b));
+    }
+  });
+
+  it('calls one of this site’s clubs what /clubs does, and has its website and description from there alone (DESIGN §75.2)', () => {
+    for (const [slug, site] of siteClubsOfNational()) {
+      const club = registry.clubs.find((c) => c.slug === slug)!;
+      expect(club.name, slug).toBe(clubDisplayName(getClubs().find((c) => c.slug === site)!));
+      expect([club.website, club.description], slug).toEqual([undefined, undefined]);
+    }
+  });
+
+  it('is headed with the club’s name, under a way back to its list, and counts its tournaments in its description', async () => {
     for (const slug of ['wc-eagles', 'htc-fhc', 'rush-devils']) {
       const html = await page(slug);
       expect(html).toMatch(new RegExp(`<h1[^>]*>${nameOf(slug)}</h1>`));
@@ -179,7 +226,7 @@ describe('the pages', () => {
     expect(tieTeam(registry, 'Rush Devils').club).toBe('rush-devils');
     const squad = await page('rush-devils');
     expect(textOf(squad)).toContain('A joint squad of RUSH and VCRD . Its teams are listed on their pages too.');
-    expect(linksTo(squad, '/national-clubs/').sort()).toEqual(['/national-clubs/rush', '/national-clubs/vcrd']);
+    expect(linksTo(squad, '/clubs/').sort()).toEqual(['/clubs/rush', '/clubs/vcrd']);
     const squadTeams = getNationalClubPage('rush-devils')!.own.length;
     for (const [member, other] of [
       ['rush', 'VCRD'],
@@ -187,7 +234,7 @@ describe('the pages', () => {
     ] as const) {
       expect(getNationalClubPage(member)!.squads.map((q) => [q.squad.slug, q.teams.length])).toEqual([['rush-devils', squadTeams]]);
       const html = await page(member);
-      expect(textOf(html)).toContain(`Its teams with ${other} play as RUSH Devils and are listed here too.`);
+      expect(textOf(html), member).toContain(`Its teams with ${other} play as RUSH Devils and are listed here too.`);
       expect(html).toContain('href="/national-clubs/rush-devils"');
     }
   });
@@ -196,8 +243,7 @@ describe('the pages', () => {
     const [conn, cal] = [getNationalClubPage('htc-fhc')!, getNationalClubPage('htc-ca')!];
     expect([conn.club.state, conn.club.siteClub, cal.club.siteClub]).toEqual(['CT', undefined, 'htc']);
     const html = await page('htc-fhc');
-    expect(html).not.toContain('href="/clubs');
-    expect(html).not.toContain('aria-label="Club"');
+    expect(html).not.toContain('href="/clubs/');
     const keys = (p: typeof conn) => p.own.map(({ team: t }) => (t.kind === 'live' ? `${t.edition.path}/${t.teamId}` : `${t.edition.id}/${t.division.slug}/${t.teamKey}`));
     expect(keys(conn).filter((k) => keys(cal).includes(k))).toEqual([]);
   });
@@ -221,109 +267,115 @@ describe('the pages', () => {
       for (const n of full) if (all.includes(n)) leaks.push(`${at}: ${n}`);
     };
     check('index', index);
-    for (const p of pages) check(p.club.slug, await page(p.club.slug));
+    for (const p of away) check(p.club.slug, await page(p.club.slug));
     expect(leaks).toEqual([]);
   }, 300_000);
 });
 
-describe('the list of clubs', () => {
-  const view = buildNationalIndex(pages, getNationalClubs().clubs, { clubs: [], of: new Map() });
+describe('the two lists of clubs (DESIGN §75.3)', () => {
+  const view = buildNationalIndex(away, registry.clubs, { clubs: [], of: siteClubsOfNational() });
 
-  it('has California first, then each state A to Z, then the clubs with no state', () => {
+  it('/national-clubs has each other state A to Z, then the clubs with no state, and none of California’s', () => {
     const ids = view.groups.map((g) => g.id);
-    expect(ids[0]).toBe('california');
-    expect(ids.indexOf('no-state')).toBe(pages.some((p) => !p.club.state && !p.club.california && !p.club.siteClub) ? ids.length - 1 : -1);
-    const middle = view.groups.filter((g) => g.id.startsWith('state-')).map((g) => g.heading);
-    expect(middle).toEqual([...middle].sort());
-    expect(middle).toContain('Pennsylvania');
+    expect(ids).not.toContain('state-ca');
+    expect(ids.indexOf('no-state')).toBe(view.groups.some((g) => g.id === 'no-state') ? ids.length - 1 : -1);
+    const states = view.groups.filter((g) => g.id.startsWith('state-')).map((g) => g.heading);
+    expect(states).toEqual([...states].sort());
+    expect(states).toContain('Pennsylvania');
+    expect(states).not.toContain('California');
     for (const g of view.groups) {
       const names = g.rows.map((r) => r.name.toLowerCase());
       expect(names[0]! <= names.at(-1)!, g.id).toBe(true);
     }
+    expect(view.groups.find((g) => g.rows.some((r) => r.slug === 'htc-fhc'))!.heading).toBe('Connecticut');
   });
 
-  it('has every club once, in its state: HTC under Connecticut and HTC CA under California', () => {
-    expect(view.clubs).toBe(pages.length);
-    expect(view.groups.flatMap((g) => g.rows.map((r) => r.slug)).sort()).toEqual(pages.map((p) => p.club.slug).sort());
-    const groupOf = (slug: string) => view.groups.find((g) => g.rows.some((r) => r.slug === slug))!;
-    expect([groupOf('htc-fhc').heading, groupOf('htc-ca').heading]).toEqual(['Connecticut', 'California']);
-    // Every club with a page at /clubs is a California one.
-    for (const slug of siteClubsOfNational().keys()) if (pages.some((p) => p.club.slug === slug)) expect(groupOf(slug).id, slug).toBe('california');
-    const row = (slug: string) => groupOf(slug).rows.find((r) => r.slug === slug)!;
-    // D-City is the Davis club: with its hometown, not among the clubs with no state.
-    expect([groupOf('d-city').id, row('d-city').region]).toEqual(['california', 'Davis, Calif.']);
-    expect([groupOf('rush-devils').id, row('rush-devils').note]).toEqual(['california', 'Joint squad of RUSH and VCRD']);
+  it('together have every club once, each at its one page', () => {
+    const own = (clubParams() as Array<{ slug: string }>).map((p) => `/clubs/${p.slug}`);
+    const national = linksTo(index, '/national-clubs/');
+    const california = [...linksTo(californiaIndex, '/clubs/'), ...linksTo(californiaIndex, '/national-clubs/')];
+    expect(national.filter((h) => california.includes(h))).toEqual([]);
+    expect([...national, ...california].sort()).toEqual([...own, ...away.map((p) => nationalClubPath(p.club.slug))].sort());
+    expect(national).toHaveLength(view.clubs);
+    // California's with no page at /clubs, on its list all the same.
+    expect(linksTo(californiaIndex, '/national-clubs/').sort()).toEqual(['/national-clubs/hb-field-hockey', '/national-clubs/rush-devils', '/national-clubs/socal-whipits']);
+    expect(textOf(californiaIndex)).toContain('Joint squad of RUSH and VCRD');
   });
 
-  it('has a club of /clubs with no team at a tournament for the box to find, at its page there, and none that has a row', () => {
-    const place = (slug: string, town: string) => ({ slug, name: `Club ${slug}`, town, region: 'East Bay' });
-    const site = { clubs: [place('zeta', 'Davis'), place('sf-hawks', 'San Francisco'), place('alpha', 'Fremont')], of: new Map([['sf-hawks', 'sf-hawks']]) };
-    const { elsewhere, groups } = buildNationalIndex(pages, getNationalClubs().clubs, site);
-    expect(elsewhere).toEqual([
-      { name: 'Club alpha', href: '/clubs/alpha', town: 'Fremont' },
-      { name: 'Club zeta', href: '/clubs/zeta', town: 'Davis' },
-    ]);
-    // A club with a row is found by its town too.
-    expect(groups.flatMap((g) => g.rows).find((r) => r.slug === 'sf-hawks')!.region).toMatch(/San Francisco/);
-    // Over this site's own clubs: each is a row or among the others, never both.
-    const rowed = new Set(siteClubsOfNational().values());
-    for (const slug of (clubParams() as Array<{ slug: string }>).map((p) => p.slug)) {
-      const national = nationalPageOfSiteClub(slug);
-      expect(national !== undefined && pages.some((p) => p.club.slug === national.slug), slug).toBe(rowed.has(slug) && national !== undefined);
+  it('are one tab, with the same row and a switch between them in the same place', () => {
+    const nav = (html: string, label: string) => new RegExp(`<nav aria-label="${label}"[^]*?</nav>`).exec(html)![0];
+    for (const [html, here] of [
+      [californiaIndex, '/clubs'],
+      [index, '/national-clubs'],
+    ] as const) {
+      expect(linksTo(nav(html, 'Tournaments'), '/'), here).toEqual(['/tournaments', '/clubs', '/club-calendar']);
+      const lists = nav(html, 'Clubs from');
+      expect(textOf(lists).trim(), here).toBe('California National');
+      expect(linksTo(lists, '/'), here).toEqual(['/clubs', '/national-clubs']);
+      const current = (lists.match(/<a [^>]*>/g) ?? []).filter((a) => a.includes('aria-current="page"'));
+      expect(current, here).toHaveLength(1);
+      expect(current[0], here).toContain(`href="${here}"`);
+      expect(html.indexOf('aria-label="Tournaments"'), here).toBeLessThan(html.indexOf('aria-label="Clubs from"'));
+    }
+    // The halves of California are the list's own.
+    expect(index).not.toContain('data-region-scope');
+    expect(californiaIndex).toContain('data-region-scope="norcal"');
+  });
+
+  it('count what they list: the tournaments a California club’s own page has', async () => {
+    const text = textOf(californiaIndex);
+    expect(text).toMatch(/SF Hawks San Francisco Youth Field Hockey Club San Francisco \d[^A-Z]* · \d+ tournaments/);
+    for (const [slug, site] of siteClubsOfNational()) {
+      if (!getNationalClubPage(slug)) continue;
+      const { own, squads } = getNationalClubPage(slug)!;
+      const editions = new Set([...own, ...squads.flatMap((s) => s.teams)].map(({ team: t }) => (t.kind === 'live' ? t.edition.path : t.edition.id)));
+      expect(tournamentsPlayed(slug), site).toBe(editions.size);
     }
   });
 
-  it('starts with the box, then a way to each state, and links every club’s page and nothing else', async () => {
-    expect(index.indexOf('<search')).toBeLessThan(index.indexOf('href="#california"'));
+  it('starts with the box, then a way to California’s list and each state', async () => {
+    const box = index.indexOf('<search');
+    const states = /<nav aria-label="States"[^]*?<\/nav>/.exec(index)!;
+    expect(box).toBeGreaterThan(0);
+    expect(box).toBeLessThan(states.index);
+    expect(textOf(states[0]).trim()).toMatch(/^California /);
+    expect(linksTo(states[0], '/clubs')).toEqual(['/clubs']);
     for (const g of view.groups) {
-      expect(index, g.id).toContain(`href="#${g.id}"`);
+      expect(states[0], g.id).toContain(`href="#${g.id}"`);
       expect(index, g.id).toContain(`id="${g.id}"`);
     }
-    expect(linksTo(index, '/').sort()).toEqual(['/club-calendar', '/national-clubs', '/tournaments', ...pages.map((p) => nationalClubPath(p.club.slug))].sort());
-    expect((await indexMetadata()).description).toContain(`The ${pages.length} clubs`);
+    expect((await indexMetadata()).description).toContain(`The ${view.clubs} clubs from outside California`);
   });
 });
 
 describe('the ways in', () => {
-  it('a club of this site is one club of two pages, each leading to the other in one row of tabs', async () => {
-    const slugs = (clubParams() as Array<{ slug: string }>).map((p) => p.slug);
-    let both = 0;
-    for (const slug of slugs) {
+  it('a club’s page leads to its own list, and to no second page of its own', async () => {
+    for (const { slug } of clubParams() as Array<{ slug: string }>) {
       const html = await clubPage(slug);
+      const crumbs = html.slice(0, html.indexOf('<h1'));
+      expect(linksTo(crumbs, '/'), slug).toEqual(['/tournaments', '/clubs']);
       const national = nationalPageOfSiteClub(slug);
-      // Its own page alone: a joint squad's is reached from there, and no other club's is.
-      expect(linksTo(html, '/national-clubs'), slug).toEqual(national ? [nationalClubPath(national.slug)] : []);
-      expect(html.includes('<nav aria-label="Club"'), slug).toBe(national !== undefined);
-      if (!national) continue;
-      both += 1;
-      const back = await page(national.slug);
-      expect(linksTo(back, '/clubs'), slug).toEqual([`/clubs/${slug}`]);
-      const tabs = (h: string) => textOf(/<nav aria-label="Club"[^]*?<\/nav>/.exec(h)![0]).trim();
-      expect(tabs(back), slug).toBe('Tournaments Players');
-      expect(tabs(html), slug).toBe(tabs(back));
+      expect(linksTo(html, '/national-clubs/').filter((h) => national && h.startsWith(nationalClubPath(national.slug) + '#')), slug).toEqual([]);
+      if (national) expect(linksTo(html, '/national-clubs/'), slug).not.toContain(nationalClubPath(national.slug));
     }
-    expect(both).toBeGreaterThan(10);
-    expect(linksTo(await clubPage('htc'), '/national-clubs')).toEqual(['/national-clubs/htc-ca']);
+    const crumbsOf = async (club: string) => {
+      const html = await page(club);
+      return linksTo(html.slice(0, html.indexOf('<h1')), '/');
+    };
+    expect(await crumbsOf('wc-eagles')).toEqual(['/tournaments', '/national-clubs']);
+    expect(await crumbsOf('rush-devils')).toEqual(['/tournaments', '/clubs']);
   }, 120_000);
-
-  it('a club of the country alone has no Players tab and no link to /clubs', async () => {
-    for (const p of pages.filter((x) => !siteClubsOfNational().has(x.club.slug)).slice(0, 25)) {
-      const html = await page(p.club.slug);
-      expect(linksTo(html, '/clubs'), p.club.slug).toEqual([]);
-      expect(html, p.club.slug).not.toContain('<nav aria-label="Club"');
-    }
-  });
 
   it('an event’s Clubs tab links each curated club’s page, opened at the event, and prints any other name plain', async () => {
     for (const e of liveEditions()) {
       const html = render(await festivalRoutes(e.festivalKey).Clubs());
       const anchor = e.path.split('/').slice(2).join('-');
       const clubs = festivalClubs(e.festivalKey);
-      const roots = clubs.filter((c) => c.curated).map((c) => `${nationalClubPath(rootClub(registry, c.slug))}#${anchor}`);
+      const roots = clubs.filter((c) => c.curated).map((c) => `${clubPagePath(rootClub(registry, c.slug))}#${anchor}`);
       const entered = new Set(getFestival(e.festivalKey).teams.map((t) => festivalClubOfTeam(e.festivalKey).get(t.id)!));
-      const linked = linksTo(html, '/national-clubs/');
+      const linked = [...linksTo(html, '/national-clubs/'), ...linksTo(html, '/clubs/')];
       expect(linked.filter((h) => !roots.includes(h)), e.path).toEqual([]);
-      for (const c of clubs.filter((x) => x.curated && entered.has(x.slug))) expect(linked, `${e.path} ${c.slug}`).toContain(`${nationalClubPath(rootClub(registry, c.slug))}#${anchor}`);
+      for (const c of clubs.filter((x) => x.curated && entered.has(x.slug))) expect(linked, `${e.path} ${c.slug}`).toContain(`${clubPagePath(rootClub(registry, c.slug))}#${anchor}`);
       const text = textOf(html);
       for (const c of clubs.filter((x) => !x.curated && entered.has(x.slug))) expect(text, `${e.path} ${c.slug}`).toContain(c.name);
     }
@@ -333,7 +385,8 @@ describe('the ways in', () => {
     const e = liveEditions().find((x) => x.festivalKey === 'nitq/brighton')!;
     const routes = festivalRoutes(e.festivalKey);
     const html = render(await routes.Team(params({ team: 'u19-sf-hawks' })));
-    expect(linksTo(html, '/national-clubs/')).toEqual(['/national-clubs/sf-hawks#nitq-brighton-2027']);
+    expect(linksTo(html, '/clubs/')).toEqual(['/clubs/sf-hawks#nitq-brighton-2027']);
+    expect(linksTo(html, '/national-clubs/')).toEqual([]);
   });
 
   it('no event has a page for a club, and no page links to one', async () => {
@@ -345,17 +398,18 @@ describe('the ways in', () => {
     for (const html of htmls) expect(linksTo(html, '/').filter((h) => ofEvent.test(h))).toEqual([]);
   });
 
-  it('is in the footer and the More sheet after Tournaments, on the tournaments’ tab row, linked from /clubs, and in the sitemap', async () => {
+  it('the lists are one row of the footer and the More sheet, after Tournaments, and both in the sitemap', async () => {
     for (const links of [MORE_LINKS, FOOTER_LINKS]) {
       const i = links.findIndex((l) => l.href === '/tournaments');
       expect(i).toBeGreaterThanOrEqual(0);
-      expect(links[i + 1]).toEqual({ href: '/national-clubs', label: 'National clubs' });
+      expect(links[i + 1]).toEqual({ href: '/clubs', label: 'Clubs' });
+      expect(links.filter((l) => l.href === '/clubs' || l.href === '/national-clubs')).toHaveLength(1);
     }
-    expect(render(createElement(TournamentsRoute))).toContain('href="/national-clubs"');
-    expect(render(createElement(ClubsIndexRoute))).toContain('href="/national-clubs"');
+    expect(render(createElement(TournamentsRoute))).toContain('href="/clubs"');
     const urls = (await sitemap()).map((e) => new URL(e.url).pathname);
     expect(urls).toContain('/national-clubs');
-    expect(urls.filter((u) => u.startsWith('/national-clubs/')).sort()).toEqual(pages.map((p) => nationalClubPath(p.club.slug)).sort());
+    expect(urls.filter((u) => u.startsWith('/national-clubs/')).sort()).toEqual(away.map((p) => nationalClubPath(p.club.slug)).sort());
+    expect(urls).toContain('/clubs/htc');
   });
 });
 

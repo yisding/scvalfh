@@ -57,9 +57,9 @@ empty state says what was and was not found (§8).
   pages. `/clubs` is linked from `/teams` (one quiet line), from the Roster section of every team
   page (the "Club teams" header action, §17.4), and from `/about`'s sources (`#clubs-coverage`).
   A club page's eyebrow links back to `/clubs`.
-- **The clubs from other states** are not here: each club at the national tournaments has its page at
-  `/national-clubs/<club>` (§59), since a club with no tied player has no club ties to show. `/clubs` links that
-  index, and a club here with a national page links it ("Every tournament for SF Hawks").
+- **The clubs from other states** are not here: each has its page at `/national-clubs/<club>` (§59), since it has no club
+  ties to show. In field hockey's build `/clubs` is "California clubs", one switch away from that list, and a club's page
+  here has its tournaments too (§75).
 - **Metadata** follows the team pages: a club page's title is the club's full name (its og:title
   the display name), and its description names the club, its city and how many tracked players
   are tied to it, and ends "Unofficial and incomplete." as `/clubs`' does. No title or description
@@ -147,6 +147,9 @@ question first, and the first club page in the sitemap is the longest (`/clubs/s
 (`/clubs/pac-heights`) in both themes at both widths. Nothing on these pages is a client component.
 
 ### 17.6 Not built, and deviations
+
+*Field hockey's build since 2026-12-24 (§75): `/clubs` is a tab of the tournaments' row and a row of the More sheet and the
+footer, and it and its largest club page have budgets.*
 
 - **No nav item, and no nav lighting** on the clubs pages (the navigation is unchanged). "Club season" is a header
   item only in the volleyball build while the club season is its home (§40, 2026-12-06), and it is lit on `/` and
