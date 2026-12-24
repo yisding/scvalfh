@@ -101,6 +101,14 @@ export interface JvCorrections {
   leagueGames?: Readonly<Record<ContestId, { division: DivisionId; source: string }>>;
 }
 
+/** A game Saint Francis' field hockey freshman team played that MaxPreps files as its JV's. */
+const notSaintFrancisJv = (side: JvOpponentFix['side']): JvOpponentFix => ({
+  side,
+  wrongTeamId: 'de6d3780-e8f6-4a2a-93f2-b5d89499f9b0',
+  slug: null,
+  source: 'Saint Francis’ own JV schedule (14-0) does not list this game: its freshman team played it',
+});
+
 const SANTA_CLARA_JV_URL = 'https://www.schsathletics.com/lower/field-hockey-junior-varsity/schedule-results/';
 
 const FIELD_HOCKEY_JV_CORRECTIONS: JvCorrections = {
@@ -117,7 +125,7 @@ const FIELD_HOCKEY_JV_CORRECTIONS: JvCorrections = {
     'c236b211-4ff4-4782-b68b-71a7c5b7adca': '“Santa Clara” at Cupertino, Sep 1: a second copy of Santa Clara at Cupertino that day (ebf1cb35, Cupertino 2-0), entered against another school called Santa Clara (ae4e911b)',
     '05823e20-c65d-4641-90b0-3a2ad5b19d11': '“Stevenson” at Salinas, Sep 11: a second copy of Stevenson at Salinas that day (1e475f88, cancelled below), entered against another school called Stevenson (1f032863)',
     'faf9e155-16d8-4504-8719-8a9d1c49b8a1': '“St. Francis” at Cupertino, Oct 7: a second copy of Saint Francis at Cupertino that day (5ade0829), entered against another school called St. Francis (6d65925e)',
-    '163945db-f867-417b-b52e-788663c6f503': '“St. Francis” at Palo Alto, Oct 13: a second copy of Saint Francis at Palo Alto that day (cf790ab8), entered against another school called St. Francis (6d65925e)',
+    '163945db-f867-417b-b52e-788663c6f503': '“St. Francis” at Palo Alto, Oct 13: a second copy of that day’s game there with Saint Francis’ freshman team (cf790ab8), entered against another school called St. Francis (6d65925e)',
     // Cancelled: si.com's game pages for these Salinas JV fixtures (read 2026-11-03) say "Cancelled"; MaxPreps
     // still lists each as unscored, so they read as played games with no score. The site stores no cancelled
     // status (MaxPreps' deleted rows are dropped), so they are left out the same way.
@@ -127,11 +135,32 @@ const FIELD_HOCKEY_JV_CORRECTIONS: JvCorrections = {
     'd2814ab0-cb1b-479a-a0aa-44229149f400': 'Salinas at Greenfield, Oct 16: cancelled (si.com 6543720)',
     '3aa6cb25-c36c-4acb-8802-6260f705bfa3': 'Salinas at Carmel, Oct 21: cancelled (si.com 6545422)',
     '1a63b95b-63df-4165-bdcf-c79abaab75a1': 'Salinas at Hollister, Oct 27: cancelled (si.com 6544900)',
+    // The same on Monterey's si.com JV page (read 2026-12-24).
+    '1c794d46-1a31-4a3a-b4d3-763e14c42765': 'Carmel at Monterey, Oct 19: cancelled (si.com 6545163)',
     // Left over from a reschedule.
     'e47e9888-9787-4c2b-b51b-96cd4613ba49': 'Homestead at Los Altos, Oct 28 with no score: the game was played Oct 26 (34e1ddf8, 0-0, the same pair, host and time; si.com 6877492 has it on Oct 26, 0-0 too)',
     '3abba0e0-65ab-4730-9758-f497ad0c8c8b': 'Fallbrook at Poway, Oct 9 with no time, unchanged on MaxPreps since July: a third JV row for the pair, which played its two Palomar meetings on Sep 15 and Oct 13; the varsity row of the same date and shape (c7dbdbcc) is excluded for the same reason',
+    'a963c36c-4627-4d51-bf49-6ca2f61f9ab7': 'Great Oak at Edison, Sep 25 with no score: the game was played Sep 24 at Great Oak (3433225c, Edison 7-0; si.com 6729056), the day the varsities met there',
+    '9ffa8a3f-5b75-4898-b836-7e6ff658be6a': 'Stevenson at Hollister, Oct 9 with no score: a second MaxPreps row for the pair’s one October JV game (acc68335), which si.com (6499000) has on Oct 7, 1-0',
+    // Saratoga fields varsity only: MaxPreps has deleted its other JV rows, and its JV roster is empty.
+    '3df97807-354e-4317-b458-c3b05a768eb3': 'Saratoga at Lynbrook, Sep 17 with no score: Saratoga has no JV team',
+    '57d5bcfd-5721-43c0-b359-d34126d4a86d': 'Saratoga at Palo Alto, Sep 22 with no score: Saratoga has no JV team',
+    // The opponent is outside the registry, so with Saint Francis' JV off it (opponentFixes) no list would have it.
+    '4da18e40-eeb0-4527-a780-f1627cfd235b': 'University Prep at Saint Francis, Sep 25 with no score: Saint Francis’ own JV schedule does not list this game, which its freshman team had',
   },
-  opponentFixes: {},
+  excludedSbliveGameIds: {
+    '6545431': '“Saratoga” at Mitty, Sep 10, 3-0: St. Ignatius at Mitty at that hour, which St. Ignatius’ own JV schedule has it winning 3-0, entered against Saratoga, which has no JV team',
+  },
+  opponentFixes: {
+    // Saint Francis' JV schedule (sfhsathletics.com, schedule 1182, read 2026-12-24) has the JV at 14-0 without these;
+    // Homestead's calls its opponent of Aug 31 "Saint Francis (Freshman)", and on Oct 7 the JV was at Cupertino (16:45)
+    // while Lynbrook was at Saint Francis (16:30).
+    '103653b1-bf51-405b-97ce-71e12898755e': notSaintFrancisJv('away'),
+    '3be6fbd5-4b6e-4c45-8d45-163a6fe1e03a': notSaintFrancisJv('away'),
+    '7524443b-beca-4b1a-a6d1-083c6d62a2a4': notSaintFrancisJv('away'),
+    '87a5ec61-71af-4abd-8eea-450cdade95ca': notSaintFrancisJv('home'),
+    'cf790ab8-6e33-4d3d-b4f0-e874cd7e503d': notSaintFrancisJv('away'),
+  },
   leagueGames: {
     // York and Stevenson meet twice (PCAL is a double round robin: CAT/YOR at STE Sep 16, STE at CAT/YOR
     // Oct 16). Santa Catalina's varsity games moved (Stevenson at Santa Catalina Sep 23; Santa Catalina at
@@ -143,6 +172,28 @@ const FIELD_HOCKEY_JV_CORRECTIONS: JvCorrections = {
     'sblive:6636296': {
       division: 'pcal',
       source: 'York’s second PCAL meeting with Stevenson: its home game of Oct 16 is cancelled on si.com (6499433) and the two met at Stevenson on Oct 30.',
+    },
+    'cba18152-0d12-4fae-b03e-35fd1e75144b': {
+      division: 'pcal',
+      source: 'PCAL’s schedule has the pair on Oct 9; the varsities moved theirs to Oct 13 (433336c7) and this row stayed',
+    },
+    // Each pair is a JV league game short of its varsities without its row here. MaxPreps' first load of the season ran
+    // in date order, so the rows made beside a row show the date it was made for.
+    'f6040ce1-856f-4e1d-a916-10f7f46f4efe': {
+      division: 'independents',
+      source: 'MaxPreps made this row for the Oct 8 league date (varsity baa84e7b); the JV game was later moved',
+    },
+    '31eecf89-ffd6-42e1-a669-d73f8c77a6dc': {
+      division: 'el-camino',
+      source: 'MaxPreps made this row for the Oct 15 league date (varsity 98dc1560); the JV game was later moved',
+    },
+    '97cddf50-0d6b-445f-8a47-01552324d52f': {
+      division: 'marin-county',
+      source: 'MaxPreps made this row for the Oct 16 league date (varsity 3c9dc7fd) and has it as a league game for both JV teams',
+    },
+    'b01df572-0a77-4372-ac36-9121e8aea692': {
+      division: 'sunset',
+      source: 'It replaced the JV row of the pair’s Oct 5 league date (33be1814), deleted the day this one was made (varsity 37865d67)',
     },
   },
   dateMoves: {
@@ -180,18 +231,61 @@ const FIELD_HOCKEY_JV_CORRECTIONS: JvCorrections = {
   },
 };
 
-/**
- * Girls soccer's: Piedmont Hills' own 2026-27 schedule (its team's Instagram post, given by the owner on 2026-11-21).
- */
+/** Piedmont Hills' own 2026-27 girls soccer schedule (its team's Instagram post, given by the owner on 2026-11-21). */
 const PIEDMONT_HILLS_SCHEDULE = 'Piedmont Hills’ 2026-2027 girls’ soccer schedule (posted by its team, given by the owner on 2026-11-21)';
+
+/** A game Woodside's girls soccer freshman team played that MaxPreps files as its JV's, and as a freshman game too. */
+const notWoodsideJv = (side: JvOpponentFix['side']): JvOpponentFix => ({
+  side,
+  wrongTeamId: 'a35649f4-23d3-4986-bf27-8b517521d021',
+  slug: null,
+  source: 'MaxPreps’ own venue note says it was Woodside’s freshman team',
+});
+
+const WCAL_JV_LEG = {
+  division: 'wcal',
+  source: 'MaxPreps has it as a league game for both JV teams and it is one of the pair’s two WCAL meetings; MaxPreps has no varsity row for the varsities’ game',
+};
+
 const SOCCER_JV_CORRECTIONS: JvCorrections = {
   excludedContestIds: {
     // MaxPreps' Piedmont Hills JV row of Nov 17 is a 0-0 "final" against its "Non JV Opponent" placeholder
     // (src/domain/games/cross-level.ts); Piedmont Hills' schedule has that day as "Milpitas (Scrimmage) 5pm/7pm", and
     // neither school lists a varsity game that day. A scrimmage is not a game.
     '25928dc0-6d17-4dc5-a075-ad3f7a0d9ad0': `Piedmont Hills v “Non JV Opponent”, Nov 17, 0-0: the JV half of Piedmont Hills’ scrimmage with Milpitas (${PIEDMONT_HILLS_SCHEDULE}: “Milpitas (Scrimmage) 5pm/7pm”), not a game`,
+    // Second copies of a game, entered against another team.
+    'b988705d-4b5d-47e4-996e-41724faa08b9': 'Mitty at “Non JV Opponent”, Dec 8 at Saint Francis’ field: a second copy of Mitty at Saint Francis that day (565598af, Mitty 1-0)',
+    '2647e719-6a1f-4e0b-896d-b7642ab4810b': '“Fremont” at Andrew Hill, Dec 1: a second copy of Fremont at Andrew Hill that day (0916315a, Fremont 5-0), entered against another school called Fremont (03ae181a)',
+    'ba4ad504-632d-4d5e-b0b0-c14122699d72': 'Fremont at Harbor, Dec 19 with no score: a second row for the game Harbor scored (45e54ee0, below)',
+    '5157cc5a-3f0c-4557-b098-834732f3ee9d': 'Sacred Heart Prep at Aptos, Dec 12: Sacred Heart Cathedral at Aptos (dba3e14a, 5-0) entered against Sacred Heart Prep, whose JV hosted Scotts Valley at that hour (33b870cf)',
+    // Left over from a reschedule, or never played.
+    '3c048fed-1bbf-481d-8239-92b5c95f9739': 'Pajaro Valley at Watsonville, Dec 11 with no score: Watsonville’s JV played San Lorenzo Valley at that hour (dab383f7), and the pair’s varsities met on Dec 9',
+    '2798c442-4bbb-4eb6-9c28-d23551a68c69': 'Scotts Valley at Seaside, Dec 4 with no score: Seaside’s JV was at Santa Catalina at that hour (afa8ebe8)',
+    '831d9ac3-603c-4838-90dd-5810166a85f4': 'Evergreen Valley at Live Oak, Jan 30: the game is now on Feb 1 at both levels (JV 9e4841e2, varsity 1f2cdb2e)',
   },
-  opponentFixes: {},
+  excludedSbliveGameIds: {
+    '5950857': 'Sacred Heart Prep at Aptos, Dec 12, 5-0: Sacred Heart Cathedral at Aptos (dba3e14a), entered against Sacred Heart Prep as MaxPreps’ row 5157cc5a is',
+    '6855813': 'Sacred Heart Prep at Menlo-Atherton, Dec 1, 1-1: the two schools’ freshman game (5b648e30)',
+    '6856082': 'Carlmont at Mitty, Dec 3: the two schools’ freshman game (81954fe3); Mitty’s JV was at Soquel that day (04820eca)',
+    '6860220': 'Mitty at Menlo-Atherton, Dec 8, 3-0: the two schools’ freshman game (594a102d); that day Mitty’s JV was at Saint Francis and Menlo-Atherton’s at Burlingame',
+  },
+  opponentFixes: {
+    '45e54ee0-7a5b-44e2-a6af-a2ebd0aaf10c': {
+      side: 'away',
+      wrongTeamId: '03ae181a-553a-493f-a01a-0e47f6689373',
+      slug: 'fremont',
+      source: 'Harbor entered its game with Fremont of Sunnyvale against another school called Fremont; MaxPreps deleted the varsity row entered the same way (bff37f99)',
+    },
+    // Aragon's side of both was its JV; Woodside's JV hosted Homestead at the first one's hour (a67d2e30).
+    '8adfbee4-9c18-49ee-a582-5c15c619c3ad': notWoodsideJv('away'),
+    'ce3b6370-32df-41c7-8c78-f021202413db': notWoodsideJv('home'),
+  },
+  leagueGames: {
+    // MaxPreps has no varsity row for these fixtures of the WCAL's composite schedule, so no varsity game is near them.
+    'f665a51f-0550-4f66-af60-3c8fc088f4a4': WCAL_JV_LEG,
+    '8c1f7ea4-9baa-4cb3-8b2a-33d2305e51e9': WCAL_JV_LEG,
+    'cc0af921-a11e-4e46-9215-b7512a2a84d2': WCAL_JV_LEG,
+  },
   timeFixes: {
     // Leland at Piedmont Hills, Sat Jan 30: MaxPreps has the JV game at 5:30; the host's schedule has "Leland 5pm/7pm"
     // (JV 5:00, varsity 7:00, the varsity row's 7:00 agreeing).
@@ -203,18 +297,60 @@ const SOCCER_JV_CORRECTIONS: JvCorrections = {
   },
 };
 
+const WCAL_BASKETBALL_JV_LEG = {
+  division: 'wcal',
+  source: 'MaxPreps has it as a league game for both JV teams, and only with it does each JV team have two games against each of the other seven WCAL schools; the varsities play this leg on Feb 16',
+};
+
+const BASKETBALL_JV_CORRECTIONS: JvCorrections = {
+  excludedContestIds: {
+    // Second copies of a game, or a game entered against another school of a like name.
+    'b5948603-fbfa-41c1-8742-ed51f3cc81a1': 'Serra at Bellarmine, Feb 5: a second copy of the same game at the same start (36b3e05e)',
+    'de872f3d-2b18-4bf0-aac8-d0438ec0aae0': '“Live Oak” at Westmont, Dec 10 with no score: a second copy of Westmont v Live Oak at that hour (ffb7e654, Westmont 51-45), entered against another school called Live Oak (a983a09b)',
+    '559f6660-1bd7-41c3-abbe-22e223a3fd73': 'North Salinas at Monta Vista, Feb 10: North Salinas’ game at Monte Vista Christian that day (76886d58, on the PCAL’s schedule) entered against Monta Vista of Cupertino, whose JV hosts Cupertino at that hour (fd6e0ca4)',
+    // Left over from a reschedule, or never played.
+    '62f4dd7b-7a15-487d-9c2c-76b486fbfacc': 'St. Francis (Watsonville) at Monte Vista Christian, Jan 13: the pair’s first league meeting, now on Jan 12 (8fa2adfb)',
+    'ee68daed-e325-45bd-90a0-7dddd509a133': 'Monte Vista Christian at St. Francis (Watsonville), Feb 4: the pair’s second league meeting, now on Feb 3 (aa11b7eb)',
+    '78d4edb0-2dfe-4f59-b2e8-11e56d07dca5': 'Saint Francis at Mitty, Feb 5: the game is now on Feb 2 (fb413384), and both JV teams play other schools on Feb 5 (635e95b6, e6c93f62)',
+    '06f45a04-03c5-4df4-a709-102e4bb9ec18': 'Christopher at Pioneer, Feb 5: both schools’ JV teams play other league games at that hour (e590daa1, 1fce5a59), and the pair’s two are on Jan 13 and Feb 3',
+    '905ee520-9004-4b73-8b6a-603a40842813': 'Sacred Heart Prep at Menlo, Feb 16: the game is now on Feb 12 (e57ffaba)',
+    '0aed5d8e-71cf-40bb-99af-1f31e8d513f1': 'Gonzales at Soledad, Dec 17 with no score: Soledad’s JV played Alisal that evening (5c80cba5), and the pair met at Gonzales on Dec 18 (489e3e8d)',
+  },
+  opponentFixes: {},
+  leagueGames: {
+    '7cfb5a08-3417-455d-9bc9-fe362c87ddae': WCAL_BASKETBALL_JV_LEG,
+    '5ab134a5-4f69-4658-8cf5-d0094694b493': WCAL_BASKETBALL_JV_LEG,
+    '4e81a9bd-3215-48af-aef8-a5e89191a67f': {
+      division: 'cypress',
+      source: 'PCAL Cypress basketball schedule: Everett Alvarez at King City, Mon Feb 8, JV 5:30; MaxPreps has no varsity game for it',
+    },
+  },
+};
+
+const VOLLEYBALL_JV_CORRECTIONS: JvCorrections = {
+  excludedContestIds: {
+    // Rows of a schedule since redrawn, never changed on MaxPreps and with no score.
+    '5ac26a1b-ad1d-4e78-ba24-97b6e69e52a4': 'Willow Glen at Live Oak, Oct 22: both JV teams played other schools at that hour (7f5836cd, c6231554), and the pair’s two league matches were on Sep 22 and Oct 8',
+    'b1166c81-2e17-4257-8d73-f559bd1d3660': 'Gunderson at Live Oak, Sep 15: the BVAL’s schedule has the pair on Oct 20 and Oct 26 only (b1e4532e, a3972ad1)',
+    '3eee4faf-51bf-45da-b261-d212a2c72c28': 'The King’s Academy at Notre Dame Belmont, Oct 22: The King’s Academy’s JV hosted Menlo that day (ba8234ff) and Notre Dame Belmont’s was at Presentation (e39e3c40)',
+  },
+  opponentFixes: {},
+  leagueGames: {
+    '456ef971-9a27-47cc-aff8-321a45794b09': {
+      division: 'cypress',
+      source: 'PCAL Cypress volleyball schedule: Pajaro Valley at Everett Alvarez, Tue Oct 20; MaxPreps has no varsity game for it',
+    },
+  },
+};
+
 /** This build's JV corrections, by sport (each entry names a contest of that sport's JV file). */
 export const JV_CORRECTIONS: JvCorrections = bySport<JvCorrections>({
   'field-hockey': FIELD_HOCKEY_JV_CORRECTIONS,
   soccer: SOCCER_JV_CORRECTIONS,
-  // A level JV basketball final (0-0, both rows marked T, as MaxPreps left Hollister at St. Francis (Watsonville) of
-  // Nov 23 and Hollister at Gonzales of Nov 21) is no longer left out here, contest by contest: every such row's score
-  // is withheld by rule (src/domain/levels/tied-scores.ts).
-  basketball: {
-    excludedContestIds: {},
-    opponentFixes: {},
-  },
-  volleyball: { excludedContestIds: {}, opponentFixes: {} },
+  // A level JV basketball final (0-0, both rows marked T) needs no entry: the score of every such row is withheld by
+  // rule (src/domain/levels/tied-scores.ts).
+  basketball: BASKETBALL_JV_CORRECTIONS,
+  volleyball: VOLLEYBALL_JV_CORRECTIONS,
   'val-soccer': { excludedContestIds: {}, opponentFixes: {} },
 });
 

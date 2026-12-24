@@ -38,7 +38,8 @@ game has, and kept apart from varsity the same way:
 
 - **The slug** is the varsity rule's (`assignGameSlugs` in `src/domain/games/game-urls.ts`): the date,
   then away `at` home, `-2` on a same-day pair's second game by start time then contest id. The JV file stores
-  no slugs, so a JV game has no aliases: one moved to another day is at its new date's URL and the old one 404s.
+  no slugs, so a JV game has no aliases: one moved to another day is at its new date's URL and the old one 404s
+  unless `src/store/redirects/jv-games.ts` says where it leads.
   A JV page is under `/jv/game/`, so a JV game and the varsity game of the same pair and day never share a URL.
 - **The records under the names** are each JV team's record over its listed JV finals, after this game on a
   final and going in otherwise (the team page's JV header counts the same rows). York, in Santa Catalina's
@@ -143,7 +144,8 @@ budget and the JV tables are a different kind of claim, stated once at the top o
   registry, is non-league; one between two schools of one division with no counterpart at all is not
   counted and is named under the table. JV rows carry the matching league or NL chip; an uncounted
   game carries none. On 2026-10-05: 197 league games (195 by varsity game, 2 by official fixture), 70
-  non-league, 5 uncounted.
+  non-league, 5 uncounted. On 2026-12-24: 347 league games (340 by varsity game, 7 named in
+  `JV_CORRECTIONS.leagueGames`), 196 non-league, 13 uncounted.
 - **How a table is ordered.** As the league's varsity table is (`LeagueRules.orderBy`,
   `src/domain/standings/order.ts`): on the league record where the league's record orders its tables (SCVAL
   basketball: the column is PCT), and otherwise on 3 points a win and 1 a tie (the league's own points in the five
@@ -197,13 +199,19 @@ basketball score where neither side has more than two points: si.com carries 2-0
 scores, added 12 games (mostly PCAL, where MaxPreps had one JV score) and disagreed on 3.
 Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SOURCES.md` §1.7):
 
-- **Corrections** (`src/domain/levels/jv-corrections.ts`, before the merge, by contest id): 12 MaxPreps JV rows are left
-  out, 10 of them a second copy of a game entered against the wrong school of the same name (the boys'
-  Stuart Hall for Convent & Stuart Hall, another Stevenson, St. Francis or Santa Clara), which showed as
-  phantom unscored non-league games; 6 Salinas league games si.com shows as cancelled (Stevenson Sep 11
-  and Oct 12, Greenfield Sep 18 and Oct 16, Carmel Oct 21, Hollister Oct 27) are left out, as MaxPreps'
-  deleted rows are, instead of reading as played games with no score; and St. Ignatius at Los Altos,
-  which MaxPreps still dates Sep 9, is moved to Oct 8, when St. Ignatius' schedule says it was played.
+- **Corrections** (`src/domain/levels/jv-corrections.ts`, before the merge, by contest id): field hockey names 24 MaxPreps JV
+  rows to leave out (23 on 2026-12-24, since MaxPreps has deleted one). 11 are a second copy of a game, 10 of them entered
+  against the wrong school of the same name (the boys'
+  Stuart Hall for Convent & Stuart Hall, another Stevenson, St. Francis or Santa Clara), which would show as
+  phantom unscored non-league games; 7 are league games si.com shows as cancelled (Salinas' with Stevenson Sep 11
+  and Oct 12, Greenfield Sep 18 and Oct 16, Carmel Oct 21 and Hollister Oct 27, and Carmel at Monterey Oct 19), left out, as MaxPreps'
+  deleted rows are, instead of reading as played games with no score; 3 are left over from a reschedule; 2 are
+  Saratoga's, which has no JV team; and 1 is a freshman game. Two games are moved: St. Ignatius at Los Altos,
+  which MaxPreps still dates Sep 9, to Oct 8, when St. Ignatius' schedule says it was played, and Homestead's game with
+  Cupertino of Sep 9 to Sep 11 (Homestead's weekly update).
+  Basketball leaves out 9 rows, girls soccer 8 and volleyball 3: second copies, a game entered against a school of a
+  like name, and rows left over from a schedule since redrawn. Harbor's girls soccer game with "Fremont" of Dec 19,
+  entered against another school of the name, is Fremont's.
   Girls soccer's (`SOCCER_JV_CORRECTIONS`, from Piedmont Hills' own 2026-27 schedule, given by the owner on
   2026-11-21): Piedmont Hills' Nov 17 JV row, a 0-0 "final" against MaxPreps' "Non JV Opponent", is its scrimmage with
   Milpitas ("Milpitas (Scrimmage) 5pm/7pm") and is left out; and its Jan 30 JV game with Leland, which MaxPreps had at
@@ -255,14 +263,14 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   of the day, and Santa Catalina's team page says it fields no JV team. York is matched by its si.com JV
   id and MaxPreps id (5 si.com finals added). Its two Stevenson games, played on the schedule's dates
   after the varsity games moved, are named league games in `JV_CORRECTIONS.leagueGames`. York's 4-0-1 is
-  its si.com league record; with the cancellations left out the PCAL JV table is shown (18 of 28).
+  its si.com league record; with the cancellations left out the PCAL JV table is shown (18 of 27).
   York's row carries York's own athletics logo (york.org), drawn into `public/mascots/york-<px>.webp` by
   `pnpm fetch-mascots --only york`.
 - **School athletics sites** (`src/domain/levels/jv-school-sites.ts`, after the si.com merge, same rules): Saint
   Francis' and St. Ignatius' JV schedule pages list results, transcribed on 2026-11-03 once JV league
-  play had ended. They fill 12 scores and add 3 games (marked †, "Score via the school's athletics
+  play had ended. They fill 11 scores and add 3 games (marked †, "Score via the school's athletics
   site"), and disagree with MaxPreps once (St. Ignatius at Homestead, Sep 21: 6-0 against MaxPreps'
-  5-0; MaxPreps' score is shown and the other noted). With them the De Anza JV table is shown (26 of 30).
+  5-0; MaxPreps' score is shown and the other noted). With them the De Anza JV table is shown (29 of 30).
   Homestead's athletic director's weekly update (read 2026-11-15) is a third: it adds Homestead's JV games at
   Leigh (Sep 15) and at Los Altos (Oct 7), played with no score reported (rows with `score: null`, never used
   to fill or contradict a score), and disagrees with MaxPreps once (Los Gatos at Homestead, Sep 2: 3-1 against

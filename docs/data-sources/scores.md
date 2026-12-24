@@ -911,11 +911,15 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
     date of the Sep 16 game MaxPreps has (same score). All correctly unused.
   - `opponent-not-registry`: Marin Academy (no si.com path then; with it, the live read of 2026-11-03
     resolves all four finals on both pages, and they agree with MaxPreps) and York (below).
-  - Uncounted (`no-varsity-counterpart`, 20): same-division games with no varsity game within ±3 days,
-    mostly early-season or extra JV-only games (Edison v Newport Harbor Sep 24 and Oct 6, both
-    "Non League" on si.com), and a few that may be a league fixture's JV leg played on another day (Los
-    Gatos at Lynbrook Oct 26, Homestead at Los Altos Oct 26, Harvard-Westlake at Glendora Oct 19). No
-    source says which, so they stay uncounted.
+  - Uncounted (`no-varsity-counterpart`, 13 on 2026-12-24): same-division games no varsity game within ±3 days goes
+    with, mostly early-season or extra JV-only games (Edison v Newport Harbor Sep 24 and Oct 6, both
+    "Non League" on si.com). Homestead at Los Altos Oct 26 (0-0) is a third meeting: the pair's two league games
+    both count, Homestead's weekly update having the Oct 7 one as played.
+  - Named league games (`leagueGames`): a JV game played days from its varsity game counts where a source shows the
+    league date it was made for. MaxPreps gives each JV row's creation time, and its rows were first made in date
+    order: Harvard-Westlake at Glendora Oct 19 was made for Oct 8, Los Gatos at Lynbrook Oct 26 for Oct 15, and Archie
+    Williams at San Francisco University Oct 20 for Oct 16; Chaparral at Temecula Valley Oct 26 replaced the row of
+    Oct 5. Monterey at Salinas Oct 9 is on PCAL's schedule; the varsities moved theirs to Oct 13.
   - MaxPreps rows naming the wrong school, a reschedule's leftover row, and a stale Palomar row: left out
     or corrected in `src/domain/levels/jv-corrections.ts` (each entry names its evidence). Every correction is by
     contest id and reported unused once MaxPreps changes the row.
@@ -940,11 +944,19 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
     Santa Catalina's eight JV games as York's until 2026-12-13; those addresses redirect (`src/store/redirects/jv-games.ts`).
     Rosters read that day: neither school has a JV roster on MaxPreps in any sport; York's soccer and
     volleyball varsity rosters are empty there (basketball lists 11), Santa Catalina's soccer roster lists 20.
-  - **Cancelled Salinas games.** Salinas' si.com JV page marks six league games "Cancelled" (each game
+  - **Cancelled PCAL games.** Salinas' si.com JV page marks six league games "Cancelled" (each game
     page read 2026-11-03: Stevenson Sep 11 and Oct 12, Greenfield Sep 18 and Oct 16, Carmel Oct 21,
-    Hollister Oct 27); MaxPreps still lists them, unscored. They are left out, as a deleted MaxPreps row
+    Hollister Oct 27), and Monterey's one, Carmel at Monterey Oct 19 (read 2026-12-24); MaxPreps still lists them,
+    unscored. They are left out, as a deleted MaxPreps row
     is. The JV si.com parser keeps scored finals only, so it does not read "Cancelled"; other schools'
     cancellations were not swept.
+  - **Saratoga has no JV team** (varsity only): MaxPreps keeps two unscored JV rows against it (Lynbrook Sep 17, Palo
+    Alto Sep 22) and si.com a 3-0 win at Mitty Sep 10 that is St. Ignatius', on its own JV schedule. All three are left
+    out.
+  - **Saint Francis' freshman games.** Saint Francis' own JV schedule (`sfhsathletics.com`, schedule 1182, read
+    2026-12-24) reads 14-0 and lists none of six MaxPreps JV rows, which its freshman team played: Homestead Aug 31,
+    Lynbrook Sep 17 and Oct 7, University Prep Sep 25, Monta Vista Sep 29, Palo Alto Oct 13. The University Prep row is
+    left out; the other five stay in the opponents' JV games, against a "Non-JV team".
 - **School athletics sites** (`src/domain/levels/jv-school-sites.ts`, transcribed 2026-11-03). A sweep of school,
   league and press sites for every past JV league game with no score found two that publish JV results:
   `sfhsathletics.com/sports/jv-field-hockey/schedule` (Saint Francis, Sidearm; also a text export at
@@ -963,8 +975,8 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
   Leigh on Sep 15 and at Los Altos on Oct 7, both "Played" with no score: rows with `score: null`, listed as
   past games with no score and never used to fill or contradict one. Its "vs"/"@" on a JV result line is not
   reliable (the Oct 14 game at St. Ignatius reads "vs"), so each row's host and start are the issue's own
-  schedule for that week. Left out: Aug 31 against "Saint Francis (Freshman)" (2-0; MaxPreps has a 1-0 against
-  Saint Francis' JV), and results with no score (the Sep 21 loss to St. Ignatius, the Sep 25 win over Monta
+  schedule for that week. Left out: Aug 31 against "Saint Francis (Freshman)" (2-0; MaxPreps has a 1-0, filed
+  against Saint Francis' JV and corrected, above), and results with no score (the Sep 21 loss to St. Ignatius, the Sep 25 win over Monta
   Vista). Its 2-1 JV loss to Cupertino on Fri Sep 11 moves MaxPreps' Sep 9 row there
   (`src/domain/levels/jv-corrections.ts` dateMoves).
   Fremont's athletics site (`fremonthsathletics.org/field-hockey#fhschedule`, given by the owner on 2026-11-15)

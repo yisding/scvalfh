@@ -15,14 +15,32 @@
  * Soccer, 2026-12-13: York plays Santa Catalina's PCAL JV games in field hockey only (src/domain/levels/jv-teams.ts
  * JV_OUTSIDE_TEAMS). Soccer had filed Santa Catalina's eight JV games as York's; they are Santa Catalina's again, at
  * the addresses that name it.
+ *
+ * Field hockey and soccer, 2026-12-24: a game MaxPreps files as a school's JV's that its freshman team played names that
+ * side "Non-JV team" (src/domain/levels/jv-corrections.ts), and Fremont at Andrew Hill is the pair's only JV game of its
+ * day, its second copy left out.
+ *
+ * Volleyball, 2026-12-24: four addresses of rows that are no longer listed, on that sitemap too. Lynbrook at Saratoga of
+ * Sep 23 is the match the two played on Aug 31. The other three are left over from a schedule since redrawn
+ * (jv-corrections.ts): each leads to the pair's JV match at the same school, or, for The King's Academy and Notre Dame
+ * Belmont, to the one JV match the pair has listed.
  */
 
 import type { GameRedirect } from './games';
 import { bySport } from '../../catalog/sports/current';
 
 export const RENAMED_JV_GAMES: Readonly<Record<string, string>> = bySport<Readonly<Record<string, string>>>({
-  'field-hockey': {},
+  'field-hockey': {
+    '2026-08-31-saint-francis-at-homestead': '2026-08-31-non-jv-team-at-homestead',
+    '2026-09-17-saint-francis-at-lynbrook': '2026-09-17-non-jv-team-at-lynbrook',
+    '2026-09-29-saint-francis-at-monta-vista': '2026-09-29-non-jv-team-at-monta-vista',
+    '2026-10-07-lynbrook-at-saint-francis': '2026-10-07-lynbrook-at-non-jv-team',
+    '2026-10-13-saint-francis-at-palo-alto': '2026-10-13-non-jv-team-at-palo-alto',
+  },
   soccer: {
+    '2026-11-30-woodside-at-aragon': '2026-11-30-non-jv-team-at-aragon',
+    '2026-12-01-fremont-at-andrew-hill-2': '2026-12-01-fremont-at-andrew-hill',
+    '2026-12-12-aragon-at-woodside': '2026-12-12-aragon-at-non-jv-team',
     '2026-12-01-york-at-gonzales': '2026-12-01-santa-catalina-at-gonzales',
     '2026-12-04-seaside-at-york': '2026-12-04-seaside-at-santa-catalina',
     '2026-12-07-york-at-greenfield': '2026-12-07-santa-catalina-at-greenfield',
@@ -79,6 +97,10 @@ export const RENAMED_JV_GAMES: Readonly<Record<string, string>> = bySport<Readon
     '2026-10-16-kipp-san-jose-collegiate-at-andrew-hill': '2026-10-16-kipp-san-jose-at-andrew-hill',
     '2026-10-16-lincoln-at-riordan': '2026-10-16-lincoln-sf-at-riordan',
     '2026-10-23-washington-at-los-altos': '2026-10-23-washington-sf-at-los-altos',
+    '2026-09-15-gunderson-at-live-oak': '2026-10-26-gunderson-at-live-oak',
+    '2026-09-23-lynbrook-at-saratoga': '2026-08-31-lynbrook-at-saratoga',
+    '2026-10-22-kings-academy-at-notre-dame-belmont': '2026-09-24-notre-dame-belmont-at-kings-academy',
+    '2026-10-22-willow-glen-at-live-oak': '2026-10-08-willow-glen-at-live-oak',
   },
   'val-soccer': {},
 });
