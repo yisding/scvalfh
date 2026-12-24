@@ -16,7 +16,8 @@ import { buildRating, DEFAULT_BUILD, seasonFits } from '../../src/ingest/club-ra
 import { GAME_AGES, RATED_EVENTS, RATING_AGES } from '../../src/domain/club-rating/rated-events';
 import { readRatedGames } from '../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../src/ingest/club-rating/identity';
-import { DEFAULT_PARAMS, expectedBest } from '../../src/ingest/club-rating/model';
+import { DEFAULT_PARAMS } from '../../src/ingest/club-rating/params';
+import { expectedBest } from '../../src/ingest/club-rating/depth';
 import { REPO } from '../support/helpers';
 
 const games = readRatedGames(REPO);

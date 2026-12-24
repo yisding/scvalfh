@@ -9,7 +9,8 @@ import { describe, expect, it } from 'vitest';
 import { checkRanges, checkRating, DEFAULT_BUILD, poolChecks, scoreForecasts, seasonFits, seasonPriors, type CheckResult } from '../../../src/ingest/club-rating/build';
 import { readRatedGames } from '../../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../../src/ingest/club-rating/identity';
-import { DEFAULT_PARAMS, forecastGames, forecastMargins } from '../../../src/ingest/club-rating/model';
+import { DEFAULT_PARAMS } from '../../../src/ingest/club-rating/params';
+import { forecastGames, forecastMargins } from '../../../src/ingest/club-rating/forecast';
 import { REPO } from '../../support/helpers';
 
 const games = readRatedGames(REPO);

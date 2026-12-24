@@ -1,0 +1,197 @@
+/**
+ * A season's games as ridge least squares: one row a game, saying side A beat side B by its capped margin (a level game is 0,
+ * a shoot-out a draw). The strength of a side is its club's program + the club's age-group effect + its named team's level +
+ * the side's own deviation (§53.3, §61), and each is pulled toward what is expected of it before a game is played: the
+ * program toward 0, the age-group effect toward last season's aged up (priorFrom), a championship side's deviation toward what
+ * the club's depth expects (lift), a held-back 7v7 side's below its club's level (§70.3), and the rest toward 0.
+ */
+
+import type { GameAge, RatingAge } from '../../domain/club-rating/rated-events';
+import type { Showing } from './depth';
+import { lift } from './depth';
+import type { RatedGame } from './games';
+import type { Resolver } from './identity';
+import type { RatingParams } from './params';
+import type { SideKey } from './sides';
+import { clubAgeKey, elevens, gameWeight, heldBack, levelsOf, playedKey, sideOf } from './sides';
+
+/** Club priors for one age group: club slug → prior club effect. */
+export type Priors = ReadonlyMap<string, number>;
+
+export type SeasonPriors = Readonly<Record<RatingAge, Priors>>;
+
+interface Row {
+  /** Parameter indexes with their coefficients (+1 side A, −1 side B; an open team's shares, §68.2), merged and nonzero. */
+  idx: Int32Array;
+  coef: Float64Array;
+  y: number;
+  /** The game's own weight (indoor or not). */
+  w: number;
+}
+
+export interface Design {
+  programs: string[];
+  /** `${club}|${age}` → how many teams the club fielded at each event (championship sides apart). */
+  showings: Map<string, Showing[]>;
+  /** SideKey.team values, when lambdaTeam is set. */
+  teams: string[];
+  /** `${club}|${age}`; the age `open` is only a team's that no club claims. */
+  clubAges: Array<{ club: string; age: GameAge }>;
+  sides: SideKey[];
+  rows: Row[];
+  teamsOf: Map<string, Set<string>>;
+  gamesOf: Map<string, number>;
+  /** playedKey → the indexes of the club's games of that age (`open` too) and kind, each once (two of its teams meeting is one game of the club's). */
+  clubGames: Map<string, number[]>;
+  /** What each side's deviation is pulled toward because it is held back (heldBack), or 0. */
+  held: number[];
+  /** `${club}|${age}` → events. */
+  eventsOf: Map<string, Set<string>>;
+}
+
+export function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams): Design {
+  const programIndex = new Map<string, number>();
+  const clubAgeIndex = new Map<string, number>();
+  const sideIndex = new Map<string, number>();
+  const clubAges: Design['clubAges'] = [];
+  const sides: SideKey[] = [];
+  const teamsOf = new Map<string, Set<string>>();
+  const gamesOf = new Map<string, number>();
+  const eventsOf = new Map<string, Set<string>>();
+  const clubGames = new Map<string, number[]>();
+  const keyed: Array<{ ab: [SideKey, SideKey]; y: number; w: number }> = [];
+  const teamIndex = new Map<string, number>();
+  games.forEach((g, gi) => {
+    const ab: [SideKey, SideKey] = [sideOf(g, g.teams[0], resolver), sideOf(g, g.teams[1], resolver)];
+    ab.forEach((s, k) => {
+      if (s.attached && !programIndex.has(s.club)) programIndex.set(s.club, programIndex.size);
+      for (const { age } of levelsOf(s)) {
+        const ca = clubAgeKey(s.club, age);
+        if (!clubAgeIndex.has(ca)) {
+          clubAgeIndex.set(ca, clubAgeIndex.size);
+          clubAges.push({ club: s.club, age });
+        }
+        if (!eventsOf.has(ca)) eventsOf.set(ca, new Set());
+        eventsOf.get(ca)!.add(g.event);
+      }
+      if (!sideIndex.has(s.side)) {
+        sideIndex.set(s.side, sideIndex.size);
+        sides.push(s);
+        teamsOf.set(s.side, new Set());
+      }
+      if (p.lambdaTeam > 0 && s.team !== null && !teamIndex.has(s.team)) teamIndex.set(s.team, teamIndex.size);
+      teamsOf.get(s.side)!.add(g.teams[k]!.trim());
+      gamesOf.set(s.side, (gamesOf.get(s.side) ?? 0) + 1);
+      const played = playedKey(s.club, s.age, s.kind);
+      if (!clubGames.has(played)) clubGames.set(played, []);
+      const list = clubGames.get(played)!;
+      if (list.at(-1) !== gi) list.push(gi);
+    });
+    const margin = g.score[0] - g.score[1];
+    keyed.push({ ab, y: Math.max(-p.cap, Math.min(p.cap, margin)), w: gameWeight(g, p) });
+  });
+  const nP = programIndex.size;
+  const nC = clubAgeIndex.size;
+  const nS = sideIndex.size;
+  const rows = keyed.map(({ ab, y, w }): Row => {
+    const v = new Map<number, number>();
+    ab.forEach((s, k) => {
+      const sign = k === 0 ? 1 : -1;
+      const add = (i: number, share = 1) => v.set(i, (v.get(i) ?? 0) + sign * share);
+      if (s.attached) add(programIndex.get(s.club)!);
+      for (const { age, share } of levelsOf(s)) add(nP + clubAgeIndex.get(clubAgeKey(s.club, age))!, share);
+      add(nP + nC + sideIndex.get(s.side)!);
+      if (p.lambdaTeam > 0 && s.team !== null) add(nP + nC + nS + teamIndex.get(s.team)!);
+    });
+    const kept = [...v].filter(([, c]) => c !== 0);
+    return { idx: Int32Array.from(kept.map(([i]) => i)), coef: Float64Array.from(kept.map(([, c]) => c)), y, w };
+  });
+  const showings = new Map<string, Showing[]>();
+  for (const s of sides) {
+    if (s.surface === null) continue;
+    const ca = clubAgeKey(s.club, s.age);
+    if (!showings.has(ca)) showings.set(ca, []);
+    const shown = showings.get(ca)!.find((x) => x.event === s.event);
+    if (shown) shown.teams += 1;
+    else showings.get(ca)!.push({ event: s.event!, surface: s.surface, teams: 1 });
+  }
+  const eleven = elevens(games, resolver);
+  const held = sides.map((s) => heldBack(s, eleven, p));
+  return { programs: [...programIndex.keys()], showings, teams: [...teamIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, held, eventsOf };
+}
+
+export const EMPTY_PRIORS: SeasonPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
+
+/** Where each kind of parameter starts in the solution: programs, club age groups, sides, named teams. */
+export const offsets = (d: Design) => {
+  const clubAge = d.programs.length;
+  const side = clubAge + d.clubAges.length;
+  const team = side + d.sides.length;
+  return { clubAge, side, team, n: team + d.teams.length };
+};
+
+/** A season's normal equations: the matrix as a product, its diagonal, each parameter's pull and what it is pulled toward. */
+export interface System {
+  n: number;
+  apply: (x: Float64Array, out: Float64Array) => void;
+  diagonal: Float64Array;
+  penalty: Float64Array;
+  mean: Float64Array;
+  /** The right-hand side for these margins (one per row) and prior means. */
+  rhs: (margins: ArrayLike<number>, means: Float64Array) => Float64Array;
+}
+
+export function system(d: Design, priors: SeasonPriors, p: RatingParams): System {
+  const at = offsets(d);
+  const { n } = at;
+  const penalty = new Float64Array(n);
+  const mean = new Float64Array(n);
+  penalty.fill(p.lambdaProgram, 0, at.clubAge);
+  penalty.fill(p.lambdaClub, at.clubAge, at.side);
+  penalty.fill(p.lambdaSide, at.side, at.team);
+  penalty.fill(p.lambdaTeam, at.team);
+  d.clubAges.forEach(({ club, age }, i) => {
+    mean[at.clubAge + i] = age === 'open' ? 0 : (priors[age].get(club) ?? 0);
+  });
+  d.sides.forEach((s, k) => {
+    if (s.attached && s.event === null) mean[at.side + k] = lift(d.showings.get(clubAgeKey(s.club, s.age)), p);
+    else mean[at.side + k] = -d.held[k]!;
+  });
+  // The rows end to end, so a product reads three flat arrays.
+  const from = new Int32Array(d.rows.length + 1);
+  d.rows.forEach((row, r) => (from[r + 1] = from[r]! + row.idx.length));
+  const idx = new Int32Array(from[d.rows.length]!);
+  const coef = new Float64Array(idx.length);
+  const w = Float64Array.from(d.rows, (row) => row.w);
+  const diagonal = new Float64Array(penalty);
+  d.rows.forEach((row, r) => {
+    idx.set(row.idx, from[r]!);
+    coef.set(row.coef, from[r]!);
+    for (let k = 0; k < row.idx.length; k++) diagonal[row.idx[k]!] += row.w * row.coef[k]! * row.coef[k]!;
+  });
+  const rows = d.rows.length;
+  return {
+    n,
+    diagonal,
+    penalty,
+    mean,
+    apply(x, out) {
+      for (let i = 0; i < n; i++) out[i] = penalty[i]! * x[i]!;
+      for (let r = 0; r < rows; r++) {
+        const end = from[r + 1]!;
+        let s = 0;
+        for (let k = from[r]!; k < end; k++) s += coef[k]! * x[idx[k]!]!;
+        s *= w[r]!;
+        for (let k = from[r]!; k < end; k++) out[idx[k]!] += s * coef[k]!;
+      }
+    },
+    rhs(margins, means) {
+      const b = new Float64Array(n);
+      for (let i = 0; i < n; i++) b[i] = penalty[i]! * means[i]!;
+      for (let r = 0; r < rows; r++) for (let k = from[r]!; k < from[r + 1]!; k++) b[idx[k]!] += w[r]! * coef[k]! * margins[r]!;
+      return b;
+    },
+  };
+}
+
+export const marginsOf = (d: Design) => Float64Array.from(d.rows, (row) => row.y);

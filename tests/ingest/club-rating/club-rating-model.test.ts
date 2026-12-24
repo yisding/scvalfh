@@ -1,7 +1,7 @@
 /**
  * The national club rating's model and identity rules (DESIGN §52, §53), on made-up games: what a side is, how a club's
  * rating is read, a club's depth (§60, §64.2, §66), an open team (§68.2), 7v7 and co-ed teams (§70), the margin cap, the program shared across age groups, indoor and festival
- * games, the predictor, the age-up prior, the rank draws (§64.3) and the win odds (§64.4) (src/ingest/club-rating/model.ts, identity.ts).
+ * games, the predictor, the age-up prior, the rank draws (§64.3) and the win odds (§64.4) (src/ingest/club-rating/).
  */
 
 import { describe, expect, it } from 'vitest';
@@ -9,26 +9,14 @@ import { describe, expect, it } from 'vitest';
 import type { RatingIdentity } from '../../../src/ingest/club-rating/rating-schema';
 import type { RatedGame } from '../../../src/ingest/club-rating/games';
 import { makeResolver, matchText } from '../../../src/ingest/club-rating/identity';
-import {
-  DEFAULT_PARAMS,
-  deepestFirst,
-  depthOf,
-  drawRanks,
-  expectedBest,
-  fitSeason,
-  forecastGames,
-  gameOdds,
-  gameWeight,
-  predictStrength,
-  priorFrom,
-  quantile,
-  seededRandom,
-  sideOf,
-  solveNormal,
-  type Fit,
-  type SeasonPriors,
-  type Showing,
-} from '../../../src/ingest/club-rating/model';
+import { DEFAULT_PARAMS } from '../../../src/ingest/club-rating/params';
+import { deepestFirst, depthOf, expectedBest, type Showing } from '../../../src/ingest/club-rating/depth';
+import { drawRanks, quantile, seededRandom } from '../../../src/ingest/club-rating/rank-draws';
+import { fitSeason, priorFrom, type Fit } from '../../../src/ingest/club-rating/fit';
+import { forecastGames, gameOdds, predictStrength } from '../../../src/ingest/club-rating/forecast';
+import { gameWeight, sideOf } from '../../../src/ingest/club-rating/sides';
+import { solveNormal } from '../../../src/ingest/club-rating/solve-normal';
+import { type SeasonPriors } from '../../../src/ingest/club-rating/equations';
 import { previousSeason, rccDivisions, seasonOf } from '../../../src/domain/club-rating/rated-events';
 
 const club = (slug: string, match: string[], extra: Partial<RatingIdentity['clubs'][number]> = {}) => ({

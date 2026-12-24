@@ -16,22 +16,12 @@ import {
 } from '../../domain/club-rating/rated-events';
 import type { RatedGame } from './games';
 import { makeResolver, type Resolver } from './identity';
-import {
-  DEFAULT_PARAMS,
-  drawRanks,
-  fitSeason,
-  forecastGames,
-  forecastMargins,
-  lift,
-  priorFrom,
-  quantile,
-  type ClubResult,
-  type MarginForecast,
-  type Odds,
-  type RatingParams,
-  type SeasonFit,
-  type SeasonPriors,
-} from './model';
+import { DEFAULT_PARAMS, type RatingParams } from './params';
+import { drawRanks, quantile } from './rank-draws';
+import { fitSeason, priorFrom, type ClubResult, type SeasonFit } from './fit';
+import { forecastGames, forecastMargins, type MarginForecast, type Odds } from './forecast';
+import { lift } from './depth';
+import { type SeasonPriors } from './equations';
 
 /** States whose clubs reach the rest of the country through few games (§51.6). */
 export const WEST = new Set(['AK', 'AZ', 'CA', 'CO', 'HI', 'ID', 'MT', 'NM', 'NV', 'OR', 'UT', 'WA', 'WY']);
