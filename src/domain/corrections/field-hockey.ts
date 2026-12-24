@@ -304,6 +304,37 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
         url: 'https://www.maxpreps.com/ca/field-hockey/game/la-jolla-vs-scripps-ranch-san-diego/9-24-2026/?c=ad3d21f9-9b02-43a3-9f08-f4a85ca8da8e',
       },
     },
+    // MaxPreps had these two as level finals marked W and L, a San Diego shootout win, until it rewrote each as 1-0 on
+    // Oct 28 (this site's snapshots of Oct 6 and Oct 30); the shootout column of its schedule feed, read Dec 24, 2026,
+    // still has the tally.
+    {
+      dateKey: '2026-09-04',
+      home: 'canyon-crest-academy',
+      away: 'san-pasqual',
+      sources: { maxpreps: 'ce29e835-fd6e-44b2-88c1-c1ff96ee04cd' },
+      result: {
+        goals: { 'canyon-crest-academy': 0, 'san-pasqual': 0 },
+        otPeriods: 0,
+        shootout: { 'canyon-crest-academy': 3, 'san-pasqual': 2 },
+        certainty: 'reported',
+        source: 'MaxPreps’ schedule feed: 0-0 with Canyon Crest Academy marked the winner until Oct 28, 2026, then 1-0, with a shootout column of Canyon Crest Academy 3, San Pasqual 2; the 1-0 is read as the one goal the San Diego officials’ procedure credits the shootout winner (no source says so in words)',
+        url: 'https://www.maxpreps.com/ca/field-hockey/game/canyon-crest-academy-san-diego-vs-san-pasqual-escondido/9-4-2026/?c=ce29e835-fd6e-44b2-88c1-c1ff96ee04cd',
+      },
+    },
+    {
+      dateKey: '2026-09-14',
+      home: 'san-pasqual',
+      away: 'san-dieguito-academy',
+      sources: { maxpreps: 'ae312fa8-792b-4f65-8990-1736a0c49ad6' },
+      result: {
+        goals: { 'san-pasqual': 0, 'san-dieguito-academy': 0 },
+        otPeriods: 0,
+        shootout: { 'san-dieguito-academy': 1, 'san-pasqual': 0 },
+        certainty: 'reported',
+        source: 'MaxPreps’ schedule feed: 0-0 with San Dieguito Academy marked the winner until Oct 28, 2026, then 1-0, with a shootout column of San Dieguito Academy 1, San Pasqual 0; the 1-0 is read as the one goal the San Diego officials’ procedure credits the shootout winner (no source says so in words)',
+        url: 'https://www.maxpreps.com/ca/field-hockey/game/san-dieguito-academy-encinitas-vs-san-pasqual-escondido/9-14-2026/?c=ae312fa8-792b-4f65-8990-1736a0c49ad6',
+      },
+    },
     {
       dateKey: '2026-10-29',
       home: 'cathedral-catholic',
