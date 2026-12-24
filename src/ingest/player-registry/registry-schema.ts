@@ -107,13 +107,13 @@ export const ObservationSchema = z
     /**
      * With `rejected`, on a grade: the page shows that the roster's own grade is last season's (the overlay's
      * `rosterBehind`), so this grade is the player's real one. The team's roster says which of the two it shows
-     * (src/ingest/player-registry/team-rosters-build.ts).
+     * (src/ingest/player-registry/team-rosters/build-team-rosters.ts).
      */
     behind: z.literal(true).optional(),
     /**
      * With `rejected`: a person marked this statement as the right one where the roster's list is not (the overlay's
      * `preferred`), and the list still shows the value it was marked against. The team's roster shows it in place of
-     * the list's own (src/ingest/player-registry/team-rosters-build.ts); it decides nothing in the registry.
+     * the list's own (src/ingest/player-registry/team-rosters/build-team-rosters.ts); it decides nothing in the registry.
      */
     preferred: z.literal(true).optional(),
   })

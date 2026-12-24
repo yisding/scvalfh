@@ -4,7 +4,7 @@
  * Power League on TM2Sign), basketball's (The Passport's boys events) and field hockey's (the California clubs' own
  * pages). Each passes the contract, is for this season, maps its clubs to records clubs.json has, and backs every tie
  * in clubs.json that cites it. The rule that compares a file with the high school rosters is tested on made-up
- * rosters in tests/ingest/club-rosters/club-rosters.test.ts.
+ * rosters in tests/ingest/club-rosters/compare-club-rosters.test.ts.
  * Reads the files from disk, whatever sport the run is for.
  *
  * What is asked of each copy is tests/support/club-rosters-expectations.ts `copyFailures`, one `it` per group here: volleyball's copy
@@ -24,16 +24,14 @@ import { describe, expect, it } from 'vitest';
 import {
   ClubRostersFileSchema,
   LEAGUE_ROSTER_KIND,
-  birthYearsAdmit,
-  birthYearsFromTeamName,
   clubKey,
-  compareClubRosters,
-  isAnotherFormOf,
   rosterName,
   rosterSource,
-  teamTier,
-  type SchoolRow,
 } from '../../src/ingest/club-rosters/club-rosters';
+import { birthYearsAdmit, birthYearsFromTeamName } from '../../src/ingest/club-rosters/roster-class-years';
+import { compareClubRosters } from '../../src/ingest/club-rosters/compare-club-rosters';
+import { teamTier, type SchoolRow } from '../../src/ingest/club-rosters/compare-row';
+import { isAnotherFormOf } from '../../src/ingest/player-registry/name-forms';
 import { nameKey } from '../../src/domain/names/name-compare';
 import { copyChecksFor, copyFailures, shownNameIn, type CopyCheck, type CopySport } from '../support/club-rosters-expectations';
 import { clubsViewOf, publishedRosters } from '../support/helpers';

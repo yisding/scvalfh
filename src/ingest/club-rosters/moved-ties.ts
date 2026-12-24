@@ -1,54 +1,29 @@
 /**
- * Whether the kept copy of a sport's club rosters (data/<sport>/club-rosters.json) backs each tie in clubs.json that cites
- * one of its rosters, and the weekly roster check's reports built on that (.github/workflows/update-club-rosters-volleyball.yml;
- * `pnpm moved-club-ties:volleyball`, scripts/refresh/moved-club-ties.ts).
+ * Whether the kept copy of a sport's club rosters (data/<sport>/club-rosters.json) backs each tie of clubs.json that cites one
+ * of its rosters, and the weekly check's reports built on that (scripts/refresh/moved-club-ties.ts). ONE rule, `checkCitations`,
+ * is asked by the file test (tests/data/club-rosters-file.test.ts), which requires each problem to be stored in the copy
+ * (`staleCitations`), and by `--write`, which stores exactly what it finds. A citation with two problems has both.
  *
- * ONE rule, `checkCitations`: tests/data/club-rosters-file.test.ts asks it of every citation and requires each problem it finds
- * to be stored in the copy (`staleCitations`: player, address and kind); `--write` stores exactly what it finds. Nothing
- * else decides whether the copy backs a citation, so the writer and the test cannot disagree. The problems
- * (`StaleCitationKind`), in the order a person reads them:
+ * Checked: a tie of ANY status, and a source of any kind, whose address is a team of the copy; and a TM2Sign roster address the
+ * copy does not have, unless its `sourceDate` is a club season ("2025-26") the copy does not keep. Only a current tie's problem
+ * is one a person must act on. What does not depend on the copy (the quote names the player, `rosterName` is another form of
+ * the name) is the file test's own.
  *
- *   roster-gone   the cited roster is not in the copy at all (then nothing else is asked);
- *   not-listed    the roster has no row of her name as the tie gives it (`rosterName`, else her name; by `nameKey`) and
- *                 none that is another form of it: she changed teams. `rosterPlayers` is 0 when it lists nobody;
- *   name-differs  no row of that exact name, but a row that is another form of her name (`isAnotherFormOf`: a nickname,
- *                 a spelling, a middle name): the roster spells her name otherwise now, so the tie's `rosterName` wants
- *                 setting, or the row is another player. Never silently taken for her: a teammate with her surname and a
- *                 nickname-form first name is not her;
- *   club-differs  the roster's team is another club's now (or a club the copy does not map);
- *   team-differs  the team's name or age group is not the one the tie's quote gives (a TM2Sign quote begins "Team (16s) | ").
- * A citation with two problems (not listed AND another club's) has both, and the copy stores both: a stored `not-listed`
- * never excuses a wrong club. What does not depend on the copy (the quote names the player, a TM2Sign source states no
- * class year, `rosterName` is another form of her name) is the file test's own, asked of every citation always.
- *
- * Which citations: a tie of ANY status (current, past, unknown) and a source of any kind whose address is a team of the
- * copy (found by address, and a TM2Sign roster also by the team's row id in it, src/domain/clubs/tm2-roster-address.ts `rosterTeamId`);
- * and a source of any kind (`league-roster`, `other`, `club-site`) with a TM2Sign roster address the copy does not have,
- * unless its `sourceDate` is a club
- * season ("2025-26") the copy does not keep (`leagues[].clubSeason`): a 2023-24 roster behind a past tie names a season the
- * copy never held. A `sourceDate` of any other form is checked, not skipped (the clubs schema leaves it free text). Only a
- * current tie's problem is a row of the report that a person must act on (`findMovedTies` gives `status`); a past tie's is
- * stored and printed apart, and opens nothing.
- *
- * Carried-forward rosters (owner decision, 2026-12-12; scripts/lib/club-rosters-carry.mjs): a team the source emptied or
- * dropped keeps its last-read players, so a tie citing it is backed and no finding; `findCarriedTies` names the current
- * ones apart, with since when the source stopped listing the team.
- *
- * Pure: it reads nothing and writes nothing. It writes no tie: a person moves the tie (README, "Club rosters in the
- * other sports"). Never imported by the site's build. (The
- * file it reads is rendered by one page only: volleyball's club team pages list a team's roster from it, DESIGN §43.)
+ * A team the source emptied or dropped keeps its last-read players (scripts/lib/club-rosters-carry.mjs), so a tie citing it is
+ * backed; `findCarriedTies` names the current ones apart. Pure, and it writes no tie: a person moves it (README, "Club rosters
+ * in the other sports"). Never imported by the site's build.
  */
 
 import {
   ClubRostersFileSchema,
   LEAGUE_ROSTER_KIND,
   clubKey,
-  isAnotherFormOf,
   rosterName,
   type ClubRosterTeam,
   type ClubRostersFile,
   type StaleCitationKind,
 } from './club-rosters';
+import { isAnotherFormOf } from '../player-registry/name-forms';
 import { normalizeKeys } from '../../core/stable-json';
 import { nameKey } from '../../domain/names/name-compare';
 import { rosterTeamId } from '../../domain/clubs/tm2-roster-address';

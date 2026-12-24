@@ -1,39 +1,24 @@
 /**
- * The Zod contract for data/soccer/prior-commits.json and data/basketball/prior-commits.json: which of
- * LAST season's (2025-26) varsity sophomores and juniors a public page says have committed to, signed with
- * or joined a college team, in their own sport or any other, and those colleges.
+ * The Zod contract for data/soccer/prior-commits.json and data/basketball/prior-commits.json: which of LAST season's varsity
+ * sophomores and juniors a public page says have committed to, signed with or joined a college team, and those colleges. A
+ * research record, written by hand under the rules of data/commitments.json (README "College commitments"); the pages read that
+ * file, not these.
  *
- * The files are the 2026-11-18 research record. The commitments of their players who are on a 2026-27 roster were
- * copied into data/soccer/commits.json on 2026-11-21 as ordinary commitments (merged into data/commitments.json on
- * 2026-11-26), and the pages read that file, not these. They are research, written by hand like data/commitments.json, under its rules (README "College
- * commitments"), with two differences:
- *
- *   - The players are last season's, not this season's roster rows. A commitment names its player by
- *     the player registry's id (data/players.json, `playerId`), which outlasts MaxPreps' per-season
- *     athlete ids and is the one key that follows a player from last season's rows into this season's.
- *     `grade` is the player's 2025-26 grade (10 or 11), so the class is 2028 or 2027.
- *   - (Until 2026-11-21 only these files took a two-year college's level; COLLEGE_DIVISIONS has njcaa and cccaa now.)
- *   - A player the registry has never seen (on a team whose 2025-26 stat sheet MaxPreps does not have,
- *     and on no roster since) is named by `careerId` and the season's MaxPreps roster page instead.
+ * A commitment names its player by the player registry's id (`playerId`), the one key that follows a player from last season's
+ * rows into this season's; one the registry has never seen is named by `careerId` and the season's MaxPreps roster page.
+ * `grade` is the player's grade last season.
  *
  * Invariants (the file-level ones are checkPriorCommitsFile, the join is joinPriorCommits):
  *   1. college slugs are unique, and a college has at most one program per sport
  *   2. every commitment names a college in colleges[] with a program in its sport
  *   3. a player (playerId) has at most one commitment
  *   4. every college and every program has a commitment, and no `asOf` is after `capturedAt`
- *   5-8. as data/commitments.json's (https only, social media only as an official account's post, a source
- *      for every record, quotes of 1-300 characters, `asOf` a day, month or year): the shared pieces
- *      of src/domain/players/commits-schema.ts
- *   9. the join (joinPriorCommits), against the registry: a player named by `careerId` and `seasonRoster`
- *      (no `playerId`) is one the registry does not know, on its team's MaxPreps roster page of the season; any
- *      other exists in the registry (by id or a former id),
- *      has a varsity stint in the file's sport at `teamSlug` in the file's season or the next, is
- *      known under `fullName`, carries `careerId` when one is given, and agrees with `grade` (the
- *      season's stint grade, the next season's grade minus one, the registry's class year and every
- *      class year a source states)
+ *   5-8. as data/commitments.json's: the shared pieces of src/domain/players/commits-schema.ts
+ *   9. a player named by `careerId` alone is one the registry does not know; any other exists in it, has a varsity stint in the
+ *      file's sport at `teamSlug` in the file's season or the next, is known under `fullName`, carries `careerId` when one is
+ *      given, and agrees with `grade` (its stints' grades, its class year and every class year a source states)
  *
- * Kept apart from src/ingest/player-registry/registry-file.ts (the one module that reads the registry): the join takes
- * the registry as an argument.
+ * The join takes the registry as an argument: only src/ingest/player-registry/registry-file.ts reads it.
  */
 
 import { z } from 'zod';

@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { AccountSchema, AccountsFileSchema, accountKeys, maxPrepsCareerId, primaryFirst, primaryIssues, type Account, type AccountsFile } from '../../../src/domain/players/accounts-schema';
 import type { PlayersFile } from '../../../src/ingest/player-registry/registry-schema';
 import { profileLinks } from '../../../src/site/shared/players/profile-links';
-import { rekeyAccounts, settlePrimaries } from '../../../scripts/refresh/build-players';
+import { rekeyAccounts, settlePrimaries } from '../../../src/ingest/player-registry/rekey-accounts';
 import { accountsOfPerson, isCareerPage } from '../../../src/store/players/player-index';
 import { oneEachSite } from '../../../src/domain/players/player-index-schema';
 import { careerOfAnotherSport } from '../../../src/ingest/player-registry/player-index-build';

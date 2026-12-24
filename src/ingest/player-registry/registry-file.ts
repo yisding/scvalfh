@@ -40,15 +40,15 @@ import {
   pastSeasonSightings,
   seasonYearOf,
 } from './registry-sources';
+import { buildTeamRosters } from './team-rosters/build-team-rosters';
 import {
   RosterCaptureInput,
   RosterOverlayInput,
   SchoolFreshmanListsInput,
   SchoolJvListsInput,
-  buildTeamRosters,
   type TeamRostersBuildOptions,
   type TeamRostersInput,
-} from './team-rosters-build';
+} from './team-rosters/inputs';
 import type { TeamRostersFile } from '../../domain/players/team-rosters-schema';
 import { SPORT_IDS, type SportId, SPORT_LISTS_PLAYERS } from '../../catalog/sports/current';
 
@@ -115,7 +115,7 @@ const LIVE_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster',
  * topped up from those, never rebuilt from them.
  */
 export function readBuildInput(root: string, builtBy: string, overrides: FileOverrides = {}, onto?: PlayersFile): BuildInput & { skipped: string[] } {
-  // `onto`: the registry to build on in place of the file's (scripts/refresh/build-players.ts, settling the overlay's join).
+  // `onto`: the registry to build on in place of the file's (buildSettledRegistry, settling the overlay's join).
   const previous = onto ?? readPlayersFile(root);
   const identity = readPlayerIdentity(root);
   // The hand-kept overlay's records follow their people (src/ingest/player-registry/overlay-join.ts): who they are is the registry's word.
@@ -192,7 +192,7 @@ export function overlayJoins(root: string, registry: PlayersFile | null, overrid
 }
 
 /**
- * What one sport's rosters are built from (src/ingest/player-registry/team-rosters-build.ts): the registry just built, and the
+ * What one sport's rosters are built from (src/ingest/player-registry/team-rosters/build-team-rosters.ts): the registry just built, and the
  * lists as each source gives them. null for a sport with no roster file.
  */
 export function readTeamRostersInput(root: string, sport: SportId, registry: PlayersFile | null, builtBy: string, overrides: FileOverrides = {}): TeamRostersInput | null {
@@ -307,7 +307,7 @@ export function readClubPeopleFile(root: string, overrides: FileOverrides = {}):
 
 /**
  * The joins data/volleyball/club-people.json says (`alsoOn`): only its kept records', never those set aside in
- * `toMove`, whose joins scripts/refresh/build-players.ts settleClubPersonRecords keeps on the kept record.
+ * `toMove`, whose joins rekey-club-people.ts settleClubPersonRecords keeps on the kept record.
  */
 export function clubPersonJoins(players: readonly ClubPlayerRecord[]): ClubPeopleInput['joins'] {
   return players.flatMap((p) => (p.alsoOn?.length ? [{ playerId: p.playerId, rows: p.alsoOn }] : []));

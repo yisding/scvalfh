@@ -14,9 +14,9 @@ import { joinOverlay, overlayPeople, type OverlayJoinRow } from '../../../src/in
 import { buildSettledRegistry, overlayJoins, readTeamRostersInput } from '../../../src/ingest/player-registry/registry-file';
 import type { PlayersFile } from '../../../src/ingest/player-registry/registry-schema';
 import type { RosterEnrichment, Rosters } from '../../../src/domain/players/rosters-schema';
-import { buildTeamRosters } from '../../../src/ingest/player-registry/team-rosters-build';
+import { buildTeamRosters } from '../../../src/ingest/player-registry/team-rosters/build-team-rosters';
 import type { TeamRostersFile } from '../../../src/domain/players/team-rosters-schema';
-import { stampCuratedFiles } from '../../../scripts/refresh/build-players';
+import { stampCuratedFiles } from '../../../src/ingest/player-registry/registry-stamp';
 import { REPO } from '../../support/helpers';
 
 const SCOPE = { sport: 'field-hockey', season: '26-27', team: 'mitty' };

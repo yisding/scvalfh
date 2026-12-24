@@ -17,7 +17,7 @@ import { TeamRostersFileSchema } from '../../../src/domain/players/team-rosters-
 import { type PlayersFile } from '../../../src/ingest/player-registry/registry-schema';
 import { overlayPeople } from '../../../src/ingest/player-registry/overlay-join';
 import { SPORT_IDS, type SportId } from '../../../src/catalog/sports/current';
-import { stampCuratedFiles } from '../../../scripts/refresh/build-players';
+import { stampCuratedFiles } from '../../../src/ingest/player-registry/registry-stamp';
 
 const committed = readPlayersFile(ROOT);
 if (committed === null) throw new Error('data/players.json is missing: run pnpm build-players');

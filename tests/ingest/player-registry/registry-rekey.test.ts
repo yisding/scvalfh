@@ -5,7 +5,11 @@
 import { describe, expect, it } from 'vitest';
 
 import type { PlayersFile } from '../../../src/ingest/player-registry/registry-schema';
-import { mergeClubPersonRecords, rekeyPeople, rekeyRecords, settleClubPersonRecords } from '../../../scripts/refresh/build-players';
+import {
+  mergeClubPersonRecords,
+  settleClubPersonRecords,
+} from '../../../src/ingest/player-registry/rekey-club-people';
+import { rekeyPeople, rekeyRecords } from '../../../src/ingest/player-registry/registry-rekey';
 
 describe('what is filed by person', () => {
   it('a record that only names a person follows her id and official name, and one that names nobody is refused', () => {

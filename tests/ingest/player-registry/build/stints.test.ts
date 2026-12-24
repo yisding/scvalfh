@@ -5,16 +5,9 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { positionCodes } from '../../../../src/ingest/player-registry/build/stints';
 import { build, row, stat } from '../../../support/registry-rows';
 
 describe('what a stint shows', () => {
-  it('positionCodes reads words and codes as the same thing', () => {
-    expect([...positionCodes(['Midfield/Defense'])].sort()).toEqual(['D', 'M']);
-    expect([...positionCodes(['F', 'M'])].sort()).toEqual(['F', 'M']);
-    expect([...positionCodes(['Goalkeeper'])]).toEqual(['G']);
-  });
-
   it('fields come from the first source to state them, and every other statement is a conflict', () => {
     const file = build([
       {
@@ -64,7 +57,6 @@ describe('what a stint shows', () => {
       { ...row({ name: 'Una Hale', careerIds: ['c1'] }), observations: [{ src: 'maxpreps-roster', name: 'Una Hale', grade: 10 }, { src: 'enrichment', kind: 'news', url: 'https://n.test', grade: 10, rejected: true }] },
     ]);
     expect(file.players[0].stints[0].conflicts).toEqual([]);
-    expect([...positionCodes(['Center Mid', 'CAM', 'Point Guard', 'Right Wing', 'Left Back', 'MF', 'LW'])].sort()).toEqual(['D', 'F', 'G', 'M']);
   });
 
   it('a stat sheet line follows the player to her only squad', () => {

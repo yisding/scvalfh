@@ -1,36 +1,20 @@
 /**
  * The Zod contract for data/volleyball/club-people.json: what is known of a club person (src/ingest/player-registry/club-people.ts,
- * a player of a club's league roster on no school's list of this site) beyond her roster rows, filed under her
- * registry id as a school player's club ties and commitment are (owner decision, 2026-12-14: "For club players in
- * volleyball without a high school link see if you can find evidence of a high school link through recruiting
- * pages ... If you find links to schools outside of our covered high schools display them also").
+ * a player of a club's league roster on no school's list of this site) beyond her roster rows, filed under her registry id.
  *
- * Per person:
- *   school      the high school her own pages say she attends, as they name it, with its city and state where a page
- *               gives them, and `team`, the registry school (src/catalog/teams/teams.ts, the volleyball build's) when it is one this
- *               site covers. A covered school's player who is on its varsity roster or JV list is no club person: her
- *               club tie is filed in data/volleyball/clubs.json instead, and her row shows the club. So a `team` here is
- *               a school she attends whose lists this season do not name her (a freshman team, a school she has just
- *               joined), or one she has just graduated from (a senior of last season whose roster this site does not
- *               keep). null when her pages name no high school (a middle school is none).
+ *   school      the high school her own pages say she attends, as they name it, and `team` when this site covers it: a school
+ *               whose lists this season do not name her, or one she has just graduated from. (A covered school's player who is
+ *               on its lists is no club person.) null when her pages name no high school.
  *   commitment  the college her own page says she has committed to, in its words, and the page; null for none.
  *   alsoOn      league-roster rows of another club that are hers too: a page of hers names both clubs.
- *   sources     the pages the school (and the commitment) rest on, each with what it states, as a club tie's sources
- *               are kept (src/domain/clubs/clubs-schema.ts). Never rendered. Her recruiting pages, her club's own pages or
- *               another public page that names her school (`club-site`, `other`), or her career page on her
- *               school's MaxPreps roster (`maxpreps`): a senior who has graduated is on no list of this season, and the
- *               roster she was on says her school and her class (owner decision, 2026-12-14: Lowell's Isabel Qiu, a
- *               2026 senior on SF Tremors' 2025-26 17s). A MaxPreps page's class is a class year of hers as her
- *               recruiting pages' are (src/ingest/player-registry/registry-file.ts `readClubPeople`); it is no account of hers unless
- *               it is claimed (data/player-accounts.json).
- *   confidence  high: a page that names her club or her club team names the school; medium: the school rests on a
- *               page of her name and her roster's class that names no club, in the club's area (README, "Club players'
- *               high schools").
+ *   sources     the pages the school and the commitment rest on, each with what it states, as a club tie's are kept
+ *               (src/domain/clubs/clubs-schema.ts). Never rendered. A graduate's may be her career page on her school's MaxPreps
+ *               roster, which is no account of hers unless it is claimed (data/player-accounts.json).
+ *   confidence  high: a page that names her club or team names the school; medium: a page of her name and her roster's class
+ *               that names no club, in the club's area (README, "Club players' high schools").
  *
- * Research, written by hand (or by a script run by hand and then checked) and never by a data job. `pnpm
- * build-players` keeps it keyed as it keeps every file filed by person: an id the registry retires becomes the one
- * that stayed, and `name` the person's official name. That every id is a club person's, and `team` a school of the
- * volleyball build, is tests/ingest/player-registry/club-people.test.ts's to check: the registry is never bundled.
+ * Research, written by hand and never by a data job. `pnpm build-players` keeps it keyed: an id the registry retires becomes the
+ * one that stayed, and `name` the person's official name.
  */
 
 import { z } from 'zod';

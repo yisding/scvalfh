@@ -32,7 +32,7 @@ import {
   teamRostersFile,
   withClubPeople,
 } from '../../../src/ingest/player-registry/registry-file';
-import { buildTeamRosters } from '../../../src/ingest/player-registry/team-rosters-build';
+import { buildTeamRosters } from '../../../src/ingest/player-registry/team-rosters/build-team-rosters';
 import { TeamRostersFileSchema, formatTeamRosters } from '../../../src/domain/players/team-rosters-schema';
 import {
   buildPlayerIndex,

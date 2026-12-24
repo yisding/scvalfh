@@ -1,10 +1,10 @@
 /**
- * The league-roster rule that compares a sport's kept club rosters (data/<sport>/club-rosters.json) with the high
- * school rosters (src/ingest/club-rosters/club-rosters.ts), on made-up rosters: what counts as a match, a name two clubs or two
- * schools carry, a team compared on its birth years or its age group's classes, a file holding two club seasons,
- * and each sport's own idea of a club near enough; and the fetchers' parsers. The soccer and volleyball files on
- * disk are read only for the shape of a file and of a club record. The committed files themselves are checked in
- * tests/data/club-rosters-file.test.ts.
+ * The league-roster rule that compares a sport's kept club rosters (data/<sport>/club-rosters.json) with the high school
+ * rosters (src/ingest/club-rosters/compare-club-rosters.ts), on made-up rosters: what counts as a match, a name two clubs
+ * or two schools carry, a team compared on its birth years or its age group's classes, a file holding two club seasons,
+ * and each sport's own idea of a club near enough; and what the file's contract (club-rosters.ts) refuses. The soccer and
+ * volleyball files on disk are read only for the shape of a file and of a club record; tests/data/club-rosters-file.test.ts
+ * checks the committed files themselves.
  */
 
 import { readFileSync } from 'node:fs';
@@ -14,21 +14,20 @@ import { describe, expect, it } from 'vitest';
 import {
   ClubRostersFileSchema,
   LEAGUE_ROSTER_KIND,
+  clubKey,
+  rosterName,
+  rosterSource,
+  type ClubRostersFile,
+} from '../../../src/ingest/club-rosters/club-rosters';
+import {
   birthYearClassYears,
   birthYearsAdmit,
   birthYearsFromTeamName,
-  clubKey,
-  compareClubRosters,
-  isAnotherFormOf,
-  rosterName,
-  rosterSource,
-  surnameRespelled,
-  teamTier,
-  type ClubRostersFile,
-  type SchoolRow,
-} from '../../../src/ingest/club-rosters/club-rosters';
+} from '../../../src/ingest/club-rosters/roster-class-years';
+import { compareClubRosters } from '../../../src/ingest/club-rosters/compare-club-rosters';
+import { teamTier, type SchoolRow } from '../../../src/ingest/club-rosters/compare-row';
+import { surnameRespelled } from '../../../src/ingest/player-registry/name-forms';
 import type { ClubsView } from '../../../src/domain/clubs/clubs-schema';
-import { circuitClassYears, isPlaceholder, parseTeamList, parseTeamPage, splitName } from '../../../scripts/by-hand/fetch-club-rosters-circuitstats.mjs';
 import { ageGroupClassYears, comparedClassYears } from '../../../scripts/refresh/fetch-club-rosters-ncva.mjs';
 import { clubsViewOf } from '../../support/helpers';
 
@@ -37,76 +36,6 @@ const file = ClubRostersFileSchema.parse(json('data/soccer/club-rosters.json'));
 
 /** data/soccer/clubs.json as the soccer pages read it. Built off disk because this run may be any sport's. */
 const clubs = clubsViewOf('soccer');
-
-describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026-11-28)', () => {
-  it('takes a nickname, a short form, a slip of the pen or a middle name, with the same last name', () => {
-    expect(isAnotherFormOf('Gigi Richert', 'Giuliana Richert')).toBe(true); // nickname table
-    expect(isAnotherFormOf('Ben Camhi', 'Benjamin Camhi')).toBe(true); // short form
-    expect(isAnotherFormOf('Viviana Pena', 'Vivianna Pena')).toBe(true); // a letter doubled
-    expect(isAnotherFormOf('Garren Hardy', 'Gerren Hardy')).toBe(true); // a vowel
-    expect(isAnotherFormOf('Ranvijay Abhimanyu Sinha', 'Ranvijay Sinha')).toBe(true); // middle name
-    expect(isAnotherFormOf('Nick Gklaros-Stavropoulos', 'Nicky Gklaros-Stavropoulos')).toBe(true);
-    expect(isAnotherFormOf('Nick Gklaros-Stavropoulos', 'Nicky Gklaros Stavropoulos')).toBe(true); // a space for the hyphen
-    expect(isAnotherFormOf('Bella Jansen-Olliges', 'Isabella Jansen-Olliges')).toBe(true);
-    expect(isAnotherFormOf('Aaron (Yaozeng) Huang', 'Yaozeng Huang')).toBe(true); // a second given name in parentheses
-    expect(isAnotherFormOf('Mikkel Palateo', 'Mikkel Palattao')).toBe(true); // a surname respelled, the first name the same
-    expect(isAnotherFormOf('Yaozeng Huang', 'Aaron (Yaozeng) Huang')).toBe(true);
-    expect(isAnotherFormOf('Aaron "Yaozeng" Huang', 'Yaozeng Huang')).toBe(true); // the site's own quotes (src/domain/names/name-parts.ts)
-    expect(isAnotherFormOf('Rudy Lopez Jr.', 'Rudy Lopez')).toBe(true); // a generational suffix is not the surname
-    expect(isAnotherFormOf('Marquez Gray Jr', 'Marquez Gray')).toBe(true);
-    expect(isAnotherFormOf('John Smith III', 'John Smith')).toBe(true);
-    expect(isAnotherFormOf('Mikkel Palateo Jr.', 'Mikkel Palattao')).toBe(true); // a surname respelled, the suffix aside
-    expect(isAnotherFormOf('Stella Broshear', 'Regina Stella Broshear')).toBe(true); // the middle name she goes by (2026-12-13)
-    expect(isAnotherFormOf('Regina Stella Broshear', 'Stella Broshear')).toBe(true);
-    expect(isAnotherFormOf('Marlenne Monge', 'Marlenne Monge Caceres')).toBe(true); // a second surname left out (2026-12-13)
-    expect(isAnotherFormOf('Brie Eisenberg', 'Gabrielle Eisenberg')).toBe(true); // nickname table
-    expect(isAnotherFormOf('Julia Koksheneva', 'Iuliia Koksheneva')).toBe(true); // one name, two alphabets' spellings
-    // The owner's word, 2026-12-13: three forms the table learned.
-    expect(isAnotherFormOf('Eve Dixon', 'Genevieve Dixon')).toBe(true);
-    expect(isAnotherFormOf('Bella Herrera', 'Issabella Herrera')).toBe(true);
-    expect(isAnotherFormOf('Devin Caditan', 'Devynn Caditan')).toBe(true);
-  });
-
-  it('refuses another last name, and first names that are only alike', () => {
-    // A hyphenated surname is one word: no second surname left out, no middle name gone by.
-    expect(isAnotherFormOf('Sam Smith-Jones', 'Sam Smith')).toBe(false);
-    // ... save a pair judged one player by name (ONE_PLAYER_NAMES, 2026-12-14), either way round.
-    expect(isAnotherFormOf('Della Daniels', 'Della Daniels-Rienecker')).toBe(true);
-    expect(isAnotherFormOf('Kamille Young', 'Millie Young')).toBe(true);
-    expect(isAnotherFormOf('Genevieve Casamento', 'Vivi Casamento')).toBe(true);
-    expect(isAnotherFormOf('Luella Larochelle-Tran', 'Luella LaRochelle')).toBe(true); // the owner's word, 2026-12-14
-    expect(isAnotherFormOf('Catarina Brione', 'Catarina Brione de Oliveira')).toBe(true);
-    expect(isAnotherFormOf('Luella Larochelle-Smith', 'Luella LaRochelle')).toBe(false); // the pair, not the shape
-    expect(isAnotherFormOf('Gabi Basterra', 'Gabriela Basterra Ronda')).toBe(true); // 2026-12-22
-    expect(isAnotherFormOf('Gabi Herrera', 'Gabriela Herrera Ronda')).toBe(false);
-    expect(isAnotherFormOf('Della Daniels', 'Della Smith-Rienecker')).toBe(false);
-    expect(isAnotherFormOf('Catie Hubbard', 'Catherine Hubbard')).toBe(true); // a short form (src/domain/names/nicknames.ts)
-    expect(isAnotherFormOf('Rosa Ana-Lopez', 'Ana Lopez')).toBe(false);
-    expect(isAnotherFormOf('Gigi Richert', 'Giuliana Rickert')).toBe(false);
-    expect(isAnotherFormOf('Gigi Richert', 'Gina Richert')).toBe(false);
-    expect(isAnotherFormOf('Olivia Chen', 'Alicia Chen')).toBe(false);
-    expect(isAnotherFormOf('Rylan Wong', 'Dylan Wong')).toBe(false);
-    expect(isAnotherFormOf('Hayden Smith', 'Jaylen Smith')).toBe(false);
-    expect(isAnotherFormOf('Nick Gklaros-Stavropoulos', 'Nicky Papas-Stavropoulos')).toBe(false); // a hyphenated surname is whole
-    expect(isAnotherFormOf('Nick Gklaros-Stavropoulos', 'Nicky Stavropoulos')).toBe(false);
-    expect(isAnotherFormOf('Al Smith', 'Alexandra Smith')).toBe(false); // a short form of two letters is not one
-    expect(isAnotherFormOf('Gigi Richert', 'Giuliana Rickert')).toBe(false); // a respelled surname needs the same first name
-    expect(isAnotherFormOf('Mikkel Palateo', 'Mikkel Palmer')).toBe(false); // three letters apart is another surname
-    expect(isAnotherFormOf('Ana Li', 'Ana Lu')).toBe(false); // a short surname is never respelled
-    expect(isAnotherFormOf('Sam O-Martin', 'Sam Marton')).toBe(false); // a compound surname is compared whole
-    expect(isAnotherFormOf('Sam Marton', 'Sam O-Martin')).toBe(false);
-    expect(isAnotherFormOf('Aaron (Yaozeng) Huang', 'Kevin Huang')).toBe(false); // neither given name
-    expect(isAnotherFormOf('Stella Broshear', 'Regina Estella Broshear')).toBe(false); // a middle name gone by is the same word
-    expect(isAnotherFormOf('Stella Broshear', 'Regina Stella Marie Broshear')).toBe(false); // and the one word between
-    expect(isAnotherFormOf('Marlenne Monge', 'Marlene Monge Caceres')).toBe(false); // a second surname needs the same first name
-    expect(isAnotherFormOf('Rudy Lopez Jr.', 'Randy Lopez')).toBe(false); // the suffix aside, still another first name
-    expect(isAnotherFormOf('John Smith Jr.', 'John Smith Sr.')).toBe(false); // two generations are two people
-    expect(isAnotherFormOf('John Smith II', 'John Smith III')).toBe(false);
-    expect(isAnotherFormOf('Ann Jr', 'Ann Smith')).toBe(false); // a lone last word is the surname, whatever it reads
-    expect(isAnotherFormOf('Aaron Huang (Yaozeng)', 'Yaozeng Huang')).toBe(false); // only straight after the first name
-    expect(isAnotherFormOf('Aaron (GK) Huang', 'Gk Huang')).toBe(false); // a note is not a name
-  });
-});
 
 describe('compareClubRosters (the league-roster rule)', () => {
   const team = (clubId: number, teamId: number, players: Array<[string, string, number | null]>): ClubRostersFile['teams'][number] => ({
@@ -622,12 +551,6 @@ describe('the league-roster rule, as the other sports use it', () => {
     clubSlugs: { 'circuitstats-near-club': 'near' },
   });
 
-  it('reads a grade-based circuit age group as its class and the one below it (2026 17U: 2027 and 2028)', () => {
-    expect(circuitClassYears(17, 2026)).toEqual([2027, 2028]);
-    expect(circuitClassYears(16, 2026)).toEqual([2028, 2029]);
-    expect(circuitClassYears(15, 2026)).toEqual([2029, 2030]);
-  });
-
   it('compares a Circuit Stats row on its age group\'s classes, keyed by the team\'s slug, and refuses one without them', () => {
     const file = circuitFile([circuit('near-club', [2028, 2029], [['Ann', 'Lee'], ['Bea', 'Ray']])]);
     expect(ClubRostersFileSchema.safeParse(file).success).toBe(true);
@@ -637,25 +560,6 @@ describe('the league-roster rule, as the other sports use it', () => {
     const t = file.teams[0];
     expect(ClubRostersFileSchema.safeParse(circuitFile([{ ...t, classYears: undefined }])).success).toBe(false);
     expect(ClubRostersFileSchema.safeParse(circuitFile([{ ...t, players: [{ ...t.players[0], gradYear: 2028 }] }])).success).toBe(false);
-  });
-
-  it('reads Circuit Stats\' team lists and team pages', () => {
-    const list =
-      '<a class="t-card" href="/eybl/u15/team/oakland-soldiers"><div class="t-rank">#8 &nbsp;14W–5L</div><div class="t-name">Oakland Soldiers</div><div class="t-meta">8 players</div></a>' +
-      '<a class="t-card" href="/eybl/u15/team/st-marys"><div class="t-rank">#9</div><div class="t-name">St. Mary&#8217;s</div><div class="t-meta">1 players</div></a>';
-    expect(parseTeamList(list)).toEqual([
-      { path: '/eybl/u15/team/oakland-soldiers', slug: 'oakland-soldiers', name: 'Oakland Soldiers' },
-      { path: '/eybl/u15/team/st-marys', slug: 'st-marys', name: 'St. Mary’s' },
-    ]);
-    expect(() => parseTeamList('<html><body>Something went wrong</body></html>')).toThrow();
-    expect(() => parseTeamPage('<html><body>Something went wrong</body></html>')).toThrow();
-    expect(parseTeamPage('<table class="box-table"><tbody><tr><td>Team Avg</td></tr></tbody></table>')).toEqual([]);
-    const page =
-      '<table class="box-table"><tbody><tr><td class="sc"><a class="player-link" href="/player/judah-van-ewijk-eybl-u15">Judah Van Ewijk</a></td><td>13</td></tr>' +
-      '<tr><td class="sc"><a class="player-link" href="/player/place-place-eybl-u16">place place</a></td></tr><tr><td>Team Avg</td></tr></tbody>';
-    expect(parseTeamPage(page)).toEqual(['Judah Van Ewijk', 'place place']);
-    expect(parseTeamPage(page).filter((n) => !isPlaceholder(n))).toEqual(['Judah Van Ewijk']);
-    expect(splitName('Judah Van Ewijk')).toEqual({ firstName: 'Judah', lastName: 'Van Ewijk' });
   });
 
   it('refuses a TM2Sign roster without its age group\'s classes, or with a class year on a row', () => {

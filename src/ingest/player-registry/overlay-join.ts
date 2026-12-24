@@ -20,8 +20,8 @@
  * a row it holds to be another person's is never a record's by rule 2.
  *
  * Used by src/ingest/player-registry/registry-sources.ts (with the previous registry: what the overlay's statements are read
- * onto), src/ingest/player-registry/team-rosters-build.ts (with the registry just built: what is reported as drift) and
- * scripts/refresh/build-players.ts (which rewrites a record's row keys to the row it followed its person to).
+ * onto), src/ingest/player-registry/team-rosters/build-team-rosters.ts (with the registry just built: what is reported as drift) and
+ * registry-stamp.ts (which rewrites a record's row keys to the row it followed its person to).
  */
 
 import { nameKey } from '../../domain/names/name-compare';

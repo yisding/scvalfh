@@ -3,7 +3,7 @@
  * data/<sport>/team-rosters.json (src/domain/players/team-rosters-schema.ts).
  *
  * That file is this site's own account of who is on a team, built by `pnpm build-players` from the player
- * registry and the lists it was built from (src/ingest/player-registry/team-rosters-build.ts). No page reads a source's own
+ * registry and the lists it was built from (src/ingest/player-registry/team-rosters/build-team-rosters.ts). No page reads a source's own
  * roster file: MaxPreps' roster pages (data/<sport>/rosters.json, jv-rosters.json) and the schools' own lists
  * are what a squad is BUILT from, and each squad says which of them is its list of record. So a row here is a
  * person of the registry (`playerId`, which no roster refresh and no new season changes), and what is filed
@@ -94,7 +94,7 @@ export type TeamRosterStatus = NonNullable<SquadList['status']>;
  *                athletics site, Newport Harbor's team site, 2026-11-26), transcribed as written in
  *                `players`, in the source's order, with whatever of number, grade, position, height and
  *                captaincy it gives. This is the school's own list of the squad
- *                (src/ingest/player-registry/team-rosters-build.ts): the list of record while MaxPreps lists nobody, or where
+ *                (src/ingest/player-registry/team-rosters/build-team-rosters.ts): the list of record while MaxPreps lists nobody, or where
  *                a person says so (`listOfRecord`); otherwise it fills what MaxPreps leaves blank and its
  *                disagreements are kept. The build reads it as a school list, the same shape and rules as a
  *                school's JV list in jv-rosters-school-sites.json (src/ingest/player-registry/school-lists.ts)
@@ -204,7 +204,7 @@ export type SchoolRoster = z.infer<typeof SchoolRosterSchema>;
 
 /**
  * A person's choice of the list that says who is on a team's squad, where the rule
- * (src/ingest/player-registry/team-rosters-build.ts: MaxPreps for varsity where it lists anyone; the fuller list for JV) picks the
+ * (src/ingest/player-registry/team-rosters/build-team-rosters.ts: MaxPreps for varsity where it lists anyone; the fuller list for JV) picks the
  * worse one: MaxPreps still carries last season's team, a coach entered half of it, the school's page is the one
  * kept up. Per level, with the reason and the day it was decided in `basis`. The other list still fills blanks and
  * its disagreements are still shown. A choice of a list that names nobody is not honoured (`pnpm build-players`

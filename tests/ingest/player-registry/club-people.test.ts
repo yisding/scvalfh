@@ -23,7 +23,7 @@ import { buildRegistry } from '../../../src/ingest/player-registry/build/build-r
 import { withoutClubPeople } from '../../../src/ingest/player-registry/build/previous-registry';
 import { buildSettledRegistry, clubPersonJoins, readAccountsFile, readBuildInput, readPlayersFile, withPreviousClubPeople } from '../../../src/ingest/player-registry/registry-file';
 import { PlayersFileSchema, countPlayers, type PlayersFile } from '../../../src/ingest/player-registry/registry-schema';
-import { settleClubPersonRecords } from '../../../scripts/refresh/build-players';
+import { settleClubPersonRecords } from '../../../src/ingest/player-registry/rekey-club-people';
 import { REPO } from '../../support/helpers';
 
 const roster = (id: number) => `https://tm2sign.com/api/public/scheduler-teams/${id}/roster`;

@@ -1,45 +1,28 @@
 #!/usr/bin/env tsx
 /**
- * Compare a sport's kept copy of its club team rosters (data/<sport>/club-rosters.json) with its high school
- * rosters. Girls soccer: the ECNL and ECNL Regional League team rosters, and the Girls Academy
- * rosters kept by hand (`pnpm fetch-club-rosters`); girls volleyball: the NCVA Girls Power League's
- * (`pnpm fetch-club-rosters:volleyball`); boys basketball: The Passport's boys event rosters
- * (`pnpm fetch-club-rosters:basketball`); field hockey: the California clubs' own roster pages
- * (`pnpm fetch-club-rosters:field-hockey`). For soccer, with the high school
- * rosters, varsity and JV, and say which players the league-roster rule matches
- * (src/ingest/club-rosters/club-rosters.ts) and how each stands in data/soccer/clubs.json. A Girls Academy GotSport
- * roster gives no class year: its rows are compared on the team's birth years, listed apart
- * ("birth-years"). A GA team kept from Hudl is compared with the ECNL teams, and the GotSport roster it
- * supersedes is not compared.
+ * Compare a sport's kept copy of its club team rosters (data/<sport>/club-rosters.json) with its high school rosters, varsity
+ * and JV: which players the league-roster rule matches (src/ingest/club-rosters/compare-club-rosters.ts), and how each stands in
+ * data/<sport>/clubs.json. It reads and reports only: clubs.json is research, so a person adds a new match there, its page
+ * re-read (README, "Club rosters").
  *
- *   pnpm compare-club-rosters                  the counts, and every match clubs.json does not cite yet: under the
- *                                              row's own name, then under another form of it (a nickname, a short
- *                                              form, a spelling, a middle name), which a person checks before tying
+ *   pnpm compare-club-rosters                  the counts, and every match clubs.json does not cite yet: under the row's own
+ *                                              name, then under another form of it, which a person checks before tying
  *   pnpm compare-club-rosters --all            every row a roster shares a name with, whatever the outcome
  *   pnpm compare-club-rosters --json <path>    also write every compared row to <path>
  *
- * Run it after `pnpm fetch-rosters` or `pnpm fetch-jv` brings a school's roster (and after
- * `pnpm fetch-club-rosters`, which the leagues' season calls for rarely). It reads and reports only:
- * clubs.json is research, so a new match is added there by hand, its page re-read (README, "Club
- * rosters"). The package scripts set SCVAL_SPORT (`compare-club-rosters` soccer's, `:basketball`, `:volleyball`,
- * `:field-hockey`). Rule 5 (a club near enough) is LOCAL_REGIONS for soccer, basketball and volleyball: the Bay
- * Area (San Francisco, the Peninsula, the South Bay, the East Bay and Marin) and the Central Coast, deliberately wide
- * (owner decision, 2026-11-27); for field hockey, a club in the half of the state (NorCal or SoCal) the
- * school's league is in.
+ * That is girls soccer's; the package scripts `:basketball`, `:volleyball` and `:field-hockey` set SCVAL_SPORT. Run it after a
+ * fetch brings a school's roster. A club is near enough (rule 5) in LOCAL_REGIONS, the Bay Area and the Central Coast,
+ * deliberately wide; in field hockey, in the half of the state the school's league is in. A Girls Academy roster gives no class
+ * year, so its rows are compared on the team's birth years and listed apart ("birth-years"); one kept from Hudl supersedes it.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { validateData } from '../../src/core/schema-primitives';
-import {
-  ClubRostersFileSchema,
-  compareClubRosters,
-  rosterName,
-  type ClubRosterCompareOptions,
-  type CompareRow,
-  type SchoolRow,
-} from '../../src/ingest/club-rosters/club-rosters';
+import { ClubRostersFileSchema, rosterName } from '../../src/ingest/club-rosters/club-rosters';
+import { compareClubRosters, type ClubRosterCompareOptions } from '../../src/ingest/club-rosters/compare-club-rosters';
+import type { CompareRow, SchoolRow } from '../../src/ingest/club-rosters/compare-row';
 import { getClubsFile } from '../../src/store/clubs/clubs';
 import { CLUB_REGION_SITE_REGION, type ClubRegion } from '../../src/domain/clubs/clubs-schema';
 import { nameKey } from '../../src/domain/names/name-compare';
@@ -65,7 +48,7 @@ const SPORT_OPTIONS: Partial<Record<typeof SPORT_ID, ClubRosterCompareOptions>> 
   },
 };
 
-/** The class years a player's own linked recruiting pages state (src/ingest/club-rosters/club-rosters.ts SchoolRow). */
+/** The class years a player's own linked recruiting pages state (src/ingest/club-rosters/compare-row.ts SchoolRow). */
 const statedYears = (profiles: readonly { classOf: number | null }[]): number[] =>
   profiles.flatMap((x) => (x.classOf === null ? [] : [x.classOf]));
 

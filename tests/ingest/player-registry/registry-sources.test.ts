@@ -86,7 +86,7 @@ describe('the sources as sightings', () => {
       expect.arrayContaining(['name:field-hockey:alpha:annaschwab', 'name:field-hockey:alpha:katelynclark']),
     );
     // Once MaxPreps lists the team its rows are sightings too, and the school's list still is: either can be the
-    // team's list of record (src/ingest/player-registry/team-rosters-build.ts), and the other fills its blanks.
+    // team's list of record (src/ingest/player-registry/team-rosters/build-team-rosters.ts), and the other fills its blanks.
     expect(read([rosterRow({})]).map((s) => s.observations[0].src)).toEqual(['maxpreps-roster', 'school-roster', 'school-roster']);
   });
 

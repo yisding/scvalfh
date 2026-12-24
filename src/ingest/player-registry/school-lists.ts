@@ -12,7 +12,7 @@
  *
  * Nothing about a list depends on which squad it is of: it names the players the school says are on it, with
  * whatever of number, grade, position, height and captaincy its page gives. So the registry
- * (src/ingest/player-registry/registry-sources.ts) and the published rosters (src/ingest/player-registry/team-rosters-build.ts) both read a
+ * (src/ingest/player-registry/registry-sources.ts) and the published rosters (src/ingest/player-registry/team-rosters/build-team-rosters.ts) both read a
  * list through here, as a SchoolList, and hold both levels to the same rules. Which list says who is on a squad
  * is the rosters' business (the list of record), not this module's.
  *

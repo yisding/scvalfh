@@ -69,7 +69,7 @@ export const CLUB_REGIONS = [
 export type ClubRegion = (typeof CLUB_REGIONS)[number];
 
 /**
- * Where a club must be based for a league roster's class year to link (src/ingest/club-rosters/club-rosters.ts rule 5), in soccer,
+ * Where a club must be based for a league roster's class year to link (src/ingest/club-rosters/compare-club-rosters.ts rule 5), in soccer,
  * basketball and volleyball: deliberately wide (owner decision, 2026-11-27). Club players travel: the East Bay's clubs (City Beach and Union
  * Volleyball Academy in Fremont, Mustang, Lakeshow, Team Lillard) draw South Bay, Peninsula and San Francisco players,
  * and Marin's (Absolute, Marin FC) San Francisco's and the Peninsula's. Until 2026-11-27 the list was San Francisco,
@@ -367,7 +367,7 @@ export const AffiliationSourceSchema = z.object({
    * "Benjamin"), or a spelling one letter or two apart ("Viviana" and "Vivianna"); or the same first name and a last
    * name respelled ("Palateo" and "Palattao", 2026-12-01); or the middle name she goes by ("Regina Stella Broshear"
    * and "Stella Broshear", 2026-12-13). `isAnotherFormOf`
-   * (src/ingest/club-rosters/club-rosters.ts) is the test. The league-roster rule never makes such a match itself (its rule 1
+   * (src/ingest/player-registry/name-forms.ts) is the test. The league-roster rule never makes such a match itself (its rule 1
    * asks for the same name).
    */
   rosterName: text.optional(),
@@ -446,7 +446,7 @@ export function pageBeneath(url: string, page: string): boolean {
  * A person's decision that one row of a kept league roster is not this player (added 2026-12-06): the roster row
  * named `rosterName` on the roster page `url` (data/<sport>/club-rosters.json) is somebody else, though her name,
  * or another form of it, and her class year match. `pnpm compare-club-rosters` then leaves that row out for her
- * and stops listing the match (src/ingest/club-rosters/club-rosters.ts). Never rendered: `rosterName` is a person who is on no
+ * and stops listing the match (src/ingest/club-rosters/compare-club-rosters.ts). Never rendered: `rosterName` is a person who is on no
  * tracked roster.
  */
 export const RosterNotSameSchema = z

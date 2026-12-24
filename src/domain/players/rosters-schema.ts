@@ -475,7 +475,7 @@ const GRADE_TEXT = /^(9|1[0-2])$/;
  * roster shows `other` in place of the list's own value and prints the list's as the note (a number the coach
  * changed and MaxPreps still shows the old one of, a position MaxPreps has wrong). `note` says why, in a sentence.
  * It holds only while the list still shows `kept`: once a refresh changes the list's value the statement is an
- * ordinary disagreement again, and `pnpm roster-drift` says so (src/ingest/player-registry/team-rosters-build.ts). A grade a
+ * ordinary disagreement again, and `pnpm roster-drift` says so (src/ingest/player-registry/team-rosters/build-team-rosters.ts). A grade a
  * season behind is `rosterBehind`, never `preferred`: it has its own wording and class-year rule.
  */
 export const RosterConflictSchema = z
