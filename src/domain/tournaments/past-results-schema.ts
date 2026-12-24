@@ -17,8 +17,9 @@
  *   is null, never computed.
  * - **Games** carry the source's number, day, time and field when printed; `stage` is what the source makes the
  *   game ("pool", a "crossover" between pools, a "bracket" game, a "final" or "placement" game it names), `label`
- *   its words for it ("3rd place"). `winner` is the side the source marks as winning, so a level game decided by a
- *   shoot-out still says who went through.
+ *   its words for it ("3rd place"). `winner` is the side that scored more, or, in a level game, the one a source
+ *   names as winning the shoot-out (the Cal Cup's and Junior Premier Hockey's do). TourneyMachine's mark is never one:
+ *   it sets it on the first side of every level game (DATA-SOURCES §1.16c), so its level games have a null winner.
  * - **Placements** are only places a source states (TourneyMachine's "Champion", a write-up's "runner-up").
  * - **Rosters** (DESIGN §45): a team's players, only as an organizer, a club or a report published them, and only
  *   in a division of high school age or older. A division with a roster states its `age`; the check below refuses
@@ -120,7 +121,7 @@ export const PastGameSchema = z.object({
   pool: z.string().min(1).nullable(),
   sides: z.tuple([PastSideSchema, PastSideSchema]),
   score: z.tuple([count, count]).nullable(),
-  /** The side the source marks as the winner; null for a draw or no result. */
+  /** The side that won; null for no result and for a level game whose shoot-out winner no source names. */
   winner: z.union([z.literal(0), z.literal(1)]).nullable(),
 });
 

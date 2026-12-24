@@ -654,7 +654,7 @@
           ],
           "stage": "pool",
           "time": "14:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-12-29",
@@ -966,7 +966,7 @@
           ],
           "stage": "pool",
           "time": "17:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-12-29",
@@ -1148,7 +1148,7 @@
           ],
           "stage": "pool",
           "time": "18:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-12-29",
@@ -2643,7 +2643,7 @@
           ],
           "stage": "bracket",
           "time": "19:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-12-29",

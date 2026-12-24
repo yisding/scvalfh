@@ -313,10 +313,15 @@ themselves, and its `notes` say what the source left out.
 - **TourneyMachine, after an event.** The JSON feed answers a 302 to an error page once a tournament is over (§1.16b),
   but the public HTML pages still answer: `Public/Results/Tournament.aspx?IDTournament=…` (name, dates, place, each
   division with its "Champion:" line) and `Division.aspx?IDTournament=…&IDDivision=…` (the champion, each pool table
-  with W L T P GD GS GA, and every game row: number, day, time, field, sides with any bracket seed, scores, and the
+  with W L T P GD GS GA, and every game row: number, day, time, field, sides with any bracket seed, scores, and a
   winner's mark). `src/ingest/sources/tourneymachine/pages.ts` reads them; `pnpm fetch-past-results` (one request a second;
   `--capture`/`--from` keep and replay the pages) writes the ten TourneyMachine editions listed in
   `src/ingest/tournament-captures/past-results-editions.ts`. TourneyMachine has no rosters and names no bracket round.
+- **TourneyMachine's winner's mark says nothing on a level game.** The page marks the first side of every level game,
+  a pool draw's as much as a bracket game's (all 1,015 in the archive, read 2026-12-24), and three marks name a team
+  that did not play on (`national-hockey-festival-2024` U19 B9 and B10, `rcc-region-5-u16-2025` B1). So the capture
+  takes a winner from the score alone, and a level bracket game's shoot-out winner is unknown unless who played on, or
+  a published final place, says it. The Cal Cup's and Junior Premier Hockey's shoot-out winners are their own.
 - **Finding past ids.** USA Field Hockey's event and news pages link most ("Schedule & Results", "Results"); the
   Winter Escape's and Shooting Star's 2025-26 pages are gone, and their ids came from TourneyMachine's short links
   (`tourneymachine.com/R<n>` redirects to the nth tournament: R175176 is the 2026 Winter Escape) and a search engine's
@@ -483,7 +488,7 @@ Read 2026-12-19 for DESIGN §50: kept as inputs to a national club rating, print
   Standings" list and a "Full Results" link to the TourneyMachine division, which names its tournament. 21 tournaments:
   one per age group in Regions 3, 4, 5, 6 and 8N, U-14 with U-19 plus U-16 in Regions 7 and 8S, one each in 9 and 10.
 - **TourneyMachine**: the finished-event HTML pages, as §1.16c reads them (`pnpm fetch-past-results --set ranking`).
-  Every game has a score; a level pool game carries the shoot-out winner's mark, which the pool table does not count.
+  Every game has a score; a level pool game counts as a tie in the pool table.
 - **Where the two disagree or differ**: USA Field Hockey names teams its own way ("Northeast Elite" and "NEE", "Rye"
   for Rye FHA, "Next Level" for Next Level PA, "Lonestar"); the placements use TourneyMachine's names, matched by hand.
   Region 3 U-19's venue is printed "Boston University & Tuft University, Boston, Mass." and TourneyMachine's place is

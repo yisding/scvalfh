@@ -134,7 +134,7 @@
           ],
           "stage": "pool",
           "time": "09:10",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-06-24",
@@ -316,7 +316,7 @@
           ],
           "stage": "pool",
           "time": "12:25",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-06-24",
@@ -2242,7 +2242,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-06-27",
@@ -2502,7 +2502,7 @@
           ],
           "stage": "pool",
           "time": "12:25",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-06-27",
@@ -2580,7 +2580,7 @@
           ],
           "stage": "pool",
           "time": "14:35",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-06-27",
@@ -2736,7 +2736,7 @@
           ],
           "stage": "pool",
           "time": "17:50",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-06-27",
@@ -2762,7 +2762,7 @@
           ],
           "stage": "pool",
           "time": "17:50",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-06-27",
@@ -3828,7 +3828,7 @@
           ],
           "stage": "bracket",
           "time": "14:35",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-06-29",
@@ -4818,7 +4818,7 @@
           ],
           "stage": "pool",
           "time": "15:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-06-30",
@@ -4844,7 +4844,7 @@
           ],
           "stage": "pool",
           "time": "15:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-06-30",
@@ -6066,7 +6066,7 @@
           ],
           "stage": "bracket",
           "time": "15:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-07-02",
@@ -6092,7 +6092,7 @@
           ],
           "stage": "bracket",
           "time": "15:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-07-02",
@@ -6118,7 +6118,7 @@
           ],
           "stage": "bracket",
           "time": "16:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-07-02",
@@ -6144,7 +6144,7 @@
           ],
           "stage": "bracket",
           "time": "16:45",
-          "winner": 0
+          "winner": null
         }
       ],
       "name": "U19 Girls",

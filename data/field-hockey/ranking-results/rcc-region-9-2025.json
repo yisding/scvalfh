@@ -1010,7 +1010,7 @@
           ],
           "stage": "pool",
           "time": "12:20",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-05-11",
@@ -1062,7 +1062,7 @@
           ],
           "stage": "pool",
           "time": "16:40",
-          "winner": 0
+          "winner": null
         }
       ],
       "name": "U19 Girls",

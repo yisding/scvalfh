@@ -238,7 +238,7 @@
           ],
           "stage": "pool",
           "time": "13:20",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-05-25",
@@ -264,7 +264,7 @@
           ],
           "stage": "pool",
           "time": "16:40",
-          "winner": 0
+          "winner": null
         }
       ],
       "name": "U14 Girls",
@@ -409,7 +409,7 @@
           ],
           "stage": "pool",
           "time": "11:10",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-05-24",
@@ -617,7 +617,7 @@
           ],
           "stage": "pool",
           "time": "17:40",
-          "winner": 0
+          "winner": null
         }
       ],
       "name": "U16 Girls",

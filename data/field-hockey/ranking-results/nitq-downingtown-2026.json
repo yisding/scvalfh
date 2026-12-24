@@ -56,7 +56,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-27",
@@ -186,7 +186,7 @@
           ],
           "stage": "pool",
           "time": "11:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-27",
@@ -628,7 +628,7 @@
           ],
           "stage": "pool",
           "time": "15:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-27",
@@ -1122,7 +1122,7 @@
           ],
           "stage": "pool",
           "time": "20:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-27",
@@ -1941,7 +1941,7 @@
           ],
           "stage": "pool",
           "time": "12:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-27",
@@ -2305,7 +2305,7 @@
           ],
           "stage": "pool",
           "time": "16:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-27",
@@ -2409,7 +2409,7 @@
           ],
           "stage": "bracket",
           "time": "17:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-27",

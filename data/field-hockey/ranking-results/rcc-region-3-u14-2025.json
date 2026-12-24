@@ -238,7 +238,7 @@
           ],
           "stage": "pool",
           "time": "12:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-05-31",

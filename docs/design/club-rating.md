@@ -25,9 +25,8 @@ edition stays in the /club-results archive (§44), where it was.
   left open and the division note quotes the page.
 - **No team is tied to a club**: none of these clubs is on the site, and HTC's Region 4 teams do not say which coast.
   `next` is empty (no page here holds a next edition); `region` is `national`.
-- **For a rating**: a pool game level at full time was decided by a shoot-out, and TourneyMachine marks the shoot-out's
-  winner on the game while its table counts the game a tie (40 such games). A rating should read the score, a draw;
-  the test holds every pool table to its games counted that way. USA Field Hockey's 2026 RCC pages list Regions 3 to 11
+- **For a rating**: a pool game level at full time is a tie in TourneyMachine's table, and its page's winner's mark on
+  one says nothing (DATA-SOURCES §1.16c). A rating should read the score, a draw; the test holds every pool table to its games counted that way. USA Field Hockey's 2026 RCC pages list Regions 3 to 11
   only: there is no Region 1 or 2 event to capture.
 - **Not built here**: the rating itself, and the team identity it needs across events: a club's "U19 Red" at a
   showcase need not be the team it sends to its RCC, and a club may rest its best players at an event. §51 thinks
@@ -121,8 +120,7 @@ nothing about who played, and a number on it says nothing about which side is st
   club's usual", with the games); dropping games by hand invites arguments about which.
 - **Margins are capped at 5 goals**: 273 games in the repo's results (every division, indoor included) have one side scoring 10 or more; past 5 a margin
   says little more about strength.
-- **A shoot-out is a draw**: 40 RCC games level at full time carry the shoot-out winner's mark (§50); the score, not
-  the mark, is the result.
+- **A shoot-out is a draw**: the score is the result, whoever won a shoot-out after it.
 
 ### 51.5 Seasons and age-ups
 
