@@ -1,6 +1,6 @@
 /**
  * One finished event read from Advanced Event Systems' public results site (USA Volleyball's and AAU's nationals, the
- * qualifiers, the WCVBA's leagues: DATA-SOURCES §1.19) as the rating keeps it. An event there can have a thousand teams, so
+ * qualifiers, the WCVBA's leagues: DATA-SOURCES §1.20) as the rating keeps it. An event there can have a thousand teams, so
  * it is read for the region's: a division with none of its teams is not read at all.
  *
  * - Every team of the event comes in one answer, with its code and club.

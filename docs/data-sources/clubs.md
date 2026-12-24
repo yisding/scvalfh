@@ -1,4 +1,4 @@
-# Data sources: the club calendar, club rosters, club league play and club volleyball's results (§1.9, §1.17-§1.19)
+# Data sources: the club calendar, club rosters, club league play and club volleyball's results (§1.9, §1.17-§1.18, §1.20)
 
 ### 1.9 CLUB CALENDAR — organizers' and clubs' own pages
 
@@ -257,7 +257,7 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   list and a roster per team (`api/event/<key>/division/<id>/team/<id>/roster`, "Last, First" and jersey, coaches
   mixed in), NorCal teams told by a team code ending "nc" (30 at the 2026 18s Junior Nationals, 76 at the Girls West
   Coast Qualifier). **No roster is read there.** Its robots.txt names Anthropic's agents under `Disallow: /`; since the
-  owner's decision of 2026-12-24 its results are read for the club rating (§1.19, [legal.md](../legal.md)). NCVA league
+  owner's decision of 2026-12-24 its results are read for the club rating (§1.20, [legal.md](../legal.md)). NCVA league
   play is not on AES.
 - **The Passport** (basketball; `pnpm fetch-club-rosters:basketball`). Open Gym Premier's platform for G365, adidas
   3SSB, The Stage, the Breakthrough Circuit, Strictly Hoops and For the Love of the Game; `sportspassports.com`
@@ -480,7 +480,7 @@ which settled the bullets marked "2026-12-12".
   event 2136, to see that it shows the same set scores (the app's `/app/event/` pages are disallowed to a crawler).
 - **What it does not give.** No player statistics: a club roster is a name and a jersey (§1.17), so a club tracker
   has no kills, digs or aces. Out-of-region national qualifiers and national championships are on AES and
-  SportWrench, read for the club rating alone (§1.19). No call gives a pool's table (the next bullets).
+  SportWrench, read for the club rating alone (§1.20). No call gives a pool's table (the next bullets).
 - **A bracket can be drawn (2026-12-06).** A bracket match names where each side comes from in
   `position_one_tracking_label` and `position_two_tracking_label`: `16R3G1P1-1st` is the first-place finisher of
   round 3, group 1, pool 1, and `16R3G1B1M1*W` (or `*L`) the winner (or loser) of that bracket's match 1. The
@@ -674,9 +674,9 @@ which settled the bullets marked "2026-12-12".
   workflows (owner, 2026-12-06). The plan, with its requirements and
   the owner's decisions (all taken on 2026-12-06), is [Club volleyball on the volleyball build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06).
 
-### 1.19 CLUB VOLLEYBALL'S RESULTS — for the club rating
+### 1.20 CLUB VOLLEYBALL'S RESULTS — for the club rating
 
-Read 2026-12-24 for the volleyball club rating ([DESIGN §75](../design/volleyball-rating.md)): every set score of 191 events, 167,005 finished
+Read 2026-12-24 for the volleyball club rating ([DESIGN §77](../design/volleyball-rating.md)): every set score of 191 events, 167,005 finished
 girls' matches, December 2022 to December 2026, one file an event in `data/volleyball/ranking-results/`. No login anywhere, one
 request a second, and no player, coach or official asked for or kept. No page prints any of it.
 

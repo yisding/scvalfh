@@ -1,5 +1,5 @@
 /**
- * Which rows of the captured events are one team in one season (docs/design/volleyball-rating.md §75.2).
+ * Which rows of the captured events are one team in one season (docs/design/volleyball-rating.md §77.2).
  *
  * A row prints a USA Volleyball code, a name, or both, and neither is enough alone. A code is meant to be one team's, but
  * the events that type them in give one team's to another: in the Northern California of 2025-26, forty codes of 1,700 are

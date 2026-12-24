@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * Capture finished events of girls' club volleyball into data/volleyball/ranking-results/<id>.json, what the volleyball club
- * rating is built from (docs/design/volleyball-rating.md; DATA-SOURCES §1.19). Volleyball's alone, run by hand: no workflow.
+ * rating is built from (docs/design/volleyball-rating.md; DATA-SOURCES §1.20). Volleyball's alone, run by hand: no workflow.
  *
  *   pnpm fetch-volleyball-results --tm2sign 2136           an event of TM2Sign, the NCVA's and others', by its number there
  *   pnpm fetch-volleyball-results --sportwrench 2a3bf6edb  one of SportWrench, by the key in its page's address

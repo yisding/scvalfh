@@ -61,8 +61,8 @@ not its depth, and 7v7 games count toward the four a club needs to be ranked (fl
 `src/domain/club-rating/rated-events.ts` (a 7v7, 6v6 or co-ed division with its `kinds`), and its new team names tied in `data/field-hockey/national-clubs.json` (`tests/data/club-rating-file.test.ts`
 names any that are not, and any one-word name, such as "Thunder", tied at other events and not yet checked at this one).
 
-**A volleyball club rating** (DESIGN §75) is built the same way from files of its own, `data/volleyball/ranking-results/<id>.json`, one an event
-(DATA-SOURCES §1.19, which lists the season's coming events and their numbers):
+**A volleyball club rating** (DESIGN §77) is built the same way from files of its own, `data/volleyball/ranking-results/<id>.json`, one an event
+(DATA-SOURCES §1.20, which lists the season's coming events and their numbers):
 
 ```
 pnpm fetch-volleyball-results --tm2sign 2585    # or --sportwrench <key>, --aes <key>: a request a second; a league again as it goes on

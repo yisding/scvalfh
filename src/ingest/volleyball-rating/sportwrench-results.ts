@@ -1,6 +1,6 @@
 /**
  * One finished event read from SportWrench's public results (the Las Vegas Classic, Red Rock Rave, the Pacific Northwest
- * Qualifier: DATA-SOURCES §1.19) as the rating keeps it: the event, its girls' divisions, each division's
+ * Qualifier: DATA-SOURCES §1.20) as the rating keeps it: the event, its girls' divisions, each division's
  * standings for its teams and their codes, and each day's matches. No roster is asked for.
  *
  * - A match's `scores` print the winner's points first, `2-1 (25-20, 23-25, 15-10)`, but not always: `0-1 (8-15)` prints the

@@ -41,7 +41,7 @@ Code and data cite this record as `DATA-SOURCES §n`. A number is never reused o
 | 1.16n | [FIELD HOCKEY'S 2023-24 SEASON — for the club rating](data-sources/tournaments.md#116n-field-hockeys-2023-24-season--for-the-club-rating) | data-sources/tournaments.md |
 | 1.17 | [CLUB ROSTERS IN THE OTHER SPORTS — kept copies](data-sources/clubs.md#117-club-rosters-in-the-other-sports--kept-copies) | data-sources/clubs.md |
 | 1.18 | [NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings](data-sources/clubs.md#118-ncva-club-league-play--tm2signs-public-schedule-results-and-standings) | data-sources/clubs.md |
-| 1.19 | [CLUB VOLLEYBALL'S RESULTS — for the club rating](data-sources/clubs.md#119-club-volleyballs-results--for-the-club-rating) | data-sources/clubs.md |
+| 1.20 | [CLUB VOLLEYBALL'S RESULTS — for the club rating](data-sources/clubs.md#120-club-volleyballs-results--for-the-club-rating) | data-sources/clubs.md |
 | 2 | [Verified constants for 2026-27](data-sources/constants-and-membership.md#2-verified-constants-for-2026-27) | data-sources/constants-and-membership.md |
 | 2.1 | [The 102 teams](data-sources/constants-and-membership.md#21-the-102-teams) | data-sources/constants-and-membership.md |
 | 2.2 | [Schools that are not in the registry](data-sources/constants-and-membership.md#22-schools-that-are-not-in-the-registry) | data-sources/constants-and-membership.md |
