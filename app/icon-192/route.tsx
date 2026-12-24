@@ -1,4 +1,4 @@
-import { monogramImage } from '../../components/metadata/monogram-image';
+import { monogramImage } from '../../src/site/metadata/monogram-image';
 
 /**
  * `/icon-192` — the installable-app icon Chromium's install prompt requires, referenced from

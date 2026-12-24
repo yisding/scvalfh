@@ -1,27 +1,8 @@
-# The girls soccer site's data refresh (SCVAL_SPORT=soccer; docs/MULTI-SPORT.md): update-data.yml's job
-# for data/soccer/, narrowed to what the soccer build reads. It fetches the snapshot (MaxPreps, the
-# bundled official SCVAL fixtures, the CCS calendar, cifsshome.org and si.com's girls soccer scores; the VNN
-# school calendars are field hockey's), then the player stats, the JV games, the freshman games and (weekly, on the Monday morning run) the varsity and JV rosters, tests
-# them, and commits data/soccer/snapshot.json, its meta file, data/soccer/player-stats.json,
-# data/soccer/jv.json, data/soccer/freshman.json, data/soccer/rosters.json and data/soccer/jv-rosters.json only where the CONTENT
-# changed (the same contentHash rule as update-data.yml).
-#
-# Schedule: half an hour after each field hockey run (5:30 and 14:30 UTC, 10:30 PM and 7:30 AM Pacific
-# during PDT), in the soccer season's months. The scripts' own guard is the soccer season window
-# (lib/league-config/soccer/sections.ts: Nov 1 – Mar 10 Pacific; lib/pipeline/steps/window.ts), so a run
-# outside it writes nothing. UTC is never behind Pacific, so the November and March edges need no extra
-# month: the earliest Pacific-November instant is already November in UTC, and a Pacific Mar 10 evening
-# run is still March in UTC.
-#
-# Both refreshes share the `update-data` concurrency group, so they never push at the same time as each other, and
-# each rebases before it pushes. The festival refresh (update-data-festival.yml) has its own group: in its hours one of
-# its pushes can land in the ~1 s between this job's pull and its push, and this push, not retried, then fails; the
-# next scheduled run recovers the data (an accepted risk, 2026-11-26).
-# The commit messages start "data: refresh soccer". The push is what makes Cloudflare Workers Builds rebuild and
-# deploy the soccer Worker (soccer.ncfh.net; README "Cloudflare Workers").
-#
-# The job itself is update-data-sport.yml's, the one definition the soccer, basketball and volleyball refreshes
-# call: this file holds what is this sport's own (its crons, its manual input, the group and what it tells the job).
+# The girls soccer site's data refresh (SCVAL_SPORT=soccer): twice a day, half an hour after field hockey's in-season
+# hours, in the months of the soccer window (src/catalog/leagues/config/soccer/sections.ts: Nov 1 to Mar 10, Pacific),
+# which the scripts themselves hold. The job is update-data-sport.yml's; this file holds what is this sport's own: its
+# crons, its manual input, the group and what it tells the job. The reasoning, and what a red run leaves:
+# docs/operations/refreshes.md, "The sport refreshes".
 
 name: update-data-soccer
 

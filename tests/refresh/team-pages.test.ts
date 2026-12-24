@@ -1,10 +1,10 @@
 /**
- * Every team page of the build this run checks (./sport.ts: the refresh's own sport, field hockey in a full run),
- * over the committed rosters, stats and curated files: the route renders for every registry team
- * (app/teams/[slug]/page.tsx), and its roster section (components/teams/roster-view.ts, TeamRoster) says exactly
- * what the merged roster holds, whatever the sources posted. Each page is rendered once.
+ * Every team page of the build this run checks (./sport.ts: the refresh's own sport, field hockey in a full run), over
+ * the committed rosters, stats and curated files: the route renders for every registry team
+ * (app/teams/[slug]/page.tsx), and its roster section (src/site/features/teams/roster-view.ts and TeamRoster.tsx) says
+ * exactly what the merged roster holds, whatever the sources posted. Each page is rendered once.
  *
- * What the section's lines read like, on built views, is tests/ui/roster-view.test.ts; a curated row that no longer
+ * What the section's lines read like, on built views, is tests/site/features/teams/roster-view.test.ts; a curated row that no longer
  * matches a roster is `pnpm roster-drift`'s to report, not this file's.
  */
 
@@ -13,17 +13,20 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import TeamPage from '../../app/teams/[slug]/page';
-import { clubTeamWords } from '../../components/clubs/club-view';
-import TeamRoster from '../../components/teams/TeamRoster';
-import { buildRosterView, profileLinks, seasonPage, type RosterView } from '../../components/teams/roster-view';
-import { LEAGUE_IDS } from '../../lib/leagues';
-import { getPlayerClubs } from '../../lib/players/clubs';
-import { getPlayerStats } from '../../lib/players/player-stats';
-import { reporterPost } from '../../lib/players/reporter-posts';
-import { getEnrichedTeamRoster, type MergedPlayer } from '../../lib/players/rosters';
-import { HAS_RECRUITING, LISTS_PLAYERS } from '../../lib/sports/current';
-import { TEAMS, teamsInLeague } from '../../lib/teams';
-import { SCVAL_ONLY_CLAIM } from '../../scripts/copy-rules';
+import { clubTeamWords } from '../../src/site/shared/players/club-lines';
+import TeamRoster from '../../src/site/features/teams/TeamRoster';
+import { buildRosterView, type RosterView } from '../../src/site/features/teams/roster-view';
+import { seasonPage } from '../../src/site/features/teams/roster-pages';
+import { profileLinks } from '../../src/site/shared/players/profile-links';
+import { LEAGUE_IDS } from '../../src/catalog/leagues/leagues';
+import { getPlayerClubs } from '../../src/store/clubs/clubs';
+import { getPlayerStats } from '../../src/store/players/player-stats';
+import { reporterPost } from '../../src/domain/clubs/reporter-posts';
+import { getEnrichedTeamRoster } from '../../src/store/players/rosters';
+import { type MergedPlayer } from '../../src/domain/players/roster-row';
+import { HAS_RECRUITING, LISTS_PLAYERS } from '../../src/catalog/sports/features';
+import { TEAMS, teamsInLeague } from '../../src/catalog/teams/teams';
+import { SCVAL_ONLY_CLAIM } from '../../scripts/checks/lib/copy/league-claims';
 
 const views: Array<{ slug: string; view: RosterView }> = TEAMS.map((t) => ({ slug: t.slug, view: buildRosterView(t.slug)! }));
 const mergedOf = (slug: string) => getEnrichedTeamRoster(slug as never)!;
@@ -40,7 +43,7 @@ beforeAll(async () => {
   }
 }, 600_000);
 
-describe('the roster view of every team (components/teams/roster-view.ts)', () => {
+describe('the roster view of every team (src/site/features/teams/roster-view.ts)', () => {
   it('builds a view for every team of every league, saying which list its rows are read from', () => {
     for (const id of LEAGUE_IDS) {
       for (const t of teamsInLeague(id)) expect(buildRosterView(t.slug), `${id} / ${t.slug}`).not.toBeNull();
@@ -102,7 +105,7 @@ describe('the roster view of every team (components/teams/roster-view.ts)', () =
       for (const s of view.sources) {
         expect(s.url, slug).toMatch(/^https?:\/\//);
         if (seasonPage(s.url)) expect(s.label, `${slug} ${s.url}`).toMatch(/^MaxPreps 20\d\d-\d\d (JV )?roster: /);
-        // A reporter's post says whose it is (lib/players/reporter-posts.ts).
+        // A reporter's post says whose it is (src/domain/clubs/reporter-posts.ts).
         const reporter = reporterPost(s.url);
         if (reporter) expect(s.label, `${slug} ${s.url}`).toContain(`${reporter.name} (${reporter.outlet}) on X`);
       }
@@ -168,7 +171,7 @@ describe('the team page of every team (app/teams/[slug]/page.tsx)', () => {
       const stats = [...html.matchAll(/<section[^>]*\bid="player-stats"/g)];
       const roster = [...html.matchAll(/<section[^>]*\bid="roster"/g)];
       expect(html, team.slug).not.toMatch(SCVAL_ONLY_CLAIM);
-      // A build that lists no players (lib/sports/current.ts LISTS_PLAYERS) has neither section on any page.
+      // A build that lists no players (src/catalog/sports/features.ts LISTS_PLAYERS) has neither section on any page.
       expect([stats.length, roster.length], team.slug).toEqual(LISTS_PLAYERS ? [1, 1] : [0, 0]);
       if (!LISTS_PLAYERS) continue;
       expect(stats[0].index!, team.slug).toBeLessThan(roster[0].index!);

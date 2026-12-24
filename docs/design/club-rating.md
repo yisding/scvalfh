@@ -1,0 +1,1830 @@
+# Design: the national club rating (§50-§53, §55, §56, §60-§73)
+
+## 50. Regional Club Championships kept for a national rating (2026-12-19)
+
+Owner ask, 2026-12-19, after reading USA Field Hockey's December club rankings against their own results: "Can we add
+the other regional championships to the repo?" The 2026 Regional Club Championships (RCC) of Regions 3 to 10 are kept as
+data for a game-by-game national club rating, and **the site prints none of them** (the owner's choice the same day,
+"Data only"): no California team plays in them, as §44.1 left the NIT qualifiers out for the same reason. Region 11's
+edition stays in the /club-results archive (§44), where it was.
+
+- **One file per TourneyMachine tournament**, `data/field-hockey/ranking-results/<id>.json`, in the archive's shape
+  (`src/domain/tournaments/past-results-schema.ts`): 21 files, 27 divisions (U-14, U-16 and U-19 of each region), 522 games, every one
+  with a score. Most regions played each age group on its own weekend, often at its own venue, and an edition has one
+  set of dates and one place, so Region 3's U-14 is `rcc-region-3-u14-2026`; Regions 7 and 8S played U-14 and U-19
+  together (`rcc-region-7-u14-u19-2026`), Regions 9 and 10 all three (`rcc-region-9-2026`). `series` is the region
+  (`rcc-region-3`), shared by its tournaments.
+- *2026-12-20*: since §58 the site prints each file as a tournament edition, its teams tied to no club.
+- **Captured by the archive's script**, from its own list: `src/ingest/tournament-captures/ranking-results-editions.ts` (each division's
+  USA Field Hockey quotes, final standings and qualifiers) and `pnpm fetch-past-results --set ranking`, which writes to
+  the ranking folder. `src/store/tournaments/ranking-results.ts` reads the folder for scripts and tests; no module under `app/`
+  or `src/` but that reader names it (`tests/data/ranking-results-file.test.ts`), so the Worker and the pages carry none of it.
+- **Places are USA Field Hockey's "Final Standings"**, in TourneyMachine's spelling of each team, and they can differ
+  from a round robin's table order (Region 10 U-14: Lone Star 4th, Aim 5th, though the table prints Aim first). Two
+  divisions list two teams first (Region 6 U-19, whose final was 0–0, and Region 8N U-14): their first two places are
+  left open and the division note quotes the page.
+- **No team is tied to a club**: none of these clubs is on the site, and HTC's Region 4 teams do not say which coast.
+  `next` is empty (no page here holds a next edition); `region` is `national`.
+- **For a rating**: a pool game level at full time was decided by a shoot-out, and TourneyMachine marks the shoot-out's
+  winner on the game while its table counts the game a tie (40 such games). A rating should read the score, a draw;
+  the test holds every pool table to its games counted that way. USA Field Hockey's 2026 RCC pages list Regions 3 to 11
+  only: there is no Region 1 or 2 event to capture.
+- **Not built here**: the rating itself, and the team identity it needs across events: a club's "U19 Red" at a
+  showcase need not be the team it sends to its RCC, and a club may rest its best players at an event. §51 thinks
+  these through.
+
+## 51. A national club rating: the open questions, thought through (2026-12-19)
+
+Owner ask, 2026-12-19: "Think through all of the remaining things including the Rush Devils." Nothing here is built:
+this section is the design a rating would follow, each point checked against the data the repo holds (§44's archive
+and §50's regional championships) and USA Field Hockey's pages, so the build can start from decisions rather than
+questions. Numbers marked *(exploratory)* come from a throwaway least-squares model on the 12 months to 2026-11-30
+(594 to 801 games per age group, §50's regionals included, teams matched to clubs by name with the corrections in
+51.2); they size the effects and are not a ranking.
+
+### 51.1 What is rated
+
+- **Girls' outdoor 11v11 at U-14, U-16 and U-19**, the three divisions USA Field Hockey ranks. Left out: 7v7 and
+  co-ed divisions (the 2026 Festival scored its U-14 7v7 pool as its top 11v11 pool, §50's sources show why that is
+  wrong), indoor (the NIT and NITQ; USA Field Hockey keeps indoor rankings separate, "TBD"), and the Winter Escape's
+  single open division, except a game whose two teams both name their age ("Live Oak Field Hockey 16"). *Since revised:
+  indoor is rated (§53.2, §55), the open division too (§68.2), and 7v7 and co-ed divisions at U-14 and older (§70).*
+- **Games, not placements.** Each game's score is read as goals for and against: a rating of each side's strength from
+  margins and opponents. Going to an event earns nothing; more games only make a rating surer. This is the fix for the
+  bias the December rankings showed: a points table pays clubs for attending.
+- **A club is its best team**, as USA Field Hockey counts a club ("only the points achieved by the highest scoring
+  team shall be counted"), not an average of its teams.
+
+### 51.2 Which club a team is
+
+Names are the largest source of error, and no source ties a TourneyMachine team to a club. The exploratory matcher,
+working on names, merged clubs that USA Field Hockey's own table (club and state) keeps apart:
+
+- **Aim FH** (Mo., Region 10) and **AIM Athletes** (Conn., Region 4);
+- **HTC FHC** (Conn., Region 4; the Festival's U-16 "HTC" is theirs in USA Field Hockey's table) and **HTC-CA** (Calif.):
+  `festival-clubs.json` already keeps them apart (`htc`, `htc-ca`) under the site's one HTC club page, and a rating
+  must too, as two clubs;
+- **Premier FHC** (Mass.), **Pine Tree Premier** (Maine) and **Bluegrass Premier** (Ky.);
+- **RUSH** and **Rush Devils** (51.3);
+- and leaves open ones it cannot settle: "Strikers" (Strikers Field Hockey, Mass., at Region 3; Souderton Strikers,
+  Pa.; a "Strikers U16" at Shooting Star), "Wolves" (Washington Wolves, Md.; NorCal Wolves, a NorCal Impact team),
+  "Knights" (Mid-Jersey Knights; Knights FHC, Calif.), "Saints", "Elite", Next Level PA and MD.
+
+So the rating needs **an identity file** (since 2026-12-20 part of `data/field-hockey/national-clubs.json`, §56), built as the site builds `festival-clubs.json`: each (event, team name) tied
+by hand to a club with its state and the page that shows it, a team no page ties left as its own entity, never merged
+on a guessed name (§44.1's rule). USA Field Hockey's ranking PDFs (club and state per age group) and its RCC results
+pages (§50) are the spine; a club's own site and the event's club list settle the rest.
+
+### 51.3 Joint squads: Rush Devils, and they are not alone
+
+**Rush Devils** is a joint squad of RUSH (San Diego) and the Ventura County Red Devils (VCRD) (DATA-SOURCES "Southern
+California gotchas": the SoCal Field Hockey Federation's NCC pages, USA Field Hockey's registration "Rush Devils,
+Encinitas"). It plays USA Field Hockey's championships only: Region 11 (8–0 across U-16 and U-19), the NCC (U-16 19th,
+U-19 20th), and one open-division team at the Winter Escape. Under their own names RUSH and VCRD play the Cal Cup.
+USA Field Hockey's December table ranks **Rush Devils as its own California club** (U-16 #26, U-19 #29) and VCRD
+separately (U-16 #103); RUSH is not in it.
+
+The choice decides where RUSH and VCRD stand *(exploratory, U-19)*: rated as its own entity, Rush Devils is #38, RUSH
+#105 and VCRD #71; credited to RUSH, RUSH is #42; credited to VCRD, VCRD is #39. Crediting either club moves it up 23 to
+63 places (U-16 and U-19) for players who are partly the other club's.
+
+**Proposed**: Rush Devils is its own rated entity and its own line in a club list, labelled as the joint squad of RUSH
+and VCRD, credited to neither. This is what USA Field Hockey does, and the site's own rule for players (a page naming
+only "Rush Devils" ties a player to neither club). RUSH and VCRD are rated on their own games. A weak link is allowed
+in the model only as a starting point: before its first game a joint squad starts at the stronger parent's rating; its
+results never move the parents'.
+
+*2026-12-20 (§44.1)*: an archived team now carries `joint`, its clubs, with `club` null, so Rush Devils' results
+are listed with RUSH and with VCRD, labelled as their joint squad. It ties a team's results only: a player is still
+tied to neither club through it.
+
+**The same pattern elsewhere**: Alpha Hockey (Md.) and Empower FHA (Del.) enter Region 7 apart and USA Field Hockey
+ranks them apart, but play the showcases together as "Alpha/Empower" and "Alpha-Empower" (Shooting Star 2025 and
+2026, Sunshine 2026), and a "Breakaway Recruit - Empower" team played Shooting Star 2026. Neither club has Sunshine
+points in the December table. So the identity file has a third kind of entry beside "club" and "unknown": **joint
+squad, of clubs X and Y**, found by a slash, hyphen or "X" between two club names and confirmed on a page; HTC CA's
+Cal Cup teams ("Funky Monkeys", "Sushi Rolls", "Burritos") show the opposite case, one club under playful names.
+
+### 51.4 Which side a club sent
+
+WC Eagles U-19 won Region 5 (5–0, 38–0) and the NCC (6–0, 41–1); at Shooting Star 2026 "WC Eagles U19 1" went 0–5,
+0–27, and lost 9–0 to South Jersey Edge's *second* team, while "WC Eagles U19 2" went 3–1–1. A team's name says
+nothing about who played, and a number on it says nothing about which side is stronger.
+
+- **A team at an event is its own entity, tied to its club.** The club's RCC and NCC entry is its A side, one entity
+  across both (the events where a club enters one team per age group); every showcase team is a separate entity whose
+  rating starts at the club's and moves with its own games. *(Exploratory)*: WC Eagles' A side rates +7.0 goals a game
+  above an average team, "U19 1" at Shooting Star −1.2; the 8-goal gap stays with that team and the club is untouched.
+  Read as one team per club, the same games take WC Eagles from +5.9 to +3.8: they stay first, a less dominant club
+  would fall far.
+- **Flag, never delete**: a team-event far below its club's rating gets a note in the output ("a side well below the
+  club's usual", with the games); dropping games by hand invites arguments about which.
+- **Margins are capped at 5 goals**: 273 games in the repo's results (every division, indoor included) have one side scoring 10 or more; past 5 a margin
+  says little more about strength.
+- **A shoot-out is a draw**: 40 RCC games level at full time carry the shoot-out winner's mark (§50); the score, not
+  the mark, is the result.
+
+### 51.5 Seasons and age-ups
+
+USA Field Hockey's 2026-27 club-events age chart ("effective August 1, 2026 … only for the 2026-27 season (August 1,
+2026 - July 31, 2027)", events page, `Events_Age_Chart_2026-27.pdf`) makes each age group two school-year birth
+cohorts: U-19 born August 2008 to July 2010, U-16 August 2010 to July 2012, U-14 August 2012 to July 2014. So on
+August 1 half of every age group moves up and U-19's older half leaves: the U-19 side that won the NCC in June has lost
+half its players by Thanksgiving, by rule.
+
+- **A season is August 1 to July 31.** Within it, games count fully; a club's rating does not decay inside a season.
+- **A new season starts from a prior, not from last season's rating**: a club's new U-16 from half its old U-16 and
+  half its old U-14 (the cohorts that make it up), each pulled toward average; U-19 from old U-19 and U-16; U-14 from
+  old U-14 alone (U-12 is not rated), pulled harder. The prior's weight is a few games', so a club's own new results
+  take over after its first event.
+- **Until the first cross-region event of a season** (Thanksgiving's Festival and Shooting Star, played the same weekend
+  with no team at both, then Sunshine in January), a season's rating is mostly its prior: publish nothing new before
+  Sunshine.
+
+### 51.6 Coverage
+
+- **Rank only what games connect.** *(Exploratory, last 12 months, with §50's regionals)*: 12 to 14 clubs per age group
+  sit in the top 25 in at least 90% of resamplings and 22 to 28 more contend for the rest; 27 to 38 are sure of the top
+  50, with ranks 26 to 50 moving 22 to 35 places (the middle 80% of their resampled ranks). A top 25 with ranges is defensible; 26 to 50 is a tier, not an order.
+- **The West** reaches the rest through few games: at U-14, five (Sunshine); at U-16 and U-19 some 40 to 60 (NCC,
+  Festival, Sunshine, Shooting Star), most of them Rush Devils', SF Hawks' and HTC-CA's. A West club's place is less sure
+  than an East club's of the same rating, and the output should say so.
+- **Unanchored clubs**, seen only at showcases with no RCC or NCC side, are flagged: their best side may never have
+  played.
+- **Still missing**: the 2025 RCCs, summer and fall club events, and anything not on TourneyMachine; no forfeit is
+  marked on TourneyMachine's pages and none was seen in §50's, but a rating should drop any game an organizer later
+  marks as one.
+
+### 51.7 Checking it
+
+- **Predict before publishing**: fit on games before an event, predict its games (the NCC 2026 from everything before
+  June 22), and compare the hit rate and goal error with USA Field Hockey's points order on the same games. A rating
+  that does not beat the points table is not worth publishing.
+- **Ranges, not single places**, from resampling each event's games; ties within a range are stated as ties.
+
+### 51.8 Decisions for the owner
+
+1. Whether a rating is shown on the site at all, and where (§50 keeps the regionals out of every page). *Open: §52
+   builds the rating and its file, no page.*
+2. Rush Devils and other joint squads as their own lines (proposed, 51.3), or shared with the parent clubs. *Decided
+   2026-12-19 (§52.2): a joint squad whose clubs play together a lot is ranked as one line, its clubs' own teams
+   counted as its sides.*
+3. Whether the identity file (51.2) is worth building by hand: it is most of the work, and the rating is only as good
+   as it. *Built, §52.1.*
+
+## 52. The national club rating, built (2026-12-19)
+
+Owner asks, 2026-12-19: "Let's build the club identity file and the rating code. Let's rate clubs on a per age group
+basis. I think top 10 plus rank ranges makes sense for now." And on joint squads: "Can you see how often they play
+together? If it's a lot we can rank the joint team instead of the individual teams." This builds §51's design as
+scripts and data; **no page shows it** (§51.8 item 1 is still open), and the season it rates today is provisional until
+the Sunshine Showcase (52.6).
+
+- `data/field-hockey/club-rating/club-identity.json` (gone): the club identity file (52.1), contract `src/ingest/club-rating/rating-schema.ts`.
+  Since 2026-12-20 it is part of the national club registry, `data/field-hockey/national-clubs.json`, contract
+  `src/domain/tournaments/national-clubs-schema.ts` (§56).
+- `src/ingest/club-rating/`: `events.ts` (the events rated, by hand), `games.ts` (their games), `identity.ts` (team →
+  club), `model.ts` (the fit, the prior, the resampling), `build.ts` (a season's rating and the §51.7 checks).
+- `pnpm build-club-rating [--season 2025-26] [--check]` writes `data/field-hockey/club-rating/<season>.json`: each age
+  group's top 10 with rank ranges, the clubs whose range reaches into the top 10, and the sides behind each club. *Since
+  §73, every ranked club.*
+- `tests/ingest/club-rating/club-rating-model.test.ts` (the rules, on made-up games) and `tests/data/club-rating-file.test.ts` (the identity
+  file against every rated game, the checks, and this season's file against a rebuild).
+
+### 52.1 The identity file
+
+> §64.1 (2026-12-22) ties 21 of the names left out since, and moves one that was tied wrongly.
+
+171 clubs, each with lower-case `match` prefixes tried as `festival-clubs.json`'s are (§35: the longest prefix a team
+name starts with, at a word boundary, after a leading age token, so 'U 16 Saints Hockey Rocks' is tried as 'saints
+hockey rocks'), and its name and state as USA Field Hockey's December 2026 rankings print them (`usafh`, the three PDFs
+in `sources`; DATA-SOURCES §1.16f). 131 clubs are in those rankings; 40 are not, and their state is null but for RUSH
+(San Diego County, DATA-SOURCES "Southern California gotchas") and Alpha/Empower (Alpha Hockey's Maryland). `teams` holds 15
+names a prefix cannot settle: 3 Next Level teams tied to the Pennsylvania club, and 12 left out, each with why.
+
+The rankings PDFs list, per club and age group, where it scored ("R3 5th", "U14F1 1" for Sunshine's U-14 flight 1,
+"U16O 1" for Festival pool O), and that settles most of §51.2's open names:
+
+- a bare **"Premier"** at Region 3 is Premier FHC (Mass.), a bare **"Pine Tree"** Pine Tree Premier (Maine), a bare
+  **"Wolves"** at Region 7 Washington Wolves (Md.), a bare **"HTC"** at Region 4 and the 2026 Festival HTC FHC (Conn.),
+  **"Seacoast"** at Region 3 Seacoast United (N.H.): the rankings give those clubs the places those names took;
+- **"Bluegrass Elite"** and **"Bluegrass Sky"** are Bluegrass Premier's (Region 9 U-19 5th; Festival 2026 U-19), and
+  **"Saints Hockey Rocks"** Saints FHC's (Region 8N U-19 4th; Sunshine flight wins);
+- **"Strikers"** at Region 3 and Sunshine 2026 is Strikers Field Hockey (Mass.); the two Shooting Star "Strikers"
+  teams are left out, as are Shooting Star's "STYX" (High Styx, Maine Styx or Firestyx), "Rise" (Rise Field Hockey,
+  Ill., or Rise Up FHC, N.C.), "AIM" (Aim FH or AIM Athletes), "Rye Knots", Cal Cup's "Lightning Black" and "Breakaway
+  Recruit - Empower";
+- **Next Level**: where both clubs play (Shooting Star 2025 and 2026, Sunshine 2026), every Pennsylvania team says
+  "PA" ("Next Level-PA U14" won Sunshine's U-14 flight 1, which the rankings credit to Next Level (PA)), so a Next Level
+  team that does not is the Maryland club's;
+- **FDL** is Fer De Lance (Mich.), **FHL** FH Life (Ohio), **WCU** Worcester County United, **OKFHC** Oklahoma Field
+  Hockey Club, **GMG** Green Mountain Girls, by the region places the rankings give them.
+
+A team no prefix or `teams` entry ties is rated on its own, per event, and never ranked; the build names every such
+team and the test fails until each is tied or listed, so a new event's teams are tied by hand before it is rated.
+
+### 52.2 Joint squads: how often they play together
+
+Counted on every rated game (2025-26 and 2026-27 so far):
+
+| Joint squad | Age | As the squad | Its clubs under their own names |
+|---|---|---|---|
+| Rush Devils (RUSH + Ventura County Red Devils) | U-16 | 9 (Region 11, NCC) | RUSH 4 (Cal Cup) |
+| | U-19 | 9 (Region 11, NCC) | RUSH 5, VCRD 5 (Cal Cup) |
+| Alpha/Empower (Alpha Hockey + Empower FHA) | U-14 | 10 (Shooting Star 2026, Sunshine 2026) | Alpha 4 (Region 7), Empower 5 (Shooting Star 2025) |
+| | U-16 | 10 (Shooting Star 2025) | Alpha 5 (Shooting Star 2026), Empower 5 (Region 7) |
+| | U-19 | 16 (Shooting Star 2025, Sunshine 2026) | Alpha 9 (Region 7, Shooting Star 2026) |
+| Elevate/SURGE | U-14 | 5 (Shooting Star 2026) | Elevate and Electric Surge some 50 games apart |
+
+- **Rush Devils** plays every USA Field Hockey game; its clubs play only Cal Cup apart, never each other. **Ranked as
+  one line**, RUSH's and VCRD's Cal Cup teams counted as Rush Devils sides (`joint.together`).
+- **Alpha/Empower** is about half joint; at Region 7 only one of the two enters each age group (Alpha U-14 and U-19,
+  Empower U-16) and they have never met. It behaves as one program: **ranked as one line**, each club's teams its
+  sides. "Breakaway Recruit - Empower" is left out: no page says whose players it had.
+- **Elevate/SURGE** is one team at one event, and no page says which SURGE: its own line, both parents ranked apart.
+
+Flipping `together` to false ranks a squad's clubs apart again, the squad on its championship games alone.
+
+### 52.3 What is rated
+
+`src/domain/club-rating/rated-events.ts` lists each event and each division it rates, by the name the file prints, and its
+age group; an event or division not listed is not read. 2025-26: Shooting Star 2025, Festival 2025, Sunshine 2026, the
+21 regional files of §50 and Region 11's, Cal Cup 2026 (U-16 and U-19 11v11) and the NCC: 2,162 games. 2026-27 so far:
+Festival 2026 and Shooting Star 2026, read from the live files (`festival.json`, `shootingstar.json`), which must hold
+the tournament the entry names: 765 games. Left out: the Winter Escape's open division (its teams mostly name no age),
+Cal Cup 2025 (May 2025, a season with nothing else held), indoor, 7v7, co-ed and adult divisions. *Revised by §53.2: the
+build now also reads the 2026 National Indoor Tournament and the indoor qualifiers, as indoor events (4,565 games in
+all). Revised by §68: it reads the Winter Escape's open division too, each team half U-16 and half U-19. Revised by §70: it
+reads 7v7 and co-ed divisions at U-14 and older.*
+
+**Before Festival 2027 replaces `festival.json`** (and Shooting Star 2027 `shootingstar.json`), the 2026 events must be
+archived and their entries moved to `archive`, or the build stops: it checks the tournament id.
+
+### 52.4 The model, and how its weights were chosen
+
+§51's model, with its weights set on 2025-26: fit on the season's games before February 1 (Thanksgiving's two showcases
+and Sunshine, as a post-Sunshine launch would be), predict the spring championships (506 decisive games between two
+rated clubs).
+
+| Club pull `lambdaClub` | Side pull `lambdaSide` | Winners picked | Margin error (goals) |
+|---|---|---|---|
+| 0.05 (§51's exploratory) | 1 | 71.5% | 2.67 |
+| 1 | 1 | 71.5% | 2.53 |
+| **3** | **1** | **72.9%** | **2.52** |
+| 6 | 1 | 72.7% | 2.52 |
+| 10 | 1 | 71.9% | 2.52 |
+
+So a club's effect is pulled toward its prior with three games' weight, and a side's deviation from its club with one.
+The weak pull of §51's exploratory model let a club seen at one showcase float: Elevate/SURGE, 5–0 at Shooting Star
+2026 U-14, rated second.
+
+- **Prior** (§51.5; *the half is now whole, §53.5*): a club's new U-14 effect is half its old U-14's; its U-16 half the mean of its old U-16 and U-14;
+  its U-19 half the mean of its old U-19 and U-16 (one of the two where it had only one). Half because Thanksgiving
+  2026's games fit 2025-26's aged-up effects best at 0.58 (U-14), 0.31 (U-16) and 0.49 (U-19) of their size. A club last
+  season did not see starts at 0, an average club.
+- **A club's rating** is its best side's strength (*since §60, its championship side's, or what its depth expects of that side*); it is ranked when it is in club-identity.json (now national-clubs.json, §56), of a US state (or of unknown
+  state: not in USA Field Hockey's rankings), and has 4 games this season. Clubs from Canada and England are rated, so
+  their games count, and not ranked.
+- **Ranges** (until §64.3): 200 resamplings of each event's games (seeded, so a rebuild is identical), the 10th and 90th percentile
+  of each club's rank; `pTop` is the share of resamplings that put it in the top 10.
+- **Flags**: `west` (a western state, §51.6), `one-event` (seen at one event this season), `state-unknown`.
+
+### 52.5 The checks (§51.7)
+
+*Superseded by §53.1: `pnpm build-club-rating --check` now runs the forward-chain test.* As first built, it printed:
+
+| Check | U-14 | U-16 | U-19 |
+|---|---|---|---|
+| 2025-26 fit before February → spring championship winners | 73% of 149 | 71% of 187 | 75% of 170 |
+| 2025-26, aged up, alone → 2026-27's games so far | 72% of 114 | 63% of 224 | 70% of 225 |
+
+The first is what a post-Sunshine launch would have done last season. On the same spring games, a USA Field Hockey-style
+points order (the events held by February) picked 62%, 69% and 66% (the exploratory comparison of 2026-12-19, not
+rebuilt here: USA Field Hockey's table is not in the repo).
+
+### 52.6 Why this season waits for Sunshine
+
+- **Festival and Shooting Star do not meet.** In 2026-27, no club played both at U-14, one did at U-16 (SF Hawks) and
+  one at U-19 (Blue Star); in 2025-26 none, three and two. Until Sunshine mixes them, this season's two pools are tied
+  only by last season's priors, and a club's place between them is mostly last season's.
+- **A club's showcase side need not be its best** (§51.4), and before the regionals no side of the season is known to
+  be. WC Eagles, first at every age in 2025-26, is 20th at U-19 in 2026-27: its two Shooting Star teams went 0–5 (0–27)
+  and 3–1–1, and the second is its best side so far. The file shows each listed club's sides, so such a case can be
+  read, never edited away.
+- So `2026-27.json` is built, tested and marked `championships: false`; it is not for publishing.
+
+**After Sunshine 2027** (January 22–24): capture it into the archive (`fetch-past-results`, a new entry beside
+`sunshine-showcase-2026` in `src/ingest/tournament-captures/past-results-editions.ts`), add it to `RATED_EVENTS`, tie its new team names
+(the test lists them), run `pnpm build-club-rating`, and read every top-10 club's flags and sides before anything is
+shown. The Winter Escape 2027's open division is added the same way (§68.2).
+
+## 53. The national club rating, sharpened: indoor games, programs, the forward-chain test (2026-12-20)
+
+Owner asks, 2026-12-20, after the experiments of that day: "Go ahead and do it. Also add the other NITQ data then
+because we will have more of those in the coming weeks." And: "Collect the additional data also." This revises §52's
+model in four ways and replaces its checks with a stricter test; **no page shows the rating** still (§51.8 item 1).
+
+### 53.1 The forward-chain test
+
+§52.5's checks each made one cut (February 1, or the season's start); too coarse to tell two models apart. `pnpm
+build-club-rating --check` (`checkRating` in `src/ingest/club-rating/build.ts`) now predicts **every event of a
+season from the season's games dated before its first day**, with the season's priors, never from its own or later
+games, and reports each season, kind of event (championship, showcase, indoor) and age group: the share of decisive
+games whose winner the rating picked (a level prediction of a decisive game is a miss) and the root-mean-square error
+of the capped margin, draws included. A game counts when both teams' clubs are tied and known beforehand, from the
+season's earlier games or the prior.
+
+| Before §53.8's data | Winners picked | Margin error (goals) |
+|---|---|---|
+| 2025-26 championships (RCC, NCC) | 75.2% of 618 | 2.29 |
+| 2025-26 showcases | 60.7% of 323 | 2.95 |
+| 2025-26 indoor | 62.8% of 980 | 3.16 |
+| 2026-27 showcases (Thanksgiving, from 2025-26 alone) | 68.4% of 579 | 2.52 |
+
+How each change moved 2025-26's championships, on the 527 games where both clubs were known from outdoor games or the
+prior (the experiments' set) and on all 618:
+
+| Model | 527 games | All 618 |
+|---|---|---|
+| §52's (no indoor games, no program) | 71.0% (2.42) | 70.4% (2.50) |
+| + indoor games | 77.0% (2.23) | 76.1% (2.32) |
+| + program only | 72.5% (2.37) | 72.5% (2.43) |
+| **+ both, as built** | **76.1% (2.20)** | **75.2% (2.29)** |
+
+The program costs about a point of championship winners against indoor games alone, and buys margin error there and
+about two points of showcase and indoor winners (2026-27's showcases 68.0% against 65.6% without it, before Meadowbrook
+was added), so it stays. The experiments' scratch harness reached 77.8% with indoor games alone on the same 527 games;
+the build is a point under it, from the hand review of the indoor teams' clubs (53.6) and the qualifiers added since.
+With so many close games and draws, about three in four to four in five championship winners is likely the ceiling of
+any rating from these data.
+
+### 53.2 Indoor games
+
+The 2026 National Indoor Tournament (U-14's two waves, U-16's and U-19's pools and tiers, archived for /club-results)
+and every National Indoor Tournament Qualifier captured (DATA-SOURCES §1.16g) are rated as `indoor` events: each team
+of each event its own side, like a showcase's, and each game at `indoorWeight` 1, an outdoor game's weight. Indoor
+results are evidence of a club's strength only: USA Field Hockey's indoor ranking, if any, is not this. Weights 0, 0.5,
+1 and 1.5 were tried: 0 lost four points of championship winners, 0.5 to 1.5 were within a point of each other.
+
+### 53.3 A program across age groups
+
+A side's strength is now **program + age-group effect + the side's deviation**, all three age groups of a season fit
+at once (`fitSeason`). The program, shared by a club's U-14, U-16 and U-19, is pulled toward 0 with `lambdaProgram` 3
+(three games' worth; 1 and 10 were worse), so a club strong at one age group starts above average at the others until
+their own games say otherwise. A team no club claims has no program. The normal equations are solved by conjugate
+gradients with the diagonal as preconditioner (`solveNormal`): a season holds some 3,000 sides, too many for §52's
+dense solve two hundred times over, and a season with resampling builds in about six seconds.
+
+### 53.4 How a game is predicted
+
+`predictStrength`: at a championship, the club's championship side if it has played, else its best side (its rating);
+at a showcase or indoor event, its **effect** (program + age-group effect), since a club need not bring its best there
+(§51.4): showcase margin error 3.12 against 3.00 in the experiments. Best side stays the rating and the ranking order:
+at championships it picked 71.2% against the effect's 66.8%. *Revised by §60: the best side stood in for a club's depth,
+and the depth itself predicts better.* The rating file now carries each club's `effect` beside
+its `rating`.
+
+### 53.5 Last season's weight
+
+`priorShrink` is 1 at every age group (§52.4's 0.5 was set under a weaker club pull). First chosen on 2026-27's
+showcases alone; confirmed once 2024-25 was captured (§53.8) and 2025-26 had a prior too: over both seasons' events,
+1 picks 65.9% of winners, 0.75 65.5%, 0.5 65.0% and 0.25 64.2%, with margin error within 0.03 of each other (0.75 and
+0.5 edge 1 on showcase margin error alone).
+
+### 53.6 The indoor teams' clubs
+
+Every indoor team is tied by hand as §52.1's are, in `data/field-hockey/club-rating/club-identity.json` (gone) (since
+2026-12-20 `data/field-hockey/national-clubs.json`, §56; renamed from
+`clubs.json`: `scripts/refresh/refresh-player-registry.sh` commits every `data/*/clubs.json` git finds, and git's `*` crosses
+folders). Added: the indoor-only clubs USA Field Hockey ranks (Hereford, Stealth, Majestx, Richmond Panthers United)
+and others it does not (CNY, Capital District Stampede, Recon, Norlanco Stix, Stateline, TGT, Long Island); prefixes for
+"Next Level (PA)", "MJK" (Mid-Jersey Knights), "PGH Venom", "SOMD" and others; and `teams` entries for names a prefix
+cannot settle (Freedom HKY's "FREEDOM 1", ELITE's "ELITE U16 Black", Hartford Havoc's "Havoc Blue"), each with why.
+Left out, with why: "Stampede U14" and "Stampede U16 Lime" (two New York Stampedes), "Power Blue" (PA Power or
+PowerHouse), "U 19 SHR". A team an event prints in two letter cases is one side under both names, and a game between
+two teams of one club is one of the club's games.
+
+### 53.7 Adding a qualifier, and what is still to collect
+
+- **2026-27's qualifiers** are on TourneyMachine: once one has finished, add a line to `src/domain/club-rating/nitq-editions.ts`
+  (its TourneyMachine id, dates, venue and its row of USA Field Hockey's host table), then `pnpm fetch-past-results
+  --set ranking --edition nitq-<site>-<NIT year>` (a qualifier is named for the NIT it leads to: December 2026's are
+  2027's), tie its new team names (the test lists them) and `pnpm
+  build-club-rating`. The rating reads every qualifier listed.
+- **2025-26's** were not on TourneyMachine: `pnpm fetch-nitq-sheets` reads USA Field Hockey's PDF sheets
+  (`src/ingest/tournament-captures/nitq-sheets.ts`), one per site and age group, listed in `NITQ_SHEET_SITES` with the aliases a sheet's
+  crossovers need ("NL Blue" for "Next Level u16 Blue"). Most of 2025-26's sites turned out to be on TourneyMachine
+  after all (§53.8); Meadowbrook alone posted sheets, and The Training Center's results are nowhere to be found.
+- **2024-25**: captured (§53.8), but for the 2024 Shooting Star, two 2025 regional brackets and Region 5's U-19 sheet.
+- The Winter Escape's open division, left out here because its teams name no age, is rated since §68.2, 2025's with it.
+- **Every other event still to capture is listed in §68.4.**
+
+### 53.8 The 2024-25 season, and where the rating stands (2026-12-20)
+
+> Where it stands now: §66.4.
+
+Owner asks, 2026-12-20, before merging: "So before merging I thought we said we could get the accuracy up to 80+.
+What changed?", then "Ok let's wait for the 24-25 data and see where we are." 80% was never measured: the best was
+77.8% of 2025-26's championship winners in a scratch harness, with "about three in four to four in five" as the likely
+ceiling (§53.1).
+
+**Captured** (DATA-SOURCES §1.16h, `src/domain/club-rating/history-editions.ts`, `src/domain/club-rating/nitq-editions.ts`), all as
+rating inputs only: the 2024 National Hockey Festival, the 2025 Sunshine Showcase, the 2025 National Indoor
+Tournament (U-14, U-16, U-19), 17 TourneyMachine tournaments of the 2025 Regional Club Championships, the 2025 NCC, 14
+of 2024-25's 14 qualifier sites (ten on TourneyMachine, four as sheets) and 13 more of 2025-26's (on TourneyMachine: the
+season's pages link none, but the tournaments exist). The rated games went from 4,565 to 9,651, with Cal Cup 2025's U-19 division, left out while 2024-25 had nothing else (§52.3), now rated beside them. Not found: the 2024
+Shooting Star, the 2025 Winter Escape, the 2025 Region 7 U-16 and Region 8N U-14 brackets (USA Field Hockey links no
+results), Region 5's 2025 U-19 sheet (one PDF, not read) and The Training Center's 2026 qualifier. 87 new team names
+needed a hand tie (`club-identity.json`), and Cal Cup 2025's "SoCal Whipits" one more: 23 new clubs, prefixes for spellings ("HHFHC" is Hartford Havoc, "Rye
+Academy" Rye FHA, "W C EAGLES"), and 19 names left out for want of a source ("Elite", "Thunder", "Storm"). Brighton's and Ithaca's 2026-27 qualifiers
+(December 19-20) then added 167 games. Ithaca's U-19 had "Surge Orange" and "Surge Black", and both are
+Electric Surge's colors (USA Field Hockey's 2016 U-14 NIT team list prints "Electric Surge Black" and "Electric Surge
+Orange"), so "Surge Orange", one of the 19 until then, is tied too. "SI Huskies" and "Stampede U19 Black" are left out.
+
+**The forward-chain test**, as built (2024-25 has no prior, so its numbers are a first season's):
+
+| Season, events | Winners picked | Margin error |
+|---|---|---|
+| 2024-25 championships | 71.4% of 569 | 2.46 |
+| 2025-26 championships | 74.5% of 685 | 2.30 |
+| — U-14 / U-16 / U-19 | 71.8% / 78.2% / 72.9% | |
+| 2025-26 showcases | 62.5% of 1,052 | 2.73 |
+| 2025-26 indoor | 64.3% of 2,190 | 3.17 |
+| 2026-27 showcases | 68.7% of 588 | 2.56 |
+| All seasons, all events | 65.8% of 6,569 | 2.89 |
+
+What 2024-25 adds, on the same 2025-26 games predicted with and without it: championships 75.1% against 74.6% (642
+games, margin error 2.29 against 2.31), showcases 65.8% against 62.9% (407), indoor 63.5% against 60.6% (1,682). It also
+lets 2025-26's showcases and indoor games be predicted at all for clubs with no earlier 2025-26 game: 1,052 showcase
+games against 407. 2026-27's showcases are unchanged (68.7%). §53's parameters were swept again on both seasons: no
+change is worth a point (`lambdaClub` 5 gains 0.3 overall; `lambdaProgram` 1 gains 1.3 on championships and loses as
+much on showcases and indoor), so they stay.
+
+So the rating picks about three championship winners in four. A quarter of decisive championship games go against
+the better-rated team, many by a goal; more data has moved that by half a point, not five.
+
+## 55. The National Indoor Festivals in the club rating (2026-12-20)
+
+Owner asks, 2026-12-20: "Should we add the NIF OC to our club rankings algorithm?", then, after the answer (neutral on
+the forward-chain test, but it fills a thin 2026-27 and is USA Field Hockey's own event): "Ok let's add both the NIF and
+the NIF OC." USA Field Hockey's National Indoor Festivals, February's in Virginia Beach (NIF) and since December 2025
+a second in Ocean City, Md. (NIF OC), are now rating inputs, captured like the qualifiers (DATA-SOURCES §1.16k,
+`src/domain/club-rating/nif-editions.ts`). §51.1 had left out "indoor events other than USA Field Hockey's"; the festivals are
+USA Field Hockey's, and they were missing only because nobody had captured them. No page shows the rating still.
+(`data/field-hockey/club-events.json` leaves the festivals out of the NorCal club calendar for its own reason, no
+Northern California club lists them; that stays.)
+
+### 55.1 What is rated
+
+The 2025 and 2026 NIF and the 2025 and 2026 NIF OC: 591 games in the girls' divisions, every division captured. Rated:
+U-16 and U-19 at all four, and U-14 only where TourneyMachine names it girls (the 2025 NIF's "Girls U-14", the 2026
+NIF OC's "U-14 Girls"). Each event
+offered a U-14 Co-Ed beside U-14 Girls; the 2026 NIF and the 2025 NIF OC print one "U14", and the 2026 NIF's holds
+teams from the 2025 NIF's co-ed U-14, so neither is rated as a girls' division (*since §70 those two and the 2025 NIF's
+"Co-Ed U-14" are rated, as divisions co-ed teams play in*). U-10 and U-12 are co-ed and
+never rated. The 2026 NIF OC (Dec. 19-20) was captured on 2026-12-21, once all 201 of its games were scored.
+
+### 55.2 The teams' clubs
+
+Tied by hand as §53.6's were (`club-identity.json`, checked 2026-12-20; now `national-clubs.json`, §56), most by the clubs' existing prefixes. New:
+
+- **Clubs** seen nowhere else, each with every age group under one name: Delaware Surge ("Delaware Surge Kona",
+  "… U16 Pipeline"; never Electric Surge's or Elevate/SURGE's "Surge"), RAM, CFHC, Beastie Elite, Steel FHC and
+  Sistas with Stix. None is in USA Field Hockey's December 2026 rankings, so none has a state.
+- **SFH is not SF Hawks.** The prefix "sfh" was San Francisco Hawks'; it is now a club of its own (*Sun Field Hockey,
+  §62*). Shooting Star's
+  club file (`shootingstar-clubs.json`) already kept "SFH" apart as a club outside California, and its teams play
+  eastern events: "SFH U14 Purple" and "SFH U14 Orange" at the 2026 U-14 NIT in Manheim, Pa., where SF Hawks played as
+  "SF Hawks U14 COED"; "SFH U16" at Shooting Star 2026 and the Millersville qualifier; three teams at the Ocean City
+  festivals. Those three earlier names (2025-26 and 2026-27 games) leave SF Hawks' rating; the 2025-26 championships
+  check went from 74.3% to 74.5% of winners with it.
+- **A prefix** "paac" for PA Accelerated: USA Field Hockey's 2021-22 qualifier assignments list "PAAC TOUGH" under the
+  club PA Accelerated.
+- **`teams` entries**: "Little FireStyx" and "… II" (Firestyx's U-14; Firestyx plays every other age group at the same
+  festival), "Xtremee" (NoVa Field Hockey Xtreme, whose U-16 team at the same festival is "Xtreme"), Summit's "U16 Monroe", "U16 Madison" and "U19 Kinsman" (its 2025 NIF teams were "Summit Monroe",
+  "Summit Madison" and "Summit Kinsman"), "Nova Extreme" (NoVa Field Hockey Xtreme) and "Hammer U16 Blue" (Hammers).
+- **Left out**, with why: "Hockey Rocks" and "Hockey Rocks Gold" (Saints FHC plays as "Saints Hockey Rocks", in the
+  same division as "Hockey Rocks", and no page says whether the bare name is Saints'), "STORM U16" and "STORM U19"
+  (as §53.6's "Storm"), "Rebels U16".
+
+Of the 2,024 team names the rating already read, only the three SFH names changed club (each checked against the file
+before).
+
+### 55.3 A festival's weight
+
+At an indoor game's weight (1, §53.2) the festivals cost the forward-chain test (§53.1) about a point of 2025-26
+championship winners: almost all of it from the 2026 NIF, played two months before the regionals. The 2025 NIF and the
+2025 NIF OC alone moved nothing. A festival is where clubs bring their second and third teams ("HTC 3", "Hammers Blue
+2"); its own games are the hardest the rating predicts (about half their winners), and at full weight they move a
+club's program, which its championship side shares (§53.3). So festivals are a role of their own, `festival`, with
+`festivalWeight` (`src/ingest/club-rating/`), and the check reports them apart.
+
+| Festival games' weight | 2024-25 championships | 2025-26 championships | 2025-26 showcases | 2026-27 showcases | Every outdoor game |
+|---|---|---|---|---|---|
+| Not rated (before) | 71.4% (2.456) | 74.5% (2.305) | 62.5% (2.736) | 68.5% (2.555) | 68.5% (2.549) |
+| 0 | 71.3% (2.454) | 74.5% (2.304) | 62.6% (2.743) | 68.5% (2.557) | 68.5% (2.552) |
+| **0.25, as built** | **71.5% (2.453)** | **74.5% (2.307)** | **62.7% (2.740)** | **68.5% (2.557)** | **68.5% (2.551)** |
+| 0.5 | 71.1% (2.459) | 74.0% (2.314) | 62.8% (2.741) | 68.5% (2.558) | 68.4% (2.554) |
+| 1 (an indoor game's) | 71.1% (2.463) | 73.6% (2.321) | 62.5% (2.741) | 68.2% (2.560) | 68.1% (2.556) |
+
+Winners picked (margin error in goals), measured on 2026-12-21 with all four festivals and the SFH split (55.2). "Every
+outdoor game" pools the championship and showcase lines of all three seasons. "Not rated" and 0 differ only in which games the check can predict: at 0 a
+club the festivals alone had shown counts as known, so its later games are predicted too. 0.25 is within a fifth of a
+point of leaving the festivals out on every outdoor line, and keeps their games in the fit. `tests/ingest/club-rating/club-rating-forecast.test.ts` holds the
+championships within half a point and a hundredth of a goal of leaving them out (the winners over both seasons together
+since §68.5).
+
+### 55.4 What the festivals add
+
+Clubs USA Field Hockey ranks but the rating saw seldom (Delaware Surge, RAM and the Virginia and Maryland clubs whose
+indoor season is the festivals), and, from the December festival in Ocean City, games early in a season that has few
+(2026-27 had the Thanksgiving showcases and the first qualifiers alone; the 2026 NIF OC adds 128 games). Their own
+games are predicted at 56% (2024-25), 51% (2025-26) and 54% (2026-27, the NIF OC) of winners; the check prints them as
+`festival`.
+
+### 55.5 Adding a festival
+
+Once one has finished: a line in `src/domain/club-rating/nif-editions.ts` (its TourneyMachine id, from USA Field Hockey's event
+page; its girls' divisions, U-14 only where TourneyMachine names it girls), `pnpm fetch-past-results --set ranking
+--edition <id>`, its new team names tied (`tests/data/club-rating-file.test.ts` lists them), `pnpm build-club-rating` for
+each season it changes, and the rated-game count in that test.
+
+## 56. One national club registry (2026-12-20)
+
+Owner ask, 2026-12-20: the tournament pages and the national clubs better organized and unified. Field hockey had three
+lists of clubs outside California that did not know about each other: one curated clubs file per tournament
+(`festival-clubs.json`, `shootingstar-clubs.json`, `nitq-clubs.json`, `winterescape-clubs.json`, §35.2, §37, §49.8,
+§54.4), which repeated 71 of their 145 club slugs with the same region, website, description and evidence, and the
+rating's club identity file (`club-rating/club-identity.json`, §52.1), which named 131 of those clubs again, 44 of the
+tournament slugs under another slug. They are now one file, `data/field-hockey/national-clubs.json`. `data/field-hockey/clubs.json` (the 28
+California clubs with players and club ties, `/clubs`) is not part of it; a registry club links to one of those by
+`siteClub`, as before. Each registry club with a team at a tournament here has a page listing all of them,
+`/national-clubs/<club>` (§59).
+
+### 56.1 The file
+
+- **`clubs`**: each club once. `slug`; `name`, the display name the tournament pages print; `state` and `usafh` as USA
+  Field Hockey's December 2026 rankings list it, with the identity file's `note` and `joint`; `ratingName` where the
+  rating printed another name (73 clubs, so the rating files print what they printed); `match`, its prefixes; the
+  profile the tournament files carried (`region`, `california`, `norCal`, `siteClub`, `website`, `description`, each
+  only with `evidence`); `aliases`, the slugs its tournament pages had before (44); and `programOf`, the club it is a
+  team or program of.
+- **`teams`**: the identity file's name-keyed ties, for the rating.
+- **`events`**, by the event's data name (`festival`, `shootingstar`, `nitq`, `winterescape`): that file's own
+  `checkedOn` and `sources`; `clubs`, the slugs of the clubs researched for it; `overrides`, what the event says of a
+  club otherwise (an extra prefix, or the name, region, website or description its pages printed); and `teams`, a team
+  name tied to one of its clubs or to none.
+
+The contract is `src/domain/tournaments/national-clubs-schema.ts`, the read rules `src/domain/tournaments/national-club-registry.ts` (an event's view of its
+clubs, `eventClubs`; `tieTeam`; `rootClub`; `findNationalClub`, which also takes an old slug), and the bundled file is
+`src/store/tournaments/national-clubs.ts`, which checks every `siteClub` against `clubs.json` at import. None of them reads
+the filesystem. The tests are `tests/store/tournaments/national-clubs.test.ts`.
+
+### 56.2 One rule ties a team to a club
+
+`src/domain/tournaments/national-club-match.ts` is the one rule both sides use: an exact `teams` entry, else the longest prefix the name
+starts with at a word boundary, after lower case and a leading age token are taken off, else no club. It is the
+rating's old rule, which also takes off TourneyMachine's '*' and reads "U 16" and "16U" as age tokens; every team of
+the four tournaments resolves as it did under the pages' old rule.
+
+- **At an event** (`src/domain/tournaments/event-clubs.ts` `resolveFestivalClubs`) a team is tried against the event's
+  own clubs only: their prefixes, the event's extra prefixes (which win over another listed club's), and the event's
+  `teams`. A team none ties takes an automatic club of its own name, as in §35.2.
+- **For the rating** (`src/ingest/club-rating/identity.ts`) a team is tried against every club and the registry's
+  `teams`; a program's team counts for its parent, and a joint squad ranked together takes its members' teams (§51.3).
+
+An event lists its clubs because a prefix that is right for the rating can be wrong at an event that was researched
+without it. Tried against every club, 156 of the 718 teams of the four tournaments would have changed club, most of them
+at NITQ sites read after their clubs were (Collegeville, Downingtown, Ithaca), where a team no club was researched for
+takes an automatic club by design.
+
+### 56.3 How the files were merged
+
+- **The rating's slug wins.** Where a tournament club was a rating club under another slug (`san-francisco-hawks` and
+  `sf-hawks`, `fhl` and `fh-life`, `htc` and `htc-fhc`), the two are one club under the rating's slug, and the
+  tournament slug is an alias. Its tournament pages moved with it (`/festival/clubs/sf-hawks`); the old URLs are not
+  sent on yet.
+- **Programs.** A tournament club that is a team or program of a rating club, not the club itself, stays a club of its
+  own with `programOf`: NorCal Wolves (NorCal Impact's) and Omega Blue (Omega's). Its pages are unchanged, and the
+  rating counts its games as the parent's, as before. HTC CA stays its own club, not a program: the rating ranks HTC-CA
+  apart from HTC FHC (§51.2).
+- **Profiles.** Where two tournament files said different things of one club, the most recently checked file gives the
+  club's value (Winter Escape, then the NITQ, then Shooting Star, then the festival); a null is no claim. The older
+  event keeps what its pages printed as an override, so no page changed: Blue Star, Mid-Jersey Knights and Summit at the
+  festival, Next Level (PA) at Shooting Star, and the descriptions Shooting Star and Winter Escape did not carry.
+  Evidence is the union of every file's, each quote once.
+- **Prefixes.** A tournament prefix is the club's own unless the rating ties that text, or a team name it lists,
+  elsewhere; then it is the event's. So "styx" and "rise" are Shooting Star's and Winter Escape's alone (the rating
+  left "STYX 16" and "Rise U19" untied until §69.3, and ties each such name by hand), as are "alpha - empower", "elevate/surge" and Shooting Star's three (and, until §63 tied it club-wide, "sws")
+  Next Level (PA) names.
+- **One team tie.** Winter Escape's "Ambush" is tied to no club: Charlotte Ambush is a Winter Escape club, and its
+  rating prefix "ambush" would otherwise have taken a team the event left unattributed.
+
+Every team of the four tournaments has the club, name and profile it had (only the slugs above changed), every name
+the rating reads resolves as before, and both rating files rebuild byte for byte.
+
+### 56.4 The teams no club claimed (2026-12-21)
+
+Owner ask, 2026-12-21: "go ahead and do the research." A team ties only to the clubs researched for its event (§56.2),
+so the three NITQ sites read on 2026-12-20 with no research, and the 23 Winter Escape teams the first pass left, stood
+as 124 clubs made from team names: "MAYHEM Blaze" and "MAYHEM Blizzard" were two clubs, and neither was Mayhem. The
+research (DATA-SOURCES §1.16d and §1.16i) put each club on its event's list where a page or the name itself settles
+it:
+
+| Event | Clubs made from names, before | After | Teams still with no club |
+|---|---|---|---|
+| NITQ, Collegeville | 34 | 1 | Stampede U16 Lime |
+| NITQ, Ithaca | 38 | 1 | Stampede U19 Black |
+| NITQ, Downingtown | 37 | 1 | U19 Purple |
+| Winter Escape | 15 | 4 | YOLO TEAM 1 and 2, Storm U14, Storm/LIFT, Ambush |
+
+- **No rule changed.** The `nitq` list grew from 9 clubs to 50 and the `winterescape` list from 75 to 86; four clubs
+  are new (RNY Field Hockey, Rocky Mountain FHC, Cross River Combo, Live Oak Field Hockey). A team left with no club
+  is a `teams` entry of its event tied to none, so the next read does not look like new work.
+- **A name alone is enough when it is the club's own** and USA Field Hockey's club finder shows one club of it. A
+  bare word two clubs share is not: "Stampede", "Storm" and "Purple" stay untied, as the rating leaves them.
+- **One correction.** Elite H is a New York club, not CT Elite; its Connecticut region and website are gone.
+- **Addresses.** A club made from a name had a page at its name's slug. Those 95 pages are gone and are not
+  redirected: they were two days old at the NITQ sites and a week old at the Winter Escape, and a name-made club's
+  address was never stable (a new team could regroup it).
+- The festival's two name-made clubs (the adult teams Stars and Stripes) are by design (§35.2).
+
+## 60. The national club rating: a club's depth (2026-12-21)
+
+Owner ask, 2026-12-21: "See if you can improve our club ranking methodology." One change is made, measured by the
+forward-chain test (§53.1); the others tried are listed in 60.5 so they are not tried again. **No page shows the
+rating** still (§51.8 item 1).
+
+### 60.1 What was wrong
+
+A club's rating was its best side's strength (§52.4, §53.4), and a side is each team of each showcase and indoor event
+(§51.4). A side plays about five games, and its deviation from the club is pulled toward 0 with one game's weight, so a
+side's strength carries about a goal of luck. The best of many such sides is partly the luckiest, so the more sides a
+club had (two teams at six events are twelve) the higher it was likely to stand, for attending, which is what §51.1 set
+out to stop. It showed three ways:
+
+- **Rank ranges were wide**: 2025-26's U-19 top 10 spanned 15.6 places each on average, and one club was in the top 10
+  in 90% of resamplings.
+- **Championship margins were overstated where clubs had few games** (clubs with 1 to 5 games that season: the
+  result moved 0.62 goals for every goal predicted).
+- **One bad or good weekend moved a club far**: WC Eagles, first at every age in 2025-26, was 20th at U-19 in 2026-27 on
+  two Shooting Star teams (§52.6).
+
+And the best side was standing in for something real. Regressing 2024-25's and 2025-26's 896 championship games in
+which neither club's championship side had yet played, on what the rating knew beforehand:
+
+| Predictors of the margin | Margin error | Winners |
+|---|---|---|
+| The clubs' effects alone | 2.62 | 71.1% |
+| + how far each club's best side stood above its effect (§53.4's predictor) | 2.50 | 73.9% |
+| + instead, the expected best of the most teams each club fielded at one event (60.2) | 2.32 | 75.8% |
+| + both | 2.31 | 76.7% |
+
+Once the number of teams is known, the best side's own margin adds almost nothing (its weight falls from 0.66 to
+0.24). A club's effect is its teams' average level (§53.3); its championship side is its best team; and how far the best
+stands above the average grows with how many teams the club has.
+
+### 60.2 The change
+
+> §66 (2026-12-22) counts depth over a club's two deepest events, an indoor team as 0.8 of an outdoor one; `depthSpread`
+> is 3.
+
+- **Depth**: for a club and age group, the most teams it fielded at one event of the season, championships apart
+  (`depth` in `src/ingest/club-rating/`; WC Eagles' U-16 is 11, from the 2026 U-16 NIT). Teams at one event,
+  never events attended: a club that goes to six events with one team has a depth of 1.
+- **The championship side's prior**: its deviation is pulled, with the same one game's weight, not toward 0 but toward
+  `depthSpread` × the expected largest of `depth` standard normal draws (`expectedBest`: 0 for one team, 0.56 for two,
+  0.85 for three, 1.03 for four, 1.16 for five, 1.54 for ten). `depthSpread` is 2 goals, the spread of a club's teams
+  around its effect. Showcase and indoor sides are pulled toward 0 as before: they are the teams the average is of.
+- **A club's rating** is its championship side's strength once that side has played, and till then its effect plus the
+  same lift, what its depth expects of that side. It is no longer the best of its sides. The file lists every side as
+  before, each club's `depth` beside its `effect`, and `method.depthSpread`.
+- **Predicting** (`predictStrength`): a championship game by the two ratings; a showcase or indoor game by the effects,
+  unchanged.
+
+### 60.3 What it does to the forward-chain test
+
+| | Before | With depth |
+|---|---|---|
+| 2024-25 championships | 71.5% of 575, 2.444 | 72.0%, 2.265 |
+| — U-14 / U-16 / U-19 | 70.8% / 72.1% / 71.5% | 74.0% / 74.1% / 67.7% |
+| 2025-26 championships | 74.5% of 685, 2.300 | 76.8%, 2.169 |
+| — U-14 / U-16 / U-19 | 72.8% / 77.4% / 72.9% | 75.7% / 76.6% / 77.9% |
+| 2024-25 showcases | 69.8% of 305, 2.530 | 69.8%, 2.530 |
+| 2025-26 showcases | 62.7% of 1,060, 2.740 | 63.1%, 2.724 |
+| 2026-27 showcases | 68.5% of 588, 2.557 | 67.5%, 2.550 |
+| Indoor, all seasons | 62.9% of 3,505, 3.185 | 62.8%, 3.185 |
+| All seasons, all events | 64.9% of 7,116, 2.937 | 65.1%, 2.913 |
+
+Winners picked, then margin error in goals. The margin error is the measure to read: one season's championships are
+some 600 decisive games, so a share of winners is good to about 1.7 points either way, and no change of a point is
+evidence by itself (2024-25's U-19 fell 3.8 points, 7 games, while its margin error fell from 2.29 to 2.27). The margin
+error falls in both seasons and in each of their six age groups.
+`tests/data/club-rating-file.test.ts` holds the championships to more winners and a tenth of a goal less error with depth
+than without, in both seasons.
+
+Since this section the check also caps a predicted margin at `cap`, as the result is capped: a nine-goal forecast of a
+game that can count five is five. That alone took the "before" column from §55.3's 2.453 and 2.307 to 2.444 and 2.300.
+
+`depthSpread`, on the same test (championships; the other lines move by hundredths):
+
+| `depthSpread` | 2024-25 | 2025-26 |
+|---|---|---|
+| 0, rating still the championship side or the effect | 68.5%, 2.576 | 72.7%, 2.383 |
+| 1 | 71.3%, 2.379 | 75.6%, 2.235 |
+| 1.5 | 71.8%, 2.312 | 76.8%, 2.192 |
+| **2** | **72.0%, 2.265** | **76.8%, 2.169** |
+| 2.5 | 71.8%, 2.245 | 76.9%, 2.169 |
+| 3 | 72.3%, 2.246 | 76.1%, 2.190 |
+
+2 to 3 are level; 2 is taken as the smallest of them, and it agrees with the model's own weights (a side's pull of one
+game says a club's teams spread about as far as one game's margin does, some 2.5 goals). The first row is why the best
+side was there at all: with neither it nor depth, the rating loses three points.
+
+### 60.4 What it does to the rating
+
+> The rank ranges and shares in this table are the old resampling's, which were far too narrow (§64.3).
+
+| Top 10 | Mean rank range, places | Clubs in the top 10 in 90% of resamplings | Clubs kept |
+|---|---|---|---|
+| 2025-26 U-14 | 10.5 → 6.3 | 5 → 7 | 5 |
+| 2025-26 U-16 | 10.2 → 6.0 | 4 → 6 | 6 |
+| 2025-26 U-19 | 15.6 → 7.7 | 1 → 4 | 5 |
+| 2026-27 U-14 | 5.8 → 5.1 | 6 → 6 | 6 |
+| 2026-27 U-16 | 12.6 → 6.0 | 4 → 6 | 5 |
+| 2026-27 U-19 | 13.4 → 5.4 | 4 → 7 | 7 |
+
+Ranges are about half as wide, and about half of each top 10 changed. WC Eagles stays first at every age in 2025-26
+(`tests/data/club-rating-file.test.ts`), and in 2026-27 is 7th at U-19, from 20th (§52.6). Elevate/SURGE's one Shooting Star
+team (§52.4 met it once already) leaves 2026-27's U-14 top 10. 2026-27 is still provisional until the Sunshine Showcase (§52.6): it has
+no championship side yet, so every club there rates effect plus lift.
+
+**What to watch**: a club's depth counts what the registry ties to it, so a club with teams left untied (§52.1) reads
+shallower than it is; and an indoor team is smaller than an outdoor one, so a club fields more of them. The lift grows
+slowly past four teams, which limits both. Depth is this season's only: a club's first championship game before any
+showcase or indoor event of its own has no lift, as before.
+
+### 60.5 Tried and left out
+
+Each on the same test, alone or beside depth. None moved the lines in one direction by more than their noise:
+
+- **An indoor goal worth less than an outdoor one** (indoor margins × 0.5 to 0.8): outdoor margin error within 0.015.
+- **A club's own indoor offset** (a term only its indoor games share): a point of 2025-26 championship winners for a
+  point or more of showcase and indoor winners.
+- **Recent games weighing more** (a game's weight halving every 60, 120 or 240 days): no one direction. At 60 days,
+  two points more of 2025-26's championship winners and a point and a half fewer of 2026-27's showcase winners; at 120
+  and 240, within half a point.
+- **A capped margin read as "at least five"** rather than five (censored least squares): under a point.
+- **A cap of 3, 4 or 6**: winners within a point or two, up on one line and down on the next (margin errors under
+  different caps do not compare).
+- **A different pull for the championship side**, and a prior below average for a club last season did not see: nothing.
+- **Depth for every side**, each side pulled toward the mean of the best "teams sent" of the club's depth: championships
+  as good, showcases up to three points worse. A club's one team at a showcase is not reliably its best.
+- **Events attended** predicts championship results too (the regression of 60.1 prefers a count of all sides to depth
+  alone, 2.21 against 2.32). Left out on purpose: it would pay a club for attending (§51.1).
+- **§53's weights again**, beside depth (`lambdaProgram` 1, `lambdaClub` 5, `lambdaSide` 0.5 and 2, `festivalWeight` 0
+  and 1): none worth a point, so they stay.
+
+## 61. The national club rating: a named team across events (2026-12-21)
+
+Owner ask, 2026-12-21, on §60: "Should showcase and indoor matches all be treated separately? Look at the numbers."
+Since §51.4 each team of each showcase or indoor event is a side of its own, tied to its club and to nothing else: "WC
+Eagles Red" at one qualifier and "WC Eagles Red" at the next were two sides that shared only the club. The numbers say
+that is right against the club and wrong against the team's own earlier events. **No page shows the rating** still.
+
+### 61.1 The numbers
+
+**Do a club's teams differ from each other, lastingly?** Each side's deviation from its club's effect, 2024-25 and
+2025-26, sides of four games or more (3,060; 1,290 of them carry a name the club used at another event that season),
+paired with the club's sides at its other events:
+
+| Pairs of one club's sides at two events | Same team name | Another name |
+|---|---|---|
+| Both outdoor | r = 0.42 (172 pairs) | −0.17 (626) |
+| Both indoor | 0.22 (862) | −0.17 (5,462) |
+| One indoor, one outdoor | 0.17 (616) | −0.09 (5,822) |
+
+A named team carries part of its level to its next event, more outdoors than indoors, and little across surfaces. (The
+negative figures are what deviations from a shared average do.)
+
+**What grouping predicts best?** The forward-chain test (§53.1) with a side defined each way, §60's model otherwise,
+predicting a showcase or indoor game from the club's effect:
+
+| A side is | Championships 2024-25 | 2025-26 | Showcases, three seasons | Indoor | All |
+|---|---|---|---|---|---|
+| each team of each event (§51.4) | 72.0%, 2.265 | 76.8%, 2.169 | 69.8 / 63.1 / 67.5% | 62.8%, 3.185 | 65.1%, 2.913 |
+| a club's teams at one event, together | 71.3%, 2.324 | 74.2%, 2.231 | 68.9 / 63.0 / 67.3% | 62.1%, 3.191 | 64.3%, 2.927 |
+| a club's outdoor teams, and its indoor teams | 72.3%, 2.333 | 75.8%, 2.207 | 63.0 / 61.8 / 67.0% | 62.8%, 3.184 | 64.4%, 2.926 |
+| every team but the championship side, together | 71.3%, 2.338 | 75.8%, 2.186 | 65.6 / 62.7 / 66.3% | 62.7%, 3.169 | 64.5%, 2.909 |
+| the club, championship side included | 63.8%, 2.817 | 69.5%, 2.585 | 62.0 / 61.2 / 60.0% | 58.9%, 3.284 | 60.5%, 3.049 |
+
+Every pooling costs the championships, and the last, one side per club, costs eight points: a club's showcase and indoor
+teams are not its championship side (§51.4 stands), nor each other. But one team under one name is one team:
+
+### 61.2 The change
+
+A side at a showcase or indoor event is now **one outing of a named team**: the club, the age group, the surface
+(outdoor for a showcase, indoor for an indoor event or festival) and the team's name, letter case folded
+(`SideKey.team`). The named team has a level of its own, pulled toward 0 with `lambdaTeam` 1 (one game's weight), that
+every outing shares; each outing keeps its own deviation as before (`lambdaSide`). A side's strength is program +
+age-group effect + its team's level + its own deviation. Championship sides and teams no club claims have no such
+term, and a club's depth, effect and rating are read as in §60. `predictStrength` gives a showcase or indoor game the
+club's effect plus the team's level when the team has played before that season; a new name starts at the club's level.
+
+A partial link, not one side per name: the correlations of 61.1 are 0.2 to 0.4, and rosters change under a name (§51.4).
+
+### 61.3 What it does to the forward-chain test
+
+| | §60 | With named teams |
+|---|---|---|
+| 2024-25 championships | 72.0% of 575, 2.265 | 73.0%, 2.251 |
+| 2025-26 championships | 76.8% of 685, 2.169 | 76.8%, 2.135 |
+| 2024-25 showcases | 69.8% of 305, 2.530 | 68.2%, 2.563 |
+| 2025-26 showcases | 63.1% of 1,060, 2.724 | 62.1%, 2.690 |
+| 2026-27 showcases | 67.5% of 588, 2.550 | 67.5%, 2.563 |
+| 2024-25 indoor | 61.1% of 1,132, 3.215 | 66.1%, 3.046 |
+| 2025-26 indoor | 64.0% of 2,186, 3.165 | 66.3%, 3.091 |
+| 2026-27 indoor | 59.9% of 187, 3.240 | 65.2%, 3.201 |
+| All seasons, all events | 65.1% of 7,116, 2.913 | 66.5%, 2.850 |
+
+The gain is indoors, where a club's teams meet the same field at qualifier after qualifier: 3.4 points of winners over
+3,505 decisive games (about four times what chance moves a share that size) and a tenth of a goal, in each of the three
+seasons. Championship margins improve a little in both seasons, because a club's effect is no longer moved by which of
+its named teams an event happened to draw. Showcases are level: few outdoor teams have an earlier outdoor event that
+season to be known from. `tests/data/club-rating-file.test.ts` holds the indoor gain (two points, 0.05 goals) and the
+championships no worse.
+
+`lambdaTeam` at 0.5, 1, 2 and 4: indoor winners 66.5%, 66.2%, 65.8% and 64.4%; 0.5 costs 2024-25's showcases 0.07 goals,
+so 1. A side's own pull of 2 or 4 beside it (`lambdaSide`) gains a point of championship winners and loses as much margin
+on 2026-27's showcases: left at 1. One team per name across both surfaces predicts the same as per surface (66.5%,
+2.846 overall), so the surfaces stay apart, as 61.1's 0.17 suggests.
+
+### 61.4 What it does to the rating
+
+Little, by design: a club is still rated by its championship side or its effect and depth (§60). In 2025-26 each top
+10 keeps all ten of its clubs, none moving more than a place, and 2026-27's keep eight to ten; see `git diff` of `data/field-hockey/club-rating/`.
+A side's `rating` in the file now includes its named team's level.
+
+### 61.5 Looked at after, and left out
+
+- **The prior** (§51.5, §53.5), again beside §60 and §61: a club's new age group weighing its own old age group 0.35
+  to 1 against the younger one's (0.5 as built), `priorShrink` 0.6 and 0.75, a club's program as the prior of an age
+  group last season did not see it in, `lambdaClub` 2 and 5, `festivalWeight` 0 and 0.5. Every line within half a point
+  and 0.04 goals, no one direction: all stay.
+- **A championship side better than its depth says, again next season.** How far a club's 2024-25 championship side
+  stood above its effect and lift predicts 2025-26's championship margins a little beyond the rating (weight 0.41;
+  margin error 2.12 to 2.08, winners 77.3% to 78.8%, fitted to the 693 games it is measured on). One season is all there
+  is to test it on, so it is not built. Worth trying again once 2026-27's championships are played: the forward-chain
+  test would then have two seasons of it.
+
+## 62. SFH is Sun Field Hockey (2026-12-21)
+
+Owner ask, 2026-12-21: "For SFH, check to see if it was Summit Field Hockey, Seacoast Field Hockey or Sun Field
+Hockey." §55.2 had split "SFH" from San Francisco Hawks as a club of its own with no name or state. It is **Sun Field
+Hockey**, of Cecil County, Md., and the registry's two clubs (`sfh`, and `sun-field-hockey` with only the 2025 U-14
+NIT's teams) are now one, `sun-field-hockey`, with the prefix "sfh", the old slug as an alias and state MD.
+
+- **The club's own site** (sunfieldhockey.com, read 2026-12-21): "players can benefit from playing field hockey at SFH",
+  "in and around Cecil County, Maryland" (formerly Rising Sun Area Field Hockey Club), and its indoor travel teams are
+  "U14 Purple", "U14 Orange", "U16 Purple", "U16 Orange", "U16 White".
+- **The same teams a year apart**: "Sun Field Hockey Orange" and "Sun Field Hockey Purple" at the 2025 U-14 NIT, "SFH
+  U14 Orange" and "SFH U14 Purple" at the 2026 U-14 NIT.
+- **The club's own schedule for the 2026 Ocean City festival** (a poster the owner supplied, headed "Sun Field Hockey,
+  December 19-20"): U14 Purple against Warhawks Black, Typhoon Elite, AVA Magic Violet, High Styx Storm and Shore Byrds
+  Herons; U16 Purple against HTC, Shore Byrds Owls, High Styx Heat and Xtreme; U16 Orange against Majestx, Hammers Gray,
+  High Styx Inferno and AVA Magic Violet. Those are the pool games of "SFH U14 Purple", "SFH U16 Purple" and "SFH U16
+  Orange" in `nif-ocean-city-2026.json`, opponent for opponent.
+- **Not Summit or Seacoast**: both New Hampshire clubs play the same divisions under their own names ("Summit Lincoln"
+  and "Seacoast U14" in the SFH teams' wave of the 2026 U-14 NIT, "Summit U16" in "SFH U16"'s division at Shooting Star
+  2026), and Summit names its teams for mountains (§55.2).
+
+Its events held: the 2025 and 2026 U-14 NIT, the 2025 and 2026 Ocean City festivals, the 2026 Millersville qualifier and
+Shooting Star 2026 (U-16). The club is not in USA Field Hockey's December 2026 rankings, so its state comes from its
+own site, as RUSH's does (§52.1); with a state it loses the `state-unknown` flag. The forward-chain test is unchanged
+(championships 73.0% and 76.8%), with ten more games predictable now that the 2025 teams give the club a prior.
+
+
+## 63. A state for the clubs USA Field Hockey's rankings leave out (2026-12-21)
+
+Owner ask, 2026-12-21: "CNY looks like Central New York … PPA is probably … in Pennsylvania. Research the other clubs
+that don't have a state/location." 80 of the registry's clubs had no `state`, because `state` was read only from USA
+Field Hockey's December 2026 rankings; the rating printed them bare and flagged them `state-unknown`.
+
+- **41 already had a town.** Their `region`, with its evidence, named the state (CNY, Binghamton, N.Y.; PPA, Nazareth,
+  Pa.; Speedy Beast Dragons, Richmond, Va.); `state` now says it too. Polar Bears is "Canada", Excelsior "Jamaica".
+- **29 were looked up** (web search, 2026-12-21) and given a state only from a page that says it: the club's own site,
+  or USA Field Hockey's 2021 qualifier assignments, whose rows read team, club, state ("TGT Emerald Team Golden Triangle
+  PA"). A town is claimed only where a fetched page gave it; a search snippet alone gave nothing. Delaware Surge and
+  SoCal Whipits take their state from their name, and say so in `note`. True North and West Vancouver (WVFHC) are in the
+  December 2026 U-16 rankings under Canada, so they gain `usafh` as well.
+- **Two were another club's letters.** "SWS" is Sistas With Stix (USA Field Hockey's feature: "Sistas With Stix (SWS)
+  was founded in 2020 in South Jersey"), and "PFHC Black U16" is Princeton FHC's (the club's site signs itself PFHC and
+  lists the Sunshine Showcase). Each is now a prefix and alias of that club, as SFH is of Sun Field Hockey (§62), and
+  the rating counts their games together.
+- **Eight stay without a state**, each with why in `note`: Banana Devils, Bearcats, DragonRunners (a Cal Cup guest
+  side), HB Field Hockey, Highland Field Hockey, Steel FHC and Elevate/SURGE, for which no page was found, and PlayPro
+  Global, a touring agency for Latin American players. CFHC is read as Cleveland Field Hockey Club (its own
+  abbreviation, its 2021 team name "CFHC U16 Kilimanjaro", its festival gold), not Centercourt, which enters by name.
+
+## 64. The national club rating: more teams tied, indoor depth, honest ranges, win odds (2026-12-22)
+
+Owner asks, 2026-12-22: "Look at the rank ranges and also at matching more teams to clubs (correctly)", "Calculate the
+win percentage also and see how well the model does", and "Let's make the change for the indoor/outdoor depth
+calculation also." **No page shows the rating** still.
+
+### 64.1 More teams tied to clubs
+
+41 names were left out of the rating's clubs (240 of 20,818 team appearances). 21 are now tied; 20 names (94 appearances)
+stay out. The evidence is USA Field Hockey's qualifier **site assignments** (DATA-SOURCES §1.16l), which say how many
+teams each club sends to each site: where every other team at a site is accounted for, the one left over is the club
+that is one short. Its "NIT Qualified Teams" pages settle others by printing the fuller name.
+
+| Name as printed | Club | Why |
+|---|---|---|
+| Tsunami, Thunder, Lightning | Norlanco Stix | Qualified Teams prints "Norlanco Stix Tsunami" and "… Thunder"; Lightning is its second U-16 team at Ursinus |
+| Power Blue | PA Power | Qualified Teams prints "PA Power Blue" |
+| U16 Chi | TCOYO | Qualified Teams prints "TCOYO Chi" |
+| Six "Stampede" names | Williamsville Stampede | assigned to those sites; Capital District Stampede is assigned to Fitchburg alone |
+| U 19 SHR, Saint | Saints FHC | three U-19 teams assigned to Virginia Beach, the other two named; Region 8N's standings |
+| UN1TEDFH | Worcester County United | its site is headed "UN1TED FIELD HOCKEY" |
+| U16 Hawks | San Francisco Hawks | assigned to Louisville; the NFHCA lists its "U16 Hawks Blue" |
+| NEON, Shore Field Hockey, SI Huskies, Rebels U16, U16 Rise, Lions Cub Club | Hartford Havoc, TC Shore, Strong Island, MD Rebels, Rise Field Hockey (new), Lions Cub Club (new) | each entry's `note` |
+
+The lists also showed a **wrong tie**: "Typhoon" at Collegeville's 2025 U-19 qualifier was read as Typhoon Elite (Va.),
+which was assigned to North Lake alone. It is Norlanco Stix's second team there, so the bare prefix "typhoon" is gone.
+
+**A word any club could use is tied only where it was checked.** Such an entry lists its `events`, and
+`tests/data/club-rating-file.test.ts` fails when the name turns up at another one, until someone checks whose it is there.
+
+> §69.3 (2026-12-22) ties the Strikers, STYX, Rise and Bulldogs names below, from USA Field Hockey's older rankings.
+
+**Left out**, for want of a page: Storm, STORM U16 and U19 (Cleveland is the club one short at Brighton 2025, but
+nothing says it names a team Storm), Strikers U16 and U19, the four STYX, Rise U19 (two spellings), Rye Knots, AIM,
+Bulldogs, Breakaway Recruit - Empower, Lightning Black, Elite, Hockey Rocks, Hockey Rocks Gold and College Connection.
+
+### 64.2 An indoor team is less of a team
+
+> §66 (2026-12-22) replaces this rule: 0.6 was too harsh, and depth is no longer one event's.
+
+Depth (§60) was the most teams a club fielded at one event, on any surface. An indoor squad is about half the size of an
+outdoor one, so a club looked deeper after an indoor event. Depth is now the larger of its outdoor teams at one event
+and **0.6** of its indoor teams at one (`indoorTeam`, `depthOf`); `expectedBest` is read between whole numbers. With depth
+no longer overstated, each team of it is worth more: `depthSpread` goes from 2 to **3**. The file gives both counts
+(`fielded`) beside `depth`.
+
+Championships, winners picked and margin error, all with 64.1's ties:
+
+| `indoorTeam`, `depthSpread` | 2024-25 | 2025-26 |
+|---|---|---|
+| 1, 2 (as it was) | 73.4%, 2.254 | 76.9%, 2.134 |
+| 1, 3 | 73.1%, 2.234 | 76.5%, 2.160 |
+| 0.8, 3 | 74.0%, 2.214 | 77.1%, 2.114 |
+| 0.6, 2 | 72.8%, 2.284 | 78.2%, 2.115 |
+| **0.6, 3** | **73.1%, 2.228** | **77.8%, 2.097** |
+| 0.5, 3 | 73.4%, 2.258 | 76.9%, 2.104 |
+| 0 (indoor teams not counted), 2 | 71.9%, 2.445 | 75.9%, 2.171 |
+
+The gain is small, about 0.03 goals a season, and the winners picked do not move beyond chance. It does not hang on
+the season it was picked on: 2024-25's best pair (0.8, 3) and 2025-26's (0.6, 2.75) each beat the old one on the other
+season too.
+
+**Tried and left out**: adding the two surfaces up (outdoor teams + 0.6 of indoor) predicts better still (2.173 and
+2.056 at a spread of 2.5), as counting events attended did in §60.5, and for the same reason it is not used: a club would
+rise for entering both kinds of event (§51.1). Outdoor depth alone wherever a club has any, a smaller spread indoors, and
+the average of the two were all worse than the larger of the two.
+
+### 64.3 Honest rank ranges
+
+> §65 (2026-12-22) takes the championship side still to play out of the ranges: they now say where a club stands today.
+> The New columns below are the ranges before that.
+
+**What was wrong.** A range was the middle 80% of a club's rank over 200 resamplings of the season's games. Each
+refit kept last season's starting point and the club's depth as if they were known exactly, and a club known mostly from
+last season hardly moved. Tested on past seasons, for clubs ranked on a given day, against where the same clubs stood at
+the season's end by the same method:
+
+| Ranges as of | Clubs | Old: held the final rank | New | Old width | New width |
+|---|---|---|---|---|---|
+| 2024-12-22 | 116 | 28% | 83% | 8 | 28 |
+| 2025-04-26, before the championships | 372 | 45% | 86% | 15 | 63 |
+| 2025-12-22 | 259 | 29% | 85% | 11 | 51 |
+| 2026-04-04, before the championships | 399 | 49% | 85% | 14 | 60 |
+
+An 80% range should hold about 80%, a little more here because a range includes both its ends. The widths are over
+every ranked club; the top 15 span about 22 before the championships.
+
+**What it is now** (`drawRanks`). The fit's pulls are a prior, so the fit is the middle of a distribution over every
+strength at once. Each of 1,000 draws shakes every game's margin and every starting point by its own uncertainty, solves
+the season again and ranks the clubs; a club whose championship side has not played draws that side too. That is an
+exact draw from the model's posterior, not an approximation of it. `strengthVar` sets its scale, 1 goal² per unit.
+
+**Is that scale right?** Two games of one team at one event share its strength and not their luck, so how far the
+rating misses in both together measures the strength's uncertainty alone. Measured against what the model says:
+championships 0.77 and 0.93 to 0.96 (2024-25 and 2025-26), showcases 1.9 to 2.0 and 2.4 to 2.7 (2025-26 on), indoor
+1.7 to 2.6 and 1.9 to 2.2. So 1 is about right, a little wide outdoors and a little narrow indoors.
+`tests/ingest/club-rating/club-rating-model.test.ts` holds the draws to the variance `forecastGames` computes another way.
+
+**Limits.** Mid-championship (June 15) the ranges hold 92% and 96%: by then most of the season is in both sides of the
+comparison, so it says only that they are not too narrow. A final range has nothing later to be tested against. Depth
+is still what the club has shown so far; that it may bring more teams later is not drawn, and the December rows above
+include whatever that costs.
+
+### 64.4 Win odds
+
+A game's margin is taken as normal around the difference of the two strengths, with the variance of that difference (64.3)
+plus the game's own luck (`gameVar`: 3.1 goals² outdoors, 4.7 indoors, 27 at the indoor festivals); within 0.4 of a goal
+of level is a draw (`gameOdds`, `forecastGames`). In a championship game of ordinary uncertainty:
+
+| Better by | Win | Draw | Lose | Win, if someone must |
+|---|---|---|---|---|
+| 0.5 goals | 52% | 13% | 35% | 60% |
+| 1 | 60% | 12% | 28% | 68% |
+| 2 | 75% | 9% | 15% | 83% |
+| 3 | 86% | 6% | 7% | 92% |
+
+`pnpm build-club-rating --odds u19 "WC Eagles" "Windy City"` gives any pair's, as of the season's games.
+
+**How good they are.** `--check` scores every forecast by log loss (the penalty for the chance given to what happened;
+lower is better) against a coin flip that knows how often such games are drawn. To be fair, the numbers here are with
+the odds' four constants fitted on 2024-25 alone and scored on the later seasons, and the reverse:
+
+| Games | Log loss | Coin flip | Brier | Coin flip |
+|---|---|---|---|---|
+| Championships | 0.705 | 0.890 | 0.406 | 0.559 |
+| Showcases | 0.932 | 0.976 | 0.552 | 0.598 |
+| Indoor | 0.879 | 0.944 | 0.527 | 0.583 |
+| Festivals | 0.935 | 0.914 | 0.576 | 0.569 |
+| All | 0.867 | 0.945 | 0.516 | 0.583 |
+
+Favourites of decisive games, the same way: given 50-60%, they won 56%; 60-70%, 63%; 70-80%, 74%; 80-90%, 82%
+(said 85%); 90% and up, 92% (said 95%). As built, with the constants fitted on all three seasons, every band is within
+two points (`--check`).
+
+So the odds are useful for championships, modest for showcases and indoor games, and **no better than a coin flip at the
+National Indoor Festivals**, which is why §55.3 weighs those a quarter. They also say too many championship games will be
+drawn (10% against 7%). The model's other constants were chosen on these same seasons (§53, §60, 64.2), so only games not
+yet played are a clean test: 2027's championships should be scored before anything is tuned on them.
+
+### 64.5 Where the rating stands
+
+> Superseded by 66.4.
+
+> The ranges and 90% counts in the second table are §65's predecessors; its own are in 65.3.
+
+The forward-chain test, winners picked and margin error, before this section and after:
+
+| | Before | After |
+|---|---|---|
+| 2024-25 championships | 73.2% of 575, 2.251 | 73.1% of 580, 2.228 |
+| 2025-26 championships | 76.8% of 685, 2.136 | 77.8%, 2.097 |
+| 2025-26 showcases | 62.3% of 1,065, 2.692 | 62.6%, 2.691 |
+| 2025-26 indoor | 66.4% of 2,196, 3.089 | 66.4% of 2,238, 3.088 |
+| 2026-27 showcases | 67.3% of 588, 2.565 | 67.7%, 2.560 |
+| All seasons, all events | 66.6% of 7,147, 2.850 | 66.7% of 7,244, 2.846 |
+
+It picks winners about as well as it did. What changed is what it admits:
+
+| Top 10 | Mean range, places | In the top 10 in 90% of draws | Clubs kept |
+|---|---|---|---|
+| 2025-26 U-14 / U-16 / U-19 | 6.1 → 6.5 / 5.9 → 4.6 / 8.0 → 5.5 | 7 → 8 / 6 → 7 / 5 → 7 | 9 / 10 / 10 |
+| 2026-27 U-14 / U-16 / U-19 | 4.2 → 17.3 / 5.2 → 20.8 / 4.0 → 26.0 | 6 → 3 / 7 → 1 / 8 → 0 | 7 / 7 / 8 |
+
+A finished season's order is about as sure as it looked. This December's is not: in 2026-27 only WC Eagles at U-14 and
+U-16, and Main Line and Texas Pride at U-14, are in the top 10 in nine draws of ten, and at U-19 nobody is. That
+is one more reason to wait for the Sunshine Showcase before publishing (§51.5, §52.6).
+
+## 65. The rank ranges say where a club stands today (2026-12-22)
+
+Owner ask, 2026-12-22, on §64.3: "So I think the range should represent what the estimated rank of the club is right now,
+not at the end of the season." **No page shows the rating** still.
+
+### 65.1 The change
+
+Until a club's championship side has played, §64.3's ranges also drew how far that side would stand from what the club's
+depth expects of it, with a spread of a goal. That is a forecast: nothing about it is known in December, and it was about
+three quarters of a rating's variance and half of a top-10 range's width. `drawRanks` now ranks each draw by the rating
+clubs are listed by, so a range is as unsure as the club's level is (the games so far and last season's start) and no
+more. A club whose championship side has played is read by that side, as before.
+
+Ranks and ratings do not move; `range`, `pTop` and the contenders do. Win odds (§64.4) keep the unseen side: a
+championship game is played by it.
+
+### 65.2 Are they honest?
+
+The final rank is the wrong test of a range about today, since clubs change place when their championship sides play. So
+`checkRanges` asks where the clubs stood *that day* as the whole season tells it: each club's level with every game
+counted, and the depth it had shown by then. Hindsight is unsure too and is drawn the same way; the share of it inside an
+honest 80% range is about 80%, or a little more, as a range includes both its ends.
+
+| Ranges as of | Clubs | §52's resampling | §65 | Width, all clubs | Width, top 10 |
+|---|---|---|---|---|---|
+| 2024-12-22 | 116 | 47% | 87% | 8 → 21 | 4 → 9 |
+| 2025-04-26, before the championships | 372 | 41% | 81% | 15 → 40 | 5 → 7 |
+| 2025-12-22 | 259 | 33% | 82% | 11 → 36 | 4 → 9 |
+| 2026-04-04, before the championships | 399 | 40% | 81% | 14 → 36 | 4 → 7 |
+
+So the first ranges were too narrow by this test as well, though not by as much as against the final rank.
+
+**How far to trust that.** Hindsight shares the earlier games and the model's own scale, so the test catches ranges that
+leave something out, as the resampling did, and barely notices a wrong `strengthVar` (0.6 would hold 79%, 2 would hold
+84%). Two others look at the scale itself, and disagree:
+
+- **How far levels moved** between the day and the season's end was 1.8 times (squared) what the model expects: a scale
+  that is too small, or clubs that really change during a season, which the model does not allow for.
+- **Two different teams of one club**, at one event against different clubs, share only the club's level. Indoors their
+  misses go together 1.1 times as much as the model says (80% sure of 0.5 to 1.7; 534 clubs at an event). Outdoors they go
+  *against* each other, since a club splits its players into a stronger and a weaker team, so it measures nothing there.
+
+`strengthVar` stays 1, between them.
+
+**What they do not say**: where a club will finish. For the top 10 on those four days, these ranges held the final rank
+54% of the time, against 85% for §64.3's.
+
+### 65.3 What it does to the ranges
+
+> Before §66, which moves some ranks and widens December's ranges a little (66.4).
+
+| Mean top-10 range, places | §52's | §64.3 | Now |
+|---|---|---|---|
+| 2025-26 U-14 / U-16 / U-19 | 6.1 / 5.9 / 8.0 | 6.5 / 4.6 / 5.5 | 4.6 / 4.5 / 5.4 |
+| 2026-27 U-14 / U-16 / U-19 | 4.2 / 5.2 / 4.0 | 17.3 / 20.8 / 26.0 | 8.9 / 10.4 / 11.3 |
+
+In 2026-27, 4, 3 and 3 clubs are in today's top 10 in nine draws of ten (3, 1 and 0 before). WC Eagles at U-19 goes from
+1-13 to 1-4.
+
+## 66. The national club rating: depth shown twice (2026-12-22)
+
+Owner ask, 2026-12-22: "Fix the depth bonus for clubs with few events", after Myto's U-19 (0-7-3 in 2025-26, two teams at Cal
+Cup) ranked 59th, above San Francisco Hawks (8-5-1). **No page shows the rating** still.
+
+### 66.1 Is the bonus wrong for them?
+
+Yes. In the 901 championship games of 2024-25 and 2025-26 where neither club's championship side had played yet, how much of the
+bonus (`lift`) showed in the result, by how many events the club had played (least squares, beside the clubs' effects):
+
+| Events | 1 | 2 | 3 | 4 or more |
+|---|---|---|---|---|
+| Of each goal of bonus, came true | 0.30 ± 0.19 | 0.88 ± 0.11 | 0.81 ± 0.11 | 1.02 ± 0.07 |
+
+One event is one weekend's entry list: a club can fill a nearby event with teams it does not otherwise have.
+
+### 66.2 The change
+
+Depth is the **average of the club's two deepest events** (`secondEvent` 0.5, `depthOf`), and a second event it has not played
+counts as one team, just as one it played with one team does. So depth shown once is half believed and depth shown twice is
+believed; and, as §51.1 wants, **no event pays by itself**: going again with one team changes nothing, and a third event as
+deep as the first two adds nothing. Scaling the bonus by the number of events was the obvious fix and was tried, but it
+pays a club for attending, and predicts no better.
+
+The rule and §64.2's indoor weight depend on each other, so the three constants were chosen together. The championships
+as `--check` runs them, and again from only the games before December 22, January 20, February 10 and March 15 (a mean of
+eight margin errors, both seasons):
+
+| `indoorTeam`, `secondEvent`, `depthSpread` | 2024-25 | 2025-26 | From earlier dates | One event, several teams |
+|---|---|---|---|---|
+| 1, 0, 2 (§60) | 2.254 | 2.134 | 2.302 | −0.27 |
+| 0.6, 0, 3 (§64.2) | 2.228 | 2.097 | 2.313 | −0.31 |
+| 0.6, 0.5, 3.5 | 2.232 | 2.087 | 2.310 | −0.02 |
+| **0.8, 0.5, 3** | **2.205** | **2.087** | **2.279** | **0.00** |
+| 0.8, 0.25, 3 | 2.200 | 2.099 | 2.283 | −0.20 |
+| 0.8, 0.75, 3.5 | 2.216 | 2.090 | 2.303 | +0.24 |
+| 1, 0.5, 3 | 2.188 | 2.107 | 2.276 | −0.02 |
+
+The last column is how many goals a game such clubs did better than their rating said. Half is right for it, and nothing
+else moves it.
+
+**`indoorTeam` is not settled.** 0.6 was partly making up for depth shown once, and underrates clubs whose depth is all
+indoors (by 0.35 to 0.4 goals). Under the new rule 2024-25 prefers no discount at all and 2025-26 prefers 0.6 to 0.8; 0.8 is
+between them, and as good as 1 overall. It keeps §64.2's ask.
+
+### 66.3 What it does not fix
+
+Clubs with **one event and one team** also do worse than their rating (by 0.2 goals on those dates, and by much more when
+one event is all they have by the spring). They have no bonus to correct. Clubs that play little are weaker than their few
+games show, which is §60.5's finding that events attended predict championships; using it would pay for attending.
+
+### 66.4 Where the rating stands
+
+| | §64.5 | Now |
+|---|---|---|
+| 2024-25 championships | 73.1% of 580, 2.228 | 73.3%, 2.205 |
+| 2025-26 championships | 77.8% of 685, 2.097 | 77.7%, 2.087 |
+| All seasons, all events | 66.7% of 7,244, 2.846 | 66.8%, 2.844 |
+
+The odds stay as sure as they say (every band within two points over all events) and the ranges hold 81% on both seasons'
+championship eves. All of these constants were chosen on these seasons; 2027's championships are the clean test (§64.4).
+
+- **2025-26**: Myto's U-19 goes from 59th to 84th, below San Francisco Hawks (78th), and Coastal Clash's U-16 from 49th to 66th.
+- **2026-27**: most clubs have one event so far, so bonuses are smaller. U-19's first is now Windy City (two teams at the
+  Festival, three at Brighton), with WC Eagles second on one event's two teams; WC Eagles is still first at U-14 and U-16. A
+  top-10 range averages 12.3, 10.8 and 13.3 places at U-14, U-16 and U-19 (8.9, 10.4 and 11.3 before), since clubs
+  that were apart by their bonuses are closer.
+
+## 67. The national club rating against the 2026 NCC, and Texas Pride (2026-12-22)
+
+Owner asks, 2026-12-22: "How well did the pre-NCC and post-NCC rankings line up with the NCC results", "Check why we might have
+missed U-19 by so much on the pre-NCC", and "look into the Region 10 issue". **Nothing in the model changes**; this says why.
+
+### 67.1 The rankings against the final places
+
+Rank correlation between a club's rank and its final place (22 places at U-16, where 18th and 20th are open, DATA-SOURCES),
+with the rating fitted on the games before June 22, 2026, and on the whole season, which has the NCC's own games in it:
+
+| | U-14 | U-16 | U-19 |
+|---|---|---|---|
+| Before the NCC | 0.81 | 0.81 | 0.59 |
+| After it | 0.92 | 0.88 | 0.79 |
+| What the model expects before it | 0.73 | 0.75 | 0.57 |
+| Knowing every side's true strength | 0.77 | 0.79 | 0.67 |
+| Had the higher-rated club won every game | 0.98 | 0.96 | 0.84 |
+
+The last three rows replay the event's own pools and bracket: the first two of them 4,000 times, with strengths drawn from the
+fit (§64.3) and each game's own noise, the last once with neither. The rating before the NCC picked 75% of its 193 decisive games (76%, 74% and 76% by age).
+
+**So U-19 was not predicted worse; its places say less.** Third in a pool of three places no better than 17th, and U-19's
+draw put the entrants rated 3rd, 4th and 5th in one pool and those rated 18th, 20th and 22nd in another. Gateway went 2-4 and
+placed 8th; X-Calibur went 3-2 and placed 17th. The field was closer too: apart from WC Eagles, its ratings spread 1.0
+goals, against 1.4 at U-14 and 1.3 at U-16. **Games, not places, are the test of this rating.**
+
+### 67.2 Region 10 is Texas Pride
+
+Against other regions' clubs at the NCC, Region 10's did 0.7 goals a game better than forecast in 2025 and 0.95 in 2026.
+Texas Pride alone did 1.5 and 1.7 better over its three teams; the region's others did 0.2 and 0.5, within luck.
+
+Texas Pride's NCCs are past luck. Shuffle every team's result at every event, a club's teams at one event tending to miss
+together as they do, and one of the 45 clubs at the two NCCs ends this far from its forecasts 0.5% of the time. It repeated,
+too: of the 17 clubs with two or more teams at both, it was the furthest above forecast each year. By kind of event (goals a
+game better than forecast, ± one standard error by team):
+
+| | All | 2024-25 | 2025-26 | 2026-27 so far |
+|---|---|---|---|---|
+| NCC (36 games) | +1.6 ± 0.4 | +1.5 | +1.7 | |
+| National Indoor Tournaments (92) | +1.1 ± 0.4 | +0.2 | +1.8 | |
+| Regional championships (24) | +0.1 ± 0.35 | −0.5 | +0.7 | |
+| Showcases (116) | −0.1 ± 0.4 | 0.0 | −0.35 | +0.5 |
+| Indoor qualifiers (64) | −0.4 ± 0.6 | −0.3 | 0.0 | −1.1 |
+
+**It is the NCC, both years.** The indoor finals did not repeat (22nd of 70 clubs above forecast in 2025, first in 2026), and
+on their own are what luck gives some club among a hundred; so is a gap this large in some club's mix of the five kinds, 12%
+of the time. A stronger squad for the finals would look like this, but the regional championships are a championship side's
+too and show nothing over two seasons. There it met only its region's clubs, and never beat Windy City in six games. Results
+alone cannot say why.
+
+### 67.3 What was tried, and left out
+
+How far a club's championship side ends above what its depth expects does carry over (r 0.58 between the two seasons, 88
+clubs), and the rating forgets it each summer. Adding it to the next season's prior, by club or as its region's mean, forwards
+and backwards since there are only two seasons (margin error at the NCC):
+
+| | 2026 from 2025 | 2025 from 2026 | The same, without Texas Pride's games |
+|---|---|---|---|
+| Now | 1.765 | 1.908 | 1.667, 1.835 |
+| The club's | 1.721 | 1.872 | 1.673, 1.825 |
+| Its region's mean | 1.726 | 1.869 | 1.672, 1.831 |
+
+The gain is one club's, one to one and a half standard errors, and the club's own makes the regional championships slightly worse
+(2.198 to 2.205, 2.338 to 2.347). Leaving indoor games out takes Texas Pride's gap to 1.0 but helps the other clubs in no
+consistent way; counting only the games since January, or since March, widens it. A term for one club would be a fit to its past, so there is none.
+Read Texas Pride's rank as probably a little low, and **try the carry again after the 2027 NCC**, the first with two seasons
+behind it.
+
+### 67.4 Level forecasts
+
+A forecast of exactly level has no favourite, so `--check` leaves it out of the bands that ask how often favourites win. It is
+still a miss in the share of winners picked. None of the 8,023 forecasts so far is level, so no figure changes.
+
+## 68. The national club rating: more events, and the Winter Escape's open division (2026-12-22)
+
+Owner ask, 2026-12-22: "Yes, add the Winter Classic and the Junior Premier leagues. Also solve the Winter Escape data
+issue. And add the other tournaments to the docs as events for us to capture." The rating now reads 11,978 games, 1,569 more
+than before. Sources: DATA-SOURCES §1.16m. **No page shows the rating** still; the events themselves have pages, as every
+file of `ranking-results/` does (§58).
+
+### 68.1 The Cape Ann Winter Classic
+
+Cape Ann's indoor tournament in Fitchburg, Mass., December 19-20, 2026: 40 teams, 80 games at U-14, U-16 and U-19, rated as
+`indoor`. Tournaments run by clubs or by the coaches' association are listed in `src/domain/club-rating/club-event-editions.ts`.
+
+### 68.2 An open division's team is half its club's U-16 and half its U-19
+
+**The ages were never missing.** The NFHCA's Winter Escape plays one 11v11 division for every high school age: "11v11 games for
+2027-2030 grads", a few eighth graders allowed. So a team there is no age group's, and only 26 of the 213 teams of 2025 and 2026 name an age.
+
+An open team (`open`, `GAME_AGES`) is therefore read as **half its club's U-16 and half its U-19**: its strength is the
+club's program, plus half of each age group's effect, plus the named team's level and the side's own deviation (§52.4,
+§61). One game is one row of the fit, so it counts once and tells half as much about each age group. An open team shows no
+depth (§60: depth is teams of one age group), and its games are not games of either (`openGames` beside `games` in the file),
+so a club cannot be ranked on them alone. They move both effects, and with them the next season's prior.
+
+The 2025 edition, which §53.8 says was not found, was: its TourneyMachine id was in DATA-SOURCES §1.16b. Two seasons to
+test on, then. Margin error at the later championships, and at the Winter Escape itself forecast from what came before it
+(both in goals):
+
+| The open division read as | 2024-25 championships | 2025-26 championships | Winter Escape 2025 | Winter Escape 2026 |
+|---|---|---|---|---|
+| Not rated | 2.205 | 2.087 | | |
+| **Half U-16, half U-19** | **2.194** | **2.089** | **2.505** | **2.286** |
+| U-19 | 2.211 | 2.091 | 2.508 | 2.323 |
+| U-16 | 2.191 | 2.095 | 2.562 | 2.304 |
+| Both, each game counted twice | 2.200 | 2.101 | | |
+
+The differences are small, but half and half is best or within 0.003 of it in every column. It also lets 20 more 2024-25
+championship games be forecast (clubs first seen at the Winter Escape).
+
+**After the 2027 edition** (January 15-17; the file already refreshes itself, §54), move this entry from `UPCOMING_EVENTS`
+(`src/ingest/club-rating/forecast-events.ts`, §72.3) to `RATED_EVENTS` and rebuild.
+Not before: the file changes while it is played, and the rating's own files would no longer match it.
+
+```ts
+{
+  id: 'winter-escape-2027',
+  source: 'live',
+  role: 'showcase',
+  live: { file: 'winterescape.json', tournamentId: 'h202612141629277157413823fd9174a' },
+  divisions: { 'OPEN Division': 'open', 'U14 7v7 Division': 'u14' },
+  kinds: { 'U14 7v7 Division': 'small' }, // §70
+},
+```
+
+### 68.3 Junior Premier Hockey's leagues
+
+The Junior Premier Indoor League (JPIL: U-16 and U-19, December to February) and Outdoor League (JPOL: 11v11, April to June)
+are the largest club competitions the rating did not read: 1,138 games since December 2024, 1,035 of them with a score. `pnpm
+fetch-jph-results` reads them from AltiusLive, one edition per season (`jpil-2027`), one division per competition
+(`src/domain/club-rating/jph-editions.ts`).
+
+- **Roles.** JPIL is `indoor` and JPOL a `showcase`. A club may enter Elite and its region's league with two teams, so neither
+  is a championship side; reading JPOL 2026 as a championship took the margin error at the events after it from 2.10 to 2.39.
+- **One name, two squads.** In 2025 three clubs (South Jersey Edge, Warhawks, Alley Cats) each entered one squad in Elite and
+  another in its region's league under one name, on some days at two fields at once. They are rated as two sides, the division
+  after the name (`separateDivisions`); at the National Indoor Tournament a name in the pools and in the tiers stays one team.
+- **"Coed" is a setting, not a co-ed division.** Six of the 28 competitions are marked so. Junior Premier Hockey lets a boy play for a
+  girls' club team if its opponents agree, at most one on the field indoors and two outdoors, none in JPOL Elite. They are the
+  same girls' club teams, so all are rated; without the marked ones the 2024-25 gain at other events shrinks from 0.053 to 0.008
+  (squared goals). Divisions where teams enter as co-ed are rated apart (§70).
+- **Not rated**: 22 forfeits (listed with their winner and no score) and 15 played friendlies.
+- **Names.** Five clubs are printed another way (Power House FH, NoVa FH Xtreme, Majestyx, Blue Stars, Cross-River Combo),
+  each tied by its region, with the page in its registry entry.
+- **This winter's league is under way** (20 of 101 games played by December 22). Its page says so and lists the games to come. Run
+  `pnpm fetch-jph-results --edition jpil-2027` and `pnpm build-club-rating` after each playing day.
+
+### 68.4 Events to capture
+
+**Watch for the TourneyMachine id while an event is current.** Its search
+(`https://api.tourneymachine.com/v2/Tournaments/Search?query=hockey&per_page=100`) lists only current and coming events; a
+finished one is found only by its id. Check it weekly from October to June, and write new ids here.
+
+*Next, in order of date:*
+
+| Event | When | How |
+|---|---|---|
+| National Indoor Tournament Qualifiers, 11 sites left | Dec 27, 2026 to Jan 18, 2027 | §53.7. Downingtown is `h202612191954499434c2b27ecd9c841` |
+| Santa Jam, Hampton, N.H. | Dec 27, 2026 | `h20261202183243513f47c8431098145`: see below |
+| Arctic Bash, Hampton, N.H. | Jan 2-3, 2027 | `h20261222153341402e646898c429545`: see below |
+| JPIL 2026-27, the rest | to Feb 13, 2027 | `fetch-jph-results --edition jpil-2027` |
+| Winter Escape 2027 | Jan 15-17, Sanford, Fla. | the line in §68.2 |
+| Sunshine Showcase 2027 | Jan 22-24, Kissimmee, Fla. | §52.6's steps, its U-14 7v7 and co-ed divisions as `small` (§70.2) |
+| National Indoor Tournament and Festival 2027 | February | as 2026's (§53.8, §55) |
+| JPOL 2027 | April to June | new competition ids, listed at jph.altiusrt.com/competitions |
+| Regional and National Club Championships 2027 | April to July | as 2026's (§50, §44) |
+
+**The two in New Hampshire** (found 2026-12-23; TourneyMachine lists both under the organizer "Zero Gravity Basketball", as it
+does Shooting Star's Nor'easter and the Winter Escape) are in New England, one of the two places a new event would help most
+(below). Their pages listed teams that day and no games played:
+
+- **Arctic Bash** first: U-14, U-16 and U-19, 19 teams, every one tied already (North East Elite, Seacoast United, Summit, WCUFHA,
+  Premier, Allegiance, Strikers). Its "OPEN U10/U12" is too young to rate.
+- **Santa Jam** is small: five U-14 teams and three in an "Open U16/U19", which would be an `open` division (§68.2). Four names need
+  a club: Billerica Blaze U14, Londonderry, STYX - HS (Maine Styx?) and Eagles House Team. Its U-10 and U-12 are too young.
+
+After each: read its divisions' format, then add it to `src/domain/club-rating/club-event-editions.ts`.
+
+*Outdoor 11v11 events the rating has never read:*
+
+| Event | Last held | What it adds, and what is missing |
+|---|---|---|
+| Battle of the Giants (Texas Pride's) | Jun 12-14, 2026, Duke; 2024 and 2025 at Lafayette College, Easton, Pa. | Windy City, Focus, Bull City, Centercourt, Warhawks and Texas Pride, just before the NCC: the strongest field of any. No scores published; ask Texas Pride (txpridefh.com/battle-of-the-giants.html) |
+| Spring Flick (Premier Sticks) | Apr 18-19, 2026, United Sports, Downingtown, Pa. | U-14, U-16, U-19 in spring, when there is little else. No results found; unitedsports.net/premiersticksfh |
+| United Club League, spring, and Pre-Festival | Mar 28 to May 17, 2026; November | 11v11 at United Sports. No results found |
+| Windy City Pumpkin Classic | Oct 25, 2026, Northfield, Ill. | 24 U-14 teams, in October, before any other event. On TourneyMachine about two weeks before |
+| Southern Showdown | Apr 18-19, 2026, Charlotte, N.C. | the South, thin in the rating |
+| Regional Cup | May 9-10, 2026, St. Louis | the Midwest, thin too |
+| UC Davis 11v11 | February | **California**: its Region 11 championship is the hardest to forecast (half its games have a club not seen before). Last year's scores were never posted: ask the organizer |
+
+*Smaller indoor events, optional* (each on TourneyMachine):
+
+| Event | When | Id |
+|---|---|---|
+| Shooting Star Nor'easter, Manheim, Pa. | Dec 28-29, 2026 | `h20261208202602877c5486f0e852a46` |
+| HCRP Resolution Rumble, Ellicott City, Md. | Dec 27, 2026 | `h20261215130524581ae7123c9584b4d` |
+| H2O B'more Bash | Feb 6, 2027 | `h20260803123335974a2a3418f026049` |
+| Premier Sticks Winter Series, Downingtown, Pa. | Saturdays to Feb 27, 2027, each day a tournament of its own | December 19's is captured (§72.1); the others' ids are found in the search each week |
+
+**Where a new event would help most** is where clubs meet nobody else's: New England (margin error 2.51 at its two regional
+championships, and 38 of their 219 games had a club not seen before) and California (20 of 41), before these additions.
+
+**Tested and left out:** the Premier Sticks United Club League, indoor (`h2026081020400639631f43ba446f046`). The rating picked 52%
+of its winners, and its own earlier days did not predict its later ones.
+
+### 68.5 What it changed
+
+The forward-chain test (§53.1) over the games it could already forecast, before and after:
+
+| | Margin error | Winners picked |
+|---|---|---|
+| 2024-25 championships | 2.205 → 2.179 | 425 → 418 of 580 |
+| 2025-26 championships | 2.087 → 2.087 | 532 → 532 of 685 |
+| 2024-25 other events | 2.984 → 2.975 | 1,048 → 1,050 of 1,607 |
+| 2025-26 other events | 3.005 → 2.999 | 2,254 → 2,261 of 3,495 |
+
+**A small gain in margins, and none to speak of in winners** (two more of 6,367). Three of the four margins are better by one and a half
+to two standard errors, and the 2025-26 championships are level. The seven fewer winners in 2024-25 are eleven lost and four gained,
+in games forecast nearly level (by a fifth of a goal on average).
+
+Those near-level games also moved one test. `tests/ingest/club-rating/club-rating-forecast.test.ts` held the winners lost to counting the National
+Indoor Festivals (§55.3) under half a point in each season; half a point of one season is three games. The new
+games make it four in 2024-25 (432 against 436 of 598) and two the other way in 2025-26 (532 against 530 of 685), so it now holds it
+over both seasons' 1,283 decided games together, and the margin error in each season as before.
+
+This season's top tens keep their places but for a step or two, with one real move: Uprise goes from 17th to 9th at U-19, its
+rating from 1.96 to 2.57. Its three JPIL games on December 19 (8-1, 4-0 and 7-4, forecast at +2.0, −0.2 and +0.4) give 0.41 of
+that 0.61; the rest is its U-16 side's two wins in the same league, through the program, and last season's leagues. Without
+the three games it is 12th, as clubs near it fell and 9th to 22nd stand within three quarters of a goal. No one game carries
+it, but the margins do: had it won all three by one goal, it would be 12th too. Its range is 5th to 27th, and it ended the
+last two seasons 32nd and 33rd. Four more clubs can be ranked at U-14 and U-16, and three more at U-19.
+
+## 69. The national club rating: a check of its games and club ties (2026-12-22)
+
+Owner ask, 2026-12-22: "Look for data quality issues and club/team matching gaps for the rankings and fix them." Every
+rated game and every club tie was read again, and the ties compared with the places USA Field Hockey's rankings credit
+to each club. The rating now reads 11,983 games, and 75 of its 23,966 team appearances have no club, down from 145.
+
+**Found sound**: no team plays itself; no game is held twice (25 pairs met twice on a day, always at different scores); no
+team is printed under two names at one event. The printed pool tables agree with the games in 4,840 of 4,913 rows, and the
+other rows looked into are the source's own doing (a starred game left out of a team's table, a table that counts
+crossovers). Clubs play their own state's regional championship, but for a few near a border or far from any.
+
+### 69.1 A name in both waves of the U-14 National Indoor Tournament is two teams
+
+"Krossfire U14" and "U14 Hammers Gold" each played five games in Wave 1 and five in Wave 2 of the 2025 tournament, in
+different pools. The rating read each pair as one team playing ten games, so both clubs looked a team shallower than they
+were. The two U-14 tournaments now keep their waves apart (`separateDivisions`, §68.3). In 2024-25 Krossfire goes from 65th to
+44th at U-14, and Hammers from 85th to 69th. The 2026 waves share no name. The U-16 and U-19 tournaments' pools and tiers are
+still one team at two stages.
+
+### 69.2 An exhibition game counts
+
+TourneyMachine's live feed marks a game an exhibition when it is left out of the standings. Five of Shooting Star 2026's U-19
+games are: each is a fifth game for two teams whose records count their other four. The rating left them out, yet it kept
+the starred games of finished events, whose pages show no more than the star (DATA-SOURCES §1.16k). They are played
+games, so both kinds count, and an event's games no longer change when it moves to the archive.
+
+### 69.3 Clubs and names
+
+USA Field Hockey's rankings up to July 2026 also credit Shooting Star Thanksgiving, which the December 2026 lists dropped
+(DATA-SOURCES §1.16f). They settle most of what §64.1 left open:
+
+| Name as printed | Club | Why |
+|---|---|---|
+| STYX, STYX 16, 19, u16, u19, Green, White | Maine Styx | credited with Shooting Star 2024 at U-14, U-16 and U-19; its site calls the club STYX; High Styx and Firestyx write their names out |
+| Rise U16, U19, u19 | Rise Field Hockey (Ill.) | credited with Shooting Star 2023 and 2024 at U-16 and U-19; Rise Up FHC plays the same division under its own name; the 2027 Winter Escape prints "Rise Field Hockey" |
+| Strikers U16, U19 | Strikers Field Hockey (Mass.) | Souderton Strikers enter the same event as "Souderton Strikers", as they did in 2019; the event's own page already said so |
+| Bulldogs | Bulldogs Field Hockey Club (Moorpark, Calif., new; the `/clubs/bulldogs` club) | credited with this team's place in flight 8 of the 2025 Sunshine Showcase |
+
+- **Jackals is The St. James, and DMV Prime is a new club** (the owner, 2026-12-22): The St. James took Jackals over and gave it its
+  own name in 2025, and Jackals' founder and a group of its coaches left and founded DMV Prime. The St. James club's Instagram
+  profile says it was formerly Jackals, and local parents wrote the same of both clubs that May (dcurbanmom.com). Jackals' teams and
+  games are St. James' now, so its 2024-25 season is the start of St. James' 2025-26 one. USA Field Hockey's July 2026 U-14 and U-19
+  rankings moved Jackals' places to DMV Prime instead; its December 2026 U-16 rankings list both. A credit follows points, not
+  a club's name.
+- **What a tie to one successor costs.** Jackals' results help forecast both clubs: over 57 DMV Prime games in 2025-26 the margin error
+  is 2.29 with no history and 1.91 with Jackals'; over 11 St. James games, 2.91 and 2.53. The registry gives a club's history to one club,
+  so DMV Prime starts 2025-26 with none, as before. Over the whole season the choice is worth 0.002 of a goal.
+- **"Rise" was listed twice**: a Virginia club on the Shooting Star and Winter Escape pages, from a Rise Up league match, and
+  Rise Field Hockey in the rating. They are one, and the Illinois club's.
+- **Addresses.** `jackals` (now St. James') and `rise` are aliases now, so their pages under `/national-clubs`, two days old, are gone (§59.2).
+- **Wrong profiles.** Peak FH (Vt.) carried the region, website and description of Peak Field Hockey of Colorado Springs, on the
+  festival's page too; they are the Colorado club's alone now. Rise Up FHC is a South Carolina club, not a Virginia one.
+- **States found**: HB Field Hockey (Calif., the U-16 rankings) and Highland Field Hockey (Brampton, Ontario).
+- **Still with no club** (15 names): Storm, STORM U16 and U19, AIM, Elite, Hockey Rocks and Hockey Rocks Gold, Rye Knots,
+  Lightning Black (*tied since, §70.5*), Breakaway Recruit - Empower, and the sides that are no club's (College Connection, TEAM YOLO 1 and 2, the
+  two NFHCA House Teams).
+
+**Knights FHC is the San Marcos club.** The rankings credit the "Knights FHC" of the 2025 Sunshine Showcase's U-19 to the
+California Knights; the registry tied it to Mid-Jersey Knights, on a guess of 2026-12-21. The rankings are not always right
+about whose a team is: they give X-Calibur's place at the 2025 Festival (U-19 pool S) to HTC FHC, which had no team there, and Rise Up FHC's flight
+win at Sunshine 2025 to Rise Field Hockey. Here they are. The owner found the club's own post of 2025-01-23, "Good luck to our
+U19 team who traveled to Orlando to play in the Sunshine Showcase", on `@knights_fhc`, the account the San Marcos club's site
+links. The entry is gone, and the club's prefix ties the team.
+
+### 69.4 A name left out lists its events too
+
+A tie to a word any club could use names the events it was checked at, and a test fails when it turns up at another
+(§64.1). A name left out did not, so "Storm", looked up for one qualifier, stayed untied without a word at two Winter Escapes.
+Every name with no club now lists its events, under the same test.
+
+### 69.5 Tried, and left out: one team under two spellings
+
+A named team (§61) is linked from event to event by its exact name, so "NEE BLACK" and "North East Elite Black" are two teams.
+Linking them (the club's own words, the age and "FHC" dropped, plain misspellings folded, two teams of one event never joined) predicts
+no better: margins over all events went from 2.833 to 2.834, 2.841 to 2.840 and 2.795 to 2.796 in the three seasons, all within chance. So
+names stay as printed.
+
+### 69.6 What it changed
+
+The forward-chain test (§53.1) over the games it could already forecast, before and after:
+
+| | Margin error | Winners picked |
+|---|---|---|
+| 2024-25 championships | 2.190 → 2.187 | 432 → 433 of 598 |
+| 2025-26 championships | 2.087 → 2.086 | 532 → 532 of 685 |
+| 2024-25 other events | 2.985 → 2.984 | 1,371 → 1,372 of 2,136 |
+| 2025-26 other events | 2.952 → 2.952 | 2,669 → 2,669 of 4,078 |
+| 2026-27, all so far | 2.801 → 2.801 | 632 → 637 of 971 |
+
+It can also forecast 74 games it could not, and four of Knights FHC's it could no longer. The gain is small, as a change to under one appearance in a hundred should make it.
+No club enters or leaves a top ten in either season, and none changes place there; what moves is the clubs named above, further down.
+
+## 70. The national club rating: 7v7, 6v6 and co-ed games (2026-12-22)
+
+Owner ask, 2026-12-22: "See if you can add 6v6, 7v7 and coed games to our ranking methodology. Think through how you can
+do this while preserving or ideally enhancing our ranking accuracy." §51.1 had left these divisions out by argument, never
+by test. The argument was about places: USA Field Hockey scored a 7v7 pool as if it were its top 11v11 one. This rating
+reads margins and opponents, so a 7v7 win can only say what a 7v7 win says. Whether that is worth anything was measurable.
+
+**It is, at U-14.** The rating now reads 507 more games, 12,490 in all: 385 of 7v7, girls' and co-ed, and 122 in indoor
+divisions co-ed teams play in. U-14 margins are forecast better, the championships no worse, and U-16 and U-19 are as they
+were (70.6).
+
+### 70.1 First, a gain that was not one
+
+Added as they were, the games seemed to help by a third more than they do. That part of the gain was still there with the
+games weighing nothing, and with their results flipped at random, so it was not from their results. `predictStrength` read
+a club not yet seen at an age group this season as last season's level there, and ignored what the club's other age groups
+had said of its program since. One game of any weight put the club in the fit, whose level is program + age effect, and so
+switched that knowledge on.
+
+The forecast now adds the program itself (`levelBefore`), which is what the fit says of such a club and what the odds'
+variance already assumed. That is a small gain of its own (0.046 squared goals a game at U-14), it changes no rating, and
+**everything below is measured against the rating with it**, so none of it is credited to the new games.
+
+### 70.2 What is rated, and how
+
+A division of an event can now be of another kind than the event (`kinds` in `src/domain/club-rating/rated-events.ts`):
+
+| Kind | What | Weight | Divisions |
+|---|---|---|---|
+| `small` | seven or six a side outdoors, girls' or co-ed | an 11v11 showcase game's | U-14 7v7 at the Festivals (2024 to 2026), Sunshine (2025, 2026), Shooting Star (2025, 2026) and Cal Cup 2026; U-19 at the 2026 Infinity Spring Fling |
+| `coed` | an indoor division co-ed teams play in | a National Indoor Festival game's (0.25) | the 2025 NIF's "Co-Ed U-14", and the "U14" of the 2026 NIF and the 2025 Ocean City festival, where co-ed and girls' teams share pools (§55.1) |
+
+- **A side of its own.** "Warhawks U14" played both the 11v11 and the 7v7 of the 2026 Sunshine Showcase: two teams, two
+  sides, and two named teams (§61). Both draw on one club level and one program.
+- **No depth.** These teams are not counted in a club's depth (§60). The file prints their games apart (`smallGames`,
+  `coedGames`), as it does an open team's.
+- **A club can be ranked on 7v7 games** (owner, 2026-12-22: "Allow clubs to be ranked on 7v7 results"): they count toward
+  the four a club needs, and a club with fewer than four others is flagged `7v7`. Co-ed indoor games do not count. This
+  changes who is ranked, no rating and no forecast. Such clubs are read fairly: in the 232 games they went on to play in
+  other U-14 divisions, they did 0.27 goals better than forecast (± 0.26), and the forecast missed by 2.95, as for clubs
+  with four to seven other games (2.94).
+- **Margins as they are.** A 7v7 U-14 game ends as far apart as an 11v11 one (3.22 goals on average against 3.23), so
+  nothing is rescaled.
+- **Odds.** 7v7 winners are harder to call, so a 7v7 game's own variance is 10 against an 11v11 game's 3.1 (`gameVar`;
+  anything from 7 to 15 does as well on 210 games). A co-ed indoor game takes the festivals'.
+
+**6v6 is ready, and has no games yet.** A 6v6 division is `small`, like a 7v7 one. The one event held, the 2026 Stanford
+6s, was captured with no scores, and the 2026 Cal 6s (6v6) and UC Davis 7s posted none. When one does, name its divisions
+in `RATED_EVENTS` with their `kinds`.
+
+### 70.3 The reserve side
+
+A club that brings an eleven to an event keeps its stronger players for it. Against a club that brought only a 7v7 side,
+its 7v7 side did 1.31 goals worse than the two clubs' levels say (± 0.29, over 89 games), much the same in girls' and in
+co-ed divisions. So where a club has an eleven at the same event and age group, its 7v7 side is expected `reserve` = 1
+goal below the club's level, in the forecast and in the fit. A narrow loss by a reserve side no longer reads as a poor
+result.
+
+| `reserve` | 7v7 games forecast (margin error) | U-14, squared error against no new games |
+|---|---|---|
+| 0 | 3.07 | -0.135 |
+| 0.5 | 3.00 | -0.126 |
+| **1** | **2.95** | **-0.116** |
+| 1.5 | 2.93 | -0.103 |
+
+U-14 as a whole is forecast a hair worse for it, its championships a hair better (-0.066 against -0.052) and the 7v7 games
+much better; 1 is the round number between, and half a goal either way changes little.
+
+### 70.4 Tried, and chosen between
+
+Squared margin error per game at U-14, against the rating without the new games (70.1), over the 1,860 U-14 games both can
+forecast; t is the change over its standard error, games of one event and age group taken together.
+
+| New games | U-14 | t |
+|---|---|---|
+| Girls' 7v7 alone | -0.097 | -2.5 |
+| Co-ed 7v7 alone | -0.022 | -2.1 |
+| All 7v7 | -0.114 | -2.6 |
+| Co-ed indoor alone | -0.001 | -0.1 |
+| **All, as built** | **-0.116** | **-3.1** |
+
+The trials below were run before Bull City's indoor teams were tied (70.5), when "as built" was -0.113.
+
+- **Chance does not do this.** Thirty copies with the new games' winners flipped at random changed U-14 by +0.006 on
+  average, and the best of them by -0.060.
+- **Weights.** 7v7 games help a little more the more they weigh (-0.100 at a quarter, -0.109 at a half, -0.113 at an 11v11
+  game's), and co-ed ones weighed less than girls' do no better. So 7v7 weighs what 11v11 does and there is no new weight
+  to tune.
+- **Reserve sides at full weight.** A reserve side's games at half, a quarter or no weight forecast U-14 a little worse
+  (-0.109, -0.105, -0.068).
+- **Co-ed indoor** neither helps nor hurts, at any weight from none to an indoor game's. It is in because it was asked for
+  and does no harm, at the weight §55.3 set for festivals.
+- **Depth.** Counting a 7v7 or co-ed team as a quarter, half or whole of an eleven in the club's depth did not forecast
+  the championships better.
+- **U-12 and U-10 stay out.** They are nearly all co-ed and 7v7. Added on top, as an age group of their own sharing the
+  club's program, they moved U-14 by -0.016 (t -0.5) and the championships slightly the wrong way, and scrambled U-12
+  results did as well as the real ones.
+
+### 70.5 The teams' clubs
+
+180 names play the new divisions, and most were tied already by the registry's prefixes. New
+(`data/field-hockey/national-clubs.json`):
+
+| Name as printed | Club | Why |
+|---|---|---|
+| Kings; LA Tigers (Cal Cup 2026 U-14) | Kings Field Hockey Club, LA Tigers (new; `/clubs/kings`, `/clubs/la-tigers`) | the archive's own ties |
+| Lightning Black (Cal Cup 2026 U-14 and U-16) | Lightning Youth Field Hockey, Los Altos Hills (new; `/clubs/lightning`) | the archive's own tie, and the club's calendar lists California Cup 2026. A bare "Lightning" elsewhere is still Norlanco Stix's (§64.1) |
+| Fly19 Black; Impact Cheetahs, Impact Badgers | San Jose Fly; NorCal Impact | the archive's own ties |
+| Bulldogs Field Hockey Club; Atlanta Field Hockey Club | Bulldogs; Atlanta FHC | the clubs' full names, now prefixes |
+| STYX u14, STYX U14 | Maine Styx | as §69.3's |
+| U14 Hawks | San Francisco Hawks | as "U16 Hawks" at the same event |
+| Philly Hockey U14 | Philly Hockey Club | the December 2026 rankings give the club a U-14 place at that showcase |
+| Cville U14 Black; U14 BLUE Eliminators | Focus; SOMD Eliminators | the same festival prints "Focus Cville U14 White" and "U16 SOMD Eliminators Blue" |
+| U14 BLACK INDOOR (NIF 2026) | Bull City | it won Pool E, and USA Field Hockey's [recap](https://www.usafieldhockey.com/news/2026/february/18/2026-nif-wraps-up-in-virginia-beach) gives U-14 "E: Bull City Black" (the owner saw it) |
+| U14 BRONZE INDOOR (NIF 2026) | Bull City | inferred: the only other team there named that way, and Bull City enters a Black and a Bronze side together elsewhere |
+| U14 Lafayette | Summit | a White Mountains peak, as "U16 Monroe" (§55.2); the 2025 U-14 NIT prints "Summit Lafayette" |
+
+Left with no club: SC Elite, and STORM U14 (as §55.2's).
+
+The national club pages (§59.3) list a team only in a division the rating reads, so they now list these teams too, and the
+three new clubs have pages.
+
+### 70.6 What it changed
+
+The forward-chain test (§53.1) over the 9,502 games the rating could already forecast, before this section and after all
+of it:
+
+| | Margin error | Winners picked |
+|---|---|---|
+| 2024-25 championships | 2.191 → 2.194 | 440 → 445 of 607 |
+| 2025-26 championships | 2.086 → 2.074 | 532 → 533 of 685 |
+| U-14, championships | 2.197 → 2.178 | 302 → 309 |
+| U-14, other events | 3.031 → 3.001 | 836 → 833 |
+| U-16, U-19 and open | 2.828 → 2.827 | 4,541 → 4,535 |
+| All | 2.835 → 2.828 | 5,679 → 5,677 of 8,532 |
+
+**A real gain in U-14 margins, and none in how many winners it picks overall.** It can also forecast 94 more 11v11 and
+indoor games, of clubs first seen at 7v7, and picks 59 of their 85 winners. The new games themselves are hard: it picks
+103 of 192 at 7v7 and 66 of 98 in co-ed indoor. The rank ranges still hold about as often as they say (81.5% and 80.8%,
+for 80%).
+
+**U-14 ranks more clubs**: 142 in 2025-26, 24 of them on 7v7 games alone, and 83 in 2026-27, 23 of them so. Hayward Hawks
+is one, 39th in 2025-26 (9-1, at the 2025 Festival and Cal Cup 2026). The file lists the top ten and the clubs whose range
+reaches it, so most of them are ranked and not listed. *Since §73 it lists every one.*
+
+**2025-26's top tens are unchanged**, in names and order, at every age. In 2026-27, with no championship played yet:
+
+- **U-14**: Key Biscayne enters 5th, on five 7v7 games alone: it won them all at the 2026 Festival, 43-0, and its range is
+  4th to 20th. Bull City goes from 5th to 15th: its 11v11 side went 2-2-1 at Shooting Star, and its 7v7 side lost there by
+  11-0 and 12-0, 3-0 and 1-0 and drew one. That reading is the one the test bears out (70.4), but it rests on five games.
+  The six clubs from 6th to 11th stand within a sixth of a goal of each other.
+- **U-16**: Warhawks and IFHCK swap 10th and 11th. **U-19**: Uprise and Bull City swap 8th and 9th.
+
+**After the 2027 Winter Escape**, its "U14 7v7 Division" goes in with the line §68.2 gives.
+
+## 71. The national club rating: Region 5's 2025 U-19 championship (2026-12-23)
+
+Owner ask, 2026-12-23, after "Are there any tournaments that our club ratings don't yet ingest but really should?": "Add Region
+5 & backlog". The backlog's two new events are in §68.4.
+
+§53.8 left out the 2025 Region 5 U-19 championship (April 26-27, 2025, Spring City, Pa.) because USA Field Hockey posted it only as a PDF. It
+is the qualifiers' kind of sheet (§53), so `pnpm fetch-nitq-sheets --edition rcc-region-5-u19-2025` now reads it: 8 clubs, 20 games,
+all scored, rated as a `championship`. Its entry is `HISTORY_SHEET_EDITIONS` in `src/domain/club-rating/history-editions.ts`.
+
+- **Two days on one page.** The games below "DAY TWO BEGINS" take the sheet's `dayTwo`; a sheet with a second day and an entry
+  without one, or the reverse, stops the capture.
+- **Names.** The second day is in capitals, with "ELEC SURGE" and "XCALIBUR" shortened; the entry's aliases name each team as the
+  first day does. All eight were tied to clubs already.
+- **Checked** against USA Field Hockey's final standings: the last four games, for 1st, 3rd, 5th and 7th, give its order.
+
+**It changes little**, as twenty games of the season before should: no top ten changes in names or order in either season.
+In the forward-chain test (§53.1) the 2025-26 championships go from 77.9% to 78.1% of winners picked with the same margin error
+(2.071), and showcases and indoor events lose 0.1 to 0.2 points of winners with theirs the same. All of that is within luck; it is in because it is a
+championship, not for a gain.
+
+Still missing from the 2025 regionals: Region 7 U-16 and Region 8N U-14, whose results USA Field Hockey does not link.
+
+## 72. The national club rating: three more events, Thanksgiving's odds, and frozen forecasts (2026-12-23)
+
+Owner asks, 2026-12-23: "Think through how we can further improve the club ratings/rankings for field hockey", then "Do both"
+(capture December's events and freeze forecasts) and "Also do the Thanksgiving odds correction." **No page shows the
+rating** still.
+
+### 72.1 Three more December tournaments
+
+The rating reads 12,682 games, 172 more than in §71. All three are indoor, six a side
+(DATA-SOURCES §1.16m), and rated as `indoor`: H2O's Holiday Hockey (32 games), Howard County Recreation and Parks' Holiday
+Hockey (43, its three finals never scored) and December 19 of Premier Sticks' Indoor Winter Series (100). Each says something:
+forecast from the games before it, the margin error was 2.82, 2.50 and 2.79 goals, against 2.96, 3.51 and 3.03 for
+calling every game level.
+
+- **One boy, or two, may play** in some of these divisions. They are the same girls' club teams, as in Junior Premier Hockey's
+  (§68.3), so they are not `coed`.
+- **"DE Silvertips", "DE Bullsharks" and "DE Baysharks"** are read as Delaware Sharks', which plays as "DE Sharks". This is
+  inferred: no page names them.
+- **What moved in 2026-27.** At U-14 Southern Maryland Eliminators enter 5th on four games, won by 7, 3, 3 and 7 goals, with a
+  range of 4th to 21st; Horizon and Freedom HKY enter 7th and 9th. At U-16 H2O goes from 17th to 6th, and at U-19 PowerHouse
+  from 17th to 8th. Every newcomer's range runs to 17th or beyond.
+
+### 72.2 Pools drawn by strength
+
+At Shooting Star and the National Hockey Festival, forecasts ran too sure: a goal of forecast margin came true as 0.52 of a goal
+in 2025 and 0.68 in 2026. The reason is the draw. Of the variance in last season's levels among the teams entered, 27% to 30%
+lay between pools, where a random draw puts 15% to 16% (1,000 shuffles each; p 0.001 to 0.03 at all four). The 2026 Sunshine
+Showcase's pools show none of it (20% against 25%). Two teams put in one pool are closer than their clubs' levels say.
+
+So `RatedEvent.seededPools` marks the four, and there a forecast's margin **and its variance** are multiplied by
+`seededMargin`, 0.6: what one more look at the two teams, finding them level, would do to both.
+
+| Showcase games, margin error and odds' log loss | Thanksgiving 2025 (703) | Thanksgiving 2026 (721) |
+|---|---|---|
+| As it was | 2.604, 0.998 | 2.566, 0.973 |
+| 0.8 | 2.559, 0.990 | 2.530, 0.967 |
+| **0.6** | **2.538, 0.984** | **2.527, 0.965** |
+| 0.5 | 2.536, 0.982 | 2.537, 0.967 |
+
+Fitted on one year and tried on the other, the margin gains hold: 2025's error falls clearly (t -4.0), 2026's within its noise
+(t -1.2). Showcase favourites given 80-90% said 84% and won 78%; they now say 84% and win 82%. **It moves odds alone**: the
+favourite stays the favourite, and no rating or rank reads it. Telling the fit itself which teams shared a pool was tried too,
+and predicts no better. Mark Thanksgiving 2027's events when they are listed, and any other only after the same shuffle.
+
+### 72.3 Forecasts frozen before the games
+
+Every constant of this model was chosen on the seasons it is tested on, so §64.4 asked for games not yet played. `pnpm
+club-forecasts` now writes what the rating says of each game before its day to
+`data/field-hockey/club-rating/forecasts/<event>.json`: the margin, the odds, the clubs the teams were read as, the model's
+constants and the games it knew. A game is frozen once, only before its own day (UTC), and never changed; the contract
+refuses anything else, and the commit dates it.
+
+The routine, for an event in `src/ingest/club-rating/forecast-events.ts`:
+
+1. **A day or two before**: capture the newest results, `pnpm club-forecasts`, commit and merge before the first game. Run it
+   again on later evenings for games whose teams have become known.
+2. **After**: capture the event under the same id, move its entry to the rated events, tie its new names.
+3. `pnpm club-forecasts --score`.
+
+Frozen on 2026-12-23: 185 games of the Downingtown qualifier, the Resolution Rumble, the Nor'easter and the Arctic Bash. **Still
+to freeze: Junior Premier's league before January 9, 16 and 30 and February 13, the Winter Escape before January 15**, the
+Sunshine Showcase, the National Indoor Tournament, and above all the 2027 championships. Judge a change to the model by these
+games first. Santa Jam (Hampton, N.H., Dec 27) is not forecast: most of its teams are towns', schools' or no club's.
+
+### 72.4 Tried, and left out
+
+About 45 variants on 9,913 forecasts (winners picked, log loss and margin error, errors clustered by event):
+
+- **A club's state or region as a term of its own, a margin read as a ratio, a log or a square root, a bonus for winning, less
+  weight on surprising results** (Student's t), **championship games at double weight**: nothing, or worse.
+- **Last season's level held harder for clubs seen more in it**: better over 2025-26 (t -2.7 to -4.1), and nothing over 2026-27
+  (t 0.1), so not taken. The nearest miss; try it on the frozen games.
+- **Who played**: AltiusLive's match pages have a line-up table, empty in the 21 matches looked at.
+
+**What is left to gain.** Were every side's true strength known, the model's own noise says 79% of championship winners would be
+picked, against 76% now; where the side had already played it is 76%, and 76% is what it picks. At showcases it is 81%
+against 65%, and by the model's own account most of that gap is which players a club brought, not how good the club is. More
+events and better knowledge of the teams are worth more than another constant.
+
+## 73. The national club rating lists every club (2026-12-23)
+
+Owner ask, 2026-12-23: "Let's update our own club rating so that it covers the entire set of clubs not just the top 10." §52's
+top 10 was the owner's "for now". **No page shows the rating** still.
+
+An age group in `data/field-hockey/club-rating/<season>.json` now has:
+
+- **`clubs`**, every ranked club, best first, each with what the top 10 had: rating, depth, range, games, flags and sides. It takes the
+  place of `top`, `contenders` (the clubs whose range reached the top 10) and the count `ranked`.
+- **`unranked`**, every other club seen, by name, with why: `abroad`, or `few-games`. The rules for a rank are §52.4's and §70.2's as they
+  were: a club of the United States, or of unknown state, with four games of its own.
+
+| Clubs | U-14 | U-16 | U-19 |
+|---|---|---|---|
+| 2025-26, listed before | 16 | 15 | 13 |
+| 2025-26, ranked, and not | 142, 4 | 150, 17 | 161, 12 |
+| 2026-27, listed before | 21 | 20 | 20 |
+| 2026-27, ranked, and not | 90, 1 | 102, 4 | 119, 6 |
+
+**No rating, rank or range moves**: every ranked club was already in the draws (§64.3), and the file cut the list. The ranges'
+own test (§65.2) was always over every ranked club, so it speaks for the whole list.
+
+- **Read the range, not the place, in the middle of the list.** Clubs there stand close together: a range spans up to 64 places
+  in 2025-26 and up to 55 in 2026-27.
+- **`topSize` stays 10**, as the top that `pTop` speaks of and that no team without a club may rate into (`unattachedAbove`). Below it
+  such a team is left out, as `teams` in the registry says and why: in 2026-27 one with five games, "Breakaway Recruit -
+  Empower", which would be 41st at U-19.

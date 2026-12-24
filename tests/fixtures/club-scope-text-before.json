@@ -1,5 +1,5 @@
 {
- "about": "The text and markup of every build but volleyball as it was before the club season (item 8), pinned byte for byte by tests/ui/club-scope-text.test.ts. Markup is react-dom/server renderToString's, the markup a page carries. Regenerate only for a change meant to reach every build.",
+ "about": "The text and markup of every build but volleyball as it was before the club season (item 8), pinned byte for byte by tests/site/features/about/club-scope-text.test.ts. Markup is react-dom/server renderToString's, the markup a page carries. Regenerate only for a change meant to reach every build.",
  "builds": {
   "field-hockey": {
    "SOURCE_LINE": "Scores come from MaxPreps and SI.com. This is an unofficial site, not affiliated with any school, league or CIF section.",

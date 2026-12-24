@@ -1,0 +1,167 @@
+# Building and deploying
+
+Each of the five sites is this repository built with a different `SCVAL_SPORT`, on its own origin. Every page, image and
+feed is made while the site is built. Nothing reads a database or a source when a page is asked for; the only thing a
+server renders on request is a 404.
+
+It is still not a folder of static files (`output: 'export'`): the 404s for unknown addresses, the metadata routes
+and the redirects of old game addresses need a server.
+
+| Target | Build | Serve | Used for |
+|---|---|---|---|
+| Next.js | `pnpm build` | `pnpm start` | development, and any Node host |
+| [vinext](https://github.com/cloudflare/vinext) on Node | `pnpm build:vinext` | `pnpm start:vinext` | the same app on Vite; checked in CI |
+| Cloudflare Workers | `pnpm build:cloudflare` | `pnpm preview:cloudflare` locally | **the live sites** |
+
+vinext is a reimplementation of the Next.js API surface on Vite. All three targets are held to one response contract by
+`scripts/checks/smoke-server.sh <base-url> <next|node|workers>`, on every page the sitemap lists:
+
+- a page, a metadata route and an image are `public, max-age=0, must-revalidate`, with an ETag, and answer a matching
+  `If-None-Match` with 304 (`next.config.ts` has the rule and the reason);
+- `/_next/static/**` is `public, max-age=31536000, immutable`;
+- a 404 is `no-store`, so no shared cache keeps one;
+- no server sends `X-Powered-By`.
+
+`OPTIONS` on a Route Handler is a 204 on vinext and a 405 on Next.
+
+## Before a build
+
+Set two variables where the build runs. Both are baked in.
+
+- `SITE_URL`: the site's own origin. Unset, canonical links, the sitemap and link previews say `http://localhost:3000`.
+- `SCVAL_SPORT`: the sport. Unset is field hockey.
+
+Unset, `SCVAL_BUILD_AT` becomes the moment of the build. The vinext builds read `.env` files as Vite does; the
+Cloudflare build reads `.env.cloudflare` and never `.env.production`. The production origins of all five sites are in
+`src/catalog/sports/sites.ts`, for the links between them.
+
+## How the sites deploy
+
+Cloudflare's own Git integration (Workers Builds) builds and deploys every site's Worker on every push to `main`, the
+refreshes' data commits included. The Workers are `scvalfh` (field hockey), `scvalfh-soccer`, `scvalfh-basketball`,
+`scvalfh-volleyball` and `scvalfh-val-soccer`; `cloudflare.config.ts` picks the name from `SCVAL_SPORT`. Each build reports
+to GitHub as a check on the commit, "Workers Builds: <worker>".
+
+**These settings are in the Cloudflare dashboard, not here** (Workers & Pages, the Worker, Settings, Build): the build and
+deploy commands, each Worker's `SCVAL_SPORT` and `SITE_URL`, the credentials, and the build watch paths.
+
+**Watch paths** decide which pushes rebuild which site. A Worker builds on everything except the docs, the tests, the
+workflows, Markdown at the root and the other sports' data folders. So one sport's scores rebuild one site, and the weekly
+roster refresh, which writes `data/players.json`, rebuilds them all. `pnpm -s watch-paths` prints the lines to paste.
+`scripts/bundler/build-watch-paths.ts` is the record of them, and `tests/operations/build-watch-paths.test.ts` fails if a
+build renders from an excluded path. Change the file and the dashboard together. A push of 20 or more commits builds
+every Worker.
+
+**A build does not wait for CI.** What keeps a broken commit off `main` is the pull request's own CI run, and a refresh
+runs `tests/refresh/` before it pushes. A build that fails leaves the last good version serving.
+
+### By hand
+
+```bash
+pnpm deploy:cloudflare              # build, prerender, upload, promote
+pnpm deploy:cloudflare --dry-run    # checks the setup only: no build, no upload
+```
+
+It needs `CLOUDFLARE_API_TOKEN` (from the "Edit Cloudflare Workers" template, or `pnpm exec cf auth login`),
+`CLOUDFLARE_ACCOUNT_ID`, `SCVAL_SPORT` and `SITE_URL`. Two ways not to do it:
+
+- a bare `vinext-cloudflare deploy`, without `--env cloudflare`, would upload whatever an earlier build left behind. The
+  patched vinext refuses it;
+- `--skip-build` prerenders again against a Worker whose image renderer is already gone (below). The build stops it.
+
+### Any other host
+
+A host that runs Next.js can serve `pnpm build`. Give it a project per sport. `scripts/vercel-ignore-build.sh <sport>` is
+an ignored-build step for Vercel that skips a push touching only another sport's data. The sites moved off Vercel in
+November 2026: nearly every request to a thousand rarely read pages missed its per-deployment cache, and the bytes
+fetched behind it went over the free plan's 10 GB.
+
+On your own machine, `pnpm build && pnpm start` or `pnpm build:vinext && pnpm start:vinext` behind a reverse proxy, with
+the refresh on a scheduler ([runbook](operations/runbook.md#self-hosting-the-cron)). Under `next start`, a request for the
+preview image of an unknown address leaves a small 404 entry in `.next/server/app`. They are safe to delete.
+
+## Cloudflare Workers
+
+One `vite.config.ts` serves both vinext targets. `--mode cloudflare` adds Cloudflare's plugin and
+`cloudflare.config.ts` declares the Worker. The output is `.cloudflare/output/`: the Worker's bundle, and its static assets.
+
+A Worker has no filesystem, so the prerendered pages are packed into the static assets with an index. `/_next/static/**`
+is served without touching the Worker. A page's address always reaches the Worker, which looks it up in the index and
+answers with the stored bytes. The raw stored files cannot be fetched directly.
+
+`pnpm preview:cloudflare` serves that output in workerd, the runtime Cloudflare runs. It differs from the Node servers
+only here:
+
+- **Nothing is compressed**: the edge does it in production.
+- **A conditional request needs a `Cache-Control` header** to get a 304 through the preview's proxy. A browser sends one.
+- **Images are not byte-identical** to the Node builds': another build of the same renderer, 1 to 2 % of pixels.
+
+### Start-up
+
+Cloudflare refuses a Worker that takes more than one second of CPU to start (code 10021; its limits page, read
+2026-12-22). So nothing loaded at start may import the season's data. Soccer's Worker, measured 2026-12-22, median of
+eight starts:
+
+| | With the data at start | Now |
+|---|---:|---:|
+| Loaded at start | 9,568 KB, 124 modules | 1,208 KB, 70 modules |
+| Time to start | 536 ms | 38 ms |
+
+The rule: `proxy.ts` and every file vinext loads at start (`app/layout.tsx`, `sitemap.ts`, `robots.ts`, `manifest.ts`,
+each `opengraph-image.tsx`, a root `not-found.tsx` or `error.tsx`) may reach `src/store/season/snapshot.ts` only through
+an `import()`. The contents live in `src/site/` and the route file asks for them. The data then loads on an instance's
+first page. `scripts/checks/assert-budgets.ts` adds up what each built Worker loads at start and fails over 1,600 KB,
+naming the largest modules and what imports each.
+
+### What the Worker ships
+
+The Worker's own bundle renders the pages during the build and is then uploaded, so it also carries what only the build
+needed. Two steps take that out (gzip, measured 2026-12-15):
+
+| Worker | Before | After | Change |
+|---|---:|---:|---:|
+| field hockey | 3,073.4 KB | 2,102.3 KB | −32% |
+| soccer | 2,972.6 KB | 1,991.4 KB | −33% |
+| boys basketball | 3,295.6 KB | 2,310.2 KB | −30% |
+| girls volleyball | 3,700.2 KB | 2,707.6 KB | −27% |
+| VAL girls soccer | 1,966.7 KB | 984.3 KB | −50% |
+
+- **The image renderer** (`scripts/bundler/worker-prerender-only.ts`). Every preview image is drawn during the build, so
+  once the pages are packed the renderer is replaced by a stub that throws, and its WebAssembly is deleted. The build
+  fails instead of guessing if the chunk is not exactly what it expects or any image did not render.
+- **The other sports' teams and leagues** (`scripts/bundler/fold-by-sport.ts`). A `bySport({ … })` call whose argument
+  names each sport once is replaced by this build's value, so the rest is dropped.
+  `pnpm assert:vinext --cloudflare` fails a Worker that names another sport's team.
+
+The data itself stays in the bundle: to answer a 404 the Worker imports the route's module and the root layout. Taking it
+out would need vinext to read a route's settings without importing the route.
+
+`scripts/checks/assert-budgets.ts` holds each Worker to these sizes plus about 10 %
+([operations/budgets.md](operations/budgets.md) has every limit and where its number comes from).
+
+## The vinext patch
+
+`patches/vinext@1.4.5.patch` and `patches/@vinext__cloudflare@1.3.4.patch` are applied when pnpm installs, so
+`node_modules/vinext` is never the stock package. Each fix has a comment in the patch, and
+[operations/vinext-patch.md](operations/vinext-patch.md) goes through them. Without them:
+
+| Gap | What broke |
+|---|---|
+| `notFound()` in a metadata route | the image of an unknown address was a 500, not a 404 |
+| prerendered 404s | a stored 404 went out with the pages' cache rule |
+| page lifetime | a `Cache-Control` rule was read back as "re-render after n seconds" |
+| ETags | a stored page had no validator, so nothing was ever a 304 |
+| prerendering metadata routes and Route Handlers | icons, images, the sitemap and the manifest were rendered on every request |
+| one config, two targets | `pnpm build:vinext` could not run beside a `cloudflare.config.ts` |
+| build metadata in the upload | a build-only manifest was public |
+| `.wasm` in the Cloudflare prerender | the build died on the first image |
+| force-static Route Handlers | a header anyone can send made them render again |
+| the static-assets adapter (`@vinext/cloudflare`) | the Route Handlers were left out of the packed pages |
+
+One case is left on vinext's Node server: the first request for a page this sport does not have, after a start, is a 404
+with the pages' rule (`max-age=0, must-revalidate`, which no cache reuses without asking). Later ones are right.
+
+**Changing a version.** The versions are pinned exactly in `package.json`, and the patches are keyed to them. Install the
+new version without the patch, run both vinext builds, their prerender checks and `scripts/checks/smoke-server.sh` on both,
+and port only what fails. `@cloudflare/vite-plugin` and `cf` are pre-release and share their internals: move them
+together, with the compatibility date in `cloudflare.config.ts`. Drop a patch once upstream has all of its fixes.

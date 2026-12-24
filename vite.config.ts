@@ -3,9 +3,10 @@ import { staticAssetsAdapter } from '@vinext/cloudflare/cache/static-assets-adap
 import vinext from 'vinext';
 import { defineConfig, loadEnv } from 'vite';
 
-import { SPORT_HOMES, type SportId } from './lib/sports/current';
-import { foldBySportPlugin } from './scripts/lib/fold-by-sport';
-import { stripAfterPrerender } from './scripts/lib/worker-prerender-only';
+import { type SportId } from './src/catalog/sports/current';
+import { SPORT_HOMES } from './src/catalog/sports/home-switch';
+import { foldBySportPlugin } from './scripts/bundler/fold-by-sport';
+import { stripAfterPrerender } from './scripts/bundler/worker-prerender-only';
 
 /**
  * vinext (Vite + the Next.js API surface) runs alongside `next`, reading the same app/ and
@@ -43,7 +44,7 @@ import { stripAfterPrerender } from './scripts/lib/worker-prerender-only';
 export default defineConfig(({ mode }) => {
   const workers = mode === 'cloudflare';
   /**
-   * SITE_URL and SCVAL_BUILD_AT are read at module scope (components/layout/site.ts,
+   * SITE_URL and SCVAL_BUILD_AT are read at module scope (src/site/metadata/site.ts,
    * build-instant.ts). They are inlined here, once per build, so the prerendered pages and anything
    * rendered on request (every 404) carry the same values on both vinext targets. On a Worker,
    * process.env holds only Worker vars and the clock reads the Unix epoch at module scope, so
@@ -59,10 +60,11 @@ export default defineConfig(({ mode }) => {
   return {
     define: {
       'process.env.SCVAL_BUILD_AT': JSON.stringify(buildAt),
-      // The build's sport (lib/sports/current.ts), inlined like next.config.ts's `env` does for `next build`.
+      // The build's sport (src/catalog/sports/current.ts), inlined like next.config.ts's `env` does for `next build`.
       'process.env.SCVAL_SPORT': JSON.stringify(sport),
-      // What `/` is (lib/sports/current.ts SPORT_HOME), inlined like next.config.ts's `env`, so app/page.tsx's branch on
-      // it folds and the score view's script stays out of `/` where `/` is the club season's hub.
+      // What `/` is (src/catalog/sports/home-switch.ts SPORT_HOME), inlined like next.config.ts's `env`, so
+      // app/page.tsx's branch on it folds and the score view's script stays out of `/` where `/` is the club season's
+      // hub.
       'process.env.SCVAL_HOME': JSON.stringify(SPORT_HOMES[sport]),
       'process.env.SITE_URL':
         env.SITE_URL === undefined ? 'undefined' : JSON.stringify(env.SITE_URL),
@@ -71,7 +73,7 @@ export default defineConfig(({ mode }) => {
       /**
        * `bySport({ … })` chooses this build's value at build time, as the folded `process.env.SCVAL_SPORT` chains do
        * for the data files, so the other sports' registries and league configs stay out of the bundle
-       * (scripts/lib/fold-by-sport.ts).
+       * (scripts/bundler/fold-by-sport.ts).
        */
       foldBySportPlugin(sport),
       vinext({
@@ -87,7 +89,7 @@ export default defineConfig(({ mode }) => {
                *
                * Once it has packaged them, every OG image and icon is in that cache, and next/og's runtime (satori
                * and its resvg, harfbuzz and yoga WebAssembly, about 950 KB of gzip) is dead weight in the Worker:
-               * stripAfterPrerender() swaps it for a stub that throws (scripts/lib/worker-prerender-only.ts).
+               * stripAfterPrerender() swaps it for a stub that throws (scripts/bundler/worker-prerender-only.ts).
                */
               cache: { cdn: stripAfterPrerender(staticAssetsAdapter()) },
             }

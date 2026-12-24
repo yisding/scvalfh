@@ -19,4 +19,4 @@ as received; a fresh `--capture` brings the scripts back, so cut them again befo
   2026-12-20, cut to its two age groups' headings and tables (Collegeville's lists), the permalink icons' SVG paths
   removed, in a bare document. Every byte of the headings and tables is otherwise as received.
 
-They are the input of `tests/nitq-normalize.test.ts`.
+They are the input of `tests/domain/tournaments/nitq-normalize.test.ts`.

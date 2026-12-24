@@ -1,29 +1,30 @@
 /**
- * Every old game URL arrives, in the committed snapshot of each sport this run checks (./sport.ts; SPEC §8.1):
- * proxy.ts, next.config.ts `redirects()` and lib/game-aliases.ts against the games as lib/data.ts reads them.
+ * Every old game URL arrives, in the committed snapshot of each sport this run checks (./sport.ts; DESIGN §15.2):
+ * proxy.ts, next.config.ts `redirects()` and src/store/redirects/games.ts against the games as src/store/season/snapshot.ts reads them.
  *
  * A segment is followed the way the servers answer it (`redirects` run before the proxy,
  * node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/proxy.md "Execution order"): a
  * next.config rule first, else proxy.ts called with a real NextRequest, until it is a page or nothing answers.
- * The proxy reads the file as stored and the pages read it through lib/data.ts, so this is also the check that
+ * The proxy reads the file as stored and the pages read it through src/store/season/snapshot.ts, so this is also the check that
  * the two agree on every game: each of a game's aliases must end at that game's slug. In a snapshot written before
  * slugs that includes every game's id, the URL it was published at; a game first listed since has no alias, and
- * its id was never a URL. The pure rules of lib/game-aliases.ts are in tests/game-aliases.test.ts.
+ * its id was never a URL. The pure rules of src/store/redirects/games.ts are in tests/store/redirects/game-aliases.test.ts.
  */
 
 import { NextRequest } from 'next/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { gameIdToParam } from '../../lib/game-id';
-import type { SportId } from '../../lib/sports/current';
+import { gameIdToParam } from '../../src/domain/games/game-id';
+import type { SportId } from '../../src/catalog/sports/current';
 import { REFRESH_SPORTS } from './sport';
+import { importSeason } from '../support/season';
 
 async function load(sport: SportId) {
   vi.stubEnv('SCVAL_SPORT', sport);
   vi.resetModules();
-  const data = await import('../../lib/data');
-  const aliases = await import('../../lib/game-aliases');
-  const urls = await import('../../lib/game-urls');
+  const data = await importSeason();
+  const aliases = await import('../../src/store/redirects/games');
+  const urls = await import('../../src/domain/games/game-urls');
   const { proxy } = await import('../../proxy');
   const { default: config } = await import('../../next.config');
   const games = data.getGames();
@@ -62,9 +63,9 @@ afterEach(() => {
 describe.each(REFRESH_SPORTS)('%s: every old game URL leads to its game', (sport) => {
   it('each game has one slug, each id and alias ends at it, and nothing shadows a page', async () => {
     const m = await load(sport);
-    expect(m.games.length, 'lib/data.ts getGames').toBeGreaterThan(0);
-    expect(m.games.filter((g) => !g.slug).map((g) => g.contestId), 'lib/data.ts: games with no slug').toEqual([]);
-    expect(m.pages.size, 'lib/data.ts: slugs are unique').toBe(m.games.length);
+    expect(m.games.length, 'src/store/season/games.ts getGames').toBeGreaterThan(0);
+    expect(m.games.filter((g) => !g.slug).map((g) => g.contestId), 'src/store/season/snapshot.ts: games with no slug').toEqual([]);
+    expect(m.pages.size, 'src/store/season/snapshot.ts: slugs are unique').toBe(m.games.length);
 
     // No redirect source is a page: a rule (or the proxy) answers before a page is looked for.
     const shadowed = [...m.rules.keys()].filter((source) => m.pages.has(source.slice('/game/'.length)));
@@ -77,7 +78,7 @@ describe.each(REFRESH_SPORTS)('%s: every old game URL leads to its game', (sport
     for (const game of m.games) {
       // Its aliases; and for a schedule-only game (not stored, so nothing can list an alias for it) its id as a
       // URL segment, which proxy.ts sends to the same segment without the prefix: the game's slug, unless a
-      // stored game had that slug first (lib/results/fixture-games.ts), in which case it never was at that URL.
+      // stored game had that slug first (src/domain/results/fixture-games.ts), in which case it never was at that URL.
       const official = game.contestId === `official:${game.slug}` ? [gameIdToParam(game.contestId)] : [];
       for (const segment of new Set([...official, ...(game.aliases ?? [])])) {
         if (segment === game.slug) continue;
@@ -90,7 +91,7 @@ describe.each(REFRESH_SPORTS)('%s: every old game URL leads to its game', (sport
       }
     }
     expect(wrong.slice(0, 8), `${wrong.length} old URLs do not arrive`).toEqual([]);
-    // Two redirects only for an `official-` id of a game whose slug says `vs` (lib/game-aliases.ts legacyGameTarget).
+    // Two redirects only for an `official-` id of a game whose slug says `vs` (src/store/redirects/games.ts legacyGameTarget).
     expect(twoHops, 'old URLs that take two redirects').toBeLessThanOrEqual(m.games.filter((g) => g.contestId.startsWith('official:') && g.site === 'neutral').length);
   }, 120_000);
 
@@ -119,6 +120,6 @@ describe.each(REFRESH_SPORTS)('%s: every old game URL leads to its game', (sport
     expect(res.status).toBe(308);
     expect(new URL(res.headers.get('location')!).pathname + new URL(res.headers.get('location')!).search).toBe(`/game/${game.slug}?utm_source=share&x=1`);
     const guid = m.games.find((g) => (g.aliases ?? []).includes(g.contestId) && /^[0-9a-f-]{36}$/.test(g.contestId));
-    if (guid) expect(m.aliases.legacyGameTarget(guid.contestId.toUpperCase()), 'lib/game-aliases.ts: an upper-case GUID').toBe(guid.slug);
+    if (guid) expect(m.aliases.legacyGameTarget(guid.contestId.toUpperCase()), 'src/store/redirects/games.ts: an upper-case GUID').toBe(guid.slug);
   }, 120_000);
 });

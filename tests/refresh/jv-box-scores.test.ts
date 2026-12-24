@@ -1,5 +1,5 @@
 /**
- * The JV box scores of each sport's committed jv.json this run checks (./sport.ts): the JV lookup (lib/jv/jv.ts
+ * The JV box scores of each sport's committed jv.json this run checks (./sport.ts): the JV lookup (src/store/levels/jv.ts
  * getJvGameStatsEntry) serves each to its side of its game, and the JV game page's Game stats section renders over
  * them. Held for any number of box scores, none included.
  */
@@ -7,17 +7,17 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import type { SportId } from '../../lib/sports/current';
+import type { SportId } from '../../src/catalog/sports/current';
 import { REFRESH_SPORTS } from './sport';
 
 async function load(sport: SportId) {
   vi.stubEnv('SCVAL_SPORT', sport);
   vi.resetModules();
   return {
-    jv: await import('../../lib/jv/jv'),
-    statsView: await import('../../components/game/game-stats-view'),
-    sections: await import('../../components/jv/JvGameSections'),
-    gameView: await import('../../components/jv/jv-game-view'),
+    jv: await import('../../src/store/levels/jv'),
+    statsView: await import('../../src/site/features/game/game-stats-view'),
+    sections: await import('../../src/site/features/levels/JvGameSections'),
+    gameView: await import('../../src/site/features/levels/jv-game-view'),
   };
 }
 

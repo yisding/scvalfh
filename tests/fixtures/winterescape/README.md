@@ -7,7 +7,7 @@ reads no script, and every other byte is as received; a fresh `--capture` brings
 before committing one:
 
 - `tournament.html`: `Public/Results/Tournament.aspx`, the name, dates and seven divisions. Three are showcases the
-  site does not show (GK/Shooter Showcase, READY2PLAY, UCS: lib/festival/events.ts `skipDivisions`), so their pages
+  site does not show (GK/Shooter Showcase, READY2PLAY, UCS: src/domain/tournaments/live-events.ts `skipDivisions`), so their pages
   are not fetched and are not here.
 - `Public/Results/Division.aspx`, pool tables, every game row and the bracket drawing, for the four divisions shown:
   - `division-h202612141640526636d0406ccac1847.html`, U10 7v7 Division: one pool of five, and the two stand-in
@@ -20,5 +20,5 @@ before committing one:
   No game is played; every placement side still reads "A 1st Place" or "Bracket Winner B1".
 - `last-updated.json`: `TournamentResultsLastUpdated.aspx`, read with them.
 
-They are the input of `tests/winterescape-normalize.test.ts`. `slots-2027.json` is the frozen copy of the event's time
-slots as first published, which `tests/workflows.test.ts` holds the workflow's cron lines to.
+They are the input of `tests/ingest/sources/tourneymachine/winterescape.test.ts`. `slots-2027.json` is the frozen copy of the event's time
+slots as first published, which `tests/operations/workflows/update-data-tournament.test.ts` holds the workflow's cron lines to.

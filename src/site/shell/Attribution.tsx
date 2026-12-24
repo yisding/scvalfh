@@ -1,0 +1,79 @@
+import Link from 'next/link';
+
+import ExternalLink from '../ui/ExternalLink';
+import { getSitePhase } from '../../store/season/phase';
+import { RegionSwitcher } from '../prefs/LeagueSwitcher';
+import ThemeToggle from '../prefs/ThemeToggle';
+
+import LastUpdated from '../layout/LastUpdated';
+import { SOURCE_LINE } from '../metadata/site';
+import { OTHER_SPORT_SITES } from '../../catalog/sports/sites';
+import { FOOTER_LINKS, REPORT_LINK } from './nav-links';
+
+/**
+ * The footer that ends EVERY page (DESIGN §33; docs/legal.md): the same navy band as the header. A site
+ * index in the header's own words, the other sport sites ("Other sports": each sport is its own build on its
+ * own origin, src/catalog/sports/sites.ts), the two preferences as plain text buttons ("Dark mode",
+ * "Switch to SoCal": not switches), then two lines: when the data was last updated (the long form of
+ * the stamp, linked to how updates work), and where the scores come from and that the site is
+ * unofficial. Nothing decorative.
+ *
+ * The long forms (every source and league rules link, the scope note, the full not-affiliated line)
+ * are src/site/features/about/site-prose.tsx, rendered on /about. Saying where the numbers came from on
+ * every page is not negotiable (docs/legal.md): the line here names both sources, and "About" is one tap
+ * from the detail.
+ *
+ * Every link carries `prefetch={false}` like the nav (src/site/shell/NavLink.tsx): the footer is
+ * in the first viewport on short pages, so Next 16's `auto` would download each route in full.
+ */
+export interface AttributionProps {
+  /** ISO UTC instant — `snapshot.fetchedAt`. */
+  snapshotAt: string;
+  /** The instant staleness is measured against (the build instant). */
+  now?: string;
+}
+
+export function Attribution({ snapshotAt, now }: AttributionProps) {
+  return (
+    <footer className="sx-foot sx-print-hide">
+      <div className="sx-foot-inner">
+        <ul className="sx-foot-index" id="site-index">
+          {FOOTER_LINKS.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} prefetch={false}>
+                {item.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <ExternalLink href={REPORT_LINK.href}>{REPORT_LINK.label}</ExternalLink>
+          </li>
+        </ul>
+        {/* `id="site-sports"`: scripts/checks/assert-copy.ts takes this out before it holds a page to its own sport's
+            words, since naming the other programs is the row's whole point. Plain links in the same tab. */}
+        <nav className="sx-foot-sports" id="site-sports" aria-labelledby="site-sports-label">
+          <span id="site-sports-label">Other sports</span>
+          <ul>
+            {OTHER_SPORT_SITES.map((site) => (
+              <li key={site.id}>
+                <a href={site.href}>{site.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="sx-foot-prefs">
+          {/* The space is for the page's plain text ("Dark mode Switch to SoCal"); the flex row draws none. */}
+          <ThemeToggle />{' '}
+          <RegionSwitcher face="text" className="sx-textbtn" />
+        </div>
+        <p className="sx-foot-line">
+          <LastUpdated variant="stamp" at={snapshotAt} now={now} seasonComplete={getSitePhase() === 'complete'} />. All
+          times Pacific.
+        </p>
+        <p className="sx-foot-line">{SOURCE_LINE}</p>
+      </div>
+    </footer>
+  );
+}
+
+export default Attribution;
