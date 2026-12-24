@@ -14,8 +14,9 @@ SI or any other source named here.
   least half a second apart. An event's refresh on a game day first asks only whether anything changed, where the
   source can say so. A visitor's page view never causes a request to a source.
 - **A refusal is respected where the source names us.** AES (Advanced Event Systems) disallows this crawler by name in
-  its `robots.txt`, and is linked, never read. GoFan disallows everything: it is linked, and no refresh or script reads
-  it. The ticket links were checked by hand once, on 2026-12-24, at the site owner's request (DATA-SOURCES §1.19).
+  its `robots.txt`, and is linked, never read. GoFan disallows everything: it is linked, and no refresh or script
+  here reads it. The events the site's ticket links open were read once, on 2026-12-24, at the site owner's request, by
+  Claude Code outside the repository, to find the dead links (DATA-SOURCES §1.19).
 - **Players.** They are minors, so pages show less than the files hold: no quote or evidence kept about a person, and no
   player who is only on a club's own roster, except on the club team pages DESIGN §43 and §45 decided. The VAL's middle
   school site names no player (DESIGN §17.2, §21.2).
@@ -36,7 +37,7 @@ SI or any other source named here.
 | the-passport.com | has none; its pages say `noindex` | basketball club rosters |
 | sportsrecruits.com | disallows `/cms` and `/krumo` only | club player lists |
 | AES | names this crawler under `Disallow: /` | not read |
-| gofan.co | `Disallow: /` | not read by any refresh or script; the ticket links checked by hand on 2026-12-24 |
+| gofan.co | `Disallow: /` | not read by any refresh or script; the ticket links' events read once, on 2026-12-24, at the site owner's request |
 | scval.com, cifccs.org, si.com, the VNN calendars, pcalathletics.org, mcalsports.org, cifns.org, fieldhockeyumpires.org, Google Drive | not verified | schedules, scores, calendars |
 
 **A robots policy is not a licence.** MaxPreps (CBS Interactive / Paramount) and SBLive / si.com both restrict

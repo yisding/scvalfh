@@ -725,7 +725,7 @@ physical tickets will be sold at playoff venues" (CCS Athletics News, `https://c
 pages returned a CloudFront 403 to the research sandbox on 2026-10-29, so the site prints no "GoFan only"
 sentence (plan item final-13, skipped until a person reads the page). A game's own GoFan link (MaxPreps
 `goFanUrl`) is still its Tickets chip. GoFan's robots.txt is `Disallow: /`, so it is linked, and no refresh or
-script reads it; the ticket links were checked by hand once, on 2026-12-24 (§1.19). Its
+script reads it; the events its ticket links open were read once, on 2026-12-24 (§1.19). Its
 public JSON (`https://api.gofan.co/v2/events/search?schoolId=<id>`; MCAL `CA23031`, Tamalpais `CA68035`; no MCAL
 field hockey final was listed at 2026-10-29T21:48Z) is recorded here and not polled.
 
@@ -1157,11 +1157,11 @@ schools on another day is the right event: the game's date is the question, not 
 wrong school (Carlmont's 7118658 says "Mills" and its record names Woodside), so the opponent in the event's own record
 decides. A replacement must name both schools and the day; a past game takes only a stream its school's channel lists.
 
-**As read on 2026-12-24**, at the site owner's request, every stream and ticket link of the site's varsity, JV and freshman
-games was opened: 252 streams and 63 tickets were dead, 30 links (26 tickets, 4 streams) opened another game, and four games got their own
+**As read on 2026-12-24**, at the site owner's request and by Claude Code, not by a script here, every stream and ticket
+link of the site's varsity, JV and freshman games was opened: 252 streams and 63 tickets were dead, 30 links (26 tickets, 4 streams) opened another game, and four games got their own
 event back.
 
-**How to check them again.** By hand, opening the address:
+**How to check them again.** A person opens the address:
 
 - A stream works when `https://www.nfhsnetwork.com/events/<school>/<event>` stays on that address and names the game. It is
   dead when it redirects to `/schools/<school>`, or answers 403 with "Looks like this page is taking a timeout" while
@@ -1169,7 +1169,7 @@ event back.
   (`/schools/<school>/<Sport>`, "View all" for the upcoming and the on-demand lists).
 - A ticket link works when `https://gofan.co/event/<number>` names an event. GoFan's generic page means the event was deleted or
   archived. The school's own GoFan page lists what it sells now.
-- GoFan disallows every crawler (legal.md), so no script or refresh may read it. A link's page is opened by a person.
+- GoFan disallows every crawler (legal.md), so no script or refresh may read it.
 
 ### 1.6 Rejected sources (one line each)
 

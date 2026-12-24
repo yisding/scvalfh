@@ -1,5 +1,5 @@
 {
-  "builtBy": "Checked by hand on 2026-12-24 at the site owner’s request: each stream and ticket link of the site’s games opened, and the schools’ own GoFan and NFHS Network lists searched for the games whose link failed. No script reads GoFan or writes this file.",
+  "builtBy": "Read on 2026-12-24 at the site owner’s request, by Claude Code and not by a script here: each stream and ticket link of the site’s games opened, and the schools’ own GoFan and NFHS Network lists searched for the games whose link failed. No script reads GoFan or writes this file.",
   "notes": [
     "dead: the page is gone. An NFHS Network event that redirects to the school’s page or answers 403 with “Looks like this page is taking a timeout”, and a GoFan event that opens only GoFan’s generic page (its record is deleted or archived). Each was read at least twice.",
     "otherGame: the page is another opponent’s game, another day’s with another opponent, or another school’s for another game. A tournament’s own ticket on a game of that day is right. An event of the same two schools on another day is the right event: the date is in question, not the link.",

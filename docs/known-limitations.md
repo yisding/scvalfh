@@ -239,7 +239,7 @@
   `CCS bracket`) rather than guessed.
 - **CCS tickets: GoFan-only is unverified.** The CCS pages that say so are unreachable from the research sandbox,
   so the site does not say it (§1.4, [L]).
-- **Stream and ticket links are checked by hand.** `data/broken-links.json` holds what the pages said on 2026-12-24
+- **No refresh checks a stream or ticket link.** `data/broken-links.json` holds what the pages said on 2026-12-24
   (§1.19). An event a school deletes later stays linked until someone opens it or MaxPreps drops it.
 - `scoreboard-contests-by-ids`' `teams[0]`-is-home assumption is unverified — never relied on.
 - CCS CloudFront PDF hashes change on every re-upload — always re-derive at fetch time, never

@@ -1,6 +1,6 @@
 /**
  * data/broken-links.json: the NFHS Network streams and GoFan tickets MaxPreps gives that do not open their game
- * (DATA-SOURCES §1.19). The links are checked by hand; no refresh rewrites the file and no script reads GoFan.
+ * (DATA-SOURCES §1.19). No refresh checks the links or rewrites the file, and no script reads GoFan.
  *
  * One file for every build; this module serves the build's sport. The rule (src/domain/links/broken-links.ts) runs where
  * each level's games are read, so every page, bracket and next-game card takes a game's links after it: varsity in
