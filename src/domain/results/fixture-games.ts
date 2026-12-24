@@ -1,9 +1,9 @@
 /**
- * A league's own schedule is a source for a game: a fixture it publishes that no other source lists is still on
- * the site's schedule (owner decision, 2026-11-14: "if you have an official league source for a game, but it's not
- * on MaxPreps, still put it on the schedule"), as a San Diego playoff game only the Section's bracket sheet has is
- * (src/ingest/crosscheck/sds-sheet-results.ts, `cifsds:` games), and as src/domain/levels/jv-official.ts lists a JV game from the
- * league's schedule.
+ * A league's own schedule is a source for a game: a fixture it publishes that no other source lists is still on the
+ * site's schedule (owner decision, 2026-11-14: "if you have an official league source for a game, but it's not on
+ * MaxPreps, still put it on the schedule"), as a San Diego playoff game only the Section's bracket sheet has is
+ * (src/ingest/crosscheck/sds-sheet-results.ts, `cifsds:` games), and as src/domain/levels/jv-official.ts lists a JV
+ * game from the league's schedule.
  *
  * `fixtureGames` turns each unmatched official fixture (`snapshot.officialFixtures`) whose two schools are registry
  * teams of its division into a game: the schedule's date, start and host, contest id `official:<date>-<away>-at-
@@ -13,8 +13,9 @@
  * which is never shown as 0-0. It has no score, so no table or record moves, and it goes the day a source lists
  * the game, which then matches the fixture. A fixture with a school outside the registry stays a fixture.
  *
- * Applied where the site reads the snapshot (src/store/season/snapshot.ts), not stored: the stored file keeps the fixture in
- * `officialFixtures`, which the pipeline's matcher and the si.com fill (D2 rule 2) read. Pure: no I/O, no clock.
+ * Applied where the site reads the snapshot (src/store/season/snapshot.ts), not stored: the stored file keeps the
+ * fixture in `officialFixtures`, which the pipeline's matcher and the si.com fill (D2 rule 2) read. Pure: no I/O, no
+ * clock.
  */
 
 import { byDateThenId } from '../games/game-order';

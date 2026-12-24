@@ -1,7 +1,23 @@
 /**
  * The San Diego Section's bracket sheet as a source of playoff RESULTS (src/ingest/sources/sds-bracket-sheet.ts reads
- * it): the games MaxPreps never gets, and the scores MaxPreps never posts.
+ * it): the games MaxPreps never gets, and the scores MaxPreps never posts. MaxPreps stays primary, as it is against
+ * si.com. The block below the imports has the five rules, 1-3 for the sheet's results and 4-5 for its fixtures.
  *
+ * Pure: no I/O, no clock. Held by tests/ingest/crosscheck/sds-sheet-results.test.ts.
+ */
+
+import { datesAtLocal, dayDiff } from '../../core/dates';
+import { CIFSDS_PREFIX, isCifsdsContestId } from '../../domain/games/game-id';
+import { getTeamBySlug, normalizeTeamKey } from '../../catalog/teams/teams';
+import type { Decider, Game, GameSide, Outcome, SectionSheetProvenance } from '../../model/game';
+import type { Team } from '../../model/team';
+import type { TeamSlug } from '../../model/ids';
+import { winnerOf } from '../../domain/postseason/game-winner';
+import { sdsDivisionTeams, sdsPlaceOf } from '../../domain/postseason/sds-division-teams';
+import type { SdsBracketsDivision, SdsBracketsFile } from '../../domain/postseason/sds-brackets-schema';
+import type { SdsSheetFixture, SdsSheetResult } from '../sources/sds-bracket-sheet';
+
+/*
  * MaxPreps stays primary, as it is against si.com (src/ingest/crosscheck/backfill.ts). For each result the sheet has,
  * the MaxPreps contests of the same two teams dated within two days of it, on or after the playoffs' first day
  * (the Section moves a game by a day; a postponed row is no contest), decide:
@@ -34,20 +50,7 @@
  *      MaxPreps contest of the pair on another date (or with no date yet) is this game, and listing the sheet's
  *      copy too would put one game in the bracket twice, the copy with no card of its own (the update-data run of
  *      2026-11-14 failed on a San Diego final listed beside MaxPreps' contest for it).
- *
- * Pure: no I/O, no clock.
  */
-
-import { datesAtLocal, dayDiff } from '../../core/dates';
-import { CIFSDS_PREFIX, isCifsdsContestId } from '../../domain/games/game-id';
-import { getTeamBySlug, normalizeTeamKey } from '../../catalog/teams/teams';
-import type { Decider, Game, GameSide, Outcome, SectionSheetProvenance } from '../../model/game';
-import type { Team } from '../../model/team';
-import type { TeamSlug } from '../../model/ids';
-import { winnerOf } from '../../domain/postseason/game-winner';
-import { sdsDivisionTeams, sdsPlaceOf } from '../../domain/postseason/sds-division-teams';
-import type { SdsBracketsDivision, SdsBracketsFile } from '../../domain/postseason/sds-brackets-schema';
-import type { SdsSheetFixture, SdsSheetResult } from '../sources/sds-bracket-sheet';
 
 /** A MaxPreps contest within this many days of the sheet's date is the same game. */
 export const SDS_SHEET_DATE_TOLERANCE_DAYS = 2;

@@ -8,7 +8,7 @@
  * days before the first round, so the date alone would leave the bracket empty until Nov 7. The result holds
  * the SAME `Game` objects as `snapshot.games`, in `byDateThenId` order, so every `gameHref` resolves and a
  * score is written once. src/ingest/pipeline/steps/assemble-step.ts calls it when the snapshot is built;
- * src/domain/snapshot/snapshot-migrate.ts rebuilds a committed file's `playoffs.games` on load when it no longer matches
+ * src/domain/snapshot/migrations/playoff-games.ts rebuilds a committed file's `playoffs.games` on load when it no longer matches
  * (needsPlayoffGames), the way stale tags are reclassified, so a file written before this derivation
  * existed heals itself.
  *

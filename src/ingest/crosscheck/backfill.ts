@@ -14,8 +14,8 @@
  *                         game to the MaxPreps contest that later took it over is src/ingest/claims/supersede.ts
  *
  * Every rule needs both sides resolved by si.com id (never by name), a Final, integer scores and a row that is not
- * junk. A level si.com score is no answer where the section settles level games (level-scores.ts). Pure: no I/O, no clock;
- * `today` is an input. Held by tests/ingest/crosscheck/backfill/.
+ * junk. A level si.com score is no answer where the section settles level games (level-scores.ts). Pure: no I/O, no
+ * clock; `today` is an input. Held by tests/ingest/crosscheck/backfill/.
  */
 
 import { isSbliveContestId } from '../../domain/games/game-id';

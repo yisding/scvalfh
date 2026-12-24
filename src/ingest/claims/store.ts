@@ -4,9 +4,9 @@
  * written beside the previous snapshot (or the claims seeded from that snapshot), replaces what each source read
  * this run with the fresh rows (`mergeRead`), and ends with `toFile`.
  *
- * The editor's claims (src/domain/corrections) are rebuilt from the ledger every run, so `fromFile` discards the ones a file
- * holds. Fixture ids are minted by `create` and never change (src/ingest/claims/identity.ts). Pure apart from mutating
- * itself: no I/O.
+ * The editor's claims (src/domain/corrections) are rebuilt from the ledger every run, so `fromFile` discards the ones a
+ * file holds. Fixture ids are minted by `create` and never change (src/ingest/claims/identity.ts). Pure apart from
+ * mutating itself: no I/O.
  */
 
 import type { SportId } from '../../catalog/sports/current';

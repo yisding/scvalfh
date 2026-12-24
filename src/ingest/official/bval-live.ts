@@ -1,16 +1,16 @@
 /**
- * A BVAL division's live schedule document, read by the cron (src/ingest/pipeline/steps/official-step.ts) when the document's
- * sha256 is no longer our bundled copy's: BVAL revised it, and the revision is what the league plays, so its
+ * A BVAL division's live schedule document, read by the cron (src/ingest/pipeline/steps/official-step.ts) when the
+ * document's sha256 is no longer our bundled copy's: BVAL revised it, and the revision is what the league plays, so its
  * fixtures replace the bundled ones for that division this run.
  *
  * Every BVAL schedule is a Google Doc (a .docx in Drive) whose `scheduleUrl` is its `/edit` link; Google serves its
- * plain text at `/export?format=txt`, the same lines `pandoc -t plain` gives of the .docx download (read
- * 2026-12-05 on West Valley boys basketball: identical but for runs of spaces, which the parsers trim). The text is
- * parsed by the build's own transcription parser (field hockey: src/ingest/official/bval-text.ts; the winter sports:
- * src/ingest/official/bval-winter-text.ts), so a document only reads live when it reads as the bundled copy did: anything
- * new (a team of another division, a time note no one has read) throws, and the cron keeps the bundled copy. A game
- * with no time note starts at the times of the document's OWN `GAME TIMES` line (parseGameTimes), never the bundled
- * copy's, so a revised header is applied too.
+ * plain text at `/export?format=txt`, the same lines `pandoc -t plain` gives of the .docx download (read 2026-12-05 on
+ * West Valley boys basketball: identical but for runs of spaces, which the parsers trim). The text is parsed by the
+ * build's own transcription parser (field hockey: src/ingest/official/bval-text.ts; the winter sports:
+ * src/ingest/official/bval-winter-text.ts), so a document only reads live when it reads as the bundled copy did:
+ * anything new (a team of another division, a time note no one has read) throws, and the cron keeps the bundled copy. A
+ * game with no time note starts at the times of the document's OWN `GAME TIMES` line (parseGameTimes), never the
+ * bundled copy's, so a revised header is applied too.
  */
 
 import { SPORT_ID, type SportId } from '../../catalog/sports/current';

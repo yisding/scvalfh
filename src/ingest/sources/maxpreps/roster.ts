@@ -6,7 +6,7 @@
  * and season ids, the grade against its label, the height against its parts, and each row against the table the page
  * shows (./roster-table.ts). Any disagreement throws. A page for another season throws OtherSeasonRosterError, which
  * the caller may read as "no page for this season". Rows marked `isDeleted` are dropped first, as the page's own table
- * and count do. Held by tests/ingest/sources/maxpreps-roster.test.ts.
+ * and count do. Held by tests/ingest/sources/maxpreps/roster.test.ts.
  */
 
 import { SPORT_SEASON_ID } from '../../../catalog/sports/current-season';

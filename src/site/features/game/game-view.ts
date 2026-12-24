@@ -71,7 +71,8 @@ import {
 } from '../../shared/games/describe-game';
 import { capitalized } from '../../words/capitalized';
 import { SCORE_UNITS } from '../../words/score-words';
-import { otherScores, resolveResult } from '../../../domain/results/result';
+import { otherScores } from '../../../domain/results/other-scores';
+import { resolveResult } from '../../../domain/results/resolve-result';
 import { SPORT, SPORT_AUDIENCE } from '../../../catalog/sports/current';
 
 // ---------------------------------------------------------------- types
@@ -838,7 +839,7 @@ function scoreNoteFor(
     }
   }
   if (display.kind === 'final' && game.decider !== 'SO' && evidence && (p.adjudicated || p.resultCorrection || result?.certainty === 'disputed' || result?.certainty === 'confirmed')) {
-    // The sources differ on this score: which one is published, and why (src/domain/results/result.ts adjudicateScore).
+    // The sources differ on this score: which one is published, and why (src/domain/results/adjudicate.ts adjudicateScore).
     notes.push(p.adjudicated ? `${evidence} This site shows ${level}.` : evidence);
   }
   if (display.kind === 'final' && p.overtimeEvidence === 'box-score') {

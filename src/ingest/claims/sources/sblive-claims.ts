@@ -1,10 +1,10 @@
 /**
- * si.com (stage `sblive`): one claim per si.com value a game published, on the fixture of that game. A fill
- * (D2 rules 2-4, src/ingest/crosscheck/backfill.ts) is keyed by its si.com row and holds what the game published: the value
+ * si.com (stage `sblive`): one claim per si.com value a game published, on the fixture of that game. A fill (D2 rules
+ * 2-4, src/ingest/crosscheck/backfill.ts) is keyed by its si.com row and holds what the game published: the value
  * written onto a MaxPreps contest (rules 3 and 4), or the whole `sblive:` game (rule 2), with the row itself when the
  * run that wrote it read it. A si.com disagreement on a game with no fill (rule 5's conflict, or the note on a game
- * MaxPreps has not scored, src/ingest/crosscheck/sblive-crosscheck.ts) is a conflict mark keyed by the game's contest, with the
- * scores the game showed beside it.
+ * MaxPreps has not scored, src/ingest/crosscheck/sblive-crosscheck.ts) is a conflict mark keyed by the game's contest,
+ * with the scores the game showed beside it.
  *
  * Rule 10 reads these claims: a fill whose item this run did not consult is carried while still eligible, and a run
  * that reads no si.com data keeps each disagreement while the game still shows the scores it was published beside,

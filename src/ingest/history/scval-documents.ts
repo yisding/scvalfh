@@ -4,7 +4,7 @@
  * league). Two inputs:
  *
  *   standings  scval.com's end-of-season standings PDF, the same layout as field hockey's, read by the same
- *              parser (src/ingest/sources/scval/schedule-grid.ts parseStandingsPdfText): downloaded, or `<from>/standings-2025-26.txt`
+ *              parser (src/ingest/sources/scval/history.ts parseStandingsPdfText): downloaded, or `<from>/standings-2025-26.txt`
  *              offline (tests/fixtures/<sport>/scval-history/)
  *   awards     data/<sport>/official/scval-all-league-2025-26.json, transcribed by hand from scval.com's all-league
  *              PDFs. Each sport's documents are laid out differently (the girls soccer De Anza PDF's text comes

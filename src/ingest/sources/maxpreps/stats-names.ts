@@ -1,23 +1,17 @@
 /**
- * WHO is on a MaxPreps season stat sheet, not what they did: the same rollup
- * src/ingest/sources/maxpreps/player-stats.ts reads (`team-season-player-stats/rollup/v1?teamId=&sportSeasonId=`),
- * read for a PAST season, where it is the one list of that season's players this repository can
- * still reach (scripts/season/fetch-prior-players.ts; the roster page of a past season was never captured).
+ * WHO is on a MaxPreps season stat sheet, not what they did: the rollup ./player-stats.ts reads, for a PAST season,
+ * where it is the one list of that season's players this repository can still reach
+ * (scripts/season/fetch-prior-players.ts; the roster page of a past season was never captured).
  *
- * Every table of every group carries a `Name` column whose cell holds the short name ("S. Lewis"),
- * the player's career link (`…/athletes/storey-lewis/?careerid=…`) and the class as a caption
- * ("(Jr)"), and most carry `Jersey`. That is all this reads, from every group whatever the sport
- * calls it, so it needs no stat column list and is not tied to this build's sport.
+ * Every table of every group has a `Name` column whose cell holds the short name ("S. Lewis"), the player's career link
+ * and the class as a caption ("(Jr)"), and most have `Jersey`. That is all this reads, so it needs no stat column list
+ * and is not tied to this build's sport.
  *
- * What it cannot give: the season's full roster (a player the coach entered no line for is not on
- * the sheet), a position, a height, or the full name as the roster spelled it. The full name is
- * rebuilt from the career link's own words and the sheet's last name (`nameFromCareerUrl`), which
- * loses an apostrophe or a capital inside a first name; the registry prefers any other source's
- * spelling (src/ingest/player-registry/registry-build.ts). A link whose name segment is not plain words gives no
- * name at all, and the row keeps the sheet's short one.
- *
- * Loud on drift like its neighbours: a table with no Name column, a row whose cells do not line up
- * with its columns, or one career listed under two classes or two short names throws.
+ * What it cannot give: the full roster (a player with no line entered is not on the sheet), a position, a height, or
+ * the full name as the roster spelled it. The name is rebuilt from the career link's words and the sheet's last name
+ * (`nameFromCareerUrl`), which loses an apostrophe or an inner capital; the registry prefers any other source's
+ * spelling (src/ingest/player-registry/registry-build.ts). Loud on drift: a table with no Name column, a row that does
+ * not line up with its columns, or one career under two classes or two short names throws.
  */
 
 import { z } from 'zod';

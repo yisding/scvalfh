@@ -1,12 +1,10 @@
 /**
- * A contest played on another day than MaxPreps lists: its fixture in the ledger names the day and cites a source
- * for it (src/domain/corrections/ledger.ts LEDGER_VIEW.dates). MaxPreps' own date and the citation are kept in
- * `provenance.dateCorrection`, which the game page prints.
+ * The corrections ledger's day on a game (./ledger.ts LEDGER_VIEW.dates): a contest played on another day than MaxPreps
+ * lists. MaxPreps' own date and the citation are kept in `provenance.dateCorrection`, which the game page prints.
  *
- * Applied twice, to the same effect, as a host is (./host-correction.ts): by the pipeline when it resolves a MaxPreps
- * contest, and by the snapshot loader to a stored file (src/domain/snapshot/snapshot-migrate.ts), so an edit to the ledger
- * reaches the committed data without a refetch. A stored game keeps the URL it was published at until the next run
- * names it for its day (src/domain/games/game-urls.ts). Pure.
+ * Applied twice, to the same effect, as a host is (./host-correction.ts): when the pipeline resolves a MaxPreps contest
+ * and when a stored file is loaded (../snapshot/migrations/recorded-results.ts). A stored game keeps the URL it was
+ * published at until the next run names it for its day (../games/game-urls.ts). Pure.
  */
 
 import { toLocalTimestamp } from '../../core/dates';

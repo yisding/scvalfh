@@ -9,7 +9,7 @@ import { z } from 'zod';
 import { classifyGame } from '../games/classify';
 import { CCS, SECTIONS } from '../../catalog/leagues/config/sections';
 import { mustHaveWinner } from '../postseason/tied-final';
-import { resolveResult } from '../results/result';
+import { resolveResult } from '../results/resolve-result';
 import {
   CCS_LEAGUE_IDS,
   LEAGUES,
@@ -18,7 +18,8 @@ import {
   getSection,
   statusesOf,
 } from '../../catalog/leagues/leagues';
-import { CIFSDS_ID_RE, OFFICIAL_ID_RE, SBLIVE_ID_RE, SnapshotObject } from './snapshot-schema';
+import { SnapshotObject } from './snapshot-schema';
+import { CIFSDS_ID_RE, OFFICIAL_ID_RE, SBLIVE_ID_RE } from './schema/ids';
 import { TEAMS, getTeamBySlug } from '../../catalog/teams/teams';
 import type { DivisionId } from '../../model/ids';
 import type { Snapshot } from '../../model/snapshot';

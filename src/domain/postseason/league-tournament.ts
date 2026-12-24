@@ -1,33 +1,11 @@
 /**
- * MCAL tournament (SPEC §6.2): seeds, the 6th-place play-in rule, the bracket and its results. Pure.
- *
- * Ported from the research reference implementation (tests/fixtures/mcal/reference/mcal-bracket.ts.txt:
- * seedByPoints, quarterfinals, semifinals, final; 7 cases on the 2025 bracket) and adapted to `Standing[]`
- * and `LeagueConfig.postseason` ('league-tournament'):
- *   play-in  Fri Oct 23  only when two teams are level for the last place and neither swept the other 2-0
- *   QF       Mon Oct 26  qf-1: 5 at 4; qf-2: 6 at 3 (the higher seed's field)
- *   SF       Wed Oct 28  re-seeded: the LARGER remaining seed number at #1 (sf-1), the smaller at #2 (sf-2)
- *   final    Fri Oct 30  at Tamalpais, a fixed site whoever the finalists are
- * The quarterfinal (5 at 4, 6 at 3) and semifinal (3-6) seat numbers follow the 2026 sheet and are written
- * here, not derived from config; the qualifier count and the last place come from `LeagueConfig.postseason`.
- * The sheet's "(lowest seed (3-6) left in the tournament) at (1st)" means lowest-RANKED: in 2025 #5 University
- * upset #4 Lick-Wilmerding and the semifinals were #5 University at #1 Redwood, #3 Marin Catholic at #2 Tamalpais.
+ * The MCAL tournament: seeds, the 6th-place play-in rule, the bracket and its results. Pure.
  *
  * `sixthPlaceRule` takes the play-in pair (or the 2-0 sweep) from the standings engine itself
- * (src/domain/standings/engine.ts `lastSpotOutcome`: seed-one-restart + MCAL's last tournament place, SPEC §5.4/§5.4b),
- * so its contenders are exactly the teams the table shows sharing 6th with `resolvedBy: 'play-in'`.
- *
- * Only a 'league-tournament' league (MCAL) reaches this module. Of the nine leagues, SCVAL, BVAL and PCAL go
- * to CCS ('ccs-ladder'), and the EAL's Super Regional ('unbracketed-tournament') publishes no format or
- * bracket, so none is drawn for it. The two Southern California kinds get no projection either, and their
- * standings statuses come from their ladders alone (src/domain/standings/ladder.ts playoffStatusFor): the Sunset
- * ('no-postseason': the CIF Southern Section holds no field hockey playoffs, Blue Book 2026-27 Bylaws
- * 2011.1 and 3500.2) has one rung, 'no-postseason', for every place; the San Diego leagues
- * ('section-playoffs': the Section places Open 8, Division I 12 and Division II 12 from its power
- * rankings, Green Book 2026-27 Bylaw 2000.1) have 'tournament' for 1st (a designated champion's
- * guaranteed play-in) and 'selection' below, and no bracket is drawn before the Section publishes one.
- *
- * Imports the standings engine (src/domain/standings/engine.ts), src/core/dates.ts, src/catalog/leagues/leagues.ts, src/catalog/teams/teams.ts and types (src/catalog/leagues/config/shape.ts, src/model/).
+ * (src/domain/standings/engine.ts `lastSpotOutcome`), so its contenders are exactly the teams the table shows sharing
+ * 6th with `resolvedBy: 'play-in'`. The block below the imports has the calendar, the seats and why no other league
+ * reaches this module. Held by tests/domain/postseason/mcal-bracket.test.ts, against a reference implementation
+ * (tests/fixtures/mcal/reference/).
  */
 
 import { EN_DASH, numberWord } from '../../core/words';
@@ -48,6 +26,30 @@ import type { Game } from '../../model/game';
 import type { SeasonPhase } from '../../model/season';
 import type { Standing } from '../../model/standings';
 import type { TeamId, TeamSlug } from '../../model/ids';
+
+/*
+ * Ported from the research reference implementation (tests/fixtures/mcal/reference/mcal-bracket.ts.txt:
+ * seedByPoints, quarterfinals, semifinals, final; 7 cases on the 2025 bracket) and adapted to `Standing[]`
+ * and `LeagueConfig.postseason` ('league-tournament'):
+ *   play-in  Fri Oct 23  only when two teams are level for the last place and neither swept the other 2-0
+ *   QF       Mon Oct 26  qf-1: 5 at 4; qf-2: 6 at 3 (the higher seed's field)
+ *   SF       Wed Oct 28  re-seeded: the LARGER remaining seed number at #1 (sf-1), the smaller at #2 (sf-2)
+ *   final    Fri Oct 30  at Tamalpais, a fixed site whoever the finalists are
+ * The quarterfinal (5 at 4, 6 at 3) and semifinal (3-6) seat numbers follow the 2026 sheet and are written
+ * here, not derived from config; the qualifier count and the last place come from `LeagueConfig.postseason`.
+ * The sheet's "(lowest seed (3-6) left in the tournament) at (1st)" means lowest-RANKED: in 2025 #5 University
+ * upset #4 Lick-Wilmerding and the semifinals were #5 University at #1 Redwood, #3 Marin Catholic at #2 Tamalpais.
+ *
+ * Only a 'league-tournament' league (MCAL) reaches this module. Of the nine leagues, SCVAL, BVAL and PCAL go
+ * to CCS ('ccs-ladder'), and the EAL's Super Regional ('unbracketed-tournament') publishes no format or
+ * bracket, so none is drawn for it. The two Southern California kinds get no projection either, and their
+ * standings statuses come from their ladders alone (src/domain/standings/ladder.ts playoffStatusFor): the Sunset
+ * ('no-postseason': the CIF Southern Section holds no field hockey playoffs, Blue Book 2026-27 Bylaws
+ * 2011.1 and 3500.2) has one rung, 'no-postseason', for every place; the San Diego leagues
+ * ('section-playoffs': the Section places Open 8, Division I 12 and Division II 12 from its power
+ * rankings, Green Book 2026-27 Bylaw 2000.1) have 'tournament' for 1st (a designated champion's
+ * guaranteed play-in) and 'selection' below, and no bracket is drawn before the Section publishes one.
+ */
 
 export interface SixthPlaceDecision {
   playInNeeded: 'no' | 'yes' | 'possible';

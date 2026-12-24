@@ -1,6 +1,6 @@
 /**
- * Basketball's fixture ledger (src/domain/corrections/shape.ts): the preseason schedule audit of 2026-11-13 (MaxPreps rows
- * that cannot be games) and the games the owner has reported.
+ * Basketball's entries in the corrections ledger (./shape.ts): the preseason schedule audit of 2026-11-13 (MaxPreps
+ * rows that cannot be games) and the games the owner has reported.
  */
 
 import type { FixtureLedger } from './shape';

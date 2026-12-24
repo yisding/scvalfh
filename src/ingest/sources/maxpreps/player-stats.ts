@@ -9,7 +9,7 @@
  *
  * A missing Name column, a row whose cells do not line up with its columns, a count that is no number, and two tables
  * that disagree about one record all throw; the fetch script turns that into one team's failure. Held by
- * tests/ingest/sources/maxpreps-player-stats.test.ts.
+ * tests/ingest/sources/maxpreps/player-stats.test.ts.
  */
 
 import { SPORT } from '../../../catalog/sports/current';

@@ -1,7 +1,7 @@
 /**
  * Last season's SCVAL standings and all-league teams, from the league's two end-of-season PDFs: the only source of
  * them, since a MaxPreps league page shows the current table whatever year its address names. Read once a year by
- * scripts/season/build-history.ts. Held by tests/ingest/sources/scval/history.test.ts.
+ * scripts/season/build-history.ts. Held by tests/store/history/history.test.ts.
  */
 
 import { resolveTeam } from '../../../catalog/teams/teams';

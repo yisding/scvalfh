@@ -114,8 +114,9 @@ const PIPELINE_DIRS = ['src/ingest', 'src/domain/corrections', 'src/domain/resul
  */
 const LEDGER_READERS = [
   'src/domain/corrections/host-correction.ts',
+  'src/domain/results/added-games.ts',
   'src/domain/results/fixture-games.ts',
-  'src/domain/results/result.ts',
+  'src/domain/results/result-correction.ts',
   'src/ingest/claims/editor.ts',
   'src/ingest/crosscheck/backfill/fixture-moves.ts',
   'src/ingest/sources/maxpreps/games.ts',

@@ -226,7 +226,7 @@ export interface TournamentPageRead {
  * Why positive: the old rule ("published when the marker is gone") read a 403 body, an interstitial, a redesign
  * or the wrong tournament (MaxPreps' 2026 San Diego Section shell has no CCS block and no marker) as PUBLISHED.
  * Here a body under 2000 bytes, or one with none of the configured bracket ids, is `recognised: false`, and the
- * pipeline (src/ingest/pipeline/steps/secondary-step.ts) treats the bracket part as not read and carries the previous
+ * pipeline (src/ingest/pipeline/steps/ccs-step.ts) treats the bracket part as not read and carries the previous
  * snapshot's state.
  */
 export function readTournamentPage(html: string, tournament = requireCcs().tournament): TournamentPageRead {

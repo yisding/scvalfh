@@ -17,7 +17,7 @@
 
 import { ALL_DIVISIONS } from '../../catalog/leagues/leagues';
 import { SPORT_ID } from '../../catalog/sports/current';
-import { stillUnmatched } from '../../domain/results/result';
+import { stillUnmatched } from '../../domain/results/added-games';
 import type { OfficialFixture } from '../../model/game';
 import type { DivisionId } from '../../model/ids';
 import { SDS_BRACKETS_FILE } from '../../store/postseason/sds-brackets-file';

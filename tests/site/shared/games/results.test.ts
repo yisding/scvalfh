@@ -9,7 +9,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { sideOutcome } from '../../../../src/domain/games/score';
-import { applyResultCorrection, correctionProblems, excessOver, finalizeResult, readExcess, resolveResult, unfoldShootout } from '../../../../src/domain/results/result';
+import { finalizeResult } from '../../../../src/domain/results/result';
+import { applyResultCorrection, correctionProblems } from '../../../../src/domain/results/result-correction';
+import { excessOver, readExcess } from '../../../../src/domain/results/other-scores';
+import { resolveResult } from '../../../../src/domain/results/resolve-result';
+import { unfoldShootout } from '../../../../src/domain/results/shootout-tally';
 import { winningSide } from '../../../../src/domain/postseason/game-winner';
 import { LEDGER_VIEW, type ResultCorrections } from '../../../../src/domain/corrections/ledger';
 import { loadSnapshot } from '../../../../src/domain/snapshot/snapshot-load';

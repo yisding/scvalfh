@@ -24,7 +24,7 @@ import { withSdsFinalLinks } from '../../domain/postseason/sds-final-links';
 import { boxEvidenceFrom } from '../../domain/results/box-evidence';
 import { withFixtureGames } from '../../domain/results/fixture-games';
 import { loadSnapshot } from '../../domain/snapshot/snapshot-load';
-import { countsOf } from '../../domain/snapshot/snapshot-migrate';
+import { countsOf } from '../../domain/snapshot/counts';
 import type { Snapshot } from '../../model/snapshot';
 import { readOverride } from '../data-file';
 import { SDS_BRACKETS_FILE } from '../postseason/sds-brackets-file';

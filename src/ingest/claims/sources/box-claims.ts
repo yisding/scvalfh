@@ -1,15 +1,15 @@
 /**
  * Box scores (evidence only): the player-stats file's box-score evidence (src/domain/results/box-evidence.ts), one
  * claim per contest that has a fixture, read back as the evidence the results step weighs
- * (src/domain/results/result.ts withBoxScore).
+ * (src/domain/results/box-evidence.ts withBoxScore).
  *
  * The scope is the whole file: when the run reads it, its entries replace every stored box claim; when it does not (a
  * corpus run, or the file unreadable), the results step leaves each game's box evidence as the game holds it, as
  * finalizeResult does with no evidence. At the end of every run the claims are rewritten from the published games, so a
- * carried contest, folded from its claims (src/ingest/claims/resolve.ts resolveCarriedClaims), shows the box score it was last
- * published with. An entry goes to the fixture its game is (src/ingest/claims/published.ts); one for a game with none (a
- * frozen league's game as last published, whose contest MaxPreps no longer lists) is not stored, and its evidence is
- * read off the file itself.
+ * carried contest, folded from its claims (src/ingest/claims/resolve.ts resolveCarriedClaims), shows the box score it
+ * was last published with. An entry goes to the fixture its game is (src/ingest/claims/published.ts); one for a game
+ * with none (a frozen league's game as last published, whose contest MaxPreps no longer lists) is not stored, and its
+ * evidence is read off the file itself.
  */
 
 import type { BoxEvidence } from '../../../domain/results/box-evidence';

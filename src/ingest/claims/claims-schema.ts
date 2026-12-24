@@ -14,7 +14,8 @@ import { z } from 'zod';
 import { SPORT_IDS } from '../../catalog/sports/current';
 import { formatIssues } from '../../core/schema-primitives';
 import { GUID_RE, TEAMSIDELINE_ID_RE } from '../../domain/games/game-id';
-import { GameSchema, OfficialFixtureSchema, OfficialStampSchema, SBLIVE_ID_RE } from '../../domain/snapshot/snapshot-schema';
+import { GameSchema, OfficialFixtureSchema, OfficialStampSchema } from '../../domain/snapshot/schema/game';
+import { SBLIVE_ID_RE } from '../../domain/snapshot/schema/ids';
 import { CLAIMS_SCHEMA_VERSION, MAXPREPS_GAME_OMITTED, MAXPREPS_PROVENANCE_KEYS, MULTI_CLAIM_SOURCES, RECONSTRUCTED_FIELDS, type ClaimSource } from './types';
 
 const isoUtc = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/, 'expected an ISO UTC stamp');

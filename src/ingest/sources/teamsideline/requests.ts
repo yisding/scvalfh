@@ -1,7 +1,7 @@
 /**
- * This build's TeamSideline pages (src/catalog/sports/shape.ts TeamsidelineSportSeason): their URLs, and the check that a page
- * read is the one configured. Only a build whose primary source is TeamSideline has them; asking for one in any other
- * build is a bug, and throws.
+ * This build's TeamSideline pages (src/catalog/sports/shape.ts TeamsidelineSportSeason): their URLs, and the check that
+ * a page read is the one configured. Only a build whose primary source is TeamSideline has them; asking for one in any
+ * other build is a bug, and throws.
  */
 
 import { SPORT_SEASON } from '../../../catalog/sports/current';

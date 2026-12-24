@@ -2,13 +2,13 @@
  * MaxPreps (stage `maxpreps`): COLLECT the team feeds' rows as one claim per contest, and MATCH them against
  * the stored claims. Step 06 (src/ingest/pipeline/steps/normalize-step.ts) publishes the view this returns, resolved.
  *
- * COLLECT is normalize with no ledger fact: the contest exactly as toGame builds it. MATCH applies the editor's day
- * and host (resolve), drops the editor's rejected and duplicate rows and the ghost teams' contests, dedupes
- * phantom pairs, and carries a stored claim forward only while a side's feed was not read this run. A carried
- * contest, and an editor's listing the last run published that touches an unread feed, is folded from its fixture's
- * stored claims (src/ingest/claims/resolve.ts resolveCarriedClaims), which hold what the last publication showed from each
- * source: it is the game the previous run published, classification cleared, and keeps what the other sources added
- * to it then while its feed is not read.
+ * COLLECT is normalize with no ledger fact: the contest exactly as toGame builds it. MATCH applies the editor's day and
+ * host (resolve), drops the editor's rejected and duplicate rows and the ghost teams' contests, dedupes phantom pairs,
+ * and carries a stored claim forward only while a side's feed was not read this run. A carried contest, and an editor's
+ * listing the last run published that touches an unread feed, is folded from its fixture's stored claims
+ * (src/ingest/claims/resolve.ts resolveCarriedClaims), which hold what the last publication showed from each source: it
+ * is the game the previous run published, classification cleared, and keeps what the other sources added to it then
+ * while its feed is not read.
  */
 
 import { GUID_RE, isOfficialContestId } from '../../../domain/games/game-id';

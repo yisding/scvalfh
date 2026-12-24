@@ -1,20 +1,15 @@
 /**
  * The claims model (docs/DATA-SOURCES.md §4.2): every source's rows about a game, kept per fixture with the run that
- * last saw them, and written beside the snapshot as `claims.json`. A fixture is this site's own record of one game; a
- * claim is what one source says about it. Step 06 publishes from the MaxPreps claims (a feed not read is carried
- * from them), the official step carries a division it does not read from the official claims, the school calendars'
- * carry reads the VNN claims, the si.com step carries the fills and disagreements it did not read again from the si.com
- * claims and publishes its rule-2 games on fixtures of their own, the bracket sheet carries a tab it does not read
- * from the sheet's claims and publishes its own games on fixtures created from them, and the results step weighs the
- * cifsshome.org and box-score claims.
+ * last saw them, and written beside the snapshot as `claims.json`. A claims fixture is one game as this site knows it;
+ * a claim is what one source says about it. (The corrections ledger's fixtures and the leagues' are other things:
+ * src/domain/corrections/shape.ts has the words.) A source a run does not read is carried from its claims.
  *
- * What the run publishes is the view (src/ingest/claims/view.ts): the fixtures in order, each folded from its claims with
- * the cross-game decisions every stage took about it (`FixtureDecisions`, in memory only, never stored) through
- * src/ingest/claims/resolve.ts. The editor's claims (the fixture ledger) are rebuilt every run and stored for information
- * only.
+ * What the run publishes is the view (./view.ts): the fixtures in order, each folded from its claims with the decisions
+ * every stage took about it across games (`FixtureDecisions`, in memory only, never stored) through ./resolve.ts. The
+ * editor's claims (the corrections ledger) are rebuilt every run and stored for information only.
  *
- * Types only. src/ingest/claims/claims-schema.ts is the zod form of `ClaimsFile` as written on disk, where `seenAt` equal to the
- * file's `fetchedAt` and a MaxPreps game's `provenance.fetchedAt` are left out (src/ingest/claims/store.ts toFile).
+ * Types only. ./claims-schema.ts is the zod form of `ClaimsFile` as written on disk, where `seenAt` equal to the file's
+ * `fetchedAt` and a MaxPreps game's `provenance.fetchedAt` are left out (./store.ts toFile).
  */
 
 import type { SportId } from '../../catalog/sports/current';
@@ -149,7 +144,7 @@ export interface SbliveClaim extends ClaimBase<string /* a fill's sbliveGameId (
   fill?: SbliveFill;
   /**
    * A si.com disagreement a game with no fill published last time (rule 5's conflict, or the note on a game MaxPreps
-   * has not scored), with the game's scores then, for the carry of a run that reads no si.com data (steps/sblive.ts).
+   * has not scored), with the game's scores then, for the carry of a run that reads no si.com data (steps/sblive-step.ts).
    */
   conflict?: { contestId: ContestId; scoreConflict: NonNullable<Game['provenance']['scoreConflict']>; published: { home: number | null; away: number | null } };
 }
@@ -196,7 +191,7 @@ export interface VnnClaim extends ClaimBase<string /* `${school}:contest:<id>`: 
   /** Not written: the per-site carry reads `applied` alone. */
   event?: VnnEvent;
   /**
-   * What the game showed when last published, for the per-site carry (src/ingest/sources/vnn-ics.ts decideVnnCarry and
+   * What the game showed when last published, for the per-site carry (src/ingest/crosscheck/school-calendars.ts decideVnnCarry and
    * applyVnnCarry, which copies `venue.address` whole): the venue name whatever wrote it, and the confirmed start time.
    */
   applied?: { venueName?: string; venueAddress?: StreetAddress; timeConfirmed?: true };
@@ -313,7 +308,7 @@ export interface FixtureDecisions {
   /** si.com's fill (src/ingest/crosscheck/backfill/apply.ts) and disagreement (src/ingest/crosscheck/sblive-crosscheck.ts applyReconcile). */
   backfill?: BackfillDecision;
   reconcile?: ReconcileDecision;
-  /** The school calendars' venue and start time, this run's or carried (src/ingest/sources/vnn-ics.ts applyVnnStageDecision). */
+  /** The school calendars' venue and start time, this run's or carried (src/ingest/crosscheck/school-calendars.ts applyVnnStageDecision). */
   vnn?: VnnStageDecision;
   /** The bracket sheet's score or time (src/ingest/crosscheck/sds-sheet-results.ts applySdsSheetDecision). */
   sheet?: SdsSheetDecision;

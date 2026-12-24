@@ -7,7 +7,7 @@
  * without two numbers is a pending score; a level final marked W/L is a shootout win only between two teams of a
  * section whose rules have one, and never in a JV game. Which contests are then left out of the season is
  * src/ingest/claims/{exclusions,phantom-pairs}.ts. Held by tests/ingest/sources/maxpreps/games.test.ts and
- * tests/ingest/golden-pipeline.test.ts.
+ * tests/domain/standings/golden-pipeline.test.ts.
  */
 
 import type { SectionConfig } from '../../../catalog/leagues/config/shape';

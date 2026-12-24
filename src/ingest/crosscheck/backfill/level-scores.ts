@@ -11,7 +11,7 @@ import { shootoutPhrases } from '../../../catalog/leagues/shootout-phrases';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import { postseasonTag } from '../../../domain/games/classify';
 import { isLevelWithWinner, mustHaveWinner } from '../../../domain/postseason/tied-final';
-import { excessOver } from '../../../domain/results/result';
+import { excessOver } from '../../../domain/results/other-scores';
 import type { Game } from '../../../model/game';
 import type { Score } from './types';
 

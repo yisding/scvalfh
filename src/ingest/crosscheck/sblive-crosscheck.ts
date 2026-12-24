@@ -1,29 +1,16 @@
 /**
- * MaxPreps ↔ si.com (ex-SBLive) score reconciliation (SPEC §7.9, owner decision D2).
+ * The scores of MaxPreps and si.com compared, over the games owner decision D2 left alone. MaxPreps is primary: a
+ * si.com value reaches a published score ONLY through D2's rules 2-4 (./backfill.ts), which run before this join. What
+ * is left:
+ *  - rule 5, plain disagreement: both sources scored and no rule-4 condition held, so MaxPreps stays and a
+ *    `ScoreConflictRow` is published (never averaged, never silently resolved);
+ *  - a si.com score D2 did NOT publish (a MaxPreps contest with no score, or a si.com Final MaxPreps has no contest
+ *    for): a `SbliveOnlyRow` whose note says why;
+ *  - a game D2 published from si.com (`provenance.backfill`) is not compared again: its two values are in
+ *    `SbliveCrossCheck.backfilled` (withBackfill).
  *
- * MaxPreps is primary. si.com values reach a published score ONLY through D2's mechanical rules 2-4,
- * which live in src/ingest/crosscheck/backfill.ts and run BEFORE this join. What this module does with what is left:
- *   - rule 5, plain disagreement: both sources scored and no rule-4 condition held → MaxPreps stays and
- *     a `ScoreConflictRow` is published (never averaged, never silently resolved);
- *   - a si.com score that D2 did NOT publish (a MaxPreps contest without a score, or a si.com Final MaxPreps
- *     has no contest for) → a `SbliveOnlyRow` whose note names why D2 did not publish it;
- *   - games D2 already published from si.com (`provenance.backfill`) are not compared again: their two
- *     values are in `SbliveCrossCheck.backfilled` (withBackfill).
- *
- * The join is `(local date, {teamA, teamB} as an UNORDERED pair)`, because the statewide si.com
- * scoreboard exposes neither home/away nor a web path — only two names, two logo URLs and two score
- * strings. Team identity comes from src/ingest/sources/sblive/games.ts `resolveSbliveSide` (id first).
- *
- * Only scores are compared; no W/L/T is derived here (that is src/domain/games/score.ts `sideOutcome`). So an EAL 1 v 1
- * win, level on goals with decider 'SO' (MaxPreps 1-1), and si.com's 1-1 for the same game agree, as do a San
- * Diego Section shootout win MaxPreps records 0-0 and si.com's 0-0.
- *
- * This is the si.com SCORE comparison only. The MaxPreps STANDINGS comparison is src/domain/standings/cross-check.ts
- * buildCrossCheck, which skips a division MaxPreps publishes no table for (the San Diego Section's Valley:
- * crossCheckSkipReason); nothing here reads a MaxPreps league table, so nothing here changes for it.
- *
- * Nothing here mutates its input: `reconcile()` returns a new `Game[]`. It is `decideReconcile` (the join and
- * the report) followed by `applyReconcile` (each game's `scoreConflict`).
+ * Nothing here mutates its input: `reconcile()` returns a new `Game[]`, by `decideReconcile` (the join and the report)
+ * and then `applyReconcile` (each game's `scoreConflict`). Held by tests/ingest/crosscheck/sblive-crosscheck.test.ts.
  */
 
 import { getTeamBySlug, sideJoinKey, unorderedPairKey } from '../../catalog/teams/teams';
@@ -33,6 +20,20 @@ import { byDateKey } from '../../domain/games/game-order';
 import type { Game } from '../../model/game';
 import type { BackfillRow, SbliveCrossCheck, SbliveOnlyRow, ScoreConflictRow } from '../../model/run-report';
 import { sblivePairKey, type SbliveGame, type SbliveSide } from '../sources/sblive/games';
+
+/*
+ * The join is `(local date, {teamA, teamB} as an UNORDERED pair)`, because the statewide si.com
+ * scoreboard exposes neither home/away nor a web path — only two names, two logo URLs and two score
+ * strings. Team identity comes from src/ingest/sources/sblive/identity.ts `resolveSbliveSide` (id first).
+ *
+ * Only scores are compared; no W/L/T is derived here (that is src/domain/games/score.ts `sideOutcome`). So an EAL 1 v 1
+ * win, level on goals with decider 'SO' (MaxPreps 1-1), and si.com's 1-1 for the same game agree, as do a San
+ * Diego Section shootout win MaxPreps records 0-0 and si.com's 0-0.
+ *
+ * This is the si.com SCORE comparison only. The MaxPreps STANDINGS comparison is src/domain/standings/cross-check.ts
+ * buildCrossCheck, which skips a division MaxPreps publishes no table for (the San Diego Section's Valley:
+ * crossCheckSkipReason); nothing here reads a MaxPreps league table, so nothing here changes for it.
+ */
 
 /** The same key `sblivePairKey` gives (src/catalog/teams/teams.ts sideJoinKey), so the two halves of the join agree exactly. */
 export function gamePairKey(game: Pick<Game, 'home' | 'away'>): string {

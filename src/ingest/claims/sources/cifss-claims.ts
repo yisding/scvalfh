@@ -4,11 +4,11 @@
  * withCifssScore).
  *
  * The report the snapshot publishes is the scope: read fresh when every Section listing was read, else the previous
- * report carried over this run's games (src/ingest/pipeline/steps/cifss-step.ts). Each run its conflict rows replace every stored
- * cifss claim, so the claims hold exactly the evidence the published report holds. A row goes to the fixture its game
- * is (src/ingest/claims/published.ts: a MaxPreps contest's, an si.com rule-2 game's, a sheet game's, an editor listing's);
- * a row about a game with none (a frozen league's game as last published, whose contest MaxPreps no longer lists) is
- * not stored, and its evidence is read off the report itself.
+ * report carried over this run's games (src/ingest/pipeline/steps/cifss-step.ts). Each run its conflict rows replace
+ * every stored cifss claim, so the claims hold exactly the evidence the published report holds. A row goes to the
+ * fixture its game is (src/ingest/claims/published.ts: a MaxPreps contest's, an si.com rule-2 game's, a sheet game's,
+ * an editor listing's); a row about a game with none (a frozen league's game as last published, whose contest MaxPreps
+ * no longer lists) is not stored, and its evidence is read off the report itself.
  */
 
 import type { CifssConflictRow, CifssCrossCheck } from '../../../model/run-report';

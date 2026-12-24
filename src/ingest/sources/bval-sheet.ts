@@ -77,7 +77,7 @@ export interface BvalSheetDivision {
  * hockey's is `BVAL_HISTORY_SOURCES` above, with its all-league documents; these sheets were given by the owner on
  * 2026-11-16 and their all-league documents are not transcribed.
  *
- * The 2025-26 alignments differ from 2026-27's (lib/league-config/<sport>/bval.ts):
+ * The 2025-26 alignments differ from 2026-27's (src/catalog/leagues/config/<sport>/bval.ts):
  *  - girls soccer: the same three divisions, with different members;
  *  - boys basketball: Mt. Hamilton, Santa Teresa - North, Santa Teresa - South and West Valley. The two Santa
  *    Teresa divisions no longer exist (2026-27 has Santa Teresa and Almaden Valley), so they are filed under ids

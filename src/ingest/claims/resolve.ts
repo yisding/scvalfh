@@ -7,8 +7,8 @@
  *              league's TeamSideline claim as read; for a contest or an editor's listing carried for a feed the run
  *              did not read, that game with every other source's stored claim folded in (resolveCarriedClaims)
  *   official   the official step's stamps and notes             (src/ingest/official/match.ts applyOfficialDecision)
- *   sblive     si.com's fill, then its disagreement             (src/ingest/crosscheck/backfill.ts, crosscheck.ts)
- *   vnn        the school calendars' venue and start time       (src/ingest/sources/vnn-ics.ts applyVnnStageDecision)
+ *   sblive     si.com's fill, then its disagreement             (src/ingest/crosscheck/backfill.ts, sblive-crosscheck.ts)
+ *   vnn        the school calendars' venue and start time       (src/ingest/crosscheck/school-calendars.ts)
  *   sdsSheet   the bracket sheet's score or time                (src/ingest/crosscheck/sds-sheet-results.ts)
  *   classify   classifyGames with the run's degraded divisions, then settleLevelFinal
  *   guards     a frozen league's game as last published          (FixtureDecisions.frozen)
@@ -25,7 +25,8 @@ import { applyHostCorrection } from '../../domain/corrections/host-correction';
 import { classifyGames } from '../../domain/games/classify';
 import { isOfficialContestId, officialContestId } from '../../domain/games/game-id';
 import { settleLevelFinal } from '../../domain/postseason/tied-final';
-import { addedGame, finalizeResult } from '../../domain/results/result';
+import { finalizeResult } from '../../domain/results/result';
+import { addedGame } from '../../domain/results/added-games';
 import type { Game } from '../../model/game';
 import { applyBackfillDecision } from '../crosscheck/backfill/apply';
 import { applyReconcile } from '../crosscheck/sblive-crosscheck';

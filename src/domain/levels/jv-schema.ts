@@ -30,7 +30,7 @@ import { isSbliveContestId } from '../games/game-id';
 import { JV_SLUG_BY_SBLIVE_ID } from './jv-teams';
 import { dateKey, httpUrl, slugId } from '../../core/schema-primitives';
 import { BoxScoreSchema } from '../players/player-stats-schema';
-import { GameSchema } from '../snapshot/snapshot-schema';
+import { GameSchema } from '../snapshot/schema/game';
 import { contentKey } from '../../core/stable-json';
 import { HAS_MAXPREPS } from '../../catalog/sports/current';
 import { TEAMS, getTeamBySlug } from '../../catalog/teams/teams';

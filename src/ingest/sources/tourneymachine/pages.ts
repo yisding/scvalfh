@@ -1,9 +1,21 @@
 /**
- * TourneyMachine's public HTML results pages, for a tournament that is over (DESIGN §44, DATA-SOURCES §1.16c).
+ * TourneyMachine's public HTML results pages, for a tournament that is over (DESIGN §44, DATA-SOURCES §1.16c). The JSON
+ * feed (./feed-event.ts) goes dark when an event ends: `TournamentResults.aspx` answered a 302 to an error page for
+ * every finished tournament tried (DATA-SOURCES §1.16b). The pages a reader opens keep answering, and the block below
+ * the imports says what they hold.
  *
- * The JSON feed src/ingest/sources/tourneymachine/feed-event.ts reads goes dark when an event ends (`TournamentResults.aspx` answers a
- * 302 to an error page for every finished tournament tried, DATA-SOURCES §1.16b), but the pages a reader opens keep
- * answering. Two of them hold a finished event whole:
+ * Read as text with regular expressions, as the site's other HTML sources are: the pages are server-rendered ASP.NET
+ * with stable class names. Anything the parse does not find where it expects it throws, so a changed page fails the
+ * capture (scripts/by-hand/fetch-past-results.ts) instead of writing a partial file.
+ *
+ * Pure, no network. Build-only (tests/architecture/build-only-boundary.test.ts): pages read the captured file through
+ * src/store/tournaments/past-results.ts.
+ */
+
+import { BASIC_NAMED, decodeEntities } from '../html-entities';
+
+/*
+ * Two of them hold a finished event whole:
  *
  *   - `Public/Results/Tournament.aspx?IDTournament=…`: the name (`<h1>`), the dates and place as printed
  *     ("Jan 23 - 25, 2026", "Orlando, FL"), and one `a.tournamentDivision` per division: its hex IDDivision, its name
@@ -15,16 +27,7 @@
  *     ("8:00 AM"), the field, both sides (a `td[data-teamid]`; a bracket side's name starts with its seed, "[1] …"),
  *     both scores, and `tournamentGameWinner` on the winning side's cells (so a level bracket game still names who
  *     went through, as a shoot-out does).
- *
- * Read as text with regular expressions, as the site's other HTML sources are: the pages are server-rendered
- * ASP.NET with stable class names. Anything the parse does not find where it expects it throws, so a changed page
- * fails the capture (scripts/by-hand/fetch-past-results.ts) instead of writing a partial file.
- *
- * Pure, no network. Build-only (tests/architecture/build-only-boundary.test.ts): pages read the captured file through
- * src/store/tournaments/past-results.ts.
  */
-
-import { BASIC_NAMED, decodeEntities } from '../html-entities';
 
 export interface TmPageTournament {
   name: string;

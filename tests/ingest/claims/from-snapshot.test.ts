@@ -22,7 +22,7 @@ import { GUID_RE } from '../../../src/domain/games/game-id';
 import { applyDateCorrection, pacificMidnightUtc } from '../../../src/domain/corrections/date-correction';
 import { flagConflictSentence, settleLevelFinal } from '../../../src/domain/postseason/tied-final';
 import { applyHostCorrection } from '../../../src/domain/corrections/host-correction';
-import { applyResultCorrection } from '../../../src/domain/results/result';
+import { applyResultCorrection } from '../../../src/domain/results/result-correction';
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';

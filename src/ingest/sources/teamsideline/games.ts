@@ -1,8 +1,18 @@
 /**
- * A TeamSideline schedule page (src/ingest/sources/teamsideline/page.ts) as games: what the pipeline's primary stage publishes
- * for a league read from its own site (src/ingest/pipeline/steps/teamsideline-step.ts, the 7th/8th grade page), and what the JV
- * fetcher stores for the second level (scripts/refresh/fetch-jv.ts, the 6th/7th grade page). Pure.
- *
+ * A TeamSideline schedule page (./page.ts) as games: what the pipeline's primary stage publishes for a league read from
+ * its own site (src/ingest/pipeline/steps/teamsideline-step.ts, the 7th/8th grade page), and what the JV fetcher stores
+ * for the second level (scripts/refresh/fetch-jv.ts, the 6th/7th grade page). Pure. Held by
+ * tests/ingest/pipeline/val-soccer.test.ts.
+ */
+
+import { resolveTeam } from '../../../catalog/teams/teams';
+import { datesAtLocal } from '../../../core/dates';
+import { teamsidelineContestId, teamsidelinePlayoffContestId } from '../../../domain/games/game-id';
+import type { Game, GameSide, StreetAddress } from '../../../model/game';
+import type { Team } from '../../../model/team';
+import { seasonDate, type TeamsidelineGame as Row, type TeamsidelinePage, type TeamsidelineSide } from './page';
+
+/*
  * What a row becomes:
  *  - A side is the registry team whose alias the page's team name is (src/catalog/teams/teams.ts resolveTeam: 'Blach Falcons'); a
  *    name no alias holds is a side that is not ours (teamId and slug null), and the run warns.
@@ -19,13 +29,6 @@
  *    type, so `contestTypes` is null on both sides.
  *  - The field is the venue's name; its address is the page's map link's, when the link is an address query.
  */
-
-import { resolveTeam } from '../../../catalog/teams/teams';
-import { datesAtLocal } from '../../../core/dates';
-import { teamsidelineContestId, teamsidelinePlayoffContestId } from '../../../domain/games/game-id';
-import type { Game, GameSide, StreetAddress } from '../../../model/game';
-import type { Team } from '../../../model/team';
-import { seasonDate, type TeamsidelineGame as Row, type TeamsidelinePage, type TeamsidelineSide } from './page';
 
 /** A game as read from the page: a Game with no slug, classification, official stamp or result yet. */
 export type TeamsidelineGameRead = Omit<

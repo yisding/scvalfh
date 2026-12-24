@@ -144,7 +144,7 @@ export interface CcsPlayoffs {
   /** null until MaxPreps makes a tournament page for the season (soccer, 2026-11-06). */
   bracketUrl: string | null;
   /**
-   * The published brackets read whole from MaxPreps' tournament pages (src/ingest/pipeline/steps/secondary-step.ts), for a
+   * The published brackets read whole from MaxPreps' tournament pages (src/ingest/pipeline/steps/brackets-step.ts), for a
    * championship whose divisions this site does not name itself (CCS.ccsDivisions empty: volleyball's Open Division
    * and Divisions 1-5): the CCS divisions in page order, then every CIF State division but a SoCal-only one.
    * Carried from the previous snapshot, bracket by bracket, when a page was not read. Absent when none was ever read.

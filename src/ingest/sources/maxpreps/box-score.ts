@@ -1,19 +1,17 @@
 /**
- * MaxPreps team BOX SCORE — `GET /gatewayweb/react/team-contest-player-stats/v1?teamId=&contestId=`
- * on the ghost API (SPEC §1.1k): one team's player stats for one game, as the coach entered them.
+ * A MaxPreps team BOX SCORE, `GET /gatewayweb/react/team-contest-player-stats/v1?teamId=&contestId=` on the ghost API:
+ * one team's player stats for one game, as the coach entered them. MaxPreps' own game pages carry none; this is the
+ * call its team stats page makes for one game.
  *
- * Shape [V] 2026-10-24 (Davis, Palo Alto, Homestead): the season rollup's (lib/sources/
- * maxpreps-player-stats.ts) `data.groups[]` → `subgroups[]` → `stats.columns[]` / `stats.rows[]`
- * tables, with no GamesPlayed column, listing only players the coach entered something for. A
- * column's `overallValue` is the team's total for the game. So parsePlayerStats reads it unchanged,
- * with the same rules: a stat is tracked when the game's team total is above zero and some player
- * holds it, per-game and percentage columns are dropped, and drift throws. A game the coach entered
- * nothing for answers the rollup's 400 "No data was found" envelope.
+ * It is the season rollup's shape (./player-stats.ts), with no GamesPlayed column, listing only players the coach
+ * entered something for, and a column's `overallValue` is the team's total for the game. So parsePlayerStats reads it
+ * unchanged, with the same rules: a stat is tracked when the game's team total is above zero and some player holds it,
+ * per-game and percentage columns are dropped, and drift throws. A game nothing was entered for answers the rollup's
+ * 400 "No data was found" envelope.
  *
- * MaxPreps' own game pages carry no box score; this is the call its team stats page makes for one
- * game. scripts/refresh/fetch-player-stats.ts reads it for each final whose row in the team's per-game
- * table (src/ingest/sources/maxpreps/game-stats.ts) has a count above zero, and again only when that row
- * changes.
+ * scripts/refresh/fetch-player-stats.ts reads it for each final whose row in the team's per-game table
+ * (./game-stats.ts) has a count above zero, and again only when that row changes. Held by
+ * tests/ingest/sources/maxpreps/box-score.test.ts.
  */
 
 import type { BoxScore, BoxScoreLine } from '../../../domain/players/player-stats-schema';

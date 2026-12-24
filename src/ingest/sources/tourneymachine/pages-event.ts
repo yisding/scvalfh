@@ -1,9 +1,31 @@
 /**
  * A live tournament read from TourneyMachine's public HTML pages into data/field-hockey/<event>.json's shape
- * (src/domain/tournaments/event-file-schema.ts), for an event whose JSON feed is closed: USA Field Hockey's National Indoor
- * Tournament Qualifier at Brighton, Mich. (/nitq, DESIGN §49; DATA-SOURCES §1.16d), whose `TournamentResults.aspx`
- * answered a 302 to an error page from the day its schedule was found (2026-12-18), as every NITQ site's did.
+ * (src/domain/tournaments/event-file-schema.ts), for an event whose JSON feed is closed: USA Field Hockey's National
+ * Indoor Tournament Qualifier (/nitq, DESIGN §49, DATA-SOURCES §1.16d) and the NFHCA Winter Escape Showcase
+ * (/winterescape, DESIGN §54). The blocks below the imports say what the pages lack beside the feed, and what the
+ * second event does differently.
  *
+ * Pure, no network. Throws a `tourneymachine pages: …` error on anything it cannot read faithfully, so a refresh fails
+ * and the committed file stays. Build-only, like ./feed-event.ts. Held by
+ * tests/ingest/sources/tourneymachine/winterescape.test.ts.
+ */
+
+import {
+  localToUtc,
+  type FestivalDivision,
+  type FestivalFile,
+  type FestivalFrom,
+  type FestivalGame,
+  type FestivalSource,
+} from '../../../domain/tournaments/event-file-schema';
+import { displayTeamName, slugify, uniqueSlug, withoutAgeTokens } from '../../../domain/tournaments/event-names';
+import { bracketLayout } from './bracket-layout';
+import { divisionLabels, poolName } from './divisions';
+import { FESTIVAL_TIME_ZONE, zoneOffset } from './feed-event';
+import { parseTmBracketBoxes, parseTmDivisionPage, parseTmTournamentPage } from './pages';
+import { tmDivisionPageUrl, tmTournamentPageUrl } from './requests';
+
+/*
  * The pages (src/ingest/sources/tourneymachine/pages.ts parses them) hold the same facts as the feed, less some:
  *   - The tournament page: the name, the dates as printed and each division's hex IDDivision and name. Divisions are
  *     keyed 1, 2 … in that page's order (the feed's integer keys are not printed).
@@ -36,25 +58,7 @@
  *     source ("U10 1st Place" → Pool A 1st), any other is its label alone ("U12 5th Place", another division's), and
  *     a side later renamed to one of the division's teams, exactly, names that team. It is not in the bracket
  *     drawing, so it takes the next row of the first column.
- *
- * Pure, no network; throws a `tourneymachine pages: …` error on anything it cannot read faithfully, so a refresh fails
- * and the committed file stays. Build-only, like src/ingest/sources/tourneymachine/feed-event.ts.
  */
-
-import {
-  localToUtc,
-  type FestivalDivision,
-  type FestivalFile,
-  type FestivalFrom,
-  type FestivalGame,
-  type FestivalSource,
-} from '../../../domain/tournaments/event-file-schema';
-import { displayTeamName, slugify, uniqueSlug, withoutAgeTokens } from '../../../domain/tournaments/event-names';
-import { bracketLayout } from './bracket-layout';
-import { divisionLabels, poolName } from './divisions';
-import { FESTIVAL_TIME_ZONE, zoneOffset } from './feed-event';
-import { parseTmBracketBoxes, parseTmDivisionPage, parseTmTournamentPage } from './pages';
-import { tmDivisionPageUrl, tmTournamentPageUrl } from './requests';
 
 export interface PagesInput {
   /** TourneyMachine's IDTournament. */

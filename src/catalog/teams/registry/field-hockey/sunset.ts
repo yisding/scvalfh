@@ -23,7 +23,7 @@
  * other value, 'placeholder', means invented colours. si.com team ids, slugs and school ids were
  * harvested from si.com league and team pages on 2026-10-06, never guessed. si.com's team search
  * lists a second Marina (Marina, CA), so "Marina" is a statewide namesake (STATEWIDE_AMBIGUOUS in
- * src/ingest/sources/sblive/games.ts) and resolves on si.com by id only; the other seven names are unique there.
+ * src/ingest/sources/sblive/identity.ts) and resolves on si.com by id only; the other seven names are unique there.
  */
 
 import { teamSeeds, type Seed } from '../seed';
@@ -39,7 +39,7 @@ export const SUNSET_SEEDS: readonly Seed[] = teamSeeds('field-hockey', 'sunset',
     school: 'marina',
     division: 'sunset',
     // si.com also lists a Marina of Marina, CA (500865, no games: the Central Coast school with no 2026-27
-    // varsity team), so 'Marina' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive/games.ts) and si.com sides resolve
+    // varsity team), so 'Marina' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive/identity.ts) and si.com sides resolve
     // to this team by these ids only.
     sblive: '458748-marina-vikings',
   },

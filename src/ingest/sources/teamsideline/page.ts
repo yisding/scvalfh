@@ -1,9 +1,16 @@
 /**
- * A TeamSideline schedule page, read whole: the league's own standings, every regular-season game with its score
- * once played, and the playoff schedule. TeamSideline is the host the Valley Athletic League's site (valleyal.org)
- * runs on; one page per program and level (`/schedule/<id>/0/1/<slug>`, e.g. girls soccer 7th/8th grade), served as
- * ASP.NET HTML with everything in it, so nothing here runs a script (captured: tests/fixtures/teamsideline/).
+ * A TeamSideline schedule page, read whole: the league's own standings, every regular-season game with its score once
+ * played, and the playoff schedule. TeamSideline is the host the Valley Athletic League's site (valleyal.org) runs on,
+ * with one page per program and level (`/schedule/<id>/0/1/<slug>`, e.g. girls soccer 7th/8th grade), served as ASP.NET
+ * HTML with everything in it, so nothing here runs a script (captured: tests/fixtures/teamsideline/).
  *
+ * Nothing is inferred: a row the parser cannot read fails the page (TeamsidelineParseError), never a half-read
+ * schedule. Pure, with no imports but the entity decoder. Held by tests/ingest/sources/teamsideline/page.test.ts.
+ */
+
+import { BASIC_NAMED, decodeEntities } from '../html-entities';
+
+/*
  * What the parser keys on, all of it the grids' own control ids (the page draws each grid twice, once for wide
  * screens and once, `Mobile…`, for phones; only the wide copy is read):
  *
@@ -21,11 +28,7 @@
  * A winner's name and score are bold (`<b>`); a level score bolds neither. The page gives a day and month only
  * ("Tue 12/15"); the year is the season's (seasonDate). Nothing is inferred: a row the parser cannot read fails the
  * page (TeamsidelineParseError), never a half-read schedule.
- *
- * Pure, with no imports but the entity decoder.
  */
-
-import { BASIC_NAMED, decodeEntities } from '../html-entities';
 
 export class TeamsidelineParseError extends Error {}
 

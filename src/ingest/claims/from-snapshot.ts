@@ -2,21 +2,21 @@
  * Claims seeded from a snapshot: what a run reads when the claims file beside the previous snapshot is
  * missing, stale or for another sport, and what scripts/by-hand/claims-seed.ts writes beside each committed snapshot.
  *
- * Input is the LOADED previous snapshot (src/domain/snapshot/snapshot-load.ts: migrated, and its results re-recorded under the
- * current ledger). Each MaxPreps game is taken back to the contest normalize built, undoing the later steps in reverse
- * pipeline order with the un-merge helpers that sit beside their writers. Where a step's input is lost (the table in
- * docs/DATA-SOURCES.md §4.2), the seeded claim holds the merged value or a reconstruction and names the field in
- * `reconstructed`; every such field is one that resolve writes again while the fact that merged it stands, and the next
- * run that reads the team's feed replaces the claim with an exact one.
+ * Input is the LOADED previous snapshot (src/domain/snapshot/snapshot-load.ts: migrated, and its results re-recorded
+ * under the current ledger). Each MaxPreps game is taken back to the contest normalize built, undoing the later steps
+ * in reverse pipeline order with the un-merge helpers that sit beside their writers. Where a step's input is lost (the
+ * table in docs/DATA-SOURCES.md §4.2), the seeded claim holds the merged value or a reconstruction and names the field
+ * in `reconstructed`; every such field is one that resolve writes again while the fact that merged it stands, and the
+ * next run that reads the team's feed replaces the claim with an exact one.
  *
- * The MaxPreps claims are seeded; then si.com's fills and disagreements as the games show them (the same
- * write-back a run makes, src/ingest/claims/sources/sblive-claims.ts), each `sblive:` game on a fixture of its own; then the bracket
- * sheet's rows as its games show them (src/ingest/claims/sources/sds-sheet-claims.ts), each `cifsds:` game on a fixture of
- * its own; then the league schedules' (src/ingest/claims/sources/official-claims.ts): each stamp a game shows, with the
- * contest it was matched to, and each official fixture no game matched, on an official-only fixture; then the
- * evidence-only sources' claims on their games: a school calendar's venue name and confirmed start time (the
- * venue name also stays on the MaxPreps claim, since which source wrote it is not stored), the cifsshome.org score a
- * game shows and its box score. The editor's claims are rebuilt every run (src/ingest/claims/editor.ts).
+ * The MaxPreps claims are seeded; then si.com's fills and disagreements as the games show them (the same write-back a
+ * run makes, src/ingest/claims/sources/sblive-claims.ts), each `sblive:` game on a fixture of its own; then the bracket
+ * sheet's rows as its games show them (src/ingest/claims/sources/sds-sheet-claims.ts), each `cifsds:` game on a fixture
+ * of its own; then the league schedules' (src/ingest/claims/sources/official-claims.ts): each stamp a game shows, with
+ * the contest it was matched to, and each official fixture no game matched, on an official-only fixture; then the
+ * evidence-only sources' claims on their games: a school calendar's venue name and confirmed start time (the venue name
+ * also stays on the MaxPreps claim, since which source wrote it is not stored), the cifsshome.org score a game shows
+ * and its box score. The editor's claims are rebuilt every run (src/ingest/claims/editor.ts).
  */
 
 import { getSection } from '../../catalog/leagues/leagues';
@@ -29,7 +29,9 @@ import { fixtureKey } from '../../domain/corrections/ledger';
 import { GUID_RE } from '../../domain/games/game-id';
 import { roundSiteOf } from '../../domain/postseason/round-site';
 import { flagConflictSentence, isLevelWithWinner, unsettleLevelFinal } from '../../domain/postseason/tied-final';
-import { overtimeDecider, unadjudicated, uncorrected, withoutReadTally } from '../../domain/results/result';
+import { overtimeDecider, uncorrected } from '../../domain/results/result-correction';
+import { unadjudicated } from '../../domain/results/adjudicate';
+import { withoutReadTally } from '../../domain/results/shootout-tally';
 import type { Game, GameSide, Outcome } from '../../model/game';
 import type { Snapshot } from '../../model/snapshot';
 import { SDS_BRACKETS_FILE } from '../../store/postseason/sds-brackets-file';

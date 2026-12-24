@@ -1,7 +1,7 @@
 /**
- * Field hockey's fixture ledger (src/domain/corrections/shape.ts): the games this site has had to say something about, each
- * once, with the sources' rows that are that game. The captures behind the entries are named in
- * docs/DATA-SOURCES.md §5.5 (fixture provenance). src/domain/corrections/ledger.ts checks every entry.
+ * Field hockey's entries in the corrections ledger (./shape.ts): the games this site has had to say something about,
+ * each once, with the sources' rows that are that game. The captures behind the entries are named in
+ * docs/DATA-SOURCES.md §5.5 (fixture provenance). ./ledger.ts checks every entry.
  */
 
 import type { FixtureLedger } from './shape';

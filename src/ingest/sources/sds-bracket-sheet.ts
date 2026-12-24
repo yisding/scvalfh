@@ -1,14 +1,22 @@
 /**
- * PLAYOFF source: the CIF San Diego Section's own bracket sheet, "2026 CIFSDS Field Hockey Championship
- * Bracket" (a Google Sheet, SDS_BRACKET_SHEET_URL), read for the results of the Section's playoff games.
+ * PLAYOFF source: the CIF San Diego Section's own bracket sheet, "2026 CIFSDS Field Hockey Championship Bracket" (a
+ * Google Sheet, SDS_BRACKET_SHEET_URL), read for the results of the Section's playoff games.
  *
- * Why: MaxPreps does not get every San Diego playoff game. On 2026-11-06 it had no contest at all for three
- * games the Section had already posted (Mission Bay 3-2 OT La Jolla Country Day, Nov 3; San Pasqual 5-0 Mira
- * Mesa, Nov 4; Torrey Pines 4-0 Del Norte, Nov 5). si.com listed those three pairs with no score, and
- * cifsshome.org's San Diego listing did not have them. The Section asks every school to report its score
- * ("Please report scores promptly to SCORES@CIFSDS.ORG") and writes it into this sheet, so the sheet is the
- * one place every result reaches.
+ * MaxPreps does not get every San Diego playoff game. On 2026-11-06 it had no contest at all for three games the
+ * Section had already posted (Mission Bay 3-2 OT La Jolla Country Day, San Pasqual 5-0 Mira Mesa, Torrey Pines 4-0 Del
+ * Norte); si.com listed the pairs with no score and cifsshome.org did not have them. The Section asks every school to
+ * report its score to it and writes it into this sheet, the one place every result reaches.
  *
+ * Pure: no I/O. src/ingest/pipeline/steps/sds-sheet-step.ts fetches the tabs, and
+ * src/ingest/crosscheck/sds-sheet-results.ts turns the results and fixtures into games. Held by
+ * tests/ingest/sources/sds-bracket-sheet.test.ts.
+ */
+
+import { normalizeTeamKey, getTeamBySlug } from '../../catalog/teams/teams';
+import type { TeamSlug } from '../../model/ids';
+import { parseCsv } from './bval-sheet';
+
+/*
  * What is read: each bracket tab as CSV (`export?format=csv&gid=<tab>`, public, no key), which keeps the
  * sheet's grid. The 2025 and 2026 sheets share one layout (verified against both on 2026-11-06):
  *   - row 1 is the tab's title ("Open Division", "Division I", "Division II");
@@ -30,14 +38,7 @@
  * read, and the reason is returned as a warning, so a misread can never pair the wrong two teams. Team names
  * resolve only to the teams of that division in data/field-hockey/sds-brackets-2026.json, after the sheet's " HS" and
  * "Charter" are dropped ("Helix Charter HS" is Helix).
- *
- * Pure: no I/O. src/ingest/pipeline/steps/sds-sheet-step.ts fetches the tabs and src/ingest/crosscheck/sds-sheet-results.ts turns
- * the results and fixtures into games.
  */
-
-import { normalizeTeamKey, getTeamBySlug } from '../../catalog/teams/teams';
-import type { TeamSlug } from '../../model/ids';
-import { parseCsv } from './bval-sheet';
 
 /** One game the sheet has a result for. */
 export interface SdsSheetResult {

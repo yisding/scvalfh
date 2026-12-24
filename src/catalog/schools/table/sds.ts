@@ -689,7 +689,7 @@ export const SDS_SCHOOLS: readonly School[] = [
     slug: 'southwest',
     // MaxPreps' and si.com's schoolName is 'Southwest SD' (kept in the aliases and in maxprepsPath).
     // Southwest of El Centro has no field hockey team on MaxPreps, but si.com lists one (583246, no games),
-    // so bare 'Southwest' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive/games.ts): si.com sides resolve to this
+    // so bare 'Southwest' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive/identity.ts): si.com sides resolve to this
     // team by its ids or by 'Southwest SD', never by 'Southwest'.
     name: 'Southwest',
     shortName: 'Southwest',

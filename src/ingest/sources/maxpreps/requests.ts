@@ -6,7 +6,7 @@
  *
  * What the answers hold is ./payload.ts (the league and schedule feeds), ./bootstrap.ts (the league page),
  * ./roster-payload.ts and ./player-stats-payload.ts. A failure is a MaxPrepsError (./error.ts). Held by
- * tests/ingest/sources/maxpreps-client.test.ts.
+ * tests/ingest/sources/maxpreps/requests.test.ts.
  */
 
 import { z } from 'zod';

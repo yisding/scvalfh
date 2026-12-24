@@ -18,14 +18,14 @@ const ALL = [
 ];
 
 let support: typeof import('../../pipeline/support/run-corpus');
-let schema: typeof import('../../../src/domain/snapshot/snapshot-schema');
+let schema: typeof import('../../../src/domain/snapshot/schema/postseason');
 let first: Snapshot;
 
 beforeAll(async () => {
   vi.stubEnv('SCVAL_SPORT', 'volleyball');
   vi.resetModules();
   support = await import('../../pipeline/support/run-corpus');
-  schema = await import('../../../src/domain/snapshot/snapshot-schema');
+  schema = await import('../../../src/domain/snapshot/schema/postseason');
   first = (await support.snapshotOf({ corpus: CORPUS })).snapshot;
 }, 120_000);
 

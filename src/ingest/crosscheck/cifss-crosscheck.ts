@@ -1,6 +1,6 @@
 /**
- * MaxPreps ↔ cifsshome.org score comparison (docs/DATA-SOURCES.md §1.2a). The third cross-check,
- * beside MaxPreps' own tables (src/domain/standings/cross-check.ts buildCrossCheck) and si.com (src/ingest/crosscheck/sblive-crosscheck.ts).
+ * MaxPreps ↔ cifsshome.org score comparison (docs/DATA-SOURCES.md §1.2a). The third cross-check, beside MaxPreps' own
+ * tables (src/domain/standings/cross-check.ts buildCrossCheck) and si.com (src/ingest/crosscheck/sblive-crosscheck.ts).
  *
  * MaxPreps is primary and nothing here changes a game: `compareCifss` only builds the report /about
  * prints. Schools enter their own rows on the widget, so most of what it lacks says nothing about
@@ -8,10 +8,10 @@
  *   - both sources score the game: an agreement, or a conflict row (MaxPreps' score stands);
  *   - MaxPreps lists the game without a score: a `cifssOnlyScored` row;
  *   - MaxPreps has no contest for the pair within three days of the date: a `notOnMaxPreps` row,
- *     only when both sides are our teams (an opponent's name on the widget and on MaxPreps often
- *     differ, so a name-only side that finds no game proves nothing), and unless MaxPreps marks a contest of the pair near that date Deleted (a scrimmage, a
- *     reschedule or a cancellation: a school's own widget row is often left behind) or the pipeline
- *     dropped one on purpose (`Snapshot.dropped`), or the row's note says it was a scrimmage.
+ *     only when both sides are our teams (an opponent's name on the widget and on MaxPreps often differ, so a
+ *     name-only side that finds no game proves nothing), and unless MaxPreps marks a contest of the pair near that
+ *     date Deleted (a scrimmage, a reschedule or a cancellation: a school's own widget row is often left behind) or
+ *     the pipeline dropped one on purpose (`Snapshot.dropped`), or the row's note says it was a scrimmage.
  *
  * The join is `(date, unordered pair)` with src/catalog/teams/teams.ts sideJoinKey, as the si.com join is, then
  * the pair's nearest unmatched game within three days (a school that never moved its row after a

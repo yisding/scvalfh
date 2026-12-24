@@ -1,17 +1,23 @@
 /**
- * The Zod contract for data/field-hockey/sds-brackets-2026.json — the San Diego Section's 2026 field hockey brackets,
- * transcribed by hand from the Section's published bracket sheet (the "2026 CIFSDS Field Hockey
- * Championships" Google Sheet its field hockey page links after the Sat Oct 31 seeding meeting), so
- * src/domain/postseason/sds-bracket.ts can draw the three brackets and join them to MaxPreps' results.
+ * The Zod contract for data/field-hockey/sds-brackets-2026.json: the San Diego Section's 2026 field hockey brackets,
+ * entered by hand from the Section's published bracket sheet (the "2026 CIFSDS Field Hockey Championships" Google Sheet
+ * its field hockey page links after the seeding meeting), so ./sds-bracket.ts can draw them.
  *
- * Why a hand-entered file (decided 2026-10-29, plan final-07): the 2026 sheet's id is unknown until the
- * Section publishes it, its layout is inferred from 2025's, and docs.google.com has never been read from
- * the Actions runner, so there is no parser; MaxPreps' 2026 Section tournament is an empty shell that never
- * published in 2025. (Since 2026-11-06 the pipeline does read the published sheet, for its RESULTS only:
- * src/ingest/sources/sds-bracket-sheet.ts; the placed teams stay here.) The owner copies the placed teams in once (about 20 minutes) and runs `pnpm test`
- * before committing. Until then the file is the placeholder `{ season, retrievedOn: null, source: null,
- * divisions: [] }` and the site draws no San Diego bracket (src/store/season/sds-brackets.ts getSdsBrackets is null).
- *
+ * Entered by hand because MaxPreps' Section tournament never published in 2025, and the sheet's id is unknown until the
+ * Section posts it. The pipeline reads that sheet for its RESULTS only (src/ingest/sources/sds-bracket-sheet.ts); the
+ * placed teams stay here. The owner copies them in once (about 20 minutes) and runs `pnpm test` before committing.
+ * Until then the file is the placeholder `{ season, retrievedOn: null, source: null, divisions: [] }` and the site
+ * draws no San Diego bracket (src/store/season/sds-brackets.ts getSdsBrackets is null).
+ */
+
+import { z } from 'zod';
+
+import { LEAGUE_IDS, getLeague } from '../../catalog/leagues/leagues';
+import { dateKey, httpsUrl, slugId } from '../../core/schema-primitives';
+import { teamsInLeague } from '../../catalog/teams/teams';
+import type { LeagueId, TeamSlug } from '../../model/ids';
+
+/*
  * What this contract guards is the same as src/domain/history/history-brackets-schema.ts's: a slip cannot reach the page.
  * Every school is a registry team of a San Diego league, appears once in the whole file, and fills one
  * numbered place in a field of the size src/catalog/leagues/config/field-hockey/sds.ts gives (Open 8, Division I 12, Division II 12; Green
@@ -27,13 +33,6 @@
  * Copy: nothing in this file is printed as a "seed". The numbers are the Section's places, printed bare
  * ("Torrey Pines (1)"); the word itself stays banned on San Diego surfaces (scripts/checks/lib/copy-rules.ts SEED_CLAIM).
  */
-
-import { z } from 'zod';
-
-import { LEAGUE_IDS, getLeague } from '../../catalog/leagues/leagues';
-import { dateKey, httpsUrl, slugId } from '../../core/schema-primitives';
-import { teamsInLeague } from '../../catalog/teams/teams';
-import type { LeagueId, TeamSlug } from '../../model/ids';
 
 /** The three division ids, in the order the file lists them (the config's `divisions` order). */
 export const SDS_DIVISION_IDS = ['open', 'division-1', 'division-2'] as const;

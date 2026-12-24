@@ -15,8 +15,8 @@
  * other game of that team. A note this reads no other way throws, so a new form is read by a person first.
  *
  * Read by scripts/season/build-bval-winter-fixtures.ts (the bundled copy, from the transcribed text) and by the cron's
- * official step (src/ingest/pipeline/steps/official-step.ts), which reads a division's live document whenever BVAL has revised
- * it after our copy.
+ * official step (src/ingest/pipeline/steps/official-step.ts), which reads a division's live document whenever BVAL has
+ * revised it after our copy.
  */
 
 import { type BundleFixture } from './official-schema';

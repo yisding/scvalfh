@@ -4,13 +4,13 @@
  * Every game tagged 'ccs' (src/domain/games/classify.ts rules 1c, 2 and 2b) that is dated on or after the quarterfinals
  * (CCS.keyDates), or that MaxPreps' own feed marks as a published bracket game (`Game.bracket.published`,
  * src/ingest/sources/maxpreps/games.ts): the committee enters the bracket on Mon Nov 2 and the games appear on the team
- * feeds that evening, five days before the first round, so the date alone would leave the bracket empty until Nov 7. The
- * result holds the SAME `Game` objects as `snapshot.games`, in `byDateThenId` order, so every `gameHref` resolves and
- * a score is written once.
+ * feeds that evening, five days before the first round, so the date alone would leave the bracket empty until Nov 7.
+ * The result holds the SAME `Game` objects as `snapshot.games`, in `byDateThenId` order, so every `gameHref` resolves
+ * and a score is written once.
  *
- * src/ingest/pipeline/steps/assemble-step.ts calls it when the snapshot is built. src/domain/snapshot/snapshot-migrate.ts
- * rebuilds a committed file's `playoffs.games` on load when it no longer matches, the way stale tags are reclassified,
- * so a file written before this derivation existed heals itself.
+ * src/ingest/pipeline/steps/assemble-step.ts calls it when the snapshot is built.
+ * src/domain/snapshot/migrations/playoff-games.ts rebuilds a committed file's `playoffs.games` on load when it no
+ * longer matches, the way stale tags are reclassified, so a file written before this derivation existed heals itself.
  */
 
 import { ccsFirstDay } from '../../catalog/leagues/config/sections';

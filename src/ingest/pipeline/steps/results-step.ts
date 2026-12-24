@@ -16,7 +16,8 @@
 
 import type { EditorView } from '../../claims/editor';
 import { ledgerProblems } from '../../../domain/corrections/ledger';
-import { correctionProblems, decideAddedGames } from '../../../domain/results/result';
+import { correctionProblems } from '../../../domain/results/result-correction';
+import { decideAddedGames } from '../../../domain/results/added-games';
 import type { ContestId } from '../../../model/ids';
 import type { Game } from '../../../model/game';
 import type { RunContext } from '../contract';

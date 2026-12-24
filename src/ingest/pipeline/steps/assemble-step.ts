@@ -21,7 +21,7 @@ import { contentRemovalsOf, stampContentChanges } from '../../../domain/snapshot
 import { snapshotContentHash } from '../../../domain/snapshot/content-hash';
 import { buildSeason } from '../../../domain/snapshot/season-build';
 import { parseSnapshot } from '../../../domain/snapshot/snapshot-load';
-import { countsOf } from '../../../domain/snapshot/snapshot-migrate';
+import { countsOf } from '../../../domain/snapshot/counts';
 import type { Game, OfficialFixture } from '../../../model/game';
 import type { ContestId } from '../../../model/ids';
 import type { LeagueHealth } from '../../../model/run-report';

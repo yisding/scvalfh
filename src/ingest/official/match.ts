@@ -1,25 +1,18 @@
 /**
- * Official fixtures → MaxPreps contests (SPEC §7.8). Two matchers:
+ * League fixtures matched to MaxPreps contests, by one of two matchers:
+ *  - 'legacy' (SCVAL): the same date and host, then the same date either way round, then a rescheduled leg at the same
+ *    host (league games first, then the nearest date, a non-league candidate at most 14 days away). Last, for a fixture
+ *    still open, a rescheduled leg MaxPreps also hosts the other way round, with the host conflict published.
+ *    Golden-gated (tests/golden/scval-corpus.json officialStamps).
+ *  - 'two-phase' (BVAL, PCAL, MCAL): same date and host for ALL fixtures, then same date either way round for the rest
+ *    (host conflict published), then rescheduled legs assigned GLOBALLY by smallest |Δdays| (ties: fixture date,
+ *    fixture id, contestId), so an early unplayed fixture can never take a later moved leg.
+ * Both ignore every contest `isExcluded` returns true for: such a contest never consumes a fixture.
  *
- *  - 'legacy' (SCVAL): the former `applyOfficialFixtures` of src/ingest/sources/scval/schedule-grid.ts, moved here
- *    byte for byte — same pass order, same ordered tier 3 (league games first, then nearest date,
- *    non-league candidates capped at ±14 days) — now stamping the widened OfficialStamp
- *    (`division`, `fixtureId`, `pass`). Golden-gated (tests/golden/scval-corpus.json officialStamps).
- *    One pass added since (2026-11-15), run last and only for the fixtures still open: a rescheduled leg
- *    MaxPreps also hosts the other way round, stamped 'rescheduled' with the host conflict published.
- *  - 'two-phase' (BVAL, PCAL, MCAL): pass 1 same-date ordered for ALL fixtures, pass 2 same-date
- *    unordered for all remaining (host conflict published), pass 3 rescheduled legs assigned
- *    GLOBALLY by smallest |Δdays| (ties: fixture date, fixture id, contestId), so an early unplayed
- *    fixture can never take a later moved leg.
- *
- * Both ignore every contest `isExcluded` returns true for (postseason, MCAL tournament window,
- * contestType 2/4 in a league that excludes them): such a contest never consumes a fixture.
- * Pure: no I/O, no clock (`today` is an option).
- *
- * Each matcher is split in two, so the claims pipeline can decide across games and apply per game:`decideOfficialMatches` makes every cross-game
- * decision (which contest takes which fixture, the notes each contest carries, the log lines and reasons), and
- * `applyOfficialDecision` writes one contest's decision onto that one game. `matchOfficialFixtures` is their
- * composition, so its callers and tests see exactly what they saw before the split.
+ * `decideOfficialMatches` makes every decision across games (which contest takes which fixture, the notes, the log
+ * lines and reasons); `applyOfficialDecision` writes one contest's decision onto that one game; `matchOfficialFixtures`
+ * is the two together. Pure: no I/O, no clock (`today` is an option). Held by
+ * tests/ingest/official/official-match.test.ts.
  */
 
 import { divisionLabel, getDivision, leagueOfDivision } from '../../catalog/leagues/leagues';
@@ -130,7 +123,7 @@ function fixtureSideName(slug: TeamSlug | null, gridName: string): string {
 // ---------------------------------------------------------------- legacy (SCVAL)
 
 /**
- * Today's `applyOfficialFixtures`, moved byte for byte. Three passes, each consuming at most one
+ * The 'legacy' matcher. Three passes, each consuming at most one
  * game per fixture:
  *   1. same date, same AWAY@HOME ordering  — the normal case
  *   2. same date, home/away swapped        — matched, and WARNED. The grid is NOT the authority on

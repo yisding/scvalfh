@@ -1,12 +1,19 @@
 /**
- * A MaxPreps tournament page read whole (2026-11-14): every published bracket on it, with every matchup, seed,
- * result and the links that join the matchups into a tree. src/ingest/sources/ccs.ts readTournamentPage answers only
- * "is this division published?"; this parser reads what is in a published block, so the site can draw each
- * division's bracket with every team in it, not only the games of the schools it covers.
+ * A MaxPreps tournament page read whole: every published bracket on it, with every matchup, seed, result and the links
+ * that join the matchups into a tree, so the site can draw a division's bracket with every team in it, not only the
+ * games of the schools it covers. (src/ingest/sources/ccs.ts readTournamentPage answers only "is this division
+ * published?".)
  *
- * The page is server HTML (captured: tests/fixtures/corpus/volleyball-2026-11-14/ccs/bracket.html, the CCS girls
- * volleyball championship, six brackets; and maxpreps/tournament/*.html beside it, three divisions of the CIF State
- * championships). What the parser keys on, all of it markup MaxPreps' own bracket script reads:
+ * Nothing is inferred. A block still carrying `not-published`, or one with no matchup, is skipped; a matchup the parser
+ * cannot read fails its whole bracket (null, with the reason), never a half-read tree. Held by
+ * tests/ingest/sources/maxpreps/tournament.test.ts.
+ */
+
+import { GUID_RE } from '../../../domain/games/game-id';
+import type { TournamentBracket, TournamentBracketMatchup, TournamentBracketSide } from '../../../model/postseason';
+
+/*
+ * What the parser keys on, all of it markup MaxPreps' own bracket script reads:
  *
  *   <li id="bracket_<GUID>" data-bracket-type="standard-bracket|horizontal-bracket" …>
  *     <h2 class="bracket-name">Division 1</h2>
@@ -23,13 +30,7 @@
  * with one school and the other side empty; its team's "result" is the word "Bye". A horizontal bracket (the CIF
  * State championships: the two regionals side by side, the regional finals and the state final between them)
  * lists its rounds view by view, so a round's position on the page says nothing: the tree is the links.
- *
- * Nothing is inferred. A block still carrying `not-published`, or one with no matchup, is skipped; a matchup
- * the parser cannot read fails its whole bracket (null, with the reason), never a half-read tree.
  */
-
-import { GUID_RE } from '../../../domain/games/game-id';
-import type { TournamentBracket, TournamentBracketMatchup, TournamentBracketSide } from '../../../model/postseason';
 
 const NULL_GUID = '00000000-0000-0000-0000-000000000000';
 const TOURNAMENT_PAGE = /^https:\/\/www\.maxpreps\.com\/tournament\/[A-Za-z0-9_\-/.]+\.htm$/;

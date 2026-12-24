@@ -1,5 +1,6 @@
 /**
- * The teams of a San Diego Section division, and the numbered place each fills, as the hand-entered bracket file gives them.
+ * The teams of a San Diego Section division, and the numbered place each fills, as the hand-entered bracket file gives
+ * them.
  */
 
 import type { TeamSlug } from '../../model/ids';

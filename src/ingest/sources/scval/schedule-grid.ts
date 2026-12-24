@@ -9,7 +9,8 @@
  *     spaces does not, since the `@` is itself spaced out.
  *   - The last column's crossovers (`DE ANZA #4 VS EL CAMINO #4`) have no `@`, and so are not fixtures.
  *   - A school the league config lists as withdrawn is left out without a warning.
- * Matching the fixtures to games is src/ingest/official/match.ts. Held by tests/ingest/sources/scval/schedule-grid.test.ts.
+ * Matching the fixtures to games is src/ingest/official/match.ts. Held by
+ * tests/ingest/sources/scval/schedule-grid.test.ts.
  */
 
 import { getDivision, leagueOfDivision } from '../../../catalog/leagues/leagues';

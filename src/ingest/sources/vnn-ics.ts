@@ -5,7 +5,8 @@
  *   - Only the `/0/` (whole-school) address answers; a team's own is an empty calendar.
  *   - Long lines are folded and must be unfolded before parsing; `DTSTART` is UTC.
  *   - The summary says `JV`, never "Junior Varsity": a pattern written for the long form lost 8 of 19 events unseen.
- * What the events add to a game is src/ingest/crosscheck/school-calendars.ts. Held by tests/ingest/sources/vnn-ics.test.ts.
+ * What the events add to a game is src/ingest/crosscheck/school-calendars.ts. Held by
+ * tests/ingest/sources/vnn-ics.test.ts.
  */
 
 import { GENDER_NAME, SPORT } from '../../catalog/sports/current';
