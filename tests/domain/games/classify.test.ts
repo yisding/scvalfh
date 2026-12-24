@@ -15,22 +15,27 @@ import {
 } from '../../../src/domain/games/classify';
 import type { Game } from '../../../src/model/game';
 import { LEAGUES } from '../../../src/catalog/leagues/leagues';
-import { game } from '../../support/game-builder';
+import { game, type GameSpec } from '../../support/game-builder';
 import { readGoldenSnapshot } from '../../support/helpers';
 
-/** A contest MCAL has declared a league game despite its Oct 23 postseason window. */
-const { OVERRIDE_ID } = vi.hoisted(() => ({ OVERRIDE_ID: '00000000-0000-4000-8000-0000000c0de1' }));
+/**
+ * Two contests a league has declared league games: MCAL's despite its Oct 23 postseason window, and the San Diego
+ * City Conference's ('membership') whatever its day.
+ */
+const { OVERRIDE_ID, MOVED_ID } = vi.hoisted(() => ({
+  OVERRIDE_ID: '00000000-0000-4000-8000-0000000c0de1',
+  MOVED_ID: '00000000-0000-4000-8000-0000000c0de2',
+}));
 
-// Adds one leagueGameOverrides entry to MCAL; every other value is the real config.
+// Adds one leagueGameOverrides entry to each of the two; every other value is the real config.
 vi.mock('../../../src/catalog/leagues/leagues', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../../src/catalog/leagues/leagues')>();
   return {
     ...actual,
-    LEAGUES: actual.LEAGUES.map((l) =>
-      l.id === 'mcal'
-        ? { ...l, rules: { ...l.rules, leagueGameOverrides: [...l.rules.leagueGameOverrides, OVERRIDE_ID] } }
-        : l,
-    ),
+    LEAGUES: actual.LEAGUES.map((l) => {
+      const named = { mcal: OVERRIDE_ID, city: MOVED_ID }[l.id as string];
+      return named ? { ...l, rules: { ...l.rules, leagueGameOverrides: [...l.rules.leagueGameOverrides, named] } } : l;
+    }),
   };
 });
 
@@ -320,6 +325,19 @@ describe('classify: San Diego (membership, DATA-SOURCES §3.1)', () => {
     const late = game({ home: 'hilltop', away: 'southwest', hs: 1, as: 0, date: '2026-10-31' });
     expect(late.postseason).toBeNull();
     expect(late.countsFor).toBeNull();
+  });
+
+  it('counts a game leagueGameOverrides names on a day before or after leaguePlay, and only between division-mates', () => {
+    const moved = (date: string, over: Partial<GameSpec> = {}) =>
+      game({ home: 'la-jolla', away: 'scripps-ranch', hs: 2, as: 1, date, contestId: MOVED_ID, ...over });
+    for (const date of ['2026-08-29', '2026-10-31']) {
+      expect(moved(date, { contestId: undefined }).countsFor, date).toBeNull();
+      expect(moved(date).countsFor, date).toBe('city-western');
+      // Another league's pair, and two divisions of this one, count in no table however they are named.
+      expect(moved(date, { away: 'eastlake' }).countsFor, date).toBeNull();
+      expect(moved(date, { home: 'mission-bay', away: 'clairemont' }).countsFor, date).toBeNull();
+    }
+    expect(moved('2026-08-29', { hs: undefined, as: undefined, status: 'scheduled' }).countsFor).toBe('city-western');
   });
 
   it('counts a scheduled division game too (a missing league result is any past one without a score)', () => {

@@ -368,7 +368,9 @@ classification evidence says it is a league game. This is decided once, in the p
   official <League> schedule; not counted." SCVAL keeps its own legacy matcher and its PDF grid.
 - **MCAL postseason:** a game between two MCAL teams dated on or after **2026-10-23** is
   tournament play and never counts, unless its contest id is listed in
-  `leagueGameOverrides` (a rescheduled league game). A league fixture whose only candidate is dated
+  `leagueGameOverrides` (a rescheduled league game). Under membership the same list also lifts the league-play dates and
+  the excluded contest types: a PCAL or PSAL match the schools moved before or after league play counts by its contest id
+  ([League rules](../LEAGUE-RULES.md)). A league fixture whose only candidate is dated
   after the cut-off is published as a league reason telling a maintainer to add the override.
 - **Prospect** (Santa Teresa): four of its official league games are typed non-league (`contestType`
   1) by MaxPreps; they count because they are on BVAL's official schedule.

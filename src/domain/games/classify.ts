@@ -213,7 +213,8 @@ export function postseasonTag(game: Game): PostseasonTag | null {
  *        null if the contest is in rules.nonLeagueGames (the Sunset pairs' earlier, non-league meetings)
  *        null if contestTypes.home or contestTypes.away ∈ rules.excludeContestTypes ([2, 4]: tournament and
  *          postseason rows), unless rules.leagueGameOverrides names the contest
- *        null unless division.leaguePlay.first <= game.dateKey <= division.leaguePlay.last
+ *        null unless division.leaguePlay.first <= game.dateKey <= division.leaguePlay.last, or
+ *          rules.leagueGameOverrides names the contest
  *        else leagueDivision — whatever MaxPreps' league flag (`isLeague`) says
  *  - 'contest-type' (SCVAL and the EAL, in field hockey): null unless game.isLeague; null for a 'ccs' or
  *        'league-postseason' tag; null if contestTypes.home or contestTypes.away ∈ rules.excludeContestTypes (SCVAL's
@@ -235,8 +236,9 @@ export function classifyGame(game: Game, opts: ClassifyOptions = {}): DivisionId
   const types = game.contestTypes ?? { home: null, away: null };
   if (rules.classification === 'membership') {
     if (game.postseason !== null && game.postseason !== undefined) return null;
-    // A contest the config names a league game (rules.leagueGameOverrides) counts whatever MaxPreps types it:
-    // Granite Hills at Southwest, Oct 16, is on the conference's schedule and typed a tournament game.
+    // A contest the config names a league game (rules.leagueGameOverrides) counts whatever MaxPreps types it (Granite
+    // Hills at Southwest, Oct 16, is on the conference's schedule and typed a tournament game) and whatever its day: a
+    // game the two schools moved out of leaguePlay is still their league game.
     const named = rules.leagueGameOverrides.includes(game.contestId);
     // A game between two members that the config names a non-league game (rules.nonLeagueGames): the Sunset
     // pairs' earlier meetings, which the schools themselves list as non-league.
@@ -246,7 +248,7 @@ export function classifyGame(game: Game, opts: ClassifyOptions = {}): DivisionId
     }
     const config = league.divisions.find((d) => d.id === division);
     if (!config) return null;
-    return game.dateKey >= config.leaguePlay.first && game.dateKey <= config.leaguePlay.last ? division : null;
+    return named || (game.dateKey >= config.leaguePlay.first && game.dateKey <= config.leaguePlay.last) ? division : null;
   }
   if (rules.classification === 'contest-type') {
     if (!game.isLeague) return null;

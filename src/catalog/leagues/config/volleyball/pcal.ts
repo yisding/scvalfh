@@ -36,7 +36,7 @@ const PCAL_BYLAWS = `${PDF}PCAL-By-Laws.Final_.Rev-May-2025-2.pdf`;
 const RULES = 'PCAL Sports Rules – Girls Volleyball (Sept 2026)';
 const BYLAWS = 'PCAL By-Laws (rev. May 2025)';
 const note = (division: string, dates: string) =>
-  `The PCAL publishes its ${division} girls volleyball schedule as a PDF on pcalathletics.org, and this site does not copy it. A league match here is a match between two ${division} teams ${dates}, the dates of the schedule’s double round robin.`;
+  `The PCAL publishes its ${division} girls volleyball schedule as a PDF on pcalathletics.org, and this site does not copy it. A league match here is a match between two ${division} teams ${dates}, the dates of the schedule’s double round robin, or one of its matches the schools moved outside them.`;
 const COMPUTED = 'This table is computed from the PCAL’s own 2026 schedule.';
 const SHORT = `MaxPreps’ table is missing league matches the PCAL’s schedule has, so its records here can be short of ours. ${COMPUTED}`;
 
@@ -113,7 +113,13 @@ export const PCAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
     points: { win: 1, tie: 0, loss: 0 }, orderBy: 'win-pct', orderScope: 'table', gamesWord: 'division',
     // A match between two members of one division inside its league play counts; members also meet in tournaments,
     // which MaxPreps types 2 (tournament). The league holds no tournament (§1.7).
-    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2026-10-29', leagueGameOverrides: [],
+    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2026-10-29',
+    // Matches of the schedules played before their division's first day. MaxPreps types each a league match on both
+    // sides and has no other row of that leg.
+    leagueGameOverrides: [
+      '74b13238-caaf-49b1-8847-c5aac0495120', // Gabilan: Pacific Grove at Monte Vista Christian, on the schedule Oct 20, played Sep 9
+      '5ae88f3d-06dc-456b-9baa-315fec5fa3a9', // Santa Lucia: Monterey Bay Academy at Trinity Christian, on the schedule Sep 3, listed Sep 1
+    ],
     matcher: 'two-phase',
     // BYLAWS §23.3 (RULES §1.9 sends every tie for a berth there), as in the winter builds: head-to-head, then the
     // record against the teams placed above and below; CCS points and the coin flip or blind draw are not computed.
