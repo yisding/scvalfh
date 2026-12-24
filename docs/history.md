@@ -122,7 +122,8 @@ pnpm fetch-prior-season --dry-run        # fetch and report, write nothing
 Before any of this overwrites `data/field-hockey/rosters.json`, run `pnpm build-players` so the season just finished
 is in the player registry, and afterwards `pnpm fetch-prior-players` for its stat sheets (see [The player registry](people/registry.md#the-player-registry)).
 
-It writes every final between two registry teams, nothing else, and writes nothing at all if a
+It writes every final between two registry teams, adds the results a league published and MaxPreps lacks
+(`data/<sport>/official/<league>-results-<season>.json`; the AAA's girls soccer so far), and writes nothing at all if a
 feed fails, a live row is dated outside the season, or two teams' feeds disagree on a game (a
 deleted row dated outside the season is listed and counted as deleted instead). Behind a
 proxy that Node's fetch does not read, run it with `NODE_USE_ENV_PROXY=1`.

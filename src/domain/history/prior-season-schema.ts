@@ -10,12 +10,8 @@
  * `PriorSeasonSchema` holds the file to: every side a registry team under its own slug, no game
  * listed twice or against itself, and every date inside the season the file names.
  *
- * `priorGamesFromFeeds` is the script's normalization, kept here so tests can run it on synthetic
- * rows: one game per contest id from every registry team's feed, finals only, both sides registry teams,
- * no forfeit (a forfeit has no goals, as in the standings), and the site from MaxPreps'
- * homeAwayType (2 on either side is neutral). A contest whose two feeds disagree on the score or
- * the host is reported, never guessed. A contest named in `PRIOR_EXCLUDED_CONTEST_IDS` (a MaxPreps
- * duplicate of another game the feeds already carry) is left out and counted, with its reason there.
+ * The games come from MaxPreps' feeds (src/ingest/sources/maxpreps/prior-season.ts says which count), and from the results a
+ * league published and MaxPreps lacks (scripts/season/lib/prior-season-official.ts).
  */
 
 import { z } from 'zod';
@@ -54,6 +50,7 @@ export const PriorSeasonSchema = z
     }),
     games: z.array(
       z.object({
+        /** MaxPreps' contest id, or "cifsf-<row id>" for a result read from the league's own site. */
         contestId: z.string().min(1),
         /** YYYY-MM-DD, local. */
         date: dateKey,
