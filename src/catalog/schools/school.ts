@@ -23,7 +23,7 @@
  *   directory or the school's own site.
  *
  * An address is where the school is, not necessarily the field a game is played on: a page that shows it as a
- * game's address says it is the host school's.
+ * game's address says which school's it is.
  */
 
 import type { SectionId, TeamId, TeamSlug } from '../../model/ids';

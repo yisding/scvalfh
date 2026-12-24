@@ -2,7 +2,8 @@ import Link from 'next/link';
 
 import { monthDay } from '../../../core/dates';
 import { mapsSearchHref } from '../../words/maps-search-href';
-import { gameAddress } from '../../../store/season/venue';
+import { gameAddress, offCampusPlace } from '../../../store/season/venue';
+import { mistakenNote } from '../../../domain/off-campus/off-campus';
 import { addressLine } from '../../../domain/games/address-line';
 import { GameLogRowBody, gameLogRowClass } from '../../shared/games/GameLogRow';
 import { DATA_CORRECTIONS_URL } from '../../metadata/site';
@@ -56,6 +57,9 @@ export function LevelGameDetails({ level, model, className }: { level: Level; mo
   const { game, countsAs } = model;
   const { hostCorrection, dateCorrection } = game.provenance;
   const address = gameAddress(game)?.address ?? null;
+  // What says a game is off its host's campus, or that its note names the wrong school (src/domain/off-campus/).
+  const placeSource = offCampusPlace(game)?.source ?? null;
+  const mistaken = mistakenNote(game);
   const links = [...(address ? [{ href: mapsSearchHref(address), label: 'Directions' }] : []), ...model.links];
   const buttons = links.filter((l) => BUTTONS.has(l.label));
   const pages = links.filter((l) => !BUTTONS.has(l.label));
@@ -67,12 +71,13 @@ export function LevelGameDetails({ level, model, className }: { level: Level; mo
     <section className={className} aria-labelledby={id}>
       <SectionHeader kicker="Details" as="h2" id={id} />
       <dl className="m-0 flex flex-col gap-3 text-body text-ink">
-        {address || hostCorrection ? (
+        {address || placeSource || hostCorrection ? (
           <div>
             <dt className="sr-only">Address</dt>
             <dd className="m-0">
-              {/* A space before the second line, for the page's plain text (a search snippet); the lines are blocks. */}
+              {/* A space before each line after the first, for the page's plain text (a search snippet); the lines are blocks. */}
               {address ? <span className="block">{addressLine(address)}</span> : null}{' '}
+              {placeSource ? <span className="block text-cell text-ink-2">{placeSource}.</span> : null}{' '}
               {/* The host shown is a better source's, not MaxPreps' (src/domain/levels/level-hosts.ts): say so, on whose
                   word, as a varsity page does. */}
               {hostCorrection ? <span className="block text-cell text-ink-2">{hostCorrection.source}.</span> : null}
@@ -98,7 +103,7 @@ export function LevelGameDetails({ level, model, className }: { level: Level; mo
         {game.venue.text ? (
           <div>
             <dt className="sr-only">Note</dt>
-            <dd className="m-0">{game.venue.text}</dd>
+            <dd className="m-0">{mistaken ? `${mistaken}.` : game.venue.text}</dd>
           </div>
         ) : null}
       </dl>

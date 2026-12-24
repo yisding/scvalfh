@@ -44,7 +44,9 @@ file whose games no longer classify under the current rules or registry (a `coun
   scrimmage into the standings).
 - `venue.text` (raw `contest.location`, often a note like `"Scrimmage"` or `"Too be rescheduled"`)
   is kept separate from `venue.name` (only ever populated from a game page's ld+json `Place`,
-  fetched lazily, never in the sweep).
+  fetched lazily, never in the sweep). Where the note names a place that is not the host's campus, the off-campus
+  table (`src/domain/off-campus/`) says which, and the game has that school's address or, at any other place, none:
+  [§4.3](#43-the-off-campus-table-where-a-game-its-host-plays-elsewhere-is).
 - `Game.provenance.scores` is `'maxpreps'` or `'sblive'`; a backfilled game also carries a
   `backfill` record (rule, si.com game id, MaxPreps' value) and, where si.com overrode MaxPreps,
   `scoreConflict`. A si.com-only game has the contest id `sblive:<si.com game id>`; its page, like every
@@ -323,3 +325,28 @@ its snapshot's, gives every MaxPreps game of the snapshot a claim.
 **In the workflows.** The update-data workflows (`update-data.yml` and the soccer, basketball and volleyball ones)
 commit the sport's claims file with its snapshot, and when only the run's timestamp moved they revert it with the
 snapshot (`git checkout`, or `rm` when it is new and untracked).
+
+### 4.3 The off-campus table: where a game its host plays elsewhere is
+
+No source gives a game an address, so a home game has its host's campus (`src/store/season/venue.ts` `gameAddress`),
+which is wrong where the host plays at another school, a park or a college. MaxPreps' location note often says so, but it
+is free text: event names, "Senior Night", the host's own campus under another name, and now and then the visitor's
+school. So no rule reads it. `src/domain/off-campus/` (one file per sport, `shape.ts` the types) says by hand what each
+such note means:
+
+- `notes`, by host and note: a registry school, whose address and Directions the game then has; another place, by its
+  name, with no address; or null, where the note only says that the game is not at the host's (an event at another
+  school) or another source contradicts it.
+- `seasons`: a team whose home games of one season are all at another school. In 2026-27 that is Mountain View, at Los
+  Altos in volleyball and basketball: work on Mountain View's gyms runs to the summer of 2027 (Mountain View Voice, Aug
+  14, 2026), and MaxPreps' notes on eighteen of its home games say Los Altos (read 2026-12-24). A game whose note
+  names another place is there, not at Los Altos. An entry ends with its season.
+- `games`: single games no note places.
+- `mistakenNotes`: ten SCCAL girls soccer games whose note names the visitor's school, while the league's schedule has
+  them at their host's. The host's address stands, and the page prints the citation in the note's place.
+
+The header, the list row, the Next card, Details and the event's JSON-LD all read `offCampusPlace` in
+`src/store/season/venue.ts`, on the varsity, JV and freshman pages alike, so none names the host's campus for a game
+that is elsewhere. The host, the sides and the league are not touched: a game at a neutral site, or hosted by the other
+school, belongs to the ledger (§4.1). `SCVAL_SPORT=<sport> pnpm off-campus` prints the entries no game answers to any
+more. A note that is new to MaxPreps changes nothing until someone reads it and adds it.

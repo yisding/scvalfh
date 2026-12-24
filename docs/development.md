@@ -106,7 +106,7 @@ A test file is one of three kinds. Decide which before you write it.
   A full run renders field hockey's pages only, so each other sport's CI job runs it as that sport.
 - **Checks of hand-kept files.** The curated files are held to rules their schemas cannot state. They run in CI, on the
   pull request that edits the file. A record that a roster refresh made stale is not a failure: `pnpm roster-drift`
-  reports it.
+  reports it, and `pnpm off-campus` an entry of the off-campus table that no game answers to.
 
 If a test would have to change because a team won a game, a coach edited a roster or a player committed, it is pinned to
 live data: build the input in the test, or read a fixture.

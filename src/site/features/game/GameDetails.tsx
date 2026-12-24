@@ -4,7 +4,8 @@ import { Fragment } from 'react';
 import { mapsSearchHref } from '../../words/maps-search-href';
 import { monthDay, timeOfDay } from '../../../core/dates';
 import { findDivision, findLeague } from '../../../catalog/leagues/leagues';
-import { gameAddress } from '../../../store/season/venue';
+import { gameAddress, offCampusPlace } from '../../../store/season/venue';
+import { mistakenNote } from '../../../domain/off-campus/off-campus';
 import { addressLine } from '../../../domain/games/address-line';
 import { DATA_CORRECTIONS_URL } from '../../metadata/site';
 import ExternalLink from '../../ui/ExternalLink';
@@ -27,14 +28,18 @@ import type { GameModel } from './game-view';
  *
  * 1. **`contest.location` is a NOTE field, not a venue field.** Live values include "Senior Night"
  *    and a coach's scoring note, so it is printed as a note and never labelled "Venue" (DATA-SOURCES §4).
+ *    One that names the visitor's school for a game its host's league schedule has at home is not printed: the
+ *    citation (src/domain/off-campus/) is, since the address above it is the host's.
  * 2. **The address is src/store/season/venue.ts `gameAddress`'s, and Directions appear only when there is one.**
  *    MaxPreps gives a game no address in the sweep, so it is almost always a school's campus from
- *    src/catalog/schools/table: the named venue's school, the league final's fixed site, or the host. A neutral
- *    site, a venue that is not a registry school, and a disputed host have none, and print no address
- *    line and no Directions button: a button that cannot resolve a location is a dead affordance.
+ *    src/catalog/schools/table: the named venue's school, the league final's fixed site, the school a host plays
+ *    at off campus, or the host. A neutral site, a venue or an off-campus place that is not a registry school, and
+ *    a disputed host have none, and print no address line and no Directions button: a button that cannot resolve a
+ *    location is a dead affordance.
  * 3. **The venue we do know is the host school, not the field.** When the `.ics` feeds gave a real
  *    venue name the header shows it; otherwise the header says whose school hosts, and the address
- *    here is that school's. A school can play off campus, so the address is never labelled the field.
+ *    here is that school's. For a game its host plays off campus both are the place's own, and what says so is
+ *    printed where the game's note does not. The address is never labelled the field.
  * 4. **Where the two sources disagree about the host, it says so.** Home and away are MaxPreps'
  *    unless the corrections ledger cites another host, whose citation is printed. Where a league's official
  *    schedule names the other school and the ledger does not settle it, `provenance.hostConflict` is printed.
@@ -112,6 +117,8 @@ export function GameDetails({ model, className }: GameDetailsProps) {
     game.venue.text && !(placeNote && [home.name, home.team?.shortName].some((n) => n?.toLowerCase() === placeNote))
       ? game.venue.text
       : null;
+  const mistaken = mistakenNote(game);
+  const placeSource = offCampusPlace(game)?.source ?? null;
   const { dateCorrection } = game.provenance;
   const whenNotes = Boolean(game.timeConfirmed || movedFrom || dateCorrection);
 
@@ -119,13 +126,14 @@ export function GameDetails({ model, className }: GameDetailsProps) {
     <section className={className} aria-labelledby="game-details-kicker">
       <SectionHeader kicker="Details" as="h2" id="game-details-kicker" />
       <dl className="m-0 flex flex-col gap-3 text-body text-ink">
-        {address || game.provenance.hostConflict || game.provenance.hostCorrection ? (
+        {address || placeSource || game.provenance.hostConflict || game.provenance.hostCorrection ? (
           <div>
             <dt className="sr-only">Address</dt>
             <dd className="m-0">
               {/* A space before each line, for the page's plain text (a search snippet); the lines are blocks, so
                   none is drawn. */}
               {address ? <span className="block">{addressLine(address)}</span> : null}{' '}
+              {placeSource ? <span className="block text-cell text-ink-2">{`${placeSource}. `}</span> : null}
               {game.provenance.hostConflict ? (
                 <span className="block text-cell text-ink-2">Hosts disagree — {game.provenance.hostConflict}</span>
               ) : null}{' '}
@@ -183,7 +191,7 @@ export function GameDetails({ model, className }: GameDetailsProps) {
             <dt className="sr-only">Note</dt>
             {/* MaxPreps' `location` field, verbatim. It is a note, not a venue. */}
             <dd className="m-0">
-              {note}{' '}
+              {mistaken ? `${mistaken}.` : note}{' '}
               {/* src/ingest/sources/maxpreps/coach-note.ts overtimeFromNote: the OT on this page is the note's, not
                   MaxPreps'. */}
               {game.provenance.overtimeNote ? (
