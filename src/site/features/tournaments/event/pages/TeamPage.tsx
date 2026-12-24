@@ -2,21 +2,24 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import ClubName from '../ClubName';
 import FollowButton from '../FollowButton';
 import { NowOrNext } from '../LiveWords';
 import PlacementPath from '../PlacementPath';
 import TeamGameList from '../TeamGameList';
+import { aheadWords } from '../ahead-words';
 import { buildTeamView } from '../event-team-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import ExternalLink from '../../../../ui/ExternalLink';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
 import { placementNouns } from '../../../../../domain/tournaments/live-events';
-import { festivalInfo, festivalTeamSlugs, getFestival } from '../../../../../store/tournaments/live-event-files';
+import { festivalInfo, festivalTeamSlugs } from '../../../../../store/tournaments/live-event-files';
 import { festivalEventOf } from '../../../../../domain/tournaments/event-keys';
 import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import EventChrome from '../EventChrome';
+import { eventHeading } from '../event-hub-view';
 import EventPoolTable from '../EventPoolTable';
 import { opponentWords } from '../model/sides';
 import { eventModel } from '../model/build-model';
@@ -24,8 +27,8 @@ import { eventModel } from '../model/build-model';
 /**
  * /tournaments/<series>/<edition>/teams/<team>: one team at a live event (DESIGN §35, §37): its record, points and pool
  * place, its next game, every game it plays with result chips, its pool table with the team marked, and where its final
- * pool place sends it; links to its club, its division and TourneyMachine. Under the header, the club's hometown,
- * description and website, as on the club's page (../event-club-view.ts clubProfile).
+ * pool place sends it. The line under its name leads to its division and its club's one page (DESIGN §71.1); under the
+ * header, the club's hometown, description and website, as on that page (../club-profile.ts).
  *
  * One static page per team of the event's file (`<division>-<name>` slugs: team names repeat across divisions). Heading
  * outline: h1 → h2 Games → h2 the pool → h2 Placement. The division's tab is lit (`aria-current="true"`). Field
@@ -46,7 +49,7 @@ export function teamMetadata(event: FestivalKey, team: string): Metadata {
   const title = `${card.team.name} (${card.team.divisionShort}) at the ${info.short}`;
   const standing = card.record ? `${card.record}${card.place ? `, ${card.place.words} in ${card.team.poolName}` : ''}` : `${card.team.poolName}, no result yet`;
   const finals = m.file.games.some((g) => g.kind === 'placement') ? `, the pool table and the ${placementNouns(info).many}` : ' and the pool table';
-  const description = `${card.team.name} of ${card.team.clubName}, ${view.divisionName}, at the ${getFestival(event).tournament.name}: ${standing}. Every game with time and field${finals}. Unofficial.`;
+  const description = `${card.team.name} of ${card.team.clubName}, ${view.divisionName}, at the ${eventHeading(eventModel(event))}: ${standing}. Every game with time and field${finals}. Unofficial.`;
   return {
     title,
     description,
@@ -62,7 +65,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
   const hasFinals = m.file.games.some((g) => g.kind === 'placement');
   const { card } = view;
   const summary = [
-    card.record ? `${card.record}, ${plural(card.pts, 'pt')}` : 'No result yet',
+    card.record ?? 'No result yet',
     card.place ? `${card.place.words} in ${card.team.poolName}${card.place.final ? ', final' : ''}` : null,
   ].filter(Boolean);
 
@@ -82,9 +85,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
             </span>
             <span>{card.team.poolName}</span>
             <span>
-              <Link href={card.team.clubHref} prefetch={false} className="sx-link inline-flex min-h-6 items-center">
-                {card.team.clubName}
-              </Link>
+              <ClubName club={{ name: card.team.clubName, href: card.team.clubHref }} className={card.team.clubHref ? 'sx-link inline-flex min-h-6 items-center' : undefined} />
             </span>
             {view.club.region ? <span>{view.club.region}</span> : null}
           </>
@@ -113,15 +114,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
           <NowOrNext live={card.next?.status === 'live'} />
         </dt>
         <dd className="m-0 text-ink">
-          {card.next
-            ? `${card.next.when}, ${card.next.field} v ${opponentWords(card.next.opponent)}`
-            : card.placementAhead
-              ? `A ${event === 'festival' ? 'Saturday ' : ''}${placementNouns(m.event).one}, set by its place in the pool (below)`
-              : card.fedAhead
-                ? `A ${placementNouns(m.event).one}, set by its result in ${card.fedAhead} (below)`
-                : card.last
-                  ? 'No more games on the schedule'
-                  : 'No games on the schedule'}
+          {card.next ? `${card.next.when}, ${card.next.field} v ${opponentWords(card.next.opponent)}` : aheadWords(card)}
         </dd>
         {card.qualify ? (
           <>
@@ -163,23 +156,6 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
         </section>
       ) : null}
 
-      <ul className="sx-linkrow mt-6">
-        <li>
-          <Link href={card.team.clubHref} prefetch={false} className="sx-action">
-            {card.team.clubName} at the {event === 'festival' ? 'festival' : 'tournament'}
-          </Link>
-        </li>
-        <li>
-          <Link href={view.divisionHref} prefetch={false} className="sx-action">
-            {card.team.divisionShort} division
-          </Link>
-        </li>
-        <li>
-          <ExternalLink href={view.resultsUrl} className="sx-action">
-            TourneyMachine
-          </ExternalLink>
-        </li>
-      </ul>
     </div>
   );
 }

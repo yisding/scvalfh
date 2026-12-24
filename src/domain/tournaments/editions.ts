@@ -25,7 +25,8 @@
  * is posted) is src/store/tournaments/tournaments.ts' question, which reads the files.
  */
 
-import { NITQ_SEASON } from './nitq-season';
+import { EN_DASH } from '../../core/words';
+import { NITQ_SEASON, nitqSiteName } from './nitq-season';
 
 /** The tournaments index. */
 export const TOURNAMENTS_PATH = '/tournaments';
@@ -94,6 +95,24 @@ export const NITQ_SEASON_EDITION = '2026-27';
 export const editionPath = (series: string, edition: string): string => `${TOURNAMENTS_PATH}/${series}/${edition}`;
 /** The address of a series. */
 export const seriesPath = (series: string): string => `${TOURNAMENTS_PATH}/${series}`;
+/**
+ * The year or years an edition is known by: '2026', of 'u14-2026' too; an indoor qualifier's season, '2025–26' for the one that sent its
+ * teams to the 2026 tournament, most of whose sites play in December.
+ */
+export function editionYears(series: string, edition: string): string {
+  const year = /\d{4}$/.exec(edition)?.[0];
+  if (year === undefined) return edition.replace(/^(\d{4})-(\d{2})$/, `$1${EN_DASH}$2`);
+  return /^nitq-/.test(series) ? `${Number(year) - 1}${EN_DASH}${year.slice(2)}` : year;
+}
+
+/**
+ * An edition's title: its series' name and its years, 'National Club Championship 2026', 'NIT Qualifier, Brighton,
+ * 2025–26'. The organizer's own title for it is on its page's About section.
+ */
+export const editionTitle = (seriesName: string, years: string): string => `${seriesName}${seriesName.includes(',') ? ',' : ''} ${years}`;
+
+/** An edition's anchor on a club's page, from its address: '/tournaments/ncc/2026' is 'ncc-2026' (DESIGN §71.1). */
+export const editionAnchor = (path: string): string => path.slice(TOURNAMENTS_PATH.length + 1).replace('/', '-');
 
 const nitqSeasonPath = editionPath('nitq', NITQ_SEASON_EDITION);
 
@@ -106,7 +125,7 @@ export const TOURNAMENT_SERIES: readonly TournamentSeries[] = [
   ...NITQ_SEASON.sites.map(
     (s): TournamentSeries => ({
       slug: `nitq-${s.slug}`,
-      name: `Indoor Qualifier: ${s.city}`,
+      name: nitqSiteName(s.city),
       organizer: 'USA Field Hockey',
       archiveSeries: `nitq-${s.slug}`,
       parent: 'nitq',

@@ -17,14 +17,9 @@ import { HAS_FESTIVAL } from '../../catalog/sports/features';
 import type { ArchiveEdition } from '../../domain/tournaments/archive-editions';
 import { archiveSeriesOf, isArchiveEdition } from '../../domain/tournaments/archive-editions';
 import type { TournamentEdition, TournamentSeries } from '../../domain/tournaments/editions';
-import {
-  TOURNAMENT_EDITIONS,
-  TOURNAMENT_SERIES,
-  editionByParams,
-  tournamentSeries,
-} from '../../domain/tournaments/editions';
+import { editionByParams, editionTitle, editionYears, TOURNAMENT_EDITIONS, TOURNAMENT_SERIES, tournamentSeries } from '../../domain/tournaments/editions';
 import type { FestivalKey, LiveEdition } from '../../domain/tournaments/event-keys';
-import type { ClubSlugRename } from '../../domain/tournaments/redirects';
+import type { ClubPageMove } from '../../domain/tournaments/redirects';
 import { UPCOMING_EVENT_IDS } from '../../domain/tournaments/upcoming-events';
 import { archiveEditionAt, archiveEditions } from './archive';
 import { festivalClubs, hasFestival } from './live-event-files';
@@ -71,6 +66,11 @@ export function builtSeriesOf(slug: string): TournamentSeries | undefined {
 /** A series' name, the archive's own included ('Cal Cup'). */
 export function seriesName(slug: string): string {
   return (tournamentSeries(slug) ?? builtSeriesOf(slug))?.name ?? slug;
+}
+
+/** An edition as its pages are titled: 'National Club Championship 2026', 'NIT Qualifier, Brighton, 2025–26' (DESIGN §71.2). */
+export function editionHeading(e: Pick<TournamentEdition, 'series' | 'edition'>): string {
+  return editionTitle(seriesName(e.series), editionYears(e.series, e.edition));
 }
 
 /** The edition at these route params when it has pages, or undefined: the registry's, else the archive's. */
@@ -120,24 +120,19 @@ export function liveEditionParams<T extends object>(each: (key: FestivalKey) => 
 }
 
 /**
- * The club slugs renamed on the event pages when the per-event club files became one registry (DESIGN §56): a curated
- * club's former slugs (data/field-hockey/national-clubs.json `aliases`), per edition whose pages have the club, so its
- * old club page reaches the new one in one hop (src/domain/tournaments/redirects.ts clubRenameRedirects). Per edition, never
- * site-wide: a former slug that is another club's slug at an edition today (a team no curated club claims there takes
- * a slug from its own name) keeps its page.
+ * The clubs whose page at a live event had another slug than their one page now (src/domain/tournaments/redirects.ts
+ * clubPageRedirects, DESIGN §71.1): a club made from a team's name, which has no page; a program, whose page is its
+ * club's; and a registry club's former slug (`aliases`, DESIGN §56) at the event's older address, unless another club
+ * there has that slug.
  */
-export function tournamentClubRenames(): ClubSlugRename[] {
+export function clubPageMoves(): ClubPageMove[] {
   const registry = new Map(getNationalClubs().clubs.map((c) => [c.slug, c]));
-  const out: ClubSlugRename[] = [];
-  for (const e of liveEditions()) {
-    const clubs = festivalClubs(e.festivalKey);
+  return liveEditions().flatMap(({ festivalKey }) => {
+    const clubs = festivalClubs(festivalKey);
     const taken = new Set(clubs.map((c) => c.slug));
-    for (const club of clubs) {
-      if (!club.curated) continue;
-      for (const from of registry.get(club.slug)?.aliases ?? []) {
-        if (!taken.has(from)) out.push({ from, to: club.slug, festivalKeys: [e.festivalKey] });
-      }
-    }
-  }
-  return out;
+    return clubs.flatMap((c): ClubPageMove[] => [
+      ...(c.page === c.slug ? [] : [{ festivalKey, from: c.slug, to: c.page }]),
+      ...(registry.get(c.slug)?.aliases ?? []).filter((from) => !taken.has(from)).map((from) => ({ festivalKey, from, to: c.page, olderOnly: true })),
+    ]);
+  });
 }

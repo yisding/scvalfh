@@ -32,6 +32,8 @@ export function loadNationalClubs(raw: unknown, hasClub?: (slug: string) => bool
 /** A club as one event's pages see it: the club's own entry with the event's overrides applied. */
 export interface EventClub {
   slug: string;
+  /** The club whose tournament page its teams are on: itself, or the club it is a program of (rootClub). */
+  page: string;
   name: string;
   /** Every prefix tried for it at the event: its own (less any another listed club takes there) and the event's. */
   match: string[];
@@ -68,6 +70,7 @@ export function eventClubs(file: NationalClubsFile, event: string): EventClubs {
     const o = overrides[slug] ?? {};
     return {
       slug,
+      page: c.programOf ?? slug,
       name: o.name ?? c.name,
       match: [...c.match.filter((m) => !eventPrefixes.has(m)), ...(o.match ?? [])],
       region: o.region !== undefined ? o.region : (c.region ?? null),

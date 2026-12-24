@@ -3,7 +3,7 @@ import { placementPath, type PlacementPathModel } from './model/placement-path';
 import { poolTable, type PoolTableModel } from './model/pools';
 import { teamGames, type TeamGameModel } from './model/team-games';
 import { type TeamCardModel } from './model/team-card';
-import { clubProfile, type ClubProfileModel } from './event-club-view';
+import { clubProfile, type ClubProfileModel } from './club-profile';
 import { cardOf } from './qualify-view';
 import { siteClubInfo, type SiteClubLookup } from './site-clubs';
 
@@ -22,7 +22,7 @@ export interface TeamViewModel {
   path: PlacementPathModel;
   /** TourneyMachine's results page (the feed has no per-team page). */
   resultsUrl: string;
-  /** The team's club: its hometown, description and website, as on the club's own page at the event. */
+  /** The team's club: its hometown, description and website, as on the club's own page. */
   club: ClubProfileModel;
 }
 

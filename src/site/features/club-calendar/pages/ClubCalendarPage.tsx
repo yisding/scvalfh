@@ -9,25 +9,27 @@ import PageHeader from '../../../layout/PageHeader';
 import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import { NAV_LABELS } from '../../../words/nav-labels';
 import RecruitingTabs from '../../recruiting/RecruitingTabs';
+import TournamentTabs from '../../tournaments/TournamentTabs';
 import ExternalLink from '../../../ui/ExternalLink';
+import OpenAtHash from '../../../ui/OpenAtHash';
 import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB } from '../../../../catalog/sports/features';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_FESTIVAL } from '../../../../catalog/sports/features';
 
 /**
  * /club-calendar — "When and where do Northern California club teams play?" (DESIGN §34): the tournaments, league days
  * and national events of the build's data/<sport>/club-events.json, as their organizers' own pages listed them on the
  * file's `capturedAt` day, which the header prints.
  *
- * It sits under the Clubs tab of the recruiting family's tab row, lit as a club page lights it (`exact={false}`), and
- * is a top-level route rather than /clubs/calendar because /clubs/<slug> is the club pages' family, whose prerendered
+ * It heads with the tournaments' tab row in field hockey's build (DESIGN §71.6) and, in the others, sits under the Clubs
+ * tab of the recruiting family's, lit as a club page lights it (`exact={false}`). It is a top-level route rather than /clubs/calendar because /clubs/<slug> is the club pages' family, whose prerendered
  * files are checked against the club slugs exactly (scripts/checks/lib/prerender/fixed-pages.ts). Not in the nav
  * (DESIGN §17.6); with a club season's hub, its link row leads there too. Field hockey's and volleyball's: another
  * sport's build renders it as a 404. The words that name the sport or its sources come from ../calendar-words.ts. Takes
- * the root OG card; nothing on it is a client component.
+ * the root OG card.
  *
- * Heading outline: the h1, then "Under way", one h2 per month with an event coming up (each event an h3), "Dates not
- * announced yet", "Where club fixtures are posted", "Earlier in 2026" and "How this list is made".
+ * Heading outline: the h1, then "Under way on <the day>", one h2 per month with an event coming up (each event an h3), "Dates not
+ * announced yet", "Where club fixtures are posted", "Earlier in 2026" (the events over with no results on this site, folded) and "How this list is made".
  */
 const PAGE_TITLE = 'Club calendar';
 
@@ -50,6 +52,7 @@ export function ClubCalendarPage() {
 
   return (
     <div className="pb-section-lg">
+      <OpenAtHash />
       <PageHeader
         title={PAGE_TITLE}
         meta={
@@ -59,11 +62,11 @@ export function ClubCalendarPage() {
           </>
         }
       >
-        <RecruitingTabs current="clubs" exact={false} />
+        {HAS_FESTIVAL ? <TournamentTabs current="calendar" /> : <RecruitingTabs current="clubs" exact={false} />}
       </PageHeader>
 
       <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">
-        Club tournaments, leagues and the national events Northern California club teams travel to, as listed on
+        Club tournaments, leagues and the national events Northern California club teams travel to, as listed on{' '}
         {view.checkedOn}. Check an event’s own page before you go: dates and {words.places} change.
       </p>
       <ul className="sx-linkrow">
@@ -90,7 +93,7 @@ export function ClubCalendarPage() {
 
       {view.underway.length > 0 ? (
         <section aria-labelledby="under-way" className="sx-section">
-          <SectionHeader id="under-way" kicker="Under way" meta={`On ${view.checkedOn}`} />
+          <SectionHeader id="under-way" kicker={`Under way on ${view.checkedOn}`} />
           <ClubEventList events={view.underway} />
         </section>
       ) : null}
@@ -152,9 +155,11 @@ export function ClubCalendarPage() {
 
       {view.earlier.length > 0 ? (
         <section aria-labelledby="earlier" className="sx-section">
-          <SectionHeader id="earlier" kicker="Earlier in 2026" meta={plural(view.earlier.length, 'event')} />
-          <p className="sx-note max-w-prose">Over by {view.checkedOn}, latest first: their pages carry the results.</p>
-          <ClubEventList events={view.earlier} />
+          <SectionHeader id="earlier" kicker="Earlier in 2026" />
+          <details className="sx-disclosure">
+            <summary>{plural(view.earlier.length, 'event')} over by {view.checkedOn}</summary>
+            <ClubEventList events={view.earlier} />
+          </details>
         </section>
       ) : null}
 

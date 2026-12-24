@@ -4,18 +4,18 @@ import { dateSpan, monthDay } from '../../../../core/dates';
 import { plural } from '../../../../core/words';
 import { eventModel } from './model/build-model';
 import { type EventModel } from './model/event-model';
-import { type TeamCardModel } from './model/team-card';
+import { opponentWords } from './model/sides';
 import { statusLine } from './event-hub-view';
 import { cardOf, qualifiedByDivision, type QualifiedDivisionModel } from './qualify-view';
+import { liveTeamRow, type ClubTeamRow } from '../clubs/club-team-rows';
 
 /**
- * The NITQ season's page (DESIGN §49.8): where the season stands, the weekend being played (or the last one) and the
- * next, every team that has gone on to the NIT so far by age group and site, the California teams wherever they
- * played, and every site of the season with its status. Each site's own pages are a live event's.
+ * The NITQ season's page (DESIGN §49.8, §71.4): where the season stands, the weekend being played or the next one, the
+ * California teams wherever they play, every team that has gone on to the NIT so far by age group and site, and every
+ * site of the season with its status. Each site's own pages are a live event's.
  *
  * Pure apart from the committed files: what has started and finished is the files' game statuses, never the clock,
- * as on every event page. A weekend is under way while one of its sites has a game played and one not; the page
- * leads with that weekend, or else the last one played, and names the next.
+ * as on every event page. A weekend is under way while one of its sites has a game played and one not.
  */
 
 export interface NitqSiteCardModel {
@@ -41,7 +41,7 @@ export interface NitqSiteCardModel {
 }
 
 export interface NitqWeekendModel {
-  /** 'This weekend', 'Last weekend', 'Next weekend', 'Next'. */
+  /** 'This weekend', 'Next', 'First weekend'. */
   heading: string;
   dates: string;
   sites: NitqSiteCardModel[];
@@ -55,20 +55,19 @@ export interface NitqQualifiedSiteModel extends Pick<QualifiedDivisionModel, 'te
   /** 'Dec 12'. */
   date: string;
   official: boolean;
-  /** '12 of 12', '6 of 12'. */
-  decided: string;
+  /** '6 of 12 decided'; null once all are. */
+  undecided: string | null;
+  /** Of the latest weekend with a list, so nothing of it is folded. */
+  latest: boolean;
 }
 
 export interface NitqAgeModel {
   age: NitqAge;
-  /** 'U-16 Girls'. */
-  name: string;
   /** 'Feb 19–21'. */
   nit: string;
   places: number;
   filled: number;
-  /** '36 of 168 places decided'. */
-  meta: string;
+  /** The latest played first. */
   sites: NitqQualifiedSiteModel[];
 }
 
@@ -77,7 +76,9 @@ export interface NitqCaliforniaModel {
   place: string;
   href: string;
   dates: string;
-  cards: TeamCardModel[];
+  /** 'Final results', 'Starts Sun Dec 27, 8:00 AM ET'. */
+  status: string;
+  teams: ClubTeamRow[];
 }
 
 export interface NitqSeasonViewModel {
@@ -86,10 +87,8 @@ export interface NitqSeasonViewModel {
   meta: string;
   /** 'Weekend 2 of 6 · 3 of 14 sites played · 48 of 324 NIT places decided'. */
   status: string;
-  /** The weekend under way, else the last one played; null before the first. */
-  current: NitqWeekendModel | null;
-  /** The first weekend after it, when the season has one. */
-  next: NitqWeekendModel | null;
+  /** The weekend under way, and the first after the last one begun, when the season has one. */
+  weekends: Array<NitqWeekendModel & { id: string }>;
   ages: NitqAgeModel[];
   california: NitqCaliforniaModel[];
   sites: NitqSiteCardModel[];
@@ -100,8 +99,6 @@ export interface NitqSeasonViewModel {
   /** Every team slug the page names, for its followed-team marks. */
   slugs: string[];
 }
-
-const AGE_NAMES: Readonly<Record<NitqAge, string>> = { U16: 'U-16 Girls', U19: 'U-19 Girls' };
 
 function siteState(m: EventModel | null): NitqSiteCardModel['state'] {
   if (!m) return 'unposted';
@@ -128,6 +125,13 @@ function siteCard(site: NitqSite, data: NitqSiteData | undefined): NitqSiteCardM
   };
 }
 
+/** A California team's row: how it did, or its next game while it has one. */
+function californiaRow(m: EventModel, id: string): ClubTeamRow {
+  const row = { ...liveTeamRow(m, id), jointWith: [] };
+  const { next } = cardOf(m, id);
+  return next && row.status === null ? { ...row, status: `${next.when} v ${opponentWords(next.opponent)}` } : row;
+}
+
 export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()): NitqSeasonViewModel {
   const bySlug = new Map(sites.map((s) => [s.site.slug, s]));
   const cards = new Map(NITQ_SEASON.sites.map((s) => [s.slug, siteCard(s, bySlug.get(s.slug))]));
@@ -135,7 +139,8 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
   const stateOf = (w: NitqWeekend) => w.sites.map((s) => cards.get(s.slug)!.state);
   const begun = (w: NitqWeekend) => stateOf(w).some((st) => st === 'final' || st === 'playing');
   const lastBegun = weekends.findLastIndex(begun);
-  const weekendModel = (w: NitqWeekend, heading: string): NitqWeekendModel => ({
+  const weekendModel = (w: NitqWeekend, id: string, heading: string): NitqWeekendModel & { id: string } => ({
+    id,
     heading,
     dates: dateSpan(w.startDate, w.endDate),
     sites: w.sites.map((s) => cards.get(s.slug)!),
@@ -148,7 +153,7 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
   const models = sites.map((s) => ({ data: s, m: eventModel(s.key) }));
 
   const ages: NitqAgeModel[] = (['U16', 'U19'] as const).map((age) => {
-    const groups: NitqQualifiedSiteModel[] = [];
+    const groups: Array<NitqQualifiedSiteModel & { weekend: number }> = [];
     for (const { data, m } of models) {
       for (const d of qualifiedByDivision(m)) {
         if (d.short.slice(0, 3) !== age || d.teams.length === 0) continue;
@@ -160,7 +165,9 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
           href: d.href,
           date: monthDay(day),
           official: d.official,
-          decided: `${Math.min(d.teams.length, d.places)} of ${d.places}`,
+          undecided: d.teams.length < d.places ? `${d.teams.length} of ${d.places} decided` : null,
+          weekend: weekends.findIndex((w) => w.sites.some((x) => x.slug === data.site.slug)),
+          latest: false,
           teams: d.teams,
           winners: d.winners,
           others: d.others,
@@ -169,13 +176,16 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
     }
     const places = nitqPlaces(age);
     const filled = groups.reduce((n, g) => n + g.teams.length, 0);
-    return { age, name: AGE_NAMES[age], nit: NITQ_SEASON.nit[age], places, filled, meta: `${filled} of ${places} places decided`, sites: groups };
+    // The season's sites are in date order: the last to be played first, each weekend's own order kept.
+    const newest = Math.max(...groups.map((g) => g.weekend));
+    const ordered = groups.map((g) => ({ ...g, latest: g.weekend === newest })).sort((a, b) => b.weekend - a.weekend);
+    return { age, nit: dateSpan(NITQ_SEASON.nit[age].start, NITQ_SEASON.nit[age].end), places, filled, sites: ordered };
   });
 
   const california: NitqCaliforniaModel[] = models.flatMap(({ data, m }) => {
     const teamIds = m.clubs.filter((c) => c.california).flatMap((c) => c.teamIds);
     if (teamIds.length === 0) return [];
-    return [{ slug: data.site.slug, place: data.site.place, href: m.base, dates: dateSpan(data.site.startDate, data.site.endDate), cards: teamIds.map((id) => cardOf(m, id)) }];
+    return [{ slug: data.site.slug, place: data.site.place, href: m.base, dates: dateSpan(data.site.startDate, data.site.endDate), status: statusLine(m).text, teams: teamIds.map((id) => californiaRow(m, id)) }];
   });
 
   const places = ages.reduce((n, a) => n + a.places, 0);
@@ -183,7 +193,7 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
   const played = [...cards.values()].filter((c) => c.state === 'final').length;
   const first = NITQ_SEASON.sites[0]!;
   const last = NITQ_SEASON.sites.at(-1)!;
-  const slugs = new Set<string>([...ages.flatMap((a) => a.sites.flatMap((g) => g.teams.map((t) => t.team.slug))), ...california.flatMap((c) => c.cards.map((k) => k.team.slug))]);
+  const slugs = new Set<string>([...ages.flatMap((a) => a.sites.flatMap((g) => g.teams.map((t) => t.team.slug))), ...california.flatMap((c) => c.teams.flatMap((t) => t.slug ?? []))]);
   return {
     title: NITQ_SEASON.title,
     meta: `${NITQ_SEASON.season} · ${plural(NITQ_SEASON.sites.length, 'site')} · ${dateSpan(first.startDate, last.endDate)}`,
@@ -192,8 +202,10 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
       `${played} of ${plural(NITQ_SEASON.sites.length, 'site')} played`,
       `${filled} of ${places} NIT places decided`,
     ].join(' · '),
-    current: currentWeekend ? weekendModel(currentWeekend, underway ? 'This weekend' : 'Last weekend') : null,
-    next: nextWeekend ? weekendModel(nextWeekend, currentWeekend ? 'Next' : 'First weekend') : null,
+    weekends: [
+      ...(currentWeekend && underway ? [weekendModel(currentWeekend, 'weekend', 'This weekend')] : []),
+      ...(nextWeekend ? [weekendModel(nextWeekend, 'next', currentWeekend ? 'Next' : 'First weekend')] : []),
+    ],
     ages,
     california,
     sites: [...cards.values()],

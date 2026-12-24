@@ -3,23 +3,26 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import PageHeader from '../../../layout/PageHeader';
-import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
+import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
+import ExternalLink from '../../../ui/ExternalLink';
+import OpenAtHash from '../../../ui/OpenAtHash';
 import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
-import { HAS_CLUB_CALENDAR, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../catalog/sports/features';
+import { HAS_CLUB_CALENDAR, HAS_FESTIVAL } from '../../../../catalog/sports/features';
 import { TOURNAMENTS_PATH, seriesPath } from '../../../../domain/tournaments/editions';
-import { ArchiveIndexSections, MoreResultsSection } from './ArchiveIndexSections';
+import TournamentTabs from '../TournamentTabs';
 import TournamentCrumbs from '../crumbs/TournamentCrumbs';
-import { buildSeriesView, buildTournamentsIndex, type EditionSummary } from './tournaments-view';
+import { buildSeriesView, buildTournamentsIndex, type EditionSummary, type SeriesRow } from './tournaments-view';
 
 /**
- * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2, §58. Plain lists: each
- * edition's name, dates, place and where it stands (an archived one its size and champions), a link to its pages.
- * Field hockey's alone: another sport's build renders both as 404s. Take the root OG card. No client component.
+ * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2, §58, §71.6. The index:
+ * what is on or was just played, what is coming, then every tournament with results here as one line, its years the
+ * links; the events whose last edition published no results are folded. Field hockey's alone: another sport's build
+ * renders both as 404s. Take the root OG card.
  *
- * Heading outline, index: h1 → h2 Under way or just played → h2 Coming up → h2 Last season (→ h3 per region → h4 per
- * edition) → h2 By club → h2 No results found → h2 How these results were gathered → h2 More results (→ h3 per
- * series). Series: h1 → h2 Editions (→ h3 per edition).
+ * Heading outline, index: h1 → h2 On now or just played (→ h3 per event) → h2 Coming up → h2 per group of tournaments
+ * (→ h3 per tournament) → h2 About these results. Series: h1 → h2 Editions (→ h3 per edition) → h2 Past seasons by site
+ * (→ h3 per site; the NITQ's alone).
  */
 
 const INDEX_TITLE = 'Tournaments';
@@ -27,12 +30,8 @@ const INDEX_TITLE = 'Tournaments';
 export function tournamentsMetadata(): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
   const view = buildTournamentsIndex();
-  const n = view.current.length + view.coming.length;
-  const parts = [`${plural(n, 'event')} under way or coming, with scores, pool tables and clubs from TourneyMachine`];
-  if (view.lastSeason) parts.push(`last season’s results of ${plural(view.lastSeason.editionCount, 'event')} Northern California club teams played in`);
-  const more = view.more.reduce((k, g) => k + g.editions.length, 0);
-  if (more > 0) parts.push(`${plural(more, 'more edition')} of national events and leagues`);
-  const description = `The club field hockey tournaments this site follows: ${parts.join('; ')}. Unofficial.`;
+  const n = view.groups.reduce((k, g) => k + g.rows.length, 0);
+  const description = `Club field hockey tournaments: what is on now, what is coming, and the results of ${n} tournaments and leagues by year, from the Cal Cup to the National Club Championship. Unofficial.`;
   return {
     title: INDEX_TITLE,
     description,
@@ -79,59 +78,134 @@ function EditionList({ editions, showName }: { editions: readonly EditionSummary
   );
 }
 
+/** Tournaments as one line each: the name, its page, and its editions. */
+function SeriesList({ rows }: { rows: readonly SeriesRow[] }) {
+  return (
+    <ul className="m-0 list-none p-0">
+      {rows.map((r) => (
+        <li key={r.series} className="min-w-0 border-b border-hairline py-1.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h3 className="m-0 text-body font-semibold text-ink">
+              {r.href ? (
+                <Link href={r.href} prefetch={false} className="sx-link inline-flex min-h-6 items-center">
+                  {r.name}
+                </Link>
+              ) : (
+                r.name
+              )}
+            </h3>{' '}
+            <ul className="m-0 flex list-none flex-wrap gap-x-4 p-0 text-cell">
+              {r.editions.map((e) => (
+                <li key={e.href} id={e.id ?? undefined} className="scroll-mt-24">
+                  <Link href={e.href} prefetch={false} className="sx-link inline-flex min-h-6 items-center">
+                    <span>
+                      <span className="sr-only">{r.name}, </span>
+                      {e.label}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {r.won ? <p className="m-0 text-cell text-ink-2">{r.won}</p> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function TournamentsIndexPage() {
   if (!HAS_FESTIVAL) notFound();
   const view = buildTournamentsIndex();
-  const jumps = [
-    { id: 'current', label: 'Under way' },
-    { id: 'coming', label: 'Coming up' },
-    ...(view.lastSeason ? [{ id: 'last-season', label: 'Last season' }] : []),
-    ...(view.lastSeason && view.lastSeason.clubs.length > 0 ? [{ id: 'by-club', label: 'By club' }] : []),
-    ...(view.more.length > 0 ? [{ id: 'more-results', label: 'More results' }] : []),
-  ];
   return (
     <div className="pb-section-lg">
-      <PageHeader title={INDEX_TITLE} meta={<span>Club field hockey events</span>} />
+      <OpenAtHash />
+      <PageHeader title={INDEX_TITLE} meta={<span>Club field hockey</span>}>
+        <TournamentTabs current="tournaments" />
+      </PageHeader>
 
       <nav aria-label="On this page" className="sx-print-hide">
         <ul className="sx-linkrow">
-          {jumps.map((j) => (
-            <li key={j.id}>
-              <a href={`#${j.id}`} className="sx-action">
-                {j.label}
+          {[{ id: 'coming', heading: 'Coming up' }, ...view.groups].map((g) => (
+            <li key={g.id}>
+              <a href={`#${g.id}`} className="sx-action">
+                {g.heading}
               </a>
             </li>
           ))}
-          {HAS_CLUB_CALENDAR ? (
-            <li>
-              <Link href={view.calendarPath} prefetch={false} className="sx-action">
-                Club calendar
-              </Link>
-            </li>
-          ) : null}
-          {/* The clubs of these tournaments, each with every event it played here (DESIGN §59). */}
-          {HAS_NATIONAL_CLUBS ? (
-            <li>
-              <Link href="/national-clubs" prefetch={false} className="sx-action">
-                National clubs
-              </Link>
-            </li>
-          ) : null}
         </ul>
       </nav>
 
-      <section aria-labelledby="current" className="sx-section">
-        <SectionHeader id="current" kicker="Under way or just played" meta={plural(view.current.length, 'event')} />
-        {view.current.length > 0 ? <EditionList editions={view.current} showName /> : <p className="sx-empty">None right now.</p>}
-      </section>
+      {view.current.length > 0 ? (
+        <section aria-labelledby="current" className="sx-section">
+          <SectionHeader id="current" kicker="On now or just played" />
+          <EditionList editions={view.current} showName />
+        </section>
+      ) : null}
 
       <section aria-labelledby="coming" className="sx-section">
-        <SectionHeader id="coming" kicker="Coming up" meta={plural(view.coming.length, 'event')} />
-        {view.coming.length > 0 ? <EditionList editions={view.coming} showName /> : <p className="sx-empty">None announced yet.</p>}
+        <SectionHeader id="coming" kicker="Coming up" action={HAS_CLUB_CALENDAR ? { href: '/club-calendar', label: 'Full calendar' } : undefined} />
+        {view.coming.length > 0 ? (
+          <ul className="m-0 list-none p-0">
+            {view.coming.map((e) => (
+              <li key={e.key} className="min-w-0 border-b border-hairline py-1.5">
+                <Link href={e.href} prefetch={false} className="sx-link inline-flex min-h-6 items-center text-body font-semibold">
+                  {e.name}
+                </Link>{' '}
+                <span className="block text-cell text-ink-2">{[e.when, e.place, e.note].filter(Boolean).join(' · ')}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="sx-empty">None announced yet.</p>
+        )}
+        <p className="sx-note">Dates as the organizers listed them on {view.datesRead}.</p>
       </section>
 
-      {view.lastSeason ? <ArchiveIndexSections view={view.lastSeason} /> : null}
-      {view.more.length > 0 ? <MoreResultsSection groups={view.more} /> : null}
+      {view.groups.map((g) => (
+        <section key={g.id} aria-labelledby={g.id} className="sx-section">
+          <SectionHeader id={g.id} kicker={g.heading} meta={plural(g.rows.length, 'tournament')} />
+          <SeriesList rows={g.rows} />
+        </section>
+      ))}
+
+      <section aria-labelledby="how-made" className="sx-section">
+        <SectionHeader id="how-made" kicker="About these results" />
+        <p className="m-0 max-w-prose text-body text-ink-2">
+          Results are as each organizer published them, and each event’s page names its sources. Spot a mistake, or know
+          where a missing event’s results are? <ExternalLink href={DATA_CORRECTIONS_URL}>Report it</ExternalLink>.
+        </p>
+        {view.missing.events.length > 0 ? (
+          <details id="not-found" data-open-at-hash="" className="sx-disclosure">
+            <summary>{plural(view.missing.events.length, 'event')} with no published results found</summary>
+            <p className="mt-0 max-w-prose text-cell text-ink-2">
+              No results of their last edition were published where we looked on {view.missing.checkedOn}.
+            </p>
+            <ul className="m-0 list-none p-0">
+              {view.missing.events.map((m) => (
+                <li key={m.series} className="min-w-0 border-b border-hairline py-2">
+                  <h3 className="m-0 text-body font-semibold text-ink">{m.name}</h3>
+                  <p className="m-0 max-w-prose text-cell text-ink-2">{m.note}</p>
+                  <p className="m-0 text-cell text-ink-2">
+                    Looked at:{' '}
+                    {m.looked.map((l, i) => (
+                      <span key={l.url}>
+                        {i > 0 ? ' · ' : null}
+                        <ExternalLink href={l.url}>
+                          <span>
+                            <span className="sr-only">{m.name}: </span>
+                            {l.what}
+                          </span>
+                        </ExternalLink>
+                      </span>
+                    ))}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
+      </section>
     </div>
   );
 }
@@ -156,6 +230,12 @@ export function SeriesPage({ series }: { series: string }) {
         <SectionHeader id="editions" kicker="Editions" meta={plural(view.editions.length, 'edition')} />
         <EditionList editions={view.editions} showName={false} />
       </section>
+      {view.sites.length > 0 ? (
+        <section aria-labelledby="sites" className="sx-section">
+          <SectionHeader id="sites" kicker="Past seasons by site" meta={plural(view.sites.length, 'site')} />
+          <SeriesList rows={view.sites} />
+        </section>
+      ) : null}
     </div>
   );
 }

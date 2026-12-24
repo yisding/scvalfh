@@ -5,6 +5,7 @@ import { teamClubSlugs } from '../../../../domain/tournaments/past-results-schem
 import type { RegionId } from '../../../../model/ids';
 import { getClub } from '../../../../store/clubs/clubs';
 import { teamHref } from './archive-links';
+import { divisionWords } from './division-words';
 import { finishWords, recordWords, teamRecord } from './team-results';
 
 export interface ClubLink {
@@ -38,25 +39,23 @@ export function teamTie(t: Pick<PastTeam, 'club' | 'joint'>): TeamTie | null {
   return slugs.length > 0 ? { clubs: slugs.map(clubLink), joint: t.club === null } : null;
 }
 
-/**
- * "Northern California clubs’ teams" only when every club is one; "California clubs’ teams" when each is in the state.
- */
-export function localTeamsHeading(clubs: ReadonlyArray<Pick<ClubLink, 'siteRegion'>>): string {
-  if (clubs.every((c) => c.siteRegion === 'norcal')) return 'Northern California clubs’ teams';
-  if (clubs.every((c) => c.siteRegion !== null)) return 'California clubs’ teams';
-  return 'Teams of clubs on this site';
-}
-
 export interface LocalTeamRow {
   key: string;
   name: string;
   href: string;
-  tie: TeamTie;
+  /** The clubs to name beside it: a joint squad's, or the one the team's own name does not say. */
+  tie: TeamTie | null;
   division: string;
   record: string | null;
   finish: string | null;
 }
 
+const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+
+/** Whether a team's name already says its club's: 'HTC CA U19' for 'HTC'. */
+const says = (team: string, club: string) => plain(team).includes(plain(club).trim());
+
+/** The California clubs' teams of an edition, by division: every club with a page here is in the state (tests check). */
 export function localTeams(e: PastEdition): LocalTeamRow[] {
   return e.divisions.flatMap((d) =>
     d.teams
@@ -70,10 +69,10 @@ export function localTeams(e: PastEdition): LocalTeamRow[] {
           key: `${d.slug}/${t.key}`,
           name: t.name,
           href: teamHref(e, d, t),
-          tie,
-          division: d.name,
+          tie: tie.joint || !says(t.name, tie.clubs[0]!.name) ? tie : null,
+          division: divisionWords(d.name),
           record: r.games > 0 ? recordWords(r) : null,
-          finish: finishWords(d, t.key),
+          finish: finishWords(e, d, t.key),
         };
       }),
   );

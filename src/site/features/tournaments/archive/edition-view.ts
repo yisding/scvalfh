@@ -2,20 +2,16 @@
  * An archived edition's page (DESIGN §44, §58): its dates, whether it was still being played when it was read, and its
  * divisions. Pure, as every builder of the archive: it takes the edition it reads, so tests feed files built in memory.
  */
-import { ordinal, plural } from '../../../../core/words';
-import type { PastEdition, PastGame } from '../../../../domain/tournaments/past-results-schema';
-import { datesWithYear } from '../../../words/date-spans';
+import { plural } from '../../../../core/words';
+import type { PastDivision, PastEdition, PastGame } from '../../../../domain/tournaments/past-results-schema';
 import type { NextLink } from './archive-links';
-import { divisionHref, nextLink, teamHref } from './archive-links';
+import { divisionHref, editionWhen, nextLink } from './archive-links';
 import type { LocalTeamRow } from './club-ties';
-import { localTeams, localTeamsHeading } from './club-ties';
-
-/** 'Jan 23–25, 2026'; 'Apr 18, 2026' for one day; 'Dec 20, 2025–Feb 14, 2026' for a winter league. */
-export function editionWhen(e: Pick<PastEdition, 'start' | 'end'>): string {
-  return datesWithYear(e.start, e.end ?? e.start);
-}
-
-export const isForfeit = (g: Pick<PastGame, 'label'>) => /forfeit$/i.test(g.label ?? '');
+import { localTeams } from './club-ties';
+import type { OutcomeView, TeamClubLookup } from './division-view';
+import { divisionOutcome } from './division-view';
+import { divisionWords } from './division-words';
+import { isForfeit } from './team-results';
 
 /** Whether a game is over: a score, a winner alone (a forfeit), or a forfeit by both, which has neither (§68.3). */
 const isDecided = (g: Pick<PastGame, 'score' | 'winner' | 'label'>) => g.score !== null || g.winner !== null || isForfeit(g);
@@ -38,46 +34,33 @@ export interface EditionDivisionRow {
   name: string;
   href: string;
   counts: string;
-  placements: Array<{ place: string; team: string; href: string }>;
+  /** Who won it and the final's line; null where the source names no champion and no game was a final. */
+  outcome: Pick<OutcomeView, 'champion' | 'final'> | null;
 }
 
 export interface EditionView {
   when: string;
   divisions: EditionDivisionRow[];
-  local: LocalTeamRow[];
-  localHeading: string;
+  /** The California clubs' teams, by division. */
+  california: LocalTeamRow[];
   next: NextLink | null;
 }
 
-export function buildEditionView(e: PastEdition): EditionView {
-  const local = localTeams(e);
+function counts(d: PastDivision): string {
+  const parts: string[] = [];
+  if (d.format) parts.push(d.format);
+  if (d.pools.length > 0) parts.push(plural(d.pools.length, 'pool'));
+  if (d.teams.length > 0) parts.push(plural(d.teams.length, 'team'));
+  if (d.games.length > 0) parts.push(plural(d.games.length, 'game'));
+  if (d.rosters && d.rosters.length > 0) parts.push(plural(d.rosters.length, 'roster'));
+  return parts.join(' · ');
+}
+
+export function buildEditionView(e: PastEdition, clubOf?: TeamClubLookup): EditionView {
   return {
     when: editionWhen(e),
-    divisions: e.divisions.map((d) => {
-      const teams = d.teams.length;
-      const games = d.games.length;
-      const parts: string[] = [];
-      if (d.format) parts.push(d.format);
-      if (teams > 0) parts.push(plural(teams, 'team'));
-      if (games > 0) parts.push(plural(games, 'game'));
-      const rosters = d.rosters?.length ?? 0;
-      if (rosters > 0) parts.push(plural(rosters, 'roster'));
-      return {
-        slug: d.slug,
-        name: d.name,
-        href: divisionHref(e, d),
-        format: d.format,
-        counts: parts.join(' · '),
-        placements: [...d.placements]
-          .sort((a, b) => a.place - b.place)
-          .map((p) => {
-            const t = d.teams.find((x) => x.key === p.team)!;
-            return { place: p.place === 1 ? 'Champion' : `${ordinal(p.place)} place`, team: t.name, href: teamHref(e, d, t) };
-          }),
-      };
-    }),
-    local,
-    localHeading: localTeamsHeading(local.flatMap((t) => t.tie.clubs)),
+    divisions: e.divisions.map((d) => ({ slug: d.slug, name: divisionWords(d.name), href: divisionHref(e, d), counts: counts(d), outcome: divisionOutcome(e, d, clubOf) })),
+    california: localTeams(e),
     next: nextLink(e),
   };
 }

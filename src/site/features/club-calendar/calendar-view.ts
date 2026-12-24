@@ -114,7 +114,7 @@ export interface ClubCalendarView {
   months: CalendarMonth[];
   /** Recurring events whose next dates were not posted that day. */
   undated: CalendarEventRow[];
-  /** Over before that day, latest first: their results pages. */
+  /** Over before that day, latest first, and with no results on this site: those are on its tournaments pages. */
   earlier: CalendarEventRow[];
   resources: CalendarResourceRow[];
   upcomingCount: number;
@@ -206,7 +206,7 @@ export function buildClubCalendarView(): ClubCalendarView {
       continue;
     }
     if (last < today) {
-      earlier.push(e);
+      if (pastEditionForCalendarEvent(e.id)?.relation !== 'this') earlier.push(e);
       continue;
     }
     if (e.start < today) {
@@ -255,11 +255,11 @@ export interface ClubEventLine {
 /**
  * A club's events in reading order: those under way or coming up on the day the list was read (calendar
  * order), then those whose dates are not posted, then those already over (latest first), each worded
- * in its own tense.
+ * in its own tense. `keep` leaves events out.
  */
-export function clubEventLines(slug: string): ClubEventLine[] {
+export function clubEventLines(slug: string, keep: (e: ClubEvent) => boolean = () => true): ClubEventLine[] {
   const today = getClubEventsFile().capturedAt;
-  const events = getClubEventsFor(slug);
+  const events = getClubEventsFor(slug).filter(keep);
   const over = (e: ClubEvent) => {
     const last = lastDay(e);
     return last !== null && last < today;
@@ -272,10 +272,12 @@ export function clubEventLines(slug: string): ClubEventLine[] {
   return [...ahead, ...undated, ...earlier].map((e) => {
     const hosts = e.hostClub === slug;
     const past = over(e);
+    const results = past ? pastEditionForCalendarEvent(e.id) : undefined;
     return {
       id: e.id,
       name: e.name,
-      href: `/club-calendar#${e.id}`,
+      // An event over with results here is on its own page, not on the calendar.
+      href: results?.relation === 'this' ? editionHref(results.edition) : `/club-calendar#${e.id}`,
       role: past ? (hosts ? 'Hosted' : 'Played') : hosts ? 'Hosts' : 'On its schedule',
       when: e.start === null ? 'Dates not announced yet' : calendarSpan(e.start, e.end),
     };

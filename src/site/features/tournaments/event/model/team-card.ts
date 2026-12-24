@@ -9,15 +9,14 @@ import { teamRef } from './event-model';
 import { fedBy } from './placement-path';
 import type { PlaceModel } from './pools';
 import { placeOf } from './pools';
-import { sidesOf } from './sides';
+import { sidePlays, sidesOf } from './sides';
 import type { TeamGameModel } from './team-games';
 import { teamGames } from './team-games';
 
 export interface TeamCardModel {
   team: TeamRef;
-  /** '2-1-0', once the team has played. */
+  /** '2-1-0' over every game with a score (gameRecord), once the team has one. */
   record: string | null;
-  pts: number;
   place: PlaceModel | null;
   last: TeamGameModel | null;
   /** The first game without a final score (live or to come). */
@@ -38,6 +37,20 @@ export interface TeamCardModel {
   qualify?: QualifyModel | null;
 }
 
+/**
+ * A team's record at the event: every final game, those after its pool among them, a level one a tie (DESIGN §71.5).
+ * TourneyMachine's own record, which the pool tables print, counts the pool's games alone.
+ */
+export function gameRecord(m: EventModel, teamId: string): string | null {
+  const r = { w: 0, l: 0, t: 0 };
+  for (const g of m.gamesOfTeam.get(teamId) ?? []) {
+    if (g.status !== 'final' || g.score === null || g.exhibition) continue;
+    const own = sidesOf(m, g).find((s) => sidePlays(s) && s.team!.id === teamId);
+    r[own?.result === 'won' ? 'w' : own?.result === 'lost' ? 'l' : 't'] += 1;
+  }
+  return r.w + r.l + r.t > 0 ? recordString(r) : null;
+}
+
 export function teamCard(m: EventModel, teamId: string): TeamCardModel {
   const team = m.teamById.get(teamId)!;
   const games = teamGames(m, teamId);
@@ -51,13 +64,10 @@ export function teamCard(m: EventModel, teamId: string): TeamCardModel {
     const outcome = own?.result === 'won' ? 'winner' : own?.result === 'lost' ? 'loser' : null;
     return fed.some((f) => f.game.sides[f.side].teamId === null && (outcome === null || f.game.sides[f.side].from!.outcome === outcome));
   });
-  const r = team.record;
-  const played = r.w + r.l + r.t > 0;
   const club = m.clubBySlug.get(m.clubOfTeam.get(teamId)!)!;
   return {
     team: teamRef(m, teamId),
-    record: played ? recordString(r) : null,
-    pts: r.pts,
+    record: gameRecord(m, teamId),
     place: placeOf(m, teamId),
     last: games.filter((g) => g.status === 'final').at(-1) ?? null,
     next: games.find((g) => g.status !== 'final') ?? null,

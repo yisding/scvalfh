@@ -15,12 +15,13 @@ import {
   archivedTies,
   liveTies,
   nationalClubPages,
-  squadSiteClubs,
+  siteClubOfClubs,
 } from '../../domain/club-rating/national-club-teams';
 import type { NationalClub } from '../../domain/tournaments/national-clubs-schema';
 import type { PastEdition } from '../../domain/tournaments/past-results-schema';
 import { festivalClubOfTeam, festivalClubs, getFestival } from './live-event-files';
 import { nationalArchive } from './national-club-archive';
+import { rootClub } from '../../domain/tournaments/national-club-registry';
 import { getNationalClubs } from './national-clubs';
 import { liveEditions } from './tournaments';
 
@@ -35,6 +36,7 @@ export function teamSeason(t: NationalTeam['team']): string {
 }
 
 let built: { teams: NationalTeam[]; pages: NationalClubPage[] } | null = null;
+let sites: ReadonlyMap<string, string> | null = null;
 
 /**
  * This build's teams and pages, from the live editions' files and the archive given: the gates pass the archive read
@@ -76,22 +78,27 @@ export function hasNationalClubPage(slug: string): boolean {
   return getNationalClubPage(slug) !== undefined;
 }
 
-/** The registry clubs with a page whose `siteClub` is this /clubs club (HTC's two), California first. */
-export function nationalPagesOfSiteClub(siteClub: string): NationalClub[] {
-  return getNationalClubPages()
-    .map((p) => p.club)
-    .filter((c) => c.siteClub === siteClub)
-    .sort((a, b) => Number(b.california ?? false) - Number(a.california ?? false));
+/** The registry club this /clubs club is, when it has a page: its tournament page, the other half of its own. */
+export function nationalPageOfSiteClub(siteClub: string): NationalClub | undefined {
+  const [slug] = [...siteClubsOfNational()].find(([national, site]) => site === siteClub && hasNationalClubPage(national)) ?? [];
+  return slug === undefined ? undefined : getNationalClubPage(slug)!.club;
 }
 
-/** This build's joint squads with a page that are a squad of this /clubs club. */
-export function nationalSquadsOfSiteClub(siteClub: string): NationalClub[] {
-  const { teams, pages } = build();
-  const file = getNationalClubs();
-  return pages.map((p) => p.club).filter((c) => c.joint && squadSiteClubs(file, teams, c.slug).includes(siteClub));
+/** The /clubs club a registry club is (siteClubOfClubs), by registry slug. */
+export function siteClubsOfNational(): ReadonlyMap<string, string> {
+  if (!HAS_NATIONAL_CLUBS) return new Map();
+  sites ??= siteClubOfClubs(getNationalClubs(), build().teams);
+  return sites;
 }
 
-/** The /clubs clubs of a registry joint squad in this build (squadSiteClubs). */
-export function siteClubsOfSquad(squad: string): string[] {
-  return HAS_NATIONAL_CLUBS ? squadSiteClubs(getNationalClubs(), build().teams, squad) : [];
+let archived: ReadonlyMap<string, string> | null = null;
+
+/** The registry club an archived team is tied to, a program's team its parent's; null for a team tied to none. */
+export function nationalClubOfArchivedTeam(edition: string, division: string, team: string): string | null {
+  archived ??= new Map(
+    build().teams.flatMap((t) =>
+      t.team.kind === 'archive' ? [[`${t.team.edition.id}/${t.team.division.slug}/${t.team.teamKey}`, rootClub(getNationalClubs(), t.club)] as const] : [],
+    ),
+  );
+  return archived.get(`${edition}/${division}/${team}`) ?? null;
 }

@@ -1191,6 +1191,11 @@
     body { padding-bottom: 0; }
   }
 
+  /* ── One team's games at an archived tournament (what it was, W/L/T, score, opponent) ── */
+  .sx-run { list-style: none; margin: 0; padding: 0; }
+  .sx-run > li { display: grid; grid-template-columns: 6.25rem 1rem 2.75rem minmax(0, 1fr); column-gap: 0.5rem; align-items: baseline; padding-block: 0.25rem; border-top: 1px solid var(--sx-border); font-size: 0.9375rem; line-height: 1.25rem; color: var(--sx-text); }
+  .sx-run > li > :first-child { font-size: 0.875rem; color: var(--sx-text-2); }
+
   /* ── Disclosure (optional data: "Show all", the Calendar) ─────────────────── */
   .sx-disclosure { position: relative; border: 0; background: none; border-radius: 0; }
   .sx-disclosure > summary:not(.sx-btn) { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.9375rem; font-weight: 500; color: var(--sx-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--sx-border-strong); cursor: pointer; list-style: none; }

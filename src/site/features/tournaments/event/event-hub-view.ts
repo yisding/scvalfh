@@ -4,16 +4,17 @@ import { FESTIVAL_EVENTS } from '../../../../domain/tournaments/live-events';
 import { festivalResultsStamp } from '../../../../domain/tournaments/results-stamp';
 import { clockET, dayKeyET, dayLabelET, stampWords } from './event-time';
 import { cardOf } from './qualify-view';
-import { siteClubInfo, squadSiteClubs } from './site-clubs';
-import type { SiteClubLookup, SquadLookup } from './site-clubs';
-import { dateSpan } from '../../../../core/dates';
+import { siteClubInfo } from './site-clubs';
+import type { SiteClubLookup } from './site-clubs';
+import { editionTitle, editionYears } from '../../../../domain/tournaments/editions';
+import { datesWithYear } from '../../../words/date-spans';
 import { eventPlace } from '../../../words/event-place';
 import { byDayAndSlot, finalsOf, gameRow, latestAndNext } from './model/game-rows';
 import type { DayModel, GameRowModel, SlotModel } from './model/game-rows';
 import { clubHref, divisionHref } from './model/event-model';
 import type { EventModel } from './model/event-model';
 import type { TeamCardModel } from './model/team-card';
-import type { TeamTie } from '../archive/club-ties';
+import { firstPlaceFinals, type CrossoverResultModel } from './model/crossover-results';
 
 /**
  * An event's own page (DESIGN §35 §6): where the event stands, the reader's followed teams, the California teams,
@@ -27,28 +28,22 @@ export interface DivisionRowModel {
   /** 'U19'. */
   short: string;
   format: string;
-  /** '6 pools · 32 teams · 24 of 80 games final'. */
+  /** '32 teams · 6 pools · 24 of 80 games final'; '… · 80 games' once they all are. */
   facts: string;
   hasBracket: boolean;
-}
-
-export interface ClubLinkModel {
-  slug: string;
-  href: string;
-  name: string;
-  teams: number;
+  /** Its finals for 1st place, once played (model/crossover-results.ts firstPlaceFinals). */
+  finals: CrossoverResultModel[];
+  /** '1st-place finals' between two pools' winners; 'Final, 1st v 2nd' within one pool. */
+  finalsLabel: string;
 }
 
 export interface CaliforniaClubModel {
   slug: string;
   name: string;
-  href: string;
+  /** Its page (clubHref), or null. */
+  href: string | null;
   /** 'San Francisco'. */
   region: string | null;
-  /** This site's club page, when the club has one. */
-  site: { name: string; href: string } | null;
-  /** A joint squad of clubs on this site (DESIGN §59.4): its clubs, each linked; absent for any other club. */
-  squad?: TeamTie;
   teams: TeamCardModel[];
 }
 
@@ -59,14 +54,17 @@ export interface CaliforniaGroupModel {
 }
 
 export interface HubViewModel {
+  /** 'National Hockey Festival 2026', 'NIT Qualifier, Brighton, 2026–27'. */
   name: string;
   /** 'Naples, Fla.'. */
   place: string;
   venue: string;
-  /** 'Nov 26–28'. */
+  /** 'Nov 26–28, 2026'. */
   dates: string;
   /** 'Day 2 of 3 · 143 of 295 games final' / 'Final results' / 'Starts Thu Nov 26, 8:00 AM ET'. */
   status: string;
+  /** Every game is final. */
+  complete: boolean;
   resultsUrl: string;
   infoUrl: string;
   /** Every team, for the hidden "Your teams" cards. */
@@ -75,7 +73,6 @@ export interface HubViewModel {
   latest: SlotModel<GameRowModel> | null;
   next: SlotModel<GameRowModel> | null;
   divisions: DivisionRowModel[];
-  clubs: ClubLinkModel[];
   teams: number;
   games: number;
   finals: number;
@@ -83,6 +80,12 @@ export interface HubViewModel {
 
 function daysBetween(a: string, b: string): number {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
+}
+
+/** The event as its pages title it, its edition's name and years (DESIGN §71.2). */
+export function eventHeading(m: Pick<EventModel, 'base' | 'event'>): string {
+  const [series, edition] = m.base.split('/').slice(-2) as [string, string];
+  return editionTitle(m.event.title, editionYears(series, edition));
 }
 
 /** The status line, from the data. */
@@ -105,13 +108,17 @@ export function divisionRows(m: EventModel): DivisionRowModel[] {
     const games = m.file.games.filter((g) => g.divisionKey === d.key);
     const teams = m.file.teams.filter((t) => t.divisionKey === d.key).length;
     const finals = finalsOf(games);
+    const firsts = firstPlaceFinals(m, d.key).filter((g) => g.status === 'final');
+    const onePool = firsts.every((g) => !g.betweenPools);
     return {
       slug: d.slug,
       href: divisionHref(d.slug, m.base),
       short: d.short,
       format: d.format,
-      facts: [plural(teams, 'team'), plural(d.pools.length, 'pool'), `${finals} of ${plural(games.length, 'game')} final`].join(' · '),
+      facts: [plural(teams, 'team'), plural(d.pools.length, 'pool'), finals === games.length ? plural(games.length, 'game') : `${finals} of ${plural(games.length, 'game')} final`].join(' · '),
       hasBracket: games.some((g) => g.kind === 'placement'),
+      finals: firsts,
+      finalsLabel: onePool ? 'Final, 1st v 2nd' : firsts.length === 1 ? '1st-place final' : '1st-place finals',
     };
   });
 }
@@ -120,7 +127,7 @@ export function divisionRows(m: EventModel): DivisionRowModel[] {
  * The California clubs' teams, Northern then Southern: by this site's club region where it has the club, else the
  * curated flag.
  */
-export function californiaGroups(m: EventModel, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): CaliforniaGroupModel[] {
+export function californiaGroups(m: EventModel, site: SiteClubLookup = siteClubInfo): CaliforniaGroupModel[] {
   const groups: CaliforniaGroupModel[] = [
     { id: 'norcal', heading: 'Northern California', clubs: [] },
     { id: 'socal', heading: 'Southern California', clubs: [] },
@@ -128,26 +135,24 @@ export function californiaGroups(m: EventModel, site: SiteClubLookup = siteClubI
   for (const club of m.clubs.filter((c) => c.california)) {
     const info = club.siteClub ? site(club.siteClub) : null;
     const half = info?.siteRegion ?? (club.norCal ? 'norcal' : 'socal');
-    groups.find((g) => g.id === half)!.clubs.push(californiaClub(m, club, info, info ? null : squads(club.slug)));
+    groups.find((g) => g.id === half)!.clubs.push(californiaClub(m, club, info));
   }
   return groups.filter((g) => g.clubs.length > 0);
 }
 
-function californiaClub(m: EventModel, club: FestivalClub, info: ReturnType<SiteClubLookup>, squad: TeamTie | null): CaliforniaClubModel {
+function californiaClub(m: EventModel, club: FestivalClub, info: ReturnType<SiteClubLookup>): CaliforniaClubModel {
   return {
     slug: club.slug,
     name: club.name,
-    href: clubHref(club.slug, m.base),
+    href: clubHref(club, m.base),
     region: info?.regionLabel ?? club.region,
-    site: info ? { name: info.name, href: info.href } : null,
-    ...(squad ? { squad } : {}),
     teams: club.teamIds.map((id) => cardOf(m, id)),
   };
 }
 
 export function buildHubView(m: EventModel, site: SiteClubLookup = siteClubInfo): HubViewModel {
   const { tournament, games, teams } = m.file;
-  const { text } = statusLine(m);
+  const { text, complete } = statusLine(m);
   const { latest, next } = latestAndNext(m.file);
   const slotOf = (startUtc: string | null): SlotModel<GameRowModel> | null => {
     if (!startUtc) return null;
@@ -158,11 +163,12 @@ export function buildHubView(m: EventModel, site: SiteClubLookup = siteClubInfo)
     return days[0]?.slots[0] ?? null;
   };
   return {
-    name: tournament.name,
+    name: eventHeading(m),
     place: eventPlace(tournament),
     venue: (tournament.venues ?? [tournament.venue]).map((v) => v.name).join(' and '),
-    dates: dateSpan(tournament.startDate, tournament.endDate),
+    dates: datesWithYear(tournament.startDate, tournament.endDate),
     status: text,
+    complete,
     resultsUrl: tournament.resultsUrl,
     infoUrl: tournament.infoUrl,
     cards: teams.map((t) => cardOf(m, t.id)),
@@ -170,7 +176,6 @@ export function buildHubView(m: EventModel, site: SiteClubLookup = siteClubInfo)
     latest: slotOf(latest),
     next: slotOf(next),
     divisions: divisionRows(m),
-    clubs: m.clubs.map((c) => ({ slug: c.slug, href: clubHref(c.slug, m.base), name: c.name, teams: c.teamIds.length })),
     teams: teams.length,
     games: games.length,
     finals: finalsOf(games),

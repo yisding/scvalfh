@@ -7,11 +7,12 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
 import { placementNouns } from '../../../../../domain/tournaments/live-events';
-import { festivalInfo, getFestival } from '../../../../../store/tournaments/live-event-files';
+import { festivalInfo } from '../../../../../store/tournaments/live-event-files';
 import { festivalEventOf } from '../../../../../domain/tournaments/event-keys';
 import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import EventChrome from '../EventChrome';
+import { eventHeading } from '../event-hub-view';
 import EventGameList from '../EventGameList';
 import { eventModel } from '../model/build-model';
 
@@ -36,7 +37,7 @@ export function scheduleMetadata(event: FestivalKey): Metadata {
   const placement = m.file.games.some((g) => g.kind === 'placement');
   const finals = !placement ? '' : event === 'festival' ? ' and Saturday finals' : ` and ${placementNouns(info).many}`;
   const field = `with ${where}${placement ? ', score' : ' and score'}${finals}`;
-  const description = `Every game of the ${getFestival(event).tournament.name} by day and time slot, in Eastern and Pacific time, ${field}: ${view.facts}. Show only the teams you follow. Unofficial.`;
+  const description = `Every game of the ${eventHeading(eventModel(event))} by day and time slot, in Eastern and Pacific time, ${field}: ${view.facts}. Show only the teams you follow. Unofficial.`;
   return {
     title: PAGE_TITLE,
     description,

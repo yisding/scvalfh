@@ -27,6 +27,7 @@ import type {
   PastMissingFile,
   PastTeam,
 } from '../../domain/tournaments/past-results-schema';
+import type { ArchiveEditionKey } from '../../domain/tournaments/redirects';
 import { PastMissingFileSchema, loadPastEdition, teamClubSlugs } from '../../domain/tournaments/past-results-schema';
 import { cannotRead, jsonNamesIn, readBuildJson, readOnFirstCall } from '../build-file';
 import { getClubEvents } from '../clubs/club-events';
@@ -58,14 +59,14 @@ export function readPastEditions(root: string, joins: PastJoins = SITE_JOINS): P
 }
 
 /**
- * Each edition file's id and series under `root`, read without the schema: what next.config.ts' redirects need at
- * config time (src/domain/tournaments/redirects.ts clubResultsRedirects, DESIGN §58.5). The build reads and checks the
- * files whole (readPastEditions), so a bad file still fails it. [] when the folder is not there.
+ * What scripts/bundler/print-redirects.ts asks of a folder's files under `root`, read at config time without the schema:
+ * each edition's id and series, and its division when it has one alone.
  */
-export function readPastEditionKeys(root: string): Array<{ id: string; series: string }> {
-  return (jsonNamesIn(root, PAST_RESULTS_DIR) ?? []).map((f) => {
-    const { id, series } = readBuildJson(READER, root, `${PAST_RESULTS_DIR}/${f}`) as { id: string; series: string };
-    return { id, series };
+export function readArchiveEditionKeys(root: string, folder: string): ArchiveEditionKey[] {
+  return (jsonNamesIn(root, folder) ?? []).map((f) => {
+    const e = readBuildJson(READER, root, `${folder}/${f}`) as Pick<PastEdition, 'id' | 'series' | 'start' | 'end' | 'capturedOn' | 'divisions'>;
+    const [only, ...others] = e.divisions;
+    return { id: e.id, series: e.series, onlyDivision: only && others.length === 0 ? only.slug : null, ended: e.capturedOn > (e.end ?? e.start) };
   });
 }
 

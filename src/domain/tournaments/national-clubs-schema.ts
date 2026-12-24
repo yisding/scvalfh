@@ -94,7 +94,10 @@ export const NationalClubSchema = z.object({
   region: text.optional(),
   california: z.boolean().optional(),
   norCal: z.boolean().optional(),
-  /** The club's slug in data/field-hockey/clubs.json, when this site has a page for it (/clubs/<slug>). */
+  /**
+   * The club's slug in data/field-hockey/clubs.json, when this site has a page for it (/clubs/<slug>). A club with no
+   * prefix is tied to its archived teams through it (their hand-checked `club`), and needs no evidence of its own.
+   */
   siteClub: slugId.optional(),
   /**
    * The club's own website (each club page links it), only with evidence. https where the site serves it; http only for
@@ -183,8 +186,8 @@ function checkNationalClubs(f: z.infer<typeof NationalClubsObject>, ctx: Ctx): v
       if (other !== undefined) issue(ctx, ['clubs', i, 'match', j], `${m} is also ${other}'s prefix`);
       prefixOwner.set(m, c.slug);
     });
-    if (c.match.length === 0 && !c.joint && !teamTied.has(c.slug) && !eventPrefixed.has(c.slug) && !memberSlugs.has(c.slug)) {
-      issue(ctx, ['clubs', i, 'match'], `${c.slug} has no prefix, and no event prefix or teams entry ties a team to it`);
+    if (c.match.length === 0 && !c.joint && !teamTied.has(c.slug) && !eventPrefixed.has(c.slug) && !memberSlugs.has(c.slug) && c.siteClub === undefined) {
+      issue(ctx, ['clubs', i, 'match'], `${c.slug} has no prefix, and no event prefix, teams entry or siteClub ties a team to it`);
     }
     c.usafh?.forEach((n, j) => {
       const other = usafhOwner.get(n);
@@ -206,7 +209,7 @@ function checkNationalClubs(f: z.infer<typeof NationalClubsObject>, ctx: Ctx): v
       else if (parent.joint) issue(ctx, ['clubs', i, 'programOf'], `${c.programOf} is a joint squad`);
     }
     if (c.norCal && !c.california) issue(ctx, ['clubs', i, 'norCal'], 'a Northern California club is a California club');
-    if ((c.region !== undefined || c.california || c.siteClub !== undefined || c.website || c.description) && (c.evidence ?? []).length === 0) {
+    if ((c.region !== undefined || c.california || (c.siteClub !== undefined && c.match.length > 0) || c.website || c.description) && (c.evidence ?? []).length === 0) {
       issue(ctx, ['clubs', i, 'evidence'], 'a region, California flag, siteClub, website or description cites its evidence');
     }
     if (c.description && descriptionWords(c.description) > 25) {

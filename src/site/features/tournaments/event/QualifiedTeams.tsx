@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { plural } from '../../../../core/words';
 import type { CrossoverResultModel } from './model/crossover-results';
 import type { TeamRef } from './model/event-model';
 import type { SideModel } from './model/sides';
@@ -10,9 +11,18 @@ import type { QualifiedDivisionModel } from './qualify-view';
  * the pool winners as the games they played each other, the winner first and in bold ("**Pinnacle Sky** 5–3 Texas
  * Pride Red"), then the winners of the 2nd v 3rd crossovers. A site with no 1st v 1st game lists its teams alone.
  *
- * `scores` prints each 2nd v 3rd winner as its game too; the season's page, a list of every site, has the names alone.
+ * `scores` prints each 2nd v 3rd winner as its game too; the season's page, a list of every site, has the names alone,
+ * and folds them (`fold`) for a site before the latest one. The games between pool winners are never folded.
  */
-export function QualifiedTeams({ division, scores }: { division: Pick<QualifiedDivisionModel, 'teams' | 'winners' | 'others'>; scores: boolean }) {
+export function QualifiedTeams({
+  division,
+  scores,
+  fold = false,
+}: {
+  division: Pick<QualifiedDivisionModel, 'teams' | 'winners' | 'others'>;
+  scores: boolean;
+  fold?: boolean;
+}) {
   const { teams, winners, others } = division;
   if (winners.length === 0) return <TeamNames teams={teams.map((t) => t.team)} />;
   return (
@@ -21,11 +31,16 @@ export function QualifiedTeams({ division, scores }: { division: Pick<QualifiedD
       <ul className="m-0 list-none p-0">
         {winners.map((g) => (
           <li key={g.key} className={ROW}>
-            <Result game={g} />
+            <ResultLine game={g} />
           </li>
         ))}
       </ul>
-      {others.length > 0 ? (
+      {others.length > 0 && fold ? (
+        <details className="sx-disclosure">
+          <summary>Won a 2nd v 3rd crossover · {plural(others.length, 'team')}</summary>
+          <TeamNames teams={others.map((t) => t.team)} />
+        </details>
+      ) : others.length > 0 ? (
         <>
           <p className="mt-3 mb-0 text-cell font-semibold text-ink">Won a 2nd v 3rd crossover</p>
           {scores ? (
@@ -33,7 +48,7 @@ export function QualifiedTeams({ division, scores }: { division: Pick<QualifiedD
               {others.map((t) => (
                 <li key={t.team.id} className={ROW}>
                   {t.game ? (
-                    <Result game={t.game} />
+                    <ResultLine game={t.game} />
                   ) : (
                     <>
                       <Name team={t.team} /> <span className="block text-cell text-ink-2">{t.how}</span>
@@ -51,9 +66,10 @@ export function QualifiedTeams({ division, scores }: { division: Pick<QualifiedD
   );
 }
 
-const ROW = 'min-w-0 border-t border-hairline py-1.5 text-body';
+export const ROW = 'min-w-0 border-t border-hairline py-1.5 text-body';
 
-function Result({ game }: { game: CrossoverResultModel }) {
+/** A game as its result, the winner first and in bold: '**Pinnacle Sky** 5–3 Texas Pride Red'. */
+export function ResultLine({ game }: { game: CrossoverResultModel }) {
   const [a, b] = game.sides;
   return (
     <>

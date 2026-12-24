@@ -1,18 +1,12 @@
-import {
-  festivalInfo,
-  festivalTeamSlugs,
-  getFestival,
-  hasFestival,
-} from '../../../../../store/tournaments/live-event-files';
+import { festivalTeamSlugs, hasFestival } from '../../../../../store/tournaments/live-event-files';
 import { type FestivalKey } from '../../../../../domain/tournaments/event-keys';
-import { festivalSlots } from '../../../../../domain/tournaments/event-slots';
-import { shortRefreshWindows } from '../../../../../domain/tournaments/event-crons';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import type { TournamentEdition } from '../../../../../domain/tournaments/editions';
 import TournamentCrumbs from '../../crumbs/TournamentCrumbs';
 import { editionCrumbs } from '../../crumbs/edition-crumbs';
 import EventFollowSync from '../EventFollowSync';
 import EventLiveWindow from '../EventLiveWindow';
+import { liveWindowsOf } from '../live-windows-of';
 import { buildEventFollowCss } from '../event-follow-css';
 
 /**
@@ -47,18 +41,6 @@ const CSS: Record<OwnEvent, string> = {
   shootingstar: HAS_FESTIVAL ? `${buildEventFollowCss(SLUGS.shootingstar, { event: 'shootingstar' })}${FOOTER_CSS}` : '',
   winterescape: HAS_FESTIVAL ? `${buildEventFollowCss(SLUGS.winterescape, { event: 'winterescape' })}${FOOTER_CSS}` : '',
 };
-
-/**
- * A tournament's short-refresh windows as EventLiveWindow takes them ('start-end,start-end', ms), or null when no
- * game in the file is in progress: then no page has a live word to show, and none carries the clock.
- */
-export function liveWindowsOf(key: FestivalKey): string | null {
-  const file = getFestival(key);
-  if (!file.games.some((g) => g.status === 'live')) return null;
-  return shortRefreshWindows(festivalSlots(file, festivalInfo(key).scheduleGameMinutes))
-    .map((w) => `${w.start}-${w.end}`)
-    .join(',');
-}
 
 export function EventLayout({ event, children }: { event: OwnEvent; children: React.ReactNode }) {
   if (!HAS_FESTIVAL) return children;

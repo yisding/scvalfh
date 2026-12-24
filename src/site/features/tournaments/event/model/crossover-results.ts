@@ -16,6 +16,8 @@ export interface CrossoverResultModel {
   /** The winner first, once there is one; else the feed's order. */
   sides: [SideModel, SideModel];
   status: FestivalGame['status'];
+  /** Whether its places are two pools', not one's. */
+  betweenPools: boolean;
   /** '5–3', the first side's goals first; null until the game is final. */
   score: string | null;
   /** 'Sun 2:00 PM ET', for a game still to be played. */
@@ -34,6 +36,7 @@ function crossoverResult(m: EventModel, g: FestivalGame): CrossoverResultModel {
     key: g.key,
     sides: flip ? [b, a] : [a, b],
     status: g.status,
+    betweenPools: new Set(g.sides.map((s) => s.source?.poolId)).size > 1,
     score: final ? (flip ? `${g.score![1]}${EN_DASH}${g.score![0]}` : `${g.score![0]}${EN_DASH}${g.score![1]}`) : null,
     when: final ? null : whenET(g.startUtc),
     note: isShootoutTie(m, g) ? SHOOTOUT_UNPOSTED : null,
@@ -44,6 +47,18 @@ function crossoverResult(m: EventModel, g: FestivalGame): CrossoverResultModel {
 export function poolWinnerGames(m: EventModel, divisionKey: number): CrossoverResultModel[] {
   return (m.placementOfDivision.get(divisionKey) ?? [])
     .filter((g) => g.sides.every((s) => s.source?.place === 1))
+    .sort((a, b) => a.startUtc.localeCompare(b.startUtc) || a.key - b.key)
+    .map((g) => crossoverResult(m, g));
+}
+
+/**
+ * A division's finals for 1st place, where an event plays finals: between the winners of two pools, or the 1st and 2nd
+ * of one. [] elsewhere: a showcase's placement games and a qualifier's crossovers decide no such thing.
+ */
+export function firstPlaceFinals(m: EventModel, divisionKey: number): CrossoverResultModel[] {
+  if (m.event.placementWord !== 'finals') return [];
+  return (m.placementOfDivision.get(divisionKey) ?? [])
+    .filter((g) => g.sides.some((s) => s.source?.place === 1) && g.sides.every((s) => s.source !== null && s.source.place <= 2))
     .sort((a, b) => a.startUtc.localeCompare(b.startUtc) || a.key - b.key)
     .map((g) => crossoverResult(m, g));
 }

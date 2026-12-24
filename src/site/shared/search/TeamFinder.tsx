@@ -67,6 +67,8 @@ export interface TeamFinderProps {
   onPin?: (slug: string, leagueId: string) => void;
   /** Cap the finder at 22rem: for a `ScopeBar` `end` slot. */
   compact?: boolean;
+  /** Where a query no team matches can search the club teams (`?q=`): a build with a clubs' list. */
+  clubSearch?: string;
   /** The field's visible prompt. Default 'Search teams'. */
   placeholder?: string;
   className?: string;
@@ -298,6 +300,7 @@ export function TeamFinder({
   label = DEFAULT_FINDER_LABEL,
   onPin,
   compact = false,
+  clubSearch,
   placeholder = PLACEHOLDER,
   className,
 }: TeamFinderProps) {
@@ -427,6 +430,13 @@ export function TeamFinder({
           ))}
           {nothing && view.notCovered.length === 0 ? (
             <p className="mt-3 mb-0 text-meta text-ink-2">{view.message}</p>
+          ) : null}
+          {nothing && clubSearch ? (
+            <p className="mt-1 mb-0">
+              <Link href={`${clubSearch}?q=${encodeURIComponent(query.trim())}`} prefetch={false} className="sx-action min-h-11 whitespace-normal">
+                Search club teams for “{query.trim()}”
+              </Link>
+            </p>
           ) : null}
           {mode === 'pin' && view.shown.length > 0 ? (
             <Fragment>

@@ -78,6 +78,8 @@ export interface BracketColumnModel {
   title: string;
   /** The pools the column's finals draw on, in the division's order. */
   pools: string[];
+  /** At a qualifier, whether its games decide who goes on. */
+  decides?: boolean;
   games: PlacementGameModel[];
 }
 
@@ -131,4 +133,22 @@ export function bracketColumns(m: EventModel, divisionKey: number): BracketColum
         games: list.map((g) => placementGame(m, g)),
       };
     });
+}
+
+/**
+ * A qualifier's crossovers in columns by what they decide (DESIGN §71.4): the games between pool winners, both sides of
+ * which have already qualified; the 2nd v 3rd games, whose winners do; and the rest. Within one, in the drawing's order.
+ */
+export function crossoverColumns(m: EventModel, divisionKey: number): BracketColumnModel[] {
+  const games = bracketColumns(m, divisionKey).flatMap((c) => c.games.map((game) => ({ game, pools: c.pools })));
+  const source = new Map((m.placementOfDivision.get(divisionKey) ?? []).map((g) => [g.key, g.sides.map((s) => s.source?.place ?? 0).sort((a, b) => a - b)]));
+  const title = ([a, b]: readonly number[]): string =>
+    a === 1 && b === 1 ? '1st v 1st · both already qualified' : a === 2 && b === 3 ? '2nd v 3rd · winner qualifies' : a && b ? `${ordinal(a)} v ${ordinal(b)}` : 'Other crossovers';
+  const columns = new Map<string, typeof games>();
+  for (const g of games) push(columns, title(source.get(g.game.key)!), g);
+  const decides = (t: string) => t.startsWith('2nd v 3rd');
+  const rank = (t: string) => (t.startsWith('1st v 1st') ? 0 : decides(t) ? 1 : 2);
+  return [...columns]
+    .sort((a, b) => rank(a[0]) - rank(b[0]))
+    .map(([name, list], i) => ({ key: i, title: name, decides: decides(name), pools: [...new Set(list.flatMap((g) => g.pools))], games: list.map((g) => g.game) }));
 }

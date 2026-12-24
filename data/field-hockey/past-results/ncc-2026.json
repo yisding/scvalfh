@@ -1,7 +1,7 @@
 {
   "calendarId": null,
   "capturedOn": "2026-12-13",
-  "clubNote": "SF Hawks qualified from Region 11 for the U-16 division and HTC CA for the U-19 (USA Field Hockey’s Region 11 results). Rush Devils is the joint squad of RUSH and VCRD (data/field-hockey/clubs.json’s notes, from the SoCal Field Hockey Federation’s NCC 2026 pages), so its teams are listed with both clubs.",
+  "clubNote": "SF Hawks qualified from Region 11 for the U-16 division and HTC CA for the U-19 (USA Field Hockey’s Region 11 results). Rush Devils is the joint squad of RUSH and VCRD (the SoCal Field Hockey Federation’s NCC 2026 pages), so its teams are listed with both clubs.",
   "divisions": [
     {
       "format": null,

@@ -9,7 +9,8 @@
  */
 
 import type { TournamentEdition, TournamentSeries } from './editions';
-import { TOURNAMENT_SERIES, archiveAddress, editionByParams } from './editions';
+import { TOURNAMENT_SERIES, archiveAddress, editionByParams, editionYears } from './editions';
+import { nitqSiteName } from './nitq-season';
 import type { PastDivision, PastEdition } from './past-results-schema';
 
 /** Which folder an archive edition is from: past-results ('past') or ranking-results ('ranking'). */
@@ -19,7 +20,7 @@ export interface ArchiveEdition extends TournamentEdition {
   state: 'archive';
   kind: 'event';
   set: ArchiveSet;
-  /** As a series page and the index list it: '2026', '2026 (U-14)'. */
+  /** As a series page and the index list it: '2026', '2026 (U14)', '2025–26'. */
   label: string;
   file: PastEdition;
 }
@@ -28,13 +29,13 @@ export interface ArchiveEdition extends TournamentEdition {
 export const CLUB_RESULTS_LEGACY = '/club-results';
 
 /**
- * '2026', or the year with the age groups the file's name gives in parentheses: '2026 (U-14)', '2026 (U-14 and
- * U-19)'. A region's championship was one tournament per age group in some years and one in others.
+ * '2026', or the year with the age groups the file's name gives in parentheses: '2026 (U14)', '2026 (U14 and
+ * U19)'. A region's championship was one tournament per age group in some years and one in others.
  */
-export function archiveEditionLabel(file: Pick<PastEdition, 'id' | 'name' | 'start'>): string {
+export function archiveEditionLabel(file: Pick<PastEdition, 'id' | 'series' | 'name' | 'start'>): string {
   const year = /(\d{4})$/.exec(file.id)?.[1] ?? file.start.slice(0, 4);
-  const ages = /\(([^)]+)\)\s*$/.exec(file.name)?.[1];
-  return ages ? `${year} (${ages})` : year;
+  const ages = /\(([^)]+)\)\s*$/.exec(file.name)?.[1]?.replaceAll('U-', 'U');
+  return ages ? `${year} (${ages})` : editionYears(archiveAddress(file).series, year);
 }
 
 /**
@@ -80,8 +81,8 @@ const SERIES_NAMES: Readonly<Record<string, string>> = {
   // Each playing day is a tournament of its own, named for its date.
   'premier-sticks-winter-series': 'Premier Sticks Indoor Winter Series',
   'nit-richmond': 'National Indoor Tournament, Richmond',
-  'nit-u14': 'U-14 National Indoor Tournament',
-  'nit-u16': 'U-16 National Indoor Tournament',
+  'nit-u14': 'National Indoor Tournament, U14',
+  'nit-u16': 'National Indoor Tournament, U16',
   nif: 'National Indoor Festival, Virginia Beach',
 };
 
@@ -99,7 +100,7 @@ export function seriesNameOf(name: string): string {
 
 /**
  * The series an archive-only edition list makes, in name order: each series the registry does not list, its name the
- * hand table's, else an NITQ site's in the registry's style ('Indoor Qualifier: Lock Haven'), else its newest
+ * hand table's, else an NITQ site's in the registry's style ('NIT Qualifier, Lock Haven'), else its newest
  * edition's name without its year; its organizer its newest edition's. An NITQ site's series is under the season's.
  */
 export function archiveSeriesOf(editions: readonly ArchiveEdition[]): TournamentSeries[] {
@@ -112,7 +113,7 @@ export function archiveSeriesOf(editions: readonly ArchiveEdition[]): Tournament
     .map(([slug, list]): TournamentSeries => {
       const newest = [...list].sort((a, b) => b.file.start.localeCompare(a.file.start))[0];
       const nitqCity = slug.startsWith('nitq-') ? /Qualifier, ([^,]+),/.exec(newest.file.name)?.[1] : undefined;
-      const name = SERIES_NAMES[slug] ?? (nitqCity ? `Indoor Qualifier: ${nitqCity}` : seriesNameOf(newest.file.name));
+      const name = SERIES_NAMES[slug] ?? (nitqCity ? nitqSiteName(nitqCity) : seriesNameOf(newest.file.name));
       return { slug, name, organizer: newest.file.organizer, archiveSeries: newest.file.series, parent: slug.startsWith('nitq-') ? 'nitq' : null };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -124,6 +125,15 @@ export function isArchiveEdition(e: TournamentEdition): e is ArchiveEdition {
 }
 
 /**
+ * Whether an archived edition played for a title. The National Hockey Festival and the Indoor Tournament Qualifiers do
+ * not: each team has one game after its pool, against the team at its place in another pool, so no game there is a
+ * final and no bracket is drawn, whatever shape four of their games happen to make (DESIGN §71.2).
+ */
+export function playsForTitle(e: Pick<PastEdition, 'series'>): boolean {
+  return e.series !== 'national-hockey-festival' && !/^nitq(-|$)/.test(e.series);
+}
+
+/**
  * An archived edition's address: /tournaments/<series>/<edition>, where src/domain/tournaments/editions.ts puts its
  * file.
  */
@@ -131,7 +141,10 @@ export function archiveEditionPath(e: Pick<PastEdition, 'id' | 'series'>): strin
   return archiveAddress(e).path;
 }
 
-/** An archived division's address; a team's row on it is `#t-<team key>`. */
-export function archiveDivisionPath(e: Pick<PastEdition, 'id' | 'series'>, d: Pick<PastDivision, 'slug'>): string {
-  return `${archiveEditionPath(e)}/${d.slug}`;
+/**
+ * An archived division's address; a team's row on it is `#t-<team key>`. An edition's only division is on the edition's
+ * own page (DESIGN §71.2).
+ */
+export function archiveDivisionPath(e: Pick<PastEdition, 'id' | 'series' | 'divisions'>, d: Pick<PastDivision, 'slug'>): string {
+  return e.divisions.length === 1 ? archiveEditionPath(e) : `${archiveEditionPath(e)}/${d.slug}`;
 }

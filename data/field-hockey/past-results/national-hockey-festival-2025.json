@@ -1,7 +1,7 @@
 {
   "calendarId": null,
   "capturedOn": "2026-12-13",
-  "clubNote": "The Hayward Hawks and HTC-CA teams are tied to their clubs as the site’s 2026 Festival pages tie the same names (data/field-hockey/festival-clubs.json): Hayward Hawks of the East Bay, and HTC’s California teams.",
+  "clubNote": "The Hayward Hawks teams are the East Bay club’s, and the HTC-CA teams are those of HTC’s California program.",
   "divisions": [
     {
       "format": "7v7",

@@ -694,8 +694,7 @@
     },
     {
       "slug": "bulldogs",
-      "name": "Bulldogs Field Hockey Club",
-      "ratingName": "Bulldogs",
+      "name": "Bulldogs",
       "state": "CA",
       "usafh": [
         "Bulldogs Field Hockey Club"
@@ -1125,7 +1124,8 @@
     },
     {
       "slug": "d-city",
-      "name": "D-City FHC",
+      "name": "D-City",
+      "ratingName": "D-City FHC",
       "state": "CA",
       "match": [
         "d-city"
@@ -2242,11 +2242,11 @@
         "htc - ca",
         "htc california"
       ],
-      "note": "Not HTC FHC (Conn.): two clubs (festival-clubs.json keeps them apart too).",
+      "note": "Not HTC FHC (Conn.), a club of its own here.",
       "region": "San Diego, Calif.",
       "california": true,
       "siteClub": "htc",
-      "description": "HTC's California program, with club and tryout-only High Performance training at The Bishop's School in La Jolla and in Chula Vista.",
+      "description": "HTC's California program, with club and High Performance training in La Jolla and Chula Vista. HTC of Madison, Conn., has its own page.",
       "evidence": [
         {
           "url": "https://www.htcfieldhockey.com/events/national-hockey-festival-2026-east-coast-teams/",
@@ -2290,9 +2290,8 @@
       ],
       "note": "A bare \"HTC\" is the Connecticut club: USA Field Hockey gives HTC FHC the 2026 Festival U-16 place and the Region 4 places \"HTC\" took.",
       "region": "Madison, Conn.",
-      "siteClub": "htc",
       "website": "https://www.htcfieldhockey.com/",
-      "description": "HTC Field Hockey Club, short for \"Hear The Cheers,\" runs club teams, clinics, camps and tournaments in Connecticut and Massachusetts, plus a California program.",
+      "description": "HTC Field Hockey Club runs club teams, clinics, camps and tournaments in Connecticut and Massachusetts. HTC CA, its California program, has its own page.",
       "evidence": [
         {
           "url": "https://www.htcfieldhockey.com/events/national-hockey-festival-2026-east-coast-teams/",
@@ -2446,7 +2445,8 @@
     },
     {
       "slug": "infinity-sports",
-      "name": "Infinity Sports",
+      "name": "Infinity",
+      "ratingName": "Infinity Sports",
       "state": "CA",
       "usafh": [
         "Infinity Sports"
@@ -2573,8 +2573,7 @@
     },
     {
       "slug": "kings",
-      "name": "Kings Field Hockey Club",
-      "ratingName": "Kings",
+      "name": "Kings",
       "state": "CA",
       "match": [],
       "note": "The U-14 girls’ \"Kings\" of the 2026 Cal Cup, whose men’s team played it as \"LA Kings\" (data/field-hockey/clubs.json).",
@@ -2717,8 +2716,7 @@
     },
     {
       "slug": "lightning",
-      "name": "Lightning Youth Field Hockey",
-      "ratingName": "Lightning",
+      "name": "Lightning",
       "state": "CA",
       "match": [],
       "note": "Teams printed \"Lightning\" elsewhere are Norlanco Stix’s (teams), so only a name checked at its event is this club’s.",
@@ -4584,6 +4582,14 @@
       ]
     },
     {
+      "slug": "roseville-fhc",
+      "name": "Roseville FHC",
+      "state": "CA",
+      "match": [],
+      "note": "This site's own club: its archived teams are tied to it by hand.",
+      "siteClub": "roseville-fhc"
+    },
+    {
       "slug": "rush",
       "name": "RUSH",
       "state": "CA",
@@ -4682,7 +4688,8 @@
     },
     {
       "slug": "san-jose-fly",
-      "name": "San Jose Fly",
+      "name": "Fly FHC",
+      "ratingName": "San Jose Fly",
       "state": "CA",
       "match": [
         "san jose fly"
@@ -4702,6 +4709,14 @@
           "quote": "Los Altos, CA 94022"
         }
       ]
+    },
+    {
+      "slug": "sc-royals",
+      "name": "SC Royals",
+      "state": "CA",
+      "match": [],
+      "note": "This site's own club: its archived teams are tied to it by hand.",
+      "siteClub": "sc-royals"
     },
     {
       "slug": "seacoast-united",
@@ -4741,7 +4756,8 @@
     },
     {
       "slug": "sf-hawks",
-      "name": "San Francisco Hawks",
+      "name": "SF Hawks",
+      "ratingName": "San Francisco Hawks",
       "aliases": [
         "san-francisco-hawks"
       ],
@@ -4910,6 +4926,22 @@
           "quote": "SWS SWS NJ"
         }
       ]
+    },
+    {
+      "slug": "sj-khalsa",
+      "name": "San Jose Khalsa",
+      "state": "CA",
+      "match": [],
+      "note": "This site's own club: its archived teams are tied to it by hand.",
+      "siteClub": "sj-khalsa"
+    },
+    {
+      "slug": "socal-strikers",
+      "name": "SoCal Strikers",
+      "state": "CA",
+      "match": [],
+      "note": "This site's own club: its archived teams are tied to it by hand.",
+      "siteClub": "socal-strikers"
     },
     {
       "slug": "socal-whipits",
@@ -5644,7 +5676,8 @@
     },
     {
       "slug": "vcrd",
-      "name": "Ventura County Red Devils (VCRD)",
+      "name": "VCRD",
+      "ratingName": "Ventura County Red Devils (VCRD)",
       "state": "CA",
       "usafh": [
         "Ventura County Red Devils (VCRD)"
@@ -6817,11 +6850,9 @@
       ],
       "overrides": {
         "blue-star": {
-          "name": "Blue Star",
           "description": "Club offering year-round field hockey training, camps, clinics and league play for players from youth through high school, beginners to advanced."
         },
         "mid-jersey-knights": {
-          "name": "Mid Jersey Knights",
           "region": "Piscataway, N.J."
         },
         "summit": {
@@ -6960,7 +6991,6 @@
           "description": null
         },
         "next-level-pa": {
-          "name": "Next Level Field Hockey Club",
           "match": [
             "next level blue",
             "next level maize",
@@ -6983,7 +7013,7 @@
       }
     },
     "nitq": {
-      "checkedOn": "2026-12-21",
+      "checkedOn": "2026-12-24",
       "sources": [
         {
           "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261210104552317114ec94fb4a946",
@@ -7010,6 +7040,10 @@
           "what": "TourneyMachine’s team names at Downingtown"
         },
         {
+          "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261222220110926add6464975dc46",
+          "what": "TourneyMachine’s team names at Fitchburg"
+        },
+        {
           "url": "https://www.usafieldhockey.com/events/2027/february/12/nit/qualified",
           "what": "USA Field Hockey’s 2027 NIT qualified teams: the team names of Collegeville’s qualifiers, read 2026-12-21"
         },
@@ -7023,14 +7057,20 @@
         }
       ],
       "clubs": [
+        "agh",
+        "aim-athletes",
         "aim-fh",
+        "allegiance",
         "alley-cats",
         "blue-star",
+        "cape-ann",
+        "cape-cod",
         "capital-district-stampede",
         "centercourt",
         "cny",
         "ct-elite",
         "delaware-sharks",
+        "delta",
         "dime",
         "electric-surge",
         "elite-fhc",
@@ -7039,33 +7079,48 @@
         "falcon",
         "fer-de-lance",
         "fh-life",
+        "fhcc",
         "freedom-hky",
         "gateway",
+        "green-mountain-girls",
         "h2o",
         "hammers",
+        "hartford-havoc",
+        "high-styx",
         "horizon",
+        "htc-fhc",
         "hudson-valley",
         "hymax",
         "ifhck",
         "krossfire",
+        "long-island",
         "mayhem",
+        "new-england-stars",
         "new-heights",
         "new-york-elite",
         "next-level-pa",
         "nj-grit",
+        "north-east-elite",
+        "omega-blue",
         "pa-revolution",
         "pa-united",
+        "patriot",
+        "philly-hockey-club",
         "pinnacle",
         "powerhouse",
         "ppa",
+        "rye-fha",
+        "seacoast-united",
         "sf-hawks",
         "south-jersey-edge",
         "spirit-of-usa",
         "strikers-fh",
         "strong-island",
+        "summit",
         "syr",
         "texas-pride",
         "total-dutch",
+        "true-grit",
         "uprise",
         "viper",
         "warhawks",
@@ -7098,6 +7153,10 @@
         {
           "name": "U19 Purple",
           "club": null
+        },
+        {
+          "name": "U16 Monroe",
+          "club": "summit"
         }
       ]
     },

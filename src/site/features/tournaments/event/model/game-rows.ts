@@ -78,7 +78,7 @@ export function gameRow(m: EventModel, game: FestivalGame): GameRowModel {
 }
 
 export interface SlotModel<R> {
-  /** 't-2026112608': the anchor. */
+  /** 't-202611260830': the anchor, to the minute (indoor games start on the half hour too). */
   id: string;
   startUtc: string;
   /** '8:00 AM ET · 5:00 AM PT'. */
@@ -112,7 +112,7 @@ export function byDayAndSlot<R>(games: readonly FestivalGame[], row: (g: Festiva
     let slot = day.slots.at(-1);
     if (!slot || slot.startUtc !== g.startUtc) {
       slot = {
-        id: `t-${g.start.slice(0, 13).replace(/\D/g, '')}`,
+        id: `t-${g.start.slice(0, 16).replace(/\D/g, '')}`,
         startUtc: g.startUtc,
         clocks: bothClocks(g.startUtc),
         heading: slotHeading(g.startUtc),

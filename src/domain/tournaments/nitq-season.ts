@@ -49,8 +49,12 @@ export interface NitqSeason {
   qualifiedUrl: string;
   /** Teams of each age group each site sends on. */
   perSite: number;
-  /** The NIT's own dates by age group, as the season page gives them. */
-  nit: Readonly<Record<NitqAge, string>>;
+  /**
+   * The NIT each age group's teams qualify for: its days and town, as the season page gives them, and its entry on the
+   * club calendar (data/field-hockey/club-events.json; tests/site/features/tournaments/club-page.test.ts checks that the
+   * two agree).
+   */
+  nit: Readonly<Record<NitqAge, { start: string; end: string; place: string; calendarId: string }>>;
   sites: readonly NitqSite[];
 }
 
@@ -74,7 +78,10 @@ export const NITQ_SEASON: NitqSeason = {
   infoUrl: 'https://www.usafieldhockey.com/events/2026/december/12/2026-27-nitq',
   qualifiedUrl: 'https://www.usafieldhockey.com/events/2027/february/12/nit/qualified',
   perSite: 12,
-  nit: { U16: 'Feb 19–21', U19: 'Feb 26–28' },
+  nit: {
+    U16: { start: '2027-02-19', end: '2027-02-21', place: 'Manheim, Pa.', calendarId: 'nit-u16-2027' },
+    U19: { start: '2027-02-26', end: '2027-02-28', place: 'Richmond, Va.', calendarId: 'nit-richmond-2027' },
+  },
   sites: [
     site('collegeville', 'Collegeville', 'PA', '2026-12-12', '2026-12-13', BOTH),
     site('brighton', 'Brighton', 'MI', '2026-12-19', '2026-12-20', BOTH, {
@@ -111,6 +118,9 @@ function site(
 ): NitqSite {
   return { slug, city, state, place: `${city}, ${AP_STATE[state] ?? state}`, startDate, endDate, ages, venue };
 }
+
+/** A site's qualifier as every page names it: 'NIT Qualifier, Brighton'. */
+export const nitqSiteName = (city: string): string => `NIT Qualifier, ${city}`;
 
 /** The site of a slug, or undefined. */
 export function nitqSite(slug: string): NitqSite | undefined {

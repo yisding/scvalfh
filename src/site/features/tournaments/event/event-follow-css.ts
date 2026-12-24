@@ -39,6 +39,11 @@ export interface EventFollowCssOptions {
    * season-wide list may hold only other sites' teams (DESIGN §49.8).
    */
   emptyBySlug?: boolean;
+  /**
+   * Mark only the names inside `[data-fest-event=<event>]`: a club's page, which lists several events' teams, whose
+   * slugs repeat ('u16-sf-hawks' is a team of two events).
+   */
+  scoped?: boolean;
 }
 
 export function buildEventFollowCss(slugs: readonly string[], opts: EventFollowCssOptions): string {
@@ -46,7 +51,8 @@ export function buildEventFollowCss(slugs: readonly string[], opts: EventFollowC
     if (!IDENT.test(slug)) throw new Error(`follow-css: "${slug}" is not a CSS identifier`);
   }
   const { attr } = FOLLOW_CONFIG[opts.event];
-  const on = (slug: string, hook: string) => `[${attr}~=${slug}] [${hook}=${slug}]`;
+  const within = opts.scoped ? ` [data-fest-event=${opts.event}]` : '';
+  const on = (slug: string, hook: string) => `[${attr}~=${slug}]${within} [${hook}=${slug}]`;
   const rules: string[] = [];
   if (opts.marks ?? true) {
     rules.push('[data-fest-team]{--sx-fest-pin:none}', '[data-fest-team]>.sx-pin-note[hidden]{display:var(--sx-fest-pin)!important}');

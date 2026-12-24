@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { SPORT_AUDIENCE } from '../../../../catalog/sports/current';
-import { HAS_CLUB_LEAGUE, HAS_RECRUITING } from '../../../../catalog/sports/features';
+import { HAS_CLUB_LEAGUE, HAS_NATIONAL_CLUBS, HAS_RECRUITING } from '../../../../catalog/sports/features';
 import { recordString } from '../../../../domain/games/record-words';
 import { getCounts, getFetchedAt } from '../../../../store/season/snapshot';
 import { getTeamSearchIndex } from '../../../../store/season/teams';
@@ -136,6 +136,7 @@ export function TeamsPage() {
         mode="filter"
         listId="team-list"
         hideWhileSearchingId="team-league-switcher"
+        clubSearch={HAS_NATIONAL_CLUBS ? '/national-clubs' : undefined}
         className="max-w-[34rem]"
       />
 
