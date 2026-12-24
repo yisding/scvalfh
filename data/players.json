@@ -40,12 +40,12 @@
     "multiSeason": 1880,
     "multiSport": 229,
     "nameOnly": 1841,
-    "observations": 37440,
-    "players": 18297,
+    "observations": 37457,
+    "players": 18299,
     "review": 112,
-    "stintConflicts": 246,
-    "stints": 21505,
-    "withCareer": 11104
+    "stintConflicts": 247,
+    "stints": 21507,
+    "withCareer": 11106
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -15219,7 +15219,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "2",
+              "other": "11",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": null,
           "jersey": "2",
@@ -15236,6 +15243,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "M. Lagandaon",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -26049,6 +26061,52 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "woodside"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p06641adcd7",
+      "identifiers": [
+        {
+          "careerId": "rgap8vn805tff",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "R. Walker III",
+      "nameParts": {
+        "first": "R.",
+        "last": "III",
+        "middle": "Walker",
+        "nickname": null
+      },
+      "names": [
+        "R. Walker III"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "R. Walker III",
+          "observations": [
+            {
+              "jersey": "10",
+              "name": "R. Walker III",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "balboa-sf"
         }
       ]
     },
@@ -55140,6 +55198,11 @@
               "lastName": "Montellano",
               "name": "Jordan Montellano",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "20",
+              "name": "J. Montellano",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -124750,7 +124813,7 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "21",
           "level": "varsity",
           "name": "Samuel Gunardi",
           "observations": [
@@ -124760,6 +124823,11 @@
               "lastName": "Gunardi",
               "name": "Samuel Gunardi",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "S. Gunardi",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -178836,7 +178904,7 @@
           "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": null,
+          "jersey": "3",
           "level": "varsity",
           "name": "Eli Stone",
           "observations": [
@@ -178846,6 +178914,11 @@
               "lastName": "Stone",
               "name": "Eli Stone",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "E. Stone",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -241909,7 +241982,7 @@
           "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": null,
+          "jersey": "4",
           "level": "varsity",
           "name": "Max McGovern",
           "observations": [
@@ -241919,6 +241992,11 @@
               "lastName": "McGovern",
               "name": "Max McGovern",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "M. McGovern",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -257897,7 +257975,7 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "25",
           "level": "varsity",
           "name": "Evan Chen",
           "observations": [
@@ -257907,6 +257985,11 @@
               "lastName": "Chen",
               "name": "Evan Chen",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "25",
+              "name": "E. Chen",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -397612,7 +397695,7 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "22",
           "level": "varsity",
           "name": "Dominic Mercado",
           "observations": [
@@ -397622,6 +397705,11 @@
               "lastName": "Mercado",
               "name": "Dominic Mercado",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "22",
+              "name": "D. Mercado",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -654248,7 +654336,7 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "20",
           "level": "varsity",
           "name": "Jaden Benefield",
           "observations": [
@@ -654258,6 +654346,11 @@
               "lastName": "Benefield",
               "name": "Jaden Benefield",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "20",
+              "name": "J. Benefield",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -658402,7 +658495,7 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "15",
           "level": "varsity",
           "name": "Jack McGovern",
           "observations": [
@@ -658412,6 +658505,11 @@
               "lastName": "McGovern",
               "name": "Jack McGovern",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "J. McGovern",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -757238,6 +757336,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "0",
+              "name": "A. Clemente",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "maxpreps",
               "src": "profile",
@@ -820808,6 +820911,52 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pbdac8757be",
+      "identifiers": [
+        {
+          "careerId": "jvm9n1684iag0",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "A. Fletcher",
+      "nameParts": {
+        "first": "A.",
+        "last": "Fletcher",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "A. Fletcher"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "32",
+          "level": "varsity",
+          "name": "A. Fletcher",
+          "observations": [
+            {
+              "jersey": "32",
+              "name": "A. Fletcher",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "balboa-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pbdad046589",
       "identifiers": [
         {
@@ -825066,7 +825215,7 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "12",
           "level": "varsity",
           "name": "Marcos McCannon",
           "observations": [
@@ -825076,6 +825225,11 @@
               "lastName": "McCannon",
               "name": "Marcos McCannon",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "M. McCannon",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -880768,7 +880922,7 @@
           "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": null,
+          "jersey": "14",
           "level": "varsity",
           "name": "Massai Berry",
           "observations": [
@@ -880778,6 +880932,11 @@
               "lastName": "Berry",
               "name": "Massai Berry",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "14",
+              "name": "M. Berry",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -1034579,6 +1034738,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "33",
+              "name": "E. Jackson",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -1037329,7 +1037493,7 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "2",
           "level": "varsity",
           "name": "Sterling Sanders",
           "observations": [
@@ -1037339,6 +1037503,11 @@
               "lastName": "Sanders",
               "name": "Sterling Sanders",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "S. Sanders",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -1075070,7 +1075239,7 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "30",
           "level": "varsity",
           "name": "Rodrigo Galimba",
           "observations": [
@@ -1075080,6 +1075249,11 @@
               "lastName": "Galimba",
               "name": "Rodrigo Galimba",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "R. Galimba",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -1098926,7 +1099100,8 @@
     {
       "kind": "same-name-two-careers",
       "names": [
-        "Jordan Montellano"
+        "Jordan Montellano",
+        "J. Montellano"
       ],
       "note": "MaxPreps careers vrq868v5h5caa and n2cqujotdi3h1 are listed under one name on this team (one of the spellings may be the overlay's) and their class years do not contradict: treated as one player.",
       "players": [
