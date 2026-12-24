@@ -193,7 +193,12 @@ on the schedule whether or not MaxPreps lists it).
 - *A league game MaxPreps types otherwise* (`leagueGameOverrides`). Granite Hills at Southwest, Oct 16, is on the
   Metro Conference schedule and typed a tournament game; it counts, so Metro South Bay is twelve games and
   Granite Hills 6-0. The two Hilltop at Granite Hills games on Oct 29 and 30 are both real (East County Sports).
-- *A scrimmage is not a game.* Presentation at Willow Glen, Aug 31, is excluded.
+- *A scrimmage is not a game.* Presentation at Willow Glen, Aug 31, is excluded. So, in boys basketball, are El Camino
+  at Woodside, Nov 18 (MaxPreps' own note says scrimmage), and Los Altos' unscored rows at Woodside and at Gunn, Nov 16
+  and 17: the CCS calendar allows only scrimmages before Nov 19.
+- *A forfeit a league records.* The AAA's boys basketball schedule marks June Jordan's first two Division 2 games as
+  forfeits: Dec 8 to Lycée Français, which MaxPreps lists with no score, and Dec 10 to Ruth Asawa SOTA, which it does
+  not list. Both count in the table, with no points for or against, and June Jordan's later games are excluded.
 - *Where a final is played.* A Section round with one named site is at that site, a neutral one, whoever a feed
   lists as host: the San Diego Section's three finals are at La Jolla High School (`src/domain/postseason/round-site.ts`).
 - *Where a playoff game is filed.* A San Diego Section playoff game is listed under the Section's playoffs on a
