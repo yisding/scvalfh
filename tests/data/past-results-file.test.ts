@@ -16,13 +16,13 @@ import {
   getPastMissing,
   pastEditionForCalendarEvent,
   readPastEditions,
-  pastTeamsForClub,
 } from '../../src/store/tournaments/past-results';
 import { checkPastEditions } from '../../src/domain/tournaments/past-editions';
 import {
   ROSTER_AGES,
   type PastEdition,
   loadPastEdition,
+  teamClubSlugs,
 } from '../../src/domain/tournaments/past-results-schema';
 import { getClubEvents } from '../../src/store/clubs/club-events';
 import { TM_EDITIONS } from '../../src/ingest/tournament-captures/past-results-editions';
@@ -189,12 +189,7 @@ describe('the joins', () => {
     expect(pastEditionForCalendarEvent('roseville-league-fall-2026')).toBeNull();
   });
 
-  it('list a club’s teams across editions', () => {
-    const hawks = pastTeamsForClub('sf-hawks').map((t) => `${t.edition.id} ${t.team.name}`);
-    expect(hawks).toEqual(expect.arrayContaining(['sunshine-showcase-2026 SF Hawks U16', 'sunshine-showcase-2026 SF Hawks U19']));
-  });
-
-  it('list a joint squad’s teams with each of its clubs: Rush Devils with RUSH and VCRD (DESIGN §51.3)', () => {
+  it('tie a joint squad’s teams to each of its clubs: Rush Devils to RUSH and VCRD (DESIGN §51.3)', () => {
     const squad = [
       'winter-escape-2026 open-division RUSH Devils',
       'rcc-region-11-2026 u16-girls Rush Devils',
@@ -204,12 +199,7 @@ describe('the joins', () => {
     ];
     const joint = editions.flatMap((e) => e.divisions.flatMap((d) => d.teams.filter((t) => t.joint).map((t) => `${e.id} ${d.slug} ${t.name}`)));
     expect(joint).toEqual(squad);
-    for (const club of ['rush', 'vcrd']) {
-      const teams = pastTeamsForClub(club)
-        .filter((t) => t.team.joint)
-        .map((t) => `${t.edition.id} ${t.division.slug} ${t.team.name}`);
-      expect(teams, club).toEqual(squad);
-    }
+    for (const t of editions.flatMap((e) => e.divisions.flatMap((d) => d.teams.filter((x) => x.joint)))) expect(teamClubSlugs(t), t.name).toEqual(['rush', 'vcrd']);
   });
 });
 

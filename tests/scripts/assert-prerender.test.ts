@@ -76,7 +76,6 @@ beforeAll(async () => {
     ...expected.tournamentSeries,
     ...expected.tournamentEditions,
     ...expected.tournamentPages,
-    ...expected.tournamentClubs,
     ...expected.tournamentTeams,
   ]) {
     put(`${p}.html`);
@@ -150,12 +149,12 @@ describe('assert:prerender on a .next that has served traffic', () => {
       expect(r.status).toBe(0);
     });
 
-    it('counts each tournament family on its own: an edition’s schedule and clubs pages are among its pages, not its clubs', () => {
+    it('counts each tournament family on its own: an edition’s schedule and clubs pages are among its pages', () => {
       const pages = expected.tournamentPages.length;
       expect(pages).toBeGreaterThan(0);
-      const { tournamentSeries: series, tournamentEditions: editions, tournamentClubs: clubs, tournamentTeams: teams } = expected;
+      const { tournamentSeries: series, tournamentEditions: editions, tournamentTeams: teams } = expected;
       expect(r.output).toContain(
-        `tournaments ${series.length} series, ${editions.length} editions, ${pages} edition pages, ${clubs.length} clubs, ${teams.length} teams`,
+        `tournaments ${series.length} series, ${editions.length} editions, ${pages} edition pages, ${teams.length} teams`,
       );
     });
   });

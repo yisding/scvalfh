@@ -181,7 +181,7 @@ export function buildNationalClubView(page: NationalClubPage, deps: NationalView
   const profile = clubProfile(c, site === null ? null : siteClubInfo(site));
   return {
     ...profile,
-    region: c.region ?? (c.state ? stateName(c.state) : null) ?? profile.region,
+    region: c.region ?? profile.region ?? (c.state ? stateName(c.state) : null),
     slug: c.slug,
     name: c.name,
     playersHref: site === null ? null : `/clubs/${site}`,

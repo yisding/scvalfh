@@ -13,7 +13,7 @@ export function ClubTeamRows({ teams }: { teams: readonly ClubTeamRow[] }) {
         <li key={t.key} className="min-w-0 border-t border-hairline py-1.5">
           <span className="flex items-baseline justify-between gap-x-3 text-body">
             <FollowedName slug={t.slug}>
-              <Link href={t.href} prefetch={false} className="sx-link">
+              <Link href={t.href} prefetch={false} className="sx-link inline-flex min-h-6 items-center">
                 {t.name}
               </Link>
             </FollowedName>{' '}

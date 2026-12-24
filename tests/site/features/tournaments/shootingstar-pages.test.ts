@@ -1,9 +1,9 @@
 /**
- * The Shooting Star pages (/tournaments/shootingstar/2026, app/tournaments/**, DESIGN §37, §57), rendered on the
+ * The Shooting Star pages (/tournaments/shootingstar/2026, app/tournaments/**, DESIGN §37, §57, §74), rendered on the
  * committed data: the same pages as the festival's (src/site/features/tournaments/event/pages/*), with the event's own
  * params, metadata, links, follow hooks and copy. What the festival has and Shooting Star does not (finals, California
  * teams, a stated game length) is absent, and what it has and the festival does not (two sites, crossover games) is
- * said.
+ * said. A club's name leads to its one page, opened at this event (§74.1).
  */
 
 import type { Metadata } from 'next';
@@ -19,11 +19,11 @@ import { poolTable } from '../../../../src/site/features/tournaments/event/model
 import {
   festivalClubOfTeam,
   festivalClubs,
-  festivalClubSlugs,
   festivalDivisionSlugs,
   festivalTeamSlugs,
   getFestival,
 } from '../../../../src/store/tournaments/live-event-files';
+import { hasNationalClubPage } from '../../../../src/store/tournaments/national-club-directory';
 import { FESTIVAL_EVENTS } from '../../../../src/domain/tournaments/live-events';
 import { stripTags } from '../../../support/html-text';
 import { festivalRoutes, params } from '../../../support/tournament-routes';
@@ -39,8 +39,6 @@ const {
   clubsMetadata,
   divisionMetadata,
   divisionParams,
-  clubMetadata,
-  clubParams,
   teamMetadata,
   teamParams,
 } = R;
@@ -54,15 +52,13 @@ const hub = render(await R.Hub());
 const schedule = render(await R.Schedule());
 const clubs = render(await R.Clubs());
 const division = render(await R.Division(params({ division: crossDivision.slug })));
-const club = render(await R.Club(params({ club: 'relentless' })));
 const team = render(await R.Team(params({ team: crossTeam.slug })));
-const PAGES = { hub, schedule, clubs, division, club, team };
+const PAGES = { hub, schedule, clubs, division, team };
 
 describe('params', () => {
-  it('prerenders every division, club and team of the event, and nothing else', () => {
+  it('prerenders every division and team of the event, and nothing else', () => {
     expect(divisionParams().map((p) => p.division)).toEqual(festivalDivisionSlugs('shootingstar'));
     expect(divisionParams().map((p) => p.division)).toEqual(['u12', 'u14-coed', 'u14-7v7', 'u14-11v11', 'u16', 'u19']);
-    expect(clubParams().map((p) => p.club)).toEqual(festivalClubSlugs('shootingstar'));
     expect(teamParams().map((p) => p.team)).toEqual(festivalTeamSlugs('shootingstar'));
     expect(teamParams().length).toBe(FILE.teams.length);
   });
@@ -74,7 +70,6 @@ describe('metadata', () => {
     [`${BASE}/schedule`, scheduleMetadata()],
     [`${BASE}/clubs`, clubsMetadata()],
     [`${BASE}/${crossDivision.slug}`, divisionMetadata(params({ division: crossDivision.slug }))],
-    [`${BASE}/clubs/relentless`, clubMetadata(params({ club: 'relentless' }))],
     [`${BASE}/teams/${crossTeam.slug}`, teamMetadata(params({ team: crossTeam.slug }))],
   ];
 
@@ -94,7 +89,6 @@ describe('metadata', () => {
 
   it('an unknown param gets a not-found title, not a throw', async () => {
     expect((await divisionMetadata(params({ division: 'nope' }))).title).toBe('Division not found');
-    expect((await clubMetadata(params({ club: 'nope' }))).title).toBe('Club not found');
     expect((await teamMetadata(params({ team: 'nope' }))).title).toBe('Team not found');
   });
 });
@@ -107,6 +101,22 @@ describe('every page', () => {
       expect(html, name).not.toMatch(/href="\/festival/);
       expect(html, name).toContain(`href="${BASE}/schedule"`);
     }
+  });
+
+  it('leads a club’s name to its one page, opened at this event, and none to a club page of the event’s own', () => {
+    const clubLinks = (html: string) => [...html.matchAll(/href="\/national-clubs\/([a-z0-9-]+)([^"]*)"/g)].map((x) => [x[1]!, x[2]!] as const);
+    for (const [name, html] of Object.entries(PAGES)) {
+      expect(html, name).not.toMatch(/href="\/tournaments\/[^"/]+\/[^"/]+\/clubs\//);
+      for (const [club, anchor] of clubLinks(html)) {
+        expect(hasNationalClubPage(club), `${name}: ${club}`).toBe(true);
+        expect(anchor, `${name}: ${club}`).toBe('#shootingstar-2026');
+      }
+    }
+    // On the Clubs tab each club the registry has, once; a club made from a team's name is plain text.
+    const known = festivalClubs('shootingstar').filter((c) => c.curated);
+    expect(clubLinks(clubs)).toHaveLength(known.length);
+    expect(clubs.match(/data-fest-club="/g)).toHaveLength(festivalClubs('shootingstar').length);
+    expect(clubLinks(team)).toHaveLength(1);
   });
 
   it('never "eliminat…" but in a team’s or club’s own name, never "undefined" or "NaN"', () => {
@@ -159,8 +169,21 @@ describe('the hub', () => {
     expect(hub).not.toContain('[data-fest-follow');
   });
 
-  it('has no California section (no California club is there), and says where and when', () => {
-    expect(hub).not.toContain('id="california"');
+  // DESIGN §74.6: every game is final, so the age groups lead. No division plays a final, so none is headed a result.
+  it('leads with each pool’s winner by age group, then the reader’s teams, and has no California section (no California club is there)', () => {
+    expect(FILE.games.every((g) => g.status === 'final')).toBe(true);
+    expect([...hub.matchAll(/<section aria-labelledby="([a-z-]+)"/g)].map((x) => x[1])).toEqual(['divisions', 'your-teams', 'about']);
+    expect(hub).toMatch(/id="divisions"><div><h2 [^>]*>Results by age group</);
+    const text = stripTags(hub.slice(hub.indexOf('id="divisions"'), hub.indexOf('id="your-teams"')));
+    // The team TourneyMachine lists first is among a pool's winners, one of several where teams are level.
+    const winners = new Map([...text.matchAll(/(Pool [A-Z0-9]+): (.*?)(?= Pool [A-Z0-9]+: |$)/g)].map((m) => [m[1]!, m[2]!]));
+    const name = new Map(FILE.teams.map((t) => [t.id, t.name]));
+    for (const d of FILE.divisions) for (const p of d.pools) expect(text, `${d.slug} ${p.name}`).toContain(name.get(p.teamIds[0]!)!);
+    expect(winners.size).toBeGreaterThan(0);
+    expect(festivalClubs('shootingstar').some((c) => c.california)).toBe(false);
+  });
+
+  it('says where and when', () => {
     expect(stripTags(hub)).toContain('Glen Allen and Midlothian, Va.');
     expect(stripTags(hub)).toContain('Nov 27–29');
     expect(stripTags(hub)).toContain('Performance Sport Events’ site');

@@ -11,8 +11,9 @@ import { datesWithYear } from '../../../words/date-spans';
 import { eventPlace } from '../../../words/event-place';
 import { byDayAndSlot, finalsOf, gameRow, latestAndNext } from './model/game-rows';
 import type { DayModel, GameRowModel, SlotModel } from './model/game-rows';
-import { clubHref, divisionHref } from './model/event-model';
-import type { EventModel } from './model/event-model';
+import { clubHref, divisionHref, teamRef } from './model/event-model';
+import type { EventModel, TeamRef } from './model/event-model';
+import { poolComplete, poolHasResults, tieAt } from './model/pools';
 import type { TeamCardModel } from './model/team-card';
 import { firstPlaceFinals, type CrossoverResultModel } from './model/crossover-results';
 
@@ -35,6 +36,18 @@ export interface DivisionRowModel {
   finals: CrossoverResultModel[];
   /** '1st-place finals' between two pools' winners; 'Final, 1st v 2nd' within one pool. */
   finalsLabel: string;
+  /**
+   * The winners of its pools that feed no final, once each pool is complete, where the event's own rules make a table's
+   * first a winner (poolWinners).
+   */
+  poolWinners: PoolWinnerModel[];
+}
+
+export interface PoolWinnerModel {
+  /** 'Pool P'. */
+  pool: string;
+  /** One team, or every team level at the top of the table (DESIGN §35.5). */
+  teams: TeamRef[];
 }
 
 export interface CaliforniaClubModel {
@@ -103,6 +116,20 @@ export function statusLine(m: EventModel): { text: string; complete: boolean } {
   return { text: `Day ${day} of ${days} · ${finals} of ${plural(games.length, 'game')} final`, complete: false };
 }
 
+/**
+ * Each pool's table winner in a division, where no game ranks the pools' firsts: the festival's Pool Champion medals go
+ * to it (DESIGN §35.5), and Shooting Star recognizes it (§37). No other event says so: a qualifier's pool winners are in
+ * its own list, and the Winter Escape recognizes none in its Open division (§54).
+ */
+export function poolWinners(m: EventModel, divisionKey: number): PoolWinnerModel[] {
+  if (m.event.id !== 'festival' && m.event.id !== 'shootingstar') return [];
+  const fed = new Set((m.placementOfDivision.get(divisionKey) ?? []).flatMap((g) => g.sides.map((s) => s.source?.poolId)));
+  return m.divisionByKey.get(divisionKey)!.pools.flatMap((pool) => {
+    if (fed.has(pool.id) || !poolComplete(m, pool.id) || !poolHasResults(m, pool.id)) return [];
+    return [{ pool: pool.name, teams: pool.teamIds.slice(0, tieAt(m, pool, 1).last).map((id) => teamRef(m, id)) }];
+  });
+}
+
 export function divisionRows(m: EventModel): DivisionRowModel[] {
   return m.file.divisions.map((d) => {
     const games = m.file.games.filter((g) => g.divisionKey === d.key);
@@ -119,6 +146,7 @@ export function divisionRows(m: EventModel): DivisionRowModel[] {
       hasBracket: games.some((g) => g.kind === 'placement'),
       finals: firsts,
       finalsLabel: onePool ? 'Final, 1st v 2nd' : firsts.length === 1 ? '1st-place final' : '1st-place finals',
+      poolWinners: poolWinners(m, d.key),
     };
   });
 }

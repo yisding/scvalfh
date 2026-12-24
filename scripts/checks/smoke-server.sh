@@ -181,11 +181,12 @@ for path in $named; do
 done
 # The tournaments' pages (DESIGN §57, §58), in the build that has them: the index, the first live edition's hub,
 # schedule and club index, an NITQ site's hub once one is posted, and archived editions and divisions of both folders (a
-# past edition, the festival's under its URL series, and a ranking-only one); none in any other build.
+# past edition, the festival's under its URL series, and two ranking-only ones: one division is the edition's page, DESIGN
+# §74.2); none in any other build.
 if [ "$n_tournament_pages" != 0 ]; then
   for path in /tournaments "$live_edition" "$live_edition/schedule" "$live_edition/clubs" /tournaments/nitq/2026-27 \
     /tournaments/sunshine-showcase/2027 /tournaments/cal-cup /tournaments/cal-cup/2026 /tournaments/cal-cup/2026/u14-girls \
-    /tournaments/festival/2025 /tournaments/rcc-region-3 /tournaments/rcc-region-3/u14-2026 /tournaments/rcc-region-3/u14-2026/u14-girls; do
+    /tournaments/festival/2025 /tournaments/rcc-region-3 /tournaments/rcc-region-3/u14-2026 /tournaments/ncc/2026/u14-girls; do
     grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
   done
   [ "$nitq_edition" = none ] || grep -qxF "$nitq_edition" <<< "$paths" || fail /sitemap.xml "does not list $nitq_edition"
@@ -283,11 +284,12 @@ else
   expect /draft/awards 404 '' ''
 fi
 
-# The tournaments' short and old addresses (src/domain/tournaments/redirects.ts, DESIGN §57.3, §58.5), in field hockey's
-# build alone: a series' short address is a 307 to its current edition, an old deep link a 308 to the same page under
-# /tournaments, Brighton's single-site address of Dec 18-20 a 308 straight to Brighton's page now, and the archive's
-# /club-results addresses 308s to the index and the edition's pages (the festival's under its URL series). In the
-# others, the 404 any unknown path is.
+# The tournaments' short and old addresses (src/domain/tournaments/redirects.ts, DESIGN §57.3, §58.5, §74.1, §74.2), in
+# field hockey's build alone: a series' short address is a 307 to its current edition, an old deep link a 308 to the same
+# page under /tournaments, Brighton's single-site address of Dec 18-20 a 308 straight to Brighton's page now, a club's page
+# at an event a 308 to its one page at that event (by its slug, by one it had before, and one no club has), an edition's
+# only division a 308 to the edition, and the archive's /club-results addresses 308s to the index and the edition's pages
+# (the festival's under its URL series). In the others, the 404 any unknown path is.
 if [ "${SCVAL_SPORT:-field-hockey}" = field-hockey ]; then
   while read -r code from to; do
     expect "$from" "$code" '' ''
@@ -301,6 +303,11 @@ if [ "${SCVAL_SPORT:-field-hockey}" = field-hockey ]; then
 308 /nitq/brighton /tournaments/nitq-brighton/2027
 308 /nitq/brighton/u16 /tournaments/nitq-brighton/2027/u16
 308 /nitq/u16 /tournaments/nitq-brighton/2027/u16
+308 /tournaments/festival/2026/clubs/wc-eagles /national-clubs/wc-eagles#festival-2026
+308 /festival/clubs/san-francisco-hawks /national-clubs/sf-hawks#festival-2026
+308 /tournaments/nitq-fitchburg/2027/clubs/agh-black /national-clubs/agh#nitq-fitchburg-2027
+308 /tournaments/festival/2026/clubs/nope /national-clubs/nope#festival-2026
+308 /tournaments/rcc-region-3/u14-2026/u14-girls /tournaments/rcc-region-3/u14-2026
 308 /club-results /tournaments
 308 /club-results/cal-cup-2026 /tournaments/cal-cup/2026
 308 /club-results/national-hockey-festival-2025/u19-girls-11v11 /tournaments/festival/2025/u19-girls-11v11
@@ -457,7 +464,7 @@ if [ -z "$font" ]; then fail / "no /_next/static font in the HTML"; else expect 
 for path in /no-such-page /game/not-a-real-id /scores/1999-01-01 /teams/nope /history/2024-25 /favicon.ico \
   /standings/nope /schedule/nope /playoffs/nope /playoffs/scval /playoffs/eal /playoffs/sunset /playoffs/city \
   /playoffs/independents /playoffs/ccs /playoffs/socal /game/sblive-0 /clubs/nope \
-  /tournaments/nope /tournaments/festival/nope /tournaments/festival/2026/nope /tournaments/festival/2026/clubs/nope \
+  /tournaments/nope /tournaments/festival/nope /tournaments/festival/2026/nope \
   /tournaments/festival/2026/teams/nope /tournaments/nitq/2026-27/schedule /tournaments/sunshine-showcase/2027/clubs \
   /tournaments/cal-cup/1999 /tournaments/cal-cup/2026/nope /tournaments/cal-cup/2026/schedule /tournaments/cal-cup/2026/clubs \
   /tournaments/rcc-region-3/u14-2026/teams/x /club-results/nope /nitq/nope \

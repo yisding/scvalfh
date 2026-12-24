@@ -13,7 +13,7 @@ import {
   eventModel,
 } from '../../../../src/site/features/tournaments/event/model/build-model';
 import { type EventModel } from '../../../../src/site/features/tournaments/event/model/event-model';
-import { cardOf, officialIds, qualifiedByDivision, qualifyOf, qualifyStates, resultStates } from '../../../../src/site/features/tournaments/event/qualify-view';
+import { cardOf, officialIds, qualifiedByDivision, qualifyOf, qualifyStates, readsTwelve, resultStates } from '../../../../src/site/features/tournaments/event/qualify-view';
 import {
   festivalInfo,
   getFestival,
@@ -123,7 +123,8 @@ describe('USA Field Hockey’s lists', () => {
     for (const { site, m: model } of sites) {
       for (const d of model.file.divisions) {
         const listed = officialIds(model, d.key, lists);
-        if (!listed) continue;
+        // Read from the results only where they come to 12 (Fitchburg's twelve pools do not).
+        if (!listed || !readsTwelve(model, d.key)) continue;
         const derived = [...resultStates(model)].filter(([id, q]) => q.state === 'qualified' && model.teamById.get(id)!.divisionKey === d.key).map(([id]) => id);
         expect(new Set(derived), `${site.slug} ${d.short}`).toEqual(listed);
       }

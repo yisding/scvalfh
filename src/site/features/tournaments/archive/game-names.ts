@@ -19,24 +19,26 @@ export function spanName([first, last]: readonly [number, number]): string {
 }
 
 function stageWords(g: PastGame): string {
+  // A forfeit's label ends in the word ("Pool A, forfeit", or "Forfeit" alone), which every line says beside the game.
+  const label = isForfeit(g) ? g.label!.replace(/,?\s*forfeit$/i, '') || null : g.label;
   switch (g.stage) {
     case 'pool':
-      // The label repeats the pool, but for a forfeit's ("Pool A, forfeit"), which has no score to show it was decided.
-      // A name that does not say it is one ("Bravery") reads as a pool's under the pool's own heading alone.
-      return g.label && isForfeit(g) ? g.label : g.pool && /^pool\b/i.test(g.pool) ? g.pool : 'Pool game';
+      // The label repeats the pool. A name that does not say it is one ("Bravery") reads as a pool's under the pool's own
+      // heading alone.
+      return g.pool && /^pool\b/i.test(g.pool) ? g.pool : 'Pool game';
     case 'crossover':
       // The label is usually "Crossover" itself ("Crossover 1" too): "Crossover, Crossover" would say it twice.
-      return !g.label || /^crossover\b/i.test(g.label) ? (g.label ?? 'Crossover') : `Crossover, ${g.label}`;
+      return !label || /^crossover\b/i.test(label) ? (label ?? 'Crossover') : `Crossover, ${label}`;
     case 'bracket':
-      return g.label ?? 'After pool play';
+      return label ?? 'After pool play';
     case 'final':
-      return g.label ?? 'Final';
+      return label ?? 'Final';
     case 'placement':
-      return g.label ?? 'Placement game';
+      return label ?? 'Placement game';
     case 'league':
-      return g.label ?? 'League game';
+      return label ?? 'League game';
     default:
-      return g.label ?? 'Game';
+      return label ?? 'Game';
   }
 }
 

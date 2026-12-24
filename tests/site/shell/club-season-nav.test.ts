@@ -222,7 +222,8 @@ describe('the volleyball build with the switch set back to the scores (the Augus
 
 describe('the default (field hockey) build', () => {
   it('has no header link and no More row for the club season', () => {
-    expect(DEFAULT_TOP.map((l) => l.label)).toEqual(SIX);
+    // Its seventh is the tournaments' (DESIGN §74.6).
+    expect(DEFAULT_TOP.map((l) => l.label)).toEqual([...SIX, 'Tournaments']);
     expect(DEFAULT_TOP.map((l) => l.href)).not.toContain('/club-season');
     expect(DEFAULT_LEAD).toBeUndefined();
     expect(DEFAULT_MORE.map((l) => l.href)).not.toContain('/club-season');

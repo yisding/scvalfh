@@ -6,7 +6,7 @@ import { isShootoutTie, sidePlays, sidesOf } from './model/sides';
 import { teamCard, type TeamCardModel } from './model/team-card';
 import { teamRef, type EventModel, type TeamRef } from './model/event-model';
 import type { QualifyModel } from './model/qualify-model';
-import { poolWinnerGames, wonCrossover, type CrossoverResultModel } from './model/crossover-results';
+import { poolWinnerGames, secondsGames, wonCrossover, type CrossoverResultModel } from './model/crossover-results';
 
 /**
  * Which NITQ teams have qualified for the National Indoor Tournament (DESIGN §49.7).
@@ -25,6 +25,10 @@ import { poolWinnerGames, wonCrossover, type CrossoverResultModel } from './mode
  * - a side of a 4th v 4th crossover has not qualified;
  * - every other team is still to be decided until the division's 12 places are taken, and then has not qualified.
  *
+ * That reading holds where it comes to those 12 (`readsTwelve`): six pools and six 2nd v 3rd crossovers. Fitchburg's 2027
+ * site plays twelve pools of each age group, and no source says how many of its teams go on, so its results settle nobody:
+ * its pages print its crossovers' winners, and say that who goes on is not posted, until USA Field Hockey's list.
+ *
  * USA Field Hockey's own list, once it posts one for a site's age group (data/field-hockey/nitq-qualified.json, tied to
  * the site by its "Results" link's tournament and to the teams by nitqNameWords), is the word: its teams have qualified
  * and the division's others have not, whatever the reading above says
@@ -35,6 +39,8 @@ import { poolWinnerGames, wonCrossover, type CrossoverResultModel } from './mode
  */
 
 const OPEN: QualifyModel = { state: 'open', official: false, how: null };
+
+const UNPOSTED: QualifyModel = { ...OPEN, how: 'How many teams go on from this site is not posted' };
 
 const memo = new WeakMap<EventModel, ReadonlyMap<string, QualifyModel>>();
 
@@ -124,11 +130,21 @@ function withOfficial(m: EventModel, derived: Map<string, QualifyModel>, lists: 
   return derived;
 }
 
+/** Whether the rule above gives a division as many teams as USA Field Hockey takes: its pools' winners and its 2nd v 3rd winners. */
+export function readsTwelve(m: EventModel, divisionKey: number): boolean {
+  const crossovers = (m.placementOfDivision.get(divisionKey) ?? []).filter((g) => {
+    const [a, b] = g.sides.map((s) => s.source?.place);
+    return (a === 2 && b === 3) || (a === 3 && b === 2);
+  });
+  return m.divisionByKey.get(divisionKey)!.pools.length + crossovers.length === m.event.qualifying?.perDivision;
+}
+
 /** The results' own reading of who has qualified (the rule above), before any list of USA Field Hockey's. */
 export function resultStates(m: EventModel): Map<string, QualifyModel> {
   const out = new Map<string, QualifyModel>();
   if (!m.event.qualifying) return out;
-  for (const games of m.placementOfDivision.values()) {
+  for (const [divisionKey, games] of m.placementOfDivision) {
+    if (!readsTwelve(m, divisionKey)) continue;
     for (const game of games) {
       const places = game.sides.map((s) => s.source?.place ?? 0);
       const sides = sidesOf(m, game);
@@ -153,6 +169,7 @@ export function resultStates(m: EventModel): Map<string, QualifyModel> {
   // Once a division's places are all taken, its other teams have not qualified either: a pool's 4th with no 4th v
   // 4th crossover to play (U-19's one pool of four), say.
   for (const d of m.file.divisions) {
+    if (!readsTwelve(m, d.key)) continue;
     const ids = d.pools.flatMap((p) => p.teamIds);
     if (ids.filter((id) => out.get(id)?.state === 'qualified').length < m.event.qualifying.perDivision) continue;
     for (const pool of d.pools) {
@@ -165,7 +182,7 @@ export function resultStates(m: EventModel): Map<string, QualifyModel> {
 }
 
 export function qualifyOf(m: EventModel, teamId: string): QualifyModel {
-  return qualifyStates(m).get(teamId) ?? OPEN;
+  return qualifyStates(m).get(teamId) ?? (readsTwelve(m, m.teamById.get(teamId)!.divisionKey) ? OPEN : UNPOSTED);
 }
 
 /** A team's card (model/team-card.ts) with, at a qualifier, whether it has gone on to the NIT. */
@@ -188,16 +205,24 @@ export interface QualifiedDivisionModel {
   href: string;
   /** In pool order, then the pool's order: each pool's winner, then its 2nd v 3rd winner. */
   teams: QualifiedTeamModel[];
-  /** The games between its pool winners, once one of them has qualified; [] at a site that plays none. */
+  /** The games between its pool winners, once one of them has qualified or been played; [] at a site that plays none. */
   winners: CrossoverResultModel[];
-  /** The teams in none of those games, each with the 2nd v 3rd crossover it won. */
+  /** The teams in none of those games, each with the 2nd v 3rd crossover it won. With no number of places, every such winner. */
   others: Array<QualifiedTeamModel & { game: CrossoverResultModel | null }>;
-  /** How many places the division sends (12). */
-  places: number;
-  /** '12 of 12 places decided', '8 of 12 places decided'. */
-  meta: string;
+  /** How many places the division sends (12); null where no source says (readsTwelve), and no list names its teams yet. */
+  places: number | null;
+  /** '12 of 12 places decided', '8 of 12 places decided'; null with no number of places. */
+  meta: string | null;
   /** Whether the teams are USA Field Hockey's own list. */
   official: boolean;
+}
+
+/** The winners of a division's 2nd v 3rd crossovers so far, each with that game. */
+function secondsWinners(m: EventModel, divisionKey: number): QualifiedDivisionModel['others'] {
+  return secondsGames(m, divisionKey).flatMap((game) => {
+    const [winner] = game.sides;
+    return winner.result === 'won' ? [{ team: teamRef(m, winner.team!.id), how: 'Won a 2nd v 3rd crossover', game }] : [];
+  });
 }
 
 /** Each division's qualified teams so far, for an event with `qualifying`; empty otherwise. */
@@ -217,8 +242,11 @@ export function qualifiedByDivision(m: EventModel): QualifiedDivisionModel[] {
     }
     // A pool's winner first, then the crossover winners: the order USA Field Hockey's rule reads in.
     teams.sort((a, b) => Number(!a.how.startsWith('1st')) - Number(!b.how.startsWith('1st')));
-    const winners = teams.length > 0 ? poolWinnerGames(m, d.key) : [];
+    const places = official ? teams.length : readsTwelve(m, d.key) ? rule.perDivision : null;
+    const firsts = poolWinnerGames(m, d.key);
+    const winners = places === null ? firsts.filter((g) => g.status === 'final') : teams.length > 0 ? firsts : [];
     const met = new Set(winners.flatMap((g) => g.sides.flatMap((s) => (sidePlays(s) ? [s.team!.id] : []))));
+    const others = places === null ? secondsWinners(m, d.key) : teams.filter((t) => !met.has(t.team.id)).map((t) => ({ ...t, game: wonCrossover(m, t.team.id) }));
     return {
       slug: d.slug,
       short: d.short,
@@ -226,9 +254,9 @@ export function qualifiedByDivision(m: EventModel): QualifiedDivisionModel[] {
       href: `${m.base}/${d.slug}`,
       teams,
       winners,
-      others: teams.filter((t) => !met.has(t.team.id)).map((t) => ({ ...t, game: wonCrossover(m, t.team.id) })),
-      places: rule.perDivision,
-      meta: `${Math.min(teams.length, rule.perDivision)} of ${rule.perDivision} places decided`,
+      others,
+      places,
+      meta: places === null ? null : `${Math.min(teams.length, places)} of ${places} places decided`,
       official,
     };
   });

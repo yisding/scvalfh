@@ -9,7 +9,7 @@
 import { nationalClubPath } from '../../domain/club-rating/national-club-teams';
 import { archiveAddress, editionAnchor } from '../../domain/tournaments/editions';
 import type { PastEdition } from '../../domain/tournaments/past-results-schema';
-import { getNationalClubPage, nationalClubOfArchivedTeam } from './national-club-directory';
+import { getNationalClubPage, nationalClubOfArchivedTeam, nationalPageOfSiteClub } from './national-club-directory';
 
 export interface ClubPageLink {
   /** The club's name, as its page is headed. */
@@ -17,8 +17,21 @@ export interface ClubPageLink {
   href: string;
 }
 
+type Edition = Pick<PastEdition, 'id' | 'series'>;
+
+const pageAt = (e: Edition, club: { slug: string; name: string }): ClubPageLink => ({
+  name: club.name,
+  href: `${nationalClubPath(club.slug)}#${editionAnchor(archiveAddress(e).path)}`,
+});
+
 /** The page of the club an archived team plays for, at the edition; null for a team tied to no club. */
-export function archivedTeamClubPage(e: Pick<PastEdition, 'id' | 'series'>, division: string, team: string): ClubPageLink | null {
+export function archivedTeamClubPage(e: Edition, division: string, team: string): ClubPageLink | null {
   const page = getNationalClubPage(nationalClubOfArchivedTeam(e.id, division, team) ?? '');
-  return page ? { name: page.club.name, href: `${nationalClubPath(page.club.slug)}#${editionAnchor(archiveAddress(e).path)}` } : null;
+  return page ? pageAt(e, page.club) : null;
+}
+
+/** The tournament page of a /clubs club, at the edition; null for a club with none. */
+export function siteClubTournamentPage(e: Edition, siteClub: string): ClubPageLink | null {
+  const club = nationalPageOfSiteClub(siteClub);
+  return club ? pageAt(e, club) : null;
 }

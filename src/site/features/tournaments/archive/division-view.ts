@@ -9,22 +9,22 @@ import { shortDate } from '../../../../core/dates';
 import { compareNames } from '../../../../core/name-order';
 import { EN_DASH, listWords, numberWord, ordinal, ordinalWord } from '../../../../core/words';
 import { teamGames, type DivisionKnockout } from '../../../../domain/tournaments/knockout';
-import type { PastDivision, PastEdition, PastGame, PastPoolRow, PastTeam } from '../../../../domain/tournaments/past-results-schema';
+import { teamClubSlugs, type PastDivision, type PastEdition, type PastGame, type PastPoolRow, type PastTeam } from '../../../../domain/tournaments/past-results-schema';
 import { archivedTeamClubPage, type ClubPageLink } from '../../../../store/tournaments/club-pages';
 import type { BracketRoundModel, TieModel } from '../../../shared/brackets/Bracket';
 import type { ChipKind } from '../../../shared/games/describe-game';
 import { editionWhen, rosterAnchor, teamAnchor } from './archive-links';
-import { teamTie } from './club-ties';
 import { gameName, roundHeading, spanName } from './game-names';
 import { resultLine, settledWords, sharedVenue, tieBreakOf, whenWords, type ResultLineModel, type TeamNameModel } from './result-line';
-import { isForfeit, isLevel, knockoutOf, placesMet, poolRanks, recordWords, teamFinish, teamRecord } from './team-results';
+import { isForfeit, isLevel, isRanking, knockoutOf, placesMet, poolRanks, recordWords, teamFinish, teamRecord } from './team-results';
 
 export interface PoolRowView {
   key: string;
   /** The row's id, where no list of teams on the page has the team's. */
   anchor: string | undefined;
   team: TeamNameModel;
-  rank: number;
+  /** Null in a table that ranks nobody (isRanking). */
+  rank: number | null;
   tied: boolean;
   row: PastPoolRow;
 }
@@ -60,11 +60,15 @@ export interface TeamRowView {
 
 export interface OutcomeView {
   /** The champion the source states, with its games; null where it states none. */
-  champion: { team: TeamNameModel; anchor: string; record: string | null; run: RunGameModel[] } | null;
+  champion: { key: string; team: TeamNameModel; anchor: string; record: string | null; run: RunGameModel[] } | null;
   /** The final, the winner first; null where no game was one. */
   final: ResultLineModel | null;
   /** The game for 3rd place. */
   third: ResultLineModel | null;
+  /** The team the champion met in a final whose result the source does not post. */
+  unscoredFinal: TeamNameModel | null;
+  /** The source calls some game of the division a final. */
+  namesFinal: boolean;
 }
 
 export interface GameGroupView {
@@ -88,6 +92,8 @@ export interface DivisionView {
   placing: { heading: string; games: ResultLineModel[] } | null;
   /** The games after the pools of a division with no bracket: finals, and crossovers by the places that met. */
   after: GameGroupView[];
+  /** 'After the pools', or 'After the league games' of a league, which has none (DESIGN §68.3). */
+  afterHeading: string;
   teams: {
     heading: 'Final places' | 'Teams';
     note: string | null;
@@ -133,7 +139,7 @@ class Reader {
     clubOf: TeamClubLookup,
   ) {
     this.teams = new Map(d.teams.map((t) => [t.key, t]));
-    this.names = new Map(d.teams.map((t) => [t.key, { name: t.name, href: clubOf(e, d.slug, t.key)?.href ?? null, california: teamTie(t) !== null }]));
+    this.names = new Map(d.teams.map((t) => [t.key, { name: t.name, href: clubOf(e, d.slug, t.key)?.href ?? null, california: teamClubSlugs(t).length > 0 }]));
     this.ko = knockoutOf(e, d);
     this.venue = sharedVenue(d.games);
   }
@@ -187,12 +193,17 @@ function outcomeOf(r: Reader): OutcomeView | null {
   const key = d.placements.find((p) => p.place === 1)?.team;
   if (key === undefined && finalGame === undefined) return null;
   const third = at(3, 4);
+  const unscored = finalGame !== undefined || key === undefined ? undefined : d.games.findIndex((g) => g.stage === 'final' && g.score === null && g.winner === null && g.sides.some((s) => s.team === key));
   return {
-    champion: key === undefined ? null : { team: r.names.get(key)!, anchor: teamAnchor({ key }), record: r.record(key), run: r.run(key) },
+    champion: key === undefined ? null : { key, team: r.names.get(key)!, anchor: teamAnchor({ key }), record: r.record(key), run: r.run(key) },
     final: finalGame === undefined ? null : r.line(finalGame, null),
     third: third === undefined ? null : r.line(third, null),
+    unscoredFinal: unscored === undefined || unscored < 0 ? null : r.name(unscored, d.games[unscored]!.sides[0].team === key ? 1 : 0),
+    namesFinal: d.games.some((g) => g.stage === 'final'),
   };
 }
+
+const groupStage = (d: PastDivision): string => (d.pools.length > 0 || d.games.some((g) => g.stage === 'pool') ? 'the pools' : 'the league games');
 
 /** Who won a division and its final, for the edition's page. */
 export function divisionOutcome(e: PastEdition, d: PastDivision, clubOf: TeamClubLookup = archivedTeamClubPage): OutcomeView | null {
@@ -232,8 +243,17 @@ function bracketRounds(r: Reader): BracketRoundModel[] | null {
     const days = new Set(games.map((i) => r.d.games[i]!.date));
     const [day] = days;
     const next = tree.rounds[n + 1];
-    // A slot nobody played for: the team that came to the next round without a game there.
-    const byes = next ? round.flatMap((s, i) => (s === null && next[i >> 1] ? [r.name(next[i >> 1]!.game, (i % 2) as 0 | 1).name] : [])) : [];
+    // A slot nobody played for: the team that came to the next round without a game there. One the file has no earlier game
+    // of came some way the file does not hold, so it is not said to have had a bye.
+    const byes = next
+      ? round.flatMap((s, i) => {
+          const to = s === null ? next[i >> 1] : null;
+          if (!to) return [];
+          const side = (i % 2) as 0 | 1;
+          const team = r.d.games[to.game]!.sides[side].team!;
+          return teamGames(r.d, team)[0] === to.game ? [] : [r.name(to.game, side).name];
+        })
+      : [];
     return {
       key: `round-${last - n}`,
       name: roundHeading(last - n, tree),
@@ -371,19 +391,20 @@ export function buildDivisionView(e: PastEdition, d: PastDivision, clubOf: TeamC
     format: formatWords(r),
     california: rows
       .filter((x) => x.team.california)
-      .map((x) => ({ key: x.key, name: x.team.name, href: `#${x.anchor}`, finish: x.place !== null ? (x.place === 1 ? 'Champion' : ordinal(x.place)) : x.finish })),
+      .map((x) => ({ key: x.key, name: x.team.name, href: `#${x.anchor}`, finish: x.place === null ? x.finish : x.workedOut ? `${ordinal(x.place)}*` : x.place === 1 ? 'Champion' : ordinal(x.place) })),
     bracket,
     placing: placing
       ? {
           heading:
             spans.length === placing.length
               ? `Games for ${ordinal(Math.min(...spans.map((s) => s[0])))} to ${ordinal(Math.max(...spans.map((s) => s[1])))} place`
-              : 'Other games after the pools',
+              : `Other games after ${groupStage(d)}`,
           games: [...placing]
             .sort((a, b) => placeOrder(a)[0]! - placeOrder(b)[0]! || placeOrder(a)[1]! - placeOrder(b)[1]! || a - b)
             .map((i) => r.line(i, r.ko.games.get(i)!.span ? spanName(r.ko.games.get(i)!.span!) : r.label(i))),
         }
       : null,
+    afterHeading: `After ${groupStage(d)}`,
     after: [
       ...(placing ? [] : afterPools(r, knockout)),
       ...(others.length > 0 ? [{ key: 'crossovers', heading: 'Between pools, counted in neither table', games: others.map((i) => r.line(i, d.games[i]!.label)) }] : []),
@@ -399,17 +420,18 @@ export function buildDivisionView(e: PastEdition, d: PastDivision, clubOf: TeamC
         }
       : null,
     pools: d.pools.map((p) => {
-      const ranks = poolRanks(p.rows);
+      const ranks = isRanking(p.rows) ? poolRanks(p.rows) : p.rows.map(() => ({ rank: null, tied: false }));
       return {
         name: p.name,
         rows: p.rows.map((row, i) => ({
           key: row.team,
-          anchor: listed ? undefined : teamAnchor({ key: row.team }),
+          // The champion's anchor is the section on how it won.
+          anchor: listed || row.team === outcome?.champion?.key ? undefined : teamAnchor({ key: row.team }),
           team: r.names.get(row.team)!,
           ...ranks[i]!,
           row,
         })),
-        games: played.filter(({ g }) => inPool(g) && g.pool === p.name).map(({ g, i }) => r.line(i, isForfeit(g) ? g.label : null)),
+        games: played.filter(({ g }) => inPool(g) && g.pool === p.name).map(({ i }) => r.line(i, null)),
       };
     }),
     days: [...days].map(([date, games]) => ({ id: `day-${date}`, heading: shortDate(date), games })),

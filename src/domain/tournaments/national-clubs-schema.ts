@@ -21,10 +21,10 @@
  *
  * **An event** (`events`, keyed by the event's data name: festival, shootingstar, nitq, winterescape) lists the clubs
  * researched for it (`clubs`); a team at the event matches only those clubs, and a team none matches gets an automatic
- * club of its own name (src/store/tournaments/live-event-files.ts). `overrides` holds what the event says of a club
- * differently from the club's own entry: extra prefixes (which win over another listed club's prefix at that event),
- * and the name, region, website or description its pages print. `teams` ties a team name at the event to a listed club,
- * or to none.
+ * club of its own name (src/store/tournaments/live-event-files.ts). `overrides` holds what is true of a club at that
+ * event alone: extra prefixes (which win over another listed club's prefix there) and notes on its teams. Its name,
+ * region, website and description are its entry's at every event: every page of a club says one thing of it (DESIGN
+ * §74.1). `teams` ties a team name at the event to a listed club, or to none.
  *
  * Invariants (one file-level `superRefine`):
  *   1. club slugs and aliases are unique together;
@@ -125,15 +125,9 @@ export const NationalClubTeamSchema = z.object({
   note: text.optional(),
 });
 
-export const ClubEventOverrideSchema = z.object({
+export const ClubEventOverrideSchema = z.strictObject({
   /** Prefixes tried for this club at this event only; one another listed club also has gives way to it here. */
   match: z.array(prefix).min(1).optional(),
-  /** The name the event's pages print, where it is not the club's. */
-  name: text.optional(),
-  /** The event's own region, website or description, where it is not the club's (null: none at this event). */
-  region: text.nullable().optional(),
-  website: httpUrl.nullable().optional(),
-  description: text.nullable().optional(),
   /** A note on one team, keyed by its TourneyMachine name verbatim. */
   teamNotes: z.record(z.string().min(1), text).optional(),
 });
@@ -240,12 +234,6 @@ function checkNationalClubs(f: z.infer<typeof NationalClubsObject>, ctx: Ctx): v
         if (other !== undefined) issue(ctx, ['events', key, 'overrides', s, 'match', j], `${m} is also ${other}'s prefix at ${key}`);
         eventOwner.set(m, s);
       });
-      if ((o.region || o.website || o.description) && (club?.evidence ?? []).length === 0) {
-        issue(ctx, ['events', key, 'overrides', s], 'a region, website or description cites its evidence');
-      }
-      if (o.description && descriptionWords(o.description) > 25) {
-        issue(ctx, ['events', key, 'overrides', s, 'description'], 'a club description is one sentence of at most 25 words');
-      }
     }
     const tied = new Set<string>();
     e.teams?.forEach((t, i) => {

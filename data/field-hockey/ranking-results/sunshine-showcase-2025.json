@@ -2886,13 +2886,8 @@
         }
       ],
       "name": "U-12 Co-Ed",
-      "note": null,
-      "placements": [
-        {
-          "place": 1,
-          "team": "h2o-u12"
-        }
-      ],
+      "note": "The teams played several knockouts, split by pool place. H2O U12, the one TourneyMachine names as the winner, won a lower one.",
+      "placements": [],
       "pools": [
         {
           "name": "Pool A",
@@ -7744,13 +7739,8 @@
         }
       ],
       "name": "U-14 Girls 11v11",
-      "note": null,
-      "placements": [
-        {
-          "place": 1,
-          "team": "true-grit"
-        }
-      ],
+      "note": "The teams played several knockouts, split by pool place. True Grit, the one TourneyMachine names as the winner, won a lower one.",
+      "placements": [],
       "pools": [
         {
           "name": "Pool A",
@@ -15411,13 +15401,8 @@
         }
       ],
       "name": "U-16 Girls",
-      "note": null,
-      "placements": [
-        {
-          "place": 1,
-          "team": "saints"
-        }
-      ],
+      "note": "The teams played several knockouts, split by pool place. Saints, the one TourneyMachine names as the winner, won a lower one.",
+      "placements": [],
       "pools": [
         {
           "name": "Pool A",
@@ -21760,13 +21745,8 @@
         }
       ],
       "name": "U-19 Girls",
-      "note": null,
-      "placements": [
-        {
-          "place": 1,
-          "team": "pa-power"
-        }
-      ],
+      "note": "The teams played several knockouts, split by pool place. Pa Power, the one TourneyMachine names as the winner, won a lower one.",
+      "placements": [],
       "pools": [
         {
           "name": "Pool A",

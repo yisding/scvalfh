@@ -29,7 +29,7 @@ export function loadNationalClubs(raw: unknown, hasClub?: (slug: string) => bool
   return file;
 }
 
-/** A club as one event's pages see it: the club's own entry with the event's overrides applied. */
+/** A club as one event's pages see it: its own entry, with the event's prefixes and team notes. */
 export interface EventClub {
   slug: string;
   /** The club whose tournament page its teams are on: itself, or the club it is a program of (rootClub). */
@@ -71,14 +71,14 @@ export function eventClubs(file: NationalClubsFile, event: string): EventClubs {
     return {
       slug,
       page: c.programOf ?? slug,
-      name: o.name ?? c.name,
+      name: c.name,
       match: [...c.match.filter((m) => !eventPrefixes.has(m)), ...(o.match ?? [])],
-      region: o.region !== undefined ? o.region : (c.region ?? null),
+      region: c.region ?? null,
       california: c.california ?? false,
       norCal: c.norCal ?? false,
       siteClub: c.siteClub ?? null,
-      website: o.website !== undefined ? o.website : (c.website ?? null),
-      description: o.description !== undefined ? o.description : (c.description ?? null),
+      website: c.website ?? null,
+      description: c.description ?? null,
       ...(o.teamNotes ? { teamNotes: o.teamNotes } : {}),
       evidence: c.evidence ?? [],
     };
@@ -115,6 +115,19 @@ export function tieTeam(file: NationalClubsFile, team: string, event?: string): 
   let m = byEvent.get(key);
   if (!m) byEvent.set(key, (m = event === undefined ? globalMatcher(file) : eventMatcher(eventClubs(file, event))));
   return m(team);
+}
+
+/**
+ * The teams at an event that none of its clubs claims while a club of the registry would, by its own prefix (DESIGN
+ * §74.1): each a line for a refresh to print, never a tie. A name can start as another club's does ("Ambush" at the
+ * Winter Escape is not Charlotte Ambush), so a person adds the club to the event or a `teams` entry saying it is none.
+ */
+export function unclaimedTeams(file: NationalClubsFile, event: string, teams: readonly string[]): Array<{ team: string; club: string }> {
+  return [...new Set(teams)].flatMap((team) => {
+    if (tieTeam(file, team, event).via !== 'none') return [];
+    const { club, via } = tieTeam(file, team);
+    return club !== null && via === 'prefix' ? [{ team, club }] : [];
+  });
 }
 
 /** The club itself, or the club it is a program of. */

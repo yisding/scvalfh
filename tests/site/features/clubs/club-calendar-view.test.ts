@@ -21,6 +21,10 @@ import { lastDay } from '../../../../src/domain/clubs/club-events-schema';
 import { getClubSlugs } from '../../../../src/store/clubs/clubs';
 import { editionOfCalendarId } from '../../../../src/domain/tournaments/editions';
 import { builtEditions } from '../../../../src/store/tournaments/tournaments';
+import { nationalPageOfSiteClub } from '../../../../src/store/tournaments/national-club-directory';
+import { pastEditionForCalendarEvent } from '../../../../src/store/tournaments/past-results';
+import { editionHref } from '../../../../src/site/features/tournaments/archive/archive-links';
+import { TOURNAMENT_KINDS } from '../../../../src/site/features/tournaments/clubs/club-next';
 
 const file = getClubEventsFile();
 const html = renderToStaticMarkup(createElement(ClubCalendarPage));
@@ -43,16 +47,22 @@ describe('date words', () => {
 describe('the calendar view', () => {
   const view = buildClubCalendarView();
 
-  it('puts every event in exactly one place', () => {
+  it('puts every event in exactly one place, but one over with results on this site, which its tournament page has', () => {
     const placed = [...view.underway, ...view.months.flatMap((m) => m.events), ...view.undated, ...view.earlier].map((e) => e.id);
-    expect(placed.sort()).toEqual(file.events.map((e) => e.id).sort());
+    expect(new Set(placed).size).toBe(placed.length);
+    const left = file.events.filter((e) => !placed.includes(e.id));
+    expect(left.length).toBeGreaterThan(0);
+    for (const e of left) {
+      expect(lastDay(e)! < file.capturedAt, e.id).toBe(true);
+      expect(pastEditionForCalendarEvent(e.id)?.relation, e.id).toBe('this');
+    }
   });
 
   it('splits on the day the list was read, not the build’s clock', () => {
     for (const e of getClubEvents()) {
       const last = lastDay(e);
       const inEarlier = view.earlier.some((r) => r.id === e.id);
-      expect(inEarlier, e.id).toBe(last !== null && last < file.capturedAt);
+      expect(inEarlier, e.id).toBe(last !== null && last < file.capturedAt && pastEditionForCalendarEvent(e.id)?.relation !== 'this');
       const inUnderway = view.underway.some((r) => r.id === e.id);
       expect(inUnderway, e.id).toBe(e.start !== null && e.start < file.capturedAt && last! >= file.capturedAt);
     }
@@ -95,7 +105,7 @@ describe('/club-calendar, rendered', () => {
     const view = buildClubCalendarView();
     expect(html).toContain(`As listed ${view.checkedOn}`);
     for (const m of view.months) expect(html).toContain(`id="month-${m.id}"`);
-    for (const e of file.events) expect(html, e.id).toContain(`id="${e.id}"`);
+    for (const e of [...view.underway, ...view.months.flatMap((m) => m.events), ...view.undated, ...view.earlier]) expect(html, e.id).toContain(`id="${e.id}"`);
     expect(html).toContain('id="where-posted"');
     for (const r of file.resources) expect(html).toContain(`href="${r.url.replace(/&/g, '&amp;')}"`);
   });
@@ -116,20 +126,31 @@ describe('/club-calendar, rendered', () => {
 });
 
 describe('the links in', () => {
+  it('a line leads to the event’s entry here, or to its results when it is over and they are on this site', () => {
+    const anchors = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+    for (const slug of getClubSlugs()) {
+      for (const l of clubEventLines(slug)) {
+        const past = pastEditionForCalendarEvent(l.id);
+        if (l.href.startsWith('/club-calendar#')) expect(anchors.has(l.id), l.href).toBe(true);
+        else expect(l.href, l.id).toBe(past?.relation === 'this' ? editionHref(past.edition) : null);
+      }
+    }
+  });
+
   it('/clubs links the calendar', () => {
     expect(renderToStaticMarkup(createElement(ClubsPage))).toContain('href="/club-calendar"');
   });
 
-  it('a club page lists each event it hosts or enters, linking its anchor', async () => {
+  it('a club page lists each event it hosts or enters, linking its anchor; its tournaments are on its tournament page, when it has one', async () => {
     for (const slug of getClubSlugs()) {
-      const lines = clubEventLines(slug);
+      const lines = clubEventLines(slug, nationalPageOfSiteClub(slug) ? (e) => !TOURNAMENT_KINDS.has(e.kind) : undefined);
       const page = await renderClub(slug);
       if (lines.length === 0) {
         expect(page, slug).not.toContain('id="events"');
         continue;
       }
       expect(page, slug).toContain('id="events"');
-      for (const l of lines) expect(page, slug).toContain(`href="/club-calendar#${l.id}"`);
+      for (const l of lines) expect(page, slug).toContain(`href="${l.href}"`);
     }
   });
 });

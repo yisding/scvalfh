@@ -8,7 +8,7 @@ import type { EventModel, TeamRef } from './event-model';
 import { teamRef } from './event-model';
 import { fedBy } from './placement-path';
 import type { PlaceModel } from './pools';
-import { placeOf } from './pools';
+import { placeOf, poolComplete } from './pools';
 import { sidePlays, sidesOf } from './sides';
 import type { TeamGameModel } from './team-games';
 import { teamGames } from './team-games';
@@ -23,7 +23,10 @@ export interface TeamCardModel {
   next: TeamGameModel | null;
   /** A curated note on the team (national-clubs.json, the event's teamNotes). */
   note: string | null;
-  /** Its pool feeds a placement game TourneyMachine has not put the team in yet. */
+  /**
+   * Its place in its pool feeds a placement game TourneyMachine has not put the team in yet: any place of the pool's
+   * while the pool plays, the team's own, or each it is tied for, once the pool is complete.
+   */
   placementAhead: boolean;
   /**
    * The number of a placement game of the team's ('B1') whose winner or loser plays on in a game TourneyMachine has
@@ -38,13 +41,14 @@ export interface TeamCardModel {
 }
 
 /**
- * A team's record at the event: every final game, those after its pool among them, a level one a tie (DESIGN §74.5).
- * TourneyMachine's own record, which the pool tables print, counts the pool's games alone.
+ * A team's record at the event: every final game, those after its pool and exhibitions among them, a level one a tie
+ * (DESIGN §74.5), so it is what the results listed under it add up to. TourneyMachine's own record, which the pool
+ * tables print, counts the pool's games alone.
  */
 export function gameRecord(m: EventModel, teamId: string): string | null {
   const r = { w: 0, l: 0, t: 0 };
   for (const g of m.gamesOfTeam.get(teamId) ?? []) {
-    if (g.status !== 'final' || g.score === null || g.exhibition) continue;
+    if (g.status !== 'final' || g.score === null) continue;
     const own = sidesOf(m, g).find((s) => sidePlays(s) && s.team!.id === teamId);
     r[own?.result === 'won' ? 'w' : own?.result === 'lost' ? 'l' : 't'] += 1;
   }
@@ -65,16 +69,18 @@ export function teamCard(m: EventModel, teamId: string): TeamCardModel {
     return fed.some((f) => f.game.sides[f.side].teamId === null && (outcome === null || f.game.sides[f.side].from!.outcome === outcome));
   });
   const club = m.clubBySlug.get(m.clubOfTeam.get(teamId)!)!;
+  const place = placeOf(m, teamId);
+  const open = (p: number) => place === null || !poolComplete(m, team.poolId) || (p >= place.first && p <= place.last);
   return {
     team: teamRef(m, teamId),
     record: gameRecord(m, teamId),
-    place: placeOf(m, teamId),
+    place,
     last: games.filter((g) => g.status === 'final').at(-1) ?? null,
     next: games.find((g) => g.status !== 'final') ?? null,
     note: club.teamNotes[teamId] ?? null,
     placementAhead:
       !games.some((g) => g.kind === 'placement') &&
-      (m.placementOfDivision.get(team.divisionKey) ?? []).some((g) => g.sides.some((s) => s.source?.poolId === team.poolId)),
+      (m.placementOfDivision.get(team.divisionKey) ?? []).some((g) => g.sides.some((s) => s.source?.poolId === team.poolId && open(s.source.place))),
     fedAhead: feeding?.number ?? null,
   };
 }

@@ -12,11 +12,11 @@ import type { ArchiveEdition } from '../../../../../domain/tournaments/archive-e
 import LocalTeamList from '../LocalTeamList';
 import { ResultSentence } from '../ResultLines';
 import TeamName from '../TeamName';
-import ArchiveChrome, { archiveTabs } from './ArchiveChrome';
+import ArchiveChrome, { archiveTabs, editionAges } from './ArchiveChrome';
 import DivisionBody from './DivisionBody';
 import { buildDivisionView } from '../division-view';
 import { divisionWords } from '../division-words';
-import { buildEditionView, type EditionDivisionRow } from '../edition-view';
+import { buildEditionView, underWay, type EditionDivisionRow } from '../edition-view';
 import { editionHeading } from '../../../../../store/tournaments/tournaments';
 
 /**
@@ -30,6 +30,9 @@ import { editionHeading } from '../../../../../store/tournaments/tournaments';
  * DivisionBody's → h2 About these results. Field hockey's alone. Takes the root OG card.
  */
 
+/** Words with a period at the end, where an abbreviation has not put one there ('in Virginia Beach, Va.'). */
+const sentence = (words: string) => (words.endsWith('.') ? words : `${words}.`);
+
 /** Whether any division names a champion or another place, for the description. */
 const placesNamed = (e: ArchiveEdition) => e.file.divisions.some((d) => d.placements.length > 0);
 
@@ -40,7 +43,9 @@ export function archiveEditionMetadata(edition: ArchiveEdition): Metadata {
   const e = edition.file;
   const view = buildEditionView(e);
   const heading = editionHeading(edition);
-  const title = `${heading} results`;
+  // A region's tournaments of one year, one per age group, share a heading; a browser tab and a search result need the age.
+  const age = editionAges(edition);
+  const title = `${heading}${age ? `, ${age}` : ''} results`;
   const tables = hasPools(e);
   const what = placesNamed(edition) ? (tables ? 'pool tables, scores and champions' : 'scores and champions') : tables ? 'pool tables and scores' : 'scores';
   const description = `Results of the ${heading}, ${view.when}${e.place ? `, ${e.place}` : ''}: ${plural(e.divisions.length, 'division')}, with ${what} as ${e.organizer} published them. Unofficial.`;
@@ -67,7 +72,7 @@ export function ArchiveEditionPage({
   const view = buildEditionView(e);
   const tabs = archiveTabs(edition, year);
   const only = e.divisions.length === 1 ? e.divisions[0]! : null;
-  const elsewhere = others.filter((o) => !tabs.some((t) => t.href === o.path));
+  const elsewhere = others.filter((o) => o.path !== view.next?.href && !tabs.some((t) => t.href === o.path));
 
   return (
     <div className="pb-section-lg">
@@ -121,7 +126,9 @@ export function ArchiveEditionPage({
                       <Outcome outcome={d.outcome} />
                     </span>
                   ) : null}{' '}
-                  {d.counts ? <span className="block text-cell text-ink-2">{d.counts}</span> : null}
+                  {d.counts || d.unnamed ? (
+                    <span className="block text-cell text-ink-2">{[d.counts, d.unnamed ? 'no champion named' : null].filter(Boolean).join(' · ')}</span>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -139,8 +146,8 @@ export function ArchiveEditionPage({
         <SectionHeader id="about" kicker="About these results" meta={`Read ${dateWithYear(e.capturedOn)}`} />
         <div className="flex max-w-prose flex-col gap-3 text-body text-ink-2">
           <p className="m-0">
-            The organizer, {e.organizer}, calls it the {e.name}.{' '}
-            {e.venue || e.place ? `It was played${e.venue ? ` at ${e.venue}` : ''}${e.place ? ` in ${e.place}` : ''}.` : null}
+            {sentence(`The organizer, ${e.organizer}, calls it the ${e.name}`)}{' '}
+            {e.venue || e.place ? sentence(`It ${underWay(e) ? 'is' : 'was'} played${e.venue ? ` at ${e.venue}` : ''}${e.place ? ` in ${e.place}` : ''}`) : null}
           </p>
           {e.notes.map((n) => (
             <p key={n} className="m-0">

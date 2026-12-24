@@ -3,6 +3,7 @@
  * divisions. Pure, as every builder of the archive: it takes the edition it reads, so tests feed files built in memory.
  */
 import { plural } from '../../../../core/words';
+import { playsForTitle } from '../../../../domain/tournaments/archive-editions';
 import type { PastDivision, PastEdition, PastGame } from '../../../../domain/tournaments/past-results-schema';
 import type { NextLink } from './archive-links';
 import { divisionHref, editionWhen, nextLink } from './archive-links';
@@ -36,6 +37,8 @@ export interface EditionDivisionRow {
   counts: string;
   /** Who won it and the final's line; null where the source names no champion and no game was a final. */
   outcome: Pick<OutcomeView, 'champion' | 'final'> | null;
+  /** The event plays for a title, its games are over, and the source names no champion here (DESIGN §74.2). */
+  unnamed: boolean;
 }
 
 export interface EditionView {
@@ -57,9 +60,13 @@ function counts(d: PastDivision): string {
 }
 
 export function buildEditionView(e: PastEdition, clubOf?: TeamClubLookup): EditionView {
+  const over = playsForTitle(e) && !underWay(e);
   return {
     when: editionWhen(e),
-    divisions: e.divisions.map((d) => ({ slug: d.slug, name: divisionWords(d.name), href: divisionHref(e, d), counts: counts(d), outcome: divisionOutcome(e, d, clubOf) })),
+    divisions: e.divisions.map((d) => {
+      const outcome = divisionOutcome(e, d, clubOf);
+      return { slug: d.slug, name: divisionWords(d.name), href: divisionHref(e, d), counts: counts(d), outcome, unnamed: over && !outcome?.champion };
+    }),
     california: localTeams(e),
     next: nextLink(e),
   };

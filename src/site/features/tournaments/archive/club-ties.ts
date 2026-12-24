@@ -4,6 +4,7 @@ import type { PastEdition, PastTeam } from '../../../../domain/tournaments/past-
 import { teamClubSlugs } from '../../../../domain/tournaments/past-results-schema';
 import type { RegionId } from '../../../../model/ids';
 import { getClub } from '../../../../store/clubs/clubs';
+import { siteClubTournamentPage } from '../../../../store/tournaments/club-pages';
 import { teamHref } from './archive-links';
 import { divisionWords } from './division-words';
 import { finishWords, recordWords, teamRecord } from './team-results';
@@ -15,12 +16,14 @@ export interface ClubLink {
   siteRegion: RegionId | null;
 }
 
-export function clubLink(slug: string): ClubLink {
+/** Its one tournament page, opened at the edition (DESIGN §74.1); its /clubs page where it has none. */
+export function clubLink(slug: string, e: Pick<PastEdition, 'id' | 'series'>): ClubLink {
   const club = getClub(slug);
+  const page = siteClubTournamentPage(e, slug);
   return {
     slug,
-    name: club ? clubDisplayName(club) : slug,
-    href: `/clubs/${slug}`,
+    name: page?.name ?? (club ? clubDisplayName(club) : slug),
+    href: page?.href ?? `/clubs/${slug}`,
     siteRegion: club ? CLUB_REGION_SITE_REGION[club.region] : null,
   };
 }
@@ -34,9 +37,9 @@ export interface TeamTie {
   joint: boolean;
 }
 
-export function teamTie(t: Pick<PastTeam, 'club' | 'joint'>): TeamTie | null {
+export function teamTie(e: Pick<PastEdition, 'id' | 'series'>, t: Pick<PastTeam, 'club' | 'joint'>): TeamTie | null {
   const slugs = teamClubSlugs(t);
-  return slugs.length > 0 ? { clubs: slugs.map(clubLink), joint: t.club === null } : null;
+  return slugs.length > 0 ? { clubs: slugs.map((slug) => clubLink(slug, e)), joint: t.club === null } : null;
 }
 
 export interface LocalTeamRow {
@@ -60,7 +63,7 @@ export function localTeams(e: PastEdition): LocalTeamRow[] {
   return e.divisions.flatMap((d) =>
     d.teams
       .flatMap((t) => {
-        const tie = teamTie(t);
+        const tie = teamTie(e, t);
         return tie ? [{ t, tie }] : [];
       })
       .map(({ t, tie }) => {

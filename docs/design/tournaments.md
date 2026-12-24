@@ -1245,8 +1245,8 @@ page says only what its source states.
   the event's anchor (`#festival-2026`; `clubPageRedirects`, `src/domain/tournaments/redirects.ts`). A program's leads to
   its parent's. Fitchburg's clubs had automatic names until its teams were tied by hand, so a table there says which club
   each was. A club still tied to no registry club leads to its event's Clubs tab.
-- **A club's name is a link to that page, everywhere**: a live event's Clubs tab and team pages, and every archived
-  page, opened at the event (`src/store/tournaments/club-pages.ts`). A name tied to no club is plain text. In a live
+- **A club's name is a link to that page, everywhere**: a live event's Clubs tab and team pages, the clubs entered in an
+  event whose schedule is not out, and every archived page, opened at the event (`src/store/tournaments/club-pages.ts`). A name tied to no club is plain text. In a live
   event's games and tables a team's name leads to the team's page, which names its club.
 - **`/clubs/<slug>` is for players, programs and sources.** Its results and per-event links are gone. When the club has a
   national page the two show one tab row, "Tournaments" and "Players" (`src/site/features/tournaments/clubs/ClubTabs.tsx`),
@@ -1314,9 +1314,9 @@ page says only what its source states.
 
 ### 74.5 One rule for a record
 
-A record is every game with a score, a level one as a tie. It is the same on a team's page, its club's, an event's lists
-and an archived division's places. Pool records are in the pool tables, and order the Clubs tab by win rate (§37.8). A
-shoot-out's winner counts only where the source prints it.
+A record is every game with a score, a level one as a tie and an exhibition with the rest. It is the same on a team's
+page, its club's, an event's lists and an archived division's places. Pool records are in the pool tables, and order the
+Clubs tab by win rate (§37.8). A shoot-out's winner counts only where the source prints it.
 
 ### 74.6 The index, the calendar and the way in
 
@@ -1328,7 +1328,8 @@ shoot-out's winner counts only where the source prints it.
 - **`/tournaments/nitq`** lists every site's past seasons.
 - **One tab row**, Tournaments, National clubs and Calendar (`src/site/features/tournaments/TournamentTabs.tsx`), heads the
   three. The calendar's "Earlier" keeps, folded, only the events with no results on this site.
-- **An event's hub** changes its order once every game is final: results by age group first, then the California teams, the
+- **An event's hub** changes its order once every game is final: results by age group first (each final for 1st place,
+  and the winners of the pools that feed none where the event's rules recognize them, §35.5, §37), then the California teams, the
   reader's teams and About. While it is ahead or on, the reader's teams lead, then California's, the latest results, what
   is next and the age groups. The list of clubs is the Clubs tab's alone.
 - **Tournaments is a header link** in field hockey's build, its seventh (the row is drawn tight, §40), and Tournaments and

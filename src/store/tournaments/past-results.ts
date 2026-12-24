@@ -22,13 +22,11 @@ import { validateData } from '../../core/schema-primitives';
 import type { PastJoins } from '../../domain/tournaments/past-editions';
 import { checkPastEditions } from '../../domain/tournaments/past-editions';
 import type {
-  PastDivision,
   PastEdition,
   PastMissingFile,
-  PastTeam,
 } from '../../domain/tournaments/past-results-schema';
 import type { ArchiveEditionKey } from '../../domain/tournaments/redirects';
-import { PastMissingFileSchema, loadPastEdition, teamClubSlugs } from '../../domain/tournaments/past-results-schema';
+import { PastMissingFileSchema, loadPastEdition } from '../../domain/tournaments/past-results-schema';
 import { cannotRead, jsonNamesIn, readBuildJson, readOnFirstCall } from '../build-file';
 import { getClubEvents } from '../clubs/club-events';
 import { getClub } from '../clubs/clubs';
@@ -87,10 +85,6 @@ const MISSING: PastMissingFile =
     ? validateData('past-results-missing', PastMissingFileSchema, missingRaw)
     : EMPTY_MISSING;
 
-export function getPastEdition(id: string): PastEdition | undefined {
-  return getPastEditions().find((e) => e.id === id);
-}
-
 /** The events whose last edition published no results we found. */
 export function getPastMissing(): PastMissingFile {
   return MISSING;
@@ -107,21 +101,4 @@ export function pastEditionForCalendarEvent(calendarId: string): { edition: Past
     .filter((e) => e.next.calendarId === calendarId)
     .at(-1);
   return previous ? { edition: previous, relation: 'previous' } : null;
-}
-
-export interface PastClubTeam {
-  edition: PastEdition;
-  division: PastDivision;
-  team: PastTeam;
-}
-
-/** Every archived team a club entered, its joint squads' included, in edition order, then division order, then name. */
-export function pastTeamsForClub(club: string): PastClubTeam[] {
-  const out: PastClubTeam[] = [];
-  for (const edition of getPastEditions()) {
-    for (const division of edition.divisions) {
-      for (const team of division.teams) if (teamClubSlugs(team).includes(club)) out.push({ edition, division, team });
-    }
-  }
-  return out;
 }

@@ -5,12 +5,13 @@ import { notFound } from 'next/navigation';
 import { HAS_NATIONAL_CLUBS } from '../../../../catalog/sports/features';
 import { plural } from '../../../../core/words';
 import { NATIONAL_CLUBS_PATH } from '../../../../domain/club-rating/national-club-teams';
-import { getNationalClubPages } from '../../../../store/tournaments/national-club-directory';
+import { getNationalClubPages, siteClubsOfNational } from '../../../../store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../../store/tournaments/national-clubs';
 import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import SectionHeader from '../../../ui/SectionHeader';
 import TournamentTabs from '../TournamentTabs';
+import { siteClubInfo } from '../event/site-clubs';
 import FindClub from './FindClub';
 import { buildNationalIndex } from './national-index-view';
 
@@ -24,7 +25,11 @@ import { buildNationalIndex } from './national-index-view';
  */
 const TITLE = 'National clubs';
 
-const nameOf = (slug: string) => getNationalClubs().clubs.find((c) => c.slug === slug)?.name ?? slug;
+/** The region /clubs gives a club, by its registry slug. */
+const siteRegionOf = (slug: string) => {
+  const site = siteClubsOfNational().get(slug);
+  return site === undefined ? null : (siteClubInfo(site)?.regionLabel ?? null);
+};
 
 export function nationalIndexMetadata(): Metadata {
   if (!HAS_NATIONAL_CLUBS) return { title: 'Page not found' };
@@ -40,7 +45,7 @@ export function nationalIndexMetadata(): Metadata {
 
 export function NationalClubsIndexPage() {
   if (!HAS_NATIONAL_CLUBS) notFound();
-  const view = buildNationalIndex(getNationalClubPages(), nameOf);
+  const view = buildNationalIndex(getNationalClubPages(), getNationalClubs().clubs, siteRegionOf);
   return (
     <div className="pb-section-lg">
       <PageHeader title={TITLE} meta={<span>{plural(view.clubs, 'club')} at the tournaments</span>}>
@@ -64,7 +69,7 @@ export function NationalClubsIndexPage() {
           <ul className="sx-auto m-0 list-none p-0">
             {g.rows.map((r) => (
               <li key={r.slug} className="min-w-0 border-b border-hairline py-1.5" data-club-row={r.find}>
-                <Link href={r.href} prefetch={false} className="text-body font-semibold">
+                <Link href={r.href} prefetch={false} className="inline-flex min-h-6 items-center text-body font-semibold">
                   {r.name}
                 </Link>{' '}
                 {r.note || r.region ? (

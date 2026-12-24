@@ -1,10 +1,12 @@
 /**
- * The archived editions' pages (DESIGN §44, §58), under /tournaments: the index's Last season lists every past
- * edition by region with its champions and the local clubs' teams, says which events published nothing, and lists the
- * ranking-results editions by series; an edition page lists its divisions, its series' other years and its sources;
- * a division page prints the pool tables and every game; both carry the edition's tabs and the breadcrumb; a
- * ranking-only edition reads right with its sparser fields; and the archive is reached from the club pages, the club
- * calendar, this year's event pages, the More sheet and the sitemap. The view helpers rank pools and word finishes.
+ * The archived editions' pages under /tournaments, through the real route files (DESIGN §44, §58, §74): the index has
+ * every tournament with results as one line, its years the links, and no team; a series page lists its editions, the
+ * NITQ's every site's past seasons; an edition's page leads with who won each division, then the California teams, and is
+ * the division's page where it has one alone; a division's page prints its tables, games and rosters; every team's name
+ * leads to its club's one page. The archive is reached from the clubs' pages, the club calendar, this year's event pages
+ * and the sitemap. The view helpers rank pools, word finishes and count records.
+ *
+ * What each game was and who won is tests/site/features/tournaments/archive-division.test.ts'.
  */
 
 import { createElement } from 'react';
@@ -12,33 +14,32 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import ClubPage from '../../../app/clubs/[slug]/page';
+import NationalClubRoute, { generateStaticParams as nationalClubParams } from '../../../app/national-clubs/[club]/page';
 import sitemap from '../../../app/sitemap';
 import DivisionRoute, { generateMetadata as divisionMetadataRoute, generateStaticParams as divisionParams } from '../../../app/tournaments/[series]/[edition]/[division]/page';
 import EditionLayoutRoute from '../../../app/tournaments/[series]/[edition]/layout';
 import EditionRoute, { generateMetadata as editionMetadataRoute, generateStaticParams as editionParams } from '../../../app/tournaments/[series]/[edition]/page';
 import IndexRoute from '../../../app/tournaments/page';
-import SeriesRoute from '../../../app/tournaments/[series]/page';
-import { eventRow } from '../../../src/site/features/club-calendar/calendar-view';
-import { MORE_LINKS } from '../../../src/site/shell/nav-links';
-import { buildHubView } from '../../../src/site/features/tournaments/index/archive-index-view';
-import {
-  divisionHref,
-  editionHref,
-  nextLink,
-} from '../../../src/site/features/tournaments/archive/archive-links';
-import {
-  finishWords,
-  poolRanks,
-  teamRecord,
-} from '../../../src/site/features/tournaments/archive/team-results';
-import { playedGames, underWay } from '../../../src/site/features/tournaments/archive/edition-view';
-import { getPastEditions, getPastMissing } from '../../../src/store/tournaments/past-results';
-import { getRankingEditions } from '../../../src/store/tournaments/ranking-results';
-import type { PastDivision, PastEdition, PastPoolRow } from '../../../src/domain/tournaments/past-results-schema';
-import { getClubEvents } from '../../../src/store/clubs/club-events';
-import { archiveAddress } from '../../../src/domain/tournaments/editions';
+import SeriesRoute, { generateStaticParams as seriesParams } from '../../../app/tournaments/[series]/page';
 import { FIXED_PAGES } from '../../../scripts/checks/lib/prerender/fixed-pages';
-import { stripTags } from '../../support/html-text';
+import type { ArchiveEdition } from '../../../src/domain/tournaments/archive-editions';
+import { nitqSeasonEdition, seriesPath } from '../../../src/domain/tournaments/editions';
+import type { PastDivision, PastEdition, PastPoolRow } from '../../../src/domain/tournaments/past-results-schema';
+import { eventRow } from '../../../src/site/features/club-calendar/calendar-view';
+import { divisionHref, editionHref, nextLink } from '../../../src/site/features/tournaments/archive/archive-links';
+import { divisionWords } from '../../../src/site/features/tournaments/archive/division-words';
+import { playedGames, underWay } from '../../../src/site/features/tournaments/archive/edition-view';
+import { finishWords, poolRanks, teamRecord } from '../../../src/site/features/tournaments/archive/team-results';
+import { buildTournamentsIndex } from '../../../src/site/features/tournaments/index/tournaments-view';
+import { MORE_LINKS } from '../../../src/site/shell/nav-links';
+import { getClubEvents } from '../../../src/store/clubs/club-events';
+import { archiveEditionOfId, archiveEditions } from '../../../src/store/tournaments/archive';
+import { archivedTeamClubPage } from '../../../src/store/tournaments/club-pages';
+import { getFestival, hasFestival } from '../../../src/store/tournaments/live-event-files';
+import { getPastEditions, getPastMissing } from '../../../src/store/tournaments/past-results';
+import { builtEditions, builtSeries, seriesName } from '../../../src/store/tournaments/tournaments';
+import { UPCOMING_EVENTS } from '../../../src/domain/tournaments/upcoming-events';
+import { textOf } from '../../support/html-text';
 import { festivalRoutes, params, upcomingRoutes } from '../../support/tournament-routes';
 
 // This year's event pages, at /tournaments/<series>/<edition> (DESIGN §57), through the real route files.
@@ -48,166 +49,484 @@ const { Hub: ShootingStarPage } = festivalRoutes('shootingstar');
 const { Hub: SunshinePage } = SUNSHINE;
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
 
-const hub = render(createElement(IndexRoute));
-const editions = getPastEditions();
-const sunshine = editions.find((e) => e.id === 'sunshine-showcase-2026')!;
+const index = render(createElement(IndexRoute));
+const all = archiveEditions();
 
 /** An archived file's edition and division pages, through the real route files, by the file's id. */
-const fileOf = (id: string): PastEdition => [...editions, ...getRankingEditions()].find((e) => e.id === id)!;
-const routeParams = (id: string) => {
-  const { series, edition } = archiveAddress(fileOf(id));
-  return { series, edition };
+const editionOf = (id: string): ArchiveEdition => archiveEditionOfId(id)!;
+const fileOf = (id: string): PastEdition => editionOf(id).file;
+const routeParams = (id: string) => ({ series: editionOf(id).series, edition: editionOf(id).edition });
+const pages = new Map<string, Promise<string>>();
+const once = (key: string, make: () => Promise<React.ReactElement>) => {
+  if (!pages.has(key)) pages.set(key, make().then(render));
+  return pages.get(key)!;
 };
-const EditionPage = (id: string) => EditionRoute(params(routeParams(id)));
-const DivisionPage = (id: string, division: string) => DivisionRoute(params({ ...routeParams(id), division }));
+const editionPage = (id: string) => once(id, () => EditionRoute(params(routeParams(id))));
+const divisionPage = (id: string, division: string) => once(`${id}/${division}`, () => DivisionRoute(params({ ...routeParams(id), division })));
+/** The page a division is on: the edition's own, where it is the only one. */
+const pageOfDivision = (id: string, division: string) => (fileOf(id).divisions.length === 1 ? editionPage(id) : divisionPage(id, division));
+const seriesPageOf = (series: string) => once(`/${series}`, () => SeriesRoute(params({ series })));
+const clubPage = (club: string) => once(`club ${club}`, () => NationalClubRoute(params({ club })));
 /** The edition's page inside its layout (the breadcrumb). */
-const withLayout = async (id: string, page: React.ReactElement) =>
-  render((await EditionLayoutRoute({ children: page, params: Promise.resolve(routeParams(id)) } as never)) as React.ReactElement);
+const withLayout = async (id: string, html: string) =>
+  render((await EditionLayoutRoute({ children: createElement('div', { dangerouslySetInnerHTML: { __html: html } }), params: Promise.resolve(routeParams(id)) } as never)) as React.ReactElement);
 const href = (id: string) => editionHref(fileOf(id));
 
-describe('the hub', () => {
-  it('lists every edition under its region, with its champions', () => {
-    for (const e of editions) expect(hub).toContain(`href="${editionHref(e)}"`);
-    const text = stripTags(hub);
-    expect(text).toContain('Northern California');
-    for (const d of sunshine.divisions) {
-      const champ = d.teams.find((t) => t.key === d.placements.find((p) => p.place === 1)!.team)!;
-      expect(text).toContain(champ.name);
+/** The section headed by this id, or ''. */
+const section = (html: string, id: string) => {
+  const from = html.indexOf(`<section aria-labelledby="${id}"`);
+  return from < 0 ? '' : html.slice(from, html.indexOf('</section>', from));
+};
+const links = (html: string) => [...html.matchAll(/ href="([^"]*)"/g)].map((m) => m[1]!.replaceAll('&amp;', '&'));
+const escaped = (s: string) => s.replaceAll('&', '&amp;');
+const championsOf = (e: PastEdition) =>
+  e.divisions.flatMap((d) => {
+    const team = d.teams.find((t) => t.key === d.placements.find((p) => p.place === 1)?.team);
+    return team ? [{ division: d, team }] : [];
+  });
+
+/** An NITQ site's series, and one of the nine regions' outside California: not lines of their own on the index. */
+const isSite = (series: string) => /^nitq-/.test(series);
+const isRegion = (series: string) => /^rcc-region-/.test(series) && series !== 'rcc-region-11';
+
+describe('the tournaments index', () => {
+  const GROUPS = ['california', 'national', 'clubs-and-leagues'];
+
+  it('has what is on, what is coming, every tournament by group, then how it was made, with links to each', () => {
+    const order = [...index.matchAll(/<section aria-labelledby="([^"]+)"/g)].map((m) => m[1]!);
+    expect(order.filter((id) => id !== 'current')).toEqual(['coming', ...GROUPS, 'how-made']);
+    expect(order.indexOf('current')).toBeLessThanOrEqual(0);
+    const jump = index.slice(index.indexOf('aria-label="On this page"'), index.indexOf('</nav>', index.indexOf('aria-label="On this page"')));
+    expect(links(jump)).toEqual(['coming', ...GROUPS].map((id) => `#${id}`));
+    for (const id of ['coming', ...GROUPS]) expect(index).toContain(` id="${id}"`);
+    // The way between the tournaments, the clubs and the calendar.
+    expect([...index.matchAll(/<a class="sx-tab"[^>]*href="([^"]*)"/g)].map((m) => m[1])).toEqual(['/tournaments', '/national-clubs', '/club-calendar']);
+  });
+
+  it('has each tournament with results as one line, under its name, its years the links', () => {
+    const lines = GROUPS.flatMap((id) => section(index, id).split(/<li class="min-w-0/).slice(1));
+    const own = [...new Set(all.map((e) => e.series))].filter((s) => !isSite(s) && !isRegion(s));
+    for (const series of own) {
+      const line = lines.filter((l) => l.includes(` href="${seriesPath(series)}"`));
+      expect(line, series).toHaveLength(1);
+      expect(textOf(line[0]!), series).toContain(seriesName(series));
+      const years = links(line[0]!).filter((l) => l !== seriesPath(series));
+      const archived = all.filter((e) => e.series === series).sort((a, b) => b.file.start.localeCompare(a.file.start));
+      // A live edition's year may lead the archive's.
+      expect(years.filter((y) => archived.some((e) => e.path === y)), series).toEqual(archived.map((e) => e.path));
+      expect(years.slice(0, years.length - archived.length).every((y) => y.startsWith(`${seriesPath(series)}/`)), series).toBe(true);
+    }
+    // The other regions' championships are one line, a link per region; the qualifiers' sites are on their season's.
+    const regions = [...new Set(all.map((e) => e.series).filter(isRegion))];
+    const row = lines.filter((l) => regions.some((r) => l.includes(` href="${seriesPath(r)}"`)));
+    expect(row).toHaveLength(1);
+    expect(links(row[0]!).sort()).toEqual(regions.map(seriesPath).sort());
+    expect(index).toContain(` href="${seriesPath('nitq')}"`);
+    expect(links(index).filter((l) => /^\/tournaments\/nitq-/.test(l))).toEqual([]);
+  });
+
+  it('puts the tournaments of California’s own regions in its group, and no other', () => {
+    const california = links(section(index, 'california'));
+    for (const e of all.filter((x) => !isSite(x.series) && !isRegion(x.series))) {
+      const local = all.some((x) => x.series === e.series && x.file.region !== 'national');
+      expect(california.includes(seriesPath(e.series)), e.series).toBe(local);
     }
   });
 
-  it('says which events published no results, with the pages read', () => {
-    const text = stripTags(hub);
-    for (const m of getPastMissing().events) {
-      expect(text).toContain(m.name);
-      for (const l of m.looked) expect(hub).toContain(`href="${l.url.replace(/&/g, '&amp;')}"`);
+  it('says who won the newest finished edition, where its source names three champions or fewer', () => {
+    for (const row of buildTournamentsIndex().groups.flatMap((g) => g.rows)) {
+      const newest = all
+        .filter((e) => e.series === row.series && !underWay(e.file) && championsOf(e.file).length > 0)
+        .sort((a, b) => b.file.start.localeCompare(a.file.start))[0];
+      const won = newest ? championsOf(newest.file) : [];
+      if (won.length === 0 || won.length > 3) {
+        expect(row.won, row.series).toBeNull();
+        continue;
+      }
+      expect(row.won, row.series).toMatch(new RegExp(`^${newest!.label.replace(/[()]/g, '\\$&')}: .* won\\b`));
+      for (const { division, team } of won) {
+        const club = archivedTeamClubPage(newest!.file, division.slug, team.key)?.name;
+        expect([team.name, club].some((name) => name && row.won!.includes(name)), `${row.series} ${division.slug}`).toBe(true);
+        if (newest!.file.divisions.length > 1) expect(row.won, row.series).toContain(divisionWords(division.name).replace(/ Girls$/, ''));
+      }
+      expect(textOf(index)).toContain(row.won!);
     }
-    expect(text).toContain('UC Davis');
+    expect(textOf(index)).toContain('2026: WC Eagles won U14, U16 and U19');
   });
 
-  it('links each club with teams to its own page', () => {
-    const view = buildHubView(editions, getPastMissing().events);
-    expect(view.clubs.map((c) => c.slug)).toContain('sf-hawks');
-    expect(hub).toContain('href="/clubs/sf-hawks#last-season"');
+  it('lists no team, club or division: a club’s page and an edition’s have them', () => {
+    expect(links(index).filter((l) => /#(t|roster)-/.test(l))).toEqual([]);
+    expect(links(index).filter((l) => /^\/(clubs|national-clubs)\//.test(l))).toEqual([]);
+    const divisions = new Set(divisionParams().map((p) => `/tournaments/${p.series}/${p.edition}/${p.division}`));
+    expect(links(index).filter((l) => divisions.has(l))).toEqual([]);
   });
 
-  it('says which players are listed, and that only U14 and older divisions are', () => {
-    expect(stripTags(hub)).toContain('by name and shirt number only');
-    expect(stripTags(hub)).toContain('only in U14 and older divisions.');
+  it('keeps the anchor each past edition had on the archive’s old hub', () => {
+    for (const e of getPastEditions()) expect(index, e.id).toContain(`<li id="${e.id}"`);
+  });
+
+  it('lists what is coming once each, the soonest first, and says when its dates were read', () => {
+    const { coming, current, datesRead } = buildTournamentsIndex();
+    const starts = new Map(getClubEvents().map((e) => [e.id, e.start]));
+    for (const [id, u] of Object.entries(UPCOMING_EVENTS)) starts.set(upcomingRoutes(id).base, u.startDate);
+    for (const key of ['festival', 'shootingstar', 'winterescape'] as const) if (hasFestival(key)) starts.set(festivalRoutes(key).base, getFestival(key).tournament.startDate);
+    const days = coming.map((e) => starts.get(e.key));
+    expect(days.every(Boolean)).toBe(true);
+    expect([...days].sort()).toEqual(days);
+    expect(new Set(coming.map((e) => e.href)).size).toBe(coming.length);
+    for (const e of current) expect(coming.map((c) => c.href), e.path).not.toContain(e.path);
+    const text = textOf(section(index, 'coming'));
+    for (const e of coming) expect(text).toContain(e.name);
+    expect(text).toContain(`Dates as the organizers listed them on ${datesRead}.`);
+  });
+
+  it('folds the events with no published results, with the pages read', () => {
+    const fold = index.slice(index.indexOf('<details id="not-found"'), index.indexOf('</details>'));
+    const { events } = getPastMissing();
+    expect(textOf(fold)).toMatch(new RegExp(`\\b${events.length} events? with no published results found`));
+    for (const m of events) {
+      expect(textOf(fold)).toContain(m.name);
+      for (const l of m.looked) expect(links(fold)).toContain(l.url);
+    }
   });
 });
 
-describe('an edition and a division', () => {
-  it('build a page for every edition and division at its address under /tournaments', () => {
-    for (const e of editions) {
-      expect(editionParams()).toContainEqual(routeParams(e.id));
-      for (const d of e.divisions) expect(divisionParams()).toContainEqual({ ...routeParams(e.id), division: d.slug });
+describe('a series page', () => {
+  it('lists its editions newest first, each with the champions its source states', async () => {
+    expect(seriesParams().map((p) => p.series).sort()).toEqual(builtSeries().map((s) => s.slug).sort());
+    for (const { slug } of builtSeries()) {
+      const rows = section(await seriesPageOf(slug), 'editions').split('<li').slice(1);
+      const archived = all.filter((e) => e.series === slug).sort((a, b) => b.file.start.localeCompare(a.file.start) || b.label.localeCompare(a.label));
+      const paths = rows.map((r) => links(r)[0]);
+      // The live edition, where there is one, is the newest.
+      expect(paths.slice(-archived.length || paths.length), slug).toEqual(archived.map((e) => e.path));
+      expect([...paths].sort(), slug).toEqual(builtEditions().filter((e) => e.series === slug).map((e) => e.path).sort());
+      for (const e of archived) {
+        const text = textOf(rows[paths.indexOf(e.path)]!);
+        const won = championsOf(e.file);
+        expect(/Champions?:/.test(text), e.path).toBe(won.length > 0);
+        for (const c of won) expect(text, e.path).toContain(`${divisionWords(c.division.name)}, ${c.team.name}`);
+      }
+    }
+  });
+
+  it('of the qualifiers lists every site’s past seasons, and a site’s page leads back to the season', async () => {
+    const html = await seriesPageOf('nitq');
+    const season = nitqSeasonEdition();
+    expect(links(section(html, 'editions'))).toContain(season.path);
+    const sites = section(html, 'sites');
+    const past = all.filter((e) => isSite(e.series));
+    expect(past.length).toBeGreaterThan(20);
+    expect(links(sites).sort()).toEqual([...new Set([...past.map((e) => seriesPath(e.series)), ...past.map((e) => e.path)])].sort());
+    expect(textOf(sites)).toContain('NIT Qualifier, Brighton, 2025–26 NIT Qualifier, Brighton, 2024–25');
+    // This season's sites are on the season's page alone.
+    expect(links(sites).filter((l) => festivalRoutes('nitq/brighton').base === l)).toEqual([]);
+    for (const series of new Set(past.map((e) => e.series))) {
+      const crumbs = (await seriesPageOf(series)).split('</nav>')[0]!;
+      expect(links(crumbs), series).toEqual(['/tournaments', season.path]);
+    }
+  });
+});
+
+describe('an edition’s page', () => {
+  it('is built for every edition, and a division’s for each of an edition with two or more', () => {
+    const divisions = new Set(divisionParams().map((p) => `/tournaments/${p.series}/${p.edition}/${p.division}`));
+    const editions = new Set(editionParams().map((p) => `/tournaments/${p.series}/${p.edition}`));
+    for (const { path, file } of all) {
+      expect(editions, path).toContain(path);
+      for (const d of file.divisions) {
+        expect(divisions.has(`${path}/${d.slug}`), `${path}/${d.slug}`).toBe(file.divisions.length > 1);
+        expect(divisionHref(file, d)).toBe(file.divisions.length > 1 ? `${path}/${d.slug}` : path);
+      }
     }
     expect(href('national-hockey-festival-2025')).toBe('/tournaments/festival/2025');
     expect(href('cal-cup-2026')).toBe('/tournaments/cal-cup/2026');
     expect(divisionHref(fileOf('cal-cup-2026'), { slug: 'u14-girls' })).toBe('/tournaments/cal-cup/2026/u14-girls');
   });
 
-  it('an edition lists its divisions and quotes its sources', async () => {
-    const html = render(await EditionPage(sunshine.id));
-    for (const d of sunshine.divisions) expect(html).toContain(`href="${href(sunshine.id)}/${d.slug}"`);
-    for (const s of sunshine.sources) expect(html).toContain(s.url.replace(/&/g, '&amp;'));
-    expect(stripTags(html)).toContain('SF Hawks U16');
+  it('of one division is that division’s page, its tabs the year’s other age groups', async () => {
+    const single = all.filter((e) => e.file.divisions.length === 1);
+    expect(single.length).toBeGreaterThan(20);
+    for (const { archiveId, path, file } of single) {
+      const html = await editionPage(archiveId);
+      const [d] = file.divisions;
+      expect(section(html, 'divisions'), path).toBe('');
+      expect(html.includes('<section aria-labelledby="pools"'), path).toBe(d!.pools.length > 0);
+      for (const t of d!.teams) expect(html.includes(` id="t-${t.key}"`), `${path} ${t.key}`).toBe(true);
+      expect(links(html).filter((l) => l.startsWith(`${path}/`)), path).toEqual([]);
+    }
+    const html = await editionPage('rcc-region-3-u14-2026');
+    expect([...html.matchAll(/<a class="sx-tab"([^>]*)>([^<]*)</g)].map((m) => [links(m[1]!)[0], m[2], m[1]!.includes('aria-current="page"')])).toEqual([
+      ['/tournaments/rcc-region-3/u14-2026', 'U14', true],
+      ['/tournaments/rcc-region-3/u16-2026', 'U16', false],
+      ['/tournaments/rcc-region-3/u19-2026', 'U19', false],
+    ]);
+    expect(textOf(html)).toMatch(/^ ?Regional Club Championship, Region 3, 2026 Epping, N\.H\. Jun 6–7, 2026 U14 Girls/);
+    // The other year's three.
+    expect(textOf(html)).toContain('2025 (U19)');
   });
 
-  it('an edition and its divisions carry the tab row and the breadcrumb, the current tab lit', async () => {
+  it('leads with who won each division, its age the link, then the California teams, then About', async () => {
+    for (const { archiveId, path, file } of all.filter((e) => e.file.divisions.length > 1)) {
+      const html = await editionPage(archiveId);
+      const tied = file.divisions.some((d) => d.teams.some((t) => t.club !== null || t.joint));
+      expect([...html.matchAll(/<section aria-labelledby="([^"]+)"/g)].map((m) => m[1]), path).toEqual(['divisions', ...(tied ? ['california'] : []), 'about']);
+      const rows = section(html, 'divisions').split('<li').slice(1);
+      expect(rows.map((r) => links(r)[0]), path).toEqual(file.divisions.map((d) => `${path}/${d.slug}`));
+      file.divisions.forEach((d, i) => {
+        const text = textOf(rows[i]!);
+        const champion = championsOf(file).find((c) => c.division === d)?.team.name;
+        expect(text.includes(' won'), `${path} ${d.slug}`).toBe(champion !== undefined);
+        if (champion) expect(text, `${path} ${d.slug}`).toContain(`${divisionWords(d.name)} ${champion} won`);
+      });
+    }
+    const ncc = textOf(section(await editionPage('ncc-2026'), 'divisions'));
+    expect(ncc).toContain('U14 Girls WC Eagles won, 7–0 v Texas Pride');
+    expect(ncc).toContain('U16 Girls WC Eagles won, 2–0 v AGH');
+    expect(ncc).toContain('U19 Girls WC Eagles won, 6–1 v Focus');
+  });
+
+  it('says so of a division whose source names no champion, at an event played for a title', async () => {
+    const silent: string[] = [];
+    for (const { archiveId, path, file } of all.filter((e) => e.file.divisions.length > 1 && !isSite(e.series) && e.series !== 'festival' && !underWay(e.file))) {
+      const rows = section(await editionPage(archiveId), 'divisions').split('<li').slice(1);
+      file.divisions.forEach((d, i) => {
+        if (!championsOf(file).some((c) => c.division === d) && !/no champion/i.test(textOf(rows[i]!))) silent.push(`${path}/${d.slug}`);
+      });
+    }
+    expect(silent).toEqual([]);
+  });
+
+  it('lists the California clubs’ teams with record and finish, each leading to its games', async () => {
+    const html = section(await editionPage('ncc-2026'), 'california');
+    const rows = html.split(/<li class="min-w-0/).slice(1).map((r) => [links(r)[0], textOf(`<li ${r}`).trim()]);
+    expect(rows.map(([to]) => to)).toEqual(['u16-girls#t-rush-devils', 'u16-girls#t-sf-hawks', 'u19-girls#t-htc-ca', 'u19-girls#t-rush-devils'].map((x) => `/tournaments/ncc/2026/${x}`));
+    expect(rows[1]![1]).toBe('SF Hawks U16 Girls 0-5-0 24th place');
+    // Every tied team of every edition, and its games' anchor.
+    for (const { archiveId, path, file } of all.filter((e) => e.file.divisions.length > 1)) {
+      const listed = links(section(await editionPage(archiveId), 'california')).filter((l) => l.startsWith('/tournaments/'));
+      expect(listed, path).toEqual(file.divisions.flatMap((d) => d.teams.filter((t) => t.club !== null || t.joint).map((t) => `${path}/${d.slug}#t-${t.key}`)));
+      for (const l of listed) {
+        const [page, anchor] = l.split('#') as [string, string];
+        expect(await divisionPage(archiveId, page.slice(path.length + 1)), l).toContain(` id="${anchor}"`);
+      }
+    }
+  });
+
+  it('and its divisions carry the tab row and the breadcrumb, the current tab lit', async () => {
     const cal = fileOf('cal-cup-2026');
-    const page = await EditionPage(cal.id);
-    const html = await withLayout(cal.id, page);
+    const html = await withLayout(cal.id, await editionPage(cal.id));
     expect(html).toContain('aria-label="Breadcrumb"');
     expect(html).toContain('href="/tournaments"');
     expect(html).toContain('href="/tournaments/cal-cup">Cal Cup</a>');
     expect(html).toContain('<ul class="sx-tabs">');
     expect(html.match(/class="sx-tab"/g)?.length).toBe(1 + cal.divisions.length);
-    const lit = (h: string) => [...h.matchAll(/<a [^>]*aria-current="page"[^>]*>([^<]*)<\/a>/g)].map((x) => [x[0].match(/href="([^"]*)"/)![1], x[1]]);
+    const lit = (h: string) => [...h.matchAll(/<a [^>]*aria-current="page"[^>]*>([^<]*)<\/a>/g)].map((x) => [links(x[0])[0], x[1]]);
     expect(lit(html)).toEqual([[href(cal.id), 'Overview']]);
-    const division = render(await DivisionPage(cal.id, 'u14-girls'));
-    expect(lit(division)).toEqual([[`${href(cal.id)}/u14-girls`, cal.divisions.find((d) => d.slug === 'u14-girls')!.name]]);
+    const division = await divisionPage(cal.id, 'u14-girls');
+    expect(lit(division)).toEqual([[`${href(cal.id)}/u14-girls`, 'U14 Girls']]);
     // No live furniture: no freshness line, no follow marks.
     expect(division).not.toContain('data-fest-stamp');
     expect(html).not.toContain('<style');
   });
 
-  it('an edition lists its series’ other years, the live edition among them', async () => {
-    const html = render(await EditionPage('national-hockey-festival-2025'));
-    const other = html.slice(html.indexOf('id="other-years"'), html.indexOf('</section>', html.indexOf('id="other-years"')));
-    expect(other).toContain('href="/tournaments/festival/2026"');
-    expect(other).toContain('href="/tournaments/festival/2024"');
-    expect(other).not.toContain('href="/tournaments/festival/2025"');
+  it('links its series’ other years, the live edition among them, and not itself', async () => {
+    const html = await editionPage('national-hockey-festival-2025');
+    const row = html.slice(html.indexOf('<ul class="sx-linkrow">'), html.indexOf('</ul>', html.indexOf('<ul class="sx-linkrow">')));
+    expect(links(row)).toEqual(expect.arrayContaining(['/tournaments/festival/2026', '/tournaments/festival/2024']));
+    expect(links(row)).not.toContain('/tournaments/festival/2025');
   });
 
-  it('the metadata name the edition and the division, canonical at the new address', async () => {
-    const m = await editionMetadataRoute(params(routeParams(sunshine.id)));
-    expect(m.alternates?.canonical).toBe(href(sunshine.id));
-    const d = await divisionMetadataRoute(params({ ...routeParams(sunshine.id), division: 'u16-girls' }));
-    expect(d.alternates?.canonical).toBe(`${href(sunshine.id)}/u16-girls`);
-    expect(String(d.title)).toContain(sunshine.name);
-  });
-
-  it('a division prints its pool tables and every game, the local teams marked', async () => {
-    const d = sunshine.divisions.find((x) => x.slug === 'u16-girls')!;
-    const html = render(await DivisionPage(sunshine.id, d.slug));
-    for (const p of d.pools) expect(stripTags(html)).toContain(p.name);
-    const hawks = d.teams.find((t) => t.club === 'sf-hawks')!;
-    expect(html).toContain(`id="t-${hawks.key}"`);
-    expect(html).toContain('sx-self');
-    expect(html.match(/class="sx-game[ "]/g)?.length ?? 0).toBe(d.games.length);
-  });
-
-  it('a game’s field is on its note line, so the narrow status slot holds the time alone', async () => {
-    // The status slot is 4.25rem and never wraps: "Youth Field A" under the time ran on under the team names, and
-    // "Arroyo Vista Community Park Field 4" across them. The note line wraps.
-    const cal = editions.find((e) => e.id === 'cal-cup-2026')!;
-    const d = cal.divisions.find((x) => x.slug === 'u14-girls')!;
-    const html = render(await DivisionPage(cal.id, d.slug));
-    const statuses = [...html.matchAll(/<div class="sx-game-status">(.*?)<\/div>/g)].map((x) => x[1]!);
-    expect(statuses.length).toBe(d.games.length);
-    for (const s of statuses) expect(s).toMatch(/^(<span>\d{1,2}:\d\d [AP]M<\/span>)?$/);
-    const notes = [...html.matchAll(/<div class="sx-game-note">([^<]*)<\/div>/g)].map((x) => x[1]!);
-    expect(notes.length).toBe(d.games.length);
-    // The page orders the games by day and time: compare the fields as sets of rows.
-    const fields = new Set(d.games.map((g) => g.field).filter((f): f is string => f !== null));
-    expect(fields.size).toBeGreaterThan(0);
-    const noted = notes.map((n) => n.split(' · ').at(-1)!).filter((f) => fields.has(f));
-    expect(noted.sort()).toEqual(d.games.flatMap((g) => (g.field ? [g.field] : [])).sort());
-    // A crossover's label is "Crossover": its note says so once.
-    expect(notes.some((n) => n.startsWith('Crossover: in neither pool table'))).toBe(true);
-    expect(notes.join('\n')).not.toContain('Crossover, Crossover');
-  });
-
-  it('a division with published rosters lists each team’s players, numbered where the source numbers them', async () => {
-    const cal = editions.find((e) => e.id === 'cal-cup-2026')!;
-    const d = cal.divisions.find((x) => x.slug === 'super-mens')!;
-    const html = render(await DivisionPage(cal.id, d.slug));
-    expect(html).toContain('href="#rosters"');
-    expect(html).toContain('id="rosters"');
-    for (const r of d.rosters!) {
-      expect(html).toContain(`id="roster-${r.team}"`);
-      expect(html).toContain(`href="${r.url}"`);
+  it('names its sources and quotes them, with the organizer’s own name for the event', async () => {
+    for (const { archiveId, path, file } of all) {
+      const about = section(await editionPage(archiveId), 'about');
+      for (const s of file.sources) {
+        expect(links(about), path).toContain(s.url);
+        expect(textOf(about), path).toContain(`“${s.quote.replace(/\s+/g, ' ')}”`);
+      }
+      expect(textOf(about), path).toContain(`${file.organizer}, calls it the ${file.name}${file.name.endsWith('.') ? '' : '.'}`);
+      expect(textOf(about), path).toContain(file.sources.length === 1 ? 'are from this page:' : 'are from these pages:');
     }
-    const text = stripTags(html);
-    const first = d.rosters![0].players[0];
-    expect(text).toContain(first.name);
-    expect(html.match(/<li class="break-inside-avoid/g)?.length).toBe(d.rosters!.reduce((n, r) => n + r.players.length, 0));
   });
 
-  it('a division without rosters, U12’s among them, has no roster section', async () => {
-    const gold = editions.find((e) => e.id === 'usa-gold-cup-2026')!;
-    const html = render(await DivisionPage(gold.id, 'u-12'));
-    expect(html).not.toContain('id="rosters"');
-    expect(html).not.toContain('break-inside-avoid');
+  it('ends no sentence on a state’s abbreviation with a second period', async () => {
+    const doubled = new Set<string>();
+    for (const { archiveId } of all) for (const m of textOf(section(await editionPage(archiveId), 'about')).matchAll(/\S+ [A-Z][A-Za-z.]*\.\.(?!\.)/g)) doubled.add(m[0]);
+    expect([...doubled]).toEqual([]);
   });
 
-  it('a division with only champions says so rather than print empty tables', async () => {
-    const stanford = editions.find((e) => e.id === 'stanford-6s-2026')!;
-    const html = render(await DivisionPage(stanford.id, stanford.divisions[0].slug));
-    expect(stripTags(html)).toContain('Champion');
-    expect(html).not.toContain('<table');
+  it('has metadata at its own address: the edition, the division and the year in the title', async () => {
+    const m = await editionMetadataRoute(params(routeParams('sunshine-showcase-2026')));
+    expect(m.alternates?.canonical).toBe(href('sunshine-showcase-2026'));
+    expect(m.title).toBe('Sunshine Showcase 2026 results');
+    const d = await divisionMetadataRoute(params({ ...routeParams('sunshine-showcase-2026'), division: 'u16-girls' }));
+    expect(d.alternates?.canonical).toBe(`${href('sunshine-showcase-2026')}/u16-girls`);
+    expect(String(d.title)).toContain('Sunshine Showcase 2026');
+  });
+
+  it('shares its title with no other page of the archive', async () => {
+    const titles = new Map<string, string[]>();
+    const add = (title: unknown, path: string) => titles.set(String(title), [...(titles.get(String(title)) ?? []), path]);
+    for (const { path, archiveId } of all) add((await editionMetadataRoute(params(routeParams(archiveId)))).title, path);
+    for (const p of divisionParams().filter((x) => all.some((e) => e.series === x.series && e.edition === x.edition)))
+      add((await divisionMetadataRoute(params({ ...p }))).title, `/tournaments/${p.series}/${p.edition}/${p.division}`);
+    expect([...titles].filter(([, paths]) => paths.length > 1).map(([title, paths]) => `${title}: ${paths.join(' ')}`)).toEqual([]);
+  });
+});
+
+describe('a division’s page', () => {
+  const sunshine = fileOf('sunshine-showcase-2026');
+  const cal = fileOf('cal-cup-2026');
+
+  it('runs in order: how it was won, the bracket, the finishes, the pools, the rosters', async () => {
+    const order = ['won', 'bracket', 'teams', 'pools', 'rosters'];
+    for (const { archiveId, path, file } of all) {
+      for (const d of file.divisions) {
+        const found = [...(await pageOfDivision(archiveId, d.slug)).matchAll(/<section aria-labelledby="([^"]+)"/g)].map((m) => m[1]!).filter((id) => order.includes(id));
+        expect([...found].sort((a, b) => order.indexOf(a) - order.indexOf(b)), `${path} ${d.slug}`).toEqual(found);
+      }
+    }
+  });
+
+  it('prints every pool’s table as the source has it, a California team marked', async () => {
+    const d = sunshine.divisions.find((x) => x.slug === 'u16-girls')!;
+    const pools = section(await divisionPage(sunshine.id, d.slug), 'pools');
+    const tables = pools.split('<table').slice(1);
+    expect(tables).toHaveLength(d.pools.length);
+    d.pools.forEach((p, i) => {
+      const rows = tables[i]!.split('<tbody>')[1]!.split('<tr').slice(1);
+      expect(textOf(tables[i]!)).toContain(`U16 Girls ${p.name}`);
+      expect(rows).toHaveLength(p.rows.length);
+      p.rows.forEach((r, n) => {
+        const t = d.teams.find((x) => x.key === r.team)!;
+        expect(textOf(`<tr${rows[n]}`), p.name).toContain(t.name);
+        expect(rows[n]!.includes('sx-self'), t.name).toBe(t.club !== null || t.joint !== undefined);
+      });
+    });
+    expect(d.teams.some((t) => t.club === 'sf-hawks')).toBe(true);
+  });
+
+  it('has a game’s day, time and field on the line under it, not beside the teams’ names', async () => {
+    // A field's name can be longer than a phone's line ("Arroyo Vista Community Park Field 4"): the line under wraps.
+    const d = cal.divisions.find((x) => x.slug === 'u14-girls')!;
+    const html = await divisionPage(cal.id, d.slug);
+    const games = [...html.matchAll(/<li class="min-w-0 border-t[^"]*">(.*?)<\/li>/g)].map((m) => m[1]!);
+    const under = games.map((g) => /<span class="block text-cell text-ink-2">([^<]*)<\/span>$/.exec(g)![1]!);
+    const drawn = html.match(/class="sx-tie"/g)!.length;
+    expect(under).toHaveLength(d.games.length - drawn);
+    const fields = new Set(d.games.flatMap((g) => (g.field ? [g.field] : [])));
+    for (const [i, u] of under.entries()) {
+      expect(u).toMatch(/[A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2}, \d{1,2}:\d\d [AP]M/);
+      expect([...fields].some((f) => u.endsWith(escaped(f))), u).toBe(true);
+      expect([...fields].some((f) => textOf(games[i]!.slice(0, -u.length - 7)).includes(f)), u).toBe(false);
+    }
+  });
+
+  it('with published rosters lists each team’s players, numbered where the source numbers them', async () => {
+    const d = cal.divisions.find((x) => x.slug === 'super-mens')!;
+    const html = await divisionPage(cal.id, d.slug);
+    expect(html).toContain('href="#rosters"');
+    const rosters = html.slice(html.indexOf('<section aria-labelledby="rosters"'));
+    for (const r of d.rosters!) {
+      expect(rosters).toContain(`id="roster-${r.team}"`);
+      expect(links(rosters)).toContain(r.url);
+      // The team's own row leads to it; the champion's games are at the top of the page.
+      const champion = d.placements.find((p) => p.place === 1)?.team === r.team;
+      expect(section(html, 'teams').includes(`href="#roster-${r.team}"`), r.team).toBe(!champion);
+      for (const p of r.players) expect(textOf(rosters)).toContain(p.name);
+    }
+    expect(rosters.match(/<li class="break-inside-avoid/g)?.length).toBe(d.rosters!.reduce((n, r) => n + r.players.length, 0));
+  });
+
+  it('without rosters has no roster section, and no division under U14 has one', async () => {
+    for (const { archiveId, path, file } of all) {
+      for (const d of file.divisions.filter((x) => !x.rosters?.length)) {
+        const html = await pageOfDivision(archiveId, d.slug);
+        expect(html.includes('id="rosters"') || html.includes('break-inside-avoid'), `${path} ${d.slug}`).toBe(false);
+      }
+    }
+    const young = all.flatMap((e) => e.file.divisions.filter((d) => /\bU(?:8|10|12)\b/.test(divisionWords(d.name))));
+    expect(young.length).toBeGreaterThan(10);
+    expect(young.filter((d) => d.rosters?.length).map((d) => d.name)).toEqual([]);
+  });
+
+  it('with only a champion says who won and prints no empty table', async () => {
+    const stanford = fileOf('stanford-6s-2026');
+    for (const d of stanford.divisions) {
+      const html = await divisionPage(stanford.id, d.slug);
+      const champion = d.teams.find((t) => t.key === d.placements[0]!.team)!.name;
+      expect(textOf(html)).toContain(`How ${champion} won`);
+      expect(html).not.toContain('<table');
+      expect(section(html, 'games')).toBe('');
+    }
+  });
+
+  it('with no place named says so', async () => {
+    const d = fileOf('rcc-region-9-2025').divisions.find((x) => x.slug === 'u16-girls')!;
+    expect(d.placements).toEqual([]);
+    const text = textOf(await divisionPage('rcc-region-9-2025', d.slug));
+    expect(text).toContain('No champion is named');
+    expect(text).toContain('Pinnacle Field Hockey 2–1 Fer De Lance in the final');
+  });
+});
+
+describe('a team’s name', () => {
+  it('leads to its club’s one page, opened at the event, on every page of both National Club Championships', async () => {
+    const clubs = new Set(nationalClubParams().map((p) => `/national-clubs/${p.club}`));
+    for (const id of ['ncc-2025', 'ncc-2026']) {
+      const { file, edition } = editionOf(id);
+      expect(file.divisions).toHaveLength(3);
+      for (const d of file.divisions) {
+        // The teams' own games name each opponent in plain text, under a row that is the team's; and a pool can have a
+        // team's name for its own.
+        const html = (await divisionPage(id, d.slug)).replace(/<ul class="sx-run">.*?<\/ul>|<h3[^>]*>[^<]*<\/h3>/g, '');
+        for (const t of d.teams) {
+          const tags = [...html.matchAll(new RegExp(`<(\\w+)([^>]*)>${escaped(t.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</`, 'g'))];
+          expect(tags.length, `${id} ${t.name}`).toBeGreaterThan(1);
+          for (const [, tag, attributes] of tags) {
+            expect(tag, `${id} ${d.slug} ${t.name}`).toBe('a');
+            const [page, anchor] = links(attributes!)[0]!.split('#') as [string, string];
+            // A California team's name in the sentence of them leads to its games, on this page.
+            if (page === '') {
+              expect(anchor).toBe(`t-${t.key}`);
+              continue;
+            }
+            expect(clubs, `${id} ${t.name}`).toContain(page);
+            expect(anchor).toBe(`ncc-${edition}`);
+            expect(await clubPage(page.slice('/national-clubs/'.length)), page).toContain(` id="${anchor}"`);
+          }
+        }
+      }
+    }
+  });
+
+  it('is a link wherever the team has a club, and plain text where it is tied to none', async () => {
+    let plain = 0;
+    for (const { archiveId, path, file } of all) {
+      for (const d of file.divisions) {
+        const html = await pageOfDivision(archiveId, d.slug);
+        for (const t of d.teams) {
+          const club = archivedTeamClubPage(file, d.slug, t.key);
+          if (!club) plain += 1;
+          const named = [...html.matchAll(new RegExp(`<a class="sx-link[^>]*href="([^"]*)"[^>]*>${escaped(t.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a>`, 'g'))].map((m) => m[1]!);
+          expect([...new Set(named)], `${path} ${d.slug} ${t.name}`).toEqual(club ? [club.href] : []);
+        }
+      }
+    }
+    expect(plain).toBeGreaterThan(0);
+  });
+
+  it('is never a link to a page or a place that is not there', async () => {
+    const clubs = new Set(nationalClubParams().map((p) => p.club));
+    const missing = new Set<string>();
+    for (const { archiveId, file } of all) {
+      const htmls = [await editionPage(archiveId), ...(file.divisions.length > 1 ? await Promise.all(file.divisions.map((d) => divisionPage(archiveId, d.slug))) : [])];
+      for (const l of new Set(htmls.flatMap(links).filter((x) => x.startsWith('/national-clubs/')))) {
+        const [club, anchor] = l.slice('/national-clubs/'.length).split('#') as [string, string];
+        if (!clubs.has(club) || !(await clubPage(club)).includes(` id="${anchor}"`)) missing.add(l);
+      }
+    }
+    expect([...missing]).toEqual([]);
   });
 });
 
@@ -219,61 +538,64 @@ describe('a joint squad of clubs on this site (Rush Devils, DESIGN §51.3)', () 
     ['rcc-region-11-2026', 'u19-girls', 'Rush Devils'],
     ['winter-escape-2026', 'open-division', 'RUSH Devils'],
   ] as const;
-  const JOINT =
-    '<span>Joint squad of <a class="inline-flex min-h-6 items-center" href="/clubs/rush">RUSH</a> and <a class="inline-flex min-h-6 items-center" href="/clubs/vcrd">VCRD</a></span>';
+  const games = (edition: string, division: string) => `${divisionHref(fileOf(edition), { slug: division })}#t-rush-devils`;
 
-  it('is among the hub’s local teams and its By club list, with each of its clubs', () => {
-    for (const [edition, division] of squad) expect(hub).toContain(`href="${href(edition)}/${division}#t-rush-devils"`);
-    expect(hub.split(JOINT).length - 1).toBe(squad.length);
-    const view = buildHubView(editions, getPastMissing().events);
-    for (const slug of ['rush', 'vcrd']) {
-      const club = view.clubs.find((c) => c.slug === slug)!;
-      expect(club.events, slug).toBeGreaterThanOrEqual(3);
-      expect(hub).toContain(`href="/clubs/${slug}#last-season"`);
+  it('is among its editions’ California teams, with each of its clubs', async () => {
+    for (const id of ['ncc-2026', 'rcc-region-11-2026']) {
+      const rows = section(await editionPage(id), 'california').split(/<li class="min-w-0/).slice(1);
+      const own = rows.filter((r) => links(r)[0]!.endsWith('#t-rush-devils'));
+      expect(own.map((r) => links(r)[0]), id).toEqual(squad.filter(([e]) => e === id).map(([e, d]) => games(e, d)));
+      for (const r of own) expect(textOf(r).replace(/\s+/g, ' '), id).toContain('Joint squad of RUSH and VCRD');
     }
   });
 
-  it('is on its edition pages’ list of California clubs’ teams and on its division pages, marked in the pool table', async () => {
-    for (const id of ['ncc-2026', 'rcc-region-11-2026', 'winter-escape-2026']) {
-      const html = render(await EditionPage(id));
-      expect(stripTags(html), id).toContain('California clubs’ teams');
-      expect(html.split(JOINT).length - 1, id).toBe(squad.filter(([e]) => e === id).length);
-    }
+  it('is marked on its division’s page, its name leading to the squad’s own page', async () => {
     for (const [edition, division, name] of squad) {
-      const html = render(await DivisionPage(edition, division));
+      const html = await pageOfDivision(edition, division);
       const at = `${edition} ${division}`;
-      const local = html.slice(html.indexOf('id="clubs-teams"'), html.indexOf('</section>', html.indexOf('id="clubs-teams"')));
-      expect(stripTags(local).replace(/\s+/g, ' '), at).toContain(`${name} Joint squad of RUSH and VCRD`);
-      expect(html, at).toMatch(/<tr id="t-rush-devils" class="scroll-mt-24 sx-self">/);
-      const row = html.slice(html.indexOf('<tr id="t-rush-devils"'), html.indexOf('</tr>', html.indexOf('<tr id="t-rush-devils"')));
-      expect(row, at).toContain('<a href="/clubs/rush">RUSH</a> and <a href="/clubs/vcrd">VCRD</a>');
-      expect(html, at).toContain('<a href="#t-rush-devils" class="sx-game-name font-bold">');
+      const club = archivedTeamClubPage(fileOf(edition), division, 'rush-devils')!.href;
+      expect(club, at).toMatch(/^\/national-clubs\/rush-devils#/);
+      const row = [...html.matchAll(/<tr.*?<\/tr>/g)].map((m) => m[0]).find((r) => r.includes(`>${name}</a>`))!;
+      expect(row, at).toMatch(/^<tr[^>]*sx-self/);
+      expect(links(row), at).toEqual([club]);
+      expect(textOf(html), at).toMatch(new RegExp(`California teams:.*${name}`));
     }
   });
 
-  it('is on both clubs’ recent results, labelled with the other club', async () => {
-    for (const [slug, other, otherName] of [
-      ['rush', 'vcrd', 'VCRD'],
-      ['vcrd', 'rush', 'RUSH'],
-    ] as const) {
-      const html = render(await ClubPage(params({ slug })));
-      const section = html.slice(html.indexOf('id="last-season"'), html.indexOf('</section>', html.indexOf('id="last-season"')));
-      for (const [edition, division] of squad) expect(section, `${slug} ${edition}`).toContain(`href="${href(edition)}/${division}#t-rush-devils"`);
-      const label = `<span>Joint squad with <a class="inline-flex min-h-6 items-center" href="/clubs/${other}">${otherName}</a></span>`;
-      expect(section.split(label).length - 1, slug).toBe(squad.length);
+  it('is on both clubs’ pages, labelled with the other club, and on the squad’s own', async () => {
+    for (const [club, other] of [['rush', 'VCRD'], ['vcrd', 'RUSH'], ['rush-devils', null]] as const) {
+      const html = await clubPage(club);
+      for (const [edition, division] of squad) {
+        const row = html.split('<li').filter((r) => r.includes(`href="${games(edition, division)}"`));
+        expect(row.length, `${club} ${edition}`).toBeGreaterThan(0);
+        expect(row.some((r) => /joint squad with/.test(textOf(r))), `${club} ${edition}`).toBe(other !== null);
+        if (other) expect(row.map((r) => textOf(`<li${r}`)).join(), `${club} ${edition}`).toContain(`joint squad with ${other}`);
+      }
     }
   });
 });
 
+describe('a club named beside a team', () => {
+  it('leads to its one tournament page, as the team’s own name does (DESIGN §74.1)', async () => {
+    // Where the team's name does not say the club ("SJK"), and a joint squad's clubs.
+    const elsewhere = new Set<string>();
+    for (const { archiveId } of all) for (const l of links(await editionPage(archiveId))) if (/^\/clubs\//.test(l)) elsewhere.add(`${href(archiveId)} to ${l}`);
+    expect([...elsewhere]).toEqual([]);
+  });
+});
+
 describe('surfacing', () => {
-  it('a club page has a recent-results section, each team with a published roster linked to it', async () => {
-    const html = render(await ClubPage(params({ slug: 'sf-hawks' })));
-    expect(html).toContain('id="last-season"');
-    expect(html).toContain(`href="${href(sunshine.id)}/u16-girls#t-`);
-    expect(html).toContain('href="/tournaments#last-season"');
-    expect(html).not.toContain('#roster-');
-    const infinity = render(await ClubPage(params({ slug: 'infinity' })));
-    expect(infinity).toContain('href="/tournaments/cal-cup/2025/u19-women#roster-infinity"');
+  it('a club’s results are on its tournament page, which its players’ page leads to and does not repeat', async () => {
+    const players = render(await ClubPage(params({ slug: 'sf-hawks' })));
+    expect(links(players)).toContain('/national-clubs/sf-hawks');
+    expect(links(players).filter((l) => l.startsWith('/tournaments/'))).toEqual([]);
+    expect(players).not.toContain('id="last-season"');
+    const results = links(await clubPage('sf-hawks'));
+    expect(results.some((l) => l.startsWith(`${href('sunshine-showcase-2026')}/u16-girls#t-`))).toBe(true);
+    // A team with a published roster: its row on the edition's page has the way to it.
+    const infinity = links(await clubPage('infinity-sports')).filter((l) => l.startsWith('/tournaments/cal-cup/2025/'));
+    expect(infinity).toContain('/tournaments/cal-cup/2025/u19-women#t-infinity');
+    expect(await divisionPage('cal-cup-2025', 'u19-women')).toContain('id="roster-infinity"');
   });
 
   it('the club calendar links an entry to its own results or last year’s', () => {
@@ -281,21 +603,19 @@ describe('surfacing', () => {
     const sunshine2027 = events.find((e) => e.id === 'sunshine-showcase-2027');
     if (sunshine2027)
       expect(eventRow(sunshine2027).results).toEqual({
-        href: href(sunshine.id),
+        href: href('sunshine-showcase-2026'),
         label: 'Last year’s results',
       });
-    for (const e of editions.filter((x) => x.calendarId)) {
+    for (const e of getPastEditions().filter((x) => x.calendarId)) {
       expect(eventRow(events.find((x) => x.id === e.calendarId)!).results).toEqual({ href: editionHref(e), label: 'Results' });
     }
   });
 
-  it('this year’s Sunshine page leads to last year’s results', async () => {
-    expect(render(await SunshinePage())).toContain(`href="${href(sunshine.id)}"`);
+  it('this year’s Sunshine page leads to last year’s results, and they to it', async () => {
+    expect(render(await SunshinePage())).toContain(`href="${href('sunshine-showcase-2026')}"`);
     expect(SUNSHINE.base).toBe('/tournaments/sunshine-showcase/2027');
-    expect(nextLink(sunshine)).toEqual({
-      href: SUNSHINE.base,
-      label: 'This year’s event page',
-    });
+    expect(nextLink(fileOf('sunshine-showcase-2026'))).toEqual({ href: SUNSHINE.base, label: 'The next one' });
+    expect(links(await editionPage('sunshine-showcase-2026'))).toContain(SUNSHINE.base);
   });
 
   it('the Festival, Shooting Star and an NITQ site’s pages lead to last year’s editions, through the series', async () => {
@@ -313,105 +633,68 @@ describe('surfacing', () => {
     expect(MORE_LINKS).toContainEqual({ href: '/tournaments', label: 'Tournaments' });
     expect(FIXED_PAGES).not.toContain('club-results');
     expect(FIXED_PAGES).toContain('tournaments');
-    const urls = (await sitemap()).map((u) => new URL(u.url).pathname);
-    expect(urls.filter((u) => u.startsWith('/club-results'))).toEqual([]);
-    for (const e of [...editions, ...getRankingEditions().filter((r) => !['nitq-brighton-2027', 'nitq-collegeville-2027', 'nitq-ithaca-2027'].includes(r.id))]) {
-      expect(urls).toContain(editionHref(e));
-      for (const d of e.divisions) expect(urls).toContain(divisionHref(e, d));
+    const urls = new Set((await sitemap()).map((u) => new URL(u.url).pathname));
+    expect([...urls].filter((u) => u.startsWith('/club-results'))).toEqual([]);
+    for (const { path, file } of all) {
+      expect(urls, path).toContain(path);
+      for (const d of file.divisions) expect(urls.has(`${path}/${d.slug}`), `${path}/${d.slug}`).toBe(file.divisions.length > 1);
     }
-  });
-});
-
-describe('the index takes over the archive’s hub', () => {
-  it('has an On this page row, then the live and coming editions, Last season and the rest, in that order', () => {
-    const order = ['id="current"', 'id="coming"', 'id="last-season"', 'id="by-club"', 'id="not-found"', 'id="how-made"', 'id="more-results"'].map((id) =>
-      hub.indexOf(id),
-    );
-    expect(order.every((i) => i > 0)).toBe(true);
-    expect([...order].sort((a, b) => a - b)).toEqual(order);
-    const jump = hub.slice(hub.indexOf('aria-label="On this page"'), hub.indexOf('</nav>', hub.indexOf('aria-label="On this page"')));
-    for (const id of ['#current', '#coming', '#last-season', '#by-club', '#more-results']) expect(jump).toContain(`href="${id}"`);
-    // The anchors of /club-results, which redirects here: each region and each edition.
-    for (const id of ['norcal', 'socal', 'national', 'cal-cup-2026', 'sunshine-showcase-2026']) expect(hub).toContain(`id="${id}"`);
-  });
-
-  it('lists every ranking-only edition by series, each series linked to its page', () => {
-    const more = hub.slice(hub.indexOf('id="more-results"'));
-    const live = new Set(['nitq-brighton-2027', 'nitq-collegeville-2027', 'nitq-ithaca-2027']);
-    for (const e of getRankingEditions()) {
-      if (live.has(e.id)) continue;
-      expect(more, e.id).toContain(`href="${editionHref(e)}"`);
-    }
-    for (const series of ['rcc-region-3', 'nitq-brighton', 'nif', 'festival']) expect(more).toContain(`href="/tournaments/${series}"`);
-    expect(stripTags(more)).toContain('Regional Club Championship, Region 3');
-    expect(stripTags(more)).toContain('2026 (U-14)');
-    expect(stripTags(more)).toContain('not tied to the clubs on this site');
   });
 });
 
 describe('a ranking-only edition (data/field-hockey/ranking-results, DESIGN §58)', () => {
-  it('its page reads right with the sparser fields: no club teams, no next edition, one source in the singular', async () => {
-    const html = render(await EditionPage('ncc-2025'));
-    const text = stripTags(html);
-    expect(html).not.toContain('id="clubs-teams"');
-    expect(text).not.toContain('This year’s');
-    expect(text).not.toContain('no page of the site prints it');
-    expect(text).toContain('Its teams are not tied to the clubs on this site.');
+  it('its page reads right with the sparser fields: no California teams, no next edition, one source in the singular', async () => {
+    const html = await editionPage('ncc-2025');
+    const text = textOf(html);
+    expect(html).not.toContain('id="california"');
+    expect(text).not.toContain('The next one');
+    expect(text).toContain('The organizer, USA Field Hockey, calls it the 2025 National Club Championships.');
     expect(text).toContain('from this page:');
-    expect(text).toContain('Played in Virginia Beach, Va. and run by USA Field Hockey.');
+    expect(text).toContain('Virginia Beach, Va.');
     // Its series' other year, past-results' 2026 edition.
-    expect(html).toContain('href="/tournaments/ncc/2026"');
+    expect(links(html)).toContain('/tournaments/ncc/2026');
   });
 
-  it('a regional championship of one age group is its region’s series, its edition the age and year', async () => {
-    expect(routeParams('rcc-region-3-u14-2026')).toEqual({ series: 'rcc-region-3', edition: 'u14-2026' });
-    const html = render(await EditionPage('rcc-region-3-u14-2026'));
-    expect(stripTags(html)).toContain('Regional Club Championship, Region 3 (U-14)');
-    const other = html.slice(html.indexOf('id="other-years"'));
-    expect(stripTags(other)).toContain('2025 (U-19)');
-  });
-
-  it('its division prints its placements, pool tables and games, with no club marks and no rosters', async () => {
+  it('a regional championship’s division prints its champion, its table and its games, with no club marks and no rosters', async () => {
     const file = fileOf('rcc-region-10-2026');
     const d = file.divisions.find((x) => x.name === 'U-14 Girls')!;
-    const html = render(await DivisionPage(file.id, d.slug));
-    const text = stripTags(html).replace(/\s+/g, ' ');
-    expect(text).toContain('Champion: Texas Pride');
-    expect(html).not.toContain('id="clubs-teams"');
+    const html = await divisionPage(file.id, d.slug);
+    const text = textOf(html);
+    expect(text).toContain('How Texas Pride won');
+    expect(text).not.toContain('California teams');
     expect(html).not.toContain('id="rosters"');
     expect(html).not.toContain('sx-self');
-    expect(html.match(/class="sx-game[ "]/g)?.length ?? 0).toBe(d.games.length);
+    expect(html.match(/<li class="min-w-0 border-t/g)?.length).toBe(d.games.length);
     expect(d.note && text).toContain('qualified for the National Club Championship.');
   });
 
-  it('a league with no pool tables says nothing of any, prints its forfeits, and spans two years in words (§68.3)', async () => {
-    const html = render(await EditionPage('jpil-2026'));
-    const text = stripTags(html);
+  it('a league with no pool tables names none on its page, prints its forfeits, and spans two years in words (§68.3)', async () => {
+    const text = textOf(await editionPage('jpil-2026'));
     expect(text).toContain('Dec 20, 2025–Feb 14, 2026');
-    expect(text).toContain('open one for every score.');
-    expect(text).not.toMatch(/pool table/i);
-    expect((await editionMetadataRoute(params(routeParams('jpil-2026')))).description).not.toMatch(/pool table/);
-    const division = stripTags(render(await DivisionPage('jpil-2026', 'u19')));
-    expect(division.replace(/\s+/g, ' ')).toContain('Champion: Alley Cats');
+    expect(text).not.toMatch(/\bpool/i);
+    expect((await editionMetadataRoute(params(routeParams('jpil-2026')))).description).not.toMatch(/pool/);
+    const division = textOf(await divisionPage('jpil-2026', 'u19'));
+    expect(division).toContain('How Alley Cats won');
     expect(division).toContain('Forfeit');
-    expect(division).not.toMatch(/pool table/i);
     // A pool game's forfeit is named too: it has no score to show it was decided.
     const pooled = fileOf('jpol-2026').divisions.find((d) => d.name === 'U-14 Combined')!;
     const forfeits = pooled.games.filter((g) => g.stage === 'pool' && g.score === null && g.winner !== null);
     expect(forfeits).toHaveLength(2);
-    const pooledText = stripTags(render(await DivisionPage('jpol-2026', pooled.slug)));
-    for (const g of forfeits) expect(pooledText).toContain(`${g.pool}, forfeit`);
+    const pooledText = textOf(await divisionPage('jpol-2026', pooled.slug));
+    expect(pooledText.match(/Forfeit/g)!.length).toBeGreaterThanOrEqual(forfeits.length);
   });
 
   it('a league’s season read while it is played says so, and lists its games to come', async () => {
     const e = fileOf('jpil-2027');
-    const text = stripTags(render(await EditionPage(e.id)));
-    const played = e.divisions.flatMap((d) => d.games).filter((g) => g.score !== null).length;
-    const series = stripTags(render(await SeriesRoute(params({ series: 'jpil' }))));
-    if (e.capturedOn <= e.end!) {
+    const text = textOf(await editionPage(e.id));
+    const games = e.divisions.flatMap((d) => d.games);
+    const over = games.filter((g) => g.score !== null || g.winner !== null || /forfeit$/i.test(g.label ?? '')).length;
+    const series = textOf(await seriesPageOf('jpil'));
+    if (e.capturedOn <= e.end! && over < games.length) {
       expect(text).toContain('The season is under way: these are the scores posted by');
-      expect(stripTags(render(await DivisionPage(e.id, 'u16')))).toContain('The season is under way: the scores posted by');
-      expect(series).toContain(`Under way · ${played} of 101 games played`);
+      expect(textOf(await divisionPage(e.id, 'u16'))).toContain('The season is under way: the scores posted by');
+      expect(series).toContain(`Under way · ${over} of ${games.length} games played`);
+      expect(textOf(index)).toContain('2027, under way');
     } else expect(series).not.toContain('Under way');
   });
 
@@ -422,23 +705,6 @@ describe('a ranking-only edition (data/field-hockey/ranking-results, DESIGN §58
     const lastDay = { ...e, capturedOn: e.end! };
     expect(underWay(lastDay)).toBe(false);
     expect(playedGames(lastDay)).toBe(442);
-  });
-
-  it('a division with no place named says so', async () => {
-    const file = getRankingEditions().find((e) => e.series.startsWith('nitq-') && e.divisions.some((d) => d.placements.length === 0))!;
-    const d = file.divisions.find((x) => x.placements.length === 0)!;
-    const html = render(await DivisionPage(file.id, d.slug));
-    expect(stripTags(html)).toContain('The source names no champion for this division.');
-  });
-
-  it('a series page lists the years newest first, with each one’s champions', async () => {
-    const html = render(await SeriesRoute(params({ series: 'rcc-region-10' })));
-    const text = stripTags(html);
-    expect(text.indexOf('2026')).toBeLessThan(text.indexOf('2025'));
-    expect(text).toContain('U-16 Girls, Windy City');
-    const nitq = render(await SeriesRoute(params({ series: 'nitq-brighton' })));
-    const years = [...nitq.matchAll(/href="\/tournaments\/nitq-brighton\/(\d{4})"/g)].map((x) => x[1]);
-    expect(years).toEqual(['2027', '2026', '2025']);
   });
 });
 
@@ -454,26 +720,46 @@ describe('the view helpers', () => {
     ]);
   });
 
-  it('word a finish: a placement first, else the pool place', () => {
-    const d = {
+  it('word a finish: a stated place first, else the pool place with the game after it', () => {
+    const team = (key: string) => ({ key, name: key, club: null });
+    const crossover = (a: string, b: string, score: [number, number]): PastDivision['games'][number] => ({
+      number: null,
+      date: '2026-05-02',
+      time: '15:00',
+      field: null,
+      stage: 'bracket',
+      label: null,
+      pool: null,
+      sides: [
+        { team: a, label: a, seed: null },
+        { team: b, label: b, seed: null },
+      ],
+      score,
+      winner: score[0] === score[1] ? null : score[0] > score[1] ? 0 : 1,
+    });
+    const d: Pick<PastDivision, 'games' | 'placements' | 'pools' | 'teams'> = {
+      teams: ['a', 'b', 'c', 'd', 'w', 'x', 'y'].map(team),
+      games: [crossover('b', 'x', [1, 0]), crossover('y', 'c', [2, 2])],
       placements: [
         { place: 1, team: 'a' },
         { place: 3, team: 'd' },
       ],
       pools: [
-        {
-          name: 'Pool A',
-          rows: [row('a', 3, 0, 0, 9), row('b', 1, 1, 1, 4), row('c', 1, 1, 1, 4), row('d', 0, 3, 0, 0)],
-        },
+        { name: 'Pool A', rows: [row('a', 3, 0, 0, 9), row('b', 1, 1, 1, 4), row('c', 1, 1, 1, 4), row('d', 0, 3, 0, 0)] },
+        { name: 'Pool B', rows: [row('w', 2, 0, 0, 6), row('x', 1, 1, 0, 3), row('y', 0, 2, 0, 0)] },
       ],
-    } as Pick<PastDivision, 'placements' | 'pools'>;
-    expect(finishWords(d, 'a')).toBe('Champion');
-    expect(finishWords(d, 'd')).toBe('3rd place');
-    expect(finishWords(d, 'b')).toBe('tied 2nd in Pool A');
-    expect(finishWords(d, 'z')).toBeNull();
+    };
+    const words = (key: string) => finishWords({ series: 'nitq-brighton' }, d, key);
+    expect(words('a')).toBe('Champion');
+    expect(words('d')).toBe('3rd place');
+    expect(words('b')).toBe('tied 2nd in Pool A, won 2nd v 2nd');
+    expect(words('x')).toBe('2nd in Pool B, lost 2nd v 2nd');
+    expect(words('y')).toBe('3rd in Pool B, level in 3rd v 3rd');
+    expect(words('w')).toBe('1st in Pool B');
+    expect(words('z')).toBeNull();
   });
 
-  it('count a record over scored games, a shoot-out winner as a win', () => {
+  it('count a record over every scored game, a level one a tie whoever won its shoot-out (DESIGN §74.5)', () => {
     const game = (a: number, b: number, winner: 0 | 1 | null, score = true) =>
       ({
         sides: [{ team: 'x' }, { team: 'y' }],
@@ -481,8 +767,10 @@ describe('the view helpers', () => {
         winner,
       }) as unknown as PastDivision['games'][number];
     const d = {
-      games: [game(2, 0, 0), game(1, 1, 1), game(0, 0, null), game(0, 3, 1), game(0, 0, null, false)],
+      // A forfeit has a winner and no score: it is in no record.
+      games: [game(2, 0, 0), game(1, 1, 1), game(0, 0, null), game(0, 3, 1), game(0, 0, null, false), game(0, 0, 0, false)],
     };
-    expect(teamRecord(d, 'x')).toEqual({ w: 1, l: 2, t: 1, games: 4 });
+    expect(teamRecord(d, 'x')).toEqual({ w: 1, l: 1, t: 2, games: 4 });
+    expect(teamRecord(d, 'y')).toEqual({ w: 1, l: 1, t: 2, games: 4 });
   });
 });

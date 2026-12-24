@@ -14,8 +14,9 @@ export interface ArchiveTab {
   href: string;
 }
 
-/** 'U14' of an edition labelled '2026 (U14)'; its label where that names no age group. */
-const ages = (e: ArchiveEdition) => /\(([^)]+)\)$/.exec(e.label)?.[1] ?? e.label;
+/** 'U14' of an edition labelled '2026 (U14)', one of its series' several of a year; null where the label names none. */
+export const editionAges = (e: ArchiveEdition): string | null => /\(([^)]+)\)$/.exec(e.label)?.[1] ?? null;
+const ages = (e: ArchiveEdition) => editionAges(e) ?? e.label;
 
 /**
  * An edition's tabs. A region that ran its championship as one tournament per age group has an edition of one division

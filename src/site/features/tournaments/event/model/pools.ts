@@ -23,7 +23,7 @@ export function poolHasResults(m: EventModel, poolId: string): boolean {
 export interface PoolRowModel {
   team: TeamRef;
   /**
-   * The place, from TourneyMachine's order; null before any result in the pool. Teams level on every figure the
+   * The place, from TourneyMachine's order; null before any result in the pool, or where that order is no ranking. Teams level on every figure the
    * feed carries (points, wins, goal difference, goals for; regs D.2) share the rank of the first of them
    * (`tied`): TourneyMachine lists such teams alphabetically until the event staff fill the placement sides, and
    * the feed has no head-to-head, shoot-out or coin-toss result (regs D.2–D.3) to break them.
@@ -76,6 +76,7 @@ export function poolTable(m: EventModel, poolId: string, selfIds: readonly strin
   if (!pool) throw new Error(`event-model: no pool ${poolId}`);
   const division = m.divisionOfPool.get(poolId)!;
   const hasResults = poolHasResults(m, poolId);
+  const ranked = hasResults && isRanked(m, pool);
   const complete = poolComplete(m, poolId);
   const toPlay = (m.gamesOfPool.get(poolId) ?? []).filter((g) => g.status !== 'final').length;
   return {
@@ -88,8 +89,8 @@ export function poolTable(m: EventModel, poolId: string, selfIds: readonly strin
       const tie = tieAt(m, pool, i + 1);
       return {
         team: teamRef(m, id),
-        rank: hasResults ? tie.first : null,
-        tied: hasResults && tie.tied,
+        rank: ranked ? tie.first : null,
+        tied: ranked && tie.tied,
         gp: r.w + r.l + r.t,
         w: r.w,
         l: r.l,
@@ -167,6 +168,15 @@ function headToHead(m: EventModel, a: string, b: string): number {
   return diff;
 }
 
+/**
+ * Whether TourneyMachine's order ranks the pool: by points, each team's from its wins. The Winter Escape's Open pools of
+ * 2025 and 2026 printed no points, in an order that ranked nobody (../../archive/team-results.ts isRanking).
+ */
+function isRanked(m: EventModel, pool: FestivalPool): boolean {
+  const records = pool.teamIds.map((id) => m.teamById.get(id)!.record);
+  return records.every((r, i) => (r.pts > 0 || r.w === 0) && (i === 0 || r.pts <= records[i - 1]!.pts));
+}
+
 /** A team's place in its pool ('2nd of 6', 'tied for 1st of 6'), once the pool has a result. */
 export interface PlaceModel {
   /** Level with a neighbour on every figure the feed carries: its place is not settled (tieAt). */
@@ -182,8 +192,8 @@ export interface PlaceModel {
 
 export function placeOf(m: EventModel, teamId: string): PlaceModel | null {
   const team = m.teamById.get(teamId)!;
-  if (!poolHasResults(m, team.poolId)) return null;
   const pool = m.poolById.get(team.poolId)!;
+  if (!poolHasResults(m, team.poolId) || !isRanked(m, pool)) return null;
   const place = pool.teamIds.indexOf(teamId) + 1;
   const of = pool.teamIds.length;
   const { tied, first, last } = tieAt(m, pool, place);

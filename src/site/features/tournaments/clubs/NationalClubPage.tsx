@@ -83,19 +83,22 @@ export function NationalClubPage({ slug }: { slug: string }) {
           <ul className="m-0 list-none p-0">
             {view.titles.map((t) => (
               <li key={t.name} className="border-t border-hairline py-1.5 text-body first:border-t-0">
-                <span className="font-semibold text-ink">{t.name}</span>{' '}
+                <span className="font-semibold text-ink">{t.name}</span>
                 {t.years.map((y) => (
-                  <span key={y.year} className="block text-cell text-ink-2">
-                    {y.year}:{' '}
-                    {y.titles.map((x, i) => (
-                      <Fragment key={x.href}>
-                        {i > 0 ? ', ' : null}
-                        <Link href={x.href} prefetch={false} className="sx-link">
-                          {x.age}
-                        </Link>
-                      </Fragment>
-                    ))}
-                  </span>
+                  <Fragment key={y.year}>
+                    {' '}
+                    <span className="block text-cell text-ink-2">
+                      {y.year}:{' '}
+                      {y.titles.map((x, i) => (
+                        <Fragment key={x.href}>
+                          {i > 0 ? ', ' : null}
+                          <Link href={x.href} prefetch={false} className="sx-link">
+                            {x.age}
+                          </Link>
+                        </Fragment>
+                      ))}
+                    </span>
+                  </Fragment>
                 ))}
               </li>
             ))}
@@ -116,7 +119,7 @@ export function NationalClubPage({ slug }: { slug: string }) {
           <SectionHeader id={`season-${s.season}`} kicker={`${s.season} season`} />
           <details className="sx-disclosure">
             <summary>
-              <span data-when="closed">Show {plural(s.events.length, 'tournament')}</span>
+              <span data-when="closed">Show {plural(s.events.length, 'tournament')}</span>{' '}
               <span data-when="open">Hide them</span>
               <span className="sr-only"> of the {s.season} season</span>
             </summary>

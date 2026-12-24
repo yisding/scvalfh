@@ -5,7 +5,7 @@ import { byDayAndSlot, finalsOf, gameRow, type DayModel, type GameRowModel } fro
 import { poolTable, type PoolTableModel } from './model/pools';
 import { divisionWords } from '../archive/division-words';
 import { type EventModel } from './model/event-model';
-import { qualifyOf } from './qualify-view';
+import { qualifyOf, readsTwelve } from './qualify-view';
 
 /**
  * An event's division page (DESIGN §35 §6): one division's pools in TourneyMachine's order, its placement
@@ -48,7 +48,7 @@ export function buildDivisionView(slug: string, m: EventModel): DivisionViewMode
   const teams = m.file.teams.filter((t) => t.divisionKey === division.key).length;
   const finals = finalsOf(games);
   const crossovers = m.event.placementWord === 'crossovers';
-  const columns = crossovers ? crossoverColumns(m, division.key) : bracketColumns(m, division.key);
+  const columns = crossovers ? crossoverColumns(m, division.key, readsTwelve(m, division.key)) : bracketColumns(m, division.key);
   return {
     slug,
     name: divisionWords(division.name),

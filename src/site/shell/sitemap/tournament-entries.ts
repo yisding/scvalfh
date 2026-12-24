@@ -8,13 +8,13 @@ import {
   type NationalTeam,
 } from '../../../domain/club-rating/national-club-teams';
 import {
-  festivalClubSlugs,
   festivalDivisionSlugs,
   festivalTeamSlugs,
   getFestival,
   getFestivalClubsFile,
   nitqSites,
 } from '../../../store/tournaments/live-event-files';
+import { archiveDivisionParams } from '../../../store/tournaments/archive';
 import { getNationalClubPages } from '../../../store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../store/tournaments/national-clubs';
 import { builtEditions, builtSeries } from '../../../store/tournaments/tournaments';
@@ -24,8 +24,8 @@ import { entry, latestOf, type SitemapEntry } from './entry';
  * The tournaments' and the national clubs' URLs (field hockey's, DESIGN §57 to §59); none in a build without them.
  *
  * A live event's pages take its file's `fetchedAt`, which a refresh moves only when the results change
- * (festivalContentKey); its club pages and club index are built from the curated clubs file too, so they take the later
- * of it and that file's `checkedOn`. An announced event's one page takes the day its facts were last read, an archived
+ * (festivalContentKey); its club index is built from the curated clubs file too, so it takes the later of it and that
+ * file's `checkedOn`. An announced event's one page takes the day its facts were last read, an archived
  * edition's the day its results were. A series page and the index take the latest of their editions' stamps.
  */
 
@@ -41,15 +41,15 @@ function editionStamp(e: TournamentEdition): number {
 
 function editionEntries(e: TournamentEdition): SitemapEntry[] {
   const stamp = new Date(editionStamp(e));
-  // An archived edition's page and its divisions' (DESIGN §44, §58): a finished event does not change.
+  // An archived edition's page and its divisions' (DESIGN §44, §58, §74.2: one division is the edition's page): a
+  // finished event does not change.
   if (isArchiveEdition(e)) {
-    return [entry(e.path, stamp, 'monthly', 0.4), ...e.file.divisions.map((d) => entry(`${e.path}/${d.slug}`, stamp, 'monthly', 0.3))];
+    return [entry(e.path, stamp, 'monthly', 0.4), ...archiveDivisionParams([e]).map((p) => entry(`${e.path}/${p.division}`, stamp, 'monthly', 0.3))];
   }
   // The NITQ season's hub, and an announced event's one page (DESIGN §38).
   if (e.kind === 'season') return [entry(e.path, stamp, 'hourly', 0.6)];
   if (e.state === 'announced') return [entry(e.path, stamp, 'weekly', 0.6)];
-  // A live event's hub, schedule and club index, then one page per division, club and team (DESIGN §35, §37, §49.8,
-  // §54).
+  // A live event's hub, schedule and club index, then one page per division and team (DESIGN §35, §37, §49.8, §54).
   const key = e.festivalKey as FestivalKey;
   const results = new Date(liveStamp(key));
   return [
@@ -57,7 +57,6 @@ function editionEntries(e: TournamentEdition): SitemapEntry[] {
     entry(`${e.path}/schedule`, results, 'hourly', 0.5),
     entry(`${e.path}/clubs`, stamp, 'hourly', 0.5),
     ...festivalDivisionSlugs(key).map((division) => entry(`${e.path}/${division}`, results, 'hourly', 0.5)),
-    ...festivalClubSlugs(key).map((club) => entry(`${e.path}/clubs/${club}`, stamp, 'hourly', 0.4)),
     ...festivalTeamSlugs(key).map((team) => entry(`${e.path}/teams/${team}`, results, 'hourly', 0.4)),
   ];
 }

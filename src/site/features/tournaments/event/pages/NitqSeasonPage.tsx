@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { listWords, plural } from '../../../../../core/words';
 import PageHeader from '../../../../layout/PageHeader';
 import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import ExternalLink from '../../../../ui/ExternalLink';
@@ -15,7 +16,7 @@ import { buildNitqSeasonView, type NitqSiteCardModel, type NitqWeekendModel } fr
 
 /**
  * The National Indoor Tournament Qualifier season's page (DESIGN §49.8, §74.4). USA Field Hockey's regional qualifiers
- * each send 12 U16 and 12 U19 teams to the NIT; the reader's question changes each weekend (how is this weekend going?)
+ * send U16 and U19 teams to the NIT; the reader's question changes each weekend (how is this weekend going?)
  * and grows across the season (who is in?). So: the status line; the weekend being played, or the next one; the
  * California teams at any site; "Qualified for the NIT", by age group and then by site, the latest first, each headed by
  * its games between pool winners; every site; and "About these results".
@@ -28,7 +29,7 @@ export function nitqSeasonMetadata(): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
   const view = buildNitqSeasonView();
   const title = view.title;
-  const description = `USA Field Hockey’s ${view.sites.length} National Indoor Tournament Qualifiers, ${view.meta.split(' · ').at(-1)}: every site’s scores, pool tables and crossovers from TourneyMachine, and the teams that have qualified for the NIT so far (${view.filled} of ${view.places}). Unofficial.`;
+  const description = `USA Field Hockey’s ${view.sites.length} National Indoor Tournament Qualifiers, ${view.meta.split(' · ').at(-1)}: every site’s scores, pool tables and crossovers from TourneyMachine, and the teams that have qualified for the NIT so far. Unofficial.`;
   const base = FESTIVAL_EVENTS.nitq.base;
   return {
     title,
@@ -75,13 +76,17 @@ export function NitqSeasonPage() {
         <SectionHeader
           id="qualified"
           kicker="Qualified for the NIT"
-          meta={`${view.filled} of ${view.places} places decided`}
+          meta={view.filled > 0 ? `${plural(view.filled, 'team')} so far` : undefined}
           action={{ href: view.qualifiedUrl, label: 'USA Field Hockey’s list', external: true }}
         />
         <p className="mt-0 mb-3 max-w-prose text-body text-ink-2">
           Each site sends 12 teams of each age group to the National Indoor Tournament: each pool’s winner and the winner
-          of each 2nd v 3rd crossover. A site is marked Official once USA Field Hockey lists its teams, a day or two after
-          it plays; until then they are read from the results.
+          of each 2nd v 3rd crossover.{' '}
+          {view.uncounted.length > 0
+            ? `USA Field Hockey has not said how many go on from ${listWords(view.uncounted)}, which ${view.uncounted.length === 1 ? 'has' : 'have'} more pools. `
+            : ''}
+          A site is marked Official once USA Field Hockey lists its teams, a day or two after it plays; until then they are
+          read from the results.
         </p>
         <ul className="sx-linkrow">
           {view.ages.map((age) => (
@@ -95,7 +100,7 @@ export function NitqSeasonPage() {
         <div className="sx-two">
           {view.ages.map((age) => (
             <div key={age.age} className="mt-2">
-              <SectionHeader as="h3" strip id={`qualified-${age.age.toLowerCase()}`} kicker={age.age} meta={`${age.filled} of ${age.places} · NIT ${age.nit}`} />
+              <SectionHeader as="h3" strip id={`qualified-${age.age.toLowerCase()}`} kicker={age.age} meta={`${age.filled > 0 ? `${plural(age.filled, 'team')} · ` : ''}NIT ${age.nit}`} />
               {age.sites.length === 0 ? (
                 <p className="sx-empty mt-2">None yet.</p>
               ) : (
@@ -143,8 +148,7 @@ export function NitqSeasonPage() {
         <div className="flex max-w-prose flex-col gap-3 text-body text-ink-2">
           <p className="m-0">
             The <ExternalLink href={view.infoUrl}>National Indoor Tournament Qualifiers</ExternalLink> are USA Field
-            Hockey’s regional indoor tournaments for U16 and U19 girls’ teams; the top 12 of each age group at each site
-            go to the National Indoor Tournament in February. Each site’s scores and pool tables come from its results on
+            Hockey’s regional indoor tournaments for U16 and U19 girls’ teams. Each site’s scores and pool tables come from its results on
             TourneyMachine, where USA Field Hockey posts them, and appear here once its schedule is posted. Times are
             Eastern (ET), with Pacific (PT) beside each.
           </p>

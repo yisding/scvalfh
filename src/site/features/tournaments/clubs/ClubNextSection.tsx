@@ -9,12 +9,14 @@ import FollowClubButton from '../event/FollowClubButton';
 import TeamGameList from '../event/TeamGameList';
 import type { DayModel } from '../event/model/game-rows';
 import type { TeamGameModel } from '../event/model/team-games';
+import type { ClubTeamRow } from '../event/team-row';
 import ClubTeamRows, { FollowedName } from '../event/ClubTeamRows';
 import { nextCounts, type ClubNext, type NextEvent, type NextTeam } from './club-next';
 
 /**
  * What the club plays next (DESIGN §74.3): the soonest tournament's games by start time, the first day with one to play
- * open and the others folded, then a line for each tournament after it.
+ * open and the others folded, then a line a team for each tournament after it; and how its teams are doing at any that has
+ * begun.
  *
  * Heading outline, under the page's h1: h2 Next → h3 per tournament → h4 per start time (→ h4 Results so far).
  */
@@ -68,12 +70,7 @@ function NextBlock({ event: e, club }: { event: NextEvent; club: string }) {
             <FollowClubButton slugs={e.slugs} name={club} event={e.event} />
           </div>
           <Schedule days={e.days} />
-          {e.rows.length > 0 ? (
-            <div className="mt-4">
-              <h4 className="m-0 mb-1 text-body font-semibold text-ink">Results so far</h4>
-              <ClubTeamRows teams={e.rows} />
-            </div>
-          ) : null}
+          <ResultsSoFar rows={e.rows} />
           {e.fresh ? (
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
               <p className="m-0 text-cell text-ink-2" data-fest-stamp={e.fresh.stamp}>
@@ -88,8 +85,21 @@ function NextBlock({ event: e, club }: { event: NextEvent; club: string }) {
           ) : null}
         </>
       ) : (
-        <TeamLines teams={e.teams} />
+        <>
+          <TeamLines teams={e.teams} />
+          {e.kind === 'live' ? <ResultsSoFar rows={e.rows} /> : null}
+        </>
       )}
+    </div>
+  );
+}
+
+function ResultsSoFar({ rows }: { rows: readonly ClubTeamRow[] }) {
+  if (rows.length === 0) return null;
+  return (
+    <div className="mt-4">
+      <h4 className="m-0 mb-1 text-body font-semibold text-ink">Results so far</h4>
+      <ClubTeamRows teams={rows} />
     </div>
   );
 }

@@ -163,10 +163,10 @@ describe('data/field-hockey/nitq-qualified.json', () => {
     expect(official.url).toBe(NITQ_SEASON.qualifiedUrl);
   });
 
-  it('lists at most the places a site sends on, once per site and age group', () => {
+  it('lists each site and age group once, and each team once in its list', () => {
     const seen = new Set<string>();
     for (const list of official.lists) {
-      expect(list.teams.length, list.heading).toBeLessThanOrEqual(NITQ_SEASON.perSite);
+      expect(new Set(list.teams).size, list.heading).toBe(list.teams.length);
       const id = `${list.tournamentId ?? list.heading} ${list.age}`;
       expect(seen.has(id), id).toBe(false);
       seen.add(id);

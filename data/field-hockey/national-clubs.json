@@ -1769,7 +1769,7 @@
         "florida united"
       ],
       "region": "Miami, Fla.",
-      "description": "A Miami-area field hockey club with girls' U14, U16 and U19 teams and a U14 co-ed team at the festival.",
+      "description": "A Miami-area field hockey club with girls' teams from U14 to U19 and a U14 co-ed team.",
       "evidence": [
         {
           "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams",
@@ -3110,7 +3110,7 @@
         "mid jersey knights",
         "mjk"
       ],
-      "region": "New Jersey",
+      "region": "Piscataway, N.J.",
       "website": "https://www.knightsfhc.com/",
       "description": "A central New Jersey club run by Rutgers University coaches, offering training and tournament teams for boys and girls ages 4 to 19.",
       "evidence": [
@@ -6847,18 +6847,7 @@
         "williamsville-stampede",
         "windy-city",
         "wizards"
-      ],
-      "overrides": {
-        "blue-star": {
-          "description": "Club offering year-round field hockey training, camps, clinics and league play for players from youth through high school, beginners to advanced."
-        },
-        "mid-jersey-knights": {
-          "region": "Piscataway, N.J."
-        },
-        "summit": {
-          "region": "Henniker, N.H."
-        }
-      }
+      ]
     },
     "shootingstar": {
       "checkedOn": "2026-11-28",
@@ -6987,9 +6976,6 @@
             "breakaway recruit - empower"
           ]
         },
-        "mid-jersey-knights": {
-          "description": null
-        },
         "next-level-pa": {
           "match": [
             "next level blue",
@@ -7006,9 +6992,6 @@
           "match": [
             "styx"
           ]
-        },
-        "summit": {
-          "description": null
         }
       }
     },
@@ -7290,16 +7273,6 @@
             "elevate/surge"
           ]
         },
-        "florida-united": {
-          "description": null
-        },
-        "mid-jersey-knights": {
-          "description": null
-        },
-        "next-level-pa": {
-          "website": null,
-          "description": null
-        },
         "rise-field-hockey": {
           "match": [
             "rise"
@@ -7309,9 +7282,6 @@
           "match": [
             "styx"
           ]
-        },
-        "summit": {
-          "description": null
         }
       },
       "teams": [

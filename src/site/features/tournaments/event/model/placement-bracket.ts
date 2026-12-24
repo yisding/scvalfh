@@ -138,17 +138,18 @@ export function bracketColumns(m: EventModel, divisionKey: number): BracketColum
 /**
  * A qualifier's crossovers in columns by what they decide (DESIGN §74.4): the games between pool winners, both sides of
  * which have already qualified; the 2nd v 3rd games, whose winners do; and the rest. Within one, in the drawing's order.
+ * `known` is whether that is what they decide there (../qualify-view.ts readsTwelve): where it is not, the places alone.
  */
-export function crossoverColumns(m: EventModel, divisionKey: number): BracketColumnModel[] {
+export function crossoverColumns(m: EventModel, divisionKey: number, known = true): BracketColumnModel[] {
   const games = bracketColumns(m, divisionKey).flatMap((c) => c.games.map((game) => ({ game, pools: c.pools })));
   const source = new Map((m.placementOfDivision.get(divisionKey) ?? []).map((g) => [g.key, g.sides.map((s) => s.source?.place ?? 0).sort((a, b) => a - b)]));
   const title = ([a, b]: readonly number[]): string =>
-    a === 1 && b === 1 ? '1st v 1st · both already qualified' : a === 2 && b === 3 ? '2nd v 3rd · winner qualifies' : a && b ? `${ordinal(a)} v ${ordinal(b)}` : 'Other crossovers';
+    known && a === 1 && b === 1 ? '1st v 1st · both already qualified' : known && a === 2 && b === 3 ? '2nd v 3rd · winner qualifies' : a && b ? `${ordinal(a)} v ${ordinal(b)}` : 'Other crossovers';
   const columns = new Map<string, typeof games>();
   for (const g of games) push(columns, title(source.get(g.game.key)!), g);
   const decides = (t: string) => t.startsWith('2nd v 3rd');
   const rank = (t: string) => (t.startsWith('1st v 1st') ? 0 : decides(t) ? 1 : 2);
   return [...columns]
     .sort((a, b) => rank(a[0]) - rank(b[0]))
-    .map(([name, list], i) => ({ key: i, title: name, decides: decides(name), pools: [...new Set(list.flatMap((g) => g.pools))], games: list.map((g) => g.game) }));
+    .map(([name, list], i) => ({ key: i, title: name, decides: known && decides(name), pools: [...new Set(list.flatMap((g) => g.pools))], games: list.map((g) => g.game) }));
 }

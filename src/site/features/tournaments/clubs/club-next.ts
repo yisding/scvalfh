@@ -24,6 +24,7 @@ import { plural } from '../../../../core/words';
 import { datesWithYear } from '../../../words/date-spans';
 import { eventPlace, placeWords } from '../../../words/event-place';
 import { divisionWords } from '../archive/division-words';
+import { aheadWords } from '../event/ahead-words';
 import { buildChrome, statusLine } from '../event/event-hub-view';
 import { eventModel } from '../event/model/build-model';
 import { byDayAndSlot, type DayModel } from '../event/model/game-rows';
@@ -126,7 +127,7 @@ function liveEvent(e: LiveEdition, teams: readonly LiveTeam[]): NextLive {
       name: c.team.name,
       href: c.team.href,
       age: c.team.divisionShort,
-      words: c.next ? `${c.next.when} v ${opponentWords(c.next.opponent)}, ${c.next.field}` : 'No more games on the schedule',
+      words: c.next ? `${c.next.when} v ${opponentWords(c.next.opponent)}, ${c.next.field}` : aheadWords(c),
       slug: c.team.slug,
     })),
     games: games.length,

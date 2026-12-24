@@ -1,6 +1,7 @@
 import SectionHeader from '../../../../ui/SectionHeader';
 import ExternalLink from '../../../../ui/ExternalLink';
 import Bracket from '../../../../shared/brackets/Bracket';
+import { playsForTitle } from '../../../../../domain/tournaments/archive-editions';
 import { dateWithYear } from '../../../../../core/dates';
 import { plural } from '../../../../../core/words';
 import PastPoolTable from '../PastPoolTable';
@@ -35,9 +36,17 @@ export function DivisionBody({ view }: { view: DivisionView }) {
               </>
             ) : champion ? (
               <>
-                <TeamName team={champion.team} strong /> won. The source names no final.
+                <TeamName team={champion.team} strong /> won.
+                {outcome.unscoredFinal ? (
+                  <>
+                    {' '}
+                    The source posts no score for the final, against <TeamName team={outcome.unscoredFinal} />.
+                  </>
+                ) : outcome.namesFinal ? null : (
+                  ' The source names no final.'
+                )}
               </>
-            ) : null}
+            ) : null}{' '}
             {outcome.third ? (
               <span className="block text-body text-ink-2">
                 For 3rd place: <ResultSentence game={outcome.third} />.
@@ -45,7 +54,7 @@ export function DivisionBody({ view }: { view: DivisionView }) {
             ) : null}
           </p>
           {view.format.length > 0 ? <p className="mt-2 mb-0 max-w-prose text-body text-ink-2">{view.format.join(' ')}</p> : null}
-          {champion ? null : <p className="mt-2 mb-0 max-w-prose text-body text-ink-2">The source names no champion: which game was the final is worked out from the results.</p>}
+          {champion ? null : <p className="mt-2 mb-0 max-w-prose text-body text-ink-2">No champion is named: which game was the final is worked out from the results.</p>}
           {champion && champion.run.length > 0 ? (
             <div className="mt-3 max-w-prose">
               <TeamRun games={champion.run} />
@@ -53,14 +62,7 @@ export function DivisionBody({ view }: { view: DivisionView }) {
           ) : null}
         </section>
       ) : (
-        <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">
-          {[
-            ...view.format,
-            underWay(e)
-              ? `The season is under way: the scores posted by ${dateWithYear(e.capturedOn)}.`
-              : 'No final was played, and the source names no champion.',
-          ].join(' ')}
-        </p>
+        <NoOutcome view={view} />
       )}
       {view.california.length > 0 ? (
         <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">
@@ -107,7 +109,7 @@ export function DivisionBody({ view }: { view: DivisionView }) {
 
       {after.length > 0 ? (
         <section aria-labelledby="after" className="sx-section">
-          <SectionHeader id="after" kicker="After the pools" />
+          <SectionHeader id="after" kicker={view.afterHeading} />
           {after.map((g) => (
             <div key={g.key} className="mt-3">
               {g.heading ? <h3 className="m-0 mb-1 text-body font-semibold text-ink">{g.heading}</h3> : null}
@@ -130,7 +132,7 @@ export function DivisionBody({ view }: { view: DivisionView }) {
           <SectionHeader id="placing" kicker={placing.heading} meta={plural(placing.games.length, 'game')} />
           <details className="sx-disclosure">
             <summary>
-              <span data-when="closed">Show them all</span>
+              <span data-when="closed">Show them all</span>{' '}
               <span data-when="open">Hide them</span>
             </summary>
             <ResultLines games={placing.games} />
@@ -141,7 +143,11 @@ export function DivisionBody({ view }: { view: DivisionView }) {
       {view.pools.length > 0 ? (
         <section aria-labelledby="pools" className="sx-section">
           <SectionHeader id="pools" kicker="Pools" meta={plural(view.pools.length, 'pool')} />
-          <p className="mt-0 max-w-prose text-cell text-ink-2">As the source ranks them; a shared rank (=2) marks teams level on every figure shown.</p>
+          <p className="mt-0 max-w-prose text-cell text-ink-2">
+            {view.pools.some((p) => p.rows.some((r) => r.rank !== null))
+              ? 'As the source ranks them; a shared rank (=2) marks teams level on every figure shown.'
+              : 'In the source’s order, which ranks nobody.'}
+          </p>
           {view.pools.map((p) => (
             <div key={p.name} className="mt-5">
               <h3 className="m-0 mb-1 text-body font-semibold text-ink">{p.name}</h3>
@@ -220,6 +226,18 @@ export function DivisionBody({ view }: { view: DivisionView }) {
       ) : null}
     </>
   );
+}
+
+/**
+ * In place of who won: how the division was played, that its season is under way, or that no champion is named.
+ * An event not played for a title says nothing of one (DESIGN §74.2).
+ */
+function NoOutcome({ view: { edition: e, format } }: { view: DivisionView }) {
+  const words = [
+    ...format,
+    ...(underWay(e) ? [`The season is under way: the scores posted by ${dateWithYear(e.capturedOn)}.`] : playsForTitle(e) ? ['No champion is named.'] : []),
+  ];
+  return words.length > 0 ? <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">{words.join(' ')}</p> : null;
 }
 
 /** A pool's games show under its table up to a pool of four's six; a larger pool's are folded. */

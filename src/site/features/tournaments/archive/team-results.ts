@@ -73,7 +73,15 @@ export interface PoolPlace {
   order: number;
 }
 
-/** Each row's rank in its pool as the source orders it; rows level on every printed figure share the first one's. */
+/**
+ * Whether a table's order ranks its teams. One with no points column, in an order its own records contradict, does not:
+ * the Winter Escape's Open pools, whose organizer "does not recognize pool winners", list a 5-0-0 team under a 1-4-0 one.
+ */
+export function isRanking(rows: readonly PastPoolRow[]): boolean {
+  return rows.some((r) => r.pts !== null) || !rows.some((r, i) => i > 0 && (r.w ?? 0) > (rows[i - 1]!.w ?? 0) && (r.l ?? 0) < (rows[i - 1]!.l ?? 0));
+}
+
+/** Each row's rank in a ranked pool, as the source orders it; rows level on every printed figure share the first one's. */
 export function poolRanks(rows: readonly PastPoolRow[]): Array<{ rank: number; tied: boolean }> {
   const out: Array<{ rank: number; tied: boolean }> = [];
   rows.forEach((row, i) => {
@@ -85,8 +93,10 @@ export function poolRanks(rows: readonly PastPoolRow[]): Array<{ rank: number; t
   return out;
 }
 
+/** A team's place in its pool; null in none, or in one whose table is no ranking. */
 export function poolPlace(d: Pick<PastDivision, 'pools'>, key: string): PoolPlace | null {
   for (const p of d.pools) {
+    if (!isRanking(p.rows)) continue;
     const i = p.rows.findIndex((r) => r.team === key);
     if (i >= 0) return { pool: p.name, ...poolRanks(p.rows)[i], order: i + 1 };
   }

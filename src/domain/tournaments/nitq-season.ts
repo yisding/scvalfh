@@ -1,7 +1,7 @@
 /**
  * The 2026-27 National Indoor Tournament Qualifier season (DESIGN §49.8): USA Field Hockey's fourteen regional
- * qualifiers, Dec 12, 2026 to Jan 18, 2027, each its own TourneyMachine tournament, each sending 12 U-16 and 12 U-19
- * girls' teams to the NIT in February.
+ * qualifiers, Dec 12, 2026 to Jan 18, 2027, each its own TourneyMachine tournament, each sending U-16 and U-19 girls'
+ * teams to the NIT in February.
  *
  * The hosts are USA Field Hockey's "2026-27 NITQ Host Locations" table on the season page (`NITQ_SEASON.infoUrl`,
  * read 2026-12-20), verbatim in dates, towns and age groups. A site's TourneyMachine tournament is not listed here:
@@ -47,8 +47,6 @@ export interface NitqSeason {
   infoUrl: string;
   /** USA Field Hockey's page of the teams qualified so far, one table per site and age group. */
   qualifiedUrl: string;
-  /** Teams of each age group each site sends on. */
-  perSite: number;
   /**
    * The NIT each age group's teams qualify for: its days and town, as the season page gives them, and its entry on the
    * club calendar (data/field-hockey/club-events.json; tests/site/features/tournaments/club-page.test.ts checks that the
@@ -77,7 +75,6 @@ export const NITQ_SEASON: NitqSeason = {
   season: '2026–27',
   infoUrl: 'https://www.usafieldhockey.com/events/2026/december/12/2026-27-nitq',
   qualifiedUrl: 'https://www.usafieldhockey.com/events/2027/february/12/nit/qualified',
-  perSite: 12,
   nit: {
     U16: { start: '2027-02-19', end: '2027-02-21', place: 'Manheim, Pa.', calendarId: 'nit-u16-2027' },
     U19: { start: '2027-02-26', end: '2027-02-28', place: 'Richmond, Va.', calendarId: 'nit-richmond-2027' },
@@ -155,11 +152,6 @@ export function nitqWeekends(sites: readonly NitqSite[] = NITQ_SEASON.sites): Ni
     }
   }
   return out;
-}
-
-/** How many places an age group has across the season: 12 for each site that hosts it. */
-export function nitqPlaces(age: NitqAge, sites: readonly NitqSite[] = NITQ_SEASON.sites): number {
-  return sites.filter((s) => s.ages.includes(age)).length * NITQ_SEASON.perSite;
 }
 
 /**

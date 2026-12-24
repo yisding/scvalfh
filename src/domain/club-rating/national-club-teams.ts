@@ -146,32 +146,6 @@ export function teamEditionKey(t: NationalTeam['team']): string {
 }
 
 /**
- * The /clubs clubs (data/field-hockey/clubs.json) a joint squad is the squad of, in the squad's order: the clubs the
- * archive's own hand-checked ties name for the squad's tied teams (`joint`, DESIGN §51.3), else its members' `siteClub`
- * when every member has one; [] when neither says. Where both say, they must agree, and every archived team of the
- * squad must name the same clubs: a build that finds otherwise fails here (DESIGN §59.4).
- */
-export function squadSiteClubs(file: NationalClubsFile, teams: readonly NationalTeam[], squad: string): string[] {
-  const club = file.clubs.find((c) => c.slug === squad);
-  if (!club?.joint) return [];
-  const named = teams.flatMap((t) => {
-    if (t.club !== squad || t.team.kind !== 'archive') return [];
-    const row = t.team.division.teams.find((x) => x.key === (t.team as ArchivedTeamRef).teamKey)!;
-    return row.joint ? [row.joint] : [];
-  });
-  const members = club.joint.members.map((m) => file.clubs.find((c) => c.slug === m)?.siteClub);
-  const fromMembers = members.every((s) => s !== undefined) ? (members as string[]) : null;
-  const key = (list: readonly string[]) => [...list].sort().join('+');
-  for (const list of named) {
-    if (key(list) !== key(named[0]!)) throw new Error(`national-clubs: ${squad}'s archived teams name different clubs (${key(list)}, ${key(named[0]!)})`);
-  }
-  for (const s of members) {
-    if (s !== undefined && named.length > 0 && !named[0]!.includes(s)) throw new Error(`national-clubs: ${squad}'s member names siteClub ${s}, which its archived teams do not`);
-  }
-  return named[0] ? [...named[0]] : (fromMembers ?? []);
-}
-
-/**
  * The /clubs club each registry club is, by registry slug (DESIGN §74.1): its `siteClub`, else the one club the
  * archive's hand-checked ties (`club`, DESIGN §44.1) name for the teams the registry ties to it. Two registry clubs of
  * one /clubs club, or two /clubs clubs named for one registry club, stop the build: a club has one page. A program takes

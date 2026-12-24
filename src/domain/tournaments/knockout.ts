@@ -341,6 +341,23 @@ export function readKnockout(d: KnockoutDivision): DivisionKnockout {
   return { tree, games };
 }
 
+/**
+ * Whether a team's knockout was a lower one of several: an event can split a division into knockouts by pool place, and no
+ * pool's winner was in this one while others were. TourneyMachine prints one "Champion" for such a division, which may be
+ * the winner of any of them.
+ */
+export function inLowerFlight(d: Pick<PastDivision, 'games' | 'pools'>, team: string): boolean {
+  const games = d.games.filter(isKnockout).map((g) => g.sides.map((s) => s.team!));
+  const flight = new Set([team]);
+  for (let size = 0; size < flight.size; ) {
+    size = flight.size;
+    for (const sides of games) if (sides.some((t) => flight.has(t))) for (const t of sides) flight.add(t);
+  }
+  const winners = new Set(d.pools.flatMap((p) => (p.rows[0] ? [p.rows[0].team] : [])));
+  const met = games.flat().filter((t) => winners.has(t));
+  return met.length > 0 && !met.some((t) => flight.has(t));
+}
+
 /** A team's games in the order it played them, as indexes into the division's games: pools first by date and time. */
 export function teamGames(d: Pick<PastDivision, 'games'>, team: string): number[] {
   return d.games

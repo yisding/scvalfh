@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import ClubName from '../ClubName';
 import NitqQualified from '../NitqQualified';
+import PoolWinners from '../PoolWinners';
 import { ResultLine } from '../QualifiedTeams';
 import TeamCard from '../TeamCard';
 import { buildEventFollowCss } from '../event-follow-css';
@@ -111,7 +112,7 @@ export function HubPage({ event }: { event: FestivalKey }) {
 
   const divisions = (
     <section aria-labelledby="divisions" className="sx-section">
-      <SectionHeader id="divisions" kicker={over && hasFinals && !m.event.qualifying ? 'Results by age group' : 'Age groups'} />
+      <SectionHeader id="divisions" kicker={over && view.divisions.some((d) => d.finals.length + d.poolWinners.length > 0) && !m.event.qualifying ? 'Results by age group' : 'Age groups'} />
       <ul className="m-0 list-none p-0">
         {view.divisions.map((d) => (
           <li key={d.slug} className="border-t border-hairline py-2 first:border-t-0">
@@ -138,9 +139,10 @@ export function HubPage({ event }: { event: FestivalKey }) {
                   ))}
                 </ul>
               </>
-            ) : over && hasFinals && !d.hasBracket ? (
+            ) : over && hasFinals && !d.hasBracket && d.poolWinners.length === 0 ? (
               <p className="m-0 text-cell text-ink-2">Pool play only.</p>
             ) : null}
+            {over ? <PoolWinners winners={d.poolWinners} /> : null}
           </li>
         ))}
       </ul>

@@ -30,7 +30,6 @@ import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../../../src/store/le
 import { getJvGameSlugs } from '../../../../src/store/levels/jv';
 import { archiveDivisionParams } from '../../../../src/store/tournaments/archive';
 import {
-  festivalClubSlugs,
   festivalDivisionSlugs,
   festivalTeamSlugs,
 } from '../../../../src/store/tournaments/live-event-files';
@@ -74,13 +73,12 @@ export interface ExpectedFamilies {
    * The tournaments (DESIGN §57, §58), as paths without `.html`, from src/domain/tournaments/editions.ts, the events'
    * files (through src/store/tournaments/tournaments.ts) and the archive's: each series with pages
    * (`tournaments/<series>`), each edition (`tournaments/<series>/<edition>`), each live-family edition's schedule,
-   * club index and divisions and each archived edition's divisions (`…/<edition>/<page>`), the live editions' clubs and
-   * teams; none outside field hockey.
+   * club index and divisions, each archived edition's divisions when it has two or more (`…/<edition>/<page>`), and the
+   * live editions' teams; none outside field hockey.
    */
   tournamentSeries: readonly string[];
   tournamentEditions: readonly string[];
   tournamentPages: readonly string[];
-  tournamentClubs: readonly string[];
   tournamentTeams: readonly string[];
   /** /national-clubs (DESIGN §59): every club page (`national-clubs/<club>`); none outside field hockey. */
   nationalClubs: readonly string[];
@@ -178,7 +176,7 @@ export function repositoryArchive(): ArchiveEdition[] {
 /** Every tournament page this build has (DESIGN §57, §58), as paths without `.html`; none outside field hockey. */
 export function tournamentFamilies(
   archive: readonly ArchiveEdition[] = repositoryArchive(),
-): Pick<ExpectedFamilies, 'tournamentSeries' | 'tournamentEditions' | 'tournamentPages' | 'tournamentClubs' | 'tournamentTeams'> {
+): Pick<ExpectedFamilies, 'tournamentSeries' | 'tournamentEditions' | 'tournamentPages' | 'tournamentTeams'> {
   const at = (path: string) => path.slice(1);
   const live = liveEditions();
   return {
@@ -188,7 +186,6 @@ export function tournamentFamilies(
       ...live.flatMap((e) => [`${at(e.path)}/schedule`, `${at(e.path)}/clubs`, ...festivalDivisionSlugs(e.festivalKey).map((d) => `${at(e.path)}/${d}`)]),
       ...archiveDivisionParams(archive).map((p) => `tournaments/${p.series}/${p.edition}/${p.division}`),
     ],
-    tournamentClubs: live.flatMap((e) => festivalClubSlugs(e.festivalKey).map((c) => `${at(e.path)}/clubs/${c}`)),
     tournamentTeams: live.flatMap((e) => festivalTeamSlugs(e.festivalKey).map((t) => `${at(e.path)}/teams/${t}`)),
   };
 }

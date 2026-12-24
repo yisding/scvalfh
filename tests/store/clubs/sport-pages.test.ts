@@ -38,7 +38,6 @@ const TOURNAMENT_ROUTES = [
   '/tournaments/:series/:edition',
   '/tournaments/:series/:edition/schedule',
   '/tournaments/:series/:edition/clubs',
-  '/tournaments/:series/:edition/clubs/:club',
   '/tournaments/:series/:edition/teams/:team',
   '/tournaments/:series/:edition/:division',
 ];

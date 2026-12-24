@@ -44,7 +44,7 @@ function Rows({ rows, places }: { rows: readonly TeamRowView[]; places: boolean 
               </span>
             ) : null}{' '}
             <span className="min-w-0 flex-1 text-body">
-              <TeamName team={t.team} />
+              <TeamName team={t.team} className="inline-flex min-h-6 items-center" />{' '}
               {t.finish ? <span className="block text-cell text-ink-2">{t.finish}</span> : null}
             </span>{' '}
             {t.record ? <span className="sx-num shrink-0 text-ink-2">{t.record}</span> : null}{' '}

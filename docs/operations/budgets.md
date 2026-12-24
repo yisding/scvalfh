@@ -42,17 +42,17 @@ same change: the drawn brackets add about 8 KB.
 | `/teams`; largest `/teams/<slug>` | 5.6 ×, 6.0 × `teams` |
 | `/playoffs` | 5.1 × `playoffs` |
 | `/leaders` | 2.7 × `standings` |
-| the festival's hub, schedule, clubs; largest division, club, team (field hockey) | 0.5, 0.6, 0.3; 0.4, 0.4, 0.3 × `schedule` |
-| Shooting Star's, the same six | 0.9, 1.2, 0.5; 0.7, 0.5, 0.3 × `schedule` |
-| the Winter Escape's, the same six (DESIGN §54) | 0.5, 0.7, 0.4; 0.7, 0.4, 0.3 × `schedule` |
-| the NITQ's season hub; the largest of a site's six (DESIGN §49) | 0.4; 0.4, 0.3, 0.3, 0.4, 0.3, 0.2 × `schedule` |
-| `/tournaments`; largest archived edition, past division, ranking-only division (DESIGN §44, §58) | 0.4; 0.3, 0.7, 0.6 × `schedule` |
-| `/national-clubs`; largest club page (DESIGN §59) | 0.3, 0.3 × `schedule` |
+| the festival's hub, schedule, clubs; largest division, team (field hockey) | 0.5, 0.6, 0.3; 0.4, 0.3 × `schedule` |
+| Shooting Star's, the same five | 0.8, 1.2, 0.5; 0.7, 0.3 × `schedule` |
+| the Winter Escape's, the same five (DESIGN §54) | 0.5, 0.7, 0.4; 0.7, 0.3 × `schedule` |
+| the NITQ's season hub; the largest of a site's five (DESIGN §49) | 0.4; 0.4, 0.4, 0.3, 0.4, 0.2 × `schedule` |
+| `/tournaments`; largest archived edition, past division, ranking-only division (DESIGN §44, §58, §74) | 0.3; 0.3, 0.8, 0.7 × `schedule` |
+| `/national-clubs`; largest club page (DESIGN §59, §74) | 0.3, 0.4 × `schedule` |
 | largest age group, round, day of play (volleyball, DESIGN §41) | 0.4, 0.7, 0.9 × `schedule` |
 | `/club-season/your-teams`; largest club team season | 0.5, 0.3 × `schedule` |
 | `/clubs`; largest `/clubs/<club>`; `/recruiting` (volleyball, DESIGN §17) | 0.3, 0.4, 2.8 × `schedule` |
 | first-load JS of `/`; of `/schedule/<league>`; of `/teams` and `/teams/<slug>` | `index`, `schedule`, `teams` + 24 KB |
-| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` routes, `/club-season` and the club season's | `standings` + 24 KB |
+| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, `/club-season` and the club season's | `standings` + 24 KB |
 | first-load JS of `/schedule` (DESIGN §40) | `standings` + 24 KB where home is Scores, `index` + 24 KB where it is the club season |
 | Worker gzip: field hockey, soccer, basketball, volleyball, the VAL | baseline + 1000, + 800, + 1200, + 1600, − 300 KB |
 | JS the Worker loads at start, uncompressed | 1600 KB |
@@ -280,6 +280,16 @@ U-14 Wave 2, 57.7 KB (0.55, so 0.6).
 
 The national clubs (DESIGN §59), set on the build of 2026-12-21, 221 club pages: the index 29,933 B (× 1.12 = 0.28) →
 0.3 ×; the largest club page, WC Eagles (28 editions, 185 teams), 27,141 B (× 1.12 = 0.25) → 0.3 ×.
+
+One page per club and the results redesign (DESIGN §74), 2026-12-24 (next 16.4.6, baseline `schedule` 117.6 KB). An
+event's club pages are gone, and with them their lines. Every other page of a live event was measured again and holds its
+line but two: Shooting Star's hub, 73.7 KB now that its results lead and its list of clubs is the Clubs tab's (0.70, so
+0.8 from 0.9), and the largest NITQ site's schedule, Fitchburg's, posted since the line was set, 36.3 KB (0.35, so 0.4
+from 0.3). The index is 24.9 KB from 40.7 (0.24, so 0.3). A division page prints a game under what it decided and again
+in each team's folded run: the largest past division, still the NIT's U14 Wave 2, is 82.0 KB from 64.0 (0.78, so 0.8),
+the largest ranking-only one, the 2025 NIT's U14 Wave 1, 70.2 KB (0.67, so 0.7). An edition of one division is that
+division's page, and weighed with them. The index of clubs is 30.7 KB (0.3); the largest club page, WC Eagles, 34.3 KB
+with its games ahead (0.33, so 0.4).
 
 ### The club season (volleyball)
 

@@ -140,6 +140,11 @@ describe('the pages', () => {
     for (const s of UPCOMING_EVENTS.sunshine.sources) expect(sunshine).toContain(`href="${s.url}"`);
   });
 
+  // DESIGN §74.1 "One naming": the organizer's title of it ("2026 Sunshine Showcase") is its own page's About section's.
+  it('names last year’s edition here as its own page does, by its series and year', () => {
+    expect(sunshine).toMatch(/href="\/tournaments\/sunshine-showcase\/2026"[^>]*>Sunshine Showcase 2026</);
+  });
+
   it('links the organizer’s list of college coaches', () => {
     expect(sunshine).toContain(`href="${UPCOMING_EVENTS.sunshine.coachList!.url}"`);
     expect(stripTags(sunshine)).toContain('College coaches signed up to attend:');
@@ -148,7 +153,7 @@ describe('the pages', () => {
   it('lists the clubs entered, linked to their pages, from the club calendar', () => {
     // Sunshine: SF Hawks, from the club calendar, under its Northern California heading with the calendar's link.
     expect(sunshine).toContain('id="clubs"');
-    expect(sunshine).toContain('href="/clubs/sf-hawks"');
+    expect(sunshine).toContain('href="/national-clubs/sf-hawks">SF Hawks</a>');
     expect(sunshine).toMatch(/id="clubs"><div><h2[^>]*>Northern California clubs</);
     expect(sunshine).toContain('href="/club-calendar"');
     expect(stripTags(sunshine)).toContain('the clubs are from the club calendar, which cites each club’s page');

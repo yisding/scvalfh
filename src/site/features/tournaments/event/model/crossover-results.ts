@@ -1,6 +1,6 @@
 /**
  * A division's crossovers as results, the winner first (DESIGN §74.4): the games between pool winners (1st v 1st), whose
- * two sides have already qualified, so that each decides only who won it, and the game a 2nd or 3rd qualified by. A level
+ * two sides have already qualified, so that each decides only who won it, and the games a 2nd or 3rd qualifies by. A level
  * one went to a shoot-out TourneyMachine does not post, so it names no winner.
  * tests/site/features/tournaments/nitq-crossover-results.test.ts holds it.
  */
@@ -44,9 +44,17 @@ function crossoverResult(m: EventModel, g: FestivalGame): CrossoverResultModel {
 }
 
 /** The division's 1st v 1st crossovers, in the order they are played. */
-export function poolWinnerGames(m: EventModel, divisionKey: number): CrossoverResultModel[] {
+export const poolWinnerGames = (m: EventModel, divisionKey: number): CrossoverResultModel[] => gamesOfPlaces(m, divisionKey, [1, 1]);
+
+/** The division's 2nd v 3rd crossovers, in the order they are played. */
+export const secondsGames = (m: EventModel, divisionKey: number): CrossoverResultModel[] => gamesOfPlaces(m, divisionKey, [2, 3]);
+
+function gamesOfPlaces(m: EventModel, divisionKey: number, [first, second]: readonly [number, number]): CrossoverResultModel[] {
   return (m.placementOfDivision.get(divisionKey) ?? [])
-    .filter((g) => g.sides.every((s) => s.source?.place === 1))
+    .filter((g) => {
+      const [a, b] = g.sides.map((s) => s.source?.place);
+      return (a === first && b === second) || (a === second && b === first);
+    })
     .sort((a, b) => a.startUtc.localeCompare(b.startUtc) || a.key - b.key)
     .map((g) => crossoverResult(m, g));
 }

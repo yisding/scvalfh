@@ -127,7 +127,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
               ) : card.qualify.state === 'out' ? (
                 `Did not qualify · ${card.qualify.how}`
               ) : (
-                'Decided by the crossovers: each pool’s winner and each 2nd v 3rd crossover’s winner qualify'
+                (card.qualify.how ?? 'Decided by the crossovers: each pool’s winner and each 2nd v 3rd crossover’s winner qualify')
               )}
             </dd>
           </>

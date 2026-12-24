@@ -1,13 +1,15 @@
 /**
  * The clubs list's "Win rate" order (src/site/features/tournaments/event/ClubSort.tsx,
  * club-index-view.ts byWinRate), on both events: (W + ½T) ÷ games played, highest first, then more games, then
- * A–Z, clubs that have not played last; every row carries its A–Z place and its win-rate place in its group.
+ * A–Z, clubs that have not played last; every row carries its A–Z place and its win-rate place in its group, and the
+ * record behind the rate is its teams' pool games alone (DESIGN §74.5).
  */
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { buildClubIndexView, byTeams, byWinRate, winRateOf, type ClubRowModel } from '../../../../src/site/features/tournaments/event/club-index-view';
 import { eventModel } from '../../../../src/site/features/tournaments/event/model/build-model';
+import { getFestival } from '../../../../src/store/tournaments/live-event-files';
 import { festivalRoutes } from '../../../support/tournament-routes';
 
 // Both events' club indexes, at /tournaments/<series>/<edition>/clubs (DESIGN §57), through the real route files.
@@ -82,6 +84,25 @@ describe.each([
       expect(rates.slice(0, played.length).every((r) => r !== null)).toBe(true);
       for (let i = 1; i < played.length; i++) expect(played[i]!).toBeLessThanOrEqual(played[i - 1]!);
     });
+  });
+
+  it('adds up a club’s record from its teams’ pool games: no final, crossover or exhibition game is in it', () => {
+    const { games, teams } = getFestival(event);
+    const pool = games.filter((g) => g.kind === 'pool' && g.status === 'final' && !g.exhibition);
+    expect(pool.length).toBeLessThan(games.length);
+    for (const club of view.groups.flatMap((g) => g.clubs)) {
+      const slugs = club.teams.map((t) => t.slug);
+      const ids = new Set(teams.filter((t) => slugs.includes(t.slug)).map((t) => t.id));
+      const r = { w: 0, l: 0, t: 0 };
+      for (const g of pool) {
+        g.sides.forEach((side, i) => {
+          if (!ids.has(side.teamId!)) return;
+          const [own, other] = [g.score![i]!, g.score![1 - i]!];
+          r[own > other ? 'w' : own < other ? 'l' : 't'] += 1;
+        });
+      }
+      expect(club.record, club.slug).toBe(r.w + r.l + r.t > 0 ? `${r.w}-${r.l}-${r.t}` : null);
+    }
   });
 
   it('prints each played club’s win rate beside its record', () => {

@@ -1,9 +1,9 @@
 /**
  * The header row fits, for every sport a build can cover (DESIGN §33).
  *
- * The header holds three things that never shrink (the wordmark, six nav links, or seven in the build
- * whose home is the club season, and the team search), so whether it fits is arithmetic, and this suite
- * does it at the three widths where the row is tightest:
+ * The header holds three things that never shrink (the wordmark, the nav's six links, or seven in field
+ * hockey's build and in the one whose home is the club season, and the team search), so whether it fits
+ * is arithmetic, and this suite does it at the three widths where the row is tightest:
  *
  *   320   wordmark + the magnifier link                      inside 288px (16px gutters)
  *   768   wordmark + nav (10px link padding) + magnifier     inside 720px (24px gutters)
@@ -22,12 +22,13 @@
  * In the browser the basketball header (the widest wordmark) has 30.2px to spare at 768, 78.2px at
  * 1024 and 56.4px at 320.
  *
- * Volleyball's seventh link, "Club season" (while the club season is its home, src/catalog/sports/home.ts; DESIGN §40),
- * does not fit those rules: 70.59px over at 768 and 26.59px over at 1024. A row of more than six links carries
- * `data-tight` (src/site/shell/TopNav.tsx), and globals.css draws it tighter from 768 to 1279
+ * A seventh link does not fit those rules: volleyball's "Club season" (while the club season is its home,
+ * src/catalog/sports/home.ts; DESIGN §40) is 70.59px over at 768 and 26.59px over at 1024. A row of more than six links
+ * carries `data-tight` (src/site/shell/TopNav.tsx), and globals.css draws it tighter from 768 to 1279
  * (`.sx-mast-nav[data-tight]`: 5px link padding and a 12px nav margin at 768; 10px padding and an 11rem search field at
- * 1024; the normal 12px and 13rem from 1280). The last describe does those three sums for the volleyball build, with
- * the home forced to the club season (tests/support/home-build.ts), so they hold whichever way the switch stands.
+ * 1024; the normal 12px and 13rem from 1280). The last describe does those three sums for field hockey's "Tournaments"
+ * (DESIGN §74.6) and for the volleyball build, with the home forced to the club season (tests/support/home-build.ts), so
+ * they hold whichever way the switch stands.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -37,7 +38,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { WORDMARK_SHORT, WORDMARK_TAIL } from '../../../src/site/metadata/site';
 import { TOP_LINKS } from '../../../src/site/shell/nav-links';
 import { BASKETBALL_BOYS_SEASON } from '../../../src/catalog/sports/basketball';
-import { SPORT_ID, SPORT_IDS, type SportId } from '../../../src/catalog/sports/current';
+import { IS_FIELD_HOCKEY, SPORT_ID, SPORT_IDS, type SportId } from '../../../src/catalog/sports/current';
 import { FIELD_HOCKEY_GIRLS_SEASON } from '../../../src/catalog/sports/field-hockey';
 import { SOCCER_GIRLS_SEASON } from '../../../src/catalog/sports/soccer';
 import { VOLLEYBALL_GIRLS_SEASON } from '../../../src/catalog/sports/volleyball';
@@ -62,7 +63,7 @@ const TAIL_PX: Readonly<Record<string, readonly [number, number]>> = {
   'Girls Volleyball': [102.09, 109.39],
 };
 
-/** Nav labels, Public Sans 700 at 15px. */
+/** The nav labels every build has, Public Sans 700 at 15px. */
 const LABEL_PX: Readonly<Record<string, number>> = {
   Scores: 49.81,
   Standings: 73.06,
@@ -72,7 +73,8 @@ const LABEL_PX: Readonly<Record<string, number>> = {
   JV: 16.59,
 };
 
-const CLUB_SEASON_PX = 87.39; // "Club season", Public Sans 700 at 15px, measured in Chromium 2026-12-06
+/** A build's seventh link, measured the same way: "Club season" on 2026-12-06, "Tournaments" on 2026-12-24. */
+const SEVENTH_PX: Readonly<Record<string, number>> = { 'Club season': 87.39, Tournaments: 93.98 };
 
 const SEASONS = {
   'field-hockey': FIELD_HOCKEY_GIRLS_SEASON,
@@ -134,13 +136,17 @@ function wordmark(id: SportId, wide: boolean): number {
   return short[i] + TAIL_MARGIN + tail[i];
 }
 
-function labels(): number {
-  return TOP_LINKS.reduce((total, link) => {
-    const w = LABEL_PX[link.label];
+/** The width of a nav's labels. */
+function labels(links: ReadonlyArray<{ label: string }>): number {
+  return links.reduce((total, link) => {
+    const w = LABEL_PX[link.label] ?? SEVENTH_PX[link.label];
     if (w === undefined) throw new Error(`header-fit: the nav label "${link.label}" has no measured width`);
     return total + w;
   }, 0);
 }
+
+/** The links every build has. */
+const SIX = Object.keys(LABEL_PX).map((label) => ({ label }));
 
 describe('the lengths the sums use are the header rules’ own', () => {
   it('sets the wordmark and the labels at the sizes that were measured', () => {
@@ -170,8 +176,8 @@ describe('the lengths the sums use are the header rules’ own', () => {
 
 describe('the measured tables cover what the header prints', () => {
   it('has a measured width for every nav link, and no stale row', () => {
-    for (const link of TOP_LINKS) expect(LABEL_PX[link.label], link.label).toBeGreaterThan(0);
-    expect(Object.keys(LABEL_PX).sort()).toEqual(TOP_LINKS.map((l) => l.label).sort());
+    expect(TOP_LINKS.slice(0, 6).map((l) => l.label)).toEqual(Object.keys(LABEL_PX));
+    expect(TOP_LINKS.slice(6).map((l) => l.label)).toEqual(IS_FIELD_HOCKEY ? ['Tournaments'] : []);
   });
 
   it('has a measured wordmark for every build, and this build prints one of them', () => {
@@ -182,45 +188,44 @@ describe('the measured tables cover what the header prints', () => {
   });
 });
 
-describe('the header row fits, for every sport', () => {
+describe('the header row of six links fits, for every sport', () => {
   it('wordmark + magnifier fit a 320px phone', () => {
     for (const id of SPORT_IDS) expect(wordmark(id, false) + FIND, id).toBeLessThanOrEqual(320 - 2 * GUTTER.phone);
   });
 
-  it('wordmark + every nav link + magnifier fit at 768', () => {
+  it('wordmark + six links + magnifier fit at 768', () => {
     for (const id of SPORT_IDS) {
-      const sum = wordmark(id, true) + NAV_MARGIN.at768 + labels() + TOP_LINKS.length * 2 * LINK_PAD.at768 + FIND;
+      const sum = wordmark(id, true) + NAV_MARGIN.at768 + labels(SIX) + SIX.length * 2 * LINK_PAD.at768 + FIND;
       expect(sum, id).toBeLessThanOrEqual(768 - 2 * GUTTER.wide);
     }
   });
 
-  it('wordmark + every nav link + the search field fit at 1024', () => {
+  it('wordmark + six links + the search field fit at 1024', () => {
     for (const id of SPORT_IDS) {
-      const sum = wordmark(id, true) + NAV_MARGIN.at1024 + labels() + TOP_LINKS.length * 2 * LINK_PAD.at1024 + FIELD;
+      const sum = wordmark(id, true) + NAV_MARGIN.at1024 + labels(SIX) + SIX.length * 2 * LINK_PAD.at1024 + FIELD;
       expect(sum, id).toBeLessThanOrEqual(1024 - 2 * GUTTER.wide);
     }
   });
 });
 
-describe('the volleyball header, with the club season its home, fits its seven links (data-tight)', () => {
-  let links: ReadonlyArray<{ label: string }>;
+describe('a header of seven links fits (data-tight): field hockey’s, and volleyball’s with the club season its home', () => {
+  let volleyball: ReadonlyArray<{ label: string }>;
 
   beforeAll(async () => {
     stubBuild('volleyball', 'club-season');
-    ({ TOP_LINKS: links } = await import('../../../src/site/shell/nav-links'));
+    ({ TOP_LINKS: volleyball } = await import('../../../src/site/shell/nav-links'));
   });
 
   afterAll(restoreBuild);
 
-  const sevenLabels = () =>
-    links.reduce((total, link) => {
-      const w = link.label === 'Club season' ? CLUB_SEASON_PX : LABEL_PX[link.label];
-      if (w === undefined) throw new Error(`header-fit: the nav label "${link.label}" has no measured width`);
-      return total + w;
-    }, 0);
+  /** Each build with seven links. */
+  const rows = (): Array<{ id: SportId; links: ReadonlyArray<{ label: string }> }> => [
+    { id: 'field-hockey', links: [...SIX, { label: 'Tournaments' }] },
+    { id: 'volleyball', links: volleyball },
+  ];
 
-  it('prints the six measured links and "Club season", last', () => {
-    expect(links.map((l) => l.label)).toEqual([...Object.keys(LABEL_PX), 'Club season']);
+  it('prints the six measured links and "Club season", last, in volleyball’s', () => {
+    expect(volleyball.map((l) => l.label)).toEqual([...Object.keys(LABEL_PX), 'Club season']);
   });
 
   it('marks a row of more than six links tight', () => {
@@ -233,29 +238,35 @@ describe('the volleyball header, with the club season its home, fits its seven l
   const TIGHT_FIELD = '.sx-mast-nav[data-tight] ~ .sx-mast-end .sx-mast-search > input';
 
   it('wordmark + seven links + magnifier fit at 768', () => {
-    const sum = wordmark('volleyball', true) + px(from(48, TIGHT_NAV), 'margin-left') + sevenLabels() + links.length * 2 * px(from(48, TIGHT_LINK), 'padding-inline') + FIND;
-    expect(sum).toBeLessThanOrEqual(768 - 2 * GUTTER.wide);
+    for (const { id, links } of rows()) {
+      const sum = wordmark(id, true) + px(from(48, TIGHT_NAV), 'margin-left') + labels(links) + links.length * 2 * px(from(48, TIGHT_LINK), 'padding-inline') + FIND;
+      expect(sum, id).toBeLessThanOrEqual(768 - 2 * GUTTER.wide);
+    }
   });
 
   it('wordmark + seven links + the narrower search field fit at 1024', () => {
-    const sum =
-      wordmark('volleyball', true) +
-      px(from(64, TIGHT_NAV), 'margin-left') +
-      sevenLabels() +
-      links.length * 2 * px(from(64, TIGHT_LINK), 'padding-inline') +
-      px(from(64, TIGHT_FIELD), 'width');
-    expect(sum).toBeLessThanOrEqual(1024 - 2 * GUTTER.wide);
+    for (const { id, links } of rows()) {
+      const sum =
+        wordmark(id, true) +
+        px(from(64, TIGHT_NAV), 'margin-left') +
+        labels(links) +
+        links.length * 2 * px(from(64, TIGHT_LINK), 'padding-inline') +
+        px(from(64, TIGHT_FIELD), 'width');
+      expect(sum, id).toBeLessThanOrEqual(1024 - 2 * GUTTER.wide);
+    }
   });
 
   it('wordmark + seven links at the normal padding + the full search field fit the 1200px row from 1280', () => {
     // The row's max-width is 75rem (`.sx-mast-row`), so from 1280 the row is 1200px less its 2rem gutters.
     expect(base('.sx-mast-row')).toMatch(/max-width:\s*75rem/);
-    const sum =
-      wordmark('volleyball', true) +
-      px(from(64, TIGHT_NAV), 'margin-left') +
-      sevenLabels() +
-      links.length * 2 * px(from(80, TIGHT_LINK), 'padding-inline') +
-      px(from(80, TIGHT_FIELD), 'width');
-    expect(sum).toBeLessThanOrEqual(1200 - 2 * px(from(80, '.sx-mast-row'), 'padding-inline'));
+    for (const { id, links } of rows()) {
+      const sum =
+        wordmark(id, true) +
+        px(from(64, TIGHT_NAV), 'margin-left') +
+        labels(links) +
+        links.length * 2 * px(from(80, TIGHT_LINK), 'padding-inline') +
+        px(from(80, TIGHT_FIELD), 'width');
+      expect(sum, id).toBeLessThanOrEqual(1200 - 2 * px(from(80, '.sx-mast-row'), 'padding-inline'));
+    }
   });
 });

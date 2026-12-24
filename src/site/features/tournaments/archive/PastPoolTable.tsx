@@ -3,10 +3,10 @@ import TeamName from './TeamName';
 
 /**
  * A pool's table on an archived edition's division page (DESIGN §44, §58), in the markup of the festival's
- * (src/site/features/tournaments/event/EventPoolTable.tsx): rows in the source's order, which is its ranking, a rank
- * shared ("=2", "tied 2" to a screen reader) only between neighbours level on every figure printed. Columns as the
- * festival's: #, Team, W, L, T, GD and Pts always; GF and GA from 24rem. A column the source does not print shows a
- * dash.
+ * (src/site/features/tournaments/event/EventPoolTable.tsx): rows in the source's order, which is its ranking (a dash for
+ * each row where it is not: team-results.ts isRanking), a rank shared ("=2", "tied 2" to a screen reader) only between
+ * neighbours level on every figure printed. Columns as the festival's: #, Team, W, L, T, GD and Pts always; GF and GA
+ * from 24rem. A column the source does not print shows a dash.
  *
  * A team's name leads to its club's page, a California club's in bold (TeamName). A row carries its team's anchor only
  * where the page has no list of teams, which has it otherwise.
@@ -60,7 +60,7 @@ export function PastPoolTable({ name, division, rows }: { name: string; division
                     <span className="sr-only"> tied {r.rank}</span>
                   </>
                 ) : (
-                  r.rank
+                  (r.rank ?? '—')
                 )}
               </td>
               <th scope="row" className="sx-col-team">

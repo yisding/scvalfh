@@ -44,6 +44,14 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
       </ul>
     );
   }
+  // A settled place that feeds nothing: the pool's other places are other teams' games.
+  if (path.place && path.poolComplete && !path.place.tied && !path.entries.some((e) => e.current)) {
+    return (
+      <p className="sx-empty">
+        {teamName} finished {path.place.words} in {path.poolName}. None of the {path.placementMany} draws on that place.
+      </p>
+    );
+  }
   return (
     <>
       <p className="sx-note">
