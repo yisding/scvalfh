@@ -5,7 +5,7 @@
  * test worker does not hold every reshaped league at once.
  *
  *   - every match of a team in a hidden round, the event's flag on: the not-shown note and no count, and the
- *     prerender gate (scripts/checks/lib/prerender-expectations.ts) holds the page to exactly that;
+ *     prerender gate (scripts/checks/lib/prerender/club-season-pages.ts) holds the page to exactly that;
  *   - two events of a season, the first held back with age groups of its own: one page and one title a team (twins
  *     by their codes), the gate's paths and data check, and the smoke samples, all pages the build makes;
  *   - two age groups whose names slug alike: two addresses, the earlier keeping its own;
@@ -95,7 +95,7 @@ describe('every match of a team in a hidden round, the event’s flag on (the 13
     const { view, team, list } = await withEntries(() => [
       { info: NCVA_EVENTS[0], season: '2025-26', fileName: 'x.json', file: loadNcvaEvent('hidden13', hideAsFetched(f, rounds, false)) },
     ]);
-    const { checkLeaguePages, leagueFamilies } = await import('../../../../scripts/checks/lib/prerender-expectations');
+    const { checkLeaguePages, leagueFamilies } = await import('../../../../scripts/checks/lib/prerender/club-season-pages');
     // The 13s teams with a match (a team with none says so and prints its count, 0, as a public team would).
     const played = new Set(f.matches.flatMap((m: Raw) => [m.one.team, m.two.team]));
     const rows13 = new Set(
@@ -137,7 +137,7 @@ describe('one season with two events, the first with its results held back and a
       { info: { ...NCVA_EVENTS[0], key: 'premier-league', title: 'Girls Premier League' }, season: '2025-26', fileName: 'a.json', file: loadNcvaEvent('a', a) },
       { info: NCVA_EVENTS[0], season: '2025-26', fileName: 'b.json', file: loadNcvaEvent('b', b) },
     ] as Entry[]);
-    const { checkLeaguePages, leagueFamilies } = await import('../../../../scripts/checks/lib/prerender-expectations');
+    const { checkLeaguePages, leagueFamilies } = await import('../../../../scripts/checks/lib/prerender/club-season-pages');
     const { leagueSamples } = await import('../../../../scripts/checks/lib/club-season-samples');
 
     // One page a team, and the gate expects each once.
@@ -214,7 +214,7 @@ describe('a team whose club slug has no record in the clubs file', () => {
     const { view, round, list } = await withEntries(() => [
       { info: NCVA_EVENTS[0], season: '2025-26', fileName: 'x.json', file: loadNcvaEvent('stale', f) },
     ]);
-    const { leagueFamilies } = await import('../../../../scripts/checks/lib/prerender-expectations');
+    const { leagueFamilies } = await import('../../../../scripts/checks/lib/prerender/club-season-pages');
     const { formerSlugRedirects } = await import('../../../../src/domain/club-season/club-season');
     expect(view.teamParams().some((p) => p.slug === 'no-such-club')).toBe(false);
     expect(leagueFamilies(list).leagueTeams.some((p) => p.includes('no-such-club'))).toBe(false);

@@ -19,7 +19,8 @@ import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
 import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../../../src/domain/tournaments/upcoming-events';
 import { getClubEvents } from '../../../src/store/clubs/club-events';
 import { getClub } from '../../../src/store/clubs/clubs';
-import { FIXED_PAGES, tournamentFamilies } from '../../../scripts/checks/lib/prerender-expectations';
+import { FIXED_PAGES } from '../../../scripts/checks/lib/prerender/fixed-pages';
+import { tournamentFamilies } from '../../../scripts/checks/lib/prerender/expected-families';
 import { stripTags } from '../../support/html-text';
 import { upcomingRoutes } from '../../support/tournament-routes';
 

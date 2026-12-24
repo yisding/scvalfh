@@ -11,7 +11,7 @@
  *
  * /club-calendar is on there since 2026-12-06, from data/volleyball/club-events.json
  * (the NCVA's girls' events, DATA-SOURCES §1.18): it renders, names its own sport and sources, and passes
- * volleyball's copy rule (scripts/checks/lib/copy-rules.ts NO_TIES_SPORT_CLAIMS) in the unit run. Field hockey's page reads as it
+ * volleyball's copy rule (scripts/checks/lib/copy/other-sport-words.ts NO_TIES_SPORT_CLAIMS) in the unit run. Field hockey's page reads as it
  * did: the two sentences whose sport words now come from src/site/features/club-calendar/calendar-words.ts are held to their
  * old words here, and tests/site/features/clubs/club-calendar-view.test.ts holds the rest of it, untouched.
  *

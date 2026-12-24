@@ -71,7 +71,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
     const { ncvaEvents } = await import('../../../../src/store/club-season/ncva');
     ({ leagueOf } = await import('../../../../src/domain/club-season/club-season'));
 
-    // The gate's own exemptions (scripts/checks/assert-copy.ts PROPER_NOUNS): a league team's or club's name, and what a club's
+    // The gate's own exemptions (scripts/checks/lib/copy/printed-names.ts printedNames): a league team's or club's name, and what a club's
     // own site says of itself (its description, programs and pages: a club that also runs a boys' program).
     const { getClubsFile } = await import('../../../../src/store/clubs/clubs');
     properNouns = [

@@ -26,7 +26,7 @@ import { getRankingEditions } from '../../../src/store/tournaments/ranking-resul
 import type { PastDivision, PastEdition, PastPoolRow } from '../../../src/domain/tournaments/past-results-schema';
 import { getClubEvents } from '../../../src/store/clubs/club-events';
 import { archiveAddress } from '../../../src/domain/tournaments/editions';
-import { FIXED_PAGES } from '../../../scripts/checks/lib/prerender-expectations';
+import { FIXED_PAGES } from '../../../scripts/checks/lib/prerender/fixed-pages';
 import { stripTags } from '../../support/html-text';
 import { festivalRoutes, params, upcomingRoutes } from '../../support/tournament-routes';
 

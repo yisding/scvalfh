@@ -290,7 +290,7 @@ describe('the hub and the day page, from files built in memory', () => {
     expect(v.matchCount).toBe(1);
     expect(v.events[0].counts).toBe('1 of 2 matches');
     // The gate's day check: the page that says one match holds its data; it would have asked for two.
-    const { checkLeaguePages } = await import('../../../../scripts/checks/lib/prerender-expectations');
+    const { checkLeaguePages } = await import('../../../../scripts/checks/lib/prerender/club-season-pages');
     const { pointsWords } = await import('../../../../src/domain/club-season/club-season');
     const failures: string[] = [];
     const page = 'club-season/2026-27/day/2027-03-13';

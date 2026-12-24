@@ -3,7 +3,7 @@
  * page and the high school season", owner, 2026-12-06; DESIGN §40): only `/` changes. The volleyball build's sitemap
  * from before the switch is committed as tests/fixtures/volleyball/sitemap-before-club-home.json; this test holds
  * every address on it but `/` to a prerendered page of the same kind now, by the prerender gates' own lists
- * (scripts/checks/lib/prerender-expectations.ts FIXED_PAGES and expectedFamilies), and holds today's sitemap to listing
+ * (scripts/checks/lib/prerender/: FIXED_PAGES and expectedFamilies), and holds today's sitemap to listing
  * them all. The tie from those lists to the built files is `pnpm assert:prerender` and the Worker prerender check,
  * which CI runs on the volleyball build.
  *
@@ -32,7 +32,7 @@ describe('the volleyball build’s addresses from before the club season’s hom
   let season: string;
   let listed: string[];
   let fixed: readonly string[];
-  let families: ReturnType<typeof import('../../../scripts/checks/lib/prerender-expectations').expectedFamilies>;
+  let families: ReturnType<typeof import('../../../scripts/checks/lib/prerender/expected-families').expectedFamilies>;
   let fails: string[];
   /** Where a renamed game's old segment leads now: its varsity alias (src/domain/games/game-urls.ts), its JV rename (src/store/redirects/jv-games.ts). */
   let aliasTarget: (param: string) => string | undefined;
@@ -42,12 +42,12 @@ describe('the volleyball build’s addresses from before the club season’s hom
     stubBuild('volleyball');
     const data = await importSeason();
     const sitemap = (await import('../../../app/sitemap')).default;
-    const expectations = await import('../../../scripts/checks/lib/prerender-expectations');
+    const { expectedFamilies } = await import('../../../scripts/checks/lib/prerender/expected-families');
     season = data.getSnapshot().season.year;
     listed = (await sitemap()).map((e) => new URL(e.url).pathname);
-    fixed = expectations.FIXED_PAGES;
+    fixed = (await import('../../../scripts/checks/lib/prerender/fixed-pages')).FIXED_PAGES;
     fails = [];
-    families = expectations.expectedFamilies(data.getSnapshot(), (msg) => fails.push(msg));
+    families = expectedFamilies(data.getSnapshot(), (msg) => fails.push(msg));
     const table = (await import('../../../src/domain/games/game-urls')).gameAliasTable(data.getSnapshot().games);
     aliasTarget = (param) => table.get(param);
     renamedJv = (await import('../../../src/store/redirects/jv-games')).RENAMED_JV_GAMES;
