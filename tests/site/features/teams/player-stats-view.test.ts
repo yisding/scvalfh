@@ -19,9 +19,9 @@ import { describe, expect, it } from 'vitest';
 import TeamPlayerStats from '../../../../src/site/features/teams/TeamPlayerStats';
 import {
   buildPlayerStatsView,
-  goalieFiguresDisagree,
   type PlayerStatsView,
 } from '../../../../src/site/features/teams/player-stats-view';
+import { goalieFiguresDisagree } from '../../../../src/site/features/teams/stat-tables/goals';
 import { savePercent, statText } from '../../../../src/site/shared/players/stat-table';
 import { buildTeamPageView } from '../../../../src/site/features/teams/team-view';
 import { getAllPlayerStatsWithNotes } from '../../../../src/store/players/player-stats';
