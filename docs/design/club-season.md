@@ -799,7 +799,7 @@ build (`HAS_CLUB_LEAGUE`), from `src/site/metadata/site.ts`:
 
 | Where | Volleyball build |
 |---|---|
-| Footer (`SOURCE_LINE`) | "Scores come from MaxPreps and SI.com, club results from the NCVA on TM2Sign. This is an unofficial site, not affiliated with any school, league, CIF section, the NCVA, USA Volleyball or TM2Sign." |
+| Footer (`SOURCE_LINE`) | "Scores come from MaxPreps, club results from the NCVA on TM2Sign. This is an unofficial site, not affiliated with any school, league, CIF section, the NCVA, USA Volleyball or TM2Sign." |
 | Disclaimer (`DisclaimerProse`, /about#not-affiliated) | "… CIF-CCS, MaxPreps, SI, the NCVA, USA Volleyball or TM2Sign. Records are computed …" |
 | /about's "In full" | "… MaxPreps, Sports Illustrated, the Northern California Volleyball Association (NCVA), USA Volleyball and TM2Sign; none of them endorses or operates this site. All team names, colors and marks belong to their respective schools and clubs. … On the club season pages, the NCVA’s own results and standings are the source of truth for anything that matters competitively." |
 | Scope note (`SITE_SCOPE_NOTE`, footer and /about#sources) | "… Other teams appear only as opponents. The club season pages follow the NCVA’s Girls Power League: last season’s results, and this season’s once the NCVA makes them public." |

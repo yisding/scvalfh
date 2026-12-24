@@ -835,7 +835,8 @@ describe('cross-check trust levels', () => {
     expect(fields('tamalpais')).toHaveLength(4); // records-only
     expect(fields('carmel')).toEqual(['league record']); // informational
     expect(check.find((r) => r.slug === 'saint-francis')?.knownCause).toBeUndefined();
-    expect(check.find((r) => r.slug === 'live-oak')?.knownCause).toMatch(/leaves out Prospect/);
+    expect(check.find((r) => r.slug === 'live-oak')?.knownCause).toBeUndefined();
+    expect(check.find((r) => r.slug === 'carmel')?.knownCause).toMatch(/^MaxPreps is missing some of PCAL’s official league games/);
     expect(check.find((r) => r.slug === 'carmel')?.url).toMatch(/leagueid=50ac53cd/);
   });
 

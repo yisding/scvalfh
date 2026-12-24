@@ -267,7 +267,8 @@ export const CCS_SCHOOLS: readonly School[] = [
     maxprepsPath: '/ca/carmel/carmel-padres/',
     sbliveSchoolId: '10223',
     aliases: ['Carmel', 'Carmel Padres', 'Carmel High School'],
-    address: { street: '3600 Ocean Ave', city: 'Carmel', region: 'CA', postalCode: '93922' },
+    // The ZIP code: the California Department of Education's school directory (read 2026-12-24)
+    address: { street: '3600 Ocean Ave', city: 'Carmel', region: 'CA', postalCode: '93923' },
   },
   {
     id: '65205c0e-02f1-4b46-8b8a-e310b62d1249',
@@ -337,7 +338,8 @@ export const CCS_SCHOOLS: readonly School[] = [
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/menlo-park/chesterton-academy-of-st-james-crusaders/',
     aliases: ['Chesterton Academy of St. James', 'Chesterton Academy of St James', 'Chesterton Academy', 'Chesterton'],
-    address: { street: '322 Middlefield Rd.', city: 'Menlo Park', region: 'CA', postalCode: '94025' },
+    // The street number: the school's own site, chestertonstjames.org (read 2026-12-24)
+    address: { street: '320 Middlefield Rd', city: 'Menlo Park', region: 'CA', postalCode: '94025' },
   },
   {
     id: '773e862d-e186-44aa-b268-461b4064ce52',
@@ -638,7 +640,8 @@ export const CCS_SCHOOLS: readonly School[] = [
     maxprepsPath: '/ca/greenfield/greenfield-bruins/',
     sbliveSchoolId: '11486',
     aliases: ['Greenfield', 'Greenfield Bruins', 'Greenfield High School'],
-    address: { street: '225 El Camino Real', city: 'Greenfield', region: 'CA', postalCode: '93927' },
+    // The street: the California Department of Education's school directory (read 2026-12-24)
+    address: { street: '225 S El Camino Real', city: 'Greenfield', region: 'CA', postalCode: '93927' },
   },
   {
     id: 'aa94942a-3659-42ea-8c1a-463de8693f1f',
@@ -689,7 +692,8 @@ export const CCS_SCHOOLS: readonly School[] = [
     maxprepsPath: '/ca/half-moon-bay/half-moon-bay-cougars/',
     sbliveSchoolId: '10167',
     aliases: ['Half Moon Bay', 'HALF MOON BAY', 'Half Moon Bay Cougars', 'Half Moon Bay High School', 'HMB'],
-    address: { street: 'Lewis Foster Dr', city: 'Half Moon Bay', region: 'CA', postalCode: '94019' },
+    // The street number: the California Department of Education's school directory (read 2026-12-24)
+    address: { street: '1 Lewis Foster Dr', city: 'Half Moon Bay', region: 'CA', postalCode: '94019' },
   },
   {
     id: 'f0378a8c-c57d-4759-a27b-d53843f786a5',
@@ -925,14 +929,15 @@ export const CCS_SCHOOLS: readonly School[] = [
     abbr: 'KE',
     acronym: 'KIPPE',
     mascot: 'Eagles',
-    city: 'Palo Alto',
+    city: 'East Palo Alto',
     section: 'ccs',
     colors: ['022C66', '046DFF'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/palo-alto/kipp-esperanza-phoenix/',
     sbliveSchoolId: '42980',
     aliases: ['KIPP Esperanza', 'KIPP Esperanza Eagles', 'KIPP Esperanza High School'],
-    address: { street: '1039 Garden St.', city: 'Palo Alto', region: 'CA', postalCode: '94303' },
+    // The city, here and above: the California Department of Education's school directory (read 2026-12-24)
+    address: { street: '1039 Garden St.', city: 'East Palo Alto', region: 'CA', postalCode: '94303' },
   },
   {
     id: '4953d6fd-9e58-4bbe-9210-7f34b8bcbac5',
@@ -1071,7 +1076,8 @@ export const CCS_SCHOOLS: readonly School[] = [
     maxprepsPath: '/ca/morgan-hill/live-oak-acorns/',
     sbliveSchoolId: '12140',
     aliases: ['Live Oak', 'LIVE OAK', 'Live Oak Acorns', 'Live Oak High School', 'Live Oak (Morgan Hill)'],
-    address: { street: '1505 E Main St', city: 'Morgan Hill', region: 'CA', postalCode: '95037' },
+    // The street: the California Department of Education's school directory (read 2026-12-24)
+    address: { street: '1505 E Main Ave', city: 'Morgan Hill', region: 'CA', postalCode: '95037' },
   },
   {
     id: '0279f2de-d5ce-484d-b210-2286ded42058',
@@ -2405,14 +2411,15 @@ export const CCS_SCHOOLS: readonly School[] = [
     abbr: 'TR',
     acronym: 'SP',
     mascot: 'Lions',
-    city: 'Campbell',
+    city: 'San Jose',
     section: 'ccs',
     colors: ['CC0022', '034CB2'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/campbell/stratford-prep-lions/',
     sbliveSchoolId: '43764',
     aliases: ['Stratford Prep', 'Stratford Prep Lions', 'Stratford'],
-    address: { street: '3800 Blackford Ave', city: 'Campbell', region: 'CA', postalCode: '95117' },
+    // The city, here and above: the school's own site (read 2026-12-24)
+    address: { street: '3800 Blackford Ave', city: 'San Jose', region: 'CA', postalCode: '95117' },
   },
   {
     id: 'fdc893f7-899d-4fef-87c7-225a20013de7',

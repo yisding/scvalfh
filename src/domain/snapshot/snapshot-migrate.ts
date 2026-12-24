@@ -16,6 +16,7 @@ import { addConfiguredLeagues, lacksConfiguredLeagues } from './migrations/confi
 import { needsPlayoffGames, rebuildPlayoffGames } from './migrations/playoff-games';
 import { needsReclassification, reclassify } from './migrations/reclassify';
 import { needsRecordedResults, recordStoredResults } from './migrations/recorded-results';
+import { applySchoolFacts, hasOldSchoolFacts } from './migrations/school-facts';
 
 /** What an upgrade may read beside the file. */
 export interface MigrationEvidence {
@@ -36,6 +37,8 @@ const MIGRATIONS: readonly Migration[] = [
   { needed: needsGameUrls, upgrade: addGameUrls },
   // The leagues configured since.
   { needed: lacksConfiguredLeagues, upgrade: addConfiguredLeagues },
+  // Each team's mascot and city as its school's row has them.
+  { needed: hasOldSchoolFacts, upgrade: applySchoolFacts },
   // Every game as it classifies now.
   { needed: needsReclassification, upgrade: reclassify },
   // Then, with the tags current, every final as the current rules record it (src/domain/results/result.ts).

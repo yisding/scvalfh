@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { READS_SBLIVE } from '../../../../catalog/leagues/leagues';
 import { HAS_MAXPREPS, SPORT_AUDIENCE } from '../../../../catalog/sports/current';
 import PageHeader from '../../../layout/PageHeader';
 import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
@@ -38,7 +39,7 @@ export function aboutMetadata(): Metadata {
 
 /**
  * `/about` (DESIGN §3.10): where the data comes from for every league, how each league's standings are
- * computed, each league's data health, every si.com backfill, every contest dropped on purpose, the published
+ * computed, each league's data health, every si.com backfill (on a build that reads it), every contest dropped on purpose, the published
  * cross-checks, the update cadence, privacy and the not-affiliated disclaimer.
  *
  * It is the one home of method text (DESIGN §33): the other pages link its anchors and say none of it themselves. The
@@ -70,7 +71,7 @@ export function AboutPage() {
       {/* What it is, where the scores come from, how to report a mistake. */}
       <p className="mt-4 mb-0 max-w-prose text-body text-ink">
         This is an unofficial, fan-built scoreboard for the {teams} {SPORT_AUDIENCE} teams in {leagueWords}. Scores,
-        schedules and rosters come from MaxPreps, checked against si.com, cifsshome.org and each league&rsquo;s own
+        schedules and rosters come from MaxPreps, checked against {READS_SBLIVE ? 'si.com, ' : ''}cifsshome.org and each league&rsquo;s own
         documents, and every disagreement between them is published below. To report a mistake, post it in the{' '}
         <ExternalLink href={DATA_CORRECTIONS_URL}>Data errors thread on our forum</ExternalLink>.
       </p>
@@ -87,7 +88,7 @@ export function AboutPage() {
           <HealthSection leagues={view.health} />
           <ConventionsSection shootoutSections={view.shootoutSections} />
           <CrossCheckSection crossCheck={view.crossCheck} />
-          <BackfillsSection backfilled={view.backfilled} shootoutSections={view.shootoutSections} />
+          {READS_SBLIVE ? <BackfillsSection backfilled={view.backfilled} shootoutSections={view.shootoutSections} /> : null}
           <JvSection jv={view.jv} />
           <DroppedSection dropped={view.dropped} />
           <FreshnessSection freshness={view.freshness} />

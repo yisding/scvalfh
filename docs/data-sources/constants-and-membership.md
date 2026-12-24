@@ -33,7 +33,7 @@ requests). Seven NorCal tables, then the eight SoCal divisions, seven of which h
 | SCVAL | De Anza | `ea062dfe-9fb9-45c7-9839-0801993d6ac6` | Santa Clara Valley - De Anza | 7 / 7 | 12 | Sep 9 – Oct 28 | full cross-check |
 | SCVAL | El Camino | `7bdfb2a7-8dde-4a21-88c9-832f1593554d` | Santa Clara Valley - El Camino | 8 / 8 | 14 | Sep 9 – Oct 28 | full cross-check |
 | BVAL | Mt. Hamilton | `8ec791a6-463e-4313-86de-1bd02671054a` | Blossom Valley - Mount Hamilton | 6 / 6 | 10 | Sep 17 – Oct 30 | full cross-check |
-| BVAL | Santa Teresa | `7c899b2d-07fa-4664-976c-a4f57d12eeec` | Blossom Valley - Santa Teresa | **5** / 6 | 10 | Sep 18 – Oct 30 | records only (Prospect is missing) |
+| BVAL | Santa Teresa | `7c899b2d-07fa-4664-976c-a4f57d12eeec` | Blossom Valley - Santa Teresa | 6 / 6 | 10 | Sep 18 – Oct 30 | records only |
 | PCAL | PCAL (one division) | `50ac53cd-e46f-4df9-824b-5a954c583b95` | Pacific Coast - Gabilan (MaxPreps' internal table name) | 7 / 7 | 12 | Sep 2 – Oct 29 | informational only |
 | MCAL | MCAL (one division) | `c15255d5-c2ad-49f5-9afb-cf4ba289875c` | Marin County | 9 / 9 | 16 | Aug 24 – Oct 22 | records only (MaxPreps orders by win pct) |
 | EAL | EAL (one division) | `60959b47-b0cf-4d7d-b054-d8ea140870ef` | Eastern Athletic | **7** / 6 (the extra row is Red Bluff) | 10 | Aug 24 – Oct 28 | records only (MaxPreps orders by win pct) |
@@ -72,9 +72,8 @@ of an alarm.
 **Known data gaps by league** (all published on `/about#health`):
 - **SCVAL:** none beyond Wilcox (§3.2). MaxPreps' De Anza table lists 7 teams where the official
   grid lists 8; that is real.
-- **BVAL:** MaxPreps' Santa Teresa table **leaves out Prospect** and counts four of Prospect's
-  official league games as non-league, so its records differ from ours. The table here is computed
-  from BVAL's official schedule.
+- **BVAL:** none. MaxPreps' two tables hold BVAL's twelve teams, and on 2026-12-24 its Santa Teresa records
+  matched ours. The tables here are computed from BVAL's official schedules.
 - **PCAL:** MaxPreps is **missing some official league games** (on 2026-10-02, 8 of 42 fixtures
   have no MaxPreps contest) and dates others differently, so its PCAL records differ from ours.
   Some of those are the games si.com backfills (§5.2).
@@ -265,8 +264,8 @@ County, Metro), which keep each value's provenance; they are alphabetical within
 Names are MaxPreps' `schoolName`, except Southwest, which MaxPreps and si.com call "Southwest SD"
 (kept as an alias and in its MaxPreps path). Mascots are MaxPreps', except Mission Vista's
 "Timberwolves", which neither MaxPreps nor si.com carries and which comes from the school's own site
-(mvhs.vistausd.org, 2026-10-06); Canyon Hills' "Rattlers " is trimmed, and si.com's other mascots for
-Clairemont (Chieftains) and Helix (Highlanders) are aliases. Colours come from the MaxPreps standings
+(mvhs.vistausd.org, 2026-10-06); Canyon Hills' "Rattlers " is trimmed, and si.com's other mascot for
+Clairemont (Chieftains) is an alias, as is the one in Helix's MaxPreps path (Scotties). Colours come from the MaxPreps standings
 row, or, for the 16 teams with no 2026-27 standings row (the five Orange County Sunset teams,
 Mt. Carmel, Rancho Bernardo, Patrick Henry, Hilltop, Southwest and the Valley six), from
 team-context's `schoolColor1`/`schoolColor2`, the same MaxPreps fields. Every si.com team id, slug
@@ -372,8 +371,8 @@ classification evidence says it is a league game. This is decided once, in the p
   the excluded contest types: a PCAL or PSAL match the schools moved before or after league play counts by its contest id
   ([League rules](../LEAGUE-RULES.md)). A league fixture whose only candidate is dated
   after the cut-off is published as a league reason telling a maintainer to add the override.
-- **Prospect** (Santa Teresa): four of its official league games are typed non-league (`contestType`
-  1) by MaxPreps; they count because they are on BVAL's official schedule.
+- **BVAL games typed non-league:** a game on BVAL's official schedule counts whatever MaxPreps types it. On
+  2026-10-02 it typed four of Prospect's ten league games non-league (`contestType` 1).
 - **Degraded mode:** if a league's bundled official file fails validation at cron time, its
   divisions fall back to MaxPreps' league flag (never membership alone), the league is `degraded`
   and says why.

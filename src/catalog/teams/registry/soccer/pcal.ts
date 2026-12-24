@@ -8,7 +8,8 @@
  *   Mission    : Alisal, Carmel, Gonzales, Monte Vista Christian, Pajaro Valley, Soledad, Stevenson
  *   Cypress    : Greenfield, King City, North Monterey County, North Salinas, Palma, Seaside
  *   Santa Lucia: Anzar, Marina, Monterey Bay Academy, Pacific Grove, St. Francis, Santa Catalina, York
- * MaxPreps' PCAL girls soccer tables follow an older alignment; the league config records each difference.
+ * Two of MaxPreps' PCAL girls soccer tables, the Gabilan's (read 2026-12-24) and the Santa Lucia's (2026-11-25), differ
+ * from it; the league config records each difference.
  *
  * A school's id is MaxPreps' school id; the slug, short name and abbr are ours (a school the field hockey registry
  * holds keeps its slug there: Carmel, Greenfield, Hollister, Monterey, Salinas, Santa Catalina, Stevenson; Marina is

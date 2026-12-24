@@ -4,7 +4,8 @@
  *
  * Sources, all read 2026-11-14:
  *  - The BVAL Girls Volleyball By-Laws, "Revised 8/4/26", linked from bval.org/constitution-bylaws/ (BYLAWS
- *    below). Sections cited as the document numbers them.
+ *    below). Sections cited as the document numbers them. The link opens the revision of 11/20/26 (read 2026-12-24),
+ *    which leaves the rules used here unchanged.
  *  - The four 2026 girls division schedules linked from bval.org/girls-volleyball/ (Google Docs, each a .docx),
  *    transcribed to data/volleyball/official/bval-2026.json by `pnpm build-bval-winter-fixtures` from their text
  *    (tests/fixtures/official/source/bval-volleyball-girls-*.txt). Each is a double round robin, Sep 1 to
@@ -38,7 +39,7 @@ export const BVAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
   officialUrl: BVAL_VOLLEYBALL,
   links: [
     { label: 'BVAL girls volleyball', href: BVAL_VOLLEYBALL },
-    { label: 'BVAL Girls Volleyball By-Laws (rev. 8/4/26)', href: BVAL_VOLLEYBALL_BYLAWS },
+    { label: 'BVAL Girls Volleyball By-Laws (rev. 11/20/26)', href: BVAL_VOLLEYBALL_BYLAWS },
   ],
   // si.com is not read for volleyball: no league slugs, no backfill.
   sblive: { leagueSlugs: [], backfill: false },

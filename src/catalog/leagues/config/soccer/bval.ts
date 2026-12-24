@@ -58,9 +58,8 @@ export const BVAL_SOCCER_LEAGUE: LeagueConfig = {
         bundledSha256: 'b43a7eb96c5112630c592e5ae738a4988a3257567d41cfa765492b661207dada',
         revisedOn: '10/27/26',
       },
-      // MaxPreps keeps Gilroy's and Willow Glen's girls soccer teams in no league (read 2026-11-13).
-      maxprepsTeamCount: 6, maxprepsMissing: ['gilroy', 'willow-glen'], maxprepsExtraRows: {}, reportedTrust: 'records-only',
-      knownCause: 'MaxPreps lists Gilroy and Willow Glen in no league, so its Mt. Hamilton table has six teams and leaves their games out of the others’ league records. This table is computed from BVAL’s official schedule.',
+      // MaxPreps' Mt. Hamilton table holds the division's eight teams (read 2026-12-24).
+      maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
       home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },

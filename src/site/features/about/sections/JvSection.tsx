@@ -7,7 +7,7 @@ import { listWords, numberWord, plural } from '../../../../core/words';
 import { getJvCopiedScores, getJvOfficialMerge } from '../../../../store/levels/jv';
 import { JV_SCHOOL_SITES } from '../../../../domain/levels/jv-school-sites';
 import { JV_STANDINGS_MIN_REPORTED_SHARE } from '../../../../domain/levels/jv-standings';
-import { LEAGUES } from '../../../../catalog/leagues/leagues';
+import { LEAGUES, READS_SBLIVE } from '../../../../catalog/leagues/leagues';
 import { IS_FIELD_HOCKEY } from '../../../../catalog/sports/current';
 import { ordersByRecord } from '../../../../domain/standings/order';
 import type { AboutJv } from '../views/jv';
@@ -45,8 +45,8 @@ export function JvSection({ jv }: { jv: AboutJv }) {
           </Link>
           , and every JV game has its own page. Some coaches enter the varsity
           result on the JV row, so a JV score on MaxPreps that matches the same day&rsquo;s varsity score exactly
-          is checked{getJvCopiedScores().size > 0 ? ` (${plural(getJvCopiedScores().size, 'game', 'games')} today)` : ''}:
-          si.com&rsquo;s or the school&rsquo;s score is shown where there is one. Otherwise MaxPreps&rsquo; is shown if
+          is checked{getJvCopiedScores().size > 0 ? ` (${plural(getJvCopiedScores().size, 'game', 'games')} today)` : ''}:{' '}
+          {READS_SBLIVE ? 'si.com’s or the school’s' : 'the school’s'} score is shown where there is one. Otherwise MaxPreps&rsquo; is shown if
           many JV games end with that score, and &ldquo;score not reported&rdquo; if few do. A JV game
           counts for a JV table when its varsity counterpart (the same two schools within three days)
           counts, or when it matches a fixture on the league&rsquo;s official schedule. One with no

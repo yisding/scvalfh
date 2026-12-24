@@ -1,6 +1,6 @@
 import { RECORD_HEAD, SCORE_UNITS } from '../../../words/score-words';
 import SectionHeader from '../../../ui/SectionHeader';
-import { isIndependentLeague } from '../../../../catalog/leagues/leagues';
+import { READS_SBLIVE, isIndependentLeague } from '../../../../catalog/leagues/leagues';
 import type { AboutCrossCheck } from '../views/cross-check';
 import CifssCrossCheckSummary from '../CifssCrossCheckSummary';
 import CrossCheckTable from '../CrossCheckTable';
@@ -8,8 +8,8 @@ import SbliveCrossCheckSummary from '../SbliveCrossCheckSummary';
 
 /**
  * /about#cross-check: the published cross-check log. Each league's disagreements with MaxPreps' tables
- * (those with a known cause listed apart, under the cause), then the si.com and cifsshome.org score
- * comparisons.
+ * (those with a known cause listed apart, under the cause), then the si.com (where the build reads it) and
+ * cifsshome.org score comparisons.
  */
 export function CrossCheckSection({ crossCheck }: { crossCheck: AboutCrossCheck }) {
   const { perLeague, sbliveCross, cifssCross } = crossCheck;
@@ -42,10 +42,12 @@ export function CrossCheckSection({ crossCheck }: { crossCheck: AboutCrossCheck 
         </div>
       ))}
 
-      <div className="sx-strip mt-8 mb-3 max-w-[47rem]">
-        <h3 className="m-0 text-lead text-ink">vs. si.com scores</h3>
-      </div>
-      {sbliveCross ? (
+      {READS_SBLIVE ? (
+        <div className="sx-strip mt-8 mb-3 max-w-[47rem]">
+          <h3 className="m-0 text-lead text-ink">vs. si.com scores</h3>
+        </div>
+      ) : null}
+      {!READS_SBLIVE ? null : sbliveCross ? (
         <SbliveCrossCheckSummary cross={sbliveCross} />
       ) : (
         <p className="sx-empty max-w-prose">

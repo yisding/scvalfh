@@ -18,8 +18,7 @@
   Glendora, each the only field hockey team in its all-sports league, are covered as the Southern
   Section independents: they have team pages and count in the Elo fit and the SoCal boards, and their
   table is this site's count of their games against each other, with no ladder (DESIGN §24.9, §24.10).
-- **MaxPreps is wrong or incomplete for some leagues.** MaxPreps' Santa Teresa table leaves out
-  Prospect and counts four of its league games as non-league; its PCAL data is missing some
+- **MaxPreps is wrong or incomplete for some leagues.** MaxPreps' PCAL data is missing some
   official league games and dates others differently; it orders MCAL and the EAL by winning percentage and,
   after Oct 22, counts MCAL tournament games in league records; two EAL league games had no score on
   MaxPreps on 2026-10-04, and the site lists them as missing results rather than guess. MaxPreps also

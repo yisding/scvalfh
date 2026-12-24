@@ -12,6 +12,7 @@ import { hasLegacyChampionshipFlag } from '../../../src/domain/snapshot/migratio
 import { needsPlayoffGames } from '../../../src/domain/snapshot/migrations/playoff-games';
 import { needsReclassification } from '../../../src/domain/snapshot/migrations/reclassify';
 import { needsRecordedResults } from '../../../src/domain/snapshot/migrations/recorded-results';
+import { hasOldSchoolFacts } from '../../../src/domain/snapshot/migrations/school-facts';
 import { loadSnapshot, parseSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import { TEAMS } from '../../../src/catalog/teams/teams';
 import type { Snapshot } from '../../../src/model/snapshot';
@@ -35,6 +36,7 @@ describe('the frozen 2026-10-02 snapshot (the file the stale files in ./migratio
     expect(needsReclassification(frozen)).toBe(false);
     expect(needsRecordedResults(frozen)).toBe(false);
     expect(needsPlayoffGames(frozen)).toBe(false);
+    expect(hasOldSchoolFacts(frozen)).toBe(false);
   });
 
   it('holds the whole registry, with results for the SCVAL alone', () => {
