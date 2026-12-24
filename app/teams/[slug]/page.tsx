@@ -31,7 +31,7 @@ import {
 } from '../../../src/site/features/teams/team-page-view';
 import { buildTeamPageView } from '../../../src/site/features/teams/team-view';
 import { regionIdSuffix } from '../../../src/site/words/league-words';
-import { buildOverviewDivision } from '../../../src/site/features/standings/standings-view';
+import { buildOverviewDivision } from '../../../src/site/features/standings/overview-view';
 import StandingsTable from '../../../src/site/features/standings/standings-table/StandingsTable';
 import { gameKind } from '../../../src/site/shared/games/describe-game';
 import LeagueHealthNote from '../../../src/site/ui/LeagueHealthNote';

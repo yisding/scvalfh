@@ -1,4 +1,4 @@
-import type { GameView, GameSideView } from './past-results-view';
+import type { GameView, GameSideView } from './division-view';
 
 /**
  * A day's games on an archived edition's division page (DESIGN §44, §58), on the site's game-row grid (`.sx-games`,

@@ -1,4 +1,4 @@
-import type { PoolRowView } from './past-results-view';
+import type { PoolRowView } from './division-view';
 import TeamTieLinks from './TeamTieLinks';
 
 /**

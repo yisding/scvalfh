@@ -260,7 +260,7 @@ export function sunsetLeagueClaims(text: string): string[] {
  * "rules require" (any case): never on the pages of a league whose table order is this site's own
  * (LeagueRules.orderScope 'site': the Sunset, City, North County, Metro). No document of theirs
  * requires anything, so "as {league} rules require" would be false (src/site/features/standings/
- * standings-view.ts orders them with "this site’s 3-1-0 points"). Applied per page by assert-copy.
+ * rule-words.ts orders them with "this site’s 3-1-0 points"). Applied per page by assert-copy.
  */
 export const RULES_REQUIRE_CLAIM = /\brules require\b/i;
 

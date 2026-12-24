@@ -13,7 +13,7 @@ import PlaceMark from '../../ui/PlaceMark';
 import TeamMonogram from '../../ui/TeamMonogram';
 import type { StandingsRowData } from './standings-table/types';
 
-import { ladderLineAfter, ladderRow } from './standings-view';
+import { ladderLineAfter, ladderRow } from './ladder-line';
 
 /**
  * The COMPACT table of the all-league `/standings` overview (SPEC §10.3; DESIGN §33 for the face):

@@ -1,5 +1,5 @@
 import { buildStandingsOverviewView, leaderLine } from './standings-page-view';
-import { leaderClause, type LeaderLine } from './standings-view';
+import { leaderClause, type LeaderLine } from './leader-lines';
 import { getLatestResultsDate } from '../../../store/season/games';
 import { getLeagueSummaries } from '../../../store/season/leagues';
 import { getTeams } from '../../../store/season/teams';
@@ -28,7 +28,7 @@ import { SITE_WORDMARK } from '../../metadata/site';
  * (tests/site/features/standings/og-region-card.test.ts, which fails above 630). The SoCal column is the taller one: North
  * County's three divisions wrap to four lines. Columns are (1200 − 2 × 56 − 40) / 2 = 524px wide.
  *
- * The row TEXT is still standings-view's `leaderClause` over standings-page-view's `leaderLine`, so the
+ * The row TEXT is `leaderClause` (leader-lines.ts) over standings-page-view's `leaderLine`, so the
  * two cards and the /standings metadata can never word a league's leaders differently. A test renders
  * both cards with every division's leader line forced to its longest (the division's two longest short
  * names as co-leaders, "+n", two-digit points) and measures the rendered height

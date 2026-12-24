@@ -23,7 +23,13 @@ import { importSeason, type Season } from '../../support/season';
 type Data = Season;
 type Leagues = typeof import('../../../src/catalog/leagues/leagues');
 type StandingsPageView = typeof import('../../../src/site/features/standings/standings-page-view');
-type View = typeof import('../../../src/site/features/standings/standings-view');
+type View = Awaited<ReturnType<typeof loadView>>;
+
+/** The pure half of the pages: the view modules this file calls, loaded after the snapshot is chosen. */
+const loadView = async () => ({
+  ...(await import('../../../src/site/features/standings/division/missing-results')),
+  ...(await import('../../../src/site/features/standings/rule-words')),
+});
 
 const LEAGUE = 'eal';
 const priorEnv = process.env.SCVAL_SNAPSHOT;
@@ -67,7 +73,7 @@ beforeAll(async () => {
   data = await importSeason();
   leagues = await import('../../../src/catalog/leagues/leagues');
   sd = await import('../../../src/site/features/standings/standings-page-view');
-  view = await import('../../../src/site/features/standings/standings-view');
+  view = await loadView();
   const leagueStandings = (await import('../../../app/standings/[league]/page')).default;
   const overview = (await import('../../../app/standings/page')).default;
   const leagueSchedule = (await import('../../../app/schedule/[league]/page')).default;
@@ -97,7 +103,7 @@ describe('/standings/eal', () => {
 
   it('links no official schedule and says where its league games come from', () => {
     const [v] = sd.buildStandingsPageView(LEAGUE).views;
-    expect(v.officialSchedule, 'src/site/features/standings/standings-view.ts officialSchedule').toBeNull();
+    expect(v.officialSchedule, 'src/site/features/standings/division/division-view.ts officialSchedule').toBeNull();
     expect(v.scheduledPer).toBe('League games as MaxPreps marks them (EAL publishes no schedule)');
     const text = textOf(standingsHtml);
     expect(text, 'src/site/features/standings/StandingsNotes.tsx source line').toContain(
@@ -108,10 +114,10 @@ describe('/standings/eal', () => {
 
   it('words the rank rule and the order legend for a league that publishes no standings (D26)', () => {
     const [v] = sd.buildStandingsPageView(LEAGUE).views;
-    expect(v.rankRule, 'src/site/features/standings/standings-view.ts rankRule').toBe(
+    expect(v.rankRule, 'src/site/features/standings/rule-words.ts rankRule').toBe(
       'EAL decides its title on points (NS Guidelines §VII.C.2) and publishes no standings; this site orders the whole table by the same points.',
     );
-    expect(v.legendNotes, 'src/site/features/standings/standings-view.ts legend').toContain(
+    expect(v.legendNotes, 'src/site/features/standings/division/division-view.ts legend').toContain(
       'This order is our computation from published results, not a league ruling: EAL publishes no standings.',
     );
     expect(textOf(standingsHtml)).not.toContain('the official tiebreak belongs to EAL');
@@ -135,14 +141,14 @@ describe('/standings/eal', () => {
 
   it('names the Super Regional in the view, links the /playoffs card, and draws no qualification line', () => {
     const [v] = sd.buildStandingsPageView(LEAGUE).views;
-    expect(v.statusHeading, 'src/site/features/standings/standings-view.ts statusHeading').toBe('Super Regional, as things stand');
+    expect(v.statusHeading, 'src/site/features/standings/division/status-band.ts statusHeading').toBe('Super Regional, as things stand');
     expect(v.playoffsHref).toBe(`/playoffs#${LEAGUE}`);
     expect(v.playoffsLinkText).toBe('Postseason');
     expect(v.berthRuleAfter, 'no ladder line: every team is in the top six').toBeUndefined();
     expect(v.ladderLineLabel).toBeNull();
     const ps = leagues.getLeague(LEAGUE).postseason;
     if (ps.kind !== 'unbracketed-tournament') throw new Error('EAL postseason kind');
-    expect(v.legendNotes[0], 'src/site/features/standings/standings-view.ts legend').toBe(`${ps.citations.qualification}.`);
+    expect(v.legendNotes[0], 'src/site/features/standings/division/division-view.ts legend').toBe(`${ps.citations.qualification}.`);
     const text = textOf(standingsHtml);
     // DESIGN §33: the status band is not drawn; the page links the league's /playoffs card once, as "Playoffs".
     expect(text, 'components/standings/PlayoffStatusBand.tsx is not rendered').not.toContain('as things stand');
@@ -169,7 +175,7 @@ describe('/standings/eal', () => {
 
     const [v] = sd.buildStandingsPageView(LEAGUE).views;
     expect(v.missing).toHaveLength(expected.length);
-    expect(v.missingBanner, 'src/site/features/standings/standings-view.ts missingBanner').toBe(
+    expect(v.missingBanner, 'src/site/features/standings/division/missing-results.ts missingBanner').toBe(
       expected.length === 1
         ? '⚑ 1 league result missing — listed below the table.'
         : `⚑ ${expected.length} league results missing — listed below the table.`,

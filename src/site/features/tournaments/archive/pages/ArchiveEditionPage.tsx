@@ -10,7 +10,7 @@ import { dateWithYear } from '../../../../../core/dates';
 import { plural } from '../../../../../core/words';
 import { HAS_CLUB_RESULTS } from '../../../../../catalog/sports/current';
 import type { ArchiveEdition } from '../../../../../store/tournaments/archive';
-import { buildEditionView } from '../past-results-view';
+import { buildEditionView } from '../edition-view';
 import LocalTeamList from '../LocalTeamList';
 import ArchiveChrome from './ArchiveChrome';
 

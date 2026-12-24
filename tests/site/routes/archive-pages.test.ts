@@ -20,7 +20,18 @@ import IndexRoute from '../../../app/tournaments/page';
 import SeriesRoute from '../../../app/tournaments/[series]/page';
 import { eventRow } from '../../../src/site/features/club-calendar/calendar-view';
 import { MORE_LINKS } from '../../../src/site/shell/BottomTabBar';
-import { buildHubView, divisionHref, editionHref, finishWords, nextLink, playedGames, poolRanks, teamRecord, underWay } from '../../../src/site/features/tournaments/archive/past-results-view';
+import { buildHubView } from '../../../src/site/features/tournaments/index/archive-index-view';
+import {
+  divisionHref,
+  editionHref,
+  nextLink,
+} from '../../../src/site/features/tournaments/archive/archive-links';
+import {
+  finishWords,
+  poolRanks,
+  teamRecord,
+} from '../../../src/site/features/tournaments/archive/team-results';
+import { playedGames, underWay } from '../../../src/site/features/tournaments/archive/edition-view';
 import { getPastEditions, getPastMissing } from '../../../src/store/tournaments/past-results';
 import { getRankingEditions } from '../../../src/store/tournaments/ranking-results';
 import type { PastDivision, PastEdition, PastPoolRow } from '../../../src/domain/tournaments/past-results-schema';

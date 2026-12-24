@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
 
-import type { TeamTie } from './past-results-view';
+import type { TeamTie } from './club-ties';
 
 /**
  * A team's club on this site, linked to its page, as the archive's lists print it (DESIGN §44, §58); a joint squad's

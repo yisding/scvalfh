@@ -8487,7 +8487,7 @@ The route files are thin.
   on the archived division's page (`#t-<key>`).
 - **Nothing is computed that the source pages do not print.** A live team's record, place and qualify status are the
   event pages' own (`src/site/features/tournaments/event/qualify-view.ts` `cardOf`); an archived team's record and finish are the
-  archive pages' own (`src/site/features/tournaments/archive/past-results-view.ts` `teamRecord`, `finishWords`). There is no total,
+  archive pages' own (`src/site/features/tournaments/archive/team-results.ts` `teamRecord`, `finishWords`). There is no total,
   no rating and no ranking. No page names a player: `tests/site/features/tournaments/national-clubs-pages.test.ts` checks every page's text
   against every roster name the site holds.
 

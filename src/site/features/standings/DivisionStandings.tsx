@@ -8,7 +8,7 @@ import StandingsNotes from './StandingsNotes';
 import { collectStandingsNotes } from './standings-table/notes';
 import StandingsTable from './standings-table/StandingsTable';
 import type { StandingsTableProps } from './standings-table/types';
-import type { DivisionView } from './standings-view';
+import type { DivisionView } from './division/division-view';
 
 /**
  * One division's section on a league's standings (SPEC §10.3; DESIGN §33), in this order: the h2

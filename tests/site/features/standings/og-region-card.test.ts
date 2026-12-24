@@ -8,7 +8,7 @@
  * canvas taller than the card — and the lowest painted pixel row, plus the card's bottom padding, is
  * the height the content needs. That has to be at most 630. The longest line of a division is the one
  * the leader clause can print: its two longest short names as co-leaders, then "+n", with two-digit
- * points (standings-view's `leaderClause`, the one builder of the row).
+ * points (leader-lines.ts `leaderClause`, the one builder of the row).
  */
 import { inflateSync } from 'node:zlib';
 

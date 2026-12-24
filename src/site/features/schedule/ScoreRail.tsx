@@ -7,7 +7,7 @@ import { getTeams } from '../../../store/season/teams';
 import { isPlayoffPictureReady } from '../../../store/season/postseason';
 import { REGIONS } from '../../../catalog/leagues/config/sections';
 import { standingsLabel } from '../../../catalog/leagues/leagues';
-import { buildOverviewDivision } from '../standings/standings-view';
+import { buildOverviewDivision } from '../standings/overview-view';
 import StandingsTable from '../standings/standings-table/StandingsTable';
 import SectionHeader from '../../ui/SectionHeader';
 

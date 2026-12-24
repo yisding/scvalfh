@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { DATA_CORRECTIONS_URL } from '../../../metadata/site';
 import LocalTeamList from '../archive/LocalTeamList';
-import type { HubView } from '../archive/past-results-view';
+import type { HubView } from './archive-index-view';
 import ExternalLink from '../../../ui/ExternalLink';
 import SectionHeader from '../../../ui/SectionHeader';
 import { dateWithYear } from '../../../../core/dates';

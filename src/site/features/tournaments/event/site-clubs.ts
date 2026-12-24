@@ -2,7 +2,7 @@ import { REGION_WORDS } from '../../clubs/club-view';
 import { clubDisplayName, getClub } from '../../../../store/clubs/clubs';
 import { CLUB_REGION_SITE_REGION } from '../../../../domain/clubs/clubs-schema';
 import { siteClubsOfSquad } from '../../../../store/tournaments/national-club-directory';
-import { clubLink, type TeamTie } from '../archive/past-results-view';
+import { clubLink, type TeamTie } from '../archive/club-ties';
 
 /**
  * An event club's page on this site (data/field-hockey/clubs.json, /clubs/<slug>), as the event pages name

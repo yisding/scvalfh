@@ -16,7 +16,7 @@ import { type TeamCardModel } from './model/team-card';
 import { clockET, dayKeyET, dayLabelET, stampWords } from './event-time';
 import { cardOf } from './qualify-view';
 import { siteClubInfo, squadSiteClubs, type SiteClubLookup, type SquadLookup } from './site-clubs';
-import type { TeamTie } from '../archive/past-results-view';
+import type { TeamTie } from '../archive/club-ties';
 
 /**
  * An event's own page (DESIGN §35 §6): where the event stands, the reader's followed teams, the California teams,

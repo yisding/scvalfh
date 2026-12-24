@@ -21,7 +21,7 @@ import type {
 import type { Standing } from '../../../model/standings';
 import type { Team } from '../../../model/team';
 import { mapsSearchHref } from '../../words/maps-search-href';
-import { ladderLineAfter, ladderRow } from '../standings/standings-view';
+import { ladderLineAfter, ladderRow } from '../standings/ladder-line';
 import { sharedGroupNotes } from './tie-notes';
 
 export interface TournamentSlotView {

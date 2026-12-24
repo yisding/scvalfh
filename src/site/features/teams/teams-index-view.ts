@@ -14,7 +14,7 @@ import { REGIONS } from '../../../catalog/leagues/config/sections';
 import { getLeague, leagueHeading, leaguesInRegion, standingsLabel } from '../../../catalog/leagues/leagues';
 import { IS_FIELD_HOCKEY } from '../../../catalog/sports/current';
 import type { RegionId, SectionId } from '../../../model/ids';
-import { buildOverviewDivision, type OverviewDivision } from '../standings/standings-view';
+import { buildOverviewDivision, type OverviewDivision } from '../standings/overview-view';
 
 export interface TeamsLeagueGroup {
   league: LeagueSummary;
@@ -31,7 +31,7 @@ export interface TeamsLeagueGroup {
   /**
    * Each division's compact standings table: every team of the division in the engine's order,
    * with its anchor, h4 heading, ladder line and `Full <division> table →` link — the /standings
-   * overview's own division view (src/site/features/standings/standings-view.ts), so the two pages can
+   * overview's own division view (src/site/features/standings/overview-view.ts), so the two pages can
    * never disagree about a place.
    */
   divisions: OverviewDivision[];

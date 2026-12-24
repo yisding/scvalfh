@@ -4,7 +4,7 @@
  * scripts/checks/assert-copy.ts):
  *
  *   src/site/features/standings/standings-page-view.ts   buildStandingsPageView(league) (division views
- *                                                 built by src/site/features/standings/standings-view.ts)
+ *                                                 built by the view modules beside it)
  *   src/site/features/teams/team-view.ts                 buildTeamPageView(slug)
  *   src/site/features/teams/teams-index-view.ts          buildTeamsByLeague()
  *   src/site/features/game/game-view.ts                  buildGameView(param) for every game
@@ -68,7 +68,7 @@ type TeamView = typeof import('../../../src/site/features/teams/team-view');
 type TeamsIndexView = typeof import('../../../src/site/features/teams/teams-index-view');
 type GameView = typeof import('../../../src/site/features/game/game-view');
 
-const SPV = 'src/site/features/standings/standings-page-view.ts (via src/site/features/standings/standings-view.ts)';
+const SPV = 'src/site/features/standings/standings-page-view.ts (via src/site/features/standings/division/division-view.ts)';
 const TV = 'src/site/features/teams/team-view.ts';
 const TIV = 'src/site/features/teams/teams-index-view.ts';
 const GV = 'src/site/features/game/game-view.ts';

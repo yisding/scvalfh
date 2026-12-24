@@ -5,7 +5,7 @@ import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { LeagueId } from '../../../model/ids';
 import type { OfficialFixture } from '../../../model/game';
 import ExternalLink from '../../ui/ExternalLink';
-import { officialScheduleLabel } from '../standings/standings-view';
+import { officialScheduleLabel } from '../standings/rule-words';
 
 /**
  * Fixtures a league's official schedule publishes and no source has a contest for

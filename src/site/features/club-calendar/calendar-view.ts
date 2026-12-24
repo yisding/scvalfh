@@ -20,7 +20,7 @@ import { clubDisplayName, getClub } from '../../../store/clubs/clubs';
 import { getClubEvents, getClubEventsFile, getClubEventsFor } from '../../../store/clubs/club-events';
 import { lastDay, type ClubEvent, type ClubEventKind } from '../../../domain/clubs/club-events-schema';
 import { pastEditionForCalendarEvent } from '../../../store/tournaments/past-results';
-import { editionHref } from '../tournaments/archive/past-results-view';
+import { editionHref } from '../tournaments/archive/archive-links';
 import { editionOfCalendarId } from '../../../domain/tournaments/editions';
 import { editionHasPages } from '../../../store/tournaments/tournaments';
 

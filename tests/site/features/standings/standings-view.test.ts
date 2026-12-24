@@ -1,7 +1,7 @@
 /**
  * The standings pages' view models and markup (SPEC §10.3, §8.1, §10.0, §10.9):
- * `src/site/features/standings/standings-view.ts`, `src/site/features/standings/standings-page-view.ts`, the per-league page
- * `/standings/<league>` and the all-league overview `/standings`.
+ * the pure view modules under `src/site/features/standings/`, `standings-page-view.ts`, which reads the snapshot for
+ * them, the per-league page `/standings/<league>` and the all-league overview `/standings`.
  *
  * League-specific values are asserted on the all-2026-10-02 CORPUS snapshot (SPEC §13.6), loaded by
  * pointing SCVAL_SNAPSHOT at it BEFORE src/store/season/ is imported (dynamic imports after
@@ -21,7 +21,16 @@ import { importSeason, type Season } from '../../../support/season';
 
 type Data = Season;
 type StandingsPageView = typeof import('../../../../src/site/features/standings/standings-page-view');
-type View = typeof import('../../../../src/site/features/standings/standings-view');
+type View = Awaited<ReturnType<typeof loadView>>;
+
+/** The pure half of the pages: the view modules this file calls, loaded after the snapshot is chosen. */
+const loadView = async () => ({
+  ...(await import('../../../../src/site/features/standings/division/division-view')),
+  ...(await import('../../../../src/site/features/standings/division/missing-results')),
+  ...(await import('../../../../src/site/features/standings/ladder-line')),
+  ...(await import('../../../../src/site/features/standings/leader-lines')),
+  ...(await import('../../../../src/site/features/standings/page-footnotes')),
+});
 
 const priorEnv = process.env.SCVAL_SNAPSHOT;
 let data: Data;
@@ -35,7 +44,7 @@ beforeAll(async () => {
   vi.resetModules();
   data = await importSeason();
   sd = await import('../../../../src/site/features/standings/standings-page-view');
-  view = await import('../../../../src/site/features/standings/standings-view');
+  view = await loadView();
   const leaguePage = (await import('../../../../app/standings/[league]/page')).default;
   const overviewPage = (await import('../../../../app/standings/page')).default;
   renderLeague = async (league) => {
@@ -60,12 +69,12 @@ describe('ladder legends, per league (from config)', () => {
     for (const id of data.getLeagueIds()) {
       for (const v of sd.buildStandingsPageView(id).views) {
         const badges = v.statusGroups.map((g) => g.badge);
-        expect(new Set(badges).size, `src/site/features/standings/standings-view.ts ${v.division} badges`).toBe(badges.length);
-        for (const g of v.statusGroups) expect(g.label, `src/site/features/standings/standings-view.ts ${v.division} ${g.badge}`).toBeTruthy();
+        expect(new Set(badges).size, `src/site/features/standings/division/status-band.ts ${v.division} badges`).toBe(badges.length);
+        for (const g of v.statusGroups) expect(g.label, `src/site/features/standings/division/status-band.ts ${v.division} ${g.badge}`).toBeTruthy();
       }
     }
     const deAnza = sd.buildStandingsPageView('scval').views.find((v) => v.division === 'de-anza')!;
-    expect(deAnza.caption, 'src/site/features/standings/standings-view.ts caption').toMatch(
+    expect(deAnza.caption, 'src/site/features/standings/division/division-view.ts caption').toMatch(
       /^De Anza Division league standings, league games only, through /,
     );
     expect(deAnza.kicker).toBe('De Anza');
@@ -78,8 +87,8 @@ describe('single-division leagues have no division label', () => {
   it('kicker, caption and heading (view model)', () => {
     for (const league of ['pcal', 'mcal', 'eal']) {
       const [v] = sd.buildStandingsPageView(league).views;
-      expect(v.heading, `src/site/features/standings/standings-view.ts ${league} heading`).toBeNull();
-      expect(v.kicker, `src/site/features/standings/standings-view.ts ${league} kicker`).toBe('League table');
+      expect(v.heading, `src/site/features/standings/division/division-view.ts ${league} heading`).toBeNull();
+      expect(v.kicker, `src/site/features/standings/division/division-view.ts ${league} kicker`).toBe('League table');
       expect(v.caption).not.toMatch(/Division/);
     }
   });
@@ -138,7 +147,7 @@ describe('missing official results and postponed rows', () => {
   it('Santa Teresa shows its two missing results with the one-line banner', async () => {
     const st = sd.buildStandingsPageView('bval').views.find((v) => v.division === 'santa-teresa')!;
     expect(st.missing.length, 'src/store/season/standings.ts getMissingOfficialResults(santa-teresa)').toBe(2);
-    expect(st.missingBanner, 'src/site/features/standings/standings-view.ts banner').toBe(
+    expect(st.missingBanner, 'src/site/features/standings/division/missing-results.ts banner').toBe(
       '⚑ 2 official league results missing — listed below the table.',
     );
     expect(st.missingIntro).toBe(
@@ -176,7 +185,7 @@ describe('missing official results and postponed rows', () => {
       leagueFinals: 10,
       pendingLeagueGames: 0,
     });
-    expect(v.missingBanner, 'src/site/features/standings/standings-view.ts').toBe(
+    expect(v.missingBanner, 'src/site/features/standings/division/missing-results.ts').toBe(
       '⚑ 1 official league result missing — listed below the table.',
     );
     expect(v.missing.map((r) => r.text)).toEqual(['Sep 9 Homestead at Cupertino']);
@@ -203,7 +212,7 @@ describe('GP, LEFT and MAX', () => {
   });
 
   it('prints the uneven-GP footnote only when the spread is two or more, with the league’s own counts', () => {
-    expect(view.unevenGpFootnote('mcal', { min: 3, max: 5, scheduled: 8 }), 'src/site/features/standings/standings-view.ts uneven-GP').toMatch(
+    expect(view.unevenGpFootnote('mcal', { min: 3, max: 5, scheduled: 8 }), 'src/site/features/standings/page-footnotes.ts uneven-GP').toMatch(
       /^Teams have played between 3 and 5 of 8 league games, so points favour teams that have played more\./,
     );
     expect(view.unevenGpFootnote('scval', { min: 5, max: 6, scheduled: 12 })).toBeNull();
@@ -223,7 +232,7 @@ describe('GP, LEFT and MAX', () => {
 
   it('never claims agreement for Santa Teresa or PCAL', () => {
     const st = sd.buildStandingsPageView('bval').views.find((v) => v.division === 'santa-teresa')!;
-    expect(st.comparison.agreement, 'src/site/features/standings/standings-view.ts').toBeNull();
+    expect(st.comparison.agreement, 'src/site/features/standings/division/comparison.ts').toBeNull();
     expect(st.comparison.leftOut).toEqual(['MaxPreps’ table leaves out Prospect.']);
     const pcal = sd.buildStandingsPageView('pcal').views[0];
     expect(pcal.comparison.agreement).toBeNull();
@@ -232,7 +241,7 @@ describe('GP, LEFT and MAX', () => {
   });
 
   it('writes the rules footnote with the league’s own points citation', () => {
-    expect(view.rulesFootnote('scval'), 'src/site/features/standings/standings-view.ts rules').toMatch(/^PTS: SCVAL Field Hockey By-Laws /);
+    expect(view.rulesFootnote('scval'), 'src/site/features/standings/page-footnotes.ts rules').toMatch(/^PTS: SCVAL Field Hockey By-Laws /);
     expect(view.rulesFootnote('pcal')).toMatch(/^PTS: PCAL Sports Rules — Field Hockey \(Jan 2022\) §1\.7/);
   });
 });
@@ -367,7 +376,7 @@ describe('status chips, rank rule and level reason (UI pass, from config)', () =
 });
 
 describe('OG card rows (standings-view.ts leaderClause over standings-page-view.ts leaderLine: the root and /standings cards)', () => {
-  const SV = 'src/site/features/standings/standings-view.ts leaderClause';
+  const SV = 'src/site/features/standings/leader-lines.ts leaderClause';
   it('names each division leader with points, co-leaders capped at two', () => {
     const row = (id: string) => {
       const league = data.getLeagueSummary(id as Parameters<Data['getLeagueSummary']>[0]);
@@ -418,7 +427,7 @@ describe('the preseason notice (standings-page-view.ts buildNotice, DESIGN §8)'
 });
 
 describe('the ladder line (standings-view.ts ladderLineAfter)', () => {
-  const LL = 'src/site/features/standings/standings-view.ts ladderLineAfter';
+  const LL = 'src/site/features/standings/ladder-line.ts ladderLineAfter';
   const rows = (...places: Array<number | null>) =>
     places.map((place) => ({ ranked: place !== null, place: place ?? 0 }));
   it('is counted, not assumed: two teams level on the line both sit above it', () => {
@@ -433,7 +442,7 @@ describe('the ladder line (standings-view.ts ladderLineAfter)', () => {
 });
 
 describe('Southern California tables (standings-view.ts, DESIGN-socal §2.1.7)', () => {
-  const SV = 'src/site/features/standings/standings-view.ts';
+  const SV = 'src/site/features/standings/division/division-view.ts';
 
   it('a ‘site’ league says the order is this site’s points, never that its rules require it', () => {
     for (const id of ['sunset', 'city', 'north-county', 'metro']) {

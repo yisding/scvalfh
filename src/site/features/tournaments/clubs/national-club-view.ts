@@ -5,7 +5,7 @@
  * Which team is whose is src/store/tournaments/national-club-directory.ts' rule. What a page says about a team is what the team's own
  * page says: a live edition's record and pool place from the festival views (src/site/features/tournaments/event/qualify-view.ts
  * `cardOf`, as the team page prints them), an archived edition's record and finish from the archive's
- * (src/site/features/tournaments/archive/past-results-view.ts `teamRecord`, `finishWords`). Nothing is computed that those pages do
+ * (src/site/features/tournaments/archive/team-results.ts `teamRecord`, `finishWords`). Nothing is computed that those pages do
  * not print. No player and no rating: these pages are about clubs and their teams (§17.2, §44.1, §51.8).
  *
  * The builders take the pages and the club lookups as parameters, so the tests feed them their own; the pages call
@@ -15,7 +15,10 @@
 import { eventModel } from '../event/model/build-model';
 import { cardOf } from '../event/qualify-view';
 import { siteClubInfo, type SiteClubLookup } from '../event/site-clubs';
-import { editionWhen, finishWords, recordWords, teamAnchor, teamRecord, type ClubLink } from '../archive/past-results-view';
+import { editionWhen } from '../archive/edition-view';
+import { finishWords, recordWords, teamRecord } from '../archive/team-results';
+import { teamAnchor } from '../archive/archive-links';
+import { type ClubLink } from '../archive/club-ties';
 import { getFestival } from '../../../../store/tournaments/live-event-files';
 import { eventPlace } from '../event/event-hub-view';
 import { plural } from '../../../../core/words';

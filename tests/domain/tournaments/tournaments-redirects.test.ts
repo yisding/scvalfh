@@ -10,7 +10,7 @@ import { getPathMatch } from 'next/dist/shared/lib/router/utils/path-match';
 import { describe, expect, it } from 'vitest';
 
 import nextConfig from '../../../next.config';
-import { divisionHref, editionHref } from '../../../src/site/features/tournaments/archive/past-results-view';
+import { divisionHref, editionHref } from '../../../src/site/features/tournaments/archive/archive-links';
 import { NITQ_SEASON } from '../../../src/domain/tournaments/nitq-season';
 import { getPastEditions, readPastEditionKeys } from '../../../src/store/tournaments/past-results';
 import { CLUB_RESULTS_PATH, clubRenameRedirects, clubResultsRedirects, nitqLegacyRedirects, tournamentRedirects, type TournamentRedirect } from '../../../src/domain/tournaments/redirects';

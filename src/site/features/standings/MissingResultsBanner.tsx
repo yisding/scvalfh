@@ -8,7 +8,7 @@
  * the words say it (DESIGN §33: no decorative marks).
  */
 export interface MissingResultsBannerProps {
-  /** `missingBannerText(n, { official })` from standings-view, or null for nothing. */
+  /** `missingBannerText(n, { official })` from division/missing-results.ts, or null for nothing. */
   text: string | null;
   /** `missing-<division>` */
   targetId: string;

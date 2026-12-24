@@ -20,7 +20,7 @@ import { festivalClubs, festivalInfo, nitqSites } from '../../../src/store/tourn
 import { clubDisplayName, getClub, getClubAffiliations, getClubJvAffiliations, getClubSlugs } from '../../../src/store/clubs/clubs';
 import { HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../src/catalog/sports/current';
 import { nationalClubPath, nationalPagesOfSiteClub, nationalSquadsOfSiteClub, siteClubsOfSquad } from '../../../src/store/tournaments/national-club-directory';
-import { buildClubResults } from '../../../src/site/features/tournaments/archive/past-results-view';
+import { buildClubResults } from '../../../src/site/features/tournaments/archive/club-results';
 import TeamTieLinks from '../../../src/site/features/tournaments/archive/TeamTieLinks';
 import { pastTeamsForClub } from '../../../src/store/tournaments/past-results';
 import { getClubInstagram, instagramUrl } from '../../../src/store/links/instagram';

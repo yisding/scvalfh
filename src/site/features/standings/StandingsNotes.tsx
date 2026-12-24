@@ -6,7 +6,8 @@ import type { Standing } from '../../../model/standings';
 import ExternalLink from '../../ui/ExternalLink';
 import type { StandingsRowData } from './standings-table/types';
 
-import type { ComparisonView, MismatchNote, MissingRowView } from './standings-view';
+import type { ComparisonView, MismatchNote } from './division/comparison';
+import type { MissingRowView } from './division/missing-results';
 
 /**
  * A division's notes (DESIGN §9, §8, §33; SPEC §10.3): a plain list under the table that holds every
@@ -74,7 +75,7 @@ export interface StandingsNotesProps {
   officialSchedule: { href: string; label: string } | null;
   /** `Scheduled per <SHORT>`, or `League games as MaxPreps marks them (<SHORT> publishes no schedule)`. */
   scheduledPer: string;
-  /** `<SHORT> ranks by points (<citation>), and so do we.` or the EAL's title-only wording (standings-view `rankRule`). */
+  /** `<SHORT> ranks by points (<citation>), and so do we.` or the EAL's title-only wording (rule-words.ts `rankRuleText`). */
   rankRule: string;
   className?: string;
 }

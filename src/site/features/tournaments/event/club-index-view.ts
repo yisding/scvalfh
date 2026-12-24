@@ -4,7 +4,7 @@ import { recordString } from '../../../../domain/games/record-words';
 import { clubHref, teamRef, type EventModel, type TeamRef } from './model/event-model';
 import { siblingClubs, type ClubSiblingModel } from './event-club-view';
 import { siteClubInfo, squadSiteClubs, type SiteClubLookup, type SquadLookup } from './site-clubs';
-import type { TeamTie } from '../archive/past-results-view';
+import type { TeamTie } from '../archive/club-ties';
 
 /**
  * An event's clubs page (DESIGN §35 §6): every club with a team at it, A–Z, the California clubs first in

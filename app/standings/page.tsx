@@ -9,7 +9,7 @@ import { OG_BASE } from '../../src/site/metadata/site';
 import ScopeBar from '../../src/site/prefs/ScopeBar';
 import OverviewDivisionBlock from '../../src/site/features/standings/OverviewDivisionBlock';
 import { buildStandingsOverviewView } from '../../src/site/features/standings/standings-page-view';
-import { leaderClause } from '../../src/site/features/standings/standings-view';
+import { leaderClause } from '../../src/site/features/standings/leader-lines';
 import SectionHeader from '../../src/site/ui/SectionHeader';
 import { shortDate } from '../../src/core/dates';
 import { LEAGUES_PROPER, isIndependentLeague } from '../../src/catalog/leagues/leagues';

@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import PageHeader from '../../../../layout/PageHeader';
 import type { ArchiveEdition } from '../../../../../store/tournaments/archive';
-import { divisionHref } from '../past-results-view';
+import { divisionHref } from '../archive-links';
 
 /**
  * The head of an archived edition's pages (DESIGN §58.2): the page's title and one meta line, then the edition's tab
