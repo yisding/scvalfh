@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 249,
-    "clubOnly": 5328,
+    "clubOnly": 5329,
     "multiSeason": 1881,
     "multiSport": 240,
     "nameOnly": 1834,
-    "observations": 37423,
-    "players": 18255,
+    "observations": 37425,
+    "players": 18256,
     "review": 110,
     "stintConflicts": 253,
-    "stints": 21476,
+    "stints": 21477,
     "withCareer": 11093
   },
   "notes": [
@@ -904919,6 +904919,60 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pd1e99c15b2",
+      "identifiers": [
+        {
+          "club": "absolute-volleyball-club",
+          "kind": "club-roster",
+          "name": "constancewendtfahey",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Constance Wendt-Fahey",
+      "nameParts": {
+        "first": "Constance",
+        "last": "Wendt-Fahey",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Constance Wendt-Fahey"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "22",
+          "level": "club",
+          "name": "Constance Wendt-Fahey",
+          "observations": [
+            {
+              "jersey": "22",
+              "lastName": "Wendt-Fahey",
+              "name": "Constance Wendt-Fahey",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/247468/roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21542341"
+            }
+          ],
+          "positions": [],
+          "season": "25-26",
+          "sport": "volleyball",
+          "team": "absolute-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pd1ebf29ea6",
       "identifiers": [
         {
@@ -1073292,15 +1073346,15 @@
           "sport": "volleyball"
         }
       ],
-      "name": "‘Amelia Leha’uli",
+      "name": "Amelia Leha’uli",
       "nameParts": {
-        "first": "‘Amelia",
+        "first": "Amelia",
         "last": "Leha’uli",
         "middle": null,
         "nickname": null
       },
       "names": [
-        "‘Amelia Leha’uli"
+        "Amelia Leha’uli"
       ],
       "stints": [
         {
@@ -1073310,12 +1073364,12 @@
           "height": null,
           "jersey": "15",
           "level": "club",
-          "name": "‘Amelia Leha’uli",
+          "name": "Amelia Leha’uli",
           "observations": [
             {
               "jersey": "15",
               "lastName": "Leha’uli",
-              "name": "‘Amelia Leha’uli",
+              "name": "Amelia Leha’uli",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/254602/roster"
             },
@@ -1095693,6 +1095747,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": null,
           "height": null,
           "jersey": "22",

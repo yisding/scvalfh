@@ -693,3 +693,6 @@ name and class alone. Their league-roster rows are 24 ties of the school players
 records are out of `data/volleyball/club-people.json`, and the build moved their pages with them. Four more pairs stay
 as they are, since the school player has no volleyball row this season (one graduated, two in field hockey, one in soccer)
 and a tie would show nowhere, while the club team's page would lose the school and page it shows.
+Two names the clubs mistyped on TM2Sign (Absolute 14 White, the last name in the first-name field too; SF Elite 18 Gold, a
+stray opening quote mark) are put right by `src/domain/names/confirmed-spellings.ts`, at the read. A third, on MVVC's G 13
+Pink, a whole name typed as one word, is left as the club has it: no second source spells it.
