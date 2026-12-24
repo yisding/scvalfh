@@ -75,6 +75,16 @@ function unfillSettledLevelScore(g: Game): Game {
   };
 }
 
+/** How a stored host note may end: MaxPreps "is the only source" of a host the league's schedule, quoted before it, states too. */
+const ONLY_SOURCE_OF_HOST = 'and MaxPreps is the only source of the two that states home and away.';
+
+/** `g` with its host note ending as src/ingest/official/match.ts ends it; the same object when it does, or has none. */
+function hostNoteOf(g: Game): Game {
+  const note = g.provenance.hostConflict;
+  if (!note?.endsWith(ONLY_SOURCE_OF_HOST)) return g;
+  return { ...g, provenance: { ...g.provenance, hostConflict: `${note.slice(0, -ONLY_SOURCE_OF_HOST.length)}and this site follows MaxPreps.` } };
+}
+
 /** Why the config now drops a stored game (the pipeline's applyExclusions rule: a ghost side first), or null. */
 function exclusionOf(g: Game): { reason: 'ghost-team' | 'excluded-by-config'; note: string } | null {
   for (const id of [g.home.teamId, g.away.teamId]) {
@@ -89,7 +99,7 @@ function exclusionOf(g: Game): { reason: 'ghost-team' | 'excluded-by-config'; no
  */
 function recorded(g: Game, cifss: ReadonlyMap<string, CifssConflictRow>, box: BoxEvidence | undefined): Game {
   // The day and host its fixture in the ledger names first, as the pipeline's normalize step does.
-  return finalizeResult(unfillSettledLevelScore(applyHostCorrection(applyDateCorrection(g, LEDGER_VIEW.dates[g.contestId]))), { cifss: cifss.get(g.contestId), box });
+  return finalizeResult(unfillSettledLevelScore(hostNoteOf(applyHostCorrection(applyDateCorrection(g, LEDGER_VIEW.dates[g.contestId])))), { cifss: cifss.get(g.contestId), box });
 }
 
 function cifssRowsOf(raw: Json): Map<string, CifssConflictRow> {

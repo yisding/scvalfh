@@ -1,10 +1,11 @@
 /**
  * Upgrade "recorded results" (src/domain/snapshot/migrations/recorded-results.ts): a level postseason final, and a day,
- * a start and a league fixture the corrections ledger states after the file was written.
+ * a start and a league fixture the corrections ledger states after the file was written, and a stored host note's ending.
  */
 
 import { describe, expect, it } from 'vitest';
 
+import { LEDGER_VIEW } from '../../../../src/domain/corrections/ledger';
 import { byDateThenId } from '../../../../src/domain/games/game-order';
 import { sideOutcome } from '../../../../src/domain/games/score';
 import { isUnsettledLevelFinal, settleLevelFinal } from '../../../../src/domain/postseason/tied-final';
@@ -131,6 +132,20 @@ describe('the "recorded results" upgrade: a start the ledger states after the fi
     expect(after.provenance.dateCorrection).toMatchObject({ maxprepsDateLocal: before.dateLocal, maxprepsTimeTba: false });
     expect([after.slug, after.home.score, after.away.score]).toEqual([before.slug, before.home.score, before.away.score]);
     expect(loaded.games).toEqual([...loaded.games].sort(byDateThenId));
+    expect(needsRecordedResults(loaded)).toBe(false);
+  });
+});
+
+describe('the "recorded results" upgrade: a stored note that the league’s schedule has the other school as host', () => {
+  const raw = final2026SnapshotRaw() as Snapshot;
+  const old = raw.games.find((g) => g.provenance.hostConflict?.endsWith('that states home and away.') && !LEDGER_VIEW.hosts[g.contestId])!;
+
+  it('ends as the matcher ends it, and is final', () => {
+    const loaded = loadSnapshot(raw);
+    const note = loaded.games.find((g) => g.contestId === old.contestId)!.provenance.hostConflict!;
+    expect(note).toMatch(/ hosting; MaxPreps has .+, and this site follows MaxPreps\.$/);
+    expect(note.split(', and ')[0]).toBe(old.provenance.hostConflict!.split(', and ')[0]);
+    expect(loaded.games.some((g) => g.provenance.hostConflict?.includes('only source'))).toBe(false);
     expect(needsRecordedResults(loaded)).toBe(false);
   });
 });

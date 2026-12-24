@@ -5470,7 +5470,7 @@
       "postseason": null,
       "provenance": {
         "fetchedAt": "2026-10-02T10:48:51.206Z",
-        "hostConflict": "the official El Camino grid has Lynbrook hosting; MaxPreps has Santa Clara, and MaxPreps is the only source of the two that states home and away.",
+        "hostConflict": "the official El Camino grid has Lynbrook hosting; MaxPreps has Santa Clara, and this site follows MaxPreps.",
         "maxprepsModifiedOn": "2026-10-02T02:08:17",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9294,7 +9294,7 @@
       "postseason": null,
       "provenance": {
         "fetchedAt": "2026-10-02T10:48:51.206Z",
-        "hostConflict": "the official El Camino grid has Santa Clara hosting; MaxPreps has Lynbrook, and MaxPreps is the only source of the two that states home and away.",
+        "hostConflict": "the official El Camino grid has Santa Clara hosting; MaxPreps has Lynbrook, and this site follows MaxPreps.",
         "maxprepsModifiedOn": "2026-09-10T19:21:40",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"

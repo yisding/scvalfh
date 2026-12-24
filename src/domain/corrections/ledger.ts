@@ -176,11 +176,12 @@ export function assertLedger(ledger: FixtureLedger): void {
     if (keys.has(pair)) fail(`${key}: the pair has two fixtures on ${f.dateKey}`);
     keys.add(pair);
     if (f.home === f.away) fail(`${key}: a fixture has two sides`);
-    // A neutral site changes nothing of either side, so one of its sides may be a school outside the registry, named
-    // as the game's slug names it (src/domain/games/game-slug.ts sideSlug).
+    // Where a game was played is told by its sides' names, so one side of a fixture that cites it may be a school
+    // outside the registry, named as the game's slug names it (src/domain/games/game-slug.ts sideSlug).
     const outside = [f.home, f.away].filter((slug) => !getTeamBySlug(slug));
-    for (const slug of outside.slice(f.neutral ? 1 : 0)) fail(`${key}: ${slug} is not a team of the registry`);
-    if (outside.length === 1 && f.neutral && !SLUG_RE.test(outside[0])) fail(`${key}: ${outside[0]} is not a slug`);
+    const citesSite = f.neutral !== undefined || f.host !== undefined;
+    for (const slug of outside.slice(citesSite ? 1 : 0)) fail(`${key}: ${slug} is not a team of the registry`);
+    if (outside.length === 1 && citesSite && !SLUG_RE.test(outside[0])) fail(`${key}: ${outside[0]} is not a slug`);
     if (!isCalendarDate(f.dateKey)) fail(`${key}: dateKey ${f.dateKey} is not a valid YYYY-MM-DD date`);
     else if (!SECTIONS.some((s) => f.dateKey >= s.seasonWindow.start && f.dateKey <= s.seasonWindow.end)) {
       fail(`${key}: ${f.dateKey} is outside every section's season window`);
@@ -296,7 +297,7 @@ export function ledgerProblems(games: readonly Game[], view: Pick<LedgerView, 'b
     }
     if (g.dateKey !== f.dateKey) out.push(`fixture ${key}: contest ${g.contestId} is dated ${g.dateKey}, and the fixture cites no source for its own day`);
     if (f.neutral && g.site !== 'neutral') out.push(`fixture ${key}: contest ${g.contestId} is at ${g.home.name}, and the fixture cites a neutral site`);
-    else if (g.site === 'home' && g.home.slug !== f.home) out.push(`fixture ${key}: contest ${g.contestId} is at ${g.home.name}, and the fixture cites no source for its own host`);
+    else if (g.site === 'home' && sides[0] !== f.home) out.push(`fixture ${key}: contest ${g.contestId} is at ${g.home.name}, and the fixture cites no source for its own host`);
   }
   return out;
 }

@@ -117,11 +117,12 @@ describe('assertLedger: what a fixture has to say', () => {
     expect(violation(ledgerOf({ ...base, sources: { maxpreps: 'fc8be1f8' } }))).toMatch(/fc8be1f8 is not a contest GUID/);
   });
 
-  it('a neutral site may name one school outside the registry, as the game’s slug names it', () => {
-    const neutral = { source: 'Played at Poway', url: null };
-    expect(violation(ledgerOf({ ...base, away: 'nowhere-high', neutral }))).toBe('');
-    expect(violation(ledgerOf({ ...base, home: 'elsewhere', away: 'nowhere-high', neutral }))).toMatch(/nowhere-high is not a team of the registry/);
-    expect(violation(ledgerOf({ ...base, away: 'Nowhere High', neutral }))).toMatch(/Nowhere High is not a slug/);
+  it.each(['neutral', 'host'] as const)('a cited site (%s) may name one school outside the registry, as the game’s slug names it', (kind) => {
+    const site = { [kind]: { source: 'Played at Poway', url: null } };
+    expect(violation(ledgerOf({ ...base, away: 'nowhere-high', ...site }))).toBe('');
+    expect(violation(ledgerOf({ ...base, home: 'nowhere-high', ...site }))).toBe('');
+    expect(violation(ledgerOf({ ...base, home: 'elsewhere', away: 'nowhere-high', ...site }))).toMatch(/nowhere-high is not a team of the registry/);
+    expect(violation(ledgerOf({ ...base, away: 'Nowhere High', ...site }))).toMatch(/Nowhere High is not a slug/);
   });
 
   it('a contest, and a pair on a day, is in the ledger once', () => {
@@ -193,6 +194,10 @@ describe('ledgerProblems: the ledger against what the sources gave', () => {
     const outside = ledgerView(ledgerOf({ ...base, away: 'nowhere-high', neutral: { source: 'Played at Poway', url: null } }));
     const g = listed();
     expect(ledgerProblems([{ ...g, site: 'neutral', away: { ...g.away, slug: null, name: 'Nowhere High' } }], outside)).toEqual([]);
+    const hostedOutside = ledgerView(ledgerOf({ ...base, home: 'nowhere-high', away: 'fallbrook', host: { source: 'Played there', url: null } }));
+    const nowhere = { ...g.away, slug: null, name: 'Nowhere High' };
+    expect(ledgerProblems([{ ...g, home: nowhere, away: g.home }], hostedOutside)).toEqual([]);
+    expect(ledgerProblems([{ ...g, away: nowhere }], hostedOutside)[0]).toMatch(/is at Fallbrook/);
   });
 
   it('finds every 2026 fixture’s contest in the season’s final snapshot as the game the fixture states', () => {

@@ -5,7 +5,8 @@
  * a host: the "at" on the game page, the address, the bracket, the home edge in the ratings. A neutral site keeps
  * MaxPreps' sides and sets `site`: the game reads "vs", has no host's address, and counts in neither side's home or
  * away record. What MaxPreps has and the citation are kept in `provenance.hostCorrection`, whose citation the game
- * page prints.
+ * page prints. The host is settled then, so a stored file's note that the league's schedule names the other school
+ * (`provenance.hostConflict`) goes.
  *
  * Applied twice, to the same effect: when the pipeline resolves a MaxPreps contest
  * (src/ingest/sources/maxpreps/games.ts, src/ingest/claims/resolve.ts), before anything reads the game, and when a
@@ -73,30 +74,31 @@ export function swapSides(game: Game): Game {
 
 /**
  * `game` hosted by the school its fixture names: the sides swapped when MaxPreps lists the other school first, and the
- * site that school's where MaxPreps has a neutral one, with MaxPreps' version and the citation recorded. The same
- * object when the ledger cites no host for the contest, when the named school already hosts, or when it is neither side
- * (src/domain/corrections/ledger.ts `ledgerProblems` reports that; tests/domain/corrections/host-correction.test.ts
- * checks each against the committed snapshot).
+ * site that school's where MaxPreps has a neutral one, with MaxPreps' version and the citation recorded and no
+ * `provenance.hostConflict`. The same object when the ledger cites no host for the contest, when the named school
+ * already hosts and no conflict is noted, or when it is neither side (src/domain/corrections/ledger.ts `ledgerProblems`
+ * reports that; tests/domain/corrections/host-correction.test.ts checks each against the committed snapshot).
  */
 export function applyHostCorrection(game: Game, overrides: HostCorrections = LEDGER_VIEW.hosts): Game {
   const o = overrides[game.contestId];
-  if (o?.neutral) {
-    if (game.site === 'neutral' || sideSlug(game.home) !== o.home) return game;
-    return {
-      ...game,
-      site: 'neutral',
-      provenance: { ...game.provenance, hostCorrection: { maxprepsHome: o.home, neutral: true, source: o.source, url: o.url } },
-    };
-  }
-  if (!o || !game.home.slug) return game;
-  const listedFirst = game.home.slug === o.home;
-  if (listedFirst ? game.site !== 'neutral' : game.away.slug !== o.home) return game;
-  const hosted: Game = listedFirst ? { ...game, site: 'home' } : swapSides(game);
-  const wasNeutral = game.site === 'neutral' ? { maxprepsNeutral: true as const } : {};
-  return {
+  if (!o) return game;
+  const first = sideSlug(game.home);
+  if (o.neutral ? first !== o.home : first !== o.home && sideSlug(game.away) !== o.home) return game;
+  const site = o.neutral ? 'neutral' : 'home';
+  if (first === o.home && game.site === site) return withoutHostConflict(game);
+  const hosted: Game = first === o.home ? { ...game, site } : swapSides(game);
+  const applied = o.neutral ? { neutral: true as const } : game.site === 'neutral' ? { maxprepsNeutral: true as const } : {};
+  return withoutHostConflict({
     ...hosted,
-    provenance: { ...hosted.provenance, hostCorrection: { maxprepsHome: game.home.slug, ...wasNeutral, source: o.source, url: o.url } },
-  };
+    provenance: { ...hosted.provenance, hostCorrection: { maxprepsHome: first, ...applied, source: o.source, url: o.url } },
+  });
+}
+
+function withoutHostConflict(game: Game): Game {
+  if (game.provenance.hostConflict === undefined) return game;
+  const { hostConflict: _settled, ...provenance } = game.provenance;
+  void _settled;
+  return { ...game, provenance };
 }
 
 /**
@@ -114,5 +116,5 @@ export function unswapHost(game: Game): Game {
 /** Whether the ledger's host swapped the two sides of `game`: not at a neutral site, nor where MaxPreps lists the host first. */
 export function sidesWereSwapped(game: Game): boolean {
   const applied = game.provenance.hostCorrection;
-  return applied !== undefined && !applied.neutral && applied.maxprepsHome !== game.home.slug;
+  return applied !== undefined && !applied.neutral && applied.maxprepsHome !== sideSlug(game.home);
 }

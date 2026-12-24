@@ -31,7 +31,10 @@ export type FixtureListing = Omit<AddedGame, 'dateKey' | 'home' | 'away' | 'offi
 export interface CanonicalFixture {
   /** The day the game was played (YYYY-MM-DD), as this site records it. */
   dateKey: string;
-  /** The school that hosted, by slug; at a neutral site, the side the sources list first. */
+  /**
+   * The school that hosted, by slug; at a neutral site, the side the sources list first. With `host` or `neutral`, one
+   * of the two sides may be a school outside the registry, by the name the game's slug gives it.
+   */
   home: TeamSlug;
   away: TeamSlug;
   /** Where each source has this game. At least one of `maxpreps`, `official` or the fixture's `listing`. */
