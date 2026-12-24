@@ -229,8 +229,8 @@ describe('/recruiting over two listed schools', () => {
           : [row('c', 'Cy Example', [])],
       }),
     }));
-    vi.doMock('../../../../src/site/features/levels/jv-roster-view', async (original) => ({
-      ...(await original<typeof import('../../../../src/site/features/levels/jv-roster-view')>()),
+    vi.doMock('../../../../src/site/features/levels/level-roster-view', async (original) => ({
+      ...(await original<typeof import('../../../../src/site/features/levels/level-roster-view')>()),
       buildTeamJvRosterView: () => null,
     }));
     fixtureView = (await import('../../../../src/site/features/recruiting/recruiting-view')).buildRecruitingView();
@@ -239,7 +239,7 @@ describe('/recruiting over two listed schools', () => {
 
   afterAll(() => {
     vi.doUnmock('../../../../src/site/features/teams/roster-view');
-    vi.doUnmock('../../../../src/site/features/levels/jv-roster-view');
+    vi.doUnmock('../../../../src/site/features/levels/level-roster-view');
     vi.resetModules();
   });
 

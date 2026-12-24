@@ -115,7 +115,7 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
       // Section's 2026 Divisions sheet; never the EAL's "top N" template, and no seed.
       // Once the Section's brackets are published (data/field-hockey/sds-brackets-2026.json), a team in none of them is out of the
       // playoffs: the line says so, rather than a qualification rule that no longer decides anything. A team in a bracket
-      // reads its bracket game instead (src/site/features/teams/team-view.ts bracketAwareLine).
+      // reads its bracket game instead (src/site/features/teams/postseason-line.ts bracketAwareLine).
       const seeding = league.keyDates.find((d) => d.id === 'seeding-meeting');
       if (SDS_BRACKETS_FILE.divisions.length > 0 && (!seeding || getToday() >= seeding.date)) {
         const placed = SDS_BRACKETS_FILE.divisions.flatMap(sdsDivisionTeams);
@@ -234,7 +234,7 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
       }
       // Once CCS has seeded the field (the seed file, data/field-hockey/ccs-bracket-2026.json, is filled), a team in none of its
       // divisions is out of the playoffs: the line says so instead of an at-large hope the committee has already
-      // settled. A team in the field reads its bracket game instead (src/site/features/teams/team-view.ts bracketAwareLine).
+      // settled. A team in the field reads its bracket game instead (src/site/features/teams/postseason-line.ts bracketAwareLine).
       const seeds = getToday() >= requireCcs().keyDates.seedingMeeting.slice(0, 10) ? getCcsSeeds() : null;
       if (seeds && !seeds.divisions.some((d) => d.seeds.some((x) => x.slug === team.slug))) {
         const field = seeds.divisions.reduce((n, d) => n + d.seeds.length, 0);

@@ -1,5 +1,5 @@
 /**
- * `recordAsOf` (src/site/features/game/game-view.ts) — the scoreboard sub-line is the league record AT
+ * `recordAsOf` (src/site/features/game/game-sides.ts) — the scoreboard sub-line is the league record AT
  * the game, not today's (G-1).
  *
  * Built from the all-2026-10-02 CORPUS snapshot (SPEC §13.6), like the other game-view tests, so
@@ -17,7 +17,7 @@ import { importSeason, type Season } from '../../../support/season';
 import { importWords, type Words } from '../../../support/words';
 
 type Data = Season;
-type Model = typeof import('../../../../src/site/features/game/game-view');
+type Model = typeof import('../../../../src/site/features/game/game-view') & typeof import('../../../../src/site/features/game/game-sides');
 type Leagues = typeof import('../../../../src/catalog/leagues/leagues');
 type Format = Words;
 
@@ -31,7 +31,7 @@ beforeAll(async () => {
   process.env.SCVAL_SNAPSHOT = corpusSnapshotPath('all-2026-10-02');
   vi.resetModules();
   d = await importSeason();
-  m = await import('../../../../src/site/features/game/game-view');
+  m = { ...(await import('../../../../src/site/features/game/game-view')), ...(await import('../../../../src/site/features/game/game-sides')) };
   leagues = await import('../../../../src/catalog/leagues/leagues');
   fmt = await importWords();
 }, 600_000);

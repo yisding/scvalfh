@@ -7,7 +7,7 @@ import { buildGameStatsView, type GameStatsLookup, type GameStatsModel } from '.
 /**
  * GAME STATS — each followed side's box score for this game, as its coach entered it on MaxPreps
  * (src/site/features/game/game-stats-view.ts says what is shown and why). Renders nothing for a game with
- * no table to show, so the page's grid row collapses (app/game/[id]/page.tsx).
+ * no table to show, so the page's grid row collapses (pages/GamePage.tsx).
  *
  * The tables are the team page's (src/site/shared/players/StatsTable.tsx StatsTable): at most five
  * numeric columns, so they fit 320px without a scroller (DESIGN §10.8), each head an abbreviation
@@ -44,7 +44,7 @@ export function GameStats({ model, className, lookup, sideAction = varsityAction
             {/* `side.key` is the team's slug (game-stats-view.ts): every side here is a registry
                 team, so its strip carries the route to that team's page (sideAction): on a varsity
                 game, to its season stats when the team page has that section (it renders one exactly
-                when the player-stats file has the team, app/teams/[slug]/page.tsx), else to the page
+                when the player-stats file has the team, src/site/features/teams/pages/TeamPage.tsx), else to the page
                 itself; on a JV game, to the school's JV games. */}
             <SectionHeader strip kicker={side.name} action={sideAction(side.key)} />
             {side.scoring ? (

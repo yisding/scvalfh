@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { shortDate } from '../../../core/dates';
 import type { BackfillRow } from '../../../model/run-report';
-import type { BackfillRowView } from './about-view';
+import type { BackfillRowView } from './views/last-run';
 import ExternalLink from '../../ui/ExternalLink';
 
 /**

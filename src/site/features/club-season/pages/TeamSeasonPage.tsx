@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { SCHOOL_LINK, SchoolFace } from '../../clubs/ClubPlayers';
-import { rostersWords } from '../../clubs/club-view';
+import { SCHOOL_LINK, SchoolFace } from '../../../shared/players/SchoolFace';
+import { rostersWords } from '../../../shared/clubs/tie-words';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import { JerseyNumber } from '../../../ui/JerseyNumber';
 import TeamMonogram from '../../../ui/TeamMonogram';

@@ -1,7 +1,7 @@
 import { RECORD_HEAD, SCORE_UNITS } from '../../../words/score-words';
 import SectionHeader from '../../../ui/SectionHeader';
 import { isIndependentLeague } from '../../../../catalog/leagues/leagues';
-import type { AboutCrossCheck } from '../about-view';
+import type { AboutCrossCheck } from '../views/cross-check';
 import CifssCrossCheckSummary from '../CifssCrossCheckSummary';
 import CrossCheckTable from '../CrossCheckTable';
 import SbliveCrossCheckSummary from '../SbliveCrossCheckSummary';

@@ -11,6 +11,7 @@ import FormStrip, { toFormEntries } from '../../shared/games/FormStrip';
 import { PinNote } from '../../ui/PinNote';
 import PlaceMark from '../../ui/PlaceMark';
 import TeamMonogram from '../../ui/TeamMonogram';
+import YourTeamStar from '../../ui/YourTeamStar';
 import type { StandingsRowData } from './standings-table/types';
 
 import { ladderLineAfter, ladderRow } from './standings-view';
@@ -113,10 +114,7 @@ export function CompactStandingsTable({
                         </span>
                         {row.team.shortName}
                       </Link>
-                      {/* The star. aria-hidden: the link's own name already starts "Your team." */}
-                      <span className="sx-pin-note" aria-hidden="true" hidden>
-                        {' Your team '}
-                      </span>
+                      <YourTeamStar silent />
                     </span>
                   </span>
                 </th>

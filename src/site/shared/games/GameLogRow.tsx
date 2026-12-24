@@ -11,7 +11,8 @@ import ResultChip from './ResultChip';
 import { SourceMark, postseasonChipText, statusCase } from './StatusLabel';
 import TeamMonogram from '../../ui/TeamMonogram';
 import { WIDE_SCORES } from '../../words/score-words';
-import { clockText, describeGame, gameKind, perspectiveIsHome } from './describe-game';
+import { clockText, describeGame, perspectiveIsHome } from './describe-game';
+import { gameKind } from './game-kind';
 
 import type { GameBaseProps } from './props';
 
@@ -20,7 +21,7 @@ export type GameLogRowProps = GameBaseProps & {
   isThisGame?: boolean;
   /**
    * One more tag after the status and its chips, with its sentence for a screen reader: a JV row listed from
-   * the league's own schedule carries "League schedule" (src/site/features/levels/TeamJvGames.tsx).
+   * the league's own schedule carries "League schedule" (src/site/features/levels/LevelTeamLog.tsx).
    */
   extraTag?: { text: string; label: string };
 };
@@ -44,7 +45,7 @@ export type GameLogRowProps = GameBaseProps & {
  * The note says only what the row has not said: `Postponed`, `Score not reported`, the decider
  * (`OT`), the †, `Non-league` or the postseason round, `this game`, a caller's extra tag.
  */
-/** The log row's class, shared with the team page's JV list (src/site/features/levels/TeamJvGames.tsx). The name is historical. */
+/** The log row's class, shared with the team page's JV list (src/site/features/levels/LevelTeamLog.tsx). The name is historical. */
 export const GAME_LOG_ROW_GRID = WIDE_SCORES ? 'sx-logrow sx-logrow-wide' : 'sx-logrow';
 
 export function gameLogRowClass(game: Game, className?: string): string {

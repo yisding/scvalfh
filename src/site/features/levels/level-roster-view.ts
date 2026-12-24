@@ -32,7 +32,7 @@ import {
 } from '../../shared/players/profile-links';
 import { rowPositionWords } from '../../shared/players/player-anchors';
 
-export interface JvRosterRow {
+export interface LevelRosterRow {
   key: string;
   name: string;
   jersey: string | null;
@@ -45,17 +45,17 @@ export interface JvRosterRow {
   clubs: RosterClubGroup[];
 }
 
-export interface TeamJvRosterView {
+export interface LevelRosterView {
   /** The squad: the JV, or the freshman team (buildTeamFreshmanRosterView). */
   level: 'jv' | 'freshman';
   teamName: string;
   /** Every row, in the order the sections list them. */
-  rows: JvRosterRow[];
+  rows: LevelRosterRow[];
   /**
    * The rows by the school's own team, where it fields two at the level and names them ("Freshman A"); otherwise one
    * section with no name.
    */
-  sections: Array<{ name: string | null; rows: JvRosterRow[] }>;
+  sections: Array<{ name: string | null; rows: LevelRosterRow[] }>;
   /** false when the source gives no number for any player: the column is dropped. */
   showNumbers: boolean;
   /** The longest number on the list, in characters, to size that column. */
@@ -88,16 +88,16 @@ export interface TeamJvRosterView {
 }
 
 /** The JV roster section for a registry school, or null when no source lists its JV players. */
-export function buildTeamJvRosterView(slug: TeamSlug): TeamJvRosterView | null {
+export function buildTeamJvRosterView(slug: TeamSlug): LevelRosterView | null {
   return squadView(slug, 'jv', getJvRoster(slug));
 }
 
 /** The freshman roster section for a registry school, or null when no source lists its freshman players (or the build has no freshman level). */
-export function buildTeamFreshmanRosterView(slug: TeamSlug): TeamJvRosterView | null {
+export function buildTeamFreshmanRosterView(slug: TeamSlug): LevelRosterView | null {
   return squadView(slug, 'freshman', getFreshmanRoster(slug));
 }
 
-function squadView(slug: TeamSlug, level: TeamJvRosterView['level'], roster: JvRoster | null): TeamJvRosterView | null {
+function squadView(slug: TeamSlug, level: LevelRosterView['level'], roster: JvRoster | null): LevelRosterView | null {
   const team = getTeamBySlug(slug);
   if (!team || !roster) return null;
   const jv = level === 'jv';
@@ -108,7 +108,7 @@ function squadView(slug: TeamSlug, level: TeamJvRosterView['level'], roster: JvR
   const names = [...new Set(roster.players.map((p) => p.squadName))];
   const sections = names.map((name) => ({
     name,
-    rows: sortedPlayers({ players: roster.players.filter((p) => p.squadName === name) }).map((p): JvRosterRow => ({
+    rows: sortedPlayers({ players: roster.players.filter((p) => p.squadName === name) }).map((p): LevelRosterRow => ({
       key: p.key,
       name: p.shownName,
       jersey: p.jersey,

@@ -8,7 +8,7 @@ import { sourceMarkWords } from './source-mark';
  * from another source, and (unless `showChips` is false) the game's kind: the league code of a
  * counted game (`SCVAL`), `Non-league`, or the postseason round. Plain text in the `.sx-status`
  * face (DESIGN §33): no chip, no fill, no caps. In a game ROW the status is the two-line status
- * slot instead (src/site/shared/games/summary.tsx `GameStatus`).
+ * slot instead (src/site/shared/games/row-parts.tsx `GameStatus`).
  *
  * Client-safe: it imports only TYPES from describe-game (the home My-team card renders it).
  */

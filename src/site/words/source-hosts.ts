@@ -4,7 +4,7 @@
  * " (2)" numbering that keeps two links from reading the same, and a school's registry name.
  *
  * One OUTLETS table, so a host gets the same name on /clubs and on /commits. Each view keeps its
- * own platform table and its own fallbacks (src/site/features/clubs/club-view.ts,
+ * own platform table and its own fallbacks (src/site/shared/clubs/source-words.ts,
  * src/site/features/commits/commit-view.ts). Server-only: it reads the registry.
  */
 

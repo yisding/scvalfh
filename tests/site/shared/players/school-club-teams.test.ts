@@ -71,7 +71,7 @@ describe('the school’s side of the club teams in the volleyball build', () => 
     const teamPage = await import('../../../../app/teams/[slug]/page');
     const recruitingPage = await import('../../../../app/recruiting/page');
     const { buildRosterView } = await import('../../../../src/site/features/teams/roster-view');
-    const { buildTeamJvRosterView } = await import('../../../../src/site/features/levels/jv-roster-view');
+    const { buildTeamJvRosterView } = await import('../../../../src/site/features/levels/level-roster-view');
     const { buildRecruitingView } = await import('../../../../src/site/features/recruiting/recruiting-view');
     const RecruitingList = (await import('../../../../src/site/features/recruiting/RecruitingList')).default;
     const { joinClubTeams } = await import('../../../../src/domain/clubs/club-teams');
@@ -569,7 +569,7 @@ describe('the other builds, and volleyball with the switch off', () => {
   async function views() {
     const { getTeamSlugs } = await import('../../../../src/store/season/teams');
     const { buildRosterView } = await import('../../../../src/site/features/teams/roster-view');
-    const { buildTeamJvRosterView } = await import('../../../../src/site/features/levels/jv-roster-view');
+    const { buildTeamJvRosterView } = await import('../../../../src/site/features/levels/level-roster-view');
     const { getTeamClubAffiliations } = await import('../../../../src/store/clubs/clubs');
     let clubLines = 0;
     for (const slug of getTeamSlugs()) {

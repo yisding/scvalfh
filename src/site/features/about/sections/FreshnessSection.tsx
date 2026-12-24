@@ -2,7 +2,7 @@ import SectionHeader from '../../../ui/SectionHeader';
 import { getFetchedAt } from '../../../../store/season/snapshot';
 import { formatStamp } from '../../../../core/dates';
 import { plural } from '../../../../core/words';
-import type { AboutFreshness } from '../about-view';
+import type { AboutFreshness } from '../views/last-run';
 
 /**
  * /about#freshness (and `#updates`, the anchor a "last updated" stamp links): the update cadence, the

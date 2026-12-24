@@ -18,7 +18,7 @@ export const SPORT_HAS_NO_TIES = process.env.SCVAL_SPORT === 'basketball' || pro
  * kicks from the penalty mark. The same two grammatical shapes `shootoutPhrases` knows ('a shootout' is one event,
  * 'penalty kicks' a plural series: 'won on penalty kicks'). Basketball has none (its overtime runs until one team
  * leads); the field hockey words stand in and are never printed for it (a level basketball final is a score
- * MaxPreps has wrong, and the copy says that instead: src/site/features/game/game-view.ts). Read from the inlined
+ * MaxPreps has wrong, and the copy says that instead: src/site/features/game/score-note.ts). Read from the inlined
  * SCVAL_SPORT, as SPORT_HAS_NO_TIES is, so this leaf loads no sport definition; tests/catalog/sports/sports.test.ts,
  * tests/site/shared/games/soccer-deciders.test.ts and tests/site/shared/games/basketball-deciders.test.ts hold these to `Sport.scoring`.
  */

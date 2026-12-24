@@ -1,5 +1,5 @@
 /**
- * The JV players' own recruiting pages, as the team page's JV list links them (src/site/features/levels/jv-roster-view.ts)
+ * The JV players' own recruiting pages, as the team page's JV list links them (src/site/features/levels/level-roster-view.ts)
  * and the recruiting page counts them.
  *
  * A page is filed under its person (data/player-accounts.json, src/domain/players/accounts-schema.ts), never under a

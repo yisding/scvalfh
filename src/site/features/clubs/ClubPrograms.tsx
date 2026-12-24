@@ -1,5 +1,5 @@
 import ExternalLink from '../../ui/ExternalLink';
-import type { ClubProgramRow, ClubProgramsSource } from './club-view';
+import type { ClubProgramRow, ClubProgramsSource } from '../../shared/clubs/club-page';
 
 /**
  * A club page's "Teams and programs" (DESIGN §33): what the club lists on its own pages, each

@@ -28,7 +28,7 @@ import { importWords } from '../../../support/words';
 
 type Data = Season;
 type Leagues = typeof import('../../../../src/catalog/leagues/leagues');
-type View = typeof import('../../../../src/site/features/teams/team-view');
+type View = typeof import('../../../../src/site/features/teams/team-view') & typeof import('../../../../src/site/features/teams/league-copy') & typeof import('../../../../src/site/features/teams/next-card');
 type Schedule = typeof import('../../../../src/site/features/teams/team-schedule');
 type Headlines = typeof import('../../../../src/site/features/teams/team-headlines');
 type Line = typeof import('../../../../src/site/features/playoffs/team-postseason-line');
@@ -50,7 +50,11 @@ async function loadModules() {
   const d = await importSeason();
   const pl = await import('../../../../src/site/features/playoffs/team-postseason-line');
   const l = await import('../../../../src/catalog/leagues/leagues');
-  const v = await import('../../../../src/site/features/teams/team-view');
+  const v = {
+    ...(await import('../../../../src/site/features/teams/team-view')),
+    ...(await import('../../../../src/site/features/teams/league-copy')),
+    ...(await import('../../../../src/site/features/teams/next-card')),
+  };
   const ts = await import('../../../../src/site/features/teams/team-schedule');
   const th = await import('../../../../src/site/features/teams/team-headlines');
   const teamPage = await import('../../../../app/teams/[slug]/page');
@@ -190,7 +194,7 @@ describe('identity lines (src/site/features/teams/team-view.ts identityLine)', (
   });
 });
 
-describe('league copy (src/site/features/teams/team-view.ts leagueCopy)', () => {
+describe('league copy (src/site/features/teams/league-copy.ts leagueCopy)', () => {
   it('a CCS league reads the day: the crossover "is" on its first day, "runs" while under way, "was" once over, and CCS "seeded" from the meeting', () => {
     const scval = leagues.getLeague('scval');
     if (scval.postseason.kind !== 'ccs-ladder') throw new Error('src/catalog/leagues/leagues.ts: SCVAL is a CCS ladder league');
@@ -833,7 +837,7 @@ function dayBefore(dateKey: string): string {
 // Invariants over the corpus snapshot, checked for every registry team in all five leagues rather
 // than pinned per team, so a corpus refresh that moves a game keeps them meaningful.
 // `buildNextCard` takes `today` as a parameter, so the Today label is tested without the clock.
-describe('buildNextCard (src/site/features/teams/team-view.ts)', () => {
+describe('buildNextCard (src/site/features/teams/next-card.ts)', () => {
   it("labels the next game 'Today · ' only on its own day", () => {
     let checked = 0;
     for (const team of data.getTeams()) {
@@ -930,7 +934,7 @@ describe('fixtureOpponent (src/site/features/teams/team-schedule.ts)', () => {
   });
 });
 
-describe('opponentRecordLine (src/site/features/teams/team-view.ts)', () => {
+describe('opponentRecordLine (src/site/features/teams/next-card.ts)', () => {
   it('prints nothing for an opponent outside the registry, whichever league is asking', () => {
     for (const league of leagues.LEAGUES) {
       expect(view.opponentRecordLine(undefined, league.id), `src/site/features/teams/team-view.ts ${league.id}`).toBeNull();
@@ -973,7 +977,7 @@ describe('opponentRecordLine (src/site/features/teams/team-view.ts)', () => {
   });
 });
 
-describe('earlierMeeting (src/site/features/teams/team-view.ts)', () => {
+describe('earlierMeeting (src/site/features/teams/next-card.ts)', () => {
   it('recalls only a final played before the next game', () => {
     for (const team of data.getTeams()) {
       const next = view.buildTeamPageView(team.slug)?.next;
@@ -1019,7 +1023,7 @@ describe('"Who we haven’t beaten" official-only fixtures (src/site/features/te
   it('says "next <date>" for a future fixture and "N unreported" only for a past one', async () => {
     const { TeamUnbeaten } = await import('../../../../src/site/features/teams/TeamUnbeaten');
     const base = view.buildTeamPageView('carmel')!;
-    const opponent = (slug: string, extra: Partial<import('../../../../src/site/features/teams/team-view').UnbeatenOpponent>) => {
+    const opponent = (slug: string, extra: Partial<import('../../../../src/site/features/teams/unbeaten').UnbeatenOpponent>) => {
       const t = data.getTeamBySlug(slug)!;
       return {
         slug: t.slug,

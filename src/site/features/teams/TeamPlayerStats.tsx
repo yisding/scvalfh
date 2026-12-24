@@ -3,7 +3,8 @@ import { Facts, NotedMark, PlayerName, StatsTable } from '../../shared/players/S
 import ExternalLink from '../../ui/ExternalLink';
 import { JerseyNumber } from '../../ui/JerseyNumber';
 import MissingValue from '../../ui/MissingValue';
-import type { GoalieCard, PlayerStatsView } from './player-stats-view';
+import type { PlayerStatsView } from './player-stats-view';
+import type { GoalieCard } from './stat-tables/goals';
 
 /**
  * The goalkeeping table's short heads, for a table narrower than 28rem (`.sx-stats`, app/globals.css). The full

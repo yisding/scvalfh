@@ -1,12 +1,12 @@
 import Link from 'next/link';
 
-import { buildClubsIndexView } from '../../clubs/club-view';
 import { buildCommitsView } from '../../commits/commit-view';
 import { buildRecruitingView } from '../../recruiting/recruiting-view';
 import SectionHeader from '../../../ui/SectionHeader';
 import { getClubs } from '../../../../store/clubs/clubs';
 import { SPORT, bySport } from '../../../../catalog/sports/current';
 import { HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_RECRUITING } from '../../../../catalog/sports/features';
+import { buildClubsIndexView } from '../../clubs/clubs-index-view';
 
 /** The words that differ by sport (WORDS). A null sentence is left out. */
 interface RecruitingWords {
@@ -30,9 +30,9 @@ interface RecruitingWords {
   unsearched: string | null;
   /**
    * A sentence on a scouting site's page that counts as a profile once the player claims it (soccer's PrepSoccer
-   * pages, owner decision 2026-12-03; basketball's Prep Hoops pages, 2026-12-13; field hockey's rosters show a
-   * PrepSoccer page for a player who also plays soccer), or null. Since 2026-12-19 (owner decision) soccer's also
-   * says when a TopDrawerSoccer or SoccerWire page counts (src/domain/players/player-profile.ts PROFILE_PLATFORMS).
+   * pages; basketball's Prep Hoops pages; field hockey's rosters show a
+   * PrepSoccer page for a player who also plays soccer), or null. Soccer's also
+   * says when a TopDrawerSoccer or SoccerWire page counts (src/domain/players/rosters-schema.ts PROFILE_PLATFORMS).
    */
   claimedPage: string | null;
 }

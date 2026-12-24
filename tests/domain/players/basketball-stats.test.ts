@@ -38,6 +38,7 @@ type Modules = {
   gameStats: typeof import('../../../src/ingest/sources/maxpreps/game-stats');
   notes: typeof import('../../../src/domain/players/note-stats');
   teamView: typeof import('../../../src/site/features/teams/player-stats-view');
+  lines: typeof import('../../../src/site/features/teams/stat-tables/line-tables') & typeof import('../../../src/site/features/teams/stat-tables/basketball');
   gameView: typeof import('../../../src/site/features/game/game-stats-view');
   positions: typeof import('../../../src/site/words/position-words');
   leaders: typeof import('../../../src/site/features/leaders/leaders-view');
@@ -66,6 +67,7 @@ beforeAll(async () => {
     gameStats: await import('../../../src/ingest/sources/maxpreps/game-stats'),
     notes: await import('../../../src/domain/players/note-stats'),
     teamView: await import('../../../src/site/features/teams/player-stats-view'),
+    lines: { ...(await import('../../../src/site/features/teams/stat-tables/line-tables')), ...(await import('../../../src/site/features/teams/stat-tables/basketball')) },
     gameView: await import('../../../src/site/features/game/game-stats-view'),
     positions: await import('../../../src/site/words/position-words'),
     leaders: await import('../../../src/site/features/leaders/leaders-view'),
@@ -221,7 +223,7 @@ describe('scripts/refresh/fetch-player-stats.ts on the basketball captures', () 
 
 describe("the team page's basketball tables", () => {
   it('shows four tables of at most five columns, every player in each, most points first', () => {
-    const tables = m.teamView.basketballTables(paloAlto());
+    const tables = m.lines.lineTables(paloAlto(), m.lines.BASKETBALL_LINE);
     expect(tables.map((t) => [t.id, t.table.columns.map((c) => c.label)])).toEqual([
       ['scoring', ['GP', 'PTS', 'PPG', '3PM']],
       ['shooting', ['FG%', '3P%', 'FT%', 'FTM']],
@@ -246,7 +248,7 @@ describe("the team page's basketball tables", () => {
     expect(oneDecimal(shootingPercent(1, 3)!)).toBe('33.3');
     const team = paloAlto();
     const noAttempts = { ...team, tracked: { ...team.tracked, field: team.tracked.field.filter((k) => k !== 'threePointAttempts') } };
-    const shooting = m.teamView.basketballTables(noAttempts).find((t) => t.id === 'shooting')!;
+    const shooting = m.lines.lineTables(noAttempts, m.lines.BASKETBALL_LINE).find((t) => t.id === 'shooting')!;
     expect(shooting.table.columns.map((c) => c.label)).toEqual(['FG%', 'FT%', 'FTM']);
   });
 

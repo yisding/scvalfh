@@ -3,7 +3,7 @@ import { dayNumber } from '../../../core/dates';
 import type { Game } from '../../../model/game';
 import type { LeagueId } from '../../../model/ids';
 
-import { gameKind } from '../../shared/games/describe-game';
+import { gameKind } from '../../shared/games/game-kind';
 
 import DateHeader from '../../shared/games/DateHeader';
 import GameList from '../../shared/game-list/GameList';

@@ -30,6 +30,7 @@ import type { DivisionId, LeagueId, TeamSlug } from '../../../model/ids';
 import type { Team } from '../../../model/team';
 import { shortNameOf } from '../../words/team-short-name';
 import { MAIN_LEVEL, SECOND_LEVEL } from '../../words/level-words';
+import { jvTableHref } from './jv-counts-as';
 import { HAS_MAXPREPS } from '../../../catalog/sports/current';
 
 /** Where a second-level game is listed, as a sentence ends: on MaxPreps or si.com, or the league's own page (the VAL). */
@@ -215,7 +216,7 @@ export function teamJvStanding(slug: TeamSlug): { line: string | null; href: str
   if (!team) return null;
   const table = getJvTable(team.division);
   if (!table) return null;
-  const href = `/jv#${isSingleDivision(team.league) ? team.league : team.division}`;
+  const href = jvTableHref(team.division);
   // A school whose JV slot another team plays (Santa Catalina) shows that team's row, named.
   const row = table.rows.find((r) => r.slug === slug) ?? table.rows.find((r) => r.slug === null && r.jvFor === slug);
   if (table.status !== 'shown' || !row || row.record.gp === 0) return { line: null, href };

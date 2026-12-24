@@ -1,8 +1,8 @@
 /**
  * A team's schedule, read for what comes next: the crossover or play-in it is seated in that MaxPreps has not
- * listed yet, its next official-only fixture and that fixture's opponent, and the predicates that split its games
- * into played ("Last") and still to come ("Next"). Read by the team page (team-view.ts). Server-only: it reads the
- * snapshot through src/store/season/postseason.
+ * listed yet, its next official-only fixture and that fixture's opponent, a game's result from its side, and the predicates
+ * that split its games into played ("Last") and still to come ("Next"). Read by the team page (team-view.ts,
+ * next-card.ts). Server-only: it reads the snapshot through src/store/season/postseason.
  */
 
 import { getLeaguePairings } from '../../../store/season/postseason';
@@ -11,9 +11,10 @@ import { getTeamBySlug } from '../../../catalog/teams/teams';
 import { leagueClockPT } from '../../../core/dates';
 import { listWords } from '../../../core/words';
 import { getLeague } from '../../../catalog/leagues/leagues';
+import { sideOutcome } from '../../../domain/games/score';
 import { pairingsHref } from '../../../domain/postseason/postseason-kind';
-import type { DivisionId, LeagueId } from '../../../model/ids';
-import type { Game, OfficialFixture } from '../../../model/game';
+import type { DivisionId, LeagueId, TeamId } from '../../../model/ids';
+import type { Game, OfficialFixture, Outcome } from '../../../model/game';
 import type { Team } from '../../../model/team';
 import { capitalized } from '../../words/capitalized';
 
@@ -27,6 +28,11 @@ export const isPlayedBy = (today: string) => (g: Game) =>
 /** A game that has NOT happened, today or later: a score-pending game never poses as an upcoming one. */
 export const isUpcomingFrom = (today: string) => (g: Game) =>
   (g.status === 'scheduled' || g.status === 'live' || g.status === 'postponed') && g.dateKey >= today;
+
+/** A game's result from this team's side, or null before it has one. */
+export function outcomeOf(game: Game, teamId: TeamId): Outcome | null {
+  return sideOutcome(game, game.home.teamId === teamId ? 'home' : 'away');
+}
 
 /**
  * A crossover or play-in a team is seated in, by the league table today, that MaxPreps has not listed as a game

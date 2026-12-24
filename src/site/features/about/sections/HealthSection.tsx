@@ -1,5 +1,5 @@
 import SectionHeader from '../../../ui/SectionHeader';
-import type { LeagueHealthEntry } from '../about-view';
+import type { LeagueHealthEntry } from '../views/health';
 import LeagueHealthCard from '../LeagueHealthCard';
 
 /**

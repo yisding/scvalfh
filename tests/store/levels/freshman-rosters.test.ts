@@ -2,8 +2,8 @@
  * The freshman rosters, on boys basketball's committed files: data/basketball/freshman-rosters.json (MaxPreps'
  * freshman roster pages, `pnpm fetch-rosters --level freshman`), the freshman squads `pnpm build-players` publishes
  * from it and from the schools' own lists (data/basketball/team-rosters.json `freshman`), src/store/levels/freshman-rosters.ts
- * and the team page's freshman roster section (src/site/features/levels/jv-roster-view.ts buildTeamFreshmanRosterView,
- * TeamJvRoster). A basketball build's registry names the teams, so this file sets the switch before importing
+ * and the team page's freshman roster section (src/site/features/levels/level-roster-view.ts buildTeamFreshmanRosterView,
+ * TeamLevelRoster). A basketball build's registry names the teams, so this file sets the switch before importing
  * anything that reads it.
  */
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { REPO, runScript } from '../../support/helpers';
 import { textOf } from '../../support/html-text';
 
-type View = typeof import('../../../src/site/features/levels/jv-roster-view');
+type View = typeof import('../../../src/site/features/levels/level-roster-view');
 type Roster = typeof import('../../../src/store/levels/freshman-rosters');
 type Rosters = typeof import('../../../src/store/players/rosters');
 type Teams = typeof import('../../../src/catalog/teams/teams');
@@ -30,26 +30,26 @@ let rosters: Rosters;
 let teams: Teams;
 let url: Url;
 let schema: Schema;
-let TeamJvRoster: typeof import('../../../src/site/features/levels/TeamJvRoster').default;
+let TeamLevelRoster: typeof import('../../../src/site/features/levels/TeamLevelRoster').default;
 
 const read = (name: string): unknown => JSON.parse(readFileSync(path.join(REPO, 'data', 'basketball', name), 'utf8'));
 
 beforeAll(async () => {
   vi.stubEnv('SCVAL_SPORT', 'basketball');
   vi.resetModules();
-  view = await import('../../../src/site/features/levels/jv-roster-view');
+  view = await import('../../../src/site/features/levels/level-roster-view');
   roster = await import('../../../src/store/levels/freshman-rosters');
   rosters = await import('../../../src/store/players/rosters');
   teams = await import('../../../src/catalog/teams/teams');
   url = await import('../../../src/ingest/sources/maxpreps/requests');
   schema = await import('../../../src/domain/players/roster-capture-schema');
-  TeamJvRoster = (await import('../../../src/site/features/levels/TeamJvRoster')).default;
+  TeamLevelRoster = (await import('../../../src/site/features/levels/TeamLevelRoster')).default;
 });
 
 const html = (slug: string) => {
   const v = view.buildTeamFreshmanRosterView(slug as never);
   if (!v) throw new Error(`${slug}: no freshman roster`);
-  return textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view: v })));
+  return textOf(renderToStaticMarkup(createElement(TeamLevelRoster, { view: v })));
 };
 
 describe('data/basketball/freshman-rosters.json', () => {

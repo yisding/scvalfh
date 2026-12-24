@@ -15,7 +15,8 @@ import {
   isCrossLevelGame,
   withCrossLevelNames,
 } from '../../../src/domain/games/cross-level';
-import { buildJvGameView, jvGameTitle } from '../../../src/site/features/levels/jv-game-view';
+import { buildJvGameView } from '../../../src/site/features/levels/jv-game-view';
+import { levelGameTitle } from '../../../src/site/features/levels/level-game-view';
 import { getSnapshot } from '../../../src/store/season/snapshot';
 import { getJvClassification, getJvGameSlug, getJvGames } from '../../../src/store/levels/jv';
 import { ratingGames } from '../../../src/domain/ratings/ratings';
@@ -80,7 +81,7 @@ describe('over the bundled files', () => {
   it('a JV game page’s title says JV only of the JV side, never of the placeholder', () => {
     for (const g of jv) {
       const model = buildJvGameView(getJvGameSlug(g.contestId)!)!;
-      const title = jvGameTitle(model);
+      const title = levelGameTitle(model);
       expect(title).not.toMatch(/Non-JV team JV/);
       const school = model.away.team ? model.away : model.home;
       expect(title).toContain(`${school.label} JV`);

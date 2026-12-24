@@ -2,7 +2,8 @@ import { CLUB_SEASON_BODIES } from '../../../metadata/site';
 import { DisclaimerProse } from '../site-prose';
 import SectionHeader from '../../../ui/SectionHeader';
 import { listWords } from '../../../../core/words';
-import type { AboutDisclaimer, AboutNoDocument } from '../about-view';
+import type { AboutDisclaimer } from '../about-view';
+import type { AboutNoDocument } from '../views/no-document';
 
 /**
  * /about#not-affiliated: foundation's short disclaimer (`DisclaimerProse`, the footer's old line), then

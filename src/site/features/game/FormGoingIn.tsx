@@ -6,7 +6,8 @@ import GhostMonogram from '../../ui/GhostMonogram';
 import SectionHeader from '../../ui/SectionHeader';
 import TeamMonogram from '../../ui/TeamMonogram';
 
-import type { GameModel, GameSideModel } from './game-view';
+import type { GameModel } from './game-view';
+import type { GameSideModel } from './game-sides';
 
 /**
  * LAST 5 GAMES (DESIGN §33) — the last five LEAGUE results each side carried into this contest,

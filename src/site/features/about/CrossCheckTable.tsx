@@ -5,7 +5,7 @@ import TeamMonogram from '../../ui/TeamMonogram';
 
 import { SCORE_UNITS } from '../../words/score-words';
 
-import type { CrossCheckGroup } from './about-view';
+import type { CrossCheckGroup } from './views/cross-check';
 
 /**
  * The published MaxPreps STANDINGS cross-check (DESIGN §9, /about#cross-check), for one scope —

@@ -11,7 +11,7 @@
  * Such a final gets decider 'SO' (src/model/game.ts Decider), so `sideOutcome` (src/domain/games/score.ts), the one
  * derivation of every W, L and T, gives the marked side the win, and the sentence in `provenance.resultConflict` that
  * called the flags a contradiction is dropped. The score and the overtime count stay. No source says HOW the tie was
- * broken, so the copy says only that MaxPreps credits the win (src/site/shared/games/describe-game.ts `tiebreakRuleOf`:
+ * broken, so the copy says only that MaxPreps credits the win (src/site/shared/games/how-decided.ts `tiebreakRuleOf`:
  * 'unverified').
  */
 

@@ -3,8 +3,9 @@ import { EMPTY_RECORD } from '../../../words/score-words';
 import SectionHeader from '../../../ui/SectionHeader';
 import { listWords, numberWord } from '../../../../core/words';
 import { leagueHeading } from '../../../../catalog/leagues/league-names';
-import { leagueRef, type AboutStandings } from '../about-view';
 import LeagueRules from '../LeagueRules';
+import { leagueRef } from '../views/about-leagues';
+import type { AboutStandings } from '../views/standings';
 
 /**
  * /about#standings: how standings are computed, in one paragraph for every league, then each league's

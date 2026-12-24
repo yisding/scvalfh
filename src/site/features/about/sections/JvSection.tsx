@@ -10,7 +10,7 @@ import { JV_STANDINGS_MIN_REPORTED_SHARE } from '../../../../domain/levels/jv-st
 import { LEAGUES } from '../../../../catalog/leagues/leagues';
 import { IS_FIELD_HOCKEY } from '../../../../catalog/sports/current';
 import { ordersByRecord } from '../../../../domain/standings/order';
-import type { AboutJv } from '../about-view';
+import type { AboutJv } from '../views/jv';
 
 const SCHOOL_SITES_WORD = numberWord(JV_SCHOOL_SITES.length).replace(/^./, (c) => c.toUpperCase());
 

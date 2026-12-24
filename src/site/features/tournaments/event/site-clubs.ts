@@ -1,8 +1,9 @@
-import { REGION_WORDS } from '../../clubs/club-view';
 import { getClub } from '../../../../store/clubs/clubs';
 import { CLUB_REGION_SITE_REGION, clubDisplayName } from '../../../../domain/clubs/clubs-schema';
 import { siteClubsOfSquad } from '../../../../store/tournaments/national-club-directory';
-import { clubLink, type TeamTie } from '../archive/past-results-view';
+import { clubLink } from '../archive/past-results-view';
+import type { TeamTie } from '../archive/past-results-view';
+import { REGION_WORDS } from '../../../shared/clubs/region-words';
 
 /**
  * A festival club's page on this site (data/field-hockey/clubs.json, /clubs/<slug>), as the festival pages name

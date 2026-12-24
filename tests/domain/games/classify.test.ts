@@ -2,7 +2,7 @@
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { postseasonTagOf } from '../../../src/site/shared/games/describe-game';
+import { postseasonTagOf } from '../../../src/site/shared/games/game-kind';
 import { requireCcs } from '../../../src/catalog/leagues/config/sections';
 import {
   classifyGame,

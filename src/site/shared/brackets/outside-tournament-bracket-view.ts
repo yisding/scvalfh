@@ -1,6 +1,6 @@
 /**
- * An event's bracket from its game schedule (the 'unbracketed-tournament' kind's `bracket`, lib/league-config/
- * shape.ts: the EAL's Super Regional), joined to the games the site holds and shaped for the shared drawer
+ * An event's bracket from its game schedule (the 'unbracketed-tournament' kind's `bracket`,
+ * src/catalog/leagues/config/shape.ts: the EAL's Super Regional), joined to the games the site holds and shaped for the shared drawer
  * (bracket-division-view.ts BracketDivisionView → BracketView.tsx → Bracket.tsx), as the San Diego
  * Section's brackets are (sds-bracket-view.ts). Pure: the page hands the league's games down.
  *

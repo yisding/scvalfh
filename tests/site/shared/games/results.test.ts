@@ -27,10 +27,12 @@ import { finalizeResults } from '../../../support/list-steps';
 // stub: no module here reads the committed snapshot.
 stubFinal2026Snapshot();
 let describeGame: typeof import('../../../../src/site/shared/games/describe-game').describeGame;
-let resultSentence: typeof import('../../../../src/site/shared/games/describe-game').resultSentence;
-let tiebreakRuleOf: typeof import('../../../../src/site/shared/games/describe-game').tiebreakRuleOf;
+let resultSentence: typeof import('../../../../src/site/shared/games/result-sentence').resultSentence;
+let tiebreakRuleOf: typeof import('../../../../src/site/shared/games/how-decided').tiebreakRuleOf;
 beforeAll(async () => {
-  ({ describeGame, resultSentence, tiebreakRuleOf } = await import('../../../../src/site/shared/games/describe-game'));
+  ({ describeGame } = await import('../../../../src/site/shared/games/describe-game'));
+  ({ resultSentence } = await import('../../../../src/site/shared/games/result-sentence'));
+  ({ tiebreakRuleOf } = await import('../../../../src/site/shared/games/how-decided'));
 });
 
 const CIFSS_URL = 'https://www.cifsshome.org/widget/schedule-score?section_id=3';
@@ -489,8 +491,8 @@ describe('a corrected score that is not a shootout says where it is from (PR #12
     // The game page of the finished 2026 season (src/store/season/ is stubbed above; the view is loaded after it).
     const { buildGameViewOf } = await import('../../../../src/site/features/game/game-view');
     // Olympian 6, Sage Creek 0 (the Section's bracket sheet; MaxPreps has no score) and Helix 2, Bonita Vista 1.
-    expect(buildGameViewOf('dba373ca-9805-4eb4-a479-553059994aee')?.scoreNote, 'src/site/features/game/game-view.ts scoreNoteFor').toContain('The San Diego Section’s Division II bracket sheet');
-    expect(buildGameViewOf('3a37744f-8264-47f8-baa3-6c660b8e3892')?.scoreNote, 'src/site/features/game/game-view.ts scoreNoteFor').toContain('Cifsshome.org, the San Diego Section’s score listing');
+    expect(buildGameViewOf('dba373ca-9805-4eb4-a479-553059994aee')?.scoreNote, 'src/site/features/game/score-note.ts').toContain('The San Diego Section’s Division II bracket sheet');
+    expect(buildGameViewOf('3a37744f-8264-47f8-baa3-6c660b8e3892')?.scoreNote, 'src/site/features/game/score-note.ts').toContain('Cifsshome.org, the San Diego Section’s score listing');
   }, 120_000);
 });
 

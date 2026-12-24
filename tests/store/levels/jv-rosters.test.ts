@@ -2,7 +2,7 @@
  * The JV rosters: data/field-hockey/jv-rosters.json (MaxPreps' JV roster pages, `pnpm fetch-rosters --level jv`),
  * data/field-hockey/jv-rosters-school-sites.json (the schools' own JV lists, transcribed), src/store/levels/jv-rosters.ts
  * (which list a school gets, less its varsity players) and the team page's JV roster section
- * (src/site/features/levels/jv-roster-view.ts, TeamJvRoster).
+ * (src/site/features/levels/level-roster-view.ts, TeamLevelRoster).
  */
 
 import { readFileSync } from 'node:fs';
@@ -12,8 +12,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import TeamJvRoster from '../../../src/site/features/levels/TeamJvRoster';
-import { buildTeamJvRosterView } from '../../../src/site/features/levels/jv-roster-view';
+import TeamLevelRoster from '../../../src/site/features/levels/TeamLevelRoster';
+import { buildTeamJvRosterView } from '../../../src/site/features/levels/level-roster-view';
 import { getJvRoster } from '../../../src/store/levels/jv-rosters';
 import { JvSiteRostersFileSchema } from '../../../src/domain/levels/school-site-rosters-schema';
 import { readJvSiteRosters, readRosterCapture } from '../../../src/ingest/player-registry/roster-captures';
@@ -148,7 +148,7 @@ describe('the team page’s JV roster section', () => {
     for (const t of TEAMS) {
       const view = buildTeamJvRosterView(t.slug);
       if (!view || view.rows.length === 0) continue;
-      const text = textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view })));
+      const text = textOf(renderToStaticMarkup(createElement(TeamLevelRoster, { view })));
       for (const row of view.rows) expect(text, `${t.slug}: ${row.name}`).toContain(row.name);
       // The players left out for the varsity roster are counted in a sentence of their own.
       expect(/more players? on .+ (is|are) on the varsity roster/.test(text), t.slug).toBe(view.onVarsity > 0);
@@ -158,7 +158,7 @@ describe('the team page’s JV roster section', () => {
   it('says so, in place of the grid, when every player listed is on the varsity roster', () => {
     const allVarsity = TEAMS.map((t) => buildTeamJvRosterView(t.slug)).find((v) => v && v.rows.length === 0 && v.onVarsity > 0);
     if (!allVarsity) return;
-    const text = textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view: allVarsity })));
+    const text = textOf(renderToStaticMarkup(createElement(TeamLevelRoster, { view: allVarsity })));
     expect(text).toMatch(/is on the varsity roster above, so none is repeated here\./);
   });
 });

@@ -1,26 +1,43 @@
 /**
- * The parts of /teams/[slug] (app/teams/[slug]/page.tsx) that its view (`buildTeamPageView`,
- * src/site/features/teams/team-view.ts) leaves to the page: the meta description's words (`rosterExtras`,
- * `postseasonDescription`) and the postseason section's kicker (`postseasonKicker`), last season's row,
- * the roster, JV and player-stats views, the first league game a team with none played names, and the grid's
- * layout decisions (`leagueLogSpans`, `fixturesSpan`, `logOutweighs`: the page's docblock draws them).
- * `buildTeamPageParts` reads them in the order the page always did.
+ * What /teams/[slug] shows around the team's season (team-view.ts): the one schedule and the division's table, last season's
+ * row, the rosters, the JV and freshman games, the player stats, and the page's own words (its metadata, the postseason
+ * section's heading).
  */
 
-import { getToday } from '../../../store/season/snapshot';
+import type { Metadata } from 'next';
+
 import { getHistoryFor, getHistoryStandings } from '../../../store/history/history';
 import { historyPlaceShared } from '../../../domain/history/history-rows';
-import { type HistoryRow } from '../../../domain/history/history-schema';
-import { getLeague, isSingleDivision } from '../../../catalog/leagues/leagues';
+import type { HistoryRow } from '../../../domain/history/history-schema';
+import { getLeague, isSingleDivision, leagueOfDivision } from '../../../catalog/leagues/leagues';
 import type { DivisionId, LeagueId } from '../../../model/ids';
 import type { Game } from '../../../model/game';
 import { teamJvStanding } from '../levels/jv-standings-view';
-import { buildTeamFreshmanRosterView, buildTeamJvRosterView, type TeamJvRosterView } from '../levels/jv-roster-view';
-import { buildTeamJvView, type TeamJvView } from '../levels/jv-view';
-import { buildTeamFreshmanView, type TeamFreshmanView } from '../levels/freshman-view';
-import { buildPlayerStatsView, type PlayerStatsView } from './player-stats-view';
-import { buildRosterView, type RosterView } from './roster-view';
+import { buildTeamJvView } from '../levels/jv-view';
+import type { TeamJvView } from '../levels/jv-view';
+import { buildTeamFreshmanView } from '../levels/freshman-view';
+import { buildPlayerStatsView } from './player-stats-view';
+import type { PlayerStatsView } from './player-stats-view';
+import { buildRosterView } from './roster-view';
+import type { RosterView } from './roster-view';
+import { buildTeamPageView } from './team-view';
 import type { TeamPageView } from './team-view';
+import { SPORT, SPORT_AUDIENCE } from '../../../catalog/sports/current';
+import { plural } from '../../../core/words';
+import { byDateThenId } from '../../../domain/games/game-order';
+import { recordString } from '../../../domain/games/record-words';
+import { orderValueShort, ordersByRecord } from '../../../domain/standings/order';
+import { getLastLeagueResultDate } from '../../../store/season/games';
+import { isPlayoffPictureReady } from '../../../store/season/postseason';
+import { getStandings } from '../../../store/season/standings';
+import { getTeams } from '../../../store/season/teams';
+import { OG_BASE } from '../../metadata/site';
+import { gameKind } from '../../shared/games/game-kind';
+import { SCORE_UNIT } from '../../words/score-words';
+import type { TeamLevelView } from '../levels/level-list-view';
+import { buildTeamFreshmanRosterView, buildTeamJvRosterView } from '../levels/level-roster-view';
+import type { LevelRosterView } from '../levels/level-roster-view';
+import { buildOverviewDivision } from '../standings/standings-view';
 
 /**
  * `player stats, roster, ` for the description, naming only what this page shows: stats when the
@@ -28,7 +45,7 @@ import type { TeamPageView } from './team-view';
  * (a coach who published nothing, or a team no update has covered yet), so its description does not
  * promise what the page lacks.
  */
-export function rosterExtras(stats: PlayerStatsView | null, roster: RosterView | null): string {
+function rosterExtras(stats: PlayerStatsView | null, roster: RosterView | null): string {
   const parts: string[] = [];
   if (stats && (stats.scoring || stats.more || stats.goalies.length > 0)) parts.push('player stats');
   if (roster && roster.rows.length > 0) parts.push('roster');
@@ -57,7 +74,7 @@ export function postseasonKicker(view: TeamPageView): string {
 }
 
 /** The meta description's last words: the kicker, except for the Sunset and the LA independents, whose postseason is the Tournament of Champions. */
-export function postseasonDescription(view: TeamPageView): string {
+function postseasonDescription(view: TeamPageView): string {
   return view.league.postseasonKind === 'no-postseason' ? 'the Tournament of Champions' : postseasonKicker(view);
 }
 
@@ -74,9 +91,14 @@ function lastSeasonScope(history: { leagueId: LeagueId; label: string }, league:
   return owner.id === league ? history.label : `${owner.shortName} ${history.label}`;
 }
 
-/** The team page's own reads and layout decisions; see the module comment. */
 export interface TeamPageParts {
-  /** Last season's varsity row, or undefined for a team whose league has no 2025-26 standings. */
+  /** ONE schedule: every game of the team's, oldest first. */
+  schedule: Game[];
+  /** The division's table, as /standings and the Scores rail draw it. */
+  table: ReturnType<typeof buildOverviewDivision>;
+  /** Where the Next card's bracket link goes when the next game is a postseason one; else null. */
+  bracketHref: string | null;
+  /** Last season's varsity row, or undefined for a team whose league has no standings of that season. */
   history: { division: DivisionId; row: HistoryRow } | undefined;
   /** The size of that division as it was then. */
   historySize: number;
@@ -87,103 +109,98 @@ export interface TeamPageParts {
   /** The team's si.com games page. */
   sblive: string | undefined;
   roster: RosterView | null;
-  jv: TeamJvView | null;
-  jvStanding: { line: string | null; href: string } | null;
-  /** The school's JV roster, or null when no source lists its JV players (the section is left out). */
-  jvRoster: TeamJvRosterView | null;
-  /** The school's freshman games, or null in a build without the level or with none listed (the section is left out). */
-  freshman: TeamFreshmanView | null;
-  /**
-   * The school's freshman roster, or null in a build without the level or when no source lists its freshman players
-   * (the section is left out).
-   */
-  freshmanRoster: TeamJvRosterView | null;
-  playerStats: PlayerStatsView | null;
   /** The roster's players, 0 for an errored roster. */
   rosterCount: number;
-  /** A team whose every league game is still to come: its first, which its empty state names. */
-  firstLeagueGame: Game | null;
-  hasPlayedLeagueGames: boolean;
-  /** The League log spans two rows at 1024px+ (the official-only fixtures card exists and there are results). */
-  leagueLogSpans: boolean;
-  /** The official-only fixtures take both columns (more than six, beside a short log). */
-  fixturesSpan: boolean;
-  /** The League log outweighs Non-league by four rows or more, so Elsewhere moves up beside it. */
-  logOutweighs: boolean;
-  /** The empty states' 'Check MaxPreps' action, when the team has a MaxPreps schedule. */
-  maxprepsAction: { href: string; label: string; external: boolean } | undefined;
+  /** The school's JV games, listed apart from every varsity count. */
+  jv: TeamJvView | null;
+  /** Its JV place, when its division's JV table is shown (src/domain/levels/jv-standings.ts), and that table's anchor. */
+  jvStanding: { line: string | null; href: string } | null;
+  /** The school's JV roster, or null when no source lists its JV players (the section is left out). */
+  jvRoster: LevelRosterView | null;
+  /** The school's freshman games, or null in a build without the level or with none listed (the section is left out). */
+  freshman: TeamLevelView | null;
+  /** Its freshman roster, less the varsity and JV players above it; null where no source lists its freshman players. */
+  freshmanRoster: LevelRosterView | null;
+  playerStats: PlayerStatsView | null;
 }
 
+/**
+ * The parts are read in the page's own order: a file's first use loads it, and what a page loads is what its render
+ * needs.
+ */
 export function buildTeamPageParts(view: TeamPageView): TeamPageParts {
-  const { team, leagueLog, nonLeagueLog, marginEntries, officialFixtures } = view;
-  // Last season's varsity row from the league's own 2025-26 standings (SCVAL's PDF, BVAL's sheet;
-  // PCAL, MCAL and the EAL are unavailable, so their slugs have no rows), and the size of that
-  // division as it was then (the alignment can change between seasons: Leland played in Santa
-  // Teresa in 2025-26 and is in Mt. Hamilton now).
+  const { team, leagueLog, nonLeagueLog } = view;
+  // Last season's row from the league's own standings, and the size of that division as it was then: the alignment can
+  // change between seasons.
   const history = getHistoryFor(team.slug).find((entry) => entry.level === 'varsity');
   const historyRows = history ? getHistoryStandings(history.division) : [];
-  const historySize = historyRows.length;
   // A place the league's table gives two teams (the WBAL's): the line says "tied for".
   const historyTied = history ? historyPlaceShared(historyRows, history.row) : false;
-  const historyScope = history ? lastSeasonScope(history, team.league) : '';
-  const sblive = team.external.sbliveGamesUrl;
-  // Both exist for every registry team; an empty or pending team gets a stated empty state.
+  // Roster and player stats exist for every registry team; an empty or pending team gets a stated empty state.
   const roster = buildRosterView(team.slug);
-  // The school's JV games (MaxPreps, supplemented by si.com): listed apart from every varsity count.
   const jv = buildTeamJvView(team.slug);
-  // Its JV place, when its division's JV table is shown (src/domain/levels/jv-standings.ts), and that table's anchor.
   const jvStanding = teamJvStanding(team.slug);
   const jvRoster = buildTeamJvRosterView(team.slug);
-  // Its freshman games (MaxPreps' freshman feeds, src/store/levels/), listed apart from varsity and JV.
   const freshman = buildTeamFreshmanView(team.slug);
-  // Its freshman roster (MaxPreps' freshman page or the school's own list), less the varsity and JV players above it.
   const freshmanRoster = buildTeamFreshmanRosterView(team.slug);
   const playerStats = buildPlayerStatsView(team.slug, [...leagueLog, ...nonLeagueLog]);
-  const rosterCount = roster && roster.status !== 'error' ? roster.rows.length : 0;
-  // A team whose every league game is still to come (Metro South Bay before Oct 7, Newport Harbor before
-  // Oct 13) has no league result for MaxPreps to have either, so its empty state names the first game
-  // instead of "MaxPreps may have results we have not picked up yet" (review 2026-10-06). That hedge stays
-  // for a league game dated on or before the snapshot's Pacific day that has no score.
-  const today = getToday();
-  const earliestLeague = leagueLog.reduce<(typeof leagueLog)[number] | null>(
-    (first, g) => (first === null || g.dateLocal < first.dateLocal ? g : first),
-    null,
-  );
-  const firstLeagueGame = earliestLeague !== null && earliestLeague.dateKey > today ? earliestLeague : null;
-  const hasPlayedLeagueGames = marginEntries.some(
-    (entry) => entry.margin !== null && !entry.excludedFromMargin,
-  );
-
-  const leagueLogSpans = hasPlayedLeagueGames && officialFixtures.length > 0;
-  const fixturesSpan = !leagueLogSpans && officialFixtures.length > 6;
-  const logOutweighs =
-    hasPlayedLeagueGames &&
-    officialFixtures.length === 0 &&
-    leagueLog.length - nonLeagueLog.length >= 4;
-
-  const maxprepsAction = team.external.maxprepsScheduleUrl
-    ? { href: team.external.maxprepsScheduleUrl, label: 'Check MaxPreps', external: true }
-    : undefined;
+  const next = view.nextCard.kind === 'game' ? view.nextCard.game : null;
 
   return {
+    schedule: [...leagueLog, ...nonLeagueLog].sort(byDateThenId),
+    table: buildOverviewDivision({
+      division: team.division,
+      standings: getStandings(team.division),
+      teams: getTeams(),
+      throughDate: getLastLeagueResultDate({ division: team.division }),
+      pictureReady: isPlayoffPictureReady(team.league),
+    }),
+    bracketHref: next && gameKind(next) === 'postseason' ? (view.postseasonLine?.href ?? null) : null,
     history,
-    historySize,
-    historyScope,
+    historySize: historyRows.length,
+    historyScope: history ? lastSeasonScope(history, team.league) : '',
     historyTied,
-    sblive,
+    sblive: team.external.sbliveGamesUrl,
     roster,
+    rosterCount: roster && roster.status !== 'error' ? roster.rows.length : 0,
     jv,
     jvStanding,
     jvRoster,
-    freshmanRoster,
     freshman,
+    freshmanRoster,
     playerStats,
-    rosterCount,
-    firstLeagueGame,
-    hasPlayedLeagueGames,
-    leagueLogSpans,
-    fixturesSpan,
-    logOutweighs,
-    maxprepsAction,
+  };
+}
+
+/** '4-1-0 in De Anza (13 pts)', by what the league's table is ordered on, or that no result is reported. */
+function recordInTable(view: TeamPageView): string {
+  const { team, standing, hasResults, scopeLabel } = view;
+  if (!hasResults || !standing) return `${scopeLabel} — no results reported`;
+  const { rules } = leagueOfDivision(team.division);
+  const ordered = ordersByRecord(rules) ? orderValueShort(rules, standing.computed) : plural(standing.computed.pts, 'pt', 'pts');
+  return `${recordString(standing.computed)} in ${scopeLabel} (${ordered})`;
+}
+
+export function teamMetadata(slug: string): Metadata {
+  const view = buildTeamPageView(slug);
+  if (!view) return { title: 'Team not found' };
+  const { team } = view;
+  const record = recordInTable(view);
+  const extras = rosterExtras(
+    buildPlayerStatsView(team.slug, [...view.leagueLog, ...view.nonLeagueLog]),
+    buildRosterView(team.slug),
+  );
+  return {
+    // With the mascot, as the school's teams are known and searched ("Fremont Firebirds"): the bare
+    // name is ambiguous for a school named for its city (Fremont, Christopher, Prospect).
+    title: `${team.name} ${team.mascot} ${SPORT.noun}`,
+    description: `${team.name} ${team.mascot} ${SPORT_AUDIENCE} (${view.league.shortName}), unofficial: ${record}. Schedule, results, ${extras}${SCORE_UNIT} margins and ${postseasonDescription(view)}.`,
+    alternates: { canonical: `/teams/${team.slug}` },
+    openGraph: {
+      ...OG_BASE,
+      title: `${team.name} — ${record}`,
+      description: `Scores, schedule and standings for ${team.name} ${SPORT_AUDIENCE}.`,
+      url: `/teams/${team.slug}`,
+    },
   };
 }

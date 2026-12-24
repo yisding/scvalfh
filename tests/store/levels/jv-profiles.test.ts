@@ -1,7 +1,7 @@
 /**
  * The JV players' recruiting pages: filed by person in data/player-accounts.json, shown on the team page's JV list
  * on the JV squad's rows, each of which names its person (src/store/players/rosters.ts; src/store/levels/jv-profiles.ts gathers them), the
- * profile links on the team page's JV roster (src/site/features/levels/jv-roster-view.ts, TeamJvRoster) and the JV rows on
+ * profile links on the team page's JV roster (src/site/features/levels/level-roster-view.ts, TeamLevelRoster) and the JV rows on
  * /recruiting.
  */
 
@@ -9,8 +9,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import TeamJvRoster from '../../../src/site/features/levels/TeamJvRoster';
-import { buildTeamJvRosterView } from '../../../src/site/features/levels/jv-roster-view';
+import TeamLevelRoster from '../../../src/site/features/levels/TeamLevelRoster';
+import { buildTeamJvRosterView } from '../../../src/site/features/levels/level-roster-view';
 import { profileLinks } from '../../../src/site/shared/players/profile-links';
 import { buildRecruitingView } from '../../../src/site/features/recruiting/recruiting-view';
 import { getJvProfilesFile } from '../../../src/store/levels/jv-profiles';
@@ -49,7 +49,7 @@ describe('the JV lists\u2019 recruiting pages', () => {
   it('say in the footnote when a later, partial search added to them, and nothing when none did', () => {
     const view = buildTeamJvRosterView(entries[0].slug)!;
     const footnote = (profilesAddedOn: string | null) =>
-      textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view: { ...view, profilesAddedOn } })));
+      textOf(renderToStaticMarkup(createElement(TeamLevelRoster, { view: { ...view, profilesAddedOn } })));
     expect(footnote('Dec 15, 2026')).toContain(
       `by hand on ${view.profilesCheckedOn} (a later, partial search on Dec 15, 2026 added to them), and recall is partial`,
     );
@@ -111,7 +111,7 @@ describe('the profile links on the team page’s JV roster', () => {
         expect(row.profiles.map((p) => p.url).sort(), `${slug}: ${e.name}`).toEqual(profileLinks(e.profiles).map((p) => p.url).sort());
       }
       expect(view.profilePlatforms.length, slug).toBeGreaterThan(0);
-      const text = textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view })));
+      const text = textOf(renderToStaticMarkup(createElement(TeamLevelRoster, { view })));
       expect(text).toMatch(/Profile links/);
       const first = entries.find((x) => x.slug === slug)!;
       expect(text).toContain(`${shownNameOf(first.name, slug)}’s `);
@@ -124,7 +124,7 @@ describe('the profile links on the team page’s JV roster', () => {
     const view = getRosterEnrichment().teams.filter((t) => !linked.has(t.slug)).map((t) => buildTeamJvRosterView(t.slug)).find((v) => v !== null && v.rows.length > 0);
     if (!view) return;
     expect(view.rows.every((r) => r.profiles.length === 0)).toBe(true);
-    expect(textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view })))).not.toMatch(/Profile links/);
+    expect(textOf(renderToStaticMarkup(createElement(TeamLevelRoster, { view })))).not.toMatch(/Profile links/);
   });
 });
 

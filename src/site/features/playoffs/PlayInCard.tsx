@@ -9,7 +9,7 @@ import type { Game } from '../../../model/game';
 import type { Standing } from '../../../model/standings';
 import type { Team } from '../../../model/team';
 import { GameRow } from '../../shared/games/GameRow';
-import { shootoutNote } from '../../shared/games/summary';
+import { shootoutNote } from '../../shared/games/row-parts';
 import { describeGame } from '../../shared/games/describe-game';
 import TeamMonogram from '../../ui/TeamMonogram';
 

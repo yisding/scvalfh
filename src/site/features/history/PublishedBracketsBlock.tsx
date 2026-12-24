@@ -1,7 +1,7 @@
 import SectionHeader from '../../ui/SectionHeader';
 import RoundRobin from '../../shared/brackets/RoundRobin';
 import type { RoundRobinView } from '../../shared/brackets/round-robin-view';
-import TournamentBrackets from '../../shared/brackets/PublishedBrackets';
+import PublishedBrackets from '../../shared/brackets/PublishedBrackets';
 import { tournamentBracketsView } from '../../shared/brackets/published-brackets-view';
 import { getTeamById, getTeamBySlug } from '../../../catalog/teams/teams';
 import type { TournamentBracket } from '../../../model/postseason';
@@ -75,7 +75,7 @@ export default function PublishedBracketsBlock({
       {roundRobins.map((view) => (
         <RoundRobin key={view.id} view={view} />
       ))}
-      <TournamentBrackets id={`${event}-brackets`} navLabel={`${event === 'ccs' ? 'CCS' : 'CIF State'} brackets`} view={view} readOn={readOn} />
+      <PublishedBrackets id={`${event}-brackets`} navLabel={`${event === 'ccs' ? 'CCS' : 'CIF State'} brackets`} view={view} readOn={readOn} />
     </section>
   );
 }

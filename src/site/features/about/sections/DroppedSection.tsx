@@ -2,7 +2,13 @@ import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
 import { shortDate } from '../../../../core/dates';
 import type { DroppedContest } from '../../../../model/run-report';
-import { DROP_REASON_WORDS } from '../about-view';
+
+const DROP_REASON_WORDS: Readonly<Record<DroppedContest['reason'], string>> = {
+  'ghost-team': 'MaxPreps ghost team',
+  'excluded-by-config': 'not a real game',
+  'tba-opponent': 'opponent not named yet',
+  'phantom-duplicate': 'duplicate row',
+};
 
 /**
  * /about#dropped: every contest the most recent update left out on purpose, with its reason.

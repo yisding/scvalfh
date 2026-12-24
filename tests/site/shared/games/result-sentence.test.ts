@@ -1,11 +1,11 @@
 /**
- * The site's own result sentence (src/site/shared/games/describe-game.ts `resultSentence`): winner first,
+ * The site's own result sentence (src/site/shared/games/result-sentence.ts): winner first,
  * from the score, the venue and the site's own classification. MaxPreps' recap is not stored.
  */
 
 import { describe, expect, it } from 'vitest';
 
-import { resultSentence } from '../../../../src/site/shared/games/describe-game';
+import { resultSentence } from '../../../../src/site/shared/games/result-sentence';
 import { game } from '../../../support/game-builder';
 
 const LEAGUE_DAY = '2026-09-16';

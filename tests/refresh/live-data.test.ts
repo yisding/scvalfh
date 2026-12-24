@@ -38,7 +38,10 @@ async function load(sport: SportId) {
     clubs: await import('../../src/store/clubs/clubs'),
     commits: await import('../../src/store/players/commits'),
     schools: await import('../../src/catalog/schools/schools'),
-    clubView: await import('../../src/site/features/clubs/club-view'),
+    clubView: {
+      ...(await import('../../src/site/features/clubs/club-view')),
+      ...(await import('../../src/site/features/clubs/clubs-index-view')),
+    },
     commitView: await import('../../src/site/features/commits/commit-view'),
     commitLine: await import('../../src/site/shared/players/commit-line'),
     clubLines: await import('../../src/site/shared/players/club-lines'),

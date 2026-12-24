@@ -5,7 +5,7 @@ import type { LeagueHealth, LeagueRunState } from '../../../model/run-report';
 import type { OfficialSourceId } from '../../../model/ids';
 import ExternalLink from '../../ui/ExternalLink';
 
-import type { HealthDivision } from './about-view';
+import type { HealthDivision } from './views/health';
 
 /**
  * One league's data health on /about#health (SPEC §10.8): how the last run went for THIS league,

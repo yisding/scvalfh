@@ -1,7 +1,7 @@
 import { DATA_CORRECTIONS_URL } from '../../../metadata/site';
 import ExternalLink from '../../../ui/ExternalLink';
 import SectionHeader from '../../../ui/SectionHeader';
-import type { AboutNoDocument } from '../about-view';
+import type { AboutNoDocument } from '../views/no-document';
 
 /**
  * /about#contact (and `#corrections`): where to send a correction, and what to check first.

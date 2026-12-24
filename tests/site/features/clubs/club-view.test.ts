@@ -25,18 +25,14 @@ import AboutPage from '../../../../app/about/page';
 import ClubPage, { generateMetadata, generateStaticParams } from '../../../../app/clubs/[slug]/page';
 import ClubsPage, { metadata as clubsMetadata } from '../../../../app/clubs/page';
 import TeamPage from '../../../../app/teams/[slug]/page';
-import TeamJvRoster from '../../../../src/site/features/levels/TeamJvRoster';
-import { buildTeamJvRosterView } from '../../../../src/site/features/levels/jv-roster-view';
-import {
-  REGION_WORDS,
-  buildClubPageView,
-  buildClubsIndexView,
-  countLine,
-  sourceLabel,
-  sourceName,
-  statusWords,
-  type ClubPageView,
-} from '../../../../src/site/features/clubs/club-view';
+import TeamLevelRoster from '../../../../src/site/features/levels/TeamLevelRoster';
+import { buildTeamJvRosterView } from '../../../../src/site/features/levels/level-roster-view';
+import { buildClubPageView } from '../../../../src/site/features/clubs/club-view';
+import { type ClubPageView } from '../../../../src/site/shared/clubs/club-page';
+import { REGION_WORDS } from '../../../../src/site/shared/clubs/region-words';
+import { buildClubsIndexView, countLine } from '../../../../src/site/features/clubs/clubs-index-view';
+import { sourceLabel, sourceName } from '../../../../src/site/shared/clubs/source-words';
+import { statusWords } from '../../../../src/site/shared/clubs/tie-words';
 import {
   getAffiliatedPlayer,
   getClub,
@@ -270,7 +266,7 @@ describe('the JV roster’s club line', () => {
   it('links a JV player’s clubs as the varsity roster does, found by name', () => {
     for (const teamSlug of new Set(file.jvAffiliations.map((a) => a.teamSlug))) {
       const view = buildTeamJvRosterView(teamSlug)!;
-      const html = renderToStaticMarkup(createElement(TeamJvRoster, { view }));
+      const html = renderToStaticMarkup(createElement(TeamLevelRoster, { view }));
       for (const a of file.jvAffiliations.filter((x) => x.teamSlug === teamSlug)) {
         const name = getAffiliatedPlayer(a).fullName;
         const row = view.rows.find((r) => r.name === name);

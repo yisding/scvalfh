@@ -5,7 +5,8 @@ import { plural } from '../../../core/words';
 import { recordString } from '../../../domain/games/record-words';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import TeamMonogram from '../../ui/TeamMonogram';
-import type { TeamPageView, UnbeatenOpponent } from './team-view';
+import type { TeamPageView } from './team-view';
+import type { UnbeatenOpponent } from './unbeaten';
 
 /**
  * "Who we haven't beaten" (DESIGN §3.7, grafted from `data-dense`).

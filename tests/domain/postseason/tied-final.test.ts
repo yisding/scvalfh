@@ -1,13 +1,15 @@
 /**
  * A level final in a game that must have a winner (src/domain/postseason/tied-final.ts), and how every view words it
- * (src/site/shared/games/describe-game.ts tiebreakRuleOf). The scene is the CCS Division 1 semifinal of Nov 11, 2026:
+ * (src/site/shared/games/how-decided.ts tiebreakRuleOf). The scene is the CCS Division 1 semifinal of Nov 11, 2026:
  * Saint Francis 1, Archbishop Mitty 1, MaxPreps marking Saint Francis W (contest 7d6e0426). Before this rule the
  * game was a tie in both teams' records while the bracket advanced Saint Francis.
  */
 
 import { describe, expect, it } from 'vitest';
 
-import { describeGame, overtimeDoubtOf, resultSentence, tiebreakRuleOf } from '../../../src/site/shared/games/describe-game';
+import { describeGame } from '../../../src/site/shared/games/describe-game';
+import { overtimeDoubtOf, tiebreakRuleOf } from '../../../src/site/shared/games/how-decided';
+import { resultSentence } from '../../../src/site/shared/games/result-sentence';
 import { sideOutcome } from '../../../src/domain/games/score';
 import { winningSide } from '../../../src/domain/postseason/game-winner';
 import { flagConflictSentence, isUnsettledLevelFinal, settleLevelFinal } from '../../../src/domain/postseason/tied-final';

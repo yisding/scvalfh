@@ -4,7 +4,7 @@ import { listWords } from '../../../core/words';
 import { RecruitingLines } from '../../shared/players/RecruitingLines';
 import ExternalLink from '../../ui/ExternalLink';
 import { JerseyNumber } from '../../ui/JerseyNumber';
-import type { TeamJvRosterView } from './jv-roster-view';
+import type { LevelRosterView } from './level-roster-view';
 
 /**
  * A team page's JV roster: the varsity roster's list (src/site/features/teams/TeamRoster.tsx: the same
@@ -15,13 +15,13 @@ import type { TeamJvRosterView } from './jv-roster-view';
  * no public page carries has none). A player on the varsity roster above is not repeated
  * (src/store/levels/jv-rosters.ts): the footnote counts them, and a list that is all varsity players says so in
  * place of the grid. Only a school some source lists JV players for gets this section
- * (src/site/features/levels/jv-roster-view.ts returns null otherwise).
+ * (src/site/features/levels/level-roster-view.ts returns null otherwise).
  *
  * The freshman roster section is this one at the freshman level (`view.level`): the same list and footnote in its
  * own words, a player on the varsity or JV roster above not repeated, and a heading over each of the school's
  * freshman teams where it fields two and names them.
  */
-export function TeamJvRoster({ view }: { view: TeamJvRosterView }) {
+export function TeamLevelRoster({ view }: { view: LevelRosterView }) {
   const { rows, showNumbers } = view;
   const hasCaptain = rows.some((r) => r.captain);
   const level = view.level === 'freshman' ? 'freshman' : 'JV';
@@ -168,4 +168,4 @@ export function TeamJvRoster({ view }: { view: TeamJvRosterView }) {
   );
 }
 
-export default TeamJvRoster;
+export default TeamLevelRoster;

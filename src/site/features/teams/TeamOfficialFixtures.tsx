@@ -6,7 +6,7 @@ import type { DivisionId, TeamSlug } from '../../../model/ids';
 import type { OfficialFixture } from '../../../model/game';
 import ExternalLink from '../../ui/ExternalLink';
 import { GAME_LOG_ROW_GRID } from '../../shared/games/GameLogRow';
-import { NON_MEMBER_NOTE } from '../../shared/games/summary';
+import { NON_MEMBER_NOTE } from '../../shared/games/row-parts';
 import GhostMonogram from '../../ui/GhostMonogram';
 import TeamMonogram from '../../ui/TeamMonogram';
 import { fixtureOpponent } from './team-schedule';
@@ -26,9 +26,8 @@ import { fixtureOpponent } from './team-schedule';
  * Drawn on the schedule's own row grid (`.sx-logrow`: date, an empty chip cell, the status where a
  * score would be, the opponent), so the two lists read as one schedule, under a group strip.
  *
- * The status is date-aware. Every row used to say "Not reported", including fixtures still weeks
- * away, which read as if a game had been played and lost track of. A fixture before `today`
- * (getToday(), never the clock) says "No result"; one on or after it says "Upcoming".
+ * The status is date-aware: a fixture before `today` (getToday(), never the clock) says "No result"; one on
+ * or after it says "Upcoming", so a game still weeks away never reads as played and lost track of.
  */
 export interface TeamOfficialFixturesProps {
   fixtures: OfficialFixture[];

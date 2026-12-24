@@ -23,7 +23,7 @@ import { importSeason, type Season } from '../../../support/season';
 
 type Data = Season;
 type TeamView = typeof import('../../../../src/site/features/teams/team-view');
-type Describe = typeof import('../../../../src/site/shared/games/describe-game');
+type Describe = typeof import('../../../../src/site/shared/games/describe-game') & typeof import('../../../../src/site/shared/games/game-kind');
 type GameView = typeof import('../../../../src/site/features/game/game-view');
 
 const priorEnv = process.env.SCVAL_SNAPSHOT;
@@ -66,7 +66,10 @@ beforeAll(async () => {
   vi.resetModules();
   data = await importSeason();
   teamView = await import('../../../../src/site/features/teams/team-view');
-  describeGame = await import('../../../../src/site/shared/games/describe-game');
+  describeGame = {
+    ...(await import('../../../../src/site/shared/games/describe-game')),
+    ...(await import('../../../../src/site/shared/games/game-kind')),
+  };
   gameView = await import('../../../../src/site/features/game/game-view');
 }, 600_000);
 
@@ -80,7 +83,7 @@ const byId = (id: string) => data.getGames().find((g) => g.contestId === id)!;
 
 describe('the round label of a CCS league crossover-day game', () => {
   it('the 4th-place play-in reads "SCVAL play-in"; a crossover "SCVAL crossover"', () => {
-    expect(describeGame.postseasonTagOf(byId(PLAY_IN_ID)), 'describe-game postseasonTagOf').toBe('SCVAL play-in');
+    expect(describeGame.postseasonTagOf(byId(PLAY_IN_ID)), 'game-kind postseasonTagOf').toBe('SCVAL play-in');
     expect(describeGame.describeGame(byId(PLAY_IN_ID)).postseasonTag, 'GameRow chip').toBe('SCVAL play-in');
     expect(describeGame.postseasonTagOf(byId(CROSSOVER_ID))).toBe('SCVAL crossover');
     expect(gameView.buildGameViewOf(PLAY_IN_ID)?.contextLabel, 'src/site/features/game/game-view.ts').toBe('SCVAL play-in');
@@ -91,7 +94,7 @@ describe('the round label of a CCS league crossover-day game', () => {
 describe('Next for a team seated in a play-in MaxPreps has not listed', () => {
   it('the team page shows the BVAL play-in, not "no more games"', () => {
     const v = teamView.buildTeamPageView(BVAL_VISITOR)!;
-    expect(v.nextCard.kind, 'src/site/features/teams/team-view.ts buildNextCard').toBe('pairing');
+    expect(v.nextCard.kind, 'src/site/features/teams/next-card.ts buildNextCard').toBe('pairing');
     if (v.nextCard.kind !== 'pairing') return;
     expect(v.nextCard.pairing).toMatchObject({
       kindLabel: 'BVAL play-in',

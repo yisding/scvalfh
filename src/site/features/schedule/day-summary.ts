@@ -23,7 +23,8 @@ import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { Game } from '../../../model/game';
 import type { LeagueId, RegionId } from '../../../model/ids';
 import { getBracketLink } from '../../shared/brackets/bracket-link';
-import { describeGame, postseasonTagOf } from '../../shared/games/describe-game';
+import { describeGame } from '../../shared/games/describe-game';
+import { postseasonTagOf } from '../../shared/games/game-kind';
 import { gameWord } from '../../words/form-words';
 import { shortNameOf } from '../../words/team-short-name';
 

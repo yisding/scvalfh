@@ -7,7 +7,7 @@ import { ccsRoundDays, requireCcs } from '../../../../catalog/leagues/config/sec
 import { getLeague, isIndependentLeague } from '../../../../catalog/leagues/leagues';
 import { SOURCE_LINKS } from '../../../../catalog/sports/current-season';
 import { IS_FIELD_HOCKEY } from '../../../../catalog/sports/current';
-import type { AboutPostseason } from '../about-view';
+import type { AboutPostseason } from '../views/postseason';
 
 /**
  * /about#playoffs: the CCS field, each section's postseason in a paragraph (a league tournament, the

@@ -40,7 +40,7 @@ function shootoutSectionOf(g: Sides): SectionConfig | null {
 /**
  * Who the note names: the section's one covered league when it has just one ('a varsity EAL game',
  * as the note always read), else the section ('a varsity San Diego Section game': its rule covers its three
- * conferences alike). src/site/shared/games/describe-game.ts shootoutGroupName is the same rule for the game page.
+ * conferences alike). src/site/shared/games/how-decided.ts shootoutGroupName is the same rule for the game page.
  */
 function shootoutGroupName(section: SectionConfig): string {
   const leagues = LEAGUES.filter((l) => l.sectionId === section.id);

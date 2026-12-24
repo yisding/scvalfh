@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
-import { SCHOOL_LINK, SchoolFace, SourcesLine } from '../clubs/ClubPlayers';
+import { SCHOOL_LINK, SchoolFace } from '../../shared/players/SchoolFace';
+import { SourcesLine } from '../../shared/players/SourcesLine';
 import { spaced } from '../../ui/spaced';
 import type { CommitRow } from './commit-view';
 

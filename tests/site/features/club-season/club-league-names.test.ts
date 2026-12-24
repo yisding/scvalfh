@@ -126,7 +126,7 @@ describe('a club team’s name on a phone', () => {
   });
 
   it('wraps the sentence-long link to the club calendar on /clubs', () => {
-    const page = readFileSync(path.join(REPO, 'app/clubs/page.tsx'), 'utf8');
+    const page = readFileSync(path.join(REPO, 'src/site/features/clubs/pages/ClubsPage.tsx'), 'utf8');
     expect(page).toMatch(/className="sx-action whitespace-normal">\s*Club calendar: when and where/);
   });
 });

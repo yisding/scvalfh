@@ -269,7 +269,7 @@ export function getAffiliatedPlayer(a: Pick<ClubAffiliation, 'teamSlug' | 'playe
  * SCVAL and BVAL schools (data/volleyball/clubs.json's notes). /clubs names those that hold none; a region that
  * holds a club but is not here (field hockey's sacramento and north-state; volleyball's east-bay and
  * central-coast) is said not to have been searched for every club. A build whose clubs file is still a placeholder
- * (isResearched) names none of them: nothing was searched yet (src/site/features/clubs/club-view.ts).
+ * (isResearched) names none of them: nothing was searched yet (src/site/features/clubs/clubs-index-view.ts).
  */
 export const SEARCHED_REGIONS: readonly ClubRegion[] = bySport<readonly ClubRegion[]>({
   'field-hockey': [

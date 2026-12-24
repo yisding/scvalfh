@@ -74,7 +74,7 @@ export function playerClubGroups(teamSlug: TeamSlug, playerId: string): RosterCl
 }
 
 /**
- * A JV roster row's club line (src/site/features/levels/jv-roster-view.ts), in playerClubGroups' groups and words, by the
+ * A JV roster row's club line (src/site/features/levels/level-roster-view.ts), in playerClubGroups' groups and words, by the
  * row's person. [] for a JV player no source ties to a club.
  */
 export function jvPlayerClubGroups(teamSlug: TeamSlug, playerId: string): RosterClubGroup[] {

@@ -1,6 +1,6 @@
 /**
  * The /leaders view model (DESIGN §16, §23, §28): what src/site/features/leaders/leaders-view.ts builds and
- * app/leaders/page.tsx and LeaderBoardTable render. Types only, so every board module can share
+ * src/site/features/leaders/pages/LeadersPage.tsx and LeaderBoardTable render. Types only, so every board module can share
  * them without importing the page's assembly.
  */
 

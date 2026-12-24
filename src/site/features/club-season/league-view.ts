@@ -75,7 +75,8 @@ import { type NcvaEventEntry } from '../../../domain/club-season/ncva-event-file
 import { HAS_CLUB_LEAGUE } from '../../../catalog/sports/features';
 import { aliasesOf, followEntry } from './follow/follow-script';
 import { numbered, schoolName } from '../../words/source-hosts';
-import { sourceLabel, statusWords } from '../clubs/club-view';
+import { sourceLabel } from '../../shared/clubs/source-words';
+import { statusWords } from '../../shared/clubs/tie-words';
 import { playerAnchors, rowPositionWords } from '../../shared/players/player-anchors';
 import { profileLinks, type RosterProfileLink } from '../../shared/players/profile-links';
 import { playerCommitLine, type RosterCommitLine } from '../../shared/players/commit-line';
