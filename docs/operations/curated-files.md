@@ -104,6 +104,12 @@ difference, or a BVAL document that does not read, is published as one warning, 
 an issue, and the bundled fixtures are still used until someone re-transcribes them (the runbook is in
 `docs/DATA-SOURCES.md`).
 
+## Box scores entered under the wrong game
+
+`src/domain/corrections/box-scores.ts` lists, by sport, the box scores a coach entered under another game's page on MaxPreps,
+each with what shows it. Its header says how to add one and when an entry ends; [Player stats](../people/player-stats.md)
+says what it does.
+
 ## Postseason bracket files
 
 Two small JSON files are the switches for the brackets the sections publish and no feed carries in a form the

@@ -16,7 +16,7 @@ independents' group, which no MaxPreps table gathers (two of its five sit in Max
 alone in their own leagues), so only its five schedules are read.
 
 **Player stats — 102 rollup requests, plus one per-game table per team with stats and a box score per
-final changed since the last run, in a separate process:** the workflow then
+final changed since the last run (and up to 300 that an older reader read), in a separate process:** the workflow then
 runs `scripts/refresh/fetch-player-stats.ts` (one stats rollup per registry team, all nine leagues and the five independents, §1.1k) as a non-fatal step
 (`continue-on-error`), so a stats outage never costs the day's scores, and commits
 `data/field-hockey/player-stats.json` with the snapshot when its content changed. It is not part of the 131 below

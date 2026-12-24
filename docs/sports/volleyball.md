@@ -53,7 +53,7 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
 - **Player stats**: `Sport.stats.model: 'volleyball'`. A player's one line (13 keys: sets played, kills, attack
   errors and attempts, aces, serve errors and attempts, solo blocks, block assists, digs, assists, serve
   receptions and reception errors) is read from the six groups of MaxPreps' rollup; the per-set rates and the
-  hitting percentage are worked out from the counts. The team page shows four small tables, the game page a
+  hitting percentage are worked out from the counts, the percentage over the matches with attempts entered. The team page shows four small tables, the game page a
   box score per side, and /leaders has kills, aces, digs and assists per set, kills and solo blocks, beside
   the school boards (record, league record, average margin in sets, Elo). 23 of the 41 teams had entered
   stats on 2026-11-14. A roster's positions read Outside hitter, Middle blocker, Setter, Libero and so on.

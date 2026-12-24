@@ -12,27 +12,41 @@
  */
 
 import { validateData } from '../../core/schema-primitives';
-import { withoutDuplicateGames } from '../../domain/players/duplicate-games';
+import { withBoxScoreFixes } from '../../domain/players/box-score-fixes';
+import { withMissedGame, withoutDuplicateGames, withoutUncountedContests } from '../../domain/players/duplicate-games';
 import type { NoteCredit, NoteSources, NotedTeamPlayerStats } from '../../domain/players/note-stats';
 import { noteStatsFor, withNoteStats } from '../../domain/players/note-stats';
 import type { BoxScore, PlayerStatsFile, TeamPlayerStats } from '../../domain/players/player-stats-schema';
 import { PlayerStatsFileSchema } from '../../domain/players/player-stats-schema';
 import type { MergedPlayer } from '../../domain/players/roster-row';
 import { rosterPlayerOf } from '../../domain/players/short-lines';
+import { withoutSplitLines } from '../../domain/players/split-lines';
 import type { TeamSlug } from '../../model/ids';
 import { bundledPlayerStats } from '../bundled/player-stats';
 import { readOverride } from '../data-file';
 import { getSnapshot } from '../season/snapshot';
 import { getEnrichedTeamRoster } from './rosters';
 
-/** The file, with a game MaxPreps lists twice counted once (src/domain/players/duplicate-games.ts). */
+/** `<slug>|<contest id>` of each box score that was another game's and is left out (src/domain/players/box-score-fixes.ts). */
+const MISFILED = new Set<string>();
+
+/**
+ * The file, with each game counted once: the one the players' lines leave out, the ones MaxPreps lists twice and the
+ * contests that are no game (src/domain/players/duplicate-games.ts), then the box scores entered under the wrong game
+ * (src/domain/players/box-score-fixes.ts).
+ */
 function load(): PlayerStatsFile {
   const file = validateData(
     'player-stats',
     PlayerStatsFileSchema,
     readOverride('src/store/players/player-stats.ts', 'SCVAL_PLAYER_STATS', bundledPlayerStats),
   );
-  return { ...file, teams: file.teams.map((t) => withoutDuplicateGames(t)) };
+  const teams = file.teams.map((t) => {
+    const { team, misfiled } = withBoxScoreFixes(withoutUncountedContests(withoutDuplicateGames(withMissedGame(t))));
+    for (const contestId of misfiled) MISFILED.add(`${t.slug}|${contestId}`);
+    return team;
+  });
+  return { ...file, teams };
 }
 
 /**
@@ -48,15 +62,18 @@ function load(): PlayerStatsFile {
  *
  * A spelling two of the roster's players could answer to (one's list spelling, another's name) names neither,
  * and its lines keep it.
+ *
+ * A player with two MaxPreps records the roster holds as one has one line, not two (src/domain/players/split-lines.ts).
  */
 function withRosterNames(f: PlayerStatsFile): PlayerStatsFile {
   return {
     ...f,
-    teams: f.teams.map((t) => {
-      const roster = getEnrichedTeamRoster(t.slug as TeamSlug)?.players ?? [];
-      if (roster.length === 0) return t;
+    teams: f.teams.map((read) => {
+      const roster = getEnrichedTeamRoster(read.slug as TeamSlug)?.players ?? [];
+      if (roster.length === 0) return read;
       const byAthlete = new Map<string, MergedPlayer>();
       for (const p of roster) for (const id of p.athleteIds) byAthlete.set(id, p);
+      const t = withoutSplitLines(read, (id) => byAthlete.get(id));
       /** spelling → the roster's name for it; null when two players answer to it. */
       const names = new Map<string, string | null>();
       const put = (spelling: string, shown: string) => names.set(spelling, names.has(spelling) && names.get(spelling) !== shown ? null : shown);
@@ -124,6 +141,8 @@ export interface GameStatsEntry {
    * could not be read (a warning names it). Otherwise no box score means the coach entered none.
    */
   unread: boolean;
+  /** No box score because the one entered is another game's (src/domain/corrections/box-scores.ts), not because none was. */
+  misfiled?: true;
   /**
    * What the game's note credits this side's players with and the team page counts too: the
    * credits src/domain/players/note-stats.ts keeps after every guard (one roster only, no more goals than scored,
@@ -157,7 +176,7 @@ export function getGameStatsEntry(contestId: string, slug: TeamSlug): GameStatsE
   const unread = team.warnings.some(
     (w) => w.startsWith('box scores: per-game table not read') || w.startsWith(`box score ${contestId} not read`),
   );
-  return { box, unread, credits };
+  return { box, unread, ...(MISFILED.has(`${slug}|${contestId}`) ? { misfiled: true as const } : {}), credits };
 }
 
 /** The committed snapshot's games and rosters, for src/domain/players/note-stats.ts. */

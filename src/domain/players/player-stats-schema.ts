@@ -107,8 +107,8 @@ export const BoxScoreLineSchema = z.object({
 /**
  * One game's box score for the team, as the coach entered it on MaxPreps
  * (`team-contest-player-stats/v1`, the season rollup's shape for a single game): what the game page
- * shows. Read only for a final in the snapshot whose row in the team's per-game table has a count
- * above zero.
+ * shows. Read only for a final in the snapshot, or a contest the corrections ledger rejects, whose row in the team's
+ * per-game table has a count above zero.
  */
 export const BoxScoreSchema = z
   .object({
@@ -120,6 +120,11 @@ export const BoxScoreSchema = z
      * row's digest has changed, so a run makes one call per changed game, not one per game.
      */
     rowKey: z.string().min(1),
+    /**
+     * The version of the box-score reader it was read with (src/ingest/sources/maxpreps/box-score.ts
+     * BOX_SCORE_READER), absent for the first: one read by an older version is read again though its row is the same.
+     */
+    reader: z.number().int().min(2).optional(),
     tracked: z.object({ field: z.array(fieldKey), goalkeeping: z.array(goalieKey) }),
     players: z.array(BoxScoreLineSchema).min(1),
     warnings: z.array(z.string()),

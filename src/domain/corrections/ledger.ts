@@ -57,7 +57,8 @@ export interface LedgerView {
   /**
    * MaxPreps contests that are not games, or are a fixture's duplicate rows: dropped.
    * Pipeline: src/ingest/claims/sources/maxpreps-claims.ts matchMaxpreps (applyExclusions, through exclusionsOf).
-   * Default: EXCLUSIONS below, for a stored file (src/domain/snapshot/migrations/recorded-results.ts).
+   * Default: EXCLUSIONS below, for a stored file (src/domain/snapshot/migrations/recorded-results.ts). Also
+   * src/domain/players/duplicate-games.ts, which takes a rejected contest's box score off the season's stats.
    */
   rejected: Readonly<Record<ContestId, string>>;
   /**

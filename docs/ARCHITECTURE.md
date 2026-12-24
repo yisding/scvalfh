@@ -165,6 +165,7 @@ take out what only the prerender needs. [deployment.md](deployment.md) has the m
 | how a tie in the table is broken | `src/domain/standings/tiebreak.ts`; `src/domain/standings/seed-one.ts` for the by-laws that seed one team at a time (BVAL, MCAL) |
 | a team's name, colors or source ids | its league's file in `src/catalog/teams/registry/`; the school's address and mascot in `src/catalog/schools/` |
 | a wrong score, date or host | the sport's ledger in `src/domain/corrections/`, with a citation. Never a file in `data/` |
+| a box score entered under the wrong game | `src/domain/corrections/box-scores.ts`, with what shows it |
 | who won, or how a game ended | `src/domain/results/` |
 | when si.com may fill a score | `src/ingest/crosscheck/`; the rules are DATA-SOURCES §5.2 |
 | how a source is read | its module in `src/ingest/sources/`; for a club roster site read by hand, `scripts/by-hand/fetch-club-rosters*.mjs` |

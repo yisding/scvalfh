@@ -5,12 +5,13 @@
  *
  * It is the season rollup's shape (./player-stats.ts), with no GamesPlayed column, listing only players the coach
  * entered something for, and a column's `overallValue` is the team's total for the game. So parsePlayerStats reads it
- * unchanged, with the same rules: a stat is tracked when the game's team total is above zero and some player holds it,
- * per-game and percentage columns are dropped, and drift throws. A game nothing was entered for answers the rollup's
+ * unchanged, with the same rules: a stat is tracked when the game's team total, or the players' own numbers where
+ * MaxPreps leaves the total blank, is above zero and some player holds it, per-game and percentage columns are dropped,
+ * and drift throws. A game nothing was entered for answers the rollup's
  * 400 "No data was found" envelope.
  *
  * scripts/refresh/fetch-player-stats.ts reads it for each final whose row in the team's per-game table
- * (./game-stats.ts) has a count above zero, and again only when that row changes. Held by
+ * (./game-stats.ts) has a count above zero, and again only when that row, or this reader's version, changes. Held by
  * tests/ingest/sources/maxpreps/box-score.test.ts.
  */
 
@@ -19,6 +20,13 @@ import { MaxPrepsError } from './error';
 import { parsePlayerStats, type PlayerStatsPage } from './player-stats';
 import { joinToRoster, type RosterJoinPlayer } from './player-stats-roster';
 import { boxScoreUrl, type MaxPrepsClient } from './requests';
+
+/**
+ * This reader's version, kept on each box score it reads (`BoxScore.reader`). Raise it when the parser comes to read a box
+ * score another way (a column, a group, what counts as tracked): the refreshes then read the stored ones again by
+ * themselves, some each run (src/ingest/team-files/box-scores.ts OUTDATED_PER_RUN).
+ */
+export const BOX_SCORE_READER = 2;
 
 /**
  * A parsed box score → what data/field-hockey/player-stats.json keeps: each line joined to the roster for its
@@ -45,6 +53,7 @@ export function toBoxScore(
   return {
     contestId,
     rowKey,
+    reader: BOX_SCORE_READER,
     tracked: page.tracked,
     players,
     warnings: [...page.warnings, ...warnings],
