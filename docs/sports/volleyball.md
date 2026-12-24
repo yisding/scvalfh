@@ -81,7 +81,8 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
   for a grade, and one El Camino JV row prints "7", stored with no grade), and the WCAL's and the WBAL's from
   their own documents ("WCAL and WBAL last season"). BVAL is marked unavailable, as in the winter builds.
 
-What it leaves out: si.com (the winter builds read it; this one does not yet), the VNN calendars and the region
+What it leaves out: si.com (the winter builds read it; this one does not yet, so its footer and /about do not name it
+as a source: `READS_SBLIVE`, `src/catalog/leagues/leagues.ts`), the VNN calendars and the region
 toggle. /club-calendar is on since 2026-12-06 ([Club calendar](../club-calendar.md#the-club-calendar)).
 
 **The club season's home** (owner, 2026-12-06; DESIGN §40;

@@ -1,14 +1,11 @@
 import { shootoutPhrases } from '../../../catalog/leagues/shootout-phrases';
-import { LEAGUES, findDivision, findLeague } from '../../../catalog/leagues/leagues';
+import { READS_SBLIVE, findDivision, findLeague } from '../../../catalog/leagues/leagues';
 import { shootoutGroupName } from '../../shared/games/how-decided';
 import { shootoutSectionOf } from '../../../domain/results/section-rule';
 import ExternalLink from '../../ui/ExternalLink';
 import SectionHeader from '../../ui/SectionHeader';
 
 import type { GameModel } from './game-view';
-
-/** Whether any league of this build takes a score from si.com (LeagueConfig.sblive.backfill). */
-const READS_SBLIVE = LEAGUES.some((l) => l.sblive.backfill);
 
 /**
  * The source blocks of a game page.

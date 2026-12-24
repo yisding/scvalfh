@@ -103,6 +103,8 @@ describe('the volleyball sport switch', () => {
   it('derives the season words and source links from the volleyball definition', () => {
     expect(m.season.SEASON_DISPLAY).toBe('Fall 2026');
     expect(m.season.BOOTSTRAP_URL).toBe('https://www.maxpreps.com/ca/volleyball/');
+    // si.com's own segment for the girls' sport, though this build reads no page of it.
+    expect(m.season.SBLIVE_WEB).toBe('https://www.si.com/high-school/stats/california/volleyball');
     expect(m.season.CCS_BRACKET_URL).toBe(
       'https://www.maxpreps.com/tournament/TPozgxV2DkGkNEbD5cAlqA/volleyball-26/2026-central-coast-section-girls-volleyball-championship.htm',
     );

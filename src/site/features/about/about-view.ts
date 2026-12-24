@@ -11,7 +11,7 @@ import { getDropped } from '../../../store/season/source-report';
 import { getCounts } from '../../../store/season/snapshot';
 import type { LeagueSummary } from '../../../store/season/leagues';
 import { listWords, numberWord } from '../../../core/words';
-import { getLeague, isIndependentLeague } from '../../../catalog/leagues/leagues';
+import { READS_SBLIVE, getLeague, isIndependentLeague } from '../../../catalog/leagues/leagues';
 import type { DroppedContest } from '../../../model/run-report';
 import { readAboutLeagues } from './views/about-leagues';
 import type { AboutLeagues } from './views/about-leagues';
@@ -102,7 +102,7 @@ function jumpListOf(leagues: readonly LeagueSummary[]): JumpListItem[] {
     { id: 'health', label: 'Data health, by league' },
     { id: 'conventions', label: 'How a score is shown' },
     { id: 'cross-check', label: 'Cross-check log' },
-    { id: 'backfills', label: 'Scores taken from si.com' },
+    ...(READS_SBLIVE ? [{ id: 'backfills', label: 'Scores taken from si.com' }] : []),
     { id: 'jv', label: 'JV games' },
     { id: 'dropped', label: 'Dropped contests' },
     { id: 'freshness', label: 'How often this updates' },

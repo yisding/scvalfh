@@ -1,5 +1,6 @@
 import { ALLOWS_TIES, RECORD_NOUN_WORDS, SCORE_UNITS } from '../../../words/score-words';
 import SectionHeader from '../../../ui/SectionHeader';
+import { READS_SBLIVE } from '../../../../catalog/leagues/leagues';
 import type { ShootoutSection } from '../views/shootouts';
 
 /**
@@ -52,8 +53,8 @@ export function ConventionsSection({ shootoutSections }: { shootoutSections: rea
               : 'A game cannot end level. One that MaxPreps lists as level and marks as won is counted as the marked team’s win; it shows the score as MaxPreps has it.'}
           </li>
           <li>
-            No source is always right, so a score is checked against the others this site reads: si.com,
-            cifsshome.org and each team&rsquo;s own box score. Where two of them agree on a score that is not
+            No source is always right, so a score is checked against the others this site reads:{' '}
+            {READS_SBLIVE ? 'si.com, ' : ''}cifsshome.org and each team&rsquo;s own box score. Where two of them agree on a score that is not
             MaxPreps&rsquo; and nothing supports MaxPreps&rsquo;, their score is shown, and the game&rsquo;s page
             says what each source has. Where one source differs and nothing settles it, MaxPreps&rsquo; score
             stands and the page says so.
@@ -64,7 +65,9 @@ export function ConventionsSection({ shootoutSections }: { shootoutSections: rea
           <li>A game with no score posted yet says <b>No score</b>, not a blank or a zero.</li>
           <li>A postponed game says <b>Postponed</b>; a game with no start time yet says &ldquo;TBD&rdquo;.</li>
           <li>A non-league game is marked &ldquo;Non-league&rdquo;; it counts in a team&rsquo;s overall record and nowhere in the league standings.</li>
-          <li>A score published from si.com carries a &dagger; and the words &ldquo;Score via si.com&rdquo; with the game.</li>
+          {READS_SBLIVE ? (
+            <li>A score published from si.com carries a &dagger; and the words &ldquo;Score via si.com&rdquo; with the game.</li>
+          ) : null}
         </ul>
       </div>
     </section>

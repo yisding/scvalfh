@@ -4,7 +4,7 @@ import ExternalLink from '../../ui/ExternalLink';
 import { listWords } from '../../../core/words';
 import { SECTIONS } from '../../../catalog/leagues/config/sections';
 import type { LeagueConfig } from '../../../catalog/leagues/config/shape';
-import { LEAGUES_PROPER, getSection } from '../../../catalog/leagues/leagues';
+import { LEAGUES_PROPER, READS_SBLIVE, getSection } from '../../../catalog/leagues/leagues';
 import { publishesNoSchedule } from '../../../catalog/leagues/official-documents';
 import { SOURCE_LINKS } from '../../../catalog/sports/current-season';
 
@@ -59,18 +59,26 @@ function joined(items: readonly React.ReactNode[]): React.ReactNode[] {
   ));
 }
 
-/** "Data from MaxPreps and High School on SI (si.com) … League alignment and rules from …." */
+/**
+ * "Data from MaxPreps and High School on SI (si.com) … League alignment and rules from …."; "Data from MaxPreps …" on a
+ * build that does not read si.com.
+ */
 export function SourcesProse({ className }: SiteProseProps) {
   return (
     <p className={className}>
       Data from{' '}
       <ExternalLink href={SOURCE_LINKS.maxpreps} arrow={false}>
         MaxPreps
-      </ExternalLink>{' '}
-      and{' '}
-      <ExternalLink href={SOURCE_LINKS.sblive} arrow={false}>
-        High School on SI (si.com)
       </ExternalLink>
+      {READS_SBLIVE ? (
+        <>
+          {' '}
+          and{' '}
+          <ExternalLink href={SOURCE_LINKS.sblive} arrow={false}>
+            High School on SI (si.com)
+          </ExternalLink>
+        </>
+      ) : null}
       ; scores cross-checked against{' '}
       <ExternalLink href={SOURCE_LINKS.cifss} arrow={false}>
         cifsshome.org
