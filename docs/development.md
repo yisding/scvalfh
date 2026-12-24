@@ -88,6 +88,7 @@ A test file is one of three kinds. Decide which before you write it.
   fail them. A test that needs a finished season reads `tests/fixtures/field-hockey-2026-final/`.
 - **The refresh gate, `tests/refresh/`.** What must be true of a committed file whatever the sources posted: it loads,
   its joins hold, its pages render. It names no player, count or date. This is all a refresh runs before it commits.
+  A full run renders field hockey's pages only, so each other sport's CI job runs it as that sport.
 - **Checks of hand-kept files.** The curated files are held to rules their schemas cannot state. They run in CI, on the
   pull request that edits the file. A record that a roster refresh made stale is not a failure: `pnpm roster-drift`
   reports it.
