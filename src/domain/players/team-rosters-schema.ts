@@ -119,8 +119,9 @@ export const RosterLineSchema = z
     alsoSpelled: text.nullable(),
     /**
      * The list of record's own name for the row where the line shows another: a spelling other than the official
-     * name ("Jing Yi Wang" for Jingyi Wang), or MaxPreps' "Player #11" stand-in that a source named. A stat line
-     * MaxPreps files under it is this player's.
+     * name ("Jing Yi Wang" for Jingyi Wang), or MaxPreps' "Player #11" stand-in that a source named. Where the list of
+     * record is the school's and spells the name as shown, MaxPreps' own name for the row. A stat line MaxPreps files
+     * under it is this player's.
      */
     listedAs: text.nullable(),
     /** A string on purpose: "00" and "21/88" occur. */

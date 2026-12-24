@@ -195,7 +195,9 @@ each said:
   the name and number too where MaxPreps gives one career id to several players
   (`src/ingest/sources/maxpreps/player-stats-roster.ts`). A line under MaxPreps' form text ("P. Name") whose career id is
   several players' is nobody's and is not kept: Riordan's basketball JV had six box scores of one such line each, removed on
-  2026-12-24. One more
+  2026-12-24. The pages show each line under the name the school's JV roster shows, else its varsity roster
+  (`src/domain/levels/jv-box-names.ts`), as the varsity pages do: a short form ("A. Smith") gets its full name, and MaxPreps'
+  spelling gives way to the official one (on 2026-12-24, 117 short forms and 97 other lines). One more
   call per school a run, plus one per new or edited game (about 120 field hockey box scores on a first read). A
   failure never fails the school or the run: a table that cannot be read keeps the previous box scores (`stats`
   `carried-forward`), and a final whose box score could not be read and has none kept is in `unreadBoxScores`,
