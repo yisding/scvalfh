@@ -5,7 +5,6 @@ import { HAS_NATIONAL_CLUBS } from '../../../../catalog/sports/features';
 import { instagramUrl } from '../../../../domain/links/instagram';
 import { plural } from '../../../../core/words';
 import { getClubInstagram } from '../../../../store/links/instagram';
-import { nationalClubPath } from '../../../../domain/club-rating/national-club-teams';
 import { nationalPageOfSiteClub } from '../../../../store/tournaments/national-club-directory';
 import PageHeader from '../../../layout/PageHeader';
 import ExternalLink from '../../../ui/ExternalLink';
@@ -14,24 +13,28 @@ import { clubEventLines } from '../../club-calendar/calendar-view';
 import ClubTeams from '../../club-season/ClubTeams';
 import { clubLeagueView, withoutTeamRows } from '../../club-season/club-league-view';
 import RecruitingTabs from '../../recruiting/RecruitingTabs';
-import ClubTabs from '../../tournaments/clubs/ClubTabs';
+import ClubTournaments from '../../tournaments/clubs/ClubTournaments';
+import type { NationalClubView } from '../../tournaments/clubs/club-page-view';
+import { nationalClubView } from '../../tournaments/clubs/national-club-view';
 import { TOURNAMENT_KINDS } from '../../../../domain/clubs/club-events-schema';
 import TournamentCrumbs from '../../tournaments/crumbs/TournamentCrumbs';
+import { NAV_LABELS } from '../../../words/nav-labels';
 import { buildClubPageView } from '../club-view';
 import ClubPlayers from '../ClubPlayers';
 import ClubPrograms from '../ClubPrograms';
 import ClubSources from '../ClubSources';
 
 /**
- * /clubs/[slug] — "Who here plays for this club, and how do we know?" (DESIGN §17.1, DATA-SOURCES §1.1j2). A club no
- * tracked player is tied to still gets its page, with an honest empty state (DESIGN §8): what the club is, what it runs
- * and where that was read are true whether or not a public page names a player here.
+ * /clubs/[slug] — the club's one page (DESIGN §17.1, §75.1): what it is, how its teams do at the tournaments, "who here
+ * plays for this club, and how do we know?" (DATA-SOURCES §1.1j2), and what it runs. A club no tracked player is tied to
+ * still gets its page, with an honest empty state (DESIGN §8): what the club is, what it runs and where that was read are
+ * true whether or not a public page names a player here.
  *
- * Source order is reading order: identity, the way back to /clubs (which is not in the nav: a breadcrumb in field
- * hockey's build, the recruiting family's tabs with "Clubs" lit in the others), what the club is and its links, the
- * players from the tracked rosters, the club's teams and programs, the events it hosts or is said to enter (§34), then
- * where all of it comes from. A club with a page of its tournaments (/national-clubs, §74.1) has the row of two tabs that
- * page has, and everything about them is there.
+ * Source order is reading order: identity, the way back to /clubs (a breadcrumb in field hockey's build, the recruiting
+ * family's tabs with "Clubs" lit in the others), what the club is and its links, its tournaments (field hockey's:
+ * src/site/features/tournaments/clubs/ClubTournaments.tsx, with a row of jumps at the top, since the page is long), the
+ * players from the tracked rosters, its teams and programs, the events it hosts or is said to enter (§34), then where all
+ * of it comes from.
  *
  * Privacy (DESIGN §17.2). Only players already on the tracked varsity rosters are named, each by the roster's own
  * spelling. A source's verbatim quote, an affiliation's basis and its confidence are not in the view
@@ -42,9 +45,9 @@ import ClubSources from '../ClubSources';
  * whose listing cites a team's league roster is listed under that team, and the players' section keeps the rest under
  * "No team page". In every other build `clubLeagueView` is null.
  *
- * Heading outline: h1 → (h2 "<season> teams" → h3 per age group, volleyball) → h2 Players (→ an h3 per group, only when
- * there are two; grouped by team: h3 No team page → an h4 per group when there are two) → an h2 for each section above
- * that has something to say → h2 Where this comes from (→ h3 labels).
+ * Heading outline: h1 → (ClubTournaments', field hockey) → (h2 "<season> teams" → h3 per age group, volleyball) → h2
+ * Players (→ an h3 per group, only when there are two; grouped by team: h3 No team page → an h4 per group when there are
+ * two) → an h2 for each section above that has something to say → h2 Where this comes from (→ h3 labels).
  */
 export function ClubPage({ slug }: { slug: string }) {
   const built = buildClubPageView(slug);
@@ -63,15 +66,16 @@ export function ClubPage({ slug }: { slug: string }) {
       <ClubPlayers view={view} underTeams={league?.underTeams} />
     </section>
   );
-  // A club with a page of its tournaments (/national-clubs, field hockey's alone) lists there what it plays next: here,
-  // the leagues, play days and sessions its pages say it runs or enters.
-  const tournaments = nationalPageOfSiteClub(slug);
+  // Field hockey's: the club at the tournaments. What it plays next is there, so the calendar's list below keeps the
+  // leagues, play days and sessions its pages say it runs or enters.
+  const national = nationalPageOfSiteClub(slug);
+  const tournaments = national ? nationalClubView(national.slug) : null;
   const events = clubEventLines(slug, tournaments ? (e) => !TOURNAMENT_KINDS.has(e.kind) : undefined);
   const instagram = getClubInstagram(slug);
 
   return (
     <div className="pb-section-lg">
-      {HAS_NATIONAL_CLUBS ? <TournamentCrumbs crumbs={[{ label: 'Clubs', href: '/clubs' }]} /> : null}
+      {HAS_NATIONAL_CLUBS ? <TournamentCrumbs crumbs={[{ label: NAV_LABELS.tournaments, href: '/tournaments' }, { label: NAV_LABELS.californiaClubs, href: '/clubs' }]} /> : null}
       <PageHeader
         title={view.name}
         meta={
@@ -87,7 +91,7 @@ export function ClubPage({ slug }: { slug: string }) {
         }
       >
         {tournaments ? (
-          <ClubTabs tournaments={nationalClubPath(tournaments.slug)} players={`/clubs/${slug}`} current="players" />
+          <Jumps tournaments={tournaments} players={view.playerCount > 0} programs={view.programs.length > 0} />
         ) : HAS_NATIONAL_CLUBS ? null : (
           <RecruitingTabs current="clubs" exact={false} />
         )}
@@ -121,6 +125,11 @@ export function ClubPage({ slug }: { slug: string }) {
           {league.seasons.map((season) => (
             <ClubTeams key={season.id} season={season} />
           ))}
+          {players}
+        </>
+      ) : tournaments ? (
+        <>
+          <ClubTournaments view={tournaments} />
           {players}
         </>
       ) : (
@@ -158,5 +167,30 @@ export function ClubPage({ slug }: { slug: string }) {
         <ClubSources view={view} />
       </section>
     </div>
+  );
+}
+
+/** The parts of a page that has the club's tournaments, each with something in it. */
+function Jumps({ tournaments, players, programs }: { tournaments: NationalClubView; players: boolean; programs: boolean }) {
+  const [newest] = tournaments.seasons;
+  const jumps = [
+    { id: 'next', label: 'Next' },
+    ...(newest ? [{ id: `season-${newest.season}`, label: 'Results' }] : []),
+    ...(players ? [{ id: 'players', label: 'Players' }] : []),
+    ...(programs ? [{ id: 'programs', label: 'Programs' }] : []),
+    { id: 'sources', label: 'Sources' },
+  ];
+  return (
+    <nav aria-label="On this page" className="sx-print-hide">
+      <ul className="sx-tabs">
+        {jumps.map((j) => (
+          <li key={j.id}>
+            <a href={`#${j.id}`} className="sx-tab">
+              {j.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

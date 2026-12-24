@@ -10,6 +10,7 @@ import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/
 import { NAV_LABELS } from '../../../words/nav-labels';
 import RecruitingTabs from '../../recruiting/RecruitingTabs';
 import TournamentTabs from '../../tournaments/TournamentTabs';
+import { CLUB_LIST_TITLE } from '../../../shared/clubs/club-list-title';
 import ExternalLink from '../../../ui/ExternalLink';
 import OpenAtHash from '../../../ui/OpenAtHash';
 import SectionHeader from '../../../ui/SectionHeader';
@@ -75,11 +76,14 @@ export function ClubCalendarPage() {
             Where club fixtures are posted
           </Link>
         </li>
-        <li>
-          <Link href="/clubs" prefetch={false} className="sx-action">
-            Club teams
-          </Link>
-        </li>
+        {/* The clubs are a tab of field hockey's row. */}
+        {HAS_FESTIVAL ? null : (
+          <li>
+            <Link href="/clubs" prefetch={false} className="sx-action">
+              {CLUB_LIST_TITLE}
+            </Link>
+          </li>
+        )}
         {/* By the hub's existence, not by the home switch: after August, when the header link and the More row are
             gone, this is the link that keeps /club-season reachable from the site (DESIGN §40). */}
         {HAS_CLUB_HUB ? (

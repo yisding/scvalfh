@@ -78,12 +78,12 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   '/tournaments/ncc/2026/u14-girls',
   '/tournaments/rcc-region-3/u14-2026',
   // ---- national clubs (DESIGN §59, §74.3): the index, a club with titles and games ahead (WC Eagles), an ordinary one
-  // (AGH), a joint squad (RUSH Devils) and a club with a page on /clubs (HTC CA).
+  // (AGH), a joint squad (RUSH Devils), and a club of this site, whose tournaments are on its page at /clubs (§75.1).
   '/national-clubs',
   '/national-clubs/wc-eagles',
   '/national-clubs/agh',
   '/national-clubs/rush-devils',
-  '/national-clubs/htc-ca',
+  '/clubs/htc',
   // ---- end national clubs
 ]);
 

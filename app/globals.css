@@ -652,14 +652,15 @@
     .sx-scope-util { order: 2; flex: none; flex-direction: row-reverse; gap: 1rem; min-height: 0; margin-left: auto; }
   }
 
-  /* Segmented switch. ONE use: the region (NorCal / SoCal), a real change of data. Equal cells, 32px
-     tall; on touch the cell's hit area is extended to 44px without growing the control. */
+  /* Segmented switch. TWO uses, each a real change of data: the region (NorCal / SoCal), and which list of
+     clubs (California / National), whose cells are links. Equal cells, 32px tall; on touch the cell's hit
+     area is extended to 44px without growing the control. */
   .sx-seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--sx-border-strong); border-radius: var(--sx-r-control); background: var(--sx-bg); }
   .sx-seg > .sx-opt { position: relative; justify-content: center; min-height: 2rem; margin: 0; padding: 0 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--sx-text-2); box-shadow: none; }
   .sx-seg > .sx-opt:first-child { border-radius: 3px 0 0 3px; }
   .sx-seg > .sx-opt:last-child { border-radius: 0 3px 3px 0; }
   .sx-seg > .sx-opt + .sx-opt { border-left: 1px solid var(--sx-border-strong); }
-  .sx-seg > .sx-opt[aria-pressed="true"] { background: var(--sx-surface-3); color: var(--sx-text); font-weight: 600; box-shadow: none; }
+  .sx-seg > .sx-opt:is([aria-pressed="true"], [aria-current]) { background: var(--sx-surface-3); color: var(--sx-text); font-weight: 600; box-shadow: none; }
   .sx-seg > .sx-opt:focus-visible { outline-offset: -3px; }
   @media (pointer: coarse) { .sx-seg > .sx-opt::before { content: ""; position: absolute; inset: -6px 0; } }
 

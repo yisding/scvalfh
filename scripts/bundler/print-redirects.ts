@@ -12,7 +12,8 @@
  *  - field hockey: the awards draft's address, a 307 to the published post;
  *  - volleyball: a club team whose slug changed during an NCVA league (`formerSlugs`, DESIGN §41);
  *  - field hockey: the tournaments' short addresses, a 307 to the current edition, and their old ones, a 308 (DESIGN
- *    §57.3, §58.5); a club's page at one event and an archived edition's only division, a 308 (§74.1, §74.2).
+ *    §57.3, §58.5); a club's page at one event, one of this site's clubs' at /national-clubs and an archived edition's only
+ *    division, a 308 (§74.1, §74.2, §75.1).
  * tests/domain/tournaments/tournaments-redirects.test.ts holds the total under Vercel's limit, and
  * scripts/checks/smoke-server.sh checks both kinds of game address on all three servers.
  */
@@ -33,8 +34,8 @@ import { renamedGameRedirects } from '../../src/store/redirects/games';
 import { renamedFreshmanGameRedirects, renamedJvGameRedirects } from '../../src/store/redirects/jv-games';
 import { renamedTeamRedirects } from '../../src/store/redirects/teams';
 import { getGames } from '../../src/store/season/games';
+import { clubPageMoves, siteClubPageMoves } from '../../src/store/tournaments/club-page-moves';
 import { PAST_RESULTS_DIR, readArchiveEditionKeys } from '../../src/store/tournaments/past-results';
-import { clubPageMoves } from '../../src/store/tournaments/tournaments';
 
 const redirects: Awaited<ReturnType<NonNullable<NextConfig['redirects']>>> = [
   ...renamedGameRedirects(getGames()),
@@ -46,6 +47,7 @@ const redirects: Awaited<ReturnType<NonNullable<NextConfig['redirects']>>> = [
   ...(IS_FIELD_HOCKEY
     ? tournamentRedirects(true, {
         clubMoves: clubPageMoves(),
+        siteClubs: siteClubPageMoves(),
         past: readArchiveEditionKeys(process.cwd(), PAST_RESULTS_DIR),
         ranking: readArchiveEditionKeys(process.cwd(), RANKING_RESULTS_DIR),
       })

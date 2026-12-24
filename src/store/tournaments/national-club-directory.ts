@@ -1,7 +1,7 @@
 /**
- * This build's national club pages (/national-clubs, DESIGN §59): the registry (data/field-hockey/national-clubs.json, §56)
- * and the teams of the live editions (src/store/tournaments/tournaments.ts) and the archive's
- * (src/store/tournaments/national-club-archive.ts), put together by the rule of src/domain/club-rating/national-club-teams.ts.
+ * This build's clubs at the tournaments (DESIGN §59), and which of two addresses each has its page at (§75.1): the
+ * registry (data/field-hockey/national-clubs.json, §56), the teams of the live editions (./tournaments.ts) and the
+ * archive's (./national-club-archive.ts), put together by the rule of src/domain/club-rating/national-club-teams.ts.
  *
  * Server-only: call it inside a render, `generateStaticParams`, `generateMetadata` or the sitemap. Field hockey's alone
  * (HAS_NATIONAL_CLUBS): another build has no team and no page.
@@ -15,7 +15,9 @@ import {
   archivedTies,
   liveTies,
   nationalClubPages,
+  nationalClubPath,
   siteClubOfClubs,
+  teamEditionKey,
 } from '../../domain/club-rating/national-club-teams';
 import type { NationalClub } from '../../domain/tournaments/national-clubs-schema';
 import type { PastEdition } from '../../domain/tournaments/past-results-schema';
@@ -63,25 +65,50 @@ function build(): { teams: NationalTeam[]; pages: NationalClubPage[] } {
   return built;
 }
 
-/** Every national club page of this build, in the registry's order. */
+/** Every registry club with a team at a tournament here, wherever its page is, in the registry's order. */
 export function getNationalClubPages(): readonly NationalClubPage[] {
   return build().pages;
 }
 
-/** One national club's page, or undefined (no page, or another build). */
+/** One of them, or undefined (no team at any, or another build). */
 export function getNationalClubPage(slug: string): NationalClubPage | undefined {
   return build().pages.find((p) => p.club.slug === slug);
 }
 
-/** Whether a registry club has a page here. */
+/** How many tournaments on this site a registry club has a team at, its joint squads' among them; 0 for one with none. */
+export function tournamentsPlayed(slug: string): number {
+  const page = getNationalClubPage(slug);
+  return page ? new Set([...page.own, ...page.squads.flatMap((s) => s.teams)].map((t) => teamEditionKey(t.team))).size : 0;
+}
+
+/** Whether a registry club has a page of its tournaments, at either address. */
 export function hasNationalClubPage(slug: string): boolean {
   return getNationalClubPage(slug) !== undefined;
 }
 
-/** The registry club this /clubs club is, when it has a page: its tournament page, the other half of its own. */
+/** The registry club this /clubs club is, when it has a team at a tournament here: what its page says of its tournaments. */
 export function nationalPageOfSiteClub(siteClub: string): NationalClub | undefined {
   const [slug] = [...siteClubsOfNational()].find(([national, site]) => site === siteClub && hasNationalClubPage(national)) ?? [];
   return slug === undefined ? undefined : getNationalClubPage(slug)!.club;
+}
+
+/**
+ * The one page of a registry club (DESIGN §75.1): at /clubs, with its players and programs, for one of this site's clubs;
+ * at /national-clubs for every other. Every link to a club goes through here.
+ */
+export function clubPagePath(slug: string): string {
+  const site = siteClubsOfNational().get(slug);
+  return site === undefined ? nationalClubPath(slug) : `/clubs/${site}`;
+}
+
+/** The pages that are at /national-clubs, in the registry's order. */
+export function pagesAtNational(pages: readonly NationalClubPage[], siteClubs: ReadonlyMap<string, string>): NationalClubPage[] {
+  return pages.filter((p) => !siteClubs.has(p.club.slug));
+}
+
+/** This build's pages at /national-clubs (pagesAtNational). */
+export function getNationalOnlyPages(): NationalClubPage[] {
+  return pagesAtNational(getNationalClubPages(), siteClubsOfNational());
 }
 
 /** The /clubs club a registry club is (siteClubOfClubs), by registry slug. */

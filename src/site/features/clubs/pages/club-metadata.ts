@@ -6,6 +6,7 @@ import { clubDisplayName } from '../../../../domain/clubs/clubs-schema';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import { rostersWords } from '../../../shared/clubs/tie-words';
 import { clubLeagueDescription } from '../../club-season/club-league-view';
+import { nationalPageOfSiteClub, tournamentsPlayed } from '../../../../store/tournaments/national-club-directory';
 
 /**
  * /clubs/[slug]'s title and description. They name no player: a title or description travels further than the page
@@ -24,7 +25,10 @@ export function clubMetadata(slug: string): Metadata {
     : `No player on this site’s ${rosters} is tied to it by a public page we found.`;
   // In a build that shows the club's league teams (volleyball's), one sentence counts them; null in every other build.
   const teams = clubLeagueDescription(slug);
-  const description = `${club.name}${club.city ? `, ${club.city}` : ''}. ${club.description} ${tied}${teams ? ` ${teams}` : ''} Unofficial and incomplete.`;
+  // In field hockey's, one counts the tournaments its page has (DESIGN §75.1).
+  const national = nationalPageOfSiteClub(slug);
+  const played = national ? ` ${plural(tournamentsPlayed(national.slug), 'tournament')} here, with each team’s record and finish.` : '';
+  const description = `${club.name}${club.city ? `, ${club.city}` : ''}. ${club.description} ${tied}${teams ? ` ${teams}` : ''}${played} Unofficial and incomplete.`;
   return {
     // The full name, never "<short name> club field hockey": "Lions club field hockey" reads as the
     // service club, and "Performance Field Hockey field hockey" repeats itself.

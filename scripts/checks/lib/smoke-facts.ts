@@ -11,16 +11,15 @@
 import { readFileSync } from 'node:fs';
 
 import { DATA_DIR } from '../../../src/catalog/sports/current';
-import { HAS_CLUB_HUB, HAS_NATIONAL_CLUBS } from '../../../src/catalog/sports/features';
+import { HAS_CLUB_HUB } from '../../../src/catalog/sports/features';
 import { HOME_PAGE_PATH } from '../../../src/catalog/sports/home';
 import { gameIdToParam } from '../../../src/domain/games/game-id';
 import { getSnapshot } from '../../../src/store/season/snapshot';
 import { archiveDivisionParams } from '../../../src/store/tournaments/archive';
 import { festivalDivisionSlugs, festivalTeamSlugs } from '../../../src/store/tournaments/live-event-files';
-import { readNationalArchive } from '../../../src/store/tournaments/national-club-archive';
-import { nationalTeamsAndPages } from '../../../src/store/tournaments/national-club-directory';
 import { builtEditions, builtSeries, liveEditions } from '../../../src/store/tournaments/tournaments';
 import { runCliIfMain } from '../../lib/cli';
+import { nationalClubFamily } from './prerender/expected-families';
 
 /** Line 1's fields, by the name smoke-server.sh reads each into. */
 export const COUNT_FIELDS = [
@@ -71,8 +70,8 @@ function counts(): Counts {
     nitq_edition: liveEditions().find((e) => e.festivalKey.startsWith('nitq/'))?.path ?? 'none',
     home_page: HOME_PAGE_PATH,
     has_hub: HAS_CLUB_HUB ? 1 : 0,
-    // One page per registry club with a tied team (DESIGN §59).
-    n_national: HAS_NATIONAL_CLUBS ? nationalTeamsAndPages(readNationalArchive('.')).pages.length : 0,
+    // One page per registry club with a tied team that has no page at /clubs (DESIGN §59, §75.1).
+    n_national: nationalClubFamily().length,
   };
 }
 

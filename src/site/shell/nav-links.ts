@@ -30,9 +30,10 @@ const JV: SiteLink = { href: '/jv', label: NAV_LABELS.jv };
 const HISTORY: SiteLink = { href: ARCHIVE_PATH, label: NAV_LABELS.history };
 const ABOUT: SiteLink = { href: '/about', label: NAV_LABELS.about };
 const CLUB_SEASON: SiteLink = { href: '/club-season', label: NAV_LABELS.clubSeason };
-/** The club tournaments and the clubs in them, from every state (DESIGN §57, §59, §74.6): field hockey's. */
+/** The club tournaments and the clubs in them (DESIGN §57, §74.6): field hockey's. */
 const TOURNAMENTS: readonly SiteLink[] = HAS_FESTIVAL ? [{ href: '/tournaments', label: NAV_LABELS.tournaments }] : [];
-const NATIONAL_CLUBS: readonly SiteLink[] = HAS_NATIONAL_CLUBS ? [{ href: '/national-clubs', label: NAV_LABELS.nationalClubs }] : [];
+/** Both lists of them: California's, and the other states' beside it (DESIGN §75.3). */
+const CLUBS: readonly SiteLink[] = HAS_NATIONAL_CLUBS ? [{ href: '/clubs', label: NAV_LABELS.clubs }] : [];
 
 /** The corrections thread, last in the More sheet and in the footer index. */
 export const REPORT_LINK: SiteLink = { href: DATA_CORRECTIONS_URL, label: NAV_LABELS.report };
@@ -78,17 +79,17 @@ export const MORE_LEAD: MoreMenuLink | undefined = HOME_IS_CLUB_SEASON
 
 /**
  * The More sheet's links, in the footer index's order. Every route here is in MoreMenu's MORE_ROUTES. On a phone the
- * tournaments and the national clubs are here, not on the bar (tests/site/shell/tab-labels.test.ts).
+ * tournaments and the clubs are here, not on the bar (tests/site/shell/tab-labels.test.ts).
  */
 export const MORE_LINKS: readonly MoreMenuLink[] = [
   LEADERS,
   JV,
   ...TOURNAMENTS,
-  ...NATIONAL_CLUBS,
+  ...CLUBS,
   HISTORY,
   ABOUT,
   { ...REPORT_LINK, external: true },
 ];
 
 /** The footer's site index; the corrections thread follows it (Attribution.tsx). */
-export const FOOTER_LINKS: readonly SiteLink[] = [...TABS, LEADERS, JV, ...TOURNAMENTS, ...NATIONAL_CLUBS, HISTORY, ABOUT];
+export const FOOTER_LINKS: readonly SiteLink[] = [...TABS, LEADERS, JV, ...TOURNAMENTS, ...CLUBS, HISTORY, ABOUT];

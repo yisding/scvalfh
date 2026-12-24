@@ -579,7 +579,7 @@ describe('/teams (app/teams/page.tsx)', () => {
     const lastGroup = html.lastIndexOf('data-team-group=""');
     for (const [href, label] of [
       ['/commits', 'College commitments'],
-      ['/clubs', 'Club teams'],
+      ['/clubs', 'California clubs'],
       ['/recruiting', 'Recruiting by school'],
     ]) {
       expect((html.match(new RegExp(`href="${href}"`, 'g')) ?? []).length, `app/teams/page.tsx ${href} link`).toBe(1);

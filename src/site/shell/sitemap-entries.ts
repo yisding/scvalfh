@@ -26,7 +26,7 @@ import {
   jvStamp,
   scoreDayEntries,
 } from './sitemap/season-entries';
-import { nationalClubEntries, tournamentEntries } from './sitemap/tournament-entries';
+import { nationalClubEntries, siteClubTournamentStamp, tournamentEntries } from './sitemap/tournament-entries';
 
 /**
  * /sitemap.xml — every route family (DESIGN §15.2).
@@ -50,7 +50,7 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     ...leagueAndTeamEntries(),
     // In the clubs' display order, so the first club page listed is the fullest one (scripts/checks/a11y-axe.mjs
     // samples it).
-    ...getClubSlugs().map((slug) => entry(`/clubs/${slug}`, new Date(getClubsLastChecked()), 'monthly', 0.3)),
+    ...getClubSlugs().map((slug) => entry(`/clubs/${slug}`, latestOf([Date.parse(getClubsLastChecked()), siteClubTournamentStamp(slug)]), 'monthly', 0.3)),
     ...clubSeasonEntries(),
     ...scoreDayEntries(),
     ...gameEntries(),
