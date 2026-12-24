@@ -1,4 +1,8 @@
-@import "tailwindcss";
+/* Only the code that draws pages is read for class names. Tailwind's default is every file in the repository, so a
+   word in a document or a test ("flow-root", "ring") would put a rule in the stylesheet every page loads. */
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../src/site";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    NorCal High School Field Hockey — design tokens and shared classes (DESIGN §33).
