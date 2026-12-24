@@ -18,8 +18,9 @@
  * - **Games** carry the source's number, day, time and field when printed; `stage` is what the source makes the
  *   game ("pool", a "crossover" between pools, a "bracket" game, a "final" or "placement" game it names), `label`
  *   its words for it ("3rd place"). `winner` is the side that scored more, or, in a level game, the one a source
- *   names as winning the shoot-out (the Cal Cup's and Junior Premier Hockey's do). TourneyMachine's mark is never one:
- *   it sets it on the first side of every level game (DATA-SOURCES §1.16c), so its level games have a null winner.
+ *   names as winning the shoot-out (the Cal Cup's and Junior Premier Hockey's do, and TourneyMachine's scorers in a
+ *   note). TourneyMachine's mark is never one: it sets it on the first side of every level game (DATA-SOURCES §1.16c),
+ *   so a game it prints level has a null winner.
  * - **Placements** are only places a source states (TourneyMachine's "Champion", a write-up's "runner-up").
  * - **Rosters** (DESIGN §45): a team's players, only as an organizer, a club or a report published them, and only
  *   in a division of high school age or older. A division with a roster states its `age`; the check below refuses

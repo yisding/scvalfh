@@ -2850,7 +2850,7 @@
           "pool": null,
           "score": [
             2,
-            3
+            2
           ],
           "sides": [
             {
@@ -3083,7 +3083,7 @@
           "number": "B22",
           "pool": null,
           "score": [
-            3,
+            2,
             2
           ],
           "sides": [
@@ -5885,75 +5885,6 @@
           "stage": "bracket",
           "time": "14:35",
           "winner": 1
-        },
-        {
-          "date": "2024-06-30",
-          "field": "Regional Training Center - Field 2",
-          "label": null,
-          "number": "B38",
-          "pool": null,
-          "score": null,
-          "sides": [
-            {
-              "label": "Aim",
-              "seed": null,
-              "team": "aim"
-            },
-            {
-              "label": "PA Revolution",
-              "seed": null,
-              "team": "pa-revolution"
-            }
-          ],
-          "stage": "bracket",
-          "time": "15:40",
-          "winner": null
-        },
-        {
-          "date": "2024-06-30",
-          "field": "Regional Training Center - Field 1",
-          "label": null,
-          "number": "B41",
-          "pool": null,
-          "score": null,
-          "sides": [
-            {
-              "label": "NEE",
-              "seed": null,
-              "team": "nee"
-            },
-            {
-              "label": "Wizards",
-              "seed": null,
-              "team": "wizards"
-            }
-          ],
-          "stage": "bracket",
-          "time": "15:40",
-          "winner": null
-        },
-        {
-          "date": "2024-06-30",
-          "field": "Regional Training Center - Field 1",
-          "label": null,
-          "number": "B44",
-          "pool": null,
-          "score": null,
-          "sides": [
-            {
-              "label": "Pinnacle",
-              "seed": null,
-              "team": "pinnacle"
-            },
-            {
-              "label": "DE Sharks",
-              "seed": null,
-              "team": "de-sharks"
-            }
-          ],
-          "stage": "bracket",
-          "time": "16:45",
-          "winner": null
         }
       ],
       "name": "U19 Girls",

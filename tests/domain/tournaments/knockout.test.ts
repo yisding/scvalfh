@@ -2,7 +2,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { inLowerFlight, readKnockout, teamGames, type KnockoutDivision } from '../../../src/domain/tournaments/knockout';
+import { readKnockout, teamGames, wonOf, type KnockoutDivision } from '../../../src/domain/tournaments/knockout';
 import type { PastGame } from '../../../src/domain/tournaments/past-results-schema';
 import { readPastEditions } from '../../../src/store/tournaments/past-results';
 import { readRankingEditions } from '../../../src/store/tournaments/ranking-results';
@@ -185,7 +185,7 @@ describe('readKnockout', () => {
   });
 });
 
-describe('inLowerFlight', () => {
+describe('wonOf', () => {
   /** Two knockouts of a division: the pools' first two places in one, their last two in the other. */
   const SPLIT: Row[] = [
     ['09:00', 'a1', 'b2', [2, 0]],
@@ -196,15 +196,27 @@ describe('inLowerFlight', () => {
     ['14:00', 'a3', 'b3', [1, 0]],
   ];
 
-  it('is the knockout no pool winner played in, where pool winners played another', () => {
+  it('is lower in the knockout no pool winner played in, where pool winners played another', () => {
     const d = division(SPLIT);
-    expect(['a1', 'b2'].map((t) => inLowerFlight(d, t))).toEqual([false, false]);
-    expect(['a3', 'a4'].map((t) => inLowerFlight(d, t))).toEqual([true, true]);
+    expect(['a1', 'b2'].map((t) => wonOf(d, t))).toEqual(['whole', 'whole']);
+    expect(['a3', 'a4'].map((t) => wonOf(d, t))).toEqual(['lower', 'lower']);
   });
 
-  it('is no knockout of a division whose pool winners played none', () => {
+  it('is part of a division, one of whose pools’ winners was in another knockout or in none', () => {
     const d = division(SPLIT);
-    expect(inLowerFlight({ ...d, games: d.games.filter((g) => !g.sides.some((s) => s.team === 'a1' || s.team === 'b1')) }, 'a3')).toBe(false);
+    expect(wonOf({ ...d, games: d.games.filter((g) => !g.sides.some((s) => s.team === 'a1' || s.team === 'b1')) }, 'a3')).toBe('part');
+    expect(wonOf({ ...d, games: d.games.filter((g) => !g.sides.some((s) => s.team === 'b1')) }, 'a1')).toBe('part');
+  });
+
+  it('is the whole where one seeding of the division put another pool’s winner below every team of the knockout', () => {
+    const d = division(SPLIT);
+    const place: Record<string, number> = { a1: 1, b2: 2, a3: 3, b4: 4, b1: 5, a2: 6, b3: 7, a4: 8 };
+    const seeded = (seeds: Record<string, number>) => ({
+      ...d,
+      games: d.games.slice(0, 4).map((g) => ({ ...g, sides: g.sides.map((s) => ({ ...s, seed: seeds[s.team!] ?? null })) as typeof g.sides })),
+    });
+    expect(wonOf(seeded(place), 'a1')).toBe('whole');
+    expect(wonOf(seeded({ ...place, b1: 1 }), 'a1')).toBe('part');
   });
 });
 
@@ -217,7 +229,7 @@ describe('teamGames', () => {
 
 describe('every archived division', () => {
   const root = path.resolve(import.meta.dirname, '..', '..', '..');
-  const divisions = [...readPastEditions(root), ...readRankingEditions(root)].flatMap((e) => e.divisions.map((d) => ({ id: `${e.id} ${d.name}`, d })));
+  const divisions = [...readPastEditions(root), ...readRankingEditions(root)].flatMap((e) => e.divisions.map((d) => ({ id: `${e.id} ${d.name}`, d, tm: /tourneymachine/.test(e.resultsUrl ?? '') })));
 
   it('is read the same without the places its source states, but for the champion, and agrees with them', () => {
     const wrong: string[] = [];
@@ -236,8 +248,9 @@ describe('every archived division', () => {
     expect(wrong).toEqual([]);
   });
 
-  it('has no champion that won a lower flight, which its source may name (DATA-SOURCES §1.16h)', () => {
-    expect(divisions.filter(({ d }) => d.placements.some((p) => p.place === 1 && inLowerFlight(d, p.team))).map(({ id }) => id)).toEqual([]);
+  it('has no champion of TourneyMachine’s that won one part of its division (DATA-SOURCES §1.16h)', () => {
+    // Other sources state who won, however the division was played: the Cal Cup's cup winners.
+    expect(divisions.filter(({ d, tm }) => tm && d.placements.some((p) => p.place === 1 && wonOf(d, p.team) !== 'whole')).map(({ id }) => id)).toEqual([]);
   });
 
   it('names no team twice in one round of a bracket', () => {

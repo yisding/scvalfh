@@ -3,8 +3,8 @@
  *
  * A club's effect at an age group is program + age-group effect, its teams' average level: what predicts a showcase or indoor
  * game, where the club need not bring its best (§53.4). Its rating is its championship side's strength (USA Field Hockey counts
- * a club's best team) or, until that side has played, the strength its depth expects of it: what predicts a championship game
- * and what ranks clubs.
+ * a club's best team) or, until that side has played, the strength its depth, its best named team and last season's
+ * championships expect of it (§60, §76): what predicts a championship game and what ranks clubs.
  */
 
 import type { DivisionKind, RatingAge } from '../../domain/club-rating/rated-event';
@@ -38,7 +38,7 @@ export interface ClubResult {
   program: number;
   /** Program + age-group effect: the prior's subject next season, and the showcase predictor. */
   effect: number;
-  /** The championship side's strength, or the strength the club's depth expects of it (§60); a team no club claims, its own. */
+  /** The championship side's strength, or the strength expected of it (ClubLevel, §60, §76); a team no club claims, its own. */
   rating: number;
   /** The club's depth in outdoor teams (depthOf): 1 when only its championship side played. */
   depth: number;
@@ -213,8 +213,8 @@ export function fitSeason(
 }
 
 /**
- * The priors a new season starts from (§51.5): each age group is two birth cohorts and half of it moves up every
- * August 1, so a club's new U-16 is half its old U-16 and half its old U-14, its U-19 half its old U-19 and half its old
+ * The priors a new season starts from (§51.5): each age group is two birth cohorts and half of it has moved up every
+ * August 1 since 2024 (on January 1 before that, which §76.9 measures), so a club's new U-16 is half its old U-16 and half its old U-14, its U-19 half its old U-19 and half its old
  * U-16, and its U-14 its old U-14 (U-12 is not rated), each times `priorShrink`. A club seen in only one of the two
  * takes that one. What a label, a number or a colour meant carries over whole, and `surplusCarry` of how far a club's
  * championship sides, over its age groups, stood above what was expected of them.

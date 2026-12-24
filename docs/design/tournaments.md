@@ -1306,13 +1306,15 @@ page says only what its source states.
   "champion" of a festival or a showcase too, where its organizer names pool winners. A division with none says "No champion is named.", and
   one whose games make a tree prints its last game as the final, worked out from the results. An event of one game for a
   place says nothing of a champion, since it never had one.
-- **A lower flight has no champion of the division.** The 2025 Sunshine Showcase played several knockouts, split by pool
-  place, and TourneyMachine names the winner of a lower one. The capture drops it (`inLowerFlight`, DATA-SOURCES §1.16h).
+- **A part of a division has no champion of it.** The 2025 Sunshine Showcase played several knockouts, split by pool
+  place, and TourneyMachine names the winner of a lower one; the 2026 Winter Bash played each age group in halves, and it names the
+  winner of one. The capture drops a champion whose knockout left out some pool's winner, unless that winner was seeded below every team
+  in it (`wonOf`, DATA-SOURCES §1.16h).
 - **A table its source does not rank gives no place** (`isRanking`, `src/site/features/tournaments/archive/team-results.ts`).
   The Winter Escape's Open pools were posted in no order, an unbeaten team below one that lost, so the page prints them
   as posted, says the order ranks nobody, and puts no team "7th".
-- **A level knockout game names who went through only when a later round or a stated place proves it.** TourneyMachine's
-  shoot-out mark is on the first side of every level game, so it proves nothing and is not read (DATA-SOURCES names it).
+- **A level knockout game names who went through only when its scorer noted a shoot-out, or a later round or a stated place proves it.**
+  TourneyMachine's winner's mark is on the first side of every level game, so it proves nothing and is not read (DATA-SOURCES §1.16c).
 - **A team's row opens at its anchor** (`#t-<team>`), on load and from a link on the page
   (`src/site/ui/OpenAtHash.tsx`), since the row may be inside a fold. It is put in view again a frame later: a phone's
   bracket folds its earlier rounds as the page starts and moves what is under it.

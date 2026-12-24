@@ -918,13 +918,8 @@
         }
       ],
       "name": "U14 Division",
-      "note": null,
-      "placements": [
-        {
-          "place": 1,
-          "team": "wizards"
-        }
-      ],
+      "note": "The division’s pools did not all play for one title. Wizards, the one TourneyMachine names as the winner, won the games one part of them played.",
+      "placements": [],
       "pools": [
         {
           "name": "Black Division",
@@ -2186,13 +2181,8 @@
         }
       ],
       "name": "U16 Division",
-      "note": null,
-      "placements": [
-        {
-          "place": 1,
-          "team": "strikers"
-        }
-      ],
+      "note": "The division’s pools did not all play for one title. Strikers, the one TourneyMachine names as the winner, won the games one part of them played.",
+      "placements": [],
       "pools": [
         {
           "name": "Carolina Division - A",
@@ -3374,13 +3364,8 @@
         }
       ],
       "name": "U19 Division",
-      "note": null,
-      "placements": [
-        {
-          "place": 1,
-          "team": "strikers"
-        }
-      ],
+      "note": "The division’s pools did not all play for one title. Strikers, the one TourneyMachine names as the winner, won the games one part of them played.",
+      "placements": [],
       "pools": [
         {
           "name": "Orange Division",

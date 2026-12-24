@@ -255,8 +255,8 @@ const EVENTS: readonly ClubEvent[] = [
     place: 'Downingtown, Pa.',
     source: {
       url: 'https://unitedsports.net/premiersticksfh/tournaments/pre-festival/',
-      what: 'Premier Sticks’ page for the tournament (its format and ages, and who may play)',
-      quote: '11v11 format (includes GK) … Divisions : U16, U19 Games all on ONE day Guaranteed 3 x 50 minute games … Registration Open to Club and Independent Teams',
+      what: 'Premier Sticks’ page for the tournament (its format and ages, and who may play; read for the 2027 event)',
+      quote: '11v11 format (includes GK) … Divisions : U14, U16 (Overflow) … Divisions : U16, U19 … Guaranteed 3 x 50 minute games … Registration Open to Club and Independent Teams',
     },
     divisions: {
       'U14 Autumn': 'u14',

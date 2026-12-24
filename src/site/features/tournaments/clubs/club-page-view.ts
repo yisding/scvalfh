@@ -16,7 +16,7 @@ import { festivalEventOf } from '../../../../domain/tournaments/event-keys';
 import type { FestivalEventId } from '../../../../domain/tournaments/live-events';
 import type { NationalClub } from '../../../../domain/tournaments/national-clubs-schema';
 import { getFestival } from '../../../../store/tournaments/live-event-files';
-import { teamEditionStart, teamSeason } from '../../../../store/tournaments/national-club-directory';
+import { teamEditionEnd, teamEditionStart, teamSeason } from '../../../../store/tournaments/national-club-directory';
 import { seriesName } from '../../../../store/tournaments/tournaments';
 import { datesWithYear } from '../../../words/date-spans';
 import { eventPlace } from '../../../words/event-place';
@@ -134,15 +134,15 @@ const groupBy = <T>(list: readonly T[], key: (x: T) => string): Map<string, T[]>
   return out;
 };
 
-/** The titles by tournament: the one won last first. */
-function titlesOf(editions: ReadonlyArray<{ entries: readonly Entry[]; head: EventHead; start: string }>): ClubTitlesView[] {
+/** The titles by tournament, each in the year its event ended: the one won last first. */
+function titlesOf(editions: ReadonlyArray<{ entries: readonly Entry[]; head: EventHead; end: string }>): ClubTitlesView[] {
   const out = new Map<string, ClubTitlesView>();
-  for (const { entries, head, start } of [...editions].sort((a, b) => b.start.localeCompare(a.start))) {
+  for (const { entries, head, end } of [...editions].sort((a, b) => b.end.localeCompare(a.end))) {
     const titles = clubTitles(entries);
     if (titles.length === 0) continue;
     if (!out.has(head.name)) out.set(head.name, { name: head.name, years: [] });
     const { years } = out.get(head.name)!;
-    const year = start.slice(0, 4);
+    const year = end.slice(0, 4);
     const same = years.find((y) => y.year === year);
     // A region that plays each age group as a tournament of its own has several editions in a year.
     if (same) same.titles = [...titles, ...same.titles].sort((a, b) => compareNames(a.age, b.age));
@@ -171,7 +171,7 @@ export function buildNationalClubView(page: NationalClubPage, deps: NationalView
       const { team } = list[0]!.t;
       return team.kind === 'archive' || eventOver(team.edition, list.flatMap((e) => (e.t.team.kind === 'live' ? [e.t.team] : [])), deps.day);
     })
-    .map((list) => ({ entries: list, head: eventHead(list[0]!.t.team), start: teamEditionStart(list[0]!.t.team), season: teamSeason(list[0]!.t.team) }));
+    .map((list) => ({ entries: list, head: eventHead(list[0]!.t.team), start: teamEditionStart(list[0]!.t.team), end: teamEditionEnd(list[0]!.t.team), season: teamSeason(list[0]!.t.team) }));
   const seasons = [...groupBy(editions, (e) => e.season)]
     .sort((a, b) => b[0].localeCompare(a[0]))
     .map(([season, list]) => ({

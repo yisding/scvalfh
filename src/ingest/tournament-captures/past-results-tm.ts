@@ -13,6 +13,8 @@
  *     the pages do not print, or in both, fails the capture, so a renamed team is noticed.
  *   - **A game's stage**: a seeded side or a "B" number is a bracket game; two teams of one pool, a pool game; two
  *     teams of different pools, a crossover (TourneyMachine counts it in neither table); anything else, "other".
+ *   - **A shoot-out** is a level game with a winner: TourneyMachine prints the goal it gave (2-1 for a 1-1), and the
+ *     scorer's note says so. **A forfeit** has a winner and no score, as Junior Premier Hockey's (./jph-results.ts).
  *   - **The champion** is TourneyMachine's own "Champion" line, matched to the division's team by name.
  */
 
@@ -21,7 +23,7 @@ import { slugify, uniqueSlug } from '../../domain/tournaments/event-names';
 import type { TmPageDivision, TmPageTournament } from '../sources/tourneymachine/pages';
 
 // The capture config's types moved to src/domain/club-rating/capture-config.ts with the rated editions (DESIGN §59.3).
-import { inLowerFlight } from '../../domain/tournaments/knockout';
+import { wonOf } from '../../domain/tournaments/knockout';
 import type { TmEditionConfig } from '../../domain/club-rating/capture-config';
 /** The divisions of the tournament page the edition keeps (`skipDivisions` left out). Throws on a skip it does not print. */
 export function keptTmDivisions<T extends { name: string }>(config: Pick<TmEditionConfig, 'id' | 'skipDivisions'>, divisions: readonly T[]): T[] {
@@ -137,10 +139,12 @@ export function assembleTmEdition(
         }),
       }));
     const unplayed = new Set(config.unplayed?.[td.name] ?? []);
-    const games: PastGame[] = page.games.map((g) => {
-      const played = !unplayed.delete(g.number);
-      if (!played && (g.score === null || g.score[0] !== 0 || g.score[1] !== 0)) throw new Error(`${config.id}: ${td.name} ${g.number} is not printed 0-0, so it was played`);
-      const score = played ? g.score : null;
+    const playedGames = page.games.filter((g) => {
+      if (!unplayed.delete(g.number)) return true;
+      if (g.score === null || g.score[0] !== 0 || g.score[1] !== 0) throw new Error(`${config.id}: ${td.name} ${g.number} is not printed 0-0, so it was played`);
+      return false;
+    });
+    const games: PastGame[] = playedGames.map((g) => {
       const sides = g.sides.map((s) => ({
         team: s.teamId ? teamFor(s.teamId, s.name).key : null,
         label: s.name,
@@ -162,8 +166,20 @@ export function assembleTmEdition(
       }
       // The score alone decides: TourneyMachine marks the first side of EVERY level game as its winner, a pool draw's
       // and a bracket game's alike, whichever went on to play the next round. So a level game names no winner here
-      // (docs/data-sources/tournaments.md §1.16c).
-      const winner: 0 | 1 | null = score === null || score[0] === score[1] ? null : score[0] > score[1] ? 0 : 1;
+      // (docs/data-sources/tournaments.md §1.16c). A shoot-out's goal is printed in the score, so its winner is known.
+      const printed = g.score;
+      const winner: 0 | 1 | null = printed === null || printed[0] === printed[1] ? null : printed[0] > printed[1] ? 0 : 1;
+      let score = printed;
+      if (g.settledBy === 'shoot-out' && winner !== null) {
+        const level = Math.min(...printed!);
+        if (Math.max(...printed!) !== level + 1) throw new Error(`${config.id}: ${td.name} ${g.number} is noted a shoot-out and printed ${printed!.join('-')}`);
+        score = [level, level];
+      }
+      if (g.settledBy === 'forfeit') {
+        if (winner === null) throw new Error(`${config.id}: ${td.name} ${g.number} is noted a forfeit and names no winner`);
+        score = null;
+        label = label === null ? 'Forfeit' : `${label}, forfeit`;
+      }
       return {
         number: g.number,
         date: g.date,
@@ -187,7 +203,7 @@ export function assembleTmEdition(
       return team;
     };
     const placements: PastDivision['placements'] = [];
-    let lowerFlight: string | null = null;
+    let noChampion: string | null = null;
     const listed = config.placements?.[td.name];
     if (listed) {
       usedPlacements.add(td.name);
@@ -202,8 +218,10 @@ export function assembleTmEdition(
       });
     } else if (champion) {
       const { key } = named(champion, 'champion');
-      if (inLowerFlight({ games, pools }, key)) lowerFlight = `The teams played several knockouts, split by pool place. ${champion}, the one TourneyMachine names as the winner, won a lower one.`;
-      else placements.push({ place: 1, team: key });
+      const won = wonOf({ games, pools }, key);
+      if (won === 'whole') placements.push({ place: 1, team: key });
+      else if (won === 'lower') noChampion = `The teams played several knockouts, split by pool place. ${champion}, the one TourneyMachine names as the winner, won a lower one.`;
+      else noChampion = `The division’s pools did not all play for one title. ${champion}, the one TourneyMachine names as the winner, won the games one part of them played.`;
     }
     const teams = [...byId.values()].sort((x, y) => x.name.localeCompare(y.name, 'en', { sensitivity: 'base' }));
     return {
@@ -214,7 +232,7 @@ export function assembleTmEdition(
       pools,
       games,
       placements,
-      note: config.divisionNotes?.[td.name] ?? lowerFlight,
+      note: config.divisionNotes?.[td.name] ?? noChampion,
     };
   });
 

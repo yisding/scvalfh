@@ -50,7 +50,8 @@ export interface RatingParams {
 
 /**
  * Chosen on 2024-25 to 2026-27 by the forward-chain test (§53, §60, §64, §66, §70, §76): each event predicted from the games before
- * it. The labels', best team's and surplus's were then judged once on 2023-24's games, which had chosen nothing (§76.5).
+ * it. The labels' and best team's were then judged once on 2023-24's games, which had chosen nothing, and the surplus's on
+ * 2024-25's championships, the first that 2023-24 could carry one into (§76.5).
  */
 export const DEFAULT_PARAMS: RatingParams = {
   cap: 5,

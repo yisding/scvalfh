@@ -4,6 +4,9 @@
  * names at every age group and season, so what one stood for last year says something of the next team to carry it, which a
  * team known only by its own full name at one age group and surface (§61) does not. A number or a colour (`mark`) says
  * something at any club: a "1" is above its club's other teams more often than a "2".
+ *
+ * A name tied to its club whole, that starts with none of the registry's prefixes for it ("Havoc Blue", "SB Owls"), keeps the
+ * club's word in its label. One name in 25 does; taking it off moves the forecasts' margin error by about .001 (§76.2).
  */
 
 import { clubMatchText, matchesPrefix } from '../../domain/tournaments/national-club-match';

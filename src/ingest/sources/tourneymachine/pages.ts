@@ -25,8 +25,9 @@ import { BASIC_NAMED, decodeEntities } from '../html-entities';
  *     tournament is set up T, P, GD, GS, GA; rows in the order TourneyMachine ranks them), and every game, one
  *     `tr.schedule_row[data-gameid]` each: its number ("P1", "B7"), the day (a hidden "Fri 01/23/26"), the time
  *     ("8:00 AM"), the field, both sides (a `td[data-teamid]`; a bracket side's name starts with its seed, "[1] …"),
- *     both scores, and `tournamentGameWinner` on the winning side's cells (so a level bracket game still names who
- *     went through, as a shoot-out does).
+ *     both scores, and `tournamentGameWinner` on the winning side's cells. Under each game a second row holds what
+ *     its scorer typed, if anything: "Shootout" and "Forfeit" are read, and the rest is not kept, as some scorers list
+ *     who scored.
  */
 
 export interface TmPageTournament {
@@ -77,6 +78,8 @@ export interface TmPageGame {
   sides: [TmPageSide, TmPageSide];
   /** Null for a game with no result posted. */
   score: [number, number] | null;
+  /** Where the scorer typed that a shoot-out or a forfeit settled the game. A shoot-out's winner has the goal it gave in `score`. */
+  settledBy: 'shoot-out' | 'forfeit' | null;
 }
 
 export interface TmPageDivision {
@@ -187,10 +190,17 @@ function parseSide(cell: { attrs: string; body: string }): TmPageSide {
   };
 }
 
+/** "Shootout", "2-2 Regular Play. Shoot-Out Win", "Forfeit"; every other note says nothing of how the game was settled. */
+function settledBy(typed: string): TmPageGame['settledBy'] {
+  if (/\bshoot-?\s?outs?\b/i.test(typed)) return 'shoot-out';
+  return /\bforfeit(ed)?\b/i.test(typed) ? 'forfeit' : null;
+}
+
 function parseGames(html: string): TmPageGame[] {
   const games: TmPageGame[] = [];
   const rowRe = /<tr class='schedule_row date_(\d{4})(\d{2})(\d{2})[^']*'\s+data-gameid='([^']+)'[^>]*>([\s\S]*?)<\/tr>/g;
-  for (const m of html.matchAll(rowRe)) {
+  const rows = [...html.matchAll(rowRe)];
+  rows.forEach((m, i) => {
     const cells = [...m[5].matchAll(/<td([^>]*)>([\s\S]*?)<\/td>/g)].map((c) => ({ attrs: c[1], body: c[2] }));
     if (cells.length < 7) throw new Error(`TourneyMachine page: game ${m[4]} has ${cells.length} cells`);
     const number = tmText(cells[0].body);
@@ -209,8 +219,20 @@ function parseGames(html: string): TmPageGame[] {
     } else if (s1 !== '' || s2 !== '') {
       throw new Error(`TourneyMachine page: game ${number} has one score`);
     }
-    games.push({ id: m[4], number, date: `${m[1]}-${m[2]}-${m[3]}`, time: tmClock(timeText), field, sides: [a, b], score });
-  }
+    // The note is in the rows between this game's and the next one's, after its close button.
+    const under = html.slice(m.index + m[0].length, rows[i + 1]?.index);
+    const typed = /<div class="tournamentResultsGameNote">[\s\S]*?<\/button>([\s\S]*?)<\/div>/.exec(under);
+    games.push({
+      id: m[4],
+      number,
+      date: `${m[1]}-${m[2]}-${m[3]}`,
+      time: tmClock(timeText),
+      field,
+      sides: [a, b],
+      score,
+      settledBy: settledBy(typed ? tmText(typed[1]) : ''),
+    });
+  });
   return games;
 }
 

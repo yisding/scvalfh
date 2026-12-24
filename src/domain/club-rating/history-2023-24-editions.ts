@@ -671,14 +671,14 @@ export const HISTORY_2023_24_RCC_EDITIONS: readonly RccPageEdition[] = [
     '2024-05-19',
     'University of Delaware',
     'Newark, Del.',
-    'May 17-19 | U-14 | University of Delaware | Newark, Del. | May 17-19 | U-19 | University of Delaware | Newark, Del.',
+    'May 17-19 | U-14 | University of Delaware | Newark, Del. … May 17-19 | U-19 | University of Delaware | Newark, Del.',
     {
       aliases: { u14: { 'Next Level MD': 'Next Level' }, u19: { 'DE Sharks': 'Delaware Sharks' } },
       // The page prints U-16's second day and its standings under U-19's heading, after U-19's own.
       blocks: { u19: { games: [{ heading: 'U-19 Region 7', tables: [0, 1] }], standings: { heading: 'U-19 Region 7', standings: [0, 4] } } },
     },
   ),
-  rcc('7', ['u16'], '2024-06-01', '2024-06-02', 'University of Delaware', 'Newark, Del.', 'May 31-June 2 | U-16 | University of Delaware | Newark, Del.', {
+  rcc('7', ['u16'], '2024-06-01', '2024-06-02', 'University of Delaware', 'Newark, Del.', 'May 31 - June 2 | U-16 | University of Delaware | Newark, Del.', {
     aliases: { u16: { 'So MD Eliminators': 'SoMD Eliminators', 'SoMD Elimiinators': 'SoMD Eliminators' } },
     blocks: {
       u16: {

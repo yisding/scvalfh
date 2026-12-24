@@ -49,8 +49,9 @@ export type RankDraws = Record<RatingAge, Map<string, number[]>>;
 
 /**
  * Ranks each age group's `rankable` clubs in `draws` draws of every strength at once, given the season's games and its
- * priors (§64.3). A draw is exact for the model: each margin is shaken by its own noise and each parameter's prior mean
- * by its prior's, and the season is solved again. Each draw ranks clubs by the rating they are listed by, so a range is
+ * priors (§64.3). A draw is exact for the model, but that a club whose championship side has played keeps the best named
+ * team the fit found (§76.3): each margin is shaken by its own noise and each parameter's prior mean by its prior's, and
+ * the season is solved again. Each draw ranks clubs by the rating they are listed by, so a range is
  * about today: how far a championship side that has not played will stand from what its club's depth expects is not in
  * it (§65), though it is in a game's odds (forecastGames). `ratingOf` ranks by another reading of a club's level.
  */

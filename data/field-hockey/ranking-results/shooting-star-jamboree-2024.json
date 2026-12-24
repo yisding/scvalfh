@@ -9342,13 +9342,8 @@
         }
       ],
       "name": "U19 Team Division",
-      "note": null,
-      "placements": [
-        {
-          "place": 1,
-          "team": "wc-eagles-u19"
-        }
-      ],
+      "note": "The division’s pools did not all play for one title. WC EAGLES U19, the one TourneyMachine names as the winner, won the games one part of them played.",
+      "placements": [],
       "pools": [
         {
           "name": "A",

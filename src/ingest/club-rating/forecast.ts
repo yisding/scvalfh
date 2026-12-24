@@ -23,10 +23,11 @@ import { solveNormal } from './solve-normal';
 
 /**
  * The strength the rating gives one team of a game before it is played (§53.4, §60): at a championship the club's
- * rating (its championship side's strength once it has played, till then what its depth expects of it), and at a
+ * rating (its championship side's strength once it has played, till then what is expected of it, §60, §76), and at a
  * showcase or indoor event the club's effect, plus the named team's level when the team has played before (§61) and what
  * its label, number or colour means (calledLevel); else the club's level before it has played (levelBefore). An open team's
- * is the mean of its club's U-16 and U-19 (§68.2), or the one that is known. Undefined for a team no club claims, or a club neither the fit nor the prior knows at the age.
+ * is the mean of its club's U-16 and U-19 (§68.2), or the one that is known. Undefined for a team no club claims, or a club
+ * neither the fit nor the prior knows at the age.
  */
 export function predictStrength(fit: SeasonFit, priors: SeasonPriors, game: RatedGame, team: string, resolver: Resolver): number | undefined {
   const side = sideOf(game, team, resolver);

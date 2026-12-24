@@ -13,6 +13,7 @@ import type { FirstsView, OutcomeView, TeamClubLookup } from './division-view';
 import { divisionFirsts, divisionOutcome } from './division-view';
 import { divisionWords } from './division-words';
 import { isDecided, underWay } from './under-way';
+import { teamCount } from './team-results';
 
 /** Games that are over, forfeits included. */
 export function playedGames(e: Pick<PastEdition, 'divisions'>): number {
@@ -44,7 +45,7 @@ function counts(d: PastDivision): string {
   const parts: string[] = [];
   if (d.format) parts.push(d.format);
   if (d.pools.length > 0) parts.push(plural(d.pools.length, 'pool'));
-  if (d.teams.length > 0) parts.push(plural(d.teams.length, 'team'));
+  if (d.teams.length > 0) parts.push(plural(teamCount(d), 'team'));
   if (d.games.length > 0) parts.push(plural(d.games.length, 'game'));
   if (d.rosters && d.rosters.length > 0) parts.push(plural(d.rosters.length, 'roster'));
   return parts.join(' · ');

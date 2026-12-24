@@ -322,6 +322,10 @@ themselves, and its `notes` say what the source left out.
   that did not play on (`national-hockey-festival-2024` U19 B9 and B10, `rcc-region-5-u16-2025` B1). So the capture
   takes a winner from the score alone, and a level bracket game's shoot-out winner is unknown unless who played on, or
   a published final place, says it. The Cal Cup's and Junior Premier Hockey's shoot-out winners are their own.
+- **A scorer's note tells a shoot-out or a forfeit.** The row under a game can hold a typed line (`tournamentResultsGameNote`). A shoot-out's goal is
+  printed in the score, 2-1 for a game that ended 1-1, so the capture makes a noted one level and keeps its winner; a noted forfeit keeps its
+  winner and no score. The notes of 136 events were read on 2026-12-24: 44 shoot-outs and 13 forfeits (DESIGN §76.1). Some hold
+  players' shirt numbers, so `pages.ts` looks for the two words and passes on no text.
 - **Finding past ids.** USA Field Hockey's event and news pages link most ("Schedule & Results", "Results"); the
   Winter Escape's and Shooting Star's 2025-26 pages are gone, and their ids came from TourneyMachine's short links
   (`tourneymachine.com/R<n>` redirects to the nth tournament: R175176 is the 2026 Winter Escape) and a search engine's
@@ -593,9 +597,11 @@ TourneyMachine's page as its source: the rating reads games, not placements.
   capture's one request a second, one edition at a time, got through. The 2024 Festival has a "Gk/Shooter Showcase"
   division with no games, and the 2025 U-19 NIT a U-17 Boys' pool with no team and a "Pool KK" with none in U-19's
   tiers: the showcase, the adult and boys' divisions are not captured, and an empty pool is dropped.
-- **A "winner" that won a lower flight**: the 2025 Sunshine Showcase's U-12 co-ed, U-14 girls 11v11, U-16 and U-19 each
-  played several knockouts, split by pool place, and TourneyMachine's division page names one winner, of a lower one. The
-  capture drops a champion whose knockout only teams from lower pool places played in, and says so in the division's note
+- **A "winner" of one part of a division**: the 2025 Sunshine Showcase's U-12 co-ed, U-14 girls 11v11, U-16 and U-19 each
+  played several knockouts, split by pool place, and TourneyMachine's division page names one winner, of a lower one. The 2026
+  Winter Bash and New England College Classic, the 2024 Jamboree's U-19 and the 2024 Sunshine Showcase's 7v7 played a division in halves or
+  pools that never met, and it names one of their winners. The capture drops a champion where some pool's winner was outside its
+  knockout, unless that winner was seeded below every team in it, and says so in the division's note
   (`src/ingest/tournament-captures/past-results-tm.ts`, by the rule in `src/domain/tournaments/knockout.ts`, which
   `tests/domain/tournaments/knockout.test.ts` holds every archived champion to).
 
@@ -855,9 +861,10 @@ their sources in `src/domain/club-rating/history-2023-24-editions.ts`.
 - **USA Field Hockey's results pages** (22 files): the 2024 Regional Club Championships have no TourneyMachine link. Each region's page
   (`usafieldhockey.com/events/2024/may/04/rcc/result-<region>`) prints its games and final standings in tables. They were read once by hand and no reader is kept.
 - **Junior Premier Hockey** (`pnpm fetch-jph-results`, `jpil-2024` and `jpol-2024`): AltiusLive's competitions 195-197 and 201-214.
-- **A game nobody played can be printed 0-0.** The last placing games of the U-19 National Club Championship were rained off in 2024 (B38, B41, B44) and
+- **A game nobody played can be printed 0-0.** The last placing games of the U-19 National Club Championship were not played in 2024 (B38, B41, B44) or
   2025 (B37, B38, B41, B44). TourneyMachine prints each 0-0, as it prints a draw. USA Field Hockey's report of July 3, 2025 says "several placement
-  games were not able to be played, leading to several co-finishes", and its rankings of October 18, 2024 share the places. The editions' `unplayed` leaves them unscored.
+  games were not able to be played, leading to several co-finishes"; for 2024 it says nothing, but its rankings of October 18, 2024 share the
+  places. The editions' `unplayed` leaves them out.
 - **Not found**: eight of the season's thirteen indoor qualifiers (State College, Ellicott City, Charlotte, Downingtown, Louisville, Lock Haven, Hampton and
   Spring City), and Performance Sport Events' Whiteout, Nor'easter, Deep Freeze, Lucky 7s, Showdown and Regional Cup of 2024.
 - **Unscored at the source**: 14 forfeits of the outdoor league, 26 placing games of Nook Sports' pools and one of Shooting Star's.

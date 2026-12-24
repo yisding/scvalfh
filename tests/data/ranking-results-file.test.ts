@@ -165,9 +165,25 @@ describe('the games', () => {
     }
   });
 
-  it('names no winner of a level game: TourneyMachine marks the first side of every one, whoever went on', () => {
-    const marked = editions.flatMap((e) => e.divisions.flatMap((d) => d.games)).filter((g) => g.score && g.score[0] === g.score[1] && g.winner !== null);
-    expect(marked).toEqual([]);
+  it('names a winner of a level game only where its scorer noted a shoot-out: TourneyMachine marks the first side of every one, whoever went on', () => {
+    const marked = editions.flatMap((e) =>
+      e.divisions.flatMap((d) => d.games.filter((g) => g.score && g.score[0] === g.score[1] && g.winner !== null).map((g) => `${e.id} ${g.number}`)),
+    );
+    // The championships' notes, each read on its page (§76.1).
+    expect(marked.sort()).toEqual(['rcc-region-3-u19-2026 B40', 'rcc-region-6-u19-2026 B3', 'rcc-region-6-u19-2026 B4', 'rcc-region-7-u16-2026 B4']);
+  });
+
+  it('holds the shoot-outs and forfeits the scorers of the other TourneyMachine events noted: shoot-outs in knockouts, forfeits with a winner and no score (§76.1)', () => {
+    const games = [...all, ...getPastEditions()]
+      .filter((e) => /tourneymachine/.test(e.resultsUrl ?? ''))
+      .flatMap((e) => e.divisions.flatMap((d) => d.games.map((g) => ({ id: e.id, g }))));
+    const shootOuts = games.filter(({ g }) => g.score && g.score[0] === g.score[1] && g.winner !== null);
+    const forfeits = games.filter(({ g }) => /forfeit$/i.test(g.label ?? ''));
+    const count = (list: typeof games) => Object.fromEntries([...new Set(list.map((x) => x.id))].sort().map((id) => [id, list.filter((x) => x.id === id).length]));
+    expect(shootOuts.every(({ g }) => g.stage === 'bracket')).toBe(true);
+    expect(count(shootOuts.filter(({ id }) => !rcc2026.has(id)))).toEqual({ 'ncc-2024': 2, 'ncc-2025': 18, 'ncc-2026': 12, 'nitq-ithaca-2024': 3, 'nitq-ithaca-2025': 3, 'nitq-ithaca-2027': 1 });
+    expect(count(forfeits)).toEqual({ 'ncc-2025': 2, 'nitq-collegeville-2026': 6, 'nitq-ithaca-2027': 4, 'rcc-region-3-u19-2025': 1 });
+    expect(forfeits.every(({ g }) => g.score === null && g.winner !== null)).toBe(true);
   });
 });
 

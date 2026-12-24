@@ -322,7 +322,7 @@ describe('Titles', () => {
         const { path } = archiveAddress(edition);
         const link = shown.find((x) => x.href.startsWith(`${path}#`) || x.href.startsWith(`${path}/${division.slug}#`));
         expect(link?.href.endsWith(`#t-${teamKey}`), `${v.slug} ${edition.id} ${division.name}`).toBe(true);
-        expect(link!.year, `${v.slug} ${edition.id}`).toBe(edition.start.slice(0, 4));
+        expect(link!.year, `${v.slug} ${edition.id}`).toBe((edition.end ?? edition.start).slice(0, 4));
       }
       // The same teams read "Champion" in their seasons, and no other team does.
       expect(rowsOf(v).flatMap((r) => (r.champion ? [r.href] : [])).sort(), v.slug).toEqual(shown.map((x) => x.href).sort());

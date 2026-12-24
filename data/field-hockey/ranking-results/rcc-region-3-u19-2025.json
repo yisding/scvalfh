@@ -1,6 +1,6 @@
 {
   "calendarId": null,
-  "capturedOn": "2026-12-20",
+  "capturedOn": "2026-12-24",
   "clubNote": null,
   "divisions": [
     {
@@ -529,13 +529,10 @@
         {
           "date": "2025-06-15",
           "field": "Wellesley College",
-          "label": null,
+          "label": "Forfeit",
           "number": "B19",
           "pool": null,
-          "score": [
-            3,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "Evolution",

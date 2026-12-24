@@ -637,7 +637,7 @@
           "number": "B1",
           "pool": null,
           "score": [
-            2,
+            1,
             1
           ],
           "sides": [
@@ -794,7 +794,7 @@
           "pool": null,
           "score": [
             0,
-            1
+            0
           ],
           "sides": [
             {
@@ -1391,7 +1391,7 @@
           "number": "B36",
           "pool": null,
           "score": [
-            3,
+            2,
             2
           ],
           "sides": [
@@ -1444,7 +1444,7 @@
           "pool": null,
           "score": [
             0,
-            1
+            0
           ],
           "sides": [
             {
@@ -1574,7 +1574,7 @@
           "pool": null,
           "score": [
             1,
-            2
+            1
           ],
           "sides": [
             {
@@ -1703,7 +1703,7 @@
           "number": "B41",
           "pool": null,
           "score": [
-            2,
+            1,
             1
           ],
           "sides": [
@@ -1751,13 +1751,10 @@
         {
           "date": "2025-06-26",
           "field": "Regional Training Center - Field 2",
-          "label": null,
+          "label": "Forfeit",
           "number": "B44",
           "pool": null,
-          "score": [
-            0,
-            3
-          ],
+          "score": null,
           "sides": [
             {
               "label": "Patriot",
@@ -2849,7 +2846,7 @@
           "number": "B4",
           "pool": null,
           "score": [
-            3,
+            2,
             2
           ],
           "sides": [
@@ -2876,7 +2873,7 @@
           "pool": null,
           "score": [
             0,
-            1
+            0
           ],
           "sides": [
             {
@@ -2954,7 +2951,7 @@
           "pool": null,
           "score": [
             1,
-            2
+            1
           ],
           "sides": [
             {
@@ -3110,7 +3107,7 @@
           "pool": null,
           "score": [
             2,
-            3
+            2
           ],
           "sides": [
             {
@@ -3266,7 +3263,7 @@
           "pool": null,
           "score": [
             1,
-            2
+            1
           ],
           "sides": [
             {
@@ -3369,7 +3366,7 @@
           "number": "B14",
           "pool": null,
           "score": [
-            1,
+            0,
             0
           ],
           "sides": [
@@ -3448,7 +3445,7 @@
           "pool": null,
           "score": [
             0,
-            1
+            0
           ],
           "sides": [
             {
@@ -3577,7 +3574,7 @@
           "number": "B28",
           "pool": null,
           "score": [
-            2,
+            1,
             1
           ],
           "sides": [
@@ -3760,7 +3757,7 @@
           "pool": null,
           "score": [
             2,
-            3
+            2
           ],
           "sides": [
             {
@@ -5426,7 +5423,7 @@
           "pool": null,
           "score": [
             1,
-            2
+            1
           ],
           "sides": [
             {
@@ -5555,7 +5552,7 @@
           "number": "B28",
           "pool": null,
           "score": [
-            3,
+            2,
             2
           ],
           "sides": [
@@ -5993,13 +5990,10 @@
         {
           "date": "2025-07-02",
           "field": "Regional Training Center - Field 2",
-          "label": null,
+          "label": "Forfeit",
           "number": "B39",
           "pool": null,
-          "score": [
-            3,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "Mayhem",
@@ -6023,7 +6017,7 @@
           "number": "B42",
           "pool": null,
           "score": [
-            4,
+            3,
             3
           ],
           "sides": [
@@ -6041,98 +6035,6 @@
           "stage": "bracket",
           "time": "14:35",
           "winner": 0
-        },
-        {
-          "date": "2025-07-02",
-          "field": "Regional Training Center - Field 2",
-          "label": null,
-          "number": "B38",
-          "pool": null,
-          "score": null,
-          "sides": [
-            {
-              "label": "Spirit of USA",
-              "seed": null,
-              "team": "spirit-of-usa"
-            },
-            {
-              "label": "IFHCK",
-              "seed": null,
-              "team": "ifhck"
-            }
-          ],
-          "stage": "bracket",
-          "time": "15:40",
-          "winner": null
-        },
-        {
-          "date": "2025-07-02",
-          "field": "Regional Training Center - Field 1",
-          "label": null,
-          "number": "B41",
-          "pool": null,
-          "score": null,
-          "sides": [
-            {
-              "label": "AGH",
-              "seed": null,
-              "team": "agh"
-            },
-            {
-              "label": "Freedom HKY",
-              "seed": null,
-              "team": "freedom-hky"
-            }
-          ],
-          "stage": "bracket",
-          "time": "15:40",
-          "winner": null
-        },
-        {
-          "date": "2025-07-02",
-          "field": "Regional Training Center - Field 1",
-          "label": null,
-          "number": "B37",
-          "pool": null,
-          "score": null,
-          "sides": [
-            {
-              "label": "Washington Wolves",
-              "seed": null,
-              "team": "washington-wolves"
-            },
-            {
-              "label": "Pinnacle",
-              "seed": null,
-              "team": "pinnacle"
-            }
-          ],
-          "stage": "bracket",
-          "time": "16:45",
-          "winner": null
-        },
-        {
-          "date": "2025-07-02",
-          "field": "Regional Training Center - Field 2",
-          "label": null,
-          "number": "B44",
-          "pool": null,
-          "score": null,
-          "sides": [
-            {
-              "label": "HTC CA",
-              "seed": null,
-              "team": "htc-ca"
-            },
-            {
-              "label": "FHL",
-              "seed": null,
-              "team": "fhl"
-            }
-          ],
-          "stage": "bracket",
-          "time": "16:45",
-          "winner": null
         }
       ],
       "name": "U19 Girls",

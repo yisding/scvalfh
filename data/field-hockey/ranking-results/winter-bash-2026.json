@@ -840,13 +840,8 @@
         }
       ],
       "name": "U14",
-      "note": null,
-      "placements": [
-        {
-          "place": 1,
-          "team": "nee-silver"
-        }
-      ],
+      "note": "The division’s pools did not all play for one title. NEE Silver, the one TourneyMachine names as the winner, won the games one part of them played.",
+      "placements": [],
       "pools": [
         {
           "name": "Blitzen - A",
@@ -1846,13 +1841,8 @@
         }
       ],
       "name": "U16",
-      "note": null,
-      "placements": [
-        {
-          "place": 1,
-          "team": "nee-black"
-        }
-      ],
+      "note": "The division’s pools did not all play for one title. NEE Black, the one TourneyMachine names as the winner, won the games one part of them played.",
+      "placements": [],
       "pools": [
         {
           "name": "Rudolph - A",
@@ -2822,13 +2812,8 @@
         }
       ],
       "name": "U19",
-      "note": null,
-      "placements": [
-        {
-          "place": 1,
-          "team": "summit-washington"
-        }
-      ],
+      "note": "The division’s pools did not all play for one title. Summit Washington, the one TourneyMachine names as the winner, won the games one part of them played.",
+      "placements": [],
       "pools": [
         {
           "name": "Cupid - A",

@@ -681,7 +681,10 @@ describe('a ranking-only edition (data/field-hockey/ranking-results, DESIGN §58
     expect(links(section(html, 'california')).filter((l) => l.startsWith('/tournaments/ncc/2025/')).length).toBeGreaterThan(0);
     expect(text).not.toContain('The next one');
     expect(text).toContain('The organizer, USA Field Hockey, calls it the 2025 National Club Championships.');
-    expect(text).toContain('from this page:');
+    expect(fileOf('ncc-2025').sources).toHaveLength(2);
+    expect(text).toContain('from these pages:');
+    expect(fileOf('nit-u14-2025').sources).toHaveLength(1);
+    expect(textOf(await editionPage('nit-u14-2025'))).toContain('from this page:');
     expect(text).toContain('Virginia Beach, Va.');
     // Its series' other year, past-results' 2026 edition.
     expect(links(html)).toContain('/tournaments/ncc/2026');

@@ -16,8 +16,10 @@ SI or any other source named here.
 - **A refusal is respected, with exceptions only the owner makes.** GoFan disallows everything, and is linked, never
   read. Three sources whose `robots.txt` names Anthropic's agents are read, on the owner's decision of 2026-12-24:
   TourneyMachine, USA Field Hockey and AES (Advanced Event Systems). The owner's reason: the reader is not ClaudeBot,
-  which is claude.ai's crawler. Each is read by hand, one request at a time, a second apart, for finished events'
-  public results, and never past a sign-in or a block. AES was linked and never read until that day. No other source
+  which is claude.ai's crawler. Finished events' public results are read by hand, one request at a time, a second apart.
+  TourneyMachine is also read by the scheduled jobs of the events the site follows live, and USA Field Hockey's list of
+  qualified teams once a day in the qualifiers' season (docs/operations/refreshes.md). Nothing is read past a sign-in or
+  a block. AES was linked and never read until that day. No other source
   that names those agents or disallows the pages needed is read.
 - **Players.** They are minors, so pages show less than the files hold: no quote or evidence kept about a person, and no
   player who is only on a club's own roster, except on the club team pages DESIGN §43 and §45 decided. The VAL's middle

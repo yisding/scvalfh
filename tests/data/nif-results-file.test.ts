@@ -8,17 +8,20 @@
 import { describe, expect, it } from 'vitest';
 
 import { RATED_EVENTS } from '../../src/domain/club-rating/rated-events';
+import { HISTORY_2023_24_TM_EDITIONS } from '../../src/domain/club-rating/history-2023-24-editions';
 import { NIF_RATED_EVENTS, NIF_TM_EDITIONS } from '../../src/domain/club-rating/nif-editions';
 import { readRatedGames } from '../../src/ingest/club-rating/games';
 import { readRankingEditions } from '../../src/store/tournaments/ranking-results';
 import { REPO } from '../support/helpers';
 
 const festivals = readRankingEditions(REPO).filter((e) => e.series === 'nif' || e.series === 'nif-ocean-city');
+/** The 2024 festival is listed with its season (§76.1), the rest in nif-editions.ts. */
+const listed = [...NIF_TM_EDITIONS, ...HISTORY_2023_24_TM_EDITIONS.filter((c) => c.series === 'nif')];
 
 describe('the festival files', () => {
   it('are the list’s, each from the TourneyMachine tournament USA Field Hockey’s event page links', () => {
-    expect(festivals.map((e) => e.id).sort()).toEqual(NIF_TM_EDITIONS.map((c) => c.id).sort());
-    for (const c of NIF_TM_EDITIONS) {
+    expect(festivals.map((e) => e.id).sort()).toEqual(listed.map((c) => c.id).sort());
+    for (const c of listed) {
       const e = festivals.find((f) => f.id === c.id)!;
       expect(e.resultsUrl, c.id).toContain(c.tournamentId);
       expect(e.sources.some((s) => s.url.includes('usafieldhockey.com/events/')), c.id).toBe(true);

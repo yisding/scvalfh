@@ -38,7 +38,8 @@ describe('the forward-chain test, with a term and without (§53.1)', () => {
     expect(poolChecks(w, 'indoor').hit).toBeGreaterThan(poolChecks(wo, 'indoor').hit);
     expect(poolChecks(w, 'indoor').rmse).toBeLessThan(poolChecks(wo, 'indoor').rmse - 0.02);
     expect(poolChecks(w, 'championship').rmse).toBeLessThan(poolChecks(wo, 'championship').rmse);
-  });
+    // Six checks of a season, the most of any test here: on a busy machine they pass a minute.
+  }, 120_000);
 
   it('weighs the National Indoor Festivals so they cost the championships next to nothing (§55.3)', () => {
     const without = games.filter((g) => g.role !== 'festival');
